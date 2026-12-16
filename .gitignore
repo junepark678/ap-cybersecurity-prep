@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+*.pdf
+!assets/**/*.pdf
+.DS_Store
+*.aux
+*.log
+*.out
+.venv/
+__pycache__/
