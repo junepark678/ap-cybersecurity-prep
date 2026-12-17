@@ -16,6 +16,8 @@ Products are compared with originals only after they are built. These read-only 
 
 Reference captures supplied later belong in the dirty room only. Sanitizers update the clean specification from them, then the wall gate re-certifies it before clean-room sessions use the updated specification.
 
+Certification is per file and per commit. Any change to a certified spec file, whether from a new capture, a gate finding, a review fix or a correction, reopens the gate for that file. The wall gate re-certifies the changed file at the new commit, with two independent certifiers, before clean-room sessions rely on the change. Each re-certification adds fresh rows to `wall-log.md`: one per certifier, naming the file, the commit, the sanitizer session and the result. Earlier rows stay as history. Unchanged files keep their certification.
+
 ## Forbidden inputs for clean-room sessions
 
 - The course and exam description PDF or text extracted from it.
@@ -46,6 +48,8 @@ Use original artwork, icons, and prose. Application UI must not contain College 
    -> Governing standard: Lotus Dev. Corp. v. Borland Int'l, 49 F.3d 807 (1st Cir. 1995), aff'd by an equally divided Court, 516 U.S. 233 (1996). Methods of operation (menu/command hierarchy, labels as the means of operating, layout and workflow by which a user operates the program) are not copyrightable under 102(b) and may be reproduced; literal code and expressive elements (artwork, icons, logos, screen graphics beyond the method of operation, prose, questions) are not copied. No other circuit's test is applied.
 8. "practice exams should allow for skipping the break"
    -> The exam app's break screen offers a way to skip the 10-minute break and start Section II immediately (deliberate deviation from real Bluebook, where standard-time students cannot skip it).
+9. "i don't want python. i want preact and something to package it into a desktop app" + "electron is fine but a better one is preferable" + "i want to piggyback off of native web frameworks" + "i don't want any python shipped. i like tauri" + "shipped to the end user"
+   -> Final reading: nothing Python ships to the end user. The desktop app, its installers, its runtime and the study material contain and need no Python; build-time and development tooling (guard, gates, validators, study lint) may stay Python because it is not shipped. The exam app stays Preact. The desktop shell is Tauri 2 on the OS native webview (WebView2, WKWebView, WebKitGTK); Electron and bundled Chromium are out. A CI check asserts that built app bundles contain no Python.
 ```
 
 The canonical checked-in copy for byte-for-byte verification is `constraints.txt`.
