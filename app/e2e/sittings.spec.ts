@@ -584,6 +584,8 @@ test.describe('scenario 4: exit and resume from Home', () => {
       await dialog.getByRole('checkbox', { name: text.exitAcknowledge }).check();
       await dialog.getByRole('button', { name: text.moreExit }).click();
       await expect(u.home).toBeVisible();
+      // Let Home install its countdown interval before freezing the browser clock.
+      await afterEffects(page);
       const deadline = await deadlineOf(page, id, section);
       const at = halfBefore(deadline, Math.floor((deadline - await pageNow(page)) / 1000) - 2);
       await page.clock.pauseAt(at);
