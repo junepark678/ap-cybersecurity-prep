@@ -1,0 +1,653 @@
+schema_version: 1
+exam: exam-4
+title: Securing a field survey laptop
+device: field-survey-laptop
+sources:
+  - id: S1
+    title: Nearby wireless broadcasts
+    kind: log
+    blocks:
+      - type: paragraph
+        text: >-
+          Cairnpath Survey uses the laptop cairn-kit at its summit field camp.
+          The camp operates just one radio for the Cairnpath Survey network.
+          Each radio has a distinct, stable ID. It can change channels without
+          changing its ID. Entries with the same time show broadcasts present
+          together in one scan.
+      - type: log
+        rows:
+          - {n: 1, text: 'Jun 12 07:10:00 cairn-kit wireless: name="Cairnpath Survey" radio=31 channel=1'}
+          - {n: 2, text: 'Jun 12 07:10:00 cairn-kit wireless: name="summit field camp" radio=58 channel=6'}
+          - {n: 3, text: 'Jun 12 07:10:00 cairn-kit wireless: name="Cairnpath Survey" radio=76 channel=11'}
+          - {n: 4, text: 'Jun 12 07:35:00 cairn-kit wireless: name="Cairnpath Survey" radio=76 channel=11'}
+          - {n: 5, text: 'Jun 12 07:35:00 cairn-kit wireless: name="Cairnpath Survey" radio=31 channel=1'}
+          - {n: 6, text: 'Jun 12 07:35:00 cairn-kit wireless: name="summit field camp" radio=58 channel=1'}
+  - id: S2
+    title: Approved access points
+    kind: table
+    blocks:
+      - type: table
+        caption: Complete camp register for June 12
+        row_numbers: true
+        columns: [Network name, Approved radio ID, Use]
+        rows:
+          - [Cairnpath Survey, "76", Field work]
+          - [summit field camp, "58", Visitor access]
+  - id: S3
+    title: Key file listing and custody schedule
+    kind: table
+    blocks:
+      - type: code
+        variant: terminal
+        text: "-rw-r--r-- 1 sarlen fieldops 1824 Jun 12 06:20 survey.key"
+      - type: table
+        row_numbers: true
+        columns: [Record, Details for cairn-kit]
+        rows:
+          - [Access record, "File survey.key (owner sarlen, group fieldops, permissions rw-r--r--)"]
+          - [Current duties, "Only sarlen may access the file today. The work requires reading and updating its contents. Nobody may execute it."]
+          - [Field instructions, "The sender encrypts instructions with the laptop's public key. The file holds the matching private key."]
+          - [Next shift, "Tomorrow kfoss alone will inspect the file contents. Neither account needs to change or run the file. All key duties for sarlen end today."]
+  - id: S4
+    title: Findings from the password investigation
+    kind: table
+    blocks:
+      - type: table
+        caption: Confirmed findings for the local accounts on cairn-kit
+        row_numbers: true
+        columns: [Evidence, Finding]
+        rows:
+          - [Disclosure, "Someone obtained an unauthorized copy of the laptop's account names and password hashes."]
+          - [Activity on the copy, "From 10:00 to 10:20 on June 12, the guesses tested against the copied hashes came exclusively from a list of common words. Investigators ruled out a lookup of precomputed matches."]
+          - [Sign-in record, "The complete authentication log on the laptop shows no sign-in attempts from 10:00 to 10:20 on June 12."]
+          - [Storage setting, "The password alone is the input to the hash function. The laptop saves the resulting hash in the account record."]
+          - [Acceptance setting, "The shortest password the laptop accepts is four characters."]
+  - id: S5
+    title: Outbound events on cairn-kit
+    kind: log
+    blocks:
+      - type: log
+        caption: The laptop uses 10.54.2.17. PORT gives the destination port.
+        rows:
+          - {n: 1, text: "Jun 12 11:42:03 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.2.17 DST=10.54.2.10 PROTO=UDP PORT=123"}
+          - {n: 2, text: "Jun 12 11:42:18 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.2.17 DST=10.54.2.40 PROTO=TCP PORT=8443"}
+          - {n: 3, text: "Jun 12 11:43:02 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.2.17 DST=10.54.2.50 PROTO=TCP PORT=9443"}
+  - id: S6
+    title: Outbound rules and required services
+    kind: table
+    blocks:
+      - type: table
+        caption: Current outbound rules for cairn-kit (10.54.2.17), in evaluation order
+        row_numbers: true
+        columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
+        rows:
+          - ["1", Allow, 10.54.2.17, 10.54.2.10, Outbound, "123", UDP]
+          - ["2", Allow, 10.54.2.17, 10.54.2.40, Outbound, "8433", TCP]
+          - ["3", Deny, ALL, ALL, Outbound, ALL, ALL]
+      - type: table
+        caption: Only these two services are authorized for outbound connections from this laptop.
+        row_numbers: true
+        first_row: 4
+        columns: [Service, Approved endpoint]
+        rows:
+          - [Time check, "10.54.2.10 on UDP port 123"]
+          - [Upload of readings, "10.54.2.40 on TCP port 8443"]
+parts:
+  - part: A
+    sub: i
+    verb: Determine
+    skill: 3.D
+    lo: [3.5.E]
+    fingerprint: {task_shape: compare, concept: evil-twin, evidence_kind: cross-source-match, direction: forward}
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine which radio warrants investigation and what type of attack
+          its broadcast suggests. Support your answer by comparing a broadcast
+          in S1 with the authorization in S2.
+    points: 1
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 5}
+      - {source: S2, row: 1}
+    model_response:
+      - type: paragraph
+        text: >-
+          Radio 31 may be an evil twin. It broadcasts Cairnpath Survey in
+          S1 row 1, but S2 row 1 authorizes only radio 76 to use that name.
+    earn_rules:
+      - id: suspect-radio
+        points: 1
+        text: Connects radio 31's use of Cairnpath Survey to the authorization for 76 and identifies a possible evil twin.
+    no_earn_rules:
+      - {id: reversed-approval, text: Treats an approved broadcast as the unauthorized one.}
+      - {id: unsupported-label, text: Names an attack without comparing the observed radio with the authorized one.}
+    earn_examples:
+      - "S1 row 5 shows 31 using the survey name reserved for 76 in S2 row 1. I suspect an evil twin."
+      - "Radio 31 could be posing as the survey access point. It advertises the name assigned only to 76."
+    no_earn_examples:
+      - "Radio 76 must be the impostor because it appears later in the first scan."
+      - "There might be an evil twin nearby."
+    notes: Accept a clear description of a suspected imitation access point. Neither intent nor a successful connection is established.
+    verification: {kind: none, hook: none}
+  - part: A
+    sub: ii
+    verb: Identify
+    skill: 3.D
+    lo: [3.5.E]
+    fingerprint: {task_shape: locate, concept: persistent-impersonation-signal-across-scans, evidence_kind: event-sequence, direction: inverse}
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the repeated observation in S1 that casts doubt on the
+          origin of a broadcast. Give both scan times, the network name and the radio
+          IDs involved. Distinguish this pattern from a single radio changing channels.
+    points: 1
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 2}
+      - {source: S1, row: 3}
+      - {source: S1, row: 4}
+      - {source: S1, row: 5}
+      - {source: S1, row: 6}
+    model_response:
+      - type: paragraph
+        text: >-
+          Radios 31 and 76 both advertised Cairnpath Survey at 07:10
+          (S1 rows 1 and 3) and again at 07:35 (S1 rows 4 and 5).
+          A channel change keeps one ID, as radio 58 did when it moved
+          from channel 6 to channel 1 (S1 rows 2 and 6).
+    earn_rules:
+      - id: concurrent-broadcasts
+        points: 1
+        text: Identifies both 31 and 76 advertising Cairnpath Survey together at 07:10 and 07:35 and distinguishes the two IDs from one radio retaining its ID across a channel change.
+    no_earn_rules:
+      - {id: single-scan, text: Describes the pair at only one time or puts a different radio at each time.}
+      - {id: channel-alone, text: Uses a change of channel alone as evidence of a second radio.}
+    earn_examples:
+      - "At 07:10 and 07:35 Cairnpath Survey had IDs 31 and 76 simultaneously. A radio switching channels would still have just one ID."
+      - "Both scans (07:10 and 07:35) show 76 alongside 31 for Cairnpath Survey. The radio on the other network changed channels and stayed 58."
+    no_earn_examples:
+      - "At 07:10 radios 31 and 76 both used the survey name."
+      - "Radio 58 appeared on different channels at 07:10 and 07:35, so a second radio took over."
+    notes: Score the repeated signal from S1 alone. The student need not decide which ID is approved. The pattern cannot establish intent.
+    verification: {kind: none, hook: none}
+  - part: A
+    sub: iii
+    verb: Describe
+    skill: 3.B
+    lo: [3.5.E]
+    fingerprint: {task_shape: choose, concept: repeated-radio-surveys, evidence_kind: table-row, direction: remedy}
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe a monitoring plan for the next week that could detect an
+          unexpected broadcast lasting only part of a shift. Specify when
+          to check during each shift and what to compare using S1 and S2
+          as examples.
+    points: 1
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 2}
+      - {source: S1, row: 3}
+      - {source: S1, row: 4}
+      - {source: S1, row: 5}
+      - {source: S1, row: 6}
+      - {source: S2, row: 1}
+      - {source: S2, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          Scan nearby broadcasts every 15 minutes during each shift next
+          week. Compare each name and radio ID pair (S1 rows 1 through 6)
+          with the approved pairs in the current register (S2 rows 1 and 2).
+          Flag any camp name coming from an unapproved radio.
+    earn_rules:
+      - id: scheduled-comparison
+        points: 1
+        text: Chooses recurring checks within shifts or continuous monitoring and checks observed network name and radio ID pairs against current approvals for discrepancies.
+    no_earn_rules:
+      - {id: single-check, text: Relies on one observation per shift or a single survey for the week.}
+      - {id: name-only, text: Checks only the spelling of network names or omits the comparison with approved radios.}
+    earn_examples:
+      - "Every half hour during each shift, compare the observed IDs for each camp network with the approved IDs and report differences."
+      - "Continuously monitor wireless broadcasts this week and alert when a camp name appears on a radio outside its register entry."
+    no_earn_examples:
+      - "At the start of the week check each radio against the register once."
+      - "Every ten minutes look for misspelled names and ignore exact matches."
+    notes: Accept any reasonable repeated schedule within the shift. No exact interval, particular radio ID or guarantee of detection is required.
+    verification: {kind: none, hook: none}
+  - part: B
+    sub: i
+    verb: Determine
+    skill: 3.D
+    lo: [4.4.D, 4.2.B]
+    fingerprint: {task_shape: infer, concept: offline-dictionary-attack, evidence_kind: incident-finding, direction: forward}
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine the specific type of password attack supported by S4.
+          Base your classification on where the comparisons took place and
+          how the guesses were selected.
+    points: 1
+    evidence_rows:
+      - {source: S4, row: 1}
+      - {source: S4, row: 2}
+      - {source: S4, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          This was an offline dictionary attack. S4 row 1 confirms the
+          disclosure of the hashes. S4 row 2 shows that the comparisons
+          took place on the copy and used only words from a list.
+    earn_rules:
+      - id: list-on-copy
+        points: 1
+        text: Classifies the activity as offline dictionary guessing using both the copied hashes and the restriction to listed words.
+    no_earn_rules:
+      - {id: different-method, text: Claims exhaustive guessing or a lookup of precomputed matches despite the findings.}
+      - {id: insufficient-basis, text: Relies on the quiet sign-in log or the disclosure alone to identify the method.}
+    earn_examples:
+      - "The attack was offline because it targeted a copy of the hashes. Restricting the guesses to listed words makes it a dictionary attack."
+      - "A dictionary attack took place away from the login service. S4 row 2 confirms that only word-list guesses were tested on the copy."
+    no_earn_examples:
+      - "The copied hashes prove that a rainbow table was used."
+      - "This was an offline dictionary attack because no failed sign-ins appeared."
+    notes: Accept an equivalent classification in plain language. S4 row 3 alone cannot establish any guessing or identify the source of the guesses.
+    verification: {kind: none, hook: none}
+  - part: B
+    sub: ii
+    verb: Explain
+    skill: 3.D
+    lo: [4.4.D]
+    fingerprint: {task_shape: justify, concept: absence-of-login-attempts, evidence_kind: incident-finding, direction: consequence}
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how the activity in S4 row 2 could occur without producing
+          any entries in the complete sign-in record described in S4 row 3.
+    points: 1
+    evidence_rows:
+      - {source: S4, row: 2}
+      - {source: S4, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          The comparisons used a separate copy of the hashes (S4 row 2).
+          No sign-in request reached the laptop for those comparisons,
+          so its authentication log had no attempt to record (S4 row 3).
+    earn_rules:
+      - id: log-boundary
+        points: 1
+        text: Links the checks on a copy to the absence of any request that the laptop's sign-in service could log.
+    no_earn_rules:
+      - {id: empty-means-safe, text: Treats the empty sign-in interval as proof that no guesses occurred.}
+      - {id: log-defect, text: Depends on missing records or a logging failure to reconcile the findings.}
+    earn_examples:
+      - "The login log covers requests to the laptop. The checks in S4 row 2 stayed on the copy, so they were outside that log."
+      - "Even a complete record of sign-ins misses these guesses because checking the copied data never contacts the sign-in service."
+    no_earn_examples:
+      - "There were no attempts in the log, so the report of guessing must be wrong."
+      - "The laptop must have discarded all failed attempts during those twenty minutes."
+    notes: No attack name or explanation of how the guesses were chosen is needed.
+    verification: {kind: none, hook: none}
+  - part: B
+    sub: iii
+    verb: Describe
+    skill: 2.B
+    lo: [4.2.A, 4.2.D]
+    fingerprint: {task_shape: prioritize, concept: salt-and-length-controls, evidence_kind: crypto-parameter, direction: remedy}
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe two changes to prioritize for new passwords on this laptop,
+          one to strengthen the storage setting in S4 row 4 and one to
+          strengthen the acceptance setting in S4 row 5.
+    points: 1
+    evidence_rows:
+      - {source: S4, row: 4}
+      - {source: S4, row: 5}
+    model_response:
+      - type: paragraph
+        text: >-
+          Include a fresh random salt when hashing each new password
+          (S4 row 4). Raise the minimum password length from four to
+          fourteen characters (S4 row 5).
+    earn_rules:
+      - id: paired-settings
+        points: 1
+        text: Specifies a fresh random salt per password for the stored hash and an enforced minimum length greater than four.
+    no_earn_rules:
+      - {id: shared-value, text: Omits individual random salts or uses one common value for every account.}
+      - {id: unchanged-floor, text: Leaves four-character passwords acceptable or gives only general advice to users.}
+    earn_examples:
+      - "Give each password its own random salt before hashing and increase the minimum length beyond four."
+      - "Use a new random salt for every password hash and reject passwords shorter than twelve characters."
+    no_earn_examples:
+      - "Set the minimum to fourteen characters and add the same fixed text to every password before hashing."
+      - "Use a fresh random salt each time a password is set and encourage people to choose longer passwords."
+    notes: The pair earns one point. Any explicit increase in the required minimum is sufficient with the salt change. No particular target length or comparison between accounts is required.
+    verification: {kind: none, hook: none}
+  - part: B
+    sub: iv
+    verb: Explain
+    skill: 2.A
+    lo: [4.2.A]
+    fingerprint: {task_shape: explain, concept: stored-verifier-purpose, evidence_kind: crypto-parameter, direction: forward}
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how the laptop checks a password at sign-in using the
+          stored value described in S4 row 4. How does storing that value
+          limit what the disclosure in S4 row 1 directly reveals?
+    points: 1
+    evidence_rows:
+      - {source: S4, row: 1}
+      - {source: S4, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          The laptop hashes the password entered at sign-in and accepts
+          a match with the saved hash for that account (S4 row 4).
+          It can therefore check the password without keeping a readable
+          copy. The records disclosed in S4 row 1 do not directly show
+          the passwords.
+    earn_rules:
+      - id: compare-without-plaintext
+        points: 1
+        text: Explains checking the entered password's hash against the stored hash and links this to avoiding direct disclosure of readable passwords.
+    no_earn_rules:
+      - {id: reverse-hash, text: Describes recovering the original password from the hash to check the entry.}
+      - {id: missing-benefit, text: Describes comparison alone or claims that storing hashes rules out guessing.}
+    earn_examples:
+      - "A matching digest of the entry passes the password check. Keeping only the digest means that copying the record does not hand over the password in plain text."
+      - "The system compares the hash it calculates at login with the one on file. This lets it omit readable passwords from the exposed records."
+    no_earn_examples:
+      - "The laptop decrypts the hash to find the password and compares the two words."
+      - "The laptop compares hashes, which makes it impossible for anyone to guess a password."
+    notes: Score the current storage method independently of any proposed changes. Do not require a salt in this explanation.
+    verification: {kind: none, hook: none}
+  - part: C
+    sub: i
+    verb: Determine
+    skill: 2.C
+    lo: [5.2.D]
+    fingerprint: {task_shape: compare, concept: excess-private-key-readers, evidence_kind: access-matrix, direction: forward}
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine which permission classes can read the key file beyond
+          what today's duties allow. Support your answer with the permission
+          bits and the custody restriction in S3.
+    points: 1
+    evidence_rows:
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          The group and others both have excess read access. The last two
+          triplets in S3 row 1 are each r--, so members of fieldops other
+          than the owner and users outside the group can read the file.
+          S3 row 2 permits access only for the owner, sarlen.
+    earn_rules:
+      - id: extra-readers
+        points: 1
+        text: Identifies group and others as the two excess classes and relates their read bits to today's restriction to sarlen.
+    no_earn_rules:
+      - {id: missed-class, text: Omits either excess class or treats the owner's read access as excessive.}
+      - {id: unsupported-access, text: Does not connect the two read bits to the restriction on readers.}
+    earn_examples:
+      - "Only sarlen should have access. Both the group and others entries start with r, so each class has unneeded read access."
+      - "The two final 4s in mode 644 let the file group and everyone else read a file reserved today for its owner."
+    no_earn_examples:
+      - "Only fieldops has excess access because others cannot write."
+      - "Group and others should be checked because the first triplet contains rw."
+    notes: Accept the class names without individual account names if the response identifies the owner-only restriction. No command is required.
+    verification: {kind: none, hook: none}
+  - part: C
+    sub: ii
+    verb: Write
+    skill: 2.D
+    lo: [5.2.D]
+    fingerprint: {task_shape: construct, concept: owner-only-key-file, evidence_kind: access-matrix, direction: remedy}
+    prompt:
+      - type: paragraph
+        text: >-
+          Write one chmod command that sets the file in S3 to exactly the
+          permissions required today. Assume the owner runs the command in
+          the directory containing the file.
+    points: 1
+    evidence_rows:
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+    model_response:
+      - type: code
+        variant: terminal
+        text: chmod 600 survey.key
+    earn_rules:
+      - id: restrict-key
+        points: 1
+        text: Gives one valid chmod command on the file survey.key that leaves the owner read and write access only and gives group and others no access.
+    no_earn_rules:
+      - {id: residual-access, text: Leaves anyone in the group or others class with access.}
+      - {id: wrong-result, text: "Alters the required owner rights, targets another file or fails to give a valid command."}
+    earn_examples:
+      - "chmod go-r survey.key"
+      - "chmod 600 survey.key"
+    no_earn_examples:
+      - "chmod 640 survey.key"
+      - "chmod 400 survey.key"
+    notes: Accept equivalent symbolic or numeric commands from the starting mode in S3 row 1. Score the result against S3 row 2 regardless of the student's earlier interpretation.
+    verification:
+      kind: computed
+      hook: frq.chmod-result
+      criterion: restrict-key
+      source: S3
+      file: survey.key
+      command: chmod 600 survey.key
+      expect: "600"
+  - part: D
+    sub: i
+    verb: Explain
+    skill: 2.A
+    lo: [5.4.A]
+    fingerprint: {task_shape: explain, concept: protected-recipient-secret, evidence_kind: policy-clause, direction: consequence}
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain why restricting access to the file in S3 protects the
+          confidentiality of field instructions even if someone obtains a
+          copy of the encrypted instructions.
+    points: 1
+    evidence_rows:
+      - {source: S3, row: 1}
+      - {source: S3, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          The sender used the laptop's public key (S3 row 3).
+          Decrypting the copy requires the matching private key
+          in the file survey.key (S3 rows 1 and 3). Restricting access keeps
+          someone with just the copied instructions from decrypting them.
+    earn_rules:
+      - id: protected-instructions
+        points: 1
+        text: Links protecting the matching private key to preventing an unauthorized holder of the encrypted instructions from recovering their contents.
+    no_earn_rules:
+      - {id: reversed-keys, text: Claims that possession of the public key suffices to decrypt these instructions.}
+      - {id: generic-secrecy, text: Refers to file secrecy without connecting it to who can read the encrypted instructions.}
+    earn_examples:
+      - "The public key was used to encrypt the instructions. An outsider who also got the paired private key could decrypt a copy, so that key needs restricted access."
+      - "The recipient keeps the private half of the pair secret so that someone who copies the encrypted instructions lacks the key needed to read them."
+    no_earn_examples:
+      - "The public key must be hidden because it opens the encrypted instructions."
+      - "Restricting access is important because the key file is sensitive."
+    notes: Score the consequence for the instructions. No permission calculation, command or claim of an actual disclosure is needed.
+    verification: {kind: none, hook: none}
+  - part: D
+    sub: ii
+    verb: Describe
+    skill: 2.D
+    lo: [5.2.C]
+    fingerprint: {task_shape: document, concept: custody-review-record, evidence_kind: access-matrix, direction: remedy}
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe the access decision to enter in tomorrow's custody record
+          under least privilege. Name the file, specify the access for each
+          account in S3 row 4 and relate each decision to tomorrow's duties.
+    points: 1
+    evidence_rows:
+      - {source: S3, row: 1}
+      - {source: S3, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          For the file survey.key (S3 row 1), record read-only access for kfoss
+          tomorrow because inspection requires viewing the contents.
+          Remove all access for sarlen because that account's key duties
+          end today (S3 row 4).
+    earn_rules:
+      - id: next-shift-entry
+        points: 1
+        text: Records read-only access to the file survey.key for kfoss for inspection and no access for sarlen once that account has no further key duties.
+    no_earn_rules:
+      - {id: excess-rights, text: Grants more access than inspection needs or keeps access after duties end.}
+      - {id: incomplete-record, text: "Omits the file, either account's decision or the job basis for either decision."}
+    earn_examples:
+      - "For the file survey.key, grant kfoss read access alone to inspect the contents. Revoke every right for sarlen as the assignment ends."
+      - "Only kfoss has a task tomorrow, and inspecting the file survey.key needs read access only. Record just that grant and no rights for sarlen."
+    no_earn_examples:
+      - "Give kfoss read and write on the file survey.key for inspection and remove sarlen because the old duties have ended."
+      - "Record read-only access to the file survey.key for kfoss to inspect the contents."
+    notes: Accept prose or an access table with reasons. This is tomorrow's planned authorization, independent of today's mode and any earlier answer.
+    verification: {kind: none, hook: none}
+  - part: E
+    sub: i
+    verb: Identify
+    skill: 2.C
+    lo: [4.3.D]
+    fingerprint: {task_shape: locate, concept: incorrect-service-port, evidence_kind: cross-source-match, direction: forward}
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the error in an allow rule that explains a recorded
+          denial of required traffic. Cite the event in S5 and the conflicting
+          rule and service requirement in S6 by row number.
+    points: 1
+    evidence_rows:
+      - {source: S5, row: 2}
+      - {source: S6, row: 1}
+      - {source: S6, row: 2}
+      - {source: S6, row: 3}
+      - {source: S6, row: 5}
+    model_response:
+      - type: paragraph
+        text: >-
+          S5 row 2 shows a blocked upload to 10.54.2.40 on TCP port 8443,
+          the service required in S6 row 5. The allow rule in S6 row 2
+          has the wrong port, 8433. Neither allow rule matches, so the
+          denial in S6 row 3 applies.
+    earn_rules:
+      - id: upload-port-error
+        points: 1
+        text: Cites S5 row 2, S6 row 2 and S6 row 5 and identifies the mismatch between the allowed port 8433 and the required, blocked port 8443.
+    no_earn_rules:
+      - {id: wrong-cause, text: "Blames the destination, direction or protocol or only names the general denial."}
+      - {id: missing-evidence, text: "Fails to identify the relevant event, allow rule and requirement by row."}
+    earn_examples:
+      - "S6 row 2 allows TCP 8433 to the upload address. The denied request in S5 row 2 used 8443 as required by S6 row 5, so it missed that rule."
+      - "The port on rule 2 in S6 is 8433. S5 row 2 reports a block on 8443, which is the correct upload port according to S6 row 5."
+    no_earn_examples:
+      - "The traffic in S5 row 2 failed because S6 row 3 denies outbound connections."
+      - "The upload permission uses 8433 in place of 8443."
+    notes: The three requested citations and the port mismatch suffice. A trace through the final deny is optional.
+    verification: {kind: none, hook: none}
+  - part: E
+    sub: ii
+    verb: Describe
+    skill: 2.D
+    lo: [4.3.D]
+    fingerprint: {task_shape: construct, concept: approved-destination-service, evidence_kind: table-row, direction: remedy}
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe how to configure the laptop's upload permission to meet
+          S6 exactly. Give all fields of the rule, including its position.
+    points: 1
+    evidence_rows:
+      - {source: S6, row: 2}
+      - {source: S6, row: 3}
+      - {source: S6, row: 5}
+    model_response:
+      - type: paragraph
+        text: >-
+          Replace rule 2 in S6 with an outbound allow from 10.54.2.17 to
+          10.54.2.40 for TCP destination port 8443 (S6 row 5). Keep it
+          ahead of the general denial in S6 row 3.
+    earn_rules:
+      - id: bounded-upload
+        points: 1
+        text: Specifies an outbound allow from 10.54.2.17 to 10.54.2.40 for TCP port 8443 in place of the current upload permission before the general denial.
+    no_earn_rules:
+      - {id: expanded-scope, text: Broadens the endpoints or service or leaves the old upload permission active.}
+      - {id: unusable-rule, text: "Gives an incomplete rule, uses the wrong fields or places the permission after the general denial."}
+    earn_examples:
+      - "Replace the second rule with 2 Allow 10.54.2.17 10.54.2.40 Outbound 8443 TCP."
+      - "In S6 row 2 change just the port to 8443. Retain the action, source, destination, direction, protocol and position shown there."
+    no_earn_examples:
+      - "Replace rule 2 with an outbound allow for TCP 8443 from 10.54.2.17 to any address."
+      - "Allow outbound TCP 8443 from 10.54.2.17 to 10.54.2.40 after rule 3."
+    notes: A precise edit to a cited row can specify unchanged fields by reference. Accept an equivalent placement preserving the time check. Score from S6 alone.
+    verification: {kind: none, hook: none}
+  - part: E
+    sub: iii
+    verb: Explain
+    skill: 2.C
+    lo: [4.3.D]
+    fingerprint: {task_shape: predict, concept: unrelated-service-rejection, evidence_kind: table-row, direction: consequence}
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how the current rules in S6 would handle a new time check
+          sent from the laptop to the destination in S5 row 3. Use the time
+          service's protocol and port from S6. Give the verdict and the rule
+          that decides it.
+    points: 1
+    evidence_rows:
+      - {source: S5, row: 3}
+      - {source: S6, row: 1}
+      - {source: S6, row: 2}
+      - {source: S6, row: 3}
+      - {source: S6, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          Rule 3 denies the time check. The new request uses UDP port 123
+          (S6 row 4) but goes to 10.54.2.50 (S5 row 3). Rule 1 allows
+          that service only to 10.54.2.10. Rule 2 covers TCP, so the first
+          match is the general denial (S6 rows 1 through 3).
+    earn_rules:
+      - id: time-check-denied
+        points: 1
+        text: Predicts denial by rule 3 and explains that UDP 123 to 10.54.2.50 misses the time permission for 10.54.2.10 and has no other matching allow.
+    no_earn_rules:
+      - {id: port-alone, text: Predicts permission from the service's protocol and port alone.}
+      - {id: old-event, text: Repeats the earlier block or gives a verdict without accounting for the new request's destination and the deciding rule.}
+    earn_examples:
+      - "Deny under rule 3. UDP 123 to 10.54.2.50 has the wrong destination for rule 1 and the wrong protocol for rule 2."
+      - "Only 10.54.2.10 has an exception for UDP 123. The request to 10.54.2.50 falls through both allows to the block in rule 3."
+    no_earn_examples:
+      - "Allow under rule 1 because UDP port 123 is the time service."
+      - "Deny because S5 row 3 already shows a block on TCP port 9443."
+    notes: Use the current table independently of any proposed edit. The hook checks the verdict. The explanation must also account for the destination and rule choice.
+    verification:
+      kind: computed
+      hook: frq.firewall-verdict
+      criterion: time-check-denied
+      source: S6
+      packet: Outbound UDP port 123 from 10.54.2.17 to 10.54.2.50
+      expect: deny
+assessed_lo: [3.5.E, 4.2.A, 4.2.B, 4.2.D, 4.3.D, 4.4.D, 5.2.C, 5.2.D, 5.4.A]
+assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
