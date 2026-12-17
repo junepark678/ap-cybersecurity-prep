@@ -38,7 +38,6 @@ from apcy.content_artifacts import (
 from apcy.content_text import (
     CODE,
     LOG,
-    PROSE,
     ContentFile,
     Segment,
     all_strings,
@@ -403,10 +402,7 @@ def scenario_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFil
     guides = root / "study/guides"
     for path in guide_files(guides):
         try:
-            segments = [
-                Segment(f"line {line}", text, CODE if code else PROSE)
-                for line, text, code in guide_artifacts(path)
-            ]
+            segments = list(guide_artifacts(path))
         except (OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
             errors.append(f"{posix(path, root)}: {exc}")
             continue
@@ -441,7 +437,9 @@ def check_registry(root: Path | None = None) -> int:
             errors.append(f"{relative}: no namespace {item.namespace} in {REGISTRY}")
             continue
         for segment in segments:
-            for artifact in harvest(segment.text, segment.ctx, lexicon, segment.file_field):
+            for artifact in harvest(
+                segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
+            ):
                 errors.extend(
                     ownership_errors(registry, item.namespace, artifact, relative, segment)
                 )
@@ -566,7 +564,9 @@ def safety(root: Path | None = None) -> int:
     for item, segments in scenario_content(root, errors):
         relative = posix(item.path, root)
         for segment in segments:
-            for artifact in harvest(segment.text, segment.ctx, lexicon, segment.file_field):
+            for artifact in harvest(
+                segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
+            ):
                 errors.extend(safety_errors(artifact, relative, segment))
             for name in denied.findall(scan_text(segment.text)):
                 errors.append(

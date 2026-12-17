@@ -24,6 +24,10 @@ def guide(tmp_path):
         "A packet from **8.8**.8.8 arrived.",
         "[Portal](https://outside.co/)",
         "[link][ref]\n\n[ref]: https://outside.co/",
+        "![**8.8**.8.8](../assets/test.svg)",
+        "[portal](//news.zip/)",
+        "[portal](//outside%2eco/)",
+        "Use `os.path.join(a,b)` and visit outside.co in a browser.",
         "![outside.co](../assets/test.svg)",
         "~~~text\nHost: outside.co\n~~~",
         "    host=outside.co",
@@ -38,7 +42,9 @@ def test_guide_rejects_external_artifacts(tmp_path, guide, body, capsys):
         message = capsys.readouterr().err
         assert "study/guides/nested/unit-1.md" in message
         assert "line " in message
-        assert "outside.co" in message or "8.8.8.8" in message
+        assert any(
+            token in message for token in ("outside.co", "8.8.8.8", "news.zip", "outside%2eco")
+        )
 
 
 def test_guide_owns_only_study_artifacts(tmp_path, guide, capsys):
@@ -58,3 +64,15 @@ def test_guide_accepts_registered_examples_and_local_links(tmp_path, guide):
         "[Portal](https://pinecross.test/)"
     )
     assert check_registry(tmp_path) == safety(tmp_path) == 0
+
+
+@pytest.mark.parametrize("body", ["Run `backup.sh` now.", "Call `os.path.join(a,b)` now."])
+def test_inline_code_retains_context(tmp_path, guide, body):
+    guide.write_text(body)
+    assert check_registry(tmp_path) == safety(tmp_path) == 0
+
+
+def test_inline_host_header_still_requires_registration(tmp_path, guide, capsys):
+    guide.write_text("Read `Host: unknown-router` carefully.")
+    assert check_registry(tmp_path) == 1
+    assert "unknown-router" in capsys.readouterr().err

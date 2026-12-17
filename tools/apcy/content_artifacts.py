@@ -456,7 +456,11 @@ def _syslog_hosts(work: str) -> list[tuple[int, str]]:
 
 
 def harvest(
-    raw: str, ctx: str, lexicon: Lexicon | None = None, file_field: bool = False
+    raw: str,
+    ctx: str,
+    lexicon: Lexicon | None = None,
+    file_field: bool = False,
+    inline_code: tuple[tuple[int, int], ...] = (),
 ) -> list[Artifact]:
     """Every artifact one piece of rendered text mentions, by category."""
     lexicon = lexicon or Lexicon()
@@ -512,6 +516,11 @@ def harvest(
         host, used = parse_host(token)
         if used == len(token):
             take(host, offset, used)
+    for start, end in inline_code:
+        header = HOST_HEADER.match(work[start:end])
+        if header:
+            host, used = parse_host(header.group(1))
+            take(host, start + header.start(1), used)
     if ctx in (LOG, CODE, HEADER):
         for match in list(HOST_HEADER.finditer(work)):
             host, used = parse_host(match.group(1))
@@ -533,6 +542,14 @@ def harvest(
         take(artifact, match.start(), match.end() - match.start())
 
     for match in BARE_DOMAIN.finditer(work):
+        # A code operator must be inside the same span as the dotted name.
+        if any(
+            start <= match.start(1)
+            and match.end(1) < end
+            and _code_name(text[:end], match.start(1), match.end(1), CODE)
+            for start, end in inline_code
+        ):
+            continue
         artifact = _dotted(match, text, ctx, lexicon, file_field)
         if artifact is not None:
             found.append(artifact)

@@ -384,7 +384,7 @@ The harvest reads each piece of text in context and masks what it has read, so n
 
 Because a name a writer never typed as an identifier cannot be harvested, every registered organization, person, hostname and username is also searched for inside the text of every other namespace. Organizations and people are matched anywhere; a hostname or username made only of letters (`backup`) is also an everyday word, so it is matched in code blocks and logs only, while one with a digit, hyphen, dot or underscore is matched anywhere. Names shorter than three characters are not searched.
 
-`registry/scenarios.yaml` is deliberately minimal: the exam and study namespaces are empty and `fixtures` lists what the fixture exams use (`host-a`, `host-b`, `example.invalid`, the fixture usernames, `10.0.0.0/24` and `10.0.1.0/24`).
+`registry/scenarios.yaml` reserves the Pinecross Library scenario for `study`. The `fixtures` namespace lists what the fixture exams use (`host-a`, `host-b`, `example.invalid`, the fixture usernames, `10.0.0.0/24` and `10.0.1.0/24`).
 
 ### Safety
 
