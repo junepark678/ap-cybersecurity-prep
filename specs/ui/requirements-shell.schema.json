@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirements-shell.schema.json",
+  "title": "Exam shell and Section I requirements",
+  "description": "Schema for requirements-shell.yaml. Each requirement has an id, a statement and a basis. A measured requirement also carries a value, a unit, a tolerance and a reference to the reference viewport. A control requirement also carries its label, its states and what activating it does. An unknown or unverified requirement lists the options known.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "spec", "reference_viewport", "sources", "requirements"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "spec": {"type": "string", "minLength": 3},
+    "reference_viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width_px", "height_px", "device_scale", "note"],
+      "properties": {
+        "width_px": {"type": "integer", "minimum": 320},
+        "height_px": {"type": "integer", "minimum": 240},
+        "device_scale": {"type": "number", "exclusiveMinimum": 0},
+        "note": {"type": "string", "minLength": 10}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^(CAP|DOC)-[A-Z]+$|^RULING-R2$|^THIRD-PARTY$"},
+      "additionalProperties": {"type": "string", "minLength": 5}
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/requirement"}
+    }
+  },
+  "$defs": {
+    "area": {
+      "enum": [
+        "FRAME", "TYPE", "HEAD", "TIMER", "QCOL", "QBAR", "CHOICE",
+        "SPLIT", "FOOT", "NAV", "REVIEW", "DIR", "FOCUS", "SEP"
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "area", "kind", "statement", "basis"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^UI-(FRAME|TYPE|HEAD|TIMER|QCOL|QBAR|CHOICE|SPLIT|FOOT|NAV|REVIEW|DIR|FOCUS|SEP)-[0-9]{2}$"},
+        "area": {"$ref": "#/$defs/area"},
+        "kind": {"enum": ["layout", "style", "behaviour", "control", "text", "graphic"]},
+        "statement": {"type": "string", "minLength": 10},
+        "basis": {"enum": ["measured", "documented", "unverified", "unknown"]},
+        "source": {"type": "string", "pattern": "^(CAP|DOC)-[A-Z]+$|^RULING-R2$|^THIRD-PARTY$"},
+        "viewport": {"const": "reference_viewport"},
+        "value": {
+          "oneOf": [
+            {"type": "number"},
+            {"type": "string", "minLength": 1},
+            {"type": "array", "minItems": 2, "items": {"type": "number"}}
+          ]
+        },
+        "unit": {"enum": ["px", "px-wh", "hex-rgb", "count", "s", "percent", "ratio"]},
+        "tolerance": {"type": "number", "minimum": 0},
+        "label": {"type": "string", "minLength": 1},
+        "shortcut": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "windows": {"type": "string"},
+            "mac": {"type": "string"}
+          }
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "appearance"],
+            "properties": {
+              "name": {"type": "string", "minLength": 2},
+              "appearance": {"type": "string", "minLength": 2},
+              "basis": {"enum": ["measured", "documented", "unverified", "unknown"]}
+            }
+          }
+        },
+        "activation": {"type": "string", "minLength": 5},
+        "own_design": {"const": true},
+        "options": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "note": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"basis": {"const": "measured"}}, "required": ["basis"]},
+          "then": {"required": ["source", "viewport", "value", "unit", "tolerance"]}
+        },
+        {
+          "if": {"properties": {"basis": {"const": "documented"}}, "required": ["basis"]},
+          "then": {"required": ["source"]}
+        },
+        {
+          "if": {"properties": {"basis": {"enum": ["unverified", "unknown"]}}, "required": ["basis"]},
+          "then": {"required": ["options"]}
+        },
+        {
+          "if": {"properties": {"source": {"const": "THIRD-PARTY"}}, "required": ["source"]},
+          "then": {"properties": {"basis": {"const": "unverified"}}}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "control"}}, "required": ["kind"]},
+          "then": {"required": ["label", "states", "activation"]}
+        }
+      ]
+    }
+  }
+}
