@@ -22,12 +22,13 @@ const publishPort = `
     fs.writeFileSync(process.env.MARKER, port + '\\r\\n/devtools/browser/private-endpoint');
   }
 `;
-const webview = `
+const servePage = onListen => `
   const server = require('node:http').createServer((request, response) => {
     if (request.url !== '/json/list') return response.writeHead(404).end();
     response.end(JSON.stringify([{ type: 'page', url: 'https://tauri.localhost/' }]));
-  }).listen(0, '127.0.0.1', () => publish(server.address().port));
+  }).listen(0, '127.0.0.1', () => { ${onListen} });
 `;
+const webview = servePage('publish(server.address().port); ready();');
 
 // Exercise the real loopback target probe, WebDriver serialization and release
 // assertions. Stand in for the two Windows programs and OS process inspection.
@@ -79,7 +80,10 @@ function fixture(context, { program = webview, window = page, handshake = '12345
         '--remote-debugging-address=127.0.0.1 --remote-debugging-port=0');
       context.after(() => assert.ok(!existsSync(work)));
       events.push('launch');
-      child = spawn(process.execPath, ['-e', `console.log('${handshake}');` + publishPort + program], {
+      // Start each scenario's short timeout only once its filesystem state is
+      // observable. Slow profile creation must not turn an invalid port into ENOENT.
+      const ready = `function ready() { console.log(${JSON.stringify(handshake)}); }\n`;
+      child = spawn(process.execPath, ['-e', ready + publishPort + program], {
         stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, ...appEnv },
       });
       await once(child, 'spawn');
@@ -146,6 +150,14 @@ test('require the matched EdgeDriver and a ready server before launch', async t 
   assert.deepEqual(busy.events, ['driver', 'stop driver']);
 });
 
+test('a valid WebView2 marker may arrive after the launcher handshake', async t => {
+  const program = 'ready();' + servePage('setTimeout(() => publish(server.address().port), 250);');
+  const { launch, report } = fixture(t, { program });
+  await launch();
+  assert.equal(report().activePortFileCreated, true);
+  assert.deepEqual(report().errors, []);
+});
+
 test('refuse an existing release profile before starting anything', async t => {
   const { root, launch, events } = fixture(t);
   mkdirSync(join(root, RELEASE_IDENTIFIER));
@@ -155,7 +167,7 @@ test('refuse an existing release profile before starting anything', async t => {
 });
 
 test('an early app exit fails before attachment and records the exit code', async t => {
-  const { launch, report, events } = fixture(t, { program: 'process.exit(7)' });
+  const { launch, report, events } = fixture(t, { program: 'ready(); process.exit(7)' });
   await assert.rejects(launch, /exited early \(7\)/);
   assert.equal(report().appExitBeforeCleanup, 7);
   assert.equal(report().phases.at(-1).name, 'listener');
@@ -163,7 +175,7 @@ test('an early app exit fails before attachment and records the exit code', asyn
 });
 
 test('launcher errors fail closed without a second launch at elevated integrity', async t => {
-  const { launch, report, events } = fixture(t, { handshake: 'error restrict 5', program: '' });
+  const { launch, report, events } = fixture(t, { handshake: 'error restrict 5', program: 'ready();' });
   await assert.rejects(launch, /Windows launcher error restrict 5/);
   assert.equal(report().phases.at(-1).name, 'launch');
   assert.deepEqual(events, ['driver', 'launch', 'stop app', 'stop driver']);
@@ -175,6 +187,7 @@ test('launcher errors fail closed without a second launch at elevated integrity'
 test('a live host can create the release folder without ever starting a WebView2 browser', async t => {
   const program = `
     require('node:fs').mkdirSync(require('node:path').resolve(process.env.MARKER, '../..'));
+    ready();
     setInterval(() => {}, 1000);
   `;
   const { launch, report, events, options } = fixture(t, { program });
@@ -190,7 +203,7 @@ test('a live host can create the release folder without ever starting a WebView2
 test('invalid ports never select an endpoint, and diagnostic failures preserve the original error', async t => {
   for (const port of ['0', '65536', '1234/private']) {
     const { launch, report, events, options, root } = fixture(t, {
-      program: `publish('${port}'); setInterval(() => {}, 1000);`,
+      program: `publish('${port}'); ready(); setInterval(() => {}, 1000);`,
     });
     options.startupMs = 400;
     options.inspect = async () => { throw new Error('private diagnostic data'); };
