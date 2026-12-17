@@ -1,0 +1,6 @@
+node_modules/
+dist/
+src/content/generated/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/icons/

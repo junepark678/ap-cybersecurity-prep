@@ -1,0 +1,28 @@
+// Package types come from schemas/ through `pnpm gen`; nothing here restates a package field.
+import type { ExamPackage } from './generated/exam-package';
+import type { ExamPackageQuestions } from './generated/exam-package-questions';
+
+export type { ExamPackage };
+/** What question screens may read: a package with no answers. */
+export type ExamQuestions = ExamPackageQuestions;
+/** The answers object of a package; kept in its own file and loaded only for results. */
+export type ExamAnswers = ExamPackage['answers'];
+
+// Compile-time proof that the question-only schema is the full package without `answers`: if the
+// two schemas drift, this stops type-checking instead of letting the loader hand out a wrong type.
+type MustBeTrue<T extends true> = T;
+export type QuestionPartIsPackageMinusAnswers = MustBeTrue<ExamPackage extends ExamQuestions ? true : false>;
+
+/** One row of exams/catalog.js. It holds no key, scoring rule or explanation. */
+export interface CatalogueEntry {
+  id: string;
+  title: string;
+  order: number;
+  hash: string;
+  question_count: number;
+  questions: string;
+  answers: string;
+}
+export interface ExamCatalogue { schema_version: number; exams: CatalogueEntry[] }
+
+declare global { interface Window { APCY_DATA?: Record<string, unknown> } }
