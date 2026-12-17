@@ -5,6 +5,7 @@ uv run apcy study run-examples
 uv run apcy validate exams/fixtures schemas/samples
 uv run apcy framework check
 uv run apcy compile exams/fixtures/fx-mini -o build/fx-mini
+uv run apcy dupes
 uv run apcy verify exams/fixtures
 uv run apcy blueprint check
 uv run apcy blueprint check blueprints/fixtures --index blueprints/fixtures/index.yaml --exams 2
