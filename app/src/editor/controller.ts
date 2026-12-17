@@ -20,6 +20,9 @@ export type EditorRequest = 'symbols' | 'toolbar';
  */
 export type ClipboardOutcome = 'done' | 'blocked' | 'empty';
 
+/** A position in one unchanged response, retained across an editor remount. */
+export interface ResponseSelection { anchor: number; head: number }
+
 export interface EditorStatus {
   editable: boolean;
   focused: boolean;
@@ -33,6 +36,7 @@ export interface EditorStatus {
 
 export interface ResponseEditorOptions {
   doc?: ResponseDoc | null;
+  selection?: ResponseSelection;
   editable?: boolean;
   /** Attributes for the editable element: its accessible name and the ids it points to. */
   label?: string;
@@ -49,11 +53,13 @@ export interface ResponseEditorOptions {
 export interface ResponseEditorHandle {
   readonly dom: HTMLElement;
   getDoc(): ResponseDoc;
+  getSelection(): ResponseSelection;
   /** Replace the content (a restore or another window's record); clears the undo history. */
   setDoc(doc: ResponseDoc | null | undefined): void;
   setEditable(editable: boolean): void;
   run(action: FormatAction): boolean;
   clipboard(action: ClipboardAction): Promise<ClipboardOutcome>;
+  cancelClipboard(): void;
   /** Insert text at the saved selection (the special-character picker). */
   insertText(text: string): boolean;
   focus(): void;
@@ -123,6 +129,8 @@ export const SHORTCUTS = {
 
 export function createResponseEditor(host: HTMLElement, options: ResponseEditorOptions = {}): ResponseEditorHandle {
   let editable = options.editable ?? true;
+  let clipboardVersion = 0;
+  const cancelClipboard = () => { clipboardVersion++; };
   const listeners = new Set<() => void>();
   const notify = () => { for (const listener of [...listeners]) listener(); };
   const request = (what: EditorRequest): Command => () => { options.onRequest?.(what); return true; };
@@ -162,13 +170,14 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
   if (options.labelledBy) attributes['aria-labelledby'] = options.labelledBy;
   if (options.describedBy) attributes['aria-describedby'] = options.describedBy;
 
-  const makeState = (doc: PMNode) => EditorState.create({
+  const makeState = (doc: PMNode, selection?: ResponseSelection) => EditorState.create({
     doc, schema,
+    selection: selection && TextSelection.between(doc.resolve(selection.anchor), doc.resolve(selection.head)),
     plugins: [history({ depth: 200 }), keymap(bindings), keymap(baseKeymap), limit]
   });
 
   const view: EditorView = new EditorView(host, {
-    state: makeState(fromResponseDoc(options.doc)),
+    state: makeState(fromResponseDoc(options.doc), options.selection),
     attributes: () => ({ ...attributes, 'aria-readonly': editable ? 'false' : 'true' }),
     editable: () => editable,
     clipboardParser,
@@ -211,7 +220,7 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
         return false;
       },
       focus: () => { notify(); return false; },
-      blur: () => { notify(); options.onBlur?.(); return false; }
+      blur: () => { cancelClipboard(); notify(); options.onBlur?.(); return false; }
     }
   });
 
@@ -226,11 +235,14 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     (view as unknown as { domObserver: { forceFlush(always: boolean): void } }).domObserver.forceFlush(true);
   }
 
-  // While clipboard permission is pending, selection, document and lock changes all replace the state.
-  function stillCurrent(state: EditorState) {
-    if (view.isDestroyed || !editable) return false;
-    commit();
-    return view.state === state;
+  // Permission can outlive focus or a part change, even if the same selection is active again by the time it arrives.
+  function clipboardRequest() {
+    const state = view.state, version = ++clipboardVersion;
+    return () => {
+      if (view.isDestroyed || !editable || version !== clipboardVersion) return false;
+      commit();
+      return view.state === state && version === clipboardVersion;
+    };
   }
 
   function selectedText(): string {
@@ -247,9 +259,9 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     if (done) return 'done';
     const clipboard = view.dom.ownerDocument.defaultView?.navigator.clipboard;
     if (!clipboard?.writeText) return 'blocked';
-    const state = view.state;
+    const stillCurrent = clipboardRequest();
     try { await clipboard.writeText(selectedText()); } catch { return 'blocked'; }
-    if (cut && stillCurrent(state)) view.dispatch(state.tr.deleteSelection().scrollIntoView().setMeta('uiEvent', 'cut'));
+    if (cut && stillCurrent()) view.dispatch(view.state.tr.deleteSelection().scrollIntoView().setMeta('uiEvent', 'cut'));
     return 'done';
   }
 
@@ -257,7 +269,8 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     if (!editable) return 'empty';
     const clipboard = view.dom.ownerDocument.defaultView?.navigator.clipboard;
     if (!clipboard) return 'blocked';
-    const state = view.state;
+    focus();
+    const stillCurrent = clipboardRequest();
     let html = '', text = '';
     try {
       if (clipboard.read) {
@@ -270,12 +283,11 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
       }
     } catch {
       // Permission refused, no user activation, or a webview without the API.
-      if (!stillCurrent(state)) return 'empty';
+      if (!stillCurrent()) return 'empty';
       if (!clipboard.readText) return 'blocked';
       try { text = await clipboard.readText(); } catch { return 'blocked'; }
     }
-    if ((!html && !text) || !stillCurrent(state)) return 'empty';
-    view.focus();
+    if ((!html && !text) || !stillCurrent()) return 'empty';
     // ProseMirror's own paste path: the same parser, schema reduction and character limit as Ctrl+V.
     if (html) {
       const clipboardData = new DataTransfer();
@@ -289,6 +301,10 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
   const handle: ResponseEditorHandle = {
     dom: view.dom,
     getDoc: () => toResponseDoc(view.state.doc),
+    getSelection() {
+      const { anchor, head } = view.state.selection;
+      return { anchor, head };
+    },
     setDoc(doc) {
       const next = fromResponseDoc(doc);
       if (next.eq(view.state.doc)) return;
@@ -320,7 +336,7 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
       view.dispatch(tr);
       return view.state.doc === tr.doc;
     },
-    focus, commit,
+    focus, commit, cancelClipboard,
     status() {
       const { state } = view;
       const marks = Object.fromEntries(MARK_ACTIONS.map(name => [name, markActive(state, schema.marks[name])])) as Record<Mark, boolean>;

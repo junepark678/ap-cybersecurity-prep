@@ -130,7 +130,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       event.stopPropagation();
     } : undefined,
   });
-  const content = blocked(directionsOpen || modalOpen);
+  const content = blocked(directionsOpen || modalOpen || (navigatorOpen && model.section === 'II'));
   return <div class={sheetOpen ? 'ExamFrame ExamFrame--sheet' : 'ExamFrame'} ref={watchResize} data-section={model.section} onFocusIn={revealFocus}>
     {onDismissWindowNotice && <div {...blocked(modalOpen)} class="ExamFrame__notice">
       {text.smallWindow}

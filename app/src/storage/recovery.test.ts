@@ -29,6 +29,8 @@ it.each(['unreadable', 'legacy', 'saved', 'failed'])('checks the exact %s record
     a.start();
     a.send({ type: 'exitToHome', confirmed: true });
     expect(a.saves.hasFailures()).toBe(true);
+    expect(a.saves.hasFailures('test')).toBe(true);
+    expect(a.saves.hasFailures('another-attempt')).toBe(false);
   }
   const { identity } = a.saves.record('test');
   const replacement = JSON.stringify({ revision: 1, writerId: 'new', recordId: 'c'.repeat(32), snapshot: record });

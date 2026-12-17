@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Command, Engine, Phase, QuestionPackage } from '../engine';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { partLetters, type Command, type Engine, type Phase, type QuestionPackage } from '../engine';
 import { LineReaderMask, useLineReader } from '../components';
+import { allowsNativeContextMenu } from '../components/focus';
+import { commitResponseInput } from './hooks/response-editor';
 import { formTitle, readCatalogue } from '../content/exam-catalogue';
 import type { CatalogueEntry } from '../content/types';
 import { useAnnotateTool } from '../screens/annotate';
 import { questionModel, QuestionScreen } from '../screens/question';
 import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
+import { createWorkspaceView, Workspace, type WorkspaceView } from '../screens/workspace';
 import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } from '../screens/frame';
 import { UnscheduledBreak, beneathBreak, useMoreTools } from '../screens/more';
@@ -21,6 +24,22 @@ import { useShortcuts } from './keys';
 import { lineReaderShortcut, lineReaderShown } from './reader';
 import { createWindowSession, type AttemptIdentity, type WindowSession } from './session';
 import { startTicker } from './ticker';
+
+/** The context menu (ADR 0002 section 3): suppressed in a sitting except inside a response box (B3.5, docs/app/editor.md). */
+function useContextMenuPolicy() {
+  useEffect(() => {
+    const onContextMenu = (event: MouseEvent) => { if (!allowsNativeContextMenu(event.target)) event.preventDefault(); };
+    document.addEventListener('contextmenu', onContextMenu);
+    return () => document.removeEventListener('contextmenu', onContextMenu);
+  }, []);
+}
+
+/** The letter of the Section II part the engine has open, or null anywhere else. */
+function openPart(engine: Engine, questions: QuestionPackage): string | null {
+  const { phase, attempt } = engine.getState();
+  if (!attempt || phase.kind !== 'question' || phase.section !== 'II') return null;
+  return partLetters(questions)[phase.index] ?? null;
+}
 
 /** Home's countdowns move once a second; the engine's own 250 ms ticker drives the sitting. */
 const HOME_TICK_MS = 1000;
@@ -88,16 +107,25 @@ function useEarlyEnd(available: boolean) {
 
 /**
  * The phase-to-screen switch for an open sitting. Each section's working screens and review page sit in the exam
- * frame (#76) with the section timer (#82). Section I questions use the question pane (#78). The Section I review page
- * opens the early-end confirmation where the options allow it, and the scheduled break is drawn without the frame
- * (#91). Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
+ * frame (#76) with the section timer (#82). Section I questions use the question pane (#78); the Section II working
+ * screen is the workspace of sources and parts (#92). Both review pages open the early-end confirmation where the
+ * options allow it, and the scheduled break is drawn without the frame (#91). Any other phase is not drawn by this
+ * build yet. A polite live region, always present, says the time-up message.
  *
- * The line reader (#88) dims the content band, which is the single column's one reading pane; a split question's
- * panes are dimmed by the split layout instead, so the band's own mask is off there. Its shortcut is registered with
- * the shell's key dispatcher.
+ * The line reader (#88) covers the content band for single questions. Split questions and Section II draw their
+ * own mask in the active reading pane. All three share the switch and the shell's shortcut.
+ *
+ * Every command a screen sends goes through `useDispatch`, which first reads unfinished response input into the
+ * engine (DEC-58). In Section II, Back and Next, the parts menu and the review letters also put focus in the chosen
+ * part's editor (DEC-59, DEC-60) through the workspace's view state, which this screen keeps for the whole sitting so
+ * the source tab and scroll positions survive the review page (DEC-54, DEC-55).
  */
 type SittingSession = Pick<WindowSession, 'takeRestoreWarning' | 'recoveryFiles' | 'continueHere'>;
-export function SittingScreen({ questions, session }: { questions: QuestionPackage; session: SittingSession }) {
+export function SittingScreen({ questions, session, flush, saveStatus }: {
+  questions: QuestionPackage; session: SittingSession; flush?: () => void; saveStatus?: ReturnType<WindowSession['saveStatus']>;
+}) {
+  const view: WorkspaceView = useMemo(createWorkspaceView, []);
+  useContextMenuPolicy();
   const engine = useEngine();
   const phase = useEngineState(state => state.phase);
   const onBreak = phase.kind === 'unscheduledBreak';
@@ -116,6 +144,14 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   const annotate = useAnnotateTool({ resetKey: readOnly ? null : place });
   const directions = useDirections(readOnly || onBreak ? null : model?.section ?? null, () => { annotate.close(); more.close(); });
   const menu = useNavigatorState(Boolean(model?.position) && !readOnly && !directions.open && !annotate.open);
+  // Focus the requested editor after the parts menu releases the inert workspace.
+  const partJump = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const letter = partJump.current;
+    if (menu.open || !letter) return;
+    partJump.current = null;
+    if (openPart(engine, questions) === letter) view.requestFocus(letter);
+  }, [menu.open, engine, questions, view]);
   const more = useMoreTools({ onOpen: () => { directions.close(); menu.close(); annotate.close(); } });
   // A review cell disappears on activation. Focus the newly mounted position
   // button so keyboard users hear the destination and can reopen the grid.
@@ -128,7 +164,8 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   };
   const content = useRef<HTMLElement>(null);
   const lineReader = useEngineState(state => lineReaderShown(beneathBreak(state)));
-  const reader = useLineReader(content, lineReader && !split);
+  const panes = split || (!!model?.position && model.section === 'II');
+  const reader = useLineReader(content, lineReader && !panes);
   const shortcuts = useMemo(() => [lineReaderShortcut(engine)], [engine]);
   useShortcuts(shortcuts, place);
   // Mount the live region empty before inserting a warning the resume itself made due (DEC-24).
@@ -137,7 +174,13 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   const visible = deferWarning && model?.timer?.noticeOpen
     ? { ...model, timer: { ...model.timer, noticeOpen: false } } : model;
   useTimerShortcut(engine, questions, !!model && !ended && !readOnly && !onBreak);
-  const onCommand = (command: Command) => { dispatch(command); };
+  // DEC-59: Back and Next focus the adjacent part's editor; Back from S9 opens part E (DEC-46) and focuses it too.
+  const onCommand = (command: Command) => {
+    const result = dispatch(command);
+    if (!result.ok || (command.type !== 'next' && command.type !== 'back')) return;
+    const part = openPart(engine, questions);
+    if (part) view.requestFocus(part);
+  };
   const notice = <ReadOnlyNotice readOnly={readOnly} transitioning={!!ended}
     copies={readOnly ? session.recoveryFiles() : []}
     onContinue={() => session.continueHere().ok} />;
@@ -150,11 +193,12 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
     // R17, DEC-26: one activation opens Section II directly; the engine ignores any repeat once it has begun.
     : intro ? <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />
     : rest ? <BreakScreen model={rest} onContinue={() => { dispatch(breakCommand(rest)); }} />
-    : visible ? <div class="SittingFrame" inert={onBreak}><ExamFrame model={visible} panes={split} onCommand={onCommand}
+    : visible ? <div class="SittingFrame" inert={onBreak}><ExamFrame model={visible} panes={panes} onCommand={onCommand}
       contentRef={content} contentOverlay={reader === null ? null : <LineReaderMask top={reader} />}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
       moreMenu={more.menu}
-      navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close} /> : null}
+      navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close}
+        onJump={cell => { partJump.current = cell.letter ?? null; }} /> : null}
       sheetOpen={annotate.open}
       controls={{ questionButton, navigatorOpen: menu.open, onNavigator: () => { more.close(); menu.toggle(); }, directionsOpen: directions.open, onDirections: directions.toggle,
         moreOpen: more.open, onMore: more.toggle, moreRef: more.moreRef,
@@ -163,11 +207,14 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
       modalOpen={!!more.view || (ending.open && !directions.open)} overlay={<>{overlay}{annotate.overlay}</>}>
       <AnnotationViewContext.Provider value={annotate.view}>
-        {visible.position ? <QuestionScreen questions={questions} lineReader={lineReader} /> : visible.section === 'I' ? <ReviewPage questions={questions}
-          onChoose={index => { returningFromReview.current = true; dispatch({ type: 'goToQuestion', index }); }} /> : null}
-        {visible.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}>
-          <p class="DirectionsLead__pending">{text.partsPending}</p>
-        </DirectionsLead> : null}
+        {!visible.position ? <ReviewPage questions={questions} onChoose={(index, cell) => {
+          returningFromReview.current = !cell.letter;
+          dispatch({ type: 'goToQuestion', index });
+          if (cell.letter) view.requestFocus(cell.letter);
+        }} />
+          : visible.section === 'I' ? <QuestionScreen questions={questions} lineReader={lineReader} />
+          : <Workspace questions={questions} view={view} lineReader={lineReader} flush={flush} saveStatus={saveStatus}
+            lead={<DirectionsLead exam={questions.exam} blocks={blocks} />} />}
       </AnnotationViewContext.Provider>
     </ExamFrame></div>
     : <InterimScreen phase={phase} onCommand={onCommand} />;
@@ -286,6 +333,7 @@ function Setup({ session, examId }: { session: WindowSession; examId: string }) 
  * sitting's, which draws the frame or a stand-in for it.
  */
 function Screens({ session }: { session: WindowSession }) {
+  useSessionVersion(session);
   const phase = useEngineState(state => state.phase);
   const examId = useEngineState(state => state.attempt?.examId ?? null);
   const attemptId = useEngineState(state => state.attempt?.id ?? null);
@@ -295,7 +343,9 @@ function Screens({ session }: { session: WindowSession }) {
   if (phase.kind === 'home') return <Home session={session} />;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
   if (questions) {
-    return <SittingScreen key={attemptId} questions={questions} session={session} />;
+    const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId ?? undefined);
+    return <SittingScreen key={attemptId} questions={questions} session={session}
+      flush={session.saves.flush} saveStatus={saveStatus} />;
   }
   return <InterimScreen phase={phase} onCommand={(command: Command) => { dispatch(command); }}
     notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}
@@ -306,7 +356,7 @@ function Screens({ session }: { session: WindowSession }) {
 function Window({ exams }: { exams: CatalogueEntry[] }) {
   const [session] = useState(() => createWindowSession(exams));
   useEffect(() => {
-    const stop = startTicker(session.engine);
+    const stop = startTicker(session.engine, window, commitResponseInput);
     void session.prepare();
     return () => { stop(); session.dispose(); };
   }, [session]);

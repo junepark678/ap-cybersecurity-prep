@@ -177,7 +177,12 @@ export function useShortcuts(shortcuts: readonly Shortcut[], screen: string): vo
       editable: isEditable,
     });
     dispatcher.current = keys;
-    const onKeyDown = (event: KeyboardEvent) => { keys.keydown(event); };
+    const onKeyDown = (event: KeyboardEvent) => {
+      // The response editor already owns the prefix for its field and toolbar (DEC-64). Let it preserve the
+      // selection and handle its own second key, including a request to focus the toolbar.
+      if (isPrefix(event) && event.target instanceof Element && event.target.closest('.ResponseEditor')) return;
+      keys.keydown(event);
+    };
     const onKeyUp = (event: KeyboardEvent) => { keys.keyup(event); };
     const onBlur = () => keys.release();
     // DEC-64: focus loss cancels, inside the window too: focus moving to another control (a click on Directions,

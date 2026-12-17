@@ -32,27 +32,40 @@ export function breakModel(state: EngineState): BreakModel | null {
 export const breakCommand = (model: Pick<BreakModel, 'ended'>): Command => ({ type: model.ended ? 'resumeAfterBreak' : 'skipBreak' });
 
 /**
- * The early-end confirmation (S5; DEC-25, UI-DLG-09): which section it ends and whether time is at stake. Only the
- * Section I review page offers it in this build, and only where the practice options allow an early end (Practice
- * mode on, or untimed). B3.4 adds Section II's review page.
+ * The early-end confirmation (S5; DEC-25, UI-DLG-09): which section it ends and whether time is at stake. Both review
+ * pages offer it (S4 and S9, R10, DEC-60), and only where the practice options allow an early end (Practice mode on,
+ * or untimed). Ending Section I starts the break; ending Section II ends the exam (S10).
  */
 export interface EarlyEndModel {
   title: string;
-  /** What ending costs: the time given up (timed only) and the move to the break. */
+  /** What ending costs: the time given up (timed only) and what follows, the break or the end of the exam. */
   body: string;
+  /** That the section cannot be reopened (UI-DLG-09). */
+  lock: string;
   /** The acknowledgment that enables End Section (UI-DLG-06, UI-DLG-14). */
   acknowledgment: string;
 }
 
 export function earlyEndModel(state: EngineState): EarlyEndModel | null {
   const { phase, attempt } = state;
-  if (!attempt || phase.kind !== 'review' || phase.section !== 'I') return null;
+  if (!attempt || phase.kind !== 'review') return null;
   const { timing, allowEarlyEnd } = attempt.options;
   if (timing !== 'untimed' && !allowEarlyEnd) return null;
+  const untimed = timing === 'untimed';
+  if (phase.section === 'II') {
+    const section = text.sectionII;
+    return {
+      title: t('earlyEndTitle', { section }),
+      body: t(untimed ? 'earlyEndBodyUntimedII' : 'earlyEndBodyTimedII', { section }),
+      lock: text.earlyEndLockII,
+      acknowledgment: t('earlyEndCheckbox', { section }),
+    };
+  }
   const section = text.sectionI;
   return {
     title: t('earlyEndTitle', { section }),
-    body: t(timing === 'untimed' ? 'earlyEndBodyUntimed' : 'earlyEndBodyTimed', { section }),
+    body: t(untimed ? 'earlyEndBodyUntimed' : 'earlyEndBodyTimed', { section }),
+    lock: text.earlyEndLock,
     acknowledgment: t('earlyEndCheckbox', { section }),
   };
 }

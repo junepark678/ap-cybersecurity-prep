@@ -4,14 +4,54 @@ import { text } from '../../text/catalogue';
 import { cellLabel, gridRows, moveInGrid, navigatorModel, sameNavigator } from './model';
 
 describe('the navigator model (#80)', () => {
-  it('has no grid before Section I opens or in Section II', () => {
+  it('has no grid before Section I opens or during the break', () => {
     const h = harness();
     expect(navigatorModel(h.engine.getState(), full.pack)).toBeNull();
     h.setup();
     expect(navigatorModel(h.engine.getState(), full.pack)).toBeNull();
+    h.send({ type: 'beginSection' });
+    h.end();
+    expect(h.phase().kind).toBe('break');
+    expect(navigatorModel(h.engine.getState(), full.pack)).toBeNull();
+  });
+
+  it('lists Section II\'s five parts by letter, "Section II Parts", with no marks (#92, DEC-59 to DEC-61)', () => {
     const two = harness();
     two.start('II');
-    expect(navigatorModel(two.engine.getState(), full.pack)).toBeNull();
+    const model = navigatorModel(two.engine.getState(), full.pack)!;
+    expect(model.title).toBe('Section II Parts');
+    expect(model.parts).toBe(true);
+    expect(model.cells.map(cell => cell.letter)).toEqual(['A', 'B', 'C', 'D', 'E']);
+    expect(model.cells.map(cell => cell.index)).toEqual([0, 1, 2, 3, 4]);
+    expect(model.cells.every(cell => !cell.answered && !cell.marked)).toBe(true);
+    expect(model.currentIndex).toBe(0);
+    expect(model.cells.filter(cell => cell.current).map(cell => cell.letter)).toEqual(['A']);
+    expect(gridRows(model.cells)).toHaveLength(1);
+  });
+
+  it('counts a part answered only when its response holds a non-whitespace character (DEC-60)', () => {
+    const two = harness();
+    two.start('II');
+    const doc = (...lines: string[]) => ({ v: 1 as const, paragraphs: lines.map(line => ({ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] })) });
+    const answered = () => navigatorModel(two.engine.getState(), full.pack)!.cells.map(cell => cell.answered);
+    two.send({ type: 'setResponse', part: 'C', doc: doc('  ', '\t', ' ') });
+    expect(answered()).toEqual([false, false, false, false, false]);
+    two.send({ type: 'setResponse', part: 'C', doc: doc('', ' x ') });
+    two.send({ type: 'setResponse', part: 'E', doc: doc('answer') });
+    expect(answered()).toEqual([false, false, true, false, true]);
+    two.send({ type: 'goToQuestion', index: 2 });
+    expect(navigatorModel(two.engine.getState(), full.pack)!.cells[2]).toMatchObject({ letter: 'C', answered: true, current: true });
+    // On S9 no part is current (DEC-45, DEC-60).
+    two.send({ type: 'openReview' });
+    const review = navigatorModel(two.engine.getState(), full.pack)!;
+    expect(review.currentIndex).toBeNull();
+    expect(review.cells.some(cell => cell.current)).toBe(false);
+  });
+
+  it('names a part cell by its letter and states (DEC-42, DEC-60)', () => {
+    const cell = { number: 3, letter: 'C', index: 2, answered: false, marked: false, current: true };
+    expect(cellLabel(cell, true)).toBe(`Part C, ${text.cellUnanswered}, ${text.cellCurrent}`);
+    expect(cellLabel({ ...cell, answered: true }, false)).toBe(`Part C, ${text.cellAnswered}`);
   });
 
   it('lists 60 cells for fx-full in six rows of ten, titled "Section I Questions" (UI-NAV-03, UI-NAV-07, DEC-43)', () => {

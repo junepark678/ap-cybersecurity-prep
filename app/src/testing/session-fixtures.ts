@@ -1,4 +1,4 @@
-import { createEngine, type Command, type PracticeOptions, type QuestionPackage, type ResponseDoc, type Snapshot } from '../engine';
+import { createEngine, partLetters, type Command, type PracticeOptions, type QuestionPackage, type ResponseDoc, type Snapshot } from '../engine';
 
 export const FIXTURE_EPOCH = 1_900_000_000_000;
 export class FakeClock {
@@ -77,7 +77,7 @@ export function sessionFixtures(pack: QuestionPackage, epoch = FIXTURE_EPOCH): R
   };
   send({ type: 'setResponse', part: 'B', doc });
   const sectionII = engine.snapshot();
-  for (const part of Object.keys(sectionII.attempt!.responses).slice(2)) {
+  for (const part of partLetters(pack).slice(2)) {
     send({ type: 'setResponse', part, doc: response('Evidence for part ' + part) });
   }
   clock.advance(pack.section2.minutes * 60_000);

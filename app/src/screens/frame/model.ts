@@ -1,4 +1,4 @@
-import type { EngineState, QuestionPackage, SectionId } from '../../engine';
+import { partLetters, type EngineState, type QuestionPackage, type SectionId } from '../../engine';
 import { t, text } from '../../text/catalogue';
 import { timerModel, type TimerModel } from './timer-model';
 
@@ -15,8 +15,8 @@ export interface FrameModel {
   /** The student's name as entered at setup (UI-FOOT-02). */
   studentName: string;
   /**
-   * "Question N of M" on a Section I working screen; null on a review page, which has no centre pill (DEC-46), and in
-   * Section II until B3.4 draws its parts pill (DEC-59).
+   * "Question N of M" on a Section I working screen, "Part A of E" on the Section II working screen (DEC-59); null on
+   * a review page, which has no centre pill (DEC-46).
    */
   position: { number: number; total: number; label: string } | null;
   /** A review page (S4, S9): its Next is the early-end control, never a move (DEC-25, DEC-46). */
@@ -35,8 +35,9 @@ const TITLES: Record<SectionId, string> = { I: text.sectionI, II: text.sectionII
 
 /**
  * The frame for the current phase, or null when the phase has no frame in this build. Both sections' working screens
- * and review pages are framed, so the same timer runs in each (#82). Section II's footer counts parts (DEC-59) and
- * belongs to B3.4; until then it shows no centre pill.
+ * and review pages are framed, so the same timer runs in each (#82). Section II's footer names the current part of
+ * the lettered parts (DEC-59, #92), and both review pages offer Next where the practice options allow an early end
+ * (DEC-25, DEC-60).
  */
 export function frameModel(state: EngineState, questions: QuestionPackage): FrameModel | null {
   const { phase, attempt } = state;
@@ -45,9 +46,14 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
   const base = { section: id, title: TITLES[id], timer: timerModel(attempt.sections[id]), studentName: attempt.studentName };
   if (phase.kind === 'review') {
     const { timing, allowEarlyEnd } = attempt.options;
-    return { ...base, position: null, review: true, back: true, next: id === 'I' && (timing === 'untimed' || allowEarlyEnd) };
+    return { ...base, position: null, review: true, back: true, next: timing === 'untimed' || allowEarlyEnd };
   }
-  if (id === 'II') return { ...base, position: null, review: false, back: phase.index > 0, next: true };
+  if (id === 'II') {
+    const letters = partLetters(questions);
+    const part = letters[phase.index] ?? letters[0];
+    const position = { number: phase.index + 1, total: letters.length, label: t('partPosition', { part, last: letters[letters.length - 1] }) };
+    return { ...base, position, review: false, back: phase.index > 0, next: true };
+  }
   const total = questions.section1.questions.length;
   const number = phase.index + 1;
   return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, review: false, back: phase.index > 0, next: true };
