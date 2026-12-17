@@ -37,6 +37,9 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `firewall.packet-allowed` | a rule table; options are packets `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]` (protocol TCP, UDP or ICMP; port 0-65535) | the packet the table lets through |
 | `firewall.packet-denied` | as above | the packet that is blocked (implicit final deny included) |
 | `firewall.matching-rule` | one packet and a rule table. Use `Rule 4`, `4`, `Implicit deny` or `No rule: implicit deny`. An implicit allow is a readable distractor. | first matching rule, or implicit deny when no rule matches |
+| `firewall.uncovered-service` | one terminal listing of listeners, inbound rules and the default | the externally bound service whose port no rule covers and whose traffic the default admits |
+| `firewall.revoke-ftp` | three outbound Allow actions and the FTP and web ports | the edit that removes FTP to the web server and preserves every other connection |
+| `firewall.local-acl` | a host inventory with paths, a local ACL and two clients with different requirements | the device and added rule that stop one client while preserving access for the other |
 | `permissions.chmod-result` | one start mode and `chmod <mode> <file>`; options are a nine-letter string, a listing, or octal | the mode after the command |
 | `hashes.algorithm-of-digest` | one hex digest; options name algorithms | an algorithm whose digest has that many hex characters |
 | `hashes.length-matches` | the stem names one algorithm; options are hex strings | the string of exactly that digest length |
@@ -47,6 +50,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
+| `logs.time-origin` | four accepted sign-ins, normal hours and two usual addresses | the event outside normal hours that also came from an unexpected address |
 | `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
@@ -75,6 +79,34 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 - **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+### Host policies and sign-in history
+
+Use the linked synthetic examples as wording templates. Keep the stem and each option to one paragraph. Use lowercase host names with optional digits and hyphens, IPv4 addresses and whole service ports from 1 through 65535. Each choice must be distinct. The hooks read only the supplied text. The terminal commands are fictional.
+
+#### `firewall.uncovered-service`
+
+Follow the [listener example](../../tests/fixtures/verify/uncovered-service.yaml). Print four distinct ports with their service names and scopes, then the inbound TCP rules and one default action. Give each service one option with its exact name and port. You can add the word “service” after the name.
+
+Only `any network interface` permits access from elsewhere. Both Allow and Deny rules cover their printed ports, even with a restricted source. A range includes its endpoints and `ALL` covers every port. Uncovered listeners still need `Default inbound action: Allow`. With a Deny default, no option qualifies.
+
+#### `firewall.revoke-ftp`
+
+Follow the [outbound policy example](../../tests/fixtures/verify/revoke-ftp.yaml). State distinct TCP ports and deny unlisted traffic. Print one source with FTP to two destinations and web to exactly one of them. Each numbered row must allow one outbound connection. You can reorder rows and columns.
+
+Use `Deny outbound TCP port 2121 to 192.0.2.20.` with your own values. You can replace `port 2121` with `on both ports` or the address with `both destinations`. The hook removes all matching connections and compares the remaining set with the required one. Denying both ports on the web server also removes web access.
+
+#### `firewall.local-acl`
+
+Follow the [local ACL example](../../tests/fixtures/verify/local-acl.yaml). Give one segment and show that each client's path to the file server stays on the switch and bypasses the boundary. Use the server name in the path heading, ACL caption and question. Name the organization in full or use its first word in the stem. State which client must lose access, which must retain it and the service port.
+
+Give the server's default and numbered inbound rules. The recipe treats HTTPS, TELNET and SMB as TCP services on the printed ports. Both clients must have access initially. Start each option with `Boundary firewall: ` or `HOST local ACL: ` and supply one rule such as `Deny 192.0.2.8 192.0.2.60 Inbound 1445 SMB`. Use Allow or Deny, a listed source address, IPv4 network prefix or ANY, a listed destination, Inbound, a port and SMB or TCP. Each proposal must be disjoint from the printed rules. The hook checks both clients after each change. Only the receiving server handles these connections as inbound.
+
+#### `logs.time-origin`
+
+Follow the [sign-in example](../../tests/fixtures/verify/time-origin.yaml). Use the same account in the question, caption and four uniquely numbered accepted-password events. Keep the events on one host and one date. Give an increasing, inclusive normal window in `HH:MM` and two distinct expected addresses. For example, an end of `16:30` includes `16:30:00` and excludes `16:30:01`.
+
+Give each event one option. “First” and “last” use the earliest and latest timestamps for the named address, regardless of row order. “Morning” means 06:00 to just before noon and “afternoon” means noon to just before 18:00. Each description must identify one event unambiguously. An unexpected address during normal hours and a usual address after hours each satisfy only half of the warning.
 
 ### Alert cutoff replays
 

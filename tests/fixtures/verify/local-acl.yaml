@@ -1,0 +1,36 @@
+id: example-q03
+number: 3
+verification: {kind: computed, hook: firewall.local-acl}
+stimulus:
+  blocks:
+    - type: table
+      caption: >-
+        Segment 192.0.2.0/24 at Cedar Press (one switch; the boundary firewall sits
+        between this switch and other segments)
+      columns: [Host, Address, Role, Path to proof-store]
+      rows:
+        - [layout, 192.0.2.19, page editor, same switch; does not pass the boundary firewall]
+        - [proof-store, 192.0.2.60, file server, "-"]
+        - [press-1, 192.0.2.8, press controller (believed compromised), same switch; does not pass the boundary firewall]
+        - [art, 192.0.2.22, print artist's desk, same switch; does not pass the boundary firewall]
+    - type: table
+      caption: Local ACL on proof-store (traffic that matches no rule is allowed)
+      columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
+      rows:
+        - ["1", Allow, 192.0.2.0/24, 192.0.2.60, Inbound, "443", HTTPS]
+        - ["2", Deny, ANY, 192.0.2.60, Inbound, "23", TELNET]
+stem:
+  - type: paragraph
+    text: >-
+      Cedar must stop press-1 from reaching proof-store's file-sharing service (inbound
+      TCP port 1445) while art keeps using it. The change record must name the device
+      whose rules change and the rule added. Each proposed rule matches traffic that no
+      existing rule matches. Which entry should the change record contain?
+options:
+  A: [{type: paragraph, text: "proof-store local ACL: Deny ANY 192.0.2.60 Inbound 1445 SMB"}]
+  B:
+    - type: paragraph
+      text: ["proof-store local ACL: ", {code: Deny 192.0.2.8 192.0.2.60 Inbound 1445 SMB}]
+  C: [{type: paragraph, text: "Boundary firewall: Deny 192.0.2.8 192.0.2.60 Inbound 1445 SMB"}]
+  D: [{type: paragraph, text: "art local ACL: Deny 192.0.2.8 192.0.2.60 Inbound 1445 SMB"}]
+key: B
