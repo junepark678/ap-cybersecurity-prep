@@ -1,0 +1,57 @@
+schema_version: 1
+id: exam-2-q47
+exam: exam-2
+number: 47
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.C"
+ek: ["3.5.C.3"]
+skill_category: 3
+skill: "3.B"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Spiralfin Hatchery selects hybrid network detection for a critical water monitoring service. Which two checks does this approach combine?"
+options:
+  A:
+    - type: paragraph
+      text: "Look for known attack patterns and recently added signatures."
+  B:
+    - type: paragraph
+      text: "Look for changes in traffic volume and unusual traffic types."
+  C:
+    - type: paragraph
+      text: "Look for unexpected sources and departures from usual hours."
+  D:
+    - type: paragraph
+      text: "Look for known signatures and deviations from normal traffic."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Both checks compare traffic with known indicators."
+  B: "Both checks can be made against a normal traffic profile."
+  C: "Both checks look for departures from routine activity."
+  D: "A known pattern calls for a signature check and a departure from normal calls for an anomaly check."
+misconception_tags: ["two-signature-checks","two-baseline-features","unusualness-as-signature"]
+explanation:
+  - type: paragraph
+    text: "Hybrid detection combines a search for known attack signatures with a check for anomalies. Recently added signatures are still signatures. Comparing volume and traffic types with normal activity gives two anomaly checks, as does comparing sources and times with usual behavior."
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: hybrid-monitoring-for-critical-service
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: hatchery-hybrid-monitor
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

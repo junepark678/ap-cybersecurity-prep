@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q23
+exam: exam-3
+number: 23
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.B"
+ek: ["3.5.B.2","3.5.B.3"]
+skill_category: 3
+skill: "3.A"
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: log
+      caption: "Glassmoth Editions · AI analysis"
+      rows:
+        - {"n":1,"text":"Oct 19 14:06:31 leaf-edge model: event 64 malicious likelihood 91%"}
+        - {"n":2,"text":"Oct 19 14:06:32 leaf-edge model: event 65 capture complete 96%"}
+        - {"n":3,"text":"Oct 19 14:06:33 leaf-edge model: event 65 malicious likelihood 82%"}
+        - {"n":4,"text":"Oct 19 14:06:34 leaf-edge model: event 65 traffic increase 73%"}
+        - {"n":5,"text":"Oct 19 14:06:35 leaf-edge model: event 65 label malicious"}
+stem:
+  - type: paragraph
+    text: "An analyst reports that the model classified event 65 as malicious. Which detail supports that label with the model’s estimate of attack likelihood?"
+options:
+  A:
+    - type: paragraph
+      text: "The 82% value reported at 14:06:33"
+  B:
+    - type: paragraph
+      text: "The 91% value reported at 14:06:31"
+  C:
+    - type: paragraph
+      text: "The 96% value reported at 14:06:32"
+  D:
+    - type: paragraph
+      text: "The 73% value reported at 14:06:34"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The 82% entry is the model’s estimate of maliciousness for event 65."
+  B: "The 91% estimate describes event 64."
+  C: "Capture completeness concerns the data collected for event 65."
+  D: "The percentage change describes traffic volume, not the chance of attack."
+misconception_tags: ["neighbor-event-score","completeness-as-probability","traffic-growth-as-probability"]
+explanation:
+  - type: paragraph
+    text: "Match both the event number and the quantity being estimated. The model labels event 65 malicious and gives that event an 82% likelihood of malicious activity. The 91% value belongs to event 64. The other percentages measure how much data was captured and how much traffic grew."
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: maliciousness-probability
+  evidence_kind: alert-detail
+  direction: inverse
+scenario: editorial-model-detail
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

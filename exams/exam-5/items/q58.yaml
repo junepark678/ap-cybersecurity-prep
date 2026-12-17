@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-5-q58
+exam: exam-5
+number: 58
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.B"
+ek: ["3.5.B.3"]
+skill_category: 3
+skill: "3.A"
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: log
+      caption: "Goldfinch Bay Bakery · AI network monitor"
+      rows:
+        - {"n":1,"text":"Dec 12 05:30:06 proof-box model: transfer 27 estimated likelihood of malicious activity 78%"}
+stem:
+  - type: paragraph
+    text: "The monitor issues an alert when the estimated probability is at least 75%. What should staff conclude about transfer 27?"
+options:
+  A:
+    - type: paragraph
+      text: "No alert is due because the score falls short of certainty."
+  B:
+    - type: paragraph
+      text: "An alert is due because the estimate reaches the cutoff."
+  C:
+    - type: paragraph
+      text: "An alert is due because the transfer is a confirmed attack."
+  D:
+    - type: paragraph
+      text: "No alert is due because the estimate describes normal activity."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The rule requires 75% or higher, without requiring certainty."
+  B: "The model estimates a 78% chance of malicious activity, enough to trigger the warning."
+  C: "Meeting the alert rule does not establish that the event was malicious."
+  D: "The score describes the likelihood of malicious activity."
+misconception_tags: ["certainty-required","alert-as-confirmation","reversed-probability"]
+explanation:
+  - type: paragraph
+    text: "The 78% estimate is above the 75% alert level. It refers to malicious activity, so the monitor should alert. The rule does not require certainty, and crossing the cutoff does not confirm an attack."
+difficulty: easy
+est_seconds: 43
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: model-score-interpretation
+  evidence_kind: log-line
+  direction: forward
+scenario: bakery-model-alert
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

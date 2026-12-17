@@ -1,0 +1,57 @@
+schema_version: 1
+id: exam-4-q06
+exam: exam-4
+number: 6
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.D"
+ek: ["3.5.D.1"]
+skill_category: 3
+skill: "3.C"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Lowbell Ferry compares signature and anomaly detection on the same network. Both flag a test event, but the anomaly alert trails the signature alert by much longer on the second run. Equipment, settings and traffic mix stay fixed. Which change in load would explain the wider gap?"
+options:
+  A:
+    - type: paragraph
+      text: "Both runs carried a similarly small volume of traffic."
+  B:
+    - type: paragraph
+      text: "The second run carried much less traffic than the first."
+  C:
+    - type: paragraph
+      text: "The second run carried more traffic than the first."
+  D:
+    - type: paragraph
+      text: "Both runs carried a similarly large volume of traffic."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A steady low load offers no new pressure to widen the delay."
+  B: "A lighter load tends to narrow the speed difference."
+  C: "A higher volume makes the speed advantage of signature checks more pronounced."
+  D: "High volume in both runs can explain a gap, but not its growth in the second run."
+misconception_tags: ["low-load-no-change","speed-gap-inversion","high-load-no-change"]
+explanation:
+  - type: paragraph
+    text: "Signature detection has a greater speed advantage when traffic is heavy. An increase in volume can therefore widen the time between alerts. A decrease tends to narrow it. Similar amounts of traffic in both runs, light or heavy, do not account for a change in that gap."
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: traffic-volume-behind-network-detection-lag
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: ferry-lag-comparison
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

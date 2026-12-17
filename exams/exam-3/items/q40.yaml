@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q40
+exam: exam-3
+number: 40
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.A"
+ek: ["3.5.A.2"]
+skill_category: 3
+skill: "3.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Thorncap Costume Hire · network events"
+      rows:
+        - {"n":1,"text":"Mar 12 08:40:04 prop-bay filter: connection blocked"}
+        - {"n":2,"text":"Mar 12 08:40:05 kit-scan sensor: traffic sample saved"}
+        - {"n":3,"text":"Mar 12 08:40:06 prop-bay filter: warning sent to staff"}
+        - {"n":4,"text":"Mar 12 08:40:07 kit-scan sensor: warning sent to staff"}
+stem:
+  - type: paragraph
+    text: "The sensor on kit-scan is a network intrusion detection system (NIDS) in reporting-only mode. Which row records the NIDS alert for a suspected intrusion?"
+options:
+  A:
+    - type: paragraph
+      text: "Row 1"
+  B:
+    - type: paragraph
+      text: "Row 2"
+  C:
+    - type: paragraph
+      text: "Row 3"
+  D:
+    - type: paragraph
+      text: "Row 4"
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The filter on prop-bay blocked a connection."
+  B: "Saving a sample records traffic without issuing an alert."
+  C: "The warning came from the filter on prop-bay."
+  D: "The sensor on kit-scan notified staff of the suspected intrusion."
+misconception_tags: ["block-as-alert","sample-as-alert","wrong-device-warning"]
+explanation:
+  - type: paragraph
+    text: "A reporting-only NIDS warns staff when it detects suspicious traffic. Row 4 records that warning from kit-scan. Row 2 records sample collection. Rows 1 and 3 belong to the other device, which blocked a connection and sent its own warning."
+difficulty: easy
+est_seconds: 43
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: passive-sensor-alert
+  evidence_kind: log-line
+  direction: inverse
+scenario: costume-sensor-alert
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

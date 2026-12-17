@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q01
+exam: exam-2
+number: 1
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.D"
+ek: ["3.4.D.3"]
+skill_category: 2
+skill: "2.D"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Cinderbay Kilns · required access to kiln-log"
+      columns: ["Rule","Action","Direction","Protocol","Port","Source"]
+      rows:
+        - ["1","Allow","Inbound","TCP","443","10.52.6.20"]
+        - ["2","Allow","Inbound","TCP","22","10.52.6.31"]
+stem:
+  - type: paragraph
+    text: "The administrator must keep both exceptions and explicitly reject any remaining inbound TCP traffic. The firewall processes the table from the top down. Which change best implements the policy?"
+options:
+  A:
+    - type: paragraph
+      text: "After rule 2, deny inbound TCP on any port from any source."
+  B:
+    - type: paragraph
+      text: "After rule 1, deny inbound TCP on any port from any source."
+  C:
+    - type: paragraph
+      text: "After rule 2, deny inbound TCP on the two listed ports from any source."
+  D:
+    - type: paragraph
+      text: "Before rule 1, deny inbound TCP on other ports from any source."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "This covers the full range of unwanted traffic, but it also blocks the required access from 10.52.6.31 before rule 2 can apply."
+option_evidence:
+  A: "Both authorized requests reach their permits before the general denial."
+  B: "The general denial would prevent the second exception from taking effect."
+  C: "Traffic to other TCP ports would lack an explicit rejection."
+  D: "Other sources using the listed ports would lack an explicit rejection."
+misconception_tags: ["early-fallback","port-limited-fallback","source-gap"]
+explanation:
+  - type: paragraph
+    text: "Place the broad denial after both permits. A matching permit ends the decision, so each exception still works. Putting that denial between the permits cuts off the second one. Denying just the listed ports leaves other ports uncovered, while denying just the other ports leaves unauthorized sources on 443 and 22 uncovered."
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: explicit-final-denial
+  evidence_kind: table-row
+  direction: remedy
+scenario: kiln-inbound-policy
+artifacts: ["table"]
+verification:
+  kind: none
+  hook: none
+bank: exam

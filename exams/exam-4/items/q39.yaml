@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q39
+exam: exam-4
+number: 39
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.E"
+ek: ["3.5.E.5"]
+skill_category: 3
+skill: "3.D"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Spindlevale Camping · visits per ten minutes to two sites"
+      rows:
+        - {"n":1,"text":"Jul 11 09:00:00 camp-radio checks: bookings 410, trails 220, both available"}
+        - {"n":2,"text":"Jul 11 09:10:00 camp-radio checks: bookings 9, trails 218, bookings offline for repairs"}
+        - {"n":3,"text":"Jul 11 09:20:00 camp-radio checks: bookings 404, trails 214, both available"}
+        - {"n":4,"text":"Jul 11 09:30:00 camp-radio checks: bookings 12, trails 221, both available"}
+        - {"n":5,"text":"Jul 11 09:40:00 camp-radio checks: bookings 8, trails 219, both available"}
+stem:
+  - type: paragraph
+    text: "Demand held steady. The repair explains the loss of visits while bookings was offline. Which finding justifies a check for DNS poisoning that may have redirected visitors?"
+options:
+  A:
+    - type: paragraph
+      text: "The fall in bookings visits from 09:00 to 09:10"
+  B:
+    - type: paragraph
+      text: "The fall in bookings visits after 09:20"
+  C:
+    - type: paragraph
+      text: "The difference between the two sites at 09:00"
+  D:
+    - type: paragraph
+      text: "The decline in visits to the trails site through 09:20"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The known outage explains the first decline."
+  B: "The fall from 404 to 12 and then 8 persists despite availability and steady demand."
+  C: "Different normal audiences for two sites can produce different counts, with no evidence of a sudden loss."
+  D: "The trails site varies only from 220 to 214 before returning to 221."
+misconception_tags: ["maintenance-as-redirection","cross-site-difference","small-variation"]
+explanation:
+  - type: paragraph
+    text: "Check the DNS records for the bookings site. Its visits recovered to 404 after repairs, then fell to 12 and 8 while the site remained available. This unexplained loss warrants investigating redirection. The repair explains the first dip. Different starting counts across sites and the small decline from 220 to 214 on the trails site give no comparable signal. The traffic pattern alone cannot prove poisoning."
+difficulty: hard
+est_seconds: 86
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: redirection-record-check
+  evidence_kind: log-line
+  direction: inverse
+scenario: trailhead-traffic-loss
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-4-q10
+exam: exam-4
+number: 10
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.C"
+ek: ["3.5.C.4"]
+skill_category: 3
+skill: "3.B"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Blueheath Observatory expects previously unseen attacks. Traffic is steady, and a clean baseline is available. Annual bids are $4,000 for signature detection, $6,000 for anomaly detection and $9,000 for hybrid detection. The limit is $7,000. Which argument best justifies the team’s choice of anomaly detection?"
+options:
+  A:
+    - type: paragraph
+      text: "It leaves the largest reserve for adding new attack signatures during the year."
+  B:
+    - type: paragraph
+      text: "It can flag unusual activity without a known signature at an affordable cost."
+  C:
+    - type: paragraph
+      text: "It adds signature checks to baseline comparisons for less than the hybrid bid."
+  D:
+    - type: paragraph
+      text: "It recognizes new threats by adding each unusual pattern to the normal baseline."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "The anomaly bid includes baseline comparisons, but the proposal that also checks signatures costs $9,000, beyond the $7,000 limit."
+option_evidence:
+  A: "The signature bid leaves the largest reserve. The anomaly method uses a baseline."
+  B: "The workload is stable, the limit covers the anomaly bid and unfamiliar attacks may lack a signature."
+  C: "The $6,000 option supplies baseline checks. The combined option is the $9,000 bid."
+  D: "Treating unusual activity as normal would undermine the comparison needed to flag it."
+misconception_tags: ["wrong-cost-ranking","anomaly-as-hybrid","abnormal-as-baseline"]
+explanation:
+  - type: paragraph
+    text: "A clean, steady baseline lets the detector flag unusual behavior even when no attack signature exists. That fits the expected threat for $6,000. The $4,000 signature bid leaves more money but depends on known patterns. Combining both checks would cost $9,000. Absorbing suspicious activity into the baseline could hide it."
+difficulty: hard
+est_seconds: 83
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: novel-threat-resource-fit
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: observatory-detector-choice
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
