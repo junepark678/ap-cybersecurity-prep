@@ -755,3 +755,10 @@ def test_schema_failures_are_rule_diagnostics(tmp_path: Path) -> None:
     for problem in problems:
         assert ": schema: measured " in problem and ", limit " in problem
     assert any("slots[0].option_order: schema: measured 'fixed', limit enum" in p for p in problems)
+
+
+def test_set_id_must_match_the_whole_exam_prefix() -> None:
+    exams, index = fresh()
+    for slot in slots_of(exams[0], set_id="fx-exam-1-s01"):
+        slot["set_id"] = "fx-exam-1-shadow-s01"
+    assert any(v.rule == "set id" for v in judge(exams, index))

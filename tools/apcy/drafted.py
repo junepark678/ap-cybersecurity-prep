@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -76,9 +77,9 @@ def inline_text(value: Any) -> str:
     if isinstance(value, str):
         return value
     if isinstance(value, dict):
-        return " ".join(inline_text(part) for part in value.values())
+        return "".join(inline_text(part) for part in value.values())
     if isinstance(value, list):
-        return " ".join(inline_text(part) for part in value)
+        return "".join(inline_text(part) for part in value)
     return ""
 
 
@@ -227,7 +228,7 @@ _PLAIN = re.compile(r"\d+(?:\.\d+)?|\.\d+")
 _UNIT = re.compile(r"\s*([A-Za-z%]+)")
 
 
-def parse_option_number(text: str) -> tuple[tuple[float, ...] | None, str, str]:
+def parse_option_number(text: str) -> tuple[tuple[Decimal, ...] | None, str, str]:
     """Read the one number of an option as (value, unit, problem).
 
     An option holds exactly one number: plain (`443`, `.9`, `0.5`), with thousands groups of three
@@ -248,16 +249,16 @@ def parse_option_number(text: str) -> tuple[tuple[float, ...] | None, str, str]:
         return None, "", f"has the ambiguous number {token!r}"
     token = token.replace(",", "")
     if token.count(".") > 1:
-        value = tuple(float(part) for part in token.split("."))
+        value = tuple(Decimal(part) for part in token.split("."))
     elif _PLAIN.fullmatch(token):
-        value = (float(token),)
+        value = (Decimal(token),)
     else:
         return None, "", f"has the ambiguous number {match.group(0)!r}"
     after = _UNIT.match(text[match.end() :])
-    return value, (after.group(1).casefold() if after else ""), ""
+    return value, (after.group(1) if after else ""), ""
 
 
-def numeric_value(text: str) -> tuple[float, ...] | None:
+def numeric_value(text: str) -> tuple[Decimal, ...] | None:
     return parse_option_number(text)[0]
 
 
@@ -278,18 +279,16 @@ def all_numeric(item: dict[str, Any]) -> bool:
 def natural_order_violations(where: str, item: dict[str, Any], order: str) -> list[Violation]:
     texts = option_texts(item)
     shown = ", ".join(f"{letter}={text!r}" for letter, text in texts.items())
-    if order == "free":
-        if all_numeric(item):
-            return [
-                Violation(
-                    "natural order",
-                    where,
-                    shown,
-                    "natural-numeric for options that are all numbers",
-                    "the slot says free; request a slot change to natural-numeric",
-                )
-            ]
-        return []
+    if order != "natural-numeric" and all_numeric(item):
+        return [
+            Violation(
+                "natural order",
+                where,
+                shown,
+                "natural-numeric for options that are all numbers",
+                f"the slot says {order}; request a slot change to natural-numeric",
+            )
+        ]
     if order == "natural-numeric":
         parsed = {letter: parse_option_number(text) for letter, text in texts.items()}
         problems = [f"option {letter} {p[2]}" for letter, p in parsed.items() if p[2]]
@@ -405,8 +404,8 @@ def conform(
                         note,
                     )
                 )
-        if slot["option_order"] == "free":
-            found += natural_order_violations(label, item, "free")
+        if slot["option_order"] != "natural-numeric" and all_numeric(item):
+            found += natural_order_violations(label, item, slot["option_order"])
     empty = sorted(set(slots) - set(exam.items))
     if complete:
         for number in empty:

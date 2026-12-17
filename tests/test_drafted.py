@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -313,7 +314,7 @@ def test_reading_load_counts_every_block_kind_once() -> None:
     from apcy.drafted import blocks_text
 
     blocks = [
-        {"type": "paragraph", "text": ["see ", {"em": "this"}, {"code": "x"}]},
+        {"type": "paragraph", "text": ["see ", {"em": "this"}, " ", {"code": "x"}]},
         {"type": "list", "style": "ordered", "items": ["one two", "three"]},
         {"type": "table", "columns": ["a", "b"], "rows": [["c", "d"]], "caption": "cap tion"},
         {"type": "log", "rows": [{"n": 1, "text": "l1 l2"}]},
@@ -757,8 +758,8 @@ def test_leading_decimals_that_ascend_pass() -> None:
     assert (
         natural_order_violations("q", make_item([".1", ".25", ".3", ".9"]), "natural-numeric") == []
     )
-    assert numeric_value(".9") == (0.9,)
-    assert numeric_value(".10") == (0.1,)
+    assert numeric_value(".9") == (Decimal(".9"),)
+    assert numeric_value(".10") == (Decimal(".10"),)
 
 
 @pytest.mark.parametrize(
@@ -788,3 +789,26 @@ def test_thousands_groups_and_units_are_unambiguous() -> None:
         == []
     )
     assert numeric_value("1,024") == (1024.0,)
+
+
+def test_numeric_order_preserves_run_boundaries_and_exact_values() -> None:
+    item = make_item(["9", "10", "25", "30"])
+    for blocks in item["options"].values():
+        blocks[0]["text"] = [".", {"em": blocks[0]["text"]}]
+    assert natural_order_violations("q", item, "natural-numeric")
+    large = make_item([str(2**64 + i) for i in range(4)])
+    assert not natural_order_violations("q", large, "natural-numeric")
+    units = make_item(["1 MB", "2 Mb", "3 MB", "4 MB"])
+    assert "mixed units" in str(natural_order_violations("q", units, "natural-numeric")[0])
+
+
+def test_alpha_cannot_hide_numeric_options(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    bp = blueprints[0]
+    number = slot_where(bp, option_order="alpha")["number"]
+    exam = write_exam(tmp_path, bp)
+    edit_item(exam, number, lambda d: d.update(make_item(["1", "10", "2", "3"])))
+    draft = load_drafted(exam)
+    for found in (conform(draft, bp, False)[0], keys_check([(draft, bp)], False)[0]):
+        assert any(v.rule == "natural order" and "natural-numeric" in str(v) for v in found)

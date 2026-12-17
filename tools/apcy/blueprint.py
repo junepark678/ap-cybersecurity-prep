@@ -442,8 +442,8 @@ def _set_rules(exam: str, slots: list[dict[str, Any]]) -> list[Violation]:
                     span(low, high),
                 )
             )
-        if not set_id.startswith(f"{exam}-s"):
-            found.append(Violation("set id", where, set_id, f"starts with {exam}-s"))
+        if not re.fullmatch(rf"{re.escape(exam)}-s[0-9]{{2}}", set_id):
+            found.append(Violation("set id", where, set_id, f"{exam}-sNN"))
         kinds = sorted(types[set_id])
         if len(kinds) != 1 or kinds[0] == K.STEM_ONLY:
             found.append(
