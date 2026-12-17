@@ -33,7 +33,7 @@ Exams = list[dict[str, Any]]
 
 def load_fixture_batch() -> Exams:
     exams = []
-    for name in ("exam-1", "exam-4"):
+    for name in ("fx-exam-1", "fx-exam-4"):
         data, errors = load_blueprint(FIXTURES / f"{name}.yaml")
         assert errors == []
         assert data is not None
@@ -94,7 +94,7 @@ def test_fixture_batch_exercises_both_key_and_option_orders() -> None:
     exams, _ = fresh()
     orders = {s["option_order"] for e in exams for s in e["slots"]}
     assert orders == set(K.OPTION_ORDERS)
-    assert {e["exam"] for e in exams} == {"exam-1", "exam-4"}
+    assert {e["exam"] for e in exams} == {"fx-exam-1", "fx-exam-4"}
     assert exams[0]["frq"]["points_split"] == list(K.FRQ_STANDARD_SPLIT)
     assert exams[1]["frq"]["points_split"] != list(K.FRQ_STANDARD_SPLIT)
 
@@ -153,17 +153,18 @@ def seed_skill_split_distinct(exams: Exams, index: Index) -> None:
 
 
 def seed_ai_count(exams: Exams, index: Index) -> None:
-    for s in slots_of(exams[0], ai_support="none")[:4]:
+    backed = [s for s in slots_of(exams[0], ai_support="none") if s["stimulus_type"] != "stem-only"]
+    for s in backed[:4]:
         s["ai_support"] = "output-review"
 
 
 def seed_set_count(exams: Exams, index: Index) -> None:
-    for s in slots_of(exams[0], set_id="exam-1-s01"):
+    for s in slots_of(exams[0], set_id="fx-exam-1-s01"):
         s["set_id"] = None
 
 
 def seed_set_size(exams: Exams, index: Index) -> None:
-    slot(exams[0], 28)["set_id"] = "exam-1-s02"
+    slot(exams[0], 28)["set_id"] = "fx-exam-1-s02"
     slot(exams[0], 28)["stimulus_type"] = "config-table"
 
 
@@ -178,9 +179,9 @@ def seed_set_position(exams: Exams, index: Index) -> None:
 
 
 def seed_questions_in_sets(exams: Exams, index: Index) -> None:
-    for s in slots_of(exams[1], set_id="exam-4-s05"):
+    for s in slots_of(exams[1], set_id="fx-exam-4-s05"):
         s["set_id"] = None
-    for s in slots_of(exams[1], set_id="exam-4-s04")[:1]:
+    for s in slots_of(exams[1], set_id="fx-exam-4-s04")[:1]:
         s["set_id"] = None
 
 
@@ -189,13 +190,15 @@ def seed_set_stimulus(exams: Exams, index: Index) -> None:
 
 
 def seed_set_id(exams: Exams, index: Index) -> None:
-    for s in slots_of(exams[0], set_id="exam-1-s01"):
+    for s in slots_of(exams[0], set_id="fx-exam-1-s01"):
         s["set_id"] = "exam-9-s01"
 
 
 def seed_set_layout(exams: Exams, index: Index) -> None:
     for first, second in zip(exams[0]["slots"], exams[1]["slots"], strict=True):
-        second["set_id"] = first["set_id"].replace("exam-1", "exam-4") if first["set_id"] else None
+        second["set_id"] = (
+            first["set_id"].replace("fx-exam-1", "fx-exam-4") if first["set_id"] else None
+        )
 
 
 def seed_stimulus_mix(exams: Exams, index: Index) -> None:
@@ -232,7 +235,7 @@ def seed_periodic(exams: Exams, index: Index) -> None:
 
 
 def seed_set_uniform_key(exams: Exams, index: Index) -> None:
-    for s in slots_of(exams[0], set_id="exam-1-s03"):
+    for s in slots_of(exams[0], set_id="fx-exam-1-s03"):
         s["planned_key"] = "D"
 
 
@@ -364,7 +367,7 @@ def seed_frq_mapping(exams: Exams, index: Index) -> None:
 
 
 def seed_exam_ids(exams: Exams, index: Index) -> None:
-    exams[1]["exam"] = "exam-1"
+    exams[1]["exam"] = "fx-exam-1"
 
 
 SEEDS: dict[str, Seed] = {
@@ -473,7 +476,9 @@ def test_a_seeded_case_fails_the_command(
     code = blueprint_main(["check", str(tmp_path), "--index", str(INDEX_PATH), "--exams", "2"])
     assert code == 1
     err = capsys.readouterr().err
-    assert re.search(r"exam-1 questions 1 to 5: run length: measured 5 in a row on A, limit", err)
+    assert re.search(
+        r"fx-exam-1 questions 1 to 5: run length: measured 5 in a row on A, limit", err
+    )
 
 
 def test_periodic_pattern_needs_two_full_periods() -> None:
@@ -588,7 +593,7 @@ def test_check_with_no_blueprints_is_ok(tmp_path: Path) -> None:
 def test_a_blueprint_with_a_wrong_file_name_is_reported(tmp_path: Path) -> None:
     import shutil
 
-    shutil.copy(FIXTURES / "exam-1.yaml", tmp_path / "exam-2.yaml")
+    shutil.copy(FIXTURES / "fx-exam-1.yaml", tmp_path / "exam-2.yaml")
     problems, _, _ = run_check([tmp_path], INDEX_PATH, VOCAB_PATH, 1)
     assert any("file name" in p and "measured" in p and "limit" in p for p in problems)
 
@@ -599,8 +604,154 @@ def test_a_blueprint_that_breaks_the_schema_is_reported(tmp_path: Path) -> None:
     exams, _ = fresh()
     del exams[0]["slots"][0]["planned_key"]
     exams[0]["slots"][1]["extra"] = 1
-    (tmp_path / "exam-1.yaml").write_text(yaml.safe_dump(exams[0], sort_keys=False), "utf-8")
+    (tmp_path / "fx-exam-1.yaml").write_text(yaml.safe_dump(exams[0], sort_keys=False), "utf-8")
     problems, _, count = run_check([tmp_path], INDEX_PATH, VOCAB_PATH, 1)
     assert count == 0
-    assert any("slots[0]" in p and "planned_key" in p for p in problems)
-    assert any("slots[1]" in p and "extra" in p for p in problems)
+    assert (
+        f"{tmp_path / 'fx-exam-1.yaml'} slots[0].planned_key: schema: "
+        "measured absent, limit a required field"
+    ) in problems
+    assert (
+        f"{tmp_path / 'fx-exam-1.yaml'} slots[1]: schema: "
+        "measured unknown field 'extra', limit documented fields only"
+    ) in problems
+
+
+# -- review fixes ----------------------------------------------------------------------------------
+
+
+def test_the_rules_doc_states_the_period_window_and_the_difficulty_tolerance() -> None:
+    doc = Path("docs/drafting/blueprint-rules.md").read_text(encoding="utf-8")
+    assert "no repeating pattern of period p (2–6) spanning at least max(8, 2p)" in doc
+    assert f"within ±{K.DIFFICULTY_TOLERANCE} of its target" in doc
+    assert K.KEY_PERIOD_MIN_SPAN == 8 and K.KEY_PERIOD_RANGE == (2, 6)
+    assert K.DIFFICULTY_TOLERANCE == 2
+    constants = Path("tools/apcy/blueprint_constants.py").read_text(encoding="utf-8")
+    assert "max(KEY_PERIOD_MIN_SPAN, 2p)" in constants
+    assert "within this many of its target" in constants
+
+
+@pytest.mark.parametrize(
+    ("pattern", "flagged"),
+    [
+        ("ABCDAABCD", False),  # period 5 over 9 questions: the window is 10
+        ("ABCDACABCDA", False),  # period 6 over 11 questions: the window is 12
+        ("ABCDAABCDA", True),  # period 5 over 10
+        ("ABCDACABCDAC", True),  # period 6 over 12
+        ("ABABABAB", True),  # period 2 over 8
+        ("ABABABA", False),
+        ("ABCABCABC", True),  # period 3 over 9
+        ("ABCABCAB", True),  # period 3 over 8
+    ],
+)
+def test_periodic_patterns_follow_the_documented_window(pattern: str, flagged: bool) -> None:
+    from apcy.keyrules import grid_violations
+
+    grid: list[str | None] = [*pattern, *([None] * (K.QUESTIONS - len(pattern)))]
+    found = [v for v in grid_violations("x", grid, {}, False) if v.rule == "periodic pattern"]
+    assert bool(found) is flagged
+
+
+def _write_blueprint(directory: Path, blueprint: dict[str, Any], name: str | None = None) -> None:
+    import yaml
+
+    stem = name or blueprint["exam"]
+    (directory / f"{stem}.yaml").write_text(yaml.safe_dump(blueprint, sort_keys=False), "utf-8")
+
+
+def test_an_exam_outside_one_to_five_fails(tmp_path: Path) -> None:
+    exams, index = fresh()
+    exams[1]["exam"] = "exam-6"
+    _write_blueprint(tmp_path, exams[0])
+    _write_blueprint(tmp_path, exams[1], "exam-6")
+    problems, _, _ = run_check([tmp_path], INDEX_PATH, VOCAB_PATH, 2)
+    assert any("exam-6" in p and "schema" in p and "limit" in p for p in problems)
+    exams[1]["exam"] = "fx-exam-6"
+    assert any(v.rule == "exam ids" for v in check_exam(exams[1], index, VOCAB))
+
+
+def test_exam_ids_are_unique_one_namespace_and_within_the_batch() -> None:
+    from apcy.blueprint import membership_violations
+
+    assert membership_violations(["exam-1", "exam-2", "exam-3", "exam-4", "exam-5"], 5) == []
+    assert membership_violations(["fx-exam-1", "fx-exam-4"], 2) == []
+    found = membership_violations(["exam-1", "exam-2", "exam-3", "exam-4", "exam-4"], 5)
+    assert [v.rule for v in found] == ["exam ids"]
+    assert "2 blueprints" in found[0].measured
+    mixed = membership_violations(["exam-1", "fx-exam-4"], 2)
+    assert "fixture and real exam ids together" in str(mixed)
+    assert "at most 1" in str(membership_violations(["fx-exam-1", "fx-exam-4"], 1))
+    assert "at most 5" in str(membership_violations(["exam-1"], 6))
+
+
+def test_exams_one_on_two_fixtures_is_not_skipped_silently(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code = blueprint_main(["check", str(FIXTURES), "--index", str(INDEX_PATH), "--exams", "1"])
+    assert code == 1
+    assert "batch: exam ids: measured 2 blueprints, limit at most 1" in capsys.readouterr().err
+
+
+def test_the_frq_split_rules_follow_the_exam_number() -> None:
+    from apcy.blueprint import check_frq
+
+    exams, index = fresh()
+    frq = copy.deepcopy(exams[1]["frq"])
+    frq["points_split"] = list(K.FRQ_STANDARD_SPLIT)
+    assert any(v.rule == "FRQ split" for v in check_frq("exam-4", frq, index))
+    assert any(v.rule == "FRQ split" for v in check_frq("fx-exam-4", frq, index))
+    other = copy.deepcopy(exams[0]["frq"])
+    other["points_split"] = [3, 3, 3, 3, 2]
+    assert any(v.rule == "FRQ split" for v in check_frq("exam-2", other, index))
+    assert not any(v.rule == "FRQ split" for v in check_frq("exam-5", other, index))
+
+
+def test_a_stem_only_ai_slot_does_not_count() -> None:
+    exams, index = fresh()
+    assert [v for v in judge(exams, index) if v.rule == "AI-support count"] == []
+    plain = [s for s in exams[0]["slots"] if s["stimulus_type"] == "stem-only"][:4]
+    for s in plain:
+        s["ai_support"] = "prompt-design"
+    assert [v for v in judge(exams, index) if v.rule == "AI-support count"] == []
+    for s in exams[0]["slots"]:
+        if s["ai_support"] != "none" and s["stimulus_type"] != "stem-only":
+            s["ai_support"] = "none"
+    found = [v for v in judge(exams, index) if v.rule == "AI-support count"]
+    assert found and "measured 0, limit 3 to 6" in str(found[0])
+
+
+def test_frq_skill_letters_come_from_the_skills_file() -> None:
+    from apcy.blueprint import check_frq
+
+    exams, index = fresh()
+    assert len(read_index(Path("specs/framework")).skills) == 16
+    for source in (index, read_index(Path("specs/framework"))):
+        frq = copy.deepcopy(exams[0]["frq"])
+        frq["parts"][0]["skill"] = "3.Z"
+        assert any(
+            v.rule == "FRQ skill" and "3.Z" in str(v) for v in check_frq("exam-1", frq, source)
+        )
+        frq["parts"][0]["skill"] = "3.B"
+        assert not [v for v in check_frq("exam-1", frq, source) if v.rule == "FRQ skill"]
+
+
+def test_the_blueprint_schema_allows_only_the_documented_option_orders() -> None:
+    exams, _ = fresh()
+    assert K.OPTION_ORDERS == ("free", "natural-numeric", "alpha")
+    from apcy.schemas import schema_errors
+
+    exams[0]["slots"][0]["option_order"] = "fixed"
+    assert any("option_order" in where for where, _ in schema_errors("blueprint", exams[0]))
+
+
+def test_schema_failures_are_rule_diagnostics(tmp_path: Path) -> None:
+    exams, _ = fresh()
+    exams[0]["slots"][0]["option_order"] = "fixed"
+    exams[0]["slots"][1]["difficulty"] = "easy-ish"
+    exams[0]["skill_split"] = [20, 20]
+    _write_blueprint(tmp_path, exams[0])
+    problems, _, _ = run_check([tmp_path], INDEX_PATH, VOCAB_PATH, 1)
+    assert len(problems) >= 3
+    for problem in problems:
+        assert ": schema: measured " in problem and ", limit " in problem
+    assert any("slots[0].option_order: schema: measured 'fixed', limit enum" in p for p in problems)

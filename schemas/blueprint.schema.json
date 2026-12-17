@@ -7,7 +7,7 @@
   "required": ["schema_version", "exam", "skill_split", "slots", "frq"],
   "properties": {
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
-    "exam": { "$ref": "common.schema.json#/$defs/exam_id" },
+    "exam": { "type": "string", "pattern": "^(fx-)?exam-[1-5]$" },
     "skill_split": {
       "description": "Questions in skill categories 1, 2 and 3, in that order; the form-specific split this exam uses.",
       "type": "array",
@@ -42,7 +42,7 @@
         "stimulus_type": { "$ref": "common.schema.json#/$defs/kebab" },
         "set_id": { "anyOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/set_id" }] },
         "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
-        "option_order": { "enum": ["free", "fixed", "natural-numeric", "alpha"] },
+        "option_order": { "enum": ["free", "natural-numeric", "alpha"] },
         "planned_key": { "$ref": "common.schema.json#/$defs/option_letter" },
         "fingerprint": { "$ref": "common.schema.json#/$defs/fingerprint" },
         "calibration_anchor": {

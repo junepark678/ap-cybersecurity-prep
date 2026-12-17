@@ -17,8 +17,10 @@ comes from:
 
 # -- batch and exam size ----------------------------------------------------------------------
 
-# STATED: five exams in the batch.
+# STATED: five exams in the batch, named by this pattern; the fixtures use the `fx-` namespace.
 EXAMS = 5
+EXAM_ID_PATTERN = r"^(?:fx-)?exam-([1-5])$"
+FIXTURE_PREFIX = "fx-"
 # STATED: Section I has 60 questions.
 QUESTIONS = 60
 # STATED: four options, one best answer.
@@ -50,7 +52,9 @@ SKILL_LETTER_FLOOR_PERCENT = 15
 # ASSUMPTION (R6): letters that need only a minimum count instead of the share.
 SKILL_LETTER_MINIMUMS = {"3.B": 1}
 
-# ASSUMPTION (R6): questions per exam whose AI-support field is not `none` (inclusive).
+# ASSUMPTION (R6): questions per exam whose stimulus is an AI tool's output, alert or
+# recommendation (inclusive). A slot counts when its `ai_support` is not `none` and it has a
+# stimulus other than stem-only.
 AI_SUPPORT_RANGE = (3, 6)
 
 # ASSUMPTION (R6): exactly this many item sets per exam.
@@ -79,15 +83,13 @@ STIMULUS_TYPES = tuple(STIMULUS_MIX)
 STEM_ONLY = "stem-only"
 
 # ASSUMPTION (R6): option orders a slot may plan. `natural-numeric` and `alpha` are natural orders
-# the drafter reaches by choosing distractor values; `fixed` keeps a meaningful order; `free` may
-# be re-balanced.
-OPTION_ORDERS = ("free", "fixed", "natural-numeric", "alpha")
+# the drafter reaches by choosing distractor values; `free` may be re-balanced.
+OPTION_ORDERS = ("free", "natural-numeric", "alpha")
 # DERIVED: the natural orders that `apcy keys check` verifies on the options.
 NATURAL_ORDERS = ("natural-numeric", "alpha")
 # DERIVED: what a drafted item's own `option_order` must say for each slot order.
 ITEM_OPTION_ORDER = {
     "free": "free",
-    "fixed": "fixed",
     "natural-numeric": "fixed",
     "alpha": "fixed",
 }
@@ -98,17 +100,17 @@ KEYS_PER_LETTER = QUESTIONS // len(OPTION_LETTERS)
 KEY_MAX_RUN = 3
 # ASSUMPTION (R6): at most this many runs of exactly KEY_MAX_RUN.
 KEY_MAX_LONG_RUNS = 2
-# ASSUMPTION (R6): a repeating pattern of a period in this range (inclusive) ...
+# ASSUMPTION (R6): no repeating pattern of period p, for p in this range (inclusive), spans at
+# least max(KEY_PERIOD_MIN_SPAN, 2p) consecutive questions (the Keys row of the rules doc).
 KEY_PERIOD_RANGE = (2, 6)
-# ASSUMPTION (R6): ... may not run across this many consecutive questions or more. A pattern only
-# counts as repeating when the window holds two full periods, so for period p the window is the
-# larger of this value and 2 * p.
+# ASSUMPTION (R6): the span in that rule when 2p is smaller (periods 2 to 4).
 KEY_PERIOD_MIN_SPAN = 8
 # ASSUMPTION (R6): any two key grids differ in at least this many positions.
 KEY_GRID_MIN_DISTANCE = 40
 
-# ASSUMPTION (R6): difficulty split (easy, medium, hard) and the tolerance on each count.
+# ASSUMPTION (R6): difficulty split (easy, medium, hard).
 DIFFICULTY_SPLIT = {"easy": 15, "medium": 30, "hard": 15}
+# ASSUMPTION (R6): "about 15/30/15" means each count lies within this many of its target.
 DIFFICULTY_TOLERANCE = 2
 # ASSUMPTION (R6): the first questions may not be hard.
 DIFFICULTY_EARLY = 8
@@ -159,8 +161,10 @@ FRQ_POINTS_TOTAL = 14
 FRQ_VERBS = ("Identify", "Explain", "Describe", "Determine", "Write")
 FRQ_WRITE_VERB = "Write"
 FRQ_SKILL_CATEGORIES = (2, 3)
-# RULING (R3): points per lettered part (inclusive) and the split used by the standard exams.
+# RULING (R3): exams are `exam-1` to `exam-5` (the fixture namespace is `fx-exam-1` to
+# `fx-exam-5`); the FRQ rules below apply by exam number. Points per lettered part (inclusive)
+# and the split used by the standard exams.
 FRQ_PART_POINTS = (2, 4)
 FRQ_STANDARD_SPLIT = (2, 2, 3, 3, 4)
-FRQ_STANDARD_EXAMS = ("exam-1", "exam-2", "exam-3")
-FRQ_VARIED_EXAMS = ("exam-4", "exam-5")
+FRQ_STANDARD_EXAMS = (1, 2, 3)
+FRQ_VARIED_EXAMS = (4, 5)

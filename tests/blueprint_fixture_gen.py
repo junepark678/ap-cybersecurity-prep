@@ -3,7 +3,7 @@
 Run `uv run python tests/blueprint_fixture_gen.py --write` after changing a rule value in
 tools/apcy/blueprint_constants.py. A test keeps the committed files equal to this output.
 
-The fixture batch is two exams, `exam-1` (standard FRQ split) and `exam-4` (a different split),
+The fixture batch is two exams, `fx-exam-1` (standard FRQ split) and `fx-exam-4` (another split),
 planned over a small fixture index of 40 LOs. Every value is invented; the ids follow the
 framework's id patterns but need not exist in specs/framework/.
 """
@@ -33,7 +33,7 @@ LOS_PER_TOPIC = {
 EKS_PER_LO = 3
 
 EXAMS: dict[str, dict[str, Any]] = {
-    "exam-1": {
+    "fx-exam-1": {
         "units": {"1": 6, "2": 10, "3": 14, "4": 14, "5": 16},
         "skills": {
             "1.A": 6,
@@ -67,9 +67,9 @@ EXAMS: dict[str, dict[str, Any]] = {
         },
         "difficulty": {"easy": 15, "medium": 30, "hard": 15},
         "hard_per_quarter": [4, 4, 4, 3],
-        "orders": {"natural-numeric": 6, "alpha": 3, "fixed": 3},
+        "orders": {"natural-numeric": 6, "alpha": 3},
     },
-    "exam-4": {
+    "fx-exam-4": {
         "units": {"1": 5, "2": 10, "3": 15, "4": 14, "5": 16},
         "skills": {
             "1.A": 5,
@@ -103,12 +103,12 @@ EXAMS: dict[str, dict[str, Any]] = {
         },
         "difficulty": {"easy": 14, "medium": 32, "hard": 14},
         "hard_per_quarter": [3, 4, 4, 3],
-        "orders": {"natural-numeric": 5, "alpha": 4, "fixed": 2},
+        "orders": {"natural-numeric": 5, "alpha": 4},
     },
 }
 
 FRQS: dict[str, dict[str, Any]] = {
-    "exam-1": {
+    "fx-exam-1": {
         "device": "school-web-server",
         "sources": ["log", "table", "excerpt", "scenario", "figure"],
         "parts": [  # part, sub, verb, skill, lo, source refs
@@ -121,7 +121,7 @@ FRQS: dict[str, dict[str, Any]] = {
         ],
         "points_split": [2, 2, 3, 3, 4],
     },
-    "exam-4": {
+    "fx-exam-4": {
         "device": "retail-database-host",
         "sources": ["log", "table", "message", "excerpt", "scenario", "figure"],
         "parts": [
@@ -149,7 +149,10 @@ def fixture_index() -> dict[str, Any]:
                 los.append({"id": lo, "essential_knowledge": eks})
             topics.append({"id": f"{unit}.{topic_number}", "learning_objectives": los})
         units.append({"id": unit, "topics": topics})
-    return {"schema_version": 1, "units": units}
+    skills = [
+        {"id": f"{category}.{letter}"} for category in range(1, 5) for letter in K.SKILL_LETTERS
+    ]
+    return {"schema_version": 1, "units": units, "skills": skills}
 
 
 def _vocab() -> dict[str, list[str]]:
@@ -206,8 +209,6 @@ def _plan_exam(name: str, config: dict[str, Any], rng: random.Random) -> list[di
 
     labels = [skill for skill, count in config["skills"].items() for _ in range(count)]
     rng.shuffle(labels)
-    ai_numbers = rng.sample(range(1, K.QUESTIONS + 1), len(config["ai"]))
-    ai = dict(zip(ai_numbers, config["ai"], strict=True))
 
     stimulus: dict[int, str] = {}
     left = dict(config["mix"])
@@ -219,6 +220,10 @@ def _plan_exam(name: str, config: dict[str, Any], rng: random.Random) -> list[di
     rng.shuffle(rest)
     for number, kind in zip(free_numbers, rest, strict=True):
         stimulus[number] = kind
+
+    # AI-support questions have an exhibit: the stimulus is the AI tool's output.
+    backed = [n for n in range(1, K.QUESTIONS + 1) if stimulus[n] != K.STEM_ONLY]
+    ai = dict(zip(rng.sample(backed, len(config["ai"])), config["ai"], strict=True))
 
     difficulty: dict[int, str] = {}
     size = K.DIFFICULTY_QUARTER

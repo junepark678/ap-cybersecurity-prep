@@ -221,18 +221,44 @@ def reading_mean_violations(loads: dict[str, int]) -> list[Violation]:
 
 # -- natural option order --------------------------------------------------------------------------
 
-_NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)*")
+_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*(?:\.\d+)*|\.\d+)")
+_GROUPED = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?")
+_PLAIN = re.compile(r"\d+(?:\.\d+)?|\.\d+")
+_UNIT = re.compile(r"\s*([A-Za-z%]+)")
+
+
+def parse_option_number(text: str) -> tuple[tuple[float, ...] | None, str, str]:
+    """Read the one number of an option as (value, unit, problem).
+
+    An option holds exactly one number: plain (`443`, `.9`, `0.5`), with thousands groups of three
+    (`1,024`), or a dotted address or version (`10.0.0.1`, compared part by part). The unit is the
+    word that follows it (`bytes`, `%`), if any. Anything else is ambiguous and gets a problem
+    text: no number, several numbers, a comma that is not a thousands group, or a sign.
+    """
+    tokens = list(_NUMBER.finditer(text))
+    if not tokens:
+        return None, "", "has no number"
+    if len(tokens) > 1:
+        return None, "", f"has {len(tokens)} numbers"
+    match = tokens[0]
+    token = match.group(0)
+    if token[0] in "+-":
+        return None, "", f"has a signed number {token!r}"
+    if "," in token and not _GROUPED.fullmatch(token):
+        return None, "", f"has the ambiguous number {token!r}"
+    token = token.replace(",", "")
+    if token.count(".") > 1:
+        value = tuple(float(part) for part in token.split("."))
+    elif _PLAIN.fullmatch(token):
+        value = (float(token),)
+    else:
+        return None, "", f"has the ambiguous number {match.group(0)!r}"
+    after = _UNIT.match(text[match.end() :])
+    return value, (after.group(1).casefold() if after else ""), ""
 
 
 def numeric_value(text: str) -> tuple[float, ...] | None:
-    """The first number in an option; a dotted address or version becomes a tuple of parts."""
-    match = _NUMBER.search(text)
-    if match is None:
-        return None
-    token = match.group(0).replace(",", "")
-    return (
-        tuple(float(part) for part in token.split(".")) if token.count(".") > 1 else (float(token),)
-    )
+    return parse_option_number(text)[0]
 
 
 def option_texts(item: dict[str, Any]) -> dict[str, str]:
@@ -240,22 +266,53 @@ def option_texts(item: dict[str, Any]) -> dict[str, str]:
     return {letter: blocks_text(options.get(letter)).strip() for letter in K.OPTION_LETTERS}
 
 
+_BARE_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*(?:\.\d+)*|\.\d+)(?:\s*[A-Za-z%]{1,8})?")
+
+
+def all_numeric(item: dict[str, Any]) -> bool:
+    """True when every option is only a number, optionally followed by a short unit."""
+    texts = option_texts(item)
+    return all(_BARE_NUMBER.fullmatch(text) for text in texts.values())
+
+
 def natural_order_violations(where: str, item: dict[str, Any], order: str) -> list[Violation]:
     texts = option_texts(item)
     shown = ", ".join(f"{letter}={text!r}" for letter, text in texts.items())
-    if order == "natural-numeric":
-        values = {letter: numeric_value(text) for letter, text in texts.items()}
-        missing = [letter for letter, value in values.items() if value is None]
-        if missing:
+    if order == "free":
+        if all_numeric(item):
             return [
                 Violation(
                     "natural order",
                     where,
-                    f"no number in option {', '.join(missing)}",
-                    "a number in every option of a natural-numeric item",
+                    shown,
+                    "natural-numeric for options that are all numbers",
+                    "the slot says free; request a slot change to natural-numeric",
                 )
             ]
-        ordered = [values[letter] for letter in K.OPTION_LETTERS]
+        return []
+    if order == "natural-numeric":
+        parsed = {letter: parse_option_number(text) for letter, text in texts.items()}
+        problems = [f"option {letter} {p[2]}" for letter, p in parsed.items() if p[2]]
+        if problems:
+            return [
+                Violation(
+                    "natural order",
+                    where,
+                    "; ".join(problems),
+                    "one unambiguous number in every option of a natural-numeric item",
+                )
+            ]
+        units = {p[1] for p in parsed.values()}
+        if len(units) > 1:
+            return [
+                Violation(
+                    "natural order",
+                    where,
+                    f"mixed units {sorted(units)}",
+                    "one unit across the options of a natural-numeric item",
+                )
+            ]
+        ordered = [parsed[letter][0] for letter in K.OPTION_LETTERS]
         if any(a >= b for a, b in zip(ordered, ordered[1:], strict=False)):
             return [
                 Violation(
@@ -320,6 +377,7 @@ def conform(
         }
         compared["stimulus_type"] = derived
         compared["option_order"] = item.get("option_order")
+        compared["ek"] = sorted(item["ek"]) if isinstance(item.get("ek"), list) else item.get("ek")
         compared["key"] = item.get("key")
         for name, measured in compared.items():
             if name == "stimulus_type" and derived is None:
@@ -328,6 +386,8 @@ def conform(
                 limit, source = slot["planned_key"], "planned_key"
             elif name == "option_order":
                 limit, source = K.ITEM_OPTION_ORDER[slot["option_order"]], "option_order"
+            elif name == "ek":
+                limit, source = sorted(slot["ek"]), "ek"
             else:
                 limit, source = slot[name], name
             if measured != limit:
@@ -345,6 +405,8 @@ def conform(
                         note,
                     )
                 )
+        if slot["option_order"] == "free":
+            found += natural_order_violations(label, item, "free")
     empty = sorted(set(slots) - set(exam.items))
     if complete:
         for number in empty:
@@ -385,14 +447,19 @@ def keys_check(
         for number in sorted(exam.items):
             item = exam.items[number]
             label = item_label(exam, number)
-            key = item.get("key")
             slot = slots.get(number)
+            if slot is None:
+                found.append(
+                    Violation(
+                        "slot match (slot)", label, f"question {number}", "a slot in the blueprint"
+                    )
+                )
+                continue
+            key = item.get("key")
             if key not in tuple(K.OPTION_LETTERS):
                 found.append(Violation("key letter", label, repr(key), "one of A, B, C, D"))
                 continue
             keys[number] = key
-            if slot is None:
-                continue
             if key != slot["planned_key"]:
                 note = NATURAL_ORDER_HINT if slot["option_order"] in K.NATURAL_ORDERS else ""
                 found.append(
@@ -404,15 +471,12 @@ def keys_check(
                         note,
                     )
                 )
-            if slot["option_order"] in K.NATURAL_ORDERS:
-                found += natural_order_violations(label, item, slot["option_order"])
+            found += natural_order_violations(label, item, slot["option_order"])
         grid = make_grid(keys)
         grids.append(grid)
+        # Sets come from every planned slot, so a question not drafted yet stays a gap.
         found += grid_violations(
-            exam.name,
-            grid,
-            {n: item.get("set_id") for n, item in exam.items.items()},
-            complete,
+            exam.name, grid, {n: slot["set_id"] for n, slot in slots.items()}, complete
         )
         missing = K.QUESTIONS - len(keys)
         if complete and missing:

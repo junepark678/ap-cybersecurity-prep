@@ -7,6 +7,7 @@ docs/drafting/blueprint-rules.md. Every violation names its rule, the measured v
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from itertools import combinations
@@ -17,7 +18,7 @@ from apcy import blueprint_constants as K
 from apcy.framework import _children, _text
 from apcy.keyrules import Grid, distance_violations, grid_violations, make_grid
 from apcy.rulelib import Violation, check_range, span
-from apcy.schemas import schema_errors
+from apcy.schemas import _leaf, format_path, validator
 from apcy.yamlio import LoadError, load_yaml
 
 FRAMEWORK_DIR = Path("specs/framework")
@@ -37,6 +38,14 @@ class Index:
     topic_unit: dict[str, str] = field(default_factory=dict)
     lo_topic: dict[str, str] = field(default_factory=dict)
     ek_lo: dict[str, str] = field(default_factory=dict)
+    skills: set[str] = field(default_factory=set)
+
+
+def _read_skills(data: Any, index: Index) -> None:
+    for skill in _children(data if isinstance(data, dict) else {}, "skills"):
+        skill_id = _text(skill.get("id"))
+        if skill_id is not None:
+            index.skills.add(skill_id)
 
 
 def _read_unit(data: Any, index: Index) -> None:
@@ -67,11 +76,21 @@ def read_index(path: Path) -> Index:
             unit_file = path / f"unit-{number}.yaml"
             if unit_file.exists():
                 _read_unit(load_yaml(unit_file), index)
+        if (path / "skills.yaml").exists():
+            _read_skills(load_yaml(path / "skills.yaml"), index)
     else:
         data = load_yaml(path)
         for unit in _children(data if isinstance(data, dict) else {}, "units"):
             _read_unit(unit, index)
+        _read_skills(data, index)
     return index
+
+
+def valid_skill(index: Index, skill: str) -> bool:
+    """A skill id of the index; without skill ids in the index, any category 1-4 and letter A-D."""
+    if index.skills:
+        return skill in index.skills
+    return len(skill) == 3 and skill[0] in "1234" and skill[2] in K.SKILL_LETTERS
 
 
 def default_index_path() -> Path:
@@ -84,20 +103,65 @@ def default_index_path() -> Path:
 # -- loading ---------------------------------------------------------------------------------------
 
 
+_UNEXPECTED = re.compile(r"\((.*?) (?:was|were) unexpected\)")
+
+
+def _shorten(value: Any) -> str:
+    text = repr(value)
+    return text if len(text) <= 60 else text[:57] + "..."
+
+
+def schema_violations(path: Path, name: str, data: Any) -> list[Violation]:
+    """Schema failures as rule diagnostics: the rule `schema`, the measured value and the limit."""
+    if isinstance(data, dict) and "schema_version" in data and data["schema_version"] != 1:
+        return [
+            Violation("schema", f"{path} schema_version", _shorten(data["schema_version"]), "1")
+        ]
+    found: list[Violation] = []
+    for error in validator(name).iter_errors(data):
+        leaf = _leaf(error) if error.validator in ("anyOf", "oneOf") else error
+        where = f"{path} {format_path(list(leaf.absolute_path) or list(error.absolute_path))}"
+        kind = leaf.validator
+        if kind == "required":
+            instance = leaf.instance if isinstance(leaf.instance, dict) else {}
+            for field_name in leaf.validator_value:
+                if field_name not in instance:
+                    found.append(
+                        Violation("schema", f"{where}.{field_name}", "absent", "a required field")
+                    )
+            continue
+        if kind == "additionalProperties":
+            match = _UNEXPECTED.search(leaf.message)
+            extra = match.group(1) if match else _shorten(leaf.instance)
+            found.append(
+                Violation("schema", where, f"unknown field {extra}", "documented fields only")
+            )
+            continue
+        limit = f"{kind} {_shorten(leaf.validator_value)}"
+        found.append(Violation("schema", where, _shorten(leaf.instance), limit))
+    found.sort(key=str)
+    return list(dict.fromkeys(found))
+
+
 def load_vocab(path: Path) -> tuple[dict[str, list[str]] | None, list[str]]:
-    errors: list[str] = []
     try:
         data = load_yaml(path)
     except LoadError as error:
         return None, [str(error)]
-    problems = schema_errors("blueprint-vocab", data)
-    errors += [f"{path}: {where}: {message}" for where, message in problems]
+    problems = schema_violations(path, "blueprint-vocab", data)
+    errors = [str(v) for v in problems]
     if problems:
         return None, errors
     if set(data["stimulus_type"]) != set(K.STIMULUS_TYPES):
         errors.append(
-            f"{path}: stimulus_type: lists {sorted(data['stimulus_type'])}, "
-            f"blueprint_constants.STIMULUS_MIX has {sorted(K.STIMULUS_TYPES)}"
+            str(
+                Violation(
+                    "vocabulary",
+                    f"{path} stimulus_type",
+                    str(sorted(data["stimulus_type"])),
+                    f"the stimulus mix types {sorted(K.STIMULUS_TYPES)}",
+                )
+            )
         )
     return data, errors
 
@@ -107,20 +171,55 @@ def load_blueprint(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
         data = load_yaml(path)
     except LoadError as error:
         return None, [str(error)]
-    problems = [
-        f"{path}: {where}: {message}" for where, message in schema_errors("blueprint", data)
-    ]
+    problems = [str(v) for v in schema_violations(path, "blueprint", data)]
     return (None if problems else data), problems
 
 
 def blueprint_files(paths: list[Path]) -> list[Path]:
     found: list[Path] = []
     for path in paths:
-        found += sorted(path.glob("exam-*.yaml")) if path.is_dir() else [path]
+        found += sorted(path.glob("*exam-*.yaml")) if path.is_dir() else [path]
     return found
 
 
 # -- helpers ---------------------------------------------------------------------------------------
+
+
+def exam_number(exam: str) -> int | None:
+    """The number of `exam-N` or `fx-exam-N` (N from 1 to 5), otherwise None."""
+    match = re.fullmatch(K.EXAM_ID_PATTERN, exam)
+    return int(match.group(1)) if match else None
+
+
+def membership_violations(names: list[str], expected: int) -> list[Violation]:
+    """Exam ids of a batch: valid, unique, one namespace, and no more than `expected`."""
+    found: list[Violation] = []
+    fx = K.FIXTURE_PREFIX
+    ids = f"exam-1 to exam-{K.EXAMS} (fixtures: {fx}exam-1 to {fx}exam-{K.EXAMS})"
+    for name in names:
+        if exam_number(name) is None:
+            found.append(Violation("exam ids", name, name, ids))
+    for name, count in sorted(Counter(names).items()):
+        if count > 1:
+            found.append(Violation("exam ids", name, f"{count} blueprints", "one per exam id"))
+    namespaces = {name.startswith(K.FIXTURE_PREFIX) for name in names}
+    if len(namespaces) > 1:
+        found.append(
+            Violation("exam ids", "batch", "fixture and real exam ids together", "one namespace")
+        )
+    if expected > K.EXAMS:
+        found.append(Violation("exam ids", "batch", f"--exams {expected}", f"at most {K.EXAMS}"))
+    if len(names) > expected:
+        found.append(
+            Violation("exam ids", "batch", f"{len(names)} blueprints", f"at most {expected}")
+        )
+    if expected == K.EXAMS and len(set(names)) == expected:
+        numbers = sorted(n for n in map(exam_number, names) if n is not None)
+        if numbers != list(range(1, K.EXAMS + 1)):
+            found.append(
+                Violation("exam ids", "batch", f"numbers {numbers}", f"numbers 1 to {K.EXAMS}")
+            )
+    return found
 
 
 def _skill_category(slot: dict[str, Any]) -> int:
@@ -166,6 +265,8 @@ def check_exam(
     exam = bp["exam"]
     slots: list[dict[str, Any]] = bp["slots"]
     found: list[Violation] = []
+    if exam_number(exam) is None:
+        found += membership_violations([exam], K.EXAMS)
 
     numbers = sorted(slot["number"] for slot in slots)
     if numbers != list(range(1, K.QUESTIONS + 1)):
@@ -182,7 +283,9 @@ def check_exam(
     found += _unit_and_topic_rules(exam, slots, index)
     found += _skill_rules(exam, bp, slots)
 
-    ai_count = sum(1 for slot in slots if slot["ai_support"] != "none")
+    ai_count = sum(
+        1 for slot in slots if slot["ai_support"] != "none" and slot["stimulus_type"] != K.STEM_ONLY
+    )
     found += check_range("AI-support count", exam, ai_count, *K.AI_SUPPORT_RANGE)
 
     found += _set_rules(exam, slots)
@@ -229,9 +332,9 @@ def _index_rules(exam: str, slots: list[dict[str, Any]], index: Index) -> list[V
         for ek in slot["ek"]:
             if index.ek_lo.get(ek) != lo:
                 found.append(Violation("index", where, f"EK {ek}", f"an EK under LO {lo}"))
-        if slot["skill"][2] not in K.SKILL_LETTERS:
+        if not valid_skill(index, slot["skill"]):
             found.append(
-                Violation("index", where, f"skill {slot['skill']}", f"letter in {K.SKILL_LETTERS}")
+                Violation("index", where, f"skill {slot['skill']}", f"a skill of {index.source}")
             )
     return found
 
@@ -509,7 +612,9 @@ def check_frq(exam: str, frq: dict[str, Any], index: Index) -> list[Violation]:
             found.append(
                 Violation("FRQ verb", name, part["verb"], f"one of {', '.join(K.FRQ_VERBS)}")
             )
-        if int(part["skill"][0]) not in K.FRQ_SKILL_CATEGORIES:
+        if not valid_skill(index, part["skill"]):
+            found.append(Violation("FRQ skill", name, part["skill"], f"a skill of {index.source}"))
+        elif int(part["skill"][0]) not in K.FRQ_SKILL_CATEGORIES:
             found.append(
                 Violation(
                     "FRQ skill",
@@ -555,9 +660,10 @@ def check_frq(exam: str, frq: dict[str, Any], index: Index) -> list[Violation]:
             Violation("FRQ points", where, f"total {sum(split)}", f"total {K.FRQ_POINTS_TOTAL}")
         )
     standard = list(K.FRQ_STANDARD_SPLIT)
-    if exam in K.FRQ_STANDARD_EXAMS and split != standard:
+    number = exam_number(exam)
+    if number in K.FRQ_STANDARD_EXAMS and split != standard:
         found.append(Violation("FRQ split", where, str(split), f"the standard split {standard}"))
-    if exam in K.FRQ_VARIED_EXAMS and split == standard:
+    if number in K.FRQ_VARIED_EXAMS and split == standard:
         found.append(Violation("FRQ split", where, str(split), f"a split other than {standard}"))
     return found
 
@@ -571,10 +677,9 @@ def check_batch(
     """Rules across blueprints. Rules that need the whole batch run when `expected` exams exist."""
     found: list[Violation] = []
     names = [bp["exam"] for bp in exams]
-    for name, count in sorted(Counter(names).items()):
-        if count > 1:
-            found.append(Violation("exam ids", name, f"{count} blueprints", "one per exam id"))
-    complete = len(exams) == expected
+    member_problems = membership_violations(names, expected)
+    found += member_problems
+    complete = len(exams) == expected and not member_problems
     all_slots = [(bp["exam"], slot) for bp in exams for slot in bp["slots"]]
 
     for first, second in combinations(exams, 2):
@@ -728,37 +833,37 @@ def _frq_batch(exams: list[dict[str, Any]]) -> list[Violation]:
             found.append(
                 Violation("FRQ concept", pair, f"shared {shared}", "no concept in two FRQs")
             )
+    by_number = {exam_number(name): name for name in by_name}
     signatures = {name: mapping_signature(frq) for name, frq in by_name.items()}
     for varied in K.FRQ_VARIED_EXAMS:
         for other in (*K.FRQ_STANDARD_EXAMS, *K.FRQ_VARIED_EXAMS):
             if (
-                other in signatures
-                and varied in signatures
+                other in by_number
+                and varied in by_number
                 and (other in K.FRQ_STANDARD_EXAMS or other > varied)
-                and signatures[other] == signatures[varied]
+                and signatures[by_number[other]] == signatures[by_number[varied]]
             ):
                 found.append(
                     Violation(
                         "FRQ source mapping",
-                        f"{other} and {varied}",
-                        f"both map {list(signatures[varied])}",
+                        f"{by_number[other]} and {by_number[varied]}",
+                        f"both map {list(signatures[by_number[varied]])}",
                         "a different mapping of source kinds to parts",
                     )
                 )
     for first, second in combinations(K.FRQ_VARIED_EXAMS, 2):
-        if (
-            first in by_name
-            and second in by_name
-            and by_name[first]["points_split"] == by_name[second]["points_split"]
-        ):
-            found.append(
-                Violation(
-                    "FRQ split",
-                    f"{first} and {second}",
-                    f"both {by_name[first]['points_split']}",
-                    "different splits",
+        if first in by_number and second in by_number:
+            split_a = by_name[by_number[first]]["points_split"]
+            split_b = by_name[by_number[second]]["points_split"]
+            if split_a == split_b:
+                found.append(
+                    Violation(
+                        "FRQ split",
+                        f"{by_number[first]} and {by_number[second]}",
+                        f"both {split_a}",
+                        "different splits",
+                    )
                 )
-            )
     return found
 
 

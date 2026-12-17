@@ -92,8 +92,15 @@ def check_command(argv: list[str]) -> int:
 def conform_command(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="apcy blueprint conform")
     _drafted_args(parser)
+    parser.add_argument(
+        "--exams", type=int, default=K.EXAMS, help="exams in a full batch (default 5)"
+    )
     arguments = parser.parse_args(argv)
     pairs, problems = _load_pairs(arguments)
+    if len(pairs) > arguments.exams:
+        problems.append(
+            str(Violation("exam ids", "batch", f"{len(pairs)} exams", f"at most {arguments.exams}"))
+        )
     loads: dict[str, int] = {}
     for exam, blueprint in pairs:
         violations, warnings = conform(exam, blueprint, arguments.complete)
@@ -101,8 +108,10 @@ def conform_command(argv: list[str]) -> int:
         for warning in warnings:
             print(f"warning: {warning}")
         loads[exam.name] = reading_load(exam)
-    if arguments.complete:
+    if arguments.complete and len(pairs) == arguments.exams:
         problems += [str(v) for v in reading_mean_violations(loads)]
+    elif arguments.complete and len(pairs) < arguments.exams:
+        print(f"notice: {len(pairs)} of {arguments.exams} exams: reading-load mean not checked")
     return _report("apcy blueprint conform", problems, f" ({len(pairs)} exam(s))")
 
 
