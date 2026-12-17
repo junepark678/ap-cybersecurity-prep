@@ -1,0 +1,33 @@
+schema_version: 1
+id: exam-3-s04
+exam: exam-3
+title: Glassmoth Editions triage memo
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Event desk
+  body:
+  - type: paragraph
+    text: Within seconds a trained AI marked unusual exports “likely hostile” and routine saves
+      “likely harmless.” Analysts take suspected threats first.
+- type: excerpt
+  title: Byline proposal
+  body:
+  - type: paragraph
+    text: Bylines must retain letters, spaces and hyphens. The application wraps text in double
+      quotes and uses semicolons to separate entries. Use a cleaned value without either of
+      those marks. The AI suggests “Delete punctuation.”
+- type: excerpt
+  title: Order policy
+  body:
+  - type: paragraph
+    text: Check page references for whole numbers before indexing a book. New references pass
+      that check before indexing. Imported references go from an editable text field to the
+      index builder, which checks the length of the finished index.
+- type: excerpt
+  title: Export alert
+  body:
+  - type: paragraph
+    text: When staff saw the alert, one private draft had reached an outsider. Two more were
+      queued and could still be canceled. The AI reported, “Immediate review can still protect
+      all three drafts from disclosure.”

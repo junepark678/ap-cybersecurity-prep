@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q26
+exam: exam-4
+number: 26
+set_id: exam-4-s02
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.4
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-4-s02
+stem:
+- type: paragraph
+  text: Which weakness accounts for the model repeating the altered hours while disconnected?
+options:
+  A:
+  - type: paragraph
+    text: The model fetches the latest version of each altered page when answering.
+  B:
+  - type: paragraph
+    text: A change in the wording of the request led the model to different hours.
+  C:
+  - type: paragraph
+    text: The model learned the schedule from the correction made before the update.
+  D:
+  - type: paragraph
+    text: The model learned false claims from pages included in its training data.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The model repeats the hours without access to current pages.
+  B: The question remained the same in the two tests.
+  C: The correction came after the snapshot used for training.
+  D: The altered pages entered training before the model began repeating the claim.
+misconception_tags:
+- live-lookup-assumed
+- new-prompt-assumed
+- update-date-as-source-date
+explanation:
+- type: paragraph
+  text: False information in training material can reappear in later responses without a live
+    lookup. The May 3 snapshot captured the false hours before the May 4 correction. The May 6
+    update used that older copy. The question stayed the same in both offline tests.
+difficulty: medium
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: polluted-training-sources
+  evidence_kind: message-body
+  direction: forward
+scenario: fernpocket-advisory
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q38
+exam: exam-5
+number: 38
+set_id: exam-5-s03
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.6
+- 2.1.A.8
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-5-s03
+stem:
+- type: paragraph
+  text: How do the two notices pressure readers in different ways?
+options:
+  A:
+  - type: paragraph
+    text: The offer suggests scarce places. The permit notice creates urgency about a deadline.
+  B:
+  - type: paragraph
+    text: The offer creates deadline pressure. The permit notice suggests a shortage of permits.
+  C:
+  - type: paragraph
+    text: Both suggest a shortage, one of training places and the other of parking permits.
+  D:
+  - type: paragraph
+    text: Both create urgency through cutoff dates, one for training and one for parking.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A small remaining supply creates scarcity, while a time limit tied to a loss creates urgency.
+  B: The offer gives a count and the permit notice gives a date, the reverse of this reading.
+  C: The permit notice says nothing about the number of permits available.
+  D: The training offer gives no cutoff date.
+misconception_tags:
+- reversed-pressure
+- deadline-as-supply
+- scarcity-as-time
+explanation:
+- type: paragraph
+  text: Three remaining places create pressure through scarcity without setting a deadline.
+    The permit notice creates urgency by tying a loss to Friday's deadline without claiming
+    a shortage. Reversing the cues or assigning the same cue to both overlooks that difference.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: scarcity-versus-urgency-effects
+  evidence_kind: message-body
+  direction: consequence
+scenario: rivermint-sign-in
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

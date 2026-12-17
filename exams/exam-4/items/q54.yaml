@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-4-q54
+exam: exam-4
+number: 54
+set_id: exam-4-s05
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.4
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-4-s05
+stem:
+- type: paragraph
+  text: The first policy change retires MD5 and SHA-1. Why do efficient collision methods make these algorithms
+    unsuitable for secure use?
+options:
+  A:
+  - type: paragraph
+    text: Their digests are longer than those of newer algorithms, so files of stored digests grow too
+      large to keep.
+  B:
+  - type: paragraph
+    text: Different inputs can be made to share a digest, so a match no longer reliably shows the expected
+      input.
+  C:
+  - type: paragraph
+    text: Their digests can be decrypted back to the original password by anyone holding the file.
+  D:
+  - type: paragraph
+    text: Their digest length changes with the input, so two digests cannot be compared fairly.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The retirement concerns collisions, not digest size.
+  B: Efficient collision methods let someone produce different inputs with the same digest, which undermines
+    what a match is supposed to show.
+  C: A hash is not decrypted; it is a one-way digest, and collisions are about shared digests, not reversal.
+  D: A hash algorithm always produces output of a fixed length for that algorithm.
+misconception_tags:
+- collision-confused-with-size
+- hash-confused-with-encryption
+- variable-length-assumed
+explanation:
+- type: paragraph
+  text: B is correct. MD5 and SHA-1 are deprecated for secure use because efficient methods exist to cause
+    collisions. When two different inputs can be made to produce the same digest, a matching digest can
+    no longer be trusted to mean the input was the expected one.
+- type: paragraph
+  text: A is wrong because the problem is collisions, not length. C is wrong because a hash is a one-way
+    digest rather than something decrypted. D is wrong because each hash algorithm produces a fixed-length
+    digest.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: deprecated-digest-collision-weakness
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: blueheath-password-incident
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Leaves salt, length and the purpose of storing digests to B(iii) and
+  B(iv).

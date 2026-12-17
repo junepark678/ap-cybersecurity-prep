@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-5-q35
+exam: exam-5
+number: 35
+set_id: exam-5-s03
+unit: '1'
+topic: '1.1'
+lo: 1.1.C
+ek:
+- 1.1.C.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-5-s03
+stem:
+- type: paragraph
+  text: Which loss follows directly from the driver's interaction with the page?
+options:
+  A:
+  - type: paragraph
+    text: A downloaded program gained access to files on the driver's device.
+  B:
+  - type: paragraph
+    text: The outsider received passwords already stored for other websites.
+  C:
+  - type: paragraph
+    text: The legitimate portal replaced the driver's existing password.
+  D:
+  - type: paragraph
+    text: The outsider obtained the sign-in details submitted by the driver.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The report rules out a download.
+  B: The report links the false page to typed data without mentioning other saved passwords.
+  C: The page belonged to an outsider and no real password change is reported.
+  D: The driver entered the two sign-in details into an outsider's imitation page.
+misconception_tags:
+- download-required
+- stored-data-assumed
+- password-automatically-changed
+explanation:
+- type: paragraph
+  text: A counterfeit page can collect what the driver types even without a download. The reported
+    interaction exposes the entered username and password. It gives no evidence of an installed
+    program, extraction of other saved passwords or a change at the real portal.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: counterfeit-sign-in-loss
+  evidence_kind: message-body
+  direction: forward
+scenario: rivermint-sign-in
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,32 @@
+schema_version: 1
+id: exam-1-s04
+exam: exam-1
+title: Barrowmere Archives facilities brief
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Deed vault inspection
+  body:
+  - type: paragraph
+    text: Visitors routinely wander in unattended. The catalog requires a login, but the same
+      confidential deeds lie open beside the scanner. Disclosure of even one deed would seriously
+      harm its owner.
+- type: excerpt
+  title: Equipment proposal
+  body:
+  - type: paragraph
+    text: Record whose badge was used, where and when. Refuse unauthorized badges at the door.
+      Keep the portable scanner secured in its enclosure even during deliveries with the door
+      open.
+- type: excerpt
+  title: Delivery report
+  body:
+  - type: paragraph
+    text: Someone on patrol saw a visitor lifting a wrapped volume and stepped in before it
+      left the vault.
+- type: excerpt
+  title: Digital copy policy
+  body:
+  - type: paragraph
+    text: A staff session inside the vault permits title searches. Reading a scan also requires
+      the archivist's approval for that deed in that session. Leaving the vault ends the session.

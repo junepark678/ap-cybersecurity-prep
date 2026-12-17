@@ -1,0 +1,26 @@
+schema_version: 1
+id: exam-2-s03
+exam: exam-2
+title: Russetwheel Repair switch review
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Alert trial
+  body:
+  - type: paragraph
+    text: Engineers need alerts for any equipment fault and for any outage during a class. The
+      AI assistant proposes a single rule, “Send an alert when a fault occurs during a class.”
+      No specialist has checked the rule.
+- type: excerpt
+  title: Replacement switches
+  body:
+  - type: paragraph
+    text: Enable port security on each active bench connection and disable spare ports. Record
+      both changes. After the move, the east bench is in use and the west bench is spare.
+- type: excerpt
+  title: Shared cycle workshop
+  body:
+  - type: paragraph
+    text: Visitors regularly sit by a live wall jack on an older switch that admits any device
+      at that jack. That network carries repair bookings. An interruption would halt checkouts.
+      The AI assessment says, “Low risk, since visitors cannot reach the locked switch.”

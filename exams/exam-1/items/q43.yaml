@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-1-q43
+exam: exam-1
+number: 43
+set_id: exam-1-s04
+unit: '2'
+topic: '2.1'
+lo: 2.1.G
+ek:
+- 2.1.G.1
+- 2.1.G.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-1-s04
+stem:
+- type: paragraph
+  text: An intruder in the vault gains use of a staff session approved for a sale deed. The
+    worker had approval for a gift deed in an earlier session. What can the intruder do under
+    the digital copy policy?
+options:
+  A:
+  - type: paragraph
+    text: Search titles and read both scans using the worker's two approvals.
+  B:
+  - type: paragraph
+    text: Read the sale scan but search for titles linked to that deed alone.
+  C:
+  - type: paragraph
+    text: Search titles but read neither scan without fresh staff entry.
+  D:
+  - type: paragraph
+    text: Search the catalog for titles and read the sale scan but not the gift scan.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The earlier approval does not carry over to a new session.
+  B: Title searches require a staff session in the vault, with no deed restriction.
+  C: The intruder already has a session with a current sale deed approval.
+  D: The session permits searches and the sale scan, while the separate approval rule still
+    protects the gift scan.
+misconception_tags:
+- approval-carries-over
+- search-requires-approval
+- fresh-entry-assumed
+explanation:
+- type: paragraph
+  text: The intruder can search titles through the active staff session and read the sale scan
+    under its existing approval. The policy puts no deed limit on title searches and calls for
+    no fresh entry. Approval is specific to a deed and session, so the earlier approval for
+    the gift deed has expired. That layer still limits the damage.
+difficulty: hard
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: surviving-access-barrier
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: barrowmere-facilities
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

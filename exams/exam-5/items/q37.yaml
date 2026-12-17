@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-5-q37
+exam: exam-5
+number: 37
+set_id: exam-5-s03
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.1
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-5-s03
+stem:
+- type: paragraph
+  text: Which assessment best reflects the likelihood and extent of harm from the separate dispatch
+    account?
+options:
+  A:
+  - type: paragraph
+    text: Entry is likely. An outsider could delay deliveries by rerouting vans but could not
+      approve refunds.
+  B:
+  - type: paragraph
+    text: Entry is likely. An outsider could approve refunds as well as delay deliveries by
+      changing van routes.
+  C:
+  - type: paragraph
+    text: Entry is likely. An outsider could see delivery addresses but would need approval
+      to change routes.
+  D:
+  - type: paragraph
+    text: Entry is unlikely. A manager would need to approve access before an outsider could
+      change any routes.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Reading addresses is possible, but the same account also permits route changes.
+option_evidence:
+  A: The known password can grant the account's routing privileges, while refunds require a
+    manager.
+  B: The password exposes dispatch rights without adding a manager's privileges.
+  C: Reading addresses is possible, but the same account also permits route changes.
+  D: Manager approval applies to refunds and supplies no additional sign-in check.
+misconception_tags:
+- password-as-admin
+- read-only-assumption
+- manager-as-extra-factor
+explanation:
+- type: paragraph
+  text: The known password is enough for this reachable account. Someone using it can read addresses
+    and change routes, potentially delaying a day's deliveries. A manager's authority applies
+    to refunds. It neither protects the sign-in nor passes to someone using the dispatch account.
+difficulty: hard
+est_seconds: 81
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: password-only-rights
+  evidence_kind: message-body
+  direction: consequence
+scenario: rivermint-sign-in
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam
