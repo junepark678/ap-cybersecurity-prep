@@ -127,9 +127,7 @@ topics:
             source_page: 104
             paraphrase: Unprotected BIOS or UEFI settings expose privileged startup options, such as recovery
               mode or external boot, and can undermine protection for local accounts and passwords.
-            terms:
-              - BIOS
-              - UEFI
+            terms: ["BIOS", "basic input output system (BIOS)", "UEFI", "unified extensible firmware interface (UEFI)"]
             commands: []
             depth: taught
           - id: 4.1.C.4
@@ -182,7 +180,7 @@ topics:
               - high risk
             commands: []
             depth: taught
-            classification: high
+            classification: "High: exploitation could compromise sensitive data or critical operations. The framework's example is an email server missing the update that patches a known critical flaw."
           - id: 4.1.D.3
             source_page: 105
             paraphrase: Weak authentication or a vulnerability with lower odds of exploitation can qualify
@@ -191,7 +189,7 @@ topics:
               - moderate risk
             commands: []
             depth: taught
-            classification: moderate
+            classification: "Moderate: the authentication requirements are weak, or the vulnerability is less likely to be exploited. The framework's example is a remotely managed water-plant pump protected by a username and password with no multifactor authentication."
           - id: 4.1.D.4
             source_page: 105
             paraphrase: A vulnerability typically rates low when exploitation would have little effect. The
@@ -200,7 +198,7 @@ topics:
               - low risk
             commands: []
             depth: taught
-            classification: low
+            classification: "Low: little harm would result even if the vulnerability were exploited. The framework's example is an employee laptop with Telnet port 23 open."
   - id: '4.2'
     title: Authentication
     suggested_skills:
@@ -213,7 +211,7 @@ topics:
         essential_knowledge:
           - id: 4.2.A.1
             source_page: 106
-            paraphrase: A digest has a set size for a given hash function, even when the input sizes differ.
+            paraphrase: "Computing a hash means feeding binary data of any size through a fixed set of steps that yields a binary string of constant length, called the hash, checksum or message digest. The procedure itself is a cryptographic hash function (or message digest function). Well-known examples are MD5, SHA-1, SHA-256, SHA-512, NTHash and RIPEMD-160."
             terms:
               - MD5
               - SHA-1
@@ -232,21 +230,14 @@ topics:
             source_page: 106
             paraphrase: An n-bit digest has 2^n possibilities, so distinct messages must sometimes share one
               digest.
-            terms:
-              - collision
-              - keyspace
+            terms: ["collision"]
             commands: []
             depth: taught
           - id: 4.2.A.3
             source_page: 106
             paraphrase: Cryptographic digests are repeatable and fixed in size for the algorithm. A suitable
               hash makes both finding colliding inputs and recovering an input from its digest impractical.
-            terms:
-              - determinism
-              - preimage resistance
-              - collision resistance
-              - repeatability
-              - fixed length
+            terms: ["collision resistant", "pre-image resistance", "repeatable", "fixed length"]
             commands: []
             depth: taught
           - id: 4.2.A.4
@@ -299,8 +290,7 @@ topics:
             depth: taught
           - id: 4.2.B.3
             source_page: 108
-            paraphrase: Reusing passwords or slight variations across services spreads the harm when credentials
-              are stolen, posted publicly or sold.
+            paraphrase: "Reusing passwords or slight variations across services spreads the harm when credentials are stolen, posted publicly or sold. An adversary going after a particular person's account will often begin by trying credentials that were leaked or stolen."
             terms:
               - credential reuse
             commands: []
@@ -400,7 +390,7 @@ topics:
             depth: taught
       - id: 4.2.D
         source_page: 110
-        paraphrase: Configure login settings that strengthen device security.
+        paraphrase: "Set the sign-in policy options of a device so that its accounts are harder to compromise."
         essential_knowledge:
           - id: 4.2.D.1
             source_page: 110
@@ -488,7 +478,7 @@ topics:
             depth: taught
       - id: 4.3.B
         source_page: 115
-        paraphrase: Explain how anti-malware software limits endpoint harm.
+        paraphrase: "Explain how signature scanning and quarantine by anti-malware software protect a device."
         essential_knowledge:
           - id: 4.3.B.1
             source_page: 115
@@ -794,6 +784,9 @@ open_points:
       - 4.3.D.2
     note: Host firewall rules are said to apply the first match, but the framework never states what happens
       when no rule matches (default action).
+  - ids:
+      - "4"
+    note: "The terms list includes descriptive labels such as device risk and 5–10 stored hashes. When writing a question, describe those ideas in context or use the corresponding framework terminology. Students need not recognize our shorthand."
 not_taught:
   - bcrypt
   - scrypt

@@ -18,20 +18,20 @@ II category list.
 
 | Code | What a student does |
 |---|---|
-| 1.A | Recognize a weakness, threat, or attack and connect it to risk. |
+| 1.A | Tie each weakness, threat or attack method to the risk it generates, both independently and with AI support. |
 | 1.B | Trace the way an adversary could compromise an asset. |
-| 1.C | Judge the chance of harm and the size of the consequences. |
-| 1.D | Record the reasoning behind a risk assessment. |
-| 2.A | Recognize a safeguard and account for its protective effect. |
+| 1.C | Judge the chance of harm and the size of the consequences, both independently and with AI support. |
+| 1.D | Put a risk's rated likelihood and impact on record, both independently and with AI support. |
+| 2.A | Match a safeguard to the way it lowers risk. |
 | 2.B | Choose complementary safeguards for the weaknesses at hand. |
-| 2.C | Judge the effects of a protective strategy. |
-| 2.D | Put a safeguard into effect and record the change. |
-| 3.A | Recognize a monitoring technique and explain its role. |
+| 2.C | Judge what a risk-handling strategy changes, both independently and with AI support. |
+| 2.D | Apply mitigations with a written trail, both independently and with AI support. |
+| 3.A | Match a monitoring technique to the way it reveals an attack. |
 | 3.B | Pick a way to detect suspicious activity in context. |
 | 3.C | Judge the consequences of choosing a detection method. |
-| 3.D | Interpret digital evidence to spot and classify an attack. |
+| 3.D | Read digital evidence, both independently and with AI support, to name the attack it shows. |
 | 4.A | Agree on what the team is trying to accomplish. |
-| 4.B | Allocate work and clarify who owns each responsibility. |
+| 4.B | Settle which team member owns each responsibility. |
 | 4.C | Use AI to support individual contributions or teamwork. |
 | 4.D | Carry out an assigned contribution to the team's work. |
 

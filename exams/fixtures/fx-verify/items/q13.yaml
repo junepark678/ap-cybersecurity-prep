@@ -1,0 +1,84 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q13
+exam: fx-verify
+number: 13
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Placeholder firewall log.
+    rows:
+    - n: 1
+      text: 'Feb 17 18:47:01 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.90 PROTO=UDP PORT=5353'
+    - n: 2
+      text: 'Feb 17 18:47:02 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=203.0.113.9 DST=192.0.2.90 PROTO=TCP PORT=22'
+    - n: 3
+      text: 'Feb 17 18:47:03 gallery kernel: [UFW ALLOW] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.80 PROTO=TCP PORT=80'
+    - n: 4
+      text: 'Feb 17 18:47:04 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=203.0.113.9 DST=192.0.2.90 PROTO=TCP PORT=23'
+    - n: 5
+      text: 'Feb 17 18:47:05 gallery kernel: [UFW ALLOW] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.80 PROTO=TCP PORT=443'
+    - n: 6
+      text: 'Feb 17 18:47:06 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=203.0.113.9 DST=192.0.2.90 PROTO=TCP PORT=25'
+    - n: 7
+      text: 'Feb 17 18:47:07 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.90 PROTO=UDP PORT=123'
+    - n: 8
+      text: 'Feb 17 18:47:08 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=192.0.2.200 DST=192.0.2.90 PROTO=UDP PORT=53'
+stem:
+- type: paragraph
+  text:
+  - 'Which source address appears in the most rows containing '
+  - code: '[UFW BLOCK]'
+  - '?'
+options:
+  A:
+  - type: paragraph
+    text: 198.51.100.44
+  B:
+  - type: paragraph
+    text: 192.0.2.200
+  C:
+  - type: paragraph
+    text: 203.0.113.9
+  D:
+  - type: paragraph
+    text: 192.0.2.90
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: three blocked rows against two for the runner-up.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 13. Option C is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: placeholder-top-source
+  evidence_kind: log
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.top-source
+bank: exam

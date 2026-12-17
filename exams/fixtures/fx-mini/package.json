@@ -135,16 +135,16 @@
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 3. Option A is keyed.",
+            "text": "Only row 1 contains the requested text.",
             "type": "paragraph"
           }
         ],
         "number": 3,
         "option_evidence": {
-          "A": "Placeholder: supported by the placeholder evidence in the stem.",
-          "B": "Placeholder: option B is a placeholder distractor.",
-          "C": "Placeholder: option C is a placeholder distractor.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "Row 1 contains the requested text.",
+          "B": "Row 2 does not contain the requested text.",
+          "C": "Row 3 does not contain the requested text.",
+          "D": "Row 4 does not contain the requested text."
         }
       },
       {
@@ -380,7 +380,7 @@
   },
   "break_minutes": 10,
   "exam": "fx-mini",
-  "exam_hash": "a821b739d0ceb15be1b2aa1699456130c8d9bd7144a1882e090ad9e045cde424",
+  "exam_hash": "b7223522a7b26b4585f15498d4c46312fc2979dcff5e72b7890273c09c42cbfc",
   "schema_version": 1,
   "section1": {
     "directions": [
@@ -505,32 +505,32 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 3.",
+              "text": "1",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 3.",
+              "text": "2",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 3.",
+              "text": "3",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 3.",
+              "text": "4",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Which line of the placeholder log is keyed?",
+            "text": "Which log row contains the text \"placeholder event 1\"?",
             "type": "paragraph"
           }
         ],

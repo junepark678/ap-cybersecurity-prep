@@ -1,0 +1,82 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q14
+exam: fx-verify
+number: 14
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Placeholder authentication log.
+    rows:
+    - n: 1
+      text: 'Feb 17 18:47:00 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4022 ssh2'
+    - n: 2
+      text: 'Feb 17 18:47:10 gallery sshd[6184]: Failed password for admin from 203.0.113.9 port 4023 ssh2'
+    - n: 3
+      text: 'Feb 17 18:47:12 gallery sshd[6190]: Accepted password for kiosk from 198.51.100.7 port 5000 ssh2'
+    - n: 4
+      text: 'Feb 17 18:47:20 gallery sshd[6184]: Failed password for invalid user guest from 203.0.113.9 port 4024 ssh2'
+    - n: 5
+      text: 'Feb 17 18:47:30 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4025 ssh2'
+    - n: 6
+      text: 'Feb 17 18:47:31 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4026 ssh2'
+    - n: 7
+      text: 'Feb 17 18:47:45 gallery sshd[6201]: Failed password for admin from 198.51.100.7 port 5001 ssh2'
+stem:
+- type: paragraph
+  text:
+  - 'Which account has the most rows containing '
+  - code: Failed password
+  - '?'
+options:
+  A:
+  - type: paragraph
+    text: admin
+  B:
+  - type: paragraph
+    text: guest
+  C:
+  - type: paragraph
+    text: kiosk
+  D:
+  - type: paragraph
+    text: root
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: root has three failed rows.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 14. Option D is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: placeholder-top-account
+  evidence_kind: log
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.top-account
+bank: exam

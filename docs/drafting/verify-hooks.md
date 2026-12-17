@@ -1,0 +1,252 @@
+# Verification hooks
+
+Owned by milestone A0.5. This guide is for question drafters. It explains how to prove, by computation, that exactly one printed option of a computable question is correct and that it is the key.
+
+Run it with `uv run apcy verify exams/<exam>` (or a folder of exams). It is also a gate in `make check`, over `exams/fixtures`. Nothing here is shipped in the app: the verifier is build-time tooling in `tools/apcy/verify/`.
+
+## What a hook is
+
+An item's `verification` block says how its key is checked (see `docs/contracts.md`):
+
+```yaml
+verification:
+  kind: computed          # or: none
+  hook: firewall.packet-allowed
+```
+
+- `kind: none, hook: none` marks a **conceptual** question. No script can decide it; reviewers judge it. `apcy verify` lists these items apart and never counts them as verified.
+- `kind: computed` names a hook, `<helper>.<recipe>`. The hook is a Python function that receives the **printed** item and returns one yes/no per option, in printed order (A, B, C, D): does this option satisfy the question's predicate?
+
+The runner then asserts three things: exactly one option satisfies the predicate, it is the one `key` names, and nothing else is needed. A hook never reads a separate answer array. It cannot: the object it receives (`ParsedItem`, `tools/apcy/verify/items.py`) holds the stem, the stimulus blocks and the four options as printed, and no key, explanation or option evidence.
+
+Consequences for drafters:
+
+- Reorder the options and move the key letter; the hook is untouched and still passes. If it fails, the hook (or the question) was reading position instead of content.
+- Change the printed rule table, log or digest and the key is recomputed from the new text. A key can no longer drift away from its stimulus.
+- A computed item whose hook is missing, or names an unknown helper or hook, fails.
+- Two options satisfying the predicate fail as `not unique`. No option satisfying it fails with the key named. A key on the wrong letter fails with the letter the hook selects. Every message names the item id and the file.
+
+## The recipes
+
+A recipe is a hook with a fixed convention for what the question prints. Follow the convention and name the hook; no code is needed. Each row says what the question must print and which option is selected.
+
+| Hook | The question prints | Satisfying option |
+|---|---|---|
+| `firewall.packet-allowed` | a rule table; options are packets `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]` (protocol TCP, UDP or ICMP; port 0-65535) | the packet the table lets through |
+| `firewall.packet-denied` | as above | the packet that is blocked (implicit final deny included) |
+| `firewall.matching-rule` | one packet and a rule table. Use `Rule 4`, `4`, `Implicit deny` or `No rule: implicit deny`. An implicit allow is a readable distractor. | first matching rule, or implicit deny when no rule matches |
+| `permissions.chmod-result` | one start mode and `chmod <mode> <file>`; options are a nine-letter string, a listing, or octal | the mode after the command |
+| `hashes.algorithm-of-digest` | one hex digest; options name algorithms | an algorithm whose digest has that many hex characters |
+| `hashes.length-matches` | the stem names one algorithm; options are hex strings | the string of exactly that digest length |
+| `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
+| `hashes.displayed-equal` / `hashes.displayed-differ` | rows `file - digest`; options name two files | the pair whose displayed digests are equal / differ |
+| `addresses.in-network` / `addresses.outside-network` | the stem gives a prefix or range as its first inline code run; options hold one IPv4 address each | the address inside / outside |
+| `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
+| `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
+| `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
+| `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
+| `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
+| `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
+
+Some points of each convention catch drafters out, so the hooks refuse to guess:
+
+- **Use complete options.** Print each packet without extra commentary. Use a numeric rule number, a whole number for a count and a complete address without leading zeros. The verifier flags unreadable options such as `Rule three`, `3 rows` or `203.0.113.032`.
+- **Give one starting mode and one command.** For `permissions.chmod-result`, print a listing, put the octal value after `mode` or `permissions`, or put it alone on a code-block line. A size such as `1024` bytes cannot supply the mode. When the command omits the user class, print the octal umask if it differs from the default `022`. In `chmod -- -w f`, the `--` ends option processing.
+- **Specify a time window precisely.** Count and frequency recipes accept one inclusive window, such as `between 18:46:00 and 18:48:00 UTC`. Use one calendar day in the selected zone. If rows have nonzero offsets, name the zone so the verifier can convert the times. If the rows omit offsets, omit the zone too. Relative phrases such as “in the first minute” are unsupported. `logs.row-containing` searches the whole log. Choose a string that occurs in exactly one row.
+- **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
+
+A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+## The helpers
+
+The recipes are thin. The computing lives in `tools/apcy/verify/helpers/`, each helper with its own unit tests (`tests/test_verify_helpers.py`). You use them directly when you write a custom hook. One worked example per helper follows; each block runs as part of the test suite, so it stays true.
+
+### firewall
+
+First match wins, in table order; direction, protocol, port or port range, source and destination (address, range, prefix or `ALL`) are all checked; with no match the implicit final decision applies (deny unless you say otherwise). A rule that is fully covered by an earlier one is shadowed. `ALL`, `ANY` and `*` all mean every protocol, port or address; a rule's protocol is TCP, UDP, ICMP or ALL and a packet's is TCP, UDP or ICMP; anything else, and a packet port outside 0-65535, raises `FirewallError`, as does a table row shorter than its header.
+
+```python
+from apcy.verify.helpers import firewall as fw
+
+rules = fw.parse_rule_table(
+    ["Rule", "Action", "Direction", "Protocol", "Port", "Source"],
+    [
+        ["1", "Allow", "Inbound", "TCP", "22", "198.51.100.0/24"],
+        ["2", "Deny", "Inbound", "TCP", "ALL", "ALL"],
+        ["3", "Allow", "Inbound", "TCP", "443", "ALL"],
+        ["4", "Allow", "Inbound", "UDP", "1000-1100", "203.0.113.0 - 203.0.113.63"],
+    ],
+)
+ssh = fw.evaluate(rules, fw.parse_packet("Inbound TCP port 22 from 198.51.100.9"))
+assert ssh.allowed and ssh.rule.number == 1
+https = fw.evaluate(rules, fw.parse_packet("Inbound TCP port 443 from 192.0.2.1"))
+assert not https.allowed and https.rule.number == 2  # rule 3 is shadowed by rule 2
+assert fw.shadowed_rules(rules) == {3: 2}
+edge = fw.evaluate(rules, fw.parse_packet("Inbound UDP port 1100 from 203.0.113.64"))
+assert edge.implicit and not edge.allowed  # one past the range: implicit deny
+```
+
+### permissions
+
+`decode` turns a listing string into owner, group and others (and the special bits). `chmod` applies a numeric or symbolic mode with the same arithmetic as GNU coreutils `chmod`, and the test suite checks it against the system `chmod` (umask 022, files and directories, setuid, setgid and sticky bits) on thousands of random modes. It is not a model of every `chmod` (BSD and macOS differ), and other umasks follow the same rule but are not compared with a real `chmod`. Points that surprise people: with no `who` letter, bits in the umask (default 022) are left alone and `=` clears everything else (`=rw` on 666 gives 644, and `-w` on 666 removes only the owner's write bit); `o=` and `a=` clear the sticky bit (`o=r` on 1777 gives 0774); on a directory a numeric mode of fewer than five digits keeps setuid and setgid.
+
+```python
+from apcy.verify.helpers import permissions as perm
+
+listing = perm.decode("-rw-r-----")
+assert listing.owner.letters == "rw-" and listing.group.letters == "r--"
+assert listing.others.letters == "---" and listing.mode.octal == "640"
+
+after = perm.chmod(listing.mode, "u+x,g+w,o=r")
+assert after.symbolic() == "-rwxrw-r--" and after.octal == "764"
+assert perm.chmod(perm.Mode(0o444), "+w").octal == "644"  # umask 022 protects g and o
+assert perm.chmod(perm.Mode(0o444), "a+w").octal == "666"
+assert perm.chmod(perm.Mode(0o640), "a+X", is_dir=True).octal == "751"
+assert perm.chmod(perm.Mode(0o666), "=rw").octal == "644"  # no who: umask bits only
+assert perm.chmod(perm.Mode(0o1777), "o=r").octal == "774"  # o= clears the sticky bit
+```
+
+### hashes
+
+For `hashes.algorithm-of-digest`, give one supported algorithm per option. A length identifies a candidate only within the printed choices. SHA-256 and SHA3-256 both produce 64 hexadecimal characters. The verifier flags the unsupported SHA3-256 choice so that it cannot silently make SHA-256 the unique answer.
+
+For `hashes.real-digest`, name the algorithm in prose and put the exact input in one inline code span. In a question asking for the SHA-256 digest of `md5-sum`, the entire seven-character string is the input. Avoid inputs that are themselves algorithm names, since the verifier reserves those spans for the algorithm.
+
+Digest sizes for MD5, NTHash, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 (the table is `DIGEST_BITS`; the framework index names MD5, SHA-1, SHA-256, SHA-512 and NTHash; add a row when it names another function), real digests of stated inputs, and equality of displayed digests (case ignored, length must agree).
+
+```python
+from apcy.verify.helpers import hashes as hs
+
+assert [hs.hex_length(name) for name in ("MD5", "SHA-1", "SHA-256")] == [32, 40, 64]
+assert hs.algorithms_for_hex_length(64) == ["sha256"]
+assert hs.digest("SHA-1", "abc") == "a9993e364706816aba3e25717850c26c9cd0d89d"
+assert hs.digests_equal(hs.digest("md5", "one"), hs.digest("md5", "one").upper())
+assert not hs.digests_equal(hs.digest("md5", "one"), hs.digest("sha1", "one"))
+```
+
+### addresses
+
+Prefix and range membership, ends included, plus `ALL` and IPv6.
+
+```python
+from apcy.verify.helpers import addresses as addr
+
+assert addr.in_prefix("198.51.100.127", "198.51.100.64/26")
+assert not addr.in_prefix("198.51.100.128", "198.51.100.64/26")
+assert addr.in_range("203.0.113.31", "203.0.113.16", "203.0.113.31")
+assert addr.AddressSpec.parse("198.51.100.0 - 63").contains("198.51.100.63")
+```
+
+### logs
+
+The families of the calibration profile (`arp_log`, `web_log_compact`, `web_log_combined`, `system_log`, `auth_log`, `firewall_log`) parse into rows; `count_matching` takes a pattern and an inclusive time window; `group_by` counts rows per source address or account. A block's own row number `n` is kept; a printed `7 - ` prefix is accepted too. Web timestamps keep their `+hhmm` offset (a time-of-day window compares the printed clock; a datetime window must carry an offset too), a combined row's quoted request may be anything quoted including `"-"`, addresses are normalised (a malformed one or one with leading zeros is an error) and a firewall port above 65535 is an error. Syslog rows print no year: parse them with `year=2026` before using a datetime window, or the comparison is refused. An account is read from an auth row in a known message shape (`Failed password for [invalid user] x`, `Invalid user x`, `session opened for user x`, `user=x`, sudo's `x : ... COMMAND=`), never from just any word after `for`.
+
+A pattern string is a substring of the whole row, so it can match the wrong field: `404` also counts a row whose byte count is 404. Use `parse_pattern("status=404")` (or `FieldEquals`) to match one parsed field, or `count_status`, which anchors the status after the request.
+
+```python
+from datetime import time
+
+from apcy.verify.helpers import logs as lg
+
+rows = lg.parse_rows(
+    [
+        (1, "Feb 17 18:47:00 gallery sshd[1]: Failed password for root from 203.0.113.9 port 1"),
+        (2, "Feb 17 18:47:10 gallery sshd[1]: Failed password for admin from 203.0.113.9 port 2"),
+        (
+            3,
+            "Feb 17 18:47:30 gallery sshd[1]: Accepted password for kiosk from 198.51.100.7 port 3",
+        ),
+        (4, "Feb 17 18:47:31 gallery sshd[1]: Failed password for root from 203.0.113.9 port 4"),
+    ]
+)
+assert lg.count_matching(rows, "Failed password") == 3
+assert lg.count_matching(rows, "Failed password", (time(18, 47, 10), time(18, 47, 30))) == 1
+failed = lg.select(rows, "Failed password")
+assert lg.top(lg.group_by(failed, "source")) == ["203.0.113.9"]
+assert lg.top(lg.group_by(failed, "account")) == ["root"]
+
+web = lg.parse_rows(
+    [
+        '[17/Feb/2026:18:47:06] "GET /a HTTP/1.1" 404 120',
+        '[17/Feb/2026:18:47:07] "GET /b HTTP/1.1" 200 404',
+    ]
+)
+assert lg.count_matching(web, "404") == 2  # the trap: the byte count matches too
+assert lg.count_matching(web, lg.parse_pattern("status=404")) == 1
+assert lg.count_status(web, 404) == 1
+```
+
+### keys
+
+For `keys.which-key`, describe one sender and one receiver, then ask one affirmative question. For example, “Alice sends an encrypted message to Bob. Which key decrypts the message?” Use one key per option, such as `Bob's private key`. Changing capitalization or the apostrophe does not create a different choice.
+
+Ask about one operation when a key pair is involved. The sender signs with their private key and the recipient verifies with the sender's public key. For confidentiality, the sender encrypts with the recipient's public key and the recipient decrypts with their private key. A symmetric question can ask about both encryption and decryption with the shared key. Hybrid scenarios fall outside this recipe.
+
+```python
+from apcy.verify.helpers import keys as ky
+
+assert ky.asymmetric_key("confidentiality", "encrypt", "Alice", "Bob") == ky.KeyRef("public", "Bob")
+assert ky.asymmetric_key("confidentiality", "decrypt", "Alice", "Bob") == ky.KeyRef(
+    "private", "Bob"
+)
+assert ky.asymmetric_key("signature", "sign", "Alice", "Bob") == ky.KeyRef("private", "Alice")
+assert ky.symmetric_key("decrypt") == ky.KeyRef("shared")
+assert ky.keyspace(10) == 1024
+```
+
+## Writing a hook of your own
+
+When no recipe fits, add one. A hook is a function of the printed item; register it under `<helper>.<recipe>` in the module of the helper it uses (`tools/apcy/verify/hooks/<helper>.py`; a new module must also be imported in `hooks/__init__.py`), and unit-test it.
+
+```python
+from apcy.verify.helpers import firewall as fw
+from apcy.verify.hooks.firewall import rules_of
+from apcy.verify.items import ParsedItem
+from apcy.verify.registry import hook
+
+
+@hook("firewall.first-allowing-rule")
+def first_allowing_rule(item: ParsedItem) -> list[bool]:
+    """Options are rule numbers; the satisfying one is the first rule in the table that allows
+    port 22 (the stem prints no packet)."""
+    rules = rules_of(item)
+    first = next(r.number for r in rules if r.action == "allow" and r.port.contains(22))
+    flags = []
+    for option in item.options:
+        digits = [t for t in option.text.replace(".", " ").split() if t.isdigit()]
+        flags.append(len(digits) == 1 and int(digits[0]) == first)
+    return flags
+```
+
+Rules for a hook:
+
+1. **Read only the printed item.** `item.stem`, `item.stimulus`, `item.options` (printed order), and the conveniences `stem_text`, `printed_text`, `tables()`, `logs()`, `code_blocks()`, `stem_code_runs()`. Do not look up the key or hard-code the answer.
+2. **Judge each option on its content, never on its letter.** The test suite rotates and reverses every fixture item's options and re-verifies.
+3. **Return four real bools** (a list in A to D order, or a mapping from label). Anything else is reported as a broken hook.
+4. **An option you can read but that is wrong is `False`. An option you cannot read at all is a finding**: raise, naming the option and what it should look like (the firewall, address and log recipes do). A silent `False` would let a typo, or the true answer written in a form the parser skips, pass as a wrong distractor. **A question you cannot read is a defect**: raise, with a message that says what the question should print. The runner reports the exception with the item id.
+5. **Make ties loud.** If the question has no unique computed answer (two sources tied for most frequent), raise instead of choosing.
+
+## Reading the output
+
+```
+apcy verify: ok (18 script-verified, 68 conceptual)
+  exams/fixtures/fx-verify: 16 script-verified, 2 conceptual
+conceptual in fx-verify (not script-verified): q17, q18
+```
+
+A failure prints `<file>: verification: <item id>: <message>` and exits 1; the conceptual lines are printed then too. The run also fails when the exam is not whole: no items, a `question_count` that differs from the number of item records, item numbers that are not 1 to N, an unreadable manifest, or an item that refers to a stimulus the exam does not hold. Messages:
+
+| Message | Meaning |
+|---|---|
+| `key is C but the predicate of hook H selects A (wrong key letter)` | the hook is sound; the key letter is wrong |
+| `not unique: options B, D all satisfy the predicate` | the question has two correct answers (or a distractor is correct) |
+| `no option satisfies the predicate ... (key is C)` | the computed answer is not printed as an option |
+| `unknown helper 'x'` / `unknown hook 'h.y'` | the hook name is not registered |
+| `marked computed but no hook is named` | `kind: computed` needs a real hook |
+| `could not evaluate the item: ...` | the question does not print what the hook needs, or is ambiguous |
+| `missing stimulus 'x'` | the item's `stimulus.ref` names no record in `stimuli/` |
+| `manifest says N question(s) but M item record(s) were read` | the exam is incomplete or has stray records |
+
+## Scope
+
+FRQ consistency (earn rules, evidence rows) is not checked here (A0.10). Conceptual correctness belongs to reviewers. The computed items are the ones where a script can say more than a reviewer's eye.
