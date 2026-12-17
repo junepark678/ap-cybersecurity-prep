@@ -15,7 +15,8 @@ stimulus:
   ref: exam-1-s02
 stem:
 - type: paragraph
-  text: Rows 1 to 8 summarize two zones over the same 15 minutes. Which conclusion do these rows support?
+  text: Which zone shows the characteristic warning sign of wireless jamming in rows 1 to 8,
+    and what further evidence is needed to confirm the cause?
 options:
   A:
   - type: paragraph
@@ -48,6 +49,7 @@ option_evidence:
 misconception_tags:
 - absolute-count-over-proportion
 - indicator-treated-as-confirmation
+- partial-outage-as-zone-wide-failure
 explanation:
 - type: paragraph
   text: D is correct. Jamming is indicated when every wireless device in one physical area fails to connect.

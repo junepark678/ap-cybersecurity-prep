@@ -6,6 +6,12 @@ While drafting, run `uv run apcy verify --partial exams/<exam>` on each exam dir
 
 For whole exams, run `uv run apcy verify exams/<exam>` or pass a folder of exams. `make check` verifies the complete fixtures and runs `uv run apcy draft gate` on production drafts. The verifier lives in `tools/apcy/verify/` and runs only at build time.
 
+## Shared event and route exhibits
+
+- `logs.reviewed-misses` compares the stated inclusive alert cutoff with every score and alert flag. Use unique ev-number identifiers, Yes/No flags and Malicious/Benign reviews. The supported assessments discuss two correct alerts, a benign score, exactly one named miss or two named misses.
+- `firewall.unfiltered-route` requires a route table with Yes/No checkpoints at the entrance and catalog link. Each named route must appear once in the options. Either firewall limits floods.
+- `firewall.service-addition` checks a new inbound image delivery against the services and main rules tables. Print destination ports, default deny and a single IPv4 source. The server protocol and port must uniquely identify the service and no existing rule may cover that flow.
+
 ## What a hook is
 
 An item's `verification` block says how its key is checked (see `docs/contracts.md`):
