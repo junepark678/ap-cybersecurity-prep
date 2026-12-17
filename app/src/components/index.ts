@@ -19,3 +19,6 @@ export { SymbolPicker } from './SymbolPicker';
 export { ResponseEditor, detectPlatform, EDITOR_COMMAND_EVENT, EDITOR_SCOPE_ATTRIBUTE, type EditorEvents, type EditorHandle, type EditorMark, type MountEditor, type Platform, type SaveState } from './ResponseEditor';
 export { LineReaderMask, pointed, readerDirection, useLineReader, type LineReaderOptions, type ReaderStart } from './LineReader';
 export { inflate, revealIn, revealShift, revealWithRing, ringExtent } from './reveal';
+export { Segmented, type SegmentedOption, type SegmentedProps } from './Segmented';
+export { Tabs, tabIds, tabPanel, type TabItem } from './Tabs';
+export { Disclosure } from './Disclosure';
