@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-2-q22
+exam: exam-2
+number: 22
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.A
+ek: [5.1.A.1]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Someone steals a detached drive from Russetwheel Repair. Its unencrypted service histories include customer addresses. The shop still has working copies, and the drive holds no account credentials. Which risk should the shop prioritize based on what the thief has?"
+options:
+  A:
+    - type: paragraph
+      text: "Changes to the shop’s active records through the missing copy"
+  B:
+    - type: paragraph
+      text: "Loss of staff access to the remaining service histories"
+  C:
+    - type: paragraph
+      text: "Disclosure of customer details from the stolen drive"
+  D:
+    - type: paragraph
+      text: "Use of a stored password to enter the shop’s system"
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "Loss of a drive could interrupt work if it held the necessary copy. The shop still has usable histories, while customer details remain exposed."
+option_evidence:
+  A: "The detached copy has no connection to the active records."
+  B: "The shop retains working copies, so staff can still consult them."
+  C: "Possession of the unencrypted drive exposes the addresses it contains."
+  D: "The missing media held no account credentials."
+misconception_tags:
+  - detached-copy-controls-original
+  - missing-copy-means-outage
+  - stored-credentials-assumed
+explanation:
+  - type: paragraph
+    text: "The thief has the actual storage medium, and the addresses on it lack encryption at rest. That creates a direct risk of disclosure. Edits on a detached drive cannot change the shop’s working copies. Staff still have their records, and the drive supplied no password for signing in."
+difficulty: medium
+est_seconds: 67
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: unencrypted-media-theft
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: repair-drive-theft
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

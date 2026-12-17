@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q59
+exam: exam-2
+number: 59
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.D
+ek: [5.2.D.5, 5.2.D.7]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        -rwxr-xr-x 1 otern pumptech 848 Jun 10 12:42 pump.sh
+        $ chmod go-x pump.sh
+stem:
+  - type: paragraph
+    text: "A technician runs the command shown after checking the initial Linux file listing. Which nine permission characters should the technician enter in the change record if the command succeeds?"
+options:
+  A:
+    - type: paragraph
+      text: "rwxr--r-x"
+  B:
+    - type: paragraph
+      text: "rwxr--r--"
+  C:
+    - type: paragraph
+      text: "rw-r--r--"
+  D:
+    - type: paragraph
+      text: "rwxr-xr--"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The final x remains here even though o is selected."
+  B: "The initial rwx stays intact and both following r-x groups become r--."
+  C: "Removing the first x changes the owner’s rights even though u is absent."
+  D: "This leaves group execute in place even though g is selected."
+misconception_tags:
+  - remove-group-alone
+  - remove-owner-as-well
+  - remove-others-alone
+explanation:
+  - type: paragraph
+    text: "The first three permission characters belong to the owner. They stay rwx. The letters g and o select the group and others together, so -x removes execute from each of the last two triplets. Leaving either of their x characters in place misses a class, and removing the owner's x would go too far."
+difficulty: medium
+est_seconds: 71
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: symbolic-execute-removal
+  evidence_kind: permission-bits
+  direction: remedy
+scenario: pump-file-access-change
+artifacts: [terminal]
+verification:
+  kind: computed
+  hook: permissions.chmod-result
+bank: exam

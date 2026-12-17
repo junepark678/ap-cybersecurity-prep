@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-2-q04
+exam: exam-2
+number: 4
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Archive encryption profiles"
+      columns: ["Profile","Cipher","Key length"]
+      rows:
+        - ["Current","AES","128 bits"]
+        - ["Proposed","AES","256 bits"]
+stem:
+  - type: paragraph
+    text: "Cinderbay Kilns plans to change its archive profile. Which comparison of the data blocks processed by the two profiles is correct?"
+options:
+  A:
+    - type: paragraph
+      text: "Both profiles process data in 128-bit blocks."
+  B:
+    - type: paragraph
+      text: "Each profile uses blocks as long as its key."
+  C:
+    - type: paragraph
+      text: "Both profiles process data in 256-bit blocks."
+  D:
+    - type: paragraph
+      text: "The proposed profile halves the block length."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The cipher stays AES, which has a fixed 128-bit block size."
+  B: "The key and block lengths coincide in the current profile alone."
+  C: "The proposed key length is 256 bits, but the AES block size is smaller."
+  D: "Increasing the length of the key leaves the block length unchanged."
+misconception_tags:
+  - block-follows-key
+  - longest-key-as-block
+  - inverse-key-block-size
+explanation:
+  - type: paragraph
+    text: "An AES block is 128 bits long in either profile. The current key happens to be the same length as a block. Choosing the longer key neither makes the blocks 256 bits long nor cuts their length in half."
+difficulty: medium
+est_seconds: 54
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: invariant-block-size
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: kiln-archive-profiles
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-1-q06
+exam: exam-1
+number: 6
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.4]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        OpenSSL recovery worksheet
+        Input     seal.bin    (encrypted)
+        Output    folios.pdf
+        openssl enc -aes-128-cbc ___ -in seal.bin -k [hidden] -out folios.pdf
+stem:
+  - type: paragraph
+    text: "Barrowmere Archives needs a readable copy of a sealed document. The worksheet masks the password. Which entry completes the operation field in the command?"
+options:
+  A:
+    - type: paragraph
+      text: "Enter -e in the blank field."
+  B:
+    - type: paragraph
+      text: "Enter -out in the blank field."
+  C:
+    - type: paragraph
+      text: "Enter -in in the blank field."
+  D:
+    - type: paragraph
+      text: "Enter -d in the blank field."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The -e option encrypts the input again."
+  B: "The worksheet already specifies the destination after -out."
+  C: "The worksheet already names the source after -in."
+  D: "The input is encrypted, so the required operation is -d."
+misconception_tags:
+  - encrypt-again
+  - output-as-operation
+  - input-as-operation
+explanation:
+  - type: paragraph
+    text: "Recovering the document calls for decryption, selected by -d. Using -e would encrypt the input again. The -in and -out options tell the program where to read and write. Neither selects the operation."
+difficulty: medium
+est_seconds: 57
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: select-file-decryption-operation
+  evidence_kind: command-output
+  direction: remedy
+scenario: archive-copy-recovery
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

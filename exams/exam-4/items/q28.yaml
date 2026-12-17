@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-4-q28
+exam: exam-4
+number: 28
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.A
+ek: [5.3.A.2, 5.3.A.4]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Two cartographers use symmetric encryption for map proofs. A courier may carry the encrypted files but may not read them. Each cartographer must be able to open proofs from the other. Which arrangement best meets both requirements?"
+options:
+  A:
+    - type: paragraph
+      text: "Give the pair a common secret through a private channel."
+  B:
+    - type: paragraph
+      text: "Give each cartographer a different secret kept from the other."
+  C:
+    - type: paragraph
+      text: "Give the courier a copy of the secret in a separate message."
+  D:
+    - type: paragraph
+      text: "Give both cartographers the cipher name and discard the secret."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "Separate delivery may help keep a key away from the file, but this proposal gives the same courier access to both."
+option_evidence:
+  A: "Both cartographers can recover the proofs and the courier lacks the secret."
+  B: "Each person would lack the key used by the other."
+  C: "Sending it separately still puts the secret within the courier’s reach."
+  D: "Knowledge of the algorithm cannot recover the proof without the appropriate key."
+misconception_tags:
+  - unrelated-secrets-interoperate
+  - separation-without-restriction
+  - cipher-name-replaces-secret
+explanation:
+  - type: paragraph
+    text: "Both cartographers need the secret used to protect a proof. Giving it to them privately permits recovery in either direction while excluding the courier. Separate, unshared secrets would prevent the exchange. A separate message would still give the courier access, and knowing the cipher name cannot replace the key."
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: shared-secret-handling
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: map-proof-distribution
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

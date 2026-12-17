@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q60
+exam: exam-5
+number: 60
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.C
+ek: [5.2.C.1, 5.2.C.3]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Rule-based access control settings"
+      columns: ["Subject","Object","Operation","Condition"]
+      rows:
+        - ["Designer","Color proof","View","Any state"]
+        - ["Designer","Color proof","Export","Approved"]
+        - ["Designer","Order sheet","Export","Packed"]
+        - ["Dispatcher","Order sheet","Export","Any state"]
+stem:
+  - type: paragraph
+    text: "The application applies these rules to staff who otherwise have the listed permissions. A designer opens a draft color proof and then tries to export it. Which note records how the rule restricts that export?"
+options:
+  A:
+    - type: paragraph
+      text: "The designer may export a color proof once the order is packed."
+  B:
+    - type: paragraph
+      text: "The dispatcher may export a color proof in any state."
+  C:
+    - type: paragraph
+      text: "The designer needs approval before viewing the color proof."
+  D:
+    - type: paragraph
+      text: "The designer may export a color proof once it is approved."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Packed applies to a designer exporting an order sheet."
+  B: "The dispatcher’s unrestricted export applies to order sheets."
+  C: "Viewing works in any state, as the successful draft view shows."
+  D: "The designer’s export of the color proof requires its approved state."
+misconception_tags:
+  - borrow-condition-from-other-object
+  - swap-subject-and-object
+  - apply-export-condition-to-view
+explanation:
+  - type: paragraph
+    text: "Match the subject, object and operation before checking the condition. A designer may view a color proof in any state, but exporting it requires approval. Packing is a condition on an order sheet. The dispatcher’s export permission also concerns that sheet, so neither rule explains access to the proof."
+difficulty: medium
+est_seconds: 71
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: rule-based-operation-condition
+  evidence_kind: config-setting
+  direction: forward
+scenario: proof-release-conditions
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

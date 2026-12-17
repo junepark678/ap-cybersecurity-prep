@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-4-q43
+exam: exam-4
+number: 43
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.C
+ek: [5.2.C.4]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "At Fernpocket Refuge, a volunteer owns an intake photo under discretionary access control. What authority does the volunteer have over a second volunteer’s access?"
+options:
+  A:
+    - type: paragraph
+      text: "The owner can grant viewing and later withdraw it."
+  B:
+    - type: paragraph
+      text: "The owner can suggest viewers but needs an administrator’s grant."
+  C:
+    - type: paragraph
+      text: "The owner can share the photo by changing the viewer’s job role."
+  D:
+    - type: paragraph
+      text: "The owner can set viewing rights that bind the administrator."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The file owner can decide whether the second volunteer may view the photo."
+  B: "An administrator’s override power does not require advance approval for each grant."
+  C: "Choosing access to the photo does not require or confer authority over job roles."
+  D: "The administrator retains the ability to override the owner."
+misconception_tags:
+  - administrator-sole-grantor
+  - owner-must-reassign-role
+  - owner-overrides-administrator
+explanation:
+  - type: paragraph
+    text: "Discretionary access control lets the owner decide who may view the photo and revise that decision. Administrator approval is unnecessary for an ordinary grant, and ownership of one photo gives no authority to reassign jobs. An administrator can still override the owner’s choice."
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: discretionary-owner-authority
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: refuge-photo-sharing
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

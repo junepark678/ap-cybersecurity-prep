@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-1-q09
+exam: exam-1
+number: 9
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.C
+ek: [5.1.C.1, 5.1.C.2]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Elmloop Transit expects unauthorized readers to see two reports together. One pairs passenger names with trip codes. The other pairs those codes with confidential destinations. Neither report can be edited, and service continues. Exposure of named travel histories has high impact. Exposure of unlinked codes has low impact. If joint access is highly likely, which assessment best describes the combined risk?"
+options:
+  A:
+    - type: paragraph
+      text: "Low confidentiality risk because each report omits part of the history."
+  B:
+    - type: paragraph
+      text: "High integrity risk because readers can combine entries into new records."
+  C:
+    - type: paragraph
+      text: "High availability risk because both reports are accessible to readers."
+  D:
+    - type: paragraph
+      text: "High confidentiality risk because codes reveal who went where."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "It identifies confidentiality but treats the codes as unlinked even though the same readers can use both reports."
+option_evidence:
+  A: "The same codes appear in both reports, so readers can connect the fields."
+  B: "Combining information reveals travel details without altering the source records."
+  C: "The extra readers learn information while authorized users retain access."
+  D: "The linked fields reveal named trips, a high-impact loss that is highly likely."
+misconception_tags:
+  - rate-reports-separately
+  - linking-as-alteration
+  - exposure-as-loss-of-availability
+explanation:
+  - type: paragraph
+    text: "Follow a trip code from a name in the first report to a destination in the second. The reader learns a sensitive fact about a passenger, so the likely disclosure carries high confidentiality risk. Considering each report separately misses the link. The source records stay intact and available, so neither alteration nor an outage explains the harm."
+difficulty: hard
+est_seconds: 96
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: sensitive-record-loss
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: linked-passenger-records
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

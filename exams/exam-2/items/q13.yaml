@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-2-q13
+exam: exam-2
+number: 13
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.B
+ek: [5.2.B.1]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Spiralfin Hatchery is drafting security requirements for its records system. Which provision belongs in the key management section of its cryptography policy?"
+options:
+  A:
+    - type: paragraph
+      text: "Set review dates for pages displaying encrypted data."
+  B:
+    - type: paragraph
+      text: "Specify how to create and store encryption keys."
+  C:
+    - type: paragraph
+      text: "Assign staff to approve edits to protected records."
+  D:
+    - type: paragraph
+      text: "Set repair deadlines for flaws on the key request page."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A schedule for examining the site governs assessments."
+  B: "Generation and storage requirements govern the keys that protect the records."
+  C: "Approving record changes concerns who can modify data."
+  D: "A repair deadline directs staff responding to web application flaws."
+misconception_tags:
+  - assessment-schedule-as-key-control
+  - change-approval-as-key-control
+  - remediation-as-key-control
+explanation:
+  - type: paragraph
+    text: "A cryptography policy can specify how the system creates keys and where it keeps them. Website assessment schedules and repair deadlines belong in web application security guidance. Approval for record changes controls editing authority."
+difficulty: easy
+est_seconds: 41
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: key-management-policy
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: pond-record-policy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
