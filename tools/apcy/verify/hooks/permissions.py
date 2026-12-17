@@ -224,7 +224,7 @@ def owner_execute(item: ParsedItem) -> list[bool]:
     """Evaluate each proposed symbolic change without running a command."""
     question = re.fullmatch(
         r"After an audit, the owner alone should retain execute permission "
-        r"on ([A-Za-z0-9_-]+\.sh)\. "
+        r"on the file ([A-Za-z0-9_-]+\.sh)\. "
         r"The group and others must keep read access\. Which symbolic command does this "
         r"without changing any other permissions\?",
         item.stem_text,
