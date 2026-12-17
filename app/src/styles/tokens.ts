@@ -128,6 +128,8 @@ export const TOKENS: Token[] = [
   { name: '--timer-icon', value: px(16), ids: ['DEC-23', 'UI-TIMER-12'], note: 'Timer-hidden icon' },
   { name: '--timer-notice-width', value: px(320), ids: ['DEC-24', 'UI-TIMER-18'], note: 'Five-minute notice, maximum width' },
   { name: '--timer-notice-offset', value: px(8), ids: ['DEC-24'], note: 'Five-minute notice below the header rule' },
+  { name: '--timer-notice-border', value: px(1), ids: ['DEC-24'], note: 'Five-minute notice red border' },
+  { name: '--timer-notice-radius', value: px(8), ids: ['DEC-24'], note: 'Five-minute notice corner radius' },
 
   // -------------------------------------------------------------------------------------- question column
   { name: '--column-width', value: px(664), ids: ['UI-QCOL-01', 'DEC-32'], note: 'Question column' },

@@ -114,11 +114,19 @@ def _load(directory: Path, schema: str, result: ExamResult) -> list[tuple[Path, 
     return loaded
 
 
-def _check_manifest(root: Path, items: list[dict[str, Any]], result: ExamResult) -> None:
-    """The exam must be whole: a readable manifest, and exactly the questions it promises,
-    numbered 1 to N. An exam with no items, or with fewer than the manifest says, would
-    otherwise verify "ok" while checking nothing."""
+def _check_manifest(
+    root: Path, items: list[dict[str, Any]], result: ExamResult, *, partial: bool
+) -> None:
+    """Only an explicit draft run may omit the manifest or leave questions open."""
     path = root / "manifest.yaml"
+    numbers = sorted(item["number"] for item in items)
+    repeated = sorted({n for n in numbers if numbers.count(n) > 1})
+    if partial and not path.exists():
+        if repeated:
+            result.errors.append(f"{root}: (exam): repeated {', '.join(map(str, repeated))}")
+        if not items and not result.errors:
+            result.errors.append(f"{root}: (exam): no question records in items/ (empty exam)")
+        return
     try:
         manifest = load_yaml(path)
     except LoadError as error:
@@ -135,15 +143,13 @@ def _check_manifest(root: Path, items: list[dict[str, Any]], result: ExamResult)
     if not items:
         result.errors.append(f"{root}: (exam): no question records in items/ (empty exam)")
         return
-    if len(items) != expected:
+    if not partial and len(items) != expected:
         result.errors.append(
             f"{path}: section1.question_count: manifest says {expected} question(s) but "
             f"{len(items)} item record(s) were read"
         )
-    numbers = sorted(item["number"] for item in items)
-    missing = sorted(set(range(1, expected + 1)) - set(numbers))
+    missing = [] if partial else sorted(set(range(1, expected + 1)) - set(numbers))
     extra = sorted(set(numbers) - set(range(1, expected + 1)))
-    repeated = sorted({n for n in numbers if numbers.count(n) > 1})
     if missing or extra or repeated:
         detail = [
             f"{label} {', '.join(map(str, values))}"
@@ -159,7 +165,7 @@ def _check_manifest(root: Path, items: list[dict[str, Any]], result: ExamResult)
         )
 
 
-def verify_exam(root: Path) -> ExamResult:
+def verify_exam(root: Path, *, partial: bool = False) -> ExamResult:
     result = ExamResult(root)
     stimuli = {data["id"]: data for _, data in _load(root / "stimuli", "stimulus", result)}
     loaded = _load(root / "items", "item", result)
@@ -170,7 +176,7 @@ def verify_exam(root: Path) -> ExamResult:
         status, message = check_item(item, stimuli)
         result.outcomes.append(Outcome(item["id"], path, status, message))
     result.outcomes.sort(key=lambda outcome: outcome.item_id)
-    _check_manifest(root, [item for _, item in loaded], result)
+    _check_manifest(root, [item for _, item in loaded], result, partial=partial)
     return result
 
 
@@ -180,13 +186,16 @@ def find_exams(path: Path) -> list[Path]:
     return sorted(candidate.parent for candidate in path.rglob("manifest.yaml"))
 
 
-def main(argv: list[str]) -> int:
+def main(argv: list[str], *, partial: bool = False) -> int:
     if not argv:
         print("usage: apcy verify <path> [<path> ...]", file=sys.stderr)
         return 2
     results: list[ExamResult] = []
     for argument in argv:
         path = Path(argument)
+        if partial:
+            results.append(verify_exam(path, partial=True))
+            continue
         if drill_bank.bank_root(path) is not None:
             report = Report()
             topics = validate_drills(path, report)

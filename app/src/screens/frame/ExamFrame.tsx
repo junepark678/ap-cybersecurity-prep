@@ -2,7 +2,8 @@ import type { ComponentChildren } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
-import { formatClock, type FrameModel } from './model';
+import type { FrameModel } from './model';
+import { Timer } from './Timer';
 import './ExamFrame.css';
 
 /**
@@ -13,8 +14,6 @@ export interface FrameControls {
   /** B1.6: the directions panel (UI-HEAD-04). */
   directionsOpen: boolean;
   onDirections: () => void;
-  /** B2.1: hide and show the digits (UI-HEAD-06). */
-  onHideTimer: () => void;
   /** B2.4: the annotate tool (UI-HEAD-09, DEC-47). */
   annotateMuted: boolean;
   onAnnotate: () => void;
@@ -29,7 +28,7 @@ export interface FrameControls {
 export interface ExamFrameProps {
   onDismissWindowNotice?: () => void;
   model: FrameModel;
-  /** Back and Next send their commands here; the shell passes them to the engine. */
+  /** Back, Next and the timer's Hide, Show and Close send their commands here; the shell passes them to the engine. */
   onCommand: (command: Command) => void;
   controls?: Partial<FrameControls>;
   /** The scrolling content band (B1.3 question column, B1.4 split panes, B1.5 review page). */
@@ -45,7 +44,7 @@ export interface ExamFrameProps {
   navigatorPopover?: ComponentChildren;
   /** Drops under the More button (B2.5, UI-MORE-03). */
   moreMenu?: ComponentChildren;
-  /** Layers over the whole frame: the timer notice, annotation sheet, dialogs and scrims (B2.x). */
+  /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
 }
 
@@ -54,7 +53,7 @@ export interface ExamFrameProps {
  * R2), a content band that alone scrolls (UI-FRAME-05), and a footer 75 px tall from the top of its rule (UI-FRAME-03),
  * edge to edge on white (UI-FRAME-02). It is drawn from the model alone and keeps no state of its own.
  *
- * Header (UI-HEAD-01): the section title over Directions at the left, the timer over Hide on the page axis, and the
+ * Header (UI-HEAD-01): the section title over Directions at the left, the timer over Hide on the page axis (#82), and the
  * tools the decisions keep at the right: Annotate and More (DEC-15 omits Reference and Calculator; DEC-01 omits the
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
@@ -77,10 +76,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           </PopoverAnchor>
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--centre">
-          <div class="ExamFrame__timer" role="timer" aria-label={text.timeRemaining}>
-            {model.remainingSeconds === null ? null : <span class="ExamFrame__digits">{formatClock(model.remainingSeconds)}</span>}
-          </div>
-          {model.remainingSeconds === null ? null : <Pill variant="secondary" size="hide" onClick={controls.onHideTimer}>{text.hideTimer}</Pill>}
+          {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
           <span class="ExamFrame__tool ExamFrame__tool--annotate">
