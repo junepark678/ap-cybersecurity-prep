@@ -73,5 +73,5 @@ fingerprint:
   direction: inverse
 scenario: library-motion-corroboration
 artifacts: [log]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: logs.camera-clip}
 bank: exam
