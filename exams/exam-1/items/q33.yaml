@@ -61,5 +61,5 @@ artifacts:
 - table
 verification:
   kind: computed
-  hook: firewall.packet-allowed
+  hook: firewall.outbound-request
 bank: exam
