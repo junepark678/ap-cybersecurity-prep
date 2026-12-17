@@ -24,6 +24,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from apcy import package as pkg
+from apcy.assemble import _hash_report, _records
 from apcy.schemas import format_path, schema_dir
 from apcy.yamlio import LoadError, load_json, load_yaml
 
@@ -126,6 +127,13 @@ def _source_dir(root: Path, exam: str) -> Path | None:
     return None
 
 
+def _source_hashes(source: Path) -> dict[str, Any]:
+    try:
+        return _hash_report(*_records(source))
+    except (OSError, ValueError, KeyError) as error:
+        raise CouncilError(f"cannot recompile {source}: {error}") from error
+
+
 def load_build(root: Path, exam: str) -> Build:
     """The current hashes of an exam, validated against the shape `apcy compile` writes."""
     _check_exam(exam)
@@ -176,15 +184,8 @@ def load_build(root: Path, exam: str) -> Build:
             f"{path}: exam_hash does not follow from its item, FRQ and manifest hashes"
         )
     source = _source_dir(root, exam)
-    if source is not None:
-        from apcy.assemble import _artifacts
-
-        try:
-            fresh = json.loads(_artifacts(source)["hashes.json"])
-        except (OSError, ValueError, KeyError) as error:
-            raise CouncilError(f"cannot recompile {source}: {error}") from error
-        if fresh != document:
-            raise CouncilError(f"{path} is stale relative to {source}; run `apcy compile` again")
+    if source is not None and _source_hashes(source) != document:
+        raise CouncilError(f"{path} is stale relative to {source}; run `apcy compile` again")
     pages_path = directory / "pdf" / "pages.json"
     return Build(
         exam=exam,
@@ -205,9 +206,15 @@ def _validator(name: str) -> Draft202012Validator:
 
 def _report_error(report: str, root: Path) -> str | None:
     path = PurePosixPath(report)
-    if path.is_absolute() or ".." in path.parts or "\\" in report:
+    target = root / Path(*path.parts)
+    if (
+        path.is_absolute()
+        or ".." in path.parts
+        or "\\" in report
+        or not target.resolve().is_relative_to(root.resolve())
+    ):
         return f"report {report!r} must be a relative path inside the repository"
-    if not (root / Path(*path.parts)).is_file():
+    if not target.is_file():
         return f"report {report!r} does not exist"
     return None
 
@@ -226,13 +233,16 @@ def _round_errors(
     previous_date = ""
     owner: dict[str, str] = {}  # finding id -> the stage that first recorded it
     carried: dict[str, dict[str, str]] = {}  # stage -> finding id -> status in its latest round
-    approved: set[tuple[int, Any]] = set()
+    approved: dict[str, Any] = {}  # only the latest round of each stage can authorize another
     for index, round_ in enumerate(rounds):
         where = f"rounds[{index}]"
         stage = round_["stage"]
         position = STAGES.index(stage)
+        scores = round_["scores"]
         key: Any
         if batch:
+            if scores.get("overall") != scores.get("diversity"):
+                errors.append(f"{where}: batch overall must equal diversity")
             key = tuple(sorted((row["exam"], row["exam_hash"]) for row in round_["exams"]))
             exams = [row["exam"] for row in round_["exams"]]
             hashes = [row["exam_hash"] for row in round_["exams"]]
@@ -241,6 +251,10 @@ def _round_errors(
             if len(set(hashes)) != len(hashes):
                 errors.append(f"{where}: two exams share one exam hash, counting it twice")
         else:
+            values = [scores.get(name) for name in CRITERIA]
+            expected = None if None in values else min(values)
+            if scores.get("overall") is not None and scores["overall"] != expected:
+                errors.append(f"{where}: overall must equal the minimum or be unset if incomplete")
             key = round_["exam_hash"]
             ids = [row["id"] for row in round_["covered_items"]]
             if len(set(ids)) != len(ids):
@@ -250,11 +264,12 @@ def _round_errors(
         if round_["date"] < previous_date:
             errors.append(f"{where}: dated {round_['date']}, before the previous round")
         previous_date = round_["date"]
-        if position and (position - 1, key) not in approved:
-            errors.append(
-                f"{where}: stage {stage} needs an earlier {STAGES[position - 1]} round of the same "
-                "content with every score 100 and no open or disputed finding"
-            )
+        for prior in STAGES[:position]:
+            if approved.get(prior) != key:
+                errors.append(
+                    f"{where}: stage {stage} needs an earlier {prior} round of the same "
+                    "content with every score 100 and no open or disputed finding"
+                )
         finding_ids = [finding["id"] for finding in round_["findings"]]
         if len(set(finding_ids)) != len(finding_ids):
             errors.append(f"{where}: a finding id repeats within the round")
@@ -275,8 +290,7 @@ def _round_errors(
         message = _report_error(round_["report"], root)
         if message:
             errors.append(f"{where}: {message}")
-        if _approved(round_, score_keys):
-            approved.add((position, key))
+        approved[stage] = key if _approved(round_, score_keys) else None
     return errors
 
 
@@ -306,12 +320,51 @@ def read_ledger(path: Path, *, exam: str | None, root: Path) -> list[dict[str, A
     return value["rounds"]
 
 
+def _batch_eligible(rounds: list[dict[str, Any]], stage: str, digest: str, date: str) -> bool:
+    """An approval must be current when the batch round takes place.
+
+    Separate ledgers have day precision only. A batch may precede another round on the
+    same day, so consider approvals that day and the last stage decision before it.
+    """
+    for row in reversed(rounds):
+        if row["stage"] != stage or row["date"] > date:
+            continue
+        if row["exam_hash"] == digest and _approved(row, SCORE_KEYS):
+            return True
+        if row["date"] < date:
+            break
+    return False
+
+
 def check(root: Path) -> int:
-    """Validate every checked-in ledger; the structural gate that runs in `make check`."""
+    """Check ledgers even on a clean checkout where no compiled builds are present."""
     paths = sorted((root / "reviews").glob("*/ledger.yaml"))
+    ledgers = {}
     for path in paths:
         name = path.parent.name
-        read_ledger(path, exam=None if name == "batch" else name, root=root)
+        rounds = read_ledger(path, exam=None if name == "batch" else name, root=root)
+        ledgers[name] = rounds
+        if name == "batch":
+            continue
+        source = _source_dir(root, name)
+        if source is not None:
+            hashes = _source_hashes(source)
+            items = {row["id"]: row["hash"] for row in hashes["items"]}
+            items[FRQ_ID] = hashes["frq_hash"]
+            build = Build(name, hashes["exam_hash"], items, None)
+        elif (root / "build" / name / "hashes.json").is_file():
+            build = load_build(root, name)
+        else:
+            continue  # archived ledger without its source or build
+        _stage_states(build, rounds)
+    for index, batch in enumerate(ledgers.get("batch", [])):
+        for pair in batch["exams"]:
+            stage, exam = batch["stage"], pair["exam"]
+            if not _batch_eligible(ledgers.get(exam, []), stage, pair["exam_hash"], batch["date"]):
+                raise CouncilError(
+                    f"reviews/batch/ledger.yaml: rounds[{index}] needs {stage} approval "
+                    f"of {exam} at the listed hash by {batch['date']}"
+                )
     print(f"apcy council check: ok ({len(paths)} ledgers)")
     return 0
 
@@ -360,6 +413,16 @@ def _stage_state(
                 )
     scores = latest["scores"] if latest else {}
     due = latest is None or latest["exam_hash"] != build.exam_hash
+    # A new render can change page text or pagination without changing the records.
+    pages_changed = (
+        latest is not None
+        and "pages" in latest
+        and build.pages is not None
+        and _page_rows(latest["pages"])[0] != build.pages
+    )
+    criteria_due = list(WHOLE_EXAM_CRITERIA) if due else []
+    if pages_changed and not due:
+        criteria_due.append("8")
     unresolved = (
         [row["id"] for row in latest["findings"] if row["status"] in UNRESOLVED] if latest else []
     )
@@ -370,10 +433,10 @@ def _stage_state(
     }
     return {
         "rounds": count,
-        "satisfied": not (missing or due or unresolved or unset or below),
+        "satisfied": not (missing or due or pages_changed or unresolved or unset or below),
         "missing_items": missing,
         "whole_exam_due": due,
-        "whole_exam_criteria_due": list(WHOLE_EXAM_CRITERIA) if due else [],
+        "whole_exam_criteria_due": criteria_due,
         "unresolved_findings": unresolved,
         "scores_unset": unset,
         "scores_below_100": below,
@@ -381,15 +444,18 @@ def _stage_state(
     }
 
 
-def evaluate(root: Path, exam: str) -> tuple[Build, dict[str, dict[str, Any]]]:
-    """The build and the per-stage state; a ledger that contradicts the build raises."""
-    build = load_build(root, exam)
-    rounds = _exam_rounds(root, exam)
+def _stage_states(build: Build, rounds: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     errors: list[str] = []
     states = {stage: _stage_state(stage, rounds, build, errors) for stage in STAGES}
     if errors:
-        raise CouncilError(f"reviews/{exam}/ledger.yaml:\n  " + "\n  ".join(errors))
-    return build, states
+        raise CouncilError(f"reviews/{build.exam}/ledger.yaml:\n  " + "\n  ".join(errors))
+    return states
+
+
+def evaluate(root: Path, exam: str) -> tuple[Build, dict[str, dict[str, Any]]]:
+    """The build and the per-stage state; a ledger that contradicts the build raises."""
+    build = load_build(root, exam)
+    return build, _stage_states(build, _exam_rounds(root, exam))
 
 
 def status(root: Path, exam: str) -> dict[str, Any]:
@@ -444,12 +510,11 @@ def next_stage(root: Path, exam: str) -> dict[str, Any]:
         criteria = set(gaps)
         if state["missing_items"]:
             criteria.update(ITEM_CRITERIA)
-        if state["whole_exam_due"]:
-            criteria.update(("5", "7", "8", "9"))
+        criteria.update(state["whole_exam_criteria_due"])
         criteria.add("overall")
         if "8" not in criteria:
             page_scope: dict[str, Any] = {"scope": "none", "pages": []}
-        elif state["whole_exam_due"]:
+        elif "8" not in gaps:
             page_scope = _page_scope(latest, build)
         else:
             page_scope = _page_scope(None, build)

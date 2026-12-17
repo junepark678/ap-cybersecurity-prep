@@ -10,7 +10,7 @@
     "rounds": { "type": "array", "items": { "$ref": "#/$defs/round" } }
   },
   "$defs": {
-    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64 },
     "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
     "finding": {
       "type": "object",

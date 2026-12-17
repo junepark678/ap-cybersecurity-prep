@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -124,7 +125,7 @@ def make_round(
 ) -> dict[str, Any]:
     """A fully approving round at the current build, covering `items` (default: everything)."""
     build = load_build(root, EXAM)
-    report = f"reviews/{EXAM}/{stage}-{n}.md"
+    report = f"reviews/{EXAM}/{stage}-r{n}.md"
     (root / report).parent.mkdir(parents=True, exist_ok=True)
     (root / report).write_text("report\n", encoding="utf-8")
     covered = [
@@ -208,6 +209,24 @@ def test_one_changed_item_is_listed_for_all_stages_and_whole_exam_criteria_are_d
         assert state["satisfied"] is False
 
 
+def test_changing_a_shared_stimulus_reopens_only_its_set(repo: Path) -> None:
+    write_ledger(repo, approve_all(repo))
+    path = repo / "exams" / EXAM / "stimuli" / f"{EXAM}-s01.yaml"
+    edit_yaml(path, lambda record: record.update(title="Revised set"))
+    compile_build(repo)
+    for state in status(repo, EXAM)["stages"].values():
+        assert state["missing_items"] == [f"{EXAM}-q10", f"{EXAM}-q11"]
+
+
+def test_manifest_change_requires_whole_exam_review_without_new_solves(repo: Path) -> None:
+    write_ledger(repo, approve_all(repo))
+    edit_yaml(repo / "exams" / EXAM / "manifest.yaml", lambda record: record.update(title="New"))
+    compile_build(repo)
+    scope = next_stage(repo, EXAM)["scope"]
+    assert scope["items"] == []
+    assert scope["criteria"] == ["5", "7", "8", "9", "overall"]
+
+
 def test_a_changed_free_response_section_is_listed_as_frq(repo: Path) -> None:
     write_ledger(repo, approve_all(repo))
     change_frq(repo)
@@ -251,6 +270,18 @@ def test_a_perfect_item_criterion_with_incomplete_coverage_is_rejected(
     row["covered_items"][3]["full_solve"] = False
     row["scores"] = {criterion: 100}
     assert any("full_solve" in e for e in errors_of(repo, [row]))
+
+
+@pytest.mark.parametrize("criterion", council.ITEM_CRITERIA)
+def test_gate_rejects_an_omitted_solve_even_without_build_output(
+    repo: Path, criterion: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    row = make_round(repo, "astra", scores={criterion: 100})
+    row["covered_items"].pop()  # omits the FRQ while every submitted row is a full solve
+    write_ledger(repo, [row])
+    shutil.rmtree(repo / "build")
+    assert council.main(["check", "--root", str(repo)]) == 1
+    assert "no full solve at the current hash for frq" in capsys.readouterr().err
 
 
 def test_a_perfect_item_criterion_without_any_coverage_is_rejected(repo: Path) -> None:
@@ -301,10 +332,11 @@ def test_unset_scores_are_distinct_from_zero(repo: Path) -> None:
 def test_a_missing_score_never_clears_even_when_the_rest_is_perfect(repo: Path) -> None:
     rounds = approve_all(repo)
     del rounds[2]["scores"]["8"]
+    rounds[2]["scores"]["overall"] = None
     write_ledger(repo, rounds)
     report = status(repo, EXAM)
     assert report["cleared"] is False
-    assert report["stages"]["fable"]["scores_unset"] == ["8"]
+    assert report["stages"]["fable"]["scores_unset"] == ["8", "overall"]
 
 
 @pytest.mark.parametrize(
@@ -391,6 +423,23 @@ def test_a_stage_cannot_be_recorded_before_the_stage_before_it_approved(repo: Pa
         status(repo, EXAM)
 
 
+def test_reopened_stage_supersedes_its_old_approval(repo: Path) -> None:
+    astra, opus, fable = approve_all(repo)
+    reopened = make_round(repo, "astra", n=2, scores={"5": 95})
+    for rounds in ([astra, reopened, opus], [astra, opus, reopened, fable]):
+        assert any("needs an earlier astra" in e for e in errors_of(repo, rounds))
+
+
+def test_overall_is_the_minimum_and_stays_unset_if_incomplete(repo: Path) -> None:
+    row = make_round(repo, "astra")
+    for value in (99, None):
+        row["scores"]["3"] = value
+        assert any("overall" in e for e in errors_of(repo, [row]))
+        row["scores"]["overall"] = value
+        assert not errors_of(repo, [row])
+        row["scores"]["overall"] = 100
+
+
 def test_approval_of_another_content_hash_does_not_open_the_next_stage(repo: Path) -> None:
     astra, opus, _ = approve_all(repo)
     astra["exam_hash"] = "0" * 64
@@ -471,7 +520,7 @@ def test_omitting_one_item_fails_even_when_every_submitted_row_is_a_full_solve(
 
 
 def test_omitting_an_item_without_claiming_item_criteria_lists_it_as_missing(repo: Path) -> None:
-    scores = {"5": 100, "7": 100, "8": 100, "9": 100, "overall": 100}
+    scores = {"5": 100, "7": 100, "8": 100, "9": 100}
     row = make_round(
         repo,
         "astra",
@@ -481,7 +530,7 @@ def test_omitting_an_item_without_claiming_item_criteria_lists_it_as_missing(rep
     write_ledger(repo, [row])
     state = status(repo, EXAM)["stages"]["astra"]
     assert state["missing_items"] == [ITEM_Q06]
-    assert state["scores_unset"] == ["1", "2", "3", "4", "6"]
+    assert state["scores_unset"] == ["1", "2", "3", "4", "6", "overall"]
 
 
 def test_rows_must_agree_with_the_build_when_the_round_names_the_current_exam_hash(
@@ -531,6 +580,10 @@ def test_report_paths_must_exist_inside_the_repository(repo: Path) -> None:
     row = make_round(repo, "astra")
     for bad in ("reviews/missing.md", "/etc/passwd", "../outside.md", "reviews\\x.md"):
         assert errors_of(repo, [dict(row, report=bad)]), bad
+    outside = repo.parent / "outside.md"
+    outside.write_text("external report")
+    (repo / "reviews" / "link.md").symlink_to(outside)
+    assert errors_of(repo, [dict(row, report="reviews/link.md")])
 
 
 @pytest.mark.parametrize(
@@ -655,6 +708,20 @@ def test_next_lists_only_the_pages_whose_text_hash_changed(repo: Path) -> None:
     assert scope["unresolved_findings"] == []
 
 
+def test_a_changed_page_alone_reopens_presentation(repo: Path) -> None:
+    write_ledger(repo, approve_all(repo))
+    write_pdfs(repo, changed=frozenset({("section-ii.pdf", 1)}))
+    report = status(repo, EXAM)
+    assert not report["cleared"]
+    for state in report["stages"].values():
+        assert not state["whole_exam_due"]
+        assert state["whole_exam_criteria_due"] == ["8"]
+    scope = next_stage(repo, EXAM)["scope"]
+    assert scope["items"] == []
+    assert scope["criteria"] == ["8", "overall"]
+    assert scope["criterion_8"]["pages"] == [{"document": "section-ii.pdf", "page": 1}]
+
+
 def test_changed_pages_sort_by_document_and_numeric_page(repo: Path) -> None:
     write_pdfs(repo, pages={"section-i.pdf": 12, "section-ii.pdf": 3, "answer-sheet.pdf": 1})
     write_ledger(repo, approve_all(repo))
@@ -708,7 +775,7 @@ def test_when_nothing_changed_a_stage_with_a_low_score_rereviews_only_those_crit
     repo: Path,
 ) -> None:
     rounds = approve_all(repo)
-    rounds[0]["scores"]["5"] = 80
+    rounds[0]["scores"].update({"5": 80, "overall": 80})
     rounds[0]["findings"] = [{"id": "F-1", "status": "open"}]
     write_ledger(repo, [rounds[0]])
     scope = next_stage(repo, EXAM)["scope"]
@@ -769,17 +836,14 @@ def test_reviews_are_not_part_of_the_content_hashes(repo: Path) -> None:
 
 
 def batch_round(root: Path, stage: str = "astra", n: int = 1, **overrides: Any) -> dict[str, Any]:
-    report = f"reviews/batch/{stage}-{n}.md"
+    report = f"reviews/batch/{stage}-r{n}.md"
     (root / report).parent.mkdir(parents=True, exist_ok=True)
     (root / report).write_text("report\n", encoding="utf-8")
     row = {
         "stage": stage,
         "reviewer_model": f"fixture-{stage}",
         "date": DATE,
-        "exams": [
-            {"exam": "exam-1", "exam_hash": "1" * 64},
-            {"exam": "exam-2", "exam_hash": "2" * 64},
-        ],
+        "exams": [{"exam": f"exam-{n}", "exam_hash": str(n) * 64} for n in range(1, 6)],
         "scores": {"diversity": 100, "overall": 100},
         "findings": [],
         "report": report,
@@ -797,36 +861,56 @@ def test_a_batch_ledger_with_the_three_stages_is_valid(repo: Path) -> None:
     (repo / "reviews" / "batch" / "ledger.yaml").write_text(
         yaml.safe_dump({"rounds": rounds}, sort_keys=False), encoding="utf-8"
     )
+    # The batch must follow same-stage approval of each of the five exam hashes.
+    assert council.main(["check", "--root", str(repo)]) == 1
+    approvals = approve_all(repo)
+    for pair in rounds[0]["exams"]:
+        rows = [dict(row, exam_hash=pair["exam_hash"]) for row in approvals]
+        write_ledger(repo, rows, pair["exam"])
     assert council.main(["check", "--root", str(repo)]) == 0
+    for invalid in (
+        rows[:2],
+        [*rows[:2], dict(rows[2], date="2026-12-18")],
+        [*rows[:2], dict(rows[2], findings=[{"id": "fable-r1-01", "status": "open"}])],
+        [dict(row, exam_hash="f" * 64) for row in rows],
+    ):
+        write_ledger(repo, invalid, "exam-5")
+        assert council.main(["check", "--root", str(repo)]) == 1
+
+
+def test_batch_can_use_an_earlier_same_day_approval_but_not_a_revoked_one(repo: Path) -> None:
+    approved = make_round(repo, "astra")
+    reopened = make_round(repo, "astra", n=2, scores={"5": 90})
+    decisions = [approved, reopened]
+    assert council._batch_eligible(decisions, "astra", approved["exam_hash"], DATE)
+    assert not council._batch_eligible(decisions, "astra", approved["exam_hash"], "2026-12-18")
 
 
 def test_a_batch_round_cannot_count_an_exam_twice(repo: Path) -> None:
-    twice = batch_round(
-        repo,
-        exams=[
-            {"exam": "exam-1", "exam_hash": "1" * 64},
-            {"exam": "exam-1", "exam_hash": "2" * 64},
-        ],
-    )
+    twice = batch_round(repo)
+    twice["exams"][1]["exam"] = "exam-1"
     assert any("appears twice" in e for e in batch_errors(repo, [twice]))
-    same_content = batch_round(
-        repo,
-        exams=[
-            {"exam": "exam-1", "exam_hash": "1" * 64},
-            {"exam": "exam-2", "exam_hash": "1" * 64},
-        ],
-    )
+    same_content = batch_round(repo)
+    same_content["exams"][1]["exam_hash"] = "1" * 64
     assert any("share one exam hash" in e for e in batch_errors(repo, [same_content]))
-    alone = batch_round(repo, exams=[{"exam": "exam-1", "exam_hash": "1" * 64}])
-    assert batch_errors(repo, [alone])  # diversity needs at least two exams
+
+
+def test_batch_requires_five_exams_equal_scores_and_no_finding_criterion(repo: Path) -> None:
+    pairs = batch_round(repo)["exams"]
+    for invalid in (
+        batch_round(repo, exams=pairs[:2]),
+        batch_round(repo, exams=[*pairs, {"exam": "exam-6", "exam_hash": "6" * 64}]),
+        batch_round(repo, scores={"diversity": 90, "overall": 100}),
+        batch_round(repo, scores={"diversity": 90}),
+        batch_round(repo, findings=[{"id": "B-1", "status": "open", "criterion": "1"}]),
+    ):
+        assert batch_errors(repo, [invalid])
 
 
 def test_a_batch_ledger_keeps_stage_order_findings_and_unset_scores(repo: Path) -> None:
     assert any("opus needs" in e for e in batch_errors(repo, [batch_round(repo, "opus")]))
-    other_hashes = [
-        {"exam": "exam-1", "exam_hash": "3" * 64},
-        {"exam": "exam-2", "exam_hash": "4" * 64},
-    ]
+    other_hashes = batch_round(repo)["exams"]
+    other_hashes[0]["exam_hash"] = "6" * 64
     astra = batch_round(repo, "astra")
     opus = batch_round(repo, "opus", exams=other_hashes)
     assert any("opus needs" in e for e in batch_errors(repo, [astra, opus]))  # other content
@@ -879,6 +963,28 @@ def test_the_bundle_keeps_every_solution_token_inside_the_sealed_folder(
                 assert banned not in content.lower(), (name, banned)
     for document, token in OPEN_TOKENS.items():
         assert token in files[f"{document}.pdf"]
+
+
+def test_compiled_answers_stay_sealed(repo: Path) -> None:
+    build = repo / "build" / EXAM
+    answers = json.loads((build / "package.json").read_text())["answers"]
+    payloads = {
+        "answer-key": [f"{r['number']}. {r['key']}" for r in answers["keys"]],
+        "explanations": [r["explanation"][0]["text"] for r in answers["explanations"]],
+        "scoring-guidelines": [
+            rule["text"] for part in answers["scoring"]["parts"] for rule in part["earn_rules"]
+        ],
+    }
+    for name, lines in payloads.items():
+        path = build / "pdf" / f"{name}.pdf"
+        path.write_bytes(b"%PDF-1.4\n" + "\n".join(lines).encode() + b"\n%%EOF\n")
+    files = files_under(council.bundle(repo, EXAM, "astra", None))
+    public = b"\n".join(data for name, data in files.items() if not name.startswith("sealed/"))
+    assert not re.search(rb"\b[A-D]\b", public)
+    for name, lines in payloads.items():
+        for line in lines:
+            assert line.encode() in files[f"sealed/{name}.pdf"]
+            assert line.encode() not in public
 
 
 def test_the_solve_table_has_one_blank_row_per_item_with_the_current_hash(

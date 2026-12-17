@@ -9,7 +9,7 @@
     "rounds": { "type": "array", "items": { "$ref": "#/$defs/round" } }
   },
   "$defs": {
-    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64 },
     "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
     "finding": {
       "type": "object",
@@ -19,7 +19,6 @@
         "id": { "type": "string", "minLength": 1 },
         "status": { "enum": ["open", "fixed", "disputed", "withdrawn"] },
         "item": { "type": "string", "minLength": 1 },
-        "criterion": { "enum": ["1", "2", "3", "4", "5", "6", "7", "8", "9"] },
         "summary": { "type": "string", "minLength": 1 }
       }
     },
@@ -33,13 +32,14 @@
         "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
         "exams": {
           "type": "array",
-          "minItems": 2,
+          "minItems": 5,
+          "maxItems": 5,
           "items": {
             "type": "object",
             "required": ["exam", "exam_hash"],
             "additionalProperties": false,
             "properties": {
-              "exam": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
+              "exam": { "type": "string", "enum": ["exam-1", "exam-2", "exam-3", "exam-4", "exam-5"] },
               "exam_hash": { "$ref": "#/$defs/hash" }
             }
           }
