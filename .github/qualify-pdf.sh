@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Run in the PDF image with a fresh /out mount. Keep evidence from failed checks.
+set -euo pipefail
+shopt -s nullglob
+status=0
+exams=()
+case "$TARGET" in
+  fixtures|all)
+    exams=(exams/fixtures/fx-mini exams/fixtures/fx-full)
+    if [[ "$TARGET" == all ]]; then
+      for manifest in exams/*/manifest.yaml; do exams+=("${manifest%/*}"); done
+    fi
+    ;;
+  exam)
+    if [[ ! "$EXAM" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+      echo "Expected an exam directory name" >&2
+      exit 1
+    fi
+    path="exams/$EXAM"
+    if [[ -f "exams/fixtures/$EXAM/manifest.yaml" ]]; then path="exams/fixtures/$EXAM"; fi
+    exams=("$path")
+    ;;
+  study) ;;
+  *) echo "Unknown target $TARGET" >&2; exit 1 ;;
+esac
+if [[ "$TARGET" == study || "$TARGET" == all ]]; then
+  echo "::notice::Study PDF rendering is reserved for A7.1. No study documents to build."
+  if [[ "$TARGET" == study ]]; then exit 0; fi
+fi
+
+uv sync --locked
+for exam in "${exams[@]}"; do
+  output="/out/${exam##*/}/pdf"
+  uv run apcy render "$exam" -o "$output" || status=1
+  uv run apcy render "$exam" -o "$output" --check || status=1
+  if [[ "$exam" == exams/fixtures/fx-mini ]]; then
+    uv run apcy render "$exam" --paper letter -o /out/fx-mini/letter || status=1
+  fi
+done
+if [[ "$TARGET" == fixtures || "$TARGET" == all ]]; then
+  APCY_PDF_PROOFS=/out uv run pytest -p no:cacheprovider -v tests/test_pdf.py || status=1
+fi
+
+cd /out
+for pdf in */*/*.pdf; do
+  pdfinfo "$pdf" || status=1
+  pdffonts "$pdf" || status=1
+  mkdir -p "${pdf%/*}/images"
+  name=${pdf##*/}
+  pdftoppm -png -r 150 "$pdf" "${pdf%/*}/images/${name%.pdf}" || status=1
+done
+find . -type f \( -name '*.pdf' -o -name '*.png' -o -name 'pages.json' \) -print0 \
+  | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+exit "$status"
