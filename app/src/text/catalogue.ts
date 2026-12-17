@@ -7,6 +7,22 @@ export const text = {
   fixtureNote: 'Development fixtures',
   close: 'Close',
 
+  // The exam frame (#76): header, footer and the labels a student operates (UI-HEAD, UI-FOOT, DEC-07, DEC-09).
+  sectionI: 'Section I',
+  sectionII: 'Section II',
+  directions: 'Directions',
+  hideTimer: 'Hide',
+  annotate: 'Annotate',
+  more: 'More',
+  questionPosition: 'Question {number} of {total}',
+  back: 'Back',
+  next: 'Next',
+  examHeader: 'Exam header',
+  examContent: 'Exam content',
+  examFooter: 'Exam footer',
+  timeRemaining: 'Time remaining',
+  screenPending: 'This screen of the sitting is not part of this build yet.',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
