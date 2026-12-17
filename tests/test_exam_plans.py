@@ -91,6 +91,16 @@ def test_section_i_retains_knowledge_coverage() -> None:
     assert recognition["fingerprint"]["task_shape"] == "locate"
 
 
+def shared_slots(statements: set[str]) -> dict[str, list[int]]:
+    # Count decisions, including set members. One decision may need more than one EK.
+    shared = {}
+    for exam, form in FORMS.items():
+        numbers = sorted(s["number"] for s in form["slots"] if statements.intersection(s["ek"]))
+        if len(numbers) > 1:
+            shared[exam] = numbers
+    return shared
+
+
 @pytest.mark.parametrize(
     "statements",
     [
@@ -102,14 +112,30 @@ def test_section_i_retains_knowledge_coverage() -> None:
         pytest.param({"3.5.C.4", "3.5.D.4"}, id="novel-attack-misses"),
         pytest.param({"4.4.B.2", "5.6.B.1"}, id="central-service-cost"),
         pytest.param({"4.4.D.4", "4.2.B.5"}, id="default-logins"),
+        pytest.param({"4.2.B.3", "4.2.B.5"}, id="stolen-credential-reuse"),
+        pytest.param({"4.2.B.2", "4.4.D.5"}, id="offline-attempts"),
         pytest.param({"3.5.D.3", "4.4.C.3"}, id="false-alarms"),
     ],
 )
 def test_mirrored_statements_share_at_most_one_slot_per_form(statements: set[str]) -> None:
-    # Count decisions, including set members. One decision may need more than one EK.
-    for exam, form in FORMS.items():
-        numbers = [s["number"] for s in form["slots"] if statements.intersection(s["ek"])]
-        assert len(numbers) <= 1, (exam, numbers)
+    assert shared_slots(statements) == {}
+
+
+@pytest.mark.parametrize(
+    ("statements", "reserved"),
+    [
+        ({"4.2.B.2", "4.2.D.5"}, {"exam-1": [8, 28]}),
+        ({"3.4.B.2", "3.4.D.3"}, {"exam-2": [1, 54]}),
+        ({"5.1.B.2", "5.5.B.2"}, {"exam-3": [43, 44], "exam-5": [19, 57]}),
+        ({"4.2.D.3", "4.3.A.2"}, {"exam-4": [21, 55]}),
+        ({"1.3.A.2", "2.1.B.5"}, {"exam-5": [10, 34]}),
+    ],
+)
+def test_only_reserved_pairs_share_related_facts(
+    statements: set[str], reserved: dict[str, list[int]]
+) -> None:
+    # The README separates these decisions. A third slot or a new pair needs its own review.
+    assert shared_slots(statements) == reserved
 
 
 def test_same_form_decisions_use_distinct_facets_of_broad_statements() -> None:
@@ -124,9 +150,12 @@ def test_mcq_key_bases_leave_frq_decisions_open() -> None:
         assert plan["password_ek"] not in covered[exam], exam
     # Other criteria have LOs and concepts but no explicit EK in the matrix.
     for exam, concept, ek in (
+        ("exam-1", "second-factor-and-throttling", "4.2.C.6"),
         ("exam-1", "queue-integrity-monitor", "5.6.B.2"),
         ("exam-4", "absence-of-login-attempts", "4.4.D.5"),
         ("exam-4", "salt-and-length-controls", "4.2.A.6"),
+        ("exam-4", "salt-and-length-controls", "4.2.D.2"),
+        ("exam-5", "sql-injection", "5.6.E.1"),
         ("exam-5", "exposed-account-reset-policy", "4.4.D.1"),
     ):
         assert any(p["fingerprint"]["concept"] == concept for p in MATRIX[exam]["parts"])
@@ -148,6 +177,138 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
     a_ii = MATRIX["exam-4"]["parts"][1]["fingerprint"]
     assert a_ii["concept"] == "persistent-impersonation-signal-across-scans"
     assert a_ii["evidence_kind"] == "event-sequence"
+
+
+@pytest.mark.parametrize(
+    ("exam", "number", "concept", "evidence", "statements"),
+    [
+        # Decisions shared with Section II, including the two distinct authentication tasks.
+        (1, 8, "lockout-threshold", "table-row", {"4.2.D.5"}),
+        (1, 28, "service-lockout-limits", "scenario-fact", {"4.2.B.2"}),
+        (
+            1,
+            37,
+            "pre-access-identity-checks-under-recall-and-copying-constraints",
+            "scenario-fact",
+            {"4.2.C.1", "4.2.C.2", "4.2.C.3"},
+        ),
+        (
+            2,
+            30,
+            "possession-and-biometric-pair",
+            "scenario-fact",
+            {"4.2.C.3", "4.2.C.4", "4.2.C.6"},
+        ),
+        (2, 44, "reuse-across-accounts", "log-line", {"4.2.B.3"}),
+        (3, 6, "managed-installation-request", "message-body", {"4.3.A.3"}),
+        (3, 22, "known-malware-containment", "scenario-fact", {"4.3.B.1", "4.3.B.2"}),
+        (4, 21, "predictable-replacements-under-mandatory-expiry", "config-setting", {"4.2.D.3"}),
+        (4, 55, "password-policy-revision", "policy-clause", {"4.3.A.2"}),
+        (5, 44, "retrospective-review-limit", "command-output", {"5.6.C.2"}),
+        (5, 57, "boundary-validation-change", "config-setting", {"5.5.B.2"}),
+        # Related decisions within one form.
+        (2, 1, "explicit-final-denial", "table-row", {"3.4.D.3"}),
+        (2, 54, "shadowed-outbound-deny", "config-setting", {"3.4.B.2"}),
+        (3, 43, "unsafe-character-filtering", "message-body", {"5.5.B.1", "5.5.B.2"}),
+        (3, 44, "unchecked-input-boundary", "policy-clause", {"5.1.B.2"}),
+        (5, 10, "organized-financial-motive", "scenario-fact", {"2.1.B.5"}),
+        (5, 34, "adversary-motivation", "scenario-fact", {"1.3.A.2"}),
+        (5, 19, "input-trust-assumption", "message-body", {"5.1.B.1", "5.1.B.2"}),
+        # Related decisions across forms in README order.
+        (1, 30, "atypical-login-cluster", "log-line", {"1.2.A.2"}),
+        (2, 23, "guessing-warning-pattern", "event-sequence", {"1.2.A.1", "1.2.A.2"}),
+        (1, 39, "proposed-access-restriction", "config-setting", {"1.5.A.1"}),
+        (2, 31, "unreviewed-detection-rule", "message-body", {"1.5.A.3"}),
+        (5, 18, "code-review-accountability", "message-body", {"1.5.A.2"}),
+        (3, 18, "corrective-versus-detective", "scenario-fact", {"2.1.F.3"}),
+        (4, 35, "control-type-and-function", "config-setting", {"2.1.F.2", "2.1.F.3"}),
+        (1, 40, "open-records-room-rating", "message-body", {"2.2.C.1", "2.2.C.2"}),
+        (4, 51, "uncontrolled-entry-rating", "scenario-fact", {"2.2.C.2"}),
+        (3, 55, "secondary-access-foothold", "diagram-element", {"2.2.C.1", "2.2.C.3"}),
+        (5, 47, "indirect-physical-risk", "table-row", {"2.2.C.3"}),
+        (4, 36, "guard-coverage-plan", "table-row", {"2.4.B.4"}),
+        (
+            5,
+            16,
+            "stationary-guard-at-vestibule-chokepoint",
+            "diagram-element",
+            {"2.4.B.3", "2.4.B.4"},
+        ),
+        (2, 6, "motion-alert-corroboration", "alert-detail", {"2.4.C.2"}),
+        (5, 8, "confirmed-motion-event", "log-line", {"2.4.C.2"}),
+        (1, 19, "screened-subnet-role", "diagram-element", {"3.3.A.1"}),
+        (
+            3,
+            13,
+            "screened-zone-between-public-and-private-networks",
+            "diagram-element",
+            {"3.3.A.1"},
+        ),
+        (4, 4, "public-zone-versus-internal-segment", "scenario-fact", {"3.3.A.1", "3.3.A.2"}),
+        (2, 60, "all-internet-boundaries", "scenario-fact", {"3.4.C.3"}),
+        (5, 12, "uncovered-egress-path", "diagram-element", {"3.4.C.3"}),
+        (1, 34, "scoped-inbound-exception", "config-setting", {"3.4.D.1", "3.4.D.2"}),
+        (4, 38, "required-source-boundary", "config-setting", {"3.4.D.1", "3.4.D.2"}),
+        (2, 11, "inline-automatic-blocking", "scenario-fact", {"3.5.A.3"}),
+        (3, 40, "passive-sensor-alert", "log-line", {"3.5.A.2"}),
+        (5, 46, "sensor-and-blocker-events", "log-line", {"3.5.A.2", "3.5.A.3"}),
+        (1, 26, "model-cutoff-misses", "alert-detail", {"3.5.B.3", "3.5.B.4"}),
+        (4, 52, "lowered-alarm-threshold", "alert-detail", {"3.5.B.4"}),
+        (3, 23, "maliciousness-probability", "alert-detail", {"3.5.B.2", "3.5.B.3"}),
+        (5, 58, "model-score-interpretation", "log-line", {"3.5.B.3"}),
+        (1, 45, "clean-traffic-baseline", "table-row", {"3.5.C.2"}),
+        (5, 28, "baseline-suitability", "log-line", {"3.5.C.2"}),
+        (2, 9, "persistent-script-effect", "log-line", {"5.1.B.5", "5.1.B.6"}),
+        (4, 17, "repeated-viewer-exposure", "event-sequence", {"5.1.B.6"}),
+        (1, 9, "sensitive-record-loss", "scenario-fact", {"5.1.C.1", "5.1.C.2"}),
+        (5, 52, "regulated-file-loss", "scenario-fact", {"5.1.C.2"}),
+        (1, 36, "public-encryption-role", "scenario-fact", {"5.4.A.2", "5.4.A.4"}),
+        (5, 7, "recipient-key-requirement", "scenario-fact", {"5.4.A.1", "5.4.A.2"}),
+        (1, 56, "data-entry-checks", "scenario-fact", {"5.5.B.2"}),
+        (4, 41, "rejected-untrusted-data", "scenario-fact", {"5.5.B.2"}),
+        (2, 45, "why-decoy-access-is-unusual", "scenario-fact", {"5.6.A.2"}),
+        (5, 59, "which-file-event-triggers-decoy-alert", "scenario-fact", {"5.6.A.2"}),
+        (2, 58, "live-and-late-alerts", "log-line", {"5.6.C.1", "5.6.C.2"}),
+        (4, 5, "decoy-notification-timing", "log-line", {"5.6.C.1"}),
+        (3, 45, "immediate-review-benefit", "message-body", {"5.6.C.2"}),
+        (1, 53, "unchanged-copy-blind-spot", "alert-detail", {"5.6.C.3"}),
+        (1, 60, "baseline-digest-mismatch", "command-output", {"5.6.D.1", "5.6.D.3"}),
+        (2, 46, "modified-release-file", "table-row", {"5.6.D.3"}),
+        (3, 37, "digest-inventory-signal", "log-line", {"5.6.A.3"}),
+        (1, 4, "excessive-request-length", "log-line", {"5.6.E.3"}),
+        (5, 29, "request-size-outliers", "alert-detail", {"5.6.E.3"}),
+    ],
+)
+def test_reserved_mcq_decisions(
+    exam: int, number: int, concept: str, evidence: str, statements: set[str]
+) -> None:
+    slot = slot_at(exam, number)
+    assert slot["fingerprint"]["concept"] == concept
+    assert slot["fingerprint"]["evidence_kind"] == evidence
+    assert set(slot["ek"]) == statements
+
+
+@pytest.mark.parametrize(
+    ("exam", "criterion", "concept", "sources"),
+    [
+        (1, "B(i)", "temporary-lockout-purpose", ["S2"]),
+        (1, "B(ii)", "second-factor-and-throttling", ["S1", "S2"]),
+        (2, "C(i)", "credential-stuffing", ["S4", "S5"]),
+        (2, "C(iii)", "independent-proof-of-possession", ["S4", "S5"]),
+        (3, "A(i)", "installation-approval-boundary", ["S1"]),
+        (3, "A(ii)", "unapproved-plugin-impact", ["S1", "S3"]),
+        (3, "C(iii)", "approval-plus-scanning", ["S1", "S3"]),
+        (4, "B(iii)", "salt-and-length-controls", ["S4"]),
+        (5, "A(iii)", "live-query-event-review", ["S2"]),
+        (5, "A(iv)", "input-check-and-restricted-role", ["S1", "S2"]),
+    ],
+)
+def test_reserved_frq_decisions(
+    exam: int, criterion: str, concept: str, sources: list[str]
+) -> None:
+    parts = {f"{p['part']}({p['sub']})": p for p in MATRIX[f"exam-{exam}"]["parts"]}
+    assert parts[criterion]["fingerprint"]["concept"] == concept
+    assert parts[criterion]["source_refs"] == sources
 
 
 def test_named_only_slots_stay_at_recognition() -> None:
