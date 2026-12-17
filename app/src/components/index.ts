@@ -12,3 +12,6 @@ export { Dialog, Scrim, type DialogProps } from './Dialog';
 export { SplitPanes, SplitLayout, type SplitPanesProps, type SplitLayoutProps, type SplitContent } from './SplitPanes';
 export { SPLIT_RATIO, clampRatio, keyRatio, percentOf, pointerRatio, ratioOf } from './split';
 export type { ForcedState } from './state';
+export { EditorToolbar, EDITOR_FUNCTIONS, EDITOR_ICONS, type EditorFunction, type ToolState } from './EditorToolbar';
+export { SymbolPicker } from './SymbolPicker';
+export { ResponseEditor, detectPlatform, type EditorEvents, type EditorHandle, type EditorMark, type MountEditor, type Platform, type SaveState } from './ResponseEditor';
