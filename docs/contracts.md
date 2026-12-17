@@ -370,6 +370,13 @@ Items, stimuli, FRQs and manifests, every fixture exam included. Only the text a
 
 For study material, `apcy registry check` and `apcy lint safety` also read Markdown files in `study/guides/` and `study/reference/` except README files. The default study lint and example runner check both directories. `make check` runs `apcy study coverage --require-full` and fails if any framework LO or EK is uncovered. Default coverage counts only the unit guides so that a reference sheet cannot fill a gap in a lesson. Use `apcy study coverage study/reference` for the reference sheets alone. Register example artifacts under `study` in `registry/scenarios.yaml`. The gates check the title, rendered text including image descriptions, external destinations, inline code, code blocks and expected output. A diagnostic identifies the guide and the start of the affected block. Relative links to local assets are allowed. The registry and safety gates also read topic drill YAML under the `study` namespace. Topic drill items share the exam option and explanation style rules.
 
+Registry and safety also scan the generated worksheets and answer pages under
+`study/drills/generated/` as Markdown in the `study` namespace. The
+[procedural generator](study/drills.md) checks the collection byte for byte
+with `apcy drills generate --check`. These pages do not contribute to guide
+coverage. Topic worksheets keep their separate `apcy study drills --check`
+gate and only their YAML sources enter the content checks.
+
 ### Registry
 
 `schemas/registry.schema.json` defines `namespaces`: one entry for each of `exam-1`, `exam-2`, `exam-3`, `exam-4`, `exam-5`, `study` and `fixtures`, and no others. Every namespace lists all of `organizations`, `sectors`, `settings`, `people`, `usernames`, `hostnames`, `domains`, `address_blocks` and `file_names`; a list may be empty, a namespace may not be missing a category or have a misspelled one. Entries are non-empty strings without leading or trailing space, unique within a list. `apcy registry check` validates the file against the schema first and stops there if it fails. Then:
