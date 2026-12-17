@@ -1,17 +1,14 @@
 //! Navigation and download rules of ADR 0002 section 3.
 //!
-//! Pure functions over URLs and paths so the rules are unit tested without a
-//! window. Nothing here reads a name, a path or a type from page content.
+//! Only the URL is used for routing. The shell chooses all export paths.
 
-use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use tauri::{webview::DownloadEvent, Url};
+use tauri::Url;
 
 /// The marker the page puts on an attempt-export blob. It routes a download and
 /// confers no trust.
 pub const EXPORT_FRAGMENT: &str = "attempt-export";
-const EXPORT_STEM: &str = "practice-attempt";
 
 /// The URL the window is created with (`WebviewUrl::App("index.html")`, which
 /// Tauri simplifies to the origin root): `tauri://localhost/` on Linux and
@@ -56,34 +53,6 @@ pub fn is_attempt_export(url: &Url, entry: &Url) -> bool {
 /// `on_navigation`: the exact entry URL or an attempt-export blob; nothing else.
 pub fn allows_navigation(url: &Url, entry: &Url) -> bool {
     url == entry || is_attempt_export(url, entry)
-}
-
-/// `on_download`: only attempt-export blobs, saved into `dir` under a name built
-/// here. Cancels when there is no Downloads folder.
-pub fn allows_download(event: DownloadEvent<'_>, entry: &Url, dir: Option<PathBuf>) -> bool {
-    match event {
-        DownloadEvent::Requested { url, destination } if is_attempt_export(&url, entry) => {
-            let Some(dir) = dir else { return false };
-            if std::fs::create_dir_all(&dir).is_err() {
-                return false;
-            }
-            *destination = free_export_path(&dir, &utc_stamp(SystemTime::now()));
-            true
-        }
-        DownloadEvent::Requested { .. } => false,
-        _ => true,
-    }
-}
-
-/// `<stem>-<stamp>.json`, then `<stem>-<stamp>-2.json` and so on: never an existing file.
-pub fn free_export_path(dir: &Path, stamp: &str) -> PathBuf {
-    let mut path = dir.join(format!("{EXPORT_STEM}-{stamp}.json"));
-    let mut counter = 1u32;
-    while path.exists() {
-        counter += 1;
-        path = dir.join(format!("{EXPORT_STEM}-{stamp}-{counter}.json"));
-    }
-    path
 }
 
 /// `YYYYMMDD-HHMMSS` in UTC (civil-from-days, no date dependency).
@@ -201,73 +170,6 @@ mod tests {
         ] {
             assert!(!is_uuid(bad), "{bad}");
         }
-    }
-
-    #[test]
-    fn download_hook_accepts_only_export_blobs() {
-        let dir = std::env::temp_dir().join(format!("apcy-guard-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        let mut dest = PathBuf::from("/must/not/be/used");
-        let ok = url(&format!("blob:tauri://localhost/{ID}#attempt-export"));
-        let event = DownloadEvent::Requested {
-            url: ok.clone(),
-            destination: &mut dest,
-        };
-        assert!(allows_download(event, &entry(), Some(dir.clone())));
-        assert_eq!(dest.parent(), Some(dir.as_path()));
-        let name = dest.file_name().unwrap().to_str().unwrap().to_owned();
-        assert!(
-            name.starts_with("practice-attempt-") && name.ends_with(".json"),
-            "{name}"
-        );
-
-        for bad in [
-            format!("blob:tauri://localhost/{ID}"),
-            "https://example.com/x".to_string(),
-        ] {
-            let mut dest = PathBuf::from("/untouched");
-            let event = DownloadEvent::Requested {
-                url: url(&bad),
-                destination: &mut dest,
-            };
-            assert!(
-                !allows_download(event, &entry(), Some(dir.clone())),
-                "{bad}"
-            );
-            assert_eq!(dest, PathBuf::from("/untouched"));
-        }
-        let mut dest = PathBuf::from("/untouched");
-        let event = DownloadEvent::Requested {
-            url: ok,
-            destination: &mut dest,
-        };
-        assert!(!allows_download(event, &entry(), None));
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn export_names_never_overwrite() {
-        let dir = std::env::temp_dir().join(format!("apcy-names-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
-        let first = free_export_path(&dir, "20261217-101500");
-        assert_eq!(
-            first.file_name().unwrap(),
-            "practice-attempt-20261217-101500.json"
-        );
-        std::fs::write(&first, "x").unwrap();
-        let second = free_export_path(&dir, "20261217-101500");
-        assert_eq!(
-            second.file_name().unwrap(),
-            "practice-attempt-20261217-101500-2.json"
-        );
-        std::fs::write(&second, "x").unwrap();
-        let third = free_export_path(&dir, "20261217-101500");
-        assert_eq!(
-            third.file_name().unwrap(),
-            "practice-attempt-20261217-101500-3.json"
-        );
-        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
