@@ -49,14 +49,17 @@ test.describe('offline subset', () => {
       const dispatch = (element: Element) =>
         element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
       const editor = document.createElement('div');
-      editor.dataset.responseEditor = '';
+      editor.dataset.nativeContextMenu = 'true';
       const child = editor.appendChild(document.createElement('span'));
       document.body.appendChild(editor);
-      const result = { shell: dispatch(document.querySelector('h1')!), editor: dispatch(child) };
+      const shell = dispatch(document.querySelector('h1')!);
+      const allowed = dispatch(child);
+      editor.dataset.nativeContextMenu = 'false';
+      const result = { shell, editor: allowed, disabled: dispatch(child) };
       editor.remove();
       return result;
     });
-    expect(menus).toEqual({ shell: false, editor: true });
+    expect(menus).toEqual({ shell: false, editor: true, disabled: false });
     const place = await page.evaluate(() => ({ protocol: window.location.protocol, pathname: decodeURIComponent(window.location.pathname) }));
     if (serving === 'file') {
       expect(place.protocol).toBe('file:');
