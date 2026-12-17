@@ -16,41 +16,43 @@ stimulus:
   ref: exam-3-s05
 stem:
 - type: paragraph
-  text: Which replacement profile best meets both goals of making the network harder to discover
-    and giving intercepted traffic the strongest protection listed?
+  text: A technician must choose between profiles 1 and 2. The goal is to make the network
+    harder to discover. Which entry best records the choice and compares how the profiles
+    protect intercepted frames?
 options:
   A:
   - type: paragraph
-    text: Profile 3 with beacons disabled
+    text: Install profile 1. It gives intercepted frames stronger protection.
   B:
   - type: paragraph
-    text: Profile 2 with beacons disabled
+    text: Install profile 2. Both profiles give intercepted frames equal protection.
   C:
   - type: paragraph
-    text: Profile 1 with beacons enabled
+    text: Install profile 1. Both profiles give intercepted frames equal protection.
   D:
   - type: paragraph
-    text: Profile 4 with beacons enabled
+    text: Install profile 2. It gives intercepted frames stronger protection.
 key: B
 option_order: free
 judgment: true
 runner_up:
-  option: A
-  why: Profile 3 meets the discovery goal, but WEP offers weaker protection than WPA3.
+  option: D
+  why: Profile 2 reduces discovery, but turning off beacons adds no encryption to captured frames.
 option_evidence:
-  A: Profile 3 suppresses beacons but uses weak WEP protection.
-  B: Profile 2 suppresses beacons and uses WPA3.
-  C: Profile 1 retains the beacon broadcasts.
-  D: Profile 4 advertises the network and uses original WPA.
+  A: Profile 1 broadcasts beacons and uses the same encryption as profile 2.
+  B: Profile 2 suppresses beacon broadcasts. Both profiles use WPA3 to protect frame contents.
+  C: The protection is equal, but profile 1 broadcasts beacons that help listeners find the network.
+  D: Profile 2 makes discovery harder, but its WPA3 protection is the same as profile 1's.
 misconception_tags:
-- weak-encryption-hidden
-- strong-but-broadcast
-- legacy-and-visible
+- broadcasts-as-stronger-encryption
+- overlooks-discovery
+- suppression-as-stronger-encryption
 explanation:
 - type: paragraph
-  text: Profiles 2 and 3 both suppress beacons, making discovery harder. Profile 2 also uses WPA3,
-    the strongest protection listed. Profile 3 uses WEP. Profiles 1 and 4 broadcast beacons, and profile
-    4 also uses weak original WPA.
+  text: Beacons help listeners discover a network. Profile 1 sends them and profile 2
+    suppresses them, so profile 2 makes discovery harder. If a listener captures traffic,
+    WPA3 protects the contents under either profile. The beacon setting does not change
+    the strength of that protection.
 difficulty: medium
 est_seconds: 64
 calibration_anchor: none
@@ -65,5 +67,5 @@ artifacts:
 - table
 verification:
   kind: computed
-  hook: policy.wireless-profile
+  hook: policy.profile-comparison
 bank: exam

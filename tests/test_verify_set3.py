@@ -12,10 +12,51 @@ COVERAGE = "capacity.transfer-coverage"
 ROUTE = "logs.visitor-route"
 PROFILE = "policy.wireless-profile"
 LOOKALIKE = "policy.network-lookalike"
+COMPARE = "policy.profile-comparison"
+DISCLOSURE = "policy.disclosed-code"
+TRIAL = "policy.login-trial"
+REFERENCE = "policy.reference-type"
 
 
 def paragraph(text):
     return {"type": "paragraph", "text": text}
+
+
+def excerpt(title, text):
+    return {"type": "excerpt", "title": title, "body": [paragraph(text)]}
+
+
+def bulletin():
+    return [
+        excerpt("Call review", "Separate interview."),
+        excerpt(
+            "Policy trial",
+            "In a separate test at 08:52, a teacher opened session 81 and an outsider with "
+            "the password opened session 43. At 08:56 the service added phone approval to the "
+            "password requirement for new logins. At 08:59 it issued a two-minute code for "
+            "the outsider's tablet login. The teacher shared it. At 09:00 the service closed "
+            "session 43 and accepted an edit from session 81.",
+        ),
+        excerpt(
+            "Rehearsal account",
+            "An outsider knew a teacher's password and tried to sign in as the teacher to "
+            "the band directory and the practice journal. Each service sent a separate "
+            "sign-in code. The teacher shared the current journal code with the outsider.",
+        ),
+    ]
+
+
+def memo():
+    return [
+        excerpt(
+            "Order policy",
+            "Page references must be whole numbers from 1 through 150. The importer requires "
+            "one to three digits with no other characters. The form accepts three characters "
+            "if the first and last are digits. Both paths send accepted references unchanged "
+            "to the index.",
+        ),
+        *(excerpt(title, "Independent observation.") for title in ("Desk", "Bylines", "Alert")),
+    ]
 
 
 def staff():
@@ -110,6 +151,54 @@ def wireless():
 
 
 CASES = {
+    DISCLOSURE: (
+        bulletin,
+        "In the rehearsal account incident, what did sharing the code enable the outsider to do?",
+        [
+            "Complete the sign-in to the practice journal as the teacher",
+            "Complete the sign-in to the band directory as the teacher",
+            "Complete both sign-ins as the teacher with the shared code",
+            "Reset the teacher's password for the practice journal",
+        ],
+        "A",
+    ),
+    TRIAL: (
+        bulletin,
+        "At 09:00 the outsider submitted the password and shared code on the tablet. Which "
+        "assessment of the outsider's access best fits the policy trial?",
+        [
+            "The tablet login succeeded and the outsider's earlier session remained usable.",
+            "The tablet login failed and the outsider's earlier session was closed.",
+            "The tablet login failed and the outsider's earlier session remained usable.",
+            "The tablet login succeeded and the outsider's earlier session was closed.",
+        ],
+        "D",
+    ),
+    REFERENCE: (
+        memo,
+        "Under the order policy, which submission lets an attacker pass the check and send "
+        "a value of the wrong type to the index?",
+        [
+            "Submit 681 through the form.",
+            "Submit 6A1 through the form.",
+            "Submit 6A1 through the importer.",
+            "Submit A61 through the form.",
+        ],
+        "B",
+    ),
+    COMPARE: (
+        wireless,
+        "A technician must choose between profiles 12 and 20. The goal is to make the network "
+        "harder to discover. Which entry best records the choice and compares how the profiles "
+        "protect intercepted frames?",
+        [
+            "Install profile 12. Both profiles give intercepted frames equal protection.",
+            "Install profile 20. It gives intercepted frames stronger protection.",
+            "Install profile 12. It gives intercepted frames stronger protection.",
+            "Install profile 20. Both profiles give intercepted frames equal protection.",
+        ],
+        "A",
+    ),
     TRANSITION: (
         staff,
         "The administrator proposes chmod 740 reels.bin. Which entry correctly records the file "
@@ -239,6 +328,99 @@ def change(block, old, new):
     block["text"] = block["text"].replace(old, new)
 
 
+def test_shared_code_identifies_one_request_and_only_one_service():
+    record, blocks = sample(DISCLOSURE)
+    change(blocks[2]["body"][0], "current journal", "current directory")
+    selects(record, blocks, "B")
+    change(blocks[2]["body"][0], "current directory", "current library")
+    invalid(record, blocks)
+
+
+def test_trial_distinguishes_code_lifetime_and_owner_of_surviving_session():
+    record, blocks = sample(TRIAL)
+    trial = blocks[1]["body"][0]
+    change(
+        trial,
+        "closed session 43 and accepted an edit from session 81",
+        "closed session 81 and accepted an edit from session 43",
+    )
+    selects(record, blocks, "A")
+    change(trial, "08:59", "08:57")
+    selects(record, blocks, "C")
+    change(
+        trial,
+        "a teacher opened session 81 and an outsider with the password opened session 43",
+        "a teacher opened session 43 and an outsider with the password opened session 81",
+    )
+    selects(record, blocks, "B")
+
+
+def test_policy_paths_can_swap_and_range_does_not_decide_the_type():
+    record, blocks = sample(REFERENCE)
+    policy = blocks[0]["body"][0]
+    change(policy, "through 150", "through 700")
+    assert check(record, blocks) == (runner.VERIFIED, "")
+    change(policy, "The importer requires one", "The form requires one")
+    invalid(record, blocks)
+    change(policy, "The form accepts three", "The importer accepts three")
+    selects(record, blocks, "C")
+    change(record["options"]["C"][0], "6A1", "61A")
+    assert "no option satisfies" in check(record, blocks)[1]
+
+
+def test_two_references_of_the_wrong_type_cannot_both_pass():
+    record, blocks = sample(REFERENCE)
+    change(record["options"]["D"][0], "A61", "7Z8")
+    assert "not unique" in check(record, blocks)[1]
+
+
+@pytest.mark.parametrize(
+    "recipe,index,old,new",
+    [
+        (DISCLOSURE, 2, "band directory", "band journal"),
+        (DISCLOSURE, 2, "separate sign-in", "separate reset"),
+        (TRIAL, 1, "closed session 43", "closed session 81"),
+        (TRIAL, 1, "from session 81", "from session 77"),
+        (TRIAL, 1, "08:59", "08:58"),
+        (TRIAL, 1, "08:56", "08:59"),
+        (TRIAL, 1, "08:52", "25:00"),
+        (TRIAL, 1, "09:00", "09:03"),
+        (TRIAL, 1, "two-minute", "ten-minute"),
+        (REFERENCE, 0, "first and last", "first and second"),
+        (REFERENCE, 0, "unchanged", "after conversion"),
+    ],
+)
+def test_changed_or_inconsistent_excerpts(recipe, index, old, new):
+    record, blocks = sample(recipe)
+    change(blocks[index]["body"][0], old, new)
+    invalid(record, blocks)
+    record, blocks = sample(recipe)
+    blocks[index]["body"].append(paragraph("A different rule now applies."))
+    invalid(record, blocks)
+    record, blocks = sample(recipe)
+    blocks[(index + 1) % len(blocks)] = blocks[index]
+    invalid(record, blocks)
+
+
+def test_compare_both_axes_without_changing_the_other_two_profiles():
+    record, blocks = sample(COMPARE)
+    rows = blocks[2]["rows"]
+    for order in permutations(rows):
+        blocks[2]["rows"] = list(order)
+        assert check(record, blocks) == (runner.VERIFIED, "")
+    rows[0][2] = "WEP"
+    selects(record, blocks, "C")
+    rows[0][2] = "WPA3"
+    rows[0][1] = "No"
+    invalid(record, blocks)
+    rows[3][1] = "Yes"
+    selects(record, blocks, "D")
+    rows[3][2] = "Original WPA"
+    selects(record, blocks, "B")
+    rows[0][2] = "WEP"
+    invalid(record, blocks)
+
+
 def test_transition_needs_both_original_triplet_and_numeric_command():
     record, blocks = sample(TRANSITION)
     change(blocks[1], "rwxrw----", "rwxr-----")
@@ -320,6 +502,11 @@ def test_budget_boundaries_owner_counts_and_add_on_prices():
         (PROFILE, "A", "14", "15"),
         (LOOKALIKE, 0, "radio 17", "radio 8"),
         (LOOKALIKE, "A", "radio 2", "radio 23"),
+        (COMPARE, "stem", "12 and 20", "12 and 12"),
+        (COMPARE, "stem", "12 and 20", "12 and 11"),
+        (COMPARE, "C", "12", "14"),
+        (DISCLOSURE, "D", "practice journal", "sports journal"),
+        (REFERENCE, "D", "A61", "6-1"),
     ],
 )
 def test_bad_reference_value_or_constraint(hook, source, old, new):

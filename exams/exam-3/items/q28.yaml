@@ -15,49 +15,45 @@ stimulus:
   ref: exam-3-s02
 stem:
 - type: paragraph
-  text: If the outsider cannot get another code, which assessment best describes what the policy
-    trial changes?
+  text: At 12:04 the outsider submitted the password and shared code on the tablet. Which
+    assessment of the outsider's access best fits the policy trial?
 options:
   A:
   - type: paragraph
-    text: It blocks another login and ends the existing session because the shared code has
-      expired.
+    text: The tablet login failed and the outsider's earlier session was closed.
   B:
   - type: paragraph
-    text: It blocks another login while leaving the existing session available to the outsider.
+    text: The tablet login failed and the outsider's earlier session remained usable.
   C:
   - type: paragraph
-    text: It allows another login because the old session already satisfied the phone check.
+    text: The tablet login succeeded and the outsider's earlier session remained usable.
   D:
   - type: paragraph
-    text: It allows another login with the known password until the existing session ends.
+    text: The tablet login succeeded and the outsider's earlier session was closed.
 key: B
 option_order: free
 judgment: true
 runner_up:
-  option: A
-  why: The code requirement affects new logins, but the policy explicitly leaves prior sessions
-    open.
+  option: C
+  why: The accepted edit shows continuing access, but the two-minute code had expired by 12:04.
 option_evidence:
-  A: The code requirement affects new logins, but the policy explicitly leaves prior sessions
-    open.
-  B: The old code has expired, so the password is insufficient for another login. The open session
-    remains usable.
-  C: The earlier session predates the new check, and each new login requires fresh proof.
-  D: The rule applies to each new login regardless of whether the outsider still has an open
-    session.
+  A: The service closed the teacher's session 16. The outsider's session 19 still worked.
+  B: The tablet lacked valid phone approval at 12:04, while the edit from session 19 succeeded.
+  C: Access through session 19 did not supply the fresh proof required for the tablet login.
+  D: The code had expired and the service closed session 16, which belonged to the teacher.
 misconception_tags:
-- expiry-closes-session
-- prior-proof-persists
-- open-session-exempts-login
+- wrong-session-closed
+- earlier-access-as-fresh-proof
+- expired-code-and-session-mixup
 explanation:
 - type: paragraph
-  text: The password once sufficed. Now a new login requires a fresh code too, and the previously
-    shared code has expired. The outsider can still use the existing session because the change
-    leaves it open. That session began before the added check and provides no exemption for
-    another login.
+  text: The tablet login needed phone approval as well as the password. The two minutes
+    starting at 12:01 had passed by 12:04, so the shared code could no longer satisfy that
+    requirement. Track the session numbers separately. The service closed the teacher's
+    session 16. It accepted an edit from session 19, showing that the outsider still had
+    access through the earlier login.
 difficulty: hard
-est_seconds: 80
+est_seconds: 90
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -69,6 +65,6 @@ scenario: highreed-approval
 artifacts:
 - excerpt
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: policy.login-trial
 bank: exam
