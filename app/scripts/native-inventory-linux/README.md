@@ -1,0 +1,109 @@
+# Linux package review for #132
+
+[ADR 0002 section 8](../../../docs/decisions/0002-tauri-desktop-shell.md#8-build-and-ci)
+permits unmodified LGPL system libraries in the AppImage with their copyright
+files. The deb passes the inventory described here. **The AppImage remains
+blocked.** The allowlist decisions in [policy.json](policy.json) use the
+project's MIT tier. No legal sign-off is recorded.
+
+## How the checks work
+
+The [Linux-only Tauri overlay](../../src-tauri/tauri.linux.conf.json) places the
+format's notice at `usr/share/doc/practice-exam/copyright`. This is additional
+to the web and Rust notices checked by desktop CI. The AppImage also gets
+`SOURCES.json` in the same directory and six common licence texts from the
+Ubuntu build host. Hosts missing those texts cannot produce this AppImage.
+
+The [bundle inventory](../native-inventory-bundle.mjs) reads the Linux policy
+alongside the default policy only for deb and AppImage. A custom policy in a
+different directory supplies its own components. Each Linux component names
+exact paths and SHA-256 values. Both the extraction and the clean installation
+must have every matching file and the pinned notice. The main policy still
+controls licence eligibility. Unknown binaries, unmatched copyright files,
+unreviewed deb dependencies and unexplained tree differences remain errors.
+
+[appimage-review.json](appimage-review.json) is the packaged source index and
+pending review record. An exact match groups repeated findings under a failing
+diagnostic. Pending files supply no runtime names, binary claims or approvals.
+Changing the status to `approved` is invalid. The launcher also fails the
+independent requirement for a reviewed installer runtime. The scanner still
+opens each package separately. A failed inventory produces diagnostic evidence
+only, never an uploadable installer.
+
+## deb
+
+The amd64 control file names `libwebkit2gtk-4.1-0` and `libgtk-3-0` in
+`Depends`. They stay outside the runtime inventory. The sole extra ELF is
+`usr/lib/Practice Exam/gstreamer-1.0/libgsttauriasset.so`. The CLI 2.13.1
+lockfile pins [tauri-bundler 2.11.1](https://static.crates.io/crates/tauri-bundler/tauri-bundler-2.11.1.crate)
+at SHA-256 `baa88c347158626827516c91a6435d02f8d0fed820c5a2d8b9020dd7ee12722d`.
+Its [plugin directory](https://github.com/tauri-apps/tauri/tree/e8a798648533627cda58889c09ec970a47e56dc8/crates/tauri-bundler/src/bundle/linux/gst-plugin)
+identifies the [upstream release](https://github.com/tauri-apps/tauri-gstreamer-plugin/releases/tag/gst-plugin-tauri-v0.0.2).
+The x86_64 asset, embedded plugin and deb payload matched byte for byte.
+
+The [tagged manifest](https://github.com/tauri-apps/tauri-gstreamer-plugin/blob/17eb91d8402ed0286ed0be6a086acad8e10e6c15/Cargo.toml)
+offers MIT or Apache-2.0. [The packaged notice](gst-plugin-tauri.txt) includes
+the MIT text, source commit and the notices and source archive checksums of
+32 Linux runtime dependencies. The upstream lockfile (SHA-256
+`550165167cf55d722d8aaac7aa56a9c3ea666ff987dc1f54c2b610d6801c32fe`)
+still says 0.0.1 for the root package. In a disposable source copy only that
+root version was aligned with the 0.0.2 manifest. Running
+`cargo metadata --locked --format-version 1 --filter-platform x86_64-unknown-linux-gnu`
+and the repository's `classify` and `evaluateCrate` on this graph found 32
+MIT options with texts and 29 build-only dependencies. These are the tag's
+dependency pins. The prebuilt release has no independent build attestation.
+The application lockfile was untouched.
+
+## AppImage decisions still needed
+
+| Component | Observed evidence | Pending decision |
+| --- | --- | --- |
+| Ubuntu packages | 172 ELF files match installed GNU build IDs, but all differ in bytes. For example, GTK and libjbig have a new `$ORIGIN` RUNPATH. | Classify each change, including loader edits, against the unmodified-library requirement. Recheck actual source and redistribution terms. |
+| jbigkit 2.1-3.1ubuntu0.22.04.1 | `usr/lib/libjbig.so.0` comes from `libjbig0`. Its copyright entry for `Files: *` declares GPL-2+. | This is outside the current tiers. Resolve the dependency or obtain a reviewed policy decision before distribution. |
+| Mixed licence packages | Examples include WebKitGTK, GTK, D-Bus and libatomic with the GCC Runtime Library Exception. | Identify the applicable terms for the shipped files. The summaries list candidate terms from the source packages. |
+| GTK hook, caches, schemas and typelibs | The hook comes from the embedded linuxdeploy GTK plugin. Caches are generated from the build host. | Confirm hook provenance and licences for the generated data and inputs. |
+| Type 2 runtime `fedfad5` | The [build script](https://github.com/AppImage/type2-runtime/blob/fedfad51acc2860b2916a1eef32ba4a500ff31ef/scripts/common/install-dependencies.sh) patches libfuse 3.15.0 and builds squashfuse 0.5.2. The runtime links statically. Both source archives matched the script's SHA-256 pins. | Review the patched LGPL-2.1 library, source delivery and relinking materials. Confirm exact Alpine revisions, notices and sources for musl, zstd, zlib and mimalloc. The runtime's licence list omits mimalloc, which appears in its Makefile and binary. |
+
+The two MIT installer files in the payload are separate from that runtime.
+`AppRun.wrapped` matched the [Tauri mirror](https://github.com/tauri-apps/binary-releases/releases/tag/apprun-old)
+and the [AppImageKit asset](https://github.com/AppImage/AppImageKit/releases/tag/continuous).
+`AppRun` matched the wrapper generated by linuxdeploy `07333c6`. Their source
+references and file pins are in the policy. [The supplemental notice](appimage-notices.txt)
+also carries the runtime, libfuse, squashfuse and bundler notices and 17
+distinct Ubuntu copyright texts absent from the original tree. Source
+descriptors and links alone do not establish complete source delivery.
+
+## Reproducing the evidence
+
+Use the [desktop CI steps](../desktop-ci/README.md) with the Ubuntu 22.04
+amd64 packages and pinned toolchains. Run the tests from `app/` with
+`node --test scripts/native-inventory*.test.mjs scripts/desktop-ci/*.test.mjs`.
+For a fresh review, compare the runtime's extraction with an independent
+`unsquashfs` extraction, and record the bundler tool hashes.
+
+1. Compare the prefix before SquashFS with the upstream x86_64 runtime.
+   On the measured build the prefix was 944632 bytes. Only the 16 bytes of
+   ELF section `.digest_md5` at offset 932096 changed. The index pins the
+   unbundled asset. Inspect that section with `readelf -SW` before comparing
+   a new build. Always retain the full installer SHA-256 separately.
+2. Resolve installed files and symlinks with `dpkg-query` and verify GNU build
+   IDs with `readelf -n`. Compare SHA-256 values and inspect `readelf -d` for
+   loader changes. A matching build ID alone cannot establish unchanged bytes.
+3. Collect binary and source package names and versions from `dpkg-query -W`.
+   With matching Jammy source indexes enabled, use `apt-cache showsrc --only-source`
+   and match both source name and version. Check each downloaded `.dsc` against
+   the index SHA-256. All 96 matched for this snapshot. The descriptors identify
+   the source tarballs and Debian changes. Preserve the needed sources before
+   the archive rotates. Compare each package's copyright text with the image
+   and include missing texts when refreshing the notices.
+4. Rebuild and exercise the inventory against both trees. A new dependency,
+   unexpected binary, changed library, changed notice or missing source index
+   must fail, including when both trees have the same mutation.
+
+The local rootless Ubuntu 22.04.5 run used WebKitGTK 2.50.4 and the workflow's
+package list on `cf0dc54` plus this change. Both installers launched with
+the empty catalogue and matching notices. The deb passed inventory, independent
+scanning and report hash verification. The AppImage had 401 tree entries,
+including 99 copyright files. Its inspection stayed unverified. The hosted
+runner may have additional packages or different versions. Reconcile all
+differences before extending the policy.

@@ -72,6 +72,12 @@ The integrated Linux run at smoke revision `23b1fad` passed 44 checks, including
 external GTK drops for the sentinel and all twelve blob variants. CI now requires
 both drop checks. Only fonts and application export/import remain allowed gaps.
 
+The [Ubuntu 22.04 Linux inventory review](../native-inventory-linux/README.md)
+records the deb plugin, packaged notices and OS dependencies. The local deb
+passed inventory and independent scanning. The AppImage remains blocked on
+its runtime, GTK hook and Ubuntu package reviews. Its packaged source index
+records the observed files and source descriptors for review.
+
 Pending evidence includes the hosted Ubuntu PR and main runs, inventory approvals
 for the actual shipped components and macOS crate notices, successful Windows
 smoke and NSIS installation, macOS compilation, signed slices, window captures and
