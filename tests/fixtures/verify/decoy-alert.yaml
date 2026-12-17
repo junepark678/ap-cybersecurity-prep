@@ -1,0 +1,26 @@
+id: sample-decoys-q01
+number: 1
+stimulus:
+  blocks:
+    - type: log
+      caption: Decoy events and alert receipts on the same clock
+      rows:
+        - {n: 11, text: "Feb 29 11:59:58 desk-5 watch: open file=issue.txt"}
+        - {n: 14, text: "Feb 29 11:59:59 desk-5 watch: open file=issue-1.txt"}
+        - {n: 15, text: "Feb 29 12:00:00 desk-5 inbox: alert file=issue.txt"}
+        - {n: 23, text: "Feb 29 12:00:02 desk-5 inbox: alert file=issue-1.txt"}
+        - {n: 28, text: "Feb 29 12:00:08 desk-5 watch: open file=index.csv"}
+        - {n: 34, text: "Feb 29 12:00:12 desk-5 inbox: alert file=index.csv"}
+stem:
+  - type: paragraph
+    text: >-
+      Brook Press counts a notification as nearly immediate if staff receive the alert
+      within two seconds of opening the same decoy. A technician reports that one
+      opening met that standard. Which rows support the report?
+options:
+  A: [{type: paragraph, text: "Rows 11 and 15 for issue.txt"}]
+  B: [{type: paragraph, text: "Rows 14 and 23 for issue-1.txt"}]
+  C: [{type: paragraph, text: "Rows 28 and 34 for index.csv"}]
+  D: [{type: paragraph, text: "Rows 14 and 15 for issue-1.txt"}]
+key: A
+verification: {kind: computed, hook: logs.decoy-alert}

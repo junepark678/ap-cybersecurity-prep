@@ -11,6 +11,7 @@ from apcy.verify.hooks import (  # noqa: F401
     alerts,
     capacity,
     figures,
+    files,
     firewall,
     hashes,
     host_policy,
