@@ -50,10 +50,16 @@ function check(label, bytes, digest, size) {
   if (actual !== digest) throw new Error(label + ': unexpected SHA-256 ' + actual);
 }
 
+// Git for Windows can put GNU tar first on PATH. It cannot read or write ZIP.
+export function archiveTool(platform = process.platform, systemRoot = process.env.SystemRoot) {
+  if (platform === 'win32') return join(systemRoot, 'System32', 'tar.exe');
+  return platform === 'linux' ? 'bsdtar' : 'tar';
+}
+
 // libarchive reads the very same buffer that was hashed. Never unpack a tree
 // of installer files or let archive paths choose destinations on disk.
 function tar(input, ...args) {
-  return execFileSync(process.platform === 'linux' ? 'bsdtar' : 'tar', args, { input, timeout: 30_000 });
+  return execFileSync(archiveTool(), args, { input, timeout: 30_000 });
 }
 
 export async function retrieveNotices(fetchBytes = download, sources = packages) {

@@ -6,7 +6,14 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { sha256 } from '../native-inventory-policy.mjs';
 import { components, loader, nsis, template, utils } from './windows-inputs.mjs';
-import { packages, retrieveNotices, saveForReview } from './windows-notice-inputs.mjs';
+import { archiveTool, packages, retrieveNotices, saveForReview } from './windows-notice-inputs.mjs';
+
+test('Windows uses the system libarchive executable even when Git precedes it on PATH', () => {
+  const root = 'D:\\Windows';
+  assert.equal(archiveTool('win32', root), join(root, 'System32', 'tar.exe'));
+  assert.equal(archiveTool('linux'), 'bsdtar');
+  assert.equal(archiveTool('darwin'), 'tar');
+});
 
 test('the review covers exactly the five inventory candidates and no bootstrapper', () => {
   assert.deepEqual(packages.map(item => item.name), [nsis, utils, template, loader]);
@@ -27,7 +34,7 @@ function fixture(context) {
   const files = new Map();
   function pack(item, members) {
     const format = item.name === template ? ['-z'] : ['--format=zip'];
-    const archive = execFileSync(process.platform === 'linux' ? 'bsdtar' : 'tar', [...format, '-cf', '-', ...members], { cwd });
+    const archive = execFileSync(archiveTool(), [...format, '-cf', '-', ...members], { cwd });
     item.sha256 = sha256(archive);
     downloads.set(item.archive, archive);
   }

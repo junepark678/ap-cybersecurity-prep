@@ -18,7 +18,8 @@ before changing the notice generator or the reviewed policy.
 ## Retrieving the five notice candidates for independent review
 
 From `app/`, use the project's Node version and libarchive's `bsdtar`
-on Linux (`tar` on Windows and macOS). The first command prints only JSON
+on Linux (`%SystemRoot%\System32\tar.exe` on Windows and `tar` on macOS).
+The first command prints only JSON
 metadata. The second also saves the five separate files and the same
 `provenance.json` in a fresh system temporary directory outside the checkout.
 It prints the directory path to stderr. Keep that directory private and
