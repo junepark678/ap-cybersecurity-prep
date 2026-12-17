@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q37
+exam: exam-4
+number: 37
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.B
+ek: [4.2.B.4]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: paragraph
+      text: "Marblebrook Maps confirmed password spraying. A separate audit found that the same common password was submitted in each attempt shown. A successful sign-in permits shipment changes. Securing an account ends its sessions and replaces its password. The log includes any session closures through the time of review."
+    - type: log
+      caption: "Shipment system activity"
+      rows:
+        - n: 1
+          text: "Sep 22 10:04:01 atlas-pc access: Sign-in accepted for asorel"
+        - n: 2
+          text: "Sep 22 10:04:12 atlas-pc access: Sign-in denied for tbain"
+        - n: 3
+          text: "Sep 22 10:06:00 atlas-pc security: Account secured for asorel"
+        - n: 4
+          text: "Sep 22 10:07:11 atlas-pc access: Sign-in accepted for ldemir"
+        - n: 5
+          text: "Sep 22 10:07:17 atlas-pc access: Sign-in denied for phan"
+stem:
+  - type: paragraph
+    text: "Which assessment best identifies the remaining risk of unauthorized shipment changes from these attempts?"
+options:
+  A:
+    - type: paragraph
+      text: "The risk centers on asorel because that account accepted the earliest sign-in."
+  B:
+    - type: paragraph
+      text: "The risk centers on ldemir because its successful session remains unsecured."
+  C:
+    - type: paragraph
+      text: "The risk centers on phan because that account received the latest attempt."
+  D:
+    - type: paragraph
+      text: "The risk is shared equally because the same password reached each account."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "The first acceptance did give access, but the response ended that session before the later success on another account."
+option_evidence:
+  A: "The action at 10:06 ended access through the earlier session."
+  B: "The later accepted sign-in gives shipment rights and no response for ldemir is shown."
+  C: "The final attempt was denied."
+  D: "An identical submission does not give identical access. Two attempts failed and one account was secured."
+misconception_tags:
+  - ignores-session-termination
+  - latest-is-riskiest
+  - identical-guess-equal-outcomes
+explanation:
+  - type: paragraph
+    text: "The campaign reached several accounts. Securing asorel ended its session, but the later success for ldemir still puts shipments at risk. Both tbain and phan rejected the attempt, including the last one recorded. A common password across the attempts does not mean it worked for each account."
+difficulty: medium
+est_seconds: 78
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: account-risk-across-a-confirmed-password-spray
+  evidence_kind: event-sequence
+  direction: forward
+scenario: atlas-account-exposure
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

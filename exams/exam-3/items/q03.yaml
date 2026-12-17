@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-3-q03
+exam: exam-3
+number: 3
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.D
+ek: [4.1.D.4]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "A fitting room controller at Thorncap Costume Hire can be changed at an unlocked panel. Staff are rarely away. The panel controls a sample light for viewing fabrics, stores no records and has no other connections. A switch restores the light immediately. Which impact note best supports a low risk rating even if someone reaches the panel?"
+options:
+  A:
+    - type: paragraph
+      text: "Brief disruption. A staff member can reset the sample light at once."
+  B:
+    - type: paragraph
+      text: "Minor damage. Staff presence makes reaching the panel unlikely."
+  C:
+    - type: paragraph
+      text: "Lasting disruption. Restoring the controller requires replacing the panel."
+  D:
+    - type: paragraph
+      text: "Limited disclosure. A visitor could read a single rental record."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "Staff presence does limit opportunity, but the missing field concerns damage after the person has reached the panel."
+option_evidence:
+  A: "The light is isolated and recovers at the switch."
+  B: "Supervision bears on the chance of tampering, not its effect."
+  C: "A switch restores the light immediately."
+  D: "The panel stores no rental records and has no other connections."
+misconception_tags:
+  - likelihood-in-impact-field
+  - assumes-hardware-damage
+  - invents-record-access
+explanation:
+  - type: paragraph
+    text: "The impact field describes what happens if tampering succeeds. A brief change to one light causes little harm because staff can reset it immediately. Staff presence reduces the chance of tampering. Replacing the panel is unnecessary, and there are no records to expose."
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: limited-device-damage
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: fitting-room-light
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

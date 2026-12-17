@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-1-q10
+exam: exam-1
+number: 10
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.A
+ek: [4.2.A.5, 4.2.A.6]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: paragraph
+      text: "Cloudspur Bindery tests four sign-ins for one account in a simulation. Each run uses the same submitted password for that sign-in with a different salt. The simulation uses two-digit digests, so different inputs can produce the same result."
+    - type: code
+      variant: terminal
+      text: |-
+        Account    famari
+        Saved      salt 62    verifier 47
+        Sign-in    Digest by salt
+                   26   62   74
+        Copper     47   74   26
+        Silver     26   47   62
+        Bronze     62   26   47
+        Gold       74   62   74
+stem:
+  - type: paragraph
+    text: "Which sign-in passes the account’s password check?"
+options:
+  A:
+    - type: paragraph
+      text: "The Copper sign-in"
+  B:
+    - type: paragraph
+      text: "The Silver sign-in"
+  C:
+    - type: paragraph
+      text: "The Bronze sign-in"
+  D:
+    - type: paragraph
+      text: "The Gold sign-in"
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: "Copper gives 47 with salt 26, but its result with salt 62 is 74."
+  B: "Silver gives 47 under the stored salt 62."
+  C: "Bronze gives 47 with salt 74 and 26 with the required salt."
+  D: "Gold gives 62 under salt 62, matching the salt instead of the verifier."
+misconception_tags:
+  - uses-first-salt
+  - uses-last-salt
+  - compares-digest-to-salt
+explanation:
+  - type: paragraph
+    text: "Use the saved salt, 62, to choose the middle column. Copper, Silver, Bronze and Gold give 74, 47, 26 and 62 respectively. Silver matches the stored verifier of 47. Copper and Bronze reach 47 in other columns, and Gold reproduces the salt value."
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: salted-verification-outcomes
+  evidence_kind: crypto-parameter
+  direction: consequence
+scenario: bindery-sign-in-simulation
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

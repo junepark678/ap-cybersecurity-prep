@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-5-q15
+exam: exam-5
+number: 15
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.C
+ek: [4.2.C.1, 4.2.C.5]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Goldfinch Bay Bakery opens a delivery list when both the employee’s identity and the phone’s GPS location pass their checks. The employee is recognized twice. The phone reports a position inside the permitted area for the first request and outside for the second. What happens?"
+options:
+  A:
+    - type: paragraph
+      text: "Both requests pass because the identity stays the same."
+  B:
+    - type: paragraph
+      text: "Both requests fail because the phone changes location."
+  C:
+    - type: paragraph
+      text: "The first passes and the second fails the location check."
+  D:
+    - type: paragraph
+      text: "The first fails and the second passes on repeat recognition."
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: "Identity alone is insufficient under the stated rule."
+  B: "A later move does not invalidate the earlier request."
+  C: "The employee passes both identity checks, but the second location falls outside the permitted area."
+  D: "The rule calls for identity and location together, not repeated recognition."
+misconception_tags:
+  - ignores-location
+  - retroactive-denial
+  - repeat-replaces-location
+explanation:
+  - type: paragraph
+    text: "The first request satisfies both checks inside the permitted area. Moving outside the permitted area causes the second request to fail even though the employee is recognized again. The move cannot undo the first decision, and repeat recognition cannot replace the location check."
+difficulty: medium
+est_seconds: 53
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: changed-location-acceptance
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: bakery-location-check
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-4-q21
+exam: exam-4
+number: 21
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.D
+ek: [4.2.D.3]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Spindlevale Camping account policy"
+      columns: ["Setting", "Current", "Proposed"]
+      rows:
+        - ["Maximum password age", "120 days", "30 days"]
+        - ["Change at expiration", "Required", "Required"]
+        - ["Previous password after change", "Invalid", "Invalid"]
+    - type: paragraph
+      text: "During a trial, staff who had to choose replacements more often tended to make small, predictable edits."
+stem:
+  - type: paragraph
+    text: "Which forecast best describes how the proposed setting would affect the risk from a disclosed password?"
+options:
+  A:
+    - type: paragraph
+      text: "The old password could work longer because staff tend to retain part of it."
+  B:
+    - type: paragraph
+      text: "The old password would expire sooner, but the next might be predictable."
+  C:
+    - type: paragraph
+      text: "The new password would resist guessing better because the deadline comes sooner."
+  D:
+    - type: paragraph
+      text: "The old password would still last 120 days because changing it remains mandatory."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "It recognizes a shorter deadline, but that shortens the old password’s lifetime without making the replacement harder to predict."
+option_evidence:
+  A: "The old password stops working after a change, even if part is reused."
+  B: "The shorter age cuts the validity period and the trial indicates a predictable replacement risk."
+  C: "The trial suggests easier guesses, not stronger replacements."
+  D: "The requirement to change stays, but the maximum age falls to 30 days."
+misconception_tags:
+  - partial-reuse-keeps-old-valid
+  - expiry-improves-randomness
+  - ignores-new-maximum
+explanation:
+  - type: paragraph
+    text: "The maximum age drops from 120 to 30 days, so a scheduled change retires the exposed password sooner. Keeping part of it does not keep the old password valid. The small edits in the trial may make the next password easier to anticipate. A shorter deadline by itself adds no unpredictability."
+difficulty: medium
+est_seconds: 66
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: predictable-replacements-under-mandatory-expiry
+  evidence_kind: config-setting
+  direction: consequence
+scenario: camping-expiry-review
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

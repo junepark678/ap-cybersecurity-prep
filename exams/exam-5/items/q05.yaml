@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-5-q05
+exam: exam-5
+number: 5
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.B
+ek: [4.1.B.1, 4.1.B.2]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Slatebird Design software audit"
+      rows:
+        - n: 1
+          text: "Jul 12 10:11:04 slate-ws audit: Color editor opened a palette from an unknown source"
+        - n: 2
+          text: "Jul 12 10:12:20 slate-ws audit: Tool sold as color picker secretly granted remote access to outsiders"
+        - n: 3
+          text: "Jul 12 10:14:17 slate-ws audit: Drawing tool requested a larger storage allowance"
+        - n: 4
+          text: "Jul 12 10:15:50 slate-ws audit: Design viewer stopped responding during export"
+stem:
+  - type: paragraph
+    text: "A technician suspects that a trojan caused a security incident. Which audit row supports that diagnosis?"
+options:
+  A:
+    - type: paragraph
+      text: "Row 1"
+  B:
+    - type: paragraph
+      text: "Row 2"
+  C:
+    - type: paragraph
+      text: "Row 3"
+  D:
+    - type: paragraph
+      text: "Row 4"
+key: B
+option_order: fixed
+judgment: false
+option_evidence:
+  A: "An unfamiliar source is a concern, but opening a palette shows no hidden grant of access."
+  B: "A program masquerading as a color tool hid an unauthorized grant of access."
+  C: "The drawing tool requested storage without giving anyone access."
+  D: "An unresponsive viewer shows disruption, with no evidence of a disguised program."
+misconception_tags:
+  - ordinary-file-open-as-malware
+  - treats-request-as-access
+  - equates-crash-with-trojan
+explanation:
+  - type: paragraph
+    text: "A trojan appears useful while hiding a harmful purpose. The supposed color picker gave a stranger access. An unknown source warrants caution, and requesting storage does not grant a stranger control. A stalled export alone gives no evidence of a disguise."
+difficulty: easy
+est_seconds: 44
+calibration_anchor: formats.system_log
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: disguised-software-indicator
+  evidence_kind: log-line
+  direction: inverse
+scenario: palette-program-audit
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

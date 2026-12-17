@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-2-q55
+exam: exam-2
+number: 55
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.A
+ek: [4.1.A.1]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "A network outage stops staff throughout the shared cycle workshop from retrieving jobs. Which finding would support the conclusion that a small desktop acted as the job server?"
+options:
+  A:
+    - type: paragraph
+      text: "It displayed a technician’s personal list of repairs."
+  B:
+    - type: paragraph
+      text: "It kept a large local collection of repair diagrams."
+  C:
+    - type: paragraph
+      text: "It supplied the job list to other computers on request."
+  D:
+    - type: paragraph
+      text: "It requested the latest job list from another computer."
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: "A local display does not establish a service to other computers."
+  B: "Large storage alone says nothing about network requests."
+  C: "Supplying the list on request explains the shared dependency."
+  D: "Requesting a list is the receiving side of the transaction."
+misconception_tags:
+  - local-use-as-service
+  - capacity-defines-server
+  - reverses-client-and-server
+explanation:
+  - type: paragraph
+    text: "A computer acts as a server when it provides a service over a network. Supplying the list to other computers explains why they lost access. A personal display or a large collection of files shows local use or capacity. Requesting a list makes the desktop a client for that request."
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: shared-service-role
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: repair-queue-service
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

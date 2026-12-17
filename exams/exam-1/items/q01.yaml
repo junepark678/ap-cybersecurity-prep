@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-1-q01
+exam: exam-1
+number: 1
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.B
+ek: [4.1.B.2]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Elmloop Transit device activity"
+      rows:
+        - n: 1
+          text: "Apr 12 06:40:03 rail-gate monitor: Malicious program active"
+        - n: 2
+          text: "Apr 12 06:40:09 hall-radio monitor: Program copied itself from rail-gate and started"
+        - n: 3
+          text: "Apr 12 06:40:15 line-ops monitor: Program copied itself from hall-radio and started"
+        - n: 4
+          text: "Apr 12 06:40:16 line-ops display: Departure updates interrupted"
+stem:
+  - type: paragraph
+    text: "No one was signed in on the receiving devices. Which behavior explains how the malicious program reached the departure display?"
+options:
+  A:
+    - type: paragraph
+      text: "A virus spread when operators opened infected documents."
+  B:
+    - type: paragraph
+      text: "A trojan spread when operators installed a display utility."
+  C:
+    - type: paragraph
+      text: "A worm spread by sending copies of itself between devices."
+  D:
+    - type: paragraph
+      text: "A spyware installer spread through a staff download."
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: "No operator opened a host file on either receiving device."
+  B: "No installation by an operator links the three devices."
+  C: "The copy on hall-radio became the source for line-ops without user action."
+  D: "The program itself was the source of each transfer, with no staff download."
+misconception_tags:
+  - assumes-file-open
+  - assumes-user-installation
+  - assumes-download
+explanation:
+  - type: paragraph
+    text: "The first copy started on hall-radio and then sent another copy to line-ops without anyone signing in. That is how a worm spreads. A virus would need its host file to run, and the proposed trojan would need an operator to install it. A staff download cannot explain either unattended transfer."
+difficulty: medium
+est_seconds: 56
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: self-propagating-malware
+  evidence_kind: log-line
+  direction: forward
+scenario: rail-display-infection
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

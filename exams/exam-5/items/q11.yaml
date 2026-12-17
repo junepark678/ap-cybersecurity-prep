@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-5-q11
+exam: exam-5
+number: 11
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.C
+ek: [4.1.C.5, 4.1.C.6]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: paragraph
+      text: "Northspool Fabrication checks traffic from a visitor device to tool-06. The path crosses a network firewall and then a device firewall. Each firewall column reports its handling of incoming visitor traffic for that service."
+    - type: code
+      variant: terminal
+      text: |-
+        Service     Active   Network firewall   Device firewall
+        Parts list  yes      no filter          no filter
+        Tool logs   yes      no filter          block
+        Orders      no       no filter          no filter
+        Drawings    yes      block              no filter
+stem:
+  - type: paragraph
+    text: "Which finding identifies a service that exposes the computer to unwanted visitor traffic and explains why?"
+options:
+  A:
+    - type: paragraph
+      text: "The parts list is active and both filters leave it reachable."
+  B:
+    - type: paragraph
+      text: "The tool logs are active and the network firewall lets traffic pass."
+  C:
+    - type: paragraph
+      text: "The orders service has no blocking filter at either boundary."
+  D:
+    - type: paragraph
+      text: "The drawings service is active and its device filter is missing."
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: "The parts list has an active listener and neither firewall blocks it."
+  B: "The device firewall blocks the tool logs despite the network gap."
+  C: "The service is inactive even though both filters are missing."
+  D: "The network firewall prevents access to the drawings service."
+misconception_tags:
+  - stops-at-network-filter
+  - ignores-inactive-service
+  - ignores-upstream-block
+explanation:
+  - type: paragraph
+    text: "A reachable service adds a point of exposure. The parts list is running and neither firewall blocks visitors. The device firewall blocks tool logs, and the network firewall blocks drawings. Orders has gaps in both filters, but there is no active service to receive traffic."
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: unfiltered-service-access
+  evidence_kind: command-output
+  direction: forward
+scenario: tooling-service-exposure
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

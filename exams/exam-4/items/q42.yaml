@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-4-q42
+exam: exam-4
+number: 42
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.C
+ek: [4.1.C.3]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "At the night observation post, a computer requires a password for local accounts. Anyone at the keyboard can change its UEFI settings, including which recovery options are available. What risk does this create for stored observations?"
+options:
+  A:
+    - type: paragraph
+      text: "A change to the startup settings could reveal the account password on screen."
+  B:
+    - type: paragraph
+      text: "A change to the startup settings could grant a remote observer a local session."
+  C:
+    - type: paragraph
+      text: "A privileged recovery option could weaken the account check protecting the files."
+  D:
+    - type: paragraph
+      text: "A privileged recovery option could cause the computer to publish its files online."
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: "Access to settings does not disclose the password itself."
+  B: "The described access requires a person at the keyboard."
+  C: "UEFI settings govern privileged startup choices that can undermine normal account checks."
+  D: "No setting for publishing or sharing data is described."
+misconception_tags:
+  - equates-bypass-with-disclosure
+  - assumes-remote-control
+  - assumes-automatic-publication
+explanation:
+  - type: paragraph
+    text: "Unprotected UEFI settings can put privileged recovery choices within reach of someone at the computer. Those choices can undermine the local account protections on saved work. The settings do not by themselves display a password, start a remote session or publish observations."
+difficulty: medium
+est_seconds: 58
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: firmware-configuration-risk
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: observatory-startup-settings
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
