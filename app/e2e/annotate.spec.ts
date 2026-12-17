@@ -61,6 +61,8 @@ test('another window taking ownership closes the draft and prevents editing save
   await v.annotate.click();
   await v.notes.fill('Saved note');
   await v.save.click();
+  // Let the debounced save reach storage before the other window claims it.
+  await savedItems(page, annotationScope.stem(1)).toEqual([expect.objectContaining({ order: 1, note: 'Saved note' })]);
   await marks(page, 1).first().click();
   await v.notes.fill('Unsaved edit');
   const other = await page.context().newPage();
