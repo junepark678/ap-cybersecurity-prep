@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q29
+exam: exam-4
+number: 29
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.B
+ek: [4.3.B.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A scheduled antivirus scan at Spindlevale Camping flags a local file before anyone opens
+      it. Which finding would explain a signature-based alert?
+options:
+  A:
+    - type: paragraph
+      text: "The file arrived outside regular office hours."
+  B:
+    - type: paragraph
+      text: "The file contains a pattern in the malware database."
+  C:
+    - type: paragraph
+      text: "The file occupies more space than its previous copy."
+  D:
+    - type: paragraph
+      text: "The file came from a rarely used computer."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Arrival time describes activity, not a match within the file."
+  B: "The scanner can recognize a malware pattern stored in its database."
+  C: "A change in size does not establish a malware signature match."
+  D: "An unusual source alone does not identify a known pattern in the file."
+misconception_tags:
+  - time-as-signature
+  - size-as-signature
+  - origin-as-signature
+explanation:
+  - type: paragraph
+    text: >-
+      During a scan, antivirus software can compare file contents with stored malware
+      signatures. A matching pattern can trigger an alert before the file runs. An unusual
+      arrival time, a size change or an unfamiliar source might merit attention, but each lacks
+      evidence of a signature match.
+difficulty: easy
+est_seconds: 39
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: matching-signature-evidence
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: camp-office-scan
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

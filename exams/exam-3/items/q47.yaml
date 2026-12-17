@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-3-q47
+exam: exam-3
+number: 47
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.B
+ek: [4.4.B.3]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "League endpoints with capacity for hybrid detection"
+      columns: ["Device", "Workload", "Effect of an outage"]
+      rows:
+        - ["court-pad", "Public scores", "Use the wall display"]
+        - ["score-ws", "Live scoring", "Play must stop"]
+        - ["kit-scan", "Public equipment list", "Use printed copies"]
+        - ["prop-bay", "Private injury reports", "Use paper forms"]
+stem:
+  - type: paragraph
+    text: >-
+      Firline Sports can add anomaly analysis to signature matching on two devices. With equal
+      cost and exposure, which pair is the best priority for protecting sensitive information
+      and keeping games in progress?
+options:
+  A:
+    - type: paragraph
+      text: "Upgrade court-pad and score-ws together."
+  B:
+    - type: paragraph
+      text: "Upgrade score-ws and prop-bay together."
+  C:
+    - type: paragraph
+      text: "Upgrade kit-scan and prop-bay together."
+  D:
+    - type: paragraph
+      text: "Upgrade court-pad and kit-scan together."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    The private reports get extra protection, but the equipment list can be replaced while an
+    outage on score-ws would stop play.
+option_evidence:
+  A: "The public display on court-pad has a backup and holds no private reports."
+  B: "The scoring workstation is essential to play and prop-bay stores private information."
+  C: "The public equipment list has a printed substitute, while live scoring lacks coverage."
+  D: "Both devices handle public material with substitutes available."
+misconception_tags:
+  - visibility-over-confidentiality
+  - ignore-service-criticality
+  - prioritize-replaceable-devices
+explanation:
+  - type: paragraph
+    text: >-
+      Live scoring is essential because play stops without score-ws. The private injury reports
+      on prop-bay warrant closer monitoring even though paper forms could cover an outage. The
+      public scores on court-pad and the equipment list on kit-scan both have substitutes.
+      Including either would leave one of the two higher priorities out.
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: sensitive-endpoint-pair
+  evidence_kind: table-row
+  direction: remedy
+scenario: league-hybrid-monitoring
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

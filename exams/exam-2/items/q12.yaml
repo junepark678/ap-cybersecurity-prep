@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q12
+exam: exam-2
+number: 12
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.C
+ek: [4.4.C.2]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      An intruder has passed the network defenses at Russetwheel Repair. A workstation detector
+      spots an unauthorized program before it can open customer records. Why is it still useful
+      to stop the program at this point?
+options:
+  A:
+    - type: paragraph
+      text: "It can prevent disclosure of the customer records."
+  B:
+    - type: paragraph
+      text: "It can reverse the intruder’s earlier network entry."
+  C:
+    - type: paragraph
+      text: "It can restore the records from before the intrusion."
+  D:
+    - type: paragraph
+      text: "It can correct the weakness in the network defenses."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The program has yet to open the records, leaving time to protect them."
+  B: "The intruder has already crossed the network boundary."
+  C: "No record damage or restoration action is described."
+  D: "Stopping the program makes no change to the network defenses."
+misconception_tags:
+  - retroactive-prevention
+  - detection-as-recovery
+  - endpoint-as-perimeter-repair
+explanation:
+  - type: paragraph
+    text: >-
+      The program has reached the workstation, but stopping it now can still keep the customer
+      records private. The earlier entry already happened. Halting the program neither restores
+      data nor fixes the network weakness.
+difficulty: medium
+est_seconds: 51
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: late-interception-value
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: repair-desk-interception
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
