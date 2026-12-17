@@ -58,6 +58,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
   // Inert removes the dimmed bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
   const dimmed = {
+    'aria-hidden': directionsOpen || undefined,
     ref: (band: HTMLElement | null) => { band?.toggleAttribute('inert', directionsOpen); },
     onClickCapture: directionsOpen ? (event: MouseEvent) => {
       event.preventDefault();
