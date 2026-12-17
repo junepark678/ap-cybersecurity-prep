@@ -33,7 +33,7 @@ function permits(from, to, typeOnly) {
   if (source === 'engine' && target === 'content') return typeOnly && to === 'content/types';
   if (source === 'annotations' && target === 'render') return to === 'render/dom-contract';
   // The loader reports validation failures through the text catalogue.
-  if (to === 'text/catalogue' && ['content/loader', 'content/semantic'].includes(from)) return true;
+  if (to === 'text/catalogue' && ['content/loader', 'content/semantic', 'content/exam-catalogue'].includes(from)) return true;
   if (['main', 'gallery', 'shell', 'testing'].includes(source)) return true;
   return Object.hasOwn(allowed, source) && allowed[source].includes(target);
 }

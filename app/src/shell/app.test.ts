@@ -1,9 +1,9 @@
 import type { VNode } from 'preact';
 import { describe, expect, it } from 'vitest';
 import { App } from './app';
-import { CATALOGUE_VERSION } from './content/exam-catalogue';
-import { entryFor, readRepoJson } from './content/test-support';
-import { text } from './text/catalogue';
+import { CATALOGUE_VERSION } from '../content/exam-catalogue';
+import { entryFor, readRepoJson } from '../content/test-support';
+import { text } from '../text/catalogue';
 
 type Json = Record<string, any>;
 

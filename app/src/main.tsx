@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { App } from './app';
+import { App } from './shell/app';
 import { text } from './text/catalogue';
 import './styles/app.css';
 

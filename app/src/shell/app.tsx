@@ -1,5 +1,5 @@
-import { text, t } from './text/catalogue';
-import { describeCatalogueProblem, readCatalogue } from './content/exam-catalogue';
+import { text, t } from '../text/catalogue';
+import { describeCatalogueProblem, readCatalogue } from '../content/exam-catalogue';
 
 /** What the page shows when the catalogue cannot be used: that it failed, and, when it loaded, what was wrong with it. */
 function LoadFailure({ detail }: { detail?: string }) {
