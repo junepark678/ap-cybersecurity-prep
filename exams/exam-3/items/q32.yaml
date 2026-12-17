@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-3-q32
+exam: exam-3
+number: 32
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.A
+ek: [4.4.A.5]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        frames.bin - a267bd42a1e7976313eab02c235caffd4b50179660241ace74217ee80d0c7d3b
+        cel.png - a267bd49c81eac713ff65aa794130b3802721e1d2bb533e83badc11000852fc9
+        cue.txt - a267bd42a1e7976313eab02c235caffd4b50179660241ace74217ee80d0c7d3b
+        dialog.csv - 01934accd2e90538cc70ee8afeb369af02cb3ec014558a1db90c87f5100c7d3b
+        timings.txt - fa17a26b8878b14592c70d984bbad7f18daa1a3fe0ac4bbe64fa7ac9f6476be2
+stem:
+  - type: paragraph
+    text: >-
+      The first SHA-256 result is for a known malware sample, frames.bin. The other results are
+      for files recovered from a workstation. Which comparison flags a workstation file for
+      investigation as a possible copy of the malware?
+options:
+  A:
+    - type: paragraph
+      text: "frames.bin and cel.png"
+  B:
+    - type: paragraph
+      text: "frames.bin and cue.txt"
+  C:
+    - type: paragraph
+      text: "frames.bin and dialog.csv"
+  D:
+    - type: paragraph
+      text: "frames.bin and timings.txt"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The first seven characters agree, but the eighth differs."
+  B: "The entire digest for cue.txt matches the known malware digest."
+  C: "The endings match, but the digest for dialog.csv begins with 0193."
+  D: "The digest for timings.txt begins with fa17 instead of a267."
+misconception_tags:
+  - prefix-as-match
+  - suffix-as-match
+  - ignored-digest-difference
+explanation:
+  - type: paragraph
+    text: >-
+      The digest for cue.txt matches the full value for frames.bin. This is a warning sign even
+      though the names differ. The start of the value for cel.png and the end of the value for
+      dialog.csv look similar to the reference, but neither value matches throughout. The value
+      for timings.txt differs from the start.
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: known-malware-digest
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: studio-malware-check
+artifacts: [terminal]
+verification:
+  kind: computed
+  hook: hashes.displayed-equal
+bank: exam

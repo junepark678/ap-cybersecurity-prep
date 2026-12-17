@@ -1,0 +1,88 @@
+schema_version: 1
+id: exam-4-q14
+exam: exam-4
+number: 14
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.D
+ek: [4.4.D.4]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Authentication audit on the ferry terminal"
+      rows:
+        - n: 1
+          text: "Sep 11 07:10:00 ferry-07 auth: 10.54.1.8 failed, factory pair"
+        - n: 2
+          text: "Sep 11 07:11:00 ferry-07 auth: 10.54.1.5 failed, personal pair"
+        - n: 3
+          text: "Sep 11 07:11:01 ferry-07 auth: 10.54.1.5 failed, personal pair"
+        - n: 4
+          text: "Sep 11 07:11:02 ferry-07 auth: 10.54.1.5 failed, personal pair"
+        - n: 5
+          text: "Sep 11 07:12:00 ferry-07 auth: 10.54.1.8 failed, factory pair"
+        - n: 6
+          text: "Sep 11 07:12:01 ferry-07 auth: 10.54.1.6 failed, factory pair"
+        - n: 7
+          text: "Sep 11 07:12:02 ferry-07 auth: 10.54.1.6 failed, factory pair"
+        - n: 8
+          text: "Sep 11 07:12:03 ferry-07 auth: 10.54.1.6 failed, factory pair"
+        - n: 9
+          text: "Sep 11 07:14:00 ferry-07 auth: 10.54.1.8 failed, factory pair"
+stem:
+  - type: paragraph
+    text: >-
+      For this audit, credential stuffing means trying default or stolen credentials. Factory pairs are defaults. An analyst
+      suspects credential stuffing from one address. Which three attempts support that finding
+      through both timing and credential type?
+options:
+  A:
+    - type: paragraph
+      text: "Rows 2–4, within two seconds"
+  B:
+    - type: paragraph
+      text: "Rows 6–8, within two seconds"
+  C:
+    - type: paragraph
+      text: "Rows 1, 5 and 9, over four minutes"
+  D:
+    - type: paragraph
+      text: "Rows 5–7, within two seconds"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The three attempts are rapid but use personally chosen credentials with no evidence of theft."
+  B: "One address supplies factory credentials three times within two seconds."
+  C: "The factory attempts from this address are spaced two minutes apart."
+  D: "The three rapid factory attempts include two different addresses."
+misconception_tags:
+  - speed-alone
+  - default-without-burst
+  - merged-origins
+explanation:
+  - type: paragraph
+    text: >-
+      Rows 6–8 show one source rapidly submitting default credentials, a pattern consistent
+      with credential stuffing. Rows 2–4 are just as fast but involve personal credentials with
+      no evidence of theft. Rows 1, 5 and 9 are minutes apart. Rows 5–7 combine two sources.
+difficulty: hard
+est_seconds: 93
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: default-login-burst
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: factory-login-comparison
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

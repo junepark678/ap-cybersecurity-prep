@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q54
+exam: exam-1
+number: 54
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.B
+ek: [4.3.B.1]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      At Cloudspur Bindery, an antivirus scan confirmed that a downloaded file was malicious.
+      The antivirus reported successful removal. How does this action reduce risk on the
+      computer?
+options:
+  A:
+    - type: paragraph
+      text: "It ends the current run of the program."
+  B:
+    - type: paragraph
+      text: "It deletes the malicious file from storage."
+  C:
+    - type: paragraph
+      text: "It cancels the next scheduled download."
+  D:
+    - type: paragraph
+      text: "It repairs the flaw that let the file in."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Ending a process does not account for removal of the file."
+  B: "The antivirus removed the stored copy, so it cannot be run again from there."
+  C: "The report concerns the downloaded file and says nothing about future transfers."
+  D: "Removing a file has no stated effect on any underlying software defect."
+misconception_tags:
+  - termination-as-removal
+  - transfer-block-as-removal
+  - patch-as-removal
+explanation:
+  - type: paragraph
+    text: >-
+      Removal deletes the stored file, so that copy can no longer be opened or run. Stopping a
+      running program could leave its file in place. Canceling a future download and patching a
+      flaw address how files arrive, not what happens to this copy.
+difficulty: easy
+est_seconds: 37
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: removal-deletes-confirmed-malicious-file
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: bindery-file-removal
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
