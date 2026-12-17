@@ -11,6 +11,8 @@
   .MoreView .Dialog__body p { margin: 0 0 10px; }
   .MoreHelp__licences ul { margin: 0; padding-left: 20px; }
   .MoreHelp__licences li { line-height: 22px; }
+  .MoreHelp__licences summary { cursor: pointer; margin: 12px 4px 4px; text-decoration: underline; }
+  .MoreHelp__licences pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 
   .MoreShortcuts table { width: 100%; border-collapse: collapse; }
   .MoreShortcuts th, .MoreShortcuts td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--colour-divider); text-align: left; vertical-align: top; }

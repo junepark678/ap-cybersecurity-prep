@@ -1,7 +1,9 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectPixel, expectStyle, measure } from './harness.ts';
-import { requirementsDir } from './support/paths.ts';
+import { distDir, requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
 import { EPOCH, questionPackage, recordKey, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
@@ -211,6 +213,15 @@ test.describe('the More menu (#86)', () => {
       await expect(help.getByRole('button', { name: text.close })).toBeInViewport();
     });
     await shot('help-view', 'viewport');
+    await checkRequirement('UI-MORE-06', async () => {
+      const summary = help.getByText(text.helpNoticesSummary);
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      const full = help.locator('.MoreHelp__licences pre');
+      await expect(full).toBeVisible();
+      expect(await full.textContent()).toBe(await readFile(join(distDir(), 'THIRD-PARTY-LICENSES.txt'), 'utf8'));
+      expect(await help.locator('.Dialog__body').evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    });
     await page.keyboard.press('Escape');
     await expect(help).toHaveCount(0);
     await expect(u.more).toBeFocused();

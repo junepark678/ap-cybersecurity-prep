@@ -1,3 +1,5 @@
+declare const __LICENCE_NOTICES__: string;
+
 export const text = {
   windowTitle: 'Practice Exam',
   heading: 'Available practice exams',
@@ -313,7 +315,9 @@ export const text = {
   helpLeavingHeading: 'Breaks and leaving',
   helpLeavingBody: 'Unscheduled Break, in this menu, covers the screen while you step away. Exit the Exam saves the attempt and takes you to the home screen, where you can resume it. A timed section keeps counting down during a break and while you are away. To quit the app, close its window.',
   helpLicencesHeading: 'Licences',
-  helpLicencesBody: 'This app is built with the open-source software and fonts listed here. Their full notices are in the file THIRD-PARTY-LICENSES.txt, which comes with the app.',
+  helpLicencesBody: 'This app uses the software and fonts listed below. The full notices are also in THIRD-PARTY-LICENSES.txt.',
+  helpNoticesSummary: 'Read the full licence notices',
+  helpNoticesText: typeof __LICENCE_NOTICES__ === 'undefined' ? '' : __LICENCE_NOTICES__,
   licencePreact: 'Preact, MIT License',
   licenceAjv: 'Ajv, MIT License',
   licenceFastDeepEqual: 'fast-deep-equal, MIT License',

@@ -188,6 +188,10 @@ function HelpBody() {
       <h3>{text.helpLicencesHeading}</h3>
       <p>{text.helpLicencesBody}</p>
       <ul>{[...Object.values(PACKAGE_NOTICES), ...Object.values(FONT_NOTICES)].map(key => <li key={key}>{text[key]}</li>)}</ul>
+      <details>
+        <summary tabIndex={0}>{text.helpNoticesSummary}</summary>
+        <pre>{text.helpNoticesText}</pre>
+      </details>
     </section>
   </div>;
 }
