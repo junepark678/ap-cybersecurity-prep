@@ -1,0 +1,24 @@
+id: example-q04
+number: 4
+verification: {kind: computed, hook: logs.time-origin}
+stimulus:
+  blocks:
+    - type: log
+      caption: Access history for ming on a weekday
+      rows:
+        - {n: 1, text: "Mar 03 16:30:00 hall-4 auth: Accepted password for ming from 192.0.2.9"}
+        - {n: 2, text: "Mar 03 06:40:00 hall-4 auth: Accepted password for ming from 192.0.2.1"}
+        - {n: 3, text: "Mar 03 07:00:00 hall-4 auth: Accepted password for ming from 192.0.2.9"}
+        - {n: 4, text: "Mar 03 10:10:00 hall-4 auth: Accepted password for ming from 192.0.2.2"}
+stem:
+  - type: paragraph
+    text: >-
+      Ming Lee (ming) normally signs in between 08:30 and 16:30 from 192.0.2.1 or 192.0.2.2.
+      A monitor flagged a sign-in for both an unusual time and an unexpected origin.
+      Which event accounts for the warning?
+options:
+  A: [{type: paragraph, text: The morning sign-in from 192.0.2.1}]
+  B: [{type: paragraph, text: The last sign-in from 192.0.2.9}]
+  C: [{type: paragraph, text: The first sign-in from 192.0.2.9}]
+  D: [{type: paragraph, text: The morning sign-in from 192.0.2.2}]
+key: C
