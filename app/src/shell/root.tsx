@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
 import { ExamFrame, frameModel } from '../screens/frame';
+import { QuestionScreen } from '../screens/question';
 import { text } from '../text/catalogue';
 import { App } from './app';
 import { EngineContext, useDispatch, useEngineState } from './hooks';
@@ -10,14 +11,16 @@ import { startTicker } from './ticker';
 
 /**
  * The phase-to-screen switch for an open sitting. Section I's working screens and review page sit in the exam frame
- * (#76); the content band and the frame's panels are slots that B1.3 to B2.5 fill. Any other phase is not drawn by
- * this build yet.
+ * (#76); a question fills the content band with the question view (#78). The review page's content and the frame's
+ * panels are slots that B1.4 to B2.5 fill. Any other phase is not drawn by this build yet.
  */
 export function SittingScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => frameModel(state, questions));
   const dispatch = useDispatch();
   if (!model) return <main class="Pending"><p>{text.screenPending}</p></main>;
-  return <ExamFrame model={model} onCommand={command => { dispatch(command); }} />;
+  return <ExamFrame model={model} onCommand={command => { dispatch(command); }}>
+    {model.position ? <QuestionScreen questions={questions} /> : null}
+  </ExamFrame>;
 }
 
 /**
