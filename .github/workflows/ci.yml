@@ -31,7 +31,7 @@ jobs:
           make setup > check.log 2>&1
           setup_status=$?
           if [ "$setup_status" -eq 0 ]; then
-            export PYTEST_ADDOPTS="${PYTEST_ADDOPTS:+$PYTEST_ADDOPTS }--junitxml=junit.xml"
+            export PYTEST_ADDOPTS="${PYTEST_ADDOPTS:+$PYTEST_ADDOPTS }--junitxml=junit.xml -rP"
             make -k check >> check.log 2>&1
             check_status=$?
           else
@@ -53,6 +53,8 @@ jobs:
           path: |
             junit.xml
             gate-summary.txt
+            build/dupes.md
+            build/leaks.md
           if-no-files-found: warn
 
   guard:

@@ -4,3 +4,4 @@ uv run apcy study coverage
 uv run apcy study run-examples
 uv run apcy validate exams/fixtures schemas/samples
 uv run apcy framework check
+uv run apcy dupes
