@@ -45,7 +45,7 @@ options:
   - type: paragraph
     text: '4'
 key: A
-option_order: free
+option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:

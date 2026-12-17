@@ -1,0 +1,491 @@
+"""Rules on drafted exams: `apcy blueprint conform` and `apcy keys check`.
+
+Both read `exams/<exam>/items/q*.yaml` (and `stimuli/*.yaml` for shared stimuli) and judge them
+against the exam's blueprint. They read only the fields they need and leave schema validation to
+`apcy validate`.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+from apcy import blueprint_constants as K
+from apcy.keyrules import distance_violations, grid_violations, make_grid
+from apcy.rulelib import Violation, span
+from apcy.yamlio import LoadError, load_yaml
+
+NATURAL_ORDER_HINT = (
+    "the options are in natural order, so change the distractor values or request a slot change; "
+    "do not reorder the options"
+)
+
+# -- reading an exam -------------------------------------------------------------------------------
+
+
+@dataclass
+class DraftedExam:
+    path: Path
+    items: dict[int, dict[str, Any]] = field(default_factory=dict)
+    stimuli: dict[str, dict[str, Any]] = field(default_factory=dict)
+    problems: list[str] = field(default_factory=list)
+
+    @property
+    def name(self) -> str:
+        return self.path.name
+
+
+def load_drafted(path: Path) -> DraftedExam:
+    exam = DraftedExam(path)
+    for file in sorted((path / "items").glob("q*.yaml")):
+        try:
+            item = load_yaml(file)
+        except LoadError as error:
+            exam.problems.append(str(error))
+            continue
+        number = item.get("number") if isinstance(item, dict) else None
+        if not isinstance(number, int) or isinstance(number, bool):
+            exam.problems.append(f"{file}: number: expected an integer question number")
+        elif number in exam.items:
+            exam.problems.append(f"{file}: number: question {number} appears twice")
+        else:
+            exam.items[number] = item
+    for file in sorted((path / "stimuli").glob("*.yaml")):
+        try:
+            stimulus = load_yaml(file)
+        except LoadError as error:
+            exam.problems.append(str(error))
+            continue
+        if isinstance(stimulus, dict) and isinstance(stimulus.get("id"), str):
+            exam.stimuli[stimulus["id"]] = stimulus
+    return exam
+
+
+def item_label(exam: DraftedExam, number: int) -> str:
+    item = exam.items.get(number, {})
+    return str(item.get("id", f"{exam.name} question {number}"))
+
+
+# -- text and words --------------------------------------------------------------------------------
+
+
+def inline_text(value: Any) -> str:
+    """Plain text of an inline value: a string, or a list of strings and em/code runs."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return "".join(inline_text(part) for part in value.values())
+    if isinstance(value, list):
+        return "".join(inline_text(part) for part in value)
+    return ""
+
+
+def block_text(block: Any) -> str:
+    """The words a student reads in one block."""
+    if not isinstance(block, dict):
+        return ""
+    kind = block.get("type")
+    parts: list[str] = []
+    if kind in ("paragraph", "code"):
+        parts.append(inline_text(block.get("text")))
+    elif kind == "list":
+        parts += [inline_text(entry) for entry in block.get("items", [])]
+    elif kind == "log":
+        parts += [
+            inline_text(row.get("text")) for row in block.get("rows", []) if isinstance(row, dict)
+        ]
+    elif kind == "table":
+        parts += [inline_text(cell) for cell in block.get("columns", [])]
+        parts += [inline_text(cell) for row in block.get("rows", []) for cell in row]
+    elif kind == "figure":
+        parts.append(inline_text(block.get("alt")))
+    elif kind == "message":
+        for header in block.get("headers", []):
+            if isinstance(header, dict):
+                parts += [inline_text(header.get("name")), inline_text(header.get("value"))]
+        parts.append(blocks_text(block.get("body")))
+    elif kind == "excerpt":
+        parts += [inline_text(block.get("title")), blocks_text(block.get("body"))]
+    if kind in ("log", "table", "figure"):
+        parts.append(inline_text(block.get("caption")))
+    return " ".join(part for part in parts if part)
+
+
+def blocks_text(blocks: Any) -> str:
+    if not isinstance(blocks, list):
+        return ""
+    return " ".join(text for text in (block_text(block) for block in blocks) if text)
+
+
+def word_count(text: str) -> int:
+    return len(text.split())
+
+
+# -- stimulus type ---------------------------------------------------------------------------------
+
+
+def stimulus_blocks(item: dict[str, Any], exam: DraftedExam) -> list[Any] | None:
+    """The blocks of an item's stimulus, resolved; None when a reference does not resolve."""
+    stimulus = item.get("stimulus")
+    if not isinstance(stimulus, dict):
+        return []
+    if "ref" in stimulus:
+        record = exam.stimuli.get(stimulus["ref"])
+        return record.get("blocks", []) if record else None
+    return stimulus.get("blocks", [])
+
+
+def derive_stimulus_type(item: dict[str, Any], exam: DraftedExam) -> str | None:
+    """The blueprint stimulus type of a drafted item; None when its shared stimulus is missing.
+
+    The exhibit blocks decide, in this order: a figure, a log, a table, a terminal block
+    (command-output), a code block (config-table), a message or excerpt (message-document). A
+    stimulus of prose only is message-document when shared by a set and stem-only when inline; an
+    item with no stimulus is stem-only.
+    """
+    blocks = stimulus_blocks(item, exam)
+    if blocks is None:
+        return None
+    kinds = {block.get("type") for block in blocks if isinstance(block, dict)}
+    terminal = any(
+        isinstance(b, dict) and b.get("type") == "code" and b.get("variant") == "terminal"
+        for b in blocks
+    )
+    if "figure" in kinds:
+        return "figure"
+    if "log" in kinds:
+        return "log"
+    if "table" in kinds:
+        return "config-table"
+    if terminal:
+        return "command-output"
+    if "code" in kinds:
+        return "config-table"
+    if kinds & {"message", "excerpt"}:
+        return "message-document"
+    shared = isinstance(item.get("stimulus"), dict) and "ref" in item["stimulus"]
+    return "message-document" if blocks and shared else K.STEM_ONLY
+
+
+# -- reading load and timing -----------------------------------------------------------------------
+
+
+def reading_load(exam: DraftedExam) -> int:
+    """Words in stems, options and stimuli of Section I; a shared stimulus is counted once."""
+    total = 0
+    counted: set[str] = set()
+    for number in sorted(exam.items):
+        item = exam.items[number]
+        total += word_count(blocks_text(item.get("stem")))
+        options = item.get("options")
+        if isinstance(options, dict):
+            total += sum(
+                word_count(blocks_text(options.get(letter))) for letter in K.OPTION_LETTERS
+            )
+        stimulus = item.get("stimulus")
+        if isinstance(stimulus, dict) and "ref" in stimulus:
+            if stimulus["ref"] in counted:
+                continue
+            counted.add(stimulus["ref"])
+        total += word_count(blocks_text(stimulus_blocks(item, exam) or []))
+    return total
+
+
+def timing_seconds(exam: DraftedExam) -> int:
+    return sum(
+        item["est_seconds"]
+        for item in exam.items.values()
+        if isinstance(item.get("est_seconds"), int)
+    )
+
+
+def reading_mean_violations(loads: dict[str, int]) -> list[Violation]:
+    if len(loads) < 2:
+        return []
+    mean = sum(loads.values()) / len(loads)
+    found: list[Violation] = []
+    for name, words in loads.items():
+        if abs(words - mean) * 100 > K.READING_MEAN_TOLERANCE_PERCENT * mean:
+            found.append(
+                Violation(
+                    "reading load mean",
+                    name,
+                    f"{words} words against a mean of {mean:.0f}",
+                    f"within {K.READING_MEAN_TOLERANCE_PERCENT}% of the mean",
+                )
+            )
+    return found
+
+
+# -- natural option order --------------------------------------------------------------------------
+
+_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*(?:\.\d+)*|\.\d+)")
+_GROUPED = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?")
+_PLAIN = re.compile(r"\d+(?:\.\d+)?|\.\d+")
+_UNIT = re.compile(r"\s*([A-Za-z%]+)")
+
+
+def parse_option_number(text: str) -> tuple[tuple[Decimal, ...] | None, str, str]:
+    """Read the one number of an option as (value, unit, problem).
+
+    An option holds exactly one number: plain (`443`, `.9`, `0.5`), with thousands groups of three
+    (`1,024`), or a dotted address or version (`10.0.0.1`, compared part by part). The unit is the
+    word that follows it (`bytes`, `%`), if any. Anything else is ambiguous and gets a problem
+    text: no number, several numbers, a comma that is not a thousands group, or a sign.
+    """
+    tokens = list(_NUMBER.finditer(text))
+    if not tokens:
+        return None, "", "has no number"
+    if len(tokens) > 1:
+        return None, "", f"has {len(tokens)} numbers"
+    match = tokens[0]
+    token = match.group(0)
+    if token[0] in "+-":
+        return None, "", f"has a signed number {token!r}"
+    if "," in token and not _GROUPED.fullmatch(token):
+        return None, "", f"has the ambiguous number {token!r}"
+    token = token.replace(",", "")
+    if token.count(".") > 1:
+        value = tuple(Decimal(part) for part in token.split("."))
+    elif _PLAIN.fullmatch(token):
+        value = (Decimal(token),)
+    else:
+        return None, "", f"has the ambiguous number {match.group(0)!r}"
+    after = _UNIT.match(text[match.end() :])
+    return value, (after.group(1) if after else ""), ""
+
+
+def numeric_value(text: str) -> tuple[Decimal, ...] | None:
+    return parse_option_number(text)[0]
+
+
+def option_texts(item: dict[str, Any]) -> dict[str, str]:
+    options = item.get("options") if isinstance(item.get("options"), dict) else {}
+    return {letter: blocks_text(options.get(letter)).strip() for letter in K.OPTION_LETTERS}
+
+
+_BARE_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*(?:\.\d+)*|\.\d+)(?:\s*[A-Za-z%]+)?")
+
+
+def all_numeric(item: dict[str, Any]) -> bool:
+    """True when every option is only a number, optionally followed by a unit."""
+    texts = option_texts(item)
+    return all(_BARE_NUMBER.fullmatch(text) for text in texts.values())
+
+
+def natural_order_violations(where: str, item: dict[str, Any], order: str) -> list[Violation]:
+    texts = option_texts(item)
+    shown = ", ".join(f"{letter}={text!r}" for letter, text in texts.items())
+    if order != "natural-numeric" and all_numeric(item):
+        return [
+            Violation(
+                "natural order",
+                where,
+                shown,
+                "natural-numeric for options that are all numbers",
+                f"the slot says {order}; request a slot change to natural-numeric",
+            )
+        ]
+    if order == "natural-numeric":
+        parsed = {letter: parse_option_number(text) for letter, text in texts.items()}
+        problems = [f"option {letter} {p[2]}" for letter, p in parsed.items() if p[2]]
+        if problems:
+            return [
+                Violation(
+                    "natural order",
+                    where,
+                    "; ".join(problems),
+                    "one unambiguous number in every option of a natural-numeric item",
+                )
+            ]
+        units = {p[1] for p in parsed.values()}
+        if len(units) > 1:
+            return [
+                Violation(
+                    "natural order",
+                    where,
+                    f"mixed units {sorted(units)}",
+                    "one unit across the options of a natural-numeric item",
+                )
+            ]
+        ordered = [parsed[letter][0] for letter in K.OPTION_LETTERS]
+        if any(a >= b for a, b in zip(ordered, ordered[1:], strict=False)):
+            return [
+                Violation(
+                    "natural order",
+                    where,
+                    shown,
+                    "numbers ascending from A to D",
+                    "put the options in ascending order, then check the key against planned_key",
+                )
+            ]
+    elif order == "alpha":
+        ordered_text = [texts[letter].casefold() for letter in K.OPTION_LETTERS]
+        if any(a >= b for a, b in zip(ordered_text, ordered_text[1:], strict=False)):
+            return [
+                Violation(
+                    "natural order",
+                    where,
+                    shown,
+                    "terms in alphabetical order from A to D",
+                    "put the options in alphabetical order, then check the key against planned_key",
+                )
+            ]
+    return []
+
+
+# -- conform ---------------------------------------------------------------------------------------
+
+
+def _slots_by_number(bp: dict[str, Any]) -> dict[int, dict[str, Any]]:
+    return {slot["number"]: slot for slot in bp["slots"]}
+
+
+def conform(
+    exam: DraftedExam, bp: dict[str, Any], complete: bool
+) -> tuple[list[Violation], list[str]]:
+    """Slot-by-slot conformance of a drafted exam. Returns (violations, warnings)."""
+    found: list[Violation] = []
+    warnings: list[str] = []
+    slots = _slots_by_number(bp)
+    for number in sorted(exam.items):
+        item = exam.items[number]
+        label = item_label(exam, number)
+        slot = slots.get(number)
+        if slot is None:
+            found.append(
+                Violation(
+                    "slot match (slot)", label, f"question {number}", "a slot in the blueprint"
+                )
+            )
+            continue
+        derived = derive_stimulus_type(item, exam)
+        if derived is None:
+            ref = item["stimulus"]["ref"]
+            found.append(
+                Violation(
+                    "slot match (stimulus_type)", label, f"stimulus {ref} not found", "a stimulus"
+                )
+            )
+        compared = {
+            field_name: item.get(field_name)
+            for field_name in ("unit", "topic", "lo", "skill", "ai_support", "set_id", "difficulty")
+        }
+        compared["stimulus_type"] = derived
+        compared["option_order"] = item.get("option_order")
+        compared["ek"] = sorted(item["ek"]) if isinstance(item.get("ek"), list) else item.get("ek")
+        compared["key"] = item.get("key")
+        for name, measured in compared.items():
+            if name == "stimulus_type" and derived is None:
+                continue
+            if name == "key":
+                limit, source = slot["planned_key"], "planned_key"
+            elif name == "option_order":
+                limit, source = K.ITEM_OPTION_ORDER[slot["option_order"]], "option_order"
+            elif name == "ek":
+                limit, source = sorted(slot["ek"]), "ek"
+            else:
+                limit, source = slot[name], name
+            if measured != limit:
+                note = ""
+                if name == "key" and slot["option_order"] in K.NATURAL_ORDERS:
+                    note = NATURAL_ORDER_HINT
+                elif name == "option_order":
+                    note = f"the slot plans {slot['option_order']}"
+                found.append(
+                    Violation(
+                        f"slot match ({name})",
+                        label,
+                        repr(measured),
+                        f"{limit!r} (slot {number} {source})",
+                        note,
+                    )
+                )
+        if slot["option_order"] != "natural-numeric" and all_numeric(item):
+            found += natural_order_violations(label, item, slot["option_order"])
+    empty = sorted(set(slots) - set(exam.items))
+    if complete:
+        for number in empty:
+            found.append(
+                Violation("slots filled", f"{bp['exam']} slot {number}", "no item", "an item")
+            )
+    elif empty:
+        warnings.append(f"{bp['exam']}: {len(empty)} of {len(slots)} slots have no item yet")
+    seconds = timing_seconds(exam)
+    if seconds > K.TIMING_BUDGET_SECONDS:
+        found.append(
+            Violation(
+                "timing budget",
+                exam.name,
+                f"{seconds} seconds",
+                f"at most {K.TIMING_BUDGET_SECONDS}",
+            )
+        )
+    words = reading_load(exam)
+    low, high = K.READING_WORDS_RANGE
+    if words > high or (complete and words < low):
+        found.append(Violation("reading load", exam.name, f"{words} words", span(low, high)))
+    return found, warnings
+
+
+# -- keys ------------------------------------------------------------------------------------------
+
+
+def keys_check(
+    exams: list[tuple[DraftedExam, dict[str, Any]]], complete: bool
+) -> tuple[list[Violation], list[str]]:
+    found: list[Violation] = []
+    warnings: list[str] = []
+    grids = []
+    for exam, bp in exams:
+        slots = _slots_by_number(bp)
+        keys: dict[int, str] = {}
+        for number in sorted(exam.items):
+            item = exam.items[number]
+            label = item_label(exam, number)
+            slot = slots.get(number)
+            if slot is None:
+                found.append(
+                    Violation(
+                        "slot match (slot)", label, f"question {number}", "a slot in the blueprint"
+                    )
+                )
+                continue
+            key = item.get("key")
+            if key not in tuple(K.OPTION_LETTERS):
+                found.append(Violation("key letter", label, repr(key), "one of A, B, C, D"))
+                continue
+            keys[number] = key
+            if key != slot["planned_key"]:
+                note = NATURAL_ORDER_HINT if slot["option_order"] in K.NATURAL_ORDERS else ""
+                found.append(
+                    Violation(
+                        "planned key",
+                        label,
+                        key,
+                        f"{slot['planned_key']} (slot {number} planned_key)",
+                        note,
+                    )
+                )
+            found += natural_order_violations(label, item, slot["option_order"])
+        grid = make_grid(keys)
+        grids.append(grid)
+        # Sets come from every planned slot, so a question not drafted yet stays a gap.
+        found += grid_violations(
+            exam.name, grid, {n: slot["set_id"] for n, slot in slots.items()}, complete
+        )
+        missing = K.QUESTIONS - len(keys)
+        if complete and missing:
+            found.append(
+                Violation("slots filled", exam.name, f"{len(keys)} keys", f"{K.QUESTIONS} keys")
+            )
+        elif missing:
+            warnings.append(
+                f"{exam.name}: {len(keys)} of {K.QUESTIONS} keys drafted; key counts not checked"
+            )
+    if complete:
+        found += distance_violations([exam.name for exam, _ in exams], grids)
+    return found, warnings

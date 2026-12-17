@@ -10,3 +10,5 @@ uv run apcy lint safety
 uv run apcy lint style
 uv run apcy dupes
 uv run apcy verify exams/fixtures
+uv run apcy blueprint check
+uv run apcy blueprint check blueprints/fixtures --index blueprints/fixtures/index.yaml --exams 2
