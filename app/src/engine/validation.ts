@@ -180,7 +180,7 @@ function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): bo
     // display bounds the earliest possible skip, even after multiple pauses.
     const deadline = two.mode === 'deadline' ? two.deadline : a.lastObservedNow + two.remainingMs;
     const earliest = b.deadline - b.remainingSeconds * 1000;
-    if (deadline - minutes * minute < earliest - Number.EPSILON * Math.max(b.deadline, deadline)) return false;
+    if (deadline < earliest + minutes * minute) return false;
     if (a.options.clockOnExit === 'runs' &&
         seconds(remainingMs(b.deadline + minutes * minute, deadline)) !== b.remainingSeconds) return false;
   }

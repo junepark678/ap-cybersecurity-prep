@@ -169,3 +169,21 @@ it('G18 bounds clock arithmetic while accepting fractional timestamps', () => {
   h.clock.time = 1e24;
   expect(h.engine.dispatch({ type: 'beginSection' })).toEqual({ ok: false, reason: 'invalidPayload' });
 });
+
+it.each([[2 ** 52, 1], [1_900_000_000_000, 0.000244140625]])(
+  'G18 keeps the final clock step at %d when break time is zero', (epoch, step) => {
+    const h = harness(full.pack, new FakeClock(epoch));
+    h.start('II', { timing: 'standard', clockOnExit: 'freezes', allowEarlyEnd: false, breakMinutes: 0 });
+    h.advance(full.pack.section2.minutes * 60_000 - step);
+    const s = h.engine.snapshot();
+    expect(s.attempt!.sections.II.remainingSeconds).toBe(1);
+    expect(createEngine(h.deps).restore(s)).toEqual({ ok: true });
+    s.phase = { kind: 'finished' };
+    Object.assign(s.attempt!.sections.II, { status: 'ended', endedBy: 'timeUp', remainingSeconds: 0,
+      timer: { mode: 'deadline', deadline: h.clock.now() } });
+    expect(createEngine(h.deps).restore(s)).toEqual({ ok: false, reason: 'invalidPayload' });
+    h.advance(step);
+    expect(h.phase().kind).toBe('finished');
+    expect(createEngine(h.deps).restore(h.engine.snapshot())).toEqual({ ok: true });
+  }
+);
