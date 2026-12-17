@@ -9,6 +9,7 @@ from apcy.assemble import main as assemble_main
 from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.content_lint import check_registry, lint_main
 from apcy.council import main as council_main
+from apcy.draft_gate import draft_gate
 from apcy.framework import main as framework_main
 from apcy.frq import gate_main as frq_gate_main
 from apcy.frq import main as frq_main
@@ -42,6 +43,11 @@ def main() -> None:
         "validate", help="validate exam records, topic drills, packages and samples"
     )
     validate.add_argument("paths", nargs="+", help="exam, sample, topic drill directory or file")
+    validate.add_argument(
+        "--partial", action="store_true", help="check records in unfinished exam directories"
+    )
+    draft = subparsers.add_parser("draft", help="check production exams during drafting")
+    draft.add_argument("action", choices=["gate"])
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
     registry = subparsers.add_parser("registry", help="check fictional scenario registry")
@@ -55,6 +61,9 @@ def main() -> None:
         "verify", help="prove computable answer keys with verification hooks"
     )
     verify.add_argument("paths", nargs="+", help="exam directories or topic drill paths")
+    verify.add_argument(
+        "--partial", action="store_true", help="run hooks in unfinished exam directories"
+    )
     blueprint = subparsers.add_parser("blueprint", help="blueprint rules and conformance")
     blueprint.add_argument("rest", nargs=argparse.REMAINDER)
     keys = subparsers.add_parser("keys", help="answer-key rules on drafted exams")
@@ -88,13 +97,15 @@ def main() -> None:
     if arguments.command == "hash":
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":
-        raise SystemExit(validate_main(arguments.paths))
+        raise SystemExit(validate_main(arguments.paths, partial=arguments.partial))
+    if arguments.command == "draft":
+        raise SystemExit(draft_gate())
     if arguments.command == "blueprint":
         raise SystemExit(blueprint_main(arguments.rest))
     if arguments.command == "keys":
         raise SystemExit(keys_command(arguments.rest))
     if arguments.command == "verify":
-        raise SystemExit(verify_main(arguments.paths))
+        raise SystemExit(verify_main(arguments.paths, partial=arguments.partial))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
     if arguments.command == "registry":

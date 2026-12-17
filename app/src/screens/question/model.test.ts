@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'vitest';
+import { choiceCommand } from '../../engine';
+import { full, harness, mini } from '../../testing/session-support';
+import { isChooseKey, moveFocus, OPTION_IDS, questionModel, scopeId, stackedStimulus } from './model';
+
+describe('the question model (#78)', () => {
+  it('has a question only on a Section I question screen', () => {
+    const h = harness();
+    expect(questionModel(h.engine.getState(), full.pack)).toBeNull();
+    h.setup();
+    expect(questionModel(h.engine.getState(), full.pack)).toBeNull();
+    h.send({ type: 'beginSection' });
+    expect(questionModel(h.engine.getState(), full.pack)?.question.number).toBe(1);
+    h.send({ type: 'openReview' });
+    expect(questionModel(h.engine.getState(), full.pack)).toBeNull();
+    const two = harness();
+    two.start('II');
+    expect(questionModel(two.engine.getState(), full.pack)).toBeNull();
+  });
+
+  it('reads the open question, its answer, its mark and the eliminator mode from the engine', () => {
+    const h = harness();
+    h.start();
+    h.send({ type: 'goToQuestion', index: 3 });
+    h.send({ type: 'selectOption', question: 4, option: 'C' });
+    h.send({ type: 'setMarked', question: 4, marked: true });
+    const model = questionModel(h.engine.getState(), full.pack)!;
+    expect(model).toMatchObject({ exam: full.pack.exam, index: 3, selected: 'C', marked: true, eliminatorMode: false, stimulus: null });
+    expect(model.question).toBe(full.pack.section1.questions[3]);
+  });
+
+  it('selecting B then C leaves only C; choosing C again clears it (DEC-33)', () => {
+    const h = harness();
+    h.start();
+    const choose = (option: 'A' | 'B' | 'C' | 'D') => h.send(choiceCommand(h.attempt(), 1, option));
+    choose('B');
+    choose('C');
+    expect(h.attempt().questions[1].selected).toBe('C');
+    expect(questionModel(h.engine.getState(), full.pack)!.selected).toBe('C');
+    choose('C');
+    expect(questionModel(h.engine.getState(), full.pack)!.selected).toBeNull();
+  });
+
+  it('keeps an answer across Next and Back and across a snapshot restore', () => {
+    const h = harness();
+    h.start();
+    h.send(choiceCommand(h.attempt(), 1, 'D'));
+    h.send({ type: 'next' });
+    expect(questionModel(h.engine.getState(), full.pack)!.selected).toBeNull();
+    h.send({ type: 'back' });
+    expect(questionModel(h.engine.getState(), full.pack)!.selected).toBe('D');
+    const again = harness();
+    expect(again.engine.restore(h.engine.snapshot()).ok).toBe(true);
+    expect(questionModel(again.engine.getState(), full.pack)!.selected).toBe('D');
+  });
+
+  it('stacks a question’s inline stimulus and, until the split layout, a set’s shared stimulus', () => {
+    const inline = full.pack.section1.questions[4];
+    expect(inline.layout).toBe('single');
+    expect(stackedStimulus(inline, full.pack)).toEqual({ scope: 'q5-stimulus', blocks: (inline.stimulus as { blocks: unknown }).blocks });
+    const set = full.pack.section1.questions[9];
+    const ref = (set.stimulus as { ref: string }).ref;
+    expect(stackedStimulus(set, full.pack)).toEqual({ scope: `stimulus-${ref}`, blocks: full.pack.section1.stimuli.find(s => s.id === ref)!.blocks });
+    expect(stackedStimulus(full.pack.section1.questions[0], full.pack)).toBeNull();
+    expect(stackedStimulus({ ...set, stimulus: { ref: 'no-such-set' } }, full.pack)).toBeNull();
+    expect(mini.pack.section1.questions.every(q => q.stimulus === null || stackedStimulus(q, mini.pack) !== null)).toBe(true);
+  });
+
+  it('names every content scope uniquely per question', () => {
+    expect(scopeId(12, 'stem')).toBe('q12-stem');
+    const ids = full.pack.section1.questions.flatMap(q => ['stem', ...OPTION_IDS.map(o => `option-${o}`)].map(part => scopeId(q.number, part)));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('keyboard movement in the choice group (#78)', () => {
+  it('moves with the arrow keys, wrapping at either end, and jumps with Home and End', () => {
+    expect(moveFocus('ArrowDown', 0, 4)).toBe(1);
+    expect(moveFocus('ArrowRight', 3, 4)).toBe(0);
+    expect(moveFocus('ArrowUp', 0, 4)).toBe(3);
+    expect(moveFocus('ArrowLeft', 2, 4)).toBe(1);
+    expect(moveFocus('Home', 2, 4)).toBe(0);
+    expect(moveFocus('End', 0, 4)).toBe(3);
+  });
+
+  it('leaves every other key to choosing or to the page', () => {
+    for (const key of [' ', 'Enter', 'Tab', 'a', '1', 'Escape', 'PageDown', 'constructor', '__proto__']) expect(moveFocus(key, 1, 4)).toBeNull();
+    expect(isChooseKey({ key: ' ', code: 'Space' })).toBe(true);
+    expect(isChooseKey({ key: 'Enter', code: 'Enter' })).toBe(true);
+    expect(isChooseKey({ key: 'Unidentified', code: 'Space' })).toBe(true);
+    expect(isChooseKey({ key: 'ArrowDown', code: 'ArrowDown' })).toBe(false);
+  });
+});
