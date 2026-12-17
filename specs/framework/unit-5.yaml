@@ -1,0 +1,973 @@
+# source_page uses the printed Course Framework page number.
+id: 5
+title: Securing Applications and Data
+description: Limit access to information and identify misuse of applications and stored data.
+suggested_periods: 30
+topics:
+- id: '5.1'
+  title: Application and Data Vulnerabilities and Attacks
+  suggested_skills:
+  - '1'
+  summary: Recognize application weaknesses and evaluate their data risks.
+  los:
+  - id: 5.1.A
+    paraphrase: Identify weaknesses in storage, account permissions and access settings.
+    source_page: 119
+    eks:
+    - id: 5.1.A.1
+      paraphrase: Access to a drive can expose readable files when stored data lacks encryption.
+      source_page: 120
+      terms:
+      - encryption at rest
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.A.2
+      paraphrase: Administrators have broader authority than standard users, so unnecessary administrator
+        access increases the potential damage from account compromise.
+      source_page: 120
+      terms:
+      - administrator
+      - standard user
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.A.3
+      paraphrase: Overbroad access rules can expose data to users who have no work-related need for it.
+      source_page: 120
+      terms:
+      - access control
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.1.B
+    paraphrase: Classify application attacks from their effects and the weaknesses they abuse.
+    source_page: 119
+    eks:
+    - id: 5.1.B.1
+      paraphrase: Software implements tasks on a device and may expose interfaces to users.
+      source_page: 120
+      terms:
+      - application
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.2
+      paraphrase: Unchecked free-form input can be interpreted as application instructions.
+      source_page: 121
+      terms:
+      - input validation
+      - injection
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.3
+      paraphrase: Applications use SQL to query and modify records in relational databases.
+      source_page: 121
+      terms:
+      - SQL
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.4
+      paraphrase: SQL injection occurs when untrusted input changes the meaning of a database statement.
+      source_page: 121
+      terms:
+      - SQL injection
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.5
+      paraphrase: HTML describes a page, and JavaScript can run behavior in the browser.
+      source_page: 121
+      terms:
+      - HTML
+      - JavaScript
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.6
+      paraphrase: Cross-site scripting causes untrusted script to run in a user's browser. Reflected XSS
+        comes back in a response and stored XSS persists for later visitors.
+      source_page: 121
+      terms:
+      - XSS
+      - reflected XSS
+      - stored XSS
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.7
+      paraphrase: Programs can reserve a region of memory to hold input temporarily.
+      source_page: 122
+      terms:
+      - buffer
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.8
+      paraphrase: A buffer overflow writes beyond the intended memory region and can corrupt state or
+        crash the application.
+      source_page: 122
+      terms:
+      - buffer overflow
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.9
+      paraphrase: Web servers can use requests for resources to locate files on disk.
+      source_page: 122
+      terms:
+      - HTTP GET
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.B.10
+      paraphrase: Directory traversal occurs when a path resolves outside the location that an application
+        intended to expose.
+      source_page: 122
+      terms:
+      - directory traversal
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.1.C
+    paraphrase: Document a risk rating for application weaknesses and data exposure.
+    source_page: 119
+    eks:
+    - id: 5.1.C.1
+      paraphrase: Distinguish unauthorized disclosure, alteration and loss of access when describing the
+        consequence of a data incident.
+      source_page: 122
+      terms:
+      - confidentiality
+      - integrity
+      - availability
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.1.C.2
+      paraphrase: A likely breach of highly sensitive or regulated information can justify a high rating.
+      source_page: 123
+      terms:
+      - high risk
+      commands: []
+      depth: taught
+      classification: high
+      hands_on: ''
+    - id: 5.1.C.3
+      paraphrase: Incomplete safeguards around sensitive data can justify a moderate rating.
+      source_page: 123
+      terms:
+      - moderate risk
+      commands: []
+      depth: taught
+      classification: moderate
+      hands_on: ''
+    - id: 5.1.C.4
+      paraphrase: Weak safeguards on low-sensitivity information may present a low risk when the likely
+        harm is limited.
+      source_page: 123
+      terms:
+      - low risk
+      commands: []
+      depth: taught
+      classification: low
+      hands_on: ''
+- id: '5.2'
+  title: 'Protecting Applications and Data: Managerial Controls and Access Controls'
+  suggested_skills:
+  - '2'
+  summary: Use policies, access models and file permissions to protect data.
+  los:
+  - id: 5.2.A
+    paraphrase: Classify data by its state and sensitivity and identify relevant protection requirements.
+    source_page: 119
+    eks:
+    - id: 5.2.A.1
+      paraphrase: Applicable laws and regulations can constrain how organizations handle collected information.
+      source_page: 124
+      terms:
+      - compliance
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.A.2
+      paraphrase: Protect stored data at rest and transmitted data in transit. Ordinary applications need
+        readable data while processing it.
+      source_page: 124
+      terms:
+      - data at rest
+      - data in transit
+      - data in use
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.A.3
+      paraphrase: Use sensitivity tiers to decide which information needs stronger safeguards.
+      source_page: 124
+      terms:
+      - data classification
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.A.4
+      paraphrase: Distinguish personal information, protected health information and cardholder data.
+        Recognize named frameworks associated with handling these categories.
+      source_page: 124
+      terms:
+      - PII
+      - Privacy Act of 1974
+      - COPPA
+      - HIPAA
+      - PHI
+      - PCI DSS
+      - cardholder data
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.A.5
+      paraphrase: Classification labels and handling rules tell staff which safeguards apply to regulated
+        records.
+      source_page: 125
+      terms:
+      - data labeling
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.2.B
+    paraphrase: Identify the scope of cryptography and web application security policies.
+    source_page: 119
+    eks:
+    - id: 5.2.B.1
+      paraphrase: A cryptography policy defines acceptable algorithms and protocols and sets rules for
+        managing keys.
+      source_page: 125
+      terms:
+      - cryptography policy
+      - key management
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.B.2
+      paraphrase: A web application security policy defines requirements for testing and protecting applications
+        and their data.
+      source_page: 126
+      terms:
+      - web application security policy
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.2.C
+    paraphrase: Apply access control models to decisions about who may do what.
+    source_page: 119
+    eks:
+    - id: 5.2.C.1
+      paraphrase: A subject requests an operation on an object, and the access control mechanism decides
+        whether to allow it.
+      source_page: 126
+      terms:
+      - subject
+      - object
+      - operation
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.C.2
+      paraphrase: Grant permissions to roles, then assign subjects to roles based on their responsibilities.
+      source_page: 126
+      terms:
+      - RBAC
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.C.3
+      paraphrase: A rule can constrain authorization based on conditions such as the time of the request,
+        including when another access model already grants it.
+      source_page: 126
+      terms:
+      - RuBAC
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.C.4
+      paraphrase: An owner may decide who else can access an object, subject to administrator authority.
+      source_page: 127
+      terms:
+      - DAC
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.C.5
+      paraphrase: A centrally administered policy determines access using assigned classifications and
+        clearances.
+      source_page: 127
+      terms:
+      - MAC
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.C.6
+      paraphrase: Bell-LaPadula protects confidentiality by preventing reads above a subject's level and
+        writes below it.
+      source_page: 127
+      terms:
+      - Bell-LaPadula
+      - simple security property
+      - star property
+      commands: []
+      depth: taught
+      classification: Bell-LaPadula is an example of mandatory access control focused on confidentiality.
+      hands_on: ''
+    - id: 5.2.C.7
+      paraphrase: Give a subject only the access needed for assigned work.
+      source_page: 127
+      terms:
+      - least privilege
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.2.D
+    paraphrase: Read Linux file permissions and write changes in numeric or symbolic form.
+    source_page: 119
+    eks:
+    - id: 5.2.D.1
+      paraphrase: Authorization determines what an entity may do with a protected resource.
+      source_page: 127
+      terms:
+      - authorization
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.D.2
+      paraphrase: Each file permission triplet lists read, write and execute in that order, using a hyphen
+        for a permission that is absent.
+      source_page: 128
+      terms:
+      - rwx
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.D.3
+      paraphrase: Interpret the three triplets from left to right as owner, group and others.
+      source_page: 128
+      terms:
+      - owner
+      - group
+      - others
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.D.4
+      paraphrase: Use the long listing to inspect mode bits. A trailing plus sign calls for checking additional
+        ACL entries.
+      source_page: 128
+      terms:
+      - ACL
+      commands:
+      - ls -l
+      - getfacl filename
+      depth: taught
+      classification: ''
+      hands_on: Read a long listing and inspect the ACL when indicated.
+    - id: 5.2.D.5
+      paraphrase: Use chmod to change the standard permissions associated with a file.
+      source_page: 128
+      terms:
+      - chmod
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.2.D.6
+      paraphrase: Build each octal digit by adding 4 for read, 2 for write and 1 for execute. Zero grants
+        none of the three.
+      source_page: 128
+      terms:
+      - octal
+      commands:
+      - 'chmod ### filename'
+      - chmod 750 test
+      - chmod 543 test
+      - chmod 777 test
+      depth: taught
+      classification: ''
+      hands_on: Write a numeric chmod command.
+    - id: 5.2.D.7
+      paraphrase: Select one or more classes using u, g, o or a, then add or remove the specified permissions
+        with plus or minus.
+      source_page: 129
+      terms:
+      - symbolic mode
+      commands:
+      - chmod <entity><+|-><permission> filename
+      - chmod ug+rx testfile
+      depth: taught
+      classification: ''
+      hands_on: Write a symbolic chmod command.
+- id: '5.3'
+  title: Protecting Stored Data with Cryptography
+  suggested_skills:
+  - '2'
+  summary: Explain encryption concepts and practice symmetric file encryption.
+  los:
+  - id: 5.3.A
+    paraphrase: Distinguish the basic components and categories of encryption.
+    source_page: 119
+    eks:
+    - id: 5.3.A.1
+      paraphrase: Encryption converts readable information to ciphertext to protect its contents.
+      source_page: 132
+      terms:
+      - plaintext
+      - ciphertext
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.3.A.2
+      paraphrase: An encryption algorithm combines plaintext with a key, and decryption recovers the original
+        information with the appropriate key.
+      source_page: 132
+      terms:
+      - encryption algorithm
+      - key
+      - decryption
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.3.A.3
+      paraphrase: The keyspace counts all possible keys an algorithm can use at a chosen key length.
+      source_page: 132
+      terms:
+      - keyspace
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.3.A.4
+      paraphrase: Symmetric systems reuse a shared key for encryption and decryption. Asymmetric systems
+        use a related pair.
+      source_page: 132
+      terms:
+      - symmetric encryption
+      - asymmetric encryption
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.3.A.5
+      paraphrase: A block cipher works on fixed-size chunks. A stream cipher consumes the input incrementally.
+      source_page: 133
+      terms:
+      - block cipher
+      - stream cipher
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.3.B
+    paraphrase: Use a symmetric cipher to encrypt and recover a file.
+    source_page: 119
+    eks:
+    - id: 5.3.B.1
+      paraphrase: AES is a common symmetric algorithm for binary data and is used across storage and communication
+        systems.
+      source_page: 133
+      terms:
+      - AES
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.3.B.2
+      paraphrase: AES keeps a 128-bit block size across key sizes. Key length affects security and computational
+        work.
+      source_page: 133
+      terms:
+      - block size
+      - key length
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.3.B.3
+      paraphrase: Recognize command-line, desktop and web tools that offer symmetric file encryption.
+      source_page: 133
+      terms:
+      - OpenSSL
+      - AES Crypt
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.3.B.4
+      paraphrase: For the listed examples, OpenSSL derives an AES key from the supplied password. Decryption
+        uses the same password.
+      source_page: 133
+      terms:
+      - AES-128-CBC
+      commands:
+      - openssl enc -aes-128-cbc -e -in test -k password -out test.enc
+      - openssl enc -aes-128-cbc -d -in test.enc -k password -out text
+      depth: taught
+      classification: ''
+      hands_on: Read or write AES file encryption and decryption commands.
+- id: '5.4'
+  title: Asymmetric Cryptography
+  suggested_skills:
+  - '2'
+  summary: Reason about public and private keys and practice RSA file operations.
+  los:
+  - id: 5.4.A
+    paraphrase: Select the correct member of a key pair and explain its handling.
+    source_page: 119
+    eks:
+    - id: 5.4.A.1
+      paraphrase: Public-key encryption can protect a message without first exchanging a shared password.
+      source_page: 135
+      terms:
+      - asymmetric encryption
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.A.2
+      paraphrase: A recipient creates two mathematically related keys and publishes the public member
+        of the pair.
+      source_page: 135
+      terms:
+      - key pair
+      - public key
+      - private key
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.A.3
+      paraphrase: Protect the private key and replace the pair if that key is disclosed.
+      source_page: 135
+      terms:
+      - private key
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.A.4
+      paraphrase: Encrypt for the recipient with that recipient's public key. Recovery requires the corresponding
+        private key.
+      source_page: 135
+      terms:
+      - public-key encryption
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.4.B
+    paraphrase: Explain how key length affects search effort and performance.
+    source_page: 119
+    eks:
+    - id: 5.4.B.1
+      paraphrase: A binary key of n bits gives 2^n candidate values.
+      source_page: 136
+      terms:
+      - keyspace
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.B.2
+      paraphrase: An exhaustive search without replacement typically tests about half the keyspace before
+        a match.
+      source_page: 136
+      terms:
+      - brute force
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.B.3
+      paraphrase: Longer keys can increase security and require more computation for cryptographic operations.
+      source_page: 136
+      terms:
+      - key length
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.B.4
+      paraphrase: As available computing power grows, a formerly adequate key length may no longer offer
+        enough resistance.
+      source_page: 136
+      terms:
+      - key length
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.B.5
+      paraphrase: Compare key sizes within the same algorithm. A bit count alone gives no meaningful comparison
+        across cipher families.
+      source_page: 136
+      terms:
+      - AES
+      - RSA
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.4.C
+    paraphrase: Use public-key tools to generate keys and encrypt or decrypt a file.
+    source_page: 119
+    eks:
+    - id: 5.4.C.1
+      paraphrase: RSA and elliptic curve cryptography are asymmetric families with applications in signatures
+        and certificates.
+      source_page: 136
+      terms:
+      - RSA
+      - ECC
+      - digital signature
+      - digital certificate
+      commands: []
+      depth: named-only
+      classification: ''
+      hands_on: ''
+    - id: 5.4.C.2
+      paraphrase: Public-key operations are available through command-line tools, dedicated applications
+        and web tools.
+      source_page: 137
+      terms:
+      - OpenSSL
+      - RSA Encryption Tool
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.4.C.3
+      paraphrase: Generate a pair and extract its public key before encrypting for the recipient. Use
+        the retained private key for decryption.
+      source_page: 137
+      terms:
+      - PEM
+      - RSA
+      commands:
+      - openssl genrsa -out rsa.pem 2048
+      - openssl rsa -pubout -in rsa.pem -outform PEM -out public.pem
+      - openssl pkeyutl -encrypt -pubin -inkey public.pem -in test -out test.enc
+      - openssl pkeyutl -decrypt -inkey rsa.pem -in test.enc -out test
+      depth: taught
+      classification: ''
+      hands_on: Read or write the RSA file operation commands.
+- id: '5.5'
+  title: Protecting Applications
+  suggested_skills:
+  - '2'
+  summary: Connect product design and input handling to application security.
+  los:
+  - id: 5.5.A
+    paraphrase: Distinguish design-stage security decisions from security enabled by default.
+    source_page: 119
+    eks:
+    - id: 5.5.A.1
+      paraphrase: Secure by design builds protection into the product throughout development.
+      source_page: 139
+      terms:
+      - secure by design
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.5.A.2
+      paraphrase: Vendors take responsibility for customer security, communicate openly about security
+        outcomes and give leadership responsibility for improving them.
+      source_page: 139
+      terms:
+      - secure by design
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.5.A.3
+      paraphrase: Secure defaults activate protective settings when the product is first used.
+      source_page: 139
+      terms:
+      - secure by default
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.5.B
+    paraphrase: Explain how checking application input reduces attack risk.
+    source_page: 119
+    eks:
+    - id: 5.5.B.1
+      paraphrase: Delimiters and other control characters can change how an interpreter handles input
+        if code and data are mixed.
+      source_page: 140
+      terms:
+      - control character
+      - single quote
+      - double quote
+      - semicolon
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.5.B.2
+      paraphrase: Validate against what the field is meant to accept and reject or safely handle input
+        that violates those expectations.
+      source_page: 140
+      terms:
+      - input validation
+      - input sanitization
+      - SQL injection
+      - XSS
+      - directory traversal
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+- id: '5.6'
+  title: Detecting Attacks on Data and Applications
+  suggested_skills:
+  - '3'
+  summary: Evaluate detection coverage and interpret file and application evidence.
+  los:
+  - id: 5.6.A
+    paraphrase: Identify techniques for detecting suspicious data access or changes.
+    source_page: 119
+    eks:
+    - id: 5.6.A.1
+      paraphrase: Accounting records which subjects access data and when, giving defenders evidence for
+        investigating suspicious patterns.
+      source_page: 141
+      terms:
+      - accounting
+      - audit log
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.6.A.2
+      paraphrase: A decoy file can generate an alert when touched because routine work provides no reason
+        to open it.
+      source_page: 141
+      terms:
+      - honeypot
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.6.A.3
+      paraphrase: Compare a current digest with a trusted earlier value to detect modification.
+      source_page: 141
+      terms:
+      - hash
+      - integrity
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.6.B
+    paraphrase: Choose data or application monitoring based on cost, value and classification.
+    source_page: 119
+    eks:
+    - id: 5.6.B.1
+      paraphrase: File checks and decoys can be relatively inexpensive. Data loss prevention can give
+        wider monitoring coverage at a greater cost.
+      source_page: 142
+      terms:
+      - DLP
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.6.B.2
+      paraphrase: Apply closer monitoring where an application or its data is especially sensitive or
+        important to operations.
+      source_page: 142
+      terms:
+      - criticality
+      - sensitivity
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.6.B.3
+      paraphrase: Consult monitoring requirements for the relevant data classification.
+      source_page: 142
+      terms:
+      - data classification
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.6.C
+    paraphrase: Evaluate a detector's timing and blind spots.
+    source_page: 119
+    eks:
+    - id: 5.6.C.1
+      paraphrase: Automated log analysis speeds detection. An alert on interaction with a decoy can arrive
+        almost immediately.
+      source_page: 142
+      terms:
+      - automated log analysis
+      - honeypot
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.6.C.2
+      paraphrase: An alert during an incident can support immediate response, whereas later log review
+        and scheduled digest checks provide evidence after the event.
+      source_page: 142
+      terms:
+      - real-time detection
+      - retrospective analysis
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.6.C.3
+      paraphrase: A digest check misses disclosure with no change to a file, and a decoy misses activity
+        that never touches it.
+      source_page: 142
+      terms:
+      - false negative
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+  - id: 5.6.D
+    paraphrase: Check file integrity with a reproducible SHA-256 digest.
+    source_page: 119
+    eks:
+    - id: 5.6.D.1
+      paraphrase: Identical file contents produce the same digest when processed with the same hash algorithm.
+      source_page: 143
+      terms:
+      - SHA-256
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: ''
+    - id: 5.6.D.2
+      paraphrase: Calculate a digest with the SHA-256 command appropriate for the supplied shell environment.
+      source_page: 143
+      terms:
+      - PowerShell
+      - Bash
+      - Zsh
+      commands:
+      - Get-FileHash testfile -Algorithm SHA256
+      - sha256sum testfile
+      - shasum -a 256 testfile
+      depth: taught
+      classification: ''
+      hands_on: Select and run a hash command for the given shell.
+    - id: 5.6.D.3
+      paraphrase: Record a trusted baseline digest, recompute it against the current file and compare
+        the two values.
+      source_page: 143
+      terms:
+      - file integrity
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: Compare recorded and current digests.
+  - id: 5.6.E
+    paraphrase: Recognize potential application attacks from recorded requests.
+    source_page: 119
+    eks:
+    - id: 5.6.E.1
+      paraphrase: Look for unexpected SQL keywords, operators or delimiters in fields intended for ordinary
+        data.
+      source_page: 143
+      terms:
+      - SQL injection
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: Read application log entries and classify suspicious events.
+    - id: 5.6.E.2
+      paraphrase: Flag script markup where the application expects plain input.
+      source_page: 143
+      terms:
+      - XSS
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: Read application log entries and classify suspicious events.
+    - id: 5.6.E.3
+      paraphrase: Unusually large requests or individual request fields can suggest an attempt to exceed
+        a buffer's capacity.
+      source_page: 144
+      terms:
+      - buffer overflow
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: Read application log entries and classify suspicious events.
+    - id: 5.6.E.4
+      paraphrase: Look for paths in web requests that attempt to move outside the expected directory.
+      source_page: 144
+      terms:
+      - directory traversal
+      commands: []
+      depth: taught
+      classification: ''
+      hands_on: Read application log entries and classify suspicious events.
+open_points:
+- id: 5.2.D.2
+  note: A scenario uses directories, while the permission explanations describe regular files. Directory-specific
+    execute semantics are outside the demonstrated syntax.
+- id: 5.3.B.4
+  note: The decryption destination in the example is text. The encryption input is test.
+- id: 5.4.A.2
+  note: Use the recipient public key for confidentiality exercises. Signature operations are only named
+    in the framework.
+not_taught:
+- chown
+- chgrp
+- setfacl
+- umask
+- setuid
+- setgid
+- sticky bit
+- sudo policy
+- TLS handshake
+- PKI chain validation
+- Diffie-Hellman
+- digital signature verification procedure
