@@ -3,6 +3,11 @@ import type { ExamPackage } from './generated/exam-package';
 import type { ExamPackageQuestions } from './generated/exam-package-questions';
 
 export type { ExamPackage };
+/** Content blocks (#77), generated from blocks.schema.json; BLOCK_KINDS lists every kind the schema allows. */
+export { BLOCK_KINDS, FLOW_BLOCK_KINDS } from './generated/blocks';
+export type {
+  BlockKind, ContentBlock, FlowBlock, Inline, EmRun, CodeRun, Paragraph, List, Code, Log, Table, Figure, Message, Excerpt
+} from './generated/blocks';
 /** What question screens may read: a package with no answers. */
 export type ExamQuestions = ExamPackageQuestions;
 /** The answers object of a package; kept in its own file and loaded only for results. */
