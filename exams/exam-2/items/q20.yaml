@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-2-q20
+exam: exam-2
+number: 20
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.A
+ek:
+- 5.3.A.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Cinderbay Kilns encrypts glaze.png with a symmetric tool, using a shared key that the glaze studio
+    staff hold. It changes the tool's setting from a 64-bit key to a 128-bit key of the same algorithm.
+    What is the consequence for an outsider who tries to find the shared key by guessing?
+options:
+  A:
+  - type: paragraph
+    text: The keyspace is unchanged, because the algorithm is the same
+  B:
+  - type: paragraph
+    text: The keyspace grows, but the average time to guess the key is unchanged
+  C:
+  - type: paragraph
+    text: The keyspace grows, so fewer guesses are needed to find the key
+  D:
+  - type: paragraph
+    text: The keyspace grows, so a successful guess takes longer on average
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The keyspace counts the possible keys at a chosen key length, so moving from 64 to 128 bits changes
+    it even with the same algorithm.
+  B: More possible keys means more to try, so the average time to a correct guess rises.
+  C: A larger keyspace gives more candidate keys to try, not fewer.
+  D: The stem holds the algorithm fixed and lengthens the key; a larger keyspace makes a successful guess
+    take longer on average.
+misconception_tags:
+- keyspace-set-by-algorithm
+- keyspace-unrelated-to-effort
+- larger-keyspace-easier
+explanation:
+- type: paragraph
+  text: The keyspace is the number of possible keys for an algorithm at a chosen key length. With the
+    algorithm unchanged, moving from a 64-bit key to a 128-bit key enlarges the keyspace, so an outsider
+    guessing at random needs longer, on average, to hit the shared key.
+- type: paragraph
+  text: Option A ties the keyspace to the algorithm alone. Option B grows the keyspace but forgets that
+    guessing effort grows with it, and option C reverses the effect.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: shared-key-search-effort
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: cinderbay-shared-key-length-change
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key lengths are compared within one algorithm, as the scope rules require.'

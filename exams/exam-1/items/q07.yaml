@@ -1,0 +1,83 @@
+schema_version: 1
+id: exam-1-q07
+exam: exam-1
+number: 7
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.2
+- 5.2.D.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      alind@vault-scan:~/deeds$ ls -l
+      -rwxr-x--- 1 alind archivists  611 Mar  9 10:05 stamp.sh
+      -rw-rw---- 1 alind archivists 4120 Mar  9 10:02 release.csv
+      -rw-r--r-- 1 alind archivists 1980 Mar  9 10:07 shifts.log
+stem:
+- type: paragraph
+  text: Asher Lind of Barrowmere Archives set the mode of the deed vault's stamping script stamp.sh to
+    stop changes by anyone but its owner. Jo Melin belongs to the archivists group and does not own the
+    file. Based on the listing, what does the mode of the script stamp.sh let Jo do?
+options:
+  A:
+  - type: paragraph
+    text: Read and run the script, but not change it
+  B:
+  - type: paragraph
+    text: Read, change and run the script as needed
+  C:
+  - type: paragraph
+    text: Read the script, but neither run nor change it
+  D:
+  - type: paragraph
+    text: Neither read, change nor run the script
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The middle triplet of -rwxr-x--- is r-x, so a group member such as Jo can read and execute stamp.sh,
+    and the missing w blocks changes.
+  B: rwx is the first triplet, which belongs to the owner alind. Jo is in the group, not the owner.
+  C: This reads only the r of the group triplet r-x and ignores its x, which allows the script to run.
+  D: '--- is the third triplet, which applies to others. Jo is a member of the archivists group, so the
+    middle triplet applies.'
+misconception_tags:
+- owner-triplet-read-as-group
+- group-execute-ignored
+- others-triplet-read-as-group
+explanation:
+- type: paragraph
+  text: 'A mode is read in three triplets: owner, group and others. For the script stamp.sh the triplets
+    are rwx, r-x and ---. Jo is in the archivists group and is not the owner, so the middle triplet r-x
+    applies: she can read the script and run it, and the missing w means she cannot change it. That is
+    what Asher''s mode achieves.'
+- type: paragraph
+  text: Option B uses the owner's triplet. Option C overlooks the x in r-x. Option D uses the others triplet,
+    which does not apply to a group member.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: effective-group-access
+  evidence_kind: permission-bits
+  direction: forward
+scenario: barrowmere-stamping-script-access
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Only the group triplet decides. No listed file grants write to others,
+  so the others-write repair stays with Section II C(iii).'

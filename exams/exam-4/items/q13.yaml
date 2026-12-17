@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-4-q13
+exam: exam-4
+number: 13
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.A
+ek:
+- 5.1.A.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: To save time, Lowbell Ferry gave each ticket clerk's account administrator rights on the ticket
+    terminal ferry-07. An adversary then takes over one clerk's account through a phishing message. How
+    do the administrator rights add to what the adversary can do?
+options:
+  A:
+  - type: paragraph
+    text: They add nothing, because the rights stay with the clerk rather than with the account
+  B:
+  - type: paragraph
+    text: The adversary can change system settings and reach any file or application on ferry-07
+  C:
+  - type: paragraph
+    text: The adversary can read ticket files but cannot change settings without a second sign-in
+  D:
+  - type: paragraph
+    text: The adversary loses access once the clerk's shift ends and the terminal screen locks
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Rights belong to the account, and the adversary now controls the account.
+  B: Administrators can change system settings and generally reach any file or application, and the adversary
+    holds an account with those rights.
+  C: The stem gives the account administrator rights, which include changing settings; no second sign-in
+    is described.
+  D: A locked screen does not remove an account's rights, and the adversary controls the account itself.
+misconception_tags:
+- rights-tied-to-person
+- admin-needs-extra-step
+- session-end-revokes-access
+explanation:
+- type: paragraph
+  text: Administrators can change system settings and generally reach any file or application. Because
+    each clerk account was given those rights, the adversary who takes over one account inherits them
+    and can go well beyond ticket work on ferry-07. A standard user account would have limited the damage.
+- type: paragraph
+  text: Rights follow the account, not the person (option A), administrator rights already include settings
+    changes (option C), and a locked screen does not remove an account's rights (option D).
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: excessive-administrator-reach
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: lowbell-clerk-administrator-rights
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Phishing is context only; the decision is the reach that administrator
+  rights add.'

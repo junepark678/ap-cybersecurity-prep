@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-5-q52
+exam: exam-5
+number: 52
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.C
+ek:
+- 5.1.C.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Goldfinch Bay Bakery stores card payment details, which PCI DSS regulates, in two places. Its
+    risk guide rates the impact of disclosing either one as High.
+- type: list
+  style: unordered
+  items:
+  - 'orders.csv on proof-box: unencrypted, and readable from a shared tablet at the bakery loading door
+    that any delivery driver can use'
+  - 'Last year''s card records: encrypted with AES-256 on a drive kept in a locked safe that is opened
+    twice a year'
+- type: paragraph
+  text: Which risk entry for orders.csv is justified?
+options:
+  A:
+  - type: paragraph
+    text: 'Moderate: the data is regulated, but no disclosure has yet been confirmed'
+  B:
+  - type: paragraph
+    text: 'High: impact is high, and the shared tablet makes disclosure highly likely'
+  C:
+  - type: paragraph
+    text: 'High: card details rate High wherever they are stored, at any likelihood'
+  D:
+  - type: paragraph
+    text: 'Low: an encrypted copy of the card records is kept safely in a locked safe'
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C reaches the right tier for the wrong reason. If impact alone decided, the locked, encrypted archive
+    would rate High as well, although disclosure from it is unlikely.
+option_evidence:
+  A: A rating weighs how likely a breach is; it does not wait for a confirmed disclosure, and the tablet
+    makes one highly likely.
+  B: The guide fixes impact as High, and an unencrypted file that any driver can reach from a shared tablet
+    makes disclosure highly likely.
+  C: The stem's second file holds equally regulated data but is encrypted and locked away, so likelihood,
+    not impact alone, separates the two entries.
+  D: The archive is a different copy; it does nothing to protect orders.csv on the tablet.
+misconception_tags:
+- confirmed-breach-required
+- impact-alone-sets-rating
+- other-copy-lowers-risk
+explanation:
+- type: paragraph
+  text: A likely breach of highly sensitive or regulated information justifies a High rating. Both card
+    stores carry High impact, so likelihood decides. orders.csv is unencrypted and open to any driver
+    using a shared tablet, so disclosure is highly likely and the High entry in option B is justified.
+- type: paragraph
+  text: Option C gives the right tier but would rate the encrypted archive in the locked safe High too,
+    ignoring that it is unlikely to be reached. Option A waits for a confirmed breach, and option D credits
+    orders.csv with protection that belongs to a different copy.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: regulated-file-loss
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: goldfinch-card-file-risk-entry
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Impact is held High for both stores as reserved; the equally regulated
+  archive is the unlikely-to-be-reached contrast.'

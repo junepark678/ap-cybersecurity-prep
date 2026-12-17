@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-1-q20
+exam: exam-1
+number: 20
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.A
+ek:
+- 5.2.A.2
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Settlefin Tours keeps its booking file, trail.txt, on a tablet at the coastal guide desk. Each
+    night the tablet uploads trail.txt to the head office over a shared public wireless network. The office
+    lead lists two weaknesses: the tablet is sometimes left unattended at the desk, and other users of
+    that network can capture traffic sent over it. Which pair of safeguards best covers both weaknesses?'
+options:
+  A:
+  - type: paragraph
+    text: Encrypt trail.txt on the tablet, and let guides view it but not edit it
+  B:
+  - type: paragraph
+    text: Encrypt the nightly upload, and keep a second copy of trail.txt on the tablet
+  C:
+  - type: paragraph
+    text: Encrypt the nightly upload, and let guides view trail.txt but not edit it
+  D:
+  - type: paragraph
+    text: Encrypt trail.txt on the tablet, and encrypt the nightly upload to the office
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A protects the stored file if the tablet is taken, but view-but-not-edit permissions govern people
+    using the file and leave the nightly upload readable to anyone who captures it.
+option_evidence:
+  A: Covers the unattended tablet (data at rest) but not the capture of the upload; permissions that allow
+    viewing but not editing address data in use, which is not a listed weakness.
+  B: Covers the upload (data in transit), but a second copy on the same tablet adds nothing against theft
+    and leaves the stored file readable.
+  C: Covers the upload, but permissions do not keep a thief who holds the tablet from reading the stored
+    file.
+  D: Encrypting the stored file covers the unattended tablet, and encrypting the upload keeps captured
+    traffic unreadable, so both listed weaknesses are covered.
+misconception_tags:
+- permissions-for-data-at-rest
+- backup-as-confidentiality
+- one-state-left-open
+explanation:
+- type: paragraph
+  text: The two weaknesses involve different data states. The file sitting on a tablet that can be taken
+    is data at rest, which encryption keeps unreadable to a thief. The nightly upload over a shared network
+    is data in transit, which encryption keeps unreadable if it is captured. Option D pairs the two.
+- type: paragraph
+  text: Permissions limit what people do with data in use, so they help with neither listed weakness.
+    Option A therefore leaves the upload exposed, option C leaves the stored file exposed, and the extra
+    copy in option B does nothing for confidentiality.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: lifecycle-protection-pair
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: settlefin-booking-file-protection
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Each distractor covers at most one of the two stated states; the in-use
+  safeguard is plausible but answers no stated weakness.'

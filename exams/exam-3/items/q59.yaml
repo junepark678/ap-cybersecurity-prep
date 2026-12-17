@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-3-q59
+exam: exam-3
+number: 59
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.B
+ek:
+- 5.3.B.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Celgrove Studio encrypts frames.bin with AES before storing it on frame-nas. How does this lower
+    the risk to the stored animation frames?
+options:
+  A:
+  - type: paragraph
+    text: A copy of frames.bin taken without the key is unreadable ciphertext
+  B:
+  - type: paragraph
+    text: Someone without the key can no longer delete frames.bin from frame-nas
+  C:
+  - type: paragraph
+    text: frame-nas reports any change to frames.bin each time the file is opened
+  D:
+  - type: paragraph
+    text: frame-nas checks each viewer's identity before frames.bin can be opened
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: AES is a symmetric algorithm used to encrypt files stored on disk, so a copy without the key stays
+    unreadable.
+  B: Encryption hides contents; it does not stop a file from being deleted.
+  C: Detecting changes is the job of a hash comparison, not of encryption.
+  D: Checking identity is authentication; encrypting the file does not add a sign-in.
+misconception_tags:
+- encryption-blocks-deletion
+- encryption-confused-with-hashing
+- encryption-confused-with-authentication
+explanation:
+- type: paragraph
+  text: AES is a widely used symmetric algorithm, and one of its uses is encrypting files stored on disk.
+    A stored copy of frames.bin taken without the key is ciphertext that cannot be read, so the frames
+    stay confidential.
+- type: paragraph
+  text: Encryption does not prevent deletion (option B), report changes (option C) or check who is opening
+    the file (option D).
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: stored-file-aes
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: celgrove-frame-archive-encryption
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Recognition of AES''s stored-file role; distractors are other properties
+  people attribute to encryption.'

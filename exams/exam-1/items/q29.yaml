@@ -1,0 +1,87 @@
+schema_version: 1
+id: exam-1-q29
+exam: exam-1
+number: 29
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.C
+ek:
+- 5.2.C.2
+- 5.2.C.7
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Elmloop Transit''s commuter dispatch office now gives each staff member one shared account that
+    can read and edit both the train schedule and the fare table (fares). It is moving to role-based access
+    control. Fare changes are made by a separate finance office. The jobs need these accesses:'
+- type: list
+  style: unordered
+  items:
+  - Dispatchers read and edit the schedule, and read fares.
+  - Ticket clerks read fares.
+  - Rail technicians read the schedule.
+- type: paragraph
+  text: Which role design best meets these needs while applying least privilege?
+options:
+  A:
+  - type: paragraph
+    text: 'One role for dispatchers, clerks and technicians – schedule: read, edit; fares: read, edit'
+  B:
+  - type: paragraph
+    text: 'Dispatcher – schedule: read, edit; fares: read, edit. Clerk – fares: read. Technician – schedule:
+      read'
+  C:
+  - type: paragraph
+    text: 'Dispatcher – schedule: read, edit; fares: read. Clerk – fares: read. Technician – schedule:
+      read'
+  D:
+  - type: paragraph
+    text: 'Dispatcher – schedule: read, edit. Clerk – fares: read; schedule: read. Technician – schedule:
+      read'
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B meets every listed need, but it lets dispatchers edit fares, which the stem assigns to the finance
+    office, so it grants more than the work requires.
+option_evidence:
+  A: One role gives clerks and technicians edit rights they do not need, which is the shared-account problem
+    the office is leaving behind.
+  B: Every listed need is met, but dispatchers also get fare edit rights that belong to the finance office.
+  C: Each role gets exactly the accesses listed for its job and nothing else.
+  D: Dispatchers lose the fare read they need, and clerks get a schedule read they do not need.
+misconception_tags:
+- single-role-for-convenience
+- extra-right-judged-harmless
+- under-granted-role
+explanation:
+- type: paragraph
+  text: Under role-based access control each role lists the types of access allowed on each object, and
+    least privilege limits each role to what its work requires. Option C matches the three listed needs
+    exactly.
+- type: paragraph
+  text: Option B adds fare editing for dispatchers, which the finance office handles. Option A keeps one
+    broad role, so clerks and technicians could edit both objects. Option D removes a needed fare read
+    from dispatchers and gives clerks schedule access they do not need.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: restricted-role-bundle
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: elmloop-dispatch-role-design
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. The two closest designs differ by one excess edit right; the printed finance-office
+  fact decides between them.'

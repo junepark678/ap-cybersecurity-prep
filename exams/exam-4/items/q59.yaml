@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-4-q59
+exam: exam-4
+number: 59
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.B
+ek:
+- 5.3.B.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      ldemir@atlas-pc:~/proofs$ openssl enc -aes-128-cbc -e -in passage.pdf -k Ridge-Fox-31 -out contours.bin
+      ldemir@atlas-pc:~/proofs$ rm passage.pdf
+      ldemir@atlas-pc:~/proofs$ openssl enc -aes-128-cbc -d -in contours.bin -k Ridge-Fox-13 -out passage.pdf
+stem:
+- type: paragraph
+  text: Luz Demir of Marblebrook Maps runs the three commands shown on atlas-pc. The second command deletes
+    the original passage.pdf. What is the result of the third command?
+options:
+  A:
+  - type: paragraph
+    text: It restores passage.pdf, because its cipher and key length match the first command
+  B:
+  - type: paragraph
+    text: It encrypts contours.bin a second time, because the -k option selects encryption
+  C:
+  - type: paragraph
+    text: It fails to restore passage.pdf, as its password differs from the first command
+  D:
+  - type: paragraph
+    text: It restores passage.pdf, because the output name matches the original file's name
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Matching the cipher is not enough: the AES key is derived from the password, and the passwords differ.'
+  B: -k supplies the password; -d in the third command selects decryption.
+  C: The first command used Ridge-Fox-31 and the third uses Ridge-Fox-13, so a different key is derived
+    and the original contents are not recovered.
+  D: The output name only names the file written; it does not supply the key needed to decrypt.
+misconception_tags:
+- cipher-match-sufficient
+- password-flag-as-operation
+- filename-restores-contents
+explanation:
+- type: paragraph
+  text: OpenSSL derives the AES key from the password given with -k, and decryption needs the same password
+    that was used to encrypt. The first command used Ridge-Fox-31; the third uses Ridge-Fox-13. The derived
+    key is different, so the original passage.pdf is not recovered.
+- type: paragraph
+  text: The matching cipher (option A) and the matching output name (option D) do not supply the right
+    key. The -k option gives the password, while -d selects decryption (option B).
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: password-consistency-across-file-operations
+  evidence_kind: command-output
+  direction: forward
+scenario: marblebrook-mismatched-decryption-password
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The cipher name and output filename are held equal across the two commands,
+  so neither decides; the password does. The outcome is stated as not recovering the original rather than
+  as a specific error message.'

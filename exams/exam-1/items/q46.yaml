@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-1-q46
+exam: exam-1
+number: 46
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.7
+- 5.1.B.8
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Elmloop Transit's ticket kiosk program on rail-gate reserves a fixed 32-character buffer for a
+    rider's name and does not check the length of what is typed. During testing, a technician pastes a
+    400-character name into the field. Which sequence describes how this excess input could lead to damage
+    on the kiosk?
+options:
+  A:
+  - type: paragraph
+    text: The excess overwrites nearby memory, which can crash the program or let unauthorized code reach
+      kiosk files
+  B:
+  - type: paragraph
+    text: The excess is cut off at 32 characters, which shortens the name and leaves the rest of the program
+      as it was
+  C:
+  - type: paragraph
+    text: The excess is saved to the kiosk's disk until storage fills up, which stops new fare records
+      from being saved
+  D:
+  - type: paragraph
+    text: The excess is read as database instructions, which can expose or alter the stored fare records
+      through a query
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A fixed buffer with no length check lets 400 characters spill past the 32 reserved, overwriting neighboring
+    memory; that can crash the program or run unauthorized code that can read, change or delete files.
+  B: Cutting off at 32 would need a length check, and the stem states that the program does not check
+    length.
+  C: A buffer is reserved memory, not disk storage, and one 400-character name cannot fill a disk.
+  D: Treating input as database instructions describes injection into a query; the stem describes too
+    much input for a fixed buffer.
+misconception_tags:
+- buffer-assumed-to-truncate
+- memory-confused-with-storage
+- overflow-confused-with-injection
+explanation:
+- type: paragraph
+  text: A buffer reserves a fixed amount of memory for input. When a program does not check length, input
+    longer than the buffer overwrites neighboring memory. That buffer overflow can crash the program or
+    let unauthorized code run, and such code can read, change or delete files. Option A traces that path.
+- type: paragraph
+  text: Option B assumes a length check that the stem says is missing. Option C confuses memory with disk
+    storage. Option D describes an injection attack on a database query, not an overflow of a fixed buffer.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: excess-input-damage
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: elmloop-kiosk-name-field-overflow
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. No malicious input is shown; the excess is described by length only.'

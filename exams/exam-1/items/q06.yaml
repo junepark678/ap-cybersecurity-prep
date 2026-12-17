@@ -1,0 +1,94 @@
+schema_version: 1
+id: exam-1-q06
+exam: exam-1
+number: 6
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.B
+ek:
+- 5.3.B.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      hdaro@bindery-nas:~/folios$ ls -l
+      -rw-r----- 1 hdaro binders 88412 Mar  2 15:10 folios.pdf
+      -rw------- 1 hdaro binders  1704 Feb 11 09:32 rail.key
+      hdaro@bindery-nas:~/folios$ openssl enc -aes-128-cbc -e -in ./folios.pdf -k Gilt-Spine-27 -out ./seal.bin
+      hdaro@bindery-nas:~/folios$ ls -l
+      -rw-r----- 1 hdaro binders 88412 Mar  2 15:10 folios.pdf
+      -rw------- 1 hdaro binders  1704 Feb 11 09:32 rail.key
+      -rw-r----- 1 hdaro binders 88432 Mar  2 15:14 seal.bin
+stem:
+- type: paragraph
+  text: Hana Daro of Cloudspur Bindery ran the commands shown on bindery-nas. She then deleted folios.pdf
+    and kept seal.bin. The file rail.key holds a private key for an unrelated service. Which command recovers
+    the original folio file from seal.bin?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: openssl enc -aes-128-cbc -e -in ./seal.bin -k Gilt-Spine-27 -out ./folios.pdf
+  B:
+  - type: paragraph
+    text:
+    - code: openssl pkeyutl -decrypt -inkey ./rail.key -in ./seal.bin -out ./folios.pdf
+  C:
+  - type: paragraph
+    text:
+    - code: openssl enc -aes-128-cbc -d -in ./rail.key -k Gilt-Spine-27 -out ./folios.pdf
+  D:
+  - type: paragraph
+    text:
+    - code: openssl enc -aes-128-cbc -d -in ./seal.bin -k Gilt-Spine-27 -out ./folios.pdf
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The -e flag encrypts. The terminal shows that -e is the operation that produced seal.bin, so running
+    it on seal.bin encrypts again instead of reversing it.
+  B: pkeyutl -decrypt with -inkey is private-key decryption. The terminal shows seal.bin was made by enc
+    with the password Gilt-Spine-27, and the stem says the file rail.key belongs to an unrelated service.
+  C: This command decrypts with the right password, but its input is the key file rail.key. The terminal
+    shows that the ciphertext is seal.bin, the -out file of the encryption command.
+  D: Keeps the cipher and the -k password from the encryption command, switches -e to -d and reads seal.bin,
+    the file the encryption command wrote.
+misconception_tags:
+- repeat-encryption-reverses
+- asymmetric-tool-for-password-file
+- key-file-as-ciphertext
+explanation:
+- type: paragraph
+  text: The terminal shows that seal.bin was written by openssl enc with -e and the password Gilt-Spine-27.
+    Recovery uses the same tool and cipher with -d in place of -e, the same password, and seal.bin as
+    the input. Option D does all three.
+- type: paragraph
+  text: Option A keeps -e, so it would encrypt seal.bin a second time. Option B switches to private-key
+    decryption with the file rail.key, but seal.bin was protected with a key derived from a password,
+    and that key file belongs to another service. Option C has the right operation and password but reads
+    the file rail.key, which is not the ciphertext.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: select-file-decryption-operation
+  evidence_kind: command-output
+  direction: remedy
+scenario: cloudspur-folio-file-recovery
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Every enc option keeps the cipher name and the output file name fixed,
+  so neither decides the key; the operation flag, the input file and the password source do. No hook covers
+  openssl commands, so the key was checked by hand from the printed encryption command.'

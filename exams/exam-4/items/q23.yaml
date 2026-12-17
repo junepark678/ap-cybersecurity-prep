@@ -1,0 +1,105 @@
+schema_version: 1
+id: exam-4-q23
+exam: exam-4
+number: 23
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.C
+ek:
+- 5.1.C.1
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Cairnpath Survey risk register. The rating is the lower of the likelihood and impact levels.
+    columns:
+    - Asset
+    - Event found
+    - Likelihood
+    - Impact
+    - Property threatened
+    - Rating
+    rows:
+    - - Field crew roster
+      - Copied to an unknown laptop; contents unchanged
+      - High
+      - Moderate
+      - Confidentiality
+      - Moderate
+    - - ridges.png
+      - Deleted from cairn-base; no copy restorable for two days
+      - Moderate
+      - Moderate
+      - Availability
+      - Moderate
+    - - bearings.csv
+      - Values changed by an unapproved account; file still opens; no copy left the summit field camp
+      - High
+      - High
+      - '?'
+      - '?'
+    row_numbers: true
+stem:
+- type: paragraph
+  text: Kenji Foss is completing row 3 of the risk register. Which entry belongs in the two blank fields
+    of row 3?
+options:
+  A:
+  - type: paragraph
+    text: 'Property threatened: Integrity; Rating: High'
+  B:
+  - type: paragraph
+    text: 'Property threatened: Integrity; Rating: Moderate'
+  C:
+  - type: paragraph
+    text: 'Property threatened: Confidentiality; Rating: High'
+  D:
+  - type: paragraph
+    text: 'Property threatened: Availability; Rating: High'
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 3 records values changed by an unapproved account, which threatens integrity, and the lower of
+    High and High is High.
+  B: The property is right, but the caption sets the rating to the lower of likelihood and impact, and
+    both are High in row 3.
+  C: Row 3 says no copy left the camp, so nothing was disclosed; row 1 shows what a confidentiality entry
+    looks like.
+  D: Row 3 says the file still opens, so access was not lost; row 2 shows what an availability entry looks
+    like.
+misconception_tags:
+- outsider-access-read-as-disclosure
+- change-read-as-outage
+- rating-rule-misapplied
+explanation:
+- type: paragraph
+  text: Illicit changes threaten integrity, unauthorized disclosure threatens confidentiality, and loss
+    of access threatens availability. Row 3 records changed values, a file that still opens and no copy
+    leaving the camp, so the property threatened is integrity. The caption sets the rating to the lower
+    of likelihood and impact; both are High, so the rating is High.
+- type: paragraph
+  text: Option B misapplies the rating rule. Options C and D name properties that row 3 rules out and
+    that rows 1 and 2 already use for their own events.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: translate
+  concept: data-integrity-risk-record
+  evidence_kind: table-row
+  direction: forward
+scenario: cairnpath-risk-register-row
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The missing fields are filled from the printed row and the caption
+  rule. Rows 1 and 2 give the format and show the other two properties.'

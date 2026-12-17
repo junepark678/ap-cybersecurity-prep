@@ -1,0 +1,86 @@
+schema_version: 1
+id: exam-3-q05
+exam: exam-3
+number: 5
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.C
+ek:
+- 5.1.C.4
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Firline Sports rates file risks with this guide:'
+- type: list
+  style: unordered
+  items:
+  - 'High: regulated or highly sensitive data that is likely to be reached'
+  - 'Moderate: sensitive data protected by weak encryption or loose access rules'
+  - 'Low: less sensitive data whose disclosure would cause little harm, even with short keys or loose
+    access rules'
+- type: paragraph
+  text: An analyst completing the league office's risk register has rated one file Low. Which recorded
+    facts best support that Low rating?
+options:
+  A:
+  - type: paragraph
+    text: Players' medical clearance notes, a regulated record; unencrypted on court-pad and readable
+      by any staff account
+  B:
+  - type: paragraph
+    text: Match start times that the league already posts publicly; encrypted with a short key on court-pad
+  C:
+  - type: paragraph
+    text: Team payment card numbers; encrypted with a short key on court-pad and readable by finance staff
+  D:
+  - type: paragraph
+    text: Coaches' home addresses and phone numbers; readable by more staff accounts than need them
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D has loose access like a low-risk file, but home addresses and phone numbers are sensitive personal
+    data, which the guide places at Moderate when access rules are loose.
+option_evidence:
+  A: Regulated medical notes that any staff account can read unencrypted match the guide's High level.
+  B: Times the league already publishes are less sensitive, so disclosure causes little harm, and the
+    guide keeps such data at Low even with a short key.
+  C: Card numbers are sensitive data behind weak encryption, which the guide places at Moderate.
+  D: Home addresses and phone numbers are sensitive personal data with loose access rules, which the guide
+    places at Moderate.
+misconception_tags:
+- weak-protection-read-as-low-risk
+- sensitivity-ignored
+- regulated-data-underrated
+explanation:
+- type: paragraph
+  text: A Low entry needs facts showing that the data is less sensitive, so that disclosure would cause
+    little harm, even if keys are short or access is loose. Match start times that the league already
+    publishes fit that description, so option B supports the rating.
+- type: paragraph
+  text: Option D shares the loose access of a low-risk file, but contact details are sensitive personal
+    data, which the guide puts at Moderate. Option C is sensitive card data behind a short key, also Moderate.
+    Option A describes regulated medical notes that are easy to reach, which is High.
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: low-sensitivity-file-rating
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: firline-risk-register-low-entry
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. The rating is given and the student selects the supporting record, so
+  the tier alone never decides. The guide is printed so that sensitivity, protection and reach are weighed
+  together.'

@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-2-q59
+exam: exam-2
+number: 59
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.5
+- 5.2.D.7
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      mivo@pond-fs:~$ ls -l pump.sh
+      -rwxr-xr-x 1 pumptech pondshift 412 Apr 14 06:20 pump.sh
+stem:
+- type: paragraph
+  text: Maris Ivo of Spiralfin Hatchery checks the fish nursery's pump script. After an audit, the owner
+    alone should be able to run pump.sh, while the group and others keep their read access. Using symbolic
+    mode, which command makes this change and leaves the other permissions as they are?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: chmod a-x pump.sh
+  B:
+  - type: paragraph
+    text:
+    - code: chmod go-x pump.sh
+  C:
+  - type: paragraph
+    text:
+    - code: chmod go-rx pump.sh
+  D:
+  - type: paragraph
+    text:
+    - code: chmod o-x pump.sh
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: a selects owner, group and others, so the owner pumptech would also lose x.
+  B: 'go selects the group and others and -x removes only their execute bits, giving -rwxr--r--: the owner
+    keeps rwx and both other classes keep read.'
+  C: -rx removes read as well as execute from the group and others, but the stem says they keep read access.
+  D: o selects others alone, so the group pondshift keeps r-x and can still run the script.
+misconception_tags:
+- all-class-removal
+- extra-permission-removed
+- class-left-out
+explanation:
+- type: paragraph
+  text: 'In symbolic mode, u, g, o and a select owner, group, others and all, and a minus removes the
+    listed permissions from the selected classes. The listing shows rwxr-xr-x. To leave the owner able
+    to run the script while the group and others keep read, remove x from g and o: chmod go-x pump.sh,
+    which gives rwxr--r--.'
+- type: paragraph
+  text: Option A also removes the owner's execute. Option C removes read from the group and others. Option
+    D leaves execute for the group.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: symbolic-execute-removal
+  evidence_kind: permission-bits
+  direction: remedy
+scenario: spiralfin-pump-script-execute-removal
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The prompt names symbolic form, so numeric equivalents are not offered.
+  Recomputed by hand: 755 with go-x gives 744 (-rwxr--r--). The chmod hook reads resulting modes, not
+  commands, so the item is declared conceptual.'

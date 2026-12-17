@@ -1,0 +1,105 @@
+schema_version: 1
+id: exam-2-q09
+exam: exam-2
+number: 9
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.5
+- 5.1.B.6
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Web server log for oat-cast
+    rows:
+    - n: 1
+      text: 203.0.113.101 - - [12/Apr/2026:19:02:11 +0000] "POST /guestbook/sign HTTP/1.1" 302 0 "https://oatspire.test/guestbook"
+        "ListenerApp/3.1"
+    - n: 2
+      text: 203.0.113.101 - - [12/Apr/2026:19:02:12 +0000] "GET /guestbook HTTP/1.1" 200 8214 "https://oatspire.test/guestbook"
+        "ListenerApp/3.1"
+    - n: 3
+      text: 10.52.7.40 - - [12/Apr/2026:19:40:05 +0000] "GET /guestbook HTTP/1.1" 200 8214 "https://oatspire.test/"
+        "ListenerApp/3.1"
+    - n: 4
+      text: 172.21.3.9 - koren [12/Apr/2026:20:15:31 +0000] "GET /guestbook HTTP/1.1" 200 8214 "https://oatspire.test/schedule"
+        "ListenerApp/3.1"
+    - n: 5
+      text: 10.52.2.77 - - [12/Apr/2026:21:03:48 +0000] "GET /guestbook HTTP/1.1" 200 8214 "https://oatspire.test/"
+        "ListenerApp/3.1"
+stem:
+- type: paragraph
+  text: Oatspire Radio's listener guestbook on oat-cast saves each signed entry and shows the saved entries
+    to anyone who opens the guestbook page. A later check found that the entry submitted in row 1 contains
+    JavaScript. In row 4, a staff member is signed in. Based on the log, how does that code reach the
+    visitors in rows 3 to 5?
+options:
+  A:
+  - type: paragraph
+    text: It ran once on oat-cast when row 1 saved the entry, so the pages sent in rows 3 to 5 carry no
+      code
+  B:
+  - type: paragraph
+    text: It reaches visitors who click a crafted link carrying the code, so the ordinary visits in rows
+      3 to 5 are unaffected
+  C:
+  - type: paragraph
+    text: It altered the saved guestbook records, so rows 3 to 5 show changed entries but no code runs
+      in their browsers
+  D:
+  - type: paragraph
+    text: It is saved with the entry and sent in each later page, where it runs in the browser and can
+      reach row 4's sign-in
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: JavaScript runs client-side, in the browser that loads the page, and rows 3 to 5 each receive the
+    same 8214-byte guestbook page served after the entry was saved.
+  B: A link that carries the code describes the reflected type; the referers in rows 3 to 5 are the station's
+    own pages, and the entry was saved in row 1, so ordinary visitors still receive it.
+  C: No row after row 1 changes the guestbook, and JavaScript runs in the browser that loads the page,
+    which this option denies.
+  D: Row 1 saves the entry, and rows 3 to 5 later fetch the guestbook page from the station's own pages;
+    the stored code is sent to each of them and runs in each browser, including the signed-in staff member's
+    in row 4.
+misconception_tags:
+- script-runs-on-server
+- stored-confused-with-reflected
+- script-confused-with-data-change
+explanation:
+- type: paragraph
+  text: The guestbook keeps each entry and sends it to everyone who opens the page. Row 1 saved the entry,
+    and rows 3 to 5 show three different visitors later loading the same guestbook page from the station's
+    own pages, not from an outside link. The saved code is therefore delivered with the page each time
+    and runs in each visitor's browser. JavaScript in the browser can reach what the browser holds, such
+    as the signed-in session of the staff member in row 4. This is stored, or Type II, cross-site scripting.
+- type: paragraph
+  text: Option A places the code on the server, but JavaScript runs in the browser. Option B describes
+    the reflected type, which needs a crafted link; the log shows ordinary visits. Option C treats the
+    problem as changed records and ignores the code that runs for each viewer.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: persistent-script-effect
+  evidence_kind: log-line
+  direction: forward
+scenario: oatspire-guestbook-stored-script
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The script content is stated, not shown, so no attack marker or detection
+  decision is involved (kept for Exam 4 Q16). Rows follow the web_log_combined grammar with the row prefix
+  supplied by n.'

@@ -1,0 +1,96 @@
+schema_version: 1
+id: exam-5-q42
+exam: exam-5
+number: 42
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.B
+ek:
+- 5.3.B.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      reames@part-scan:~/counter$ sha256sum binmap.txt
+      6ee1352c3894f1988dd4d09d9ec792106de09d84a0fdeb67c18414093a2bbbd9  binmap.txt
+      reames@part-scan:~/counter$ openssl enc -aes-128-cbc -e -in counts.csv -k Spoke-Lid-58 -out racks.bin
+      reames@part-scan:~/counter$ getfacl binmap.txt
+      # file: binmap.txt
+      # owner: reames
+      # group: stockclerk
+      user::rw-
+      group::r--
+      other::---
+      reames@part-scan:~/counter$ ls -l racks.bin
+      -rw-r----- 1 reames stockclerk 928 Jun  9 10:41 racks.bin
+stem:
+- type: paragraph
+  text: Ravi Eames of Tallyfern Supply ran the session shown at the parts counter. A coworker says that
+    one command protected a file with a symmetric cipher using a command-line encryption tool. Which tool
+    in the session supports that claim?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: sha256sum
+    - ', which printed a value for binmap.txt'
+  B:
+  - type: paragraph
+    text:
+    - code: openssl
+    - ', which wrote racks.bin from counts.csv'
+  C:
+  - type: paragraph
+    text:
+    - code: getfacl
+    - ', which listed the access entries of binmap.txt'
+  D:
+  - type: paragraph
+    text:
+    - code: ls
+    - ', which showed the mode and size of racks.bin'
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: sha256sum prints a digest of a file; a hash leaves the file unencrypted.
+  B: OpenSSL is a command-line tool that offers symmetric file encryption, and its command here encrypted
+    counts.csv with AES into racks.bin.
+  C: getfacl shows a file's access entries; it does not encrypt anything.
+  D: ls shows that racks.bin exists and its mode, but listing a file does not show how it was produced.
+misconception_tags:
+- hashing-as-encryption
+- acl-tool-as-encryption
+- listing-as-proof-of-encryption
+explanation:
+- type: paragraph
+  text: OpenSSL is a command-line tool that provides symmetric file encryption and decryption; open-source
+    programs such as AES Crypt and web tools offer the same. In this session the openssl command encrypted
+    counts.csv with AES and wrote racks.bin, which supports the coworker's claim.
+- type: paragraph
+  text: sha256sum produces a digest, getfacl displays access entries, and ls only shows that racks.bin
+    exists. None of them encrypts a file.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: symmetric-tool-recognition
+  evidence_kind: command-output
+  direction: inverse
+scenario: tallyfern-session-encryption-tool
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. EK 5.3.B.3 is named-only, so the item asks for recognition of the tool
+  alone. The digest line is an invented 64-character value used only as context.'

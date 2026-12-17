@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-4-q20
+exam: exam-4
+number: 20
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.A
+ek:
+- 5.2.A.4
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Spindlevale Camping's trailhead office keeps camps.csv, a sign-in sheet listing each camper's
+    full name, date of birth and mobile number. It holds no payment or health details. Which class of
+    data does camps.csv contain?
+options:
+  A:
+  - type: paragraph
+    text: PCI data
+  B:
+  - type: paragraph
+    text: PHI data
+  C:
+  - type: paragraph
+    text: PII data
+  D:
+  - type: paragraph
+    text: Public data
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: PCI is information collected to process card payments, and the sheet holds no payment details.
+  B: PHI concerns a person's health, treatment or healthcare payment, and the sheet holds no health details.
+  C: Names, dates of birth and contact numbers can identify a person, which makes them PII.
+  D: Identifying details of campers are sensitive, not public, information.
+misconception_tags:
+- payment-class-confusion
+- health-class-confusion
+- personal-data-treated-as-public
+explanation:
+- type: paragraph
+  text: Personally identifiable information (PII) is data that can identify a person, such as a name,
+    contact details or date of birth. camps.csv lists exactly those fields, so it holds PII.
+- type: paragraph
+  text: The stem rules out payment card information (PCI) and protected health information (PHI), and
+    identifying details about campers are not public data.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: sensitive-record-class
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: spindlevale-camper-sheet-class
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Alphabetical option order; the key lands at C.'

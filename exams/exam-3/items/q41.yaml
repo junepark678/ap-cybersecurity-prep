@@ -1,0 +1,111 @@
+schema_version: 1
+id: exam-3-q41
+exam: exam-3
+number: 41
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.C
+ek:
+- 5.2.C.5
+- 5.2.C.6
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: 'Requests in the Glassmoth Editions editorial office. Levels from lowest to highest: Public,
+      Internal, Confidential, Secret.'
+    columns:
+    - Request
+    - Subject
+    - Subject level
+    - Operation
+    - Object
+    - Object level
+    rows:
+    - - '1'
+      - Nora Kern
+      - Confidential
+      - Read
+      - jacket.pdf
+      - Secret
+    - - '2'
+      - Mina Cole
+      - Internal
+      - Write
+      - dialog.csv
+      - Confidential
+    - - '3'
+      - Bela Sung
+      - Secret
+      - Write
+      - cue.txt
+      - Internal
+    - - '4'
+      - Bela Sung
+      - Secret
+      - Change object level to Internal
+      - jacket.pdf
+      - Secret
+stem:
+- type: paragraph
+  text: Glassmoth Editions protects its unreleased manuscripts with the Bell-LaPadula model. A security
+    administrator outside the editorial team assigns each subject and object level. Which request does
+    the model allow?
+options:
+  A:
+  - type: paragraph
+    text: Request 1, Nora Kern reading jacket.pdf
+  B:
+  - type: paragraph
+    text: Request 2, Mina Cole writing to dialog.csv
+  C:
+  - type: paragraph
+    text: Request 3, Bela Sung writing to cue.txt
+  D:
+  - type: paragraph
+    text: Request 4, Bela Sung relabeling jacket.pdf
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Confidential reading a Secret object is a read up, which the simple security property forbids.
+  B: Internal writing to a Confidential object is a write up, which the star property permits and no rule
+    forbids.
+  C: Secret writing to an Internal object is a write down, which the star property forbids.
+  D: Levels are assigned by the outside administrator, not by subjects, so Bela cannot lower jacket.pdf's
+    level.
+misconception_tags:
+- read-up-allowed
+- write-down-allowed
+- subject-sets-levels
+explanation:
+- type: paragraph
+  text: 'Bell-LaPadula protects confidentiality with two rules: a subject may not read an object above
+    its level (simple security property) and may not write to an object below its level (star property),
+    summed up as write up, read down. Request 2 is Internal writing up to Confidential, so it is allowed.'
+- type: paragraph
+  text: Request 1 reads up and request 3 writes down, so both are refused. Request 4 fails because, under
+    mandatory access control, an outside administrator assigns every level, so a subject cannot relabel
+    an object.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: confidentiality-level-decision
+  evidence_kind: table-row
+  direction: forward
+scenario: glassmoth-manuscript-level-requests
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Exactly one request passes; the fourth row adds the externally assigned
+  levels of 5.2.C.5.'

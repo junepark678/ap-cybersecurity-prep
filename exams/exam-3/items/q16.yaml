@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-3-q16
+exam: exam-3
+number: 16
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.B
+ek:
+- 5.2.B.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Thorncap Costume Hire is splitting its security rules into separate policies. An auditor confirms
+    that one draft provision belongs in the web application security policy for the online booking site.
+    Which provision is it?
+options:
+  A:
+  - type: paragraph
+    text: Booking records are encrypted with AES, using keys of at least 256 bits
+  B:
+  - type: paragraph
+    text: The site is scanned before each release; high-risk flaws are fixed in 7 days
+  C:
+  - type: paragraph
+    text: Staff badge in at the wardrobe entrance before collecting costumes for fittings
+  D:
+  - type: paragraph
+    text: Booking accounts change their passwords once a year, by the end of January
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Approved algorithms and key sizes belong to a cryptography policy.
+  B: When the web application is assessed and how soon flaws are fixed at each risk level are what a web
+    application security policy sets.
+  C: Badge entry to a room is a physical access rule, not a web application provision.
+  D: Password change schedules belong to an account or password policy.
+misconception_tags:
+- crypto-policy-as-web-policy
+- physical-rule-as-web-policy
+- password-rule-as-web-policy
+explanation:
+- type: paragraph
+  text: A web application security policy sets when the application must be assessed, how the assessment
+    is carried out, including any required tools, and how quickly flaws must be fixed at each risk level.
+    Option B states an assessment before each release and a deadline for high-risk flaws.
+- type: paragraph
+  text: Option A sets algorithms and key sizes, which a cryptography policy covers. Option C is a physical
+    entry rule, and option D is a password rule.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: web-protection-scope
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: thorncap-booking-site-policy-scope
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse: the destination policy is given and the student selects the
+  provision that belongs there.'

@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-4-q02
+exam: exam-4
+number: 2
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      phan@ridge-mon:~/survey$ ls -l
+      -rw-r-----+ 1 phan domecrew 2048 May  4 21:12 stars.txt
+      -rwxr-x---  1 phan domecrew  307 May  4 21:15 dome.sh
+      -rw-rw-r--  1 phan domecrew  516 May  4 21:20 arrival.txt
+      -rw-r-----  1 phan domecrew 1190 May  4 21:22 manifest.log
+stem:
+- type: paragraph
+  text: Petra Han of Blueheath Observatory learns that one file in this folder carries extra access entries
+    beyond its standard mode bits, which she can inspect with getfacl. Which file is it?
+options:
+  A:
+  - type: paragraph
+    text: The file stars.txt
+  B:
+  - type: paragraph
+    text: The file dome.sh
+  C:
+  - type: paragraph
+    text: The file arrival.txt
+  D:
+  - type: paragraph
+    text: The file manifest.log
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The mode of stars.txt ends in a trailing +, which marks added permissions held in the ACL.
+  B: The script dome.sh has execute bits, which are standard mode bits, and no trailing +.
+  C: arrival.txt grants write to its group and read to others, but these are standard bits with no trailing
+    +.
+  D: manifest.log has the same standard bits as stars.txt, but no trailing +.
+misconception_tags:
+- execute-bit-as-extended-entry
+- broad-mode-as-extended-entry
+- plus-sign-overlooked
+explanation:
+- type: paragraph
+  text: A long listing shows the standard mode bits for owner, group and others. A trailing plus after
+    those bits shows that the file has added permissions that can be inspected through its ACL, for example
+    with getfacl. Only stars.txt shows the plus.
+- type: paragraph
+  text: The broader or executable modes of the script dome.sh and the file arrival.txt are still ordinary
+    mode bits, and manifest.log has the same bits as stars.txt without the plus.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: extended-permission-indicator
+  evidence_kind: permission-bits
+  direction: inverse
+scenario: blueheath-acl-marker-listing
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The trailing + on stars.txt is required by EK 5.2.D.4 but falls outside
+  the permissions line grammar in specs/calibration.yaml, which has no ACL marker; the departure is deliberate
+  and reported in the hand-in.'

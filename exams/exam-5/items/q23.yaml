@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-5-q23
+exam: exam-5
+number: 23
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.A
+ek:
+- 5.3.A.5
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A vendor says the tool that Northspool Fabrication uses to protect its tooling floor drawings
+    is a block cipher rather than a stream cipher. Which observed behavior of the tool supports that claim?
+options:
+  A:
+  - type: paragraph
+    text: It uses one shared secret key to encrypt and to decrypt each drawing
+  B:
+  - type: paragraph
+    text: It encrypts each bit of a drawing as soon as that bit arrives
+  C:
+  - type: paragraph
+    text: It works on fixed-size chunks, producing one output chunk for each
+  D:
+  - type: paragraph
+    text: It encrypts with a public key and decrypts with the matching private key
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Using one shared key makes the tool symmetric, which is true of block and stream ciphers alike, so
+    it does not separate them.
+  B: Processing each bit as it arrives describes a stream cipher.
+  C: Transforming fixed-size chunks into corresponding output blocks is what defines a block cipher.
+  D: A public and private key pair describes asymmetric encryption, not the block or stream distinction.
+misconception_tags:
+- symmetric-equated-with-block
+- stream-behavior-as-block
+- asymmetric-as-block
+explanation:
+- type: paragraph
+  text: A block cipher transforms fixed-size chunks of data into corresponding output blocks, while a
+    stream cipher processes successive elements, such as bits, as they arrive. Working on fixed-size chunks
+    with one output chunk each (option C) supports the block cipher claim.
+- type: paragraph
+  text: Option B describes a stream cipher. Option A is true of symmetric tools in general, so it cannot
+    tell the two kinds apart, and option D describes asymmetric encryption.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: chunk-processing-characteristic
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: northspool-cipher-type-claim
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse: the classification is given; one distractor (shared key) is
+  true of the tool but does not establish it.'
