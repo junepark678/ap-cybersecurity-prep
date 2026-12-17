@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { QuestionPackage } from '../../engine';
 import { IconButton, Pill, Popover } from '../../components';
-import { isKey } from '../../components/focus';
+import { focusables, isKey } from '../../components/focus';
 import { useDispatch, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
-import { Legend, NAVIGATOR_LEGEND } from './Legend';
-import { navigatorModel, sameNavigator } from './model';
+import { Legend, NAVIGATOR_LEGEND, PARTS_LEGEND } from './Legend';
+import { navigatorModel, sameNavigator, type GridCell } from './model';
 import { QuestionGrid } from './QuestionGrid';
 import './navigator.css';
 
@@ -44,12 +44,20 @@ const openerOf = (element: Element | null) =>
 
 /**
  * The question navigator (UI-NAV-01 to UI-NAV-13, DEC-42, DEC-43): a labelled popover above the question pill with
- * a title and Close, a legend, the grid of every Section I question and Go to Review Page. A cell jumps to its
+ * a title and Close, a legend, the grid of every Section I question and Go to Review Page. In Section II it is the
+ * parts menu (DEC-59, DEC-61): the five letters with the current part and the no-answer state, and no marks. A cell jumps to its
  * question and Go to Review Page opens the review page, both through the engine, and both close the popover. Close,
  * Escape and a press anywhere outside (including the pill) dismiss it and return focus to the pill; that press is
  * consumed and acts on nothing else (DEC-43).
  */
-export function Navigator({ questions, onClose }: { questions: QuestionPackage; onClose: () => void }) {
+export function Navigator({ questions, onClose, onJump }: {
+  questions: QuestionPackage; onClose: () => void;
+  /**
+   * After a cell's jump has gone to the engine. Section II's parts menu (DEC-59) uses it to put focus in the chosen
+   * part's editor in place of the pill.
+   */
+  onJump?: (cell: GridCell) => void;
+}) {
   const model = useEngineState(state => navigatorModel(state, questions), sameNavigator);
   const dispatch = useDispatch();
   const root = useRef<HTMLDivElement>(null);
@@ -63,7 +71,9 @@ export function Navigator({ questions, onClose }: { questions: QuestionPackage; 
     if (focusPill) pill?.focus({ preventScroll: true });
   }, []);
 
-  useEffect(() => {
+  // Install dismissal in the same commit that focuses the grid. A quick outside press can otherwise
+  // arrive after the popover is visible but before the first passive effect (DEC-43).
+  useLayoutEffect(() => {
     const press = (event: PointerEvent) => {
       const popup = root.current?.closest('.Popover');
       if (!popup || popup.contains(event.target as Node)) return;
@@ -86,16 +96,26 @@ export function Navigator({ questions, onClose }: { questions: QuestionPackage; 
   }, [leave]);
 
   if (!model) return null;
+  // The parts menu can cover the last response. Keep Tab on its Close, grid and review controls until dismissed.
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (!model.parts || !isKey(event, 'Tab') || !root.current) return;
+    const items = focusables(root.current);
+    const first = items[0], last = items[items.length - 1];
+    if (event.target !== (event.shiftKey ? first : last)) return;
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  };
   return <Popover placement="above" class="Navigator__popover" label={model.title} onDismiss={() => leave(true)}>
-    <div ref={root} class="Navigator">
+    <div ref={root} class="Navigator" onKeyDown={onKeyDown}>
       <div class="Navigator__head">
         <h2 class="Navigator__title">{model.title}</h2>
         <span class="Navigator__close"><IconButton icon="close" size="close" label={text.close} onClick={() => leave(true)} /></span>
       </div>
-      <div class="Navigator__legend"><Legend entries={NAVIGATOR_LEGEND} /></div>
+      <div class="Navigator__legend"><Legend entries={model.parts ? PARTS_LEGEND : NAVIGATOR_LEGEND} parts={model.parts} /></div>
       <QuestionGrid cells={model.cells} label={model.title} showCurrent autoFocusCurrent onChoose={cell => {
         leave(true);
         dispatch({ type: 'goToQuestion', index: cell.index });
+        onJump?.(cell);
       }} />
       <div class="Navigator__foot">
         <Pill variant="outlined" size="review" onClick={() => {

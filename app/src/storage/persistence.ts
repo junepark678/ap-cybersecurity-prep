@@ -319,7 +319,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
   return {
     flush, visibilityLost, importAttempt, usage: store.usage,
     record,
-    hasFailures: () => failed.size > 0,
+    hasFailures: (id?: string) => id === undefined ? failed.size > 0 : failed.has(id),
     read(id: string) {
       if (failed.has(id)) {
         const { checked } = record(id);

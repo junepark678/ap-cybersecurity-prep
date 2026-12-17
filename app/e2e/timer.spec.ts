@@ -339,21 +339,24 @@ test.describe('Section I timer', () => {
     test(`Section ${section} keeps the caret in the editor when Close is clicked`, async ({ page, appUrl }) => {
       const deadline = DEADLINE[section];
       const f = await openAt(page, appUrl, deadline - 310_000, deadline - 301_000, section);
-      await page.locator('.ExamFrame__content').evaluate(element => {
-        const field = document.createElement('div');
-        field.contentEditable = 'true';
-        field.className = 'e2e-editor';
-        element.prepend(field);
-        field.focus();
+      // Section II has its real response boxes (#92); Section I has no editing field, so a stand-in is added there.
+      const field = section === 'II' ? page.locator('#part-A-box') : page.locator('.e2e-editor');
+      if (section === 'II') await field.click();
+      else await page.locator('.ExamFrame__content').evaluate(element => {
+        const stand = document.createElement('div');
+        stand.contentEditable = 'true';
+        stand.className = 'e2e-editor';
+        element.prepend(stand);
+        stand.focus();
       });
       await page.keyboard.type('abc');
       await page.keyboard.press('ArrowLeft');
       await observe(page, deadline - 300_000);
       await f.close.click();
       await expect(f.notice).toHaveCount(0);
-      await expect(page.locator('.e2e-editor')).toBeFocused();
+      await expect(field).toBeFocused();
       await page.keyboard.type('d');
-      await expect(page.locator('.e2e-editor')).toHaveText('abdc');
+      await expect(field).toHaveText('abdc');
     });
   }
 

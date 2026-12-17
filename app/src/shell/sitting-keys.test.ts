@@ -16,6 +16,7 @@ function sitting(section: 'I' | 'II' = 'I') {
   const view = { framed: true, directions: false, sheet: false, menu: true };
   const keys: SittingKeys = {
     engine: h.engine, questions: full.pack,
+    dispatch: command => { h.engine.dispatch(command); },
     framed: () => view.framed,
     directionsOpen: () => view.directions,
     sheetOpen: () => view.sheet,

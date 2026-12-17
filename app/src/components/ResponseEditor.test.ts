@@ -71,6 +71,20 @@ describe('ResponseEditor', () => {
     expect(host.querySelector('#part-A-notice')!.textContent).toBe('The Paste button cannot reach the clipboard here. Press Ctrl+V instead.');
   });
 
+  it('keeps plain Up and Down in the single toolbar row and leaves modified keys and composition alone', () => {
+    show('saved');
+    const button = host.querySelector<HTMLButtonElement>('[data-function="bold"]')!;
+    act(() => { button.focus(); });
+    for (const key of ['ArrowUp', 'ArrowDown']) {
+      for (const modifiers of [{}, { ctrlKey: true }, { shiftKey: true }, { isComposing: true }]) {
+        const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...modifiers });
+        act(() => { button.dispatchEvent(event); });
+        expect(event.defaultPrevented).toBe(!Object.keys(modifiers).length);
+        expect(document.activeElement).toBe(button);
+      }
+    }
+  });
+
   it('shows Cmd chords on a Mac', () => {
     const fake = fakeMount();
     host = document.body.appendChild(document.createElement('div'));
