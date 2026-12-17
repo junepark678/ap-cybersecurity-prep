@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-1-4-q01
+exam: drill-1-4
+number: 1
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.5
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Crocusmere Theater incident finding
+    body:
+    - type: paragraph
+      text: An AI tool gathered a cast listing, a public rehearsal schedule and social media posts.
+        It combined them into a profile of Nicolette Grey and her coworkers.
+stem:
+- type: paragraph
+  text: Which use of AI does this finding illustrate?
+options:
+  A:
+  - type: paragraph
+    text: Cloning a voice to pose as someone on calls
+  B:
+  - type: paragraph
+    text: Planting false claims that a model later repeats
+  C:
+  - type: paragraph
+    text: Automating reconnaissance of public information
+  D:
+  - type: paragraph
+    text: Writing prompts that draw secrets out of a model
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The tool collected written material. There was no imitation of anyone’s voice.
+  B: The tool read existing pages. There is no report of anyone planting false material.
+  C: Assembling a profile from scattered public details automates research about a target.
+  D: The cast listing, schedule and posts were already public.
+misconception_tags:
+- data-source-confused
+- impersonation-assumed
+explanation:
+- type: paragraph
+  text: A cast list gives names. A schedule adds times, and posts can reveal who works together. Combining
+    these ordinary public details into a useful profile is reconnaissance. The software did the gathering,
+    so it was automated. No one needed to imitate a voice, alter training material or extract private
+    messages.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: public-profile-harvest
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-crocusmere-profile-harvest
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

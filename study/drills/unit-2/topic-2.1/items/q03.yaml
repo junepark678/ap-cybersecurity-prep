@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-2-1-q03
+exam: drill-2-1
+number: 3
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.D
+ek:
+- 2.1.D.1
+- 2.1.D.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Printing workshop risk notes
+    body:
+    - type: paragraph
+      text: A current employee with a valid staff account offers to alter valuable designs for personal
+        profit. The employee’s job requires viewing the designs, yet the account also allows changes.
+stem:
+- type: paragraph
+  text: Which entry correctly pairs the threat actor with the weakness that would let the actor carry
+    out the plan?
+options:
+  A:
+  - type: paragraph
+    text: An insider exploits the high value of the designs.
+  B:
+  - type: paragraph
+    text: An insider exploits unnecessary permission to edit designs.
+  C:
+  - type: paragraph
+    text: A hacktivist exploits unnecessary permission to edit designs.
+  D:
+  - type: paragraph
+    text: A hacktivist exploits the high value of the designs.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The employee is an insider, but the designs’ value explains the stakes.
+  B: An authorized employee could misuse edit rights that the job does not require.
+  C: The edit rights are excessive. The stated motive is personal profit, with no cause to advance.
+  D: The report describes neither a cause-driven attack nor a flaw in the designs’ value.
+misconception_tags:
+- asset-vs-vulnerability
+- insider-vs-hacktivist
+explanation:
+- type: paragraph
+  text: Ask who has access, what makes misuse possible and what the workshop could lose. The employee
+    is an insider with a financial motive. Extra editing rights make unauthorized changes possible.
+    The designs are valuable assets. Their value explains why the loss would matter, while the excess
+    permissions explain how it could happen. The report gives no cause the employee is trying to promote.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: insider-and-overprivilege
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-unrestricted-print-edits
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application • Also assesses 2.1.B.3 through the adversary’s existing authorized access.

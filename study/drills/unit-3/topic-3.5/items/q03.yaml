@@ -1,0 +1,90 @@
+schema_version: 1
+id: drill-3-5-q03
+exam: drill-3-5
+number: 3
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.B
+ek:
+- 3.5.B.3
+- 3.5.B.4
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: table
+    caption: AI detector review
+    columns:
+    - Case
+    - Model assessment
+    - Detector response
+    - Investigation result
+    rows:
+    - - I
+      - Above the alert threshold
+      - Alert sent
+      - Routine library activity
+    - - II
+      - Below the alert threshold
+      - No alert
+      - Confirmed attack
+stem:
+- type: paragraph
+  text: The model estimates the probability that an event is malicious. An analyst proposes raising
+    the threshold to reduce unnecessary alerts. Which assessment best accounts for both cases?
+options:
+  A:
+  - type: paragraph
+    text: Case I was a missed attack. Raising the threshold could help the team catch it.
+  B:
+  - type: paragraph
+    text: Case II was a false alarm. Raising the threshold would prevent a repeat warning.
+  C:
+  - type: paragraph
+    text: Case I was a false alarm. Raising the threshold would also bring case II to staff attention.
+  D:
+  - type: paragraph
+    text: Case I was a false alarm. Raising the threshold could leave more attacks like case II unnoticed.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: It correctly identifies the false alarm but reverses the effect of raising a cutoff on a score
+    already below it.
+option_evidence:
+  A: The investigation found routine activity in I, and staff received an alert.
+  B: Case II was a real attack that generated no warning.
+  C: The model already placed II below the cutoff. A higher cutoff would still exclude it.
+  D: The alert on routine activity was unnecessary, but a stricter cutoff makes alerts on real attacks
+    harder to trigger too.
+misconception_tags:
+- score-equals-proof
+- false-positive-vs-false-negative
+explanation:
+- type: paragraph
+  text: Use the investigation to decide what really happened. In I the tool warned about harmless
+    activity, a false positive. In II it stayed quiet during an attack, a false negative.
+- type: paragraph
+  text: A higher threshold can spare staff some false alarms. It can also suppress warnings about
+    real attacks. With the same scores, moving the cutoff up cannot rescue the attack the tool already
+    missed.
+difficulty: hard
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: threshold-and-investigated-errors
+  evidence_kind: table-row
+  direction: remedy
+scenario: study-model-score-audit
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

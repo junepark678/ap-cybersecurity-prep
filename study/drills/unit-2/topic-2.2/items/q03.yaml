@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-2-2-q03
+exam: drill-2-2
+number: 3
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.2
+- 2.2.C.3
+- 2.2.C.4
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Kitewater College storage review
+    body:
+    - type: paragraph
+      text: A locked supply closet beside a busy public hall contains spare markers. Facilities staff
+        control its keys. Theft is unlikely and losing the markers would cause little harm. The college
+        is considering four new uses for the closet.
+stem:
+- type: paragraph
+  text: Which proposal would raise the physical risk from low to high?
+options:
+  A:
+  - type: paragraph
+    text: Keep it locked for staff and replace the markers with inexpensive paper supplies.
+  B:
+  - type: paragraph
+    text: Leave it open for visitors and hang a spare key to an empty staff corridor inside.
+  C:
+  - type: paragraph
+    text: Leave it open for visitors and put confidential student records on the shelves.
+  D:
+  - type: paragraph
+    text: Keep it locked for staff and add public handouts for the next course.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The lock remains in place, and losing ordinary paper supplies would cause little damage.
+  B: The key gives access to a corridor, a step toward other areas. It gives no direct access to private
+    records.
+  C: Visitors would have easy, unsupervised access to sensitive records. A loss could expose students’
+    private information.
+  D: Restricted access and public material leave little opportunity for a damaging theft.
+misconception_tags:
+- foothold-rated-high
+- value-over-access
+explanation:
+- type: paragraph
+  text: Consider both access and consequences. Leaving confidential records on open shelves lets visitors
+    take them directly. Easy access and the harm of exposing student information make that risk high.
+- type: paragraph
+  text: A corridor key deserves attention too. Its main danger is the access it gives someone to other
+    areas, a moderate risk here. The locked proposals keep low-value supplies behind the existing
+    control.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: rating-shift-on-exposure
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: study-kitewater-supply-closet
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

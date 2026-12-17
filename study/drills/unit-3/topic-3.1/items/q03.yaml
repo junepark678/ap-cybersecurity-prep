@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-3-1-q03
+exam: drill-3-1
+number: 3
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.6
+- 3.1.C.4
+- 3.1.C.5
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Pinecross Library network review
+    body:
+    - type: paragraph
+      text: Visitors on Wi-Fi can reach the sign-in page for a network switch. Staff have yet to establish
+        what a visitor could do from there.
+stem:
+- type: paragraph
+  text: Which follow-up finding would best support recording a low risk for this weakness?
+options:
+  A:
+  - type: paragraph
+    text: Visitors can easily see the switch model and a list of connected staff devices.
+  B:
+  - type: paragraph
+    text: A common password lets visitors redirect staff traffic and interrupt library lending.
+  C:
+  - type: paragraph
+    text: Many visitors reach the page daily, but the team has yet to test its controls.
+  D:
+  - type: paragraph
+    text: Misuse requires advanced skills and could at most briefly interrupt one public display.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Listing devices may look harmless because it leaves service running, but it gives a visitor
+    useful information about the staff network.
+option_evidence:
+  A: The device list gives away useful network information, a moderate risk.
+  B: A common password makes serious disruption easy, supporting a high rating.
+  C: A page visit alone tells staff little about the difficulty or damage of misuse.
+  D: A difficult attack and a short interruption to one display support a low rating.
+misconception_tags:
+- information-exposure-rated-low
+- audience-size-confused
+explanation:
+- type: paragraph
+  text: Look for evidence on both sides of the rating. A difficult attack is less likely to succeed,
+    and briefly interrupting a single public display would cause little harm. Together those facts
+    support low risk.
+- type: paragraph
+  text: Learning about staff devices can help someone plan a later attack, which supports a moderate
+    rating. An easy way to disrupt lending is high risk. Counting visits leaves the likely consequences
+    unknown.
+difficulty: hard
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: low-rating-conditions
+  evidence_kind: incident-finding
+  direction: inverse
+scenario: study-pinecross-switch-page
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

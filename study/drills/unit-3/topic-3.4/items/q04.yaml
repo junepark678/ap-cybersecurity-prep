@@ -1,0 +1,83 @@
+schema_version: 1
+id: drill-3-4-q04
+exam: drill-3-4
+number: 4
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.C
+ek:
+- 3.4.C.1
+- 3.4.C.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Training lab network review
+    body:
+    - type: paragraph
+      text: The public catalog accepts web requests from any source. The private records service in
+        a separate segment is for staff systems alone. A firewall checks the internet connection in
+        both directions. An internal route connects the two segments without passing through that
+        firewall.
+stem:
+- type: paragraph
+  text: Staff tightened the internet firewall, yet a test request from the catalog segment still reached
+    the records service. Which change best corrects the problem while keeping the catalog public?
+options:
+  A:
+  - type: paragraph
+    text: Block incoming catalog requests from the internet at the existing firewall.
+  B:
+  - type: paragraph
+    text: Put a firewall at the records segment and copy the public catalog’s access rules.
+  C:
+  - type: paragraph
+    text: Add a rule to the internet firewall denying connections from the catalog to the records
+      service.
+  D:
+  - type: paragraph
+    text: Filter the internal route at the records segment and permit requests from staff systems
+      alone.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: The rule describes the right traffic, but a filter can enforce it only where the request passes
+    through.
+option_evidence:
+  A: Blocking outside visitors would close the public catalog and leave the internal route unchanged.
+  B: A filter at that boundary could see the request, but a public service policy is too permissive
+    for staff records.
+  C: The new rule would sit on a device the test request never crosses.
+  D: The rule would cover the actual route and enforce the staff restriction at the destination.
+misconception_tags:
+- edge-filter-sees-internal-traffic
+- copy-public-policy
+- block-required-service
+explanation:
+- type: paragraph
+  text: Trace the test request before choosing a rule. It stays inside the lab, so changes at the
+    internet connection cannot stop it. The records boundary is on its path. Putting a filter there
+    lets the lab keep the catalog public and give the records service its own stricter policy. Copying
+    the catalog policy would lose that distinction.
+difficulty: hard
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: internal-route-and-zone-policy
+  evidence_kind: incident-finding
+  direction: remedy
+scenario: study-internal-transfer-check
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

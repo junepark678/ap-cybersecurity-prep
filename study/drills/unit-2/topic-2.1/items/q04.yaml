@@ -1,0 +1,79 @@
+schema_version: 1
+id: drill-2-1-q04
+exam: drill-2-1
+number: 4
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.G
+ek:
+- 2.1.G.1
+- 2.1.G.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Archive reading room incident
+    body:
+    - type: paragraph
+      text: The door lock failed and a visitor took a tablet. Staff spotted the empty stand during
+        closing rounds. The missing tablet held encrypted records. The visitor had no way to read
+        them.
+stem:
+- type: paragraph
+  text: Which assessment best explains how the remaining layer limited the damage after the lock failed?
+options:
+  A:
+  - type: paragraph
+    text: A physical control prevented the visitor from reading the records.
+  B:
+  - type: paragraph
+    text: A technical control detected the theft when the tablet left the room.
+  C:
+  - type: paragraph
+    text: A technical control prevented the visitor from reading the records.
+  D:
+  - type: paragraph
+    text: A physical control restored staff access to the missing tablet.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The protected device is a physical object, but the surviving safeguard acts on the data stored
+    on it.
+option_evidence:
+  A: The door lock was physical and failed. The unreadable records resulted from encryption.
+  B: Staff discovered the loss on their rounds. Encryption did not report the missing tablet.
+  C: Encryption continued to protect the records even after the visitor removed the tablet.
+  D: The report ends with the tablet still missing. No control restored its use.
+misconception_tags:
+- physical-object-vs-technical-control
+- detection-vs-prevention
+- confidentiality-vs-availability
+explanation:
+- type: paragraph
+  text: Separate the loss of the tablet from the loss of confidentiality. The lock was meant to keep
+    visitors out. Once it failed, encryption still kept the records unreadable. Encryption is technical
+    because it acts on the data and preventative because it kept the visitor from reading them. Staff
+    discovered the theft themselves and still lacked the tablet.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: surviving-data-protection
+  evidence_kind: incident-finding
+  direction: consequence
+scenario: study-locked-room-and-encryption
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning • Also assesses 2.1.F.2 and 2.1.F.3 through the surviving control’s type and
+  function.

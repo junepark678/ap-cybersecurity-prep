@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-3-2-q02
+exam: drill-3-2
+number: 2
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Opalstream Club wireless settings
+    columns:
+    - Control
+    - Current value
+    rows:
+    - - MAC filtering
+      - 'Off'
+    - - User login
+      - 'Off'
+    - - Network name in announcements
+      - Shown
+    - - Signal strength
+      - High
+stem:
+- type: paragraph
+  text: The club wants to check the hardware address a tablet presents against an approved list and
+    authenticate the person using it. Which changes meet both goals?
+options:
+  A:
+  - type: paragraph
+    text: Turn on MAC filtering and require a user login.
+  B:
+  - type: paragraph
+    text: Require a user login and lower the signal strength.
+  C:
+  - type: paragraph
+    text: Turn on MAC filtering and hide the network name.
+  D:
+  - type: paragraph
+    text: Hide the network name and require a user login.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: Filtering checks the presented address. A separate login checks the user.
+  B: Lower signal strength limits coverage without checking the address list.
+  C: An address check and a hidden name still leave the user unauthenticated.
+  D: Hiding the network name leaves address filtering turned off.
+misconception_tags:
+- coverage-vs-authorization
+- visibility-vs-identity
+explanation:
+- type: paragraph
+  text: The club wants two checks. MAC filtering compares the address supplied by the tablet with
+    the club’s list. A device can present someone else’s address, so a match alone cannot prove which
+    tablet is in use. The login checks the person separately. Changing signal strength or hiding the
+    network name does neither job.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: construct
+  concept: wireless-admission-pair
+  evidence_kind: config-setting
+  direction: remedy
+scenario: study-rowing-tablet-access
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application
