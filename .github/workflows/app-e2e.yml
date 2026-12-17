@@ -48,14 +48,13 @@ jobs:
           CI: true
           APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
         run: pnpm exec playwright test --project=chromium-1920 --project=chromium-1366 --project=chromium-1280 --project=chromium-file-1920 --project=chromium-file-1366 --project=chromium-file-1280
-      - name: Run WebKit smoke (non-blocking)
+      - name: Run required WebKit browser suite
         id: webkit
-        continue-on-error: true
         working-directory: app
         env:
           CI: true
           APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
-        run: pnpm exec playwright test --project=webkit-smoke
+        run: pnpm exec playwright test --project=webkit-1920 --project=webkit-1366 --project=webkit-1280
       - name: Build requirement coverage report
         if: always()
         working-directory: app
@@ -69,7 +68,7 @@ jobs:
         run: |
           echo "## App browser tests" >> "$GITHUB_STEP_SUMMARY"
           echo "Chromium suite: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "WebKit smoke: ${WEBKIT_OUTCOME:-not run} (non-blocking)" >> "$GITHUB_STEP_SUMMARY"
+          echo "WebKit browser suite: ${WEBKIT_OUTCOME:-not run} (required by R20)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
