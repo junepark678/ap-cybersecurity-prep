@@ -49,6 +49,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
+| `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -194,6 +195,31 @@ assert ky.asymmetric_key("confidentiality", "decrypt", "Alice", "Bob") == ky.Key
 assert ky.asymmetric_key("signature", "sign", "Alice", "Bob") == ky.KeyRef("private", "Alice")
 assert ky.symmetric_key("decrypt") == ky.KeyRef("shared")
 assert ky.keyspace(10) == 1024
+```
+
+### outages
+
+For `outages.annual-loss`, use one stimulus table with the columns and four measures shown below, in any row order. Print a positive integer for the yearly count and whole dollar amounts with a dollar sign and optional thousands separators. The sorter replacement value describes the asset. Only extra wages and late delivery refunds recur with each outage.
+
+Ask “Which entry records both the expected frequency and the total annual cost of sorting delays to Alder Freight?” Substitute the company name using capitalized words. If you include a caption, use “Alder Freight estimates for attacks that halt sorting” with the same name. You may omit “to Alder Freight” and use “Estimates for attacks that halt sorting” for an unnamed company.
+
+Print one complete entry per option as in the examples. Use digits or the words one through twelve for the count, with “one outage” in the singular. An equipment replacement entry fails the annual loss test even when its amount matches the annual total.
+
+```python
+from apcy.verify.helpers import outages
+
+expected = outages.annual_loss(
+    ["Measure", "Estimate"],
+    [
+        ["Expected outages per year", "4"],
+        ["Extra wages per outage", "$275"],
+        ["Late delivery refunds per outage", "$125"],
+        ["Sorter replacement value", "$1,600"],
+    ],
+)
+assert expected == (4, 1600)
+assert outages.annual_entry("Four outages a year with $1,600 in combined annual losses") == expected
+assert outages.annual_entry("Four outages a year with $1,600 in equipment replacement costs") is None
 ```
 
 ## Writing a hook of your own
