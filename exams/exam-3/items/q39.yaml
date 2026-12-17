@@ -128,8 +128,8 @@ scenario: whiteplume-frame-nas-local-acl
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: firewall.local-acl
 bank: exam
 review_note: 'Demand: application. EK basis 4.3.D.1 (local firewall protects one host even on a compromised
   network) and 4.3.D.2 (local ACL). Options are disjoint from rules 1-2 so ordering cannot matter; direction
