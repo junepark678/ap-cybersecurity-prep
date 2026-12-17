@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Decoding the permission string -rwxr-x--- into owner, group and others</title>
+  <desc id="desc">The first character shows the entry type, a dash for an ordinary file. The next nine characters split into three triplets: owner rwx worth 4 plus 2 plus 1 equals 7, group r-x worth 4 plus 0 plus 1 equals 5, others --- worth 0. The numeric form is 750.</desc>
+  <style>
+    .cell { stroke: #33415c; stroke-width: 1.5; }
+    .type { fill: #eeeeee; }
+    .owner { fill: #e6f0ff; }
+    .group { fill: #e5f6ea; }
+    .other { fill: #fff4d6; }
+    .ch { font: bold 26px monospace; fill: #1b2333; }
+    .label { font: 15px sans-serif; fill: #1b2333; }
+    .small { font: 13px sans-serif; fill: #33415c; }
+    .num { font: bold 22px sans-serif; fill: #1b2333; }
+  </style>
+  <rect width="640" height="260" fill="#fbfcfe"/>
+  <rect class="cell type" x="60" y="40" width="44" height="50"/>
+  <text class="ch" x="82" y="74" text-anchor="middle">-</text>
+  <rect class="cell owner" x="110" y="40" width="44" height="50"/>
+  <text class="ch" x="132" y="74" text-anchor="middle">r</text>
+  <rect class="cell owner" x="154" y="40" width="44" height="50"/>
+  <text class="ch" x="176" y="74" text-anchor="middle">w</text>
+  <rect class="cell owner" x="198" y="40" width="44" height="50"/>
+  <text class="ch" x="220" y="74" text-anchor="middle">x</text>
+  <rect class="cell group" x="254" y="40" width="44" height="50"/>
+  <text class="ch" x="276" y="74" text-anchor="middle">r</text>
+  <rect class="cell group" x="298" y="40" width="44" height="50"/>
+  <text class="ch" x="320" y="74" text-anchor="middle">-</text>
+  <rect class="cell group" x="342" y="40" width="44" height="50"/>
+  <text class="ch" x="364" y="74" text-anchor="middle">x</text>
+  <rect class="cell other" x="398" y="40" width="44" height="50"/>
+  <text class="ch" x="420" y="74" text-anchor="middle">-</text>
+  <rect class="cell other" x="442" y="40" width="44" height="50"/>
+  <text class="ch" x="464" y="74" text-anchor="middle">-</text>
+  <rect class="cell other" x="486" y="40" width="44" height="50"/>
+  <text class="ch" x="508" y="74" text-anchor="middle">-</text>
+  <text class="small" x="82" y="25" text-anchor="middle">type</text>
+  <text class="label" x="176" y="25" text-anchor="middle">owner (u)</text>
+  <text class="label" x="320" y="25" text-anchor="middle">group (g)</text>
+  <text class="label" x="464" y="25" text-anchor="middle">others (o)</text>
+  <text class="small" x="176" y="115" text-anchor="middle">4 + 2 + 1</text>
+  <text class="small" x="320" y="115" text-anchor="middle">4 + 0 + 1</text>
+  <text class="small" x="464" y="115" text-anchor="middle">0 + 0 + 0</text>
+  <text class="num" x="176" y="150" text-anchor="middle">7</text>
+  <text class="num" x="320" y="150" text-anchor="middle">5</text>
+  <text class="num" x="464" y="150" text-anchor="middle">0</text>
+  <text class="label" x="320" y="195" text-anchor="middle">Mode 750  (read = 4, write = 2, execute = 1)</text>
+  <text class="small" x="320" y="225" text-anchor="middle">Within a triplet, a dash marks a missing permission. The order is always r, w, x.</text>
+</svg>
