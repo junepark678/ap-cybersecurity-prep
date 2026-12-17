@@ -72,3 +72,12 @@ test('rejects runtime dependency metadata but does not scan unrelated binary tex
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /runtime\/dependency metadata/);
 });
+
+for (const name of ['python3.12', 'Python.EXE', 'pythonw.exe', 'Python.framework', 'PYTHON-tools', 'libPython3.so', 'PIP-run']) {
+  test(`rejects nested paths beginning with an interpreter or tool name: ${name}`, async () => {
+    await put(`assets/${name}${name === 'Python.framework' ? '/Resources/file' : ''}`);
+    const result = run();
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.includes(`assets/${name}: forbidden path`), result.stderr);
+  });
+}

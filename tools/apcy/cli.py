@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from apcy import __version__
+from apcy import __version__, dupes
 from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
 from apcy.framework import main as framework_main
@@ -32,6 +32,9 @@ def main() -> None:
     validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
+    dupes.configure(
+        subparsers.add_parser("dupes", help="near-duplicate and fingerprint collisions")
+    )
     verify = subparsers.add_parser(
         "verify", help="prove computable answer keys with verification hooks"
     )
@@ -56,6 +59,8 @@ def main() -> None:
         raise SystemExit(verify_main(arguments.paths))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
+    if arguments.command == "dupes":
+        raise SystemExit(dupes.main(arguments))
 
 
 if __name__ == "__main__":

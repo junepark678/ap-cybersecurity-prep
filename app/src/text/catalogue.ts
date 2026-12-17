@@ -6,11 +6,18 @@ export const text = {
   questionCount: '{count} questions',
   fixtureNote: 'Development fixtures',
 
+  // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
+  catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
+  catalogueDuplicateId: 'the exam id {id} is listed more than once',
+  catalogueVersion: 'the catalogue version {version} is not supported; expected {expected}',
+  cataloguePathsSame: 'the questions file and the answers file must be different files',
+
   // Exam data loading: one message per way a data file can be refused (ADR 0001 section 4).
   schemaVersion: 'Unsupported schema version {version}; expected {expected}.',
   dataScriptFailed: 'The exam data file {path} could not be loaded.',
   dataNotRegistered: 'The exam data file {path} loaded but did not register {key}.',
   dataDuplicate: 'Exam data {key} was registered more than once.',
+  dataSuperseded: 'The request for exam data {key} was replaced or released before it finished.',
   envelopeShape: 'Exam data {key} is not a valid data envelope.',
   envelopeFormat: 'Exam data {key} uses data format {found}; expected {expected}.',
   envelopeKind: 'Exam data {key} is a {found} file; expected {expected}.',

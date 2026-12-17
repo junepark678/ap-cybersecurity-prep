@@ -1,0 +1,40 @@
+name: Dupes gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'cand/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.ref == 'refs/heads/main' && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  dupes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          enable-cache: true
+      - name: Install the locked environment
+        run: uv sync --locked
+      - name: Scale test (400 synthetic items must finish in under 60 seconds)
+        run: uv run pytest tests/test_dupes.py -k synthetic_bank -s --durations=3
+      - name: Run the gate
+        run: uv run apcy dupes
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dupes-${{ github.sha }}
+          path: |
+            build/dupes.md
+            build/leaks.md
+          if-no-files-found: warn

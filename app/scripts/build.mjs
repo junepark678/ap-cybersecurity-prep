@@ -1,3 +1,4 @@
+import { shellHtml } from './shell-html.ts';
 import { readPackage } from './read-package.ts';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -9,7 +10,7 @@ const dist = resolve('dist');
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'exams'), { recursive: true });
 const htmlPath = resolve(dist, 'index.html');
-await cp('index.html', htmlPath);
+await writeFile(htmlPath, shellHtml(process.cwd()));
 
 await build({
   entryPoints: ['src/main.tsx'], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
