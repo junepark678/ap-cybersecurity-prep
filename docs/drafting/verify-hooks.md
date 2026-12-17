@@ -10,6 +10,8 @@ For whole exams, run `uv run apcy verify exams/<exam>` or pass a folder of exams
 
 Use the complete question wording shown in `tests/test_verify_set1.py` for these five recipes. Changing the requested decision requires a corresponding verifier change.
 
+An assessment saying two attacks scored below a percentage uses that option's strict upper bound. Print a destination port in every TCP or UDP choice. The audit recipe distinguishes PNG, JPG, JPEG and GIF images from CSV data. Other file types require extending the recipe before use.
+
 - `logs.reviewed-misses` compares the stated inclusive alert cutoff with every score and alert flag. Use unique ev-number identifiers, Yes/No flags and Malicious/Benign reviews. Both option percentages must be within 0–100%. The supported assessments discuss two correct alerts, a benign score, exactly one named miss or two named misses.
 - `logs.image-move` requires one image filename and one account moving it. Print a single system log with batch updates and sshd file audit entries. Moves and copies name their destination, edits and restores include revision and role, and opens name just the file.
 - `firewall.outbound-request` checks each packet against the requested source IPv4 address and outbound direction as well as the rule table. Print destination ports and default deny.
