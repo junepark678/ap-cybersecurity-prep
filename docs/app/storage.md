@@ -33,7 +33,8 @@ successful restore forces a save. Check the save status separately.
 The shell can pass a predicate to `resume(id, eligible)`. It checks the
 validated snapshot that the restore will claim. While questions load,
 the owner can change position or leave the frame. The shell accepts a
-new Section I position and leaves phases it cannot display untouched.
+new position in the same section. It leaves a different section or an
+unframed phase with the current owner.
 Expiry during reconciliation still forces a save.
 
 `reset(id)` removes only the chosen record, its pending retry, its local
