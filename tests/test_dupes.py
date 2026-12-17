@@ -21,7 +21,7 @@ from apcy.dupes.bank import Unit, load_bank
 from apcy.dupes.checks import Finding, compare, find_leaks
 from apcy.dupes.minhash import LshIndex, MinHasher, jaccard, prefix_pairs, shingles
 from apcy.dupes.normalize import normalize, registry_masks
-from apcy.dupes.waivers import load_waivers
+from apcy.dupes.waivers import Waiver, load_waivers
 from helpers import FIXTURES
 
 # -- a small pack builder ----------------------------------------------------------------------
@@ -1072,6 +1072,18 @@ def test_a_pair_at_jaccard_one_half_that_minhash_misses_is_still_found() -> None
     assert (0, 1) not in index.candidate_pairs()  # the premise: MinHash alone misses it
     (finding,) = compare([_unit("first", long_text), _unit("second", short_text)])
     assert finding.score == 0.5 and finding.failing(0.7) == []
+
+
+@pytest.mark.parametrize("cross_bank", [False, True])
+def test_drill_exam_threshold_cannot_be_raised_or_waived(cross_bank: bool) -> None:
+    words = [f"w515x{i}" for i in range(44)]
+    pair = [_unit("exam", words), _unit("drill", words[:24], "drill")]
+    (finding,) = compare(pair, report_at=0.9, fail_at=1, cross_bank=cross_bank)
+    assert finding.score == 0.5
+    waiver = Waiver(frozenset(("exam", "drill")), "Cannot waive cross-bank reuse")
+    assert dupes_report.classify([finding], [waiver], 1).failing == [(finding, ["similarity"])]
+    pair[0].bank = "drill"
+    assert compare(pair)[0].failing(0.7) == []
 
 
 def test_the_prefix_filter_proposes_every_pair_at_jaccard_one_half() -> None:

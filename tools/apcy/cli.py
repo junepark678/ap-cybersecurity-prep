@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument("--version", action="version", version=f"apcy {__version__}")
     subparsers = parser.add_subparsers(dest="command")
     subparsers.add_parser("guard", help="check clean-room repository rules")
-    study = subparsers.add_parser("study", help="lint and inspect study guides")
+    study = subparsers.add_parser("study", help="inspect study guides and generate topic drills")
     study.add_argument("args", nargs=argparse.REMAINDER)
     compile_parser = subparsers.add_parser("compile", help="assemble derived exam artifacts")
     compile_parser.add_argument("exam_dir", type=Path)
@@ -38,9 +38,9 @@ def main() -> None:
     hash_parser = subparsers.add_parser("hash", help="print exam content hashes")
     hash_parser.add_argument("args", nargs=argparse.REMAINDER)
     validate = subparsers.add_parser(
-        "validate", help="validate exam records, packages and samples against the schemas"
+        "validate", help="validate exam records, topic drills, packages and samples"
     )
-    validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
+    validate.add_argument("paths", nargs="+", help="exam, sample, topic drill directory or file")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
     registry = subparsers.add_parser("registry", help="check fictional scenario registry")
@@ -53,7 +53,7 @@ def main() -> None:
     verify = subparsers.add_parser(
         "verify", help="prove computable answer keys with verification hooks"
     )
-    verify.add_argument("paths", nargs="+", help="exam directory or directory of exams")
+    verify.add_argument("paths", nargs="+", help="exam directories or topic drill paths")
     blueprint = subparsers.add_parser("blueprint", help="blueprint rules and conformance")
     blueprint.add_argument("rest", nargs=argparse.REMAINDER)
     keys = subparsers.add_parser("keys", help="answer-key rules on drafted exams")

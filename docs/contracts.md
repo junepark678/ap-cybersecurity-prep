@@ -102,8 +102,12 @@ An unknown `type` is rejected with `'<type>' is not one of [...]` at the block's
 | `scenario` | yes | Kebab-case scenario id (registry: A0.8). |
 | `artifacts` | yes | The artifact kinds the question shows, a subset of `code`, `terminal`, `log`, `table`, `figure`, `message`, `excerpt`. Must equal what the stem, options and resolved stimulus actually contain. |
 | `verification` | no | `{kind, hook}`. `kind` is `none` (a conceptual question; then `hook` is `none`) or `computed` (then `hook` names a registered verification hook, `<helper>.<recipe>`; `apcy verify` runs it, see `docs/drafting/verify-hooks.md`). |
-| `bank` | no | `exam` or `drill`. |
-| `review_note` | no | Optional free note for reviewers. Never shipped. |
+| `bank` | no | `exam` for exam records, `drill` for [topic worksheets](../study/drills/README.md). |
+| `review_note` | no | Private reviewer note. Optional on exams. Topic drills require a demand label at the start. |
+
+Topic drills reuse the item schema under `study/drills/unit-N/topic-N.M/items/qNN.yaml`.
+The topic ID determines the `exam` field (`drill-N-M`). These items have local numbering,
+no shared stimulus references and no exam manifest. Exam compilation rejects drill records.
 
 ## Stimulus record
 
@@ -364,7 +368,7 @@ Three gates read the exam content under `exams/`: `apcy registry check`, `apcy l
 
 Items, stimuli, FRQs and manifests, every fixture exam included. Only the text a reader sees is read, following the block contract above: a paragraph is one text with its inline runs concatenated (`["None of the ", {"em": "above"}]` reads `None of the above`), a list entry is one text, a `code` block is literal text, a `log` shows its rows but not their numbers, a `table` shows its cells, a `figure` shows its caption (its alt text is read aloud, so it is scanned but not counted as visible), and a `message` or `excerpt` shows its headers or title and then its body. Block types, field names, ids and tags are metadata and are never scanned. Text is compared after Unicode compatibility normalization (full-width letters fold to ASCII) with invisible format characters removed.
 
-For study material, `apcy registry check` and `apcy lint safety` also read Markdown files in `study/guides/` and `study/reference/` except README files. The default study lint and example runner check both directories. Default coverage counts only the unit guides so that a reference sheet cannot fill a gap in a lesson. Use `apcy study coverage study/reference` for the reference sheets alone. Register example artifacts under `study` in `registry/scenarios.yaml`. The gates check the title, rendered text including image descriptions, external destinations, inline code, code blocks and expected output. A diagnostic identifies the guide and the start of the affected block. Relative links to local assets are allowed. The exam option and explanation style rules apply only to exams.
+For study material, `apcy registry check` and `apcy lint safety` also read Markdown files in `study/guides/` and `study/reference/` except README files. The default study lint and example runner check both directories. Default coverage counts only the unit guides so that a reference sheet cannot fill a gap in a lesson. Use `apcy study coverage study/reference` for the reference sheets alone. Register example artifacts under `study` in `registry/scenarios.yaml`. The gates check the title, rendered text including image descriptions, external destinations, inline code, code blocks and expected output. A diagnostic identifies the guide and the start of the affected block. Relative links to local assets are allowed. The registry and safety gates also read topic drill YAML under the `study` namespace. Topic drill items share the exam option and explanation style rules.
 
 ### Registry
 
@@ -411,7 +415,7 @@ Because a name a writer never typed as an identifier cannot be harvested, every 
 
 - `all of the above` or `none of the above` in an option, however the runs are split;
 - a word from `registry/absolute-words.txt` in an option's rendered text (whole words, hyphens separate words; fixtures are included);
-- a key that is the unique longest option in more than 30% of one exam's items (counted per exam directory, never pooled across exams);
+- a key that is the unique longest option in more than 30% of one exam's items or one topic drill unit's items (counted separately per exam or drill unit),
 - a production word from `registry/production-words.txt` in an explanation's rendered text;
 - in any string of an item, stimulus, FRQ or manifest: U+FFFD, private-use characters (including planes 15 and 16), C0 and C1 control characters other than newline, carriage return and tab, noncharacters, and mojibake (UTF-8 text decoded as Windows-1252 or Latin-1, such as `Ã©` or `â€™`). Mojibake is also read on the rendered text, so a sequence split across inline runs (`["Ã", {"em": "©"}]`) fails.
 

@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from apcy import drill_bank
 from apcy.dupes.normalize import RegistryMasks, block_lines, light, normalize, tokens
 from apcy.package import resolve_stimulus
 from apcy.validate import part_label
@@ -130,6 +131,8 @@ def _yaml_files(root: Path, skip_fixtures: bool) -> list[Path]:
     found = []
     for path in sorted(root.rglob("*.yaml")):
         if skip_fixtures and "fixtures" in path.relative_to(root).parts:
+            continue
+        if root.parts[-2:] == drill_bank.ROOT.parts and path.is_relative_to(root / "generated"):
             continue
         found.append(path)
     return found
