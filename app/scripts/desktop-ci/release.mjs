@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { text, t } from '../../src/text/catalogue.ts';
@@ -34,42 +34,45 @@ function readPage() {
   };
 }
 
+export async function verifyWindow(client, format, evidence, platform) {
+  const deadline = Date.now() + 15_000;
+  let page;
+  do {
+    page = await client.execute('return (' + readPage.toString() + ')()');
+    if (page.lines.length >= expected.length) break;
+    await delay(200);
+  } while (Date.now() < deadline);
+  writeFileSync(join(evidence, format + '-window.png'), await client.screenshot());
+  writeFileSync(join(evidence, format + '-page.json'), JSON.stringify(page, null, 2) + '\n');
+  checkPage(page, platform);
+}
+
 export async function launch(application, format, evidence) {
+  if (process.platform === 'win32') {
+    const { launchWindows } = await import('./windows-session.mjs');
+    return launchWindows(application, evidence, client => verifyWindow(client, format, evidence, 'win32'));
+  }
   const { startDriver } = await import('../../desktop-smoke/driver.mjs');
   const { which } = await import('../../desktop-smoke/harness.mjs');
   const { createProfile, RELEASE_IDENTIFIER } = await import('../../desktop-smoke/profile.mjs');
-  const linux = process.platform === 'linux';
-  const nativeDriver = await which(linux ? 'WebKitWebDriver' : 'msedgedriver');
+  const nativeDriver = await which('WebKitWebDriver');
   assert.ok(nativeDriver, 'native webview driver missing');
-  const profile = linux ? createProfile({
+  const profile = createProfile({
     identifier: RELEASE_IDENTIFIER, token: randomUUID(), requireDev: false,
-  }) : null;
-  const env = profile?.env ?? process.env;
-  if (!linux) {
-    assert.ok(!existsSync(join(env.LOCALAPPDATA, RELEASE_IDENTIFIER)), 'refusing an existing release profile');
-  }
+  });
   let driver;
   try {
     driver = await startDriver({
       driverBin: 'tauri-driver', nativeDriver,
-      env, logDir: evidence, label: format + '-driver',
+      env: profile.env, logDir: evidence, label: format + '-driver',
     });
     const { client } = driver;
     await client.newSession({ browserName: 'wry', 'tauri:options': { application } });
-    const deadline = Date.now() + 15_000;
-    let page;
-    do {
-      page = await client.execute('return (' + readPage.toString() + ')()');
-      if (page.lines.length >= expected.length) break;
-      await delay(200);
-    } while (Date.now() < deadline);
-    writeFileSync(join(evidence, format + '-window.png'), await client.screenshot());
-    writeFileSync(join(evidence, format + '-page.json'), JSON.stringify(page, null, 2) + '\n');
-    checkPage(page, process.platform);
+    await verifyWindow(client, format, evidence, process.platform);
     await client.deleteSession();
   } finally {
     await driver?.stop();
-    profile?.cleanup();
+    profile.cleanup();
   }
 }
 

@@ -42,7 +42,7 @@ The development smoke separately requires both fixtures.
   extracts its own tree and WebDriver starts its `AppRun`. The scanner uses
   `unsquashfs` independently. The job logs hashes of the actual bundler tools.
 - Windows installs NSIS silently into a new directory, launches the installed
-  executable with a driver matched to WebView2 and scans the generated NSIS script.
+  executable, checks its WebView2 window and scans the generated NSIS script.
 - macOS copies the app from the read-only DMG, checks both signed slices, archives
   the installed app with `ditto` and verifies the archive as well. Each launch must
   stay up ten seconds, create or reuse the app's WebKit data folder and present the
@@ -50,6 +50,26 @@ The development smoke separately requires both fixtures.
   text recognition inside the captured window. It quits, rejects a real blank
   WKWebView with the same decorations and relaunches. A failed capture is a failure
   of the test, including for the negative control.
+
+## Windows session diagnostics
+
+The [Windows job at 271df69](https://github.com/junepark678/ap-cybersecurity-prep/actions/runs/49980346930/job/154059872173)
+reported WebView2 and EdgeDriver 158.0.4370.61. The client stopped waiting for
+`POST /session` after 60 seconds. That request combined launch and attachment,
+so the log could not establish whether the installed app had opened.
+
+The NSIS probe uses Microsoft's [WebView2 attach procedure](https://learn.microsoft.com/en-us/microsoft-edge/webview2/how-to/webdriver#step-4b-attaching-microsoft-edge-webdriver-to-a-running-webview2-app).
+It refuses an existing release profile and starts the installed executable once.
+Only that child receives the temporary loopback debugging flags. The release
+URL must appear within 60 seconds. Before and after attachment the same
+WebView2 child must own the listener. The session goes through `tauri-driver`
+to the signed, version-matched EdgeDriver and has a separate 90-second timeout.
+The normal window assertions and screenshot still run through WebDriver.
+
+On failure, check `evidence/nsis-session.json` for the last phase, elapsed
+times, process IDs, versions and errors. The job also prints the report on
+failure. Session or cleanup errors fail verification. The separate
+[component review](windows-inventory.md) still blocks distribution.
 
 ## Verification status
 
