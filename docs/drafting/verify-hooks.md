@@ -56,6 +56,9 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
+| `policy.lockout-threshold` | a lockout profiles table, an account class and a duration | the failed sign-in count for that class and duration |
+| `policy.password-configuration` | current settings and a change to the minimum and required character types | the exact new minimum and required types, with no extra requirements |
+| `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
@@ -324,6 +327,51 @@ assert ky.asymmetric_key("signature", "sign", "Alice", "Bob") == ky.KeyRef("priv
 assert ky.symmetric_key("decrypt") == ky.KeyRef("shared")
 assert ky.keyspace(10) == 1024
 ```
+
+### policy
+
+These recipes read printed settings and observations only. Use one paragraph for the stem and one per option. Write positive integers in digits without leading zeros. Use singular units for 1. Tables can use any row and column order. Omit the caption or use the wording in the linked examples with your own title-cased organization name.
+
+#### Lockout threshold
+
+For `policy.lockout-threshold`, print one [lockout profiles table](../../tests/fixtures/verify/policy-lockout.yaml). Use one word or a hyphenated name for each account class. Each class and duration pair must occur only once. Print a single number for each option.
+
+> A technician is configuring a kiosk in the main hall. Its clerk accounts require a 15-minute lockout. What value should the technician enter for the account lockout threshold in the change record?
+
+Use a one-word device and a location of one to three words, or omit the location. You can also start directly with “The clerk accounts require…” and omit “in the change record”.
+
+```python
+from apcy.verify.helpers import policy
+
+assert policy.lockout_threshold(
+    "The clerk accounts require a 15-minute lockout. "
+    "What value should the technician enter for the account lockout threshold?",
+    ["Account class", "Lockout duration", "Failed sign-ins"],
+    [
+        ["Clerk", "5 minutes", "9"],
+        ["Guide", "15 minutes", "5"],
+        ["Clerk", "15 minutes", "7"],
+    ],
+) == 7
+```
+
+#### Password configuration
+
+For `policy.password-configuration`, follow the [configuration example](../../tests/fixtures/verify/policy-configuration.yaml). Use one table with `Setting` and `Current value` columns. Give `Minimum length` in characters. The current `Required character types` are `Uppercase and lowercase letters` and the `Optional character types` are `Digits and symbols`. Either order works within each pair. Follow the table with one paragraph.
+
+> The new policy raises the minimum by three characters and requires at least one character from each letter case and at least one symbol. Staff may still omit digits.
+
+Give the increase in digits or spell out one through twelve. Use “Staff” or a one-word plural ending in “s” for the group. You can require a digit and leave symbols optional instead. Ask “Which configuration best implements the new policy without rejecting passwords it permits?”
+
+Start each option with `Set a minimum of 14 with`, substituting your number. List distinct requirements in any order using `both letter cases`, `an uppercase letter`, `a lowercase letter`, `a digit` or `a symbol`. Join the final two entries with “and” and use commas between earlier entries. In this example the old minimum of 11 rises to 14. An option requiring both cases, a digit and a symbol would reject passwords that the policy allows.
+
+#### Minimum length
+
+For `policy.minimum-length`, put the [length observations](../../tests/fixtures/verify/policy-length.yaml) in the stem alone. The opening sentence with the organization name is optional.
+
+> Spring Arts tests a new local password policy. The length check rejects 7 characters as too short and accepts 10 and 8. Which change record describes the setting?
+
+Give two distinct passing lengths in either order. Both must exceed the rejected length, and the shorter must be exactly one character above it. Print each option as `The minimum password length is 8 characters.` or use `maximum` for a distractor. Acceptance of 10 alone provides no upper bound. A gap between the rejection and the first acceptance leaves the minimum unresolved.
 
 ### outages
 
