@@ -33,7 +33,12 @@ const readText = (path) => readFileSync(path, 'utf8');
 
 function readJson(path, errors, label) {
   try {
-    return JSON.parse(readText(path));
+    const data = JSON.parse(readText(path));
+    if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+      errors.push(`${label}: expected a JSON object`);
+      return null;
+    }
+    return data;
   } catch (error) {
     errors.push(`${label}: cannot read or parse (${error.code ?? error.message})`);
     return null;
@@ -235,6 +240,12 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
   const nodeVersion = join(appDir, '.node-version');
   if (!existsSync(nodeVersion) || readText(nodeVersion).trim() !== '26.15.0') errors.push('.node-version: pin Node to 26.15.0');
   const tauriDir = join(appDir, 'src-tauri');
+  for (const file of existsSync(tauriDir) ? readdirSync(tauriDir) : []) {
+    if (['tauri.conf.json', 'tauri.dev.conf.json'].includes(file)) continue;
+    if (/^tauri(?:\..+)?\.conf\.json5?$/i.test(file) || /^tauri(?:\..+)?\.toml$/i.test(file)) {
+      errors.push(`${file}: unexpected Tauri configuration override`);
+    }
+  }
   const base = readJson(join(tauriDir, 'tauri.conf.json'), errors, 'tauri.conf.json');
   const overlay = readJson(join(tauriDir, 'tauri.dev.conf.json'), errors, 'tauri.dev.conf.json');
 

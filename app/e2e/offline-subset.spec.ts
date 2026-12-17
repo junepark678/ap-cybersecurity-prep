@@ -38,6 +38,18 @@ test.describe('offline subset', () => {
       await shot(`boot-${viewport.width}x${viewport.height}`);
     }
     await expect(page.getByRole('alert')).toHaveCount(0);
+    const menus = await page.evaluate(() => {
+      const dispatch = (element: Element) =>
+        element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+      const editor = document.createElement('div');
+      editor.dataset.responseEditor = '';
+      const child = editor.appendChild(document.createElement('span'));
+      document.body.appendChild(editor);
+      const result = { shell: dispatch(document.querySelector('h1')!), editor: dispatch(child) };
+      editor.remove();
+      return result;
+    });
+    expect(menus).toEqual({ shell: false, editor: true });
     const place = await page.evaluate(() => ({ protocol: window.location.protocol, pathname: decodeURIComponent(window.location.pathname) }));
     if (serving === 'file') {
       expect(place.protocol).toBe('file:');

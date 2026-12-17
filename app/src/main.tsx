@@ -3,5 +3,12 @@ import { App } from './shell/app';
 import { text } from './text/catalogue';
 import './styles/app.css';
 
+// Keep navigation and reload actions out of the exam. The editor owns its menu (#93).
+document.addEventListener('contextmenu', event => {
+  if (!(event.target instanceof Element && event.target.closest('[data-response-editor]'))) {
+    event.preventDefault();
+  }
+}, true);
+
 document.title = text.windowTitle;
 render(<App catalogue={window.APCY_DATA?.catalog} />, document.getElementById('app')!);

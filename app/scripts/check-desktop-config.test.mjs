@@ -154,3 +154,22 @@ test('the catalogue title is found in quoted and bare key forms', (t) => {
 test('merge patch follows RFC 7396', () => {
   assert.deepEqual(mergePatch({ a: 1, b: { c: 2, d: 3 }, e: [1] }, { b: { c: null, f: 4 }, e: [2] }), { a: 1, b: { d: 3, f: 4 }, e: [2] });
 });
+
+for (const file of ['tauri.windows.conf.json', 'tauri.macos.conf.json5', 'tauri.linux.conf.json',
+  'Tauri.windows.toml', 'Tauri.toml', 'tauri.conf.json5']) {
+  test(`reject unreviewed configuration ${file}`, t => {
+    const root = makeRoot(t);
+    writeFileSync(join(root, 'src-tauri', file), '{"identifier":"dev.example.other"}');
+    assert.ok(checkDesktopConfig({ appDir: root }).errors.some(error => error.includes(file)));
+  });
+}
+
+for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'capabilities/main.json']) {
+  test(`require an object in ${file}`, t => {
+    const root = makeRoot(t);
+    for (const value of [null, false, 0, '', []]) {
+      writeFileSync(join(root, 'src-tauri', file), JSON.stringify(value));
+      assert.ok(checkDesktopConfig({ appDir: root }).errors.includes(`${file}: expected a JSON object`));
+    }
+  });
+}
