@@ -95,12 +95,12 @@ export function SplitPanes({ ratio, onRatio, ...content }: SplitPanesProps) {
   const root = useRef<HTMLDivElement>(null);
   const divider = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState<number | null>(null);
-  const drag = useRef<{ pointer: number; ratio: number } | null>(null);
+  const drag = useRef<{ pointer: number; ratio: number; offset: number } | null>(null);
   const shown = live ?? ratio;
   const follow = (event: PointerEvent) => {
     const box = root.current?.getBoundingClientRect();
     const own = divider.current?.getBoundingClientRect().width ?? 0;
-    return box ? pointerRatio(event.clientX, box.left, box.width, own) : shown;
+    return box ? pointerRatio(event.clientX - (drag.current?.offset ?? 0), box.left, box.width, own) : shown;
   };
   const finish = (event: PointerEvent) => {
     const current = drag.current;
@@ -119,8 +119,10 @@ export function SplitPanes({ ratio, onRatio, ...content }: SplitPanesProps) {
     }}
     onDividerPointerDown={event => {
       if (event.button !== 0 || !event.isPrimary) return;
-      (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-      drag.current = { pointer: event.pointerId, ratio };
+      const target = event.currentTarget as HTMLElement;
+      const box = target.getBoundingClientRect();
+      target.setPointerCapture(event.pointerId);
+      drag.current = { pointer: event.pointerId, ratio, offset: event.clientX - box.left - box.width / 2 };
     }}
     onDividerPointerMove={event => {
       if (drag.current?.pointer !== event.pointerId) return;

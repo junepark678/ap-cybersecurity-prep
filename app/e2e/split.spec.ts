@@ -306,6 +306,13 @@ test('the divider drags live within 30–70%, answers the keyboard and keeps its
   const room = await shared(v);
 
   await checkRequirement('DEC-39', async () => {
+    // Grabbing the edge of the hit area must not snap its centre to the pointer.
+    const hit = await measure(v.divider);
+    await page.mouse.move(hit.x + 1, centreY(hit));
+    await page.mouse.down();
+    await page.mouse.move(hit.x + 2, centreY(hit));
+    await page.mouse.up();
+    close((await measure(v.divider)).x, hit.x + 1, 'one pixel edge drag', 0.5);
     // Live: the panes follow the pointer before it is released.
     const during = await drag(page, v, split.x + split.width * 0.6);
     close(during, room * 0.6, 'the left pane during the drag', 2);
