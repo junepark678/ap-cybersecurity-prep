@@ -58,7 +58,8 @@ export function bindResponseEditor({ engine, part, flush }: ResponseBinding): Mo
         const result = engine.dispatch({ type: 'setResponse', part, doc });
         writing = false;
         // Refused (time expired, read-only, not in the working view): the box shows what is stored.
-        if (!result.ok) editor.setDoc(stored());
+        if (result.ok) events.onAccepted();
+        else editor.setDoc(stored());
       }
     });
     open.add(editor);

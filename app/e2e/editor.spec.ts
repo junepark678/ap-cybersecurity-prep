@@ -407,6 +407,88 @@ test.describe('response editor', () => {
     }
   });
 
+  test('paste ignores foreign slice metadata and never replaces an answer with discarded content',
+    { tag: ['@DEC-63'] }, async ({ page, appUrl }) => {
+      const errors: Error[] = [];
+      page.on('pageerror', error => errors.push(error));
+      await openLab(page, appUrl);
+      const writing = box(page);
+      await writing.click();
+      await page.keyboard.type('KEEP');
+      await checkRequirement('DEC-63', async () => {
+        for (const [html, fallback, expected] of [
+          ['<p><img alt="image"></p>', '', 'KEEP'],
+          ['<img alt="image">', 'usable text', 'usable text'],
+          ['<p data-pm-slice="1 1 null"><b>valid</b></p>', 'plain', 'valid'],
+          ['<p data-pm-slice="1 1 []">a  b\tc</p>', 'plain', 'a  b\tc'],
+          ['<b DATA-PM-SLICE="1 1 []">title</b><p>body</p>', 'plain', 'title\nbody'],
+          ['<p data-pm-slice=\'1 1 ["paragraph",null]\'>data-pm-slice</p>', '', 'data-pm-slice']
+        ]) {
+          await page.keyboard.press('Control+a');
+          expect(await scriptedPaste(writing, { 'text/html': html, 'text/plain': fallback }), html).toBe(true);
+          expect(errors).toEqual([]);
+          expect(plain(await readRuns(writing))).toBe(expected);
+          await expect.poll(async () => plain(await readRuns(stored(page)))).toBe(expected);
+          if (expected === 'valid') await expect(writing.locator('strong')).toHaveText(expected);
+        }
+        // The toolbar gets the same two formats from the asynchronous API.
+        await page.evaluate(() => {
+          const formats: Record<string, string> = { 'text/html': '<p><img></p>', 'text/plain': 'toolbar text' };
+          Object.defineProperty(navigator, 'clipboard', { value: {
+            read: async () => [{ types: Object.keys(formats), getType: async (type: string) => new Blob([formats[type]], { type }) }]
+          } });
+        });
+        await page.keyboard.press('Control+a');
+        await tool(page, 'paste').click();
+        await expect(stored(page)).toHaveText('toolbar text');
+        expect(errors).toEqual([]);
+      });
+    });
+
+  test('delayed clipboard access cannot cut another selection or paste after time-up',
+    { tag: ['@DEC-63', '@UI-FRQ-19'] }, async ({ page, appUrl }) => {
+      await page.clock.install({ time: new Date('2026-12-17T09:00:00Z') });
+      await openLab(page, appUrl);
+      const writing = box(page);
+      await writing.click();
+      await page.keyboard.type('one two');
+      await waitSaved(page);
+      const { deadline } = (await storedRecord(page)).attempt.sections.II.timer;
+      await page.evaluate(() => {
+        document.execCommand = () => false; // Exercise the async Cut fallback.
+        Object.defineProperty(navigator, 'clipboard', { value: {
+          writeText: (value: string) => new Promise<void>(resolve => {
+            document.body.dataset.written = value;
+            window.addEventListener('allow-cut', () => resolve(), { once: true });
+          }),
+          readText: () => new Promise<string>(resolve => {
+            document.body.dataset.read = 'pending';
+            window.addEventListener('allow-paste', () => resolve('late'), { once: true });
+          })
+        } });
+      });
+      await checkRequirement('DEC-63', async () => {
+        for (let i = 0; i < 3; i++) await page.keyboard.press('Shift+ArrowLeft');
+        await tool(page, 'cut').click();
+        await expect(page.locator('body')).toHaveAttribute('data-written', 'two');
+        await page.keyboard.press('Home');
+        for (let i = 0; i < 3; i++) await page.keyboard.press('Shift+ArrowRight');
+        expect(await page.evaluate(() => getSelection()?.toString())).toBe('one');
+        await page.evaluate(() => window.dispatchEvent(new Event('allow-cut')));
+        await expect(writing).toHaveText('one two');
+        await expect(stored(page)).toHaveText('one two');
+      });
+      await checkRequirement('UI-FRQ-19', async () => {
+        await tool(page, 'paste').click();
+        await expect(page.locator('body')).toHaveAttribute('data-read', 'pending');
+        await page.clock.pauseAt(deadline + 500);
+        await expect(writing).toHaveAttribute('aria-readonly', 'true');
+        await page.evaluate(() => window.dispatchEvent(new Event('allow-paste')));
+        await expect(writing).toHaveText('one two');
+        expect(plain((await storedRecord(page)).attempt.responses.A.paragraphs)).toBe('one two');
+      });
+    });
+
   test('the special-characters popover inserts at the caret and returns focus', { tag: ['@UI-FRQ-08', '@UI-FRQ-09', '@DEC-62'] }, async ({ page, appUrl, shot }) => {
     await openLab(page, appUrl);
     const writing = box(page);
@@ -445,9 +527,19 @@ test.describe('response editor', () => {
       // By keyboard: open with the chord, move in the grid, choose with Enter.
       await page.keyboard.press('Control+Shift+Slash');
       await expect(picker).toBeVisible();
-      await expect(picker.locator('.SymbolPicker__glyph').first()).toBeFocused();
+      const first = picker.locator('.SymbolPicker__glyph').first();
+      await expect(first).toBeFocused();
+      await first.hover();
       await page.keyboard.press('ArrowRight');
+      const registered = picker.getByRole('button', { name: 'Registered sign' });
+      await expect(registered).toBeFocused();
+      // A stationary pointer can re-enter after the grid lays out or scrolls in WebKit.
+      await first.dispatchEvent('mouseenter');
       await expect(picker.locator('.SymbolPicker__name')).toHaveText('Registered sign');
+      await expect(picker.getByRole('status')).toContainText('U+00AE');
+      await expect(registered).toHaveAccessibleDescription('U+00AE');
+      await page.mouse.move(0, 0);
+      await expect(picker.getByRole('status')).toContainText('Registered sign');
       await page.keyboard.press('Enter');
       await expect(writing).toBeFocused();
       await expect.poll(async () => plain(await readRuns(stored(page)))).toBe('aα!®b');
@@ -554,6 +646,112 @@ test.describe('response editor', () => {
     await shot('caption-save-recovered', page.locator('#part-A'));
   });
 
+  test('a stored attempt missing its phase cannot prevent startup', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await waitSaved(page);
+    const key = await page.evaluate(() => Object.keys(localStorage).find(key => key.startsWith('apcy:v1:attempt:'))!);
+    // Corrupt just the phase, after the old page's lifecycle flush and before the lab reads storage.
+    await page.addInitScript(key => {
+      const record = JSON.parse(localStorage.getItem(key)!);
+      delete record.snapshot.phase;
+      localStorage.setItem(key, JSON.stringify(record));
+    }, key);
+    await page.reload();
+    await expect(box(page)).toBeEditable();
+    await expect(page.locator('#lab-phase')).toHaveText('question');
+    await waitSaved(page);
+    expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).snapshot, key)).not.toHaveProperty('phase');
+    expect(await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('apcy:v1:attempt:')))).toHaveLength(2);
+  });
+
+  test('another window takes ownership, locks both boxes and leaves keyboard Copy available',
+    { tag: ['@DEC-58', '@UI-KEY-21'] }, async ({ page, appUrl, context, shot }) => {
+      await openLab(page, appUrl);
+      await box(page).click();
+      await page.keyboard.type('original');
+      await waitSaved(page);
+      const owner = await context.newPage();
+      await openLab(owner, appUrl);
+      await expect(box(owner)).toHaveText('original');
+      await checkRequirement('DEC-58', async () => {
+        await expect(page.locator('#lab-save-status')).toHaveText('superseded');
+        for (const part of ['A', 'B']) {
+          await expect(caption(page, part)).toHaveText(text.saveSuperseded);
+          await expect(caption(page, part)).toHaveAttribute('data-state', 'superseded');
+          await expect(box(page, part)).toHaveAttribute('contenteditable', 'false');
+          await expect(tool(page, 'paste', part)).toHaveAttribute('aria-disabled', 'true');
+        }
+        await box(owner).click();
+        await owner.keyboard.press('End');
+        await owner.keyboard.type(' updated');
+        await waitSaved(owner);
+        await scriptedPaste(box(page), { 'text/plain': 'stale' });
+        await expect(stored(page)).toHaveText('original');
+        expect(plain((await storedRecord(page)).attempt.responses.A.paragraphs)).toBe('original updated');
+      });
+      await page.bringToFront();
+      await shot('caption-superseded', page.locator('#part-A'));
+      await checkRequirement('UI-KEY-21', async () => {
+        await tool(page, 'bold').focus();
+        await page.keyboard.press('Tab');
+        await expect(box(page)).toBeFocused();
+        await page.keyboard.press('Control+a');
+        expect(await page.evaluate(() => getSelection()?.getRangeAt(0).toString())).toBe('original');
+        await expect(tool(page, 'copy')).not.toHaveAttribute('aria-disabled', 'true');
+        await page.evaluate(() => {
+          const copied: string[] = [];
+          document.addEventListener('copy', event => {
+            copied.push(event.clipboardData!.getData('text/plain'));
+            document.body.dataset.copied = JSON.stringify(copied);
+          });
+        });
+        await page.keyboard.press('Control+c');
+        await expect(page.locator('body')).toHaveAttribute('data-copied', '["original"]');
+        await page.keyboard.press('Control+x');
+        await expect(box(page)).toHaveText('original');
+        await page.keyboard.press('Alt+F10');
+        await expect(tool(page, 'bold')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(box(page)).toBeFocused();
+      });
+      await owner.close();
+    });
+
+  for (const source of ['DOM mutation', 'keyboard input']) {
+    test(`pagehide saves a pending ${source} one millisecond before expiry`,
+      { tag: ['@DEC-58', '@UI-FRQ-19'] }, async ({ page, appUrl }) => {
+        await page.clock.install({ time: new Date('2026-12-17T09:00:00Z') });
+        await openLab(page, appUrl);
+        const writing = box(page);
+        await writing.click();
+        await page.keyboard.type('kept');
+        const { deadline } = (await storedRecord(page)).attempt.sections.II.timer;
+        await page.clock.pauseAt(deadline - 1);
+        await writing.evaluate((element, source) => {
+          const hide = () => {
+            window.dispatchEvent(new Event('pagehide'));
+            const key = Object.keys(localStorage).find(key => key.startsWith('apcy:v1:attempt:'))!;
+            const snapshot = JSON.parse(localStorage.getItem(key)!).snapshot;
+            element.setAttribute('data-at-hide', snapshot.attempt.responses.A.paragraphs[0].runs[0].text);
+          };
+          if (source === 'DOM mutation') {
+            element.querySelector('p')!.firstChild!.textContent += '한';
+            hide();
+          } else element.addEventListener('input', hide, { once: true });
+        }, source);
+        if (source === 'keyboard input') await page.keyboard.press('z');
+        const expected = source === 'DOM mutation' ? 'kept한' : 'keptz';
+        await checkRequirement('UI-FRQ-19', async () => {
+          await page.clock.runFor(251);
+          await expect(page.locator('#lab-phase')).toHaveText('finished');
+          expect(await writing.getAttribute('data-at-hide')).toBe(expected);
+          await expect(writing).toHaveText(expected);
+          await expect(stored(page)).toHaveText(expected);
+          expect(plain((await storedRecord(page)).attempt.responses.A.paragraphs)).toBe(expected);
+        });
+      });
+  }
+
   test('at time-up pending input is kept and the box becomes read-only', { tag: ['@DEC-58', '@UI-FRQ-19'] }, async ({ page, appUrl, shot }) => {
     await page.clock.install({ time: new Date('2026-12-17T09:00:00Z') });
     await openLab(page, appUrl);
@@ -601,11 +799,22 @@ test.describe('response editor', () => {
       await scriptedPaste(writing, { 'text/plain': 'x'.repeat(19_999) });
       await expect.poll(async () => plain(await readRuns(stored(page))).length).toBe(19_999);
       await page.keyboard.type('y');
+      const limit = t('editorLimit', { limit: '20,000' });
+      await writing.evaluate(element => element.addEventListener('keyup', () => {
+        element.setAttribute('data-notice-at-keyup', document.querySelector('#part-A-notice')!.textContent!);
+      }));
+      for (const key of ['w', 'q', 'Enter']) {
+        await page.keyboard.press(key);
+        expect(await writing.getAttribute('data-notice-at-keyup')).toBe(limit);
+        await expect(page.locator('#part-A-notice')).toHaveText(limit);
+        expect(plain(await readRuns(stored(page))).length).toBe(20_000);
+        expect(await readRuns(writing)).toEqual(await readRuns(stored(page)));
+      }
+      await page.keyboard.press('Backspace');
+      await expect(page.locator('#part-A-notice')).toBeEmpty();
       await scriptedPaste(writing, { 'text/plain': 'zz' });
-      await expect(page.locator('#part-A-notice')).toHaveText(t('editorLimit', { limit: '20,000' }));
-      expect(plain(await readRuns(stored(page))).length).toBe(20_000);
-      await page.keyboard.type('w');
-      expect(plain(await readRuns(stored(page))).length).toBe(20_000);
+      await expect(page.locator('#part-A-notice')).toHaveText(limit);
+      expect(plain(await readRuns(stored(page))).length).toBe(19_999);
     });
   });
 

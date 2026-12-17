@@ -36,10 +36,13 @@ The results view (B3.7) draws a stored response with `<ResponseView doc={attempt
   `vertical-align` super or sub) become the mark; every other style, links, images, lists, tables and headings become
   plain paragraphs. A `<br>` inside a block becomes a paragraph break. Plain text keeps each line as a paragraph,
   blank ones included. Control characters other than tab are removed.
+  Paste ignores ProseMirror's structural clipboard metadata. If the HTML yields no usable text, the editor tries
+  the plain-text version. With neither format usable, the selection stays intact.
   The page policy (`style-src 'self'`) leaves `element.style` empty even in ProseMirror's detached parsing document,
   so style attributes are read as text before parsing ([`clipboard.ts`](../../app/src/editor/clipboard.ts)).
 - **Limit.** 20,000 characters per part, counting one per paragraph break, as the engine counts (ADR 0001 section 5,
-  DEC-56). Input that would pass it is refused whole and a notice under the box says so.
+  DEC-56). Input that would pass it is refused whole. The notice stays through key release and repeated refusals
+  and clears on the next accepted edit.
 - **Indent.** The toolbar indents every paragraph the selection touches by one level. There is no outdent function in
   the spec's twelve, so Backspace at the start of an indented paragraph removes one level. Enter keeps the level.
 - **No automatic help.** `spellcheck="false"`, `autocorrect="off"`, `autocapitalize="off"`, `autocomplete="off"`,
@@ -47,13 +50,14 @@ The results view (B3.7) draws a stored response with `<ResponseView doc={attempt
 - **Read-only.** The box is editable only while Section II is running in its working view and the window is not
   read-only. At time-up (or when another window takes over) the binding switches it off, the toolbar is disabled
   except Copy, and the caption says the response can no longer be changed. An edit the engine refuses is rolled back
-  to the stored response.
+  to the stored response. Tab still reaches the box. Ctrl+A (Cmd+A on macOS) selects only that response for Copy.
 - **Saving.** The caption reads "Your response saves automatically." (DEC-58). While `attachStorage` reports `failed`
   it becomes a warning, and it returns once a write succeeds. `unavailable` and `superseded` have their own warnings.
   The binding flushes storage when the box loses focus.
-- **Time-up.** Each keystroke is dispatched at once, so nothing waits in the editor. The shell's ticker must call
-  `commitResponseInput()` before each `tick` and before any lock or screen change; it reads an unfinished IME
-  composition into the engine while the engine still accepts it. The lab does this.
+- **Time-up.** The lab calls `commitResponseInput()` before ticking and before storage handles page lifecycle events.
+  This drains pending DOM mutations, including unfinished composition input, even before the browser delivers its
+  mutation notifications. The engine checks the clock on each edit. It accepts edits before the deadline and
+  rejects edits first observed at or after it. The Section II screen must also commit before a lock or screen change.
 
 ## Keys
 
@@ -78,7 +82,9 @@ The special-character picker opens under its button. Its category dropdown offer
 Latin, Mathematical, Arrows and Text. The grid's arrow keys move by cell and by row, Home and End move along the
 row, and Ctrl+Home and Ctrl+End reach the ends. Enter, Space or a click inserts the glyph at the saved caret, closes
 the picker and returns focus to the box. Escape or a click elsewhere closes it without inserting. The footer names
-the pointed-at or focused glyph and its code point. Every glyph is inside the ranges of the vendored reading or
+the pointed-at or focused glyph and its code point. Keyboard navigation takes precedence until the pointer moves.
+The footer announces changes and each button has its code point as its accessible description.
+Every glyph is inside the ranges of the vendored reading or
 symbol face ([`symbols.test.ts`](../../app/src/text/symbols.test.ts)).
 
 ## Clipboard and context menu per webview
@@ -86,18 +92,20 @@ symbol face ([`symbols.test.ts`](../../app/src/text/symbols.test.ts)).
 The ruling: cut, copy and paste are the webview's own commands from the keyboard and from the native editing menu,
 so each runs exactly once through ProseMirror's clipboard handlers, which write and read the reduced content. The
 toolbar's Cut and Copy run the same native command (`execCommand`) and fall back to the asynchronous clipboard. The
-toolbar's Paste can only use the asynchronous clipboard. Where the webview refuses it, nothing is inserted and the
+toolbar's Paste can only use the asynchronous clipboard. A delayed Cut or Paste can change the answer only while
+the same editor, document and selection are still editable. A Cut that has already copied its text leaves the
+answer intact if the selection changes while permission is pending. Where the webview refuses Paste, nothing is inserted and the
 notice under the box names the keyboard chord (DEC-63). The box carries `data-native-context-menu="true"`, and its
 `contextmenu` events are not cancelled. The shell's suppression (ADR 0002 section 3, B0.7) must exempt it, so the
 context menu inside the box is the webview's native editing menu. Outside the box the shell suppresses it.
 
 | Engine | Keyboard cut, copy, paste | Toolbar Cut, Copy | Toolbar Paste | Context menu in the box | Evidence |
 |---|---|---|---|---|---|
-| Chromium 1.66 (Playwright, Linux) | work, once each | work | works once clipboard-read is granted; refused without it, and the notice shows | not cancelled by the page | `e2e/editor.spec.ts` |
-| WebKit (Playwright, Linux) | work, once each | work | refused; the notice shows | not cancelled by the page | `e2e/editor.spec.ts` |
-| WebKitGTK (Tauri, Linux) | unverified | unverified | unverified; expected refused, as WebKit | unverified: expected editing items (Cut, Copy, Paste, Delete, Select All); spelling items absent with spell-check off | B0.7 desktop smoke |
-| WebView2 (Tauri, Windows) | unverified | unverified | unverified; may prompt for permission | unverified | B0.7 desktop smoke |
-| WKWebView (Tauri, macOS) | unverified; Edit menu acts once, including undo (history handles `historyUndo` input events) | unverified | unverified; expected a system paste prompt | unverified | B0.8 checklist |
+| Chromium 160.0.8195.19 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | works with clipboard-read granted | not cancelled by the page | `e2e/editor.spec.ts` |
+| WebKit 27.2 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | refused, with notice | not cancelled by the page | `e2e/editor.spec.ts` |
+| WebKitGTK (Tauri, Linux) | pending | pending | pending | pending | B0.7 desktop smoke |
+| WebView2 (Tauri, Windows) | pending | pending | pending | pending | B0.7 desktop smoke |
+| WKWebView (Tauri, macOS) | pending, including Edit menu shortcuts and undo exactly once | pending | pending | pending | B0.8 checklist |
 
 Playwright's WebKit is not desktop evidence (ADR 0002 section 7). The three desktop rows stay open until the desktop
 smoke and the macOS checklist record them.

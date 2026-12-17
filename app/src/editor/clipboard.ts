@@ -13,6 +13,15 @@ import { schema } from './schema';
  */
 const SEPARATOR = '\u2028';
 
+/**
+ * ProseMirror reads data-pm-slice before calling the schema parser. Foreign open depths, wrappers and JSON
+ * context can bypass sibling normalization or throw there. Encode the first hyphen: HTML decodes it in
+ * literal text and values, but not in attribute names. No clipboard data can supply a structural context.
+ */
+export function ignoreSliceMetadata(html: string): string {
+  return html.replace(/data-pm-slice/gi, name => name.replace('-', '&#45;'));
+}
+
 const INLINE = /^(?:A|ABBR|B|BDI|BDO|BIG|CITE|CODE|DATA|DFN|EM|FONT|I|KBD|MARK|Q|S|SAMP|SMALL|SPAN|STRIKE|STRONG|SUB|SUP|TIME|TT|U|VAR)$/;
 
 /** A break that ends its block (ProseMirror's own copies end blocks this way) stands for nothing. */
@@ -69,6 +78,10 @@ function stylesToElements(root: Element): void {
 class ResponseParser extends SchemaParser {
   parseSlice(dom: globalThis.Node, options?: ParseOptions): Slice {
     if ('querySelectorAll' in dom) {
+      // Preserve repeated spaces and tabs in our copies without trusting their structural metadata.
+      if ((dom as Element).firstElementChild?.hasAttribute('data&#45;pm-slice')) {
+        options = { ...options, preserveWhitespace: true };
+      }
       stylesToElements(dom as Element);
       for (const br of Array.from((dom as Element).querySelectorAll('br'))) {
         if (!endsBlock(br)) br.replaceWith(br.ownerDocument.createTextNode(SEPARATOR));

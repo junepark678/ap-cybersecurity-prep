@@ -18,11 +18,13 @@ export function SymbolPicker({ onChoose, onDismiss }: { onChoose: (char: string)
   const [category, setCategory] = useState<SymbolCategory>('all');
   const [active, setActive] = useState(0);
   const [pointed, setPointed] = useState<Glyph | null>(null);
+  const [gridFocused, setGridFocused] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
   const select = useRef<HTMLSelectElement>(null);
   const glyphs = symbolsIn(category);
   const focusCell = (index: number) => {
     const at = Math.max(0, Math.min(glyphs.length - 1, index));
+    setPointed(null);
     setActive(at);
     grid.current?.querySelectorAll<HTMLButtonElement>('.SymbolPicker__glyph')[at]?.focus();
   };
@@ -42,7 +44,9 @@ export function SymbolPicker({ onChoose, onDismiss }: { onChoose: (char: string)
     if (document.activeElement === select.current) focusCell(active);
     else select.current?.focus();
   };
-  const shown = pointed ?? null;
+  // WebKit can send another mouseenter under a stationary pointer when focus scrolls the grid.
+  // Only pointer movement should override keyboard navigation.
+  const shown = pointed ?? (gridFocused ? glyphs[active] : null);
   return <div class="SymbolPicker" onKeyDown={onKeyDown}>
     <Popover placement="below" label={text.symbolsTitle} onDismiss={onDismiss}>
       <div class="SymbolPicker__head">
@@ -56,16 +60,17 @@ export function SymbolPicker({ onChoose, onDismiss }: { onChoose: (char: string)
         </label>
       </div>
       <div ref={grid} class="SymbolPicker__grid" role="group" aria-label={t('symbolsGrid', { category: symbolCategoryNames[category] })}
-        onKeyDown={onGridKey} onMouseLeave={() => setPointed(null)}>
+        onKeyDown={onGridKey} onPointerLeave={() => setPointed(null)} onFocusOut={() => setGridFocused(false)}>
         {glyphs.map((glyph, index) => <button key={glyph.char} type="button" tabIndex={index === active ? 0 : -1}
           class={classes('SymbolPicker__glyph', shown?.char === glyph.char && 'is-pointed')} aria-label={glyph.name}
-          data-code={codePoint(glyph.char)}
-          onMouseEnter={() => setPointed(glyph)} onFocus={() => { setActive(index); setPointed(glyph); }}
+          data-code={codePoint(glyph.char)} aria-description={codePoint(glyph.char)}
+          onPointerMove={() => setPointed(glyph)}
+          onFocus={() => { setActive(index); setGridFocused(true); setPointed(null); }}
           onClick={() => onChoose(glyph.char)}>
           <span aria-hidden="true">{glyph.char}</span>
         </button>)}
       </div>
-      <p class="SymbolPicker__footer" aria-hidden="true">
+      <p class="SymbolPicker__footer" role="status" aria-atomic="true">
         {shown ? <>
           <span class="SymbolPicker__name">{shown.name}</span>
           <span class="SymbolPicker__code">{codePoint(shown.char)}</span>

@@ -140,7 +140,54 @@ describe('the editable box', () => {
     editor = createResponseEditor(host, { doc, label: 'Part A response', onChange: d => changes.push(d), ...extra });
     return editor;
   };
-  afterEach(() => { editor?.destroy(); host?.remove(); });
+  afterEach(() => { editor?.destroy(); host?.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+  function delayClipboard() {
+    let resolveRead!: (text: string) => void, resolveWrite!: () => void;
+    const readText = () => new Promise<string>(resolve => { resolveRead = resolve; });
+    const writeText = vi.fn(() => new Promise<void>(resolve => { resolveWrite = resolve; }));
+    const clipboard = { readText, writeText };
+    vi.stubGlobal('ClipboardEvent', Event); // jsdom lacks the event created by EditorView.pasteText.
+    vi.spyOn(window, 'navigator', 'get').mockReturnValue({ clipboard } as unknown as Navigator);
+    return { resolveRead: (text: string) => resolveRead(text), resolveWrite: () => resolveWrite(), writeText };
+  }
+
+  it.each(['unchanged', 'moved', 'replaced', 'locked', 'destroyed'])('only cuts the copied selection after permission (%s)', async scenario => {
+    mount();
+    editor.insertText('one two');
+    editor.focus();
+    const node = editor.dom.querySelector('p')!.firstChild!;
+    const select = (from: number, to: number) => {
+      window.getSelection()!.setBaseAndExtent(node, from, node, to);
+      editor.commit();
+    };
+    select(4, 7);
+    const { resolveWrite, writeText } = delayClipboard();
+    const operation = editor.clipboard('cut');
+    expect(writeText).toHaveBeenCalledWith('two');
+    if (scenario === 'moved') select(0, 3);
+    if (scenario === 'replaced') editor.setDoc(formatted);
+    if (scenario === 'locked') editor.setEditable(false);
+    if (scenario === 'destroyed') editor.destroy();
+    resolveWrite();
+    await operation;
+    expect(changes.map(responseText)).toEqual(scenario === 'unchanged' ? ['one two', 'one '] : ['one two']);
+  });
+
+  it.each(['unchanged', 'edited', 'locked', 'reopened', 'destroyed'])('discards stale toolbar Paste results (%s)', async scenario => {
+    mount();
+    editor.insertText('kept');
+    const { resolveRead } = delayClipboard();
+    const operation = editor.clipboard('paste');
+    if (scenario === 'edited') editor.insertText('!');
+    if (scenario === 'locked' || scenario === 'reopened') editor.setEditable(false);
+    if (scenario === 'reopened') editor.setEditable(true);
+    if (scenario === 'destroyed') editor.destroy();
+    resolveRead('paste');
+    await operation;
+    expect(changes.map(responseText)).toEqual(scenario === 'unchanged' ? ['kept', 'keptpaste'] :
+      scenario === 'edited' ? ['kept', 'kept!'] : ['kept']);
+  });
 
   it('switches off spell-check, autocorrect and automatic capitals, and names itself', () => {
     const dom = mount().dom;

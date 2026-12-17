@@ -5,7 +5,7 @@ import type { MarkType, Node as PMNode, Slice } from 'prosemirror-model';
 import { EditorState, Plugin, TextSelection, type Command, type Transaction } from 'prosemirror-state';
 import { EditorView } from 'prosemirror-view';
 import type { Mark, ResponseDoc } from '../contracts/session';
-import { clipboardParser, parsePlainText, splitLines } from './clipboard';
+import { clipboardParser, ignoreSliceMetadata, parsePlainText, splitLines } from './clipboard';
 import { cleanText, docLength, fromResponseDoc, toResponseDoc } from './convert';
 import { MAX_INDENT, MAX_LENGTH, schema } from './schema';
 
@@ -150,7 +150,7 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
   });
 
   const attributes: Record<string, string> = {
-    class: 'ResponseText ResponseEditor__text',
+    class: 'ResponseText ResponseEditor__text', tabindex: '0',
     role: 'textbox', 'aria-multiline': 'true',
     // DEC-57 and UI-FRQ-11: no spell-check, autocorrection, automatic capitalization or substitutions.
     spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off', autocomplete: 'off', translate: 'no',
@@ -172,8 +172,19 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     attributes: () => ({ ...attributes, 'aria-readonly': editable ? 'false' : 'true' }),
     editable: () => editable,
     clipboardParser,
+    transformPastedHTML: ignoreSliceMetadata,
     clipboardTextParser: (text, $context) => parsePlainText(text, $context),
     transformPasted: (slice: Slice) => splitLines(slice),
+    handlePaste(view, event, slice) {
+      // A discarded image or empty paragraph would otherwise replace the selection with nothing.
+      const text = slice.content.textBetween(0, slice.content.size);
+      if (text.trim()) return false;
+      const data = event.clipboardData;
+      if (!data?.getData('text/html')) return !text && slice.content.childCount < 2;
+      const plain = data.getData('text/plain');
+      if (plain) view.pasteText(plain);
+      return true;
+    },
     dispatchTransaction(tr: Transaction) {
       const before = view.state;
       view.updateState(view.state.apply(tr));
@@ -181,10 +192,46 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
       notify();
     },
     handleDOMEvents: {
+      keydown(view, event) {
+        // ProseMirror disables its keymaps in a read-only view. Keep Select All scoped to this answer
+        // so native Copy never includes the rest of the exam page.
+        if (editable || event.isComposing || event.shiftKey) return false;
+        if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'a') {
+          event.preventDefault();
+          view.dom.ownerDocument.getSelection()?.selectAllChildren(view.dom);
+          const { doc, tr } = view.state;
+          view.dispatch(tr.setSelection(TextSelection.create(doc, 1, doc.content.size - 1)));
+          return true;
+        }
+        if (event.altKey && event.key === 'F10' && !event.ctrlKey && !event.metaKey) {
+          event.preventDefault();
+          options.onRequest?.('toolbar');
+          return true;
+        }
+        return false;
+      },
       focus: () => { notify(); return false; },
       blur: () => { notify(); options.onBlur?.(); return false; }
     }
   });
+
+  function focus() {
+    if (!editable) view.dom.focus();
+    view.focus();
+  }
+
+  function commit() {
+    // prosemirror-view 1.44 only drains ordinary pending MutationRecords with always=true.
+    // The no-argument call just brings forward a scheduled, delayed flush.
+    (view as unknown as { domObserver: { forceFlush(always: boolean): void } }).domObserver.forceFlush(true);
+  }
+
+  // While clipboard permission is pending, selection, document and lock changes all replace the state.
+  function stillCurrent(state: EditorState) {
+    if (view.isDestroyed || !editable) return false;
+    commit();
+    return view.state === state;
+  }
 
   function selectedText(): string {
     const { from, to } = view.state.selection;
@@ -194,14 +241,15 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
   async function writeClipboard(cut: boolean): Promise<ClipboardOutcome> {
     if (view.state.selection.empty) return 'empty';
     // The native command runs ProseMirror's own copy handler, which writes the reduced HTML and plain text.
-    view.focus();
+    focus();
     let done = false;
     try { done = view.dom.ownerDocument.execCommand(cut ? 'cut' : 'copy'); } catch { done = false; }
     if (done) return 'done';
     const clipboard = view.dom.ownerDocument.defaultView?.navigator.clipboard;
     if (!clipboard?.writeText) return 'blocked';
+    const state = view.state;
     try { await clipboard.writeText(selectedText()); } catch { return 'blocked'; }
-    if (cut && editable) view.dispatch(view.state.tr.deleteSelection().scrollIntoView().setMeta('uiEvent', 'cut'));
+    if (cut && stillCurrent(state)) view.dispatch(state.tr.deleteSelection().scrollIntoView().setMeta('uiEvent', 'cut'));
     return 'done';
   }
 
@@ -209,6 +257,7 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     if (!editable) return 'empty';
     const clipboard = view.dom.ownerDocument.defaultView?.navigator.clipboard;
     if (!clipboard) return 'blocked';
+    const state = view.state;
     let html = '', text = '';
     try {
       if (clipboard.read) {
@@ -221,14 +270,19 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
       }
     } catch {
       // Permission refused, no user activation, or a webview without the API.
+      if (!stillCurrent(state)) return 'empty';
       if (!clipboard.readText) return 'blocked';
       try { text = await clipboard.readText(); } catch { return 'blocked'; }
     }
-    if (!html && !text) return 'empty';
+    if ((!html && !text) || !stillCurrent(state)) return 'empty';
     view.focus();
     // ProseMirror's own paste path: the same parser, schema reduction and character limit as Ctrl+V.
-    if (html) view.pasteHTML(html);
-    else view.pasteText(text);
+    if (html) {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData('text/html', html);
+      clipboardData.setData('text/plain', text);
+      view.pasteHTML(html, new ClipboardEvent('paste', { clipboardData }));
+    } else view.pasteText(text);
     return 'done';
   }
 
@@ -266,11 +320,7 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
       view.dispatch(tr);
       return view.state.doc === tr.doc;
     },
-    focus: () => view.focus(),
-    commit() {
-      // DOMObserver.forceFlush reads mutations the browser has made but not yet reported.
-      (view as unknown as { domObserver?: { forceFlush(): void } }).domObserver?.forceFlush();
-    },
+    focus, commit,
     status() {
       const { state } = view;
       const marks = Object.fromEntries(MARK_ACTIONS.map(name => [name, markActive(state, schema.marks[name])])) as Record<Mark, boolean>;

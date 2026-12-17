@@ -30,6 +30,7 @@ export interface EditorHandle {
 export interface EditorEvents {
   onRequest(request: 'symbols' | 'toolbar'): void;
   onRefused(reason: 'limit'): void;
+  onAccepted(): void;
 }
 /** Creates the editable box inside `host`; called once per mount. */
 export type MountEditor = (host: HTMLElement, events: EditorEvents, names: { labelledBy: string; describedBy: string }) => EditorHandle;
@@ -114,15 +115,16 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     setPicker(null);
     if (refocus) handle.current?.focus();
   };
-  const events = useRef<EditorEvents>({ onRequest: () => undefined, onRefused: () => undefined });
-  events.current.onRequest = request => (request === 'symbols' ? openPicker() : focusToolbar());
-  events.current.onRefused = () => setNotice({ kind: 'limit' });
+  const onRequest = useRef<EditorEvents['onRequest']>(() => undefined);
+  onRequest.current = request => (request === 'symbols' ? openPicker() : focusToolbar());
 
   useLayoutEffect(() => {
     if (!host.current) return;
     const created = mount(host.current, {
-      onRequest: request => events.current.onRequest(request),
-      onRefused: reason => events.current.onRefused(reason)
+      onRequest: request => onRequest.current(request),
+      onRefused: () => setNotice({ kind: 'limit' }),
+      // Native input also fires for changes ProseMirror rejects. Only an accepted edit clears the warning.
+      onAccepted: () => setNotice(null)
     }, { labelledBy: ids.label, describedBy: `${ids.caption} ${ids.notice}` });
     created.dom.id = ids.box;
     handle.current = created;
@@ -149,10 +151,10 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     if (!editor) return;
     if (fn === 'toolbar') { focusToolbar(); return; }
     if (fn === 'symbols') { if (picker) closePicker(true); else openPicker(); return; }
-    setNotice(null);
+    setNotice(previous => previous?.kind === 'clipboard' ? null : previous);
     if (fn === 'cut' || fn === 'copy' || fn === 'paste') {
       const outcome = await editor.clipboard(fn);
-      if (outcome === 'blocked') setNotice({ kind: 'clipboard', fn });
+      if (editor === handle.current && outcome === 'blocked') setNotice({ kind: 'clipboard', fn });
       return;
     }
     editor.run(fn);
@@ -199,7 +201,7 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     notice?.kind === 'clipboard' ? t('clipboardBlocked', { name: NAMES[notice.fn], chord: keys.display[notice.fn]! }) : '';
 
   return <div ref={root} class={classes('ResponseEditor', !editable && status && 'ResponseEditor--locked')} id={id}
-    onKeyDownCapture={onKeyDownCapture} onInput={() => setNotice(null)}
+    onKeyDownCapture={onKeyDownCapture}
     onFocusOut={event => { if (!root.current?.contains(event.relatedTarget as Node | null)) armed.current = false; }}>
     <div class="ResponseEditor__head">
       <span class="ResponseEditor__label" id={ids.label}>{label}</span>

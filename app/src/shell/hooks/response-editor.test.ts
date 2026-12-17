@@ -10,7 +10,7 @@ beforeAll(() => {
   Range.prototype.getBoundingClientRect = () => rect;
 });
 
-const events = { onRequest: () => undefined, onRefused: () => undefined };
+const events = { onRequest: () => undefined, onRefused: () => undefined, onAccepted: () => undefined };
 const names = { labelledBy: 'label', describedBy: 'caption' };
 let host: HTMLElement;
 afterEach(() => host?.remove());
@@ -55,6 +55,24 @@ describe('response editor binding', () => {
     expect(handle.insertText('late')).toBe(false);
     expect(textOf(run)).toBe('last second');
     handle.destroy();
+  });
+
+  it.each([-1, 0])('reconciles an unreported DOM edit at deadline offset %i ms', offset => {
+    const { run, handle } = setup();
+    try {
+      handle.insertText('kept');
+      run.clock.advance(run.attempt().sections.II.remainingSeconds! * 1000 + offset);
+      // Before MutationObserver has had a chance to deliver the last character.
+      handle.dom.querySelector('p')!.firstChild!.textContent += '한';
+      commitResponseInput();
+      const expected = offset < 0 ? 'kept한' : 'kept';
+      expect(textOf(run)).toBe(expected);
+      run.advance(-offset);
+      expect(run.phase().kind).toBe('finished');
+      expect(handle.dom.textContent).toBe(expected);
+      expect(textOf(run)).toBe(expected);
+      expect(handle.status().editable).toBe(false);
+    } finally { handle.destroy(); }
   });
 
   it('rolls an edit the engine refuses back to the stored response', () => {

@@ -21,7 +21,7 @@
     border: 1px solid var(--colour-chip); border-radius: var(--focus-radius);
     font-family: var(--font-reading); font-size: 18px; line-height: 1; text-align: center;
   }
-  .SymbolPicker__glyph:hover, .SymbolPicker__glyph.is-pointed { background: var(--colour-hover); }
+  .SymbolPicker__glyph.is-pointed { background: var(--colour-hover); }
   .SymbolPicker__glyph:active { background: var(--colour-pressed); }
   .SymbolPicker__glyph:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
   .SymbolPicker__footer {
