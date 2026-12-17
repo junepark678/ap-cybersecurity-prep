@@ -5,33 +5,39 @@ title: Bakery equipment inventory
 kind: table
 blocks:
 - type: paragraph
-  text: Goldfinch Bay Bakery is reviewing its equipment. The packing station at 10.55.7.21 needs access
-    to the reading service at 10.55.7.30. A proposed local detector needs at least 12 MB of free memory
-    and 5% spare processing capacity.
+  text: Goldfinch Bay Bakery is reviewing its equipment. The packing station at 10.55.7.21
+    uses the services at 10.55.7.30. The host firewall applies the first matching rule.
+    A proposed local detector needs at least 12 MB of free memory and at least 5% spare
+    processing capacity.
 - type: table
   caption: Equipment
   columns:
   - Device
   - Function
+  - Address
   - Free memory
   - Spare processing
   rows:
   - - '1'
     - Laptop for staff reports
-    - 800 MB
+    - 10.55.7.22
+    - 80 MB
     - 20%
   - - '2'
     - Server for order records
-    - 400 MB
-    - 15%
-  - - '3'
-    - Networked oven with a built-in controller
+    - 10.55.7.23
     - 8 MB
     - 12%
+  - - '3'
+    - Networked oven with a built-in controller
+    - 10.55.7.30
+    - 16 MB
+    - 8%
   - - '4'
     - Desktop for package labels
-    - 300 MB
-    - 18%
+    - 10.55.7.21
+    - 12 MB
+    - 5%
 - type: table
   caption: Services at 10.55.7.30
   columns:

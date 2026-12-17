@@ -15,8 +15,9 @@ stimulus:
   ref: exam-5-s02
 stem:
 - type: paragraph
-  text: For anomaly detection the team needs a steady baseline with one traffic type and counts within
-    two of 30 each minute. Which sample best meets both conditions?
+  text: An analyst concluded that traffic for a single service was steady enough to establish an
+    anomaly detection baseline. The expected rate was 30 requests per minute with a tolerance of
+    2 in either direction. Which sample best supports that conclusion over the full three minutes?
 options:
   A:
   - type: paragraph
@@ -48,10 +49,10 @@ misconception_tags:
 explanation:
 - type: paragraph
   text: A clean baseline also needs consistency. Sample 43 contains mail throughout, with counts of
-    29, 31 and 30. Sample 42 changes type, sample 41 exceeds the count tolerance and sample 44 does
+    28, 31 and 30. Sample 42 changes type, sample 41 exceeds the count tolerance and sample 44 does
     both.
 difficulty: medium
-est_seconds: 65
+est_seconds: 70
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -63,6 +64,6 @@ scenario: sorting-switch-traffic
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.baseline-sample
 bank: exam
