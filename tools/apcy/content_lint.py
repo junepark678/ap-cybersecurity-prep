@@ -53,7 +53,7 @@ from apcy.content_text import (
     visible_length,
 )
 from apcy.schemas import schema_errors
-from apcy.study import STUDY_PATHS, guide_artifacts, guide_files
+from apcy.study import DRILL_PATHS, STUDY_PATHS, guide_artifacts, guide_files
 from apcy.yamlio import LoadError, load_yaml
 
 REGISTRY = "registry/scenarios.yaml"
@@ -399,7 +399,7 @@ LEAK_NAMES = {
 def scenario_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFile, list[Segment]]]:
     for item, data in load_content(content_files(root), root, errors):
         yield item, content_segments(item.kind, data)
-    for directory in STUDY_PATHS:
+    for directory in (*STUDY_PATHS, *DRILL_PATHS):
         guides = root / directory
         for path in guide_files(guides):
             try:
@@ -444,28 +444,33 @@ def check_registry(root: Path | None = None) -> int:
                 errors.extend(
                     ownership_errors(registry, item.namespace, artifact, relative, segment)
                 )
-            text = scan_text(segment.text)
-            for leak in leaks:
-                if leak.namespace == item.namespace:
-                    continue
-                regions = ((0, len(text)),)
-                if leak.code_only and segment.ctx not in (CODE, LOG):
-                    regions = segment.inline_code
-                for match in (
-                    hit
-                    for left, right in regions
-                    for hit in leak.pattern.finditer(text[left:right])
-                ):
-                    errors.append(
-                        where(
-                            relative,
-                            match.group(0),
-                            f"{LEAK_NAMES[leak.category]} belongs to namespace "
-                            f"{leak.namespace}, not {item.namespace}",
-                            segment.field,
-                        )
-                    )
+            errors.extend(leak_errors(leaks, item.namespace, relative, segment))
     return report(errors)
+
+
+def leak_errors(leaks: list[Leak], namespace: str, relative: str, segment: Segment) -> list[str]:
+    """Names another namespace owns that appear in this segment."""
+    errors = []
+    text = scan_text(segment.text)
+    for leak in leaks:
+        if leak.namespace == namespace:
+            continue
+        regions = ((0, len(text)),)
+        if leak.code_only and segment.ctx not in (CODE, LOG):
+            regions = segment.inline_code
+        for match in (
+            hit for left, right in regions for hit in leak.pattern.finditer(text[left:right])
+        ):
+            errors.append(
+                where(
+                    relative,
+                    match.group(0),
+                    f"{LEAK_NAMES[leak.category]} belongs to namespace "
+                    f"{leak.namespace}, not {namespace}",
+                    segment.field,
+                )
+            )
+    return errors
 
 
 def ownership_errors(

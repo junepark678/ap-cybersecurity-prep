@@ -42,3 +42,10 @@ says which options satisfy the question's predicate; exactly one must, and it mu
 Helper libraries (`firewall`, `permissions`, `hashes`, `addresses`, `logs`, `keys`) live in
 `tools/apcy/verify/helpers/` with unit tests. It is build-time tooling: nothing in it is imported
 by or bundled into the app.
+
+Drill commands (A6.8) are `apcy drills kinds`, `apcy drills generate --kind <k> --seed <n>
+--count <m>` and `apcy drills build [--check]` (code in `tools/apcy/drills/`, guide in
+`docs/study/drills.md`). Each kind's judge reads only the printed problem and asks the
+`verify/helpers` libraries which option is correct; the generator keeps a problem only when
+exactly one is, and redraws degenerate draws. Output passes the `study` namespace, safety and
+inertness checks in memory before it is written.

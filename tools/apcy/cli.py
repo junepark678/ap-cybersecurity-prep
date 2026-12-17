@@ -9,6 +9,7 @@ from apcy.assemble import main as assemble_main
 from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.content_lint import check_registry, lint_main
 from apcy.council import main as council_main
+from apcy.drills import main as drills_main
 from apcy.framework import main as framework_main
 from apcy.frq import gate_main as frq_gate_main
 from apcy.frq import main as frq_main
@@ -26,6 +27,8 @@ def main() -> None:
     subparsers.add_parser("guard", help="check clean-room repository rules")
     study = subparsers.add_parser("study", help="lint and inspect study guides")
     study.add_argument("args", nargs=argparse.REMAINDER)
+    drills = subparsers.add_parser("drills", help="generate and check hands-on drill sets")
+    drills.add_argument("args", nargs=argparse.REMAINDER)
     compile_parser = subparsers.add_parser("compile", help="assemble derived exam artifacts")
     compile_parser.add_argument("exam_dir", type=Path)
     compile_parser.add_argument("-o", "--output", type=Path)
@@ -71,6 +74,8 @@ def main() -> None:
         raise SystemExit(guard_main())
     if arguments.command == "study":
         raise SystemExit(study_main(arguments.args))
+    if arguments.command == "drills":
+        raise SystemExit(drills_main(arguments.args))
     if arguments.command == "render":
         directory = "pdf" if arguments.paper == "a4" else "pdf-letter"
         output = arguments.output or Path("build") / arguments.exam_dir.name / directory

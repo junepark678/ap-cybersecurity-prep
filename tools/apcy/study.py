@@ -28,6 +28,8 @@ from apcy.content_text import CODE, Segment, scan_text
 from apcy.example_grammar import validate_argv
 
 STUDY_PATHS = (Path("study/guides"), Path("study/reference"))
+# Generated drill worksheets: the scenario gates read them, the guide lint does not.
+DRILL_PATHS = (Path("study/drills"),)
 TAG = re.compile(r"\[coverage:\s*([^\]]+)\]")
 _FRONT_START = re.compile(r"---[ \t]*\r?\n")
 _FRONT = re.compile(r"\A---[ \t]*\r?\n(?P<body>.*?)^---[ \t]*(?:\r?\n|\Z)", re.S | re.M)
@@ -294,7 +296,11 @@ def _guide_children(inline: Token) -> Iterator[Token]:
 
 def guide_artifacts(path: Path) -> Iterator[Segment]:
     """Keep code spans in their sentence so file verbs still apply across Markdown runs."""
-    text = path.read_text(encoding="utf-8")
+    return markdown_segments(path.read_text(encoding="utf-8"))
+
+
+def markdown_segments(text: str) -> Iterator[Segment]:
+    """The rendered segments of one Markdown document, as the scenario gates read a guide."""
     front = _FRONT.match(text)
     offset = 0
     if front:
