@@ -189,6 +189,28 @@ def test_multiple_actors():
         image_move(audit(extra="move chart.png to desk"))
 
 
+@pytest.mark.parametrize("suffix", ["bmp", "webp", "tiff", "unknown"])
+def test_unclassified_file_cannot_hide_another_image(suffix):
+    with pytest.raises(ValueError, match="file type"):
+        image_move(audit(extra=f"move palette.{suffix} to desk"))
+
+
+def test_port_required_even_for_a_distractor():
+    item = outbound()
+    missing = Option("", "Outbound TCP from 10.0.0.3", ())
+    with pytest.raises(ValueError, match="destination port"):
+        outbound_request(replace(item, options=(*item.options[:3], missing)))
+
+
+@pytest.mark.parametrize("limit,valid", [(79, False), (80, True), (81, True)])
+def test_below_claim_uses_both_actual_scores(limit, valid):
+    item = events()
+    option = item.options[2]
+    claim = replace(option, text=option.text.replace("80%", f"{limit}%"))
+    changed = replace(item, options=(*item.options[:2], claim, item.options[3]))
+    assert reviewed_misses(changed)[2] is valid
+
+
 @pytest.mark.parametrize(
     "recipe,item,old,new",
     [
