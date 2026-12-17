@@ -49,7 +49,9 @@
   .ExamFrame__tool--more { right: var(--tool-more-axis); }
 
   /* ----------------------------------------------------------------------------------------------- content */
-  .ExamFrame__content { position: relative; z-index: 1; min-width: 0; min-height: 0; overflow: auto; }
+  /* The scrollbar's room is kept on both sides, so content centred in the band stays on the page axis whether or not
+     the band scrolls (UI-QCOL-01, UI-HEAD-05; #78). */
+  .ExamFrame__content { position: relative; z-index: 1; min-width: 0; min-height: 0; overflow: auto; scrollbar-gutter: stable both-edges; }
   /* DEC-10: the scroll region takes the ring on keyboard focus, drawn inside its edges so the bands never cover it. */
   .ExamFrame__content:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 

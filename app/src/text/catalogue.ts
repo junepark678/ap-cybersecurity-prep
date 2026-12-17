@@ -24,6 +24,12 @@ export const text = {
   timeRemaining: 'Time remaining',
   screenPending: 'This screen of the sitting is not part of this build yet.',
 
+  // The question view (#78): the question bar and the answer choices (UI-QBAR, UI-CHOICE).
+  questionLabel: 'Question {number}',
+  markForReview: 'Mark for Review',
+  optionEliminator: 'Option Eliminator',
+  answerChoices: 'Answer choices',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
