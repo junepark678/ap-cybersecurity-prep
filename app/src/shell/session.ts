@@ -27,7 +27,7 @@ function framed(phase: unknown): boolean {
  * it is restored; this only chooses. Until B3.2 builds home and its Resume button (DEC-29), this is how a reload, and
  * a test that seeds storage before load (ADR 0001 section 1), comes back to the question it left.
  */
-export function chooseRecord(store: Pick<AttemptStore, 'list' | 'read'>, exams: readonly CatalogueEntry[]): { record: Snapshot; entry: CatalogueEntry } | null {
+export function chooseRecord(store: { list(): string[]; read(id: string): unknown }, exams: readonly CatalogueEntry[]): { record: Snapshot; entry: CatalogueEntry } | null {
   let best: Candidate | null = null;
   for (const id of store.list()) {
     const record = store.read(id);
@@ -60,7 +60,8 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   const questions = await loader.questions(chosen.entry);
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => (id === chosen.entry.id ? questions : undefined)));
   const storage = attachStorage(engine, store);
-  if (!engine.restore(chosen.record).ok) {
+  // The record may have changed while the question package was loading.
+  if (!storage.resume(chosen.record.attempt!.id).ok) {
     storage.dispose();
     return null;
   }
