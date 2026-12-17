@@ -279,7 +279,7 @@ export function createExamDataLoader(source: ExamDataSource = scriptSource()): E
     // `answers()` only starts this for the hash the questions were loaded for, and the envelope check
     // below holds the file to that same hash, so the answers and questions are one build.
     return fetchChecked(slot, entry.answers, key, (raw) => {
-      const envelope = readEnvelope(raw, key, 'answers', entry);
+      const envelope = readEnvelope(raw, key, 'answers', { ...entry, hash: loaded.hash });
       // Answers are checked as part of the whole package they belong to: the cross-references
       // (key and explanation numbers, scoring parts, cited rows) span both files.
       const whole = { ...loaded.payload, answers: envelope.payload } as unknown as ExamPackage;
@@ -310,12 +310,14 @@ export function createExamDataLoader(source: ExamDataSource = scriptSource()): E
   }
 
   return {
-    questions(entry) {
+    questions(request) {
+      const entry = { ...request };
       const known = questionSlots.get(entry.id);
       const slot = known && known.hash === entry.hash ? known : startQuestions(entry);
       return slot.promise.then((loaded) => loaded.payload);
     },
-    answers(entry) {
+    answers(request) {
+      const entry = { ...request };
       const questionsSlot = questionSlots.get(entry.id);
       if (!questionsSlot) return Promise.reject(new ExamDataError('answers-before-questions', t('answersBeforeQuestions', { exam: entry.id })));
       // Whatever is cached was checked against the questions that are loaded now, so the catalogue's

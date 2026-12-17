@@ -14,12 +14,15 @@ const shipped: string[] = [];
   }
 })(root);
 
-const SINKS = /\b(dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML|document\.write|srcdoc|createContextualFragment|DOMParser|setHTML)\b|\beval\s*\(|\bnew\s+Function\b/;
+const SINKS = /\b(dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML|document\.write|srcdoc|createContextualFragment|DOMParser|setHTML(?:Unsafe)?)\b|\beval\s*\(|\bnew\s+Function\b/;
 
 /** The file without its comment lines, which may name a sink to say it is forbidden. */
 const code = (source: string): string => source.split('\n').filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line)).join('\n');
 
 describe('no HTML sinks in shipped code', () => {
+  it('detects unsafe HTML setters', () => {
+    expect('node.setHTMLUnsafe(value)').toMatch(SINKS);
+  });
   it('finds the source files it is meant to check', () => {
     expect(shipped.map((path) => path.slice(root.length))).toEqual(expect.arrayContaining(['shell/app.tsx', 'main.tsx', 'content/loader.ts', 'content/exam-catalogue.ts', 'text/catalogue.ts']));
   });

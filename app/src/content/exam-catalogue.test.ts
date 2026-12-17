@@ -36,6 +36,7 @@ describe('readCatalogue', () => {
     ['a string', 'catalogue', 'The exam catalogue is invalid at (whole file): the value must have type object.'],
     ['an array', [], 'The exam catalogue is invalid at (whole file): the value must have type object.'],
     ['no schema version', { exams: good().exams }, 'The exam catalogue is invalid at schema_version: the field schema_version is missing.'],
+    ['object version', { ...good(), schema_version: { toString: null } }, 'The exam catalogue is invalid at schema_version: the value must have type number.'],
     ['another schema version', { ...good(), schema_version: 2 }, 'The exam catalogue is invalid at schema_version: the catalogue version 2 is not supported; expected 1.'],
     ['no exams', { schema_version: 1 }, 'The exam catalogue is invalid at exams: the field exams is missing.'],
     ['exams that is not a list', { schema_version: 1, exams: {} }, 'The exam catalogue is invalid at exams: the value must have type array.'],

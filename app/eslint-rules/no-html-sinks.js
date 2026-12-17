@@ -1,4 +1,4 @@
-const sinks = new Set(['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'dangerouslySetInnerHTML']);
+const sinks = new Set(['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'setHTML', 'setHTMLUnsafe', 'dangerouslySetInnerHTML']);
 
 function propertyName(node) {
   const key = node.property ?? node.key ?? node.name;
