@@ -2,6 +2,9 @@
 
 Owned by milestone A0.1 (repository tooling and checks). Python repository tooling lives in the `apcy` package here.
 
+`apcy render` builds an exam's seven print PDFs with pandoc and LuaLaTeX and checks them
+(`tools/apcy/render/`, documented in `docs/pdf.md`); `apcy render-check` re-runs the checks.
+
 Study guide commands are `apcy study lint`, `apcy study coverage`, and
 `apcy study run-examples`. Runnable examples use isolated temporary directories
 and one allow-listed command per line. Example output comparison replaces

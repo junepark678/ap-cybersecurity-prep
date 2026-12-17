@@ -1,0 +1,79 @@
+name: PDF render
+
+# Runs when the qualify:pdf label is added to a pull request, again on every new commit while the
+# label is present, and on manual dispatch. Without the label the render job is skipped.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to render
+        type: choice
+        options: [fixtures, exam, study, all]
+        default: fixtures
+      exam:
+        description: Exam id when target is exam (for example exam-1 or fx-mini)
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.labels.*.name, 'qualify:pdf') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'qualify:pdf'))
+    # Job-level, so that a skipped run (another label added) never cancels a real one.
+    concurrency:
+      group: pdf-render-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      # pandoc 3.14 and TeX Live 2026 (LuaLaTeX) on Ubuntu 24.04, pinned by digest.
+      image: docker.io/pandoc/latex:3.14.0-ubuntu@sha256:c5c67780fcdd47551fbad99d450140efc6eb638535cc1ccad76ac2a1b33d106a
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'fixtures' }}
+      EXAM: ${{ github.event_name == 'workflow_dispatch' && inputs.exam || '' }}
+    steps:
+      - name: Install poppler and git
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates git make poppler-utils
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+      - name: Install the locked environment
+        run: uv sync --locked
+      - name: Render and check
+        run: |
+          status=0
+          log() { "$@" 2>&1 | tee -a render-check.txt; return "${PIPESTATUS[0]}"; }
+          if [ -n "$EXAM" ]; then
+            log uv run apcy render --target "$TARGET" --exam "$EXAM" --images || status=1
+          else
+            log uv run apcy render --target "$TARGET" --images || status=1
+          fi
+          if [ "$TARGET" = fixtures ] || [ "$TARGET" = all ]; then
+            # The other paper size, built for fx-mini as a smoke test.
+            log uv run apcy render exams/fixtures/fx-mini --paper letter --images || status=1
+            log env APCY_PDF_TESTS=1 uv run pytest tests/test_render_pdf.py -q || status=1
+          fi
+          exit "$status"
+      - name: Upload PDFs, page images, checksums and the render-check log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pdf-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            build/*/pdf/
+            build/*/pdf-letter/
+            render-check.txt
+          if-no-files-found: warn

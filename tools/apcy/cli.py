@@ -8,6 +8,8 @@ from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
 from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
+from apcy.render.build import check_main as render_check_main
+from apcy.render.build import main as render_main
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
 
@@ -31,6 +33,12 @@ def main() -> None:
     validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
+    render = subparsers.add_parser("render", help="render print booklets (PDF) and check them")
+    render.add_argument("args", nargs=argparse.REMAINDER)
+    render_check = subparsers.add_parser(
+        "render-check", help="re-run the read-only render checks on a PDF directory"
+    )
+    render_check.add_argument("args", nargs=argparse.REMAINDER)
     arguments = parser.parse_args()
     if arguments.command == "guard":
         raise SystemExit(guard_main())
@@ -49,6 +57,10 @@ def main() -> None:
         raise SystemExit(validate_main(arguments.paths))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
+    if arguments.command == "render":
+        raise SystemExit(render_main(arguments.args))
+    if arguments.command == "render-check":
+        raise SystemExit(render_check_main(arguments.args))
 
 
 if __name__ == "__main__":

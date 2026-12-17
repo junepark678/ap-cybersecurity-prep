@@ -1,0 +1,197 @@
+% Pandoc LaTeX template for `apcy render`. Our own page design; see docs/pdf.md.
+% Only the fixed neutral string below may appear as PDF creator and producer. Author, title,
+% dates, the trailer ID and the PTEX.* keys are suppressed.
+\pdfvariable suppressoptionalinfo \numexpr 1+2+4+8+16+32+64+128+256+512\relax
+\pdfextension info {/Creator ($producer$) /Producer ($producer$)}
+\documentclass[10pt]{article}
+\usepackage[$paper$paper,textwidth=160mm,top=25mm,bottom=24mm,headheight=14pt,headsep=6mm,footskip=11mm,hcentering]{geometry}
+\usepackage{fontspec}
+% fontspec's defaults: TeX ligatures in serif and sans (pandoc writes en and em dashes as -- and
+% ---), none in mono, so code and logs print exactly the characters written.
+\setmainfont{IBMPlexSerif}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{IBMPlexSans}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{IBMPlexMono}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+
+% A character missing from the font is logged; `apcy render` turns the log line into a failure.
+\tracinglostchars=2
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\setlength\emergencystretch{2em}
+\linespread{1.08}
+\frenchspacing
+\raggedbottom
+\providecommand\tightlist{\setlength\itemsep{1pt}\setlength\parskip{0pt}}
+
+\definecolor{apcyink}{HTML}{1B2430}
+\definecolor{apcyaccent}{HTML}{0B5563}
+\definecolor{apcyrule}{HTML}{98A2AE}
+\definecolor{apcyshade}{HTML}{EDF0F3}
+\definecolor{apcymuted}{HTML}{56616E}
+\AtBeginDocument{\color{apcyink}}
+
+\makeatletter
+% ---------------------------------------------------------------- set continuation marks
+\NewMarkClass{apcyset}
+\newcommand\apcycontinued{\edef\apcy@m{\TopMark{apcyset}}%
+  \ifx\apcy@m\@empty\else\textcolor{apcyaccent}{\bfseries\apcy@m, continued}\fi}
+\newcommand\apcycontinues{\edef\apcy@m{\LastMark{apcyset}}%
+  \ifx\apcy@m\@empty\else\textcolor{apcyaccent}{\bfseries\apcy@m\ continue on the next page →}\fi}
+
+% ---------------------------------------------------------------- page style
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0pt}
+\fancyhead[L]{\sffamily\footnotesize\textcolor{apcymuted}{$examtitle$\enspace·\enspace{}$doctitle$}}
+\fancyhead[R]{\sffamily\footnotesize\apcycontinued}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\fancyfoot[R]{\sffamily\footnotesize\apcycontinues}
+\fancypagestyle{apcycover}{\fancyhf{}\renewcommand\headrulewidth{0pt}%
+  \fancyfoot[C]{\sffamily\footnotesize\thepage}}
+
+% ---------------------------------------------------------------- keeping material together
+% \apcykeep{material}: typeset the material once in a box to measure it, ask for that much room
+% (a new page when it does not fit but would fit on an empty page), then typeset it for real.
+\newif\ifapcymeasuring
+\newbox\apcy@box
+\newbox\apcy@fig
+\newdimen\apcy@need
+\newcommand\apcyneed[1]{\par\begingroup\apcy@need=\dimexpr#1\relax
+  \ifdim\apcy@need>\textheight\apcy@need=\textheight\fi
+  \vskip\z@\@plus\apcy@need\penalty-100\vskip\z@\@plus-\apcy@need
+  \vskip\apcy@need\penalty9999\vskip-\apcy@need\vskip\z@skip\endgroup}
+\newcommand\apcykeep[1]{\par\ifapcymeasuring#1\else
+  \setbox\apcy@box\vbox{\apcymeasuringtrue#1}%
+  \apcyneed{\ht\apcy@box+\dp\apcy@box}#1\fi}
+\newcommand\apcybreak{\par\ifapcymeasuring\else\newpage\fi}
+
+% \apcyset{label}{heading and stimulus}{first question}{other questions}
+% The whole set is kept on one page when it fits; otherwise the stimulus starts on a page with its
+% first question. The mark drives the "continued" header and the "continue" footer.
+\newcommand\apcyset[4]{\par\ifapcymeasuring#2#3#4\else
+  \setbox\apcy@box\vbox{\apcymeasuringtrue#2#3#4}%
+  \ifdim\dimexpr\ht\apcy@box+\dp\apcy@box\relax>.96\textheight
+    \setbox\apcy@box\vbox{\apcymeasuringtrue#2#3}\fi
+  \apcyneed{\ht\apcy@box+\dp\apcy@box}%
+  \InsertMark{apcyset}{#1}\nobreak
+  #2#3#4\par\nobreak\InsertMark{apcyset}{}\fi}
+\newcommand\apcysethead[2]{\par\addvspace{8pt}{\color{apcyaccent}\hrule height 1.2pt}\nobreak
+  \vskip5pt\noindent{\sffamily\small\bfseries\color{apcyaccent}#1 use the material below.}\par
+  \nobreak\vskip1pt\noindent{\sffamily\bfseries #2}\par\nobreak\vskip2pt}
+\newcommand\apcysetfoot{\par\nobreak\vskip4pt{\color{apcyaccent}\hrule height .4pt}\vskip4pt}
+
+% ---------------------------------------------------------------- questions and options
+\newcommand\apcyqnum[1]{{\sffamily\bfseries\large #1}}
+\newcommand\apcyquestion[2]{\apcykeep{\begin{list}{}{\setlength\leftmargin{10mm}%
+  \setlength\labelwidth{8mm}\setlength\labelsep{2mm}\setlength\topsep{9pt}%
+  \setlength\partopsep{0pt}\setlength\parsep{\parskip}\setlength\itemsep{0pt}%
+  \def\makelabel##1{##1\hfil}}\item[\apcyqnum{#1}]#2\end{list}}}
+\newcommand\apcyletter[1]{\tikz[baseline=(L.base)]\node[circle,draw=apcyink,line width=.5pt,
+  inner sep=0pt,minimum size=4.6mm,font=\sffamily\footnotesize](L){#1};}
+\newenvironment{apcyoptions}{\begin{list}{}{\setlength\leftmargin{8mm}\setlength\labelwidth{6mm}%
+  \setlength\labelsep{2mm}\setlength\topsep{4pt}\setlength\partopsep{0pt}\setlength\itemsep{3pt}%
+  \setlength\parsep{2pt}\def\makelabel##1{##1\hfil}}}{\end{list}}
+\newcommand\apcyoption[1]{\item[\apcyletter{#1}]}
+
+% ---------------------------------------------------------------- monospaced blocks
+% Lines arrive already wrapped (tools/apcy/render/mono.py). Each line is one box as wide as the
+% text column; a line that does not fit shows up as an overfull box, which fails the render check.
+\newcommand\apcymonofont{\ttfamily\fontsize{8.5}{11}\selectfont}
+\newdimen\apcy@ch
+\newcommand\apcycont{\textcolor{apcyaccent}{↪}}
+\newcommand\apcy@line[2]{\par\nointerlineskip\noindent\hbox to\linewidth{%
+  \rlap{\textcolor{apcyshade}{\vrule width\linewidth height 8.4pt depth 3.2pt}}%
+  \kern4pt\textcolor{apcymuted}{#1}#2\hss}}
+\newcommand\apcy@pad{\par\nointerlineskip\noindent\hbox to\linewidth{%
+  \textcolor{apcyshade}{\vrule width\linewidth height 3pt depth 0pt}\hss}}
+\newcommand\apcymonobegin[1]{\par\addvspace{4pt}%
+  \ifx\relax#1\relax\else\noindent{\sffamily\scriptsize\color{apcymuted}#1}\par\nobreak\vskip1pt\fi
+  \begingroup\apcymonofont\setlength\parskip{0pt}\sbox\apcy@fig{0}\apcy@ch=\wd\apcy@fig
+  \apcy@pad\par\nobreak}
+\newcommand\apcymonoend{\par\nobreak\apcy@pad\par\endgroup\addvspace{4pt}}
+\newcommand\apcylogrow[2]{\apcy@line{\hbox to4\apcy@ch{\hss#1}\kern\apcy@ch}{#2}}
+\newcommand\apcylogcont[1]{\apcy@line{\hbox to4\apcy@ch{\hss\apcycont}\kern\apcy@ch}{#1}}
+\newcommand\apcycodeline[1]{\apcy@line{\kern2\apcy@ch}{#1}}
+\newcommand\apcycodecont[1]{\apcy@line{\hbox to\apcy@ch{\apcycont\hss}\kern\apcy@ch}{#1}}
+
+% ---------------------------------------------------------------- tables, figures, captions
+\newcommand\apcytablebegin[1]{\par\addvspace{4pt}\noindent\begingroup\sffamily
+  \fontsize{8.5}{10.5}\selectfont\setlength\tabcolsep{4pt}\renewcommand\arraystretch{1.15}%
+  \begin{tabular}{@{}#1@{}}\toprule}
+\newcommand\apcytableend{\bottomrule\end{tabular}\endgroup\par\addvspace{4pt}}
+\newcommand\apcyth[1]{\textbf{#1}}
+\newcommand\apcyrownum[1]{\textcolor{apcymuted}{#1}}
+\newcommand\apcyfigure[1]{\par\addvspace{4pt}\begingroup\centering
+  \sbox\apcy@fig{\includegraphics{#1}}%
+  \ifdim\wd\apcy@fig>\linewidth\resizebox{\linewidth}{!}{\usebox\apcy@fig}\else\usebox\apcy@fig\fi
+  \par\endgroup\addvspace{4pt}}
+\newcommand\apcycaption[1]{\par\addvspace{3pt}\noindent
+  {\sffamily\footnotesize\itshape\color{apcymuted}#1}\par\nobreak\vskip1pt}
+
+% ---------------------------------------------------------------- excerpts and messages
+\newenvironment{apcyexcerpt}[1]{\par\addvspace{5pt}\noindent
+  {\sffamily\footnotesize\bfseries\color{apcyaccent}Excerpt\enspace}{\sffamily\small\bfseries #1}%
+  \par\nobreak\vskip2pt{\color{apcyrule}\hrule}\nobreak\vskip3pt
+  \begin{list}{}{\setlength\leftmargin{4mm}\setlength\topsep{0pt}\setlength\partopsep{0pt}%
+  \setlength\parsep{\parskip}}\item\relax}
+  {\end{list}\par\nobreak\vskip3pt{\color{apcyrule}\hrule}\addvspace{5pt}}
+\newenvironment{apcymessage}{\par\addvspace{5pt}\noindent
+  {\sffamily\footnotesize\bfseries\color{apcyaccent}Message}\par\nobreak\vskip2pt
+  {\color{apcyrule}\hrule}\nobreak\vskip3pt
+  \begin{list}{}{\setlength\leftmargin{4mm}\setlength\topsep{0pt}\setlength\partopsep{0pt}%
+  \setlength\parsep{\parskip}}\item\relax}
+  {\end{list}\par\nobreak\vskip3pt{\color{apcyrule}\hrule}\addvspace{5pt}}
+\newcommand\apcymsgheader[2]{\par\vskip-\parskip\noindent\hangindent=20mm\hangafter=1
+  \makebox[20mm][l]{\sffamily\footnotesize\bfseries #1:}{\sffamily\footnotesize #2}\par\nobreak}
+\newcommand\apcymsgbody{\par\nobreak\vskip2pt{\color{apcyrule}\hrule height .2pt}\nobreak\vskip3pt}
+
+% ---------------------------------------------------------------- headings and covers
+\newcommand\apcyheading[1]{\par\addvspace{10pt}\noindent{\sffamily\bfseries\Large #1}\par
+  \nobreak\vskip3pt{\color{apcyaccent}\hrule height 1pt}\nobreak\vskip6pt}
+\newcommand\apcysubheading[1]{\par\addvspace{8pt}\noindent{\sffamily\bfseries #1}\par\nobreak
+  \vskip2pt}
+\newcommand\apcylabel[1]{\par\addvspace{4pt}\noindent
+  {\sffamily\footnotesize\bfseries\color{apcyaccent}#1}\par\nobreak}
+\newcommand\apcytags[1]{\par\noindent{\sffamily\footnotesize\color{apcymuted}#1}\par}
+\newenvironment{apcycover}{\thispagestyle{apcycover}\null\vskip10mm}{\par\clearpage}
+\newcommand\apcycovertitle[1]{\noindent{\sffamily\large\color{apcymuted}#1}\par\vskip2mm}
+\newcommand\apcycoverdoc[1]{\noindent{\sffamily\bfseries\fontsize{26}{31}\selectfont #1}\par
+  \vskip6mm{\color{apcyaccent}\hrule height 2pt}\vskip6mm}
+\newcommand\apcyfact[2]{\noindent\makebox[45mm][l]{\sffamily\small\color{apcymuted}#1}%
+  {\sffamily\small\bfseries #2}\par}
+\newcommand\apcyend[1]{\par\addvspace{10mm}\noindent\hfil{\sffamily\small\bfseries #1}\hfil\par}
+
+% ---------------------------------------------------------------- Section II response pages
+\newcommand\apcy@lines{\par\nointerlineskip
+  \leaders\vbox to 9mm{\vfil\begingroup\color{apcyrule}\hrule width\linewidth height .4pt\endgroup}\vfill}
+\newcommand\apcyparthead[2]{\par\noindent{\sffamily\bfseries\Large #1}\hfill
+  {\sffamily\small\color{apcymuted}#2}\par\nobreak\vskip2pt{\color{apcyaccent}\hrule height 1pt}%
+  \nobreak\vskip6pt}
+% \apcyresponse{part label}{closing line or empty}
+\newcommand\apcyresponse[2]{\par\vskip4mm\noindent
+  {\sffamily\footnotesize\bfseries\color{apcyaccent}Write your response on the lines below.}\par
+  \nobreak\vskip2mm\apcy@lines\newpage
+  \noindent{\sffamily\bfseries\small #1, response continued}\par\nobreak\vskip2mm
+  \apcy@lines\ifx\relax#2\relax\else\par\vskip4mm\noindent\hfil{\sffamily\small\bfseries #2}\hfil
+  \par\fi\newpage}
+
+% ---------------------------------------------------------------- answer sheet
+\newcommand\apcybubble[1]{\tikz[baseline=(B.base)]\node[circle,draw=apcyink,line width=.6pt,
+  inner sep=0pt,minimum size=5.2mm,font=\sffamily\scriptsize\color{apcymuted}](B){#1};}
+\newcommand\apcysheetrow[1]{\makebox[8mm][r]{\sffamily\small\bfseries #1}\hspace{3mm}%
+  \apcybubble{A}\hspace{2.4mm}\apcybubble{B}\hspace{2.4mm}\apcybubble{C}\hspace{2.4mm}%
+  \apcybubble{D}}
+\newcommand\apcyfield[2]{\noindent\makebox[22mm][l]{\sffamily\small #1}%
+  \textcolor{apcyrule}{\rule[-1pt]{#2}{.5pt}}}
+\makeatother
+
+\begin{document}
+$body$
+\end{document}

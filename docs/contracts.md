@@ -16,6 +16,7 @@ exams/<exam>/
   frq.yaml             frq             the Section II question, sources and scoring guideline
   figures/*.svg        (our own SVGs)  files that `figure` blocks point at
   package.json         exam-package    assembled by A0.4; fixtures commit a copy that `apcy validate` keeps in step with the records
+  layout.yaml          layout          optional page-break hints for the print booklets (A0.11, docs/pdf.md)
 ```
 
 `<exam>` is a kebab-case id such as `exam-1` or `fx-mini`; it equals the directory name and the `exam` field of every record. `apcy validate <path>` accepts an exam directory, a directory holding exam directories (for example `exams/fixtures`), a samples directory, or one record file.
@@ -166,6 +167,16 @@ Per part:
 | `notes` | no | Scorer note or `null`. |
 | `fingerprint` | yes | As for items. |
 | `verification` | no | As for items. |
+
+## Print layout hints
+
+`exams/<exam>/layout.yaml` is optional; schema `layout` (`schemas/layout.schema.json`). Only `apcy render` reads it (A0.11, `docs/pdf.md`); it does not feed any hash.
+
+| Field | Meaning |
+|---|---|
+| `schema_version`, `exam` | As above. `exam` must equal the exam id. |
+| `section1`: `break_before` | Question numbers that start a new page in the Section I booklet. A number inside a set breaks between its questions, and the set carries its continuation marks. Each number must exist. |
+| `section2`: `break_before` | Source ids that start a new page in the Section II booklet. Each id must exist. |
 
 ## Exam package
 

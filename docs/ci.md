@@ -12,3 +12,7 @@ Each follow-up CI issue adds its own workflow file; it does not edit `.github/wo
 The repository is private. As of 2026-12-17 the repository rulesets API (`gh api repos/junepark678/ap-cybersecurity-prep/rulesets`) returns HTTP 200 with an empty list, so rulesets are available on this plan; none is configured yet, and `main` has no classic branch protection. The orchestrator enables a ruleset requiring `content` and `guard` once this workflow lands on `main`. Until then, and as a fallback if protection is ever removed, the orchestrator checks both `content` and `guard` results before every merge.
 
 Pushes to `main` never cancel or queue behind each other (each `main` run gets its own concurrency group via `github.run_id`); other refs cancel superseded runs. The `content` job runs `make -k check`, so a lint failure still lets the tests run and write their JUnit report, and the job keeps its failing status.
+
+## PDF render workflow
+
+`.github/workflows/pdf.yml` (A0.11) builds the print booklets. Its `render` job runs when the `qualify:pdf` label is added to a pull request, again on every new commit while the label is present, and on `workflow_dispatch` with a `target` input (`fixtures`, `exam`, `study`, `all`). Without the label the job is skipped. It runs in a digest-pinned `pandoc/latex` container and uploads the PDFs, page images, checksums and the render-check log as `pdf-<head SHA>`, also when a check fails. It is not a required check. See `docs/pdf.md`.
