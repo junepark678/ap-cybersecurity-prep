@@ -87,10 +87,14 @@ before changing the notice generator or the reviewed policy.
    to require an already installed runtime. Neither option is assumed.
 4. The Linux reproduction used the pinned CLI with the repository config,
    a stand-in PE, Debian makensis 3.13, Tauri's Windows NSIS resources
-   and 7-Zip 26.06. It established the two archive layouts. A real
-   Windows installation and launch remain unverified. The original independent
-   scanner rejected `$PLUGINSDIR/modern-wizard.bmp` as opaque, and the
-   generic inventory rejects nested NSIS archives. The scanner now recognizes only the pinned wizard image by its path
-   and SHA-256 digest. Future integration must inventory
-   the uninstaller recursively before promotion, and account for every
-   transient file in the installed-tree policy.
+   and 7-Zip 26.06. It established the two archive layouts.
+5. The hosted Windows job linked above installed and launched
+   `practice-exam.exe` from PR head `fdb4270`. The session report recorded
+   WebView2 158.0.4370.61, verified process ownership and completed in
+   10,098 ms with no session errors. The page reported the expected
+   `https://tauri.localhost` origin and `Practice Exam` title. The empty
+   release catalogue displayed an error, so this run gives no evidence
+   of opening a production exam. The scanner recognized the pinned wizard
+   image and the inventory enumerated the nested uninstaller DLLs.
+   The inventory still rejected unreviewed binaries, installer-only
+   files and missing notices. No distribution approval follows from launch.
