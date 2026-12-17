@@ -121,6 +121,11 @@ takeover. Until this window saves again, `exportAttempt(id)` defaults to the
 latest conflict copy. `read(id)` and Resume use the current owner's record.
 No retry, disposal or takeover merges a conflict copy into the owner's work.
 
+The read-only notice uses `exportUnsaved()` to offer all local conflict
+copies and pending saves across attempts. This keeps earlier work accessible
+if a different attempt disappears and Continue here cannot return to Home.
+The privacy prompt and download use the same snapshot.
+
 `continueHere()` reads and validates the current record and claims its next
 revision through the synchronous restore flush. An unsuccessful claim
 leaves the window read-only. Time observed while yielding or during a
