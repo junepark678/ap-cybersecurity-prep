@@ -96,7 +96,7 @@ Each exam gets nine scores and Overall, each an integer from 0 to 100. The table
 Score 100 requires:
 
 1. Your saved answer equals the key on every question, or each difference is a recorded finding.
-2. Each key is the one defensible answer, and no second answer can earn credit in the FRQ.
+2. Each multiple-choice question has exactly one defensible option. Credit any free response that satisfies the scoring criteria, including valid alternatives to the model response.
 3. Every fact in a stem, stimulus, explanation and model response is true, and each result is recomputed from what the student sees.
 4. Every computed item passes its hook and you recomputed it yourself. Every `kind: none` item truly needs judgment.
 5. Every stimulus agrees with itself and with the other sources, and every cited FRQ row holds the evidence the claim needs.
@@ -207,7 +207,7 @@ Overall has no findings and no deductions of its own. Score it as the lowest of 
 
 ## Gate semantics
 
-**P22 · 100 only after complete coverage.** Criteria 1, 2, 3, 4 and 6 reach 100 only when every current item and the FRQ have a full solve at their current hash. Criteria 5, 7 and 9 need the whole exam read. Criterion 8 needs every page seen. A criterion at 100 also has no open or disputed finding. This is the rule `apcy council check` enforces.
+**P22 · 100 only after complete coverage.** Criteria 1, 2, 3, 4 and 6 reach 100 only when every current item and the FRQ have a full solve at their current hash. Criteria 5, 7 and 9 need the whole exam read. Criterion 8 needs every page seen. A criterion at 100 also has no open or disputed finding. Run `apcy council check` to validate ledger structure and `apcy council status <exam>` to check current item coverage against the compiled exam. Verify whole-exam and page coverage yourself against the review report and rendered pages.
 
 **P23 · An incomplete review is never approval.** If you run out of time or context, record the findings you have and the scores you fully earned. Leave every other score unset, which is `null` or absent and is not 0. Say in the report what you did not cover. An unset score blocks clearance as a low score does.
 

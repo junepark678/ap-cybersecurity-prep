@@ -156,7 +156,10 @@ uv run apcy blueprint check
 **2. While drafting Section I.** Run these after each record or group of records. Check partial forms without `--complete`. An open slot prints a warning, and a partial form never passes `--complete`. Validate each record by path: a whole exam directory fails while the manifest's `question_count` and the item files disagree, and a record file with no manifest beside it is checked against its schema only.
 
 ```sh
-uv run apcy validate exams/<exam>/items/q01.yaml
+# Repeat for every item you own, substituting its two-digit number for NN.
+uv run apcy validate exams/<exam>/items/qNN.yaml
+# Repeat for each shared stimulus you own. Skip this line for standalone items.
+uv run apcy validate exams/<exam>/stimuli/<set_id>.yaml
 uv run apcy blueprint conform exams/<exam>
 uv run apcy keys check exams/<exam>
 uv run apcy registry check
