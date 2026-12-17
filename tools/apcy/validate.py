@@ -144,6 +144,7 @@ def frq_problems(
 @dataclass
 class Records:
     root: Path
+    partial: bool = False
     manifest: dict[str, Any] | None = None
     manifest_path: Path | None = None
     items: dict[Path, dict[str, Any]] = field(default_factory=dict)
@@ -204,8 +205,8 @@ def _check_question(
         )
 
 
-def _load_records(root: Path, report: Report) -> Records:
-    records = Records(root)
+def _load_records(root: Path, report: Report, *, partial: bool = False) -> Records:
+    records = Records(root, partial=partial)
 
     def attempt(path: Path, schema: str) -> dict[str, Any] | None:
         if (data := _record(path, schema, report)) is not None:
@@ -218,7 +219,8 @@ def _load_records(root: Path, report: Report) -> Records:
         return None
 
     records.manifest_path = root / "manifest.yaml"
-    records.manifest = attempt(records.manifest_path, "exam-manifest")
+    if not partial or records.manifest_path.exists():
+        records.manifest = attempt(records.manifest_path, "exam-manifest")
     for path in sorted((root / "items").glob("*.yaml")):
         data = attempt(path, "item")
         if data is not None:
@@ -230,7 +232,7 @@ def _load_records(root: Path, report: Report) -> Records:
     records.frq_path = root / "frq.yaml"
     if records.frq_path.exists():
         records.frq = attempt(records.frq_path, "frq")
-    else:
+    elif not partial:
         report.add(records.frq_path, "(file)", "missing: every exam needs a frq.yaml")
         records.broken = True
     return records
@@ -242,12 +244,16 @@ def _check_records(records: Records, report: Report) -> None:
     name = root.resolve().name  # "." has an empty name
     if exam is not None and exam != name:
         report.add(records.manifest_path, "exam", f"{exam!r} does not match directory {name!r}")
+    exam_source = "manifest exam"
+    if records.partial and exam is None:
+        exam = name
+        exam_source = "directory"
     stimuli = {data["id"]: (path, data) for path, data in records.stimuli.items()}
     for path, data in records.stimuli.items():
         if path.stem != data["id"]:
             report.add(path, "id", f"id {data['id']} does not match file name {path.name}")
         if exam and data["exam"] != exam:
-            report.add(path, "exam", f"{data['exam']!r} does not match manifest exam {exam!r}")
+            report.add(path, "exam", f"{data['exam']!r} does not match {exam_source} {exam!r}")
         report.add_all(path, blk.check_blocks(data["blocks"], "blocks", root))
         report.add_all(path, blk.check_unique_rows(data["blocks"], "blocks"))
 
@@ -262,7 +268,7 @@ def _check_records(records: Records, report: Report) -> None:
         numbers[number] = path
         if exam:
             if item["exam"] != exam:
-                report.add(path, "exam", f"{item['exam']!r} does not match manifest exam {exam!r}")
+                report.add(path, "exam", f"{item['exam']!r} does not match {exam_source} {exam!r}")
             if item["id"] != f"{exam}-q{number:02d}":
                 report.add(path, "id", f"id {item['id']} should be {exam}-q{number:02d}")
         if item["bank"] != "exam":
@@ -304,16 +310,24 @@ def _check_records(records: Records, report: Report) -> None:
         if not listed:
             if all_items_loaded:
                 report.add(path, "id", f"no question uses stimulus {ref}")
-        elif len(listed) != max(listed) - min(listed) + 1 and all_items_loaded:
-            report.add(path, "id", f"questions of set {ref} must be consecutive, got {listed}")
+        elif all_items_loaded:
+            # Open slots may separate two drafted members, but another item may not.
+            span = range(min(listed), max(listed) + 1)
+            expected = sum(n in numbers for n in span) if records.partial else len(span)
+            if len(listed) != expected:
+                report.add(path, "id", f"questions of set {ref} must be consecutive, got {listed}")
 
     if records.manifest and all_items_loaded:
         expected = records.manifest["section1"]["question_count"]
-        if sorted(numbers) != list(range(1, len(numbers) + 1)):
+        if not records.partial and sorted(numbers) != list(range(1, len(numbers) + 1)):
             report.add(
                 root / "items", "number", f"question numbers must run 1..N, got {sorted(numbers)}"
             )
-        if len(numbers) != expected:
+        if records.partial:
+            for number, path in numbers.items():
+                if number > expected:
+                    report.add(path, "number", f"number {number} exceeds question_count {expected}")
+        elif len(numbers) != expected:
             report.add(
                 records.manifest_path,
                 "section1.question_count",
@@ -332,7 +346,7 @@ def _check_records(records: Records, report: Report) -> None:
         frq = records.frq
         if exam and frq["exam"] != exam:
             report.add(
-                records.frq_path, "exam", f"{frq['exam']!r} does not match manifest exam {exam!r}"
+                records.frq_path, "exam", f"{frq['exam']!r} does not match {exam_source} {exam!r}"
             )
         report.add_all(records.frq_path, frq_problems(frq, frq["parts"], root))
         for index, part in enumerate(frq["parts"]):
@@ -384,12 +398,18 @@ def _check_committed_package(
         )
 
 
-def validate_exam_dir(root: Path, report: Report, note_uncompared: bool = False) -> None:
+def validate_exam_dir(
+    root: Path, report: Report, note_uncompared: bool = False, *, partial: bool = False
+) -> None:
     """note_uncompared: say so at package.json when broken records prevent the stale check
     (used when package.json itself is the target, whose other errors are filtered out)."""
     report.checked.append(str(root))
     before = len(report.errors)
-    records = _load_records(root, report)
+    # A committed package always requires a whole exam for the stale-package comparison.
+    records = _load_records(root, report, partial=partial and not (root / "package.json").exists())
+    if records.partial and not records.broken:
+        if not (records.items or records.stimuli or records.frq or records.manifest):
+            report.add(root, "(file)", "no exam records to validate")
     _check_records(records, report)
     _check_committed_package(
         records, report, records_ok=len(report.errors) == before, note_uncompared=note_uncompared
@@ -815,13 +835,17 @@ def validate_path(path: Path, report: Report) -> None:
         validate_samples(sample_dir, report)
 
 
-def main(argv: list[str]) -> int:
+def main(argv: list[str], *, partial: bool = False) -> int:
     if not argv:
         print("usage: apcy validate <path> [<path> ...]", file=sys.stderr)
         return 2
     report = Report()
     for argument in argv:
-        validate_path(Path(argument), report)
+        path = Path(argument)
+        if partial:
+            validate_exam_dir(path, report, partial=True)
+        else:
+            validate_path(path, report)
     for error in report.errors:
         print(error, file=sys.stderr)
     if report.errors:

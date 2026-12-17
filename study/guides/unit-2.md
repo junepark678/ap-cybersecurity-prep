@@ -20,18 +20,18 @@ Suppose a visitor asks Mira to make an exception to a desk rule. To understand t
 
 **Key terms for reading a request**
 
-- **Social engineering** manipulates someone into making a decision that helps an adversary. **Psychological tactics** are the ways the adversary plays on habits, feelings or expectations to influence that decision.
+- **Social engineering** manipulates someone into making a decision that helps an adversary. **Psychological tactics** are the ways a social engineer plays on habits, feelings or expectations to influence a target's decision.
 - **Impersonation** means posing as someone else. The role someone claims can explain *why* a listener might comply.
 
 | Key term | What does the listener feel? | Clue in Mira's report |
 | --- | --- | --- |
-| **Pretexting** supplies a made-up reason for the approach. | The errand makes sense. | A supposed survey explained the visit. No survey was scheduled. |
+| **Pretexting** supplies a made-up reason for a social engineer's approach. | The errand makes sense. | A supposed survey explained the visit. No survey was scheduled. |
 | **Authority** trades on the power of a superior or someone speaking for one. | I owe this person obedience. | The visitor claimed to carry the director's orders. |
-| **Intimidation** uses a threat of **negative consequences**, harm for refusing. | I fear retaliation. | The visitor threatened to file a damaging complaint if refused. |
+| **Intimidation** uses a threat to influence a choice. Intimidation threatens **negative consequences**, harm for refusing. | I fear retaliation. | The visitor threatened to file a damaging complaint if refused. |
 | **Consensus** uses **social pressure**, the pull to behave like peers. | I want to fit in. | The visitor claimed all other clerks had agreed. |
 | **Scarcity** emphasizes **limited availability**, a shortage of something desirable. | I might miss out. | Supposedly only two passes remained. |
 | **Familiarity** borrows **trust**, the confidence placed in someone close. | A friend would vouch for this person. | The visitor claimed a connection to Mira's closest friend. |
-| **Urgency** imposes a **deadline**, a time by which to act to avoid a loss. | I have no time to check. | The request predicted a cancellation at noon unless Mira acted. |
+| **Urgency** pushes someone to hurry. Urgency imposes a **deadline**, a time by which to act to avoid a loss. | I have no time to check. | The request predicted a cancellation at noon unless Mira acted. |
 
 **Course rule.** A real request can use several tactics. For a question asking for one tactic, identify the single clue doing the persuading. Pretexting is one of the seven tactics. Choose it when the invented reason itself wins cooperation. If a visitor relies on an order from the director, the pressure comes from authority even if the story is made up.
 
@@ -43,11 +43,11 @@ A library service goes offline during a public debate. The timing alone tells Mi
 
 **Key terms for five adversaries**
 
-- A **script kiddie** runs tools made by others with little understanding. **Low-skilled** describes that limited ability. Typical motives are **greed**, a desire for money, and **recognition**, a wish to be noticed.
+- A **script kiddie** runs tools made by others with little understanding. **Low-skilled** describes an adversary with little technical understanding. Typical motives are greed and recognition. **Greed** seeks financial gain. **Recognition** means wanting attention.
 - A **hacktivist** treats an illegal compromise as justified by a cause. A **social cause** seeks change in community life. A **political cause** concerns public policy or power. Personal campaigns and efforts to stop perceived harm also fit.
-- An **insider** misuses access granted for work. **Legitimate credentials** are valid proof of an approved identity. An insider may act for money or **revenge**, payback for a grievance, or be **recruited**, persuaded to help an outsider.
-- A **cyberterrorist** aims for widespread disruption of **civil infrastructure**, essentials such as water and electricity. **Politics**, struggles over public power, or **beliefs**, deeply held convictions, drive the act. The person may act alone or for a state or criminal group.
-- A **transnational criminal organization** operates across borders for profit. It may use **ransomware**, malicious software that holds systems or information hostage for payment, or sell stolen **intellectual property (IP)**, valuable creations such as designs, on an **illegal market**, a place to trade prohibited goods.
+- An **insider** misuses access granted for work. **Legitimate credentials** are valid proof of an approved identity. An insider may act for money or revenge, or be **recruited**, persuaded to help an outsider. **Revenge** aims to repay a perceived wrong.
+- A **cyberterrorist** aims for widespread disruption of **civil infrastructure**, essentials such as water and electricity. Politics or beliefs drive the act. **Politics** involves pursuing political goals. **Beliefs** are personal convictions. The person may act alone or for a state or criminal group.
+- A **transnational criminal organization** operates across borders for profit. **Intellectual property (IP)** includes original creations such as designs and learning materials. An **illegal market** is a place to trade prohibited goods, which can include stolen designs. With **ransomware**, the operator demands payment to restore access.
 
 **Course rule.** Ask who received permission. A stranger using a stolen staff password is still an outsider. A clerk paid to abuse an assigned account is an insider.
 
@@ -61,11 +61,11 @@ A sponsor alone can be misleading. An ideological effort to cripple a region's e
 
 **Key terms for the six phases**
 
-1. **Reconnaissance** gathers information about the target. **Open source intelligence (OSINT)** draws on publicly available material, such as a published directory.
-2. **Initial access** gains a **foothold**, the first point of entry to a machine. Deception, **weak credentials** that are easy to guess or **compromised credentials** already exposed to others can explain that first entry.
-3. **Persistence** keeps access available for later use. **Malware** is software designed to do harm. A **remote access trojan (RAT)** gives an outsider hidden remote control. A **rootkit** conceals unauthorized privileged activity. Such software may support **command and control (C2)**, communication carrying orders to a compromised device and results back.
-4. **Lateral movement** reaches other accounts or machines. In this framework the aim is to **escalate privileges**, to gain **elevated permissions** that allow more actions or access to more data.
-5. **Taking action** achieves the objective. Examples include collecting records and **exfiltrating** them, meaning sending them outside authorized custody, **disrupting services** by interrupting their use, or **destroying data** by making it unusable.
+1. **Reconnaissance** gathers information about a target. **Open source intelligence (OSINT)** draws on publicly available material, such as a published directory.
+2. **Initial access** gains a foothold, the first point of entry to a machine. A **foothold** is an initial route to other resources. Deception, **weak credentials** that are easy to guess or **compromised credentials** already exposed to others can explain an adversary's first entry.
+3. **Persistence** keeps access available for later use. The term **malware** covers software intended to cause harm or unauthorized access. A **remote access trojan (RAT)** gives an outsider hidden remote control. A **rootkit** conceals unauthorized privileged activity. Malware may support **command and control (C2)**, communication carrying orders to a compromised device and results back.
+4. **Lateral movement** reaches other accounts or machines. An adversary may use lateral movement to **escalate privileges**, gaining **elevated permissions** that allow more actions or access to more data.
+5. **Taking action** is the stage when an adversary carries out a goal such as stealing records or interrupting operations. Examples of taking action include collecting records and **exfiltrating** them, meaning sending them outside authorized custody, **disrupting services** by interrupting their use, or **destroying data** by making it unusable.
 6. **Evading detection** conceals activity. A **log file** stores a history of events. Altered entries or the removal of planted files can signal an attempt to hide evidence.
 
 **Course rule.** You may see movement between computers and an increase in privileges treated separately. Here the purpose of lateral movement is to reach a machine or account with wider permissions.
@@ -91,18 +91,18 @@ Complete the sentence “A ___ could take advantage of ___ and harm ___.” If y
 
 **Key terms for what can go wrong**
 
-- A **threat** is a potential source of harm. A **vulnerability** is a weakness it could **exploit**, or use to cause harm. An **asset** is something worth protecting. **Risk** describes the possibility and consequences of a threat exploiting a weakness to harm an asset.
-- **Physical property** includes tangible possessions such as desks. **Digital infrastructure** is the equipment and software that keep digital services running. Data includes records of loans. **Intellectual property** includes the library's original learning materials.
+- A **threat** is a potential source of harm. A **vulnerability** is a weakness that could be exploited. To **exploit** a flaw is to take advantage of it. An **asset** is something worth protecting. **Risk** describes the possibility and consequences of a threat exploiting a weakness to harm an asset.
+- **Physical property** includes tangible possessions such as desks. **Digital infrastructure** includes the devices, networks and services that keep digital work running. Data includes records of loans. **Intellectual property (IP)** includes original creations such as designs and learning materials.
 - **Financial resources** are funds available to do the work. **Reputation** means standing in the eyes of others. A free service can depend on both.
 
 **Course rule.** Judge a target's appeal from the adversary's point of view and the damage from the owner's. Ask two different people to value the same resource. To a protester, a reading schedule may be valuable because thousands see it. To the library, the loss depends on whether a change would waste a few minutes or send hundreds of families to the wrong place.
 
 **Key terms for judging likelihood and impact**
 
-- **Likelihood** estimates the chance of a compromise. The **value of the target** is its appeal to the adversary. **Adversary motivation** measures willingness to pursue it. **Adversary capability** means the skills and resources available to do so. More of any of these generally raises likelihood.
+- **Likelihood** estimates the chance of a compromise. The **value of the target** is its appeal to the adversary. **Adversary motivation** measures willingness to pursue a target. **Adversary capability** means the skills and resources an adversary has available to pursue a target. More of any of these generally raises likelihood.
 - **Difficulty** describes how hard exploitation is. The **skill required** is the expertise needed to succeed. Harder tasks usually narrow the field, though a capable, determined actor may still succeed. A **well-documented exploit** is a widely explained way to use a weakness, which lowers the expertise needed.
 - **Severity** measures how bad the harm would be. **Operational impact** is the effect on daily work. **Reputational impact** is the change in public confidence. **Financial cost** expresses damage in money, including estimates for lost work and lost support where defensible.
-- **Likelihood and impact** pair chance with harm. A **qualitative** assessment uses ordered descriptions such as low, moderate and high for that pair or for an overall result. A **quantitative** assessment uses numbers. A **numeric scale** defines a range of possible scores. **Annual risk** expresses exposure over one year, for example as expected dollars lost.
+- **Likelihood and impact** pair chance with harm. A **qualitative** assessment uses ordered descriptions such as low, moderate and high for likelihood, impact or an overall result. A **quantitative** assessment uses numbers. A **numeric scale** defines a range of possible scores. **Annual risk** expresses exposure over one year, for example as expected dollars lost.
 
 **Course rule.** A score of 7 on a fixed 10-point scale counts as quantitative here, even if it only indicates rank. Ordered words such as *low* and *high* are qualitative. The framework pairs likelihood and severity but supplies no universal rating grid.
 
@@ -119,7 +119,7 @@ For this exercise Pinecross calls repeated, easy opportunities with interested a
 **Key terms for the written decision**
 
 - **Risk assessment documentation** is the record of what could happen, why and with what result. **Asset value** states the benefit at stake. A **threat description** identifies the source of harm and its potential action.
-- A **final rating** summarizes a single risk. It can be a label, a **scaled score** such as 7 on a 10-point scale, or a **monetary value**, an amount in a stated currency.
+- A **final rating** summarizes a single risk. A final rating can be a label, a **scaled score** such as 7 on a 10-point scale, or a **monetary value**, an amount in a stated currency.
 
 | Field | Record 1 · Public reading schedule | Record 2 · Draft shelf labels |
 | --- | --- | --- |
@@ -142,15 +142,15 @@ Pinecross also lends 40 laptops worth $400 each. Anyone can take one from an ope
 
 | Decision | What changes? | Library example |
 | --- | --- | --- |
-| **Avoid** | **Risk avoidance** ends the activity creating that particular exposure. The **mission** is the organization's essential purpose, which limits what it can give up. | Retire an optional public submission service. Giving up lending itself would defeat the library's purpose. |
-| **Transfer** | **Risk transference** shifts a burden to another party. **Insurance** pays covered losses under an agreement. A government or **consumers**, the users of a service, can also bear costs. | A policy covers part of the expense of rescheduling. Publication errors remain possible. |
+| **Avoid** | **Risk avoidance** ends the activity that creates a particular exposure. The **mission** is the organization's essential purpose, which limits what it can give up. | Retire an optional public submission service. Giving up lending itself would defeat the library's purpose. |
+| **Transfer** | **Risk transference** shifts a burden to another party. **Insurance** pays covered losses under an agreement. A government or **consumers**, the users of a service, can also bear costs that an organization transfers. | A policy covers part of the expense of rescheduling. Publication errors remain possible. |
 | **Mitigate** | **Risk mitigation** uses **security controls**, protective measures that reduce the chance or size of a loss. | Keep submissions and require staff approval before publication. |
 | **Accept** | **Risk acceptance** means deciding to live with an exposure within tolerance. | Keep draft rework on the list of costs the library can absorb. |
 
 **Key terms for the trade-off**
 
 - **Residual risk** is exposure left after avoidance, transfer and mitigation. **Absolute security** would rule out every loss, an unattainable guarantee.
-- **Expected loss** is the average harm anticipated over a period. A **cost-effective** safeguard costs less to install and maintain than the expected loss from the attack over that period. If it prevents only part of the loss, also check whether that saving justifies the expense.
+- **Expected loss** is the average harm anticipated over a period. A **cost-effective** safeguard costs less to install and maintain than the expected loss from the attack it guards against over the same period. If it prevents only part of the loss, also check whether that saving justifies the expense.
 
 **Course rule.** There are four responses. Acceptance can be the original decision or the decision to live with the residual risk after other measures bring it within tolerance. Transferring a cost can lower the library's own bill while leaving the underlying disruption just as likely.
 
@@ -162,8 +162,8 @@ Start with the property you need to preserve. A library can publish accurate ope
 
 **Key terms for the three goals**
 
-- **Confidentiality** limits access to approved people, systems and processes. Exposure can enable **data theft**, unauthorized taking of information, or give someone the chance to destroy it.
-- **Integrity** keeps information accurate and trustworthy. **Data manipulation** changes information improperly, as with the false start time.
+- **Confidentiality** limits access to approved people, systems and processes. Exposure of information can enable **data theft**, unauthorized taking of information, or give someone the chance to destroy it.
+- **Integrity** keeps information accurate and trustworthy. **Data manipulation** changes information improperly, such as altering a recorded start time.
 - **Availability** lets authorized users get information or service when needed. **Downtime** is the interval a service is out of use.
 
 Next identify the kind of protection, then its job in the incident. A camera and a lock can be the same type and perform different functions.
@@ -172,12 +172,12 @@ Next identify the kind of protection, then its job in the incident. A camera and
 
 - A **physical control** protects a place or object. Examples include a lock, fence, camera, guard or vehicle barrier called a bollard.
 - A **technical control** protects digital resources. Encryption makes information unreadable without the right key, anti-malware tools counter harmful software and firewalls filter traffic.
-- A **managerial control** directs how people manage protection. A **password policy** sets rules for passwords. An **incident response plan (IRP)** assigns actions when something goes wrong. An **access review** is a scheduled check that people still need their permissions.
+- A **managerial control** directs how people manage protection. A **password policy** sets rules for selecting, keeping and changing secrets. An **incident response plan (IRP)** assigns actions when something goes wrong. An **access review** is a scheduled check that people still need their permissions.
 
 **Key terms by function**
 
 - A **preventative control** acts ahead of harm. Locks restrict entry and encryption protects information from being read.
-- A **detective control** identifies suspicious events. An intrusion detection system (**IDS**) raises alerts. A security information and event management system (**SIEM**) combines event records to spot related activity. A camera lets a guard see an entry.
+- A **detective control** identifies suspicious events. An intrusion detection system (**IDS**) raises alerts. **Security information and event management (SIEM)** brings records together to find related events. A camera lets a guard see an entry.
 - A **corrective control** fixes a problem or restores operation. **Vulnerability patching** applies software fixes to known weaknesses. Repairing a faulty card reader also qualifies.
 - An intrusion prevention system (**IPS**) can intervene to halt an attack. The framework assigns IPS to the corrective category.
 
@@ -214,11 +214,11 @@ The **figure grouping** uses a five-group classification to organize controls. I
 
 | Key term in the five-group classification | Controls filed there |
 | --- | --- |
-| **Policy/governance group** for organizational rules | Password and acceptable-use policies |
-| **Data and applications group** for information and software | Encryption, access controls and data loss prevention (DLP) tools that guard against information leaving improperly |
-| **Network group** for communications | Authentication to check identity, encryption, firewalls and segmentation to separate parts of a network |
-| **Device group** for a single machine | Endpoint detection and response (EDR) tools that spot and address device threats, authentication, anti-malware software and a firewall on the host |
-| **Physical perimeter group** for protected boundaries | Locks, guards, gates, fences and cameras |
+| The **Policy/governance group** covers organizational rules. | Password and acceptable-use policies |
+| The **Data and applications group** covers information and software. | Encryption, access controls and data loss prevention (DLP) tools that guard against information leaving improperly |
+| The **Network group** covers communications. | Authentication to check identity, encryption, firewalls and segmentation to separate parts of a network |
+| The **Device group** covers a single machine. | Endpoint detection and response (EDR) tools that spot and address device threats, authentication, anti-malware software and a firewall on the host |
+| The **Physical perimeter group** covers protected boundaries. | Locks, guards, gates, fences and cameras |
 
 ### Check yourself [coverage: LO-2.1.A, EK-2.1.A.5, LO-2.1.B, EK-2.1.B.3, LO-2.1.C, EK-2.1.C.4, LO-2.1.D, EK-2.1.D.7, LO-2.1.E, EK-2.1.E.3, LO-2.1.F, EK-2.1.F.2, EK-2.1.F.3, LO-2.1.G, EK-2.1.G.4]
 
@@ -248,7 +248,7 @@ Look at the library from both sides of a staff door. A person in the public queu
 
 **Key terms for entry**
 
-- A **physical attack** uses access to a place, object or view to cause harm. **Social engineering** uses human influence to obtain cooperation. The two often occur together when a stranger seeks entry.
+- A **physical attack** uses access to a place, object or view to cause harm. **Social engineering** manipulates someone into making a decision that helps an adversary. The two often occur together when a stranger seeks entry.
 - An **authorized individual** has permission to enter a particular **restricted area**, a space reserved for approved people. An **access token** is something carried to demonstrate permission, such as a badge. Entering without permission is **unauthorized access**.
 - **Piggybacking** happens when someone deceives an authorized person into deliberately admitting them. **Tailgating** happens when an intruder follows someone in unnoticed.
 
@@ -266,9 +266,9 @@ A badge story and a supposed inspection errand can each sound plausible. Staff s
 
 **Key terms for what else can be taken**
 
-- **Shoulder surfing** means observing private information as someone reads or enters it. A **camera** captures images, so the observer could study a recording later. No doorway crossing is necessary.
-- **Dumpster diving** means searching discarded material for useful information. **Physical trash** includes thrown-away objects like a spoiled printout with reader names.
-- An **access card** is a credential a reader checks for permission. **Card cloning** duplicates that credential. Where the card alone authorizes entry, a working duplicate carries the same reach as the original, including every room it opens. If the original holder was at home with the card when a door opened, a clone is one possible explanation. The reader alone cannot identify who presented the credential.
+- **Shoulder surfing** means observing private information as someone reads or enters it. A **camera** captures a view of a place. The observer could study a recording later. No doorway crossing is necessary.
+- **Dumpster diving** means searching discarded material for useful information. **Physical trash** includes thrown-away objects like a spoiled printout listing people's names.
+- An **access card** is a credential a reader checks for permission. **Card cloning** duplicates an access card's credential. Where the card alone authorizes entry, a working duplicate carries the same reach as the original, including every room it opens. If the original holder was at home with the card when a door opened, a clone is one possible explanation. The reader alone cannot identify who presented the credential.
 
 ### Connect a physical weakness to a digital consequence [coverage: LO-2.2.B, EK-2.2.B.1, EK-2.2.B.2, EK-2.2.B.3, EK-2.2.B.4, EK-2.2.B.5]
 
@@ -276,8 +276,8 @@ When a loan terminal goes dark, separate the cause from the outcome. A storm and
 
 **Key terms for causes and outcomes**
 
-- A **threat** can be a **human adversary**, someone intending harm, or a **natural disaster**, a damaging event such as a flood. Water can ruin computers, destroy the only copy of a record and interrupt service.
-- A **vulnerability** is the weak point, such as storing essential equipment in a room that floods. A **compromise** occurs when an asset loses protection. The same weakness can lead to several outcomes.
+- A **threat** is a potential source of harm. A threat can be a **human adversary**, someone intending harm, or a **natural disaster**, a damaging event such as a flood. Water can ruin computers, destroy the only copy of a record and interrupt service.
+- A **vulnerability** is a weakness that could be exploited. One example is storing essential equipment in a room that floods. A **compromise** occurs when an asset loses protection. The same weakness can lead to several outcomes.
 
 | Four forms of compromise | What Mira finds | How we apply the three security goals here |
 | --- | --- | --- |
@@ -296,7 +296,7 @@ Mira groups power incident reports by where the loss occurred. Tampering with pa
 **Key terms for a desk inspection**
 
 - **Sensitive information** needs protection from disclosure. **Copying** creates a second version. A paper list still in its usual place can have lost confidentiality.
-- A **port** is a connection point on a device. A **keylogger** records keystrokes and can expose private input. An **external drive** is separate storage that connects to a computer. An untrusted drive can carry **malware**, harmful software capable of collecting data or giving someone control.
+- A **port** can be a physical connector on a device or a numbered logical endpoint for network traffic. A **keylogger** records keystrokes and can expose private input. An **external drive** is separate storage that connects to a computer. An untrusted drive can carry malware capable of collecting data or giving someone control. The term **malware** covers software intended to cause harm or unauthorized access.
 - **Physical destruction** damages hardware beyond use. Services on it stop, and information stored only there may be lost.
 
 Inspect the *reach* of each weakness. When visitors can touch an unattended terminal, staff need to account for attached devices as well as the screen and papers. A sign-in rule by itself does little for a printed list or a damaged power cable.
@@ -306,10 +306,10 @@ Inspect the *reach* of each weakness. When visitors can touch an unattended term
 **Key terms for rating exposure**
 
 - **Physical access** is the ability to reach a place or object. **Technical controls** are digital safeguards. Several **layers**, successive protections, can lose effectiveness together when someone can handle the equipment.
-- **Restricted access** sets limits on who belongs. **Controlled access** enforces those limits. A sign can announce the restriction while an unstaffed, open doorway leaves it unenforced.
-- **High risk** applies when inadequate access protection exposes sensitive resources directly.
-- **Moderate risk** applies when a **noncritical** item, something of little importance by itself, offers a **foothold**, an initial route to other resources.
-- **Low risk** requires both **low value**, little worth at stake, and **unlikely exploitation**, little chance of the weakness being used.
+- **Restricted access** sets limits on who belongs in an area. **Controlled access** enforces limits on who may enter. A sign can announce the restriction while an unstaffed, open doorway leaves it unenforced.
+- Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it applies when inadequate access protection exposes sensitive resources directly.
+- Use **moderate risk** for meaningful but constrained exposure or harm. In this unit, moderate risk applies when a **noncritical** item, something of little importance by itself, offers a foothold. A **foothold** is an initial route to other resources.
+- Use **low risk** where little harm is likely. In this unit, low risk requires both **low value**, little worth at stake, and **unlikely exploitation**, little chance of the weakness being used.
 
 **Worked example · Mira's walk-through notes**
 
@@ -349,7 +349,7 @@ Policies and training are managerial protections. A policy sets expectations. Tr
 
 **Key terms for staff practice**
 
-- **Security awareness training** teaches people to recognize danger and rehearse a safe response. **Phishing** is a deceptive message intended to trick the recipient into a harmful action.
+- **Security awareness training** teaches people to recognize danger and rehearse a safe response. **Phishing** uses misleading messages to induce risky actions.
 - **Badging** means presenting a badge for an access decision. Each person uses their own authorization. Staff should never admit someone else on their badge.
 - **Device theft** is the unauthorized taking of equipment. Securing a portable device before walking away protects the equipment even if the screen is already locked.
 
@@ -383,11 +383,11 @@ Mira drafts a policy using the most sensitive information handled at a station t
 
 **Key terms from the property line to the desk**
 
-- To **deter** is to discourage an attempt. A **fence** marks and obstructs a boundary. A **gate** controls a crossing through it. A **bollard** is a sturdy post that limits vehicle passage.
+- To **deter** is to discourage an attempt. A **fence** marks and obstructs a boundary. A **gate** controls a crossing through a fence or wall. A **bollard** is a sturdy post that limits vehicle passage.
 - A **lock** secures an opening or fastens an object in place. A **server cabinet** is an enclosure for computing equipment. Locks can protect the room, the cabinet inside it and individual machines against removal.
-- A **badge** carries an access credential. A **card reader** checks it against permissions and refuses unauthorized badges. Its **access log** records which badge was presented, at which entrance and when.
+- A **badge** carries an access credential. A **card reader** checks a badge credential against permissions and refuses unauthorized badges. A card reader's **access log** records which badge was presented, at which entrance and when.
 - An **access control vestibule** is a small entry space with controlled doors that separate admission steps. A **turnstile** meters people through a passage one at a time. Both make it harder for an extra person to pass on a single approval.
-- A **USB port** is a device connection that can carry data. An **external drive** is storage attached from outside the machine. **Malware** is harmful software that such a drive might carry. Disabling unused USB data ports closes that route from drive to machine.
+- A **USB port** is a device connection that can carry data. An **external drive** is separate storage that connects to a computer. The term **malware** covers software intended to cause harm or unauthorized access. Such a drive might carry it. Disabling unused USB data ports closes that route from drive to machine.
 
 **Worked example · Read a door decision**
 
@@ -405,7 +405,7 @@ The reader checked a credential and denied the second request. A vestibule contr
 **Key terms for power and priorities**
 
 - A **power outage** is a loss of normal electricity. A **power generator** produces electricity for selected critical loads or an entire building, depending on its capacity. A UPS can keep one device running during the wait for a generator.
-- **Severity** measures the seriousness of harm. **Cost** includes resources needed to install and maintain a safeguard. To **prioritize** is to rank work by the risks it reduces and the resources it consumes.
+- **Severity** measures how bad the harm would be. **Cost** includes purchase and operation. To **prioritize** is to rank work by the risks it reduces and the resources it consumes.
 
 **Worked example · Follow a power interruption**
 
@@ -455,7 +455,7 @@ Pinecross has a public lobby, a staff corridor and a rarely visited room for com
 
 **Key terms for the four detection methods**
 
-- A **camera** captures a view of a place. **Monitoring** means watching the feed as events happen. **Recording** saves images for later use. An **after-incident investigation** reconstructs what happened once a problem comes to light.
+- A **camera** captures a view of a place. **Monitoring** means watching a camera feed as events happen. **Recording** saves images for later use. An **after-incident investigation** reconstructs what happened once a problem comes to light.
 - A **security guard** observes an assigned area and can respond to suspicious activity.
 - A **motion sensor** signals movement in its detection area. Its alert tells staff when and where to look.
 - An **employee** is a member of the workforce. Someone familiar with a work area may be the first to notice an **unauthorized person**, someone without permission to be there, and can notify security.
@@ -470,7 +470,7 @@ During desk hours, a guard watching the live corridor feed sees a stranger enter
 
 **Key terms for the site walk**
 
-- **Coverage** is the area a camera can see. Its **angle** is the direction and perspective of the view. **Tampering** means interfering with equipment, for example by moving it out of alignment.
+- **Coverage** is the area a camera can see. A camera's **angle** is the direction and perspective of its view. **Tampering** means interfering with equipment, for example by moving it out of alignment.
 - **Ingress** means entry and **egress** means exit. Check both directions when judging whether a recording will answer a question.
 - A **high-traffic area** has frequent activity. A **false alarm** signals a possible security problem when there is none. A **server room** houses computers that provide services to other systems and may see little foot traffic.
 - A **stationary guard** stays at an assigned post. A **chokepoint** is a place where several paths narrow to a single crossing. A **patrolling guard** moves through an area, such as the **perimeter**, the outer boundary of a site.
@@ -492,8 +492,8 @@ Try a harmless walk-through. Have an authorized employee carry an empty return t
 
 **Key terms for protections at the same sites**
 
-- A **lock** restricts passage through an opening. Fit one at every entrance to a sensitive space. If a room also has a delivery door, secure it too.
-- An **access control vestibule** separates entry into controlled stages. Consider it at the most sensitive boundaries to impede **piggybacking**, gaining entry with a deceived person's help, and **tailgating**, following a person who is unaware.
+- A **lock** secures an opening or fastens an object in place. Fit one at every entrance to a sensitive space. If a room also has a delivery door, secure it too.
+- An **access control vestibule** is a small entry space with controlled doors that separate admission steps. Consider it at the most sensitive boundaries to impede piggybacking and tailgating. **Piggybacking** happens when someone deceives an authorized person into deliberately admitting them. **Tailgating** happens when an intruder follows someone in unnoticed.
 
 **Course rule.** Locks and vestibules appear in the placement discussion because they protect the same doorways. Both are primarily preventative. The four detection methods are cameras, guards, motion sensors and alert employees.
 
@@ -501,7 +501,7 @@ Try a harmless walk-through. Have an authorized employee carry an empty return t
 
 **Key terms for combining evidence**
 
-- An **electronic badge** supplies a credential to a reader. A **door sensor** measures when the door opens and closes. An **entry log** links events such as badge use, location and time. Here it includes the duration supplied by the sensor.
+- An **electronic badge** supplies a credential to a reader. A **door sensor** measures when a door opens and closes. An **entry log** links events such as badge use, location and time. Here it includes the duration supplied by the sensor.
 - A **motion detector** reports movement. To **verify** an alert is to look for independent evidence that confirms or explains it.
 - A **physical breach** is a violation of a protected boundary. Camera **footage** is the sequence of images showing activity. **Facial recognition** compares face images and can alert staff to a possible unauthorized entrant. Check a match or a failed match against other evidence.
 

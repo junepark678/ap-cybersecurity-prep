@@ -12,6 +12,8 @@ from pathlib import Path
 from apcy.content_text import collapse
 from apcy.pdf.report import Report
 from apcy.pdf.student import STUDENT_DOCUMENTS, PrivateMaterial, check_sheet
+from apcy.pdf.study import StudyDocument
+from apcy.pdf.study_checks import inspect_study
 
 FONTS = Path(__file__).parent / "fonts"
 FONT_NAMES = {p.stem.replace("RegularIt", "It") for p in FONTS.glob("*.otf")}
@@ -81,7 +83,9 @@ def check_worksheet(content: str) -> None:
         raise ValueError(f"incorrect worked examples: {rows}")
 
 
-def inspect(pdf: Path, paper: str, material: PrivateMaterial, report: Report) -> list[dict]:
+def inspect(
+    pdf: Path, paper: str, material: PrivateMaterial | StudyDocument, report: Report
+) -> list[dict]:
     def poppler(*args: str) -> str:
         return subprocess.check_output(args).decode("utf-8")
 
@@ -106,7 +110,9 @@ def inspect(pdf: Path, paper: str, material: PrivateMaterial, report: Report) ->
     if not texts:
         return []
     content = "\n".join(texts)
-    if pdf.stem in STUDENT_DOCUMENTS:
+    if isinstance(material, StudyDocument):
+        inspect_study(pdf, material, texts, report)
+    elif pdf.stem in STUDENT_DOCUMENTS:
         with report.check("leak", pdf.name):
             material.check(content)
     if pdf.stem == "answer-sheet":

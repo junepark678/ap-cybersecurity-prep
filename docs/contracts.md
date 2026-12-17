@@ -20,7 +20,9 @@ exams/<exam>/
 
 `<exam>` is a kebab-case id such as `exam-1` or `fx-mini`; it equals the directory name and the `exam` field of every record. `apcy validate <path>` accepts an exam directory, a directory holding exam directories (for example `exams/fixtures`), a samples directory, or one record file.
 
-A record file given on its own (`manifest.yaml`, `frq.yaml`, an item, a stimulus or `package.json`) is judged inside its exam, so the same semantic checks run as for the directory: figure files must exist, ids must agree with the manifest, containment and set rules hold, and a `package.json` that no longer matches its records fails as stale. Only the errors that belong to the named file are printed. A package outside an exam directory (a sample) gets its figure files checked only when its verdict entry says `check_files` (see Samples).
+With a manifest present, a record file given on its own (`manifest.yaml`, `frq.yaml`, an item, a stimulus or `package.json`) is judged inside its exam. Only errors that belong to the named file are printed. Without a manifest, an individual item or stimulus gets a schema check only. A package outside an exam directory (a sample) gets its figure files checked only when its verdict entry says `check_files` (see Samples).
+
+During drafting, pass one or more exam directories to `apcy validate --partial`. This checks schemas, ids against the directory name, alignment, figures, set references and the other record rules below. The manifest and FRQ are optional until a package is present. If supplied, both are checked. Questions may be missing anywhere, including within a set, but a drafted question cannot interrupt another set or exceed the manifest's `question_count`. A committed package still requires a complete set of records for comparison. Run `apcy verify --partial` on directories with items to recompute the printed answers.
 
 ## Conventions
 
@@ -369,6 +371,13 @@ Three gates read the exam content under `exams/`: `apcy registry check`, `apcy l
 Items, stimuli, FRQs and manifests, every fixture exam included. Only the text a reader sees is read, following the block contract above: a paragraph is one text with its inline runs concatenated (`["None of the ", {"em": "above"}]` reads `None of the above`), a list entry is one text, a `code` block is literal text, a `log` shows its rows but not their numbers, a `table` shows its cells, a `figure` shows its caption (its alt text is read aloud, so it is scanned but not counted as visible), and a `message` or `excerpt` shows its headers or title and then its body. Block types, field names, ids and tags are metadata and are never scanned. Text is compared after Unicode compatibility normalization (full-width letters fold to ASCII) with invisible format characters removed.
 
 For study material, `apcy registry check` and `apcy lint safety` also read Markdown files in `study/guides/` and `study/reference/` except README files. The default study lint and example runner check both directories. `make check` runs `apcy study coverage --require-full` and fails if any framework LO or EK is uncovered. Default coverage counts only the unit guides so that a reference sheet cannot fill a gap in a lesson. Use `apcy study coverage study/reference` for the reference sheets alone. Register example artifacts under `study` in `registry/scenarios.yaml`. The gates check the title, rendered text including image descriptions, external destinations, inline code, code blocks and expected output. A diagnostic identifies the guide and the start of the affected block. Relative links to local assets are allowed. The registry and safety gates also read topic drill YAML under the `study` namespace. Topic drill items share the exam option and explanation style rules.
+
+Registry and safety also scan the generated worksheets and answer pages under
+`study/drills/generated/` as Markdown in the `study` namespace. The
+[procedural generator](study/drills.md) checks the collection byte for byte
+with `apcy drills generate --check`. These pages do not contribute to guide
+coverage. Topic worksheets keep their separate `apcy study drills --check`
+gate and only their YAML sources enter the content checks.
 
 ### Registry
 

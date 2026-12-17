@@ -5,13 +5,13 @@ import { join } from 'node:path';
 import { expect, recordCspViolations, test } from './fixtures.ts';
 import { FIXTURES, readDistCatalogue, readFixture } from './support/dist.ts';
 import { appRoot, distDir } from './support/paths.ts';
+import { exerciseStorage } from './support/storage.ts';
 
 /**
  * The eight checks of ADR 0002 section 7. They are the only specs that run from file:// (project chromium-file
  * selects them by the @file tag) and they also run over HTTP, where CSP and font assertions must hold too.
  *
- * Each check tests what the built app does today. Where a feature is not built yet (an exam-loading UI, a storage
- * adapter) the test says so in its annotations and asserts only what is true of the build.
+ * Where a screen is absent, test-side drivers exercise the available code and built payloads.
  */
 const TITLE = 'Practice Exam';
 const HEADING = 'Available practice exams';
@@ -179,7 +179,7 @@ test.describe('offline subset', () => {
   });
 
   test('7 a storage round-trip', { tag: '@file' }, async ({ page, appUrl }) => {
-    test.info().annotations.push({ type: 'limitation', description: 'The app has no storage adapter yet (B0.5). This checks that the browser keeps an apcy:v1 key across a reload in this serving mode, not the app\'s own persistence.' });
+    test.info().annotations.push({ type: 'limitation', description: 'A test-side entry point drives the real loader, engine and storage adapter until sitting screens ship.' });
     await boot(page, appUrl);
     // This check does not request the guard. A seed must still fail during automatic teardown.
     if (test.info().project.name === 'chromium-file' && process.env.APCY_E2E_SEED_FAILURE === 'chromium-file') {
@@ -187,14 +187,7 @@ test.describe('offline subset', () => {
       await probe.evaluate(() => fetch('http://127.0.0.1:9020/seed', { mode: 'no-cors' }).catch(() => null));
       await probe.close();
     }
-    const key = 'apcy:v1:harness-roundtrip';
-    const record = { attempt: 'synthetic', answers: { 1: 'B' }, saved: 1 };
-    expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
-    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, JSON.stringify(record)]);
-    await page.reload();
-    await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
-    expect(JSON.parse(await page.evaluate(k => localStorage.getItem(k), key) ?? 'null')).toEqual(record);
-    await page.evaluate(k => localStorage.removeItem(k), key);
+    await exerciseStorage(page, appUrl);
   });
 
   test('8 fonts load by relative URL', { tag: '@file' }, async ({ page, appUrl }) => {

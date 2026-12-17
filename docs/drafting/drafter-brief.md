@@ -64,12 +64,18 @@ Base revision: `{{BASE_REVISION}}`. You own only: {{OWNED_PATHS}}
 2. `docs/contracts.md`: the item, stimulus and FRQ record fields.
 3. `docs/drafting/blueprint-rules.md`: the values your slots were planned against.
 4. `docs/drafting/verify-hooks.md`: how to name a hook for a computable key.
-5. The framework index sections for your slots:
+5. Read the evidence and decision reservations in `blueprints/README.md`
+   and the same form's entry in `blueprints/frq-matrix.yaml`. Keep decisions
+   reserved for other slots or criteria out of your answer basis and options.
+   Check each set member with its neighbors covered. For risk judgments in
+   2.2.C, 3.1.C, 4.1.D and 5.1.C, require supporting evidence or reasoning
+   for the rating. A bare choice of tier is insufficient.
+6. The framework index sections for your slots:
 
 {{INDEX_SECTIONS}}
 
-6. `specs/framework/skills.yaml`, for the action each skill letter names, and `specs/scope-boundaries.md`, for depth and classification.
-7. `specs/calibration.yaml`, for the line grammars under `formats`, the stem frames and the vocabularies, and `specs/exam-format.md`. These are targets to hit, not material to copy.
+7. `specs/framework/skills.yaml`, for the action each skill letter names, and `specs/scope-boundaries.md`, for depth and classification.
+8. `specs/calibration.yaml`, for the line grammars under `formats`, the stem frames and the vocabularies, and `specs/exam-format.md`. These are targets to hit, not material to copy.
 
 ## Avoid list
 
@@ -153,13 +159,11 @@ uv run apcy blueprint check
 
 `git status --porcelain` prints nothing. `make check` includes `apcy framework check`, which reads the index files only and says nothing about a record. `apcy blueprint check` reads the plan, so a failure is a plan defect for the orchestrator.
 
-**2. While drafting Section I.** Run these after each record or group of records. Check partial forms without `--complete`. An open slot prints a warning, and a partial form never passes `--complete`. Validate each record by path: a whole exam directory fails while the manifest's `question_count` and the item files disagree, and a record file with no manifest beside it is checked against its schema only.
+**2. While drafting Section I.** Run these after each item or group of items. Pass the exam directory so validation and verification can resolve shared stimuli. Use `--partial` even before the manifest and FRQ exist. Leave off `--complete` for the blueprint and key checks while slots remain open.
 
 ```sh
-# Repeat for every item you own, substituting its two-digit number for NN.
-uv run apcy validate exams/<exam>/items/qNN.yaml
-# Repeat for each shared stimulus you own. Skip this line for standalone items.
-uv run apcy validate exams/<exam>/stimuli/<set_id>.yaml
+uv run apcy validate --partial exams/<exam>
+uv run apcy verify --partial exams/<exam>
 uv run apcy blueprint conform exams/<exam>
 uv run apcy keys check exams/<exam>
 uv run apcy registry check
@@ -168,12 +172,12 @@ uv run apcy lint style
 uv run apcy dupes
 ```
 
-Recompute each computable key by hand while the exam is partial. `apcy verify` refuses an exam that is not whole.
+Recompute each computable key by hand as well. Check the reported counts and the list of conceptual items. `uv run apcy draft gate` runs the first four checks across production drafts in `make check`. It reports directories with no records and runs hooks only for exams with items. Open slots give warnings until you use `--complete`.
 
 **3. Section II.** Check each record, then every FRQ in the repository.
 
 ```sh
-uv run apcy validate exams/<exam>/frq.yaml
+uv run apcy validate --partial exams/<exam>
 uv run apcy frq check exams/<exam>/frq.yaml
 uv run apcy frq gate
 ```

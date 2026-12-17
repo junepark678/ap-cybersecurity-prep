@@ -5,6 +5,7 @@
 //   exam-package.ts     types of the full exam package, from exam-package.schema.json
 //   exam-package-questions.ts   types of the question-only package
 //   info.ts             the expected schema_version and a digest of the schemas the output came from
+//   blocks.ts           types of every content block and the list of block kinds, from blocks.schema.json
 //
 // It also turns our own icons (src/assets/own/*.svg) into src/assets/generated/icons.ts (git-ignored too; see
 // scripts/icons.mjs for the checks applied to each drawing), and rewrites two committed style sheets from their
@@ -118,6 +119,31 @@ async function generateTypes() {
   return files;
 }
 
+/**
+ * Types of every content block (#77), from blocks.schema.json. The schema's `block` and `flow_block` choose a record by
+ * `type` with if/then, which the type compiler cannot follow, so the unions are built here from the same enums: a kind
+ * added to the schema joins `ContentBlock` and `BLOCK_KINDS`, and the renderer's table of kinds stops type-checking
+ * until the kind has a renderer.
+ */
+export async function generateBlockTypes() {
+  const schema = await readSchema('blocks.schema.json');
+  const kinds = schema.$defs.block.properties.type.enum;
+  const flowKinds = schema.$defs.flow_block.properties.type.enum;
+  for (const kind of kinds) if (!schema.$defs[kind]) throw new Error(`blocks.schema.json lists block kind ${kind} but has no $defs.${kind}.`);
+  const defs = { ...schema.$defs, flow_block: { anyOf: flowKinds.map((kind) => ({ $ref: `#/$defs/${kind}` })) } };
+  delete defs.block;
+  delete defs.blocks;
+  const root = { title: 'ContentBlock', $defs: defs, anyOf: kinds.map((kind) => ({ $ref: `#/$defs/${kind}` })) };
+  const types = await compile(root, 'ContentBlock', { bannerComment: `/* ${HEADER} */`, additionalProperties: false, strictIndexSignatures: false });
+  return `${types}
+/** Every block kind of blocks.schema.json, in schema order. */
+export const BLOCK_KINDS = ${JSON.stringify(kinds)} as const;
+/** The kinds a message or excerpt body may hold. */
+export const FLOW_BLOCK_KINDS = ${JSON.stringify(flowKinds)} as const;
+export type BlockKind = (typeof BLOCK_KINDS)[number];
+`;
+}
+
 async function generateInfo() {
   const version = (await readSchema('common.schema.json')).$defs.schema_version.const;
   if (!Number.isInteger(version)) throw new Error('common.schema.json no longer defines schema_version as an integer constant.');
@@ -130,13 +156,14 @@ export const SCHEMA_SHA256 = '${await schemaDigest()}';
 }
 
 export async function generate() {
-  const [validators, types, info] = await Promise.all([generateValidators(), generateTypes(), generateInfo()]);
+  const [validators, types, info, blocks] = await Promise.all([generateValidators(), generateTypes(), generateInfo(), generateBlockTypes()]);
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
   await writeFile(resolve(outDir, 'validators.js'), validators);
   await writeFile(resolve(outDir, 'validators.d.ts'), validatorTypings());
   for (const [name, text] of types) await writeFile(resolve(outDir, name), text);
   await writeFile(resolve(outDir, 'info.ts'), info);
+  await writeFile(resolve(outDir, 'blocks.ts'), blocks);
   const icons = iconModule(readIcons());
   await rm(iconDir, { recursive: true, force: true });
   await mkdir(iconDir, { recursive: true });

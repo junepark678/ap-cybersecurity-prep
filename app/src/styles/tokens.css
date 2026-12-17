@@ -40,6 +40,9 @@
     --colour-highlight-blue: #c2e2f9;                          /* DEC-48 */
     --colour-highlight-pink: #f8c9dc;                          /* DEC-48 */
     --colour-highlight-editing: #fbcb38;                       /* UI-ANN-13, DEC-48 */
+    --colour-highlight-yellow-edge: #c8b87a;                   /* DEC-48 */
+    --colour-highlight-blue-edge: #9bb5c7;                     /* DEC-48 */
+    --colour-highlight-pink-edge: #c6a1b0;                     /* DEC-48 */
     --scrim-panel: rgb(0 0 0 / 0.3);                           /* UI-DIR-02, DEC-21 */
     --scrim-dialog: rgb(0 0 0 / 0.804);                        /* UI-DLG-05, UI-DLG-01 */
     --scrim-line-reader: rgb(0 0 0 / 0.3);                     /* DEC-53 */
@@ -100,6 +103,8 @@
     --timer-icon: 16px;                                        /* DEC-23, UI-TIMER-12 */
     --timer-notice-width: 320px;                               /* DEC-24, UI-TIMER-18 */
     --timer-notice-offset: 8px;                                /* DEC-24 */
+    --timer-notice-border: 1px;                                /* DEC-24 */
+    --timer-notice-radius: 8px;                                /* DEC-24 */
     --column-width: 664px;                                     /* UI-QCOL-01, DEC-32 */
     --column-gutter: 32px;                                     /* DEC-32 */
     --column-top: 56px;                                        /* UI-QCOL-02 */
@@ -121,6 +126,8 @@
     --badge-size: 24px;                                        /* UI-CHOICE-05 */
     --badge-inset: 13px;                                       /* UI-CHOICE-05 */
     --choice-text-inset: 58px;                                 /* UI-CHOICE-05 */
+    --choice-text-end: 16px;                                   /* UI-CHOICE-01, DEC-32 (own design) */
+    --column-bottom: 56px;                                     /* UI-QCOL-06, DEC-32 (own design) */
     --foot-axis: 38px;                                         /* UI-FOOT-01 */
     --name-inset: 33px;                                        /* UI-FOOT-02 */
     --next-inset: 43px;                                        /* UI-FOOT-04 */
@@ -172,6 +179,8 @@
     --notes-width: 747px;                                      /* UI-ANN-08 */
     --notes-height: 138px;                                     /* UI-ANN-08 */
     --swatch-size: 24px;                                       /* UI-ANN-25, UI-ANN-26 */
+    --highlight-edge: 1px;                                     /* DEC-48 */
+    --highlight-underline: 2px;                                /* DEC-49 */
     --divider-rule: 2px;                                       /* DEC-39 */
     --divider-hit: 16px;                                       /* DEC-39, UI-SPLIT-04 */
     --grip-width: 6px;                                         /* DEC-39 */
@@ -182,6 +191,19 @@
     --break-box-width: 274px;                                  /* UI-UBK-05 */
     --break-box-height: 143px;                                 /* UI-UBK-05 */
     --break-box-left: 18vw;                                    /* UI-UBK-06 */
+    --type-code: 14px;                                         /* UI-TYPE-03, DEC-06 (own design) */
+    --line-code: 22px;                                         /* UI-TYPE-09, DEC-41 (own design) */
+    --type-table: 14px;                                        /* UI-SPLIT-08, DEC-41 (own design) */
+    --line-table: 20px;                                        /* UI-SPLIT-08, DEC-41 (own design) */
+    --type-caption: 14px;                                      /* UI-SPLIT-08 (own design) */
+    --block-gap: 16px;                                         /* UI-SPLIT-08, UI-QCOL-05 (own design) */
+    --block-pad: 12px;                                         /* UI-SPLIT-08 (own design) */
+    --cell-pad-x: 10px;                                        /* UI-SPLIT-08, DEC-41 (own design) */
+    --cell-pad-y: 6px;                                         /* UI-SPLIT-08, DEC-41 (own design) */
+    --gutter-gap: 12px;                                        /* DEC-41 (own design) */
+    --chip-pad: 3px;                                           /* UI-TYPE-04 (own design) */
+    --colour-rule: #a9a9a9;                                    /* DEC-41, DEC-39 (own design) */
+    --colour-gutter: #5f5f5f;                                  /* DEC-41 (own design) */
     --focus-width: 3px;                                        /* UI-FOCUS-01, UI-DIR-05, DEC-10 */
     --focus-radius: 4px;                                       /* UI-FOCUS-01, DEC-10 */
   }

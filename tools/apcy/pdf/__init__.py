@@ -1,17 +1,20 @@
-"""Build printable exams from the assembler's validated canonical records."""
+"""Build, inspect and publish printable exam and study documents."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 from apcy.assemble import _figure_sources, _records, artifacts_from_records
+from apcy.pdf import study
 from apcy.pdf.blocks import Document
 from apcy.pdf.checks import FONTS, inspect
 from apcy.pdf.documents import documents
@@ -29,10 +32,9 @@ DOCUMENTS = (
     "scoring-guidelines",
     "score-worksheet",
 )
-OUTPUTS = ["key.csv", *(name + ext for name in DOCUMENTS for ext in (".log", ".pdf"))]
 
 
-def prepare(root: Path, package: dict, work: Path) -> list[int]:
+def prepare(root: Path, package: dict | set[str], work: Path) -> list[int]:
     (work / "fonts").symlink_to(FONTS.resolve(), target_is_directory=True)
     config = work / "fonts.conf"
     config.write_text(
@@ -42,9 +44,10 @@ def prepare(root: Path, package: dict, work: Path) -> list[int]:
         "</match></fontconfig>",
         encoding="utf-8",
     )
-    for source in sorted(_figure_sources(package)):
+    sources = package if isinstance(package, set) else _figure_sources(package)
+    for source in sorted(sources):
         target = work / (source + ".pdf")
-        target.parent.mkdir(exist_ok=True)
+        target.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             ["rsvg-convert", "-f", "pdf", "-o", target, root / source],
             check=True,
@@ -102,47 +105,88 @@ def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, vers
         raise ValueError(f"LuaLaTeX failed for {name}. See {output}/{name}.log\n" + "\n".join(tail))
 
 
-def _reset(output: Path, stage: Path) -> None:
+def is_study(root: Path) -> bool:
+    return root.name == "study" and not (root / "manifest.yaml").is_file()
+
+
+def default_output(root: Path, paper: str) -> Path:
+    # Underscores cannot occur in exam ids. Reserve this distinct path for
+    # the exam whose id coincides with the collection name.
+    name = "exam_study" if root.name == "study" and not is_study(root) else root.name
+    return Path("build") / name / ("pdf" if paper == "a4" else "pdf-letter")
+
+
+def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
     """Invalidate the published build before validation or external tool calls."""
     if (output / "manifest.yaml").exists():
         raise ValueError("use a separate output directory for PDFs")
+    other = "key.csv" if "sources.json" in outputs else "sources.json"
+    if (output / other).exists() or (stage / other).exists():
+        raise ValueError("use separate output directories for exam and study proofs")
     output.mkdir(exist_ok=True, parents=True)
     (output / "pages.json").unlink(missing_ok=True)
     (output / "render-check.json").unlink(missing_ok=True)
-    for name in OUTPUTS:
+    for name in outputs:
         (output / name).unlink(missing_ok=True)
     if stage.is_symlink():
         raise ValueError(f"refusing to write into symlink {stage}")
     stage.mkdir(exist_ok=True)
-    for name in ["pages.json", *OUTPUTS]:
+    for name in ["pages.json", *outputs]:
         (stage / name).unlink(missing_ok=True)
 
 
-def _run(root: Path, proof: Path, paper: str, check: bool, report: Report) -> list[dict]:
-    records = _records(root)
-    artifacts = artifacts_from_records(*records)
-    package = json.loads(artifacts["package.json"])
-    material = PrivateMaterial.from_records(records[1], package["answers"]["scoring"])
-    books = documents(package, root / "layout.yaml")
-    keys = proof / "key.csv"
+def _run(
+    root: Path,
+    proof: Path,
+    paper: str,
+    check: bool,
+    report: Report,
+    sources: dict[str, tuple[Path, ...]],
+) -> list[dict]:
+    if sources:
+        books = study.documents(root, sources)
+        figures = {figure for doc in books.values() for figure in doc.figures}
+        inputs = {source for paths in sources.values() for source in paths}
+        inputs.update(map(Path, figures))
+        hashes = {
+            str(path): hashlib.sha256((root / path).read_bytes()).hexdigest()
+            for path in sorted(inputs)
+        }
+        canonical = (json.dumps(hashes, indent=2) + "\n").encode()
+        evidence = proof / "sources.json"
+    else:
+        records = _records(root)
+        artifacts = artifacts_from_records(*records)
+        package = json.loads(artifacts["package.json"])
+        material = PrivateMaterial.from_records(records[1], package["answers"]["scoring"])
+        books = documents(package, root / "layout.yaml")
+        figures = _figure_sources(package)
+        canonical = artifacts["key.csv"]
+        evidence = proof / "key.csv"
     if not check:
-        keys.write_bytes(artifacts["key.csv"])
+        evidence.write_bytes(canonical)
         with TemporaryDirectory(prefix="apcy-pdf-") as tmp:
             work = Path(tmp)
-            version = prepare(root, package, work)
-            for name, doc in books.items():
-                with report.check("typeset", name + ".pdf"):
-                    typeset(name, doc, work, proof, paper, version)
-    with report.check("canonical", keys.name):
-        if keys.read_bytes() != artifacts["key.csv"]:
-            raise ValueError(f"{keys} differs from the canonical key.csv")
+            version = prepare(root, figures, work)
+            # Each TeX job has a unique basename. Share the read-only fonts and figures.
+            with ThreadPoolExecutor(max_workers=4 if sources else 1) as pool:
+                jobs = {
+                    name: pool.submit(typeset, name, doc, work, proof, paper, version)
+                    for name, doc in books.items()
+                }
+                for name, job in jobs.items():
+                    with report.check("typeset", name + ".pdf"):
+                        job.result()
+    with report.check("canonical", evidence.name):
+        if evidence.read_bytes() != canonical:
+            raise ValueError(f"{evidence} differs from the canonical {evidence.name}")
     pages = []
-    for name in DOCUMENTS:
+    for name in books:
         pdf = proof / (name + ".pdf")
         if not pdf.is_file():
             report.record("output", pdf.name, ValueError("missing PDF"))
             continue
-        pages.extend(inspect(pdf, paper, material, report))
+        pages.extend(inspect(pdf, paper, books[name] if sources else material, report))
     if check:
         with report.check("pages", "pages.json"):
             if load_json(proof / "pages.json") != {"pages": pages}:
@@ -156,17 +200,20 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
     proof = output if check else output / "failed"
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
+        sources = study.inventory(root) if is_study(root) else {}
+        outputs = ["sources.json" if sources else "key.csv"]
+        outputs.extend(name + ext for name in sources or DOCUMENTS for ext in (".log", ".pdf"))
         if not check:
-            _reset(output, proof)
+            _reset(output, proof, outputs)
         pages = []
         try:
-            pages = _run(root, proof, paper, check, report)
+            pages = _run(root, proof, paper, check, report, sources)
         except ERRORS as error:
             report.record("input", str(root), error)
         if not check:
             (output / "render-check.json").write_text(report.json(), encoding="utf-8")
             if not report.failures:
-                for name in OUTPUTS:
+                for name in outputs:
                     (proof / name).replace(output / name)
                 if not any(proof.iterdir()):
                     proof.rmdir()

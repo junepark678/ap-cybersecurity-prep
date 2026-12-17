@@ -66,6 +66,9 @@ export const TOKENS: Token[] = [
   { name: '--colour-highlight-blue', value: '#c2e2f9', ids: ['DEC-48'], note: 'Highlight Blue' },
   { name: '--colour-highlight-pink', value: '#f8c9dc', ids: ['DEC-48'], note: 'Highlight Pink' },
   { name: '--colour-highlight-editing', value: '#fbcb38', ids: ['UI-ANN-13', 'DEC-48'], note: 'The passage being edited' },
+  { name: '--colour-highlight-yellow-edge', value: '#c8b87a', ids: ['DEC-48'], note: 'Lower edge of a saved Yellow highlight: its fill darkened by 20%' },
+  { name: '--colour-highlight-blue-edge', value: '#9bb5c7', ids: ['DEC-48'], note: 'Lower edge of a saved Blue highlight: its fill darkened by 20%' },
+  { name: '--colour-highlight-pink-edge', value: '#c6a1b0', ids: ['DEC-48'], note: 'Lower edge of a saved Pink highlight: its fill darkened by 20%' },
   { name: '--scrim-panel', value: 'rgb(0 0 0 / 0.3)', ids: ['UI-DIR-02', 'DEC-21'], note: 'Directions dim: white reads #b3b3b3' },
   { name: '--scrim-dialog', value: 'rgb(0 0 0 / 0.804)', ids: ['UI-DLG-05', 'UI-DLG-01'], note: 'Dialog dim: white reads #323232' },
   { name: '--scrim-line-reader', value: 'rgb(0 0 0 / 0.3)', ids: ['DEC-53'], note: 'Line reader mask' },
@@ -128,6 +131,8 @@ export const TOKENS: Token[] = [
   { name: '--timer-icon', value: px(16), ids: ['DEC-23', 'UI-TIMER-12'], note: 'Timer-hidden icon' },
   { name: '--timer-notice-width', value: px(320), ids: ['DEC-24', 'UI-TIMER-18'], note: 'Five-minute notice, maximum width' },
   { name: '--timer-notice-offset', value: px(8), ids: ['DEC-24'], note: 'Five-minute notice below the header rule' },
+  { name: '--timer-notice-border', value: px(1), ids: ['DEC-24'], note: 'Five-minute notice red border' },
+  { name: '--timer-notice-radius', value: px(8), ids: ['DEC-24'], note: 'Five-minute notice corner radius' },
 
   // -------------------------------------------------------------------------------------- question column
   { name: '--column-width', value: px(664), ids: ['UI-QCOL-01', 'DEC-32'], note: 'Question column' },
@@ -151,6 +156,8 @@ export const TOKENS: Token[] = [
   { name: '--badge-size', value: px(24), ids: ['UI-CHOICE-05'], note: 'Choice letter badge' },
   { name: '--badge-inset', value: px(13), ids: ['UI-CHOICE-05'], note: 'Badge from the box edge' },
   { name: '--choice-text-inset', value: px(58), ids: ['UI-CHOICE-05'], note: 'Choice text from the box edge' },
+  { name: '--choice-text-end', value: px(16), ids: ['UI-CHOICE-01', 'DEC-32'], note: 'Choice text to the box right edge, where long text wraps', own: true },
+  { name: '--column-bottom', value: px(56), ids: ['UI-QCOL-06', 'DEC-32'], note: 'Space under the last choice before the band ends (the column top space again)', own: true },
 
   // -------------------------------------------------------------------------------------------- footer
   { name: '--foot-axis', value: px(38), ids: ['UI-FOOT-01'], note: 'Footer centre line below its rule' },
@@ -210,6 +217,8 @@ export const TOKENS: Token[] = [
   { name: '--notes-width', value: px(747), ids: ['UI-ANN-08'], note: 'Notes box' },
   { name: '--notes-height', value: px(138), ids: ['UI-ANN-08'], note: 'Notes box' },
   { name: '--swatch-size', value: px(24), ids: ['UI-ANN-25', 'UI-ANN-26'], note: 'Colour swatch and underline button' },
+  { name: '--highlight-edge', value: px(1), ids: ['DEC-48'], note: 'Lower edge of a saved highlight' },
+  { name: '--highlight-underline', value: px(2), ids: ['DEC-49'], note: 'Underline of a saved highlight, in the ink colour' },
   { name: '--divider-rule', value: px(2), ids: ['DEC-39'], note: 'Split divider rule' },
   { name: '--divider-hit', value: px(16), ids: ['DEC-39', 'UI-SPLIT-04'], note: 'Split divider hit area' },
   { name: '--grip-width', value: px(6), ids: ['DEC-39'], note: 'Divider grip' },
@@ -220,6 +229,21 @@ export const TOKENS: Token[] = [
   { name: '--break-box-width', value: px(274), ids: ['UI-UBK-05'], note: 'Break countdown box' },
   { name: '--break-box-height', value: px(143), ids: ['UI-UBK-05'], note: 'Break countdown box' },
   { name: '--break-box-left', value: '18vw', ids: ['UI-UBK-06'], note: 'Break countdown box from the left edge' },
+
+  // ----------------------------------------------------------------------------------- content blocks (#77)
+  { name: '--type-code', value: px(14), ids: ['UI-TYPE-03', 'DEC-06'], note: 'Code, terminal and log text and inline code chips', own: true },
+  { name: '--line-code', value: px(22), ids: ['UI-TYPE-09', 'DEC-41'], note: 'Code and log line pitch: the stem pitch, so wrapped rows keep the reading rhythm', own: true },
+  { name: '--type-table', value: px(14), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table cells and headers (interface face)', own: true },
+  { name: '--line-table', value: px(20), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table line pitch', own: true },
+  { name: '--type-caption', value: px(14), ids: ['UI-SPLIT-08'], note: 'Block captions and message header names (interface face)', own: true },
+  { name: '--block-gap', value: px(16), ids: ['UI-SPLIT-08', 'UI-QCOL-05'], note: 'Space between blocks of one scope', own: true },
+  { name: '--block-pad', value: px(12), ids: ['UI-SPLIT-08'], note: 'Inner padding of code, log, message and excerpt boxes', own: true },
+  { name: '--cell-pad-x', value: px(10), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table cell side padding', own: true },
+  { name: '--cell-pad-y', value: px(6), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table cell top and bottom padding', own: true },
+  { name: '--gutter-gap', value: px(12), ids: ['DEC-41'], note: 'Row-number gutter to row text', own: true },
+  { name: '--chip-pad', value: px(3), ids: ['UI-TYPE-04'], note: 'Inline code chip side padding', own: true },
+  { name: '--colour-rule', value: '#a9a9a9', ids: ['DEC-41', 'DEC-39'], note: 'Table and block borders, the divider grey', own: true },
+  { name: '--colour-gutter', value: '#5f5f5f', ids: ['DEC-41'], note: 'Row numbers', own: true },
 
   // ------------------------------------------------------------------------------------------------- focus
   { name: '--focus-width', value: px(3), ids: ['UI-FOCUS-01', 'UI-DIR-05', 'DEC-10'], note: 'Focus ring thickness' },

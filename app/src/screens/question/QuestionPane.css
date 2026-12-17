@@ -1,0 +1,90 @@
+@layer screens {
+  /*
+   * The question view (#78). UI-QCOL-01 and DEC-32: a 664 px column, or the container less 32 px each side when that
+   * is narrower, centred in its container; UI-QCOL-02: 56 px under the header rule. The bar, rule, stem and choices
+   * scroll together with the content band (DEC-32, UI-QCOL-06).
+   */
+  .QuestionColumn, .StimulusColumn {
+    width: min(var(--column-width), calc(100% - 2 * var(--column-gutter)));
+    margin: 0 auto;
+    padding: var(--column-top) 0 var(--column-bottom);
+  }
+
+  /*
+   * The stimulus pane of the split layout (#79, DEC-38): its column follows the same width rule inside the left pane.
+   * The set label is our own: a line of interface text as tall as the question bar beside it, with a hairline under
+   * it, so it reads as a caption for the material and not as a second question bar (DEC-38 keeps the bar on the right).
+   */
+  .StimulusColumn__label {
+    display: flex; align-items: center; min-height: var(--bar-height); margin: 0;
+    border-bottom: 1px solid var(--colour-rule);
+    font-family: var(--font-ui); font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; color: var(--colour-ink);
+  }
+  .StimulusColumn__title {
+    margin: var(--stem-top) 0 0;
+    font-family: var(--font-ui); font-size: var(--type-section-title); font-weight: var(--weight-bold); line-height: 24px; color: var(--colour-ink);
+  }
+  .StimulusColumn__blocks { margin-top: var(--block-gap); }
+  .StimulusColumn > .StimulusColumn__blocks:first-child { margin-top: 0; }
+  .QuestionPane { min-width: 0; }
+
+  /* UI-QBAR-01, UI-QBAR-02: the full column width, 30 px, light grey; number box, mark, then the toggle at the end. */
+  .QuestionBar { display: flex; align-items: center; height: var(--bar-height); background: var(--colour-bar); }
+  /* UI-QBAR-03: 26 x 30 px, flush left and top, square, near-black, a bold white numeral of about 18 px, centred. */
+  .QuestionBar__number {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    width: var(--number-box-width); height: var(--bar-height);
+    background: var(--colour-ink); color: var(--colour-page);
+    font-family: var(--font-ui); font-size: var(--type-number); font-weight: var(--weight-bold); line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  /* UI-QBAR-04: the icon starts 16 px after the number box; the text control's own 6 px side padding is inside that. */
+  .QuestionBar__mark { display: flex; margin-left: calc(var(--mark-offset) - 6px); }
+  /* UI-QBAR-06: 28 x 26 px at the right end of the bar, 9 px in. */
+  .QuestionBar__eliminator { display: flex; margin-left: auto; margin-right: var(--eliminator-inset); }
+
+  /* UI-QBAR-09: our rule along the bottom of the bar, 1 px under its last row. */
+  .QuestionPane > .Separator { margin-top: 1px; }
+
+  /* UI-QCOL-03: the first stem line 19 px under the rule; a stacked stimulus takes that place and the stem follows it. */
+  .QuestionPane__stimulus, .QuestionPane > .Separator + .QuestionPane__stem { margin-top: var(--stem-top); }
+  .QuestionPane__stimulus + .QuestionPane__stem { margin-top: var(--block-gap); }
+
+  /* UI-QCOL-04: 21 px from the last stem line to the first choice; UI-CHOICE-04: 15 px between choices. */
+  .Choices { display: flex; flex-direction: column; gap: var(--choice-gap); margin-top: var(--stem-to-choices); }
+
+  /*
+   * UI-CHOICE-01 to UI-CHOICE-03: 664 x 49 px (border box), 1 px #464646 border, white, 8 px corners. DEC-32: long
+   * text wraps and the box grows from 49 px. DEC-34: selected draws a 2 px inside border and a filled badge in
+   * #006abd; the box size and the badge and text positions do not move, so the padding gives back what the border takes.
+   */
+  .Choice {
+    --choice-border: 1px;
+    position: relative; display: flex; align-items: center; min-height: var(--choice-height);
+    padding: calc(13px - var(--choice-border)) calc(var(--choice-text-end) - var(--choice-border)) calc(13px - var(--choice-border)) calc(var(--choice-text-inset) - var(--choice-border));
+    border: var(--choice-border) solid var(--colour-choice-border); border-radius: var(--choice-radius);
+    background: var(--colour-page); color: var(--colour-ink); cursor: pointer;
+  }
+  /* UI-CHOICE-12: the reading face, or the code face on its chip, as the content blocks draw it. */
+  .Choice__text { flex: 1; min-width: 0; }
+  /* UI-CHOICE-05: a 24 px circle, 2 px near-black stroke, white inside, its 13 px medium letter centred; 13 px from the
+     box's left edge and centred on the box's height however many lines the text takes. */
+  .Choice__badge {
+    position: absolute; top: 0; bottom: 0; left: calc(var(--badge-inset) - var(--choice-border));
+    display: flex; align-items: center; justify-content: center;
+    width: var(--badge-size); height: var(--badge-size); margin: auto 0;
+    border: 2px solid var(--colour-ink); border-radius: 50%; background: var(--colour-page); color: var(--colour-ink);
+    font-family: var(--font-ui); font-size: var(--type-badge); font-weight: var(--weight-medium); line-height: 1;
+  }
+
+  /* DEC-34 and UI-CHOICE-07: white at rest, #f5f5f5 on hover, #eeeeee pressed; border, badge and text stay. */
+  .Choice:hover { background: var(--colour-outline-hover); }
+  .Choice:active { background: var(--colour-outline-pressed); }
+
+  /* DEC-34 and UI-CHOICE-06: selected. */
+  .Choice--selected { --choice-border: var(--choice-border-selected); border-color: var(--colour-accent); }
+  .Choice--selected .Choice__badge { border-color: var(--colour-accent); background: var(--colour-accent); color: var(--colour-page); }
+
+  /* DEC-34 and DEC-10: the ring around the whole box on keyboard focus, following its corners. */
+  .Choice:focus-visible { outline-offset: 0; }
+}
