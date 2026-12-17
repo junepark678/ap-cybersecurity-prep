@@ -33,6 +33,11 @@ export interface ExamFrameProps {
   controls?: Partial<FrameControls>;
   /** The scrolling content band (B1.3 question column, B1.4 split panes, B1.5 review page). */
   children?: ComponentChildren;
+  /**
+   * The content scrolls inside its own panes (the split layout, DEC-40): the band then neither scrolls nor takes a
+   * Tab stop, and its content fills it edge to edge.
+   */
+  panes?: boolean;
   /** Drops from the Directions toggle (B1.6, UI-DIR-01). */
   directionsPanel?: ComponentChildren;
   /** Opens above the question pill (B1.5, UI-NAV-01). */
@@ -53,7 +58,7 @@ export interface ExamFrameProps {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
   return <div class="ExamFrame" data-section={model.section}>
     {onDismissWindowNotice && <div class="ExamFrame__notice">
@@ -88,7 +93,8 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main class="ExamFrame__content" tabIndex={0} aria-label={text.examContent}>{children}</main>
+    <main class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
+      aria-label={text.examContent}>{children}</main>
 
     <footer class="ExamFrame__footer" aria-label={text.examFooter}>
       <Separator placement="band" />

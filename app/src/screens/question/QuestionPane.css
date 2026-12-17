@@ -4,11 +4,28 @@
    * is narrower, centred in its container; UI-QCOL-02: 56 px under the header rule. The bar, rule, stem and choices
    * scroll together with the content band (DEC-32, UI-QCOL-06).
    */
-  .QuestionColumn {
+  .QuestionColumn, .StimulusColumn {
     width: min(var(--column-width), calc(100% - 2 * var(--column-gutter)));
     margin: 0 auto;
     padding: var(--column-top) 0 var(--column-bottom);
   }
+
+  /*
+   * The stimulus pane of the split layout (#79, DEC-38): its column follows the same width rule inside the left pane.
+   * The set label is our own: a line of interface text as tall as the question bar beside it, with a hairline under
+   * it, so it reads as a caption for the material and not as a second question bar (DEC-38 keeps the bar on the right).
+   */
+  .StimulusColumn__label {
+    display: flex; align-items: center; min-height: var(--bar-height); margin: 0;
+    border-bottom: 1px solid var(--colour-rule);
+    font-family: var(--font-ui); font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; color: var(--colour-ink);
+  }
+  .StimulusColumn__title {
+    margin: var(--stem-top) 0 0;
+    font-family: var(--font-ui); font-size: var(--type-section-title); font-weight: var(--weight-bold); line-height: 24px; color: var(--colour-ink);
+  }
+  .StimulusColumn__blocks { margin-top: var(--block-gap); }
+  .StimulusColumn > .StimulusColumn__blocks:first-child { margin-top: 0; }
   .QuestionPane { min-width: 0; }
 
   /* UI-QBAR-01, UI-QBAR-02: the full column width, 30 px, light grey; number box, mark, then the toggle at the end. */

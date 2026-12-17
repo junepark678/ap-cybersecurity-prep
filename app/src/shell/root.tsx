@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Command, Engine, QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
-import { QuestionScreen } from '../screens/question';
+import { questionModel, QuestionScreen } from '../screens/question';
 import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { text } from '../text/catalogue';
 import { App } from './app';
@@ -68,6 +68,7 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
 export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
   const engine = useEngine();
   const model = useEngineState(state => frameModel(state, questions));
+  const split = useEngineState(state => questionModel(state, questions)?.layout === 'split');
   const dispatch = useDispatch();
   const ended = useTimeUp(engine, model);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
@@ -79,7 +80,7 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   useTimerShortcut(engine, questions, !!model && !ended);
   const onCommand = (command: Command) => { dispatch(command); };
   const screen = ended ? <TimeUp model={ended} />
-    : visible ? <ExamFrame model={visible} onCommand={onCommand}
+    : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}>
       {visible.position ? <QuestionScreen questions={questions} /> : null}
     </ExamFrame>
