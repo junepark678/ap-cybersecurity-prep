@@ -1,0 +1,50 @@
+# Controlled vocabulary for blueprints (schema: schemas/blueprint-vocab.schema.json).
+# `stimulus_type` must list the same values as STIMULUS_MIX in tools/apcy/blueprint_constants.py.
+# The other lists are the starting set for A2.2 and may grow; a value used by a slot or a FRQ part
+# fingerprint has to be listed here.
+schema_version: 1
+# What the student reads besides the stem. A type is derived from a drafted item's stimulus blocks:
+# figure, then log, then table, then a terminal block (command-output), then a code block
+# (config-table), then message or excerpt blocks (message-document); a stimulus of prose only is
+# message-document when it is a shared set stimulus and stem-only when it sits inline.
+stimulus_type:
+  - log
+  - config-table
+  - message-document
+  - command-output
+  - figure
+  - stem-only
+# What the question asks the student to do.
+task_shape:
+  - classify
+  - choose
+  - compare
+  - infer
+  - explain
+  - locate
+  - trace
+  - translate
+  - predict
+  - prioritize
+  - evaluate
+  - apply-rule
+# The kind of evidence the answer rests on.
+evidence_kind:
+  - log-line
+  - config-setting
+  - table-row
+  - message-header
+  - message-body
+  - policy-clause
+  - command-output
+  - crypto-parameter
+  - diagram-element
+  - permission-bits
+  - alert-detail
+  - scenario-fact
+# The way the reasoning runs.
+direction:
+  - forward
+  - inverse
+  - consequence
+  - remedy
