@@ -1,0 +1,60 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q18
+exam: fx-verify
+number: 18
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.A
+ek:
+- 1.1.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which placeholder reason best explains the placeholder control?
+options:
+  A:
+  - type: paragraph
+    text: Placeholder reason one.
+  B:
+  - type: paragraph
+    text: Placeholder reason two.
+  C:
+  - type: paragraph
+    text: Placeholder reason three.
+  D:
+  - type: paragraph
+    text: Placeholder reason four.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: the printed material decides it.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 18. Option C is keyed.
+difficulty: easy
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: placeholder-conceptual-b
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

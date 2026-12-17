@@ -34,3 +34,11 @@ Known limitations (study guides are our own agent-written notes, so these are ac
   fence is not treated as an intervening block, so the pair is still accepted.
 - Marker-shaped content on the last line of an unterminated fence (for example a bare
   closing-fence run) can make the unterminated check misjudge that fence as closed.
+
+Answer-key verification is `apcy verify <exam-dir>` (code in `tools/apcy/verify/`, guide in
+`docs/drafting/verify-hooks.md`). An item with `verification.kind: computed` names a hook that
+receives the printed item (stem, stimulus blocks, options in printed order, never the key) and
+says which options satisfy the question's predicate; exactly one must, and it must be the key.
+Helper libraries (`firewall`, `permissions`, `hashes`, `addresses`, `logs`, `keys`) live in
+`tools/apcy/verify/helpers/` with unit tests. It is build-time tooling: nothing in it is imported
+by or bundled into the app.

@@ -41,7 +41,7 @@ topics:
             depth: taught
           - id: "2.1.A.5"
             source_page: 55
-            paraphrase: "Consensus manufactures social pressure by making the target believe that the requested action is already what everyone else does."
+            paraphrase: "In a consensus attack the lever is peer behavior: the adversary gets the target to believe that everyone else is already doing the wanted thing, and the sense of social pressure does the rest."
             terms: ["consensus", "social pressure"]
             commands: []
             depth: taught
@@ -88,7 +88,7 @@ topics:
             depth: taught
           - id: "2.1.B.4"
             source_page: 56
-            paraphrase: "Cyberterrorists, moved by politics or beliefs, strike civil infrastructure in order to disrupt whole communities, regions or countries. Some work independently; others act for a government or a criminal group."
+            paraphrase: "Large-scale disruption is the cyberterrorist's aim, and civil infrastructure, such as a power grid or a water-treatment plant, is the target. Politics or beliefs drive them. They may work alone or on behalf of a government or a criminal organization."
             terms: ["cyberterrorist", "civil infrastructure", "politics", "beliefs"]
             commands: []
             depth: taught
@@ -104,11 +104,11 @@ topics:
         essential_knowledge:
           - id: "2.1.C.1"
             source_page: 56
-            paraphrase: "Cyberattacks aim to disrupt, damage, steal from or wreck devices, networks or data. They proceed through six ordered phases, reconnaissance first and evasion of detection last, though any given attack may leave some of them out."
+            paraphrase: "An attack is described as up to six numbered phases: reconnaissance, initial access, persistence, lateral movement, taking action, evading detection. Any given attack may skip some. The attacker's goal throughout is to take, wreck, interrupt or otherwise damage devices, networks or data."
             terms: ["reconnaissance", "initial access", "persistence", "lateral movement", "taking action", "evading detection"]
             commands: []
             depth: taught
-            classification: "Six phases in this fixed order: reconnaissance, initial access, persistence, lateral movement, taking action, evading detection. Use the phase names as given; an attack need not use every phase."
+            classification: "Phase names are fixed labels; refer to them as given. The numbering gives the listed order, and an attack need not pass through every phase."
           - id: "2.1.C.2"
             source_page: 56
             paraphrase: "Reconnaissance is information collection: the adversary learns all they can about the target, frequently from OSINT (open source intelligence), meaning anything freely available to the public."
@@ -130,18 +130,18 @@ topics:
           - id: "2.1.C.5"
             source_page: 57
             paraphrase: "Escalating privileges is the point of lateral movement: the adversary pivots to other computers and user accounts that hold wider permissions over services and data."
-            terms: ["lateral movement", "privilege escalation", "elevated permissions"]
+            terms: ["lateral movement", "escalate privileges", "elevated permissions"]
             commands: []
             depth: taught
           - id: "2.1.C.6"
             source_page: 57
             paraphrase: "The taking-action phase is where goals are achieved: wanted data is collected and exfiltrated, and services may be disrupted or data destroyed."
-            terms: ["taking action", "exfiltration", "disruption", "data destruction"]
+            terms: ["taking action", "exfiltrating", "disrupting services", "destroying data"]
             commands: []
             depth: taught
           - id: "2.1.C.7"
             source_page: 57
-            paraphrase: "Many adversaries finish by hiding what they did: they remove or tamper with log files and clean up files they placed on devices, malware included."
+            paraphrase: "Concealment closes out many attacks: records of the activity are deleted or edited out of log files, and malware or other files the adversary planted are erased from the compromised devices."
             terms: ["evading detection", "log file", "malware"]
             commands: []
             depth: taught
@@ -213,7 +213,7 @@ topics:
             depth: taught
           - id: "2.1.E.3"
             source_page: 59
-            paraphrase: "Passing a risk to someone else is transference: an insurance company is the usual recipient, with governments and consumers also named."
+            paraphrase: "Transferring a risk means another party carries its burden. An insurance company, a government and consumers are all named as possible carriers, and none of them is singled out."
             terms: ["risk transference", "insurance", "consumers"]
             commands: []
             depth: taught
@@ -241,8 +241,8 @@ topics:
         essential_knowledge:
           - id: "2.1.F.1"
             source_page: 60
-            paraphrase: "The CIA triad names three principles, and every control serves at least one. Lacking confidentiality (access limited to authorized people, systems and processes) exposes data to theft or destruction. Lacking integrity (accurate, trustworthy data) permits manipulation. Lacking availability (authorized access to data and services whenever needed) brings unplanned downtime."
-            terms: ["confidentiality", "integrity", "availability", "CIA triad", "data theft", "data manipulation", "downtime"]
+            paraphrase: "Every control serves at least one of three principles: confidentiality, integrity and availability. Lacking confidentiality (access limited to authorized people, systems and processes) exposes data to theft or destruction. Lacking integrity (accurate, trustworthy data) permits manipulation. Lacking availability (authorized access to data and services whenever needed) brings unplanned downtime."
+            terms: ["confidentiality", "integrity", "availability", "data theft", "data manipulation", "downtime"]
             commands: []
             depth: taught
           - id: "2.1.F.2"
@@ -283,11 +283,11 @@ topics:
             depth: taught
           - id: "2.1.G.4"
             source_page: 61
-            paraphrase: "Six layers are named, ordered from the human element at one end to the data at the other, with the physical, network, device and application layers in between."
-            terms: ["human layer", "physical layer", "network layer", "device layer", "application layer", "data layer"]
+            paraphrase: "The framework's list of layers in a layered defense has six items: the human element, the physical setting, and four technical layers (network, device, application and data). Only the names are given; nothing says what each layer contains. A figure in the same topic groups controls differently; see the classification note."
+            terms: ["human layer", "physical layer", "network layer", "device layer", "application layer", "data layer", "policy/governance group", "data and applications group", "physical perimeter group"]
             commands: []
             depth: named-only
-            classification: "The six layers: human, physical, network, device, application, data."
+            classification: "Two different groupings exist, and an item must say which one it uses. Statement grouping: six layers, namely the human element, the physical setting, and the network, device, application and data layers. Figure grouping: five labelled groups, namely policy/governance, data and applications, network, device and physical perimeter. The figure merges the data and application layers into one group, calls the physical layer the physical perimeter, adds policy/governance, and has no human group. Controls the figure files under each group: policy/governance, security policies such as password and acceptable-use policies; data and applications, encryption, access controls and data loss prevention (DLP) software; network, authentication mechanisms, encryption, firewalls and network segmentation; device, an endpoint detection and response (EDR) service, authentication, anti-malware software and a host-based firewall; physical perimeter, locks, security guards, gates or fences, and cameras. A question may ask which group of one named grouping holds a control, but it must name the grouping and must not ask the student to convert one grouping into the other."
   - id: "2.2"
     title: "Physical Vulnerabilities and Attacks"
     suggested_skills: [1]
@@ -305,11 +305,11 @@ topics:
             depth: taught
           - id: "2.2.A.2"
             source_page: 63
-            paraphrase: "In piggybacking, the adversary turns to social engineering to get an authorized person to let them into a restricted area. Common ploys: arriving with arms full of something too bulky to open the door, claiming to have forgotten a badge or token, and posing as a maintenance worker or tradesperson with a job to do inside."
+            paraphrase: "Piggybacking is an entry attack that works because an authorized person is talked into opening the way: social engineering gets the adversary through a restricted entrance, and the person admitting them acts on purpose though deceived. A fake maintenance or inspection errand, a story about a forgotten badge or token, and arms too full of bulky items to open the door are typical ruses."
             terms: ["piggybacking", "authorized individual", "restricted area", "access token"]
             commands: []
             depth: taught
-            classification: "Piggybacking: the authorized person is manipulated into admitting the adversary. Keep distinct from tailgating."
+            classification: "Sort by awareness, not by who opens the door: an authorized person who knowingly lets the adversary through, having been deceived, makes it piggybacking; an adversary who enters behind someone who never notices makes it tailgating."
           - id: "2.2.A.3"
             source_page: 63
             paraphrase: "Tailgating gets an adversary into a restricted area by following closely behind an authorized person who does not notice."
@@ -347,7 +347,7 @@ topics:
             depth: taught
           - id: "2.2.B.2"
             source_page: 64
-            paraphrase: "A vulnerability is any flaw or weakness through which an asset could be compromised. Compromise takes four common forms: unauthorized entry to restricted spaces or sensitive data, disrupted services, stolen or destroyed resources (digital or physical), and unauthorized changes to data."
+            paraphrase: "Compromise of an asset typically shows up in four ways: data or restricted places entered without permission, data altered without permission, services knocked out, and digital or physical resources taken or wrecked. A vulnerability is the flaw or weakness that makes any of these possible."
             terms: ["vulnerability", "compromise", "disruption of services", "theft", "unauthorized modification"]
             commands: []
             depth: taught
@@ -389,7 +389,7 @@ topics:
             hands_on: "Rate a described physical situation high, moderate or low and justify the rating."
           - id: "2.2.C.3"
             source_page: 65
-            paraphrase: "Risk is moderate when an unimportant or nonsensitive element of the organization is exposed in a manner that could give an adversary a stepping stone to further resources."
+            paraphrase: "Moderate physical risk concerns a point of exposure that is worth little on its own account. The danger is onward: an adversary who gets in there gains a first foothold toward other resources."
             terms: ["moderate risk", "foothold", "noncritical"]
             commands: []
             depth: taught
@@ -576,4 +576,6 @@ open_points:
   - ids: ["2.4.B.3", "2.4"]
     note: "A statement about locks and entry vestibules sits under detection placement although both are mainly preventative. Questions that use it should not label them detective."
   - ids: ["2.1.G.4"]
-    note: "The layers are listed without any explanation of what each layer contains, and a figure accompanies the topic; the figure content was not captured in this index."
+    note: "The layers are listed without any explanation of what each layer contains. A figure accompanies the topic and groups controls into five groups that differ from the six layers; the group-to-control associations are recorded in the classification field of this entry and the drawing itself is not reproduced. Questions must say which grouping they use."
+  - ids: ["2"]
+    note: "Entries under terms are working labels for question writers. Some are our own descriptive labels, not wording the framework uses (for example power disruption, unlikely exploitation, control selection). A question must not present a label of that kind as vocabulary the framework teaches; use the framework's own name for the idea or describe it."

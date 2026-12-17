@@ -1,0 +1,60 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q09
+exam: fx-verify
+number: 9
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which string could be a SHA-256 digest?
+options:
+  A:
+  - type: paragraph
+    text: 0cc175b9c0f1b6a831c399e269772661
+  B:
+  - type: paragraph
+    text: ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+  C:
+  - type: paragraph
+    text: 86f7e437faa5a7fce15d1ddcb9eaeaea377667b8
+  D:
+  - type: paragraph
+    text: 1f40fc92da241694750979ee6cf582f2d5d7d28e18335de05abc54d0560e0f5302860c652bf08d560252aa5e74210546f369fbbbce8c12cfc7957b2652fe9a75
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: 64 hexadecimal characters is 256 bits.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 9. Option B is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: placeholder-digest-length
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: computed
+  hook: hashes.length-matches
+bank: exam

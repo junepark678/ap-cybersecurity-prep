@@ -11,6 +11,7 @@ from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
+from apcy.verify import main as verify_main
 
 
 def main() -> None:
@@ -32,6 +33,10 @@ def main() -> None:
     validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
+    verify = subparsers.add_parser(
+        "verify", help="prove computable answer keys with verification hooks"
+    )
+    verify.add_argument("paths", nargs="+", help="exam directory or directory of exams")
     blueprint = subparsers.add_parser("blueprint", help="blueprint rules and conformance")
     blueprint.add_argument("rest", nargs=argparse.REMAINDER)
     keys = subparsers.add_parser("keys", help="answer-key rules on drafted exams")
@@ -52,6 +57,8 @@ def main() -> None:
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":
         raise SystemExit(validate_main(arguments.paths))
+    if arguments.command == "verify":
+        raise SystemExit(verify_main(arguments.paths))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
     if arguments.command == "blueprint":
