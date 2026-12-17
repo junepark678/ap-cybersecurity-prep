@@ -25,9 +25,9 @@ SECTION = "<opt>"
 @dataclass
 class Unit:
     id: str
-    kind: str  # "item" or "frq-part"
+    kind: str  # "item", "frq-part" or "question"
     exam: str
-    bank: str  # "exam" or "drill"
+    bank: str  # "exam", "drill" or "guide"
     path: str
     lo: tuple[str, ...]
     fingerprint: dict[str, str] | None
@@ -80,6 +80,14 @@ class Bank:
     units: list[Unit] = field(default_factory=list)
     frq_fields: dict[str, dict[str, str]] = field(default_factory=dict)  # exam -> field -> text
     errors: list[str] = field(default_factory=list)
+
+    @property
+    def guide_count(self) -> int:
+        return sum(unit.bank == "guide" for unit in self.units)
+
+    @property
+    def exam_count(self) -> int:
+        return sum(unit.bank == "exam" for unit in self.units)
 
 
 def padded(text: str) -> str:

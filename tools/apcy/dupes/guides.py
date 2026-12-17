@@ -1,0 +1,96 @@
+"""Read top-level Check yourself lists from the unit guides."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from markdown_it import MarkdownIt
+from markdown_it.tree import SyntaxTreeNode
+
+from apcy.dupes.bank import Bank, Unit
+from apcy.dupes.normalize import RegistryMasks, normalize, tokens
+from apcy.study import TAG, _plain_text
+
+DEFAULT_ROOT = Path("study/guides")
+PATTERN = "unit-*.md"
+
+
+def _text(block: SyntaxTreeNode) -> str:
+    return " ".join(
+        _plain_text(node.token)
+        for node in block.walk()
+        if node.type == "inline" and node.token is not None
+    )
+
+
+def _read(path: Path, bank: Bank, masks: RegistryMasks | None) -> None:
+    blocks = SyntaxTreeNode(MarkdownIt("commonmark").parse(path.read_text("utf-8"))).children
+    found = False
+    for i, block in enumerate(blocks):
+        if block.type not in {"paragraph", "heading"}:
+            continue
+        label = TAG.sub("", _text(block)).strip().removesuffix(":").casefold()
+        if label != "check yourself":
+            continue
+        found = True
+        if i + 1 == len(blocks) or blocks[i + 1].type != "ordered_list":
+            bank.errors.append(f"{path}:{block.map[0] + 1}: expected numbered Check yourself list")
+            continue
+        for question in blocks[i + 1].children:
+            location = f"{path}:{question.map[0] + 1}"
+            body = normalize(_text(question), masks)
+            if not tokens(body):
+                bank.errors.append(f"{location}: empty Check yourself question")
+                continue
+            bank.units.append(
+                Unit(
+                    id=location,
+                    path=location,
+                    kind="question",
+                    bank="guide",
+                    exam="",
+                    lo=(),
+                    fingerprint=None,
+                    group=None,
+                    context=[],
+                    body=[body],
+                    options=[],
+                    options_light=[],
+                )
+            )
+    if not found:
+        bank.errors.append(f"{path}: no Check yourself list found (see docs/dupes.md)")
+
+
+def load_guides(bank: Bank, roots: list[Path] | None, masks: RegistryMasks | None) -> None:
+    """An absent default bank is optional. Every explicitly named input must contribute."""
+    if roots is None and not DEFAULT_ROOT.exists():
+        return
+    seen: set[Path] = set()
+    for root in roots or [DEFAULT_ROOT]:
+        if not root.exists():
+            bank.errors.append(f"{root}: no such file or directory")
+            continue
+        if root.is_dir():
+            paths = sorted(root.glob(PATTERN))
+        else:
+            paths = [root] if root.match(PATTERN) else []
+        if not paths and (roots is not None or not root.is_dir()):
+            bank.errors.append(f"{root}: expected a {PATTERN} file or directory containing one")
+        for path in paths:
+            if not path.is_file():
+                bank.errors.append(f"{path}: expected a readable Markdown file")
+                continue
+            try:
+                key = path.resolve()
+                if key in seen:
+                    continue
+                seen.add(key)
+                _read(path, bank, masks)
+            except (OSError, UnicodeError) as error:
+                bank.errors.append(f"{path}: cannot read guide: {error}")
+    if bank.guide_count and not bank.exam_count:
+        bank.errors.append(
+            "ERROR: No exam items or FRQ parts to compare with Check yourself questions. "
+            "Supply an exam directory or populate exams/ (fixtures skipped by default)."
+        )

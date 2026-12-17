@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from apcy.dupes import checks, report
+from apcy.dupes import checks, guides, report
 from apcy.dupes.bank import load_bank
 from apcy.dupes.normalize import RegistryMasks, registry_masks
 from apcy.dupes.waivers import DEFAULT_PATH as DEFAULT_WAIVERS
@@ -66,7 +66,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
     """Add the `dupes` options to its (sub)parser."""
     parser.description = (
         "Find near-duplicate items, equal option sets, fingerprint collisions and leak "
-        "candidates across exams and drills. Writes build/dupes.md and build/leaks.md."
+        "candidates across exams, drills and guides. Writes build/dupes.md and build/leaks.md."
     )
     parser.add_argument(
         "paths",
@@ -82,7 +82,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--cross-bank",
         action="store_true",
-        help="compare drill units against exam units only (not within one bank)",
+        help="compare drills and guide questions only against exams (guides fail at 0.5)",
+    )
+    parser.add_argument(
+        "--guides",
+        action="append",
+        metavar="PATH",
+        help="unit-*.md file or directory, repeatable (--cross-bank only, default: study/guides)",
     )
     parser.add_argument("--waivers", default=str(DEFAULT_WAIVERS), help="waiver file")
     parser.add_argument("--registry", default=str(DEFAULT_REGISTRY), help="scenario registry")
@@ -101,14 +107,20 @@ def run(
     fail_at: float,
     skip_fixtures: bool,
     cross_bank: bool = False,
+    guide_roots: list[Path] | None = None,
 ) -> int:
     if not 0 <= report_at <= fail_at <= 1:
         print("expected 0 <= --report-at <= --fail-at <= 1", file=sys.stderr)
+        return 2
+    if guide_roots is not None and not cross_bank:
+        print("--guides requires --cross-bank", file=sys.stderr)
         return 2
     started = time.monotonic()
     entries, errors = registry_entries(registry_path)
     masks: RegistryMasks | None = registry_masks(entries)
     bank = load_bank(exam_roots, drill_roots, masks, skip_fixtures)
+    if cross_bank:
+        guides.load_guides(bank, guide_roots, masks)
     errors = [*errors, *bank.errors]
     waivers, waiver_errors = load_waivers(waiver_path)
     errors += waiver_errors
@@ -132,8 +144,11 @@ def run(
         stale = "unknown id" if not waiver.pair <= known else "pair no longer fails"
         print(f"notice: waiver {sorted(waiver.pair)} matches no failing pair ({stale})")
     items = sum(1 for unit in bank.units if unit.kind == "item")
+    parts = sum(unit.kind == "frq-part" for unit in bank.units)
+    if cross_bank:
+        print(report.guide_summary(bank))
     print(
-        f"apcy dupes: {items} items, {len(bank.units) - items} FRQ parts; "
+        f"apcy dupes: {items} items, {parts} FRQ parts; "
         f"{len(outcome.failing)} failing, {len(outcome.waived)} waived, "
         f"{len(outcome.reported)} reported, {len(leaks)} leak candidates "
         f"({time.monotonic() - started:.1f}s)"
@@ -164,4 +179,5 @@ def main(arguments: argparse.Namespace) -> int:
         arguments.fail_at,
         skip_fixtures=not explicit,
         cross_bank=arguments.cross_bank,
+        guide_roots=[Path(p) for p in arguments.guides] if arguments.guides else None,
     )
