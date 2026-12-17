@@ -7,6 +7,7 @@ from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
+from apcy.verify import main as verify_main
 
 
 def main() -> None:
@@ -20,6 +21,8 @@ def main() -> None:
         "validate", help="validate exam records, packages and samples against the schemas"
     )
     validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
+    verify = subparsers.add_parser("verify", help="verify computable MCQ keys")
+    verify.add_argument("path", help="exam directory or directory of exams")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
     arguments = parser.parse_args()
@@ -29,6 +32,8 @@ def main() -> None:
         raise SystemExit(study_main(arguments.args))
     if arguments.command == "validate":
         raise SystemExit(validate_main(arguments.paths))
+    if arguments.command == "verify":
+        raise SystemExit(verify_main(arguments.path))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
 

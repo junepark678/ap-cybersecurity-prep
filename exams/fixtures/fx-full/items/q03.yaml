@@ -13,37 +13,40 @@ ek:
 skill_category: 2
 skill: 2.A
 ai_support: none
-stimulus: null
+stimulus:
+  blocks:
+  - type: code
+    text: abc
 stem:
 - type: paragraph
-  text: Placeholder stem for question 3.
+  text: "What is the SHA-256 digest of the exact UTF-8 text shown?"
 options:
   A:
   - type: paragraph
-    text: Placeholder option A for question 3.
+    text: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
   B:
   - type: paragraph
-    text: Placeholder option B for question 3.
+    text: "da39a3ee5e6b4b0d3255bfef95601890afd80709"
   C:
   - type: paragraph
-    text: Placeholder option C for question 3.
+    text: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   D:
   - type: paragraph
-    text: Placeholder option D for question 3.
+    text: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ac"
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Placeholder: supported by the placeholder evidence in the stem.'
-  B: 'Placeholder: option B is a placeholder distractor.'
-  C: 'Placeholder: option C is a placeholder distractor.'
-  D: 'Placeholder: option D is a placeholder distractor.'
+  A: "This digest matches all 32 bytes."
+  B: "This has only 20 bytes."
+  C: "This is the SHA-256 digest of empty input."
+  D: "The last byte differs."
 misconception_tags:
 - placeholder-misconception
 explanation:
 - type: paragraph
-  text: Placeholder explanation for question 3. Option A is keyed.
+  text: "The SHA-256 digest is computed over the three bytes of abc, with no final newline."
 difficulty: easy
 est_seconds: 105
 calibration_anchor: none
@@ -51,11 +54,11 @@ novelty: original
 fingerprint:
   task_shape: placeholder-shape
   concept: placeholder-concept-3
-  evidence_kind: stem-only
+  evidence_kind: code
   direction: forward
 scenario: fixture-scenario
-artifacts: []
+artifacts: ["code"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: hashes.digest
 bank: exam

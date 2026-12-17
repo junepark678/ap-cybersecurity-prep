@@ -13,37 +13,59 @@ ek:
 skill_category: 1
 skill: 1.A
 ai_support: none
-stimulus: null
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    - Destination
+    rows:
+    - - Deny
+      - Inbound
+      - TCP
+      - 440-443
+      - 192.0.2.0/24
+      - 198.51.100.8
+    - - Allow
+      - Inbound
+      - TCP
+      - '443'
+      - ALL
+      - ALL
 stem:
 - type: paragraph
-  text: Placeholder stem for question 1.
+  text: "What happens to an inbound TCP packet on port 443 from 192.0.2.16 to 198.51.100.8?"
 options:
   A:
   - type: paragraph
-    text: Placeholder option A for question 1.
+    text: "Allow"
   B:
   - type: paragraph
-    text: Placeholder option B for question 1.
+    text: "Deny"
   C:
   - type: paragraph
-    text: Placeholder option C for question 1.
+    text: "Defer"
   D:
   - type: paragraph
-    text: Placeholder option D for question 1.
+    text: "Redirect"
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Placeholder: option A is a placeholder distractor.'
-  B: 'Placeholder: supported by the placeholder evidence in the stem.'
-  C: 'Placeholder: option C is a placeholder distractor.'
-  D: 'Placeholder: option D is a placeholder distractor.'
+  A: "The later allow row is shadowed."
+  B: "The first matching row denies the packet."
+  C: "This rule table makes an immediate decision."
+  D: "No rule redirects the packet."
 misconception_tags:
 - placeholder-misconception
 explanation:
 - type: paragraph
-  text: Placeholder explanation for question 1. Option B is keyed.
+  text: "The first row matches all packet fields, including the upper port boundary. The later allow row is shadowed."
 difficulty: medium
 est_seconds: 75
 calibration_anchor: none
@@ -51,11 +73,11 @@ novelty: original
 fingerprint:
   task_shape: placeholder-shape
   concept: placeholder-concept-1
-  evidence_kind: stem-only
+  evidence_kind: table
   direction: forward
 scenario: fixture-scenario
-artifacts: []
+artifacts: ["table"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: firewall.packet
 bank: exam

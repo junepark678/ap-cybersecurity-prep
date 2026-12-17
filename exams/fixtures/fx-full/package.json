@@ -746,91 +746,91 @@
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 1. Option B is keyed.",
+            "text": "The first row matches all packet fields, including the upper port boundary. The later allow row is shadowed.",
             "type": "paragraph"
           }
         ],
         "number": 1,
         "option_evidence": {
-          "A": "Placeholder: option A is a placeholder distractor.",
-          "B": "Placeholder: supported by the placeholder evidence in the stem.",
-          "C": "Placeholder: option C is a placeholder distractor.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "The later allow row is shadowed.",
+          "B": "The first matching row denies the packet.",
+          "C": "This rule table makes an immediate decision.",
+          "D": "No rule redirects the packet."
         }
       },
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 2. Option C is keyed.",
+            "text": "The group gains write, others get read only, and the owner keeps read and write.",
             "type": "paragraph"
           }
         ],
         "number": 2,
         "option_evidence": {
-          "A": "Placeholder: option A is a placeholder distractor.",
-          "B": "Placeholder: option B is a placeholder distractor.",
-          "C": "Placeholder: supported by the placeholder evidence in the stem.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "This is the starting mode.",
+          "B": "This leaves others without read permission.",
+          "C": "Group gains write and others get read.",
+          "D": "The owner does not gain execute permission."
         }
       },
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 3. Option A is keyed.",
+            "text": "The SHA-256 digest is computed over the three bytes of abc, with no final newline.",
             "type": "paragraph"
           }
         ],
         "number": 3,
         "option_evidence": {
-          "A": "Placeholder: supported by the placeholder evidence in the stem.",
-          "B": "Placeholder: option B is a placeholder distractor.",
-          "C": "Placeholder: option C is a placeholder distractor.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "This digest matches all 32 bytes.",
+          "B": "This has only 20 bytes.",
+          "C": "This is the SHA-256 digest of empty input.",
+          "D": "The last byte differs."
         }
       },
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 4. Option B is keyed.",
+            "text": "The prefix covers 198.51.100.32 through 198.51.100.47 inclusive.",
             "type": "paragraph"
           }
         ],
         "number": 4,
         "option_evidence": {
-          "A": "Placeholder: option A is a placeholder distractor.",
-          "B": "Placeholder: supported by the placeholder evidence in the stem.",
-          "C": "Placeholder: option C is a placeholder distractor.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "This is immediately below the prefix.",
+          "B": "This address is within the prefix.",
+          "C": "This is immediately above the prefix.",
+          "D": "The third octet differs."
         }
       },
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 5. Option C is keyed.",
+            "text": "Only row 3 contains the requested text.",
             "type": "paragraph"
           }
         ],
         "number": 5,
         "option_evidence": {
-          "A": "Placeholder: option A is a placeholder distractor.",
-          "B": "Placeholder: option B is a placeholder distractor.",
-          "C": "Placeholder: supported by the placeholder evidence in the stem.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "Row 1 does not contain the requested text.",
+          "B": "Row 2 does not contain the requested text.",
+          "C": "Row 3 contains the requested text.",
+          "D": "Row 4 does not contain the requested text."
         }
       },
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 6. Option A is keyed.",
+            "text": "Rows 1 and 3 have status 404 and fall on the included endpoints. Row 4 is outside the window.",
             "type": "paragraph"
           }
         ],
         "number": 6,
         "option_evidence": {
-          "A": "Placeholder: supported by the placeholder evidence in the stem.",
-          "B": "Placeholder: option B is a placeholder distractor.",
-          "C": "Placeholder: option C is a placeholder distractor.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "Rows 1 and 3 both qualify.",
+          "B": "There are qualifying responses at both endpoints.",
+          "C": "Both endpoints are included.",
+          "D": "The final 404 is outside the window."
         }
       },
       {
@@ -851,16 +851,16 @@
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 8. Option C is keyed.",
+            "text": "The sender encrypts with Riley's public key. Riley decrypts with the matching private key.",
             "type": "paragraph"
           }
         ],
         "number": 8,
         "option_evidence": {
-          "A": "Placeholder: option A is a placeholder distractor.",
-          "B": "Placeholder: option B is a placeholder distractor.",
-          "C": "Placeholder: supported by the placeholder evidence in the stem.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "The key roles are reversed.",
+          "B": "This describes symmetric encryption.",
+          "C": "This gives the recipient's public and private keys in order.",
+          "D": "The public key does not decrypt the message."
         }
       },
       {
@@ -2239,7 +2239,7 @@
   },
   "break_minutes": 10,
   "exam": "fx-full",
-  "exam_hash": "5e6b511a3f5a01aa09f07e874813cad1ffd4273a0ff15f282c4bcfdb238a4a7e",
+  "exam_hash": "cd30cc35fec8d4573778b21c14898e84feb0547d49814965f562727cac249071",
   "schema_version": 1,
   "section1": {
     "directions": [
@@ -2265,36 +2265,68 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 1.",
+              "text": "Allow",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 1.",
+              "text": "Deny",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 1.",
+              "text": "Defer",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 1.",
+              "text": "Redirect",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 1.",
+            "text": "What happens to an inbound TCP packet on port 443 from 192.0.2.16 to 198.51.100.8?",
             "type": "paragraph"
           }
         ],
-        "stimulus": null
+        "stimulus": {
+          "blocks": [
+            {
+              "columns": [
+                "Action",
+                "Direction",
+                "Protocol",
+                "Port",
+                "Source",
+                "Destination"
+              ],
+              "rows": [
+                [
+                  "Deny",
+                  "Inbound",
+                  "TCP",
+                  "440-443",
+                  "192.0.2.0/24",
+                  "198.51.100.8"
+                ],
+                [
+                  "Allow",
+                  "Inbound",
+                  "TCP",
+                  "443",
+                  "ALL",
+                  "ALL"
+                ]
+              ],
+              "type": "table"
+            }
+          ]
+        }
       },
       {
         "id": "fx-full-q02",
@@ -2303,36 +2335,43 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 2.",
+              "text": "-rw-r-----",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 2.",
+              "text": "-rw-rw----",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 2.",
+              "text": "-rw-rw-r--",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 2.",
+              "text": "-rwxrw-r--",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 2.",
+            "text": "What is the mode after chmod g+w,o=r?",
             "type": "paragraph"
           }
         ],
-        "stimulus": null
+        "stimulus": {
+          "blocks": [
+            {
+              "text": "-rw-r----- 1 curator gallery 72 Feb 17 09:15 map.txt",
+              "type": "code"
+            }
+          ]
+        }
       },
       {
         "id": "fx-full-q03",
@@ -2341,36 +2380,43 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 3.",
+              "text": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 3.",
+              "text": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 3.",
+              "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 3.",
+              "text": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ac",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 3.",
+            "text": "What is the SHA-256 digest of the exact UTF-8 text shown?",
             "type": "paragraph"
           }
         ],
-        "stimulus": null
+        "stimulus": {
+          "blocks": [
+            {
+              "text": "abc",
+              "type": "code"
+            }
+          ]
+        }
       },
       {
         "id": "fx-full-q04",
@@ -2379,32 +2425,32 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 4.",
+              "text": "198.51.100.31",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 4.",
+              "text": "198.51.100.38",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 4.",
+              "text": "198.51.100.48",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 4.",
+              "text": "198.51.101.38",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 4.",
+            "text": "Which address belongs to 198.51.100.32/28?",
             "type": "paragraph"
           }
         ],
@@ -2417,32 +2463,32 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 5.",
+              "text": "1",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 5.",
+              "text": "2",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 5.",
+              "text": "3",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 5.",
+              "text": "4",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 5.",
+            "text": "Which log row contains the text \"placeholder event 3\"?",
             "type": "paragraph"
           }
         ],
@@ -2484,36 +2530,60 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 6.",
+              "text": "2",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 6.",
+              "text": "0",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 6.",
+              "text": "1",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 6.",
+              "text": "3",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 6.",
+            "text": "How many HTTP 404 responses occurred from 2026-02-17T09:00:00 through 2026-02-17T09:00:02 inclusive?",
             "type": "paragraph"
           }
         ],
-        "stimulus": null
+        "stimulus": {
+          "blocks": [
+            {
+              "rows": [
+                {
+                  "n": 1,
+                  "text": "[17/Feb/2026:09:00:00] \"GET /gallery HTTP/2\" 404 64"
+                },
+                {
+                  "n": 2,
+                  "text": "[17/Feb/2026:09:00:01] \"GET /gallery HTTP/2\" 200 64"
+                },
+                {
+                  "n": 3,
+                  "text": "[17/Feb/2026:09:00:02] \"GET /gallery HTTP/2\" 404 64"
+                },
+                {
+                  "n": 4,
+                  "text": "[17/Feb/2026:09:00:03] \"GET /gallery HTTP/2\" 404 64"
+                }
+              ],
+              "type": "log"
+            }
+          ]
+        }
       },
       {
         "id": "fx-full-q07",
@@ -2560,32 +2630,32 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 8.",
+              "text": "Riley's private key; Riley's public key",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 8.",
+              "text": "shared key; shared key",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 8.",
+              "text": "Riley's public key; Riley's private key",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 8.",
+              "text": "Riley's public key; Riley's public key",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 8.",
+            "text": "For a confidential asymmetric message to Riley, which keys are used in encrypt, decrypt order?",
             "type": "paragraph"
           }
         ],

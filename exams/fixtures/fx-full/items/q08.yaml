@@ -15,34 +15,34 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: Placeholder stem for question 8.
+  text: "For a confidential asymmetric message to Riley, which keys are used in encrypt, decrypt order?"
 options:
   A:
   - type: paragraph
-    text: Placeholder option A for question 8.
+    text: "Riley's private key; Riley's public key"
   B:
   - type: paragraph
-    text: Placeholder option B for question 8.
+    text: "shared key; shared key"
   C:
   - type: paragraph
-    text: Placeholder option C for question 8.
+    text: "Riley's public key; Riley's private key"
   D:
   - type: paragraph
-    text: Placeholder option D for question 8.
+    text: "Riley's public key; Riley's public key"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Placeholder: option A is a placeholder distractor.'
-  B: 'Placeholder: option B is a placeholder distractor.'
-  C: 'Placeholder: supported by the placeholder evidence in the stem.'
-  D: 'Placeholder: option D is a placeholder distractor.'
+  A: "The key roles are reversed."
+  B: "This describes symmetric encryption."
+  C: "This gives the recipient's public and private keys in order."
+  D: "The public key does not decrypt the message."
 misconception_tags:
 - placeholder-misconception
 explanation:
 - type: paragraph
-  text: Placeholder explanation for question 8. Option C is keyed.
+  text: "The sender encrypts with Riley's public key. Riley decrypts with the matching private key."
 difficulty: hard
 est_seconds: 105
 calibration_anchor: none
@@ -55,6 +55,6 @@ fingerprint:
 scenario: fixture-scenario
 artifacts: []
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: keys.message
 bank: exam

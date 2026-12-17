@@ -15,34 +15,34 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: Placeholder stem for question 4.
+  text: "Which address belongs to 198.51.100.32/28?"
 options:
   A:
   - type: paragraph
-    text: Placeholder option A for question 4.
+    text: "198.51.100.31"
   B:
   - type: paragraph
-    text: Placeholder option B for question 4.
+    text: "198.51.100.38"
   C:
   - type: paragraph
-    text: Placeholder option C for question 4.
+    text: "198.51.100.48"
   D:
   - type: paragraph
-    text: Placeholder option D for question 4.
+    text: "198.51.101.38"
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Placeholder: option A is a placeholder distractor.'
-  B: 'Placeholder: supported by the placeholder evidence in the stem.'
-  C: 'Placeholder: option C is a placeholder distractor.'
-  D: 'Placeholder: option D is a placeholder distractor.'
+  A: "This is immediately below the prefix."
+  B: "This address is within the prefix."
+  C: "This is immediately above the prefix."
+  D: "The third octet differs."
 misconception_tags:
 - placeholder-misconception
 explanation:
 - type: paragraph
-  text: Placeholder explanation for question 4. Option B is keyed.
+  text: "The prefix covers 198.51.100.32 through 198.51.100.47 inclusive."
 difficulty: medium
 est_seconds: 120
 calibration_anchor: none
@@ -55,6 +55,6 @@ fingerprint:
 scenario: fixture-scenario
 artifacts: []
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: addresses.member
 bank: exam

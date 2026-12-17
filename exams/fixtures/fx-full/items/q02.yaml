@@ -12,37 +12,40 @@ ek:
 skill_category: 1
 skill: 1.B
 ai_support: none
-stimulus: null
+stimulus:
+  blocks:
+  - type: code
+    text: -rw-r----- 1 curator gallery 72 Feb 17 09:15 map.txt
 stem:
 - type: paragraph
-  text: Placeholder stem for question 2.
+  text: "What is the mode after chmod g+w,o=r?"
 options:
   A:
   - type: paragraph
-    text: Placeholder option A for question 2.
+    text: "-rw-r-----"
   B:
   - type: paragraph
-    text: Placeholder option B for question 2.
+    text: "-rw-rw----"
   C:
   - type: paragraph
-    text: Placeholder option C for question 2.
+    text: "-rw-rw-r--"
   D:
   - type: paragraph
-    text: Placeholder option D for question 2.
+    text: "-rwxrw-r--"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Placeholder: option A is a placeholder distractor.'
-  B: 'Placeholder: option B is a placeholder distractor.'
-  C: 'Placeholder: supported by the placeholder evidence in the stem.'
-  D: 'Placeholder: option D is a placeholder distractor.'
+  A: "This is the starting mode."
+  B: "This leaves others without read permission."
+  C: "Group gains write and others get read."
+  D: "The owner does not gain execute permission."
 misconception_tags:
 - placeholder-misconception
 explanation:
 - type: paragraph
-  text: Placeholder explanation for question 2. Option C is keyed.
+  text: "The group gains write, others get read only, and the owner keeps read and write."
 difficulty: hard
 est_seconds: 90
 calibration_anchor: none
@@ -50,11 +53,11 @@ novelty: original
 fingerprint:
   task_shape: placeholder-shape
   concept: placeholder-concept-2
-  evidence_kind: stem-only
+  evidence_kind: code
   direction: forward
 scenario: fixture-scenario
-artifacts: []
+artifacts: ["code"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: permissions.chmod
 bank: exam

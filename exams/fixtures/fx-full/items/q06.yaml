@@ -12,37 +12,48 @@ ek:
 skill_category: 3
 skill: 3.B
 ai_support: none
-stimulus: null
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: '[17/Feb/2026:09:00:00] "GET /gallery HTTP/2" 404 64'
+    - n: 2
+      text: '[17/Feb/2026:09:00:01] "GET /gallery HTTP/2" 200 64'
+    - n: 3
+      text: '[17/Feb/2026:09:00:02] "GET /gallery HTTP/2" 404 64'
+    - n: 4
+      text: '[17/Feb/2026:09:00:03] "GET /gallery HTTP/2" 404 64'
 stem:
 - type: paragraph
-  text: Placeholder stem for question 6.
+  text: "How many HTTP 404 responses occurred from 2026-02-17T09:00:00 through 2026-02-17T09:00:02 inclusive?"
 options:
   A:
   - type: paragraph
-    text: Placeholder option A for question 6.
+    text: "2"
   B:
   - type: paragraph
-    text: Placeholder option B for question 6.
+    text: "0"
   C:
   - type: paragraph
-    text: Placeholder option C for question 6.
+    text: "1"
   D:
   - type: paragraph
-    text: Placeholder option D for question 6.
+    text: "3"
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Placeholder: supported by the placeholder evidence in the stem.'
-  B: 'Placeholder: option B is a placeholder distractor.'
-  C: 'Placeholder: option C is a placeholder distractor.'
-  D: 'Placeholder: option D is a placeholder distractor.'
+  A: "Rows 1 and 3 both qualify."
+  B: "There are qualifying responses at both endpoints."
+  C: "Both endpoints are included."
+  D: "The final 404 is outside the window."
 misconception_tags:
 - placeholder-misconception
 explanation:
 - type: paragraph
-  text: Placeholder explanation for question 6. Option A is keyed.
+  text: "Rows 1 and 3 have status 404 and fall on the included endpoints. Row 4 is outside the window."
 difficulty: easy
 est_seconds: 75
 calibration_anchor: none
@@ -50,11 +61,11 @@ novelty: original
 fingerprint:
   task_shape: placeholder-shape
   concept: placeholder-concept-1
-  evidence_kind: stem-only
+  evidence_kind: log
   direction: forward
 scenario: fixture-scenario
-artifacts: []
+artifacts: ["log"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.web-count
 bank: exam

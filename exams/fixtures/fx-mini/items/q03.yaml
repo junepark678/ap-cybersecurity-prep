@@ -30,34 +30,34 @@ stimulus:
       text: '2026-01-01T00:00:04Z host-a fixture-daemon[1]: placeholder event 5'
 stem:
 - type: paragraph
-  text: Which line of the placeholder log is keyed?
+  text: 'Which log row contains the text "placeholder event 1"?'
 options:
   A:
   - type: paragraph
-    text: Placeholder option A for question 3.
+    text: '1'
   B:
   - type: paragraph
-    text: Placeholder option B for question 3.
+    text: '2'
   C:
   - type: paragraph
-    text: Placeholder option C for question 3.
+    text: '3'
   D:
   - type: paragraph
-    text: Placeholder option D for question 3.
+    text: '4'
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Placeholder: supported by the placeholder evidence in the stem.'
-  B: 'Placeholder: option B is a placeholder distractor.'
-  C: 'Placeholder: option C is a placeholder distractor.'
-  D: 'Placeholder: option D is a placeholder distractor.'
+  A: Row 1 contains the requested text.
+  B: Row 2 does not contain the requested text.
+  C: Row 3 does not contain the requested text.
+  D: Row 4 does not contain the requested text.
 misconception_tags:
 - placeholder-misconception
 explanation:
 - type: paragraph
-  text: Placeholder explanation for question 3. Option A is keyed.
+  text: Only row 1 contains the requested text.
 difficulty: easy
 est_seconds: 105
 calibration_anchor: none
