@@ -69,6 +69,53 @@ _NO_RULE_OPTION = re.compile(
 )
 
 
+@hook("firewall.overlapping-rules")
+def overlapping_rules(item: ParsedItem) -> list[bool]:
+    """Report both matching rule numbers in decision order, independent of address specificity."""
+    if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "table":
+        raise fw.FirewallError("expected one network ACL")
+    if len(item.stem) != 1 or item.stem[0]["type"] != "paragraph":
+        raise fw.FirewallError("expected one packet question")
+    question = re.fullmatch(
+        r"A firewall receives an (inbound|outbound) (TCP|UDP) packet from ([0-9.]+) "
+        r"on destination port ([1-9][0-9]*)\. Which entry identifies the rule that decides "
+        r"the outcome and the other rule whose traffic criteria also match this packet\?",
+        item.stem_text,
+    )
+    if not question:
+        raise fw.FirewallError("expected one packet and a request for both matching rules")
+    direction, protocol, source, port = question.groups()
+    packet = fw.make_packet(direction, protocol, port, source)
+    (table,) = item.tables()
+    if (
+        not re.fullmatch(
+            r"[A-Z][a-z]+(?: [A-Z][a-z]+)* · network access control list "
+            r"\(ranges include both endpoints\)",
+            table.caption,
+        )
+        or table.columns != ("Rule", "Action", "Direction", "Protocol", "Port", "Source")
+        or any(len(row) != len(table.columns) for row in table.rows)
+    ):
+        raise fw.FirewallError("expected an inclusive network ACL with six columns")
+    rules = fw.parse_rule_table(table.columns, table.rows)
+    matches = [rule.number for rule in rules if rule.matches(packet)]
+    if len(matches) != 2:
+        raise fw.FirewallError("expected exactly two matching rules")
+    numbers = {rule.number for rule in rules}
+    choices = []
+    for option in item.options:
+        pair = re.fullmatch(
+            r"Rule ([1-9][0-9]*) decides\. Rule ([1-9][0-9]*) also matches\.", option.text
+        )
+        if len(option.blocks) != 1 or option.blocks[0]["type"] != "paragraph" or not pair:
+            raise fw.FirewallError(f"option {option.label}: expected two rule claims")
+        first, other = map(int, pair.groups())
+        if first == other or not {first, other} <= numbers or (first, other) in choices:
+            raise fw.FirewallError(f"option {option.label}: unknown or repeated rule pair")
+        choices.append((first, other))
+    return [pair == tuple(matches) for pair in choices]
+
+
 @hook("firewall.matching-rule")
 def matching_rule(item: ParsedItem) -> list[bool]:
     """The stem describes one packet; each option is exactly `Rule 4` (or just `4`) or `No rule:
