@@ -211,7 +211,7 @@ export function HomeScreen(props: HomeProps) {
       <div class="Home__notices">
         {!props.storageAvailable ? <p class="Notice Notice--warning Notice--storage" role="alert">{text.storageUnavailable}</p> : null}
         {props.saveFailed ? <div class="Notice Notice--warning Notice--save" role="alert">
-          <p>{text.saveFailed}</p>
+          <p>{text.homeSaveFailed}</p>
           <TextButton variant="link" onClick={props.onRetrySave}>{text.saveRetry}</TextButton>
         </div> : null}
         {props.budgetWarning ? <p class="Notice Notice--budget" role="status">{text.attemptBudget}</p> : null}

@@ -163,7 +163,7 @@ export const text = {
   homePrivacy: 'Everything you do here stays on this device. There is no account, and the app sends nothing anywhere.',
   homeStorage: 'Attempts are saved in this app’s own storage on this device. Export an attempt to keep a copy somewhere else.',
   storageUnavailable: 'Saving is unavailable in this window. Your work is kept in memory only and is lost when the window closes. Export each attempt to keep it.',
-  saveFailed: 'Some work could not be saved. It is kept in memory in this window. Try saving again, or export the attempt.',
+  homeSaveFailed: 'Some work could not be saved. It is kept in memory in this window. Try saving again, or export the attempt.',
   saveRetry: 'Try saving again',
   unfinishedHeading: 'Unfinished attempts',
   unfinishedLead: 'Resume an attempt where you left it. A running section clock does not stop while you are away.',
@@ -291,7 +291,6 @@ export const text = {
   underline: 'Underline',
   note: 'Note',
   save: 'Save',
-  cancel: 'Cancel',
   deleteHighlight: 'Delete',
 
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.

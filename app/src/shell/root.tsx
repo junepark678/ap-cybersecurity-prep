@@ -88,7 +88,8 @@ function useEarlyEnd(available: boolean) {
  * opens the early-end confirmation where the options allow it, and the scheduled break is drawn without the frame
  * (#91). Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
  */
-export function SittingScreen({ questions, session }: { questions: QuestionPackage; session: WindowSession }) {
+type SittingSession = Pick<WindowSession, 'takeRestoreWarning' | 'recoveryFiles' | 'continueHere'>;
+export function SittingScreen({ questions, session }: { questions: QuestionPackage; session: SittingSession }) {
   const engine = useEngine();
   const phase = useEngineState(state => state.phase);
   const model = useEngineState(state => frameModel(state, questions));
