@@ -5,6 +5,7 @@
   .Scrim--dialog { background: var(--scrim-dialog); }
   .Scrim--panel { background: var(--scrim-panel); }
 
+  html:has(.Dialog:not(.Dialog--inline)) { overflow: hidden; }
   .Dialog { position: fixed; inset: 0; z-index: 40; }
   /* Inside a dialog the scrim fills the dialog's own layer, under the panel. */
   .Dialog > .Scrim { position: absolute; z-index: 0; }

@@ -26,6 +26,7 @@ describe('text catalogue lint rule', () => {
   });
 
   it('still rejects words in spoken ARIA attributes and other props', () => {
+    expect(lint('const V = () => <button aria-brailleroledescription="Plain words" />;')).toHaveLength(1);
     expect(lint('const V = () => <button aria-label="Close panel" />;')).toHaveLength(1);
     expect(lint('const V = () => <Pill title="Seeded" label={"Seeded"} />;')).toHaveLength(2);
   });

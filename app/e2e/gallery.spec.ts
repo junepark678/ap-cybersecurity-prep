@@ -10,7 +10,7 @@ import { galleryText } from '../src/text/gallery.ts';
  * values come from the certified specs in specs/ui through the requirement helpers, so every assertion carries its
  * requirement, decision or ruling id; the same ids are the tests' tags.
  */
-const FULL = { width: 1920, height: 1080 };
+const FULL = { width: 1909, height: 951 };
 const PERIOD = SEPARATOR.rhythm.reduce((sum, length) => sum + length, 0);
 
 async function openGallery(page: Page, appUrl: string, viewport: { width: number; height: number } = FULL) {
@@ -100,6 +100,11 @@ test.describe('primitive gallery', () => {
     await expect(menuRows.nth(4)).toHaveAttribute('aria-disabled', 'true');
     for (const id of ['popover-above', 'popover-below', 'dialog-static-unchecked', 'dialog-static-checked', 'scrim-panel', 'scrim-dialog', 'separator-band', 'separator-bar', 'separator-frame', 'focus-samples'])
       await expect(page.locator(`#${id}`), id).toBeVisible();
+    for (const [selector, size] of [['.Menu__icon', 18], ['.Dialog__icon', 22], ['.ToolButton__icon', 11]] as const) {
+      const icon = page.locator(selector).first();
+      await expect(icon).toHaveCSS('width', size + 'px');
+      await expect(icon).toHaveCSS('height', size + 'px');
+    }
     const icons = page.locator('#icons .Gallery__icon');
     expect(await icons.count()).toBeGreaterThanOrEqual(30);
     for (const id of await page.locator('section.Gallery__section').evaluateAll(sections => sections.map(section => section.id)))
@@ -279,6 +284,12 @@ test.describe('primitive gallery', () => {
     await openDialog();
     // Focus moves in, to the first control of the body.
     await expect(checkbox).toBeFocused();
+    await page.mouse.click(50, 50);
+    await expect(checkbox).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(checkbox).toBeChecked();
+    await page.keyboard.press('Space');
+    await expect(checkbox).not.toBeChecked();
     await expectBox(panel, 'UI-DLG-02');
     await expectBox(panel, 'UI-DLG-03', { property: 'height' });
     await expectBox(panel, 'UI-DLG-04', { property: 'y', box: box => ({ ...box, y: box.y / FULL.height * 100 }) });
@@ -399,7 +410,7 @@ test.describe('primitive gallery', () => {
     expect(above.y + above.height, 'the popup sits above its opener').toBeLessThan(opener.y);
     expect(Math.abs(caret.x + caret.width / 2 - (opener.x + opener.width / 2)), 'the caret points at the opener').toBeLessThanOrEqual(1);
     await shot('popover-open', page.locator('#live'));
-    await popover.getByRole('button').first().focus();
+    await expect(popover.getByRole('button').first()).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
     await expect(pill).toBeFocused();

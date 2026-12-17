@@ -136,6 +136,17 @@ describe('release build', () => {
     expect(readdirSync(out)).toEqual(['sentinel']);
   });
 
+  it('refuses a valid set of files registered under a different family than the role token', () => {
+    const directory = scratch();
+    const seeded = structuredClone(manifest);
+    seeded.roles.code.family = 'Renamed Mono';
+    const path = join(directory, 'fonts.json');
+    writeFileSync(path, JSON.stringify(seeded));
+    const result = build({ APCY_FONT_MANIFEST: path, APCY_BUILD_OUT: join(directory, 'out') });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('role code: --font-code must name the vendored family Renamed Mono');
+  });
+
   it('ships the fonts with their licences and leaves the gallery out', () => {
     const out = join(scratch(), 'out');
     const result = build({ APCY_BUILD_OUT: out });

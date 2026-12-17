@@ -175,9 +175,14 @@ export function fontFaceCss(manifest) {
 export function checkFonts(manifest, { release = false, root = fontsRoot } = {}) {
   const problems = [];
   const copies = [];
+  const tokens = readFileSync(resolve(appRoot, 'src/styles/tokens.css'), 'utf8');
   for (const role of Object.keys(ROLES)) {
     const family = manifest.roles?.[role];
     if (!family) { problems.push(`role ${role} names no family`); continue; }
+    const token = ROLES[role];
+    const primary = tokens.match(new RegExp('^\\s*' + token + ':\\s*"([^"]+)"', 'm'))?.[1];
+    if (!primary || primary !== family.family)
+      problems.push(`role ${role}: ${token} must name the vendored family ${family.family}`);
     if (!ALLOWED_FONT_LICENCES.has(family.licence)) problems.push(`role ${role}: ${family.family} has licence ${family.licence}, which is not OFL-1.1 or Apache-2.0`);
     if (!family.licenceFile || !existsSync(resolve(root, family.directory, family.licenceFile))) problems.push(`role ${role}: ${family.family} has no licence file`);
     let usable = 0;

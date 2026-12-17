@@ -13,7 +13,7 @@ import './Dialog.css';
  */
 export function Scrim({ variant = 'dialog', contained = false, onPress }: { variant?: 'dialog' | 'panel'; contained?: boolean; onPress?: () => void }) {
   return <div class={classes('Scrim', `Scrim--${variant}`, contained && 'Scrim--contained')} aria-hidden="true"
-    onPointerDown={onPress ? (event) => { event.preventDefault(); onPress(); } : undefined} />;
+    onPointerDown={(event) => { event.preventDefault(); onPress?.(); }} />;
 }
 
 export type DialogProps = {
