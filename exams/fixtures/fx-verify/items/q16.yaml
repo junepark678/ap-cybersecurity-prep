@@ -1,0 +1,60 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q16
+exam: fx-verify
+number: 16
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.C
+ek:
+- 4.2.C.1
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: How many different keys are possible with a 10-bit key?
+options:
+  A:
+  - type: paragraph
+    text: 1,024
+  B:
+  - type: paragraph
+    text: '512'
+  C:
+  - type: paragraph
+    text: 1,000
+  D:
+  - type: paragraph
+    text: 2^20
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: 2 to the power 10.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 16. Option A is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: placeholder-keyspace-size
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.keyspace-size
+bank: exam

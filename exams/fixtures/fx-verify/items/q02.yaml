@@ -1,0 +1,64 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q02
+exam: fx-verify
+number: 2
+set_id: fx-verify-s01
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.1
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: fx-verify-s01
+stem:
+- type: paragraph
+  text: 'A packet arrives: Inbound TCP port 22 from 203.0.113.9 to 192.0.2.10.'
+- type: paragraph
+  text: Which rule decides what happens to it?
+options:
+  A:
+  - type: paragraph
+    text: Rule 1
+  B:
+  - type: paragraph
+    text: Rule 2
+  C:
+  - type: paragraph
+    text: Rule 3
+  D:
+  - type: paragraph
+    text: 'No rule: implicit deny'
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: the source is outside rule 1''s prefix, so the explicit final deny decides.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 2. Option C is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: placeholder-matching-rule
+  evidence_kind: table
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.matching-rule
+bank: exam

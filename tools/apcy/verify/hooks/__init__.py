@@ -1,0 +1,8 @@
+"""Recipe hooks. Importing this package registers every hook; see docs/drafting/verify-hooks.md.
+
+To add a hook: write a function `def name(item: ParsedItem) -> list[bool]` in the module of the
+helper it uses (or a new module imported below), decorate it with `@hook("<helper>.<recipe>")`,
+and give it a unit test.
+"""
+
+from apcy.verify.hooks import addresses, firewall, hashes, keys, logs, permissions  # noqa: F401

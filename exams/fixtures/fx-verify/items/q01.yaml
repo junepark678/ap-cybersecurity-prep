@@ -1,0 +1,102 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q01
+exam: fx-verify
+number: 1
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.1
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Rule
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    rows:
+    - - '1'
+      - Allow
+      - Inbound
+      - TCP
+      - '22'
+      - 198.51.100.0/24
+    - - '2'
+      - Deny
+      - Inbound
+      - TCP
+      - ALL
+      - ALL
+    - - '3'
+      - Allow
+      - Inbound
+      - TCP
+      - '443'
+      - ALL
+    - - '4'
+      - Allow
+      - Outbound
+      - UDP
+      - '53'
+      - ALL
+    - - '5'
+      - Allow
+      - Inbound
+      - UDP
+      - 1000-1100
+      - 203.0.113.0 - 203.0.113.63
+    caption: Placeholder rule table.
+stem:
+- type: paragraph
+  text: Which of the following packets does the rule table allow?
+options:
+  A:
+  - type: paragraph
+    text: Inbound TCP port 443 from 192.0.2.9
+  B:
+  - type: paragraph
+    text: Inbound UDP port 1000 from 203.0.113.63
+  C:
+  - type: paragraph
+    text: Inbound UDP port 1100 from 203.0.113.64
+  D:
+  - type: paragraph
+    text: Inbound TCP port 22 from 203.0.113.5
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: rule 5 matches at the top of its range.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 1. Option B is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: placeholder-packet-allowed
+  evidence_kind: table
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: exam
