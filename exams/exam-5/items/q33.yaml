@@ -73,5 +73,5 @@ fingerprint:
   direction: consequence
 scenario: rivermint-sorting-delays
 artifacts: [table]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: outages.annual-loss}
 bank: exam
