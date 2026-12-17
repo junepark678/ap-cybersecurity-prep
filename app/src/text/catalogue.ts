@@ -22,7 +22,18 @@ export const text = {
   examContent: 'Exam content',
   examFooter: 'Exam footer',
   timeRemaining: 'Time remaining',
+  // The timer (#82): Hide and Show (DEC-23), the five-minute notice (DEC-24) and the time-up hand-off (UI-TIMER-20).
+  showTimer: 'Show',
+  timerHidden: 'Timer hidden',
+  fiveMinuteNotice: 'Five minutes or less remain. The timer will stay visible.',
+  timeUp: 'Time is up. {section} has ended.',
   screenPending: 'This screen of the sitting is not part of this build yet.',
+
+  // The question view (#78): the question bar and the answer choices (UI-QBAR, UI-CHOICE).
+  questionLabel: 'Question {number}',
+  markForReview: 'Mark for Review',
+  optionEliminator: 'Option Eliminator',
+  answerChoices: 'Answer choices',
 
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',

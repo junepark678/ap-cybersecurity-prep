@@ -1,5 +1,6 @@
 import type { EngineState, QuestionPackage, SectionId } from '../../engine';
 import { t, text } from '../../text/catalogue';
+import { timerModel, type TimerModel } from './timer-model';
 
 /**
  * What the exam frame (#76) shows, read from the engine state alone. The frame draws this and nothing else; every
@@ -9,11 +10,14 @@ export interface FrameModel {
   section: SectionId;
   /** The full section title, "Section I" (UI-HEAD-03, DEC-07). */
   title: string;
-  /** The engine's remaining seconds for the section, already rounded up (ADR 0001 section 6); null when untimed. */
-  remainingSeconds: number | null;
+  /** The section timer (#82): the engine's rounded seconds and its hide and five-minute state; null when untimed. */
+  timer: TimerModel | null;
   /** The student's name as entered at setup (UI-FOOT-02). */
   studentName: string;
-  /** "Question N of M" on a working screen; null on the review page, which has no centre pill (DEC-46). */
+  /**
+   * "Question N of M" on a Section I working screen; null on a review page, which has no centre pill (DEC-46), and in
+   * Section II until B3.4 draws its parts pill (DEC-59).
+   */
   position: { number: number; total: number; label: string } | null;
   /** Back is drawn only where there is a previous destination (UI-FOOT-06, DEC-13): never on question 1. */
   back: boolean;
@@ -24,16 +28,18 @@ export interface FrameModel {
 const TITLES: Record<SectionId, string> = { I: text.sectionI, II: text.sectionII };
 
 /**
- * The frame for the current phase, or null when the phase has no frame in this build. Only Section I's working
- * screens and its review page are framed here; Section II's footer counts parts (DEC-59) and belongs to B3.4.
+ * The frame for the current phase, or null when the phase has no frame in this build. Both sections' working screens
+ * and review pages are framed, so the same timer runs in each (#82). Section II's footer counts parts (DEC-59) and
+ * belongs to B3.4; until then it shows no centre pill.
  */
 export function frameModel(state: EngineState, questions: QuestionPackage): FrameModel | null {
   const { phase, attempt } = state;
-  if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review') || phase.section !== 'I') return null;
-  const section = attempt.sections.I;
-  const total = questions.section1.questions.length;
-  const base = { section: 'I' as const, title: TITLES.I, remainingSeconds: section.remainingSeconds, studentName: attempt.studentName };
+  if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review')) return null;
+  const id = phase.section;
+  const base = { section: id, title: TITLES[id], timer: timerModel(attempt.sections[id]), studentName: attempt.studentName };
   if (phase.kind === 'review') return { ...base, position: null, back: true, next: false };
+  if (id === 'II') return { ...base, position: null, back: phase.index > 0, next: true };
+  const total = questions.section1.questions.length;
   const number = phase.index + 1;
   return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, back: phase.index > 0, next: true };
 }
