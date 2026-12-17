@@ -331,8 +331,9 @@ function Screens({ session }: { session: WindowSession }) {
   if (phase.kind === 'home') return <Home session={session} />;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
   if (questions) {
+    const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId ?? undefined);
     return <SittingScreen key={attemptId} questions={questions} session={session}
-      flush={session.saves.flush} saveStatus={readOnly ? 'superseded' : session.saveStatus(attemptId ?? undefined)} />;
+      flush={session.saves.flush} saveStatus={saveStatus} />;
   }
   return <InterimScreen phase={phase} onCommand={(command: Command) => { dispatch(command); }}
     notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}
