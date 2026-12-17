@@ -99,6 +99,7 @@ def test_make_check_keeps_both_banks():
         "validate study/drills",
         "verify study/drills",
         "study drills --check",
+        "drills generate --check",
         "dupes",
         "validate exams/fixtures schemas/samples",
         "verify exams/fixtures",
@@ -330,6 +331,8 @@ def test_verify_real_hook_and_preserve_exam_requirements(bank, capsys):
 
 
 def test_registry_safety_and_style_read_sources(bank, capsys):
+    # Only procedural sheets are scanned as Markdown. Topic YAML remains authoritative.
+    WORKSHEET.write_text("10.51.31.9\n10.42.999.10\n")
     edit_yaml(
         FIRST,
         lambda d: d.update(
