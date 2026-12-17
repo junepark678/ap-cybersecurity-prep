@@ -13,44 +13,56 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Fish nursery switch · one-minute frame counts and address table update"
+      caption: "Fish nursery switch · one-minute counts by port"
       rows:
-        - {"n":1,"text":"Aug 14 09:01:00 pond-fs frames: port 3 total 6400 distinct sources 2"}
-        - {"n":2,"text":"Aug 14 09:01:00 pond-fs frames: port 6 total 130 distinct sources 2"}
-        - {"n":3,"text":"Aug 14 09:02:00 pond-fs frames: port 3 total 8900 distinct sources 2"}
-        - {"n":4,"text":"Aug 14 09:02:00 pond-fs frames: port 6 total 5400 distinct sources 5100"}
-        - {"n":5,"text":"Aug 14 09:02:01 pond-fs table: port 3 learned 0 new addresses, port 6 learned 5098"}
+        - {"n":1,"text":"Aug 14 09:01:00 pond-fs frames: port=3 total=9700 sources=102"}
+        - {"n":2,"text":"Aug 14 09:01:00 pond-fs frames: port=6 total=8100 sources=102"}
+        - {"n":3,"text":"Aug 14 09:02:00 pond-fs frames: port=3 total=9900 sources=6002"}
+        - {"n":4,"text":"Aug 14 09:02:00 pond-fs frames: port=6 total=8500 sources=4102"}
+        - {"n":5,"text":"Aug 14 09:02:01 pond-fs table: port=3 new=6000 approved=6000"}
+        - {"n":6,"text":"Aug 14 09:02:01 pond-fs table: port=6 new=4100 approved=600"}
 stem:
   - type: paragraph
-    text: "Each port normally serves two devices. Sources are Ethernet media access control (MAC) addresses. Which sequence supports a suspected MAC flooding attack?"
+    text: >-
+      Sources are distinct media access control (MAC) addresses on Ethernet frames.
+      In the second minute some devices stopped sending and a test introduced
+      approved addresses on both ports.
+      The table rows show new addresses learned that minute and how many matched
+      the approved list. Which observation supports a suspected MAC flood beyond the test?
 options:
   A:
     - type: paragraph
-      text: "Port 3 carries the most frames and keeps two sources."
+      text: "Port 3 had a net gain of 5,900 sources and 6,000 unapproved new entries."
   B:
     - type: paragraph
-      text: "Port 6 gains thousands of sources and matching table entries."
+      text: "Port 6 had a net gain of 4,000 sources and 3,500 unapproved new entries."
   C:
     - type: paragraph
-      text: "Port 6 starts at two sources and carries fewer frames than port 3."
+      text: "Port 6 had a net gain of 4,100 sources and 3,500 unapproved new entries."
   D:
     - type: paragraph
-      text: "Port 3 carries more frames as the switch gains thousands of entries."
+      text: "Port 3 had a net gain of 6,000 sources and 5,400 unapproved new entries."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Volume rises on port 3, but its two sources are normal."
-  B: "Port 6 jumps from two sources to 5,100, and the switch learns 5,098 new addresses there."
-  C: "The low first count and relative frame volume omit the rise in source diversity."
-  D: "The final record attributes the new entries to port 6, not to the busy port 3."
-misconception_tags: ["volume-without-diversity","relative-volume-only","wrong-port-correlation"]
+  A: "The test accounts for the entire increase on port 3."
+  B: "Port 6 gains 4,102 − 102 = 4,000 sources. Its table shows 4,100 − 600 = 3,500 unapproved entries."
+  C: "The switch learned 4,100 new addresses, but the number of active sources increased by 4,000."
+  D: "The gain on port 3 is 5,900. Subtracting 600 from 6,000 uses the approval count from port 6."
+misconception_tags: ["largest-burst","new-entries-as-net-gain","cross-port-subtraction"]
 explanation:
   - type: paragraph
-    text: "Look for many different hardware addresses arriving in a burst on the same port that gains table entries. Port 6 goes from 2 sources to 5,100 and gains 5,098 entries. Its smaller frame total compared with port 3 does not rule out flooding. Port 3 stays at two sources and gains no entries despite its heavy traffic."
+    text: >-
+      Check the sudden increase in distinct frame sources against the address table
+      for the same port. The switch learned 6,000 new addresses on port 3 and
+      the test accounts for each one. On port 6 the active source count rose from
+      102 to 4,102, a gain of 4,000. The 4,100 new entries exceed that gain
+      because some earlier sources went quiet. Just 600 matched the approved list.
+      The other 3,500 arriving in a minute suggest MAC flooding.
 difficulty: hard
-est_seconds: 90
+est_seconds: 98
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -61,6 +73,6 @@ fingerprint:
 scenario: nursery-switch-burst
 artifacts: ["log"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.switch-surge
 bank: exam

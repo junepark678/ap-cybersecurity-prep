@@ -13,41 +13,52 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Bricklace Workshops · event 72"
+      caption: "Bricklace Workshops · combined alert and response log"
       rows:
-        - {"n":1,"text":"Apr 16 13:50:02 parcel-mon NIDS: event 72 notice sent to staff"}
-        - {"n":2,"text":"Apr 16 13:50:03 craft-fw NIPS: event 72 source blocked"}
+        - {"n":1,"text":"Apr 16 13:50:01 parcel-mon NIPS: alert source=P"}
+        - {"n":2,"text":"Apr 16 13:50:03 parcel-mon NIDS: alert source=Q"}
+        - {"n":3,"text":"Apr 16 13:50:03 parcel-mon NIDS: alert source=P"}
+        - {"n":4,"text":"Apr 16 13:50:04 parcel-mon NIPS: alert source=P"}
+        - {"n":5,"text":"Apr 16 13:50:06 parcel-mon response: blocked source=P"}
 stem:
   - type: paragraph
-    text: "The same traffic reached a network intrusion detection system (NIDS) and a network intrusion prevention system (NIPS). Which account of the recorded actions explains why further packets from that source stopped arriving?"
+    text: >-
+      A network intrusion detection system (NIDS) and a network intrusion prevention
+      system (NIPS) both alert staff. One of these systems blocked a source exactly
+      3 seconds after the alert that triggered the block. Which alert and response
+      explain why packets from source P stopped arriving?
 options:
   A:
     - type: paragraph
-      text: "The NIDS issued a notice and imposed the block itself."
+      text: "The NIDS alert in row 2 led to a block by the NIPS."
   B:
     - type: paragraph
-      text: "The NIPS sent the notice and the NIDS enforced the block."
+      text: "The NIPS alert in row 4 led to a block by the NIPS."
   C:
     - type: paragraph
-      text: "The NIDS issued a notice and the NIPS blocked the source."
+      text: "The NIDS alert in row 3 led to a block by the NIPS."
   D:
     - type: paragraph
-      text: "The NIPS issued the notice and imposed the block itself."
+      text: "The NIDS alert in row 3 led to a block by the NIDS."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The first row shows a notification. A NIDS reports suspicious activity without enforcing a block."
-  B: "The two actions are assigned to the opposite devices in the log."
-  C: "The NIDS notified staff and the subsequent NIPS intervention stopped traffic from the source."
-  D: "The second row supports the block but the notice came from the NIDS."
-misconception_tags: ["alert-as-enforcement","reversed-attribution","single-device-attribution"]
+  A: "Row 2 has the right time but concerns Q."
+  B: "Row 4 concerns P but precedes the block by two seconds."
+  C: "Row 3 reports P at 13:50:03. The NIPS can block P at 13:50:06."
+  D: "Row 3 matches the time and source, but the NIDS reports threats without blocking traffic."
+misconception_tags: ["time-without-source","latest-alert","reporting-as-enforcement"]
 explanation:
   - type: paragraph
-    text: "The NIDS reported event 72 to staff. The NIPS then blocked the source, stopping further traffic from it. Assigning the block to the NIDS gives a reporting tool an enforcement role. Reversing the actions also misplaces the notice. Crediting both actions to the NIPS overlooks who sent the notice."
+    text: >-
+      Count back three seconds from the block at 13:50:06. The NIDS sent two alerts
+      at 13:50:03. Row 2 concerns Q and row 3 concerns P.
+      The NIPS alerts about P came too early or too late. The NIDS can notify
+      staff, while the NIPS can enforce the block that stopped the packets.
 difficulty: medium
-est_seconds: 59
+est_seconds: 68
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -58,6 +69,6 @@ fingerprint:
 scenario: workshop-event-attribution
 artifacts: ["log"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.alert-response
 bank: exam

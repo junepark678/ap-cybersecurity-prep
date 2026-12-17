@@ -13,42 +13,48 @@ ai_support: output-review
 stimulus:
   blocks:
     - type: log
-      caption: "Cinderbay Kilns · AI network monitor"
+      caption: "Cinderbay Kilns · AI network monitor, one row per batch"
       rows:
-        - {"n":1,"text":"Nov 10 16:00:00 kiln-log model: records processed 3200000"}
-        - {"n":2,"text":"Nov 10 16:00:01 kiln-log model: patterns labeled normal 8912, malicious 18"}
-        - {"n":3,"text":"Nov 10 16:00:02 kiln-log queue: 18 patterns referred to analysts"}
+        - {"n":1,"text":"Nov 10 16:00:00 kiln-log model: records=3200000 normal=8912 malicious=18 updates=3"}
+        - {"n":2,"text":"Nov 10 17:00:00 kiln-log model: records=3500000 normal=8905 malicious=22 updates=10"}
 stem:
   - type: paragraph
-    text: "The team cannot read the full day’s records. How did the AI tool determine what to send for investigation?"
+    text: >-
+      The AI labels each pattern once. Each suspected threat generates one alert.
+      An alert either opens a case or updates an existing case. How did the AI
+      results affect the number of new cases in the second batch compared with the first?
 options:
   A:
     - type: paragraph
-      text: "It classified patterns and sent likely threats for review."
+      text: "The AI flagged 4 more patterns, and the team received 3 fewer new cases."
   B:
     - type: paragraph
-      text: "It sampled a fixed number of records from each network device."
+      text: "The AI flagged 4 more patterns, and the team received 4 more new cases."
   C:
     - type: paragraph
-      text: "It selected the patterns that occurred most often that day."
+      text: "The AI flagged 3 fewer patterns, and the team received 3 fewer new cases."
   D:
     - type: paragraph
-      text: "It forwarded cases that analysts had already confirmed as attacks."
+      text: "The AI flagged 3 fewer patterns, and the team received 4 more new cases."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The referral count matches the 18 patterns the model labeled malicious."
-  B: "There is no per-device sample in the output."
-  C: "The output counts patterns in each class without giving their frequency."
-  D: "The labels precede analyst review and are model predictions."
-misconception_tags: ["sampling-as-classification","frequency-as-verdict","prediction-as-confirmation"]
+  A: "Malicious labels rose from 18 to 22. New cases fell from 18 − 3 = 15 to 22 − 10 = 12."
+  B: "Seven more alerts updated open cases, so the four additional alerts did not yield four more cases."
+  C: "Total patterns fell from 8,930 to 8,927. The number labeled malicious rose."
+  D: "The drop of three applies to new cases and the rise of four to flagged patterns."
+misconception_tags: ["alerts-as-new-cases","total-as-threat-count","reversed-stage-counts"]
 explanation:
   - type: paragraph
-    text: "The tool classified patterns in millions of records. It passed the 18 it labeled malicious to analysts for investigation. The counts describe classifications, with no sampling quota or ranking by frequency. A model label is a prediction that still needs investigation."
+    text: >-
+      The AI flagged the patterns it labeled malicious. That count rose from 18 to 22,
+      even as the total number of patterns fell by 3. Subtract the alerts that updated open cases
+      in each batch. The team received 15 new cases in the first batch and 12 in the
+      second. The 7 extra updates more than offset the 4 extra alerts.
 difficulty: medium
-est_seconds: 56
+est_seconds: 69
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -59,6 +65,6 @@ fingerprint:
 scenario: glaze-studio-ai
 artifacts: ["log"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.case-queue
 bank: exam

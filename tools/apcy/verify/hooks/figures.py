@@ -114,3 +114,38 @@ def live_replay(item: ParsedItem) -> list[bool]:
         r"Lines show where it sends video\.",
     )
     return _locations(item, figures.live_replay(alt))
+
+
+@hook("figures.screened-paths")
+def screened_paths(item: ParsedItem) -> list[bool]:
+    """Public and staff access must coexist without new connections back to staff."""
+    question = re.fullmatch(
+        rf"({_NAME}) uses a screened subnet for its public site\. Staff can start connections "
+        r"to that subnet from the private network\. Hosts on the subnet cannot start connections "
+        r"into the private network\. Which segment is the screened subnet\?",
+        _stem(item),
+    )
+    if not question:
+        raise ValueError("specify the public site and both directions of private access")
+    alt = _description(item, rf"{question[1]} firewall zones\. Host roles are hidden\.")
+    intro = (
+        "One firewall connects the internet, the private network and four segments. "
+        "In left-to-right order, each segment lists whether connections can start from the "
+        "internet to the segment, from the private network to the segment and from the segment "
+        "to the private network. "
+    )
+    if not alt.startswith(intro):
+        raise ValueError("give the three connection directions in diagram order")
+    choices = {}
+    for entry in alt.removeprefix(intro).split(". "):
+        row = re.fullmatch(r"([A-Z]) lists (Yes|No), (Yes|No), (Yes|No)\.?", entry)
+        if not row:
+            raise ValueError(f"expected a segment and three Yes/No values, got {entry!r}")
+        segment, public, staff, inward = row.groups()
+        name = f"segment {segment.lower()}"
+        if name in choices:
+            raise ValueError(f"duplicate {name} in diagram")
+        choices[name] = public == staff == "Yes" and inward == "No"
+    if len(choices) != 4 or len(item.options) != 4:
+        raise ValueError("give four segments and one option per segment")
+    return _locations(item, choices)

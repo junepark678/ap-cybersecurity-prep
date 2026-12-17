@@ -15,54 +15,53 @@ stimulus:
   blocks:
   - type: figure
     src: figures/q13-celgrove-segments.svg
-    alt: 'From left to right: the internet connects to a router; Segment M sits between the router and
-      FW-A; Segment R sits between FW-A and FW-B; Segment K sits between FW-B and FW-C; Segment T sits
-      behind FW-C. Each segment holds three unlabeled hosts. Path notes: connections started from the
-      internet are permitted to Segment R; connections started from the internet are denied to Segments
-      K and T; Segments K and T may start connections to Segment R.'
-    caption: Celgrove Studio network segments. Host roles are not shown.
+    alt: >-
+      One firewall connects the internet, the private network and four segments. In left-to-right
+      order, each segment lists whether connections can start from the internet to the segment,
+      from the private network to the segment and from the segment to the private network.
+      R lists Yes, Yes, No. K lists Yes, Yes, Yes. T lists No, Yes, No. M lists Yes, No, No.
+    caption: Celgrove Studio firewall zones. Host roles are hidden.
 stem:
 - type: paragraph
-  text: The diagram shows Celgrove Studio's network with the hosts' roles hidden. The studio's records
-    say that one segment is its screened subnet. Using the firewalls and path notes, which segment is
-    the screened subnet?
+  text: >-
+    Celgrove Studio uses a screened subnet for its public site. Staff can start connections
+    to that subnet from the private network. Hosts on the subnet cannot start connections
+    into the private network. Which segment is the screened subnet?
 options:
   A:
   - type: paragraph
-    text: Segment R, between FW-A and FW-B
+    text: Segment R
   B:
   - type: paragraph
-    text: Segment K, between FW-B and FW-C
+    text: Segment K
   C:
   - type: paragraph
-    text: Segment T, behind FW-C
+    text: Segment T
   D:
   - type: paragraph
-    text: Segment M, between the router and FW-A
+    text: Segment M
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Segment R has a firewall toward the internet (FW-A) and one toward the private segments (FW-B); internet
-    connections are permitted to it (note 1) and the private segments may reach it (note 3).
-  B: Internet-started connections are denied to Segment K (note 2), so it is part of the private network,
-    not the zone the public reaches.
-  C: Segment T is the innermost segment and is denied internet-started connections (note 2).
-  D: Segment M has no firewall between it and the router, so it is not screened from the public network.
+  A: R accepts connections from the internet and staff while preventing new connections toward staff.
+  B: K accepts both types of connection but can start connections into the private network.
+  C: T allows staff access but excludes visitors coming from the internet.
+  D: M allows internet access but excludes staff connecting from the private network.
 misconception_tags:
-- first-segment-after-router
-- most-firewalls-means-dmz
-- screened-means-innermost
+- ignore-inward-access
+- private-access-alone
+- public-access-alone
 explanation:
 - type: paragraph
-  text: 'A screened subnet (DMZ) is a segment set off by firewall zones between the public network and
-    the private internal network. Segment R fits: FW-A separates it from the internet, FW-B separates
-    it from the private segments, internet connections are permitted to it, and the private segments can
-    reach it. Segment M sits before any firewall, so nothing screens it. Segments K and T refuse internet-started
-    connections, which marks them as the private network rather than the zone between.'
+  text: >-
+    A screened subnet separates a public service from the private network. Visitors
+    can reach M, R and K from the internet, which rules out T. Staff can reach R
+    and K directly from the private network, which rules out M. Of those two,
+    K can start connections back into the private network. R keeps that path closed.
 difficulty: medium
-est_seconds: 70
+est_seconds: 71
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -74,8 +73,8 @@ scenario: celgrove-hidden-roles
 artifacts:
 - figure
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: figures.screened-paths
 bank: exam
 review_note: 'Demand: application. Inverse: the zone''s identity is given and the student locates it from
   public and private paths with host roles hidden (3.3.A.1).'
