@@ -1,0 +1,23 @@
+@layer components {
+  .ResponseEditor { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ResponseEditor__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .ResponseEditor__label { font-size: var(--type-control); font-weight: var(--weight-bold); }
+  /* UI-FRQ-06, DEC-58: a small grey caption, right-aligned above the toolbar. It turns into a warning while a write
+     is failing or storage is unavailable, and back once a write succeeds. */
+  .ResponseEditor__caption {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 auto; text-align: right;
+    font-size: var(--type-editor-caption); line-height: 16px; color: var(--colour-editor-caption);
+  }
+  .ResponseEditor__caption[data-state="failed"], .ResponseEditor__caption[data-state="unavailable"],
+  .ResponseEditor__caption[data-state="superseded"] { color: var(--colour-danger); font-weight: var(--weight-medium); }
+  .ResponseEditor__captionIcon { width: 14px; height: 14px; flex: none; }
+  /* UI-FRQ-07: a plain white box with a thin border, under the toolbar. DEC-56: 132 px minimum writing height, growing
+     with the text. */
+  .ResponseEditor__box {
+    border: var(--editor-border-width) solid var(--colour-editor-border); background: var(--colour-page);
+  }
+  .ResponseEditor__text { min-height: var(--editor-min-height); padding: var(--editor-padding); }
+  .ResponseEditor--locked .ResponseEditor__box { background: var(--colour-page); }
+  .ResponseEditor__picker { position: absolute; z-index: 20; }
+  .ResponseEditor__notice { margin: 0; min-height: 0; font-size: var(--type-editor-caption); color: var(--colour-danger); }
+}

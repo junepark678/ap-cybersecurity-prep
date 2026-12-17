@@ -1,0 +1,290 @@
+import { baseKeymap, chainCommands, splitBlockAs, toggleMark } from 'prosemirror-commands';
+import { closeHistory, history, redo, redoDepth, undo, undoDepth } from 'prosemirror-history';
+import { keymap } from 'prosemirror-keymap';
+import type { MarkType, Node as PMNode, Slice } from 'prosemirror-model';
+import { EditorState, Plugin, TextSelection, type Command, type Transaction } from 'prosemirror-state';
+import { EditorView } from 'prosemirror-view';
+import type { Mark, ResponseDoc } from '../contracts/session';
+import { clipboardParser, parsePlainText, splitLines } from './clipboard';
+import { cleanText, docLength, fromResponseDoc, toResponseDoc } from './convert';
+import { MAX_INDENT, MAX_LENGTH, schema } from './schema';
+
+/** Toolbar functions that act on the document (UI-FRQ-04): the five marks, history and indent. */
+export type FormatAction = Mark | 'undo' | 'redo' | 'indent';
+export type ClipboardAction = 'cut' | 'copy' | 'paste';
+/** What the editor asks its host for: open the special-character picker (UI-KEY-17) or focus the toolbar (UI-KEY-18). */
+export type EditorRequest = 'symbols' | 'toolbar';
+/**
+ * The outcome of a toolbar clipboard function. `blocked`: the webview refused clipboard access, so nothing changed
+ * and the student should use the keyboard chord (DEC-63). `empty`: nothing was selected or the clipboard held nothing.
+ */
+export type ClipboardOutcome = 'done' | 'blocked' | 'empty';
+
+export interface EditorStatus {
+  editable: boolean;
+  focused: boolean;
+  /** Marks that apply at the caret or anywhere in the selection (the toolbar shows them as pressed). */
+  marks: Record<Mark, boolean>;
+  canUndo: boolean;
+  canRedo: boolean;
+  canIndent: boolean;
+  hasSelection: boolean;
+}
+
+export interface ResponseEditorOptions {
+  doc?: ResponseDoc | null;
+  editable?: boolean;
+  /** Attributes for the editable element: its accessible name and the ids it points to. */
+  label?: string;
+  labelledBy?: string;
+  describedBy?: string;
+  /** Every change to the document, including formatting, undo, redo and paste (DEC-58). */
+  onChange?(doc: ResponseDoc): void;
+  onRequest?(request: EditorRequest): void;
+  /** Input refused because the part would exceed its character limit (DEC-56). */
+  onRefused?(reason: 'limit'): void;
+  onBlur?(): void;
+}
+
+export interface ResponseEditorHandle {
+  readonly dom: HTMLElement;
+  getDoc(): ResponseDoc;
+  /** Replace the content (a restore or another window's record); clears the undo history. */
+  setDoc(doc: ResponseDoc | null | undefined): void;
+  setEditable(editable: boolean): void;
+  run(action: FormatAction): boolean;
+  clipboard(action: ClipboardAction): Promise<ClipboardOutcome>;
+  /** Insert text at the saved selection (the special-character picker). */
+  insertText(text: string): boolean;
+  focus(): void;
+  /** Read any input the browser has not yet reported (an open composition) into the document now. */
+  commit(): void;
+  status(): EditorStatus;
+  subscribe(listener: () => void): () => void;
+  destroy(): void;
+}
+
+const MARK_ACTIONS: readonly Mark[] = ['bold', 'italic', 'underline', 'superscript', 'subscript'];
+
+function markActive(state: EditorState, type: MarkType): boolean {
+  const { from, to, empty, $from } = state.selection;
+  if (empty) return !!type.isInSet(state.storedMarks ?? $from.marks());
+  return state.doc.rangeHasMark(from, to, type);
+}
+
+/** Indent every paragraph the selection touches by one level, up to MAX_INDENT. */
+const indent: Command = (state, dispatch) => {
+  const { from, to } = state.selection;
+  const targets: { pos: number; node: PMNode }[] = [];
+  state.doc.nodesBetween(from, to, (node, pos) => {
+    if (node.type === schema.nodes.paragraph) { targets.push({ pos, node }); return false; }
+    return true;
+  });
+  if (!targets.some(({ node }) => node.attrs.indent < MAX_INDENT)) return false;
+  if (dispatch) {
+    const tr = state.tr;
+    for (const { pos, node } of targets) if (node.attrs.indent < MAX_INDENT) tr.setNodeAttribute(pos, 'indent', node.attrs.indent + 1);
+    dispatch(tr.scrollIntoView());
+  }
+  return true;
+};
+
+/** Backspace at the very start of an indented paragraph removes one level (the toolbar has no outdent). */
+const outdentAtStart: Command = (state, dispatch) => {
+  const { $cursor } = state.selection as TextSelection;
+  if (!$cursor || $cursor.parentOffset > 0 || !$cursor.parent.attrs.indent) return false;
+  if (dispatch) dispatch(state.tr.setNodeAttribute($cursor.before(), 'indent', $cursor.parent.attrs.indent - 1));
+  return true;
+};
+
+/** Enter keeps the paragraph's indent level for the new paragraph. */
+const splitKeepingIndent: Command = splitBlockAs(node => ({ type: schema.nodes.paragraph, attrs: { indent: node.attrs.indent } }));
+
+const formatCommands: Record<FormatAction, Command> = {
+  bold: toggleMark(schema.marks.bold),
+  italic: toggleMark(schema.marks.italic),
+  underline: toggleMark(schema.marks.underline),
+  superscript: toggleMark(schema.marks.superscript),
+  subscript: toggleMark(schema.marks.subscript),
+  undo, redo, indent
+};
+
+/**
+ * The editor shortcuts of the spec table (UI-KEY-14 to UI-KEY-18). `Mod` is Ctrl on Windows, Linux and ChromeOS and
+ * Cmd on macOS. Plus and Minus are the Shift forms of the Equals and Minus keys; both spellings are bound because
+ * engines report the key either way. Cut, copy and paste stay native (DEC-63) so each runs exactly once.
+ */
+export const SHORTCUTS = {
+  bold: ['Mod-b'], italic: ['Mod-i'], underline: ['Mod-u'],
+  superscript: ['Mod-Shift-+', 'Mod-Shift-='], subscript: ['Mod-Shift-_', 'Mod-Shift--'],
+  undo: ['Mod-z'], redo: ['Mod-y', 'Mod-Shift-z'],
+  symbols: ['Mod-Shift-?', 'Mod-Shift-/'], toolbar: ['Alt-F10']
+} as const;
+
+export function createResponseEditor(host: HTMLElement, options: ResponseEditorOptions = {}): ResponseEditorHandle {
+  let editable = options.editable ?? true;
+  const listeners = new Set<() => void>();
+  const notify = () => { for (const listener of [...listeners]) listener(); };
+  const request = (what: EditorRequest): Command => () => { options.onRequest?.(what); return true; };
+
+  const bindings: Record<string, Command> = {};
+  for (const action of [...MARK_ACTIONS, 'undo', 'redo'] as const)
+    for (const key of SHORTCUTS[action]) bindings[key] = (state, dispatch) => editable && formatCommands[action](state, dispatch);
+  for (const key of SHORTCUTS.symbols) bindings[key] = (state, dispatch, view) => editable && request('symbols')(state, dispatch, view);
+  for (const key of SHORTCUTS.toolbar) bindings[key] = request('toolbar');
+  bindings.Enter = chainCommands(splitKeepingIndent, baseKeymap.Enter);
+  bindings.Backspace = chainCommands(outdentAtStart, baseKeymap.Backspace);
+
+  let refusedThisTick = false;
+  const limit = new Plugin({
+    filterTransaction(tr, state) {
+      if (!tr.docChanged) return true;
+      const after = docLength(tr.doc);
+      if (after <= MAX_LENGTH || after <= docLength(state.doc)) return true;
+      if (!refusedThisTick) {
+        refusedThisTick = true;
+        queueMicrotask(() => { refusedThisTick = false; options.onRefused?.('limit'); });
+      }
+      return false;
+    }
+  });
+
+  const attributes: Record<string, string> = {
+    class: 'ResponseText ResponseEditor__text',
+    role: 'textbox', 'aria-multiline': 'true',
+    // DEC-57 and UI-FRQ-11: no spell-check, autocorrection, automatic capitalization or substitutions.
+    spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off', autocomplete: 'off', translate: 'no',
+    'data-gramm': 'false', 'data-enable-grammarly': 'false', writingsuggestions: 'false',
+    // The shell suppresses the webview context menu everywhere else; inside the box the native editing menu stays.
+    'data-native-context-menu': 'true'
+  };
+  if (options.label) attributes['aria-label'] = options.label;
+  if (options.labelledBy) attributes['aria-labelledby'] = options.labelledBy;
+  if (options.describedBy) attributes['aria-describedby'] = options.describedBy;
+
+  const makeState = (doc: PMNode) => EditorState.create({
+    doc, schema,
+    plugins: [history({ depth: 200 }), keymap(bindings), keymap(baseKeymap), limit]
+  });
+
+  const view: EditorView = new EditorView(host, {
+    state: makeState(fromResponseDoc(options.doc)),
+    attributes: () => ({ ...attributes, 'aria-readonly': editable ? 'false' : 'true' }),
+    editable: () => editable,
+    clipboardParser,
+    clipboardTextParser: (text, $context) => parsePlainText(text, $context),
+    transformPasted: (slice: Slice) => splitLines(slice),
+    dispatchTransaction(tr: Transaction) {
+      const before = view.state;
+      view.updateState(view.state.apply(tr));
+      if (view.state.doc !== before.doc) options.onChange?.(toResponseDoc(view.state.doc));
+      notify();
+    },
+    handleDOMEvents: {
+      focus: () => { notify(); return false; },
+      blur: () => { notify(); options.onBlur?.(); return false; }
+    }
+  });
+
+  function selectedText(): string {
+    const { from, to } = view.state.selection;
+    return view.state.doc.textBetween(from, to, '\n');
+  }
+
+  async function writeClipboard(cut: boolean): Promise<ClipboardOutcome> {
+    if (view.state.selection.empty) return 'empty';
+    // The native command runs ProseMirror's own copy handler, which writes the reduced HTML and plain text.
+    view.focus();
+    let done = false;
+    try { done = view.dom.ownerDocument.execCommand(cut ? 'cut' : 'copy'); } catch { done = false; }
+    if (done) return 'done';
+    const clipboard = view.dom.ownerDocument.defaultView?.navigator.clipboard;
+    if (!clipboard?.writeText) return 'blocked';
+    try { await clipboard.writeText(selectedText()); } catch { return 'blocked'; }
+    if (cut && editable) view.dispatch(view.state.tr.deleteSelection().scrollIntoView().setMeta('uiEvent', 'cut'));
+    return 'done';
+  }
+
+  async function readClipboard(): Promise<ClipboardOutcome> {
+    if (!editable) return 'empty';
+    const clipboard = view.dom.ownerDocument.defaultView?.navigator.clipboard;
+    if (!clipboard) return 'blocked';
+    let html = '', text = '';
+    try {
+      if (clipboard.read) {
+        for (const item of await clipboard.read()) {
+          if (!html && item.types.includes('text/html')) html = await (await item.getType('text/html')).text();
+          if (!text && item.types.includes('text/plain')) text = await (await item.getType('text/plain')).text();
+        }
+      } else {
+        text = await clipboard.readText();
+      }
+    } catch {
+      // Permission refused, no user activation, or a webview without the API.
+      if (!clipboard.readText) return 'blocked';
+      try { text = await clipboard.readText(); } catch { return 'blocked'; }
+    }
+    if (!html && !text) return 'empty';
+    view.focus();
+    // ProseMirror's own paste path: the same parser, schema reduction and character limit as Ctrl+V.
+    if (html) view.pasteHTML(html);
+    else view.pasteText(text);
+    return 'done';
+  }
+
+  const handle: ResponseEditorHandle = {
+    dom: view.dom,
+    getDoc: () => toResponseDoc(view.state.doc),
+    setDoc(doc) {
+      const next = fromResponseDoc(doc);
+      if (next.eq(view.state.doc)) return;
+      view.updateState(makeState(next));
+      notify();
+    },
+    setEditable(value) {
+      if (value === editable) return;
+      editable = value;
+      if (!value) { handle.commit(); closeHistoryNow(); }
+      view.setProps({});
+      notify();
+    },
+    run(action) {
+      if (!editable) return false;
+      return formatCommands[action](view.state, view.dispatch, view);
+    },
+    clipboard(action) {
+      if (action === 'paste') return readClipboard();
+      if (action === 'cut' && !editable) return Promise.resolve('empty');
+      return writeClipboard(action === 'cut');
+    },
+    insertText(text) {
+      const clean = cleanText(text);
+      if (!editable || !clean) return false;
+      const { from, to } = view.state.selection;
+      const tr = view.state.tr.insertText(clean, from, to);
+      tr.setSelection(TextSelection.create(tr.doc, from + clean.length)).scrollIntoView();
+      view.dispatch(tr);
+      return view.state.doc === tr.doc;
+    },
+    focus: () => view.focus(),
+    commit() {
+      // DOMObserver.forceFlush reads mutations the browser has made but not yet reported.
+      (view as unknown as { domObserver?: { forceFlush(): void } }).domObserver?.forceFlush();
+    },
+    status() {
+      const { state } = view;
+      const marks = Object.fromEntries(MARK_ACTIONS.map(name => [name, markActive(state, schema.marks[name])])) as Record<Mark, boolean>;
+      return {
+        editable, focused: view.hasFocus(), marks,
+        canUndo: editable && undoDepth(state) > 0, canRedo: editable && redoDepth(state) > 0,
+        canIndent: editable && indent(state), hasSelection: !state.selection.empty
+      };
+    },
+    subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
+    destroy() { listeners.clear(); view.destroy(); }
+  };
+
+  function closeHistoryNow() { view.dispatch(closeHistory(view.state.tr)); }
+
+  return handle;
+}

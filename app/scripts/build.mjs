@@ -45,6 +45,11 @@ if (!release) {
   if (policy(blocksHtml) !== policy(indexHtml)) throw new Error('gallery-blocks.html must carry the same Content-Security-Policy meta as index.html');
   await writeFile(resolve(dist, 'gallery-blocks.html'), blocksHtml);
   await bundle('src/gallery/blocks.tsx', 'gallery-blocks.js');
+  // The response-editor lab (#93): the editor on the real engine and storage adapter, for the browser tests.
+  const labHtml = await readFile('gallery-editor.html', 'utf8');
+  if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
+  await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
+  await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
 }
 
 // #96 supplies the release manifest. Until then, embed an empty catalogue.
@@ -68,11 +73,21 @@ const catalogueJson = JSON.stringify({ schema_version: 1, exams }).replace(/</g,
 await writeFile(resolve(dist, 'exams/catalog.js'), `(function(r){r.catalog=JSON.parse(${JSON.stringify(catalogueJson)});})(self.APCY_DATA=self.APCY_DATA||{});\n`);
 
 const allowedLicences = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD']);
-const require = (await import('node:module')).createRequire(import.meta.url);
+const { createRequire } = await import('node:module');
+const { existsSync, realpathSync } = await import('node:fs');
 const visited = new Set();
 const notices = [];
+// Found by directory rather than by `require.resolve('<name>/package.json')`: packages with an `exports` map that
+// leaves out ./package.json (the ProseMirror packages) refuse that subpath.
+function packageJsonOf(packageName, from) {
+  for (const base of [resolve('node_modules'), ...(createRequire(from).resolve.paths(packageName) ?? [])]) {
+    const file = resolve(base, packageName, 'package.json');
+    if (existsSync(file)) return realpathSync(file);
+  }
+  throw new Error(`Cannot find the package.json of runtime dependency ${packageName}`);
+}
 async function collectNotice(packageName, from = import.meta.url) {
-  const packageFile = require.resolve(`${packageName}/package.json`, { paths: [resolve('node_modules'), resolve(from, '..')] });
+  const packageFile = packageJsonOf(packageName, from);
   if (visited.has(packageFile)) return;
   visited.add(packageFile);
   const packageDir = resolve(packageFile, '..');

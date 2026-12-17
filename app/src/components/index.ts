@@ -10,3 +10,6 @@ export { Popover, PopoverAnchor } from './Popover';
 export { Menu, type MenuItem } from './Menu';
 export { Dialog, Scrim, type DialogProps } from './Dialog';
 export type { ForcedState } from './state';
+export { EditorToolbar, EDITOR_FUNCTIONS, EDITOR_ICONS, type EditorFunction, type ToolState } from './EditorToolbar';
+export { SymbolPicker } from './SymbolPicker';
+export { ResponseEditor, detectPlatform, type EditorEvents, type EditorHandle, type EditorMark, type MountEditor, type Platform, type SaveState } from './ResponseEditor';

@@ -1,0 +1,33 @@
+@layer components {
+  /* UI-FRQ-08: our size and layout. Placed by ResponseEditor under the special-characters button; the popover starts
+     at the button and its caret points at the button's centre. */
+  .SymbolPicker { position: relative; }
+  .SymbolPicker .Popover { left: 0; transform: none; max-width: none; }
+  .SymbolPicker .Popover__caret { left: calc(var(--editor-tool) / 2); }
+  .SymbolPicker .Popover__body { padding: 16px; }
+  .SymbolPicker__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+  .SymbolPicker__title { font-size: var(--type-control); font-weight: var(--weight-bold); }
+  .SymbolPicker__category { display: inline-flex; align-items: center; gap: 8px; font-size: var(--type-control); }
+  .SymbolPicker__select {
+    min-width: 140px; height: 30px; padding: 0 8px; border: 1px solid var(--colour-choice-border); border-radius: var(--focus-radius);
+    background: var(--colour-page); font-size: var(--type-control);
+  }
+  .SymbolPicker__grid {
+    display: grid; grid-template-columns: repeat(var(--symbol-columns), var(--symbol-cell)); grid-auto-rows: var(--symbol-cell);
+    gap: 2px; max-height: calc(6 * var(--symbol-cell) + 5 * 2px + 2 * var(--focus-width)); overflow-y: auto; padding: var(--focus-width); margin: calc(-1 * var(--focus-width));
+  }
+  .SymbolPicker__glyph {
+    display: inline-flex; align-items: center; justify-content: center; width: var(--symbol-cell); height: var(--symbol-cell);
+    border: 1px solid var(--colour-chip); border-radius: var(--focus-radius);
+    font-family: var(--font-reading); font-size: 18px; line-height: 1; text-align: center;
+  }
+  .SymbolPicker__glyph:hover, .SymbolPicker__glyph.is-pointed { background: var(--colour-hover); }
+  .SymbolPicker__glyph:active { background: var(--colour-pressed); }
+  .SymbolPicker__glyph:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+  .SymbolPicker__footer {
+    display: flex; justify-content: space-between; gap: 16px; min-height: 20px; margin: 12px 0 0;
+    font-size: var(--type-control); line-height: 20px;
+  }
+  .SymbolPicker__code { font-family: var(--font-code); color: var(--colour-editor-caption); }
+  .SymbolPicker__hint { color: var(--colour-editor-caption); }
+}

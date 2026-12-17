@@ -177,6 +177,17 @@
     --grip-width: 6px;                                         /* DEC-39 */
     --grip-height: 36px;                                       /* DEC-39 */
     --editor-min-height: 132px;                                /* DEC-56 */
+    --editor-border-width: 1px;                                /* UI-FRQ-07 (own design) */
+    --colour-editor-border: #8a8a8a;                           /* UI-FRQ-07 (own design) */
+    --editor-padding: 12px;                                    /* UI-FRQ-07 (own design) */
+    --editor-indent: 32px;                                     /* UI-FRQ-04, DEC-57 (own design) */
+    --editor-tool: 32px;                                       /* UI-FRQ-04 (own design) */
+    --editor-tool-icon: 18px;                                  /* UI-FRQ-04 (own design) */
+    --editor-toolbar-gap: 2px;                                 /* UI-FRQ-05 (own design) */
+    --colour-editor-caption: #5c5c5c;                          /* UI-FRQ-06 (own design) */
+    --type-editor-caption: 12px;                               /* UI-FRQ-06 (own design) */
+    --symbol-cell: 32px;                                       /* UI-FRQ-08 (own design) */
+    --symbol-columns: 10;                                      /* UI-FRQ-08 (own design) */
     --line-reader-band: 66px;                                  /* DEC-53, UI-LNR-03 */
     --line-reader-step: 22px;                                  /* DEC-53 */
     --break-box-width: 274px;                                  /* UI-UBK-05 */
