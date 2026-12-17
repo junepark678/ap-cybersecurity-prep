@@ -1,4 +1,4 @@
-import { OFFSET_ATTRIBUTE, validTextRange, type AnnotationLayer, type OffsetRange } from './dom-contract';
+import { OFFSET_ATTRIBUTE, START_ATTRIBUTE, validTextRange, type AnnotationLayer, type OffsetRange } from './dom-contract';
 import { visitRuns, type PlannedBlock, type Run } from './plan';
 
 /**
@@ -35,6 +35,8 @@ export function paintHighlights(plan: PlannedBlock[], layer: AnnotationLayer): v
       return {
         start, text: run.text.slice(start - run.start, edges[i + 1] - run.start), highlights,
         editing: highlights.some(item => item.order === layer.editing),
+        // DEC-50: the piece where a record starts is that record's keyboard stop, unless the view has no annotate tool.
+        opens: layer.reopen === false ? undefined : highlights.find(item => item.anchor.start === start)?.order,
       };
     });
   }
@@ -48,11 +50,14 @@ export function paintHighlights(plan: PlannedBlock[], layer: AnnotationLayer): v
 export function runProps(run: Run) {
   if (!run.pieces) return { [OFFSET_ATTRIBUTE]: run.start, children: run.text };
   return {
-    children: run.pieces.map(({ start, text, highlights, editing }) => {
+    children: run.pieces.map(({ start, text, highlights, editing, opens }) => {
       const props = { [OFFSET_ATTRIBUTE]: start };
       if (!highlights.length) return <span key={start} {...props}>{text}</span>;
       const { colour, underline } = highlights[0].style;
-      return <mark key={start} {...props} data-apcy-mark={highlights.map(item => item.order).join(' ')}
+      // DEC-50: Enter or Space on the piece where a record starts reopens that record, so a record that begins inside
+      // an earlier one is still reachable from the keyboard; a click opens the first covering record.
+      const stop = opens ? { tabIndex: 0, role: 'button' as const, 'aria-haspopup': 'dialog' as const, [START_ATTRIBUTE]: opens } : {};
+      return <mark key={start} {...props} {...stop} data-apcy-mark={highlights.map(item => item.order).join(' ')}
         class={'Blocks__mark Blocks__mark--' + colour + (underline ? ' Blocks__mark--underline' : '') + (editing ? ' Blocks__mark--editing' : '')}>{text}</mark>;
     }),
   };

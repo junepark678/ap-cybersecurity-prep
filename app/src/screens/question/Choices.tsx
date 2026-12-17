@@ -8,6 +8,8 @@ import { blocksOf, isChooseKey, moveFocus, OPTION_IDS, scopeId, type Question } 
 export interface ChoicesProps {
   question: Question;
   annotations?: AnnotationStore;
+  /** The highlight an open annotation sheet is editing (DEC-48). */
+  editing?: number;
   exam: string;
   selected: OptionId | null;
   /** Activation of a choice; the screen turns it into a select or a clear for the engine (DEC-33). */
@@ -38,7 +40,7 @@ const keyName = (event: KeyboardEvent) => (event.key === 'Unidentified' ? event.
  * The four choices as drawn: a radio group whose radios are the boxes of UI-CHOICE-01, each named by its letter and
  * then its text. It keeps no state; `Choices` supplies the Tab stop and the focus moves.
  */
-export function ChoiceGroup({ question, annotations = {}, exam, selected, onChoose, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -79,7 +81,7 @@ export function ChoiceGroup({ question, annotations = {}, exam, selected, onChoo
         <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
         <div class="Choice__text" id={`${scope}--text`}>
           <Blocks blocks={blocksOf(question.options[option])} scope={scope} exam={exam}
-            annotations={annotationsFor(annotations, annotationScope.choice(question.number, option))} />
+            annotations={annotationsFor(annotations, annotationScope.choice(question.number, option), editing)} />
         </div>
       </div>;
     })}

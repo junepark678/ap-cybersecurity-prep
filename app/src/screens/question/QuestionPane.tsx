@@ -10,6 +10,8 @@ import './QuestionPane.css';
 export interface QuestionPaneProps {
   question: Question;
   annotations?: AnnotationStore;
+  /** The order of the highlight an open annotation sheet is editing, drawn in the editing fill (DEC-48). */
+  editing?: number;
   exam: string;
   selected: OptionId | null;
   marked: boolean;
@@ -29,7 +31,7 @@ export interface QuestionPaneProps {
  * its container and draws only its props, so the single column (#78) and the question pane of the split layout (B1.4)
  * use it alike.
  */
-export function QuestionPane({ question, annotations = {}, exam, selected, marked, eliminatorMode, stimulus, onChoose, onMark, onEliminator }: QuestionPaneProps) {
+export function QuestionPane({ question, annotations = {}, editing, exam, selected, marked, eliminatorMode, stimulus, onChoose, onMark, onEliminator }: QuestionPaneProps) {
   return <section class="QuestionPane" aria-label={t('questionLabel', { number: question.number })} data-question={question.number}>
     <div class="QuestionBar">
       <span class="QuestionBar__number" aria-hidden="true">{question.number}</span>
@@ -42,9 +44,9 @@ export function QuestionPane({ question, annotations = {}, exam, selected, marke
     </div>
     <Separator placement="bar" />
     {stimulus ? <Blocks blocks={stimulus.blocks} scope={stimulus.scope} exam={exam} class="QuestionPane__stimulus"
-      annotations={annotationsFor(annotations, stimulusKey(question))} /> : null}
+      annotations={annotationsFor(annotations, stimulusKey(question), editing)} /> : null}
     <Blocks blocks={blocksOf(question.stem)} scope={scopeId(question.number, 'stem')} exam={exam} class="QuestionPane__stem"
-      annotations={annotationsFor(annotations, annotationScope.stem(question.number))} />
-    <Choices question={question} annotations={annotations} exam={exam} selected={selected} onChoose={onChoose} />
+      annotations={annotationsFor(annotations, annotationScope.stem(question.number), editing)} />
+    <Choices question={question} annotations={annotations} editing={editing} exam={exam} selected={selected} onChoose={onChoose} />
   </section>;
 }

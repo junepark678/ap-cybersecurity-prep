@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { QuestionPackage } from '../engine';
+import type { Phase, QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
+import { useAnnotateTool } from '../screens/annotate';
 import { ExamFrame, frameModel } from '../screens/frame';
 import { questionModel, QuestionScreen } from '../screens/question';
 import { text } from '../text/catalogue';
 import { App } from './app';
-import { EngineContext, useDispatch, useEngineState } from './hooks';
+import { AnnotationViewContext, EngineContext, useDispatch, useEngineState } from './hooks';
 import { openSitting, type Sitting } from './session';
 import { startTicker } from './ticker';
 
@@ -18,13 +19,24 @@ import { startTicker } from './ticker';
 export function SittingScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => frameModel(state, questions));
   const split = useEngineState(state => questionModel(state, questions)?.layout === 'split');
+  const place = useEngineState(state => screenKey(state.phase), Object.is);
   const dispatch = useDispatch();
   const [noticeDismissed, setNoticeDismissed] = useState(false);
+  // B2.4: the annotate tool (#85). Its sheet covers the footer; leaving the question discards an open draft.
+  const annotate = useAnnotateTool({ resetKey: place });
   if (!model) return <main class="Pending"><p>{text.screenPending}</p></main>;
   return <ExamFrame model={model} onCommand={command => { dispatch(command); }}
-    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)} panes={split}>
-    {model.position ? <QuestionScreen questions={questions} /> : null}
+    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)} panes={split}
+    controls={{ annotateMuted: annotate.open, onAnnotate: annotate.activate }} sheetOpen={annotate.open} overlay={annotate.overlay}>
+    <AnnotationViewContext.Provider value={annotate.view}>
+      {model.position ? <QuestionScreen questions={questions} /> : null}
+    </AnnotationViewContext.Provider>
   </ExamFrame>;
+}
+
+/** One value per screen and question, so a change of either can be noticed. */
+function screenKey(phase: Phase): string {
+  return [phase.kind, 'section' in phase ? phase.section : '', 'index' in phase ? phase.index : ''].join(':');
 }
 
 /**

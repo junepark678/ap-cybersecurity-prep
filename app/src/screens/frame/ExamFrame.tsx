@@ -47,6 +47,11 @@ export interface ExamFrameProps {
   moreMenu?: ComponentChildren;
   /** Layers over the whole frame: the timer notice, annotation sheet, dialogs and scrims (B2.x). */
   overlay?: ComponentChildren;
+  /**
+   * The annotation sheet is open (B2.4): it covers the whole footer (UI-ANN-17), so the footer leaves the Tab order
+   * and the pointer path while it is, and each scroll region gains room to bring text above the sheet.
+   */
+  sheetOpen?: boolean;
 }
 
 /**
@@ -59,9 +64,9 @@ export interface ExamFrameProps {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay, sheetOpen = false }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
-  return <div class="ExamFrame" data-section={model.section}>
+  return <div class={sheetOpen ? 'ExamFrame ExamFrame--sheet' : 'ExamFrame'} data-section={model.section}>
     {onDismissWindowNotice && <div class="ExamFrame__notice">
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
@@ -83,8 +88,9 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {model.remainingSeconds === null ? null : <Pill variant="secondary" size="hide" onClick={controls.onHideTimer}>{text.hideTimer}</Pill>}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
-          <span class="ExamFrame__tool ExamFrame__tool--annotate">
-            <ToolButton icon="pencil" muted={annotateMuted} onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
+          {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
+          <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
+            <ToolButton icon="pencil" muted={annotateMuted} expanded={sheetOpen} aria-haspopup="dialog" onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
           </span>
           <span class="ExamFrame__tool ExamFrame__tool--more">
             <PopoverAnchor>
@@ -100,7 +106,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
     <main class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent}>{children}</main>
 
-    <footer class="ExamFrame__footer" aria-label={text.examFooter}>
+    <footer class="ExamFrame__footer" aria-label={text.examFooter} inert={sheetOpen}>
       <Separator placement="band" />
       <div class="ExamFrame__foot">
         <div class="ExamFrame__zone ExamFrame__zone--left">

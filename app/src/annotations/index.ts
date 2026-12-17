@@ -56,6 +56,11 @@ function readAttempt(store: AnnotationStore, scope: string) {
   return { records, count: seen.size, last };
 }
 
+/** False once the attempt holds the 400 records ADR 0001 allows; editing and deletion still work (DEC-51). */
+export function canAddAnnotation(store: AnnotationStore): boolean {
+  return readAttempt(store, '').count < ANNOTATION_LIMIT;
+}
+
 /** Pass this layer to Blocks to opt a passage into annotation. Editing is a transient rendering input. */
 export function annotationsFor(store: AnnotationStore, scope: string, editing?: number) {
   const records = store[scope] ? readAttempt(store, scope).records : [];

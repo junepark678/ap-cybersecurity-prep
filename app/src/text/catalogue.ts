@@ -37,6 +37,24 @@ export const text = {
   stimulusPane: 'Material for this question',
   questionArea: 'Question area',
 
+  // The annotate tool (#85): the selection hint, the sheet and its controls (UI-ANN, DEC-47 to DEC-52). Our own wording.
+  annotateNeedsSelection: 'Select some text to annotate.',
+  annotateLimit: 'This attempt already has {limit} highlights. Delete one to add another.',
+  sheetNew: 'New highlight:',
+  sheetEdit: 'Edit highlight:',
+  sheetQuote: '“{quote}”',
+  highlightColour: 'Highlight colour',
+  highlightColourIs: 'Highlight colour: {colour}',
+  highlightColours: 'Highlight colours',
+  colourYellow: 'Yellow',
+  colourBlue: 'Blue',
+  colourPink: 'Pink',
+  underline: 'Underline',
+  note: 'Note',
+  save: 'Save',
+  cancel: 'Cancel',
+  deleteHighlight: 'Delete',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
