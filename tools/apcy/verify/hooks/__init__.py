@@ -5,4 +5,4 @@ helper it uses (or a new module imported below), decorate it with `@hook("<helpe
 and give it a unit test.
 """
 
-from apcy.verify.hooks import addresses, firewall, hashes, keys, logs, permissions  # noqa: F401
+from apcy.verify.hooks import addresses, firewall, hashes, keys, logs, outages, permissions  # noqa: F401
