@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q51
+exam: exam-5
+number: 51
+set_id: exam-5-s05
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.1
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: One inventory entry cannot run the proposed local detector. Which explanation best justifies
+    that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: Its free memory falls short despite spare processing capacity.
+  B:
+  - type: paragraph
+    text: Its processing capacity falls short despite sufficient free memory.
+  C:
+  - type: paragraph
+    text: Both required resources exceed the available amounts.
+  D:
+  - type: paragraph
+    text: Both resources fit but the firewall denies local processing.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: A single shortfall prevents installation, but the processor has more capacity than the detector
+    needs.
+option_evidence:
+  A: Device 3 has 8 MB against a 12 MB minimum and 12% against a 5% minimum.
+  B: The device has enough processing capacity but insufficient memory.
+  C: The available processing capacity exceeds the requirement.
+  D: A device falls below the memory minimum, and the firewall controls network traffic.
+misconception_tags:
+- swapped-resource-limits
+- two-shortfalls
+- network-policy-as-cpu-control
+explanation:
+- type: paragraph
+  text: The detector needs both resources. Device 3 has 12% spare processing capacity, above the 5%
+    minimum, but just 8 MB of the required 12 MB. Memory alone rules out this installation. The firewall
+    regulates network traffic, not the local processor.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: limited-local-capacity
+  evidence_kind: table-row
+  direction: inverse
+scenario: bakery-equipment
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

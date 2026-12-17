@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-2-q25
+exam: exam-2
+number: 25
+set_id: exam-2-s02
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-2-s02
+stem:
+- type: paragraph
+  text: Which event warrants a check for use of a stolen password because a sign-in succeeded outside
+    normal hours?
+options:
+  A:
+  - type: paragraph
+    text: The 07:04 event for abeck
+  B:
+  - type: paragraph
+    text: The 10:13 event for icorso
+  C:
+  - type: paragraph
+    text: The 18:09 event for nleto
+  D:
+  - type: paragraph
+    text: The 18:10 event for otern
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: 07:04 falls after the start of the usual window.
+  B: 10:13 is within the sign-in window.
+  C: Session 58 began nine minutes after normal hours ended.
+  D: The 18:10 record reports failures.
+misconception_tags:
+- morning-within-hours
+- daytime-login
+- failure-as-success
+explanation:
+- type: paragraph
+  text: The success at 18:09 is outside the 07:00 to 18:00 window. Both earlier successes are within
+    it. The 18:10 activity was also late, but those attempts failed.
+difficulty: easy
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: successful-login-outside-stated-hours
+  evidence_kind: log-line
+  direction: inverse
+scenario: kiln-log-access
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

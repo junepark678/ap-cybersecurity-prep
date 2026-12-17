@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q26
+exam: exam-2
+number: 26
+set_id: exam-2-s02
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.3
+- 4.4.A.6
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: exam-2-s02
+stem:
+- type: paragraph
+  text: Which account trail shows that someone obtained and then used elevated privileges in the same
+    signed-in session?
+options:
+  A:
+  - type: paragraph
+    text: mivo signed in, gained admin rights and changed the policy.
+  B:
+  - type: paragraph
+    text: icorso signed in, gained admin rights and changed the policy.
+  C:
+  - type: paragraph
+    text: icorso signed in, gained admin rights and viewed the schedule.
+  D:
+  - type: paragraph
+    text: mivo signed in, gained admin rights and viewed the schedule.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The policy change belongs to session 46 while mivo held 47.
+  B: The login, grant and restricted operation share session 46.
+  C: Session 47 viewed the schedule, which was public.
+  D: Session 47 received a denial and then read a public schedule.
+misconception_tags:
+- joins-adjacent-login
+- borrows-public-read
+- denial-as-grant
+explanation:
+- type: paragraph
+  text: Follow the session numbers across the two logs. Session 46 belongs to icorso, received the
+    grant and changed a policy that required admin rights. Session 47 belongs to mivo. Its request
+    failed, and reading the public schedule did not require elevation.
+difficulty: hard
+est_seconds: 88
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: elevated-access-trail
+  evidence_kind: event-sequence
+  direction: forward
+scenario: kiln-log-access
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,87 @@
+schema_version: 1
+id: exam-1-s03
+exam: exam-1
+title: Archive network boundaries
+kind: table
+blocks:
+- type: paragraph
+  text: Barrowmere Archives tested four routes to its catalog. A firewall at either end of a route
+    limits incoming floods. The main firewall also applies the rules shown below. Ports are destination
+    ports. Unmatched traffic is denied.
+- type: table
+  caption: Catalog routes
+  columns:
+  - Route
+  - Firewall at entrance
+  - Firewall at catalog link
+  rows:
+  - - Main
+    - 'Yes'
+    - 'Yes'
+  - - Annex
+    - 'No'
+    - 'No'
+  - - Storage
+    - 'Yes'
+    - 'No'
+  - - Office
+    - 'No'
+    - 'Yes'
+- type: table
+  caption: Main route
+  columns:
+  - Rule
+  - Action
+  - Direction
+  - Protocol
+  - Port
+  - Source
+  rows:
+  - - '1'
+    - Allow
+    - Outbound
+    - TCP
+    - '443'
+    - 10.51.4.8
+  - - '2'
+    - Allow
+    - Inbound
+    - TCP
+    - '8443'
+    - 203.0.113.85
+  - - '3'
+    - Deny
+    - Outbound
+    - TCP
+    - '8443'
+    - 10.51.4.8
+  - - '4'
+    - Deny
+    - Inbound
+    - TCP
+    - '443'
+    - 203.0.113.85
+- type: table
+  caption: Services on the main route
+  columns:
+  - Service
+  - Protocol
+  - Server port
+  - Client port
+  rows:
+  - - Catalog search
+    - TCP
+    - '443'
+    - '52010'
+  - - Page preview
+    - TCP
+    - '8443'
+    - '52011'
+  - - New image delivery
+    - TCP
+    - '8444'
+    - '52012'
+  - - Delivery status
+    - UDP
+    - '8444'
+    - '52013'

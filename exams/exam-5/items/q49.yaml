@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-5-q49
+exam: exam-5
+number: 49
+set_id: exam-5-s05
+unit: '4'
+topic: '4.1'
+lo: 4.1.A
+ek:
+- 4.1.A.5
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: Which inventory entry is an example of an Internet of Things appliance?
+options:
+  A:
+  - type: paragraph
+    text: Device 2, which stores the order records
+  B:
+  - type: paragraph
+    text: Device 1, which staff use for reports
+  C:
+  - type: paragraph
+    text: Device 3, which regulates the oven
+  D:
+  - type: paragraph
+    text: Device 4, which prepares package labels
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: Device 2 is an order server.
+  B: Device 1 is a general-purpose laptop.
+  C: Device 3 combines network access with a controller inside an oven.
+  D: Device 4 is a desktop computer.
+misconception_tags:
+- server-as-appliance
+- portable-as-embedded
+- desktop-as-peripheral
+explanation:
+- type: paragraph
+  text: The oven has a networked controller built into an everyday appliance. That makes it an Internet
+    of Things device. The laptop, order server and label desktop are separate computers.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: connected-appliance-role
+  evidence_kind: table-row
+  direction: forward
+scenario: bakery-equipment
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

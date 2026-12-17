@@ -1,0 +1,33 @@
+schema_version: 1
+id: exam-3-s03
+exam: exam-3
+title: Wardrobe entrance records
+kind: log
+blocks:
+- type: paragraph
+  text: Thorncap Costume Hire matched its door records with camera footage. Two visitors entered without
+    permission. One wore a striped coat and the other a plain coat. Neither changed coats. Each door
+    admits one person per badge under company policy.
+- type: log
+  rows:
+  - n: 1
+    text: 'Sep 23 15:10:02 prop-bay door: front, one badge, two people'
+  - n: 2
+    text: 'Sep 23 15:10:06 prop-bay camera: striped coat entered from front'
+  - n: 3
+    text: 'Sep 23 15:10:22 prop-bay door: side, one badge, two people'
+  - n: 4
+    text: 'Sep 23 15:10:26 prop-bay camera: plain coat entered from side'
+  - n: 5
+    text: 'Sep 23 15:11:07 prop-bay camera: striped coat left fitting room for wardrobe'
+  - n: 6
+    text: 'Sep 23 15:11:14 prop-bay camera: plain coat left wardrobe for fitting room'
+  - n: 7
+    text: 'Sep 23 15:12:06 prop-bay camera: striped coat left wardrobe through side exit'
+  - n: 8
+    text: 'Sep 23 15:12:10 prop-bay camera: plain coat left fitting room through front exit'
+  - n: 9
+    text: 'Sep 23 15:20:00 prop-bay interview: front badge holder believed visitor’s story and held
+      door for visitor'
+  - n: 10
+    text: 'Sep 23 15:21:00 prop-bay interview: side badge holder was unaware of second entrant'

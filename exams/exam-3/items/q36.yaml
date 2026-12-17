@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-3-q36
+exam: exam-3
+number: 36
+set_id: exam-3-s03
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.5
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-3-s03
+stem:
+- type: paragraph
+  text: How would a turnstile at each entrance address the mismatch in the door records?
+options:
+  A:
+  - type: paragraph
+    text: It would identify the person who lent out a badge.
+  B:
+  - type: paragraph
+    text: It would limit each badge release to one passage.
+  C:
+  - type: paragraph
+    text: It would alert staff when a badge expires.
+  D:
+  - type: paragraph
+    text: It would record the route taken after entry.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: No badge loan is recorded, and the gate does not establish identity.
+  B: The door count shows two passages after one badge use at each entrance.
+  C: The mismatch concerns the number of people, not expiration.
+  D: A gate limits entry rather than tracing later movement.
+misconception_tags:
+- gate-as-identity-proof
+- expiry-instead-of-count
+- gate-as-camera
+explanation:
+- type: paragraph
+  text: Both doors admitted two people on one badge use. A turnstile limits how many people can pass
+    with each release. Identifying a borrower, checking expiration and following someone inside would
+    each require a different check.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: single-person-passage
+  evidence_kind: log-line
+  direction: remedy
+scenario: wardrobe-access
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

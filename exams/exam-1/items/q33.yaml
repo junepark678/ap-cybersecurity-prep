@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-1-q33
+exam: exam-1
+number: 33
+set_id: exam-1-s03
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.1
+- 3.4.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-1-s03
+stem:
+- type: paragraph
+  text: Which packet does the main firewall allow for an outbound service request from 10.51.4.8?
+options:
+  A:
+  - type: paragraph
+    text: Outbound TCP port 8443 from 10.51.4.8
+  B:
+  - type: paragraph
+    text: Outbound TCP port 443 from 10.51.4.8
+  C:
+  - type: paragraph
+    text: Inbound TCP port 443 from 203.0.113.85
+  D:
+  - type: paragraph
+    text: Outbound UDP port 443 from 10.51.4.8
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Rule 3 denies outbound preview requests.
+  B: Rule 1 allows outbound catalog searches from this address.
+  C: Rule 4 denies the inbound search request.
+  D: The search allowance specifies TCP, so UDP meets no allowance.
+misconception_tags:
+- preview-direction-reversed
+- ignores-direction
+- port-without-protocol
+explanation:
+- type: paragraph
+  text: Rule 1 permits the catalog search on TCP port 443 from the stated internal address. Rule 3
+    denies outbound preview traffic, and rule 4 denies the inbound search. A UDP packet on port 443
+    falls under the default denial.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: outbound-service-decision
+  evidence_kind: table-row
+  direction: forward
+scenario: barrowmere-boundary
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: exam

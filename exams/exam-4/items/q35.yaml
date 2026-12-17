@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-4-q35
+exam: exam-4
+number: 35
+set_id: exam-4-s03
+unit: '2'
+topic: '2.1'
+lo: 2.1.F
+ek:
+- 2.1.F.2
+- 2.1.F.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: How should the review classify the control in row 9?
+options:
+  A:
+  - type: paragraph
+    text: A technical control with a detective function
+  B:
+  - type: paragraph
+    text: A physical control with a detective function
+  C:
+  - type: paragraph
+    text: A managerial control with a detective function
+  D:
+  - type: paragraph
+    text: A technical control with a corrective function
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 9 is software on heath-gw that checks sign-ins automatically (technical) and alerts staff to
+    after-hours sign-ins as they happen (detective).
+  B: Physical controls protect the space, such as locks and cameras; row 9 runs as software on a network
+    device.
+  C: Managerial controls are policies and procedures such as a scheduled access review done by staff;
+    row 9 is automated software.
+  D: Row 9 alerts people to a sign-in; it does not fix a problem or restore normal operation.
+misconception_tags:
+- review-word-read-as-managerial
+- location-read-as-physical
+- alert-read-as-fix
+explanation:
+- type: paragraph
+  text: A is correct. Controls are classified by type (physical, technical or managerial) and by function
+    (preventative, detective or corrective). Row 9's control is software that checks sign-ins automatically,
+    which makes it technical, and it reveals out-of-schedule sign-ins as they happen, which makes it detective.
+- type: paragraph
+  text: 'B and C keep the right function but the wrong type: the control is neither hardware guarding
+    a space nor a written procedure carried out by staff. D keeps the right type but calls an alert a
+    correction.'
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: control-type-and-function
+  evidence_kind: config-setting
+  direction: forward
+scenario: blueheath-overnight-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

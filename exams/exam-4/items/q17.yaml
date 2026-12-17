@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-4-q17
+exam: exam-4
+number: 17
+set_id: exam-4-s01
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.6
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-4-s01
+stem:
+- type: paragraph
+  text: A separate investigation found harmful code stored in notice 8, revision 2. The code can use
+    the rights of the session in which it runs. Which assessment best describes the possible exposure?
+options:
+  A:
+  - type: paragraph
+    text: Three accounts were exposed, including two with departure access.
+  B:
+  - type: paragraph
+    text: Two accounts were exposed, including one with departure access.
+  C:
+  - type: paragraph
+    text: Three accounts were exposed, including one with departure access.
+  D:
+  - type: paragraph
+    text: Two accounts were exposed, both with departure access.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Counting each affected view separately counts the same dispatcher twice.
+option_evidence:
+  A: The same dispatcher viewed this revision twice.
+  B: The affected views belong to kfoss and phan, and phan can change departures.
+  C: The third viewer opened a different notice.
+  D: The account kfoss has reader rights.
+misconception_tags:
+- views-as-distinct-accounts
+- includes-unrelated-dispatcher
+- reader-as-dispatcher
+explanation:
+- type: paragraph
+  text: The stored content could affect later viewers. Rows 6, 7 and 9 involve two distinct accounts
+    because phan returned. Only phan can change departures. The other dispatcher, lreed, opened notice
+    9. Neither repeated views nor an unrelated view adds another affected account.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: repeated-viewer-exposure
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: ferry-notice-board
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
