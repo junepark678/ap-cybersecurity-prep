@@ -5,7 +5,8 @@ import { parse } from 'yaml';
 export type Requirement = {
   id: string;
   property: string;
-  value: number | string;
+  /** A number, a string (an exact computed value or, with unit hex-rgb, a colour) or a list of numbers (px-wh is [width, height]). */
+  value: number | string | number[];
   /** Present and finite for numeric values; unused for string values. */
   tolerance?: number;
   unit?: string;
@@ -23,14 +24,16 @@ function toRecord(raw: unknown, source: string, index: number): RequirementRecor
   if (typeof id !== 'string' || id.trim() === '') throw new Error(`${source}: record ${index + 1} has no string id`);
   const where = `${source}: ${id}`;
   const { value, tolerance, property, unit } = raw;
-  if (typeof value !== 'number' && typeof value !== 'string') return { id, source, problem: `${where} has no numeric or string "value"` };
-  if (typeof value === 'number' && !Number.isFinite(value)) return { id, source, problem: `${where} has a non-finite "value"` };
-  if (typeof value === 'number' && (typeof tolerance !== 'number' || !Number.isFinite(tolerance) || tolerance < 0))
+  const numbers = Array.isArray(value) && value.length > 0 && value.every(item => typeof item === 'number');
+  if (Array.isArray(value) && !numbers) return { id, source, problem: `${where} has a list "value" that is not all numbers` };
+  if (typeof value !== 'number' && typeof value !== 'string' && !numbers) return { id, source, problem: `${where} has no numeric or string "value"` };
+  if ((typeof value === 'number' || numbers) && ![value].flat().every(item => Number.isFinite(item))) return { id, source, problem: `${where} has a non-finite "value"` };
+  if ((typeof value === 'number' || numbers) && (typeof tolerance !== 'number' || !Number.isFinite(tolerance) || tolerance < 0))
     return { id, source, problem: `${where} has a numeric "value" but no finite, non-negative "tolerance"` };
   return {
     id, source,
     requirement: {
-      id, source, value,
+      id, source, value: value as Requirement['value'],
       property: typeof property === 'string' && property !== '' ? property : 'width',
       tolerance: typeof tolerance === 'number' ? tolerance : undefined,
       unit: typeof unit === 'string' ? unit : undefined,
@@ -88,6 +91,18 @@ export function loadRequirementRecords(dir: string): RequirementRecord[] {
     }
   }
   return records;
+}
+
+/** Every id a check may cite: the requirement ids of `requirements-*.yaml` and the DEC ids and R rulings of decisions.md. */
+export function citableIds(dir: string): Set<string> {
+  const ids = new Set(loadRequirementRecords(dir).map(record => record.id));
+  const decisions = join(dir, 'decisions.md');
+  if (existsSync(decisions)) {
+    const markdown = readFileSync(decisions, 'utf8');
+    for (const match of markdown.matchAll(/^\|\s*(DEC-\d+)\s*\|/gm)) ids.add(match[1]);
+    for (const match of markdown.matchAll(/\*\*(R\d+)\*\*/g)) ids.add(match[1]);
+  }
+  return ids;
 }
 
 export function readRequirement(dir: string, id: string): Requirement {

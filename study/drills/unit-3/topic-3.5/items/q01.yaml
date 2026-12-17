@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-3-5-q01
+exam: drill-3-5
+number: 1
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek:
+- 3.5.A.2
+- 3.5.A.3
+- 3.5.A.4
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Thimblerock Press incident record
+    columns:
+    - Source
+    - Event
+    rows:
+    - - Network intrusion detection system (NIDS)
+      - Warned staff of a flood of requests to the order page.
+    - - Order server
+      - Remained unreachable after the warning.
+    - - Analyst
+      - Blocked the source by hand. The page recovered.
+stem:
+- type: paragraph
+  text: Which change would let the network tool block the source automatically when it detects the
+    flood?
+options:
+  A:
+  - type: paragraph
+    text: Use a network intrusion prevention system with automatic intervention enabled.
+  B:
+  - type: paragraph
+    text: Add a second network intrusion detection system to confirm the alert.
+  C:
+  - type: paragraph
+    text: Use a security information and event management system to correlate logs.
+  D:
+  - type: paragraph
+    text: Configure the existing detection system to notify staff at a lower threshold.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: A network intrusion prevention system (NIPS) can take the blocking action directly.
+  B: A second NIDS can issue another warning. A warning leaves the connection in place.
+  C: Combining logs in a SIEM helps staff investigate. Correlation alone does not block the source.
+  D: An earlier notification would still leave staff responsible for the block.
+misconception_tags:
+- alert-as-intervention
+- correlation-as-prevention
+explanation:
+- type: paragraph
+  text: The detector already found the flood. The service recovered after the analyst blocked the
+    source. A network intrusion prevention system (NIPS) can perform that step automatically. A second
+    detector or an earlier warning changes what staff hear. A SIEM combines evidence to help staff
+    investigate. Those alerting and analysis measures leave someone else to apply the block.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: automatic-network-response
+  evidence_kind: alert-detail
+  direction: remedy
+scenario: study-thimblerock-order-outage
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

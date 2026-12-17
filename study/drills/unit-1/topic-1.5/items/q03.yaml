@@ -1,0 +1,92 @@
+schema_version: 1
+id: drill-1-5-q03
+exam: drill-1-5
+number: 3
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.1
+- 1.5.B.2
+- 1.5.B.4
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Pinecross Library replays an overnight incident
+    columns:
+    - Stage
+    - Setup X
+    - Setup Y
+    rows:
+    - - Initial review
+      - Two analysts sample the overnight records in the morning
+      - A trained AI tool examines each event as it arrives
+    - - Suspicious sign-in
+      - Eligible for the morning sample
+      - Tool immediately alerts the on-call analyst
+    - - Decision to block access
+      - Analyst
+      - Analyst
+stem:
+- type: paragraph
+  text: The library records millions of events daily. In the original incident, a stranger signed
+    in with a stolen password and began copying records later that night. Which conclusion about the
+    replay is best supported?
+options:
+  A:
+  - type: paragraph
+    text: Setup X gives staff earlier warning because people examine the sampled events closely.
+  B:
+  - type: paragraph
+    text: Both setups give the same warning because each draws from the same overnight records.
+  C:
+  - type: paragraph
+    text: Setup Y gives staff a chance to intervene before copying begins if they respond promptly.
+  D:
+  - type: paragraph
+    text: Setup Y prevents the copying because the alert cuts off the stranger’s access.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The tool successfully flagged this sign-in. Neither setup delegates the decision to block access
+    to the tool.
+option_evidence:
+  A: Even a careful review in the morning would come after the overnight copying began.
+  B: A sample might omit the sign-in, and the two reviews occur at different times.
+  C: The alert reaches a person while there is still an opportunity to act.
+  D: An analyst decides whether to block access in both setups.
+misconception_tags:
+- sample-equals-full-stream
+- alert-equals-block
+- review-depth-vs-timeliness
+explanation:
+- type: paragraph
+  text: Separate detection from intervention. The tool spots the sign-in in a stream of millions of
+    events and alerts a person before the later copying. That gives the analyst a chance to block
+    access, but the outcome still depends on the response.
+- type: paragraph
+  text: The morning team might see the same sign-in if it lands in the sample. Even then, its warning
+    would come too late to prevent the start of copying.
+difficulty: hard
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: overnight-detection-lead-time
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: study-pinecross-overnight-copy
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,27 @@
+/* Base element styles over the tokens (#73). Component styles live beside each component. */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; }
+  svg { display: block; }
+}
+
+@layer base {
+  html { background: var(--colour-page); }
+  /* UI-FRAME-02, UI-TYPE-01, UI-TYPE-05 */
+  body { background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui); font-weight: var(--weight-regular); }
+  code, kbd, samp, pre { font-family: var(--font-code); }
+
+  /*
+   * The focus ring, UI-FOCUS-01 and DEC-10: 3 px #9095d1 around the focused control or region on keyboard focus.
+   * Pointer presses on buttons leave no ring; typing fields show it on any focus. `.is-focus` draws the same ring in
+   * the gallery so the state can be seen without a keyboard.
+   */
+  :focus { outline: none; }
+  :focus-visible, .is-focus,
+  input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"]):focus, textarea:focus, [contenteditable="true"]:focus {
+    outline: var(--focus-width) solid var(--colour-focus);
+    outline-offset: 0;
+  }
+}

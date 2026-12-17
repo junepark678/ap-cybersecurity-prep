@@ -1,0 +1,94 @@
+schema_version: 1
+id: drill-2-4-q03
+exam: drill-2-4
+number: 3
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.1
+- 2.4.C.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Stage entrance door sensor
+    columns:
+    - Opening
+    - Badge uses
+    - Door report
+    rows:
+    - - I
+      - One
+      - Longer than usual
+    - - II
+      - One
+      - Longer than usual
+  - type: excerpt
+    title: Video and staff follow-up
+    body:
+    - type: paragraph
+      text: In I, a worker struggles through with a bulky case and nobody follows. In II, a visitor
+        slips through just behind a worker. The worker confirms being unaware of the visitor.
+stem:
+- type: paragraph
+  text: Crocusmere Theater requires a separate badge use for each person. Which conclusion is best
+    supported by the two records together?
+options:
+  A:
+  - type: paragraph
+    text: Both openings show unauthorized entry because each lasted longer than usual.
+  B:
+  - type: paragraph
+    text: Opening I shows the worker deliberately letting a visitor in behind the case.
+  C:
+  - type: paragraph
+    text: Opening II shows an unnoticed follower entering on one worker’s badge use.
+  D:
+  - type: paragraph
+    text: Opening II shows a visitor using a copy of the worker’s access badge.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The two door reports look alike, yet the first video shows a slow crossing by one authorized
+    person.
+option_evidence:
+  A: Both openings warranted review. The first recording shows a single entrant.
+  B: The case delayed a worker crossing alone. The video shows no visitor in I.
+  C: In II the camera shows two people, the sensor records one badge use and the worker reports no
+    awareness.
+  D: The second entrant followed the worker through an open door. There is no evidence of another
+    credential being used.
+misconception_tags:
+- duration-as-proof
+- copying-vs-following
+- ignore-video
+explanation:
+- type: paragraph
+  text: Use an unusually long opening as a reason to check the recording. The first video supplies
+    a harmless explanation for the delay. In the second, two people enter on one badge use. The worker
+    did not notice the visitor, which supports tailgating. There is no evidence that someone used
+    a duplicate badge.
+difficulty: hard
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: entry-review
+  evidence_kind: cross-source-match
+  direction: forward
+scenario: study-long-opening-reconstruction
+artifacts:
+- table
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

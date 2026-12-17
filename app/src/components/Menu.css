@@ -1,0 +1,19 @@
+@layer components {
+  /* UI-MORE-03: soft shadow, no visible border. UI-MORE-04: 56 px rows. UI-MORE-05 and DEC-11: a hovered row is
+     #eeeeee with an underlined label; pressed is #e0e0e0. The width and the icon column are ours. */
+  .Menu { position: absolute; top: calc(100% + var(--popup-gap)); z-index: 20; min-width: 264px; margin: 0; padding: 4px 0; list-style: none;
+    border-radius: var(--focus-radius); background: var(--colour-page); box-shadow: var(--shadow-popup); }
+  /* UI-MORE-03: the right edge is level with the right end of the opener's underline, which sits inside the tool
+     button's 3 px side padding. */
+  .Menu--end { right: 3px; }
+  .Menu--start { left: 0; }
+  .Menu__item { display: flex; align-items: center; gap: 14px; width: 100%; height: var(--menu-row); padding: 0 20px;
+    color: var(--colour-ink); font-family: var(--font-ui); font-size: var(--type-control); white-space: nowrap; }
+  .Menu__icon { width: 18px; height: 18px; }
+  .Menu__item:focus-visible, .Menu__item.is-focus { outline-offset: calc(-1 * var(--focus-width)); }
+  .Menu__item:not([aria-disabled]):hover, .Menu__item.is-hover { background: var(--colour-hover); }
+  .Menu__item:not([aria-disabled]):hover .Menu__label, .Menu__item.is-hover .Menu__label,
+  .Menu__item:not([aria-disabled]):active .Menu__label, .Menu__item.is-pressed .Menu__label { text-decoration: underline; text-underline-offset: 3px; }
+  .Menu__item:not([aria-disabled]):active, .Menu__item.is-pressed { background: var(--colour-pressed); }
+  .Menu__item[aria-disabled] { color: var(--colour-disabled-ink); cursor: default; }
+}

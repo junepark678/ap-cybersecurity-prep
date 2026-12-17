@@ -1,0 +1,5 @@
+<!-- Function: Indent: moves the current response paragraph one level in. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+  <path d="M4 4.75h16M11 9.5h9M11 14.5h9M4 19.25h16"/>
+  <path d="M4 8.75 7.5 12 4 15.25"/>
+</svg>

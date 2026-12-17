@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-2-3-q01
+exam: drill-2-3
+number: 1
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.A
+ek:
+- 2.3.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Pinecross Library workstation policy
+    body:
+    - type: paragraph
+      text: Staff lock the computer when they step away from the returns desk. A new rule also requires
+        a privacy filter on the display.
+stem:
+- type: paragraph
+  text: Which problem does the new rule address while a clerk is using the computer?
+options:
+  A:
+  - type: paragraph
+    text: Someone uses the account after the clerk leaves the desk.
+  B:
+  - type: paragraph
+    text: Someone in line reads borrower names from a side angle.
+  C:
+  - type: paragraph
+    text: Someone reads a printed list lying beside the computer.
+  D:
+  - type: paragraph
+    text: A brief power failure interrupts a borrower lookup.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The existing lock rule applies when the clerk leaves.
+  B: A privacy filter limits the view from the side while the clerk works.
+  C: Paper beside the computer remains visible even with the filter in place.
+  D: A filter supplies no backup power to keep the computer running.
+misconception_tags:
+- unattended-vs-active-screen
+- paper-vs-display
+- power-vs-privacy
+explanation:
+- type: paragraph
+  text: The clerk needs to see the record while helping a borrower. A privacy filter narrows the viewing
+    angle so someone standing off to the side has a harder time reading it. Screen locking covers
+    breaks, a clear desk protects paper records, and a backup power supply helps with interruptions.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: workstation-privacy-filter
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: study-pinecross-returns-screen
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

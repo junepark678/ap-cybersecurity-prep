@@ -1,0 +1,72 @@
+schema_version: 1
+id: drill-2-1-q02
+exam: drill-2-1
+number: 2
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.7
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Thimblerock Press incident summary
+    body:
+    - type: paragraph
+      text: An outsider won a worker’s trust by claiming to be a close friend of the worker’s family.
+        The worker let the outsider into a staff account. This was the outsider’s first access to
+        the system. The intended theft of unpublished designs had not begun.
+stem:
+- type: paragraph
+  text: Which pair identifies the persuasive tactic and the attack phase reached when the outsider
+    entered the account?
+options:
+  A:
+  - type: paragraph
+    text: Familiarity and initial access
+  B:
+  - type: paragraph
+    text: Authority and initial access
+  C:
+  - type: paragraph
+    text: Familiarity and taking action
+  D:
+  - type: paragraph
+    text: Authority and taking action
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The claimed personal tie builds trust, and the login is the first foothold.
+  B: The login gives the first foothold, but the outsider claimed no position of power.
+  C: The claimed friendship fits, but the intended theft has yet to occur.
+  D: The outsider neither asserted authority nor completed the intended theft.
+misconception_tags:
+- familiarity-vs-authority
+- entry-vs-objective
+explanation:
+- type: paragraph
+  text: The personal connection is the persuasive cue. A supposed friend has no stated power to issue
+    orders. The outsider’s first entry is initial access. Taking action would involve pursuing the
+    goal inside the account, such as carrying off the designs.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: familiarity-at-first-entry
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-friend-of-a-friend
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application • Also assesses 2.1.C.3 through the phase of the first successful login.

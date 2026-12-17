@@ -1,0 +1,74 @@
+schema_version: 1
+id: drill-2-3-q02
+exam: drill-2-3
+number: 2
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.4
+- 2.3.B.6
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Evening study hall inspection
+    body:
+    - type: paragraph
+      text: A turnstile admits one person at a time but cannot check badge status. Visitors can plug
+        storage drives into the desk computer’s USB ports. Staff need to reject revoked badges and
+        prevent use of those drives.
+stem:
+- type: paragraph
+  text: Which proposal meets both requirements?
+options:
+  A:
+  - type: paragraph
+    text: Connect a reader to the approved badge list and disable the computer’s USB storage ports.
+  B:
+  - type: paragraph
+    text: Keep the existing turnstile unchanged and disable the computer’s USB storage ports.
+  C:
+  - type: paragraph
+    text: Connect a reader to the approved badge list and lock the computer to the desk.
+  D:
+  - type: paragraph
+    text: Keep the existing turnstile unchanged and lock the computer to the desk.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The reader checks the current list, and disabling the ports removes the drive connection.
+  B: Disabling the ports stops drive use. The turnstile still cannot check a badge.
+  C: The reader can reject a revoked badge. A cable lock still leaves the ports usable.
+  D: The turnstile limits passage and the lock deters theft. Neither checks badge status or stops
+    drive use.
+misconception_tags:
+- single-person-vs-authorized-entry
+- device-theft-vs-drive-use
+explanation:
+- type: paragraph
+  text: Match a control to each action the staff need to stop. The reader can check whether the badge
+    is still on the approved list. The turnstile by itself just limits passage. Disabling USB storage
+    ports stops a visitor from using a drive there. Locking the computer down protects the machine
+    from theft while leaving the ports available.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: badge-revocation-and-drive-use
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-hall-entry-and-drives
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application
