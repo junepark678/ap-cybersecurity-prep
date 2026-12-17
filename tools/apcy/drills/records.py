@@ -41,11 +41,11 @@ def login_log(rng: Random) -> str:
     seconds = sorted(rng.sample(range(start + 1, end), len(events) - 2))
     events.insert(0, ("Failed", rng.choice(sources), rng.choice(USERS)))
     events.append(("Failed", rng.choice(sources), rng.choice(USERS)))
-    for second, (status, source, user) in zip(
-        [start - 1, start, *seconds, end, end + 1], events, strict=True
-    ):
+    timed = zip([start - 1, start, *seconds, end, end + 1], events, strict=True)
+    for row, (second, (status, source, user)) in enumerate(timed, 1):
         lines.append(
-            f"Jun 14 {base}:{second:02} desk-01 login: {status} password for {user} from {source}"
+            f"{row} - Jun 14 {base}:{second:02} desk-01 login: "
+            f"{status} password for {user} from {source}"
         )
     return "\n".join(lines)
 

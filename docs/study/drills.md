@@ -40,6 +40,10 @@ Change the seed for another set. Choose a different parent directory with
 - In a rule table, compare the final actions. A new deciding row can give
   the same action. Test each proposed exchange on the original table.
   There may be other effective swaps outside the four choices.
+  The procedural tables extend the calibrated network format in two columns.
+  Direction can be ALL (both directions) and the destination port can be
+  an inclusive range. These variations give practice matching packet fields
+  independently. Exam records still use the certified grammar.
 - Login windows include both boundaries. Count failures for **each** source
   before interpreting the busiest one. The exercise supplies context for
   both sources separately from the log. A burst across many accounts cannot

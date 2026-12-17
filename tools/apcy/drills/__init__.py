@@ -65,14 +65,49 @@ def collection() -> dict[Path, bytes]:
     return result
 
 
+def validate_targets(root: Path, expected: dict[Path, bytes]) -> None:
+    for page in expected:
+        if page.is_absolute() or ".." in page.parts:
+            raise ValueError(f"unsafe page path: {page}")
+        target = root / page
+        for parent in target.parents:
+            if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
+                raise ValueError(f"unsafe output directory: {parent}")
+        if target.is_symlink() or (target.exists() and not target.is_file()):
+            raise ValueError(f"unsafe output file: {target}")
+
+
 def write_pages(root: Path, expected: dict[Path, bytes]) -> None:
-    for path, data in expected.items():
-        target = root / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
+    """Stage the entire batch before replacing any existing page."""
+    validate_targets(root, expected)
+    root.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=root) as name:
+        stage = Path(name)
+        backup = stage / "previous"
+        for page, data in expected.items():
+            target = root / page
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (stage / page).parent.mkdir(parents=True, exist_ok=True)
+            (stage / page).write_bytes(data)
+            if target.exists():
+                (backup / page).parent.mkdir(parents=True, exist_ok=True)
+                (backup / page).hardlink_to(target)
+        published = []
+        try:
+            for page in expected:
+                (stage / page).replace(root / page)
+                published.append(page)
+        except OSError:
+            for page in reversed(published):
+                if (backup / page).exists():
+                    (backup / page).replace(root / page)
+                else:
+                    (root / page).unlink()
+            raise
 
 
 def publish(root: Path, expected: dict[Path, bytes], *, check: bool, complete: bool) -> int:
+    validate_targets(root, expected)
     if check:
         differences = [
             path

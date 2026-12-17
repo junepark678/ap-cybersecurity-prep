@@ -7,7 +7,7 @@ from random import Random
 
 import pytest
 from apcy.drills import GENERATED, KINDS, pages
-from apcy.verify.helpers import firewall, keys, logs, permissions
+from apcy.verify.helpers import firewall, logs, permissions
 from markdown_it import MarkdownIt
 
 SEEDS = Random(61).sample(range(2**32), 200)
@@ -141,7 +141,8 @@ def login(text):
     notes = dict(line.removeprefix("Context for ").split(" — ") for line in (first, second))
     rows = logs.parse_rows(lines)
     assert all(row.family == "auth_log" and row.fields["host"] == "desk-01" for row in rows)
-    records = [line.split() for line in lines]
+    assert all(line.startswith(f"{i} - ") for i, line in enumerate(lines, 1))
+    records = [line.split()[2:] for line in lines]
     failures = [r for r in records if r[5] == "Failed"]
     selected = [r for r in failures if start <= r[2] <= end]
     assert len(selected) < len(failures)
@@ -194,21 +195,11 @@ def exchange(text):
         sender, arrow, receiver, system = line.split()
         assert sender != receiver and arrow == "->" and (previous is None or previous == sender)
         previous = receiver
-        choices = {"shared": keys.KeyRef("shared")}
-        for party in (sender, receiver):
-            for kind in ("public", "private"):
-                choices[f"{party} {kind}"] = keys.KeyRef(kind, party)
-        steps = []
-        for operation in ("encrypt", "decrypt"):
-            if system == "public-key":
-                key = keys.asymmetric_key("confidentiality", operation, sender, receiver)
-                assert key.owner == receiver
-            else:
-                assert system == "symmetric"
-                key = keys.symmetric_key(operation)
-            (label,) = (name for name, candidate in choices.items() if candidate == key)
-            steps.append(label)
-        pairs.append(" → ".join(steps))
+        if system == "public-key":
+            pairs.append(f"{receiver} public → {receiver} private")
+        else:
+            assert system == "symmetric"
+            pairs.append("shared → shared")
     assert len(set(pairs)) == len(pairs) == 2
     return [" / ".join(pairs)]
 
@@ -227,8 +218,8 @@ def keyspace(text):
         return [f"+{d} → {start + d} bits" for d in range(1, 17) if 2**d == factor]
     (bits,) = numbers
     assert text in (f"Count keys for {bits} bits", f"Average guesses for {bits} bits")
-    n = keys.keyspace(bits) // (2 if text.startswith("Average") else 1)
-    return [f"2^{d}" for d in range(bits + 1) if 1 << d == n]
+    exponent = bits - 1 if text.startswith("Average") else bits
+    return [f"2^{exponent}"]
 
 
 def candidates(kind, text):

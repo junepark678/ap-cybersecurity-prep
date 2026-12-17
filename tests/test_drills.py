@@ -125,7 +125,7 @@ def test_login_tie_and_irrelevant_window():
     text, _ = drill.problems(61, 1)[0]
     header, first, second, *rows = text.splitlines()
     start, end = re.findall(r"\d+:\d+:\d+", header)
-    counted = [r for r in rows if "Failed" in r and start <= r.split()[2] <= end]
+    counted = [r for r in rows if "Failed" in r and start <= r.split()[4] <= end]
     sources = {r.split()[-1] for r in counted}
     one_each = [next(r for r in counted if r.split()[-1] == ip) for ip in sources]
     tie = [header, first, second, rows[0], *one_each, next(r for r in rows if "Accepted" in r)]
@@ -278,3 +278,79 @@ def test_large_runs_do_not_exhaust_permission_modes():
     questions = drills.KINDS["numeric-to-string"].problems(13, 600)
     assert len(questions) == 600
     assert len({text for text, _ in questions[:100]}) == 100
+
+
+@pytest.mark.parametrize("obstacle", ["sheet-link", "key-directory", "parent-link", "root-link"])
+def test_publication_refuses_unsafe_destinations_before_writing(tmp_path, obstacle, monkeypatch):
+    root = tmp_path / "out"
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    victim = outside / "saved.md"
+    victim.write_text("unrelated")
+    sheet, key = drills.pages("chmod", 0, 1)
+    if obstacle == "root-link":
+        root.symlink_to(outside, target_is_directory=True)
+    elif obstacle == "parent-link":
+        root.mkdir()
+        (root / sheet.parent).symlink_to(outside, target_is_directory=True)
+    else:
+        (root / sheet.parent).mkdir(parents=True)
+        if obstacle == "sheet-link":
+            (root / sheet).symlink_to(victim)
+        else:
+            (root / key).mkdir()
+    assert run(monkeypatch, "--kind", "chmod", "--seed", 0, "--count", 1, "-o", root) == 1
+    assert victim.read_text() == "unrelated"
+    assert list(outside.iterdir()) == [victim]
+    assert not (root / sheet).exists() or (root / sheet).is_symlink()
+
+
+def test_publication_rolls_back_when_second_replace_fails(tmp_path, monkeypatch):
+    pair = drills.pages("chmod", 0, 1)
+    sheet, key = pair
+    (tmp_path / sheet.parent).mkdir()
+    (tmp_path / sheet).write_text("saved")
+    replace_file = Path.replace
+
+    def replace(path, target):
+        if target == tmp_path / key:
+            raise OSError("disk full")
+        return replace_file(path, target)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    with pytest.raises(OSError, match="disk full"):
+        drills.write_pages(tmp_path, pair)
+    assert (tmp_path / sheet).read_text() == "saved"
+    assert not (tmp_path / key).exists()
+
+
+def test_printed_evidence_tracks_calibrated_grammars():
+    formats = yaml.safe_load((REPO / "specs/calibration.yaml").read_text())["formats"]
+    auth = re.compile(formats["auth_log"]["grammar"])
+    network = re.compile(formats["firewall_network"]["grammar"])
+    extensions = set()
+    for kind in ("packet-trace", "rule-swap", "login-window"):
+        for path in (drills.GENERATED / kind).glob("*.md"):
+            if path.name.endswith("-answers.md"):
+                continue
+            for block in path.read_text().split("## Problem ")[1:]:
+                if kind == "login-window":
+                    rows = block.split("~~~text\n")[1].split("\n~~~")[0].splitlines()[3:]
+                    assert rows
+                    for n, row in enumerate(rows, 1):
+                        assert row.startswith(f"{n} - ") and auth.fullmatch(row)
+                else:
+                    rows = [s for s in block.splitlines() if re.match(r"^\| \d", s)]
+                    assert rows
+                    for row in rows:
+                        fields = [s.strip() for s in row.strip("|").split("|")]
+                        if fields[2] == "ALL":
+                            extensions.add("direction")
+                            fields[2] = "Inbound"
+                        if "-" in fields[4]:
+                            extensions.add("port")
+                            low, high = map(int, fields[4].split("-"))
+                            assert 0 < low < high <= 65535
+                            fields[4] = str(low)
+                        assert network.fullmatch(" ".join(fields))
+    assert extensions == {"direction", "port"}
