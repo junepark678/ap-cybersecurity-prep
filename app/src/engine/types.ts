@@ -43,8 +43,8 @@ export type RejectReason =
 export type Result = { ok: true } | { ok: false; reason: RejectReason };
 
 export type AttemptSnapshot = Snapshot & { attempt: NonNullable<Snapshot['attempt']> };
-export type SnapshotCheck = { status: 'ready'; snapshot: AttemptSnapshot } |
-  { status: 'unreadable' | 'unknownExam' | 'examChanged' };
+export type SnapshotCheck = { status: 'ready' | 'unknownExam' | 'examChanged'; snapshot: AttemptSnapshot } |
+  { status: 'unreadable' };
 
 export type EngineEvent =
   | { type: 'changed'; durable: boolean; flush: boolean }
@@ -71,7 +71,7 @@ export interface Engine {
   snapshot(): Snapshot;
   inspectSnapshot(value: unknown, source?: 'import'): SnapshotCheck;
   canReplace(previous: AttemptSnapshot | null, next: AttemptSnapshot): boolean;
-  restore(snapshot: unknown): Result;
+  restore(snapshot: unknown, source?: 'owner'): Result;
 }
 
 export interface Dependencies {

@@ -49,8 +49,10 @@ the in-memory fallback. Use the binding for student actions.
 
 Each write replaces `apcy:v1:attempt:<id>` with one JSON object containing
 `revision` (a positive safe integer), `writerId` (random per window) and
-`snapshot` ([v1 fields](session.md#snapshot-v1)). The reader accepts a bare
-B0.5 snapshot at revision zero. Its next successful save writes the envelope.
+`snapshot` ([v1 fields](session.md#snapshot-v1)). Records whose order against
+portable files is unknown also carry `unordered: true`. The reader accepts a
+bare B0.5 snapshot at revision zero. Its next successful save writes the
+envelope with that marker.
 The [migration table](../../app/src/storage/snapshot.ts) has an identity
 entry for v1, the only supported snapshot version. Unknown versions are refused.
 
@@ -110,10 +112,14 @@ No retry, disposal or takeover merges a conflict copy into the owner's work.
 revision through the synchronous restore flush. An unsuccessful claim
 leaves the window read-only. Time observed while yielding or during a
 failed claim counts toward running deadlines on retry. A stale window
-cannot lock its own copy in place of the owner's last timely edit. A
-finished record keeps its actual final clock even if the stale window
-observed a later tick. The engine still rejects changed prior locks,
-inflated timers and lost warning dismissals.
+cannot lock its own copy in place of the owner's last timely edit. This
+includes a confirmed early end whose immediate write lost ownership.
+Resume after a superseded exit uses the same clock comparison as takeover.
+If the stale window alone reached five minutes on a shared deadline, the
+engine reconciles the owner's running work at the highest observed time.
+A finished record keeps its actual final clock and warning state even if
+the stale window observed a later tick. The engine still rejects changed
+prior locks, inflated timers and lost warning dismissals.
 
 Individual replacements are atomic. Web Storage provides no atomic
 compare-and-swap across windows. Two truly concurrent writers can both
@@ -127,7 +133,12 @@ profiles or processes without shared live storage cannot coordinate here.
 ## Portable files
 
 `saves.exportAttempt(id)` returns JSON, or null if unreadable. It includes
-unflushed work in the current writable sitting. Pass the string to
+unflushed work in the current writable sitting. Readable `unknownExam` and
+`examChanged` rows support recovery export with their original exam id,
+hash, work and decisions. The engine checks snapshot structure without
+using a different form's questions, minutes or scoring rules. Resume and
+import still require the matching package and full validation.
+Pass the string to
 `downloadAttempt(json)` from the user's action. The page creates an
 `application/json` Blob, clicks a download anchor with the
 `#attempt-export` marker and releases the URL later. The browser suggestion
@@ -147,9 +158,12 @@ An active export includes buffered edits and uses this window's base
 revision. Export never claims a write or borrows a newer writer's revision.
 Conflict copies, legacy snapshots and unsaved attempts without a known
 revision use null. A revisionless file can start a new record. A new
-record keeps the file's revision when known, otherwise the first successful
-write starts at one. Subsequent local saves increment the stored revision.
-The file carries no writer id. Revisions order records under normal use,
+record keeps the file's revision when known. For an unordered file the
+local counter starts at one and advances on each successful save to
+coordinate windows. The marker survives retries, resume, edits and exit.
+Exports of that record keep a null revision and no duplicate file can
+replace it, regardless of its number. The file carries no writer id.
+Revisions order records under normal use,
 and provide no authentication or proof against deliberate file editing.
 
 At home pass `await file.text()` from a user-selected file to
@@ -157,8 +171,10 @@ At home pass `await file.text()` from a user-selected file to
 text catalogue. On `attemptConfirm` ask the user, then invoke the returned
 `replace()` only on confirmation. Dismissal requires no call. Replacement
 rechecks the exact original record, pending copy, installed package,
-revision order and progress guards. A reset invalidates outstanding
-confirmations even on same-window reimport. A successful import returns
+revision order and progress guards. A local reset or a storage event for
+that attempt invalidates outstanding confirmations, even if a reimport
+restores identical bytes before the event arrives. A storage clear
+invalidates all confirmations. A successful import returns
 `{ok: true, id, status}`. Inspect the status for memory-only imports.
 
 For duplicate ids both revisions must be known and the file's revision
