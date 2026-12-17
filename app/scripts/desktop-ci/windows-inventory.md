@@ -28,7 +28,15 @@ before changing the notice generator or the reviewed policy.
   and its includes. The script fingerprint normalizes line endings, six
   build path prefixes and the numeric size. The include fingerprint hashes
   the sorted JSON array of relative paths and raw SHA-256 pairs, including
-  Tauri's added UTF-8 BOM. Changes to the template or app version require
+  Tauri's added UTF-8 BOM. Reproduce both pins from the SHA-256-verified
+  tauri-bundler 2.11.1 crate in the input table. Take all 11 files below
+  `src/bundle/windows/nsis/includes/` with their relative paths and add
+  `languages/English.nsh` as `English.nsh`. Use LF throughout for one set
+  and CRLF throughout for the other, then prefix each file with the BOM.
+  [Windows job 154089779480](https://github.com/junepark678/ap-cybersecurity-prep/actions/runs/49989584311/job/154089779480)
+  matched all 12 CRLF hashes. The scanner hashes raw files and rejects
+  mixed sets. This identifies inputs only and leaves notice review open.
+  Changes to the template or app version require
   rechecking this evidence.
 - Compare the NSIS ZIP against both the bundler's SHA-1
   `db14f8af2ea346b786c6ae19343f61aaf5e09b8e` and the recorded SHA-256.

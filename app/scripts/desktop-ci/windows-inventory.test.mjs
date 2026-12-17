@@ -71,7 +71,11 @@ test('build path and estimated size may vary, embed mode, actions and include by
     assert.notEqual(scriptInputs(script, []).canonical.sha256, before.canonical.sha256);
   }
   writeFileSync(include, 'changed');
-  assert.notEqual(scriptInputs(script, []).includeSet.sha256, before.includeSet.sha256);
+  const problems = [];
+  const after = scriptInputs(script, problems);
+  assert.notEqual(after.includeSet.sha256, before.includeSet.sha256);
+  assert.ok(problems.includes('changed NSIS includes'));
+  assert.equal(new Set(after.includeSet.expected).size, 2);
 });
 
 test('failed inspection preserves only diagnostics, including extra installed files and altered app or notices', async context => {

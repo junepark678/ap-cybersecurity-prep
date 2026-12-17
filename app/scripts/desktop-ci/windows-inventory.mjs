@@ -60,7 +60,7 @@ export function reviewNotices(packed, problems) {
 }
 
 function checkInput(component, actual, expected, problems) {
-  if (actual !== expected) problems.push('changed ' + component);
+  if (Array.isArray(expected) ? !expected.includes(actual) : actual !== expected) problems.push('changed ' + component);
   return { sha256: actual, expected };
 }
 
@@ -79,8 +79,11 @@ export function scriptInputs(script, problems) {
     canonical: checkInput('installer.nsi', sha256(canonical),
       'b9570dcf0c730597042cbdb2e03c0fa0c887b48ac4f5c15510dbf2eeb7f83c4a', problems),
     includes: Object.fromEntries(entries),
-    includeSet: checkInput('NSIS includes', sha256(JSON.stringify(entries)),
-      '0dcd3d08ee4eead033c1a192981df2e4b60f0deeaa704d2325532a84a0e4c9af', problems),
+    // Pin whole sets, so even a single mixed line ending is detected.
+    includeSet: checkInput('NSIS includes', sha256(JSON.stringify(entries)), [
+      '0dcd3d08ee4eead033c1a192981df2e4b60f0deeaa704d2325532a84a0e4c9af', // LF
+      '0caba2a4d2b41b4e37a366f1c8fb050436cb6475af6df703272482ba8d47b1c0', // CRLF
+    ], problems),
   };
 }
 
