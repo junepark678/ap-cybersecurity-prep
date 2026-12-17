@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-4-2-q01
+exam: drill-4-2
+number: 1
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.A
+ek: [4.2.A.3, 4.2.A.5, 4.2.A.6]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A sign-in service saves a password hash along with the account’s random salt and hashing
+      settings. How does it check a password at the next sign-in?
+options:
+  A:
+    - type: paragraph
+      text: "Decrypt the stored hash and compare the resulting text."
+  B:
+    - type: paragraph
+      text: "Compare the length of the password with the digest length."
+  C:
+    - type: paragraph
+      text: "Hash the submission with the saved salt and settings, then compare digests."
+  D:
+    - type: paragraph
+      text: "Hash the saved digest again and compare it with the submitted text."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A password hash has no decryption step that recovers the password."
+  B: "Different password lengths can produce the same digest length."
+  C: "The same password, salt and settings reproduce the stored digest."
+  D: "The new calculation needs the submitted password as its input."
+misconception_tags: [hash-as-encryption, digest-length-as-password-length, rehash-stored-value]
+explanation:
+  - type: paragraph
+    text: >-
+      The service can check what you typed without storing a readable password. It uses the
+      account’s saved salt and settings so the same password produces the same digest. A fresh
+      salt could give a different result even for the right password.
+  - type: paragraph
+    text: >-
+      There is no decryption step. Digest length stays fixed across passwords, and hashing the
+      stored digest again would leave the new submission untested.
+difficulty: easy
+est_seconds: 34
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: password-comparison
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: password-check
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

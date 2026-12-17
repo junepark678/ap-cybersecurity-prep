@@ -1,0 +1,70 @@
+schema_version: 1
+id: drill-5-5-q02
+exam: drill-5-5
+number: 2
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.B
+ek: [5.5.B.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Results of a form test"
+      columns: ["Form","Entry","Result"]
+      rows:
+        - ["1","18 42","Stores 1842 and continues"]
+        - ["2","18 42","Saves nothing and requests a new entry"]
+stem:
+  - type: paragraph
+    text: >-
+      Both forms expect a membership number made of digits. How does each form handle the same
+      entry?
+options:
+  A:
+    - type: paragraph
+      text: "The first sanitizes it and the second rejects it."
+  B:
+    - type: paragraph
+      text: "The first rejects it and the second sanitizes it."
+  C:
+    - type: paragraph
+      text: "Both sanitize it before saving a membership number."
+  D:
+    - type: paragraph
+      text: "Both reject it and wait for a replacement number."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Form 1 uses a cleaned value and Form 2 refuses the entry."
+  B: "The first form saves data and the second does not."
+  C: "Form 2 waits for a new entry instead of storing a cleaned one."
+  D: "Form 1 stores a value without asking the user to try again."
+misconception_tags: [reversed-controls, removal-as-rejection, warning-as-cleaning]
+explanation:
+  - type: paragraph
+    text: >-
+      Follow what gets stored. Form 1 removes the space and uses the remaining digits, which is
+      sanitizing. Form 2 saves nothing and asks for another entry, which is rejection. The forms
+      act differently even though both enforce a digits-only format.
+difficulty: medium
+est_seconds: 48
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: sanitizing-versus-rejecting
+  evidence_kind: table-row
+  direction: forward
+scenario: form-behavior
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application
