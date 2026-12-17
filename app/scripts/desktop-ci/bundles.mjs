@@ -7,6 +7,7 @@ import { basename, join, resolve } from 'node:path';
 import { withPayload, bundleType } from '../native-archive.mjs';
 import { checksums, install, one, run } from './install.mjs';
 import { checkCatalogue, checkPackedNotices, expected, launch } from './release.mjs';
+import { requireWindowsReview, windowsEvidence } from './windows-inventory.mjs';
 
 const { RUNNER_TEMP, APCY_RUST_NOTICES, GITHUB_SHA } = process.env;
 const output = join(RUNNER_TEMP, 'desktop');
@@ -29,12 +30,18 @@ async function verifyOne(format, bundle, work) {
   const report = join(output, format + '-verification.json');
   const folder = join(work, format);
   mkdirSync(folder);
+  const nsis = windows ? one(release, '**/*.nsi') : undefined;
 
   // Inventory the extraction and a separate installation. Release the mount
   // before the no-Python scanner independently reopens the final package.
   const { native, application, installed, reviewError } = await withPayload(bundle, bytes, format, async (payload, control) => {
     const result = install(format, bundle, payload, folder);
     const { installed, native, application } = result;
+    // Keep diagnostics even if the packed notices, launch or independent
+    // scanner subsequently fail. Never pass this evidence as an inventory.
+    const components = windows && await windowsEvidence({
+      bundle, payload, installed, release, script: nsis, evidence, noticesFile: join(output, licence),
+    });
     checkPackedNotices(readFileSync(join(output, licence), 'utf8'), readFileSync(APCY_RUST_NOTICES, 'utf8'),
       one(installed, '**/' + licence));
     scan('--native', native);
@@ -43,21 +50,30 @@ async function verifyOne(format, bundle, work) {
     } else {
       await launch(application, format, evidence);
     }
+    const failures = [];
+    if (windows) {
+      try {
+        requireWindowsReview(components);
+      } catch (error) {
+        failures.push(error);
+      }
+    }
     try {
       script('native-inventory', ...graph, '--native', native, '--format', format, '--bundle', bundle,
         '--payload', payload, '--installed', installed, ...(control ? ['--control', control] : []),
         '--output', inventory, '--expect-notices', APCY_RUST_NOTICES);
-      return result;
-    } catch (reviewError) {
-      return { ...result, reviewError };
+    } catch (error) {
+      failures.push(error);
     }
+    return failures.length ? { ...result, reviewError: new AggregateError(failures, 'inventory blocked') } : result;
   });
-  const nsis = windows ? one(release, '**/*.nsi') : undefined;
   if (reviewError) {
     // Preserve the complete list of files and imports for component review even
     // when the policy blocks distribution. This is never a verification report.
     const { inspectNative } = await import('../native-scan.mjs');
-    const inspection = await inspectNative({ native, bundle, installed, nsis });
+    const inspection = await inspectNative({ native, bundle, installed, nsis }).catch(error => {
+      throw new AggregateError([reviewError, error], 'inventory and independent inspection failed');
+    });
     writeFileSync(join(evidence, format + '-unverified.json'), JSON.stringify(inspection, null, 2) + '\n');
     throw reviewError;
   }
