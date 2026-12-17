@@ -5,13 +5,14 @@ title: Studio access records
 kind: log
 blocks:
 - type: paragraph
-  text: Cinderbay Kilns expects sign-ins from 07:00 through 18:00. Each account used its usual device
-    and address. The service summarizes failed password attempts in 30-second intervals. Session numbers
-    link successful sign-ins to later actions.
+  text: Cinderbay Kilns expects sign-ins from 07:00:00 through 18:00:00. Each account used its usual
+    device and address. The service counts failed password attempts per account in 30-second intervals
+    and prints the start time. An account normally has at most 3 failures per interval. Session
+    numbers link successful sign-ins to later actions.
 - type: log
   rows:
   - n: 1
-    text: 'Apr 16 06:50:00 kiln-log policy: reject eight most recent passwords including current one'
+    text: 'Apr 16 06:50:00 kiln-log policy: reject 8 most recent passwords including current one'
   - n: 2
     text: 'Apr 16 06:50:01 kiln-log policy: permit older passwords'
   - n: 3
@@ -33,10 +34,10 @@ blocks:
   - n: 11
     text: 'Apr 16 10:14:20 kiln-log access: session=46 administrator request granted'
   - n: 12
-    text: 'Apr 16 10:15:00 kiln-log access: session=47 view public schedule'
+    text: 'Apr 16 10:15:00 kiln-log access: session=47 view schedule, public access'
   - n: 13
     text: 'Apr 16 10:15:05 kiln-log access: session=46 change access policy, administrator required'
   - n: 14
-    text: 'Apr 16 18:09:00 kiln-log login: user=nleto success session=58'
+    text: 'Apr 16 23:09:00 kiln-log login: user=nleto success session=58'
   - n: 15
-    text: 'Apr 16 18:10:00 kiln-log login: user=otern failures=2'
+    text: 'Apr 16 23:10:00 kiln-log login: user=otern failures=2'

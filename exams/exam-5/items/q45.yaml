@@ -16,40 +16,40 @@ stimulus:
   ref: exam-5-s04
 stem:
 - type: paragraph
-  text: Which assessment of a write request for counts.csv agrees with the listed permissions and
-    group membership?
+  text: Four applicants request write access to counts.csv. Which approval cites the permissions
+    that actually authorize the write?
 options:
   A:
   - type: paragraph
-    text: Grant oglen access through the group rights.
+    text: Approve reames under the owner permissions.
   B:
   - type: paragraph
-    text: Grant tnovik access through group rights.
+    text: Approve tnovik under the group permissions.
   C:
   - type: paragraph
-    text: Deny ejin access as a nonmember of the group.
+    text: Approve ejin under the group permissions.
   D:
   - type: paragraph
-    text: Grant sirie access through the rights of others.
+    text: Approve sirie under the permissions for others.
 key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: The group list excludes oglen.
+  A: The account reames belongs to shifttech but does not own counts.csv.
   B: The middle triplet permits writing and shifttech includes tnovik.
   C: The file owner ejin has owner rights and is absent from the group list.
   D: The account sirie falls under the final read permission.
 misconception_tags:
-- outsider-as-member
+- member-as-owner
 - ignores-owner-permissions
 - other-read-as-write
 explanation:
 - type: paragraph
-  text: The middle triplet grants shifttech read and write access. Of the four applicants, tnovik
-    belongs to that group. The owner ejin can write through the owner permissions. Both oglen and
-    sirie have the read access shown in the last triplet.
+  text: The middle triplet grants write access to shifttech members, including tnovik and reames.
+    The account reames cannot claim owner rights. The owner ejin uses the first triplet and is
+    outside the group. The last triplet lets sirie read the file but gives no write access.
 difficulty: medium
-est_seconds: 57
+est_seconds: 62
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -61,6 +61,6 @@ scenario: workshop-file-monitor
 artifacts:
 - terminal
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: permissions.writer-class
 bank: exam

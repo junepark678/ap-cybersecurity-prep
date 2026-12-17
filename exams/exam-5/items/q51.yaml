@@ -15,21 +15,21 @@ stimulus:
   ref: exam-5-s05
 stem:
 - type: paragraph
-  text: One inventory entry cannot run the proposed local detector. Which explanation best justifies
-    that conclusion?
+  text: A technician ruled out one installation of the local detector for lack of resources.
+    Which finding best explains that decision?
 options:
   A:
   - type: paragraph
-    text: Its free memory falls short despite spare processing capacity.
+    text: Device 2 lacks memory but has enough processing capacity.
   B:
   - type: paragraph
-    text: Its processing capacity falls short despite sufficient free memory.
+    text: Device 4 lacks processing capacity but has enough memory.
   C:
   - type: paragraph
-    text: Both required resources exceed the available amounts.
+    text: Device 2 lacks both memory and processing capacity.
   D:
   - type: paragraph
-    text: Both resources fit but the firewall denies local processing.
+    text: Device 4 lacks memory but has enough processing capacity.
 key: A
 option_order: free
 judgment: true
@@ -38,19 +38,19 @@ runner_up:
   why: A single shortfall prevents installation, but the processor has more capacity than the detector
     needs.
 option_evidence:
-  A: Device 3 has 8 MB against a 12 MB minimum and 12% against a 5% minimum.
-  B: The device has enough processing capacity but insufficient memory.
-  C: The available processing capacity exceeds the requirement.
-  D: A device falls below the memory minimum, and the firewall controls network traffic.
+  A: Device 2 has 8 MB against a 12 MB minimum and 12% against a 5% minimum.
+  B: Device 4 has exactly the required 5% processing capacity.
+  C: Device 2 has more than the required processing capacity.
+  D: Device 4 has exactly the required 12 MB of free memory.
 misconception_tags:
-- swapped-resource-limits
+- excludes-processor-minimum
 - two-shortfalls
-- network-policy-as-cpu-control
+- excludes-memory-minimum
 explanation:
 - type: paragraph
-  text: The detector needs both resources. Device 3 has 12% spare processing capacity, above the 5%
-    minimum, but just 8 MB of the required 12 MB. Memory alone rules out this installation. The firewall
-    regulates network traffic, not the local processor.
+  text: The detector needs both resources. Device 2 has 12% spare processing capacity, above the
+    5% minimum, but just 8 MB of the required 12 MB. Memory alone rules out this installation.
+    Device 4 meets both minimums exactly, so it passes both checks.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none
@@ -64,6 +64,6 @@ scenario: bakery-equipment
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: capacity.installation-shortfall
 bank: exam

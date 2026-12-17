@@ -145,6 +145,45 @@ Recommend each printed cutoff once. Start with `Retain 72% to` for the current c
 
 Write whole percentages from 0% through 100% and nonnegative counts in digits without leading zeros. The stem's limits and the reserve may also use words from zero through twelve. Exactly one row must meet both limits, independently of its reason. In the example, 22 true alerts and seven false alerts meet both limits at equality.
 
+### Shared switch, file and equipment exhibits
+
+Use the paragraph, stem and option forms in the [synthetic records](../../tests/test_verify_set5.py).
+Each recipe reads the complete shared exhibit and one question. Supply a single paragraph for
+each option. Times use a 24-hour clock with leading zeros. Keep the names, numbers and units
+consistent wherever they recur. Unsupported wording, extra blocks and duplicate choices fail.
+
+| Hook | Decision from the printed evidence |
+|---|---|
+| `logs.isolation-peer` | Replay joins and departures. Take the other device on the target’s LAN immediately before isolation. Check the connection minute in each option. |
+| `logs.baseline-sample` | Select the clean sample with one service and three counts each within the inclusive tolerance around the expected rate. |
+| `hashes.change-window` | For the named file, use the last matching observation before the earliest mismatch and the time of that mismatch. |
+| `hashes.review-deadline` | Find the earliest check after a persistent edit. Compare the report time and signed margin with the deadline. |
+| `permissions.writer-class` | Determine which permission triplet applies to each applicant. Both the claimed class and its write bit must support the approval. |
+| `firewall.restrict-service` | Apply each proposed edit and evaluate an inbound packet for each listed service. Exactly the requested service must remain accessible. |
+| `capacity.installation-shortfall` | Find the single device below either minimum. Match its number and the complete set of insufficient resources. |
+
+**Switch log.** Use one dated, numbered log from one host with strictly increasing times.
+Begin with four clean samples like `8 type=web,web,web count=6,7,8`. Follow with link
+changes from an empty network, including one isolation. End with the AI label and switch
+observation for the same event and connected device. The recipes check that link. A person
+still has to judge what the observed activity suggests.
+
+**File checks.** Separate the three sections of a single terminal block with blank lines.
+Use `HH:MM  trusted copies` and increasing `HH:MM  check` headings. Print one or more
+`filename - digest` lines per heading with 64 lowercase hexadecimal digits per SHA-256 digest.
+A later return to the starting digest leaves the earliest mismatch unchanged. For a separate
+file, list ordered report times bracketing the edit and an explicit deadline. Use `on time`
+for zero margin, otherwise whole minutes early or late. Finish with a regular file listing
+and its group's complete roster. Owner permissions take precedence over membership.
+
+**Equipment tables.** Give four devices. Keep the three captions and column orders shown in the examples.
+The two endpoints in the introduction must have distinct inventory addresses. Use whole MB
+and percentages from 0 to 100. Equality meets a minimum. Each service needs a distinct name
+and a unique TCP or UDP destination port and protocol combination. Print the station’s broad
+inbound allow followed by a numbered denial covering the host. Options change one or both of
+the port and protocol fields. A retained wildcard can make an additional edit valid, so check
+both shared ports and shared protocols when designing distractors.
+
 ### Request sizes
 
 Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with four uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each ID one row and one option, in any order. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.
@@ -232,6 +271,32 @@ Mar 28 10:00:03 hub camera: visitor enters empty nursery alone
 | The visitor had permission because a staff badge was accepted. | Badge acceptance alone cannot establish the required escort. |
 
 Give the two camera observations distinct times. An alert alone cannot establish who entered or whether the visitor had an escort.
+
+### Shared sign-in history and rollout inventory
+
+Use the [synthetic examples](../../tests/test_verify_set2.py) for the exact prose, field names and option formats. Each question uses one shared exhibit, a one-paragraph stem and four distinct one-paragraph choices. The recipes in [set2.py](../../tools/apcy/verify/hooks/set2.py) read the exhibit afresh for each question. Changing a stem's conditions or adding a qualifier to a distractor requires a corresponding change in the recipe and tests.
+
+#### Sign-in records
+
+Give the inclusive normal hours, usual devices and addresses, interval length in seconds and usual upper bound on failures per account. Use `HH:MM:SS` throughout. Follow this paragraph with a single uncaptioned system log on one host and date. Number the rows from 1 in increasing time order. Print both policy lines, the failed-attempt summaries, the successful sign-ins and the access records. Each session number belongs to one success. Each administrator request precedes one recorded operation in that session. A restricted operation requires a grant.
+
+| Hook | Decision from the records |
+|---|---|
+| `logs.guessing-burst` | Compare four consecutive equal intervals for different accounts. Include the lower start time and exclude the upper one. Exactly one failure count must exceed the usual limit. Match the account and start time, such as `lee at 08:11:00`. |
+| `policy.password-history` | The rejected count includes the current password. Permit older choices, so the number of prior hashes must be exactly one less. Use whole numbers in ascending order. |
+| `logs.unusual-sign-in` | Match the account and time of the sole success outside the normal window. A late failure does not open a session. Keep hours in the exhibit so the student must recognize the warning sign. |
+| `logs.elevated-session` | Join the sign-in, grant and subsequent operation by session number. Match the owner and operation that required the grant. Even a granted session can perform a public operation without using elevated rights. |
+
+#### Software inventory
+
+Print the first fixed OS and App versions, then the table captioned `Installed software and use`, then the consequences of losing the alarm. Give each station a distinct name, positive whole versions, its network service scope and its job. The columns and rows may be reordered. The sole alarm must belong to the station named in the closing paragraph.
+
+| Hook | Decision from the inventory |
+|---|---|
+| `risk.crash-route` | Name two stations whose staff will open a damaged report. Give each station one option for a remote request and one for the report. A request requires public access and an affected OS. Opening the report requires an affected viewer for that route to work. |
+| `risk.reactivation` | Name a station with service off. Give one update per product in each plan. Each version must advance the installed one. Apply only updates scheduled before reactivation, retaining the installed version of a deferred component. Both versions must reach their respective fixes at startup. |
+
+The inventory can also support a qualitative risk assessment. A reviewer weighs how strongly hostile traffic and the consequences of losing an essential service support the proposed rating. Neither version check supplies that judgment.
 
 ## The helpers
 
