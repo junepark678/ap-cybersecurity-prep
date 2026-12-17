@@ -74,6 +74,6 @@ fingerprint:
 scenario: tour-booking-requests
 artifacts: [log]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.url-limit
 bank: exam
