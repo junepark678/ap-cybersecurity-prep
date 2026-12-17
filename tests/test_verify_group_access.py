@@ -125,3 +125,10 @@ def test_symbolic_command_uses_the_listing_and_rejects_ties():
 def test_unrelated_or_unsupported_commands(item):
     with pytest.raises(ChmodError):
         registry.lookup(OWNER)(item)
+
+
+def test_granting_owner_execute_is_not_retaining_it():
+    listing = (LISTING[0], LISTING[1].replace("rwxr-xr-x", "rw-r--r--"))
+    options = ("chmod u+x start.sh", *COMMANDS[1:])
+    with pytest.raises(ChmodError, match="already have execute"):
+        registry.lookup(OWNER)(sample(listing, options, TASK))

@@ -243,7 +243,9 @@ def owner_execute(item: ParsedItem) -> list[bool]:
     original = perm.decode(fields[0]).mode
     if not (original.group.read and original.others.read):
         raise perm.ChmodError("the listing must already permit group and other reads")
-    desired = (original.bits | 0o100) & ~0o011
+    if not original.owner.execute:
+        raise perm.ChmodError("the owner must already have execute permission to retain it")
+    desired = original.bits & ~0o011
     flags = []
     for option in item.options:
         command = re.fullmatch(r"chmod ([ugoa]+[=+-][rwx]+) " + re.escape(filename), option.text)
