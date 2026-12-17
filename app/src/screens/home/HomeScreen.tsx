@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Checkbox, Dialog, Pill, Separator, TextButton } from '../../components';
+import { Checkbox, Dialog, ExportButton, Pill, Separator, TextButton, type AttemptFile } from '../../components';
 import { t, text } from '../../text/catalogue';
 import type { AttemptRow, ExamCard, HomeModel, ProblemRow } from './model';
 import './Home.css';
@@ -19,8 +19,6 @@ export interface HomeActions {
   onChoose(examId: string): void;
   onResume(attemptId: string): void;
   onResults(attemptId: string): void;
-  /** Writes the attempt file; false when the record cannot be exported. */
-  onExport(attemptId: string): boolean;
   /** Deletes the record and its index entry; false when storage refused. */
   onDelete(attemptId: string): boolean;
   onImport(file: File): Promise<ImportOutcome>;
@@ -29,6 +27,7 @@ export interface HomeActions {
 
 export interface HomeProps extends HomeActions {
   model: HomeModel;
+  records: ReadonlyMap<string, { file?: AttemptFile; copies: AttemptFile[]; memoryOnly: boolean }>;
   storageAvailable: boolean;
   saveFailed: boolean;
   budgetWarning: boolean;
@@ -43,8 +42,7 @@ export interface HomeProps extends HomeActions {
 }
 
 type Dialogs =
-  | { kind: 'export'; id: string }
-  | { kind: 'delete'; id: string; which: string; acknowledged: boolean }
+  | { kind: 'delete'; remove: () => boolean; which: string; copies: AttemptFile[]; acknowledged: boolean }
   | { kind: 'replace'; message: string; replace: () => Promise<ImportOutcome> };
 
 const ACCEPT = '.json,application/json';
@@ -68,7 +66,7 @@ function Facts({ row }: { row: AttemptRow }) {
 export function HomeScreen(props: HomeProps) {
   const { model, notice, focus } = props;
   const [dialog, setDialog] = useState<Dialogs | null>(null);
-  const [importNotice, setImportNotice] = useState<HomeNotice | null>(null);
+  const [importNotice, setImportNotice] = useState<(HomeNotice & { memoryId?: string }) | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const targets = useRef(new Map<string, HTMLButtonElement>());
@@ -85,7 +83,7 @@ export function HomeScreen(props: HomeProps) {
     if (element) { element.focus(); setPendingFocus(null); }
   });
 
-  const shown = importNotice ?? notice;
+  const shown = importNotice?.memoryId && !props.records.get(importNotice.memoryId)?.memoryOnly ? notice : importNotice ?? notice;
   const rowFor = (id: string) => [...model.unfinished, ...model.exams.flatMap(exam => exam.finished)].find(row => row.id === id);
   const problemFor = (id: string) => model.problems.find(row => row.id === id);
   /** The sentence that names one record exactly: its form, its student and its attempt ID, as the row shows them. */
@@ -106,7 +104,8 @@ export function HomeScreen(props: HomeProps) {
     if (outcome.kind === 'confirm') { setDialog({ kind: 'replace', message: outcome.message, replace: outcome.replace }); return; }
     setDialog(null);
     if (outcome.kind === 'error') { setImportNotice({ tone: 'error', text: outcome.message }); return; }
-    setImportNotice({ tone: 'info', text: outcome.memoryOnly ? text.importDoneMemory : text.importDone });
+    setImportNotice(outcome.memoryOnly ? { tone: 'info', text: text.importDoneMemory, memoryId: outcome.id }
+      : { tone: 'info', text: text.importDone });
     setPendingFocus({ kind: 'attempt', id: outcome.id });
   }
   async function chooseFile(event: Event) {
@@ -117,26 +116,38 @@ export function HomeScreen(props: HomeProps) {
     setImportNotice(null);
     await settle(await props.onImport(chosen));
   }
-  function confirmDelete(id: string) {
-    const ok = props.onDelete(id);
+  function confirmDelete(remove: () => boolean) {
+    const ok = remove();
     setDialog(null);
     setImportNotice({ tone: ok ? 'info' : 'error', text: ok ? text.deleted : text.deleteFailed });
-    if (ok) setPendingFocus({ kind: 'heading' });
+    setPendingFocus({ kind: 'heading' });
   }
   function askDelete(id: string) {
     setImportNotice(null);
-    setDialog({ kind: 'delete', id, which: which(id), acknowledged: false });
+    // Capture this render's row and action together. A live list refresh
+    // must never retarget a confirmation that is already on screen.
+    setDialog({ kind: 'delete', remove: () => props.onDelete(id), which: which(id), copies: props.records.get(id)!.copies, acknowledged: false });
   }
 
   const opening = (label: string, onClick: () => void, id: string, variant: 'primary' | 'outlined' = 'primary') =>
     <Pill variant={variant} size="nav" disabled={props.busy} buttonRef={target(`attempt:${id}`)} aria-label={named(label, id)} onClick={onClick}>{label}</Pill>;
-  const exportAction = (id: string) =>
-    <TextButton variant="link" aria-label={named(text.exportAttempt, id)} onClick={() => { setImportNotice(null); setDialog({ kind: 'export', id }); }}>{text.exportAttempt}</TextButton>;
+  const exportAction = (id: string) => {
+    const file = props.records.get(id)?.file;
+    return file && <ExportButton file={file} label={named(text.exportAttempt, id)} onOpen={() => setImportNotice(null)} />;
+  };
   const deleteAction = (id: string) =>
     <TextButton variant="danger" aria-label={named(text.deleteAttempt, id)} onClick={() => askDelete(id)}>{text.deleteAttempt}</TextButton>;
-  const deleteCopies = (id: string) => (rowFor(id) ?? problemFor(id))?.conflicts ?? 0;
   const fileActions = (id: string) => <>{exportAction(id)}{deleteAction(id)}</>;
-  const notes = (row: AttemptRow | ProblemRow) => row.conflicts > 0 ? <p class="Attempt__note">{t('attemptConflicts', { count: row.conflicts })}</p> : null;
+  const notes = (row: AttemptRow | ProblemRow) => {
+    const { copies, memoryOnly } = props.records.get(row.id)!;
+    return <>
+      {memoryOnly && props.storageAvailable ? <p class="Attempt__note Attempt__note--save">{text.attemptMemoryOnly}</p> : null}
+      {copies.length ? <p class="Attempt__note">{text.attemptConflicts}</p> : null}
+      {copies.map(file => <div key={file.copy}>
+        <ExportButton file={file} onOpen={() => setImportNotice(null)} />
+      </div>)}
+    </>;
+  };
 
   const unfinishedRow = (row: AttemptRow) => <li class="Attempt" key={row.id} data-attempt={row.id}>
     <div class="Attempt__main">
@@ -250,26 +261,14 @@ export function HomeScreen(props: HomeProps) {
       </section>
     </main>
 
-    {dialog?.kind === 'export' ? <Dialog title={text.exportTitle} closeLabel={text.close} onClose={() => setDialog(null)} actions={<>
-      <Pill variant="secondary" size="nav" onClick={() => setDialog(null)}>{text.cancel}</Pill>
-      <Pill variant="primary" size="nav" onClick={() => {
-        const ok = props.onExport(dialog.id);
-        setDialog(null);
-        if (!ok) setImportNotice({ tone: 'error', text: text.exportUnavailable });
-      }}>{text.exportAttempt}</Pill>
-    </>}>
-      <p>{which(dialog.id)}</p>
-      <p>{text.exportPrivacy}</p>
-      <p>{text.exportWhere}</p>
-    </Dialog> : null}
-
     {dialog?.kind === 'delete' ? <Dialog title={text.deleteTitle} closeLabel={text.close} onClose={() => setDialog(null)} actions={<>
       <Pill variant="secondary" size="nav" onClick={() => setDialog(null)}>{text.cancel}</Pill>
-      <Pill variant="primary" size="nav" disabled={!dialog.acknowledged} onClick={() => confirmDelete(dialog.id)}>{text.deleteConfirm}</Pill>
+      <Pill variant="primary" size="nav" disabled={!dialog.acknowledged} onClick={() => confirmDelete(dialog.remove)}>{text.deleteConfirm}</Pill>
     </>}>
       <p>{dialog.which}</p>
       <p>{text.deleteEffect}</p>
-      {deleteCopies(dialog.id) ? <p class="Dialog__warning">{t('deleteConflicts', { count: deleteCopies(dialog.id) })}</p> : null}
+      {dialog.copies.length ? <p class="Dialog__warning">{text.deleteConflicts}</p> : null}
+      {dialog.copies.map(file => <p key={file.copy}>{t('unsavedCopy', { number: file.copy! })} {t('attemptWhich', { form: file.form, name: file.name, id: file.id })}</p>)}
       <Checkbox checked={dialog.acknowledged} onChange={acknowledged => setDialog({ ...dialog, acknowledged })}>{text.deleteAcknowledge}</Checkbox>
     </Dialog> : null}
 

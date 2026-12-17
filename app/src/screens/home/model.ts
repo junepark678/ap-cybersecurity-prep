@@ -127,11 +127,9 @@ export function describeProgress(progress: AttemptProgress | null): string {
 }
 
 /** True while a stored deadline is counting down: a started timed section, or a scheduled break before zero. */
-function clockRuns(snapshot: AttemptSnapshot): boolean {
-  const { sections, break: rest } = snapshot.attempt;
-  if (snapshot.phase.kind === 'finished') return false;
-  if ((['I', 'II'] as const).some(id => sections[id].status === 'running' && sections[id].timer.mode === 'deadline')) return true;
-  return sections.II.status === 'notStarted' && rest.deadline !== null && !rest.ended;
+function clockRuns(snapshot: AttemptSnapshot, progress: AttemptProgress): boolean {
+  return progress.kind === 'break' || (progress.kind === 'section' &&
+    snapshot.attempt.sections[progress.section].timer.mode === 'deadline');
 }
 
 const latestFirst = (a: { lastObserved: number; id: string }, b: { lastObserved: number; id: string }) =>
@@ -156,7 +154,8 @@ export function homeModel({ exams, entries, packages, failedExams = new Set(), n
     if (!entry.snapshot || !progress) {
       const examId = entry.snapshot?.attempt.examId ?? entry.examId;
       const reason = entry.status === 'examChanged' ? t('recordExamChanged', { exam: formOf(examId) })
-        : entry.status === 'unknownExam' ? (examId !== undefined && failedExams.has(examId) ? text.recordExamFailed : text.recordUnknownExam)
+        : entry.status === 'unknownExam' && examId !== undefined && failedExams.has(examId) ? text.recordExamFailed
+        : entry.status === 'unknownExam' ? (examId !== undefined && byId.has(examId) ? text.loadingExam : text.recordUnknownExam)
         : text.recordUnreadable;
       problems.push({ id: entry.id, form: formOf(examId), reason, conflicts, exportable: entry.status !== 'unreadable' || conflicts > 0 });
       continue;
@@ -166,7 +165,7 @@ export function homeModel({ exams, entries, packages, failedExams = new Set(), n
       id: entry.id, examId: attempt.examId, form: formOf(attempt.examId), name: attempt.studentName,
       timing: timingLabel(attempt.options), status: describeProgress(progress),
       lastObserved: attempt.lastObservedNow, lastActive: format(attempt.lastObservedNow),
-      finished: entry.snapshot.phase.kind === 'finished', clockRunning: clockRuns(entry.snapshot), conflicts
+      finished: entry.snapshot.phase.kind === 'finished', clockRunning: clockRuns(entry.snapshot, progress), conflicts
     });
   }
   rows.sort(latestFirst);

@@ -459,7 +459,7 @@ test('unreadable, changed and unmatched records are listed with their status and
   expect(Object.keys(await storedAttempts(page)).sort()).toEqual(['changed', 'stranger']);
 });
 
-test('home and setup work from the keyboard and focus returns where the student was', async ({ page, appUrl }) => {
+test('home and setup work from the keyboard and focus returns where the student was', async ({ page, appUrl, browserName }) => {
   await page.clock.setFixedTime(EPOCH);
   await openHome(page, appUrl);
   const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
@@ -484,6 +484,14 @@ test('home and setup work from the keyboard and focus returns where the student 
   await expect(s.practice).toBeFocused();
   await page.keyboard.press('Space');
   await expect(s.practice).not.toBeChecked();
+  if (browserName === 'chromium') {
+    await page.emulateMedia({ forcedColors: 'active' });
+    const contrastWith = (selector: string, pseudo: string) => page.locator(selector).evaluate((control, pseudo) => [
+      getComputedStyle(control).backgroundColor, getComputedStyle(control, pseudo).backgroundColor
+    ] as const, pseudo);
+    await expect.poll(async () => contrast(...await contrastWith('.Setup__radio:checked', '::before'))).toBeGreaterThanOrEqual(3);
+    await expect.poll(async () => contrast(...await contrastWith('.Setup__switch', '::after'))).toBeGreaterThanOrEqual(3);
+  }
   await page.keyboard.press('Tab');
   await expect(s.back).toBeFocused();
   await page.keyboard.press('Tab');

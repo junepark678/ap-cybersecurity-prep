@@ -39,6 +39,7 @@
   .Attempt { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px;
     padding: 16px 20px; border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); }
   .Attempt__main { flex: 1 1 420px; min-width: 0; }
+  .Attempt__main .TextButton { white-space: normal; overflow-wrap: anywhere; }
   .Attempt__form { margin: 0; font-size: var(--type-reading); font-weight: var(--weight-bold); line-height: 22px; }
   .Attempt__status { margin: 2px 0 0; font-size: var(--type-reading); font-weight: var(--weight-medium); line-height: 22px; }
   .Attempt--problem .Attempt__status { color: var(--colour-timer-warning); }

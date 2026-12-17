@@ -70,7 +70,7 @@ describe('the window session', () => {
     const { session, log } = open(storeWith(sitting('kept', 4, clock)), clock);
     expect(session.engine.getState()).toMatchObject({ phase: { kind: 'home' }, attempt: null });
     expect(session.exams.map(exam => exam.id)).toEqual(['fx-mini', 'fx-full']);
-    expect(session.attempts()).toEqual([{ id: 'kept', status: 'unknownExam', examId: 'fx-full', snapshot: undefined }]);
+    expect(session.attempts()).toMatchObject([{ id: 'kept', status: 'unknownExam', examId: 'fx-full', snapshot: undefined }]);
     await session.prepare();
     expect(log).toEqual(['fx-full']);
     const [row] = session.attempts();
@@ -127,7 +127,7 @@ describe('the window session', () => {
     h.send({ type: 'exitToHome', confirmed: true });
     const { session } = open(storeWith(h.engine.snapshot()), clock);
     await session.prepare();
-    expect(session.resume('test', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.resume('test', { examId: 'fx-full', examHash: fullEntry.hash, record: session.attempts()[0].identity })).toEqual({ ok: true });
     expect(session.engine.getState().phase).toEqual({ kind: 'question', section: 'II', index: 0 });
     session.dispose();
   });
@@ -136,11 +136,67 @@ describe('the window session', () => {
     const clock = new FakeClock();
     const { session } = open(storeWith(sitting('exact', 2, clock, full.pack, true)), clock);
     await session.prepare();
-    expect(session.resume('exact', { examId: 'fx-full', examHash: 'f'.repeat(64) })).toEqual({ ok: false, reason: 'wrongPhase' });
-    expect(session.resume('exact', { examId: 'fx-mini', examHash: fullEntry.hash })).toEqual({ ok: false, reason: 'wrongPhase' });
+    const record = session.attempts()[0].identity;
+    expect(session.resume('exact', { examId: 'fx-full', examHash: 'f'.repeat(64), record })).toEqual({ ok: false, reason: 'wrongPhase' });
+    expect(session.resume('exact', { examId: 'fx-mini', examHash: fullEntry.hash, record })).toEqual({ ok: false, reason: 'wrongPhase' });
     expect(session.engine.getState().phase.kind).toBe('home');
-    expect(session.resume('exact', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.resume('exact', { examId: 'fx-full', examHash: fullEntry.hash, record })).toEqual({ ok: true });
     expect(session.engine.getState().attempt?.id).toBe('exact');
+    session.dispose();
+  });
+
+  it.each(['legacy', 'saved'])('rejects a replaced %s row before Resume and Delete, even without a storage event', async kind => {
+    const source = local();
+    const key = 'apcy:v1:attempt:test';
+    const wrap = (snapshot: Snapshot, digit: string) => JSON.stringify(kind === 'legacy' ? snapshot :
+      { revision: 5, writerId: 'same', recordId: digit.repeat(32), snapshot });
+    source.raw.set(key, wrap(sitting('test', 1), 'a'));
+    const { session } = open(createLocalStorage(source));
+    await session.prepare();
+    const [row] = session.attempts();
+    const replacement = wrap(sitting('test', kind === 'legacy' ? 2 : 1), 'b');
+    source.raw.set(key, replacement);
+    expect(session.resume('test', { examId: fullEntry.id, examHash: fullEntry.hash, record: row.identity }).ok).toBe(false);
+    expect(session.deleteAttempt(row.identity)).toBe(false);
+    expect(session.engine.getState().phase.kind).toBe('home');
+    expect(source.getItem(key)).toBe(replacement);
+    session.dispose();
+  });
+
+  it('follows newer progress within one lifetime for Resume but requires fresh consent to delete', async () => {
+    const store = storeWith(sitting('test', 1));
+    const { session, downloads } = open(store);
+    await session.prepare();
+    const [row] = session.attempts();
+    expect(store.write(sitting('test', 2))).toEqual({ ok: true });
+    row.file!.download();
+    expect(JSON.parse(downloads[0])).toMatchObject({ revision: 1, snapshot: { phase: { index: 1 } } });
+    expect(session.deleteAttempt(row.identity)).toBe(false);
+    expect(session.resume('test', { examId: fullEntry.id, examHash: fullEntry.hash, record: row.identity }).ok).toBe(true);
+    expect(session.engine.getState().phase).toMatchObject({ kind: 'question', index: 2 });
+    session.dispose();
+  });
+
+  it.each(['before request', 'while loading'])('checks Results identity %s and leaves a replacement untouched', async when => {
+    const { record } = finished();
+    const store = storeWith(record);
+    const { loader, log, released } = loaderOf();
+    const { session } = open(store, new FakeClock(), { loader });
+    await session.prepare();
+    const [row] = session.attempts();
+    const replace = () => {
+      expect(store.reset('test', row.identity.raw!)).toEqual({ ok: true });
+      expect(store.write(when === 'before request' ? sitting('test', 1) : record)).toEqual({ ok: true });
+    };
+    const load = loader.answers;
+    if (when === 'before request') replace();
+    else loader.answers = exam => { replace(); return load(exam); };
+    expect(await session.openResults('test', { examId: fullEntry.id, examHash: fullEntry.hash, record: row.identity }))
+      .toMatchObject({ ok: false });
+    expect(log).toEqual(when === 'before request' ? ['fx-full'] : ['fx-full', 'fx-full/answers']);
+    expect(released).toEqual(when === 'before request' ? [] : ['fx-full']);
+    expect(store.inspect('test')).toMatchObject({ stamp: { revision: 1 } });
+    expect(session.engine.getState().phase.kind).toBe('home');
     session.dispose();
   });
 
@@ -160,7 +216,7 @@ describe('the window session', () => {
     if (state === 'Results') owner.send({ type: 'openResults', answers: full.answers });
     saves.flush();
     const saved = source.getItem('apcy:v1:attempt:test');
-    expect(session.resume('test', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: false, reason: 'wrongPhase' });
+    expect(session.resume('test', { examId: 'fx-full', examHash: fullEntry.hash, record: listed.identity })).toEqual({ ok: false, reason: 'wrongPhase' });
     expect(source.getItem('apcy:v1:attempt:test')).toBe(saved);
     saves.visibilityLost();
     expect(owner.engine.getState().readOnly).toBe(false);
@@ -175,13 +231,13 @@ describe('the window session', () => {
     const { session } = open(storeWith(record), clock);
     await session.prepare();
     clock.advance((left - 290) * 1000);
-    expect(session.resume('late', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.resume('late', { examId: 'fx-full', examHash: fullEntry.hash, record: session.attempts()[0].identity })).toEqual({ ok: true });
     expect(session.engine.getState().attempt!.sections.I.remainingSeconds).toBe(290);
     expect(session.takeRestoreWarning()).toBe(true);
     expect(session.takeRestoreWarning()).toBe(false);
     session.engine.dispatch({ type: 'exitToHome', confirmed: true });
     clock.advance(5_000);
-    expect(session.resume('late', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.resume('late', { examId: 'fx-full', examHash: fullEntry.hash, record: session.attempts()[0].identity })).toEqual({ ok: true });
     expect(session.takeRestoreWarning()).toBe(false);
     session.dispose();
   });
@@ -193,8 +249,7 @@ describe('the window session', () => {
     const stranger = sitting('stranger', 2, clock, { ...full.pack, exam: 'exam-9' });
     const { session, downloads } = open(storeWith(changed, stranger), clock);
     await session.prepare();
-    expect(session.exportAttempt('changed')).toBe(true);
-    expect(session.exportAttempt('stranger')).toBe(true);
+    for (const row of session.attempts()) row.file!.download();
     const [first, second] = downloads.map(json => JSON.parse(json));
     expect(first).toMatchObject({ examId: 'fx-full', examHash: 'f'.repeat(64), snapshot: { attempt: { id: 'changed' } } });
     expect(second).toMatchObject({ examId: 'exam-9', snapshot: { attempt: { id: 'stranger', studentName: 'Robin' } } });
@@ -215,18 +270,46 @@ describe('the window session', () => {
     first.saves.flush();
     const second = open(createLocalStorage(source), clock, ids()).session;
     await second.prepare();
-    expect(second.resume('copy', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(second.resume('copy', { examId: 'fx-full', examHash: fullEntry.hash, record: second.attempts()[0].identity })).toEqual({ ok: true });
     first.engine.dispatch({ type: 'goToQuestion', index: 3 });
     first.saves.flush();
     expect(first.engine.getState().readOnly).toBe(true);
     second.engine.dispatch({ type: 'exitToHome', confirmed: true });
-    expect(second.deleteAttempt('copy')).toBe(true);
+    expect(second.deleteAttempt(second.attempts()[0].identity)).toBe(true);
     first.engine.dispatch({ type: 'exitToHome', confirmed: true });
     expect(first.attempts()).toEqual([expect.objectContaining({ id: 'copy', status: 'unreadable', conflicts: 1, examId: 'fx-full' })]);
-    expect(first.exportAttempt('copy')).toBe(true);
+    expect(first.attempts()[0].file).toBeUndefined();
+    first.attempts()[0].copies[0].download();
     expect(JSON.parse(kept[0]).snapshot.phase).toMatchObject({ section: 'I', index: 3 });
     first.dispose();
     second.dispose();
+  });
+
+  it('offers all preserved copies in order after repeated takeovers, separately from the owner', async () => {
+    const source = local();
+    const store = createLocalStorage(source);
+    expect(store.write(sitting('test', 0)).ok).toBe(true);
+    const { session, downloads } = open(store);
+    const other = open(createLocalStorage(source)).session;
+    await Promise.all([session.prepare(), other.prepare()]);
+    expect(session.resume('test').ok).toBe(true);
+    for (const option of ['A', 'B'] as const) {
+      expect(session.engine.dispatch({ type: 'selectOption', question: 1, option }).ok).toBe(true);
+      expect(other.resume('test').ok).toBe(true);
+      expect(other.engine.dispatch({ type: 'exitToHome', confirmed: true }).ok).toBe(true);
+      session.saves.visibilityLost();
+      expect(session.engine.getState().readOnly).toBe(true);
+      expect(session.continueHere().ok).toBe(true);
+    }
+    expect(session.engine.dispatch({ type: 'exitToHome', confirmed: true }).ok).toBe(true);
+    const [row] = session.attempts();
+    expect(row.copies.map(copy => copy.copy)).toEqual([1, 2]);
+    for (const copy of row.copies) copy.download();
+    expect(downloads).toEqual(session.saves.exportConflicts('test'));
+    row.file!.download();
+    expect(downloads.map(json => JSON.parse(json).snapshot.attempt.questions[1].selected)).toEqual(['A', 'B', null]);
+    session.dispose();
+    other.dispose();
   });
 
   it('lists unreadable, changed and unmatched records and refuses to open them', async () => {
@@ -238,7 +321,8 @@ describe('the window session', () => {
     const raw = new Map<string, string>([['apcy:v1:attempt:broken', '{not json']]);
     const original = store.list.bind(store);
     store.list = () => [...original(), 'broken'].sort();
-    store.inspect = (inspect => (id: string) => raw.has('apcy:v1:attempt:' + id) ? { status: 'unreadable' as const } : inspect(id))(store.inspect.bind(store));
+    store.inspect = (inspect => (id: string) => raw.has('apcy:v1:attempt:' + id)
+      ? { status: 'unreadable' as const, raw: raw.get('apcy:v1:attempt:' + id)! } : inspect(id))(store.inspect.bind(store));
     const { session } = open(store, clock);
     await session.prepare();
     const rows = Object.fromEntries(session.attempts().map(row => [row.id, [row.status, row.examId]]));
@@ -288,8 +372,9 @@ describe('the window session', () => {
     const { record } = finished(clock);
     const { session, store, downloads } = open(storeWith(record), clock);
     await session.prepare();
-    expect(session.exportAttempt('test')).toBe(true);
-    expect(session.deleteAttempt('test')).toBe(true);
+    const [listed] = session.attempts();
+    listed.file!.download();
+    expect(session.deleteAttempt(listed.identity)).toBe(true);
     expect(store.list()).toEqual([]);
     expect(session.attempts()).toEqual([]);
     expect(await session.importAttempt(downloads[0])).toEqual({ kind: 'done', id: 'test', memoryOnly: false });
@@ -303,7 +388,7 @@ describe('the window session', () => {
     const clock = new FakeClock();
     const { session, store, downloads } = open(storeWith(sitting('same', 1, clock, full.pack, true)), clock);
     await session.prepare();
-    session.exportAttempt('same');
+    session.attempts()[0].file!.download();
     expect(await session.importAttempt(downloads[0])).toEqual({ kind: 'error', message: 'This file does not have a newer revision than the saved attempt.' });
     const file = JSON.parse(downloads[0]);
     file.revision += 1;

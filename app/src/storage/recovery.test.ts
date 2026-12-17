@@ -17,6 +17,45 @@ function sitting(source = local(), clock = new FakeClock()) {
 
 afterEach(() => vi.useRealTimers());
 
+it.each(['unreadable', 'legacy', 'saved', 'failed'])('checks the exact %s record again at removal', kind => {
+  const a = sitting();
+  const record = sessionFixtures(full.pack).sectionI;
+  record.attempt!.id = 'test';
+  if (kind === 'unreadable') a.source.raw.set(key, '{');
+  if (kind === 'legacy') a.source.raw.set(key, JSON.stringify(record));
+  if (kind === 'saved') a.store.write(record);
+  if (kind === 'failed') {
+    a.source.setItem.mockImplementation(quota);
+    a.start();
+    a.send({ type: 'exitToHome', confirmed: true });
+    expect(a.saves.hasFailures()).toBe(true);
+  }
+  const { identity } = a.saves.record('test');
+  const replacement = JSON.stringify({ revision: 1, writerId: 'new', recordId: 'c'.repeat(32), snapshot: record });
+  const remove = a.store.reset;
+  a.store.reset = (...args) => {
+    a.source.raw.set(key, replacement);
+    return remove(...args);
+  };
+  expect(a.saves.reset('test', identity)).toEqual({ ok: false, error: 'superseded' });
+  expect(a.source.getItem(key)).toBe(replacement);
+  expect(a.saves.hasFailures()).toBe(kind === 'failed');
+});
+
+it('refuses takeover after an identical reset and import with a new record id', () => {
+  const a = sitting();
+  a.start();
+  const other = sitting(a.source);
+  const file = other.saves.exportAttempt('test')!;
+  expect(other.saves.reset('test').ok).toBe(true);
+  expect(other.saves.importAttempt(file).ok).toBe(true);
+  const replacement = a.source.getItem(key);
+  a.saves.visibilityLost();
+  expect(a.saves.continueHere().ok).toBe(false);
+  expect(a.engine.getState().readOnly).toBe(true);
+  expect(a.source.getItem(key)).toBe(replacement);
+});
+
 it('rejects missing readback and failed cleanup before the first attempt', () => {
   const source = local();
   expect(probeLocalStorage(() => ({ ...source, getItem: () => null }))).toBeNull();

@@ -54,6 +54,18 @@
   .Setup__switch:disabled { cursor: default; opacity: 0.55; }
   .Setup__switch:disabled + label { cursor: default; }
 
+  @media (forced-colors: active) {
+    .Setup__radio, .Setup__switch { forced-color-adjust: none; }
+    .Setup__radio { background: Canvas; border-color: CanvasText; }
+    .Setup__radio:checked { border-color: Highlight; }
+    .Setup__radio::before { background: Highlight; }
+    .Setup__switch { background: CanvasText; }
+    .Setup__switch::after { background: Canvas; }
+    .Setup__switch:checked { background: Highlight; }
+    .Setup__switch:checked::after { background: HighlightText; }
+    .Setup__switch:disabled { background: GrayText; opacity: 1; }
+  }
+
   .Setup__fixed { margin: 0 0 8px; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
   .Setup__actions { display: flex; justify-content: space-between; gap: 16px; margin-top: 32px; }
 }

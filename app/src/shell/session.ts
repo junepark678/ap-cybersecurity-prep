@@ -1,8 +1,11 @@
 import { createEngine, type AttemptSnapshot, type Engine, type QuestionPackage, type Result } from '../engine';
 import { createExamDataLoader, type ExamDataLoader } from '../content/loader';
+import { formTitle } from '../content/exam-catalogue';
+import type { AttemptFile } from '../components';
 import type { CatalogueEntry } from '../content/types';
 import {
-  attachStorage, browserDependencies, createLocalStorage, downloadAttempt, type AttemptStore, type SaveStatus
+  attachStorage, browserDependencies, createLocalStorage, downloadAttempt, sameRecord,
+  type AttemptStore, type RecordIdentity, type SaveStatus
 } from '../storage';
 import { text } from '../text/catalogue';
 
@@ -11,6 +14,10 @@ type Binding = ReturnType<typeof attachStorage>;
 /** One row of the attempt history, as home lists it: the binding's status and, when ready, the validated record. */
 export interface AttemptListing {
   id: string;
+  identity: RecordIdentity;
+  memoryOnly: boolean;
+  file?: AttemptFile;
+  copies: AttemptFile[];
   status: 'ready' | 'unreadable' | 'unknownExam' | 'examChanged';
   snapshot?: NonNullable<ReturnType<Binding['read']>>;
   examId?: string;
@@ -26,7 +33,7 @@ export type ImportResult =
 export type ReturnFocus = { kind: 'choose'; id: string } | { kind: 'attempt'; id: string } | null;
 
 /** The record Home listed: Resume and Results open exactly this attempt of exactly this exam build, or nothing. */
-export interface AttemptIdentity { examId: string; examHash: string }
+export interface AttemptIdentity { examId: string; examHash: string; record: RecordIdentity }
 
 export interface SessionHost {
   store?: AttemptStore;
@@ -52,7 +59,7 @@ export interface WindowSession {
   examErrors: ReadonlyMap<string, string>;
   entry(examId: string): CatalogueEntry | undefined;
   questions(examId: string): QuestionPackage | undefined;
-  /** The last status the binding reported, or null before any save. */
+  /** Outstanding failures take priority over a successful save of another attempt. */
   saveStatus(): SaveStatus | null;
   /** The control home should focus next, set as a sitting or setup returns home. */
   returnFocus(): ReturnFocus;
@@ -73,14 +80,13 @@ export interface WindowSession {
    */
   takeRestoreWarning(): boolean;
   openResults(id: string, expected?: AttemptIdentity): Promise<{ ok: true } | { ok: false; detail: string }>;
-  exportAttempt(id: string): boolean;
-  deleteAttempt(id: string): boolean;
+  recoveryFiles(id: string): AttemptFile[];
+  deleteAttempt(identity: RecordIdentity): boolean;
   importAttempt(json: string): Promise<ImportResult>;
   continueHere(): Result;
   dispose(): void;
 }
 
-const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const describe = (error: unknown) => error instanceof Error ? error.message : String(error);
 
 export function createWindowSession(catalogue: readonly CatalogueEntry[], host: SessionHost = {}): WindowSession {
@@ -108,9 +114,12 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     const attempt = engine.getState().attempt;
     focus = from.kind === 'setup' ? { kind: 'choose', id: from.examId } : attempt ? { kind: 'attempt', id: attempt.id } : null;
   });
-  // Another window's writes change what home lists; the binding handles ownership on its own.
-  const storageChanged = () => notify();
-  if (typeof window !== 'undefined') window.addEventListener('storage', storageChanged);
+  // The binding watches ownership. Home also needs the questions for a
+  // previously unseen exam when another window creates its first record.
+  const unwatch = store.watch?.(id => {
+    notify();
+    void prepare(id === null ? saves.list() : [id]);
+  });
 
   function release() {
     if (answersFor) loader.releaseAnswers(answersFor);
@@ -135,35 +144,36 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     return request;
   }
 
-  /** The exam a stored record names, read without validation: only to decide which questions to load. */
-  function examIdOf(id: string): string | undefined {
-    const pending = saves.read(id);
-    if (pending) return pending.attempt.examId;
-    const raw = store.inspect(id);
-    const attempt = raw.status === 'ready' ? raw.snapshot.attempt : null;
-    if (isObject(attempt) && typeof attempt.examId === 'string') return attempt.examId;
-    // A superseded copy outlives a record another window removed; it still names its exam.
-    const copies = saves.exportConflicts(id);
-    const copy = copies[copies.length - 1];
-    if (copy === undefined) return undefined;
-    try {
-      const examId = (JSON.parse(copy) as { examId?: unknown }).examId;
-      return typeof examId === 'string' ? examId : undefined;
-    } catch { return undefined; }
+  function attemptFile({ id, examId, studentName }: AttemptSnapshot['attempt'], json: () => string, copy?: number): AttemptFile {
+    const exam = entry(examId);
+    return { id, examId, form: exam ? formTitle(exam) : text.recordUnknownForm, name: studentName, copy, download: () => download(json()) };
   }
 
-  async function prepare() {
-    const wanted = new Set(saves.list().map(examIdOf).filter((id): id is string => id !== undefined));
+  function recoveryFiles(id: string) {
+    // These are our own immutable portable files, created when a save lost ownership.
+    return saves.exportConflicts(id).map((json, index) => {
+      const { snapshot } = JSON.parse(json) as { snapshot: AttemptSnapshot };
+      return attemptFile(snapshot.attempt, () => json, index + 1);
+    });
+  }
+
+  async function prepare(ids = saves.list()) {
+    const wanted = new Set<string>();
+    for (const id of ids) {
+      const { checked } = saves.record(id);
+      if (checked.status !== 'unreadable') wanted.add(checked.snapshot.attempt.examId);
+    }
     await Promise.all([...wanted].map(id => entry(id)).filter((exam): exam is CatalogueEntry => !!exam && !packages.has(exam.id))
       .map(exam => ensureQuestions(exam).catch(() => undefined)));
   }
 
   /** The resume guard: the same attempt id, a catalogue build whose questions are loaded, and the identity Home showed. */
   function sameAttempt(id: string, expected: AttemptIdentity | undefined, finished: boolean) {
-    return ({ attempt, phase }: AttemptSnapshot) => {
+    return ({ attempt, phase }: AttemptSnapshot, identity: RecordIdentity) => {
       const exam = entry(attempt.examId);
       return attempt.id === id && (phase.kind === 'finished') === finished && !!exam && exam.hash === attempt.examHash &&
-        packages.has(exam.id) && (!expected || (expected.examId === attempt.examId && expected.examHash === attempt.examHash));
+        packages.has(exam.id) && (!expected || (expected.examId === attempt.examId && expected.examHash === attempt.examHash &&
+          sameRecord(expected.record, identity)));
     };
   }
 
@@ -191,35 +201,47 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     engine, saves, exams, examErrors, storageAvailable: store.available,
     entry,
     questions: examId => packages.get(examId),
-    saveStatus: () => status,
+    saveStatus: () => !store.available ? 'unavailable' : saves.hasFailures() ? 'failed'
+      : status === 'failed' || status === 'unavailable' ? null : status,
     returnFocus: () => focus,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     ensureQuestions,
     prepare,
-    attempts: () => saves.entries().map(row => {
-      const snapshot = row.status === 'ready' ? saves.read(row.id) ?? undefined : undefined;
-      const status = row.status === 'ready' && !snapshot ? 'unreadable' : row.status;
-      return { ...row, status, snapshot, examId: snapshot?.attempt.examId ?? examIdOf(row.id) };
+    attempts: () => saves.list().map(id => {
+      const { identity, checked, file, memory } = saves.record(id);
+      const copies = recoveryFiles(id);
+      const attempt = checked.status === 'unreadable' ? undefined : checked.snapshot.attempt;
+      return {
+        id, identity, status: checked.status, snapshot: checked.status === 'ready' ? checked.snapshot : undefined,
+        examId: attempt?.examId ?? copies[copies.length - 1]?.examId, file: attempt && file ? attemptFile(attempt, file) : undefined,
+        copies, conflicts: copies.length, memoryOnly: memory
+      };
     }),
     resume,
     takeRestoreWarning() { const value = restoreWarning; restoreWarning = false; return value; },
     async openResults(id, expected) {
-      const examId = saves.read(id)?.attempt.examId;
-      const exam = examId === undefined ? undefined : entry(examId);
-      if (!exam) return { ok: false, detail: text.recordUnknownExam };
+      const { checked, identity } = saves.record(id);
+      const invalid = () => {
+        notify();
+        return { ok: false, detail: text.openInvalid } as const;
+      };
+      if (checked.status !== 'ready') return invalid();
+      const { examId, examHash } = checked.snapshot.attempt;
+      const exam = entry(examId);
+      const eligible = sameAttempt(id, expected ?? { examId, examHash, record: identity }, true);
+      // No answers request until the displayed finished record has been checked.
+      if (!exam || engine.getState().phase.kind !== 'home' || !eligible(checked.snapshot, identity)) return invalid();
       let answers;
       try {
-        await ensureQuestions(exam);
         answers = await loader.answers(exam);
       } catch (error) {
         loader.releaseAnswers(exam);
         return { ok: false, detail: describe(error) };
       }
       // Restore the finished record, then rebuild every score from the validated answers (B3.1 results ruling).
-      if (engine.getState().phase.kind !== 'home' || !saves.resume(id, sameAttempt(id, expected, true)).ok) {
+      if (engine.getState().phase.kind !== 'home' || !saves.resume(id, eligible).ok) {
         loader.releaseAnswers(exam);
-        notify();
-        return { ok: false, detail: text.openInvalid };
+        return invalid();
       }
       answersFor = exam;
       const opened = engine.dispatch({ type: 'openResults', answers });
@@ -231,14 +253,9 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       }
       return { ok: true };
     },
-    exportAttempt(id) {
-      const json = saves.exportAttempt(id);
-      if (json === null) return false;
-      download(json);
-      return true;
-    },
-    deleteAttempt(id) {
-      const result = saves.reset(id);
+    recoveryFiles,
+    deleteAttempt(identity) {
+      const result = saves.reset(identity.id, identity);
       notify();
       return result.ok;
     },
@@ -255,7 +272,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     continueHere: () => saves.continueHere(),
     dispose() {
       offPhase();
-      if (typeof window !== 'undefined') window.removeEventListener('storage', storageChanged);
+      unwatch?.();
       release();
       saves.dispose();
       listeners.clear();

@@ -65,6 +65,16 @@ describe('where a stored attempt stands (DEC-29 and the B3.1 exit ruling)', () =
     expect(preview(untimed, FIXTURE_EPOCH + 500 * minute)).toEqual({ kind: 'section', section: 'I', remainingSeconds: null });
   });
 
+  it('warns only for clocks still running after reconciliation, including a newly started break', () => {
+    const entries = [record('first', [begin]), record('second', [begin, endSection, skip])].map(ready);
+    const deadline = FIXTURE_EPOCH + full.pack.section1.minutes * minute;
+    const warnings = (now: number) => homeModel({ exams: [fullEntry], entries, packages, now })
+      .unfinished.filter(row => row.clockRunning).map(row => row.id);
+    expect(warnings(FIXTURE_EPOCH)).toEqual(['first', 'second']);
+    expect(warnings(deadline + 4 * minute)).toEqual(['first']);
+    expect(warnings(deadline + 10 * minute)).toEqual([]);
+  });
+
   it('formats clocks as DEC-22 does', () => {
     expect([formatClock(5400), formatClock(3600), formatClock(3599), formatClock(7), formatClock(0)]).toEqual(['90:00', '60:00', '59:59', '0:07', '0:00']);
   });

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { Pill } from '../../components';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { ExportButton, Pill, type AttemptFile } from '../../components';
 import { text } from '../../text/catalogue';
 import './ReadOnlyNotice.css';
 
@@ -13,7 +13,7 @@ function returnFocus(previous: Element | null) {
     previous.focus();
     if (document.activeElement === previous) return;
   }
-  const region = document.querySelector<HTMLElement>('.ExamFrame__content, .SectionIntro, .BreakScreen, .Interim');
+  const region = document.querySelector<HTMLElement>('.ExamFrame__content, .SectionIntro, .BreakScreen__heading, .Interim');
   if (!region) return;
   if (!region.hasAttribute('tabindex')) region.setAttribute('tabindex', '-1');
   region.focus();
@@ -24,31 +24,32 @@ function returnFocus(previous: Element | null) {
  * screen, read-only, until the student chooses Continue here, which has the storage binding claim the newest record
  * and clear the flag. A refused claim leaves the window read-only and says so.
  *
- * Focus: when the notice appears, focus moves to Continue here, the one thing this window can still do, so a
- * keyboard or screen-reader user is not left on a control that silently does nothing. After a successful claim the
- * notice unmounts and focus returns to where the student was, or to the screen's content (`returnFocus`).
+ * Keep the focus target across the inert time-up frame. Restore it only after
+ * the interactive destination has mounted, even if the phase changed.
  */
-export function ReadOnlyNotice({ onContinue }: { onContinue: () => boolean }) {
+export function ReadOnlyNotice({ readOnly, transitioning, copies, onContinue }: {
+  readOnly: boolean; transitioning?: boolean; copies: AttemptFile[]; onContinue: () => boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const previous = useRef<Element | null>(null);
-  const claimed = useRef(false);
-  useEffect(() => {
-    previous.current = document.activeElement;
-    button.current?.focus();
-    return () => {
-      // Runs as the notice leaves: only a successful claim removes it while the sitting stays on screen. The
-      // restored screen finishes drawing first, since the claim may have moved the sitting to another question.
-      const target = previous.current;
-      if (claimed.current) queueMicrotask(() => returnFocus(target));
-    };
-  }, []);
+  useLayoutEffect(() => {
+    if (transitioning) return;
+    if (readOnly) {
+      previous.current ??= document.activeElement;
+      button.current?.focus();
+    } else if (previous.current) {
+      returnFocus(previous.current);
+      previous.current = null;
+      setFailed(false);
+    }
+  }, [readOnly, transitioning]);
+  if (!readOnly || transitioning) return null;
   return <div class="ReadOnlyNotice" role="alert">
-    <p class="ReadOnlyNotice__text">{failed ? text.continueFailed : text.readOnlyNotice}</p>
-    <Pill variant="attention" size="nav" buttonRef={button} onClick={() => {
-      const ok = onContinue();
-      claimed.current = ok;
-      setFailed(!ok);
-    }}>{text.continueHere}</Pill>
+    <div class="ReadOnlyNotice__text">
+      <p>{failed ? text.continueFailed : text.readOnlyNotice}</p>
+      {copies.map(file => <div key={file.copy}><ExportButton file={file} /></div>)}
+    </div>
+    <Pill variant="attention" size="nav" buttonRef={button} onClick={() => setFailed(!onContinue())}>{text.continueHere}</Pill>
   </div>;
 }

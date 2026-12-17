@@ -118,7 +118,9 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
     ? { ...model, timer: { ...model.timer, noticeOpen: false } } : model;
   useTimerShortcut(engine, questions, !!model && !ended && !readOnly);
   const onCommand = (command: Command) => { dispatch(command); };
-  const notice = readOnly && !ended ? <ReadOnlyNotice onContinue={() => session.continueHere().ok} /> : undefined;
+  const notice = <ReadOnlyNotice readOnly={readOnly} transitioning={!!ended}
+    copies={readOnly ? session.recoveryFiles(engine.getState().attempt!.id) : []}
+    onContinue={() => session.continueHere().ok} />;
   const blocks = model ? sectionDirections(questions, model.section) : [];
   const overlay = directions.open ? <DirectionsScrim onPress={directions.close} />
     : ending.open && earlyEnd ? <EarlyEndDialog model={earlyEnd} onCancel={ending.close}
@@ -159,14 +161,10 @@ function useSessionVersion(session: WindowSession): number {
 
 const resumeReasons: Partial<Record<string, keyof typeof text>> = { readOnly: 'openReadOnly', sectionLocked: 'openLocked', wrongPhase: 'openChanged' };
 
-/** Home (S0): the history from the storage binding, the exam cards, and every action home offers. */
-function Home({ session }: { session: WindowSession }) {
+/** Home and Setup share the same deadline reconciliation, including while Setup stays open. */
+function useHistory(session: WindowSession) {
   const version = useSessionVersion(session);
   const [now, setNow] = useState(() => Date.now());
-  const [notice, setNotice] = useState<HomeNotice | null>(null);
-  const [loadingExam, setLoadingExam] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [focus, setFocus] = useState<HomeFocus>(() => session.returnFocus());
   useEffect(() => {
     const handle = setInterval(() => setNow(Date.now()), HOME_TICK_MS);
     return () => clearInterval(handle);
@@ -175,12 +173,24 @@ function Home({ session }: { session: WindowSession }) {
   const model = useMemo(() => homeModel({
     exams: session.exams, entries, packages: id => session.questions(id), failedExams: new Set(session.examErrors.keys()), now: Math.max(now, Date.now())
   }), [session, entries, now]);
+  return { version, entries, model };
+}
+
+/** Home (S0): the history from the storage binding, the exam cards, and every action home offers. */
+function Home({ session }: { session: WindowSession }) {
+  const { version, entries, model } = useHistory(session);
+  const byId = useMemo(() => new Map(entries.map(row => [row.id, row])), [entries]);
+  const [notice, setNotice] = useState<HomeNotice | null>(null);
+  const [loadingExam, setLoadingExam] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [focus, setFocus] = useState<HomeFocus>(() => session.returnFocus());
   const usage = useMemo(() => session.saves.usage(), [session, version]);
   const examErrors = Object.fromEntries([...session.examErrors].map(([id, detail]) => [id, t('examLoadFailed', { detail })]));
   /** The exam build Home showed for a row, so Resume and Results open that record and no other. */
   const identity = (id: string): AttemptIdentity | undefined => {
-    const attempt = entries.find(entry => entry.id === id)?.snapshot?.attempt;
-    return attempt && { examId: attempt.examId, examHash: attempt.examHash };
+    const row = byId.get(id);
+    const attempt = row?.snapshot?.attempt;
+    return row && attempt && { examId: attempt.examId, examHash: attempt.examHash, record: row.identity };
   };
 
   function choose(examId: string) {
@@ -222,19 +232,18 @@ function Home({ session }: { session: WindowSession }) {
     budgetWarning={!!usage && (usage.overBudget || usage.largeAttempts.length > 0)}
     notice={notice} loadingExam={loadingExam} examErrors={examErrors} busy={busy} focus={focus}
     onChoose={choose} onResume={resume} onResults={results}
-    onExport={id => session.exportAttempt(id)} onDelete={id => session.deleteAttempt(id)}
+    records={byId} onDelete={id => session.deleteAttempt(byId.get(id)!.identity)}
     onImport={importFile} onRetrySave={() => session.saves.flush()} />;
 }
 
 /** Setup (S1) for the exam the engine opened it for. */
 function Setup({ session, examId }: { session: WindowSession; examId: string }) {
-  useSessionVersion(session);
+  const { model } = useHistory(session);
   const exam = session.entry(examId);
   const pack = session.questions(examId);
   const dispatch = useDispatch();
   if (!exam || !pack) return <main class="Pending"><p>{text.screenPending}</p></main>;
-  const running = homeModel({ exams: [exam], entries: session.attempts(), packages: id => session.questions(id), now: Date.now() })
-    .unfinished.some(row => row.examId === examId && row.clockRunning);
+  const running = model.unfinished.some(row => row.examId === examId && row.clockRunning);
   return <SetupScreen title={formTitle(exam)} pack={pack} storageAvailable={session.storageAvailable} earlierRunning={running}
     onBack={() => dispatch({ type: 'cancelSetup' })}
     onBegin={(studentName, options) => dispatch({ type: 'startAttempt', studentName, options })} />;
@@ -257,7 +266,8 @@ function Screens({ session }: { session: WindowSession }) {
     return <SittingScreen key={attemptId} questions={questions} session={session} />;
   }
   return <InterimScreen phase={phase} onCommand={(command: Command) => { dispatch(command); }}
-    notice={readOnly ? <ReadOnlyNotice onContinue={() => session.continueHere().ok} /> : undefined} />;
+    notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly && attemptId ? session.recoveryFiles(attemptId) : []}
+      onContinue={() => session.continueHere().ok} />} />;
 }
 
 /** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
