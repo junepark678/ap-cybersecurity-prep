@@ -10,3 +10,4 @@ export { Popover, PopoverAnchor } from './Popover';
 export { Menu, type MenuItem } from './Menu';
 export { Dialog, Scrim, type DialogProps } from './Dialog';
 export type { ForcedState } from './state';
+export { LineReaderMask, useLineReader } from './LineReader';

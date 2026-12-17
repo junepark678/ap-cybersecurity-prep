@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
@@ -34,6 +34,13 @@ export interface ExamFrameProps {
   controls?: Partial<FrameControls>;
   /** The scrolling content band (B1.3 question column, B1.4 split panes, B1.5 review page). */
   children?: ComponentChildren;
+  /** The content band's element: the pane the single column scrolls and the line reader follows (#88). */
+  contentRef?: Ref<HTMLElement>;
+  /**
+   * Laid exactly over the content band, above its content and below the header, the footer and their panels: the
+   * line reader mask of the single column (DEC-53). It takes no pointer events.
+   */
+  contentOverlay?: ComponentChildren;
   /** Drops from the Directions toggle (B1.6, UI-DIR-01). */
   directionsPanel?: ComponentChildren;
   /** Opens above the question pill (B1.5, UI-NAV-01). */
@@ -54,7 +61,7 @@ export interface ExamFrameProps {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
   return <div class="ExamFrame" data-section={model.section}>
     {onDismissWindowNotice && <div class="ExamFrame__notice">
@@ -92,7 +99,8 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main class="ExamFrame__content" tabIndex={0} aria-label={text.examContent}>{children}</main>
+    <main class="ExamFrame__content" ref={contentRef} tabIndex={0} aria-label={text.examContent}>{children}</main>
+    {contentOverlay ? <div class="ExamFrame__contentOverlay">{contentOverlay}</div> : null}
 
     <footer class="ExamFrame__footer" aria-label={text.examFooter}>
       <Separator placement="band" />

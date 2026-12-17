@@ -34,6 +34,13 @@ This folder builds a static browser app from the committed fixture packages. Run
 - Mark for Review toggles `setMarked` through the engine. Its navigator and review states belong to B2.2 and B1.5. The eliminator toggle shows the engine's mode but has no handler until B2.2. A question's inline stimulus, and for now a set's shared stimulus, is stacked above the stem until B1.4 draws the split layout.
 - `e2e/question.spec.ts` asserts the measured and decided geometry at 1909×951, the states, the radio semantics, persistence and long content. It takes the state screenshots at the three required viewports.
 
+## Line reader and zoom (#88)
+
+- `src/components/LineReader.tsx` holds the line reader. `useLineReader(paneRef, on)` follows one scrolling reading pane and returns the band's top. `LineReaderMask` draws 30% black over the pane except a clear band 66 px tall (DEC-53). The band starts centred, follows the pointer and moves 22 px per Up or Down while the pane has focus, and the pane scrolls when the band reaches an edge. Arrow keys stay with radio groups, tabs, dividers, menus and fields. The mask takes no pointer events. `line-reader.ts` holds the geometry, which is unit-tested.
+- The switch is the attempt's `lineReader` preference (`src/shell/reader.ts`). It starts off for each attempt, is kept through navigation and sections, and survives a reload. The single column draws the mask over the frame's content band through `ExamFrame`'s `contentRef` and `contentOverlay`, under the header, footer and panels. The split layout and Section II will give each pane its own hook, with only the active pane on. The gallery's "Line reader" section shows two panes.
+- `src/shell/keys.ts` is the shell's key dispatcher. It listens in the capture phase and matches exact modifiers. It does nothing during IME composition, with AltGraph held, behind an `aria-modal` dialog, or from a typing field, and it supports the DEC-64 fallback, Control + comma then a key. It registers Ctrl+L (Cmd+L on Mac) for the line reader (UI-KEY-11). B2.6 adds the rest of the table. It never handles zoom keys.
+- Zoom is the host's page zoom (DEC-02). [docs/app/reading-aids.md](../docs/app/reading-aids.md) records the method, the steps and range per platform (not measurable before the desktop shell exists) and what is measured. `e2e/reader.spec.ts` checks 80%, 125%, 150% and 200% of a 1920×1080 and a 1280×768 window as effective CSS viewports at the matching device scale, in both browsers.
+
 Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they are loaded only when a future results view requests them and are not secret.
 
 ## Browser tests
