@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Council review ledger",
+  "type": "object",
+  "required": ["rounds"],
+  "properties": {
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "reviewer_model", "date", "exam_hash", "scores", "covered_items", "findings", "report"],
+        "properties": {
+          "stage": {"enum": ["astra", "opus", "fable"]},
+          "reviewer_model": {"type": "string", "minLength": 1},
+          "date": {"type": "string", "format": "date"},
+          "exam_hash": {"$ref": "#/$defs/hash"},
+          "scores": {"type": "object", "required": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "overall"], "properties": {"1": {"$ref": "#/$defs/score"}, "2": {"$ref": "#/$defs/score"}, "3": {"$ref": "#/$defs/score"}, "4": {"$ref": "#/$defs/score"}, "5": {"$ref": "#/$defs/score"}, "6": {"$ref": "#/$defs/score"}, "7": {"$ref": "#/$defs/score"}, "8": {"$ref": "#/$defs/score"}, "9": {"$ref": "#/$defs/score"}, "overall": {"$ref": "#/$defs/score"}}, "additionalProperties": false},
+          "covered_items": {"type": "array", "items": {"type": "object", "required": ["id", "hash", "full_solve"], "properties": {"id": {"type": "string"}, "hash": {"$ref": "#/$defs/hash"}, "full_solve": {"type": "boolean"}}, "additionalProperties": false}},
+          "findings": {"type": "array", "items": {"type": "object", "required": ["id", "status"], "properties": {"id": {"type": "string"}, "status": {"enum": ["open", "fixed", "disputed", "withdrawn"]}}, "additionalProperties": true}},
+          "report": {"type": "string", "minLength": 1},
+          "pages": {"type": "object", "additionalProperties": {"$ref": "#/$defs/hash"}}
+        },
+        "allOf": [{"if": {"properties": {"scores": {"anyOf": [{"properties": {"1": {"const": 100}}}, {"properties": {"2": {"const": 100}}}, {"properties": {"3": {"const": 100}}}, {"properties": {"4": {"const": 100}}}, {"properties": {"6": {"const": 100}}}]}}}, "then": {"properties": {"covered_items": {"minItems": 1, "items": {"properties": {"full_solve": {"const": true}}}}}}}],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {"hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "score": {"type": "integer", "minimum": 0, "maximum": 100}}
+}

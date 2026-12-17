@@ -1,5 +1,9 @@
 # Content and exam-package contracts
 
+## Review ledger
+
+`reviews/<exam>/ledger.yaml` stores council review rounds under `rounds`. Each round records `stage`, `reviewer_model`, `date`, `exam_hash`, `scores` for criteria `1` through `9` and `overall`, `covered_items` with item `id`, `hash`, and `full_solve`, `findings` with `status`, and a `report` path. Optional `pages` maps document-page identifiers to their `sha256` values. `reviews/batch/ledger.yaml` uses the same round structure for batch diversity reviews. The machine readable requirements are in `review-ledger.schema.json`.
+
 Owned by milestone A0.3. This file says what every field of the canonical records and of the exam package means, which fields feed the content hash, and which rules `apcy validate` enforces beyond the JSON Schemas in `schemas/`.
 
 Scope: A0.3 defines the contracts and checks them. It does not assemble packages. `tools/apcy/package.py` holds the hash recipe and `build_package`, which `apcy validate` uses only as a consistency checker (does the committed `package.json` still equal what the records produce?). Assembly itself (selecting and ordering questions, writing `package.json`, regenerating `exam_hash`) belongs to A0.4, which reuses the recipe. The fixtures' `package.json` files are produced with the same functions.

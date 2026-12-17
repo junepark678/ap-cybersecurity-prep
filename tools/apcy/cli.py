@@ -6,6 +6,7 @@ from pathlib import Path
 from apcy import __version__
 from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
+from apcy.council import main as council_main
 from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
@@ -31,6 +32,8 @@ def main() -> None:
     validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
+    council = subparsers.add_parser("council", help="inspect review ledger status and bundles")
+    council.add_argument("args", nargs=argparse.REMAINDER)
     arguments = parser.parse_args()
     if arguments.command == "guard":
         raise SystemExit(guard_main())
@@ -49,6 +52,8 @@ def main() -> None:
         raise SystemExit(validate_main(arguments.paths))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
+    if arguments.command == "council":
+        raise SystemExit(council_main(arguments.args))
 
 
 if __name__ == "__main__":
