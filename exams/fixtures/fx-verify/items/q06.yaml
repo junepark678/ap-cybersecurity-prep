@@ -28,7 +28,7 @@ options:
     text: 198.51.100.128
   C:
   - type: paragraph
-    text: 198.51.101.70
+    text: 198.51.100.170
   D:
   - type: paragraph
     text: 198.51.100.127

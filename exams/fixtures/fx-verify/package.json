@@ -687,7 +687,7 @@
   },
   "break_minutes": 10,
   "exam": "fx-verify",
-  "exam_hash": "958923bf79e67563e66fcdd373b2227e56ddace4ba7c7e02247547eeddbd0cc0",
+  "exam_hash": "313ff76f3d32a554c4fa69b0eab43de8e75179e9bd0a19d5ae7269ee3e86a18f",
   "schema_version": 1,
   "section1": {
     "directions": [
@@ -1000,7 +1000,7 @@
           ],
           "C": [
             {
-              "text": "198.51.101.70",
+              "text": "198.51.100.170",
               "type": "paragraph"
             }
           ],

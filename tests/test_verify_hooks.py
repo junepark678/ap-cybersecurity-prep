@@ -571,7 +571,7 @@ def test_known_chmod_flags_are_skipped(flags: str) -> None:
 
 def test_address_options_must_be_readable_addresses() -> None:
     stem = ["Which address is inside ", code("198.51.100.64/26"), "?"]
-    good = ["198.51.100.63", "198.51.100.128", "198.51.101.70", "198.51.100.127"]
+    good = ["198.51.100.63", "198.51.100.128", "198.51.100.170", "198.51.100.127"]
     assert run("addresses.in-network", make(stem, good)) == [False, False, False, True]
     for bad in ("three", "203.0.113.032", "999.1.1.1", "198.51.100.1 and 198.51.100.2"):
         with pytest.raises(addr.AddressError, match="option C"):
