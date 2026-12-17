@@ -16,15 +16,19 @@ export function questionPackage(name = 'fx-full'): QuestionPackage {
 }
 
 export type SittingOptions = {
-  id?: string; name?: string; index?: number; review?: boolean; pack?: QuestionPackage; at?: number;
+  id?: string; name?: string; index?: number; review?: boolean; pack?: QuestionPackage; at?: number; section?: 'I' | 'II';
   /** Practice options at Begin; by default standard timing with Practice mode on (early end allowed). */
   options?: PracticeOptions;
   /** Commands sent after Section I opens and before moving to `index`: answers and marks for a scripted state. */
   commands?: Command[];
 };
 
-/** A Section I sitting opened at `index` (zero-based) or on the review page, as the engine would save it. */
-export function sittingRecord({ id = 'e2e-frame', name = 'Robin', index = 0, review = false, pack = questionPackage(), at = EPOCH, options, commands = [] }: SittingOptions = {}): Snapshot {
+/**
+ * A sitting opened at `index` (zero-based) or on the review page, as the engine would save it. Section II is reached
+ * the way a student reaches it at `at`: Section I ended early from its review page, then Skip Break (R17), so the
+ * Section II clock starts at `at` with its full time.
+ */
+export function sittingRecord({ id = 'e2e-frame', name = 'Robin', index = 0, review = false, pack = questionPackage(), at = EPOCH, section = 'I', options, commands = [] }: SittingOptions = {}): Snapshot {
   const engine = createEngine({ clock: { now: () => at }, newId: () => id, getQuestions: exam => (exam === pack.exam ? pack : undefined) });
   const send = (command: Command) => {
     const result = engine.dispatch(command);
@@ -34,6 +38,11 @@ export function sittingRecord({ id = 'e2e-frame', name = 'Robin', index = 0, rev
   send({ type: 'startAttempt', studentName: name, options: options ?? { timing: 'standard', allowEarlyEnd: true, breakMinutes: pack.break_minutes, clockOnExit: 'runs' } });
   send({ type: 'beginSection' });
   for (const command of commands) send(command);
+  if (section === 'II') {
+    send({ type: 'openReview' });
+    send({ type: 'endSection', confirmed: true });
+    send({ type: 'skipBreak' });
+  }
   if (index) send({ type: 'goToQuestion', index });
   if (review) send({ type: 'openReview' });
   return engine.snapshot();
@@ -43,10 +52,12 @@ export const recordKey = (id: string) => `apcy:v1:attempt:${id}`;
 
 /**
  * Freezes the page clock at the record's time and stores the record before the first load only; a later reload
- * finds whatever the app itself saved since.
+ * finds whatever the app itself saved since. With `clock: 'installed'` the page gets Playwright's controllable clock
+ * from `at` instead, for tests that move time (`pauseAt`, `setSystemTime`, `fastForward`).
  */
-export async function seedSitting(page: Page, record: Snapshot, at = EPOCH): Promise<void> {
-  await page.clock.setFixedTime(at);
+export async function seedSitting(page: Page, record: Snapshot, at = EPOCH, clock: 'fixed' | 'installed' = 'fixed'): Promise<void> {
+  if (clock === 'installed') await page.clock.install({ time: at });
+  else await page.clock.setFixedTime(at);
   await page.addInitScript(([key, value]) => {
     if (sessionStorage.getItem('apcy-e2e-seeded')) return;
     localStorage.setItem(key, value);

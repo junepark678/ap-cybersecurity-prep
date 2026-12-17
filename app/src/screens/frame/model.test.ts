@@ -3,15 +3,30 @@ import { full, harness, mini } from '../../testing/session-support';
 import { formatClock, frameModel } from './model';
 
 describe('the frame model (#76)', () => {
-  it('has no frame before or outside Section I', () => {
+  it('has no frame before a section starts or between sections', () => {
     const h = harness();
     expect(frameModel(h.engine.getState(), full.pack)).toBeNull();
     h.setup();
     expect(h.phase().kind).toBe('sectionIntro');
     expect(frameModel(h.engine.getState(), full.pack)).toBeNull();
+    h.send({ type: 'beginSection' });
+    h.end();
+    expect(h.phase().kind).toBe('break');
+    expect(frameModel(h.engine.getState(), full.pack)).toBeNull();
+  });
+
+  it('frames Section II with its own title and timer, and no centre pill until B3.4 (#82, DEC-59)', () => {
     const two = harness();
     two.start('II');
-    expect(frameModel(two.engine.getState(), full.pack)).toBeNull();
+    const model = frameModel(two.engine.getState(), full.pack)!;
+    expect(model).toEqual({
+      section: 'II', title: 'Section II', studentName: 'Robin', position: null, back: false, next: true,
+      timer: { remainingSeconds: full.pack.section2.minutes * 60, hidden: false, warning: false, noticeOpen: false },
+    });
+    two.send({ type: 'next' });
+    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ back: true, next: true });
+    two.send({ type: 'openReview' });
+    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ section: 'II', position: null, back: true, next: false });
   });
 
   it('shows question 1 without Back, with the title, name and the engine time', () => {
@@ -19,7 +34,8 @@ describe('the frame model (#76)', () => {
     h.start();
     const model = frameModel(h.engine.getState(), full.pack)!;
     expect(model).toEqual({
-      section: 'I', title: 'Section I', remainingSeconds: full.pack.section1.minutes * 60, studentName: 'Robin',
+      section: 'I', title: 'Section I', studentName: 'Robin',
+      timer: { remainingSeconds: full.pack.section1.minutes * 60, hidden: false, warning: false, noticeOpen: false },
       position: { number: 1, total: 60, label: 'Question 1 of 60' }, back: false, next: true,
     });
   });
@@ -57,13 +73,13 @@ describe('the frame model (#76)', () => {
     h.start();
     expect(frameModel(h.engine.getState(), mini.pack)!.position!.label).toBe('Question 1 of 8');
     h.advance(61_500);
-    expect(frameModel(h.engine.getState(), mini.pack)!.remainingSeconds).toBe(mini.pack.section1.minutes * 60 - 61);
+    expect(frameModel(h.engine.getState(), mini.pack)!.timer!.remainingSeconds).toBe(mini.pack.section1.minutes * 60 - 61);
   });
 
-  it('reads untimed sections as no digits', () => {
+  it('reads untimed sections as no timer', () => {
     const h = harness();
     h.start('I', { timing: 'untimed', allowEarlyEnd: true, breakMinutes: 10, clockOnExit: 'runs' });
-    expect(frameModel(h.engine.getState(), full.pack)!.remainingSeconds).toBeNull();
+    expect(frameModel(h.engine.getState(), full.pack)!.timer).toBeNull();
   });
 });
 

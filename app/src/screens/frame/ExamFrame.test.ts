@@ -69,7 +69,7 @@ describe('the exam frame (#76)', () => {
 
   it('shows the engine digits and the name, and no pill on the review page (DEC-22, DEC-46)', () => {
     const tree = draw(at(0));
-    expect(words(byClass(tree, 'ExamFrame__digits'))).toEqual(['90:00']);
+    expect(words(byClass(tree, 'Timer__digits'))).toEqual(['90:00']);
     expect(words(byClass(tree, 'ExamFrame__name'))).toEqual(['Robin']);
     expect(buttons(draw(at('review'))).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back, text.next]);
     expect(buttons(draw({ ...at('review'), next: false })).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back]);

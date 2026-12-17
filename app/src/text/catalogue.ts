@@ -22,6 +22,11 @@ export const text = {
   examContent: 'Exam content',
   examFooter: 'Exam footer',
   timeRemaining: 'Time remaining',
+  // The timer (#82): Hide and Show (DEC-23), the five-minute notice (DEC-24) and the time-up hand-off (UI-TIMER-20).
+  showTimer: 'Show',
+  timerHidden: 'Timer hidden',
+  fiveMinuteNotice: 'Five minutes or less remain. The timer will stay visible.',
+  timeUp: 'Time is up. {section} has ended.',
   screenPending: 'This screen of the sitting is not part of this build yet.',
 
   // The question view (#78): the question bar and the answer choices (UI-QBAR, UI-CHOICE).
@@ -45,6 +50,29 @@ export const text = {
   cellUnanswered: 'no answer',
   cellMarked: 'marked for review',
   cellCurrent: 'open now',
+
+  // Directions (#81): the panel under the header toggle, the Section I intro (S2, DEC-20) and the Section II lead.
+  directionsPanel: '{section} directions',
+  directionsText: '{section} directions text',
+  introTime: 'Time for this section: {time}',
+  introUntimed: 'Time for this section: untimed',
+  introClockNote: 'The clock for this section starts when you select Start.',
+  introStart: 'Start',
+  leadHint: 'The full directions stay under Directions at the top left while you work.',
+  partsPending: 'The parts of this section are not part of this build yet.',
+
+  // Our own default directions (#81), used when an exam package carries none. Each states the number of questions,
+  // the time, how answers are recorded, free movement within the section and the five-minute timer change.
+  defaultLeadI: 'Section I has {count} multiple-choice questions and {minutes} minutes. Answer as many as you can before the clock reaches zero.',
+  defaultAnswerI: 'Select one choice for each question. Your selection is saved as soon as you make it, and selecting it again clears it.',
+  defaultMoveI: 'Move freely among the questions of this section with Back, Next and the question menu in the footer.',
+  defaultMarkI: 'Mark any question for review to find it again on the review page before the section ends.',
+  defaultScratch: 'Work on scratch paper if it helps. Only what you enter on screen is scored.',
+  defaultTimer: 'When five minutes or less remain, the timer turns red and stays visible until the section ends.',
+  defaultLeadII: 'Section II has one free-response question in {count} parts and {minutes} minutes. Respond to every part before the clock reaches zero.',
+  defaultAnswerII: 'Type each response in the box under its part. Your typing is saved as you go.',
+  defaultMoveII: 'Move freely among the parts and the sources of this section, and return to any part to revise it.',
+  defaultSourcesII: 'Read the sources on the left and keep them open while you write on the right.',
 
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',

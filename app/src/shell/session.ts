@@ -5,6 +5,7 @@ import { attachStorage, browserDependencies, createLocalStorage, type AttemptSto
 
 /** A sitting the shell has opened: its engine, its question package and the storage binding that saves it. */
 export interface Sitting {
+  warningOnRestore: boolean;
   engine: Engine;
   entry: CatalogueEntry;
   questions: QuestionPackage;
@@ -16,9 +17,12 @@ type Candidate = { record: Snapshot; entry: CatalogueEntry; seen: number };
 
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 
-/** The phases this build draws a frame for: Section I's working screens and its review page (#76). */
+/**
+ * The phases this build draws: Section I's working screens and its review page (#76), the Section I intro and the
+ * Section II working screen with its directions (#81).
+ */
 function framed(phase: unknown): boolean {
-  return isObject(phase) && (phase.kind === 'question' || phase.kind === 'review') && phase.section === 'I';
+  return isObject(phase) && (phase.kind === 'sectionIntro' || ((phase.kind === 'question' || phase.kind === 'review') && (phase.section === 'I' || phase.section === 'II')));
 }
 
 /**
@@ -60,9 +64,14 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   const questions = await loader.questions(chosen.entry);
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => (id === chosen.entry.id ? questions : undefined)));
   const storage = attachStorage(engine, store);
-  if (!engine.restore(chosen.record).ok) {
+  // Only a new crossing emits an event. A previously open notice stays silent.
+  let warningOnRestore = false;
+  const off = engine.on('fiveMinuteReached', () => { warningOnRestore = true; });
+  const restored = engine.restore(chosen.record);
+  off();
+  if (!restored.ok) {
     storage.dispose();
     return null;
   }
-  return { engine, entry: chosen.entry, questions, storage, dispose: () => storage.dispose() };
+  return { engine, entry: chosen.entry, questions, storage, warningOnRestore, dispose: () => storage.dispose() };
 }
