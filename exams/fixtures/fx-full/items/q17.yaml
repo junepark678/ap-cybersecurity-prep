@@ -1,0 +1,62 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q17
+exam: fx-full
+number: 17
+set_id: null
+unit: U4
+topic: '4.2'
+lo: 4.2.2
+ek:
+- 4.2.2.1
+skill_category: SC3
+skill: SC3.1
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Placeholder stem for question 17.
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 17.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 17.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 17.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 17.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: 'Placeholder: option D is close but loses.'
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: supported by the placeholder evidence in the stem.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 17. Option C is keyed.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-2
+  evidence_kind: stem-only
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

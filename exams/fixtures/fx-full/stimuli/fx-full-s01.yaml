@@ -1,0 +1,22 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-s01
+exam: fx-full
+title: Placeholder set one
+kind: log
+blocks:
+- type: log
+  caption: Placeholder set log.
+  rows:
+  - n: 1
+    text: '2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder event 1'
+  - n: 2
+    text: '2026-01-01T00:00:01Z host-a fixture-daemon[1]: placeholder event 2'
+  - n: 3
+    text: '2026-01-01T00:00:02Z host-a fixture-daemon[1]: placeholder event 3'
+  - n: 4
+    text: '2026-01-01T00:00:03Z host-a fixture-daemon[1]: placeholder event 4'
+  - n: 5
+    text: '2026-01-01T00:00:04Z host-a fixture-daemon[1]: placeholder event 5'
+  - n: 6
+    text: '2026-01-01T00:00:05Z host-a fixture-daemon[1]: placeholder event 6'

@@ -1,0 +1,73 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-mini-q01
+exam: fx-mini
+number: 1
+set_id: null
+unit: U1
+topic: '1.1'
+lo: 1.1.1
+ek:
+- 1.1.1.1
+- 1.1.1.2
+skill_category: SC1
+skill: SC1.1
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. '
+  - em: 'Wrap case. '
+  - 'Which of the placeholder options is keyed? Inline '
+  - code: code-run
+  - ' appears here.'
+- type: list
+  style: ordered
+  items:
+  - First placeholder step.
+  - Second placeholder step.
+options:
+  A:
+  - type: paragraph
+    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option A)
+  B:
+  - type: paragraph
+    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option B)
+  C:
+  - type: paragraph
+    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option C)
+  D:
+  - type: paragraph
+    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option D)
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: 'Placeholder: close, but it misses the stem''s condition.'
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: supported by the placeholder evidence in the stem.'
+  C: 'Placeholder: option C is a placeholder distractor.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 1. Option B is keyed.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-1
+  evidence_kind: stem-only
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/item.schema.json",
+  "title": "Multiple-choice item record",
+  "description": "One Section I question (exams/<exam>/items/qNN.yaml).",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "exam", "number", "set_id", "unit", "topic", "lo", "ek",
+    "skill_category", "skill", "ai_support", "stimulus", "stem", "options", "key",
+    "option_order", "judgment", "option_evidence", "misconception_tags", "explanation",
+    "difficulty", "est_seconds", "calibration_anchor", "novelty", "fingerprint", "scenario",
+    "artifacts", "verification", "bank"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "id": { "$ref": "common.schema.json#/$defs/item_id" },
+    "exam": { "$ref": "common.schema.json#/$defs/exam_id" },
+    "number": { "$ref": "common.schema.json#/$defs/question_number" },
+    "set_id": { "anyOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/set_id" }] },
+    "unit": { "$ref": "common.schema.json#/$defs/unit" },
+    "topic": { "$ref": "common.schema.json#/$defs/topic" },
+    "lo": { "$ref": "common.schema.json#/$defs/lo" },
+    "ek": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/ek" }
+    },
+    "skill_category": { "$ref": "common.schema.json#/$defs/skill_category" },
+    "skill": { "$ref": "common.schema.json#/$defs/skill" },
+    "ai_support": { "enum": ["none", "output-review", "prompt-design"] },
+    "stimulus": { "$ref": "stimulus.schema.json#/$defs/slot" },
+    "stem": { "$ref": "blocks.schema.json#/$defs/blocks" },
+    "options": {
+      "type": "object",
+      "required": ["A", "B", "C", "D"],
+      "properties": {
+        "A": { "$ref": "blocks.schema.json#/$defs/blocks" },
+        "B": { "$ref": "blocks.schema.json#/$defs/blocks" },
+        "C": { "$ref": "blocks.schema.json#/$defs/blocks" },
+        "D": { "$ref": "blocks.schema.json#/$defs/blocks" }
+      },
+      "additionalProperties": false
+    },
+    "key": { "$ref": "common.schema.json#/$defs/option_letter" },
+    "option_order": { "enum": ["free", "fixed"] },
+    "judgment": { "type": "boolean" },
+    "runner_up": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["option", "why"],
+          "properties": {
+            "option": { "$ref": "common.schema.json#/$defs/option_letter" },
+            "why": { "$ref": "common.schema.json#/$defs/text" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "option_evidence": { "$ref": "common.schema.json#/$defs/option_texts" },
+    "misconception_tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/kebab" }
+    },
+    "explanation": { "$ref": "blocks.schema.json#/$defs/blocks" },
+    "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+    "est_seconds": { "type": "integer", "minimum": 10, "maximum": 600 },
+    "calibration_anchor": {
+      "description": "An identifier or the word none. Never quoted text.",
+      "type": "string",
+      "pattern": "^(none|[A-Za-z0-9][A-Za-z0-9._-]{0,63})$"
+    },
+    "novelty": { "enum": ["original", "variant", "reused"] },
+    "fingerprint": { "$ref": "common.schema.json#/$defs/fingerprint" },
+    "scenario": { "$ref": "common.schema.json#/$defs/kebab" },
+    "artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["code", "terminal", "log", "table", "figure", "message", "excerpt"] }
+    },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" },
+    "bank": { "enum": ["exam", "drill"] },
+    "review_note": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "judgment": { "const": true } }, "required": ["judgment"] },
+      "then": {
+        "required": ["runner_up"],
+        "properties": { "runner_up": { "type": "object" } }
+      }
+    }
+  ]
+}

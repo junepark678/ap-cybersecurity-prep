@@ -1,0 +1,60 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q59
+exam: fx-full
+number: 59
+set_id: null
+unit: U4
+topic: '4.2'
+lo: 4.2.2
+ek:
+- 4.2.2.1
+skill_category: SC3
+skill: SC3.1
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Placeholder stem for question 59.
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 59.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 59.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 59.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 59.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: supported by the placeholder evidence in the stem.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 59. Option C is keyed.
+difficulty: hard
+est_seconds: 120
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-4
+  evidence_kind: stem-only
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

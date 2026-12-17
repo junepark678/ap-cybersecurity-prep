@@ -1,0 +1,402 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+exam: fx-full
+title: Placeholder free-response question, full
+device: fixture-incident
+sources:
+- id: S1
+  title: Placeholder log
+  kind: log
+  blocks:
+  - type: log
+    caption: Placeholder log source.
+    rows:
+    - n: 1
+      text: '2026-01-01T00:01:00Z host-b fixture-daemon[2]: placeholder entry 1'
+    - n: 2
+      text: '2026-01-01T00:02:00Z host-b fixture-daemon[2]: placeholder entry 2'
+    - n: 3
+      text: '2026-01-01T00:03:00Z host-b fixture-daemon[2]: placeholder entry 3'
+    - n: 4
+      text: '2026-01-01T00:04:00Z host-b fixture-daemon[2]: placeholder entry 4'
+    - n: 5
+      text: '2026-01-01T00:05:00Z host-b fixture-daemon[2]: placeholder entry 5'
+    - n: 6
+      text: '2026-01-01T00:06:00Z host-b fixture-daemon[2]: placeholder entry 6'
+- id: S2
+  title: Placeholder table
+  kind: table
+  blocks:
+  - type: table
+    caption: Placeholder nine-column table.
+    columns:
+    - ts
+    - src
+    - dst
+    - proto
+    - sport
+    - dport
+    - action
+    - bytes
+    - note
+    rows:
+    - - t1
+      - 10.0.0.1
+      - 10.0.1.1
+      - tcp
+      - '40001'
+      - '443'
+      - allow
+      - '100'
+      - placeholder
+    - - t2
+      - 10.0.0.2
+      - 10.0.1.1
+      - tcp
+      - '40002'
+      - '443'
+      - allow
+      - '200'
+      - placeholder
+    - - t3
+      - 10.0.0.3
+      - 10.0.1.1
+      - tcp
+      - '40003'
+      - '443'
+      - allow
+      - '300'
+      - placeholder
+    - - t4
+      - 10.0.0.4
+      - 10.0.1.1
+      - tcp
+      - '40004'
+      - '443'
+      - allow
+      - '400'
+      - placeholder
+    row_numbers: true
+- id: S3
+  title: Placeholder message
+  kind: message
+  blocks:
+  - type: message
+    headers:
+    - name: From
+      value: a@example.invalid
+    - name: To
+      value: b@example.invalid
+    - name: Subject
+      value: Placeholder
+    body:
+    - type: paragraph
+      text: Placeholder body one.
+    - type: list
+      style: ordered
+      items:
+      - step one
+      - step two
+- id: S4
+  title: Placeholder excerpt
+  kind: excerpt
+  blocks:
+  - type: excerpt
+    title: Placeholder policy
+    body:
+    - type: paragraph
+      text:
+      - 'Placeholder '
+      - em: policy
+      - ' text.'
+- id: S5
+  title: Placeholder figure
+  kind: figure
+  blocks:
+  - type: figure
+    src: figures/fx-flow.svg
+    alt: Two boxes joined by an arrow.
+    caption: Placeholder figure.
+- id: S6
+  title: Placeholder commands
+  kind: mixed
+  blocks:
+  - type: paragraph
+    text: Placeholder lead-in.
+  - type: code
+    variant: terminal
+    text: |-
+      placeholder --list
+      item-1
+      item-2
+parts:
+- part: A
+  sub: null
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: Placeholder prompt A.
+  points: 2
+  skill: SC1.1
+  lo:
+  - 1.1.1
+  evidence_rows:
+  - source: S1
+    row: 1
+  - source: S1
+    row: 2
+  model_response:
+  - type: paragraph
+    text: Placeholder model response for part A.
+  earn_rules:
+  - id: a-r1
+    text: Placeholder criterion 1 for part A.
+    points: 1
+  - id: a-r2
+    text: Placeholder criterion 2 for part A.
+    points: 1
+  no_earn_rules:
+  - id: a-n1
+    text: Placeholder restating of the prompt.
+  earn_examples:
+  - - 'Placeholder earning response with '
+    - code: code-run
+    - .
+  no_earn_examples:
+  - Placeholder non-earning response.
+  notes: null
+  fingerprint:
+    task_shape: placeholder-shape
+    concept: placeholder-concept-a
+    evidence_kind: placeholder-evidence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: i
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: Placeholder prompt B(i).
+  points: 2
+  skill: SC1.2
+  lo:
+  - 1.2.2
+  evidence_rows:
+  - source: S2
+    row: 2
+  model_response:
+  - type: paragraph
+    text: Placeholder model response for part Bi.
+  earn_rules:
+  - id: bi-r1
+    text: Placeholder criterion 1 for part Bi.
+    points: 1
+  - id: bi-r2
+    text: Placeholder criterion 2 for part Bi.
+    points: 1
+  no_earn_rules:
+  - id: bi-n1
+    text: Placeholder restating of the prompt.
+  earn_examples:
+  - - 'Placeholder earning response with '
+    - code: code-run
+    - .
+  no_earn_examples:
+  - Placeholder non-earning response.
+  notes: null
+  fingerprint:
+    task_shape: placeholder-shape
+    concept: placeholder-concept-b
+    evidence_kind: placeholder-evidence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: ii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: Placeholder prompt B(ii).
+  points: 2
+  skill: SC2.1
+  lo:
+  - 2.1.3
+  evidence_rows:
+  - source: S1
+    row: 4
+  model_response:
+  - type: paragraph
+    text: Placeholder model response for part Bii.
+  earn_rules:
+  - id: bii-r1
+    text: Placeholder criterion 1 for part Bii.
+    points: 1
+  - id: bii-r2
+    text: Placeholder criterion 2 for part Bii.
+    points: 1
+  no_earn_rules:
+  - id: bii-n1
+    text: Placeholder restating of the prompt.
+  earn_examples:
+  - - 'Placeholder earning response with '
+    - code: code-run
+    - .
+  no_earn_examples:
+  - Placeholder non-earning response.
+  notes: null
+  fingerprint:
+    task_shape: placeholder-shape
+    concept: placeholder-concept-b
+    evidence_kind: placeholder-evidence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: null
+  verb: Justify
+  prompt:
+  - type: paragraph
+    text: Placeholder prompt C.
+  points: 3
+  skill: SC2.2
+  lo:
+  - 3.4.1
+  evidence_rows:
+  - source: S2
+    row: 3
+  - source: S2
+    row: 4
+  model_response:
+  - type: paragraph
+    text: Placeholder model response for part C.
+  earn_rules:
+  - id: c-r1
+    text: Placeholder criterion 1 for part C.
+    points: 1
+  - id: c-r2
+    text: Placeholder criterion 2 for part C.
+    points: 1
+  - id: c-r3
+    text: Placeholder criterion 3 for part C.
+    points: 1
+  no_earn_rules:
+  - id: c-n1
+    text: Placeholder restating of the prompt.
+  earn_examples:
+  - - 'Placeholder earning response with '
+    - code: code-run
+    - .
+  no_earn_examples:
+  - Placeholder non-earning response.
+  notes: null
+  fingerprint:
+    task_shape: placeholder-shape
+    concept: placeholder-concept-c
+    evidence_kind: placeholder-evidence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: D
+  sub: null
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: Placeholder prompt D.
+  points: 3
+  skill: SC3.1
+  lo:
+  - 4.2.2
+  evidence_rows:
+  - source: S1
+    row: 5
+  model_response:
+  - type: paragraph
+    text: Placeholder model response for part D.
+  earn_rules:
+  - id: d-r1
+    text: Placeholder criterion 1 for part D.
+    points: 1
+  - id: d-r2
+    text: Placeholder criterion 2 for part D.
+    points: 1
+  - id: d-r3
+    text: Placeholder criterion 3 for part D.
+    points: 1
+  no_earn_rules:
+  - id: d-n1
+    text: Placeholder restating of the prompt.
+  earn_examples:
+  - - 'Placeholder earning response with '
+    - code: code-run
+    - .
+  no_earn_examples:
+  - Placeholder non-earning response.
+  notes: null
+  fingerprint:
+    task_shape: placeholder-shape
+    concept: placeholder-concept-d
+    evidence_kind: placeholder-evidence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: null
+  verb: Propose
+  prompt:
+  - type: paragraph
+    text: Placeholder prompt E.
+  points: 2
+  skill: SC3.2
+  lo:
+  - 5.3.1
+  evidence_rows:
+  - source: S1
+    row: 6
+  model_response:
+  - type: paragraph
+    text: Placeholder model response for part E.
+  earn_rules:
+  - id: e-r1
+    text: Placeholder criterion 1 for part E.
+    points: 1
+  - id: e-r2
+    text: Placeholder criterion 2 for part E.
+    points: 1
+  no_earn_rules:
+  - id: e-n1
+    text: Placeholder restating of the prompt.
+  earn_examples:
+  - - 'Placeholder earning response with '
+    - code: code-run
+    - .
+  no_earn_examples:
+  - Placeholder non-earning response.
+  notes: null
+  fingerprint:
+    task_shape: placeholder-shape
+    concept: placeholder-concept-e
+    evidence_kind: placeholder-evidence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+assessed_lo:
+- 1.1.1
+- 1.2.2
+- 2.1.3
+- 3.4.1
+- 4.2.2
+- 5.3.1
+assessed_skills:
+- SC1.1
+- SC1.2
+- SC2.1
+- SC2.2
+- SC3.1
+- SC3.2

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/common.schema.json",
+  "title": "Shared identifiers and small records",
+  "description": "Id patterns (pattern only; the index content belongs to the framework specs) and small shared records.",
+  "$defs": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "kebab": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "exam_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
+    "item_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2,3}$" },
+    "set_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-s[0-9]{2}$" },
+    "unit": { "type": "string", "pattern": "^U[1-5]$" },
+    "topic": { "type": "string", "pattern": "^[1-5]\\.[1-9]$" },
+    "lo": { "type": "string", "pattern": "^[1-5]\\.[1-9]\\.[1-9][0-9]?$" },
+    "ek": { "type": "string", "pattern": "^[1-5]\\.[1-9]\\.[1-9][0-9]?\\.[1-9][0-9]?$" },
+    "skill_category": { "type": "string", "pattern": "^SC[1-9]$" },
+    "skill": { "type": "string", "pattern": "^SC[1-9]\\.[1-9][0-9]?$" },
+    "option_letter": { "enum": ["A", "B", "C", "D"] },
+    "question_number": { "type": "integer", "minimum": 1, "maximum": 200 },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "source_id": { "type": "string", "pattern": "^S[1-9][0-9]?$" },
+    "source_kind": { "enum": ["scenario", "log", "table", "figure", "message", "excerpt", "mixed"] },
+    "part_letter": { "type": "string", "pattern": "^[A-Z]$" },
+    "part_sub": { "type": ["string", "null"], "pattern": "^(i|ii|iii|iv|v|vi)$" },
+    "text": { "type": "string", "minLength": 1 },
+    "fingerprint": {
+      "type": "object",
+      "required": ["task_shape", "concept", "evidence_kind", "direction"],
+      "properties": {
+        "task_shape": { "$ref": "#/$defs/kebab" },
+        "concept": { "$ref": "#/$defs/kebab" },
+        "evidence_kind": { "$ref": "#/$defs/kebab" },
+        "direction": { "$ref": "#/$defs/kebab" }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": ["kind", "hook"],
+      "properties": {
+        "kind": { "enum": ["none", "computed"] },
+        "hook": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$" }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "none" } } },
+          "then": { "properties": { "hook": { "const": "none" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "computed" } } },
+          "then": { "properties": { "hook": { "not": { "const": "none" } } } }
+        }
+      ]
+    },
+    "evidence_row": {
+      "type": "object",
+      "required": ["source", "row"],
+      "properties": {
+        "source": { "$ref": "#/$defs/source_id" },
+        "row": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "option_texts": {
+      "type": "object",
+      "required": ["A", "B", "C", "D"],
+      "properties": {
+        "A": { "$ref": "#/$defs/text" },
+        "B": { "$ref": "#/$defs/text" },
+        "C": { "$ref": "#/$defs/text" },
+        "D": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

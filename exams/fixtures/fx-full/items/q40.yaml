@@ -1,0 +1,71 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q40
+exam: fx-full
+number: 40
+set_id: null
+unit: U3
+topic: '3.4'
+lo: 3.4.1
+ek:
+- 3.4.1.1
+skill_category: SC2
+skill: SC2.2
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Placeholder stem with a terminal block.
+- type: code
+  variant: terminal
+  text: |-
+    placeholder --run
+    ok
+- type: list
+  style: ordered
+  items:
+  - alpha
+  - beta
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 40.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 40.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 40.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 40.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: supported by the placeholder evidence in the stem.'
+  C: 'Placeholder: option C is a placeholder distractor.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 40. Option B is keyed.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-0
+  evidence_kind: terminal
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

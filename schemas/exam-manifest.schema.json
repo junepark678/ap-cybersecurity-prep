@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/exam-manifest.schema.json",
+  "title": "Exam manifest",
+  "description": "Timing, directions and counts for one exam (exams/<exam>/manifest.yaml).",
+  "type": "object",
+  "required": ["schema_version", "exam", "title", "section1", "break_minutes", "section2"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "exam": { "$ref": "common.schema.json#/$defs/exam_id" },
+    "title": { "$ref": "common.schema.json#/$defs/text" },
+    "section1": {
+      "type": "object",
+      "required": ["minutes", "question_count", "directions"],
+      "properties": {
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "question_count": { "$ref": "common.schema.json#/$defs/question_number" },
+        "directions": { "$ref": "blocks.schema.json#/$defs/blocks" }
+      },
+      "additionalProperties": false
+    },
+    "break_minutes": { "type": "integer", "minimum": 0, "maximum": 60 },
+    "section2": {
+      "type": "object",
+      "required": ["minutes", "directions"],
+      "properties": {
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "directions": { "$ref": "blocks.schema.json#/$defs/blocks" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

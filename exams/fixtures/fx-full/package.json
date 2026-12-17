@@ -1,0 +1,5130 @@
+{
+  "answers": {
+    "alignment": [
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 1,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 2,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 3,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 4,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 5,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 6,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 7,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 8,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 9,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 10,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 11,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 12,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 13,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 14,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 15,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 16,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 17,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 18,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 19,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 20,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 21,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 22,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 23,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 24,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 25,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 26,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 27,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 28,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 29,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 30,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 31,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 32,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 33,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 34,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 35,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 36,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 37,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 38,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 39,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 40,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 41,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 42,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 43,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 44,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 45,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 46,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 47,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 48,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 49,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 50,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 51,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 52,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 53,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 54,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.1.1",
+          "1.1.1.2"
+        ],
+        "lo": "1.1.1",
+        "number": 55,
+        "skill": "SC1.1",
+        "skill_category": "SC1",
+        "topic": "1.1",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.2.1"
+        ],
+        "lo": "1.2.2",
+        "number": 56,
+        "skill": "SC1.2",
+        "skill_category": "SC1",
+        "topic": "1.2",
+        "unit": "U1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "2.1.3.1",
+          "2.1.3.2"
+        ],
+        "lo": "2.1.3",
+        "number": 57,
+        "skill": "SC2.1",
+        "skill_category": "SC2",
+        "topic": "2.1",
+        "unit": "U2"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.1.1"
+        ],
+        "lo": "3.4.1",
+        "number": 58,
+        "skill": "SC2.2",
+        "skill_category": "SC2",
+        "topic": "3.4",
+        "unit": "U3"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "4.2.2.1"
+        ],
+        "lo": "4.2.2",
+        "number": 59,
+        "skill": "SC3.1",
+        "skill_category": "SC3",
+        "topic": "4.2",
+        "unit": "U4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "5.3.1.2"
+        ],
+        "lo": "5.3.1",
+        "number": 60,
+        "skill": "SC3.2",
+        "skill_category": "SC3",
+        "topic": "5.3",
+        "unit": "U5"
+      }
+    ],
+    "explanations": [
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 1. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 1,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 2. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 2,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 3. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 3,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 4. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 4,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 5. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 5,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 6. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 6,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 7. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 7,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 8. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 8,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 9. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 9,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 10. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 10,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 11. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 11,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 12. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 12,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 13. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 13,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 14. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 14,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 15. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 15,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 16. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 16,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 17. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 17,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 18. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 18,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 19. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 19,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 20. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 20,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 21. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 21,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 22. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 22,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 23. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 23,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 24. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 24,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 25. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 25,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 26. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 26,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 27. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 27,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 28. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 28,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 29. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 29,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 30. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 30,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 31. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 31,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 32. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 32,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 33. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 33,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 34. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 34,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 35. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 35,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 36. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 36,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 37. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 37,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 38. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 38,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 39. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 39,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 40. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 40,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 41. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 41,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 42. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 42,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 43. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 43,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 44. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 44,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 45. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 45,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 46. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 46,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 47. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 47,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 48. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 48,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 49. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 49,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 50. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 50,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 51. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 51,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 52. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 52,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 53. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 53,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 54. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 54,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 55. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 55,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 56. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 56,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 57. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 57,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 58. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 58,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 59. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 59,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 60. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 60,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      }
+    ],
+    "keys": [
+      {
+        "key": "B",
+        "number": 1
+      },
+      {
+        "key": "C",
+        "number": 2
+      },
+      {
+        "key": "A",
+        "number": 3
+      },
+      {
+        "key": "B",
+        "number": 4
+      },
+      {
+        "key": "C",
+        "number": 5
+      },
+      {
+        "key": "A",
+        "number": 6
+      },
+      {
+        "key": "B",
+        "number": 7
+      },
+      {
+        "key": "C",
+        "number": 8
+      },
+      {
+        "key": "A",
+        "number": 9
+      },
+      {
+        "key": "B",
+        "number": 10
+      },
+      {
+        "key": "C",
+        "number": 11
+      },
+      {
+        "key": "A",
+        "number": 12
+      },
+      {
+        "key": "B",
+        "number": 13
+      },
+      {
+        "key": "C",
+        "number": 14
+      },
+      {
+        "key": "A",
+        "number": 15
+      },
+      {
+        "key": "B",
+        "number": 16
+      },
+      {
+        "key": "C",
+        "number": 17
+      },
+      {
+        "key": "A",
+        "number": 18
+      },
+      {
+        "key": "B",
+        "number": 19
+      },
+      {
+        "key": "C",
+        "number": 20
+      },
+      {
+        "key": "A",
+        "number": 21
+      },
+      {
+        "key": "B",
+        "number": 22
+      },
+      {
+        "key": "C",
+        "number": 23
+      },
+      {
+        "key": "A",
+        "number": 24
+      },
+      {
+        "key": "B",
+        "number": 25
+      },
+      {
+        "key": "C",
+        "number": 26
+      },
+      {
+        "key": "A",
+        "number": 27
+      },
+      {
+        "key": "B",
+        "number": 28
+      },
+      {
+        "key": "C",
+        "number": 29
+      },
+      {
+        "key": "A",
+        "number": 30
+      },
+      {
+        "key": "B",
+        "number": 31
+      },
+      {
+        "key": "C",
+        "number": 32
+      },
+      {
+        "key": "A",
+        "number": 33
+      },
+      {
+        "key": "B",
+        "number": 34
+      },
+      {
+        "key": "C",
+        "number": 35
+      },
+      {
+        "key": "A",
+        "number": 36
+      },
+      {
+        "key": "B",
+        "number": 37
+      },
+      {
+        "key": "C",
+        "number": 38
+      },
+      {
+        "key": "A",
+        "number": 39
+      },
+      {
+        "key": "B",
+        "number": 40
+      },
+      {
+        "key": "C",
+        "number": 41
+      },
+      {
+        "key": "A",
+        "number": 42
+      },
+      {
+        "key": "B",
+        "number": 43
+      },
+      {
+        "key": "C",
+        "number": 44
+      },
+      {
+        "key": "A",
+        "number": 45
+      },
+      {
+        "key": "B",
+        "number": 46
+      },
+      {
+        "key": "C",
+        "number": 47
+      },
+      {
+        "key": "A",
+        "number": 48
+      },
+      {
+        "key": "B",
+        "number": 49
+      },
+      {
+        "key": "C",
+        "number": 50
+      },
+      {
+        "key": "A",
+        "number": 51
+      },
+      {
+        "key": "B",
+        "number": 52
+      },
+      {
+        "key": "C",
+        "number": 53
+      },
+      {
+        "key": "A",
+        "number": 54
+      },
+      {
+        "key": "B",
+        "number": 55
+      },
+      {
+        "key": "C",
+        "number": 56
+      },
+      {
+        "key": "A",
+        "number": 57
+      },
+      {
+        "key": "B",
+        "number": 58
+      },
+      {
+        "key": "C",
+        "number": 59
+      },
+      {
+        "key": "A",
+        "number": 60
+      }
+    ],
+    "scoring": {
+      "assessed_lo": [
+        "1.1.1",
+        "1.2.2",
+        "2.1.3",
+        "3.4.1",
+        "4.2.2",
+        "5.3.1"
+      ],
+      "assessed_skills": [
+        "SC1.1",
+        "SC1.2",
+        "SC2.1",
+        "SC2.2",
+        "SC3.1",
+        "SC3.2"
+      ],
+      "parts": [
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "a-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part A."
+            },
+            {
+              "id": "a-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part A."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 1,
+              "source": "S1"
+            },
+            {
+              "row": 2,
+              "source": "S1"
+            }
+          ],
+          "lo": [
+            "1.1.1"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part A.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "a-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "A",
+          "points": 2,
+          "skill": "SC1.1",
+          "sub": null
+        },
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "bi-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part Bi."
+            },
+            {
+              "id": "bi-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part Bi."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 2,
+              "source": "S2"
+            }
+          ],
+          "lo": [
+            "1.2.2"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part Bi.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "bi-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "B",
+          "points": 2,
+          "skill": "SC1.2",
+          "sub": "i"
+        },
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "bii-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part Bii."
+            },
+            {
+              "id": "bii-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part Bii."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 4,
+              "source": "S1"
+            }
+          ],
+          "lo": [
+            "2.1.3"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part Bii.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "bii-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "B",
+          "points": 2,
+          "skill": "SC2.1",
+          "sub": "ii"
+        },
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "c-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part C."
+            },
+            {
+              "id": "c-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part C."
+            },
+            {
+              "id": "c-r3",
+              "points": 1,
+              "text": "Placeholder criterion 3 for part C."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 3,
+              "source": "S2"
+            },
+            {
+              "row": 4,
+              "source": "S2"
+            }
+          ],
+          "lo": [
+            "3.4.1"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part C.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "c-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "C",
+          "points": 3,
+          "skill": "SC2.2",
+          "sub": null
+        },
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "d-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part D."
+            },
+            {
+              "id": "d-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part D."
+            },
+            {
+              "id": "d-r3",
+              "points": 1,
+              "text": "Placeholder criterion 3 for part D."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 5,
+              "source": "S1"
+            }
+          ],
+          "lo": [
+            "4.2.2"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part D.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "d-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "D",
+          "points": 3,
+          "skill": "SC3.1",
+          "sub": null
+        },
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "e-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part E."
+            },
+            {
+              "id": "e-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part E."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 6,
+              "source": "S1"
+            }
+          ],
+          "lo": [
+            "5.3.1"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part E.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "e-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "E",
+          "points": 2,
+          "skill": "SC3.2",
+          "sub": null
+        }
+      ]
+    }
+  },
+  "break_minutes": 10,
+  "exam": "fx-full",
+  "exam_hash": "c838111704f1a5b81691a6cc458095dd4988a5069dbdbebd8e2135e07e2db346",
+  "schema_version": 1,
+  "section1": {
+    "directions": [
+      {
+        "text": "Placeholder directions for Section I.",
+        "type": "paragraph"
+      },
+      {
+        "items": [
+          "Choose the single best answer.",
+          "Use the sources shown with a question."
+        ],
+        "style": "unordered",
+        "type": "list"
+      }
+    ],
+    "minutes": 90,
+    "questions": [
+      {
+        "id": "fx-full-q01",
+        "layout": "single",
+        "number": 1,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 1.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 1.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q02",
+        "layout": "single",
+        "number": 2,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 2.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 2.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 2.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 2.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 2.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q03",
+        "layout": "single",
+        "number": 3,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 3.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 3.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 3.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 3.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 3.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q04",
+        "layout": "single",
+        "number": 4,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 4.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 4.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 4.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 4.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 4.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q05",
+        "layout": "single",
+        "number": 5,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 5.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 5.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 5.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 5.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 5.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "caption": "Placeholder log.",
+              "rows": [
+                {
+                  "n": 1,
+                  "text": "2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder event 1"
+                },
+                {
+                  "n": 2,
+                  "text": "2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder-field=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                {
+                  "n": 3,
+                  "text": "2026-01-01T00:00:02Z host-a fixture-daemon[1]: placeholder event 3"
+                },
+                {
+                  "n": 4,
+                  "text": "2026-01-01T00:00:03Z host-a fixture-daemon[1]: placeholder event 4"
+                },
+                {
+                  "n": 5,
+                  "text": "2026-01-01T00:00:04Z host-a fixture-daemon[1]: placeholder event 5"
+                }
+              ],
+              "type": "log"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-full-q06",
+        "layout": "single",
+        "number": 6,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 6.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 6.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 6.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 6.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 6.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q07",
+        "layout": "single",
+        "number": 7,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 7.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 7.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 7.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 7.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 7.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q08",
+        "layout": "single",
+        "number": 8,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 8.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 8.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 8.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 8.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 8.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q09",
+        "layout": "single",
+        "number": 9,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 9.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 9.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 9.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 9.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 9.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q10",
+        "layout": "split",
+        "number": 10,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 10.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 10.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 10.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 10.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 10.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s01"
+        }
+      },
+      {
+        "id": "fx-full-q11",
+        "layout": "split",
+        "number": 11,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 11.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 11.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 11.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 11.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 11.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s01"
+        }
+      },
+      {
+        "id": "fx-full-q12",
+        "layout": "single",
+        "number": 12,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 12.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 12.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 12.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 12.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 12.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q13",
+        "layout": "single",
+        "number": 13,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 13.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 13.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 13.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 13.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 13.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q14",
+        "layout": "single",
+        "number": 14,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 14.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 14.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 14.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 14.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 14.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q15",
+        "layout": "single",
+        "number": 15,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 15.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 15.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 15.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 15.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 15.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "caption": "Placeholder nine-column table.",
+              "columns": [
+                "ts",
+                "src",
+                "dst",
+                "proto",
+                "sport",
+                "dport",
+                "action",
+                "bytes",
+                "note"
+              ],
+              "row_numbers": true,
+              "rows": [
+                [
+                  "t1",
+                  "10.0.0.1",
+                  "10.0.1.1",
+                  "tcp",
+                  "40001",
+                  "443",
+                  "allow",
+                  "100",
+                  "placeholder"
+                ],
+                [
+                  "t2",
+                  "10.0.0.2",
+                  "10.0.1.1",
+                  "tcp",
+                  "40002",
+                  "443",
+                  "allow",
+                  "200",
+                  "placeholder"
+                ],
+                [
+                  "t3",
+                  "10.0.0.3",
+                  "10.0.1.1",
+                  "tcp",
+                  "40003",
+                  "443",
+                  "allow",
+                  "300",
+                  "placeholder"
+                ],
+                [
+                  "t4",
+                  "10.0.0.4",
+                  "10.0.1.1",
+                  "tcp",
+                  "40004",
+                  "443",
+                  "allow",
+                  "400",
+                  "placeholder"
+                ],
+                [
+                  "t5",
+                  "10.0.0.5",
+                  "10.0.1.1",
+                  "tcp",
+                  "40005",
+                  "443",
+                  "allow",
+                  "500",
+                  "placeholder"
+                ]
+              ],
+              "type": "table"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-full-q16",
+        "layout": "single",
+        "number": 16,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 16.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 16.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 16.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 16.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 16.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q17",
+        "layout": "single",
+        "number": 17,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 17.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 17.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 17.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 17.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 17.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q18",
+        "layout": "single",
+        "number": 18,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 18.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 18.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 18.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 18.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 18.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q19",
+        "layout": "single",
+        "number": 19,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 19.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 19.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 19.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 19.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 19.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q20",
+        "layout": "split",
+        "number": 20,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 20.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 20.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 20.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 20.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 20.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s02"
+        }
+      },
+      {
+        "id": "fx-full-q21",
+        "layout": "split",
+        "number": 21,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 21.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 21.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 21.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 21.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 21.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s02"
+        }
+      },
+      {
+        "id": "fx-full-q22",
+        "layout": "split",
+        "number": 22,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 22.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 22.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 22.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 22.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 22.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s02"
+        }
+      },
+      {
+        "id": "fx-full-q23",
+        "layout": "single",
+        "number": 23,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 23.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 23.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 23.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 23.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 23.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q24",
+        "layout": "single",
+        "number": 24,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 24.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 24.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 24.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 24.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 24.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q25",
+        "layout": "single",
+        "number": 25,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 25.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 25.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 25.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 25.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 25.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "alt": "Two boxes joined by an arrow.",
+              "caption": "Placeholder flow figure.",
+              "src": "figures/fx-flow.svg",
+              "type": "figure"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-full-q26",
+        "layout": "single",
+        "number": 26,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 26.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 26.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 26.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 26.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 26.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q27",
+        "layout": "single",
+        "number": 27,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 27.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 27.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 27.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 27.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 27.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q28",
+        "layout": "single",
+        "number": 28,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 28.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 28.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 28.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 28.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 28.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q29",
+        "layout": "single",
+        "number": 29,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 29.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 29.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 29.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 29.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 29.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q30",
+        "layout": "split",
+        "number": 30,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 30.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 30.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 30.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 30.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 30.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s03"
+        }
+      },
+      {
+        "id": "fx-full-q31",
+        "layout": "split",
+        "number": 31,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 31.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 31.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 31.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 31.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 31.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s03"
+        }
+      },
+      {
+        "id": "fx-full-q32",
+        "layout": "split",
+        "number": 32,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 32.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 32.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 32.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 32.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 32.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s03"
+        }
+      },
+      {
+        "id": "fx-full-q33",
+        "layout": "split",
+        "number": 33,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 33.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 33.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 33.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 33.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 33.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-full-s03"
+        }
+      },
+      {
+        "id": "fx-full-q34",
+        "layout": "single",
+        "number": 34,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 34.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 34.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 34.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 34.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 34.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q35",
+        "layout": "single",
+        "number": 35,
+        "options": {
+          "A": [
+            {
+              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option A)",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option B)",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option C)",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option D)",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. ",
+              {
+                "em": "Wrap case."
+              }
+            ],
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "first placeholder point",
+              "second placeholder point"
+            ],
+            "style": "unordered",
+            "type": "list"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q36",
+        "layout": "single",
+        "number": 36,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 36.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 36.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 36.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 36.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 36.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q37",
+        "layout": "single",
+        "number": 37,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 37.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 37.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 37.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 37.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 37.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q38",
+        "layout": "single",
+        "number": 38,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 38.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 38.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 38.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 38.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 38.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q39",
+        "layout": "single",
+        "number": 39,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 39.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 39.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 39.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 39.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 39.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q40",
+        "layout": "single",
+        "number": 40,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 40.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 40.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 40.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 40.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem with a terminal block.",
+            "type": "paragraph"
+          },
+          {
+            "text": "placeholder --run\nok",
+            "type": "code",
+            "variant": "terminal"
+          },
+          {
+            "items": [
+              "alpha",
+              "beta"
+            ],
+            "style": "ordered",
+            "type": "list"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q41",
+        "layout": "single",
+        "number": 41,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 41.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 41.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 41.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 41.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 41.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q42",
+        "layout": "single",
+        "number": 42,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 42.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 42.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 42.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 42.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 42.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q43",
+        "layout": "single",
+        "number": 43,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 43.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 43.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 43.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 43.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 43.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q44",
+        "layout": "single",
+        "number": 44,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 44.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 44.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 44.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 44.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 44.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q45",
+        "layout": "single",
+        "number": 45,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 45.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 45.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 45.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 45.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem with markup-looking code.",
+            "type": "paragraph"
+          },
+          {
+            "lang": "html",
+            "text": "<script>alert(\"fixture\")</script>\n<b>not bold</b> **not bold** [not a link](http://example.invalid)\n&amp; &lt;tag&gt; {{template}} ${var} <!-- not a comment -->\n| not | a | table |",
+            "type": "code"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q46",
+        "layout": "single",
+        "number": 46,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 46.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 46.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 46.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 46.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 46.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q47",
+        "layout": "single",
+        "number": 47,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 47.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 47.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 47.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 47.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 47.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q48",
+        "layout": "single",
+        "number": 48,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 48.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 48.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 48.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 48.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 48.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q49",
+        "layout": "single",
+        "number": 49,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 49.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 49.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 49.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 49.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 49.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q50",
+        "layout": "single",
+        "number": 50,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 50.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 50.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 50.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 50.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 50.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "body": [
+                {
+                  "text": "Placeholder body.",
+                  "type": "paragraph"
+                }
+              ],
+              "headers": [
+                {
+                  "name": "From",
+                  "value": "a@example.invalid"
+                },
+                {
+                  "name": "Subject",
+                  "value": "Placeholder"
+                }
+              ],
+              "type": "message"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-full-q51",
+        "layout": "single",
+        "number": 51,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 51.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 51.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 51.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 51.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 51.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q52",
+        "layout": "single",
+        "number": 52,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 52.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 52.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 52.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 52.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 52.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q53",
+        "layout": "single",
+        "number": 53,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 53.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 53.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 53.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 53.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 53.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q54",
+        "layout": "single",
+        "number": 54,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 54.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 54.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 54.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 54.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 54.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q55",
+        "layout": "single",
+        "number": 55,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 55.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 55.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 55.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 55.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 55.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "body": [
+                {
+                  "text": "Placeholder text.",
+                  "type": "paragraph"
+                }
+              ],
+              "title": "Placeholder excerpt",
+              "type": "excerpt"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-full-q56",
+        "layout": "single",
+        "number": 56,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 56.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 56.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 56.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 56.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 56.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q57",
+        "layout": "single",
+        "number": 57,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 57.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 57.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 57.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 57.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 57.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q58",
+        "layout": "single",
+        "number": 58,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 58.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 58.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 58.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 58.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 58.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q59",
+        "layout": "single",
+        "number": 59,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 59.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 59.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 59.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 59.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 59.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-full-q60",
+        "layout": "single",
+        "number": 60,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 60.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 60.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 60.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 60.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem for question 60.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      }
+    ],
+    "stimuli": [
+      {
+        "blocks": [
+          {
+            "caption": "Placeholder set log.",
+            "rows": [
+              {
+                "n": 1,
+                "text": "2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder event 1"
+              },
+              {
+                "n": 2,
+                "text": "2026-01-01T00:00:01Z host-a fixture-daemon[1]: placeholder event 2"
+              },
+              {
+                "n": 3,
+                "text": "2026-01-01T00:00:02Z host-a fixture-daemon[1]: placeholder event 3"
+              },
+              {
+                "n": 4,
+                "text": "2026-01-01T00:00:03Z host-a fixture-daemon[1]: placeholder event 4"
+              },
+              {
+                "n": 5,
+                "text": "2026-01-01T00:00:04Z host-a fixture-daemon[1]: placeholder event 5"
+              },
+              {
+                "n": 6,
+                "text": "2026-01-01T00:00:05Z host-a fixture-daemon[1]: placeholder event 6"
+              }
+            ],
+            "type": "log"
+          }
+        ],
+        "id": "fx-full-s01",
+        "kind": "log",
+        "title": "Placeholder set one"
+      },
+      {
+        "blocks": [
+          {
+            "text": "Placeholder lead-in.",
+            "type": "paragraph"
+          },
+          {
+            "caption": "Placeholder table.",
+            "columns": [
+              "name",
+              "mode",
+              "owner"
+            ],
+            "row_numbers": true,
+            "rows": [
+              [
+                "a.txt",
+                "rw-r--r--",
+                "u1"
+              ],
+              [
+                "b.txt",
+                "rwxr-xr-x",
+                "u2"
+              ],
+              [
+                "c.txt",
+                "rw-------",
+                "u1"
+              ]
+            ],
+            "type": "table"
+          }
+        ],
+        "id": "fx-full-s02",
+        "kind": "table",
+        "title": "Placeholder set two"
+      },
+      {
+        "blocks": [
+          {
+            "body": [
+              {
+                "text": "Placeholder excerpt text.",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "one",
+                  "two"
+                ],
+                "style": "unordered",
+                "type": "list"
+              }
+            ],
+            "title": "Placeholder excerpt",
+            "type": "excerpt"
+          },
+          {
+            "lang": "sh",
+            "text": "placeholder --flag value\nplaceholder --other",
+            "type": "code"
+          }
+        ],
+        "id": "fx-full-s03",
+        "kind": "mixed",
+        "title": "Placeholder set three"
+      }
+    ]
+  },
+  "section2": {
+    "directions": [
+      {
+        "text": "Placeholder directions for Section II. Read each source before you respond.",
+        "type": "paragraph"
+      }
+    ],
+    "minutes": 60,
+    "parts": [
+      {
+        "part": "A",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt A.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Identify"
+      },
+      {
+        "part": "B",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt B(i).",
+            "type": "paragraph"
+          }
+        ],
+        "sub": "i",
+        "verb": "Describe"
+      },
+      {
+        "part": "B",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt B(ii).",
+            "type": "paragraph"
+          }
+        ],
+        "sub": "ii",
+        "verb": "Explain"
+      },
+      {
+        "part": "C",
+        "points": 3,
+        "prompt": [
+          {
+            "text": "Placeholder prompt C.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Justify"
+      },
+      {
+        "part": "D",
+        "points": 3,
+        "prompt": [
+          {
+            "text": "Placeholder prompt D.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Determine"
+      },
+      {
+        "part": "E",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt E.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Propose"
+      }
+    ],
+    "sources": [
+      {
+        "blocks": [
+          {
+            "caption": "Placeholder log source.",
+            "rows": [
+              {
+                "n": 1,
+                "text": "2026-01-01T00:01:00Z host-b fixture-daemon[2]: placeholder entry 1"
+              },
+              {
+                "n": 2,
+                "text": "2026-01-01T00:02:00Z host-b fixture-daemon[2]: placeholder entry 2"
+              },
+              {
+                "n": 3,
+                "text": "2026-01-01T00:03:00Z host-b fixture-daemon[2]: placeholder entry 3"
+              },
+              {
+                "n": 4,
+                "text": "2026-01-01T00:04:00Z host-b fixture-daemon[2]: placeholder entry 4"
+              },
+              {
+                "n": 5,
+                "text": "2026-01-01T00:05:00Z host-b fixture-daemon[2]: placeholder entry 5"
+              },
+              {
+                "n": 6,
+                "text": "2026-01-01T00:06:00Z host-b fixture-daemon[2]: placeholder entry 6"
+              }
+            ],
+            "type": "log"
+          }
+        ],
+        "id": "S1",
+        "kind": "log",
+        "title": "Placeholder log"
+      },
+      {
+        "blocks": [
+          {
+            "caption": "Placeholder nine-column table.",
+            "columns": [
+              "ts",
+              "src",
+              "dst",
+              "proto",
+              "sport",
+              "dport",
+              "action",
+              "bytes",
+              "note"
+            ],
+            "row_numbers": true,
+            "rows": [
+              [
+                "t1",
+                "10.0.0.1",
+                "10.0.1.1",
+                "tcp",
+                "40001",
+                "443",
+                "allow",
+                "100",
+                "placeholder"
+              ],
+              [
+                "t2",
+                "10.0.0.2",
+                "10.0.1.1",
+                "tcp",
+                "40002",
+                "443",
+                "allow",
+                "200",
+                "placeholder"
+              ],
+              [
+                "t3",
+                "10.0.0.3",
+                "10.0.1.1",
+                "tcp",
+                "40003",
+                "443",
+                "allow",
+                "300",
+                "placeholder"
+              ],
+              [
+                "t4",
+                "10.0.0.4",
+                "10.0.1.1",
+                "tcp",
+                "40004",
+                "443",
+                "allow",
+                "400",
+                "placeholder"
+              ]
+            ],
+            "type": "table"
+          }
+        ],
+        "id": "S2",
+        "kind": "table",
+        "title": "Placeholder table"
+      },
+      {
+        "blocks": [
+          {
+            "body": [
+              {
+                "text": "Placeholder body one.",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "step one",
+                  "step two"
+                ],
+                "style": "ordered",
+                "type": "list"
+              }
+            ],
+            "headers": [
+              {
+                "name": "From",
+                "value": "a@example.invalid"
+              },
+              {
+                "name": "To",
+                "value": "b@example.invalid"
+              },
+              {
+                "name": "Subject",
+                "value": "Placeholder"
+              }
+            ],
+            "type": "message"
+          }
+        ],
+        "id": "S3",
+        "kind": "message",
+        "title": "Placeholder message"
+      },
+      {
+        "blocks": [
+          {
+            "body": [
+              {
+                "text": [
+                  "Placeholder ",
+                  {
+                    "em": "policy"
+                  },
+                  " text."
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "title": "Placeholder policy",
+            "type": "excerpt"
+          }
+        ],
+        "id": "S4",
+        "kind": "excerpt",
+        "title": "Placeholder excerpt"
+      },
+      {
+        "blocks": [
+          {
+            "alt": "Two boxes joined by an arrow.",
+            "caption": "Placeholder figure.",
+            "src": "figures/fx-flow.svg",
+            "type": "figure"
+          }
+        ],
+        "id": "S5",
+        "kind": "figure",
+        "title": "Placeholder figure"
+      },
+      {
+        "blocks": [
+          {
+            "text": "Placeholder lead-in.",
+            "type": "paragraph"
+          },
+          {
+            "text": "placeholder --list\nitem-1\nitem-2",
+            "type": "code",
+            "variant": "terminal"
+          }
+        ],
+        "id": "S6",
+        "kind": "mixed",
+        "title": "Placeholder commands"
+      }
+    ]
+  },
+  "title": "Fixture exam, full"
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/exam-package-questions.schema.json",
+  "title": "Exam package, question part only",
+  "description": "What question screens may read: an exam package with no answers object. Every object is closed, so a key, explanation, option evidence, skill or LO tag, difficulty or review note anywhere in it is rejected.",
+  "type": "object",
+  "required": ["schema_version", "exam", "title", "exam_hash", "section1", "break_minutes", "section2"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "exam": { "$ref": "common.schema.json#/$defs/exam_id" },
+    "title": { "$ref": "common.schema.json#/$defs/text" },
+    "exam_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "section1": {
+      "type": "object",
+      "required": ["minutes", "directions", "stimuli", "questions"],
+      "properties": {
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "directions": { "$ref": "blocks.schema.json#/$defs/blocks" },
+        "stimuli": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "kind", "blocks"],
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/set_id" },
+              "title": { "$ref": "common.schema.json#/$defs/text" },
+              "kind": { "$ref": "common.schema.json#/$defs/source_kind" },
+              "blocks": { "$ref": "blocks.schema.json#/$defs/blocks" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["number", "id", "layout", "stimulus", "stem", "options"],
+            "properties": {
+              "number": { "$ref": "common.schema.json#/$defs/question_number" },
+              "id": { "$ref": "common.schema.json#/$defs/item_id" },
+              "layout": { "enum": ["single", "split"] },
+              "stimulus": { "$ref": "stimulus.schema.json#/$defs/slot" },
+              "stem": { "$ref": "blocks.schema.json#/$defs/blocks" },
+              "options": {
+                "type": "object",
+                "required": ["A", "B", "C", "D"],
+                "properties": {
+                  "A": { "$ref": "blocks.schema.json#/$defs/blocks" },
+                  "B": { "$ref": "blocks.schema.json#/$defs/blocks" },
+                  "C": { "$ref": "blocks.schema.json#/$defs/blocks" },
+                  "D": { "$ref": "blocks.schema.json#/$defs/blocks" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "break_minutes": { "type": "integer", "minimum": 0, "maximum": 60 },
+    "section2": {
+      "type": "object",
+      "required": ["minutes", "directions", "sources", "parts"],
+      "properties": {
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "directions": { "$ref": "blocks.schema.json#/$defs/blocks" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "kind", "blocks"],
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/source_id" },
+              "title": { "$ref": "common.schema.json#/$defs/text" },
+              "kind": { "$ref": "common.schema.json#/$defs/source_kind" },
+              "blocks": { "$ref": "blocks.schema.json#/$defs/blocks" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["part", "sub", "verb", "prompt", "points"],
+            "properties": {
+              "part": { "$ref": "common.schema.json#/$defs/part_letter" },
+              "sub": { "$ref": "common.schema.json#/$defs/part_sub" },
+              "verb": { "type": "string", "pattern": "^[A-Z][a-z]+$" },
+              "prompt": { "$ref": "blocks.schema.json#/$defs/blocks" },
+              "points": { "type": "integer", "minimum": 1, "maximum": 6 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

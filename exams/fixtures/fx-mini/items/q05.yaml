@@ -1,0 +1,66 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-mini-q05
+exam: fx-mini
+number: 5
+set_id: null
+unit: U4
+topic: '4.2'
+lo: 4.2.2
+ek:
+- 4.2.2.1
+skill_category: SC3
+skill: SC3.1
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/fx-network.svg
+    alt: Three boxes labelled one, two and three joined by lines.
+    caption: Placeholder figure.
+stem:
+- type: paragraph
+  text: Which box in the placeholder figure is keyed?
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 5.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 5.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 5.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 5.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: supported by the placeholder evidence in the stem.'
+  C: 'Placeholder: option C is a placeholder distractor.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 5. Option B is keyed.
+difficulty: hard
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-0
+  evidence_kind: figure
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam

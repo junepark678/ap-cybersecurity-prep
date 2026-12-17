@@ -1,0 +1,21 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+exam: fx-mini
+title: Fixture exam, mini
+section1:
+  minutes: 8
+  question_count: 8
+  directions:
+  - type: paragraph
+    text: Placeholder directions for Section I.
+  - type: list
+    style: unordered
+    items:
+    - Choose the single best answer.
+    - Use the sources shown with a question.
+break_minutes: 10
+section2:
+  minutes: 10
+  directions:
+  - type: paragraph
+    text: Placeholder directions for Section II. Read each source before you respond.

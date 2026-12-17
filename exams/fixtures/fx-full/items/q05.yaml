@@ -1,0 +1,75 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q05
+exam: fx-full
+number: 5
+set_id: null
+unit: U4
+topic: '4.2'
+lo: 4.2.2
+ek:
+- 4.2.2.1
+skill_category: SC3
+skill: SC3.1
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Placeholder log.
+    rows:
+    - n: 1
+      text: '2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder event 1'
+    - n: 2
+      text: '2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder-field=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+    - n: 3
+      text: '2026-01-01T00:00:02Z host-a fixture-daemon[1]: placeholder event 3'
+    - n: 4
+      text: '2026-01-01T00:00:03Z host-a fixture-daemon[1]: placeholder event 4'
+    - n: 5
+      text: '2026-01-01T00:00:04Z host-a fixture-daemon[1]: placeholder event 5'
+stem:
+- type: paragraph
+  text: Placeholder stem for question 5.
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 5.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 5.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 5.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 5.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: supported by the placeholder evidence in the stem.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 5. Option C is keyed.
+difficulty: hard
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-0
+  evidence_kind: log
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: fixture.log-line
+bank: exam

@@ -1,0 +1,71 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q50
+exam: fx-full
+number: 50
+set_id: null
+unit: U1
+topic: '1.2'
+lo: 1.2.2
+ek:
+- 1.2.2.1
+skill_category: SC1
+skill: SC1.2
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: message
+    headers:
+    - name: From
+      value: a@example.invalid
+    - name: Subject
+      value: Placeholder
+    body:
+    - type: paragraph
+      text: Placeholder body.
+stem:
+- type: paragraph
+  text: Placeholder stem for question 50.
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 50.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 50.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 50.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 50.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: supported by the placeholder evidence in the stem.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 50. Option C is keyed.
+difficulty: hard
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-0
+  evidence_kind: message
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
