@@ -1,0 +1,778 @@
+schema_version: 1
+exam: exam-1
+title: "Device Security Analysis: Station Print Server press-elm"
+device: station-print-server
+sources:
+- id: S1
+  title: "Release portal sign-in events on press-elm"
+  kind: log
+  blocks:
+  - type: log
+    caption: "Sign-in events recorded by the release portal on press-elm, 9 December."
+    rows:
+    - n: 1
+      text: "Dec  9 21:52:11 press-elm release-auth[1412]: Accepted password for famari from 10.51.20.31 port 50211"
+    - n: 2
+      text: "Dec  9 22:14:02 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51022"
+    - n: 3
+      text: "Dec  9 22:14:06 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51026"
+    - n: 4
+      text: "Dec  9 22:14:10 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51030"
+    - n: 5
+      text: "Dec  9 22:14:14 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51034"
+    - n: 6
+      text: "Dec  9 22:14:18 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51038"
+    - n: 7
+      text: "Dec  9 22:14:18 press-elm release-auth[1412]: Account ipike locked until 22:29:18 after 5 failed sign-ins"
+    - n: 8
+      text: "Dec  9 22:29:19 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51140"
+    - n: 9
+      text: "Dec  9 22:29:23 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51144"
+    - n: 10
+      text: "Dec  9 22:29:27 press-elm release-auth[1412]: Failed password for ipike from 10.51.40.23 port 51148"
+    - n: 11
+      text: "Dec  9 22:29:31 press-elm release-auth[1412]: Accepted password for ipike from 10.51.40.23 port 51152"
+    - n: 12
+      text: "Dec  9 22:29:31 press-elm release-auth[1412]: Session opened for user ipike from 10.51.40.23"
+- id: S2
+  title: "Print release policy and confirmed incident findings"
+  kind: table
+  blocks:
+  - type: table
+    caption: "Elmloop Transit release policy for press-elm, with findings confirmed after the events of 9 December."
+    columns:
+    - Type
+    - Entry
+    row_numbers: true
+    rows:
+    - - Policy
+      - "To release a print job, staff sign in to the release portal on press-elm with a username and password. No other check is required."
+    - - Policy
+      - "After 5 failed sign-ins to one account within 10 minutes, the portal locks that account for 15 minutes and then unlocks it automatically."
+    - - Policy
+      - "Only the staff network 10.51.20.0/24 and the release printers 10.51.30.0/24 may reach the release portal (TCP port 443 on press-elm, 10.51.8.15). Every other source, including the platform kiosks 10.51.40.0/24, must be refused."
+    - - Policy
+      - "Files in /var/spool/press belong to spoolsrv. Members of group printlead (ipike and famari) may change queued jobs. Every other account may read the queue but must not change it."
+    - - Policy
+      - "One new low-cost monitor may be added this quarter. A third-party data loss prevention service is not funded."
+    - - Data class
+      - "Release queue (release.csv and the job files it lists): critical. If it is altered, the release printers print wrong or unreadable notices or stop printing."
+    - - Data class
+      - "Fare notices (fares.txt): public. A copy is kept on the fare office server."
+    - - Finding
+      - "No account other than ipike had a failed release sign-in on 9 December."
+    - - Finding
+      - "A guessing tool and its 40-entry candidate list were recovered from platform kiosk 10.51.40.23. Every entry combined details that Inez Pike had posted publicly: her dog's name, her children's names and the year she joined Elmloop Transit."
+    - - Finding
+      - "seal.bin was placed on press-elm and started through the portal session for ipike that began at 22:29."
+- id: S3
+  title: "Host firewall inbound rules on press-elm"
+  kind: table
+  blocks:
+  - type: table
+    caption: "Inbound rules of the host firewall on press-elm, listed in the order the firewall processes them."
+    columns:
+    - Rule
+    - Action
+    - Source
+    - Destination
+    - Direction
+    - Port
+    - Protocol
+    row_numbers: true
+    rows:
+    - ["1", Allow, 10.51.0.0/16, 10.51.8.15, Inbound, "443", TCP]
+    - ["2", Deny, 10.51.40.0/24, 10.51.8.15, Inbound, "443", TCP]
+    - ["3", Allow, 10.51.20.0/24, 10.51.8.15, Inbound, "631", TCP]
+    - ["4", Allow, 10.51.20.5, 10.51.8.15, Inbound, "22", TCP]
+    - ["5", Deny, ALL, 10.51.8.15, Inbound, ALL, ALL]
+- id: S4
+  title: "Host firewall connection decisions on press-elm"
+  kind: log
+  blocks:
+  - type: log
+    caption: "Excerpt of host firewall decisions for new inbound connections to press-elm, 9 December. When one source opens several connections to the same port within a minute, only the first is shown."
+    rows:
+    - n: 1
+      text: "Dec  9 21:52:10 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.20.31 DST=10.51.8.15 PROTO=TCP PORT=443"
+    - n: 2
+      text: "Dec  9 21:55:40 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.30.21 DST=10.51.8.15 PROTO=TCP PORT=443"
+    - n: 3
+      text: "Dec  9 22:14:02 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.40.23 DST=10.51.8.15 PROTO=TCP PORT=443"
+    - n: 4
+      text: "Dec  9 22:16:47 press-elm kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.51.40.23 DST=10.51.8.15 PROTO=TCP PORT=22"
+    - n: 5
+      text: "Dec  9 22:29:19 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.40.23 DST=10.51.8.15 PROTO=TCP PORT=443"
+    - n: 6
+      text: "Dec  9 22:30:04 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.30.22 DST=10.51.8.15 PROTO=TCP PORT=443"
+- id: S5
+  title: "Spool file modes on press-elm"
+  kind: table
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      $ ls -l /var/spool/press
+      -rw-rw-rw- 1 spoolsrv printlead  2318 Dec  9 21:40 release.csv
+      -rw-rw-r-- 1 spoolsrv printlead 18240 Dec  9 21:38 fares.txt
+      -rw-r----- 1 spoolsrv printlead  9012 Dec  9 20:15 shifts.log
+      -rwxr-x--- 1 spoolsrv printlead   644 Nov 30 08:02 stamp.sh
+  - type: table
+    caption: "Listing taken at 21:45 on 9 December (subdirectories omitted). The table numbers the files shown above."
+    columns:
+    - File
+    - Holds
+    row_numbers: true
+    rows:
+    - [release.csv, "Index of queued jobs that the release printers read"]
+    - [fares.txt, "Fare notice text waiting for release"]
+    - [shifts.log, "Staff shift records for the commuter dispatch office"]
+    - [stamp.sh, "Script that spoolsrv runs to add release times to jobs"]
+- id: S6
+  title: "File activity and malware alerts on press-elm"
+  kind: log
+  blocks:
+  - type: log
+    caption: "System log entries from the print spooler, the file audit service and the anti-malware scanner on press-elm, 9 December."
+    rows:
+    - n: 1
+      text: "Dec  9 22:30:04 press-elm spoold[611]: Job 4471 released to printer 10.51.30.22 for famari"
+    - n: 2
+      text: "Dec  9 22:41:02 press-elm auditd[455]: New process 2290 (/home/ipike/seal.bin) started under account ipike"
+    - n: 3
+      text: "Dec  9 22:41:06 press-elm auditd[455]: Process 2290 rewrote 140 files in /var/spool/press/jobs since 22:41:02; new contents unreadable as text"
+    - n: 4
+      text: "Dec  9 22:41:10 press-elm auditd[455]: Process 2290 rewrote 302 more files in /var/spool/press/jobs since 22:41:06; new contents unreadable as text"
+    - n: 5
+      text: "Dec  9 22:41:13 press-elm auditd[455]: Process 2290 rewrote /var/spool/press/release.csv"
+    - n: 6
+      text: "Dec  9 22:41:15 press-elm malscan[702]: ALERT new text file in /var/spool/press/jobs demands payment within 48 hours in exchange for a key to restore the rewritten files"
+    - n: 7
+      text: "Dec  9 22:41:16 press-elm malscan[702]: Signature match on /home/ipike/seal.bin; process 2290 stopped; file moved to /var/quarantine with execute permission removed"
+    - n: 8
+      text: "Dec  9 22:41:40 press-elm auditd[455]: No file changes in /var/spool/press since 22:41:16"
+    - n: 9
+      text: "Dec  9 22:43:02 press-elm spoold[611]: Job 4475 for printer 10.51.30.21 failed: job file unreadable"
+parts:
+- part: A
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: "Elmloop Transit's commuter dispatch office uses press-elm (10.51.8.15), a Linux print server, to hold print jobs until a staff member signs in to its release portal and releases each job to a release printer. Sources S1 to S6 record events on press-elm on 9 December. All times are from press-elm's clock."
+  - type: paragraph
+    text: "Determine which kind of password attack produced S1 rows 2 to 11. Support your answer with evidence from S1 and S2."
+  points: 1
+  skill: 3.D
+  lo:
+  - 1.2.B
+  - 4.4.D
+  evidence_rows:
+  - {source: S1, row: 2}
+  - {source: S1, row: 3}
+  - {source: S1, row: 4}
+  - {source: S1, row: 5}
+  - {source: S1, row: 6}
+  - {source: S1, row: 7}
+  - {source: S1, row: 8}
+  - {source: S1, row: 9}
+  - {source: S1, row: 10}
+  - {source: S1, row: 11}
+  - {source: S2, row: 9}
+  model_response:
+  - type: paragraph
+    text: "The rows show a tailored dictionary attack: an automated online password attack on one account that submits guesses from a list built from personal information about the account holder. In S1 rows 2 to 6, the single account ipike fails five times from one address, 10.51.40.23, exactly four seconds apart, which is the pace of a tool rather than a person. The tool waits out the lock in row 7, resumes at 22:29:19, one second after the lock ends (row 8), and succeeds in row 11 after only eight failures. S2 row 9 shows where the guesses came from: a 40-entry list recovered from the kiosk at 10.51.40.23, in which every entry combined details that Inez Pike had posted publicly."
+  earn_rules:
+  - id: a1-tailored-dictionary
+    text: "Determines that S1 shows a tailored (targeted) dictionary attack, that is, automated online guessing of one account from a list built from personal information about its holder, and supports this with at least one S1 feature of automated guessing against the single account ipike (for example, regular four-second spacing, one source address, or resuming the moment the lock ends) together with the personal-detail list in S2 row 9."
+    points: 1
+  no_earn_rules:
+  - id: a1-brute-force
+    text: "Names a brute force attack (trying every possible combination). S2 row 9 shows a 40-entry list of chosen candidates, not every combination."
+  - id: a1-spraying-or-stuffing
+    text: "Names password spraying or credential stuffing. Only ipike was targeted (S1 rows 2 to 11, S2 row 8), and nothing in S1 or S2 shows default or previously stolen credentials."
+  - id: a1-offline
+    text: "Names an offline attack, or names a dictionary attack without any supporting evidence from S1. Every guess in S1 was submitted to the live portal and recorded there."
+  earn_examples:
+  - "A targeted dictionary attack. One address sent ipike guesses every 4 seconds (S1 rows 2 to 6), started again as soon as the lock lifted (row 8), and the S2 row 9 finding says the list was built from Inez Pike's dog, children and start year."
+  - "Online guessing with a custom word list about Inez Pike: S1 shows a machine-paced burst against ipike only, and S2 row 9 shows the list came from her public posts."
+  no_earn_examples:
+  - "Brute force, because there were many failed passwords in a few seconds."
+  - "A dictionary attack, because hackers often use dictionaries."
+  notes: "Credit requires both the attack kind and evidence. A response that names a tailored or targeted dictionary attack but cites only S2 earns the point only if it also points to an S1 feature of automated guessing."
+  fingerprint:
+    task_shape: classify
+    concept: tailored-dictionary-guessing
+    evidence_kind: event-sequence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: A
+  sub: ii
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: "Identify the numbered entry in S2 that establishes how the candidate passwords tried in S1 rows 2 to 11 were chosen. Explain why a burst of failed sign-ins like the one in S1 cannot by itself establish this."
+  points: 1
+  skill: 3.D
+  lo:
+  - 1.2.B
+  - 4.4.D
+  evidence_rows:
+  - {source: S2, row: 9}
+  - {source: S1, row: 2}
+  - {source: S1, row: 3}
+  - {source: S1, row: 4}
+  - {source: S1, row: 5}
+  - {source: S1, row: 6}
+  model_response:
+  - type: paragraph
+    text: "S2 row 9 establishes it: the recovered list held 40 entries, and every entry combined details that Inez Pike had posted publicly. S1 rows 2 to 6 record only the time, account, source address, port and result of each attempt. They never record the password that was tried, so the burst shows that someone was guessing quickly at ipike, but it would look the same whether the guesses came from a list of common passwords, every possible combination, or details about Inez Pike."
+  earn_rules:
+  - id: a2-row-nine-and-limit
+    text: "Identifies S2 row 9 and explains that S1 records when, from where and against which account each attempt was made and whether it failed, but not the passwords tried, so a burst cannot show how the guesses were chosen."
+    points: 1
+  no_earn_rules:
+  - id: a2-row-eight
+    text: "Identifies S2 row 8. It shows that only ipike was targeted, which fits any attack on a single account and says nothing about how the guesses were chosen."
+  - id: a2-no-limit
+    text: "Identifies S2 row 9 but gives no reason why S1 alone is insufficient, or gives a reason that is false of S1 (for example, that S1 has no source address or no times)."
+  earn_examples:
+  - "Row 9 of S2. The log only shows that ipike failed five times in 16 seconds; it doesn't list the passwords, so you can't tell they were built from her pet and children's names."
+  - "S2 row 9, the recovered 40-entry list. A burst of failures shows guessing is happening, but the same burst would appear for common-password guessing."
+  no_earn_examples:
+  - "S2 row 8, because only ipike was attacked."
+  - "S1 rows 2 to 6, because the failures came every 4 seconds."
+  notes: null
+  fingerprint:
+    task_shape: justify
+    concept: target-specific-list-corroboration
+    evidence_kind: incident-finding
+    direction: inverse
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: i
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: "Explain how the lockout rule in S2 row 2 limits an automated tool that submits password guesses to the release portal."
+  points: 1
+  skill: 2.A
+  lo:
+  - 4.2.D
+  evidence_rows:
+  - {source: S2, row: 2}
+  model_response:
+  - type: paragraph
+    text: "Under S2 row 2, five failed sign-ins to one account within 10 minutes lock that account for 15 minutes, and the portal refuses every sign-in to it until the lock ends. A tool can therefore submit at most five guesses against the account before it must wait, so it gets about 20 guesses an hour instead of a continuous stream. That caps the rate of online guessing and lengthens the time needed to work through a list, which lowers the chance that the right password is reached before staff notice the repeated locks."
+  earn_rules:
+  - id: b1-caps-guess-rate
+    text: "Explains that after five failures the account refuses sign-ins for 15 minutes, so the tool can try only a few guesses per lock period, which slows repeated online guessing and lengthens the time needed to reach the right password."
+    points: 1
+  no_earn_rules:
+  - id: b1-permanent-or-address
+    text: "States that the lockout stops the attacker permanently, or that it blocks the attacking address. S2 row 2 locks the account for 15 minutes and then unlocks it."
+  - id: b1-wrong-mechanism
+    text: "States that the lockout makes the password stronger or harder to guess, or that it protects against guesses made against stolen password hashes away from the portal."
+  earn_examples:
+  - "Only 5 wrong tries are allowed, then the account is frozen for 15 minutes, so a script that could try hundreds of passwords a minute is cut to 5 every quarter hour."
+  - "It slows the attack: each lock costs the tool 15 minutes, so going through a long list takes many hours."
+  no_earn_examples:
+  - "It locks out the attacker so they can never get in."
+  - "It stops the attacker by blocking their IP address."
+  notes: null
+  fingerprint:
+    task_shape: explain
+    concept: temporary-lockout-purpose
+    evidence_kind: policy-clause
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: ii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: "S1 shows how the attack proceeded under the rules in S2 rows 1 and 2. Describe two safeguards to add to release portal sign-in: one that further slows the guessing pattern shown in S1, and one that would keep a correctly guessed password from being enough to sign in. Use S1 to explain why the existing lockout alone was not enough."
+  points: 1
+  skill: 2.B
+  lo:
+  - 4.2.C
+  - 4.2.D
+  evidence_rows:
+  - {source: S1, row: 6}
+  - {source: S1, row: 7}
+  - {source: S1, row: 8}
+  - {source: S1, row: 11}
+  - {source: S2, row: 1}
+  - {source: S2, row: 2}
+  model_response:
+  - type: paragraph
+    text: "First, make each later lock on the same account last longer than the one before (for example 15 minutes, then 1 hour, then until an administrator unlocks it), or limit how many sign-in attempts one source address may make in an hour. Second, require a second factor of a different kind from the password, such as tapping the staff member's own access card at the release printer. S1 shows why lockout alone was not enough: the tool sent five guesses four seconds apart (rows 2 to 6), waited out the lock (row 7), resumed at 22:29:19, one second after it ended (row 8), and succeeded at 22:29:31 (row 11). A fixed 15-minute pause only delayed a short, tailored list. Slowing each round further leaves the list unfinished for much longer, and the access card means a correct guess still cannot complete the sign-in, because the person at the kiosk does not hold Inez Pike's card."
+  earn_rules:
+  - id: b2-throttle-and-second-factor
+    text: "Describes both (a) a measure that slows guessing beyond the existing fixed lock, such as locks that grow longer on repeated failure or a limit on attempts per source address, and (b) an added factor of a different kind from the password (possession, biometric or location), and uses S1 to show that the fixed lock was not enough (for example, the tool resumed as soon as the lock ended, or succeeded after only eight failures)."
+    points: 1
+  no_earn_rules:
+  - id: b2-knowledge-only
+    text: "Adds only knowledge-based checks, such as a longer or more complex password or a security question, as the second safeguard. A guessed or researched answer would still be enough by itself."
+  - id: b2-missing-element
+    text: "Describes only one of the two safeguards, or describes both without any use of S1."
+  earn_examples:
+  - "Double the lock time after every lockout so the script can't just restart, and make staff tap their badge at the printer too. In S1 the tool started again one second after the lock ended (row 8) and got in four seconds later."
+  - "Limit each IP address to a few sign-in attempts per hour, and send a code to the staff member's station phone. S1 rows 8 to 11 show the lock only paused the guesses for 15 minutes."
+  no_earn_examples:
+  - "Lower the lockout threshold to 3 attempts and add a security question."
+  - "Use MFA and make passwords longer."
+  notes: "The response need not use the words throttling or multifactor. Any second factor of a different kind earns, provided the response makes clear it is held or measured separately from the password."
+  fingerprint:
+    task_shape: choose
+    concept: second-factor-and-throttling
+    evidence_kind: policy-clause
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: i
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: "Identify the file in S5 that every account on press-elm can change, and identify the part of its listing that allows this."
+  points: 1
+  skill: 2.C
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - {source: S5, row: 1}
+  model_response:
+  - type: paragraph
+    text: "release.csv (S5 row 1). Its mode is -rw-rw-rw-. The last three characters, rw-, are the permissions for others, so the w there lets every account that is neither spoolsrv nor a member of printlead change the file."
+  earn_rules:
+  - id: c1-release-others-write
+    text: "Identifies release.csv and the w in its others triplet (the final rw- of -rw-rw-rw-) as what lets every account change it."
+    points: 1
+  no_earn_rules:
+  - id: c1-wrong-file
+    text: "Identifies another file. The file fares.txt gives write only to its owner and group, which S2 row 4 permits, and the files shifts.log and stamp.sh give others no permission at all."
+  - id: c1-wrong-class
+    text: "Identifies release.csv but points to the owner or group triplet, or to the file type character."
+  earn_examples:
+  - "release.csv, because the last group of three, rw-, gives others write permission."
+  - "Row 1: release.csv. The others field is rw-, so anyone can write to it."
+  no_earn_examples:
+  - "fares.txt, because the group has rw- and others have r--."
+  - "release.csv, because the group printlead has rw-."
+  notes: null
+  fingerprint:
+    task_shape: locate
+    concept: public-edit-exposure
+    evidence_kind: permission-bits
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: ii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: "Suppose write permission for others is removed from every file in S5 and no other permission is changed. Using S2 row 4, explain who could still change the release queue index and who could no longer change it, and what this means for the integrity of the release queue."
+  points: 1
+  skill: 2.C
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - {source: S2, row: 4}
+  - {source: S5, row: 1}
+  model_response:
+  - type: paragraph
+    text: "The queue index is release.csv (S5 row 1). After the change its mode would be -rw-rw-r--. The owner, spoolsrv, and members of group printlead (ipike and famari) would keep read and write, so they could still change queued jobs. Every other account, such as one used at a platform kiosk, could still read the index but could no longer change it. Only the accounts S2 row 4 allows could then alter the queue, so an account outside the release team could not add, delete or corrupt queued jobs. The change would not protect the queue from a printlead account that is misused, such as ipike after its password was guessed."
+  earn_rules:
+  - id: c2-who-keeps-write
+    text: "Explains that the owner (spoolsrv) and printlead members could still change the queue index while every other account could read but no longer change it, so only the accounts S2 row 4 allows could alter queued jobs."
+    points: 1
+  no_earn_rules:
+  - id: c2-nobody-or-read
+    text: "States that no one could change the queue, that printing would stop, or that other accounts could no longer read the queue. Owner and group keep write, and read for others is unchanged."
+  - id: c2-stops-group-misuse
+    text: "States that the change would stop every unauthorized change, including changes made through ipike. ipike is in printlead and keeps write permission."
+  earn_examples:
+  - "spoolsrv and the printlead group (ipike, famari) can still edit release.csv; everyone else can only read it. That matches S2 row 4, so random station accounts can't tamper with the queue."
+  - "Only the owner and group members would have w on the index, so outside accounts lose the ability to alter jobs while staff can still release them."
+  no_earn_examples:
+  - "Nobody can edit the queue now, so it is fully protected."
+  - "Others lose access to the queue, so they can no longer see the jobs."
+  notes: null
+  fingerprint:
+    task_shape: predict
+    concept: queue-integrity-after-restriction
+    evidence_kind: policy-clause
+    direction: consequence
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: iii
+  verb: Write
+  prompt:
+  - type: paragraph
+    text: "Write one chmod command that removes write permission for others from the file you identified in C(i) and changes no other permission."
+  points: 1
+  skill: 2.D
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - {source: S2, row: 4}
+  - {source: S5, row: 1}
+  model_response:
+  - type: paragraph
+    text:
+    - "Run "
+    - code: chmod o-w release.csv
+    - ". It takes w away from the others class only, so the mode changes from -rw-rw-rw- to -rw-rw-r--."
+  earn_rules:
+  - id: c3-command
+    text: "Writes a valid chmod command, in symbolic or numeric form, that leaves the identified file with only write for others removed: for release.csv, chmod o-w release.csv or chmod 664 release.csv."
+    points: 1
+  no_earn_rules:
+  - id: c3-changes-other-bits
+    text: "Writes a command that also changes another permission, such as chmod 644 release.csv (removes group write, which S2 row 4 requires), chmod 660 release.csv or chmod o-rw release.csv (removes read for others)."
+  - id: c3-wrong-class
+    text: "Writes chmod g-w release.csv, chmod u-w release.csv or chmod -w release.csv. Without a class letter, -w removes the owner's write here and leaves write for others in place."
+  earn_examples:
+  - - code: chmod 664 release.csv
+  - - code: chmod o-w release.csv
+  no_earn_examples:
+  - - code: chmod 644 release.csv
+  - - code: chmod o-rw release.csv
+  notes: "Score against the file the response named in C(i), so a response can earn this point without the C(i) point. For any S5 file, the command must remove only write for others and keep every other bit of that file's listed mode (for example, chmod o-w fares.txt or chmod 664 fares.txt)."
+  fingerprint:
+    task_shape: construct
+    concept: remove-other-write
+    evidence_kind: permission-bits
+    direction: remedy
+  verification:
+    kind: computed
+    hook: frq.chmod-result
+    criterion: c3-command
+    source: S5
+    file: release.csv
+    command: chmod o-w release.csv
+    expect: rw-rw-r--
+- part: D
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: "S2 row 3 requires the release portal to refuse the platform kiosks. Determine which rule in S3 decided the connection recorded in S4 row 3, and explain why the table produced that outcome."
+  points: 1
+  skill: 2.C
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - {source: S4, row: 3}
+  - {source: S3, row: 1}
+  - {source: S3, row: 2}
+  model_response:
+  - type: paragraph
+    text: "Rule 1 (S3 row 1) decided it. S4 row 3 is an inbound TCP connection to port 443 from 10.51.40.23, which lies inside 10.51.0.0/16, so rule 1 is the first rule that matches and the connection is allowed. The firewall stops at the first match, so rule 2 (S3 row 2), which would deny the kiosk network on port 443, is never reached for this traffic. Rule 1 shadows rule 2."
+  earn_rules:
+  - id: d1-rule-one-first-match
+    text: "Determines that rule 1 allowed the connection because 10.51.40.23 falls within 10.51.0.0/16 and rule 1 is the first match, so the later deny in rule 2 never applies."
+    points: 1
+  no_earn_rules:
+  - id: d1-wrong-rule
+    text: "Names rule 2 or rule 5 as the deciding rule, or states that the connection was refused. S4 row 3 records it as allowed."
+  - id: d1-wrong-reason
+    text: "Names rule 1 but explains the outcome by a false principle, such as allow rules always overriding deny rules or the broader rule taking priority."
+  earn_examples:
+  - "Rule 1. The firewall reads top down and 10.51.40.23 is in 10.51.0.0/16, so it is allowed before rule 2's deny is checked."
+  - "The general allow in rule 1 matches the kiosk first, so the kiosk deny below it is shadowed and the connection is allowed."
+  no_earn_examples:
+  - "Rule 2, because it denies the kiosk network."
+  - "Rule 1, because allow rules win over deny rules."
+  notes: null
+  fingerprint:
+    task_shape: apply-rule
+    concept: shadowed-deny
+    evidence_kind: config-setting
+    direction: forward
+  verification:
+    kind: computed
+    hook: frq.firewall-verdict
+    criterion: d1-rule-one-first-match
+    source: S3
+    packet: Inbound TCP port 443 from 10.51.40.23 to 10.51.8.15
+    expect: allow
+- part: D
+  sub: ii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: "Describe a change to the rules in S3 that would enforce S2 row 3 for the release portal. Give each new or changed rule with its action, source and port, and state where it sits in the table."
+  points: 1
+  skill: 2.D
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - {source: S2, row: 3}
+  - {source: S3, row: 1}
+  - {source: S3, row: 2}
+  - {source: S3, row: 5}
+  model_response:
+  - type: paragraph
+    text: "Replace rule 1, which allows all of 10.51.0.0/16, with two rules in the same position at the top of the table: Allow, source 10.51.20.0/24, destination 10.51.8.15, Inbound, port 443, TCP; then Allow, source 10.51.30.0/24, destination 10.51.8.15, Inbound, port 443, TCP. Keep the kiosk deny and the final Deny ALL rule below them. The staff network and the release printers still reach the portal, and every other source, including 10.51.40.0/24, now reaches a deny rule, as S2 row 3 requires."
+  earn_rules:
+  - id: d2-bound-general-allow
+    text: "Describes narrowing the general allow so that port 443 is allowed only from 10.51.20.0/24 and 10.51.30.0/24, placed above the deny rules, with every other source left to a deny rule; the resulting rules are given with action, source and port."
+    points: 1
+  no_earn_rules:
+  - id: d2-move-deny-only
+    text: "Only moves rule 2 above rule 1. The kiosks would be refused, but rule 1 would still allow every other address in 10.51.0.0/16, which S2 row 3 forbids."
+  - id: d2-delete-or-deny-all
+    text: "Deletes rule 1 without adding narrower allows, or adds a deny for all port 443 traffic above rule 1. Either change refuses the staff network and the release printers."
+  earn_examples:
+  - "Change rule 1's source from 10.51.0.0/16 to 10.51.20.0/24 and add a new rule 2: Allow 10.51.30.0/24 to 10.51.8.15 inbound TCP 443. The old kiosk deny becomes rule 3."
+  - "Delete rule 1 and put two allows for port 443 at the top, one from 10.51.20.0/24 and one from 10.51.30.0/24; leave the deny rules below."
+  no_earn_examples:
+  - "Swap rules 1 and 2 so the kiosk deny is checked first."
+  - "Change rule 2's source to 10.51.0.0/16."
+  notes: "Keeping, removing or moving the old kiosk deny does not affect credit, provided the allowed sources for port 443 are exactly the two ranges in S2 row 3."
+  fingerprint:
+    task_shape: document
+    concept: bound-the-general-allow
+    evidence_kind: table-row
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: D
+  sub: iii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: "To stop the kiosk traffic quickly, a technician proposes inserting one new rule above all the rules in S3: Deny, source ALL, destination 10.51.8.15, Inbound, port 443, TCP. All existing rules would stay below it in their current order. Explain what would happen to a connection like the one recorded in S4 row 2, and why that outcome conflicts with S2."
+  points: 1
+  skill: 2.C
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - {source: S4, row: 2}
+  - {source: S3, row: 1}
+  - {source: S2, row: 3}
+  model_response:
+  - type: paragraph
+    text: "S4 row 2 is a release printer, 10.51.30.21, connecting inbound to TCP port 443. Under the proposal, that connection would match the new top rule first, because its source ALL covers every address, so it would be refused and the allow in rule 1 (S3 row 1) would never be reached. The release printers could no longer reach the release portal, so staff could not release jobs at them. S2 row 3 requires the release printers 10.51.30.0/24, and the staff network, to keep access to the portal."
+  earn_rules:
+  - id: d3-printer-refused
+    text: "Explains that the printer connection would now match the new first rule and be refused before any allow rule is reached, so the release printers would lose access to the portal that S2 row 3 requires them to keep."
+    points: 1
+  no_earn_rules:
+  - id: d3-still-allowed
+    text: "States that the printer would still be allowed by rule 1. The new deny is checked first and matches."
+  - id: d3-no-conflict
+    text: "States that the printer would be refused but gives no conflict with S2, or names the wrong rule as refusing it (for example, the final Deny ALL rule)."
+  earn_examples:
+  - "The printer at 10.51.30.21 hits the new deny first and is blocked, so printers can't fetch released jobs, but S2 row 3 says the printers must reach the portal."
+  - "It gets denied by the new rule 1 since it is checked first. That breaks printing at the release printers, which S2 allows."
+  no_earn_examples:
+  - "Nothing changes for the printer because the old rule 1 still allows 10.51.0.0/16."
+  - "The printer would be blocked, which is good because it stops the attack."
+  notes: null
+  fingerprint:
+    task_shape: predict
+    concept: retained-printer-access
+    evidence_kind: log-line
+    direction: consequence
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: i
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: "Identify the type of malware that S6 records, and identify the alert in S6 that most directly supports your identification."
+  points: 1
+  skill: 3.D
+  lo:
+  - 4.4.A
+  evidence_rows:
+  - {source: S6, row: 6}
+  model_response:
+  - type: paragraph
+    text: "Ransomware. The alert in S6 row 6 reports a new note demanding payment within 48 hours in exchange for a key to restore the rewritten files. Encrypting files and offering the key for payment before a deadline is the behavior that identifies ransomware."
+  earn_rules:
+  - id: e1-ransomware-row-six
+    text: "Identifies ransomware and cites the S6 row 6 alert of a payment demand in exchange for a key to restore the files."
+    points: 1
+  no_earn_rules:
+  - id: e1-other-type
+    text: "Names another type, such as a worm, virus, trojan, logic bomb, spyware or rootkit. Nothing in S6 shows self-spreading, a trigger condition, reporting of user activity or hiding."
+  - id: e1-no-alert
+    text: "Names ransomware but cites only file rewriting (S6 rows 3 to 5) or the failed job (row 9). Rewriting alone does not show the demand that marks ransomware."
+  earn_examples:
+  - "Ransomware, because row 6 says a note demands payment for a key to get the files back."
+  - "Ransomware: the malscan alert in S6 row 6 shows a ransom demand within 48 hours."
+  no_earn_examples:
+  - "A worm, because it changed hundreds of files."
+  - "Ransomware, because 442 files were rewritten in seconds."
+  notes: null
+  fingerprint:
+    task_shape: classify
+    concept: ransomware
+    evidence_kind: alert-detail
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: ii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: "Describe the sequence of file activity in S6 from the start of process 2290 until file changes stopped. Include how many files changed and how quickly."
+  points: 1
+  skill: 3.D
+  lo:
+  - 4.4.A
+  evidence_rows:
+  - {source: S6, row: 2}
+  - {source: S6, row: 3}
+  - {source: S6, row: 4}
+  - {source: S6, row: 5}
+  - {source: S6, row: 7}
+  - {source: S6, row: 8}
+  model_response:
+  - type: paragraph
+    text: "Process 2290 started from /home/ipike/seal.bin under ipike at 22:41:02 (S6 row 2). Within 4 seconds it rewrote 140 job files in /var/spool/press/jobs, leaving them unreadable (row 3), and in the next 4 seconds it rewrote 302 more (row 4): 442 files in about 8 seconds. At 22:41:13 it rewrote the queue index, release.csv (row 5). The changes stopped at 22:41:16, when the scanner stopped process 2290 (row 7), and row 8 confirms that no file changed after that."
+  earn_rules:
+  - id: e2-start-burst-stop
+    text: "Describes, in time order, the start of process 2290 at 22:41:02, the rapid rewriting of hundreds of files within seconds (a count or rate from rows 3 and 4), and the stop at 22:41:16 when the process was stopped."
+    points: 1
+  no_earn_rules:
+  - id: e2-no-volume
+    text: "Gives the start and stop times but no count or rate for the file changes."
+  - id: e2-wrong-order-or-end
+    text: "Lists events out of order, or states that changes stopped at the alert in row 6 or continued after 22:41:16."
+  earn_examples:
+  - "It started at 22:41:02, rewrote 140 files by 22:41:06 and 302 more by 22:41:10, then release.csv at 22:41:13, and stopped at 22:41:16 when malscan killed it."
+  - "About 440 files were overwritten in roughly 8 seconds after the process began at 22:41:02; nothing changed after malscan stopped it at 22:41:16."
+  no_earn_examples:
+  - "The process started at 22:41:02 and was stopped at 22:41:16."
+  - "Files were changed until the ransom alert appeared at 22:41:15."
+  notes: null
+  fingerprint:
+    task_shape: trace
+    concept: mass-file-change-timeline
+    evidence_kind: event-sequence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: iii
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: "S2 row 5 allows one new low-cost monitor this quarter. Determine which data classified in S2 should receive it and what kind of monitor it should be. Justify your choice using S2 and S6."
+  points: 1
+  skill: 3.B
+  lo:
+  - 5.6.B
+  evidence_rows:
+  - {source: S2, row: 5}
+  - {source: S2, row: 6}
+  - {source: S2, row: 7}
+  - {source: S6, row: 3}
+  - {source: S6, row: 4}
+  - {source: S6, row: 5}
+  - {source: S6, row: 9}
+  model_response:
+  - type: paragraph
+    text: "Put the monitor on the release queue, using a digest check that regularly compares the digests of release.csv and the job files with stored known-good values and alerts on any difference. S2 row 6 classes the release queue as critical, while the fare notices in row 7 are public and have a copy elsewhere, so the queue warrants closer monitoring. S6 rows 3 to 5 show the queue was the data actually altered, and row 9 shows printing failed as a result. A digest check is inexpensive, which fits the one low-cost monitor allowed by S2 row 5, whereas the more costly data loss prevention service is not funded."
+  earn_rules:
+  - id: e3-queue-low-cost-integrity
+    text: "Determines that the release queue should receive a low-cost integrity monitor, such as a digest comparison against stored known-good values or a decoy job file that alerts when changed, and justifies it with S2 (the queue is critical, or only one low-cost monitor is funded and the data loss prevention service is not) and S6 (the queue files were altered, or printing failed)."
+    points: 1
+  no_earn_rules:
+  - id: e3-wrong-data
+    text: "Chooses the fare notices. S2 row 7 classes them as public, with a copy kept elsewhere."
+  - id: e3-dlp-or-no-reason
+    text: "Chooses a data loss prevention service, which S2 row 5 does not fund, or names a monitor without any justification from S2 and S6."
+  earn_examples:
+  - "The release queue, with hash checks against a saved good copy, because S2 says it is critical and S6 shows its files were rewritten. Hash checks are cheap, and DLP isn't funded."
+  - "A decoy job file in the release queue that raises an alert when touched: the queue is the critical data (S2 row 6) that the ransomware rewrote (S6 rows 3 and 4), and a decoy fits the low-cost budget."
+  no_earn_examples:
+  - "Buy the DLP service to watch all the data."
+  - "Monitor fares.txt with hash checks because it is public."
+  notes: "Accept any inexpensive monitor that detects changes to the queue, provided the data and the justification are correct."
+  fingerprint:
+    task_shape: prioritize
+    concept: queue-integrity-monitor
+    evidence_kind: policy-clause
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: iv
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: "S6 row 7 records the response of the anti-malware scanner. Explain how quarantine protects press-elm even though seal.bin is still stored on the device."
+  points: 1
+  skill: 2.A
+  lo:
+  - 4.3.B
+  evidence_rows:
+  - {source: S6, row: 7}
+  model_response:
+  - type: paragraph
+    text: "After the signature match, the scanner stopped process 2290 and moved seal.bin out of /home/ipike into /var/quarantine with its execute permission removed (S6 row 7). The file still exists, but it is isolated in a location set aside for it and can no longer be run, so neither the attacker nor any program can start it again to resume rewriting the spool files. Keeping it, rather than deleting it, also leaves the file available for examination, or for return if the match proves mistaken."
+  earn_rules:
+  - id: e4-isolated-cannot-run
+    text: "Explains that quarantine moves the file into an isolated location and prevents it from running or being used, so it cannot start again and continue rewriting files, even though it has not been deleted."
+    points: 1
+  no_earn_rules:
+  - id: e4-deleted
+    text: "States that quarantine deletes or erases the file, or that it restores the rewritten files."
+  - id: e4-no-mechanism
+    text: "States only that the file is quarantined or that the threat is contained, without saying that the file is isolated and cannot run."
+  earn_examples:
+  - "The file was moved to /var/quarantine and can't execute anymore, so even though it's still on the disk it can't encrypt anything else."
+  - "Quarantine locks the file away where it cannot be run, which stops the encryption from restarting while keeping a copy to study."
+  no_earn_examples:
+  - "Quarantine removes the virus from the computer."
+  - "It protects the server because the file is quarantined."
+  notes: null
+  fingerprint:
+    task_shape: explain
+    concept: containment-by-quarantine
+    evidence_kind: alert-detail
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+assessed_lo:
+- 1.2.B
+- 4.4.D
+- 4.2.D
+- 4.2.C
+- 5.2.D
+- 4.3.D
+- 4.4.A
+- 5.6.B
+- 4.3.B
+assessed_skills:
+- 3.D
+- 2.A
+- 2.B
+- 2.C
+- 2.D
+- 3.B
