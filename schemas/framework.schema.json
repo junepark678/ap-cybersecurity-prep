@@ -14,6 +14,11 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/topic" }
     },
+    "not_taught": {
+      "description": "Related topics outside the framework coverage for this unit.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
     "open_points": {
       "description": "Ambiguities or terminology conflicts in the source, listed by id and described in our own words. May be empty.",
       "type": "array",

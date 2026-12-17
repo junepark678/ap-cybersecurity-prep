@@ -1,0 +1,945 @@
+schema_version: 1
+unit:
+  id: '5'
+  title: Securing Applications and Data
+  description: Limit access to information and identify misuse of applications and stored data.
+  suggested_periods: 30
+topics:
+  - id: '5.1'
+    title: Application and Data Vulnerabilities and Attacks
+    suggested_skills:
+      - 1
+    summary: Recognize application weaknesses and evaluate their data risks.
+    learning_objectives:
+      - id: 5.1.A
+        source_page: 127
+        paraphrase: Explain how exploiting weaknesses in applications and files can expose, damage or destroy
+          data or disrupt operations.
+        essential_knowledge:
+          - id: 5.1.A.1
+            source_page: 127
+            paraphrase: Access to a drive can expose readable files when stored data lacks encryption.
+            terms:
+              - encryption at rest
+            commands: []
+            depth: taught
+          - id: 5.1.A.2
+            source_page: 127
+            paraphrase: Administrators can change system settings and generally reach any file or application.
+              Granting those rights to regular users gives an adversary more authority if one of those accounts
+              is compromised.
+            terms:
+              - administrator
+              - standard user
+            commands: []
+            depth: taught
+          - id: 5.1.A.3
+            source_page: 127
+            paraphrase: Overbroad permissions can expose files for reading or editing. Abuse can lead to data
+              theft, file destruction or interruption of the application.
+            terms:
+              - access control
+            commands: []
+            depth: taught
+      - id: 5.1.B
+        source_page: 127
+        paraphrase: Explain which application weaknesses enable common attacks and how each attack takes advantage
+          of them.
+        essential_knowledge:
+          - id: 5.1.B.1
+            source_page: 127
+            paraphrase: Applications are executable data. Some run on the user's own machine, while web applications
+              run on servers and are reached over a network.
+            terms:
+              - application
+            commands: []
+            depth: taught
+          - id: 5.1.B.2
+            source_page: 128
+            paraphrase: An open-ended field can accept letters, digits or punctuation. Data validation can
+              enforce an expected type, such as requiring a number in a quantity field and rejecting other
+              input.
+            terms:
+              - input validation
+              - injection
+            commands: []
+            depth: taught
+          - id: 5.1.B.3
+            source_page: 128
+            paraphrase: SQL retrieves or changes database information. Queries that use unvalidated or unsanitized
+              input can expose an application to injection.
+            terms:
+              - SQL
+            commands: []
+            depth: taught
+          - id: 5.1.B.4
+            source_page: 128
+            paraphrase: When input is interpreted as database instructions, SQL injection can expose private
+              records or compromise integrity through unauthorized edits or deletions.
+            terms:
+              - SQL injection
+            commands: []
+            depth: taught
+          - id: 5.1.B.5
+            source_page: 128
+            paraphrase: HTML structures web pages. JavaScript runs client-side to make pages interactive and
+              may have access to browser-held credentials and cryptographic keys.
+            terms:
+              - HTML
+              - JavaScript
+            commands: []
+            depth: taught
+          - id: 5.1.B.6
+            source_page: 128
+            paraphrase: Cross-site scripting runs malicious code in a visitor's browser. In Type I (reflected
+              XSS), a link carries the code and the visitor clicks it. In Type II (stored XSS), content such
+              as a comment, forum post or guest log entry persists and can affect later visitors.
+            terms:
+              - XSS
+              - reflected XSS
+              - stored XSS
+              - Type I
+              - Type II
+            commands: []
+            depth: taught
+          - id: 5.1.B.7
+            source_page: 129
+            paraphrase: A buffer reserves a fixed amount of memory for input. Too much input can overwrite
+              neighboring memory.
+            terms:
+              - buffer
+            commands: []
+            depth: taught
+          - id: 5.1.B.8
+            source_page: 129
+            paraphrase: A buffer overflow may crash an application or cause unauthorized code execution, which
+              can expose files to reading, modification or deletion.
+            terms:
+              - buffer overflow
+            commands: []
+            depth: taught
+          - id: 5.1.B.9
+            source_page: 129
+            paraphrase: A browser can use an HTTP GET request to retrieve a resource from a server's file system.
+            terms:
+              - HTTP GET
+            commands: []
+            depth: taught
+          - id: 5.1.B.10
+            source_page: 129
+            paraphrase: Directory traversal occurs when a path resolves outside the location that an
+              application intended to expose. The `..` path component means one directory level up.
+            terms:
+              - directory traversal
+            commands: []
+            depth: taught
+      - id: 5.1.C
+        source_page: 129
+        paraphrase: Assess what risks arise from weaknesses in applications or data, then document your
+          findings.
+        essential_knowledge:
+          - id: 5.1.C.1
+            source_page: 129
+            paraphrase: Unauthorized disclosure threatens confidentiality, illicit changes threaten integrity,
+              and destruction or encryption that locks out legitimate users threatens availability.
+            terms:
+              - confidentiality
+              - integrity
+              - availability
+            commands: []
+            depth: taught
+          - id: 5.1.C.2
+            source_page: 130
+            paraphrase: A likely breach of highly sensitive or regulated information can justify a high rating.
+            terms:
+              - high risk
+            commands: []
+            depth: taught
+            classification: high
+          - id: 5.1.C.3
+            source_page: 130
+            paraphrase: Sensitive data may rate as moderate risk when encryption is weak or access restrictions
+              are too permissive.
+            terms:
+              - moderate risk
+            commands: []
+            depth: taught
+            classification: moderate
+          - id: 5.1.C.4
+            source_page: 130
+            paraphrase: Less sensitive data may rate as low risk when keys are short or permissions are too
+              broad.
+            terms:
+              - low risk
+            commands: []
+            depth: taught
+            classification: low
+  - id: '5.2'
+    title: 'Protecting Applications and Data: Managerial Controls and Access Controls'
+    suggested_skills:
+      - 2
+    summary: Use policies, access models and file permissions to protect data.
+    learning_objectives:
+      - id: 5.2.A
+        source_page: 131
+        paraphrase: Explain why data state and sensitivity affect the kind and strength of safeguards needed.
+        essential_knowledge:
+          - id: 5.2.A.1
+            source_page: 131
+            paraphrase: Applicable laws and regulations can constrain how organizations handle collected information.
+            terms:
+              - compliance
+            commands: []
+            depth: taught
+          - id: 5.2.A.2
+            source_page: 131
+            paraphrase: Data at rest need media protection against theft or damage, and encryption can protect
+              confidentiality. For data in transit, physical channels need protection and encryption can keep
+              intercepted content unreadable. Data in use are being handled by a person or software in readable
+              form, so permissions can restrict who views or edits them.
+            terms:
+              - data at rest
+              - data in transit
+              - data in use
+            commands: []
+            depth: taught
+          - id: 5.2.A.3
+            source_page: 131
+            paraphrase: Organizations use sensitivity tiers to reserve stronger safeguards for more sensitive
+              information.
+            terms:
+              - data classification
+            commands: []
+            depth: taught
+          - id: 5.2.A.4
+            source_page: 131
+            paraphrase: PII identifies a person through data such as a name, signature, contact details,
+              biometrics, Social Security number or date of birth. The framework associates PII with the
+              Privacy Act of 1974. The Children's Online Privacy Protection Act of 1998 protects the data of
+              children under 13. PHI covers health, treatment and healthcare payment information, including
+              results, clinical records and bills, and is covered by HIPAA (1996). PCI includes the
+              cardholder's name, account number, expiry, address and CVV, and falls under PCI DSS.
+            terms:
+              - PII
+              - Privacy Act of 1974
+              - COPPA
+              - HIPAA
+              - PHI
+              - PCI DSS
+              - cardholder data
+              - Children’s Online Privacy Protection Act of 1998
+              - Health Insurance Portability and Accountability Act of 1996
+              - payment card information (PCI)
+              - Payment Card Industry Data Security Standard (PCI DSS)
+            commands: []
+            depth: taught
+          - id: 5.2.A.5
+            source_page: 132
+            paraphrase: Classification labels and handling rules tell staff which safeguards apply to regulated
+              records.
+            terms:
+              - data labeling
+            commands: []
+            depth: taught
+      - id: 5.2.B
+        source_page: 132
+        paraphrase: Identify the scope of cryptography and web application security policies.
+        essential_knowledge:
+          - id: 5.2.B.1
+            source_page: 132
+            paraphrase: A cryptography policy can assign approved algorithms to particular uses, set minimum
+              and maximum key sizes, and specify how keys are generated and stored.
+            terms:
+              - cryptography policy
+              - key management
+            commands: []
+            depth: taught
+          - id: 5.2.B.2
+            source_page: 133
+            paraphrase: A web application security policy can set when assessments are required, how they are
+              conducted (including prescribed tools or frameworks), and how soon flaws must be fixed at each
+              risk level.
+            terms:
+              - web application security policy
+            commands: []
+            depth: taught
+      - id: 5.2.C
+        source_page: 133
+        paraphrase: Determine which access control model suits an application or data protection requirement.
+        essential_knowledge:
+          - id: 5.2.C.1
+            source_page: 133
+            paraphrase: A subject requests an operation on an object, and the access control mechanism decides
+              whether to allow it.
+            terms:
+              - subject
+              - object
+              - operation
+            commands: []
+            depth: taught
+          - id: 5.2.C.2
+            source_page: 133
+            paraphrase: RBAC assigns subjects to roles, with each role carrying permissions for the objects
+              its members work with.
+            terms:
+              - RBAC
+            commands: []
+            depth: taught
+          - id: 5.2.C.3
+            source_page: 133
+            paraphrase: A rule can constrain authorization based on conditions such as the time of the request,
+              including when another access model already grants it.
+            terms:
+              - RuBAC
+            commands: []
+            depth: taught
+          - id: 5.2.C.4
+            source_page: 134
+            paraphrase: An owner may decide who else can access an object, subject to administrator authority.
+            terms:
+              - DAC
+            commands: []
+            depth: taught
+          - id: 5.2.C.5
+            source_page: 134
+            paraphrase: A centrally administered policy determines access using assigned classifications and
+              clearances.
+            terms:
+              - MAC
+            commands: []
+            depth: taught
+          - id: 5.2.C.6
+            source_page: 134
+            paraphrase: Bell-LaPadula is a mandatory model often used for government or military information.
+              The simple security property prevents reading above one's clearance, and the star property prevents
+              writing below it. The mnemonic is WURD, “write up, read down.”
+            terms:
+              - Bell-LaPadula
+              - simple security property
+              - star property
+              - WURD
+              - write up, read down
+              - '* (Star) Security Property'
+            commands: []
+            depth: taught
+            classification: Bell-LaPadula is an example of mandatory access control focused on confidentiality.
+          - id: 5.2.C.7
+            source_page: 134
+            paraphrase: Least privilege limits each subject to the access its work requires.
+            terms:
+              - least privilege
+            commands: []
+            depth: taught
+      - id: 5.2.D
+        source_page: 134
+        paraphrase: Read Linux file permissions and write changes in numeric or symbolic form.
+        essential_knowledge:
+          - id: 5.2.D.1
+            source_page: 134
+            paraphrase: Authorization determines what an entity may do with a protected resource.
+            terms:
+              - authorization
+            commands: []
+            depth: taught
+          - id: 5.2.D.2
+            source_page: 135
+            paraphrase: File permissions display r, w and x in that order, with a dash for a missing permission.
+              Read lets a user view the contents, write lets a user change them, and execute allows a binary
+              to run.
+            terms:
+              - rwx
+            commands: []
+            depth: taught
+          - id: 5.2.D.3
+            source_page: 135
+            paraphrase: The three permission triplets appear together without spaces, in owner, group and others
+              order.
+            terms:
+              - owner
+              - group
+              - others
+            commands: []
+            depth: taught
+          - id: 5.2.D.4
+            source_page: 135
+            paraphrase: A long listing shows the standard mode bits. A trailing plus indicates added permissions
+              that can be inspected through the ACL.
+            terms:
+              - ACL
+            commands:
+              - ls -l
+              - getfacl filename
+            depth: taught
+            hands_on: Read a long listing and inspect the ACL when indicated.
+          - id: 5.2.D.5
+            source_page: 135
+            paraphrase: chmod changes standard file permissions in numeric or symbolic form.
+            terms:
+              - chmod
+            commands: []
+            depth: taught
+          - id: 5.2.D.6
+            source_page: 135
+            paraphrase: Each of the three octal digits represents one class in owner, group, others order.
+              Read contributes 4, write contributes 2 and execute contributes 1. Zero grants no permissions.
+            terms:
+              - octal
+            commands:
+              - 'chmod ### filename'
+              - chmod 750 test
+              - chmod 543 test
+              - chmod 777 test
+            depth: taught
+            hands_on: Write a numeric chmod command.
+          - id: 5.2.D.7
+            source_page: 136
+            paraphrase: Symbolic mode uses u, g, o and a for owner, group, others and all. A plus adds permissions
+              and a minus takes them away for the selected classes.
+            terms:
+              - symbolic mode
+              - r = read
+              - w = write
+              - x = execute
+            commands:
+              - chmod <entity><+|-><permission> filename
+              - chmod ug+rx testfile
+            depth: taught
+            hands_on: Write a symbolic chmod command.
+  - id: '5.3'
+    title: Protecting Stored Data with Cryptography
+    suggested_skills:
+      - 2
+    summary: Explain encryption concepts and practice symmetric file encryption.
+    learning_objectives:
+      - id: 5.3.A
+        source_page: 139
+        paraphrase: Explain how encryption keeps file contents confidential.
+        essential_knowledge:
+          - id: 5.3.A.1
+            source_page: 139
+            paraphrase: Encryption converts readable information to ciphertext to protect its contents.
+            terms:
+              - plaintext
+              - ciphertext
+            commands: []
+            depth: taught
+          - id: 5.3.A.2
+            source_page: 139
+            paraphrase: An encryption algorithm combines plaintext with a key, and decryption recovers the
+              original information with the appropriate key.
+            terms:
+              - encryption algorithm
+              - key
+              - decryption
+            commands: []
+            depth: taught
+          - id: 5.3.A.3
+            source_page: 139
+            paraphrase: The keyspace counts the possible keys for an algorithm at a chosen key length. A larger
+              keyspace makes a successful guess take longer on average.
+            terms:
+              - keyspace
+            commands: []
+            depth: taught
+          - id: 5.3.A.4
+            source_page: 139
+            paraphrase: Symmetric systems reuse a shared key for encryption and decryption. Asymmetric systems
+              use a related pair.
+            terms:
+              - symmetric encryption
+              - asymmetric encryption
+            commands: []
+            depth: taught
+          - id: 5.3.A.5
+            source_page: 140
+            paraphrase: A block cipher transforms fixed-size chunks into corresponding output blocks. A stream
+              cipher processes successive elements, such as bits, as they arrive.
+            terms:
+              - block cipher
+              - stream cipher
+            commands: []
+            depth: taught
+      - id: 5.3.B
+        source_page: 140
+        paraphrase: Use a symmetric cipher to encrypt and recover a file.
+        essential_knowledge:
+          - id: 5.3.B.1
+            source_page: 140
+            paraphrase: AES is a widely used symmetric algorithm for binary data. It protects Wi-Fi traffic
+              and browser sessions, encrypts files stored on disk and is used in processors.
+            terms:
+              - AES
+              - Advanced Encryption Standard (AES)
+            commands: []
+            depth: taught
+          - id: 5.3.B.2
+            source_page: 140
+            paraphrase: AES always uses 128-bit (16-byte) blocks, regardless of the key size. Longer keys increase
+              security and can require more time in both directions.
+            terms:
+              - block size
+              - key length
+            commands: []
+            depth: taught
+          - id: 5.3.B.3
+            source_page: 140
+            paraphrase: Symmetric file encryption and decryption are available in the command-line tool OpenSSL,
+              open-source software such as AES Crypt, and web tools.
+            terms:
+              - OpenSSL
+              - AES Crypt
+            commands: []
+            depth: named-only
+          - id: 5.3.B.4
+            source_page: 140
+            paraphrase: For the listed examples, OpenSSL derives an AES key from the supplied password. Decryption
+              uses the same password.
+            terms:
+              - AES-128-CBC
+            commands:
+              - openssl enc -aes-128-cbc -e -in test -k password -out test.enc
+              - openssl enc -aes-128-cbc -d -in test.enc -k password -out text
+            depth: taught
+            hands_on: Read or write AES file encryption and decryption commands.
+  - id: '5.4'
+    title: Asymmetric Cryptography
+    suggested_skills:
+      - 2
+    summary: Reason about public and private keys and practice RSA file operations.
+    learning_objectives:
+      - id: 5.4.A
+        source_page: 142
+        paraphrase: For each side of an encrypted exchange, determine which key from the asymmetric pair is
+          needed.
+        essential_knowledge:
+          - id: 5.4.A.1
+            source_page: 142
+            paraphrase: Public-key encryption can protect a message without first exchanging a shared password.
+            terms:
+              - asymmetric encryption
+            commands: []
+            depth: taught
+          - id: 5.4.A.2
+            source_page: 142
+            paraphrase: A recipient generates the public and private keys together as equal-length binary strings.
+              In the framework's model, the pair are mathematical inverses. Either key can encrypt, and decryption
+              requires its partner.
+            terms:
+              - key pair
+              - public key
+              - private key
+            commands: []
+            depth: taught
+          - id: 5.4.A.3
+            source_page: 142
+            paraphrase: The recipient publishes the public key and safeguards the private key. Exposure, theft,
+              damage or other compromise of the private key requires discarding and regenerating the pair.
+            terms:
+              - private key
+            commands: []
+            depth: taught
+          - id: 5.4.A.4
+            source_page: 142
+            paraphrase: The sender encrypts with the recipient's public key. Recovery requires the corresponding
+              private key.
+            terms:
+              - public-key encryption
+            commands: []
+            depth: taught
+      - id: 5.4.B
+        source_page: 143
+        paraphrase: Explain how key length affects search effort and performance.
+        essential_knowledge:
+          - id: 5.4.B.1
+            source_page: 143
+            paraphrase: A binary key of n bits gives 2^n candidate values.
+            terms:
+              - keyspace
+            commands: []
+            depth: taught
+          - id: 5.4.B.2
+            source_page: 143
+            paraphrase: The framework gives 2^(n-1) as the average number of attempts to find a binary n-bit
+              key by random guessing.
+            terms:
+              - brute force
+              - 2^(n-1) expected guesses
+            commands: []
+            depth: taught
+          - id: 5.4.B.3
+            source_page: 143
+            paraphrase: Longer keys can increase security and require more computation for cryptographic operations.
+            terms:
+              - key length
+            commands: []
+            depth: taught
+          - id: 5.4.B.4
+            source_page: 143
+            paraphrase: Faster and more efficient computers shorten guessing time. Recommendations for both
+              symmetric and asymmetric key sizes rise periodically in response.
+            terms:
+              - key length
+            commands: []
+            depth: taught
+          - id: 5.4.B.5
+            source_page: 143
+            paraphrase: Within AES, 256 bits gives a stronger key than 128 bits. The same principle holds for
+              4096 versus 2048 bits within RSA. Bit counts cannot establish relative strength between AES and
+              RSA.
+            terms:
+              - AES
+              - RSA
+            commands: []
+            depth: taught
+      - id: 5.4.C
+        source_page: 143
+        paraphrase: Use public-key tools to generate keys and encrypt or decrypt a file.
+        essential_knowledge:
+          - id: 5.4.C.1
+            source_page: 143
+            paraphrase: RSA and elliptic curve cryptography are asymmetric families with applications in signatures
+              and certificates.
+            terms:
+              - RSA
+              - ECC
+              - digital signature
+              - digital certificate
+            commands: []
+            depth: named-only
+          - id: 5.4.C.2
+            source_page: 144
+            paraphrase: Asymmetric file encryption and decryption are available through OpenSSL, open-source
+              applications such as RSA Encryption Tool, and web tools.
+            terms:
+              - OpenSSL
+              - RSA Encryption Tool
+            commands: []
+            depth: named-only
+          - id: 5.4.C.3
+            source_page: 144
+            paraphrase: The example creates a 2048-bit RSA pair in rsa.pem and exports the public portion to
+              public.pem. Encryption uses that public key and decryption uses the original private key.
+            terms:
+              - PEM
+              - RSA
+            commands:
+              - openssl genrsa -out rsa.pem 2048
+              - openssl rsa -pubout -in rsa.pem -outform PEM -out public.pem
+              - openssl pkeyutl -encrypt -pubin -inkey public.pem -in test -out test.enc
+              - openssl pkeyutl -decrypt -inkey rsa.pem -in test.enc -out test
+            depth: taught
+            hands_on: Read or write the RSA file operation commands.
+  - id: '5.5'
+    title: Protecting Applications
+    suggested_skills:
+      - 2
+    summary: Connect product design and input handling to application security.
+    learning_objectives:
+      - id: 5.5.A
+        source_page: 146
+        paraphrase: Identify application security principles for building in safeguards and enabling them by
+          default.
+        essential_knowledge:
+          - id: 5.5.A.1
+            source_page: 146
+            paraphrase: Secure by design builds protection into the product throughout development.
+            terms:
+              - secure by design
+            commands: []
+            depth: taught
+          - id: 5.5.A.2
+            source_page: 146
+            paraphrase: Secure-by-design vendors take responsibility for customer security outcomes, practice
+              radical transparency and accountability by sharing security news promptly, and appoint leaders
+              and establish structures to carry out the work.
+            terms:
+              - secure by design
+            commands: []
+            depth: taught
+          - id: 5.5.A.3
+            source_page: 146
+            paraphrase: Secure defaults activate protective settings when the product is first used.
+            terms:
+              - secure by default
+            commands: []
+            depth: taught
+      - id: 5.5.B
+        source_page: 147
+        paraphrase: Explain how checking application input reduces attack risk.
+        essential_knowledge:
+          - id: 5.5.B.1
+            source_page: 147
+            paraphrase: Delimiters and other control characters can change how an interpreter handles input
+              if code and data are mixed.
+            terms:
+              - control character
+              - single quote
+              - double quote
+              - semicolon
+            commands: []
+            depth: taught
+          - id: 5.5.B.2
+            source_page: 147
+            paraphrase: Validation tests whether input fits the field and excludes control characters that
+              could alter processing. A system can strip risky characters or reject the input and request a
+              replacement. This helps defend against SQL injection, XSS and directory traversal.
+            terms:
+              - input validation
+              - input sanitization
+              - SQL injection
+              - XSS
+              - directory traversal
+            commands: []
+            depth: taught
+  - id: '5.6'
+    title: Detecting Attacks on Data and Applications
+    suggested_skills:
+      - 3
+    summary: Evaluate detection coverage and interpret file and application evidence.
+    learning_objectives:
+      - id: 5.6.A
+        source_page: 148
+        paraphrase: Explain how activity records, decoys and integrity checks reveal attacks on data.
+        essential_knowledge:
+          - id: 5.6.A.1
+            source_page: 148
+            paraphrase: Accounting tracks who accessed data and when. Logs can show unexpected opens, moves,
+              deletions or copies, including access to seldom-used files or departures from a user's normal
+              hours, location or device type.
+            terms:
+              - accounting
+              - audit log
+            commands: []
+            depth: taught
+          - id: 5.6.A.2
+            source_page: 148
+            paraphrase: A decoy file can mimic valuable content such as card details, personal information
+              or passwords. Opening it can trigger an alert because routine work has no reason to touch it.
+            terms:
+              - honeypot
+            commands: []
+            depth: taught
+          - id: 5.6.A.3
+            source_page: 148
+            paraphrase: A current digest that differs from the trusted baseline indicates a change, which may
+              be evidence of malicious activity.
+            terms:
+              - hash
+              - integrity
+            commands: []
+            depth: taught
+      - id: 5.6.B
+        source_page: 149
+        paraphrase: Choose data or application monitoring based on cost, value and classification.
+        essential_knowledge:
+          - id: 5.6.B.1
+            source_page: 149
+            paraphrase: Decoys and digest checks can be inexpensive. A third-party DLP service costs more and
+              can monitor access, use and transfers across the organization.
+            terms:
+              - DLP
+              - data loss prevention (DLP)
+            commands: []
+            depth: taught
+          - id: 5.6.B.2
+            source_page: 149
+            paraphrase: Sensitive or critical applications and data attract more attacks and warrant closer
+              monitoring.
+            terms:
+              - criticality
+              - sensitivity
+            commands: []
+            depth: taught
+          - id: 5.6.B.3
+            source_page: 149
+            paraphrase: Private, educational, healthcare and financial data can carry different legal or regulatory
+              monitoring requirements.
+            terms:
+              - data classification
+            commands: []
+            depth: taught
+      - id: 5.6.C
+        source_page: 149
+        paraphrase: Evaluate a detector's timing and blind spots.
+        essential_knowledge:
+          - id: 5.6.C.1
+            source_page: 149
+            paraphrase: Automated log analysis speeds detection. An alert on interaction with a decoy can arrive
+              almost immediately.
+            terms:
+              - automated log analysis
+              - honeypot
+            commands: []
+            depth: taught
+          - id: 5.6.C.2
+            source_page: 149
+            paraphrase: Some DLP tools, decoys and automated log analysis alert defenders during an attack,
+              when intervention can limit harm. Retrospective log review and digest checks reveal evidence
+              after the event.
+            terms:
+              - real-time detection
+              - retrospective analysis
+            commands: []
+            depth: taught
+          - id: 5.6.C.3
+            source_page: 149
+            paraphrase: A digest check misses disclosure with no change to a file, and a decoy misses activity
+              that never touches it.
+            terms:
+              - false negative
+            commands: []
+            depth: taught
+      - id: 5.6.D
+        source_page: 150
+        paraphrase: Use a hash comparison to identify any change to a file.
+        essential_knowledge:
+          - id: 5.6.D.1
+            source_page: 150
+            paraphrase: Identical file contents produce the same digest when processed with the same hash algorithm.
+            terms:
+              - SHA-256
+            commands: []
+            depth: taught
+          - id: 5.6.D.2
+            source_page: 150
+            paraphrase: A shell, website or dedicated program can compute a file digest. For SHA-256,
+              PowerShell uses Get-FileHash, Bash uses sha256sum and Zsh uses shasum with the -a 256 option.
+            terms:
+              - PowerShell
+              - Bash
+              - Zsh
+            commands:
+              - Get-FileHash testfile -Algorithm SHA256
+              - sha256sum testfile
+              - shasum -a 256 testfile
+            depth: taught
+            hands_on: Select and run a hash command for the given shell.
+          - id: 5.6.D.3
+            source_page: 150
+            paraphrase: A mismatch between a recorded baseline digest and a later digest means the file changed
+              between the two measurements.
+            terms:
+              - file integrity
+            commands: []
+            depth: taught
+            hands_on: Compare recorded and current digests.
+      - id: 5.6.E
+        source_page: 150
+        paraphrase: Analyze log files to find and report signs that an application has been attacked.
+        essential_knowledge:
+          - id: 5.6.E.1
+            source_page: 150
+            paraphrase: Application and server logs can show unexpected SQL keywords, operators or delimiters
+              in fields intended for ordinary data.
+            terms:
+              - SQL injection
+              - single quote
+              - double quote
+              - OR 1=1
+              - --
+              - capitalized SQL keywords
+              - WHERE
+              - IN
+              - FROM
+            commands: []
+            depth: taught
+            classification: The framework treats uppercase SQL keywords as a log-review heuristic. SQL keywords
+              can appear in other cases.
+            hands_on: Review log entries, identify suspicious requests and report the indicators.
+          - id: 5.6.E.2
+            source_page: 150
+            paraphrase: Unexpected script tags in logged user input can indicate cross-site scripting.
+            terms:
+              - XSS
+              - <script>
+            commands: []
+            depth: taught
+            hands_on: Review log entries, identify suspicious requests and report the indicators.
+          - id: 5.6.E.3
+            source_page: 151
+            paraphrase: Oversized web requests can indicate a buffer overflow attempt. Relevant lengths include
+              the URL, cookie, query string and complete request.
+            terms:
+              - buffer overflow
+            commands: []
+            depth: taught
+            hands_on: Review log entries, identify suspicious requests and report the indicators.
+          - id: 5.6.E.4
+            source_page: 151
+            paraphrase: A literal `../` segment in a logged HTTP GET path can indicate directory traversal.
+            terms:
+              - directory traversal
+              - ../
+              - HTTP GET
+            commands: []
+            depth: taught
+            hands_on: Review log entries, identify suspicious requests and report the indicators.
+open_points:
+  - ids:
+      - 5.3.B.4
+    note: In the framework's decryption command the output file is named differently from the original input
+      of the encryption command, probably an inconsistency, so a round trip does not restore the original name.
+      The command is recorded exactly as printed. Items should use consistent names or ask only about the options.
+  - ids:
+      - 5.3.B.4
+    note: The cipher name includes a chaining-mode suffix and the command passes the password directly; neither
+      the mode nor how the key is derived from the password is explained.
+  - ids:
+      - 5.2.D.7
+    note: The symbolic form is printed as a template with spaces around the add-or-remove sign and with the
+      sign written as an en dash for removal, while the worked example has no spaces. The template recorded
+      here normalises this to plain ASCII with no spaces; the worked example is exact.
+  - ids:
+      - 5.2.D.2
+      - 5.2.D.6
+    note: Permissions are defined only for files (execute means running a binary file). A scenario for this
+      unit assigns access to directories, but no entry defines directory permission semantics.
+  - ids:
+      - 5.2.D.4
+    note: The framework gives ls -l and getfacl as bare command names only. The getfacl form recorded here
+      adds a file name argument as the natural usage; the + marker is the only ACL detail taught.
+  - ids:
+      - 5.4.A.2
+      - 5.4.A.4
+      - 5.4.C.3
+    note: The key-pair entry says either key may encrypt and only its partner can decrypt, while all procedures
+      and examples encrypt with the public key and decrypt with the private key. Encrypting with the private
+      key (signature-style use) is never taught; items should stay with public-encrypt, private-decrypt.
+  - ids:
+      - 5.4.B.1
+      - 5.4.B.2
+    note: The key-space and expected-guess formulas use superscripts, which render ambiguously in plain text;
+      the intended forms are 2 to the n and 2 to the n-1.
+  - ids:
+      - 5.6.E.1
+    note: The entry states that SQL control words are always capitalised, which is not true of real SQL. Items
+      must treat capital letters as the framework's heuristic, not as a rule of the language. The quote-character
+      bullet also renders poorly in print; the intent is single and double quote characters.
+  - ids:
+      - 5.6.A.3
+      - 5.6.D.1
+      - 5.6.D.3
+    note: Hash-based integrity checking is introduced as a detection technique, then repeated as a procedure;
+      the content overlaps.
+  - ids:
+      - 5.1.B.6
+    note: XSS types are numbered Type I and Type II with the names reflected and stored; the numbering is not
+      a ranking.
+  - ids:
+      - 5.2.C.6
+      - 5.2.C.7
+    note: Least privilege is listed in the same entry group as the access control models but is a principle,
+      not a model.
+not_taught:
+  - chown
+  - chgrp
+  - setfacl
+  - umask
+  - setuid
+  - setgid
+  - sticky bit
+  - sudo policy
+  - TLS handshake
+  - PKI chain validation
+  - Diffie-Hellman
+  - digital signature verification procedure
