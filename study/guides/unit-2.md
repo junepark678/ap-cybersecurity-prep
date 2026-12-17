@@ -214,11 +214,11 @@ The **figure grouping** uses a five-group classification to organize controls. I
 
 | Key term in the five-group classification | Controls filed there |
 | --- | --- |
-| **Policy/governance group** for organizational rules | Password and acceptable-use policies |
-| **Data and applications group** for information and software | Encryption, access controls and data loss prevention (DLP) tools that guard against information leaving improperly |
-| **Network group** for communications | Authentication to check identity, encryption, firewalls and segmentation to separate parts of a network |
-| **Device group** for a single machine | Endpoint detection and response (EDR) tools that spot and address device threats, authentication, anti-malware software and a firewall on the host |
-| **Physical perimeter group** for protected boundaries | Locks, guards, gates, fences and cameras |
+| The **Policy/governance group** covers organizational rules. | Password and acceptable-use policies |
+| The **Data and applications group** covers information and software. | Encryption, access controls and data loss prevention (DLP) tools that guard against information leaving improperly |
+| The **Network group** covers communications. | Authentication to check identity, encryption, firewalls and segmentation to separate parts of a network |
+| The **Device group** covers a single machine. | Endpoint detection and response (EDR) tools that spot and address device threats, authentication, anti-malware software and a firewall on the host |
+| The **Physical perimeter group** covers protected boundaries. | Locks, guards, gates, fences and cameras |
 
 ### Check yourself [coverage: LO-2.1.A, EK-2.1.A.5, LO-2.1.B, EK-2.1.B.3, LO-2.1.C, EK-2.1.C.4, LO-2.1.D, EK-2.1.D.7, LO-2.1.E, EK-2.1.E.3, LO-2.1.F, EK-2.1.F.2, EK-2.1.F.3, LO-2.1.G, EK-2.1.G.4]
 
