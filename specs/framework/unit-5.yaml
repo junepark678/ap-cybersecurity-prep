@@ -56,8 +56,9 @@ topics:
             depth: taught
           - id: 5.1.B.2
             source_page: 128
-            paraphrase: An open-ended field can accept letters, digits or punctuation. Input checks can require
-              the expected data type, such as a number for a quantity field, and reject other input.
+            paraphrase: An open-ended field can accept letters, digits or punctuation. Data validation can
+              enforce an expected type, such as requiring a number in a quantity field and rejecting other
+              input.
             terms:
               - input validation
               - injection
@@ -81,8 +82,8 @@ topics:
             depth: taught
           - id: 5.1.B.5
             source_page: 128
-            paraphrase: HTML structures web pages. JavaScript supplies dynamic behavior and runs in the visitor's
-              browser, where it can reach sensitive browser data such as credentials and cryptographic keys.
+            paraphrase: HTML structures web pages. JavaScript runs client-side to make pages interactive and
+              may have access to browser-held credentials and cryptographic keys.
             terms:
               - HTML
               - JavaScript
@@ -126,15 +127,16 @@ topics:
             depth: taught
           - id: 5.1.B.10
             source_page: 129
-            paraphrase: Directory traversal occurs when a path resolves outside the location that an application
-              intended to expose.
+            paraphrase: Directory traversal occurs when a path resolves outside the location that an
+              application intended to expose. The `..` path component means one directory level up.
             terms:
               - directory traversal
             commands: []
             depth: taught
       - id: 5.1.C
         source_page: 129
-        paraphrase: Assess application and data vulnerabilities and document the risks they pose.
+        paraphrase: Assess what risks arise from weaknesses in applications or data, then document your
+          findings.
         essential_knowledge:
           - id: 5.1.C.1
             source_page: 129
@@ -211,12 +213,12 @@ topics:
             depth: taught
           - id: 5.2.A.4
             source_page: 131
-            paraphrase: PII identifies a person through data such as a name, signature, contact details, biometrics,
-              Social Security number or date of birth. The framework associates PII with the Privacy Act of
-              1974. Children's Online Privacy Protection Act of 1998 applies to children younger than 13. PHI
-              covers health, treatment and healthcare payment information, including results, clinical records
-              and bills, and is covered by HIPAA (1996). PCI includes the cardholder's name, account number,
-              expiry, address and CVV, and falls under PCI DSS.
+            paraphrase: PII identifies a person through data such as a name, signature, contact details,
+              biometrics, Social Security number or date of birth. The framework associates PII with the
+              Privacy Act of 1974. The Children's Online Privacy Protection Act of 1998 protects the data of
+              children under 13. PHI covers health, treatment and healthcare payment information, including
+              results, clinical records and bills, and is covered by HIPAA (1996). PCI includes the
+              cardholder's name, account number, expiry, address and CVV, and falls under PCI DSS.
             terms:
               - PII
               - Privacy Act of 1974
@@ -463,8 +465,8 @@ topics:
         essential_knowledge:
           - id: 5.3.B.1
             source_page: 140
-            paraphrase: AES is a widely used symmetric algorithm for binary data. Its uses include Wi-Fi, web
-              browsing, disk-file encryption and processor-level protection.
+            paraphrase: AES is a widely used symmetric algorithm for binary data. It protects Wi-Fi traffic
+              and browser sessions, encrypts files stored on disk and is used in processors.
             terms:
               - AES
               - Advanced Encryption Standard (AES)
@@ -507,7 +509,8 @@ topics:
     learning_objectives:
       - id: 5.4.A
         source_page: 142
-        paraphrase: Choose the appropriate asymmetric key for sending or receiving an encrypted message.
+        paraphrase: For each side of an encrypted exchange, determine which key from the asymmetric pair is
+          needed.
         essential_knowledge:
           - id: 5.4.A.1
             source_page: 142
@@ -634,7 +637,8 @@ topics:
     learning_objectives:
       - id: 5.5.A
         source_page: 146
-        paraphrase: Distinguish design-stage security decisions from security enabled by default.
+        paraphrase: Identify application security principles for building in safeguards and enabling them by
+          default.
         essential_knowledge:
           - id: 5.5.A.1
             source_page: 146
@@ -787,7 +791,7 @@ topics:
             depth: taught
       - id: 5.6.D
         source_page: 150
-        paraphrase: Determine whether a file changed by checking its hash.
+        paraphrase: Use a hash comparison to identify any change to a file.
         essential_knowledge:
           - id: 5.6.D.1
             source_page: 150
@@ -798,8 +802,8 @@ topics:
             depth: taught
           - id: 5.6.D.2
             source_page: 150
-            paraphrase: Digests can be calculated from a shell, a website or dedicated software. The recorded
-              commands show how to produce a SHA-256 digest in PowerShell, Bash and Zsh.
+            paraphrase: A shell, website or dedicated program can compute a file digest. For SHA-256,
+              PowerShell uses Get-FileHash, Bash uses sha256sum and Zsh uses shasum with the -a 256 option.
             terms:
               - PowerShell
               - Bash

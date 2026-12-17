@@ -75,12 +75,12 @@ topics:
             depth: taught
           - id: 4.1.B.2
             source_page: 103
-            paraphrase: A virus needs a user to open or run a file. Worms spread on their own, while trojans
-              hide in seemingly safe software and remote access trojans give remote control. Ransomware locks
-              up files through encryption and typically demands payment by a deadline in exchange for a promised
-              key. Spyware reports user activity. Software or hardware keyloggers capture keystrokes that may
-              contain credentials. Logic bombs trigger on conditions such as a specific date, OS version or
-              character set. A rootkit can control much of an operating system while hiding itself.
+            paraphrase: A virus depends on someone opening its host file or executing it. Worms spread on
+              their own, while trojans hide in seemingly safe software and remote access trojans give remote
+              control. Ransomware encrypts files and usually offers a decryption key if the victim pays before
+              time runs out. Spyware reports user activity. Software or hardware keyloggers capture keystrokes
+              that may contain credentials. Logic bombs trigger on conditions such as a specific date, OS
+              version or character set. A rootkit can control much of an operating system while hiding itself.
             terms:
               - virus
               - worm
@@ -354,8 +354,8 @@ topics:
             depth: taught
           - id: 4.2.C.2
             source_page: 109
-            paraphrase: Passwords, PINs and answers to preset challenge questions are knowledge factors. Making
-              them harder to guess can also make them harder for users to remember.
+            paraphrase: Knowledge factors include a PIN, a password or the response to a previously chosen
+              security question. Making them harder to guess can also make them harder for users to remember.
             terms:
               - knowledge factor
               - PIN
@@ -422,9 +422,9 @@ topics:
             hands_on: Choose settings in a local login policy.
           - id: 4.2.D.3
             source_page: 110
-            paraphrase: A maximum password age prompts for a change, commonly after 90 or 120 days. Changing
-              a compromised password can block further access. Some standards advise against scheduled rotation
-              because users tend to develop predictable patterns.
+            paraphrase: A maximum password age prompts for a change, commonly after 90 or 120 days. Replacing
+              an exposed credential can cut off access. Some standards discourage time-based expiration
+              because users often choose replacements that are easy to anticipate.
             terms:
               - maximum password age
               - 90 or 120 days
@@ -626,7 +626,8 @@ topics:
           - id: 4.4.A.6
             source_page: 118
             paraphrase: Authentication and access logs can reveal repeated failures, logins at unusual times
-              or places, attempts to reach sensitive data without approval and efforts to gain elevated privileges.
+              or places, attempts to obtain sensitive data without approval and efforts to gain elevated
+              privileges.
             terms:
               - behavior-based IoC
             commands: []
@@ -697,9 +698,9 @@ topics:
         essential_knowledge:
           - id: 4.4.D.1
             source_page: 119
-            paraphrase: Repeated failed sign-ins for one account can indicate online guessing. If the password
-              hash database is compromised, consider all passwords in it insecure and require a password reset
-              on every affected account.
+            paraphrase: Repeated failed sign-ins for one account can indicate online guessing. A breach of the
+              hash database makes every password it contains untrustworthy, so each affected account needs a
+              reset.
             terms:
               - authentication log
               - password reset
