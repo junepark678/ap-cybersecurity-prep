@@ -463,3 +463,28 @@ function measureControls(reference: { width: number; height: number }) {
     await expect(pill).toBeFocused();
   });
 }
+
+test('the line reader dims only the active one of two panes and follows the pointer in it (DEC-53)', { tag: ['@DEC-53', '@UI-LNR-03', '@UI-LNR-04'] }, async ({ page, appUrl, shot }) => {
+  await openGallery(page, appUrl);
+  const [left, right] = [page.locator('#line-reader-left'), page.locator('#line-reader-right')];
+  await left.scrollIntoViewIfNeeded();
+  await expect(left.locator('.LineReader')).toHaveCount(1);
+  await expect(right.locator('.LineReader')).toHaveCount(0);
+  await expectBox(left.locator('.LineReader__band'), 'UI-LNR-03');
+  await checkRequirement('UI-LNR-04', async () => {
+    const pane = await measure(right);
+    await page.mouse.move(pane.x + pane.width / 2, pane.y + 10);
+    await page.mouse.move(pane.x + pane.width / 2, pane.y + 120);
+    await expect(right.locator('.LineReader')).toHaveCount(1);
+    await expect(left.locator('.LineReader'), 'one mask at a time').toHaveCount(0);
+    await expect.poll(async () => { const band = await measure(right.locator('.LineReader__band')); return band.y + band.height / 2 - pane.y; }).toBeCloseTo(120, 0);
+  });
+  await checkRequirement('DEC-53', async () => {
+    await left.locator('.Gallery__readerPane').focus();
+    await expect(left.locator('.LineReader')).toHaveCount(1);
+    const start = (await measure(left.locator('.LineReader__band'))).y;
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(async () => (await measure(left.locator('.LineReader__band'))).y - start).toBeCloseTo(22, 0);
+  });
+  await shot('line-reader-two-panes', page.locator('#line-reader'));
+});

@@ -1,0 +1,11 @@
+@layer components {
+  /*
+   * The line reader mask (DEC-53, UI-LNR-03): 30% black everywhere in its container but a clear band
+   * `--line-reader-band` tall, `--reader-top` from the top. Clicks, selection and hover pass through it.
+   */
+  .LineReader {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    display: grid; grid-template-rows: var(--reader-top, 0px) var(--line-reader-band) minmax(0, 1fr);
+  }
+  .LineReader__dim { background: var(--scrim-line-reader); }
+}

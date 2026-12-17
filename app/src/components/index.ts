@@ -16,3 +16,5 @@ export type { ForcedState } from './state';
 export { EditorToolbar, EDITOR_FUNCTIONS, EDITOR_ICONS, type EditorFunction, type ToolState } from './EditorToolbar';
 export { SymbolPicker } from './SymbolPicker';
 export { ResponseEditor, detectPlatform, type EditorEvents, type EditorHandle, type EditorMark, type MountEditor, type Platform, type SaveState } from './ResponseEditor';
+export { LineReaderMask, pointed, readerDirection, useLineReader, type LineReaderOptions, type ReaderStart } from './LineReader';
+export { inflate, revealIn, revealShift, revealWithRing, ringExtent } from './reveal';

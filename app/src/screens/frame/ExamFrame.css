@@ -58,6 +58,9 @@
   .ExamFrame__content { position: relative; z-index: 1; min-width: 0; min-height: 0; overflow: auto; scrollbar-gutter: stable both-edges; }
   /* The split layout (#79, DEC-40): the panes scroll and the band does not; they fill it edge to edge. */
   .ExamFrame__content--panes { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; scrollbar-gutter: auto; }
+  /* #88: the content band's own overlay (the line reader mask, DEC-53) fills the band's grid area, as an absolutely
+     placed grid item with both lines given does, and sits over the content but under the header, the footer and their panels. */
+  .ExamFrame__contentOverlay { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   /* DEC-10: the scroll region takes the ring on keyboard focus, drawn inside its edges so the bands never cover it. */
   .ExamFrame__content:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 
