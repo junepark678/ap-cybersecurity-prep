@@ -79,16 +79,18 @@ def check_item(item: dict[str, Any], stimuli: dict[str, dict[str, Any]]) -> tupl
     if not isinstance(verification, dict):
         return FAILED, f"{item['id']}: no verification block (mark it computed or none)"
     kind, name = verification.get("kind"), verification.get("hook")
-    if kind == "none":
-        return CONCEPTUAL, ""
-    if kind != "computed":
+    if kind not in ("computed", "none"):
         return FAILED, f"{item['id']}: verification kind {kind!r} is neither computed nor none"
-    if not isinstance(name, str) or name in ("", "none"):
+    if kind == "computed" and (not isinstance(name, str) or name in ("", "none")):
         return FAILED, f"{item['id']}: marked computed but no hook is named"
+    # A conceptual item runs no hook, but the printed question must still be whole: a reference
+    # to a stimulus the exam does not hold is a defect whether or not a script reads the item.
     try:
         parsed = parse_item(item, stimuli)
     except StimulusError as error:
         return FAILED, str(error)
+    if kind == "none":
+        return CONCEPTUAL, ""
     message = check_hook(parsed, name, item["key"])
     return (VERIFIED, "") if message is None else (FAILED, message)
 
