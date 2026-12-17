@@ -1,0 +1,51 @@
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+type Suite = { title: string; specs?: { title: string; tests: { projectName: string }[] }[]; suites?: Suite[] };
+const root = resolve(import.meta.dirname, '..');
+
+/** `playwright test --list` needs no browser: it reports what each project would run. */
+function list(env: Record<string, string> = {}): { projects: string[]; tests: Map<string, string[]> } {
+  const result = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--list', '--reporter=json'], {
+    cwd: root, encoding: 'utf8', env: { ...process.env, ...env, APCY_E2E_OUT: resolve(root, 'node_modules', '.cache', 'e2e-list') },
+  });
+  if (result.status !== 0) throw new Error(`playwright --list failed: ${result.stderr}${result.stdout}`);
+  const report = JSON.parse(result.stdout) as { config: { projects: { name: string }[] }; suites: Suite[] };
+  const tests = new Map<string, string[]>();
+  const walk = (suite: Suite) => {
+    for (const spec of suite.specs ?? []) for (const test of spec.tests) tests.set(test.projectName, [...(tests.get(test.projectName) ?? []), spec.title]);
+    suite.suites?.forEach(walk);
+  };
+  report.suites.forEach(walk);
+  return { projects: report.config.projects.map(project => project.name), tests };
+}
+
+describe('playwright projects (ADR 0002 section 7, R20)', () => {
+  const plain = list();
+
+  it('has exactly chromium-http, chromium-file and webkit-http, and no Firefox', () => {
+    expect(plain.projects).toEqual(['chromium-http', 'chromium-file', 'webkit-http']);
+  });
+
+  it('runs exactly the eight enumerated checks from file://', () => {
+    const titles = plain.tests.get('chromium-file') ?? [];
+    expect(titles).toHaveLength(8);
+    expect(titles.map(title => title.split(' ')[0])).toEqual(['1', '2', '3', '4', '5', '6', '7', '8']);
+  });
+
+  it('runs the whole suite, eight checks included, in both HTTP projects', () => {
+    const http = plain.tests.get('chromium-http') ?? [];
+    expect(http.length).toBeGreaterThan(8);
+    expect(plain.tests.get('webkit-http')).toEqual(http);
+    for (const title of plain.tests.get('chromium-file') ?? []) expect(http).toContain(title);
+  });
+
+  it('does not run a seeded ninth spec from file://', () => {
+    const seeded = list({ APCY_E2E_SEED_NINTH: '1' });
+    expect(seeded.tests.get('chromium-http')).toContain('seeded ninth spec');
+    expect(seeded.tests.get('webkit-http')).toContain('seeded ninth spec');
+    expect(seeded.tests.get('chromium-file')).toHaveLength(8);
+    expect(seeded.tests.get('chromium-file')).not.toContain('seeded ninth spec');
+  });
+});

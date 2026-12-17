@@ -1,0 +1,82 @@
+name: App browser tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      seed_failure:
+        description: 'Project name (chromium-http, chromium-file or webkit-http) in which to seed a failing test, to show the run fails'
+        required: false
+        default: ''
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'cand/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-e2e-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  app-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          package_json_file: app/package.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: app/.node-version
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - name: Install dependencies and build app
+        working-directory: app
+        run: pnpm install --frozen-lockfile && pnpm build
+      - name: Read Playwright version
+        id: playwright
+        working-directory: app
+        run: |
+          version=$(node -p "require('@playwright/test/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium and WebKit
+        working-directory: app
+        run: pnpm exec playwright install --with-deps chromium webkit
+      # One invocation runs the three required projects of ADR 0002 section 7 (R20): chromium-http, chromium-file and
+      # webkit-http. Any failing test, in any project, fails the step and so the workflow. There is no Firefox project.
+      - name: Run browser tests
+        working-directory: app
+        env:
+          CI: true
+          APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
+          APCY_E2E_SEED_FAILURE: ${{ inputs.seed_failure }}
+        run: pnpm exec playwright test
+      - name: Build requirement coverage report
+        if: always()
+        working-directory: app
+        env:
+          APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
+        run: node e2e/write-coverage.mjs
+      - name: Summarize browser results
+        if: always()
+        working-directory: app
+        env:
+          APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
+        run: node e2e/summarize.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: app-e2e-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/apcy-e2e/
+            !${{ runner.temp }}/apcy-e2e/file root/**
+          if-no-files-found: warn
+          retention-days: 14
