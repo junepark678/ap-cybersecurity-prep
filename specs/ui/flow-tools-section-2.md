@@ -102,7 +102,7 @@ The clock is absolute (UI-TIMER-21), so on resuming an attempt the app works fro
 
 ## 4. Timer behaviour
 
-Display. Header centre, one countdown in minutes and seconds with no leading zero on the minutes (UI-TIMER-10). A small pill beneath toggles the digits: its label is Hide while they show and Show while hidden (UI-TIMER-11). While hidden, a small timer icon of our own design takes the digits' place; this comes from third-party work only (UI-TIMER-12). Hiding never changes the clock (UI-TIMER-13). Pill geometry is in the shell spec.
+Display. Header centre, one countdown in minutes and seconds with no leading zero on the minutes (UI-TIMER-10). A small pill beneath toggles the digits: its label is Hide while they show and Show while hidden (UI-TIMER-11). While hidden, a small timer icon of our own design takes the digits' place; this comes from third-party work only (UI-TIMER-12). Hiding is understood never to change the clock; this is unverified, from third-party work, as in the shell spec (UI-TIMER-13). Pill geometry is in the shell spec.
 
 Five-minute state. At 5:00 remaining the digits turn red (UI-TIMER-15; UI-TIMER-16 gives an approximate sampled value, about #c0213e, re-sampled from the darkest pixel of anti-aliased digits), the timer can no longer be hidden, and an alert appears; the timer shortcut closes the alert (UI-TIMER-17, UI-KEY-05). When the alert is open, one press of the shortcut closes the alert and nothing else; the show-or-hide toggle is reached only when no alert is open (UI-TIMER-22, our rule). The alert's wording, position, shape and whether the hide pill is removed or merely disabled are unknown (UI-TIMER-18). The red state is documented for the end of Section I; it is assumed to apply to Section II as well.
 
@@ -156,7 +156,7 @@ Opened by the Hide or Show pill (UI-TIMER-11). States: digits shown, digits hidd
 | Item | Detail |
 |---|---|
 | Opened by | Select text in a question or stimulus; the header button labelled Annotate becomes active; activating it highlights the selection and opens the bottom sheet (UI-ANN-01). The header button shows an active underline bar while the sheet is open (UI-ANN-18). The button's icon is our own design and stands for highlighting and note-taking. |
-| Controls | A highlight-colour swatch; an underline-style button; a multiline notes box; Save; Cancel; CLOSE in the title bar (UI-ANN-06, UI-ANN-07, UI-ANN-09, UI-ANN-21, UI-ANN-22). |
+| Controls | A highlight-colour swatch; an underline-style button; a multiline notes box; Save; Cancel; CLOSE in the title bar (UI-ANN-06, UI-ANN-07, UI-ANN-09, UI-ANN-21, UI-ANN-22). Whether CLOSE keeps unsaved text is unverified (UI-ANN-24). |
 | Functions on a saved highlight | Change its colour, add or remove an underline, write or edit a note, delete it (UI-ANN-14). A Delete control is expected; its label and placement are unverified (UI-ANN-19). |
 | States | No selection (button inactive); selection made; sheet open (new); highlight saved; sheet open (editing a saved one). |
 | Persists | A highlight and its note belong to the question where they were made and stay when the student leaves and returns within the section; notes do not show on other questions. This is unverified, from third-party reporting and our expectation (UI-ANN-20). Whether hovering or focusing a saved highlight reopens it is also unverified (UI-ANN-16). |

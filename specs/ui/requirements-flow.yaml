@@ -352,8 +352,11 @@ requirements:
   area: TIMER
   kind: behaviour
   statement: Hiding the timer never pauses or alters the section clock.
-  basis: documented
-  source: DOC-TIMING
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Hide is cosmetic only.
+  note: Same fact as UI-TIMER-08 in requirements-shell.yaml, which carries the same basis.
 - id: UI-TIMER-14
   area: TIMER
   kind: control
@@ -1027,10 +1030,23 @@ requirements:
     - name: default
       appearance: White bold uppercase label, with a small close icon of our own design, on the dark title bar.
       basis: documented
-  activation: Closes the sheet; unsaved text is discarded.
+  activation: Closes the sheet. What happens to unsaved text is UI-ANN-24.
   basis: documented
   source: CAP-ANN
   own_design: true
+- id: UI-ANN-24
+  area: ANN
+  kind: behaviour
+  statement: >-
+    Whether closing the sheet with CLOSE keeps or discards note text typed but not saved.
+  basis: unverified
+  source: CAP-ANN
+  options:
+    - Discard unsaved text, as Cancel does.
+    - Keep the draft and restore it when the sheet reopens on the same highlight.
+  note: >-
+    The capture shows the control only, not its effect. Practice decision in A1.9; the default is
+    to discard, matching Cancel.
 - id: UI-ANN-22
   area: ANN
   kind: control

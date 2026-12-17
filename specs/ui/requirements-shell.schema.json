@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "requirements-shell.schema.json",
-  "title": "Exam shell and Section I requirements",
-  "description": "Schema for requirements-shell.yaml. Each requirement has an id, a statement and a basis. A measured requirement also carries a value, a unit, a tolerance and a reference to the reference viewport. A control requirement also carries its label, its states and what activating it does. An unknown or unverified requirement lists the options known.",
+  "title": "Exam UI requirements",
+  "description": "Schema for requirements-shell.yaml and requirements-flow.yaml. Each requirement has an id, a statement and a basis. A measured requirement also carries a value, a unit, a tolerance and a reference to the reference viewport. A control requirement also carries its label, its states and what activating it does. An unknown or unverified requirement lists the options known.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "spec", "reference_viewport", "sources", "requirements"],
