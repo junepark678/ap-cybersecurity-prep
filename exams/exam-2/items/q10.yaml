@@ -1,0 +1,107 @@
+schema_version: 1
+id: exam-2-q10
+exam: exam-2
+number: 10
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.1
+- 3.1.C.4
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: 'Oatspire Radio network review: local broadcast booth'
+    row_numbers: true
+    columns:
+    - Weakness found
+    - How easily exploited
+    - Effect if exploited
+    - Rating
+    rows:
+    - - Booth laptops send playlist changes to oat-cast unencrypted over a shared segment, and any device
+        there can pose as the gateway
+      - 'Easy: free tools and any open wall jack in the booth'
+      - Playlists and ad timings can be changed in transit, so the wrong content airs
+      - Not yet rated
+    - - The booth switch answers device-discovery requests from any port
+      - 'Easy: one request from any jack'
+      - Reveals model names and addresses of booth devices
+      - Moderate
+    - - The transmitter monitor in a locked rack accepts an old management protocol
+      - 'Hard: specialist skill and a key to the rack'
+      - Blanks a monitor display; the broadcast continues
+      - Low
+stem:
+- type: paragraph
+  text: Oatspire Radio's review left one rating blank. The station publishes its full playlist and ad
+    schedule on its website a week before airtime. Which entry best completes the rating for row 1 and
+    records its basis?
+options:
+  A:
+  - type: paragraph
+    text: 'High: changing playlists in transit is easy from any open jack and would put the wrong content
+      on air'
+  B:
+  - type: paragraph
+    text: 'Moderate: like row 2, the weakness mainly tells an adversary which devices are in the booth'
+  C:
+  - type: paragraph
+    text: 'High: capturing the traffic lets an adversary read the playlists and ad times before the public
+      can see them'
+  D:
+  - type: paragraph
+    text: 'Low: like row 3, exploiting a network flaw takes advanced technical skill and special access'
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: 'C has the right tier but the wrong basis: the playlists are published a week before airtime, so
+    reading them in transit does little harm. The significant, easy harm in row 1 is to integrity, changing
+    what airs.'
+option_evidence:
+  A: 'Row 1 says exploitation is easy (free tools, any open jack) and the effect is altered playlists
+    so wrong content airs: easy and significant, a high rating based on integrity.'
+  B: Row 1's effect is changing traffic in transit, not learning which devices exist; that reconnaissance
+    effect belongs to row 2.
+  C: The stem says the playlist and ad schedule are already public a week ahead, so reading them early
+    is not the significant harm.
+  D: Row 1 says exploitation is easy with free tools from any open jack, unlike row 3's specialist skill
+    and locked rack.
+misconception_tags:
+- confidentiality-assumed-over-integrity
+- network-flaws-always-hard
+- copying-neighbor-row-rating
+explanation:
+- type: paragraph
+  text: A high network risk is a weakness that makes significant damage easy, for example by spoofing
+    a device to capture or alter traffic. Row 1 is easy to exploit with free tools from any open jack,
+    and the effect is that playlists and ad timings change in transit, so wrong content airs. That is
+    a loss of integrity with significant impact. Reading the playlists early does little harm because
+    the station publishes them a week ahead, so a high rating based on confidentiality has the wrong basis.
+    Row 1 is not mainly about learning which devices exist (row 2), and unlike row 3 it needs no special
+    skill or access.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: traffic-integrity-rating
+  evidence_kind: table-row
+  direction: forward
+scenario: oatspire-booth-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Task variant: missing field (blank rating) with its basis. Keys on 3.1.C.4
+  (easy and significant) and 3.1.C.1 (integrity of data in transit). Runner-up C has the right tier on
+  the wrong CIA property.'

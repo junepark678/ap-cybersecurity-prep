@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="sans-serif" font-size="13">
+  <title>Needlethorn Labs current lab network</title>
+  <desc>One lab switch connects three groups on a single flat network: hall-radio, the visitor access point used by visitor laptops; fiber-03, the fiber testing instruments; and seam-station, the test results server. Note 1: visitor laptops can reach seam-station. Note 2: seam-station has the same controls as the visitor area.</desc>
+  <rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+  <rect x="250" y="30" width="140" height="44" fill="#e3ebf3" stroke="#333"/>
+  <text x="320" y="57" text-anchor="middle" font-weight="bold">Lab switch</text>
+  <rect x="30" y="150" width="170" height="54" fill="#ffffff" stroke="#333"/>
+  <text x="115" y="172" text-anchor="middle">hall-radio</text>
+  <text x="115" y="190" text-anchor="middle" font-size="11">visitor access point</text>
+  <rect x="235" y="150" width="170" height="54" fill="#ffffff" stroke="#333"/>
+  <text x="320" y="172" text-anchor="middle">fiber-03</text>
+  <text x="320" y="190" text-anchor="middle" font-size="11">fiber testing instruments</text>
+  <rect x="440" y="150" width="170" height="54" fill="#ffffff" stroke="#333"/>
+  <text x="525" y="172" text-anchor="middle">seam-station</text>
+  <text x="525" y="190" text-anchor="middle" font-size="11">test results server</text>
+  <line x1="290" y1="74" x2="115" y2="150" stroke="#333" stroke-width="2"/>
+  <line x1="320" y1="74" x2="320" y2="150" stroke="#333" stroke-width="2"/>
+  <line x1="350" y1="74" x2="525" y2="150" stroke="#333" stroke-width="2"/>
+  <text x="115" y="226" text-anchor="middle" font-size="11">visitor laptops join here</text>
+  <rect x="30" y="246" width="580" height="44" fill="#fbf3dc" stroke="#333"/>
+  <text x="44" y="265" font-size="12">Note 1: visitor laptops can reach seam-station.</text>
+  <text x="44" y="282" font-size="12">Note 2: seam-station has the same controls as the visitor area.</text>
+</svg>

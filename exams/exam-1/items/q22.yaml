@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-1-q22
+exam: exam-1
+number: 22
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.A
+ek:
+- 3.1.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At Cloudspur Bindery, a small device is found plugged into a wall data port in the foil stamping
+    room. Shortly before, the office switch received thousands of Ethernet frames from that port, each
+    claiming a different MAC address, and its table of known addresses filled up. Which attack does this
+    indicate, and how does it add to risk?
+options:
+  A:
+  - type: paragraph
+    text: ARP poisoning, which lists the device's MAC address for another computer's IP address in the
+      gateway's table
+  B:
+  - type: paragraph
+    text: A smurf attack, which sends requests to the broadcast address so that the replies flood a single
+      victim
+  C:
+  - type: paragraph
+    text: MAC flooding, which pushes the switch into broadcast mode so the device can collect other computers'
+      traffic
+  D:
+  - type: paragraph
+    text: DNS poisoning, which inserts a bogus name record so that staff browsers reach a counterfeit
+      sign-in site
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The frames claim many different MAC addresses to the switch; nothing describes a gateway's IP-to-MAC
+    table being changed for one address.
+  B: The stem describes Ethernet frames with many claimed MAC addresses, not requests to a broadcast address
+    with a victim's address.
+  C: Thousands of frames each claiming a different MAC address filled the switch's address table, the
+    pattern of MAC flooding.
+  D: No name server or DNS record is involved; the activity is frames sent to the office switch.
+misconception_tags:
+- arp-poisoning-for-mac-flooding
+- any-flood-is-smurf
+- dns-poisoning-for-switch-attack
+explanation:
+- type: paragraph
+  text: Sending a switch frames that each claim a different MAC address is MAC flooding. Once the switch's
+    table of known addresses fills, the switch falls back to broadcasting frames to its ports, so the
+    plugged-in device can collect traffic meant for other computers. That is eavesdropping, which threatens
+    confidentiality. ARP poisoning changes the IP-to-MAC pairing for one address in a gateway's table.
+    A smurf attack uses requests to a broadcast address to flood one victim with replies. DNS poisoning
+    plants a bogus name record.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: switch-table-saturation
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: cloudspur-wall-port-device
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Recognizes flooding from many claimed addresses (3.1.A.2). Exam 5 Q39
+  owns what becomes observable; this key names the attack and its general eavesdropping risk only.'

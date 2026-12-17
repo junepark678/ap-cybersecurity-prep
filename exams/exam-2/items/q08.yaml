@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q08
+exam: exam-2
+number: 8
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Spiralfin Hatchery's fish nursery sensors and its office computers plug into the same pair of
+    central switches. The manager wants the two groups logically separated without new cabling or extra
+    switches. Which measure fits this requirement?
+options:
+  A:
+  - type: paragraph
+    text: A screened subnet placed between the internet and the internal network
+  B:
+  - type: paragraph
+    text: Port security that caps how many addresses each switch port may use
+  C:
+  - type: paragraph
+    text: A VLAN set up on the shared central switches
+  D:
+  - type: paragraph
+    text: Beacon frames turned off on the hatchery's access points
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A screened subnet holds public-facing resources between the internet and the internal network; it
+    does not split two internal groups on shared switches.
+  B: Port security limits addresses per port to stop MAC flooding; it does not separate the sensors from
+    the office computers.
+  C: A VLAN logically separates devices that are physically connected to the same central switches, with
+    no new cabling.
+  D: Turning off beacon frames hides a wireless network; it does not separate wired groups on the switches.
+misconception_tags:
+- dmz-for-internal-split
+- port-security-as-segmentation
+- hidden-network-as-segmentation
+explanation:
+- type: paragraph
+  text: A VLAN is set up on switches and logically separates devices that are physically connected to
+    common central switches, which is what the manager asked for. A screened subnet sits between the internet
+    and the internal network to hold public-facing services. Port security caps the addresses a port may
+    use, which defends against MAC flooding. Turning off beacon frames makes a wireless network harder
+    to find. None of the last three separates the two groups.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: virtual-lan-recognition
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: spiralfin-shared-switches
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. 3.3.A.3 is named-only, so the item stays at recognition of what a VLAN
+  does; subnetting is left out of the options to avoid a second defensible key.'

@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-1-q31
+exam: exam-1
+number: 31
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.3
+- 3.1.C.6
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A scan at Barrowmere Archives finds that the deed vault's humidity display accepts an outdated
+    management connection. The display sits alone on its segment and stores no records or details about
+    other systems. Using the flaw takes advanced technical skill and a cable connection inside the locked
+    vault. An outage would blank one reading that staff can also take from a wall gauge. Which risk register
+    entry best documents this finding?
+options:
+  A:
+  - type: paragraph
+    text: 'High: the flaw is inside the deed vault, so significant damage to the stored deeds would be
+      easy to cause'
+  B:
+  - type: paragraph
+    text: 'Moderate: the flaw''s main value to an adversary is learning about the other systems and devices
+      on the network'
+  C:
+  - type: paragraph
+    text: 'Low: exploiting it takes advanced skill and access inside the locked vault, and an outage loses
+      one reading'
+  D:
+  - type: paragraph
+    text: 'Low: because the display has its own segment, the flaw cannot be exploited by any adversary
+      at any time'
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: 'D records the right tier but rests it on a false claim: the stem says the flaw can be used with
+    advanced skill and vault access, so it is hard to exploit, not impossible. A low rating needs both
+    the difficulty and the minimal damage, which only C records.'
+option_evidence:
+  A: The stem says exploitation needs advanced skill and access inside the locked vault, and the display
+    holds no records, so damage is neither easy nor significant.
+  B: The display stores no details about other systems and sits alone on its segment, so learning about
+    the network is not its main payoff.
+  C: 'The stem gives both low-risk facts: hard to exploit (advanced skill, locked vault) and minimal damage
+    (one reading also available from a wall gauge).'
+  D: The stem says the flaw can be used with skill and vault access, so it is difficult rather than unexploitable;
+    the entry's reason is false even though its tier is right.
+misconception_tags:
+- location-drives-risk-tier
+- any-exposure-is-reconnaissance
+- low-risk-means-unexploitable
+explanation:
+- type: paragraph
+  text: 'A network weakness is low risk when it is hard to exploit and the likely damage is small. Both
+    facts are given: using the flaw needs advanced skill and a cable inside the locked vault, and an outage
+    only blanks a reading that staff can take from a wall gauge. The entry that records both is the best
+    one. Being in the deed vault does not make damage easy, because the display holds no deeds or records.
+    It reveals nothing about other systems, so a moderate rating does not fit. The second low entry gives
+    the wrong reason: the flaw is hard to exploit, not impossible to exploit.'
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: low-yield-network-exposure
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: barrowmere-vault-display
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Task variant: justification for a low rating (3.1.C.3 likelihood, 3.1.C.6
+  low tier). Runner-up D has the right tier with a false basis.'

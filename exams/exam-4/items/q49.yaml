@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-4-q49
+exam: exam-4
+number: 49
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.A
+ek:
+- 3.2.A.4
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A reviewer at Marblebrook Maps sorts draft requirements into the router, switch, VPN and wireless
+    security policies. The reviewer concludes that exactly one requirement below belongs in the wireless
+    security policy. Which requirement is it?
+options:
+  A:
+  - type: paragraph
+    text: Require port security on each switch port in the atlas warehouse
+  B:
+  - type: paragraph
+    text: Forbid split tunneling for staff who connect to the internal network from home
+  C:
+  - type: paragraph
+    text: Require AES with a key of at least 256 bits for traffic to access points
+  D:
+  - type: paragraph
+    text: Disable Telnet and other unneeded services on the office routers
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Port security on switch ports is a switch security policy requirement.
+  B: A ban on split tunneling for remote staff belongs in the VPN policy.
+  C: AES encryption of wireless traffic with at least a stated key length is a wireless security policy
+    requirement.
+  D: Disabling Telnet and unneeded services is a router security policy requirement.
+misconception_tags:
+- switch-control-in-wireless-policy
+- remote-access-as-wireless
+- router-hardening-as-wireless
+explanation:
+- type: paragraph
+  text: A wireless security policy can require AES encryption of wireless traffic with at least a stated
+    key length, along with EAP authentication and beacon frames turned off. Port security belongs in the
+    switch security policy, the split tunneling ban in the VPN policy, and disabling Telnet in the router
+    security policy.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: wireless-policy-scope
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: marblebrook-policy-sort
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse: the policy is given and the student locates its requirement
+  (3.2.A.4). The key uses the AES clause so it stays clear of the beacon and network-name evidence reserved
+  for Section II on this form.'

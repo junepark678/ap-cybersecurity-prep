@@ -1,0 +1,88 @@
+schema_version: 1
+id: exam-2-q02
+exam: exam-2
+number: 2
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.A
+ek:
+- 3.1.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: DNS server log, dew-hub
+    rows:
+    - n: 1
+      text: 'Mar 3 08:14:02 dew-hub named[812]: query portal.dewbasket.test from 10.52.8.31 answered 10.52.4.20'
+    - n: 2
+      text: 'Mar 3 08:20:47 dew-hub named[812]: record update for portal.dewbasket.test accepted from
+        203.0.113.101, sender claimed to be the authoritative name server'
+    - n: 3
+      text: 'Mar 3 08:20:47 dew-hub named[812]: portal.dewbasket.test now answers 203.0.113.99 (was 10.52.4.20)'
+    - n: 4
+      text: 'Mar 3 08:26:15 dew-hub named[812]: query portal.dewbasket.test from 10.52.8.31 answered 203.0.113.99'
+    - n: 5
+      text: 'Mar 3 08:26:19 dew-hub named[812]: query portal.dewbasket.test from 10.52.8.44 answered 203.0.113.99'
+stem:
+- type: paragraph
+  text: Dewbasket Orchards staff reported that the sign-in page at portal.dewbasket.test looked slightly
+    different after 08:20, and several staff accounts were later used from unfamiliar places. The log
+    is from the orchard's DNS server, dew-hub. Which attack does the log show?
+options:
+  A:
+  - type: paragraph
+    text: ARP poisoning
+  B:
+  - type: paragraph
+    text: Denial of service
+  C:
+  - type: paragraph
+    text: DNS poisoning
+  D:
+  - type: paragraph
+    text: MAC flooding
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: The log records a change to a DNS name record on dew-hub, not a gateway pairing an IP address with
+    a different MAC address.
+  B: Rows 4 and 5 show dew-hub still answering queries; the service stayed available.
+  C: Rows 2 to 4 show a sender posing as the authoritative name server, the portal record changed to 203.0.113.99,
+    and staff then sent to that address.
+  D: Nothing in the log involves a switch or frames with many claimed MAC addresses.
+misconception_tags:
+- arp-poisoning-for-dns-poisoning
+- outage-assumed-from-complaints
+- mac-flooding-for-name-attack
+explanation:
+- type: paragraph
+  text: Row 2 shows dew-hub accepting a record change from a sender that claimed to be the authoritative
+    name server. Row 3 shows the sign-in portal's record now pointing to 203.0.113.99, and rows 4 and
+    5 show staff computers being sent there. A bogus DNS record that steers users to a look-alike sign-in
+    page is DNS poisoning, used to harvest credentials, which fits the accounts later used from unfamiliar
+    places. ARP poisoning changes a gateway's IP-to-MAC table. The DNS service kept answering, so this
+    was not a denial of service. MAC flooding targets a switch.
+difficulty: easy
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: misdirected-name-record
+  evidence_kind: log-line
+  direction: forward
+scenario: dewbasket-portal-record
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Maps the record change in the log to DNS poisoning (3.1.A.3). Alpha
+  order puts the key at C.'

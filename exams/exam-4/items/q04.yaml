@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-4-q04
+exam: exam-4
+number: 4
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.1
+- 3.3.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Lowbell Ferry's network diagram identifies the segment that holds its public booking website as
+    the screened subnet. The staff ticketing records sit on a separate internal subnet. Which comparison
+    of the two segments is consistent with that identification?
+options:
+  A:
+  - type: paragraph
+    text: The screened subnet has stronger protection than the internal subnet, because it is the segment
+      facing the internet
+  B:
+  - type: paragraph
+    text: The two segments have equal protection, because segmentation gives each segment the same controls
+  C:
+  - type: paragraph
+    text: The screened subnet has weaker protection, so a compromise there reaches the ticketing records
+      directly
+  D:
+  - type: paragraph
+    text: The screened subnet usually has weaker protection, yet a compromise there stays apart from the
+      ticketing records
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A screened subnet generally has weaker protection than the internal network, not stronger.
+  B: Segmentation lets segments carry different controls; a screened subnet is typically less protected
+    than the internal subnet.
+  C: The protection level is right, but the separate internal subnet keeps the ticketing records apart
+    from the screened subnet.
+  D: The screened subnet generally has weaker protection than the internal network, and keeping the subnets
+    separate still isolates the ticketing records.
+misconception_tags:
+- internet-facing-means-stronger
+- segments-share-controls
+- weaker-zone-means-no-isolation
+explanation:
+- type: paragraph
+  text: A screened subnet (DMZ) holds public-facing resources such as the booking website and generally
+    has weaker protection than the internal network. It still keeps those resources apart from internal
+    systems, and a separate subnet limits how far a breach spreads. So the screened subnet is the less
+    protected zone, yet a compromise there does not directly reach the ticketing records. It is not the
+    stronger zone, and segmentation does not force equal controls on every segment.
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: public-zone-versus-internal-segment
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: lowbell-booking-dmz
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse: the public zone is identified; the student picks the comparison
+  consistent with it (3.3.A.1 weaker protection, 3.3.A.2 containment). Option C isolates the isolation
+  error.'

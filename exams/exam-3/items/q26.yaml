@@ -1,0 +1,92 @@
+schema_version: 1
+id: exam-3-q26
+exam: exam-3
+number: 26
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.A
+ek:
+- 3.1.A.4
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Highreed Conservatory gateway and monitor log
+    rows:
+    - n: 1
+      text: 'Apr 9 19:02:01 reed-cache monitor[2210]: score-ws processor load 97 percent; recital stream
+        buffering'
+    - n: 2
+      text: 'Apr 9 19:02:03 leaf-edge gatewayd[640]: external interface: 1,900 ICMP echo requests to 10.53.255.255
+        (broadcast address) with source 10.53.6.21, forwarded to local network'
+    - n: 3
+      text: 'Apr 9 19:02:04 leaf-edge gatewayd[640]: 44,000 ICMP echo replies to 10.53.6.21 from 23 local
+        devices'
+    - n: 4
+      text: 'Apr 9 19:02:05 leaf-edge gatewayd[640]: 310 TCP connection attempts to tone-desk port 443
+        from 203.0.113.118'
+    - n: 5
+      text: 'Apr 9 19:02:06 reed-cache monitor[2210]: score-ws sent no ICMP echo requests in the last
+        5 minutes'
+stem:
+- type: paragraph
+  text: Highreed Conservatory's recital stream from score-ws (10.53.6.21) stalled. The network team concluded
+    that a smurf attack caused the outage. Which logged observation establishes a smurf attack, rather
+    than only showing that score-ws was flooded?
+options:
+  A:
+  - type: paragraph
+    text: The 44,000 echo replies that reached score-ws from 23 local devices in row 3
+  B:
+  - type: paragraph
+    text: The processor load and stream buffering reported for score-ws in row 1
+  C:
+  - type: paragraph
+    text: The TCP connection attempts to tone-desk from outside in row 4
+  D:
+  - type: paragraph
+    text: The echo requests sent to the broadcast address in score-ws's name in row 2
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 3 shows score-ws flooded with replies, which raises suspicion, but replies alone do not show
+    who sent the requests or where they were sent.
+  B: Row 1 shows a symptom of overload that any flood could cause.
+  C: Row 4 concerns a different host, tone-desk, and TCP connections, not ICMP traffic to score-ws.
+  D: Row 2 shows ICMP requests arriving from outside, aimed at the broadcast address and carrying score-ws's
+    address as source; row 5 confirms score-ws did not send them.
+misconception_tags:
+- flood-symptom-as-attack-type
+- replies-alone-establish-smurf
+- unrelated-host-traffic
+explanation:
+- type: paragraph
+  text: 'In a smurf attack, the adversary sends ICMP requests to a network''s broadcast address with the
+    victim''s address as the source. Every device answers the victim, and the flood of replies crowds
+    out legitimate traffic. Row 2 records exactly that: requests from the external interface to 10.53.255.255
+    carrying score-ws''s address, which row 5 shows score-ws did not send. The replies in row 3 and the
+    load in row 1 show that score-ws was flooded but not how the flood was produced. Row 4 involves a
+    different host and protocol.'
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: broadcast-denial-signal
+  evidence_kind: log-line
+  direction: inverse
+scenario: highreed-recital-stream
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Inverse: conclusion given; row 3 raises suspicion while row 2 establishes
+  the broadcast mechanism (3.1.A.4).'

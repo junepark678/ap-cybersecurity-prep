@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-5-q24
+exam: exam-5
+number: 24
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.A
+ek:
+- 3.2.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Rivermint Dispatch router security policy (excerpt)
+    body:
+    - type: list
+      style: unordered
+      items:
+      - R1. Routers hold no local user accounts. Each router login is checked by the approved authentication
+        server.
+      - R2. Telnet and other unneeded services are disabled on routers.
+      - R3. Each router at the courier sorting hub sits behind a firewall, which may be a separate device.
+stem:
+- type: paragraph
+  text: How does clause R1 of the policy lower risk at Rivermint Dispatch?
+options:
+  A:
+  - type: paragraph
+    text: It removes the need for a separate firewall in front of each router at the courier sorting hub
+  B:
+  - type: paragraph
+    text: It sends each router login to the approved server, so no unmanaged router account can be used
+  C:
+  - type: paragraph
+    text: It turns off unneeded router services such as Telnet at the sorting hub
+  D:
+  - type: paragraph
+    text: It encrypts the dispatch traffic that passes through each of the routers
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: R3 still requires a firewall; R1 concerns router logins.
+  B: R1 bans local router accounts and sends each login to the approved authentication server.
+  C: Disabling Telnet and unneeded services is clause R2, not R1.
+  D: None of the clauses mentions encrypting traffic.
+misconception_tags:
+- login-policy-replaces-firewall
+- clause-confusion
+- access-control-as-encryption
+explanation:
+- type: paragraph
+  text: Clause R1 prohibits local user accounts on routers, so every login goes through the approved authentication
+    server. Router access is then controlled in one managed place, and no separate account stored on a
+    router can be used to get in. Disabling Telnet is clause R2, and R3 keeps the firewall requirement.
+    The policy says nothing about encrypting traffic.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: router-account-policy
+  evidence_kind: policy-clause
+  direction: forward
+scenario: rivermint-router-policy
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Explains the local-account clause of a router security policy (3.2.A.1).'

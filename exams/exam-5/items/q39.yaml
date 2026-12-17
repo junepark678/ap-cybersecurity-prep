@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-5-q39
+exam: exam-5
+number: 39
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.A
+ek:
+- 3.1.A.2
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At Tallyfern Supply's parts counter, a device on the counter switch sends frames that each claim
+    a different MAC address until the switch enters broadcast mode. The packing station then sends the
+    day's order file to the stock server, which is on the same switch. What can the device now observe,
+    and what does that put at risk?
+options:
+  A:
+  - type: paragraph
+    text: Frames addressed to the device itself and to no other computer, so no additional data is at
+      risk
+  B:
+  - type: paragraph
+    text: Traffic of other companies beyond Tallyfern's router, putting those companies' data at risk
+  C:
+  - type: paragraph
+    text: No traffic, because a switch stops forwarding frames once its address table is full
+  D:
+  - type: paragraph
+    text: The frames carrying the order file between other devices, putting its confidentiality at risk
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: In broadcast mode the switch sends frames to its ports, not just to their destination, so the device
+    receives other devices' frames.
+  B: Broadcast mode affects the frames passing through this switch, not traffic on other organizations'
+    networks.
+  C: The stem says the switch entered broadcast mode, so it keeps forwarding frames, now to its ports
+    broadly.
+  D: With the switch broadcasting, the order file's frames between the packing station and the stock server
+    also reach the device, exposing their contents.
+misconception_tags:
+- switch-isolation-persists
+- flooding-reaches-other-networks
+- full-table-stops-switch
+explanation:
+- type: paragraph
+  text: MAC flooding sends a switch frames claiming many different MAC addresses until it falls back to
+    broadcast mode. The switch then sends frames out to its ports instead of only to the destination port,
+    so the device can collect traffic between other devices on the switch, here the order file. That eavesdropping
+    threatens confidentiality. The switch does not stop forwarding, and the exposure is limited to traffic
+    crossing this switch, not other companies' networks.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: broadcast-exposure
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: tallyfern-counter-switch
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Flooding is supplied; the student predicts the observable traffic and
+  its confidentiality consequence (3.1.A.2). Avoids naming the next reachable device reserved for Q26.'

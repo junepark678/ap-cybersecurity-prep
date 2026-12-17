@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-5-q03
+exam: exam-5
+number: 3
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q03-goldfinch-subnets.svg
+    alt: 'Router proof-box joins three subnets. The front counter subnet, 10.55.10.0/24, holds lace-kiosk,
+      marked compromised, and bin-tablet. The baking floor subnet, 10.55.20.0/24, holds the oven controllers.
+      The office subnet, 10.55.30.0/24, holds slate-ws and the order records. A note on proof-box reads:
+      traffic from 10.55.10.0/24 to the other subnets is not forwarded.'
+    caption: Goldfinch Bay Bakery subnets.
+stem:
+- type: paragraph
+  text: The diagram shows how Goldfinch Bay Bakery's network is divided into subnets. The front counter
+    kiosk, lace-kiosk, has been compromised. How does the subnetting shown affect this breach?
+options:
+  A:
+  - type: paragraph
+    text: It prevents lace-kiosk itself from being compromised in the first place
+  B:
+  - type: paragraph
+    text: It encrypts the counter's traffic so that captured data cannot be read
+  C:
+  - type: paragraph
+    text: It keeps the breach within the front counter subnet, so fewer devices are exposed
+  D:
+  - type: paragraph
+    text: It exposes the oven controllers and slate-ws, because the subnets share one router
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The diagram marks lace-kiosk as compromised; subnetting did not prevent that.
+  B: Subnetting divides IP addressing; nothing shown encrypts traffic.
+  C: lace-kiosk is in 10.55.10.0/24, and proof-box does not forward that subnet's traffic to the other
+    subnets, so the breach is limited to the counter subnet.
+  D: proof-box's note says traffic from the counter subnet is not forwarded to the other subnets, so sharing
+    the router does not expose them.
+misconception_tags:
+- segmentation-prevents-compromise
+- subnetting-as-encryption
+- shared-router-means-shared-exposure
+explanation:
+- type: paragraph
+  text: Subnetting divides a network's IP addressing into separate subnets. When one device is compromised,
+    its subnet limits the breach and reduces how many devices are exposed. lace-kiosk sits in the front
+    counter subnet, and proof-box does not forward that subnet's traffic to the baking floor or office,
+    so the oven controllers and slate-ws are kept out of reach. Subnetting did not stop the kiosk from
+    being compromised, and it does not encrypt traffic.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: subnet-breach-containment
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: goldfinch-counter-kiosk
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Containment boundary (3.3.A.2). Q09 owns risk to a critical segment
+  and Q26 the next reachable device; this key names only the subnet that holds the breach.'

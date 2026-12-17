@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-3-q31
+exam: exam-3
+number: 31
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.6
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q31-thorncap-layout.svg
+    alt: The internet connects to the boundary firewall, which denies connections started from the internet
+      and recorded none that evening. Behind the firewall, the core switch connects frame-nas, the file
+      server; cutroom-ap, the staff access point using WPA3, whose coverage stays inside the building;
+      and wall port P7 in the fitting room, an unused port left active, into which an unknown access point
+      is plugged. The unknown access point's coverage extends through the outer wall into the parking
+      lot, where a visitor laptop sits.
+    caption: Thorncap Costume Hire building network and radio coverage.
+stem:
+- type: paragraph
+  text: Thorncap Costume Hire's file server, frame-nas, recorded a connection from a laptop in the parking
+    lot one evening. The boundary firewall recorded no inbound connection that evening. Which explanation
+    of the laptop's route fits the diagram?
+options:
+  A:
+  - type: paragraph
+    text: It came in from the internet through the boundary firewall, which passed the connection to frame-nas
+  B:
+  - type: paragraph
+    text: It joined cutroom-ap from the parking lot after breaking that access point's WPA3 encryption
+  C:
+  - type: paragraph
+    text: It joined the unknown access point on port P7, which put it on the internal LAN behind the firewall
+  D:
+  - type: paragraph
+    text: It flooded the core switch with false MAC addresses from the lot, and the switch forwarded it
+      to frame-nas
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The firewall denies internet-started connections and recorded none that evening.
+  B: cutroom-ap's coverage stays inside the building and does not reach the parking lot; it also uses
+    WPA3, the strongest listed protocol.
+  C: The unknown access point is plugged into active port P7 on the core switch, and its coverage reaches
+    the parking lot, so the laptop's radio link lands on the internal LAN without crossing the firewall.
+  D: Flooding the switch needs a connection to it first; the diagram gives the laptop no wired link, and
+    flooding would not create a route by itself.
+misconception_tags:
+- all-access-crosses-firewall
+- encryption-break-assumed
+- mac-flooding-as-entry-route
+explanation:
+- type: paragraph
+  text: An unused network port left active lets someone attach their own wireless access point, a rogue
+    access point. Its radio link connects nearby devices straight to the internal LAN, so traffic never
+    passes the boundary firewall and the adversary need not be inside. Here the unknown access point on
+    P7 covers the parking lot, which explains a connection to frame-nas with no firewall record. The firewall
+    denies inbound connections and logged none. cutroom-ap's signal stays inside and uses WPA3. MAC flooding
+    needs a connection to the switch and does not supply one.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: unauthorized-access-point-path
+  evidence_kind: diagram-element
+  direction: forward
+scenario: thorncap-open-port-rogue
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Traces the rogue access point route around the firewall (3.1.B.6).
+  The figure shows no network names or beacon settings, keeping clear of the s05 wireless inventory.'

@@ -1,0 +1,101 @@
+schema_version: 1
+id: exam-4-q32
+exam: exam-4
+number: 32
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.B
+ek:
+- 3.3.B.4
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: 'Spindlevale Camping trailhead office switch: port security'
+    columns:
+    - Port
+    - Location
+    - Port security
+    - Address limit
+    - When the limit is exceeded
+    rows:
+    - - '2'
+      - Trailhead office desk
+      - Enabled
+      - '1'
+      - Shut down the port
+    - - '5'
+      - Visitor wireless lounge wall jack
+      - Enabled
+      - '2'
+      - Drop frames from extra addresses
+    - - '7'
+      - Storage room
+      - Disabled
+      - None
+      - Not applicable
+stem:
+- type: paragraph
+  text: A visitor connects a laptop to the wall jack in Spindlevale Camping's visitor wireless lounge
+    and runs a tool that sends frames, each claiming a different MAC address. What is the effect of the
+    switch configuration shown on this attempt?
+options:
+  A:
+  - type: paragraph
+    text: The switch learns each claimed address until its table fills, then broadcasts frames to its
+      other ports
+  B:
+  - type: paragraph
+    text: Port 5 keeps two addresses and drops frames from the rest, so the switch's table does not fill
+      up
+  C:
+  - type: paragraph
+    text: Port 5 shuts down at the first extra address, which disconnects the lounge jack and the visitor's
+      laptop
+  D:
+  - type: paragraph
+    text: Port 5 makes any frames the visitor captures unreadable, so the visitor joins but reads no other
+      traffic
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: That is what could happen on port 7, where port security is disabled; the lounge jack is port 5,
+    which has a limit.
+  B: Port 5 has port security enabled with a limit of 2 addresses and drops frames from extra addresses,
+    so the flood cannot fill the switch's table.
+  C: Shutting down the port is port 2's action; port 5's action is to drop frames from extra addresses.
+  D: Port security limits addresses per port; it does not encrypt traffic.
+misconception_tags:
+- reads-wrong-port-row
+- port-security-always-shuts-port
+- port-security-as-encryption
+explanation:
+- type: paragraph
+  text: Port security blocks MAC flooding by capping how many addresses a single switch port may use.
+    The lounge jack is port 5, which allows 2 addresses and drops frames from any others, so the flood
+    of claimed addresses never fills the switch's table and the switch keeps forwarding normally. Learning
+    addresses until the table fills is what an unprotected port such as port 7 would allow. Shutting the
+    port is port 2's setting. Port security does not encrypt anything.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: switch-port-limit
+  evidence_kind: config-setting
+  direction: consequence
+scenario: spindlevale-lounge-jack
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Assesses what the per-port address limit changes (2.C, 3.3.B.4) by
+  reading the lounge jack''s row.'

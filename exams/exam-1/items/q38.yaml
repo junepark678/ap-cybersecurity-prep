@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-1-q38
+exam: exam-1
+number: 38
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: The wireless access point tour-ap at Settlefin Tours' coastal guide desk still uses WEP. The access
+    point supports WEP, WPA, WPS and WPA3. The desk's written procedure says to replace insecure wireless
+    encryption with the strongest protocol the device supports and to log the change. Which change should
+    the technician make and log?
+options:
+  A:
+  - type: paragraph
+    text: Switch tour-ap's wireless encryption from WEP to WPA3
+  B:
+  - type: paragraph
+    text: Switch tour-ap's wireless encryption from WEP to WPA
+  C:
+  - type: paragraph
+    text: Keep WEP on tour-ap and turn on WPS for new devices
+  D:
+  - type: paragraph
+    text: Keep WEP on tour-ap and stop its beacon frame broadcasts
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: WPA3 is the strongest of the four protocols tour-ap supports, which is what the procedure requires.
+  B: The original WPA is one of the insecure protocols, so it does not meet the procedure's strongest-protocol
+    rule.
+  C: WEP stays in use and WPS is itself insecure, so the encryption is not replaced.
+  D: Stopping beacon frames makes the network harder to find but leaves the insecure WEP encryption in
+    place.
+misconception_tags:
+- original-wpa-as-strong
+- wps-as-encryption-upgrade
+- hidden-network-as-encryption
+explanation:
+- type: paragraph
+  text: The procedure asks for the strongest wireless encryption tour-ap supports. Of WEP, WPA, WPS and
+    WPA3, WPA3 is the strongest; WEP, the original WPA and WPS all have known weaknesses. Moving to the
+    original WPA keeps a weak protocol. Turning on WPS or stopping beacon frames leaves WEP in place,
+    so intercepted traffic could still be read.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: wireless-encryption-upgrade
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: settlefin-guide-desk-ap
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Implements and logs the encryption change (2.D) from the supported-protocol
+  list (3.2.B.3).'

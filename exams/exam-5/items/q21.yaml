@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-5-q21
+exam: exam-5
+number: 21
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.B
+ek:
+- 3.3.B.3
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Slatebird Design runs two segments: a color sample library, where clients browse samples on kiosks,
+    and a design files segment holding client contracts and drawings. Clients need to use the kiosks without
+    a staff login, and the contracts need the studio''s strongest protection. Which plan best fits both
+    segments?'
+options:
+  A:
+  - type: paragraph
+    text: Apply the kiosks' relaxed controls to both segments so that the studio has a single policy to
+      manage
+  B:
+  - type: paragraph
+    text: Apply the design segment's strict controls, including staff login, to both segments
+  C:
+  - type: paragraph
+    text: Merge the segments into one and apply the design segment's strict controls to it
+  D:
+  - type: paragraph
+    text: Keep the segments separate, with strict controls on the design files and lighter ones on the
+      kiosks
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B protects the contracts strongly, but it puts a staff login on the kiosks, which breaks the stated
+    need for clients to use them without one.
+option_evidence:
+  A: Relaxed controls on the design files segment fail the need for the strongest protection of the contracts.
+  B: Strict controls with staff login on the kiosk segment fail the need for clients to use kiosks without
+    a staff login.
+  C: One merged segment puts the client kiosks under staff login and removes the isolation between kiosks
+    and contracts.
+  D: Separate segments with their own policies let the design files get strict controls while the kiosks
+    stay usable without a staff login.
+misconception_tags:
+- one-policy-for-all-zones
+- strictest-everywhere-is-best
+- merging-segments-simplifies-security
+explanation:
+- type: paragraph
+  text: Because segments can carry different security policies and controls, a network can have higher
+    and lower security zones. Here the design files need the strongest protection while the kiosks must
+    stay open to clients, so the plan that keeps the segments separate and gives each its own level of
+    control meets both needs. Relaxed controls everywhere leave the contracts exposed. Strict controls
+    everywhere, or one merged strict segment, lock clients out of the kiosks, and merging also removes
+    the isolation.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: distinct-zone-safeguards
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: slatebird-zone-controls
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Matches controls to higher and lower security zones under a usability
+  constraint (3.3.B.3). Differs from Exam 1 Q47, which decides the grouping of hosts into segments.'

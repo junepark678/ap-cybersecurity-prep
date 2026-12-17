@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-2-q27
+exam: exam-2
+number: 27
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q27-barrel-store-coverage.svg
+    alt: Floor plan of the Dewbasket Orchards barrel store. Access point grove-ap is mounted on the inside
+      of the east wall, at full signal strength, with its antenna aimed east. The shaded usable-signal
+      area is centred near the east wall, crosses the east wall and covers much of the public farm road
+      outside. The west workbench, inside the west wall, lies outside the shaded area and has no usable
+      signal.
+    caption: Barrel store floor plan with grove-ap coverage at its current setting.
+stem:
+- type: paragraph
+  text: The diagram shows wireless coverage in Dewbasket Orchards' barrel store. The technician must keep
+    usable signal inside the store's walls and off the public farm road while reaching the west workbench,
+    then record the change. Which change to grove-ap best meets both goals?
+options:
+  A:
+  - type: paragraph
+    text: Raise grove-ap's signal strength and keep its antenna aimed east
+  B:
+  - type: paragraph
+    text: Lower grove-ap's signal strength and aim its antenna west, into the store
+  C:
+  - type: paragraph
+    text: Turn off grove-ap's beacon frames and keep its strength and aim unchanged
+  D:
+  - type: paragraph
+    text: Keep grove-ap's strength and aim, and turn on WPS for joining devices
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C makes the network harder to discover, but the signal still covers the farm road and still misses
+    the west workbench, so neither coverage goal is met.
+option_evidence:
+  A: More strength aimed east pushes signal further over the farm road, the opposite of the first goal.
+  B: Lower strength pulls the signal back from the road, and aiming west moves coverage toward the west
+    workbench inside the store.
+  C: Beacon frames do not change where the signal reaches; the shaded area would still cover the road
+    and miss the workbench.
+  D: WPS changes how devices join, not where the signal reaches, and it is a weak option.
+misconception_tags:
+- more-power-means-better-coverage
+- hidden-network-confines-signal
+- wps-as-coverage-control
+explanation:
+- type: paragraph
+  text: A wireless access point's coverage can be kept within the intended area by adjusting its signal
+    strength and the direction it broadcasts. In the diagram, grove-ap is at full strength and aimed east,
+    so its signal spills onto the public farm road while the west workbench gets none. Lowering the strength
+    and aiming the antenna west moves coverage into the store and off the road. Raising the strength makes
+    the spill worse. Turning off beacon frames hides the network but leaves the signal where it was. WPS
+    affects joining, not coverage.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: signal-footprint-adjustment
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: dewbasket-barrel-store-wifi
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Implements a coverage fix (2.D) from the strength-and-direction fact (3.2.B.2).
+  Kept clear of the exam''s jamming and noise-check reservations.'

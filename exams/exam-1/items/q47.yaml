@@ -1,0 +1,93 @@
+schema_version: 1
+id: exam-1-q47
+exam: exam-1
+number: 47
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.B
+ek:
+- 3.3.B.2
+- 3.3.B.3
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q47-needlethorn-lab.svg
+    alt: 'One lab switch connects three groups on a single flat network: hall-radio, the visitor access
+      point used by visitor laptops; fiber-03, the fiber testing instruments; and seam-station, the test
+      results server. Note 1: visitor laptops can reach seam-station. Note 2: seam-station has the same
+      controls as the visitor area.'
+    caption: Needlethorn Labs lab network before the change.
+stem:
+- type: paragraph
+  text: Needlethorn Labs will rework the network shown before visitors attend a fiber lab open day. The
+    new design has to keep visitor laptops away from seam-station, let fiber-03 keep sending readings
+    to seam-station, and give the test results stronger protection than the visitor area. Which plan best
+    covers both notes in the diagram?
+options:
+  A:
+  - type: paragraph
+    text: Keep the three groups in one segment and apply strict controls to that whole segment, visitors
+      included
+  B:
+  - type: paragraph
+    text: Put visitor laptops in their own segment, fiber-03 and seam-station in a lab segment, and apply
+      stricter controls to the lab segment
+  C:
+  - type: paragraph
+    text: Give each of the three groups its own segment and apply one identical set of controls to the
+      three segments
+  D:
+  - type: paragraph
+    text: Put visitor laptops and fiber-03 in one segment, put seam-station in a second segment, and apply
+      stricter controls to the visitor segment
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C isolates visitors from seam-station, covering Note 1, but its identical controls leave seam-station
+    no better protected than the visitor area, so Note 2 and the stated requirement for stronger protection
+    remain unmet.
+option_evidence:
+  A: With one segment, visitor laptops can still reach seam-station, so Note 1 remains.
+  B: Separate segments keep visitors away from seam-station (Note 1), fiber-03 shares the lab segment
+    with seam-station, and the lab segment gets stricter controls (Note 2).
+  C: Separate segments cover Note 1, but identical controls leave seam-station with the same protection
+    as the visitor area (Note 2).
+  D: Visitors are kept off seam-station's segment, but the stricter controls go to the visitor segment,
+    so the results server is the less protected zone.
+misconception_tags:
+- strict-controls-without-isolation
+- isolation-without-zone-policy
+- reversed-security-zones
+explanation:
+- type: paragraph
+  text: 'The diagram notes two weaknesses: visitors can reach seam-station, and seam-station has the same
+    controls as the visitor area. Splitting the network into segments isolates traffic, so a visitor laptop
+    no longer shares a segment with the results server. Giving segments different policies creates higher
+    and lower security zones, so the lab segment can be made stricter. The best plan does both and keeps
+    fiber-03 with seam-station for its readings. One strict segment still lets visitors reach seam-station.
+    Three segments with identical controls fix the first note but not the second. Putting the stricter
+    controls on the visitor segment reverses the zones.'
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: isolation-and-zone-policy
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: needlethorn-open-day-lab
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Combines isolation (3.3.B.2) with distinct zone policies (3.3.B.3); runner-up
+  C covers isolation only.'

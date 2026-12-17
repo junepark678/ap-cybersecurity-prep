@@ -1,0 +1,86 @@
+schema_version: 1
+id: exam-4-q58
+exam: exam-4
+number: 58
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.A
+ek:
+- 3.1.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q58-aviary-gateway-table.svg
+    alt: 'Two devices sit on the aviary intake network behind the default gateway heath-gw: aviary-net
+      at 10.54.3.20 with MAC address 02:4e:11:30:00:20, and basalt-tablet at 10.54.3.77 with MAC address
+      02:4e:11:30:00:77. The gateway''s table at 09:00 pairs 10.54.3.20 with 02:4e:11:30:00:20. At 09:12,
+      after a series of unrequested replies sent from basalt-tablet, the table pairs 10.54.3.20 with 02:4e:11:30:00:77.
+      After 09:12, traffic arriving at heath-gw for 10.54.3.20 goes to basalt-tablet first, and basalt-tablet
+      passes it on to aviary-net.'
+    caption: Fernpocket Refuge aviary intake network, 09:00 to 09:12.
+stem:
+- type: paragraph
+  text: The diagram shows Fernpocket Refuge's aviary intake network and the default gateway's address
+    table before and after 09:12. Which explanation describes what happened and how it adds to risk?
+options:
+  A:
+  - type: paragraph
+    text: 'ARP poisoning: forged replies tied aviary-net''s IP address to basalt-tablet''s MAC address,
+      so basalt-tablet can copy or alter that traffic'
+  B:
+  - type: paragraph
+    text: 'MAC flooding: frames claiming many MAC addresses pushed a switch into broadcast mode, so basalt-tablet
+      now hears traffic across the whole network'
+  C:
+  - type: paragraph
+    text: 'DNS poisoning: a bogus name record sends aviary-net''s users to a counterfeit sign-in site
+      that collects their passwords'
+  D:
+  - type: paragraph
+    text: 'Smurf attack: echo requests sent to the broadcast address in aviary-net''s name flood it with
+      replies from other devices'
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The gateway's entry for 10.54.3.20 changed from aviary-net's MAC address to basalt-tablet's after
+    unrequested replies, and traffic for aviary-net now passes through basalt-tablet.
+  B: The diagram shows one changed IP-to-MAC entry in the gateway's table, not a switch receiving many
+    claimed addresses.
+  C: No name record or sign-in site appears; the change is in the gateway's address table.
+  D: Traffic to aviary-net is redirected through basalt-tablet, not flooded with replies.
+misconception_tags:
+- mac-flooding-for-arp-poisoning
+- dns-poisoning-for-arp-change
+- redirect-read-as-flood
+explanation:
+- type: paragraph
+  text: 'A default gateway keeps an ARP table pairing IP addresses with MAC addresses. After basalt-tablet
+    sent unrequested replies, the gateway''s entry for aviary-net''s IP address listed basalt-tablet''s
+    MAC address, so traffic meant for aviary-net goes to basalt-tablet first. That is ARP poisoning, an
+    on-path attack: the device in the middle can capture, copy or alter what passes while both ends believe
+    they are talking directly. MAC flooding targets a switch''s address table, DNS poisoning plants a
+    bogus name record, and a smurf attack floods a victim with replies.'
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: false-address-binding
+  evidence_kind: diagram-element
+  direction: forward
+scenario: fernpocket-gateway-table
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Explains the changed gateway binding as ARP poisoning and its on-path
+  risk (3.1.A.1). Uses no log rows, keeping clear of Q39''s redirection record check.'

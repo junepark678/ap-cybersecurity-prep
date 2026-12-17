@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-1-q19
+exam: exam-1
+number: 19
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q19-elmloop-zones.svg
+    alt: The internet connects through Firewall 1 to Zone 2, which holds rail-gate (public fares website)
+      and loop-edge (public timetable feed). Zone 2 connects through Firewall 2 to Zone 3, which holds
+      line-ops (dispatch workstations) and elm-watch (crew records server). Inbound requests from the
+      internet reach Zone 2. No inbound internet path reaches Zone 3.
+    caption: Elmloop Transit network zones. Each zone is bounded by the firewalls shown.
+stem:
+- type: paragraph
+  text: The diagram shows how Elmloop Transit divides its network. Which description classifies Zone 2
+    and states how it lowers risk?
+options:
+  A:
+  - type: paragraph
+    text: An internal segment, which gives the public services the strongest protection on the network
+  B:
+  - type: paragraph
+    text: A screened subnet, which keeps the public-facing services apart from the internal systems
+  C:
+  - type: paragraph
+    text: A virtual LAN, which logically separates devices that plug into one shared central switch
+  D:
+  - type: paragraph
+    text: A staff workstation subnet, which contains a breach that starts on a dispatch computer
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Zone 2 is the zone the internet reaches; Zone 3 is the internal network with no inbound internet
+    path, so Zone 2 is not the internal segment.
+  B: Zone 2 sits between Firewall 1 (internet side) and Firewall 2 (internal side) and holds rail-gate
+    and loop-edge, the public-facing services.
+  C: The diagram separates Zone 2 with firewall zones between the internet and the internal network, not
+    by switch configuration.
+  D: The dispatch workstations (line-ops) are in Zone 3; Zone 2 holds no staff workstations.
+misconception_tags:
+- internet-facing-means-most-protected
+- vlan-for-firewall-zone
+- zone-confused-with-host-location
+explanation:
+- type: paragraph
+  text: 'Zone 2 lies between the internet and the internal network, with a firewall on each side, and
+    it holds the public fares website and timetable feed. That is a screened subnet (also called a DMZ).
+    It lets the public reach those services while keeping them apart from the dispatch workstations and
+    crew records in Zone 3. It is not the internal segment: Zone 3 is, and it has no inbound internet
+    path. A VLAN separates devices on shared switches, which the diagram does not show. The dispatch workstations
+    are in Zone 3, not Zone 2.'
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: screened-subnet-role
+  evidence_kind: diagram-element
+  direction: forward
+scenario: elmloop-public-zone
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Classifies the zone from the public-facing resources shown on it (3.3.A.1);
+  the alternative text describes hosts and paths without naming the zone type.'

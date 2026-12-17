@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" font-family="sans-serif" font-size="13">
+  <title>Elmloop Transit network zones</title>
+  <desc>The internet connects through Firewall 1 to Zone 2, which holds rail-gate (public fares website) and loop-edge (public timetable feed). Zone 2 connects through Firewall 2 to Zone 3, which holds line-ops (dispatch workstations) and elm-watch (crew records server). Inbound requests from the internet reach Zone 2. No inbound internet path reaches Zone 3.</desc>
+  <rect x="0" y="0" width="640" height="260" fill="#ffffff"/>
+  <ellipse cx="62" cy="120" rx="52" ry="32" fill="#eef1f4" stroke="#333"/>
+  <text x="62" y="125" text-anchor="middle">Internet</text>
+  <rect x="134" y="95" width="62" height="50" fill="#f6e2d3" stroke="#333"/>
+  <text x="165" y="116" text-anchor="middle">Firewall</text>
+  <text x="165" y="132" text-anchor="middle">1</text>
+  <rect x="216" y="40" width="170" height="160" rx="6" fill="none" stroke="#333" stroke-dasharray="6 4"/>
+  <text x="301" y="62" text-anchor="middle" font-weight="bold">Zone 2</text>
+  <rect x="230" y="78" width="142" height="44" fill="#ffffff" stroke="#333"/>
+  <text x="301" y="96" text-anchor="middle">rail-gate</text>
+  <text x="301" y="113" text-anchor="middle" font-size="11">public fares website</text>
+  <rect x="230" y="134" width="142" height="44" fill="#ffffff" stroke="#333"/>
+  <text x="301" y="152" text-anchor="middle">loop-edge</text>
+  <text x="301" y="169" text-anchor="middle" font-size="11">public timetable feed</text>
+  <rect x="406" y="95" width="62" height="50" fill="#f6e2d3" stroke="#333"/>
+  <text x="437" y="116" text-anchor="middle">Firewall</text>
+  <text x="437" y="132" text-anchor="middle">2</text>
+  <rect x="488" y="40" width="144" height="160" rx="6" fill="none" stroke="#333" stroke-dasharray="6 4"/>
+  <text x="560" y="62" text-anchor="middle" font-weight="bold">Zone 3</text>
+  <rect x="498" y="78" width="124" height="44" fill="#ffffff" stroke="#333"/>
+  <text x="560" y="96" text-anchor="middle">line-ops</text>
+  <text x="560" y="113" text-anchor="middle" font-size="11">dispatch workstations</text>
+  <rect x="498" y="134" width="124" height="44" fill="#ffffff" stroke="#333"/>
+  <text x="560" y="152" text-anchor="middle">elm-watch</text>
+  <text x="560" y="169" text-anchor="middle" font-size="11">crew records server</text>
+  <line x1="114" y1="120" x2="134" y2="120" stroke="#333" stroke-width="2"/>
+  <line x1="196" y1="120" x2="216" y2="120" stroke="#333" stroke-width="2"/>
+  <line x1="386" y1="120" x2="406" y2="120" stroke="#333" stroke-width="2"/>
+  <line x1="468" y1="120" x2="488" y2="120" stroke="#333" stroke-width="2"/>
+  <text x="301" y="226" text-anchor="middle" font-size="11">Inbound requests from the internet reach Zone 2</text>
+  <text x="560" y="226" text-anchor="middle" font-size="11">No inbound internet path</text>
+</svg>
