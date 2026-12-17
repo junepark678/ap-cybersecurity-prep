@@ -1,0 +1,192 @@
+# Section II matrix for the five exams (A2.2, #23). It repeats each blueprint's `frq` plan
+# (device, sources, parts, point split) and names, for each exam, the part whose fingerprint concept
+# carries the password-attack variant, the second attack, the firewall failure mode and the
+# permission task. tests/test_blueprint_batch.py keeps this file equal to the blueprints and checks
+# that no variant repeats across exams and that no exam equals the calibration avoid-list pairing.
+# Plan only: no prompt, source or scoring text.
+schema_version: 1
+# specs/calibration.yaml avoid.frq, as kebab-case ids
+avoid:
+  device: linux-web-server
+  attacks: [online-password-attack, directory-traversal]
+exams:
+  exam-1:
+    device: retail-inventory-database-host
+    device_role: database host behind a chain of retail stores
+    password_attack: {variant: password-spraying, part: 'B(i)', concept: password-spraying-classification}
+    second_attack: {variant: sql-injection, part: 'E(i)', concept: sql-injection-from-query-log}
+    firewall_failure: {mode: rule-order, part: 'D(i)', concept: rule-order-earlier-deny-blocks-backup}
+    permission_task: {task: numeric-change, part: 'C(iii)', concept: numeric-chmod-db-config}
+    points_split: [2, 2, 3, 3, 4]
+    source_mapping:  # part letter -> source kinds its sub-parts read
+      A: [excerpt, log]
+      B: [log]
+      C: [scenario, table]
+      D: [scenario, table]
+      E: [log]
+    sources:
+      - {kind: scenario}  # S1
+      - {kind: log}  # S2
+      - {kind: table}  # S3
+      - {kind: table}  # S4
+      - {kind: log}  # S5
+      - {kind: excerpt}  # S6
+    parts:
+      - {part: A, sub: i, verb: Explain, skill: '2.A', lo: [4.2.D], source_refs: [S6], fingerprint: {task_shape: explain, concept: lockout-clause-protective-effect, evidence_kind: policy-clause, direction: forward}}
+      - {part: A, sub: ii, verb: Describe, skill: '2.B', lo: [4.2.D, 4.3.A], source_refs: [S6, S2], fingerprint: {task_shape: evaluate, concept: policy-change-against-spraying, evidence_kind: policy-clause, direction: remedy}}
+      - {part: B, sub: i, verb: Identify, skill: '3.D', lo: [4.4.D], source_refs: [S2], fingerprint: {task_shape: classify, concept: password-spraying-classification, evidence_kind: log-line, direction: forward}}
+      - {part: B, sub: ii, verb: Describe, skill: '3.D', lo: [4.4.D, 4.4.A], source_refs: [S2], fingerprint: {task_shape: locate, concept: spray-rows-shared-source-timing, evidence_kind: log-line, direction: forward}}
+      - {part: C, sub: i, verb: Explain, skill: '2.A', lo: [5.2.D], source_refs: [S4], fingerprint: {task_shape: explain, concept: db-config-class-access-reading, evidence_kind: permission-bits, direction: forward}}
+      - {part: C, sub: ii, verb: Describe, skill: '2.C', lo: [5.1.A, 5.2.C], source_refs: [S4, S1], fingerprint: {task_shape: evaluate, concept: least-privilege-for-db-config, evidence_kind: permission-bits, direction: remedy}}
+      - {part: C, sub: iii, verb: Write, skill: '2.D', lo: [5.2.D], source_refs: [S4], fingerprint: {task_shape: translate, concept: numeric-chmod-db-config, evidence_kind: permission-bits, direction: remedy}}
+      - {part: D, sub: i, verb: Explain, skill: '2.C', lo: [3.4.B, 4.3.D], source_refs: [S3, S1], fingerprint: {task_shape: explain, concept: rule-order-earlier-deny-blocks-backup, evidence_kind: config-setting, direction: forward}}
+      - {part: D, sub: ii, verb: Describe, skill: '2.D', lo: [4.3.D], source_refs: [S3], fingerprint: {task_shape: apply-rule, concept: rule-order-move-backup-allow-up, evidence_kind: config-setting, direction: remedy}}
+      - {part: D, sub: iii, verb: Describe, skill: '2.C', lo: [3.4.D], source_refs: [S3], fingerprint: {task_shape: predict, concept: rule-order-change-side-effect, evidence_kind: config-setting, direction: consequence}}
+      - {part: E, sub: i, verb: Determine, skill: '3.D', lo: [5.6.E], source_refs: [S5], fingerprint: {task_shape: classify, concept: sql-injection-from-query-log, evidence_kind: log-line, direction: forward}}
+      - {part: E, sub: ii, verb: Describe, skill: '3.D', lo: [5.6.E, 5.1.B], source_refs: [S5], fingerprint: {task_shape: locate, concept: sql-tokens-in-sku-field, evidence_kind: log-line, direction: forward}}
+      - {part: E, sub: iii, verb: Describe, skill: '3.B', lo: [3.5.A, 5.6.C], source_refs: [S5, S2], fingerprint: {task_shape: choose, concept: automatic-block-during-injection, evidence_kind: alert-detail, direction: remedy}}
+      - {part: E, sub: iv, verb: Identify, skill: '2.B', lo: [5.5.B], source_refs: [S5], fingerprint: {task_shape: choose, concept: input-sanitizing-for-sku-field, evidence_kind: scenario-fact, direction: remedy}}
+  exam-2:
+    device: clinic-file-server
+    device_role: file server holding a veterinary clinic's shared records
+    password_attack: {variant: default-credential-stuffing, part: 'A(i)', concept: default-credential-stuffing-classification}
+    second_attack: {variant: arp-poisoning, part: 'E(i)', concept: arp-poisoning-from-reply-log}
+    firewall_failure: {mode: source-scope, part: 'C(i)', concept: source-scope-any-address-admin-rule}
+    permission_task: {task: remove-write-for-others, part: 'D(iii)', concept: symbolic-remove-others-write}
+    points_split: [2, 2, 3, 3, 4]
+    source_mapping:  # part letter -> source kinds its sub-parts read
+      A: [excerpt, log]
+      B: [excerpt]
+      C: [log, scenario, table]
+      D: [scenario, table]
+      E: [log, scenario, table]
+    sources:
+      - {kind: scenario}  # S1
+      - {kind: log}  # S2
+      - {kind: log}  # S3
+      - {kind: table}  # S4
+      - {kind: table}  # S5
+      - {kind: excerpt}  # S6
+    parts:
+      - {part: A, sub: i, verb: Identify, skill: '3.D', lo: [4.4.D], source_refs: [S2], fingerprint: {task_shape: classify, concept: default-credential-stuffing-classification, evidence_kind: log-line, direction: forward}}
+      - {part: A, sub: ii, verb: Explain, skill: '3.D', lo: [4.4.D, 4.2.B], source_refs: [S2, S6], fingerprint: {task_shape: infer, concept: factory-account-names-in-attempts, evidence_kind: log-line, direction: inverse}}
+      - {part: B, sub: i, verb: Explain, skill: '2.A', lo: [4.3.A], source_refs: [S6], fingerprint: {task_shape: explain, concept: default-password-change-clause, evidence_kind: policy-clause, direction: consequence}}
+      - {part: B, sub: ii, verb: Describe, skill: '2.B', lo: [4.2.C, 4.2.B], source_refs: [S6], fingerprint: {task_shape: choose, concept: second-factor-for-admin-console, evidence_kind: policy-clause, direction: remedy}}
+      - {part: C, sub: i, verb: Explain, skill: '2.C', lo: [4.3.D], source_refs: [S4, S2], fingerprint: {task_shape: trace, concept: source-scope-any-address-admin-rule, evidence_kind: config-setting, direction: forward}}
+      - {part: C, sub: ii, verb: Describe, skill: '2.D', lo: [4.3.D, 3.4.D], source_refs: [S4, S1], fingerprint: {task_shape: apply-rule, concept: source-scope-narrow-to-staff-subnet, evidence_kind: config-setting, direction: remedy}}
+      - {part: C, sub: iii, verb: Describe, skill: '2.C', lo: [3.4.B], source_refs: [S4], fingerprint: {task_shape: predict, concept: source-scope-remote-staff-effect, evidence_kind: config-setting, direction: consequence}}
+      - {part: D, sub: i, verb: Explain, skill: '2.A', lo: [5.2.D], source_refs: [S5], fingerprint: {task_shape: explain, concept: others-write-on-shared-records, evidence_kind: permission-bits, direction: forward}}
+      - {part: D, sub: ii, verb: Describe, skill: '2.C', lo: [5.1.A, 5.2.A], source_refs: [S5, S1], fingerprint: {task_shape: evaluate, concept: patient-records-integrity-exposure, evidence_kind: permission-bits, direction: consequence}}
+      - {part: D, sub: iii, verb: Write, skill: '2.D', lo: [5.2.D], source_refs: [S5], fingerprint: {task_shape: translate, concept: symbolic-remove-others-write, evidence_kind: permission-bits, direction: remedy}}
+      - {part: E, sub: i, verb: Determine, skill: '3.D', lo: [3.5.E], source_refs: [S3], fingerprint: {task_shape: classify, concept: arp-poisoning-from-reply-log, evidence_kind: log-line, direction: forward}}
+      - {part: E, sub: ii, verb: Describe, skill: '3.D', lo: [3.5.E, 3.1.A], source_refs: [S3], fingerprint: {task_shape: locate, concept: same-hardware-address-two-hosts, evidence_kind: log-line, direction: forward}}
+      - {part: E, sub: iii, verb: Describe, skill: '3.B', lo: [3.5.A], source_refs: [S3, S4], fingerprint: {task_shape: choose, concept: prevention-system-for-address-spoofing, evidence_kind: alert-detail, direction: remedy}}
+      - {part: E, sub: iv, verb: Identify, skill: '2.B', lo: [3.3.B, 3.3.A], source_refs: [S1], fingerprint: {task_shape: choose, concept: segment-clinic-workstations, evidence_kind: scenario-fact, direction: remedy}}
+  exam-3:
+    device: building-automation-gateway
+    device_role: gateway that bridges a civic building's heating and lighting controllers to the office network
+    password_attack: {variant: tailored-dictionary-guessing, part: 'B(ii)', concept: tailored-dictionary-guessing-from-posted-details}
+    second_attack: {variant: smurf-attack, part: 'E(i)', concept: smurf-attack-from-broadcast-echo-surge}
+    firewall_failure: {mode: wrong-port, part: 'A(i)', concept: wrong-port-rule-blocks-controller-service}
+    permission_task: {task: execute-on-script, part: 'C(iii)', concept: owner-execute-on-script}
+    points_split: [2, 2, 3, 3, 4]
+    source_mapping:  # part letter -> source kinds its sub-parts read
+      A: [log, table]
+      B: [log, message]
+      C: [scenario, table]
+      D: [message, scenario]
+      E: [log, table]
+    sources:
+      - {kind: scenario}  # S1
+      - {kind: log}  # S2
+      - {kind: log}  # S3
+      - {kind: table}  # S4
+      - {kind: table}  # S5
+      - {kind: message}  # S6
+    parts:
+      - {part: A, sub: i, verb: Explain, skill: '2.C', lo: [4.3.D, 3.4.B], source_refs: [S4, S3], fingerprint: {task_shape: infer, concept: wrong-port-rule-blocks-controller-service, evidence_kind: config-setting, direction: inverse}}
+      - {part: A, sub: ii, verb: Describe, skill: '2.D', lo: [3.4.D], source_refs: [S4], fingerprint: {task_shape: apply-rule, concept: wrong-port-corrected-in-rule, evidence_kind: config-setting, direction: remedy}}
+      - {part: B, sub: i, verb: Identify, skill: '3.D', lo: [4.4.D, 1.2.A], source_refs: [S2], fingerprint: {task_shape: locate, concept: single-account-guess-series, evidence_kind: log-line, direction: forward}}
+      - {part: B, sub: ii, verb: Explain, skill: '3.D', lo: [1.2.B, 4.2.B], source_refs: [S2, S6], fingerprint: {task_shape: infer, concept: tailored-dictionary-guessing-from-posted-details, evidence_kind: message-body, direction: forward}}
+      - {part: C, sub: i, verb: Identify, skill: '2.A', lo: [5.2.D], source_refs: [S5], fingerprint: {task_shape: locate, concept: script-lacks-owner-execute, evidence_kind: permission-bits, direction: forward}}
+      - {part: C, sub: ii, verb: Explain, skill: '2.C', lo: [5.1.A], source_refs: [S5, S1], fingerprint: {task_shape: explain, concept: scheduled-script-fails-without-execute, evidence_kind: permission-bits, direction: consequence}}
+      - {part: C, sub: iii, verb: Write, skill: '2.D', lo: [5.2.D], source_refs: [S5], fingerprint: {task_shape: translate, concept: owner-execute-on-script, evidence_kind: permission-bits, direction: remedy}}
+      - {part: D, sub: i, verb: Explain, skill: '2.A', lo: [4.2.D], source_refs: [S1], fingerprint: {task_shape: explain, concept: lockout-slows-single-account-guessing, evidence_kind: config-setting, direction: forward}}
+      - {part: D, sub: ii, verb: Describe, skill: '2.B', lo: [1.2.C, 4.2.C], source_refs: [S1, S6], fingerprint: {task_shape: choose, concept: second-factor-for-gateway-operator, evidence_kind: scenario-fact, direction: remedy}}
+      - {part: D, sub: iii, verb: Describe, skill: '2.C', lo: [4.2.D], source_refs: [S1], fingerprint: {task_shape: predict, concept: lockout-denies-legitimate-operator, evidence_kind: scenario-fact, direction: consequence}}
+      - {part: E, sub: i, verb: Determine, skill: '3.D', lo: [3.5.E, 3.1.A], source_refs: [S3], fingerprint: {task_shape: classify, concept: smurf-attack-from-broadcast-echo-surge, evidence_kind: log-line, direction: forward}}
+      - {part: E, sub: ii, verb: Describe, skill: '3.D', lo: [3.5.E], source_refs: [S3], fingerprint: {task_shape: locate, concept: spoofed-source-broadcast-rows, evidence_kind: log-line, direction: forward}}
+      - {part: E, sub: iii, verb: Describe, skill: '3.B', lo: [3.5.A, 3.5.C], source_refs: [S3], fingerprint: {task_shape: choose, concept: prevention-system-limits-echo-flood, evidence_kind: alert-detail, direction: remedy}}
+      - {part: E, sub: iv, verb: Identify, skill: '2.B', lo: [3.4.D, 3.3.B], source_refs: [S4], fingerprint: {task_shape: choose, concept: deny-inbound-broadcast-echo, evidence_kind: config-setting, direction: remedy}}
+  exam-4:
+    device: developer-workstation
+    device_role: laptop a game studio's developer uses to build and sign releases
+    password_attack: {variant: rainbow-table-on-unsalted-hashes, part: 'B(ii)', concept: rainbow-table-matches-unsalted-digests}
+    second_attack: {variant: trojanized-build-tool, part: 'D(i)', concept: trojanized-build-tool-by-digest}
+    firewall_failure: {mode: state-tracking, part: 'A(i)', concept: state-tracking-missing-drops-replies}
+    permission_task: {task: owner-only-key-file, part: 'C(ii)', concept: owner-only-key-file-mode}
+    points_split: [3, 3, 2, 4, 2]
+    source_mapping:  # part letter -> source kinds its sub-parts read
+      A: [log, table]
+      B: [scenario, table]
+      C: [table]
+      D: [scenario, table]
+      E: [log, scenario, table]
+    sources:
+      - {kind: scenario}  # S1
+      - {kind: table}  # S2
+      - {kind: table}  # S3
+      - {kind: log}  # S4
+      - {kind: table}  # S5
+      - {kind: table}  # S6
+    parts:
+      - {part: A, sub: i, verb: Explain, skill: '2.C', lo: [3.4.A, 4.3.D], source_refs: [S3, S4], fingerprint: {task_shape: infer, concept: state-tracking-missing-drops-replies, evidence_kind: log-line, direction: inverse}}
+      - {part: A, sub: ii, verb: Describe, skill: '2.B', lo: [3.4.A], source_refs: [S3], fingerprint: {task_shape: choose, concept: state-tracking-filter-for-return-traffic, evidence_kind: config-setting, direction: remedy}}
+      - {part: A, sub: iii, verb: Describe, skill: '2.C', lo: [4.3.D], source_refs: [S3], fingerprint: {task_shape: predict, concept: broad-inbound-allow-workaround-risk, evidence_kind: config-setting, direction: consequence}}
+      - {part: B, sub: i, verb: Identify, skill: '2.A', lo: [4.2.A], source_refs: [S2], fingerprint: {task_shape: locate, concept: identical-unsalted-digests, evidence_kind: table-row, direction: forward}}
+      - {part: B, sub: ii, verb: Explain, skill: '2.A', lo: [4.2.B, 4.2.A], source_refs: [S2], fingerprint: {task_shape: explain, concept: rainbow-table-matches-unsalted-digests, evidence_kind: table-row, direction: consequence}}
+      - {part: B, sub: iii, verb: Describe, skill: '2.B', lo: [4.2.A, 4.4.D], source_refs: [S2, S1], fingerprint: {task_shape: choose, concept: per-password-salt-and-reset, evidence_kind: scenario-fact, direction: remedy}}
+      - {part: C, sub: i, verb: Explain, skill: '2.A', lo: [5.2.D, 5.4.A], source_refs: [S5], fingerprint: {task_shape: explain, concept: group-readable-private-key, evidence_kind: permission-bits, direction: consequence}}
+      - {part: C, sub: ii, verb: Write, skill: '2.D', lo: [5.2.D], source_refs: [S5], fingerprint: {task_shape: translate, concept: owner-only-key-file-mode, evidence_kind: permission-bits, direction: remedy}}
+      - {part: D, sub: i, verb: Determine, skill: '3.D', lo: [5.6.D, 4.1.B], source_refs: [S6], fingerprint: {task_shape: classify, concept: trojanized-build-tool-by-digest, evidence_kind: table-row, direction: forward}}
+      - {part: D, sub: ii, verb: Describe, skill: '3.D', lo: [5.6.D], source_refs: [S6], fingerprint: {task_shape: locate, concept: baseline-digest-mismatch-row, evidence_kind: table-row, direction: forward}}
+      - {part: D, sub: iii, verb: Describe, skill: '3.B', lo: [5.6.A, 4.4.B], source_refs: [S6, S1], fingerprint: {task_shape: choose, concept: scheduled-integrity-alerting, evidence_kind: alert-detail, direction: remedy}}
+      - {part: D, sub: iv, verb: Identify, skill: '2.B', lo: [4.3.B, 4.3.A], source_refs: [S1], fingerprint: {task_shape: choose, concept: approved-source-installation-rule, evidence_kind: scenario-fact, direction: remedy}}
+      - {part: E, sub: i, verb: Explain, skill: '3.A', lo: [4.4.D], source_refs: [S2, S4], fingerprint: {task_shape: infer, concept: offline-cracking-absent-from-sign-in-records, evidence_kind: scenario-fact, direction: inverse}}
+      - {part: E, sub: ii, verb: Describe, skill: '2.D', lo: [4.2.D], source_refs: [S1], fingerprint: {task_shape: apply-rule, concept: post-exposure-reset-policy, evidence_kind: config-setting, direction: remedy}}
+  exam-5:
+    device: warehouse-label-print-server
+    device_role: print server that prints shipping labels for a farm-supply warehouse
+    password_attack: {variant: stolen-credential-reuse, part: 'B(i)', concept: stolen-credential-reuse-unexpected-origin}
+    second_attack: {variant: buffer-overflow-attempt, part: 'A(i)', concept: buffer-overflow-attempt-classification}
+    firewall_failure: {mode: missing-default-deny, part: 'D(i)', concept: default-deny-missing-admits-unlisted-port}
+    permission_task: {task: group-only-read, part: 'C(ii)', concept: group-only-read-change}
+    points_split: [4, 2, 2, 3, 3]
+    source_mapping:  # part letter -> source kinds its sub-parts read
+      A: [log, scenario]
+      B: [log, message]
+      C: [scenario, table]
+      D: [scenario, table]
+      E: [log, message]
+    sources:
+      - {kind: scenario}  # S1
+      - {kind: log}  # S2
+      - {kind: log}  # S3
+      - {kind: table}  # S4
+      - {kind: table}  # S5
+      - {kind: message}  # S6
+    parts:
+      - {part: A, sub: i, verb: Determine, skill: '3.D', lo: [5.6.E], source_refs: [S3], fingerprint: {task_shape: classify, concept: buffer-overflow-attempt-classification, evidence_kind: log-line, direction: forward}}
+      - {part: A, sub: ii, verb: Describe, skill: '3.D', lo: [5.6.E, 5.1.B], source_refs: [S3], fingerprint: {task_shape: locate, concept: oversized-url-request-rows, evidence_kind: log-line, direction: forward}}
+      - {part: A, sub: iii, verb: Explain, skill: '3.C', lo: [5.6.C, 3.5.D], source_refs: [S3], fingerprint: {task_shape: evaluate, concept: retrospective-review-misses-live-overflow, evidence_kind: log-line, direction: consequence}}
+      - {part: A, sub: iv, verb: Identify, skill: '2.B', lo: [4.3.C, 5.5.B], source_refs: [S1], fingerprint: {task_shape: choose, concept: firmware-update-for-overflow, evidence_kind: scenario-fact, direction: remedy}}
+      - {part: B, sub: i, verb: Identify, skill: '3.D', lo: [4.4.D], source_refs: [S2, S6], fingerprint: {task_shape: infer, concept: stolen-credential-reuse-unexpected-origin, evidence_kind: log-line, direction: inverse}}
+      - {part: B, sub: ii, verb: Explain, skill: '2.A', lo: [4.2.B, 4.2.C], source_refs: [S2], fingerprint: {task_shape: explain, concept: valid-password-without-second-factor, evidence_kind: log-line, direction: consequence}}
+      - {part: C, sub: i, verb: Describe, skill: '2.C', lo: [5.2.C, 5.2.D], source_refs: [S5, S1], fingerprint: {task_shape: evaluate, concept: others-read-on-shipping-templates, evidence_kind: permission-bits, direction: remedy}}
+      - {part: C, sub: ii, verb: Write, skill: '2.D', lo: [5.2.D], source_refs: [S5], fingerprint: {task_shape: translate, concept: group-only-read-change, evidence_kind: permission-bits, direction: remedy}}
+      - {part: D, sub: i, verb: Explain, skill: '2.C', lo: [3.4.B, 4.3.D], source_refs: [S4], fingerprint: {task_shape: infer, concept: default-deny-missing-admits-unlisted-port, evidence_kind: config-setting, direction: inverse}}
+      - {part: D, sub: ii, verb: Describe, skill: '2.D', lo: [3.4.D], source_refs: [S4], fingerprint: {task_shape: apply-rule, concept: default-deny-appended, evidence_kind: config-setting, direction: remedy}}
+      - {part: D, sub: iii, verb: Describe, skill: '2.C', lo: [3.4.D, 3.4.B], source_refs: [S4, S1], fingerprint: {task_shape: predict, concept: default-deny-blocks-unlisted-needed-service, evidence_kind: config-setting, direction: consequence}}
+      - {part: E, sub: i, verb: Explain, skill: '2.A', lo: [4.3.A], source_refs: [S6], fingerprint: {task_shape: explain, concept: exposure-notice-reset-requirement, evidence_kind: message-body, direction: forward}}
+      - {part: E, sub: ii, verb: Describe, skill: '2.B', lo: [4.2.C, 1.2.C], source_refs: [S6, S2], fingerprint: {task_shape: choose, concept: second-factor-after-credential-exposure, evidence_kind: message-body, direction: remedy}}
+      - {part: E, sub: iii, verb: Identify, skill: '3.A', lo: [4.4.A], source_refs: [S2], fingerprint: {task_shape: locate, concept: post-login-setting-change-row, evidence_kind: log-line, direction: forward}}

@@ -1,67 +1,141 @@
 # Scenario registry (schemas/registry.schema.json). Every namespace lists every category; an artifact
-# is owned by exactly one namespace. The exam and study namespaces are empty until their scenarios are
-# written. `fixtures` lists what the fixture exams under exams/fixtures use.
+# is owned by exactly one namespace. `fixtures` lists what the fixture exams under exams/fixtures use.
+#
+# The exam and study namespaces were planned by A2.2 (#23). Each exam has its own fictional world so
+# that no organization, person, host, domain, file name or address block repeats between exams:
+#   exam-1  retail, grocery, freight and hospitality   (Section II device: retail-inventory-database-host)
+#   exam-2  veterinary, dental, legal and pharmacy     (Section II device: clinic-file-server)
+#   exam-3  utilities, transit and city services       (Section II device: building-automation-gateway)
+#   exam-4  game, animation, audio and app studios     (Section II device: developer-workstation)
+#   exam-5  farm supply, food bank and manufacturing   (Section II device: warehouse-label-print-server)
+#   study   Pinecross Library (reserved for the study collection, A6)
+# Address plan: each exam owns 10.2N.0.0/16, 192.168.2N.0/24, one /28 of 192.0.2.0/24, one /28 of
+# 203.0.113.0/24 and 2001:db8:2N::/48 (N = exam number); study owns 10.42.0.0/16 and its own /28s.
+# Names that look like a lookalike domain (for phishing scenarios) belong to the exam that uses them.
+# Drafters add entries to their own exam's namespace when a slot needs more; never reuse another
+# namespace's entry.
 namespaces:
   exam-1:
-    organizations: []
-    sectors: []
-    settings: []
-    people: []
-    usernames: []
-    hostnames: []
-    domains: []
-    address_blocks: []
-    file_names: []
+    organizations: [Harborline Outfitters, Copperleaf Grocers, Tidemark Freight, Lanternfield Inn,
+      Brackenridge Home Goods, Saltmarsh Cycle Works, Kettlewell Bakery Supply, Ambergate Distribution,
+      Fernhollow Garden Center, Glasswing Toys, Ironvale Hardware, Pebblecourt Stationers]
+    sectors: [outdoor retail, grocery retail, freight logistics, hospitality, wholesale distribution]
+    settings: [flagship outdoor store, regional distribution centre, grocery checkout lane, hotel front desk,
+      loading dock office, store manager's office, point-of-sale back office, warehouse receiving bay,
+      online storefront team, bike repair workshop, garden centre greenhouse, customer service call desk,
+      delivery van depot, inventory database room, travelling buyer's hotel room]
+    people: [Talia Brennick, Owen Saltire, Priya Halvorsen, Marcus Feldane, Desmond Arlow, Inez Carraway,
+      Ravi Tolland, Hollis Brandt, Yara Penwick, Celeste Moorfield, Tobias Rendle, Mateo Valcourt,
+      Selma Ostrander, Felix Darrowby, Anika Strand, Gideon Fairweather]
+    usernames: [tbrennick, osaltire, phalvorsen, mfeldane, darlow, icarraway, rtolland, hbrandt, ypenwick,
+      cmoorfield, trendle, mvalcourt, pos-sync1, inv-report2, svc-backup1, buyer-travel3]
+    hostnames: [hl-invdb01, hl-pos-04, hl-pos-11, hl-web01, hl-mail01, hl-vpn01, hl-nas02, hl-fw01,
+      hl-ap-floor2, hl-ap-dock1, hl-camsvr1, tm-dock-gw1, tm-scan-02, lf-frontdesk2, cg-checkout3,
+      ad-wms01]
+    domains: [harborline.test, copperleaf-grocers.test, tidemark-freight.example, lanternfield-inn.test,
+      ambergate.example, harb0rline-support.test, copperleaf-rewards.test]
+    address_blocks: [10.21.0.0/16, 192.168.21.0/24, 192.0.2.16/28, 203.0.113.128/28, 2001:db8:21::/48]
+    file_names: [hl_inventory.conf, sku_prices.csv, pos_terminal.cfg, dock_schedule.xlsx,
+      giftcard_batch.csv, invdb_backup.sh, returns_q3.pdf, review_moderation.log, vendor_invoices.zip]
   exam-2:
-    organizations: []
-    sectors: []
-    settings: []
-    people: []
-    usernames: []
-    hostnames: []
-    domains: []
-    address_blocks: []
-    file_names: []
+    organizations: [Bramblewood Animal Hospital, Larkspur Family Dental, Whitlow & Pike Legal,
+      Cedarline Physical Therapy, Marrowfield Veterinary Group, Stonebridge Pediatrics,
+      Halden Hearing Center, Quarry Lane Pharmacy, Northwick Eye Care, Tamsin Ridge Hospice,
+      Oakhurst Records Services]
+    sectors: [veterinary care, dental care, legal services, physical therapy, pharmacy, medical records]
+    settings: [animal hospital front desk, exam room workstation, clinic records room, dental imaging suite,
+      law office file room, therapy clinic reception, pharmacy dispensing counter, clinic server closet,
+      patient intake area, staff break room, hospice nurses' station, clinic parking lot, after-hours
+      answering service]
+    people: [Imogen Rask, Callum Ferrand, Bettina Osei, Harlan Quist, Sunniva Marsh, Dorian Kell,
+      Elspeth Varga, Tomas Ilves, Maren Holt, Joaquin Sorel, Adaeze Brook, Linnea Coyle, Percival Shaw,
+      Rosalind Tey, Kwame Ashdown, Greer Lindqvist]
+    usernames: [irask, cferrand, bosei, hquist, smarsh, dkell, evarga, tilves, mholt, jsorel, abrook,
+      frontdesk2, xray-sync, vetadmin, records-svc1]
+    hostnames: [bw-files01, bw-recep-pc1, bw-exam3, bw-xray01, bw-printer2, bw-sw01, bw-portal01,
+      bw-intake-bot, ld-imaging01, wp-docs01, cl-pt-ap1, qlp-rx01, nw-eyecam01, oak-arch01, ld-wifi-ap2]
+    domains: [bramblewood-vets.test, larkspur-dental.test, whitlowpike-law.example, cedarline-pt.test,
+      marrowfield-vet.example, bramblewood-billing.test, quarrylane-rx.test]
+    address_blocks: [10.22.0.0/16, 192.168.22.0/24, 192.0.2.32/28, 203.0.113.144/28, 2001:db8:22::/48]
+    file_names: [patient_ledger.xlsx, vaccine_records.csv, intake_forms.pdf, xray_index.db,
+      case_notes.docx, records_export.zip, billing_q2.csv, appointment_book.xlsx, records_baseline.txt]
   exam-3:
-    organizations: []
-    sectors: []
-    settings: []
-    people: []
-    usernames: []
-    hostnames: []
-    domains: []
-    address_blocks: []
-    file_names: []
+    organizations: [Fallowmere Water Authority, Rookhaven Transit, City of Ashcombe, Ellery Bridge Works,
+      Greyfriars Community Center, Thornbury Parks Department, Millbrook Fire District,
+      Corvid Point Lighthouse Museum, Hollowell Recycling Center]
+    sectors: [water utility, public transit, municipal government, parks and recreation,
+      emergency services, recycling services]
+    settings: [water treatment control room, pump station, transit operations centre, city hall records room,
+      community center front desk, fire station dispatch, bus depot, council chamber,
+      parking enforcement office, building automation closet, recycling center scale house,
+      museum gift shop, city hall lobby]
+    people: [Ottilie Brandvold, Cormac Fenwick, Sabine Lachance, Idris Pennant, Agnes Thurlow,
+      Nikolai Westergaard, Beatrix Lowell, Emeka Haddington, Solveig Arden, Bartholomew Kine,
+      Philippa Crane, Ravindra Holm, Vesna Corrie, Leopold Ashby]
+    usernames: [obrandvold, cfenwick, slachance, ipennant, athurlow, nwestergaard, blowell, ehaddington,
+      sarden, bms-operator, facilities1, scada-view, opsdesk3]
+    hostnames: [ach-bms-gw01, ach-rec-door3, ach-sw-cc1, ach-sw-cc2, ach-fw01, ach-web01, ach-nvr01,
+      ach-cam-lobby, fwa-pump07, fwa-hmi02, rt-ops01, rt-depot-ap2, mfd-dispatch1, hrc-scale01,
+      gcc-frontpc]
+    domains: [ashcombe.test, fallowmere-water.test, rookhaven-transit.example, millbrook-fire.example,
+      fallowmere-water-alerts.test]
+    address_blocks: [10.23.0.0/16, 172.23.0.0/16, 192.168.23.0/24, 192.0.2.48/28, 203.0.113.160/28,
+      2001:db8:23::/48]
+    file_names: [pump_schedule.csv, setpoints.json, rotate_logs.sh, door_audit.log, council_minutes.pdf,
+      hvac_backup.tar, transit_routes.xml, permit_index.db]
   exam-4:
-    organizations: []
-    sectors: []
-    settings: []
-    people: []
-    usernames: []
-    hostnames: []
-    domains: []
-    address_blocks: []
-    file_names: []
+    organizations: [Gloamlight Games, Pixelbarrow Studio, Vantor Audio Labs, Cobblestone Apps,
+      Lumenreach Media, Starfold Animation, Kitewire Software, Bellweather Podcasts, Dovecote Design,
+      Mapleshade Robotics, Quarrystone Code Academy]
+    sectors: [game development, animation, audio production, mobile apps, digital media,
+      software consulting]
+    settings: [game studio build room, developer's home office, animation render farm, recording booth,
+      open-plan studio floor, code review meeting, release signing station, co-working space,
+      studio server rack, conference demo booth, team chat channel, upload service backend]
+    people: [Anselm Garrow, Bryony Kettle, Cassius Morrow, Delphine Achterberg, Eamon Rourke,
+      Freya Lindgren, Gustav Pell, Hana Moriyasu, Jessamy Tolle, Kenji Aldous, Lorcan Beale,
+      Mireille Faucher, Nadia Hartwell, Osric Penhale, Petra Vosk]
+    usernames: [agarrow, bkettle, cmorrow, dachterberg, erourke, flindgren, gpell, hmoriyasu, jtolle,
+      kaldous, build-bot, ci-runner3, release-signer]
+    hostnames: [gl-dev-ws14, gl-build01, gl-ci03, gl-vpn01, gl-wifi-ap5, gl-upload01, pb-render07,
+      va-mixer01, ca-api02, lr-cms01, sf-nas01, kw-git01, dd-laptop22, ms-robot-ctl1]
+    domains: [gloamlight.test, pixelbarrow.example, cobblestone-apps.test, kitewire.test,
+      lumenreach.example, starfold.test, gloamlight-updates.test]
+    address_blocks: [10.24.0.0/16, 192.168.24.0/24, 192.0.2.64/28, 203.0.113.176/28, 2001:db8:24::/48]
+    file_names: [studio_rsa.pem, release_notes.md, upload_handler.py, assets_manifest.json,
+      player_accounts.db, render_queue.yaml, patch_v2.zip, test_users.sql, buildtool_digests.txt]
   exam-5:
-    organizations: []
-    sectors: []
-    settings: []
-    people: []
-    usernames: []
-    hostnames: []
-    domains: []
-    address_blocks: []
-    file_names: []
+    organizations: [Furrowline Farm Supply, Hedgerow Food Bank, Coldharbour Plastics,
+      Thistlecombe Dairy Cooperative, Wainscot Textiles, Ploughshare Animal Rescue, Silverbirch Orchards,
+      Rivenrock Steelworks, Marlpit Tool & Die, Gannet Bay Fisheries, Sundial Seed Company,
+      Hollin Valley Grain Elevator]
+    sectors: [farm supply, food bank, plastics manufacturing, dairy cooperative, textile mill,
+      animal rescue, fisheries]
+    settings: [warehouse shipping dock, packing line, label printing station, plant floor control room,
+      grain elevator office, donation intake desk, volunteer sign-in table, cold storage room,
+      fleet garage, factory maintenance shop, plant director's office, payroll office]
+    people: [Bram Hollister, Constance Iwu, Dagny Farrell, Ezra Whitcombe, Florentyna Sapp,
+      Hamish Tarrant, Ingrid Molloy, Jules Kerrigan, Keziah Dunmore, Lionel Abbot, Magnus Treloar,
+      Odessa Fairburn, Pascal Vey, Quenby Hale]
+    usernames: [bhollister, ciwu, dfarrell, ewhitcombe, fsapp, htarrant, imolloy, jkerrigan, kdunmore,
+      labelsvc, wms-sync2, payroll1, donor-intake]
+    hostnames: [fl-print01, fl-wms01, fl-dock-ap1, fl-scan04, fl-fw01, fl-mail01, hfb-donate01,
+      hfb-web01, cp-plc-hmi3, td-milk-ctl1, wt-loom-gw, rr-nas01, gbf-cold02, sb-office3]
+    domains: [furrowline.test, hedgerow-foodbank.example, coldharbour-plastics.test,
+      thistlecombe-dairy.test, furrowline-payroll.test]
+    address_blocks: [10.25.0.0/16, 192.168.25.0/24, 192.0.2.96/28, 203.0.113.192/28, 2001:db8:25::/48]
+    file_names: [label_templates.zip, shipping_manifest.csv, donor_list.xlsx, payroll_march.xlsx,
+      plc_backup.bak, line_speed.cfg, pallet_labels.pdf, print_queue.conf]
   study:
-    organizations: []
-    sectors: []
-    settings: []
-    people: []
-    usernames: []
-    hostnames: []
-    domains: []
-    address_blocks: []
-    file_names: []
+    organizations: [Pinecross Library, Pinecross Library Foundation]
+    sectors: [public library]
+    settings: [library circulation desk, library computer lab, library staff office, library makerspace]
+    people: [Mira Vale, Theo Brightwater, Ada Quince]
+    usernames: [mvale, tbrightwater, aquince]
+    hostnames: [desk-01, desk-02, lab-pc03, circ-srv01, pcl-ap1]
+    domains: [pinecross.test]
+    address_blocks: [10.42.0.0/16, 192.0.2.112/28, 203.0.113.208/28, 2001:db8:42::/48]
+    file_names: [patron_export.csv, catalog_backup.sh, holds_report.pdf]
   fixtures:
     organizations: []
     sectors: []

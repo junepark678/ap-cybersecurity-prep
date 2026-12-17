@@ -35,7 +35,12 @@ class Repo:
         shutil.copytree(REPO / "registry", root / "registry")
         # Only fx-mini and fx-full are copied here. Leave the other address blocks
         # available to synthetic exams. The repository test covers the full registry.
+        # The exam and study namespaces start empty, so each test's synthetic entries never
+        # collide with the real scenario worlds (A2.2, #23).
+        empty = dict.fromkeys(CATEGORIES, [])
         self.registry(
+            **{name: dict(empty) for name in ("exam_1", "exam_2", "exam_3", "exam_4", "exam_5")},
+            study=dict(empty),
             fixtures={
                 "usernames": ["a", "b", "fixture", "fixture-sender", "fixture-team"],
                 "hostnames": ["host-a", "host-b"],

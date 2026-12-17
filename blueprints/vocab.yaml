@@ -42,6 +42,8 @@ evidence_kind:
   - permission-bits
   - alert-detail
   - scenario-fact
+  # Added by A2.2: a recommendation, rating or rewrite produced by an AI tool, read as evidence.
+  - ai-recommendation
 # The way the reasoning runs.
 direction:
   - forward
