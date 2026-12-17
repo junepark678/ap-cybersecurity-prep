@@ -1,6 +1,7 @@
 """Command line entry point."""
 
 import argparse
+from pathlib import Path
 
 from apcy import __version__
 from apcy.assemble import hash_main
@@ -19,7 +20,9 @@ def main() -> None:
     study = subparsers.add_parser("study", help="lint and inspect study guides")
     study.add_argument("args", nargs=argparse.REMAINDER)
     compile_parser = subparsers.add_parser("compile", help="assemble derived exam artifacts")
-    compile_parser.add_argument("args", nargs=argparse.REMAINDER)
+    compile_parser.add_argument("exam_dir", type=Path)
+    compile_parser.add_argument("-o", "--output", type=Path)
+    compile_parser.add_argument("--check", action="store_true")
     hash_parser = subparsers.add_parser("hash", help="print exam content hashes")
     hash_parser.add_argument("args", nargs=argparse.REMAINDER)
     validate = subparsers.add_parser(
@@ -34,7 +37,12 @@ def main() -> None:
     if arguments.command == "study":
         raise SystemExit(study_main(arguments.args))
     if arguments.command == "compile":
-        raise SystemExit(assemble_main(arguments.args))
+        compile_args = [str(arguments.exam_dir)]
+        if arguments.output is not None:
+            compile_args.extend(["-o", str(arguments.output)])
+        if arguments.check:
+            compile_args.append("--check")
+        raise SystemExit(assemble_main(compile_args))
     if arguments.command == "hash":
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":

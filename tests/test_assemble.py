@@ -6,8 +6,11 @@ import csv
 import json
 from pathlib import Path
 
+import pytest
 from apcy.assemble import _artifacts
 from apcy.assemble import main as compile_main
+from apcy.cli import main as cli_main
+from apcy.validate import main as validate_main
 from apcy.yamlio import load_json, load_yaml
 from helpers import FIXTURES, copy_fixture, edit_yaml
 
@@ -23,8 +26,8 @@ def test_compilation_outputs_are_byte_deterministic(tmp_path: Path) -> None:
     second = tmp_path / "second"
     assert compile_main([str(FIXTURES / "fx-mini"), "-o", str(first)]) == 0
     assert compile_main([str(FIXTURES / "fx-mini"), "-o", str(second)]) == 0
-    assert {p.name: p.read_bytes() for p in first.iterdir()} == {
-        p.name: p.read_bytes() for p in second.iterdir()
+    assert {p.relative_to(first): p.read_bytes() for p in first.rglob("*") if p.is_file()} == {
+        p.relative_to(second): p.read_bytes() for p in second.rglob("*") if p.is_file()
     }
 
 
@@ -60,15 +63,34 @@ def test_shared_stimulus_changes_only_its_questions(tmp_path: Path) -> None:
     assert before["exam_hash"] != after["exam_hash"]
 
 
-def test_csvs_follow_item_records_and_question_package_has_no_answers(tmp_path: Path) -> None:
-    artifacts = _artifacts(FIXTURES / "fx-full")
+@pytest.mark.parametrize("exam", ["fx-mini", "fx-full"])
+def test_csvs_follow_item_records_and_question_package_has_no_answers(exam: str) -> None:
+    root = FIXTURES / exam
+    artifacts = _artifacts(root)
     keys = list(csv.DictReader(artifacts["key.csv"].decode().splitlines()))
     alignment = list(csv.DictReader(artifacts["alignment.csv"].decode().splitlines()))
-    records = [load_yaml(path) for path in sorted((FIXTURES / "fx-full/items").glob("*.yaml"))]
-    assert [row["key"] for row in keys] == [item["key"] for item in records]
-    assert [row["LO"] for row in alignment] == [item["lo"] for item in records]
-    assert [row["skill"] for row in alignment] == [item["skill"] for item in records]
-    package = load_json(FIXTURES / "fx-full/package.json")
+    records = sorted(
+        (load_yaml(path) for path in (root / "items").glob("*.yaml")),
+        key=lambda item: item["number"],
+    )
+    assert [(row["question"], row["key"]) for row in keys] == [
+        (str(item["number"]), item["key"]) for item in records
+    ]
+    assert [
+        (row["question"], row["key"], row["skill"], row["LO"], row["topic"], row["difficulty"])
+        for row in alignment
+    ] == [
+        (
+            str(item["number"]),
+            item["key"],
+            item["skill"],
+            item["lo"],
+            item["topic"],
+            item["difficulty"],
+        )
+        for item in records
+    ]
+    package = load_json(root / "package.json")
     hashes = json.loads(artifacts["hashes.json"])
     assert all(row["exam"] == package["exam"] for row in keys)
     assert all(row["exam_hash"] == package["exam_hash"] for row in keys)
@@ -113,3 +135,34 @@ def test_all_build_artifacts_share_exam_id_and_hash() -> None:
     hashes = json.loads(artifacts["hashes.json"])
     assert package["exam"] == hashes["exam"]
     assert package["exam_hash"] == hashes["exam_hash"]
+
+
+def test_check_rejects_missing_or_stale_artifacts(tmp_path: Path) -> None:
+    output = tmp_path / "built"
+    assert compile_main([str(FIXTURES / "fx-mini"), "-o", str(output)]) == 0
+    (output / "key.csv").unlink()
+    assert compile_main([str(FIXTURES / "fx-mini"), "-o", str(output), "--check"]) == 1
+    assert compile_main([str(FIXTURES / "fx-mini"), "-o", str(output)]) == 0
+    (output / "key.csv").write_text("stale\n", encoding="utf-8")
+    assert compile_main([str(FIXTURES / "fx-mini"), "-o", str(output), "--check"]) == 1
+
+
+def test_generated_package_validates_standalone(tmp_path: Path) -> None:
+    output = tmp_path / "package"
+    assert compile_main([str(FIXTURES / "fx-full"), "-o", str(output)]) == 0
+    assert (output / "figures/fx-flow.svg").is_file()
+    assert validate_main([str(output / "package.json")]) == 0
+
+
+@pytest.mark.parametrize("flag_first", [False, True])
+def test_cli_compile_check_flag_positions(tmp_path: Path, monkeypatch, flag_first: bool) -> None:
+    output = tmp_path / "missing"
+    args = ["apcy", "compile"]
+    if flag_first:
+        args += ["--check", "-o", str(output), str(FIXTURES / "fx-mini")]
+    else:
+        args += [str(FIXTURES / "fx-mini"), "--check", "-o", str(output)]
+    monkeypatch.setattr("sys.argv", args)
+    with pytest.raises(SystemExit) as result:
+        cli_main()
+    assert result.value.code == 1

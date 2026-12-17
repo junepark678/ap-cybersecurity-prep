@@ -6,6 +6,7 @@ import argparse
 import csv
 import io
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -120,15 +121,30 @@ def _check_question_fields(path: Path) -> None:
     visit({key: value for key, value in package.items() if key != "answers"}, "package")
 
 
-def _write(root: Path, output: Path, check: bool) -> int:
+def _figure_sources(value: Any) -> set[str]:
+    sources: set[str] = set()
+    if isinstance(value, dict):
+        if value.get("type") == "figure" and isinstance(value.get("src"), str):
+            sources.add(value["src"])
+        for child in value.values():
+            sources.update(_figure_sources(child))
+    elif isinstance(value, list):
+        for child in value:
+            sources.update(_figure_sources(child))
+    return sources
+
+
+def _write(root: Path, output: Path, check: bool, require_all: bool = False) -> int:
     try:
         artifacts = _artifacts(root)
         if check:
             mismatches = [
                 name
                 for name, content in artifacts.items()
-                if (output / name).exists() and (output / name).read_bytes() != content
+                if not (output / name).is_file() or (output / name).read_bytes() != content
             ]
+            if not require_all:
+                mismatches = [name for name in mismatches if (output / name).exists()]
             if mismatches:
                 print(
                     "apcy compile: generated files differ: " + ", ".join(mismatches),
@@ -139,6 +155,11 @@ def _write(root: Path, output: Path, check: bool) -> int:
             output.mkdir(parents=True, exist_ok=True)
             for name, content in artifacts.items():
                 (output / name).write_bytes(content)
+            package_data = json.loads(artifacts["package.json"])
+            for source in _figure_sources(package_data):
+                destination = output / source
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(root / source, destination)
             _check_question_fields(output / "package.json")
     except (OSError, ValueError, KeyError) as error:
         print(str(error), file=sys.stderr)
@@ -154,7 +175,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     output = args.output or (args.exam_dir if args.check else Path("build") / args.exam_dir.name)
-    return _write(args.exam_dir, output, args.check)
+    return _write(args.exam_dir, output, args.check, require_all=args.output is not None)
 
 
 def hash_main(argv: list[str]) -> int:
