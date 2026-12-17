@@ -14,16 +14,42 @@ export const SCOPE_ATTRIBUTE = 'data-apcy-scope';
 export const ANNOTATIONS_ATTRIBUTE = 'data-apcy-annotations';
 export const BLOCK_ATTRIBUTE = 'data-apcy-block';
 export const OFFSET_ATTRIBUTE = 'data-apcy-o';
+/** First run of a paragraph, cell, log row, list item or other structural unit. Adds no selectable text. */
+export const BREAK_ATTRIBUTE = 'data-apcy-break';
+/** On a saved highlight's keyboard stop: the order Enter or Space reopens (DEC-50). */
+export const START_ATTRIBUTE = 'data-apcy-start';
+/** Groups scopes with any highlight controls that must sit outside them, e.g. after the choice radios. */
+export const CONTROLS_ATTRIBUTE = 'data-apcy-controls';
+/** On every painted piece: the orders of the records covering it, earliest first, separated by spaces. */
+export const MARK_ATTRIBUTE = 'data-apcy-mark';
 
 export interface DomRun { element: Element; text: Text; start: number; end: number }
 export interface TextPoint { node: Text; offset: number }
 export interface OffsetRange { start: number; end: number }
 
+/** A single-line quotation. Only structural breaks add spaces, never inline formatting or highlight boundaries. */
+export function passageText(runs: readonly { start: number; text: string; breakBefore: boolean }[], { start, end }: OffsetRange): string {
+  let quote = '';
+  for (const run of runs) {
+    if (run.start >= end) break;
+    if (run.start + run.text.length <= start) continue;
+    if (run.breakBefore) quote += ' ';
+    quote += run.text.slice(Math.max(0, start - run.start), end - run.start);
+  }
+  return quote.replace(/\s+/g, ' ').trim();
+}
+
 /** Half-open UTF-16 scope offsets, plus the block paths of the first and last included characters. */
 export interface Anchor extends OffsetRange { scope: string; startBlock: string; endBlock: string }
 export interface HighlightStyle { colour: 'yellow' | 'blue' | 'pink'; underline: boolean }
 export interface Highlight { anchor: Anchor; style: HighlightStyle; order: number }
-export interface AnnotationLayer { scope: string; records: readonly Highlight[]; editing?: number }
+export interface AnnotationLayer {
+  scope: string;
+  records: readonly Highlight[];
+  editing?: number;
+  /** False where no annotate tool can reopen a highlight (the development gallery): its marks take no focus. */
+  reopen?: boolean;
+}
 
 /** A cut after the high half of a surrogate pair would split one character between two text nodes. */
 export function validTextRange(text: string, { start, end }: OffsetRange): boolean {

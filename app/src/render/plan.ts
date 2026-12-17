@@ -11,8 +11,9 @@ import type { Highlight } from './dom-contract';
 
 export type RunKind = 'text' | 'em' | 'code';
 /** One piece of selectable text: drawn as one element holding exactly one text node. */
-export interface Run { kind: RunKind; text: string; start: number; pieces?: RunPiece[] }
-export interface RunPiece { text: string; start: number; highlights: Highlight[]; editing: boolean }
+export interface Run { kind: RunKind; text: string; start: number; breakBefore: boolean; pieces?: RunPiece[] }
+export interface HighlightStop { order: number; label: string }
+export interface RunPiece { text: string; start: number; highlights: Highlight[]; editing: boolean; stops: HighlightStop[] }
 
 interface Planned<K extends string> {
   type: K;
@@ -57,8 +58,8 @@ export type PlannedKindsAreSchemaKinds = MustBeTrue<Exact<keyof PlannedByKind, B
 /** Hands out consecutive offsets in document order. */
 class Cursor {
   at = 0;
-  take(kind: RunKind, text: string): Run {
-    const run = { kind, text, start: this.at };
+  take(kind: RunKind, text: string, breakBefore = true): Run {
+    const run = { kind, text, start: this.at, breakBefore };
     this.at += text.length;
     return run;
   }
@@ -66,9 +67,9 @@ class Cursor {
 
 function planInline(inline: Inline, cursor: Cursor): Run[] {
   const parts = typeof inline === 'string' ? [inline] : inline;
-  return parts.map((part) => {
-    if (typeof part === 'string') return cursor.take('text', part);
-    return 'em' in part ? cursor.take('em', part.em) : cursor.take('code', part.code);
+  return parts.map((part, index) => {
+    if (typeof part === 'string') return cursor.take('text', part, index === 0);
+    return 'em' in part ? cursor.take('em', part.em, index === 0) : cursor.take('code', part.code, index === 0);
   });
 }
 const planOptional = (inline: Inline | undefined, cursor: Cursor) => (inline === undefined ? undefined : planInline(inline, cursor));

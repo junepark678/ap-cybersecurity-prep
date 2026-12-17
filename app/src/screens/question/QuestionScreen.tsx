@@ -1,12 +1,14 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
-import { annotationsFor } from '../../annotations';
+import { annotationsFor, type AnnotationStore } from '../../annotations';
 import { SplitPanes } from '../../components';
 import { choiceCommand, type OptionId, type QuestionPackage } from '../../engine';
 import { Blocks } from '../../render';
-import { useDispatch, useEngine, useEngineState } from '../../shell/hooks';
+import { useAnnotationView, useDispatch, useEngine, useEngineState } from '../../shell/hooks';
 import { t, text } from '../../text/catalogue';
 import { questionModel, stimulusKey, type QuestionModel, type StimulusView } from './model';
 import { QuestionPane } from './QuestionPane';
+
+const NO_ANNOTATIONS: AnnotationStore = Object.freeze({});
 
 /** The nearest ancestor that scrolls vertically: the frame's content band, or a pane of the split layout. */
 function scroller(element: HTMLElement): HTMLElement | null {
@@ -45,6 +47,8 @@ export function StimulusColumn({ stimulus, exam, annotations }: { stimulus: Stim
  */
 export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => questionModel(state, questions));
+  // An open annotation sheet's draft and editing fill (#85); otherwise the attempt's saved highlights.
+  const view = useAnnotationView(model?.annotations ?? NO_ANNOTATIONS);
   const engine = useEngine();
   const dispatch = useDispatch();
   const column = useRef<HTMLDivElement>(null);
@@ -59,7 +63,7 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
     const attempt = engine.getState().attempt;
     if (attempt) dispatch(choiceCommand(attempt, number, option));
   };
-  const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected} annotations={model.annotations}
+  const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected} annotations={view.store} editing={view.editing}
     marked={model.marked} eliminatorMode={model.eliminatorMode} eliminated={model.eliminated} stimulus={stacked} onChoose={choose}
     onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }}
     onEliminator={on => { dispatch({ type: 'setPref', key: 'eliminatorMode', value: on }); }}
@@ -70,7 +74,7 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
       leftKey={stimulus.scope} rightKey={String(model.index)} id="question-split"
       leftLabel={stimulus.set ? t('setLabel', { first: stimulus.set.first, last: stimulus.set.last }) : text.stimulusPane}
       rightLabel={text.questionArea}
-      left={<StimulusColumn stimulus={stimulus} exam={model.exam} annotations={annotationsFor(model.annotations, stimulusKey(model.question))} />}
+      left={<StimulusColumn stimulus={stimulus} exam={model.exam} annotations={annotationsFor(view.store, stimulusKey(model.question), view.editing)} />}
       right={<div class="QuestionColumn QuestionColumn--split">{pane(null)}</div>} />;
   }
   return <div class="QuestionColumn" ref={column} key={model.index}>{pane(model.stimulus)}</div>;

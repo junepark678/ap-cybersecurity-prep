@@ -2,13 +2,15 @@ import { useRef, useState } from 'preact/hooks';
 import { annotationScope, annotationsFor, type AnnotationStore } from '../../annotations';
 import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
-import { Blocks } from '../../render';
+import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
 import { t, text } from '../../text/catalogue';
 import { blocksOf, isChooseKey, moveFocus, OPTION_IDS, scopeId, type Question } from './model';
 
 export interface ChoicesProps {
   question: Question;
   annotations?: AnnotationStore;
+  /** The highlight an open annotation sheet is editing (DEC-48). */
+  editing?: number;
   exam: string;
   selected: OptionId | null;
   /** Activation of a choice; the screen turns it into a select or a clear for the engine (DEC-33). */
@@ -61,7 +63,7 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * then its text. Keep the buttons after the radio group in the DOM so Tab reaches the selected answer first
  * even when it is B, C or D. The grid aligns each control with its choice regardless of how many lines it wraps.
  */
-export function ChoiceGroup({ question, annotations = {}, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -76,15 +78,22 @@ export function ChoiceGroup({ question, annotations = {}, exam, selected, onChoo
       if (!event.repeat) onChoose(option);
     }
   };
+  const rows = OPTION_IDS.map(option => {
+    const scope = scopeId(question.number, `option-${option}`);
+    const { content, stops } = blocksWithSeparateStops({
+      blocks: blocksOf(question.options[option]), scope, exam,
+      annotations: annotationsFor(annotations, annotationScope.choice(question.number, option), editing),
+    });
+    return { option, scope, content, stops };
+  });
   const group = <div class="Choices__group" role="radiogroup" aria-label={t('answerChoices')}
     onFocusOut={(event: FocusEvent) => {
       // Leaving the group: the next Tab into it lands on the selected choice again.
       if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) onLeave();
     }}>
-    {OPTION_IDS.map((option, index) => {
+    {rows.map(({ option, scope, content }, index) => {
       const checked = option === selected;
       const struck = eliminated.includes(option);
-      const scope = scopeId(question.number, `option-${option}`);
       return <div key={option} class={`ChoiceRow${struck ? ' ChoiceRow--eliminated' : ''}`} data-row={option}>
         <div ref={choiceRef ? (element: HTMLDivElement | null) => choiceRef(index, element) : undefined}
           class={`Choice${checked ? ' Choice--selected' : ''}${struck ? ' Choice--eliminated' : ''}`} role="radio" aria-checked={checked}
@@ -104,10 +113,7 @@ export function ChoiceGroup({ question, annotations = {}, exam, selected, onChoo
             onChoose(option);
           }}>
           <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
-          <div class="Choice__text" id={`${scope}--text`}>
-            <Blocks blocks={blocksOf(question.options[option])} scope={scope} exam={exam}
-              annotations={annotationsFor(annotations, annotationScope.choice(question.number, option))} />
-          </div>
+          <div class="Choice__text" id={`${scope}--text`}>{content}</div>
         </div>
         {/* UI-CHOICE-09: the thin dark line across the row, from just left of the box to just right of it. */}
         {struck ? <span class="ChoiceRow__strike" aria-hidden="true" /> : null}
@@ -115,10 +121,14 @@ export function ChoiceGroup({ question, annotations = {}, exam, selected, onChoo
       </div>;
     })}
   </div>;
-  return <div class="Choices">
+  return <div class="Choices" {...{ [CONTROLS_ATTRIBUTE]: '' }}>
     {group}
     {eliminatorMode && onEliminate ? OPTION_IDS.map(option =>
       <ChoiceControl key={option} option={option} struck={eliminated.includes(option)} onEliminate={onEliminate} />) : null}
+    {/* DEC-12, DEC-50: keep the four elimination controls together, then visit highlights in reading order. */}
+    {rows.flatMap(({ stops }, index) => stops.map(({ order, label }) =>
+      <button key={order} type="button" class="Choices__highlight" style={{ gridRow: String(index + 1) }}
+        aria-haspopup="dialog" aria-label={label} {...{ [START_ATTRIBUTE]: order }} />))}
   </div>;
 }
 

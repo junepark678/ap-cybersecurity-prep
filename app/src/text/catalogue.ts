@@ -99,6 +99,25 @@ export const text = {
   defaultMoveII: 'Move freely among the parts and the sources of this section, and return to any part to revise it.',
   defaultSourcesII: 'Read the sources on the left and keep them open while you write on the right.',
 
+  // The annotate tool (#85): the selection hint, the sheet and its controls (UI-ANN, DEC-47 to DEC-52). Our own wording.
+  annotateNeedsSelection: 'Select some text to annotate.',
+  annotateLimit: 'This attempt already has {limit} highlights. Delete one to add another.',
+  sheetNew: 'New highlight:',
+  sheetEdit: 'Edit highlight:',
+  sheetQuote: '“{quote}”',
+  editHighlight: 'Edit highlight {order} “{quote}”',
+  highlightColour: 'Highlight colour',
+  highlightColourIs: 'Highlight colour: {colour}',
+  highlightColours: 'Highlight colours',
+  colourYellow: 'Yellow',
+  colourBlue: 'Blue',
+  colourPink: 'Pink',
+  underline: 'Underline',
+  note: 'Note',
+  save: 'Save',
+  cancel: 'Cancel',
+  deleteHighlight: 'Delete',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
