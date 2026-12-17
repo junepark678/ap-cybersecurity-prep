@@ -26,6 +26,10 @@ jobs:
       (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'qualify:pdf'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || '["fixtures","study"]') }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -35,7 +39,7 @@ jobs:
       - name: Render and check
         shell: bash
         env:
-          TARGET: ${{ inputs.target || 'fixtures' }}
+          TARGET: ${{ matrix.target }}
           EXAM: ${{ inputs.exam }}
         run: |
           mkdir -p build
@@ -45,6 +49,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: pdf-${{ github.sha }}-${{ github.run_attempt }}
+          name: pdf-${{ matrix.target }}-${{ github.sha }}-${{ github.run_attempt }}
           path: build/
           if-no-files-found: warn

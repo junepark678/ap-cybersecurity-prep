@@ -14,7 +14,7 @@ from apcy.framework import main as framework_main
 from apcy.frq import gate_main as frq_gate_main
 from apcy.frq import main as frq_main
 from apcy.guard import main as guard_main
-from apcy.pdf import render
+from apcy.pdf import default_output, render
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
 from apcy.verify import main as verify_main
@@ -32,8 +32,8 @@ def main() -> None:
     compile_parser.add_argument("exam_dir", type=Path)
     compile_parser.add_argument("-o", "--output", type=Path)
     compile_parser.add_argument("--check", action="store_true")
-    pdf = subparsers.add_parser("render", help="typeset and check printable exam documents")
-    pdf.add_argument("exam_dir", type=Path)
+    pdf = subparsers.add_parser("render", help="typeset and check an exam or the study collection")
+    pdf.add_argument("target", type=Path, metavar="EXAM_DIR|study")
     pdf.add_argument("-o", "--output", type=Path)
     pdf.add_argument("--paper", choices=["a4", "letter"], default="a4")
     pdf.add_argument("--check", action="store_true", help="only inspect existing output")
@@ -84,9 +84,8 @@ def main() -> None:
     if arguments.command == "drills":
         raise SystemExit(arguments.drill_main(arguments))
     if arguments.command == "render":
-        directory = "pdf" if arguments.paper == "a4" else "pdf-letter"
-        output = arguments.output or Path("build") / arguments.exam_dir.name / directory
-        raise SystemExit(render(arguments.exam_dir, output, arguments.paper, arguments.check))
+        output = arguments.output or default_output(arguments.target, arguments.paper)
+        raise SystemExit(render(arguments.target, output, arguments.paper, arguments.check))
     if arguments.command == "compile":
         compile_args = [str(arguments.exam_dir)]
         if arguments.output is not None:
