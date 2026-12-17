@@ -73,6 +73,6 @@ fingerprint:
 scenario: fleet-alerting-quotes
 artifacts: [table]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: capacity.console-budget
 bank: exam

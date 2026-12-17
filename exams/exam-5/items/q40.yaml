@@ -74,6 +74,6 @@ fingerprint:
 scenario: design-studio-baseline
 artifacts: [log]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.time-origin
 bank: exam
