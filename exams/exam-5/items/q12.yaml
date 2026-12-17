@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-5-q12
+exam: exam-5
+number: 12
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.C"
+ek: ["3.4.C.3"]
+skill_category: 2
+skill: "2.D"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q12-routes.svg"
+      alt: "The packing station reaches junction X through firewall F1. The parts counter connects directly to X. The component cage reaches junction Y through firewall F3. X and Y are connected directly. X reaches the main internet link through firewall F2. Y connects directly to the backup internet link."
+      caption: "Tallyfern Supply · outbound routes and installed firewalls"
+stem:
+  - type: paragraph
+    text: "An administrator is documenting gaps in outbound filtering. Traffic uses the indicated junctions in order. Which route should be recorded as reaching the internet without passing through a firewall?"
+options:
+  A:
+    - type: paragraph
+      text: "Packing station through X and Y to the backup link"
+  B:
+    - type: paragraph
+      text: "Parts counter through X to the main link"
+  C:
+    - type: paragraph
+      text: "Component cage through Y to the backup link"
+  D:
+    - type: paragraph
+      text: "Parts counter through X and Y to the backup link"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Traffic from the packing station passes F1 before it reaches X."
+  B: "The main path from X passes F2."
+  C: "Traffic leaving the cage has already crossed F3 before reaching Y."
+  D: "The counter connects to X directly, and neither the link to Y nor the backup exit has a filter."
+misconception_tags: ["ignore-first-filter","overlook-main-filter","ignore-cage-filter"]
+explanation:
+  - type: paragraph
+    text: "Trace the whole path, including the first link. From the parts counter, the path to X, across to Y and out the backup link has no firewall. Packing traffic encounters F1, the main exit has F2 and the component cage connects through F3. Sharing an exit does not give the routes identical protection."
+difficulty: hard
+est_seconds: 87
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: uncovered-egress-path
+  evidence_kind: diagram-element
+  direction: forward
+scenario: supply-exit-audit
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,57 @@
+schema_version: 1
+id: exam-5-q48
+exam: exam-5
+number: 48
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.A"
+ek: ["3.4.A.4"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Slatebird Design allows a drawing program but restricts a chat program using the same server, port and protocol. Which feature of a next-generation firewall can distinguish the two for this policy?"
+options:
+  A:
+    - type: paragraph
+      text: "Checking the destination against an address list"
+  B:
+    - type: paragraph
+      text: "Identifying the application behind a connection"
+  C:
+    - type: paragraph
+      text: "Checking whether the connection is already open"
+  D:
+    - type: paragraph
+      text: "Matching the destination port and transport protocol"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Both applications contact the same server."
+  B: "Application filtering on a next-generation firewall can apply different rules to the two programs."
+  C: "Either program could have an open connection."
+  D: "The two applications share the port and protocol."
+misconception_tags: ["same-host-different-app","state-as-application","shared-service-as-identity"]
+explanation:
+  - type: paragraph
+    text: "Application filtering on a next-generation firewall can distinguish the programs. The shared server, port and protocol give the same header matches for both. Connection state tells whether a connection is active without identifying which application is using it."
+difficulty: easy
+est_seconds: 38
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: application-inspection-capability
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: design-application-policy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

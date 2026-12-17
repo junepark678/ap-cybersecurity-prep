@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-4-q52
+exam: exam-4
+number: 52
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.B"
+ek: ["3.5.B.4"]
+skill_category: 3
+skill: "3.C"
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: log
+      caption: "Cairnpath Survey · AI replay of 50 attacks and routine traffic, one score per event"
+      rows:
+        - {"n":1,"text":"May 18 10:00:00 ridge-mon model: cutoff 90% true alerts 33 false alerts 1"}
+        - {"n":2,"text":"May 18 10:01:00 ridge-mon model: cutoff 80% true alerts 41 false alerts 3"}
+        - {"n":3,"text":"May 18 10:02:00 ridge-mon model: cutoff 70% true alerts 45 false alerts 6"}
+        - {"n":4,"text":"May 18 10:03:00 ridge-mon model: cutoff 60% true alerts 48 false alerts 11"}
+stem:
+  - type: paragraph
+    text: "The current cutoff is 90%. The team needs alerts for at least 45 attacks and can investigate at most six false alarms. Which recommendation best meets both limits on the replay?"
+options:
+  A:
+    - type: paragraph
+      text: "Retain 90% to minimize unnecessary investigations."
+  B:
+    - type: paragraph
+      text: "Move to 60% to catch the largest number of attacks."
+  C:
+    - type: paragraph
+      text: "Move to 80% to keep three investigations in reserve."
+  D:
+    - type: paragraph
+      text: "Move to 70% to use the full false alarm allowance."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "At 80% the team has room to investigate more alerts, but it falls four attacks short of its detection target."
+option_evidence:
+  A: "The current cutoff alerts on 33 attacks, twelve short of the minimum."
+  B: "Eleven false alarms exceed capacity by five."
+  C: "Three false alarms fit, but 41 true alerts fall four short."
+  D: "At 70% the tool flags 45 attacks and issues six false alarms, meeting both inclusive limits."
+misconception_tags: ["minimize-false-at-any-cost","ignore-false-alarm-cap","headroom-over-coverage"]
+explanation:
+  - type: paragraph
+    text: "Lowering the cutoff to 70% yields 45 true alerts and six false ones. Both limits allow equality. At 90% and 80% the team would miss its detection goal with 33 and 41 true alerts. At 60% the team would detect more attacks but face eleven false alarms."
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: lowered-alarm-threshold
+  evidence_kind: alert-detail
+  direction: remedy
+scenario: survey-alert-replay
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q38
+exam: exam-4
+number: 38
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.D"
+ek: ["3.4.D.1","3.4.D.2"]
+skill_category: 2
+skill: "2.D"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Marblebrook Maps · groups and assigned addresses"
+      columns: ["Group","First address","Last address"]
+      rows:
+        - ["Packing","10.54.8.20","10.54.8.35"]
+        - ["Dispatch","10.54.8.36","10.54.8.49"]
+        - ["Returns","10.54.8.50","10.54.8.61"]
+        - ["Visitors","10.54.8.62","10.54.8.79"]
+stem:
+  - type: paragraph
+    text: "Rule 1 allows inbound TCP on port 443 from 10.54.8.20 through 10.54.8.49. Its source field must now admit dispatch and returns exclusively. Ranges include both endpoints. Which change note specifies and justifies the required field?"
+options:
+  A:
+    - type: paragraph
+      text: "Use 10.54.8.20 through 10.54.8.61 to retain current access and add returns."
+  B:
+    - type: paragraph
+      text: "Use 10.54.8.35 through 10.54.8.62 to include the edges of both required groups."
+  C:
+    - type: paragraph
+      text: "Use 10.54.8.50 through 10.54.8.61 to restrict the permit to the new group."
+  D:
+    - type: paragraph
+      text: "Use 10.54.8.36 through 10.54.8.61 to replace packing with returns."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Starting at .20 retains packing, which loses access under the new policy."
+  B: "The endpoints .35 and .62 include a packing device and a visitor device."
+  C: "A field starting at .50 omits dispatch, which still needs access."
+  D: "The first dispatch address is .36 and the last returns address is .61 with no gap between the groups."
+misconception_tags: ["retain-expired-group","extra-edge-addresses","replace-instead-of-retain"]
+explanation:
+  - type: paragraph
+    text: "The source range starts at the first dispatch address, 10.54.8.36, and ends at the last returns address, 10.54.8.61. Starting at .20 keeps packing. Widening to .35 and .62 includes one address from each neighboring group. Starting at .50 removes dispatch."
+difficulty: hard
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: required-source-boundary
+  evidence_kind: config-setting
+  direction: inverse
+scenario: atlas-warehouse-source
+artifacts: ["table"]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-1-q11
+exam: exam-1
+number: 11
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.A"
+ek: ["3.5.A.4"]
+skill_category: 3
+skill: "3.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Elmloop Transit · records collected by a SIEM"
+      rows:
+        - {"n":1,"text":"Jun 12 11:23:10 loop-edge access: session 38 opened from 203.0.113.84"}
+        - {"n":2,"text":"Jun 12 11:23:12 line-ops export: session 38 requested fares.txt"}
+        - {"n":3,"text":"Jun 12 11:23:13 elm-watch siem: unusual external export request"}
+stem:
+  - type: paragraph
+    text: "The session number follows a connection across devices. Neither event alone triggers a warning. How does the security information and event management (SIEM) system produce this alert?"
+options:
+  A:
+    - type: paragraph
+      text: "It treats an external connection as proof of a file transfer."
+  B:
+    - type: paragraph
+      text: "It compares the export request with a list of blocked files."
+  C:
+    - type: paragraph
+      text: "It checks the file for changes made during the connection."
+  D:
+    - type: paragraph
+      text: "It links the external origin to the request for the file."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Opening a session does not tell the collector that any file was sent."
+  B: "A file-only check would not need the connection record, and no blocked list appears."
+  C: "The export record shows a request, with no file change or comparison."
+  D: "The shared session identifier connects the source reported by loop-edge and the request reported by line-ops."
+misconception_tags: ["connection-as-completion","single-source-filter","request-as-modification"]
+explanation:
+  - type: paragraph
+    text: "Session 38 links the external connection on loop-edge to the request on line-ops. A SIEM can flag that combination for an analyst to investigate. A connection alone cannot establish a transfer. A blocked-file list would use the file name alone, and the records show no change to the file."
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: multi-device-correlation
+  evidence_kind: log-line
+  direction: forward
+scenario: rail-session-correlation
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

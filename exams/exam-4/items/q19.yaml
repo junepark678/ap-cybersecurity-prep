@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q19
+exam: exam-4
+number: 19
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.A"
+ek: ["3.4.A.2","3.4.A.3"]
+skill_category: 2
+skill: "2.C"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Lowbell Ferry · two proposed inbound policies"
+      columns: ["Plan","Mode","Inbound policy"]
+      rows:
+        - ["Harbor","Stateful","Require listed server address, port pair and an active connection"]
+        - ["Dock","Stateless","Require listed server address and port pair"]
+stem:
+  - type: paragraph
+    text: "A listed server replies on the approved ports during an open connection. After it closes, an unsolicited packet arrives with identical addresses, ports and protocol. Which assessment best meets the terminal’s need to accept replies and reject unsolicited packets?"
+options:
+  A:
+    - type: paragraph
+      text: "Both plans fit because each packet uses the listed server address."
+  B:
+    - type: paragraph
+      text: "Dock fits because matching ports identify the original connection."
+  C:
+    - type: paragraph
+      text: "Harbor fits because Dock admits both packets on their headers."
+  D:
+    - type: paragraph
+      text: "Neither fits because both accept packets with matching headers."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: "Identical headers do lead Dock to the same decision twice, but Harbor also has the connection record."
+option_evidence:
+  A: "Matching the address admits even the unsolicited packet under Dock."
+  B: "The same ports are present after the connection has closed."
+  C: "Harbor can tell that the second packet lacks an open connection, while Dock sees identical matching fields."
+  D: "Harbor can use connection history despite identical header values."
+misconception_tags: ["trusted-source-as-reply","matching-ports-as-session","state-ignored"]
+explanation:
+  - type: paragraph
+    text: "Harbor checks connection state. It accepts the actual reply and rejects the later packet because the connection has closed. Dock admits both. The source and port pair match in each, so neither the listed address nor those ports identifies the genuine reply by itself. The common headers do not prevent Harbor from using state."
+difficulty: hard
+est_seconds: 89
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: return-traffic-treatment
+  evidence_kind: table-row
+  direction: consequence
+scenario: terminal-return-filter
+artifacts: ["table"]
+verification:
+  kind: none
+  hook: none
+bank: exam
