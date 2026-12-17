@@ -160,6 +160,25 @@ it('E09 retains only decisions and recomputes scores from newly supplied answers
   expect(h.engine.snapshot().attempt!.decisions).toEqual({});
 });
 
+it('T19 validates the owner’s decisions before publishing a Results takeover', () => {
+  const h = complete(full.answers, 'B');
+  const snapshot = h.engine.snapshot();
+  h.send({ type: 'setReadOnly', readOnly: true });
+  const locked = h.engine.getState();
+  const claim = () => h.engine.dispatch({ type: 'continueHere', snapshot, answers: full.answers });
+  // This looks like a valid rule ID until it is checked against the rubric.
+  snapshot.attempt!.decisions = { 'A.unknown-rule': 1 };
+  expect(claim()).toEqual({ ok: false, reason: 'invalidPayload' });
+  expect(h.engine.getState()).toBe(locked);
+  snapshot.attempt!.decisions = { 'A.a-r1': 0 };
+  const phases: string[] = [];
+  h.engine.on('phaseChanged', event => phases.push(event.to.kind));
+  expect(claim()).toEqual({ ok: true });
+  expect(phases).toEqual(['results']);
+  expect(h.attempt().results!.criteria['A.a-r1']).toBe(0);
+  expect(h.engine.snapshot()).toEqual(snapshot);
+});
+
 it('G14 refuses malformed criterion identifiers without coercion', () => {
   const h = complete(full.answers, '');
   const state = h.engine.getState();

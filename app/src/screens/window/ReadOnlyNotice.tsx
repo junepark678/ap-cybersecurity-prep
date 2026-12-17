@@ -13,7 +13,7 @@ function returnFocus(previous: Element | null) {
     previous.focus();
     if (document.activeElement === previous) return;
   }
-  const region = document.querySelector<HTMLElement>('.ExamFrame__content, .SectionIntro, .BreakScreen__heading, .Completion__heading, .Interim');
+  const region = document.querySelector<HTMLElement>('.ExamFrame__content, .SectionIntro, .BreakScreen__heading, .Completion__heading, .Results__tabs [aria-selected="true"], .Interim');
   if (!region) return;
   if (!region.hasAttribute('tabindex')) region.setAttribute('tabindex', '-1');
   region.focus();

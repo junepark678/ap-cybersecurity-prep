@@ -270,11 +270,19 @@ function useHistory(session: WindowSession) {
 function Home({ session }: { session: WindowSession }) {
   const { version, entries, model } = useHistory(session);
   const byId = useMemo(() => new Map(entries.map(row => [row.id, row])), [entries]);
-  const [notice, setNotice] = useState<HomeNotice | null>(null);
   const [loadingExam, setLoadingExam] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [focus, setFocus] = useState<HomeFocus>(() => session.returnFocus());
+  const [focus, setFocus] = useState<HomeFocus>(() => {
+    const target = session.returnFocus();
+    if (target?.kind !== 'attempt') return target;
+    // The exit flush can discover a replacement before its storage event arrives.
+    const row = byId.get(target.id);
+    return row?.status === 'ready' && (row.memoryOnly || session.saves.ownsSavedRecord(target.id))
+      ? { ...target, record: row.identity } : { kind: 'heading' };
+  });
   const [returnRecord] = useState(() => focus?.kind === 'attempt' ? byId.get(focus.id) : undefined);
+  const [notice, setNotice] = useState<HomeNotice | null>(() => focus?.kind === 'heading' && session.saves.hasConflictCopies()
+    ? { tone: 'error', text: text.homeSaveConflicts } : null);
   const usage = useMemo(() => session.saves.usage(), [session, version]);
   const examErrors = Object.fromEntries([...session.examErrors].map(([id, detail]) => [id, t('examLoadFailed', { detail })]));
   /** The exam build Home showed for a row, so Resume and Results open that record and no other. */
@@ -300,16 +308,17 @@ function Home({ session }: { session: WindowSession }) {
     if (result.ok) return;
     const reason = text[resumeReasons[result.reason] ?? 'openInvalid'];
     setNotice({ tone: 'error', text: t('openFailed', { reason }), retry: () => resume(id) });
-    setFocus({ kind: 'attempt', id });
+    setFocus(expected ? { kind: 'attempt', id, record: expected.record } : { kind: 'heading' });
   }
   function results(id: string) {
     setNotice(null);
     setBusy(true);
-    void session.openResults(id, identity(id)).then(outcome => {
+    const expected = identity(id);
+    void session.openResults(id, expected).then(outcome => {
       setBusy(false);
       if (outcome.ok) return;
       setNotice({ tone: 'error', text: t('resultsFailed', { detail: outcome.detail }), retry: () => results(id) });
-      setFocus({ kind: 'attempt', id });
+      setFocus(expected ? { kind: 'attempt', id, record: expected.record } : { kind: 'heading' });
     });
   }
   function retrySave() {
@@ -367,10 +376,9 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
   const answers = session.resultsAnswers();
   const exam = examId === null ? undefined : session.entry(examId);
   if (!answers || attemptId === null) return null;
-  const file = session.attempts().find(row => row.id === attemptId)?.file;
   const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId);
   return <ResultsScreen questions={questions} answers={answers} form={exam ? formTitle(exam) : questions.title}
-    saveStatus={saveStatus} file={file}
+    saveStatus={saveStatus} file={{ id: attemptId, prepare: session.completionFile }}
     onRetrySave={() => session.saves.flush()} onHome={() => { dispatch({ type: 'exitToHome' }); }}
     notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}
       onContinue={() => session.continueHere().ok} />} />;

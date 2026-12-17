@@ -92,7 +92,7 @@ export interface WindowSession {
    */
   takeRestoreWarning(): boolean;
   openResults(id: string, expected?: AttemptIdentity): Promise<{ ok: true } | { ok: false; detail: string }>;
-  /** Pin the unsaved completion to this window's locked work, even if storage is replaced during export. */
+  /** Pin the unsaved completion or Results to this window's locked work, including pending judgments. */
   completionFile(): AttemptFile | undefined;
   /**
    * The validated answers of the attempt Results shows, for its keys, explanations, alignment and scoring guidelines;
@@ -122,8 +122,6 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   /** The exam whose answers Results holds, and the answers, released when Results is left (ADR 0001 section 4). */
   let answersFor: CatalogueEntry | null = null;
   let held: ExamAnswers | null = null;
-  /** Set while a takeover reopens Results, so the brief pass through `finished` keeps the answers. */
-  let reopening = false;
   let restoreWarning = false;
 
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => packages.get(id)));
@@ -132,7 +130,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   const entry = (examId: string) => exams.find(exam => exam.id === examId);
 
   const offPhase = engine.on('phaseChanged', ({ from, to }) => {
-    if (from.kind === 'results' && to.kind !== 'results' && !reopening) release();
+    if (from.kind === 'results' && to.kind !== 'results') release();
     if (to.kind !== 'home') return;
     const attempt = engine.getState().attempt;
     focus = from.kind === 'setup' ? { kind: 'choose', id: from.examId } : attempt ? { kind: 'attempt', id: attempt.id } : null;
@@ -148,24 +146,6 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     if (answersFor) loader.releaseAnswers(answersFor);
     answersFor = null;
     held = null;
-  }
-
-  /**
-   * Continue here (T19). The claimed record of a finished sitting restores as `finished`, because Results is never
-   * stored; a window that was showing Results opens it again over the newest judgments with the answers it already
-   * checked, so the student stays where they were. A refused claim changes nothing.
-   */
-  function continueHere(): Result {
-    const answers = engine.getState().phase.kind === 'results' ? held : null;
-    reopening = answers !== null;
-    let result: Result;
-    try { result = saves.continueHere(); } finally { reopening = false; }
-    if (!answers) return result;
-    const phase = engine.getState().phase.kind;
-    if (phase === 'finished' && !engine.dispatch({ type: 'openResults', answers }).ok) engine.dispatch({ type: 'exitToHome' });
-    if (engine.getState().phase.kind !== 'results') release();
-    notify();
-    return result;
   }
 
   const loading = new Map<string, Promise<QuestionPackage>>();
@@ -281,6 +261,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
         answers = await loader.answers(exam);
       } catch (error) {
         loader.releaseAnswers(exam);
+        notify();
         return { ok: false, detail: describe(error) };
       }
       // Restore the finished record, then rebuild every score from the validated answers (B3.1 results ruling).
@@ -301,7 +282,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     },
     completionFile() {
       const { phase, attempt, readOnly } = engine.getState();
-      if (readOnly || phase.kind !== 'finished' || !attempt || !saves.hasFailures(attempt.id)) return;
+      if (readOnly || (phase.kind !== 'finished' && phase.kind !== 'results') || !attempt || !saves.hasFailures(attempt.id)) return;
       const json = saves.exportAttempt(attempt.id);
       return json ? attemptFile(attempt, () => json) : undefined;
     },
@@ -322,7 +303,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       notify();
       return result;
     },
-    continueHere,
+    continueHere: () => saves.continueHere(held ?? undefined),
     dispose() {
       commitResponseInput();
       stopCommitting();

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useMemo, useRef } from 'preact/hooks';
+import { useEffect, useId, useMemo, useRef } from 'preact/hooks';
 import { annotationScope, annotationsFor, type AnnotationStore } from '../../annotations';
 import { Checkbox, Icon, Pill, Segmented, TextButton, type IconName } from '../../components';
 import type { ContentBlock } from '../../content/types';
@@ -110,9 +110,10 @@ function OptionRow({ item, letter, store, exam }: { item: ReviewItem; letter: Op
 }
 
 export function Notes({ notes }: { notes: NoteView[] }) {
+  const heading = useId();
   if (!notes.length) return null;
-  return <section class="ReviewNotes" aria-labelledby="review-notes">
-    <h3 class="ReviewSection__title" id="review-notes">{text.reviewNotes}</h3>
+  return <section class="ReviewNotes" aria-labelledby={heading}>
+    <h3 class="ReviewSection__title" id={heading}>{text.reviewNotes}</h3>
     <ul class="ReviewNotes__list">{notes.map(note => <li key={note.order} class={`ReviewNote ReviewNote--${note.colour}`}>
       <q class="ReviewNote__quote">{note.quote}</q>
       <p class="ReviewNote__text">{note.note || text.reviewNoNote}</p>
