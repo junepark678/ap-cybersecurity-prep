@@ -1,3 +1,3 @@
 # Decisions
 
-Owned by milestone A0.1 (repository foundation). Record durable project decisions here.
+Owned by milestone A0 (repository foundation and shared contracts). Record durable project decisions here.

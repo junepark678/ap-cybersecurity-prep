@@ -1,3 +1,3 @@
 # Study guides
 
-Owned by milestone A0.1 (repository foundation). Store original study guides here.
+Owned by milestone A6 (study materials). Store original study guides here.

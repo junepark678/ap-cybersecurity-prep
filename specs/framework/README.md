@@ -1,3 +1,3 @@
 # Framework specifications
 
-Owned by milestone A0.1 (repository foundation). Store curriculum framework specifications here.
+Owned by milestone A1 (clean specs and sanitization wall). Store curriculum framework specifications here.

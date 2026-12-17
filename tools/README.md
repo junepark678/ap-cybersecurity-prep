@@ -1,3 +1,3 @@
 # Tools
 
-Owned by milestone A0.1 (repository foundation). Python repository tooling lives in the `apcy` package here.
+Owned by milestone A0.1 (repository tooling and checks). Python repository tooling lives in the `apcy` package here.

@@ -1,3 +1,3 @@
 # Reviews
 
-Owned by milestone A0.1 (repository foundation). Store review records here.
+Owned by milestone A5 (exam review and council clearance). Store review records here.

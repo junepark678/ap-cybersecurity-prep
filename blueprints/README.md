@@ -1,3 +1,3 @@
 # Blueprints
 
-Owned by milestone A0.1 (repository foundation). Store reusable exam and study blueprints here.
+Owned by milestone A2 (exam and study blueprints). Store reusable exam and study blueprints here.

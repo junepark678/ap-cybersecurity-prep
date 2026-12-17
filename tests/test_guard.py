@@ -9,7 +9,11 @@ from apcy.guard import violations
     [
         ("reference.pdf", b"", "PDF file"),
         ("outside/image.png", b"png", "raster image"),
+        ("outside/image.avif", b"avif", "raster image"),
+        ("outside/image.heic", b"heic", "raster image"),
         ("scratchpad/notes.md", b"notes", "forbidden path segment"),
+        ("ced-extracted.txt", b"reference", "extracted reference text file"),
+        ("ap-cybersecurity-ced.txt", b"reference", "extracted reference text file"),
         ("app/index.html", b"College Board", "prohibited app mark"),
         ("app/index.html", b"Bluebook", "prohibited app mark"),
         ("app/index.html", b"Advanced Placement", "prohibited app mark"),
@@ -31,6 +35,22 @@ def test_guard_allows_owned_assets(tmp_path: Path, relative_path: str) -> None:
     target = tmp_path / relative_path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(b"png")
+
+    assert violations(tmp_path) == []
+
+
+def test_guard_scans_app_marks_after_invalid_utf8(tmp_path: Path) -> None:
+    target = tmp_path / "app" / "index.html"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"\xff Bluebook")
+
+    assert any("prohibited app mark" in item for item in violations(tmp_path))
+
+
+def test_guard_skips_installed_node_dependencies(tmp_path: Path) -> None:
+    target = tmp_path / "node_modules" / "package" / "reference.pdf"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"")
 
     assert violations(tmp_path) == []
 

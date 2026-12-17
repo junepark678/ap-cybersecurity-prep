@@ -1,12 +1,14 @@
 # Clean-room protocol
 
-Owned by milestone A0.1 (repository foundation). This protocol governs the rooms used to develop project materials.
+Owned by milestone A1 (clean specs and sanitization wall). This protocol governs the rooms used to develop project materials.
 
 ## Room clauses
 
-1. **Dirty room:** discovery agents may inspect source references and report factual findings only. They do not implement or draft project materials.
-2. **Sanitizer:** sanitizers convert permitted factual findings into a clean functional specification and framework index, using original prose and excluding expressive source material.
-3. **Clean room:** implementers and drafters work only from repository specifications and their general knowledge. They do not access source material, discovery notes, screenshots, or third-party clones.
+**ROOM-CLEAN.** You are a clean-room agent. Work only from files inside this repository and from your own general knowledge. Do not open, search for, or fetch: the course and exam description PDF or any text extracted from it; any scratchpad discovery file; any folder of reference screenshots; any third-party exam-app clone repository or its code; the real exam app, its screenshots, its help pages or its published guides. Do not ask another agent to summarize those for you. If the repository's clean specs are not enough to do the work, stop and report the gap; do not fill it from outside sources. Use only artwork, icons and prose you create. Put no College Board, Bluebook or AP marks in app UI.
+
+**ROOM-DIRTY-SANITIZER.** You are a dirty-room agent writing a clean spec. You may read the reference materials named in your brief. Your output crosses the wall, so it may contain only: codes and identifiers, numbers and measurements, command syntax, names of standard technologies, labels of controls that a user operates, and descriptions of layout, behaviour and flow in your own words. It may not contain copied sentences or near-paraphrases that track the source sentence by sentence, code, CSS, images, icons, logos, or instructional prose from any screen. You never edit anything outside the spec files your issue names.
+
+**ROOM-DIRTY-AUDIT.** You are a dirty-room comparison agent. You may read both the repository and the reference materials named in your brief. You are read-only: you modify no product file, fix nothing and suggest no replacement wording. You never build, install or execute reference code. You write your report under `audits/` and nothing else. The report points to locations (our file path and line; the reference's page, question number, screen or file path) and gives similarity measurements. It quotes our text freely but never reproduces more than a short identifying fragment of the reference. Findings become new issues written in sanitized form (what to change and why, without the reference text).
 
 Room status belongs to a session, not a person or repository. A session's allowed inputs are fixed by its assigned room.
 

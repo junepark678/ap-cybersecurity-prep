@@ -1,3 +1,3 @@
 # Drafting
 
-Owned by milestone A0.1 (repository foundation). Store question drafting guidance and records here.
+Owned by milestone A2 (exam drafting system). Store question drafting guidance and records here.

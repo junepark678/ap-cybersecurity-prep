@@ -7,8 +7,14 @@ import sys
 from pathlib import Path
 
 FORBIDDEN_SEGMENTS = {"bluebook-refs", "clones", "dl", "scratchpad"}
-RASTER_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp"}
-EXTRACTED_TEXT_NAMES = {"extracted.txt", "reference.txt", "source.txt", "bluebook.txt", "ced.txt"}
+RASTER_SUFFIXES = {
+    ".png", ".apng", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff",
+    ".webp", ".avif", ".heic", ".heif",
+}
+EXTRACTED_TEXT_NAMES = {
+    "extracted.txt", "reference.txt", "source.txt", "bluebook.txt", "ced.txt",
+    "ced-extracted.txt", "ap-cybersecurity-ced.txt",
+}
 APP_MARKS = re.compile(r"College Board|Bluebook|Advanced Placement|AP\s*®", re.IGNORECASE)
 
 
@@ -17,7 +23,7 @@ def violations(root: Path) -> list[str]:
     found: list[str] = []
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
-        ignored = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache"}
+        ignored = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "node_modules"}
         if any(part in ignored for part in relative.parts):
             continue
         if any(part.lower() in FORBIDDEN_SEGMENTS for part in relative.parts):
@@ -34,13 +40,15 @@ def violations(root: Path) -> list[str]:
         ) and not (relative.parts[:2] == ("study", "assets")):
             found.append(f"raster image outside allowed assets: {relative}")
         if path.name.lower() in EXTRACTED_TEXT_NAMES or re.search(
-            r"(?:extracted|reference|source)[-_ ]text", path.name, re.IGNORECASE
+            r"(?:extracted|reference|source)[-_ ]text|(?:ced|ap-cybersecurity-ced)[-_ ]extracted",
+            path.name,
+            re.IGNORECASE,
         ):
             found.append(f"extracted reference text file: {relative}")
         if relative.parts[0] == "app":
             try:
-                content = path.read_text(encoding="utf-8")
-            except (UnicodeDecodeError, OSError):
+                content = path.read_text(encoding="utf-8", errors="replace")
+            except OSError:
                 continue
             for match in APP_MARKS.finditer(content):
                 found.append(f"prohibited app mark {match.group(0)!r}: {relative}")

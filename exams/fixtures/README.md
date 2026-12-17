@@ -1,3 +1,3 @@
 # Exam fixtures
 
-Owned by milestone A0.1 (repository foundation). Store synthetic fixtures for exam tooling here.
+Owned by milestone A0.3 (content and exam-package contracts). Store synthetic fixtures for exam tooling here.

@@ -1,3 +1,3 @@
 # Audits
 
-Owned by milestone A0.1 (repository foundation). Store read-only comparison audit reports here.
+Owned by milestone C0 (comparison audits). Store read-only comparison audit reports here.
