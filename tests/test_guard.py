@@ -55,6 +55,86 @@ def test_guard_skips_installed_node_dependencies(tmp_path: Path) -> None:
     assert violations(tmp_path) == []
 
 
+@pytest.mark.parametrize(
+    "relative_path",
+    ["app/src-tauri/icons/icon.png", "app/src-tauri/icons/nested/icon.png"],
+)
+def test_guard_skips_tauri_icons(tmp_path: Path, relative_path: str) -> None:
+    target = tmp_path / relative_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(b"png")
+
+    assert violations(tmp_path) == []
+
+
+@pytest.mark.parametrize("directory", ["target", "gen"])
+def test_guard_skips_non_utf8_tauri_generated_files(tmp_path: Path, directory: str) -> None:
+    target = tmp_path / "app" / "src-tauri" / directory / "nested" / "generated.bin"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"\xff Bluebook")
+
+    assert violations(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+    "relative_path",
+    [
+        "app/src-tauri/src/image.png",
+        "app/src-tauri/capabilities/image.png",
+        "app/src/image.png",
+    ],
+)
+def test_guard_still_rejects_png_outside_tauri_icons(tmp_path: Path, relative_path: str) -> None:
+    target = tmp_path / relative_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(b"png")
+
+    assert any(relative_path in item for item in violations(tmp_path))
+
+
+@pytest.mark.parametrize(
+    "relative_path",
+    [
+        "app/src-tauri/tauri.conf.json",
+        "app/src-tauri/src/main.rs",
+        "app/src-tauri/owned-file.txt",
+        "app/src-tauri/target",
+        "app/src-tauri/gen",
+        "app/src-tauri/icons",
+    ],
+)
+def test_guard_still_rejects_app_marks_in_tauri_source(tmp_path: Path, relative_path: str) -> None:
+    target = tmp_path / relative_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("Bluebook", encoding="utf-8")
+
+    assert any(relative_path in item and "Bluebook" in item for item in violations(tmp_path))
+
+
+@pytest.mark.parametrize(
+    "relative_path",
+    [
+        "app/src-tauri/target-notes/file.txt",
+        "app/target/file.txt",
+        "app/src-tauri/icons-src/file.txt",
+    ],
+)
+def test_guard_does_not_skip_lookalike_paths(tmp_path: Path, relative_path: str) -> None:
+    target = tmp_path / relative_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("Bluebook", encoding="utf-8")
+
+    assert any(relative_path in item and "Bluebook" in item for item in violations(tmp_path))
+
+
+def test_guard_handles_non_utf8_tauri_source_as_before(tmp_path: Path) -> None:
+    target = tmp_path / "app" / "src-tauri" / "src" / "main.rs"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"\xff Bluebook")
+
+    assert any("prohibited app mark" in item and "main.rs" in item for item in violations(tmp_path))
+
+
 def test_protocol_constraints_match_canonical_copy() -> None:
     protocol = Path("docs/clean-room/protocol.md").read_bytes()
     canonical = Path("docs/clean-room/constraints.txt").read_bytes()
