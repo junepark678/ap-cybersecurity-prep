@@ -90,6 +90,9 @@ test.describe('line reader (UI-LNR-01, DEC-53)', () => {
       expect(Math.abs(band.y + band.height / 2 - (content.y + content.height / 2)), 'the band starts centred in the pane').toBeLessThanOrEqual(1);
       expect(mask, 'the mask covers the reading pane exactly').toEqual(content);
     });
+    const stem = await measure(page.locator('.QuestionPane__stem'));
+    await page.mouse.move(stem.x + 20, stem.y + 11);
+    await expect.poll(async () => intersects(await measure(v.band), stem)).toBe(true);
     await shot('stem-on', 'viewport');
     await toggle(page);
     await expect(v.mask).toHaveCount(0);
@@ -245,10 +248,16 @@ test.describe('line reader (UI-LNR-01, DEC-53)', () => {
 
   test('the fallback sequence toggles it and nothing acts behind a modal or from a typing field', { tag: ['@DEC-64', '@UI-KEY-19', '@UI-KEY-11'] }, async ({ page, appUrl }) => {
     const v = await openQuestion(page, appUrl);
-    await checkRequirement('DEC-64', async () => {
-      await pressCode(page, 'Comma', ['Control']);
+    await checkRequirement('UI-KEY-19', async () => {
+      await page.keyboard.down('Control');
+      await page.keyboard.down('Comma');
+      await page.keyboard.down('Comma');
+      await page.keyboard.up('Comma');
+      await page.keyboard.up('Control');
       await pressCode(page, 'KeyL');
       await expect(v.mask).toBeVisible();
+    });
+    await checkRequirement('DEC-64', async () => {
       await pressCode(page, 'Comma', ['Control']);
       await pressCode(page, 'KeyQ');
       await pressCode(page, 'KeyL');
@@ -301,12 +310,14 @@ test.describe('line reader (UI-LNR-01, DEC-53)', () => {
       (window as unknown as { zoomKeys: boolean[] }).zoomKeys = seen;
       window.addEventListener('keydown', event => { seen.push(event.defaultPrevented); });
     });
-    await checkRequirement('DEC-02', async () => {
+    await checkRequirement('UI-KEY-12', async () => {
       for (const code of ['Equal', 'Minus', 'Digit0', 'NumpadAdd', 'NumpadSubtract', 'Numpad0']) await pressCode(page, code, [modifier]);
       await pressCode(page, 'Equal', [modifier, 'Shift']);
       const seen = await page.evaluate(() => (window as unknown as { zoomKeys: boolean[] }).zoomKeys);
       expect(seen.length).toBeGreaterThanOrEqual(7);
-      expect(seen.every(prevented => !prevented), 'no zoom key is consumed by the page').toBe(true);
+      await checkRequirement('UI-ZM-01', async () => {
+        expect(seen.every(prevented => !prevented), 'no zoom key is consumed by the page').toBe(true);
+      });
     });
   });
 });
@@ -343,6 +354,26 @@ const controls = (page: Page): [string, Locator, 'head' | 'foot'][] => [
   ['Back', page.getByRole('button', { name: 'Back', exact: true }), 'foot'], ['Next', page.getByRole('button', { name: 'Next', exact: true }), 'foot'],
 ];
 
+test('question navigation preserves the simulated window zoom without saving it', {
+  tag: ['@DEC-03', '@UI-ZM-03'],
+}, async ({ browser, appUrl }) => {
+  const { context, page, v } = await openZoomed(browser, appUrl, WINDOWS[0], 1.25);
+  try {
+    const frame = await measure(v.body);
+    await v.next.click();
+    await expect(v.position).toHaveText(`Question 2 of ${PACK.section1.questions.length}`);
+    await checkRequirement('UI-ZM-03', async () => {
+      expect(await measure(v.body)).toEqual(frame);
+      expect(await page.evaluate(() => window.devicePixelRatio)).toBeCloseTo(1.25, 5);
+    });
+    await checkRequirement('DEC-03', async () => {
+      const record = await storedRecord(page, ID);
+      expect(record?.attempt?.prefs).toBeDefined();
+      expect(record!.attempt!.prefs).not.toHaveProperty('zoom');
+    });
+  } finally { await context.close(); }
+});
+
 for (const host of WINDOWS) {
   for (const zoom of ZOOMS) {
     const label = `${Math.round(zoom * 100)}% of ${name(host)}`;
@@ -354,9 +385,12 @@ for (const host of WINDOWS) {
         const fits = viewport.width >= FLOOR.width && viewport.height >= FLOOR.height;
         const parts = controls(page);
         const boxes = await Promise.all(parts.map(([, element]) => measure(element)));
-        await checkRequirement('DEC-02', async () => {
+        await checkRequirement('UI-FRAME-09', async () => {
           const frame = await measure(v.body);
           expect([frame.width, frame.height], 'the frame fills the window down to the 960×540 floor').toEqual([Math.max(viewport.width, FLOOR.width), Math.max(viewport.height, FLOOR.height)]);
+        });
+        await checkRequirement('DEC-02', async () => {
+          const frame = await measure(v.body);
           for (const [index, [what, element, band]] of parts.entries()) {
             const box = boxes[index];
             const zone = await measure(band === 'head' ? v.head : page.locator('.ExamFrame__foot'));
