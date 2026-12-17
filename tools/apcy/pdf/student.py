@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from apcy.content_text import block_segments, collapse, frq_segments, scan_text
 from apcy.pdf.blocks import Record
 
+QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
 STUDENT_DOCUMENTS = {"section-i", "section-ii", "answer-sheet"}
 BUBBLES = re.compile(r"\b(\d+)[ \t]+A[ \t]+B[ \t]+C[ \t]+D\b")
 KEY_PAIR = re.compile(r"Q?(\d{1,3})[.:]?[ \t]*([A-D])(?=\d|\b)")
@@ -25,7 +26,7 @@ class PrivateMaterial:
         codes = set(scoring["assessed_lo"] + scoring["assessed_skills"])
 
         def add(value: str, source: str, *, note: bool = False) -> None:
-            value = collapse(scan_text(value))
+            value = collapse(scan_text(value).translate(QUOTES))
             # Short cells or examples often repeat words in the prompt.
             if value and (note or len(value) >= 16):
                 snippets[value] = source
@@ -49,7 +50,7 @@ class PrivateMaterial:
 
     def check(self, content: str) -> None:
         found = []
-        text = scan_text(content)
+        text = scan_text(content).translate(QUOTES)
         flat = collapse(text)
         joined = collapse(re.sub(r"-\n\s*|\s*→\s*", "", text))
         for snippet, source in self.snippets.items():
@@ -66,6 +67,15 @@ class PrivateMaterial:
     def _key_table(self, text: str) -> bool:
         if re.search(r"\bQuestion\s+Key\b", text, re.I):
             return True
+        # Horizontal keys put question numbers above their corresponding letters.
+        lines = [line.split() for line in text.splitlines() if line.strip()]
+        for header, row in zip(lines, lines[1:], strict=False):
+            numbers = [cell.strip(".:").removeprefix("Q") for cell in header]
+            numbers = [int(n) for n in numbers if re.fullmatch(r"[0-9]{1,3}", n)]
+            letters = [cell for cell in row if cell in {"A", "B", "C", "D"}]
+            if len(set(numbers)) >= 3 and len(numbers) == len(letters):
+                if all(self.keys.get(n) == key for n, key in zip(numbers, letters, strict=True)):
+                    return True
         # Poppler can collapse an entire row into "1B2D3A". Also recognize
         # consecutive rows with extra columns, but not scattered stems like
         # "2 A packet arrives" or the four choices on an answer sheet.

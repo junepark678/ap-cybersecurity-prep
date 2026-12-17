@@ -78,6 +78,7 @@ def test_private_record_material():
         "1 B\n2 D\n3 A",
         "1 B\n2 D something\n3 A",
         "1 B 2 D 3 A",
+        "1 2 3 4 5 6 7 8\nB D A C B A B C",
         "2 1B2D3A",
         "Placeholder explanation for ques-\ntion 2. Option D is keyed.",
         "Placeholder earning response with code-run.",
@@ -269,6 +270,8 @@ def test_paper_defaults_in_cli(proofs, tmp_path):
         ("alignment", "alignment code 1.2.B"),
         ("explanation", "answer material (explanation"),
         ("keys", "key table"),
+        ("horizontal", "key table"),
+        ("quotes", "answer material (review note)"),
         ("worksheet", "incorrect worked examples"),
     ],
 )
@@ -290,13 +293,25 @@ def test_seeded_failure_in_both_modes(proofs, seed, expected, tmp_path, capsys, 
     else:
 
         def leak(item):
+            if seed == "horizontal":
+                item["stimulus"]["blocks"][0].update(
+                    caption="Answer key",
+                    columns=list("12345678"),
+                    rows=[list("BDACBABC")],
+                    row_numbers=False,
+                )
+                return
+            if seed == "quotes":
+                item["review_note"] = "Don't print the reviewer's private note."
+                item["stem"][0]["text"] = "Don’t print the reviewer’s private note."
+                return
             item["stem"][0]["text"] = {
                 "alignment": "Read 1.2.B.",
                 "explanation": item["explanation"][0]["text"],
                 "keys": "1 B 2 D 3 A",
             }[seed]
 
-        edit_yaml(root / "items/q02.yaml", leak)
+        edit_yaml(root / ("items/q04.yaml" if seed == "horizontal" else "items/q02.yaml"), leak)
 
     assert render(root, output, "a4", False) == 1
     assert expected in capsys.readouterr().err
