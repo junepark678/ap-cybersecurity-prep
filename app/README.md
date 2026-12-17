@@ -41,6 +41,13 @@ This folder builds a static browser app from the committed fixture packages. Run
 - Mark for Review toggles `setMarked` through the engine. Its navigator and review states belong to B2.2 and B1.5. The eliminator toggle shows the engine's mode but has no handler until B2.2. A question's inline stimulus, and for now a set's shared stimulus, is stacked above the stem until B1.4 draws the split layout.
 - `e2e/question.spec.ts` asserts the measured and decided geometry at 1909×951, the states, the radio semantics, persistence and long content. It takes the state screenshots at the three required viewports.
 
+## Directions (#81)
+
+- `src/screens/frame/DirectionsPanel.tsx` fills the frame's directions slot. The panel is 862 × 593 px, 38 px from the left edge, with its top just under the header rule. It has a pointer to the toggle and dims the content band and footer while the header stays above the dim (UI-DIR-01 to UI-DIR-05). The toggle, Ctrl+Alt+Shift+D (Cmd+Ctrl+Shift+D on macOS), Close, Escape and a scrim press close it. The scrim press is consumed, and focus stays in the header while the panel is open. Closing returns focus to Directions (DEC-21). The Ctrl+comma fallback (DEC-64) is left to B2.6.
+- The text comes from the package's `section1.directions` and `section2.directions` and is drawn verbatim by the block renderer. Our own default in the text catalogue (`default*` keys, `defaultDirections`) is used only when a package has none.
+- `SectionIntro` is the untimed Section I intro (S2, DEC-20). It shows the title, the full time, the directions in the 664 px column and Start, which sends `beginSection`. The engine keeps the clock frozen until then. Section II has no intro (R17, DEC-26). Skip Break and Resume Testing Now open its working screen directly. The frame there shows Section II's title, clock and name, and `DirectionsLead` above where part A will go. B3.4 owns its footer and parts. On load the shell also reopens a stored intro or Section II sitting.
+- `e2e/directions.spec.ts` asserts the panel geometry, dim, type and Close at 1909×951 by requirement id. It also checks every way to open or close the panel, the header focus hold, the frozen intro clock under a fake page clock, Section II's direct entry and the fit at every required and layout viewport.
+
 Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they are loaded only when a future results view requests them and are not secret.
 
 ## Browser tests
