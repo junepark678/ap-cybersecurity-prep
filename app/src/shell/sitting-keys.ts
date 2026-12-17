@@ -40,14 +40,10 @@ export interface SittingKeys {
 
 const LETTERS: readonly OptionId[] = ['A', 'B', 'C', 'D'];
 
-/**
- * The shell actions that never act from a typing field, even by their fallback: Annotate (Ctrl+H is the field's own
- * Backspace on a Mac, and from the note it would discard the open draft) and Line Reader, which UI-FRQ-15 keeps off
- * response fields. Every other action may act from a field, but only by a chord that cannot type (`typingSafe`) or by
- * its fallback sequence, whose keys the dispatcher consumes, so the field's text never changes.
- */
-const FIELD_EXCLUDED = new Set<KeyActionId>(['annotate', 'lineReader']);
-export const actsFromFields = (id: KeyActionId): boolean => !FIELD_EXCLUDED.has(id);
+// Only timer, region cycling and navigation can act while typing. The sheet disables
+// navigation as well. A shortcut cannot change an answer or dismiss a draft note.
+const FIELD_ACTIONS = new Set<KeyActionId>(['timer', 'regionNext', 'regionPrevious', 'back', 'next', 'questionMenu']);
+export const actsFromFields = (id: KeyActionId): boolean => FIELD_ACTIONS.has(id);
 
 /** The shell actions of the keymap, each bound to what it does on the sitting screen. */
 export function sittingShortcuts(keys: SittingKeys): Shortcut[] {

@@ -135,9 +135,10 @@ describe('the sitting shortcuts (#87)', () => {
     expect(calls).toEqual(['shortcuts', 'help']);
   });
 
-  it('keeps Annotate and Line Reader out of typing fields, and lets the rest act there by safe chords or fallbacks', () => {
+  it('allows only navigation, region cycling and the timer from typing fields', () => {
     const { list } = sitting();
-    expect(list.filter(item => !item.inEditable).map(item => item.id).sort()).toEqual(['annotate', 'lineReader']);
+    expect(list.filter(item => item.inEditable).map(item => item.id).sort())
+      .toEqual(['back', 'next', 'questionMenu', 'regionNext', 'regionPrevious', 'timer']);
     expect(actsFromFields('timer')).toBe(true);
   });
 });

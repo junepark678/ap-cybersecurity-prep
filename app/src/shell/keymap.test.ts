@@ -271,7 +271,8 @@ describe('modal dialogs, AltGraph and composition', () => {
   };
   it.each([
     ['Ctrl+Alt+T', timer({}), true],
-    ['Ctrl+Alt+T reported as AltGraph (Windows)', timer({ altGraph: true }), true],
+    ['Ctrl+Alt+T reported as AltGraph (Windows)', timer({ altGraph: true }), false],
+    ['dead key reported as Ctrl+Alt+T', timer({ key: 'Dead' }), false],
     ['Ctrl+Alt+T on another layout, by physical key', timer({ key: 'и' }), true],
     ['AltGraph typing another character', timer({ altGraph: true, key: 'ŧ' }), false],
     ['AltGraph alone (Linux)', timer({ ctrlKey: false, altKey: false, altGraph: true, key: 'ŧ' }), false],

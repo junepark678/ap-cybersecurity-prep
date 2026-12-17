@@ -152,15 +152,16 @@ export function SittingScreen({ questions, session, flush, saveStatus }: {
     menuAvailable: () => live.current.menuAvailable,
     toggleMenu: () => {
       const { menu: current, more: tools } = live.current;
-      // Closing with focus inside the popup hands focus back to the pill, as Close and Escape do (DEC-43).
-      const inside = !!document.activeElement?.closest('.Navigator__popover');
       if (!current.open) tools.close();
       current.toggle();
-      if (current.open && inside) pill.current?.focus({ preventScroll: true });
+      if (current.open) pill.current?.focus({ preventScroll: true });
     },
     annotate: () => live.current.onAnnotate(),
     endSection: () => live.current.ending.show(),
-    showMore: view => live.current.more.show(view),
+    showMore: view => {
+      if (document.activeElement?.closest('.Navigator__popover')) pill.current?.focus({ preventScroll: true });
+      live.current.more.show(view);
+    },
   }), [engine, questions, view]);
   useShortcuts(shortcuts, place);
   // Mount the live region empty before inserting a warning the resume itself made due (DEC-24).

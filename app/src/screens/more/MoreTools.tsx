@@ -155,6 +155,7 @@ export function useMoreTools({ onOpen }: { onOpen?: () => void } = {}): MoreTool
     close: () => { setOpen(false); setView(null); },
     show: (next) => {
       if (view === next) { closeView(); return; }
+      if (menuRoot.current?.contains(document.activeElement)) focusMore();
       onOpen?.();
       // The selection the student had stays theirs (DEC-17), as when More was pressed.
       const selection = document.getSelection();
