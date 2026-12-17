@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-4-q48
+exam: exam-4
+number: 48
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.A
+ek: [4.1.A.3]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      caption: "Cairnpath Survey devices that store field notes"
+      src: figures/q48-field-devices.svg
+      alt: "Four devices store field notes. K has a 15 cm touch screen and runs on a battery. L has a 35 cm screen, a hinged keyboard and a battery. M has a monitor, separate keyboard and wall power. N has a small panel built into a powered instrument."
+stem:
+  - type: paragraph
+    text: "Cairnpath Survey is assessing the risk of losing a handheld computer with field notes on it. Which device in the diagram belongs in that category?"
+options:
+  A:
+    - type: paragraph
+      text: "Device K"
+  B:
+    - type: paragraph
+      text: "Device L"
+  C:
+    - type: paragraph
+      text: "Device M"
+  D:
+    - type: paragraph
+      text: "Device N"
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: "K combines a small touch screen, battery power and a self-contained body."
+  B: "L is a larger notebook with a hinged keyboard."
+  C: "M is a desktop setup with separate components and wall power."
+  D: "N is built into an instrument."
+misconception_tags:
+  - battery-means-handheld
+  - ignores-desktop-form
+  - size-over-embedded-role
+explanation:
+  - type: paragraph
+    text: "K is small, battery powered and usable in the hand. L also has a battery, but the larger screen and hinged keyboard identify a notebook computer. M is a desktop system. N has a small display, but it is part of a larger instrument."
+difficulty: easy
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: handheld-computing-role
+  evidence_kind: diagram-element
+  direction: forward
+scenario: survey-field-devices
+artifacts: [figure]
+verification:
+  kind: none
+  hook: none
+bank: exam

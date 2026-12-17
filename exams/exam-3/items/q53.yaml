@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-3-q53
+exam: exam-3
+number: 53
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.B
+ek: [4.1.B.2]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "One malicious program at Celgrove Studio deletes unfinished scenes when the calendar reaches a preset date. Another makes scenes unreadable through encryption and offers the key for payment. Which comparison identifies the threats to the studio’s work?"
+options:
+  A:
+    - type: paragraph
+      text: "The first is a logic bomb and the second is ransomware."
+  B:
+    - type: paragraph
+      text: "The first is ransomware and the second is a logic bomb."
+  C:
+    - type: paragraph
+      text: "The first is a worm and the second is ransomware."
+  D:
+    - type: paragraph
+      text: "The first is a logic bomb and the second is spyware."
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: "A date triggers deletion in the first case and payment is tied to decryption in the second."
+  B: "This reverses the trigger and the extortion behaviors."
+  C: "The first program waits for a date, with no evidence of self-propagation."
+  D: "The second program withholds access for payment, with no report of tracking activity."
+misconception_tags:
+  - reverses-trigger-and-demand
+  - damage-as-spread
+  - encryption-as-surveillance
+explanation:
+  - type: paragraph
+    text: "A logic bomb waits for a condition such as the specified date. The second program shows the hallmark of ransomware by demanding payment to unlock the files. Reversing the labels misses those clues. There is no evidence that the first program spreads itself like a worm or that the second reports user activity like spyware."
+difficulty: medium
+est_seconds: 57
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: conditional-trigger-versus-encryption
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: studio-program-effects
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

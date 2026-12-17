@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-3-q09
+exam: exam-3
+number: 9
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.B
+ek: [4.2.B.5]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: paragraph
+      text: "Firline Sports is assessing exposure to published factory logins from the visitor network. A password change invalidates a device’s factory login. Altering league results would cause more harm than changing court times. The audit covers each device’s sole account through 08:15."
+    - type: log
+      caption: "Access from the visitor network, credentials and privileges"
+      rows:
+        - n: 1
+          text: "Jun 18 08:00:01 score-ws audit: Reachable | factory login | edit league results"
+        - n: 2
+          text: "Jun 18 08:00:02 court-pad audit: Reachable | factory login | view public scores"
+        - n: 3
+          text: "Jun 18 08:00:03 kit-scan audit: Blocked | factory login | erase equipment records"
+        - n: 4
+          text: "Jun 18 08:00:04 leaf-edge audit: Reachable | factory login | change court times"
+        - n: 5
+          text: "Jun 18 08:12:00 score-ws audit: Management password changed"
+stem:
+  - type: paragraph
+    text: "Which device presents the greatest remaining risk from these logins at 08:15?"
+options:
+  A:
+    - type: paragraph
+      text: "score-ws, because the account can still alter league results"
+  B:
+    - type: paragraph
+      text: "kit-scan, because its account could delete equipment records"
+  C:
+    - type: paragraph
+      text: "court-pad, because visitors can still open the public score display"
+  D:
+    - type: paragraph
+      text: "leaf-edge, because visitors could still change court times"
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "Editing league results is consequential and the device is reachable, but the management password changed before the assessment."
+option_evidence:
+  A: "The 08:12 change invalidates the factory login for the results account."
+  B: "The visitor network cannot reach the device with deletion privileges."
+  C: "The reachable account can read scores already available to the public."
+  D: "Visitor access, unchanged credentials and permission to alter court times coincide here."
+misconception_tags:
+  - uses-stale-credential-status
+  - ignores-reachability
+  - ignores-privilege-scope
+explanation:
+  - type: paragraph
+    text: "At 08:15, leaf-edge still accepts the factory login from the visitor network and its account can disrupt court schedules. Altering league results would be worse, but the password change on score-ws removed that exposure at 08:12. Visitors cannot reach kit-scan. The court-pad account is reachable but shows public information without edit rights."
+difficulty: hard
+est_seconds: 97
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: relative-risk-of-unchanged-factory-logins
+  evidence_kind: log-line
+  direction: forward
+scenario: league-device-audit
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

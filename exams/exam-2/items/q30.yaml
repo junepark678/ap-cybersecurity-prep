@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-2-q30
+exam: exam-2
+number: 30
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.C
+ek: [4.2.C.3, 4.2.C.4, 4.2.C.6]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Spiralfin Hatchery can check two pieces of evidence before opening its fish nursery. The system reads issued objects and measures physical traits separately. Which pair best meets the requirement for multifactor authentication?"
+options:
+  A:
+    - type: paragraph
+      text: "An access card and an issued phone"
+  B:
+    - type: paragraph
+      text: "A fingerprint and a scan of the iris"
+  C:
+    - type: paragraph
+      text: "A palm print and a sample of the voice"
+  D:
+    - type: paragraph
+      text: "An issued phone and a facial scan"
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "A finger and an eye are physically different, yet both checks measure traits of the person."
+option_evidence:
+  A: "Both checks establish possession of issued objects."
+  B: "The two measurements are both biometric."
+  C: "The palm and the voice are both personal traits."
+  D: "The phone establishes possession and the face supplies a biometric check."
+misconception_tags:
+  - two-objects-as-two-factors
+  - two-body-parts-as-two-factors
+  - voice-as-knowledge
+explanation:
+  - type: paragraph
+    text: "Multifactor authentication calls for different kinds of evidence. The phone is something the person holds and the facial scan measures a physical trait. A card and a phone both test possession. Fingerprint and iris checks both use biometrics, as do palm and voice checks."
+difficulty: medium
+est_seconds: 57
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: possession-and-biometric-pair
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: hatchery-checks
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
