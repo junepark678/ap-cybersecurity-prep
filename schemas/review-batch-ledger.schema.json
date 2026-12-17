@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/review-batch-ledger.schema.json",
   "title": "Council batch diversity ledger",
   "description": "reviews/batch/ledger.yaml. Each round reviews one set of exams together and scores how much they differ from each other. Structure only; duplicate exams, stage order and carried findings are checked by `apcy council check`.",
   "type": "object",

@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/review-ledger.schema.json",
   "title": "Council review ledger of one exam",
   "description": "reviews/<exam>/ledger.yaml. Structure only; the rules that need other rounds, the build or the file system (stage order, carried findings, item hashes, report files) are checked by `apcy council check` and `apcy council status`.",
   "type": "object",
