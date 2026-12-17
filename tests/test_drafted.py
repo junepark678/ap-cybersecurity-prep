@@ -1,0 +1,817 @@
+"""`apcy blueprint conform` and `apcy keys check` on drafted exams."""
+
+from __future__ import annotations
+
+import copy
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+from apcy import blueprint_constants as K
+from apcy.blueprint import load_blueprint
+from apcy.blueprint_cli import blueprint_main, keys_command
+from apcy.drafted import (
+    conform,
+    derive_stimulus_type,
+    keys_check,
+    load_drafted,
+    natural_order_violations,
+    numeric_value,
+    reading_load,
+    reading_mean_violations,
+    timing_seconds,
+)
+from apcy.yamlio import load_yaml
+
+FIXTURES = Path("blueprints/fixtures")
+SAMPLE_WORDS = "alpha bravo charlie delta echo foxtrot golf hotel india juliet".split()
+
+STIMULUS_BLOCKS: dict[str, list[dict[str, Any]]] = {
+    "log": [{"type": "log", "rows": [{"n": 1, "text": "row one words"}]}],
+    "config-table": [{"type": "table", "columns": ["k", "v"], "rows": [["a", "b"]]}],
+    "message-document": [
+        {
+            "type": "message",
+            "headers": [{"name": "From", "value": "ops"}],
+            "body": [{"type": "paragraph", "text": "message body words"}],
+        }
+    ],
+    "command-output": [{"type": "code", "variant": "terminal", "text": "$ run it"}],
+    "figure": [{"type": "figure", "src": "figures/x.svg", "alt": "a network diagram"}],
+}
+NATURAL_OPTIONS = {
+    "natural-numeric": ["10", "20", "30", "40"],
+    "alpha": ["alpha", "bravo", "charlie", "delta"],
+}
+
+
+def paragraph(words: int, tag: str = "w") -> list[dict[str, Any]]:
+    return [{"type": "paragraph", "text": " ".join(f"{tag}{n}" for n in range(words))}]
+
+
+def write_exam(
+    root: Path,
+    blueprint: dict[str, Any],
+    pad: int = 100,
+    seconds: int = 70,
+    skip: tuple[int, ...] = (),
+    stimulus_words: int = 0,
+) -> Path:
+    """Write one drafted exam whose items follow the blueprint's slots."""
+    exam = root / blueprint["exam"]
+    (exam / "items").mkdir(parents=True)
+    (exam / "stimuli").mkdir()
+    written: set[str] = set()
+    for slot in blueprint["slots"]:
+        number = slot["number"]
+        if number in skip:
+            continue
+        kind = slot["stimulus_type"]
+        stimulus: Any = None
+        if slot["set_id"] is not None:
+            stimulus = {"ref": slot["set_id"]}
+            if slot["set_id"] not in written:
+                written.add(slot["set_id"])
+                blocks = copy.deepcopy(STIMULUS_BLOCKS[kind])
+                if stimulus_words:
+                    blocks.append(paragraph(stimulus_words, "s")[0])
+                record = {"id": slot["set_id"], "title": "t", "kind": "mixed", "blocks": blocks}
+                (exam / "stimuli" / f"{slot['set_id']}.yaml").write_text(yaml.safe_dump(record))
+        elif kind != "stem-only":
+            stimulus = {"blocks": copy.deepcopy(STIMULUS_BLOCKS[kind])}
+        order = slot["option_order"]
+        texts = NATURAL_OPTIONS.get(order, [f"option {n}" for n in "ABCD"])
+        item = {
+            "schema_version": 1,
+            "id": f"{blueprint['exam']}-q{number:02d}",
+            "exam": blueprint["exam"],
+            "number": number,
+            "set_id": slot["set_id"],
+            "unit": slot["unit"],
+            "topic": slot["topic"],
+            "lo": slot["lo"],
+            "ek": slot["ek"],
+            "skill_category": int(slot["skill"][0]),
+            "skill": slot["skill"],
+            "ai_support": slot["ai_support"],
+            "stimulus": stimulus,
+            "stem": paragraph(pad),
+            "options": {
+                letter: [{"type": "paragraph", "text": text}]
+                for letter, text in zip("ABCD", texts, strict=True)
+            },
+            "key": slot["planned_key"],
+            "option_order": K.ITEM_OPTION_ORDER[order],
+            "difficulty": slot["difficulty"],
+            "est_seconds": seconds,
+        }
+        (exam / "items" / f"q{number:02d}.yaml").write_text(yaml.safe_dump(item, sort_keys=False))
+    return exam
+
+
+def edit_item(exam: Path, number: int, change: Any) -> None:
+    path = exam / "items" / f"q{number:02d}.yaml"
+    data = load_yaml(path)
+    change(data)
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+@pytest.fixture
+def blueprints() -> list[dict[str, Any]]:
+    loaded = []
+    for name in ("fx-exam-1", "fx-exam-4"):
+        data, errors = load_blueprint(FIXTURES / f"{name}.yaml")
+        assert errors == [] and data is not None
+        loaded.append(data)
+    return loaded
+
+
+def conform_messages(exam: Path, blueprint: dict[str, Any], complete: bool = False) -> list[str]:
+    violations, _ = conform(load_drafted(exam), blueprint, complete)
+    return [str(v) for v in violations]
+
+
+def slot_where(blueprint: dict[str, Any], **match: Any) -> dict[str, Any]:
+    return next(s for s in blueprint["slots"] if all(s[k] == v for k, v in match.items()))
+
+
+# -- conform -------------------------------------------------------------------------------------
+
+
+def test_a_matching_exam_conforms_in_full(tmp_path: Path, blueprints: list[dict[str, Any]]) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    assert conform_messages(exam, blueprints[0], complete=True) == []
+
+
+@pytest.mark.parametrize(
+    ("field", "change"),
+    [
+        ("key", lambda d: d.update(key="A" if d["key"] != "A" else "B")),
+        ("skill", lambda d: d.update(skill="3.A" if d["skill"] != "3.A" else "3.B")),
+        ("lo", lambda d: d.update(lo="5.5.A")),
+        (
+            "difficulty",
+            lambda d: d.update(difficulty="hard" if d["difficulty"] != "hard" else "easy"),
+        ),
+        ("ai_support", lambda d: d.update(ai_support="prompt-design")),
+        ("unit", lambda d: d.update(unit="1" if d["unit"] != "1" else "2")),
+        ("topic", lambda d: d.update(topic="5.5")),
+        ("set_id", lambda d: d.update(set_id="fx-exam-1-s09")),
+        (
+            "option_order",
+            lambda d: d.update(option_order="fixed" if d["option_order"] == "free" else "free"),
+        ),
+    ],
+)
+def test_conform_names_the_item_and_the_field(
+    tmp_path: Path, blueprints: list[dict[str, Any]], field: str, change: Any
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    edit_item(exam, 1, change)
+    found = [m for m in conform_messages(exam, blueprints[0]) if f"slot match ({field})" in m]
+    assert len(found) == 1
+    assert found[0].startswith("fx-exam-1-q01: slot match")
+    assert "measured" in found[0] and "limit" in found[0] and "slot 1" in found[0]
+
+
+def test_conform_fails_on_a_different_stimulus_type(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    number = slot_where(blueprints[0], stimulus_type="stem-only", set_id=None)["number"]
+    edit_item(exam, number, lambda d: d.update(stimulus={"blocks": STIMULUS_BLOCKS["figure"]}))
+    found = conform_messages(exam, blueprints[0])
+    assert any(
+        f"fx-exam-1-q{number:02d}: slot match (stimulus_type): measured 'figure', limit 'stem-only'"
+        in m
+        for m in found
+    )
+
+
+def test_conform_fails_on_a_set_stimulus_that_is_missing(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    (exam / "stimuli" / "fx-exam-1-s01.yaml").unlink()
+    found = conform_messages(exam, blueprints[0])
+    assert any("stimulus_type" in m and "fx-exam-1-s01" in m for m in found)
+
+
+def test_a_natural_numeric_key_off_its_planned_position_says_not_to_reorder(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    number = slot_where(blueprints[0], option_order="natural-numeric")["number"]
+    planned = blueprints[0]["slots"][number - 1]["planned_key"]
+    other = "A" if planned != "A" else "B"
+    edit_item(exam, number, lambda d: d.update(key=other))
+    found = [m for m in conform_messages(exam, blueprints[0]) if "slot match (key)" in m]
+    assert len(found) == 1
+    assert f"measured {other!r}, limit {planned!r} (slot {number} planned_key)" in found[0]
+    assert "change the distractor values or request a slot change" in found[0]
+    assert "do not reorder the options" in found[0]
+
+
+def test_a_free_slot_key_mismatch_has_no_reorder_hint(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    number = slot_where(blueprints[0], option_order="free")["number"]
+    planned = blueprints[0]["slots"][number - 1]["planned_key"]
+    edit_item(exam, number, lambda d: d.update(key="A" if planned != "A" else "B"))
+    found = [m for m in conform_messages(exam, blueprints[0]) if "slot match (key)" in m]
+    assert len(found) == 1 and "reorder" not in found[0]
+
+
+def test_an_item_without_a_slot_fails(tmp_path: Path, blueprints: list[dict[str, Any]]) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    path = exam / "items" / "q61.yaml"
+    path.write_text((exam / "items" / "q01.yaml").read_text().replace("number: 1", "number: 61"))
+    found = conform_messages(exam, blueprints[0])
+    assert any("slot match (slot): measured question 61" in m for m in found)
+
+
+def test_empty_slots_warn_before_assembly_and_fail_with_complete(
+    tmp_path: Path, blueprints: list[dict[str, Any]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0], skip=(5, 6))
+    path = str(tmp_path / "blueprint.yaml")
+    Path(path).write_text(yaml.safe_dump(blueprints[0], sort_keys=False))
+    args = ["conform", str(exam), "--blueprint", path]
+    assert blueprint_main(args) == 0
+    assert "warning: fx-exam-1: 2 of 60 slots have no item yet" in capsys.readouterr().out
+    assert blueprint_main([*args, "--complete"]) == 1
+    err = capsys.readouterr().err
+    assert "fx-exam-1 slot 5: slots filled: measured no item, limit an item" in err
+    assert "fx-exam-1 slot 6" in err
+
+
+def test_conform_uses_the_blueprint_named_after_the_exam_directory(
+    tmp_path: Path, blueprints: list[dict[str, Any]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    (tmp_path / "bp").mkdir()
+    (tmp_path / "bp" / "fx-exam-1.yaml").write_text(yaml.safe_dump(blueprints[0], sort_keys=False))
+    code = blueprint_main(
+        ["conform", str(exam), "--blueprints", str(tmp_path / "bp"), "--complete"]
+    )
+    assert code == 0, capsys.readouterr().err
+    code = blueprint_main(["conform", str(exam), "--blueprints", str(tmp_path / "missing")])
+    assert code == 1
+    assert "blueprint not found" in capsys.readouterr().err
+
+
+# -- reading load and timing -------------------------------------------------------------------
+
+
+def test_a_shared_stimulus_is_counted_once(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    blueprint = blueprints[0]
+    plain = reading_load(load_drafted(write_exam(tmp_path / "plain", blueprint, pad=90)))
+    extra = 100
+    shared = write_exam(tmp_path / "shared", blueprint, pad=90, stimulus_words=extra)
+    sets = {s["set_id"] for s in blueprint["slots"] if s["set_id"]}
+    members = sum(1 for s in blueprint["slots"] if s["set_id"])
+    assert members > len(sets)
+    # One copy of the added words per set, not one per set question.
+    assert reading_load(load_drafted(shared)) == plain + len(sets) * extra
+    assert reading_load(load_drafted(shared)) < plain + members * extra
+
+
+def test_the_reading_load_limits_apply(tmp_path: Path, blueprints: list[dict[str, Any]]) -> None:
+    low, high = K.READING_WORDS_RANGE
+    quiet = write_exam(tmp_path / "a", blueprints[0], pad=10)
+    found = conform_messages(quiet, blueprints[0])
+    assert found == []  # a partly drafted exam only has the upper limit
+    found = conform_messages(quiet, blueprints[0], complete=True)
+    assert [m for m in found if "reading load" in m and f"limit {low} to {high}" in m]
+    loud = write_exam(tmp_path / "b", blueprints[0], pad=140)
+    found = conform_messages(loud, blueprints[0])
+    assert [m for m in found if "fx-exam-1: reading load: measured" in m and "words, limit" in m]
+
+
+def test_a_shared_stimulus_that_counted_twice_would_break_the_limit(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    """The exam is inside the limit counting each stimulus once and over it counting twice."""
+    low, high = K.READING_WORDS_RANGE
+    blueprint = blueprints[0]
+    base = reading_load(load_drafted(write_exam(tmp_path / "base", blueprint, pad=96)))
+    members = sum(1 for s in blueprint["slots"] if s["set_id"])
+    sets = len({s["set_id"] for s in blueprint["slots"] if s["set_id"]})
+    per_stimulus = 130
+    exam_dir = write_exam(tmp_path / "big", blueprint, pad=96, stimulus_words=per_stimulus)
+    once = reading_load(load_drafted(exam_dir))
+    assert once == base + sets * per_stimulus
+    assert low <= once <= high < once + (members - sets) * per_stimulus
+    assert conform_messages(exam_dir, blueprint, complete=True) == []
+
+
+def test_reading_load_counts_every_block_kind_once() -> None:
+    from apcy.drafted import blocks_text
+
+    blocks = [
+        {"type": "paragraph", "text": ["see ", {"em": "this"}, " ", {"code": "x"}]},
+        {"type": "list", "style": "ordered", "items": ["one two", "three"]},
+        {"type": "table", "columns": ["a", "b"], "rows": [["c", "d"]], "caption": "cap tion"},
+        {"type": "log", "rows": [{"n": 1, "text": "l1 l2"}]},
+        {"type": "figure", "src": "figures/a.svg", "alt": "alt text"},
+        {"type": "excerpt", "title": "T", "body": [{"type": "paragraph", "text": "p q"}]},
+    ]
+    assert len(blocks_text(blocks).split()) == 3 + 3 + 6 + 2 + 2 + 3
+
+
+def test_timing_budget(tmp_path: Path, blueprints: list[dict[str, Any]]) -> None:
+    ok = write_exam(tmp_path / "ok", blueprints[0], seconds=70)
+    assert timing_seconds(load_drafted(ok)) == 4200
+    assert not [m for m in conform_messages(ok, blueprints[0]) if "timing" in m]
+    slow = write_exam(tmp_path / "slow", blueprints[0], seconds=80)
+    found = [m for m in conform_messages(slow, blueprints[0]) if "timing budget" in m]
+    assert found == [
+        f"fx-exam-1: timing budget: measured 4800 seconds, limit at most {K.TIMING_BUDGET_SECONDS}"
+    ]
+
+
+def test_reading_load_stays_near_the_batch_mean() -> None:
+    assert reading_mean_violations({"a": 6000, "b": 6100, "c": 5900}) == []
+    found = reading_mean_violations({"a": 6000, "b": 6000, "c": 7000})
+    assert [v.where for v in found] == ["c"]
+    assert "measured 7000 words against a mean of 6333" in str(found[0])
+    assert "limit within 8% of the mean" in str(found[0])
+    assert reading_mean_violations({"a": 1}) == []
+
+
+def test_conform_complete_checks_the_reading_mean_across_exams(
+    tmp_path: Path, blueprints: list[dict[str, Any]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    exams = [write_exam(tmp_path, b, pad=pad) for b, pad in zip(blueprints, (86, 106), strict=True)]
+    (tmp_path / "bp").mkdir()
+    for blueprint in blueprints:
+        (tmp_path / "bp" / f"{blueprint['exam']}.yaml").write_text(
+            yaml.safe_dump(blueprint, sort_keys=False)
+        )
+    args = ["conform", *map(str, exams), "--blueprints", str(tmp_path / "bp")]
+    loads = [reading_load(load_drafted(exam)) for exam in exams]
+    assert all(K.READING_WORDS_RANGE[0] <= words <= K.READING_WORDS_RANGE[1] for words in loads)
+    # Two of five exams are not the full batch: the mean is not judged yet.
+    assert blueprint_main([*args, "--complete"]) == 0
+    out = capsys.readouterr().out
+    assert "2 of 5 exams: reading-load mean not checked" in out
+    assert blueprint_main([*args, "--complete", "--exams", "2"]) == 1
+    err = capsys.readouterr().err
+    assert err.count("reading load mean") == 2
+    assert "reading load: measured" not in err
+
+
+def test_more_exam_directories_than_the_batch_holds_is_an_error(
+    tmp_path: Path, blueprints: list[dict[str, Any]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    exams = [write_exam(tmp_path, b) for b in blueprints]
+    (tmp_path / "bp").mkdir()
+    for blueprint in blueprints:
+        (tmp_path / "bp" / f"{blueprint['exam']}.yaml").write_text(
+            yaml.safe_dump(blueprint, sort_keys=False)
+        )
+    args = ["conform", *map(str, exams), "--blueprints", str(tmp_path / "bp"), "--exams", "1"]
+    assert blueprint_main(args) == 1
+    assert "batch: exam ids: measured 2 exams, limit at most 1" in capsys.readouterr().err
+
+
+# -- stimulus type -----------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("stimulus", "expected"),
+    [
+        (None, "stem-only"),
+        ({"blocks": [{"type": "paragraph", "text": "one sentence"}]}, "stem-only"),
+        ({"blocks": STIMULUS_BLOCKS["log"]}, "log"),
+        ({"blocks": STIMULUS_BLOCKS["config-table"]}, "config-table"),
+        ({"blocks": [{"type": "code", "text": "port 22"}]}, "config-table"),
+        ({"blocks": STIMULUS_BLOCKS["command-output"]}, "command-output"),
+        ({"blocks": STIMULUS_BLOCKS["message-document"]}, "message-document"),
+        ({"blocks": [{"type": "excerpt", "title": "t", "body": []}]}, "message-document"),
+        ({"blocks": STIMULUS_BLOCKS["figure"]}, "figure"),
+        (
+            {"blocks": [*STIMULUS_BLOCKS["log"], *STIMULUS_BLOCKS["figure"]]},
+            "figure",
+        ),
+        (
+            {"blocks": [*STIMULUS_BLOCKS["command-output"], *STIMULUS_BLOCKS["message-document"]]},
+            "command-output",
+        ),
+    ],
+)
+def test_stimulus_type_is_derived_from_the_exhibit(stimulus: Any, expected: str) -> None:
+    from apcy.drafted import DraftedExam
+
+    exam = DraftedExam(Path("x"))
+    assert derive_stimulus_type({"stimulus": stimulus}, exam) == expected
+
+
+def test_a_shared_prose_stimulus_is_a_document() -> None:
+    from apcy.drafted import DraftedExam
+
+    exam = DraftedExam(
+        Path("x"), stimuli={"s": {"blocks": [{"type": "paragraph", "text": "long"}]}}
+    )
+    assert derive_stimulus_type({"stimulus": {"ref": "s"}}, exam) == "message-document"
+    assert derive_stimulus_type({"stimulus": {"ref": "gone"}}, exam) is None
+
+
+# -- natural order and keys --------------------------------------------------------------------
+
+
+def make_item(options: list[str]) -> dict[str, Any]:
+    return {
+        "options": {
+            letter: [{"type": "paragraph", "text": text}] for letter, text in zip("ABCD", options)
+        }
+    }
+
+
+@pytest.mark.parametrize(
+    ("options", "ok"),
+    [
+        (["22", "80", "443", "8080"], True),
+        (["22 (SSH)", "80 (HTTP)", "443 (HTTPS)", "3389 (RDP)"], True),
+        (["1,024 bytes", "2,048 bytes", "4,096 bytes", "65,536 bytes"], True),
+        (["10.0.0.9", "10.0.0.10", "10.0.1.1", "10.1.0.0"], True),
+        (["0.5", "0.75", "1", "1.5"], True),
+        (["644", "640", "600", "755"], False),
+        (["22", "22", "80", "443"], False),
+        (["80", "22", "443", "8080"], False),
+        (["none", "22", "80", "443"], False),
+    ],
+)
+def test_natural_numeric_options_must_ascend(options: list[str], ok: bool) -> None:
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert (found == []) is ok
+    if not ok:
+        assert found[0].rule == "natural order"
+        assert "measured" in str(found[0]) and "limit" in str(found[0])
+
+
+def test_numeric_value_reads_the_first_number() -> None:
+    assert numeric_value("port 443 open") == (443.0,)
+    assert numeric_value("1,024") == (1024.0,)
+    assert numeric_value("10.0.0.1") == (10.0, 0.0, 0.0, 1.0)
+    assert numeric_value("none") is None
+
+
+@pytest.mark.parametrize(
+    ("options", "ok"),
+    [
+        (["Alpha", "bravo", "Charlie", "delta"], True),
+        (["bravo", "alpha", "charlie", "delta"], False),
+        (["alpha", "alpha", "charlie", "delta"], False),
+    ],
+)
+def test_alpha_options_must_be_alphabetical(options: list[str], ok: bool) -> None:
+    assert (natural_order_violations("q", make_item(options), "alpha") == []) is ok
+
+
+def test_keys_check_fails_on_descending_numeric_options(
+    tmp_path: Path, blueprints: list[dict[str, Any]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    path = str(tmp_path / "bp.yaml")
+    Path(path).write_text(yaml.safe_dump(blueprints[0], sort_keys=False))
+    assert keys_command(["check", str(exam), "--blueprint", path]) == 0
+    capsys.readouterr()
+    number = slot_where(blueprints[0], option_order="natural-numeric")["number"]
+
+    def reverse(data: dict[str, Any]) -> None:
+        data["options"] = dict(zip("ABCD", reversed(list(data["options"].values())), strict=True))
+
+    edit_item(exam, number, reverse)
+    assert keys_command(["check", str(exam), "--blueprint", path]) == 1
+    err = capsys.readouterr().err
+    assert f"fx-exam-1-q{number:02d}: natural order: measured A='40', B='30', C='20', D='10'" in err
+    assert "limit numbers ascending from A to D" in err
+
+
+def test_keys_check_fails_on_an_alpha_order_break(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    number = slot_where(blueprints[0], option_order="alpha")["number"]
+    edit_item(
+        exam,
+        number,
+        lambda d: d.update(
+            options=dict(zip("ABCD", reversed(list(d["options"].values())), strict=True))
+        ),
+    )
+    violations, _ = keys_check([(load_drafted(exam), blueprints[0])], False)
+    assert [v.rule for v in violations if v.where.endswith(f"q{number:02d}")][0] == "natural order"
+
+
+def test_keys_check_fails_when_a_key_is_not_the_planned_key(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    number = slot_where(blueprints[0], option_order="natural-numeric")["number"]
+    planned = blueprints[0]["slots"][number - 1]["planned_key"]
+    edit_item(exam, number, lambda d: d.update(key="C" if planned != "C" else "D"))
+    violations, _ = keys_check([(load_drafted(exam), blueprints[0])], False)
+    found = [str(v) for v in violations if v.rule == "planned key"]
+    assert len(found) == 1
+    assert f"limit {planned} (slot {number} planned_key)" in found[0]
+    assert "do not reorder the options" in found[0]
+
+
+def test_keys_check_applies_the_pattern_rules_to_drafted_keys(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    for number in range(1, 6):
+        edit_item(exam, number, lambda d: d.update(key="A"))
+    violations, _ = keys_check([(load_drafted(exam), blueprints[0])], False)
+    assert "run length" in {v.rule for v in violations}
+
+
+def test_keys_check_counts_keys_only_when_complete(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0], skip=(60,))
+    drafted = load_drafted(exam)
+    violations, warnings = keys_check([(drafted, blueprints[0])], False)
+    assert violations == []
+    assert warnings == ["fx-exam-1: 59 of 60 keys drafted; key counts not checked"]
+    violations, _ = keys_check([(drafted, blueprints[0])], True)
+    assert {v.rule for v in violations} >= {"slots filled", "key count"}
+    count = next(v for v in violations if v.rule == "key count")
+    assert "limit exactly 15" in str(count)
+
+
+def test_keys_check_reports_the_distance_between_exams(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    first = write_exam(tmp_path, blueprints[0])
+    twin = copy.deepcopy(blueprints[1])
+    for slot, source in zip(twin["slots"], blueprints[0]["slots"], strict=True):
+        slot["planned_key"] = source["planned_key"]
+    second = write_exam(tmp_path, twin)
+    pairs = [(load_drafted(first), blueprints[0]), (load_drafted(second), twin)]
+    violations, _ = keys_check(pairs, True)
+    found = [str(v) for v in violations if v.rule == "cross-exam key distance"]
+    assert found == [
+        "fx-exam-1 and fx-exam-4: cross-exam key distance: "
+        "measured 0 of 60 positions differ, limit at least 40"
+    ]
+    ok, _ = keys_check(
+        [
+            (load_drafted(first), blueprints[0]),
+            (load_drafted(write_exam(tmp_path / "x", blueprints[1])), blueprints[1]),
+        ],
+        True,
+    )
+    assert [v for v in ok if v.rule == "cross-exam key distance"] == []
+
+
+def test_a_bad_key_letter_is_reported(tmp_path: Path, blueprints: list[dict[str, Any]]) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    edit_item(exam, 3, lambda d: d.update(key="E"))
+    violations, _ = keys_check([(load_drafted(exam), blueprints[0])], False)
+    assert [str(v) for v in violations if v.rule == "key letter"] == [
+        "fx-exam-1-q03: key letter: measured 'E', limit one of A, B, C, D"
+    ]
+
+
+def test_cli_subcommands_are_wired(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from apcy.cli import main
+
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "apcy",
+            "blueprint",
+            "check",
+            str(FIXTURES),
+            "--index",
+            str(FIXTURES / "index.yaml"),
+            "--exams",
+            "2",
+        ],
+    )
+    with pytest.raises(SystemExit) as stop:
+        main()
+    assert stop.value.code == 0
+    monkeypatch.setattr("sys.argv", ["apcy", "keys", "check"])
+    with pytest.raises(SystemExit) as stop:
+        main()
+    assert stop.value.code == 2
+
+
+# -- real fixture exam -------------------------------------------------------------------------
+
+
+def blueprint_from_items(exam: Path, template: dict[str, Any]) -> dict[str, Any]:
+    """A blueprint whose slots are read off a drafted exam, with the fixture FRQ plan."""
+    drafted = load_drafted(exam)
+    slots = []
+    for number in sorted(drafted.items):
+        item = drafted.items[number]
+        slots.append(
+            {
+                "number": number,
+                "unit": item["unit"],
+                "topic": item["topic"],
+                "lo": item["lo"],
+                "ek": item["ek"],
+                "skill": item["skill"],
+                "ai_support": item["ai_support"],
+                "stimulus_type": derive_stimulus_type(item, drafted),
+                "set_id": item["set_id"],
+                "difficulty": item["difficulty"],
+                # The item record keeps `fixed`; a slot plans a natural order for it.
+                "option_order": "natural-numeric" if item["option_order"] == "fixed" else "free",
+                "planned_key": item["key"],
+                "fingerprint": item["fingerprint"],
+                "calibration_anchor": item["calibration_anchor"],
+                "cluster": "A3.10" if item["set_id"] else "A3.1",
+            }
+        )
+    return {**copy.deepcopy(template), "exam": "fx-exam-2", "slots": slots}
+
+
+def test_conform_reads_the_a03_fixture_exam(
+    tmp_path: Path, blueprints: list[dict[str, Any]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    exam = Path("exams/fixtures/fx-full")
+    blueprint = blueprint_from_items(exam, blueprints[0])
+    path = tmp_path / "fx-full.yaml"
+    path.write_text(yaml.safe_dump(blueprint, sort_keys=False))
+    args = [str(exam), "--blueprint", str(path)]
+    violations, _ = conform(load_drafted(exam), blueprint, False)
+    # The fixture's placeholder timings add up to more than a real exam's budget; nothing else.
+    assert [v.rule for v in violations] == ["timing budget"]
+    assert blueprint_main(["conform", *args]) == 1
+    blueprint["slots"][4]["skill"] = "2.A" if blueprint["slots"][4]["skill"] != "2.A" else "2.B"
+    blueprint["slots"][5]["planned_key"] = (
+        "D" if blueprint["slots"][5]["planned_key"] != "D" else "A"
+    )
+    path.write_text(yaml.safe_dump(blueprint, sort_keys=False))
+    capsys.readouterr()
+    assert blueprint_main(["conform", *args]) == 1
+    err = capsys.readouterr().err
+    assert "fx-full-q05: slot match (skill)" in err
+    assert "fx-full-q06: slot match (key)" in err
+
+
+# -- review fixes ----------------------------------------------------------------------------------
+
+
+def test_an_undrafted_set_member_keeps_the_set_a_gap(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    blueprint = blueprints[0]
+    members = [s for s in blueprint["slots"] if s["set_id"] == "fx-exam-1-s01"]
+    assert len(members) == 3
+    for slot, key in zip(members, "BDD", strict=True):
+        slot["planned_key"] = key
+    skip = tuple(s["number"] for s in blueprint["slots"] if s["number"] not in (17, 18))
+    exam = write_exam(tmp_path, blueprint, skip=skip)
+    violations, _ = keys_check([(load_drafted(exam), blueprint)], False)
+    assert [v for v in violations if v.rule == "set uniform key"] == []
+    # Drafted in full, a set that really is uniform is still caught.
+    members[0]["planned_key"] = "D"
+    full = write_exam(tmp_path / "full", blueprint)
+    violations, _ = keys_check([(load_drafted(full), blueprint)], False)
+    assert [v.rule for v in violations if v.rule == "set uniform key"] == ["set uniform key"]
+
+
+def test_keys_check_reports_a_question_without_a_slot_before_using_its_key(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0], skip=(60,))
+    stray = (exam / "items" / "q01.yaml").read_text().replace("number: 1\n", "number: 61\n")
+    (exam / "items" / "q61.yaml").write_text(stray.replace("key: ", "key: Z # "))
+    violations, _ = keys_check([(load_drafted(exam), blueprints[0])], False)
+    assert [str(v) for v in violations if "q01" in v.where and v.rule != "key letter"] == [
+        "fx-exam-1-q01: slot match (slot): measured question 61, limit a slot in the blueprint"
+    ]
+    assert [v for v in violations if v.rule == "key letter"] == []
+
+
+def test_conform_catches_a_different_ek_under_the_same_lo(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    slot = blueprints[0]["slots"][0]
+    lo = slot["lo"]
+    other = next(f"{lo}.{n}" for n in (1, 2, 3) if f"{lo}.{n}" not in slot["ek"])
+    edit_item(exam, 1, lambda d: d.update(ek=[other]))
+    found = [m for m in conform_messages(exam, blueprints[0]) if "slot match (ek)" in m]
+    assert found == [
+        f"fx-exam-1-q01: slot match (ek): measured {[other]!r}, "
+        f"limit {sorted(slot['ek'])!r} (slot 1 ek)"
+    ]
+    edit_item(exam, 1, lambda d: d.update(ek=list(reversed(slot["ek"]))))
+    assert not [m for m in conform_messages(exam, blueprints[0]) if "(ek)" in m]
+
+
+def test_numeric_options_on_a_free_slot_are_flagged(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    exam = write_exam(tmp_path, blueprints[0])
+    number = slot_where(blueprints[0], option_order="free")["number"]
+    numeric = {
+        letter: [{"type": "paragraph", "text": t}] for letter, t in zip("ABCD", "4 8 2 6".split())
+    }
+    edit_item(exam, number, lambda d: d.update(options=numeric))
+    label = f"fx-exam-1-q{number:02d}"
+    found = [str(v) for v in conform(load_drafted(exam), blueprints[0], False)[0]]
+    flagged = [m for m in found if label in m and "natural order" in m]
+    assert len(flagged) == 1
+    assert "limit natural-numeric for options that are all numbers" in flagged[0]
+    violations, _ = keys_check([(load_drafted(exam), blueprints[0])], False)
+    assert [v.rule for v in violations if v.where == label] == ["natural order"]
+    words = {
+        letter: [{"type": "paragraph", "text": t}] for letter, t in zip("ABCD", "a b c d".split())
+    }
+    edit_item(exam, number, lambda d: d.update(options=words))
+    assert not [m for m in conform_messages(exam, blueprints[0]) if "natural order" in m]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        [".9", ".10", ".25", ".30"],
+        ["0.9", "0.10", "0.25", "0.30"],
+        [".5", ".25", ".75", ".8"],
+    ],
+)
+def test_leading_decimals_are_read_as_decimals(options: list[str]) -> None:
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+    assert "limit numbers ascending from A to D" in str(found[0])
+
+
+def test_leading_decimals_that_ascend_pass() -> None:
+    assert (
+        natural_order_violations("q", make_item([".1", ".25", ".3", ".9"]), "natural-numeric") == []
+    )
+    assert numeric_value(".9") == (Decimal(".9"),)
+    assert numeric_value(".10") == (Decimal(".10"),)
+
+
+@pytest.mark.parametrize(
+    ("options", "fragment"),
+    [
+        (["1,5", "2,5", "3,5", "4,5"], "ambiguous number '1,5'"),
+        (["10,00", "20", "30", "40"], "ambiguous number '10,00'"),
+        (["10 to 20", "20", "30", "40"], "has 2 numbers"),
+        (["-5", "0", "5", "10"], "signed number '-5'"),
+        (["1 MB", "2 KB", "3 KB", "4 KB"], "mixed units"),
+        (["10", "20", "none", "40"], "option C has no number"),
+    ],
+)
+def test_ambiguous_numeric_options_are_rejected(options: list[str], fragment: str) -> None:
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+    assert fragment in str(found[0])
+
+
+def test_thousands_groups_and_units_are_unambiguous() -> None:
+    assert (
+        natural_order_violations(
+            "q",
+            make_item(["1,024 bytes", "2,048 bytes", "4,096 bytes", "1,048,576 bytes"]),
+            "natural-numeric",
+        )
+        == []
+    )
+    assert numeric_value("1,024") == (1024.0,)
+
+
+def test_numeric_order_preserves_run_boundaries_and_exact_values() -> None:
+    item = make_item(["9", "10", "25", "30"])
+    for blocks in item["options"].values():
+        blocks[0]["text"] = [".", {"em": blocks[0]["text"]}]
+    assert natural_order_violations("q", item, "natural-numeric")
+    large = make_item([str(2**64 + i) for i in range(4)])
+    assert not natural_order_violations("q", large, "natural-numeric")
+    units = make_item(["1 MB", "2 Mb", "3 MB", "4 MB"])
+    assert "mixed units" in str(natural_order_violations("q", units, "natural-numeric")[0])
+
+
+@pytest.mark.parametrize("unit", ["", " milliseconds"])
+def test_alpha_cannot_hide_numeric_options(
+    tmp_path: Path, blueprints: list[dict[str, Any]], unit: str
+) -> None:
+    bp = blueprints[0]
+    number = slot_where(bp, option_order="alpha")["number"]
+    exam = write_exam(tmp_path, bp)
+    edit_item(
+        exam, number, lambda d: d.update(make_item([n + unit for n in ["10", "100", "20", "30"]]))
+    )
+    draft = load_drafted(exam)
+    for found in (conform(draft, bp, False)[0], keys_check([(draft, bp)], False)[0]):
+        assert any(v.rule == "natural order" and "natural-numeric" in str(v) for v in found)

@@ -6,6 +6,7 @@ from pathlib import Path
 from apcy import __version__, dupes
 from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
+from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
@@ -39,6 +40,10 @@ def main() -> None:
         "verify", help="prove computable answer keys with verification hooks"
     )
     verify.add_argument("paths", nargs="+", help="exam directory or directory of exams")
+    blueprint = subparsers.add_parser("blueprint", help="blueprint rules and conformance")
+    blueprint.add_argument("rest", nargs=argparse.REMAINDER)
+    keys = subparsers.add_parser("keys", help="answer-key rules on drafted exams")
+    keys.add_argument("rest", nargs=argparse.REMAINDER)
     arguments = parser.parse_args()
     if arguments.command == "guard":
         raise SystemExit(guard_main())
@@ -55,6 +60,10 @@ def main() -> None:
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":
         raise SystemExit(validate_main(arguments.paths))
+    if arguments.command == "blueprint":
+        raise SystemExit(blueprint_main(arguments.rest))
+    if arguments.command == "keys":
+        raise SystemExit(keys_command(arguments.rest))
     if arguments.command == "verify":
         raise SystemExit(verify_main(arguments.paths))
     if arguments.command == "framework":
