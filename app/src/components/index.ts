@@ -15,4 +15,7 @@ export { SPLIT_RATIO, clampRatio, keyRatio, percentOf, pointerRatio, ratioOf } f
 export type { ForcedState } from './state';
 export { EditorToolbar, EDITOR_FUNCTIONS, EDITOR_ICONS, type EditorFunction, type ToolState } from './EditorToolbar';
 export { SymbolPicker } from './SymbolPicker';
+export { Segmented, type SegmentedOption, type SegmentedProps } from './Segmented';
+export { Tabs, tabIds, tabPanel, type TabItem } from './Tabs';
+export { Disclosure } from './Disclosure';
 export { ResponseEditor, detectPlatform, type EditorEvents, type EditorHandle, type EditorMark, type MountEditor, type Platform, type SaveState } from './ResponseEditor';

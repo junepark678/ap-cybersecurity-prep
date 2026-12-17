@@ -1,0 +1,10 @@
+@layer components {
+  /* Own design (#95): a text control (DEC-11 text action states) with our chevron, turned a quarter when open. */
+  .Disclosure { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 8px 3px 4px; border-radius: var(--focus-radius);
+    color: var(--colour-accent); font-family: var(--font-ui); font-size: var(--type-control); font-weight: var(--weight-bold); line-height: 20px; }
+  .Disclosure__icon { width: 12px; height: 12px; transition: transform 120ms ease-out; }
+  .Disclosure--open .Disclosure__icon { transform: rotate(90deg); }
+  .Disclosure:hover { background: var(--colour-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .Disclosure:active { background: var(--colour-pressed); }
+  @media (prefers-reduced-motion: reduce) { .Disclosure__icon { transition: none; } }
+}
