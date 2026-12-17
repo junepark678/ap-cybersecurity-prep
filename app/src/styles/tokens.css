@@ -122,6 +122,10 @@
     --badge-inset: 13px;                                       /* UI-CHOICE-05 */
     --choice-text-inset: 58px;                                 /* UI-CHOICE-05 */
     --choice-text-end: 16px;                                   /* UI-CHOICE-01, DEC-32 (own design) */
+    --choice-control-gap: 12px;                                /* UI-ELM-02, UI-CHOICE-09 (own design) */
+    --choice-control-reserve: 64px;                            /* DEC-32, UI-ELM-02 (own design) */
+    --strike-thickness: 1px;                                   /* UI-CHOICE-09, UI-ELM-03 (own design) */
+    --strike-overhang: 6px;                                    /* UI-CHOICE-09 (own design) */
     --column-bottom: 56px;                                     /* UI-QCOL-06, DEC-32 (own design) */
     --foot-axis: 38px;                                         /* UI-FOOT-01 */
     --name-inset: 33px;                                        /* UI-FOOT-02 */

@@ -16,9 +16,10 @@ function scroller(element: HTMLElement): HTMLElement | null {
 /**
  * The single-column question screen (#78) for the frame's content band: the question pane in a column 664 px wide,
  * or the band less 32 px each side when that is narrower, centred on the page axis 56 px under the header rule
- * (UI-QCOL-01, UI-QCOL-02, DEC-32). Everything it shows comes from the engine; a choice or a mark is a command, and the
- * storage binding saves the result as it changes (UI-QBAR-08), so the answer is there again after Next and Back or a
- * reload. Each question opens at the top of the band (DEC-40).
+ * (UI-QCOL-01, UI-QCOL-02, DEC-32). Everything it shows comes from the engine; a choice, a mark, a strike or the
+ * eliminator mode is a command, and the storage binding saves the result as it changes (UI-QBAR-08, DEC-36, DEC-37),
+ * so the answer, the mark and the strikes are there again after Next and Back or a reload. Each question opens at the
+ * top of the band (DEC-40).
  */
 export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => questionModel(state, questions));
@@ -38,7 +39,9 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
   };
   return <div class="QuestionColumn" ref={column} key={model.index}>
     <QuestionPane question={model.question} exam={model.exam} selected={model.selected} marked={model.marked}
-      eliminatorMode={model.eliminatorMode} stimulus={model.stimulus} onChoose={choose}
-      onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }} />
+      eliminatorMode={model.eliminatorMode} eliminated={model.eliminated} stimulus={model.stimulus} onChoose={choose}
+      onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }}
+      onEliminator={on => { dispatch({ type: 'setPref', key: 'eliminatorMode', value: on }); }}
+      onEliminate={(option, eliminated) => { dispatch({ type: 'setEliminated', question: number, option, eliminated }); }} />
   </div>;
 }

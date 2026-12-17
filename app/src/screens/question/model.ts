@@ -29,10 +29,12 @@ export interface QuestionModel {
   question: Question;
   /** The stored answer, or null for a blank (DEC-33). */
   selected: OptionId | null;
-  /** Mark for Review (UI-QBAR-04); its navigator and review states belong to B2.2 and B1.5. */
+  /** Mark for Review (UI-QBAR-04, DEC-37); the navigator and the review page draw the same mark (#80). */
   marked: boolean;
-  /** Option Eliminator mode (UI-QBAR-06, DEC-36); drawn here, operated from B2.2. */
+  /** Option Eliminator mode (UI-QBAR-06, DEC-36): one switch for Section I, kept across questions. */
   eliminatorMode: boolean;
+  /** This question's struck choices (UI-QBAR-07, UI-CHOICE-09, DEC-35), in the order A to D. */
+  eliminated: readonly OptionId[];
   /**
    * Content drawn above the stem in the single column: a question's own inline stimulus ("single stacks them",
    * docs/contracts.md), or, until the split layout of B1.4 draws it beside the question, a set's shared stimulus.
@@ -63,6 +65,7 @@ export function questionModel(state: Readonly<EngineState>, questions: QuestionP
     selected: answer?.selected ?? null,
     marked: answer?.marked ?? false,
     eliminatorMode: attempt.prefs.eliminatorMode,
+    eliminated: OPTION_IDS.filter(option => answer?.eliminated.includes(option)),
     stimulus: stackedStimulus(question, questions),
   };
 }

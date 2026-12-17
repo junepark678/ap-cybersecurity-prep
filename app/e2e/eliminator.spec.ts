@@ -1,0 +1,541 @@
+import type { Locator, Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
+import { questionPackage, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { REQUIRED_VIEWPORTS } from './viewports.ts';
+import { TOKENS } from '../src/styles/tokens.ts';
+import { t, text } from '../src/text/catalogue.ts';
+
+/**
+ * The option eliminator and Mark for Review of #83 in the built app, over HTTP in both browsers (ADR 0002 section 7).
+ * The sitting is written by the real engine and seeded into storage; the toggle, every strike, Undo and mark go through
+ * the engine and are read back from what the app stored. Measured and decided values come from specs/ui through the
+ * requirement helpers, so each assertion carries its requirement id. Geometry is asserted at the 1909×951 shell
+ * reference viewport at device scale 1; each named state is also captured at the three required viewports.
+ */
+const SHELL = { width: 1909, height: 951 } as const;
+const TOTAL = questionPackage().section1.questions.length;
+const LETTERS = ['A', 'B', 'C', 'D'] as const;
+test.use({ deviceScaleFactor: 1 });
+
+type Viewport = { width: number; height: number };
+const name = (viewport: Viewport) => `${viewport.width}x${viewport.height}`;
+
+const view = (page: Page) => ({
+  content: page.locator('.ExamFrame__content'),
+  column: page.locator('.QuestionColumn'),
+  pane: page.locator('.QuestionPane'),
+  bar: page.locator('.QuestionBar'),
+  number: page.locator('.QuestionBar__number'),
+  mark: page.locator('.QuestionBar__mark .TextButton'),
+  markIcon: page.locator('.QuestionBar__mark .Icon'),
+  markLabel: page.locator('.QuestionBar__mark .TextButton__label'),
+  toggle: page.locator('.QuestionBar__eliminator .IconButton'),
+  toggleIcon: page.locator('.QuestionBar__eliminator .IconButton .Icon'),
+  choice: (letter: string) => page.locator(`.Choice[data-option="${letter}"]`),
+  badge: (letter: string) => page.locator(`.Choice[data-option="${letter}"] .Choice__badge`),
+  blocks: (letter: string) => page.locator(`.Choice[data-option="${letter}"] .Choice__text .Blocks`),
+  run: (letter: string) => page.locator(`.Choice[data-option="${letter}"] [data-apcy-o="0"]`).first(),
+  strike: (letter: string) => page.locator(`.ChoiceRow[data-row="${letter}"] .ChoiceRow__strike`),
+  controls: page.locator('.ChoiceControl'),
+  control: (letter: string) => page.locator(`.ChoiceControl[data-control="${letter}"]`),
+  position: page.locator('.ExamFrame__foot .Pill--question'),
+  next: page.getByRole('button', { name: text.next, exact: true }),
+  back: page.getByRole('button', { name: text.back, exact: true }),
+  navigator: page.getByRole('dialog', { name: 'Section I Questions' }),
+  navCell: (n: number) => page.locator(`.Navigator .QuestionCell[data-index="${n - 1}"]`),
+  goToReview: page.locator('.Navigator__foot .Pill'),
+  reviewCell: (n: number) => page.locator(`.ReviewCard .QuestionCell[data-index="${n - 1}"]`),
+});
+
+const ID = 'e2e-eliminator';
+async function openQuestion(page: Page, appUrl: string, viewport: Viewport = SHELL, sitting: SittingOptions = {}) {
+  await page.setViewportSize(viewport);
+  await seedSitting(page, sittingRecord({ id: ID, ...sitting }));
+  await page.goto(appUrl);
+  await expect(page.locator('.QuestionPane')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  return view(page);
+}
+/** What the app has saved; ordinary edits are coalesced over 250 ms (ADR 0001 section 5), so poll. */
+const savedQuestion = (page: Page, number: number) => expect.poll(async () => (await storedRecord(page, ID))!.attempt!.questions[number], { timeout: 2_000 });
+const savedMode = (page: Page) => expect.poll(async () => (await storedRecord(page, ID))!.attempt!.prefs.eliminatorMode, { timeout: 2_000 });
+const css = (locator: Locator, property: string) => locator.evaluate((element, key) => getComputedStyle(element).getPropertyValue(key), property);
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map(index => Number.parseInt(hex.slice(index, index + 2), 16)).join(', ')})`;
+const token = (name: string) => TOKENS.find(entry => entry.name === name)!.value;
+const px = (name: string) => Number.parseFloat(token(name));
+const centreY = (box: Box) => box.y + box.height / 2;
+const bottom = (box: Box) => box.y + box.height;
+const right = (box: Box) => box.x + box.width;
+const overlaps = (a: Box, b: Box) => a.x < right(b) && b.x < right(a) && a.y < bottom(b) && b.y < bottom(a);
+/** The pointer away from every choice and control, so no hover state is drawn. */
+const rest = (page: Page) => page.mouse.move(5, 300);
+
+/** Every box, badge and first text run of the four choices: what must not move. */
+const layout = (page: Page) => Promise.all(LETTERS.flatMap(letter => [view(page).choice(letter), view(page).badge(letter), view(page).run(letter)]).map(measure));
+function expectSameLayout(before: Box[], after: Box[], what: string) {
+  after.forEach((box, index) => {
+    for (const key of ['x', 'y', 'width', 'height'] as const) expect(Math.abs(box[key] - before[index][key]), `${what}: box ${index} ${key}`).toBeLessThanOrEqual(0.5);
+  });
+}
+/** The colours that make up a choice's appearance. */
+const look = async (page: Page, letter: string) => {
+  const v = view(page);
+  return {
+    border: await Promise.all(['top', 'right', 'bottom', 'left'].map(side => css(v.choice(letter), `border-${side}-color`))),
+    borderWidth: await css(v.choice(letter), 'border-top-width'),
+    fill: await css(v.choice(letter), 'background-color'),
+    badgeBorder: await css(v.badge(letter), 'border-top-color'),
+    badgeFill: await css(v.badge(letter), 'background-color'),
+    badgeLetter: await css(v.badge(letter), 'color'),
+    text: await css(v.blocks(letter), 'color'),
+    runText: await css(v.run(letter), 'color'),
+    strikes: await v.strike(letter).count(),
+  };
+};
+
+test.describe('option eliminator at the 1909×951 shell reference viewport', () => {
+  test('toggling the mode shows and hides the per-choice controls without moving the choice boxes', {
+    tag: ['@UI-ELM-01', '@UI-ELM-02', '@UI-QBAR-06', '@UI-CHOICE-09', '@DEC-36', '@DEC-12', '@UI-CHOICE-01'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await openQuestion(page, appUrl);
+    await rest(page);
+    const before = await layout(page);
+    await checkRequirement('DEC-36', async () => {
+      await expect(v.toggle, 'the mode starts off').toHaveAttribute('aria-pressed', 'false');
+      await expect(v.controls).toHaveCount(0);
+    });
+    await shot('mode-off', 'viewport');
+
+    await v.toggle.click();
+    await rest(page);
+    await checkRequirement('UI-ELM-01', async () => {
+      await expect(v.toggle).toHaveAttribute('aria-pressed', 'true');
+      await expect(v.controls).toHaveCount(4);
+      expectSameLayout(before, await layout(page), 'mode on');
+    });
+    await checkRequirement('UI-ELM-02', async () => {
+      for (const letter of LETTERS) {
+        const [box, control] = [await measure(v.choice(letter)), await measure(v.control(letter))];
+        await expect(v.control(letter)).toBeVisible();
+        await expect(v.control(letter)).toHaveAccessibleName(t('eliminateChoice', { letter }));
+        expect(overlaps(box, control), `${letter}: the control is outside the box`).toBe(false);
+        expect(Math.abs(control.x - right(box) - px('--choice-control-gap')), `${letter}: ${token('--choice-control-gap')} right of the box`).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(centreY(control) - centreY(box)), `${letter}: centred on the row`).toBeLessThanOrEqual(0.5);
+        expect(right(control) - right(box), `${letter}: inside the reserved room`).toBeLessThanOrEqual(px('--choice-control-reserve'));
+      }
+    });
+    await checkRequirement('UI-CHOICE-09', async () => {
+      // Not eliminated: our own icon button, drawn from our strike icon.
+      for (const letter of LETTERS) {
+        await expect(v.control(letter).locator('svg.Icon--strike')).toHaveCount(1);
+        await expect(v.control(letter)).toHaveText('');
+      }
+    });
+    await checkRequirement('DEC-36', () => savedMode(page).toBe(true));
+    await shot('mode-on', 'viewport');
+
+    await v.toggle.click();
+    await rest(page);
+    await checkRequirement('UI-ELM-01', async () => {
+      await expect(v.toggle).toHaveAttribute('aria-pressed', 'false');
+      await expect(v.controls).toHaveCount(0);
+      expectSameLayout(before, await layout(page), 'mode off again');
+    });
+    await checkRequirement('DEC-36', () => savedMode(page).toBe(false));
+  });
+
+  test('the toggle keeps its 28 × 26 px size; off is outlined white, on is solid blue-violet with a white icon', {
+    tag: ['@UI-QBAR-06', '@DEC-11'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await openQuestion(page, appUrl);
+    await rest(page);
+    await expectBox(v.toggle, 'UI-QBAR-06');
+    await checkRequirement('UI-QBAR-06', async () => {
+      expect(await css(v.toggle, 'background-color'), 'off: white interior').toBe(rgb('#ffffff'));
+      expect(await css(v.toggle, 'border-top-color'), 'off: thin dark-grey border').toBe(rgb(token('--colour-choice-border')));
+      expect(await css(v.toggle, 'border-top-width')).toBe('1px');
+      expect(await css(v.toggleIcon, 'color'), 'off: near-black icon').toBe(rgb(token('--colour-ink')));
+    });
+    const off = await measure(v.toggle);
+    await v.toggle.click();
+    await rest(page);
+    await expectBox(v.toggle, 'UI-QBAR-06');
+    await checkRequirement('UI-QBAR-06', async () => {
+      // On: the solid blue-violet the shell spec records (about #4356a6), with a white icon.
+      expect(token('--colour-eliminator-on')).toBe('#4356a6');
+      expect(await css(v.toggle, 'background-color')).toBe(rgb('#4356a6'));
+      expect(await css(v.toggle, 'border-top-color')).toBe(rgb('#4356a6'));
+      expect(await css(v.toggleIcon, 'color'), 'on: white icon').toBe(rgb('#ffffff'));
+      const on = await measure(v.toggle);
+      for (const key of ['x', 'y', 'width', 'height'] as const) expect(Math.abs(on[key] - off[key]), `the toggle keeps its ${key}`).toBeLessThanOrEqual(0.5);
+    });
+    // DEC-11: the on toggle is an active icon toggle (8% black over its base on hover).
+    await v.toggle.hover();
+    await checkRequirement('DEC-11', async () => {
+      expect(await css(v.toggle, 'background-image')).toContain('linear-gradient');
+      expect(await css(v.toggle, 'background-color')).toBe(rgb('#4356a6'));
+    });
+    await rest(page);
+    await shot('toggle-on', v.bar);
+  });
+
+  test('eliminating B then undoing restores its default appearance; the strike survives Next, Back and a reload', {
+    tag: ['@UI-CHOICE-09', '@UI-ELM-03', '@UI-QBAR-07', '@UI-ELM-07', '@DEC-36', '@UI-CHOICE-01'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await openQuestion(page, appUrl);
+    await rest(page);
+    const before = await layout(page);
+    const idle = await look(page, 'B');
+    await v.toggle.click();
+    await v.control('B').click();
+    await rest(page);
+
+    // UI-CHOICE-09: border, badge and text light grey (about #bfbcbc).
+    for (const side of ['top', 'right', 'bottom', 'left']) await expectStyle(v.choice('B'), `border-${side}-color`, 'UI-CHOICE-09');
+    await expectStyle(v.badge('B'), 'border-top-color', 'UI-CHOICE-09');
+    await expectStyle(v.badge('B'), 'color', 'UI-CHOICE-09');
+    await expectStyle(v.blocks('B'), 'color', 'UI-CHOICE-09');
+    await expectStyle(v.run('B'), 'color', 'UI-CHOICE-09');
+    await checkRequirement('UI-CHOICE-09', async () => {
+      // The box keeps its size, 1 px border and white fill; the other choices keep their own look.
+      expect(await css(v.choice('B'), 'border-top-width')).toBe('1px');
+      expect(await css(v.choice('B'), 'background-color')).toBe(rgb('#ffffff'));
+      expect(await css(v.badge('B'), 'background-color')).toBe(rgb('#ffffff'));
+      for (const other of ['A', 'C', 'D']) expect(await look(page, other)).toEqual({ ...idle, strikes: 0 });
+      // A thin near-black line across the middle of the row, from just left of the box to just right of it.
+      const [box, line] = [await measure(v.choice('B')), await measure(v.strike('B'))];
+      expect(line.height, 'the strike is thin').toBeLessThanOrEqual(2);
+      expect(line.height).toBeCloseTo(px('--strike-thickness'), 1);
+      expect(await css(v.strike('B'), 'background-color'), 'near-black').toBe(rgb(token('--colour-ink')));
+      expect(Math.abs(centreY(line) - centreY(box)), 'across the middle of the row').toBeLessThanOrEqual(0.5);
+      expect(line.x, 'starts just left of the box').toBeLessThan(box.x);
+      expect(box.x - line.x).toBeLessThanOrEqual(px('--strike-overhang') + 0.5);
+      expect(right(line), 'ends just right of the box').toBeGreaterThan(right(box));
+      expect(right(line) - right(box)).toBeLessThanOrEqual(px('--strike-overhang') + 0.5);
+      // The line lies over the badge and the text, under the Undo control.
+      expect(overlaps(line, await measure(v.badge('B')))).toBe(true);
+      expect(overlaps(line, await measure(v.control('B')))).toBe(false);
+      expectSameLayout(before, await layout(page), 'after the strike');
+    });
+    await checkRequirement('UI-ELM-03', async () => {
+      // The right-hand control becomes the bold underlined text Undo; the radio is described as eliminated.
+      await expect(v.control('B')).toHaveText(text.undo);
+      await expect(v.control('B')).toHaveAccessibleName(t('undoElimination', { letter: 'B' }));
+      expect(await css(v.control('B'), 'font-weight')).toBe('700');
+      expect(await css(v.control('B'), 'text-decoration-line')).toBe('underline');
+      await expect(v.choice('B')).toHaveAccessibleDescription(text.choiceEliminated);
+      await expect(v.choice('B')).toHaveAttribute('aria-checked', 'false');
+      for (const other of ['A', 'C', 'D']) await expect(v.control(other)).toHaveAccessibleName(t('eliminateChoice', { letter: other }));
+    });
+    await shot('one-eliminated', 'viewport');
+    await checkRequirement('UI-QBAR-07', () => savedQuestion(page, 1).toMatchObject({ eliminated: ['B'], selected: null }));
+
+    // UI-QBAR-07, UI-ELM-07, DEC-36: the strike stays with question 1; the mode stays on for the section.
+    await checkRequirement('UI-ELM-07', async () => {
+      await v.next.click();
+      await expect(v.number).toHaveText('2');
+      await expect(page.locator('.Choice--eliminated'), 'question 2 has no strike').toHaveCount(0);
+      await expect(v.toggle).toHaveAttribute('aria-pressed', 'true');
+      await expect(v.controls).toHaveCount(4);
+      await v.back.click();
+      await expect(v.number).toHaveText('1');
+      await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
+      await expect(v.strike('B')).toHaveCount(1);
+      await page.reload();
+      await expect(v.pane).toBeVisible();
+      await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
+      await expect(v.control('B')).toHaveText(text.undo);
+    });
+    await checkRequirement('DEC-36', async () => {
+      await expect(v.toggle, 'the mode survives a reload').toHaveAttribute('aria-pressed', 'true');
+      // Turning the mode off hides the controls and keeps the strike.
+      await v.toggle.click();
+      await expect(v.controls).toHaveCount(0);
+      await expect(v.strike('B')).toHaveCount(1);
+      await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
+      await v.toggle.click();
+    });
+
+    // Undo restores the default appearance exactly.
+    await v.control('B').click();
+    await rest(page);
+    await checkRequirement('UI-ELM-03', async () => {
+      expect(await look(page, 'B'), 'restored: the default appearance').toEqual(idle);
+      await expect(v.strike('B')).toHaveCount(0);
+      await expect(v.control('B')).toHaveAccessibleName(t('eliminateChoice', { letter: 'B' }));
+      await expect(v.choice('B')).toHaveAccessibleDescription('');
+      expectSameLayout(before, await layout(page), 'after Undo');
+      await savedQuestion(page, 1).toMatchObject({ eliminated: [], selected: null });
+    });
+    await shot('restored', 'viewport');
+  });
+
+  test('selecting an eliminated choice restores and selects it in one action', {
+    tag: ['@DEC-35', '@UI-CHOICE-10', '@UI-ELM-05'],
+  }, async ({ page, appUrl }) => {
+    const v = await openQuestion(page, appUrl);
+    await v.toggle.click();
+    await v.control('B').click();
+    await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
+    await checkRequirement('DEC-35', async () => {
+      // A press on the struck box (through the line, which lets it pass) chooses it.
+      const line = await measure(v.strike('B'));
+      await page.mouse.click(line.x + 200, line.y);
+      await expect(v.choice('B')).toHaveAttribute('aria-checked', 'true');
+      await expect(v.choice('B')).not.toHaveClass(/Choice--eliminated/);
+      await expect(v.strike('B')).toHaveCount(0);
+      await expect(v.control('B')).toHaveAccessibleName(t('eliminateChoice', { letter: 'B' }));
+      await savedQuestion(page, 1).toMatchObject({ selected: 'B', eliminated: [] });
+    });
+    await checkRequirement('UI-CHOICE-10', async () => {
+      // The keyboard does the same: strike D, then Space on D restores and selects it, replacing B.
+      await v.control('D').click();
+      await v.choice('D').focus();
+      await page.keyboard.press('Space');
+      await expect(v.choice('D')).toHaveAttribute('aria-checked', 'true');
+      await expect(v.choice('B')).toHaveAttribute('aria-checked', 'false');
+      await expect(page.locator('.Choice--eliminated')).toHaveCount(0);
+      await savedQuestion(page, 1).toMatchObject({ selected: 'D', eliminated: [] });
+    });
+    await checkRequirement('UI-ELM-05', () => expect(page.getByRole('radio', { checked: true })).toHaveCount(1));
+  });
+
+  test('eliminating the selected choice clears the answer; striking another choice leaves it', {
+    tag: ['@DEC-35', '@UI-CHOICE-10', '@UI-ELM-04', '@UI-ELM-05', '@UI-CHOICE-09'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await openQuestion(page, appUrl);
+    await v.choice('C').click();
+    await v.toggle.click();
+    await checkRequirement('DEC-35', async () => {
+      await v.control('C').click();
+      await expect(v.choice('C')).toHaveAttribute('aria-checked', 'false');
+      await expect(v.choice('C')).toHaveClass(/Choice--eliminated/);
+      await expect(page.getByRole('radio', { checked: true }), 'a choice cannot be both selected and eliminated').toHaveCount(0);
+      await savedQuestion(page, 1).toMatchObject({ selected: null, eliminated: ['C'] });
+    });
+    await checkRequirement('UI-ELM-04', async () => {
+      // Striking another choice, or Undo on it, leaves the answer unchanged.
+      await v.choice('D').click();
+      await v.control('B').click();
+      await expect(v.choice('D')).toHaveAttribute('aria-checked', 'true');
+      // Stored in the order struck (the view draws them in A to D order).
+      await savedQuestion(page, 1).toMatchObject({ selected: 'D', eliminated: ['C', 'B'] });
+      await v.control('C').click();
+      await expect(v.choice('D')).toHaveAttribute('aria-checked', 'true');
+      await savedQuestion(page, 1).toMatchObject({ selected: 'D', eliminated: ['B'] });
+    });
+    await rest(page);
+    // Eliminated B beside selected D: the struck look and the selected look side by side.
+    await expectStyle(v.choice('B'), 'border-top-color', 'UI-CHOICE-09');
+    await expectStyle(v.choice('D'), 'border-top-width', 'UI-CHOICE-06');
+    await checkRequirement('UI-CHOICE-09', async () => {
+      expect(await css(v.choice('D'), 'border-top-color')).toBe(rgb('#006abd'));
+      expect(await css(v.badge('D'), 'background-color')).toBe(rgb('#006abd'));
+      await expect(v.strike('D')).toHaveCount(0);
+      await expect(v.strike('B')).toHaveCount(1);
+    });
+    await shot('eliminated-and-selected', 'viewport');
+    await checkRequirement('UI-ELM-05', async () => {
+      // All four may be struck; the last one struck is the selected D, which clears the answer.
+      for (const letter of ['A', 'C', 'D']) await v.control(letter).click();
+      await expect(page.locator('.Choice--eliminated')).toHaveCount(4);
+      await savedQuestion(page, 1).toMatchObject({ selected: null, eliminated: ['B', 'A', 'C', 'D'] });
+    });
+  });
+
+  test('each outer control is its own keyboard stop with the ring; Enter and Space act on it alone', {
+    tag: ['@DEC-12', '@DEC-10', '@UI-FOCUS-01', '@UI-QBAR-06', '@UI-CHOICE-09'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await openQuestion(page, appUrl);
+    const radio = (letter: string) => page.getByRole('radio', { name: new RegExp(`^${letter} `) });
+    await checkRequirement('DEC-12', async () => {
+      await v.mark.focus();
+      await page.keyboard.press('Tab');
+      await expect(v.toggle).toBeFocused();
+      await page.keyboard.press('Space');
+      await expect(v.toggle).toHaveAttribute('aria-pressed', 'true');
+      await expect(v.toggle, 'the toggle keeps focus').toBeFocused();
+      // Tab order: the choice group (one stop), then each row's control in row order, then the footer.
+      await page.keyboard.press('Tab');
+      await expect(radio('A')).toBeFocused();
+      for (const letter of LETTERS) {
+        await page.keyboard.press('Tab');
+        await expect(v.control(letter)).toBeFocused();
+      }
+      await page.keyboard.press('Tab');
+      await expect(v.position).toBeFocused();
+      // Enter on B's control strikes B only: no answer, and focus stays on the same control, which now reads Undo.
+      await v.control('B').focus();
+      await page.keyboard.press('Enter');
+      await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
+      await expect(v.control('B')).toHaveText(text.undo);
+      await expect(v.control('B')).toBeFocused();
+      await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
+    });
+    await checkRequirement('DEC-10', async () => {
+      expect(await v.control('B').evaluate(element => element.matches(':focus-visible'))).toBe(true);
+      expect(await css(v.control('B'), 'outline-style')).toBe('solid');
+      expect(await css(v.control('B'), 'outline-width')).toBe('3px');
+    });
+    await expectStyle(v.control('B'), 'outline-color', 'UI-FOCUS-01');
+    await shot('undo-focused', 'viewport');
+    await checkRequirement('DEC-12', async () => {
+      // Space on Undo restores B, still without choosing it; focus stays on the control.
+      await page.keyboard.press('Space');
+      await expect(v.choice('B')).not.toHaveClass(/Choice--eliminated/);
+      await expect(v.control('B')).toBeFocused();
+      await expect(v.control('B')).toHaveAccessibleName(t('eliminateChoice', { letter: 'B' }));
+      await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
+      await savedQuestion(page, 1).toMatchObject({ selected: null, eliminated: [] });
+      // The toggle takes the ring too.
+      await v.toggle.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(v.toggle).toBeFocused();
+      expect(await css(v.toggle, 'outline-width')).toBe('3px');
+    });
+    await expectStyle(v.toggle, 'outline-color', 'UI-FOCUS-01');
+  });
+
+  test('in a narrow question pane the column keeps room for the outer controls', {
+    tag: ['@DEC-32', '@UI-ELM-02', '@UI-CHOICE-09'],
+  }, async ({ page, appUrl, shot }) => {
+    // The split layout (#79) puts this pane in half of the band; narrow the band to a half pane at the 960 px floor.
+    const v = await openQuestion(page, appUrl, { width: 960, height: 540 });
+    await v.content.evaluate(element => { (element as HTMLElement).style.width = '470px'; });
+    await rest(page);
+    // The column's containing box: the column plus its two used (auto, centring) margins.
+    const container = await v.column.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      const [left, right] = [Number.parseFloat(style.marginLeft), Number.parseFloat(style.marginRight)];
+      return { x: box.x - left, width: box.width + left + right, left, right };
+    });
+    const before = await layout(page);
+    await v.toggle.click();
+    await v.control('B').click();
+    await rest(page);
+    await checkRequirement('DEC-32', async () => {
+      const column = await measure(v.column);
+      const reserve = px('--choice-control-reserve'), gutter = px('--column-gutter');
+      expect(container.width, 'a half pane, far narrower than the 664 px column plus its room').toBeLessThan(664 + 2 * gutter + reserve);
+      expect(column.width, 'the column gives up the gutters and the reserve').toBeCloseTo(container.width - 2 * gutter - reserve, 0);
+      expect(Math.abs(container.left - container.right), 'still centred').toBeLessThanOrEqual(0.5);
+      expectSameLayout(before, await layout(page), 'narrow pane, mode on and B struck');
+      for (const letter of LETTERS) {
+        const control = await measure(v.control(letter));
+        expect(right(control), `${letter}: the control stays inside the pane`).toBeLessThanOrEqual(container.x + container.width);
+        expect(overlaps(control, await measure(v.choice(letter)))).toBe(false);
+      }
+      expect(await v.content.evaluate(element => element.scrollWidth <= element.clientWidth), 'no sideways scroll in the pane').toBe(true);
+    });
+    await expectNoHorizontalOverflow(page);
+    await shot('narrow-pane-mode-on', 'viewport');
+  });
+});
+
+test.describe('Mark for Review', () => {
+  test('marking question 5 shows the mark in the navigator and the review grid; unmarking removes it', {
+    tag: ['@UI-QBAR-04', '@UI-QBAR-05', '@UI-MRK-01', '@UI-MRK-02', '@UI-MRK-03', '@DEC-37', '@UI-NAV-08', '@DEC-42', '@DEC-45', '@UI-REVIEW-05'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await openQuestion(page, appUrl, SHELL, { index: 4 });
+    await expect(v.number).toHaveText('5');
+    await checkRequirement('UI-MRK-01', async () => {
+      // Unmarked: the outline bookmark in near-black and a regular label.
+      await expect(v.mark).toHaveAttribute('aria-pressed', 'false');
+      expect(await css(v.markLabel, 'font-weight')).toBe('400');
+      expect(await css(v.markIcon, 'color')).toBe(rgb(token('--colour-ink')));
+      expect(await v.markIcon.evaluate(element => element.classList.contains('Icon--filled'))).toBe(false);
+    });
+    await v.mark.click();
+    await rest(page);
+    await expectStyle(v.markIcon, 'color', 'UI-QBAR-05');
+    await expectStyle(v.markIcon, 'color', 'UI-MRK-02');
+    await expectBox(v.markIcon, 'UI-QBAR-04');
+    await checkRequirement('UI-QBAR-04', async () => {
+      await expect(v.mark).toHaveAttribute('aria-pressed', 'true');
+      expect(await css(v.markLabel, 'font-weight'), 'bold label when marked').toBe('700');
+      expect(await v.markIcon.evaluate(element => element.classList.contains('Icon--filled')), 'filled bookmark').toBe(true);
+      // The fill paints the bookmark shape in the marked red.
+      expect(await v.markIcon.locator('.Icon__fill').evaluate(element => getComputedStyle(element).fill)).toBe(rgb(token('--colour-mark')));
+    });
+    await checkRequirement('UI-MRK-03', () => savedQuestion(page, 5).toMatchObject({ marked: true, selected: null }));
+    await shot('marked', 'viewport');
+
+    // The navigator shows the mark on cell 5 (DEC-42: our corner triangle in #bf2b3f).
+    await v.position.click();
+    await expect(v.navigator).toBeVisible();
+    await rest(page);
+    await checkRequirement('DEC-42', async () => {
+      await expect(v.navCell(5)).toHaveClass(/QuestionCell--marked/);
+      await expect(v.navCell(5).locator('.QuestionCell__mark')).toBeVisible();
+      expect(await css(v.navCell(5).locator('.QuestionCell__mark'), 'color')).toBe(rgb('#bf2b3f'));
+      await expect(v.navCell(5)).toHaveAccessibleName(new RegExp(`${text.cellMarked}`));
+      await expect(page.locator('.Navigator .QuestionCell--marked')).toHaveCount(1);
+    });
+    await expectBox(v.navCell(5).locator('.QuestionCell__mark'), 'UI-NAV-08');
+    await shot('marked-navigator', 'viewport');
+    // The review grid shows it too.
+    await v.goToReview.click();
+    await expect(page.locator('.ReviewPage')).toBeVisible();
+    await checkRequirement('DEC-45', async () => {
+      await expect(v.reviewCell(5)).toHaveClass(/QuestionCell--marked/);
+      await expect(v.reviewCell(5).locator('.QuestionCell__mark')).toBeVisible();
+      await expect(page.locator('.ReviewCard .QuestionCell--marked')).toHaveCount(1);
+      await expect(page.locator('.ReviewCard .QuestionCell')).toHaveCount(TOTAL);
+    });
+    await shot('marked-review', 'viewport');
+
+    // Back to question 5 from the review grid, survive a reload, then unmark.
+    await checkRequirement('UI-REVIEW-05', async () => {
+      await v.reviewCell(5).click();
+      await expect(v.number).toHaveText('5');
+    });
+    await page.reload();
+    await expect(v.pane).toBeVisible();
+    await checkRequirement('DEC-37', async () => {
+      await expect(v.mark, 'the mark survives a reload').toHaveAttribute('aria-pressed', 'true');
+      await v.mark.click();
+      await expect(v.mark).toHaveAttribute('aria-pressed', 'false');
+      await savedQuestion(page, 5).toMatchObject({ marked: false });
+      await v.position.click();
+      await expect(v.navigator).toBeVisible();
+      await expect(v.navCell(5)).not.toHaveClass(/QuestionCell--marked/);
+      await expect(page.locator('.Navigator .QuestionCell__mark')).toHaveCount(0);
+      await v.goToReview.click();
+      await expect(page.locator('.ReviewPage')).toBeVisible();
+      await expect(v.reviewCell(5)).not.toHaveClass(/QuestionCell--marked/);
+      await expect(page.locator('.ReviewCard .QuestionCell__mark')).toHaveCount(0);
+    });
+    await shot('unmarked-review', 'viewport');
+  });
+});
+
+for (const viewport of REQUIRED_VIEWPORTS) {
+  test(`screenshots of mode off, mode on, one eliminated, eliminated plus another selected and marked at ${name(viewport)}`, {
+    tag: ['@UI-ELM-01', '@UI-CHOICE-09', '@UI-QBAR-04', '@DEC-32'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await openQuestion(page, appUrl, viewport);
+    await rest(page);
+    await shot(`mode-off-${name(viewport)}`, 'viewport');
+    await v.toggle.click();
+    await rest(page);
+    await shot(`mode-on-${name(viewport)}`, 'viewport');
+    await v.control('B').click();
+    await rest(page);
+    await shot(`one-eliminated-${name(viewport)}`, 'viewport');
+    await v.choice('D').click();
+    await rest(page);
+    await expect(v.choice('D')).toHaveAttribute('aria-checked', 'true');
+    await shot(`eliminated-and-selected-${name(viewport)}`, 'viewport');
+    await v.mark.click();
+    await rest(page);
+    await expect(v.mark).toHaveAttribute('aria-pressed', 'true');
+    await shot(`marked-${name(viewport)}`, 'viewport');
+    await checkRequirement('DEC-32', async () => {
+      await expectNoHorizontalOverflow(page);
+      for (const letter of LETTERS) expect(right(await measure(v.control(letter)))).toBeLessThanOrEqual(viewport.width);
+    });
+  });
+}

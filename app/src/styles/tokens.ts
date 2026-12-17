@@ -152,6 +152,10 @@ export const TOKENS: Token[] = [
   { name: '--badge-inset', value: px(13), ids: ['UI-CHOICE-05'], note: 'Badge from the box edge' },
   { name: '--choice-text-inset', value: px(58), ids: ['UI-CHOICE-05'], note: 'Choice text from the box edge' },
   { name: '--choice-text-end', value: px(16), ids: ['UI-CHOICE-01', 'DEC-32'], note: 'Choice text to the box right edge, where long text wraps', own: true },
+  { name: '--choice-control-gap', value: px(12), ids: ['UI-ELM-02', 'UI-CHOICE-09'], note: 'Choice box right edge to its outer eliminate or Undo control', own: true },
+  { name: '--choice-control-reserve', value: px(64), ids: ['DEC-32', 'UI-ELM-02'], note: 'Room kept beside a narrow column for the outer control: the gap and the widest control, Undo', own: true },
+  { name: '--strike-thickness', value: px(1), ids: ['UI-CHOICE-09', 'UI-ELM-03'], note: 'The thin line across an eliminated row', own: true },
+  { name: '--strike-overhang', value: px(6), ids: ['UI-CHOICE-09'], note: 'How far the strike line runs past each side of the box', own: true },
   { name: '--column-bottom', value: px(56), ids: ['UI-QCOL-06', 'DEC-32'], note: 'Space under the last choice before the band ends (the column top space again)', own: true },
 
   // -------------------------------------------------------------------------------------------- footer

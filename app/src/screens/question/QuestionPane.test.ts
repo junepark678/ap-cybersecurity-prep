@@ -73,11 +73,99 @@ describe('the question pane (#78)', () => {
     expect(calls).toEqual([true, false]);
   });
 
-  it('draws the Option Eliminator toggle in its state, inert until B2.2 (UI-QBAR-06)', () => {
+  it('draws the Option Eliminator toggle in its state and asks for the other mode (UI-QBAR-06, DEC-36)', () => {
     const toggle = (tree: unknown) => nodes(tree).find(node => node.props?.['aria-label'] === text.optionEliminator)!;
     expect(toggle(pane()).props['aria-pressed']).toBe(false);
     expect(toggle(pane({ eliminatorMode: true })).props['aria-pressed']).toBe(true);
-    expect(() => toggle(pane()).props.onClick(new Event('click'))).not.toThrow();
+    expect(toggle(pane({ eliminatorMode: true })).props.class).toContain('IconButton--on');
+    expect(() => toggle(pane()).props.onClick(new Event('click')), 'inert without a handler').not.toThrow();
+    const asked: boolean[] = [];
+    toggle(pane({ onEliminator: on => { asked.push(on); } })).props.onClick(new Event('click'));
+    toggle(pane({ eliminatorMode: true, onEliminator: on => { asked.push(on); } })).props.onClick(new Event('click'));
+    expect(asked).toEqual([true, false]);
+  });
+
+  it('passes the struck choices and the mode down to the choices (#83)', () => {
+    const tree = pane({ eliminatorMode: true, eliminated: ['C'], onEliminate: () => {} });
+    expect(radios(tree).map(radio => radio.props.class)).toEqual(['Choice', 'Choice', 'Choice Choice--eliminated', 'Choice']);
+    expect(controls(tree)).toHaveLength(4);
+  });
+});
+
+const controls = (tree: unknown) => nodes(tree).filter(node => node.type === 'button' && node.props?.['data-control']);
+const rows = (tree: unknown) => byClass(tree, 'ChoiceRow');
+
+describe('the option eliminator on the choices (#83)', () => {
+  it('shows no outer control while the mode is off, and one per row while it is on (UI-ELM-01, UI-ELM-02)', () => {
+    expect(controls(group({ onEliminate: () => {} }))).toEqual([]);
+    expect(controls(group({ eliminatorMode: true })), 'no controls without a handler').toEqual([]);
+    const on = group({ eliminatorMode: true, onEliminate: () => {} });
+    expect(controls(on).map(control => control.props['aria-label'])).toEqual(['A', 'B', 'C', 'D'].map(letter => t('eliminateChoice', { letter })));
+    // Each control sits in its own row, beside the row's box and not inside the radio (DEC-12).
+    for (const [index, row] of rows(on).entries()) {
+      expect(row.props['data-row']).toBe(['A', 'B', 'C', 'D'][index]);
+      expect(radios(row)).toHaveLength(1);
+      expect(controls(row)).toHaveLength(1);
+      expect(controls(radios(row)[0])).toEqual([]);
+      expect(byClass(row, 'ChoiceRow__control')).toHaveLength(1);
+    }
+    // The boxes are the same elements with the same classes and stops whether the mode is on or off.
+    expect(radios(on).map(radio => [radio.props.class, radio.props.tabIndex])).toEqual(radios(group({})).map(radio => [radio.props.class, radio.props.tabIndex]));
+  });
+
+  it('draws a struck choice greyed with the line across its row and an Undo control, and says so to assistive technology (UI-CHOICE-09, UI-ELM-03)', () => {
+    const tree = group({ eliminated: ['B', 'D'], eliminatorMode: true, onEliminate: () => {} });
+    const all = radios(tree);
+    expect(all.map(radio => radio.props.class)).toEqual(['Choice', 'Choice Choice--eliminated', 'Choice', 'Choice Choice--eliminated']);
+    expect(rows(tree).map(row => byClass(row, 'ChoiceRow__strike').length)).toEqual([0, 1, 0, 1]);
+    for (const strike of byClass(tree, 'ChoiceRow__strike')) expect(strike.props['aria-hidden']).toBe('true');
+    // The radio keeps its name and is described as eliminated by a hidden line of our own words.
+    const described = all[1].props['aria-describedby'];
+    expect(described).toBe('q1-option-B--state');
+    const state = nodes(tree).find(node => node.props?.id === described)!;
+    expect(state.props.hidden).toBe(true);
+    expect(words(state)).toEqual([text.choiceEliminated]);
+    expect(all[0].props['aria-describedby']).toBeUndefined();
+    expect(all[1].props['aria-labelledby']).toBe('q1-option-B--letter q1-option-B--text');
+    // The struck rows' controls read Undo, bold and underlined; the others stay our eliminate icon button.
+    const [a, b] = controls(tree);
+    expect(words(b)).toEqual([text.undo]);
+    expect(b.props['aria-label']).toBe(t('undoElimination', { letter: 'B' }));
+    expect(b.props['aria-label'].startsWith(text.undo), 'the visible label starts the name').toBe(true);
+    expect(b.props.class).toContain('TextButton--underlined');
+    expect(a.props.class).toContain('IconButton--choice');
+    expect(nodes(a).some(node => String(node.props?.class ?? '').includes('Icon--strike'))).toBe(true);
+    expect(words(a)).toEqual([]);
+  });
+
+  it('keeps the strikes while the mode is off, with no controls (DEC-36)', () => {
+    const tree = group({ eliminated: ['A'], eliminatorMode: false, onEliminate: () => {} });
+    expect(radios(tree)[0].props.class).toBe('Choice Choice--eliminated');
+    expect(byClass(tree, 'ChoiceRow__strike')).toHaveLength(1);
+    expect(controls(tree)).toEqual([]);
+  });
+
+  it('asks to strike a standing choice and to restore a struck one, and never chooses (DEC-12, DEC-35)', () => {
+    const asked: [string, boolean][] = [];
+    const chosen: OptionId[] = [];
+    const tree = group({ eliminated: ['C'], eliminatorMode: true, onChoose: option => { chosen.push(option); }, onEliminate: (option, eliminated) => { asked.push([option, eliminated]); } });
+    for (const control of controls(tree)) control.props.onClick(new Event('click'));
+    expect(asked).toEqual([['A', true], ['B', true], ['C', false], ['D', true]]);
+    expect(chosen).toEqual([]);
+    // Every control is a real button in the Tab order, and the same button in both states, so focus stays on it.
+    for (const control of controls(tree)) {
+      expect(control.props.type).toBe('button');
+      expect(control.props.tabIndex).toBeUndefined();
+    }
+    expect(controls(group({ eliminatorMode: true, onEliminate: () => {} }))[2].type).toBe(controls(tree)[2].type);
+  });
+
+  it('let a press on a struck box choose it, which the engine turns into restore and select (DEC-35)', () => {
+    const chosen: OptionId[] = [];
+    const radio = radios(group({ eliminated: ['B'], onChoose: option => { chosen.push(option); } }))[1];
+    radio.props.onClick({ currentTarget: { ownerDocument: { getSelection: () => null } }, clientX: 0, clientY: 0, detail: 1 } as unknown as MouseEvent);
+    radio.props.onKeyDown(key({ key: ' ', code: 'Space' }));
+    expect(chosen).toEqual(['B', 'B']);
   });
 });
 

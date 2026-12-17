@@ -4,8 +4,14 @@
    * is narrower, centred in its container; UI-QCOL-02: 56 px under the header rule. The bar, rule, stem and choices
    * scroll together with the content band (DEC-32, UI-QCOL-06).
    */
+  /*
+   * DEC-32 also reserves room for the outer Undo control: once the container is too narrow for 664 px, the column gives
+   * up `--choice-control-reserve` too, so a centred column keeps 32 px plus half the reserve on each side and the
+   * control right of each choice (UI-ELM-02) stays inside the container. At 664 px nothing changes. The split layout
+   * (#79) puts the pane in the same column, so a narrow question pane keeps the room as well.
+   */
   .QuestionColumn {
-    width: min(var(--column-width), calc(100% - 2 * var(--column-gutter)));
+    width: min(var(--column-width), calc(100% - 2 * var(--column-gutter) - var(--choice-control-reserve)));
     margin: 0 auto;
     padding: var(--column-top) 0 var(--column-bottom);
   }
@@ -70,4 +76,30 @@
 
   /* DEC-34 and DEC-10: the ring around the whole box on keyboard focus, following its corners. */
   .Choice:focus-visible { outline-offset: 0; }
+
+  /*
+   * The option eliminator (#83). A row is exactly its box: the strike line and the outer control are placed outside it
+   * and take no room, so turning the mode on or off, striking or restoring never moves or resizes a box (UI-ELM-01).
+   */
+  .ChoiceRow { position: relative; }
+
+  /* UI-CHOICE-09, UI-ELM-03: an eliminated box keeps its size and fill; its border, badge and text turn light grey. */
+  .Choice--eliminated { border-color: var(--colour-eliminated); }
+  .Choice--eliminated .Choice__badge { border-color: var(--colour-eliminated); color: var(--colour-eliminated); }
+  .Choice--eliminated .Choice__text .Blocks, .Choice--eliminated .Choice__text .Blocks * { color: var(--colour-eliminated); }
+
+  /* UI-CHOICE-09: a thin near-black line across the middle of the row, from just left of the box to just right of it.
+     It lets every press through to the box, which restores and selects the choice (DEC-35). */
+  .ChoiceRow__strike {
+    position: absolute; z-index: 1; top: calc(50% - var(--strike-thickness) / 2);
+    left: calc(-1 * var(--strike-overhang)); right: calc(-1 * var(--strike-overhang));
+    height: var(--strike-thickness); background: var(--colour-ink); pointer-events: none;
+  }
+
+  /* UI-ELM-02, UI-CHOICE-09: while the mode is on, the row's own control outside the right edge of the box, centred on
+     its height: our strike icon button, or the bold underlined Undo (DEC-11 plain icon and text-action states). */
+  .ChoiceRow__control {
+    position: absolute; top: 50%; left: calc(100% + var(--choice-control-gap));
+    display: flex; transform: translateY(-50%);
+  }
 }
