@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="264" viewBox="0 0 860 264" role="img" aria-labelledby="title desc">
+  <title id="title">Two protections on one trip to a website</title>
+  <desc id="desc">The VPN tunnel starts on Mira’s device, crosses public Wi-Fi and the internet provider, and ends at the VPN provider. HTTPS starts on the device and protects the page all the way through the VPN provider to the website.</desc>
+  <rect width="860" height="264" rx="14" fill="#f5f8fb"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182d46">
+    <g font-weight="bold">
+      <text x="87" y="52">Mira’s device</text>
+      <text x="302" y="29">Public Wi-Fi and</text>
+      <text x="302" y="52">internet provider</text>
+      <text x="551" y="52">VPN provider</text>
+      <text x="774" y="52">Website</text>
+    </g>
+    <path d="M87 80V231 M302 80V231 M551 80V231 M774 80V231" fill="none" stroke="#8b9aae" stroke-width="2" stroke-dasharray="4 5"/>
+    <g stroke="#617289" stroke-width="3" fill="#fff">
+      <path d="M87 79H774"/>
+      <circle cx="87" cy="79" r="6"/>
+      <circle cx="302" cy="79" r="6"/>
+      <circle cx="551" cy="79" r="6"/>
+      <circle cx="774" cy="79" r="6"/>
+    </g>
+    <path d="M87 111H526V101L551 133 526 165V155H87Z" fill="#334e90"/>
+    <path d="M87 186H749V176L774 208 749 240V230H87Z" fill="#09665d"/>
+    <g fill="#fff" font-weight="bold">
+      <text x="308" y="139">VPN protects traffic inside the tunnel</text>
+      <text x="420" y="214">HTTPS protects the page all the way to the website</text>
+    </g>
+    <text x="664" y="127" font-size="16">VPN provider can see</text>
+    <text x="664" y="148" font-size="16">plain DNS queries</text>
+  </g>
+</svg>
