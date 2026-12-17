@@ -53,6 +53,13 @@ export const text = {
   stimulusPane: 'Material for this question',
   questionArea: 'Question area',
 
+  // The option eliminator (#83): UI-CHOICE-09, UI-ELM-02, UI-ELM-03, DEC-12. Undo is the label a student operates; the
+  // other names are our own words for controls that show only an icon or a state.
+  eliminateChoice: 'Eliminate choice {letter}',
+  undo: 'Undo',
+  undoElimination: 'Undo: restore choice {letter}',
+  choiceEliminated: 'Eliminated',
+
   // The question navigator and the review page (#80): UI-NAV, UI-REVIEW, DEC-42 to DEC-46. Legend captions and the
   // guidance are our own words (UI-NAV-06, UI-REVIEW-03, DEC-44, DEC-45).
   sectionQuestions: '{section} Questions',
