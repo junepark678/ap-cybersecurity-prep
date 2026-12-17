@@ -1,0 +1,19 @@
+# Extend this file with known real organizations, agencies and products.
+google
+amazon
+microsoft
+apple
+meta
+openai
+cloudflare
+github
+facebook
+twitter
+tesla
+ibm
+oracle
+government
+fbi
+cia
+nsa
+department of defense

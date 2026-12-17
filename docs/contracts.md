@@ -267,3 +267,18 @@ The unit files under `specs/framework/` are written in the dirty room and valida
 | `not_taught` | file | Related terms outside the framework's coverage for the unit; a question must not test them. |
 | `open_points` | file | Ambiguities or terminology conflicts in the source, each with `ids` (the ids concerned) and a `note` in our own words. |
 
+## Scenario registry and content lint
+
+`schemas/registry.schema.json` defines `namespaces`, with separate entries for `exam-1` through
+`exam-5`, `study` and `fixtures`. Each namespace may list `organizations`, `sectors`, `settings`,
+`people`, `usernames`, `hostnames`, `domains`, `address_blocks` and `file_names`. Values are unique
+within a category and an artifact value may belong to only one namespace. The checked-in
+`registry/scenarios.yaml` is a deliberately minimal fixture; all categories may be empty. Run
+`apcy registry check` to verify artifact ownership.
+
+`apcy lint safety` accepts IPv4 addresses only in `10.0.0.0/8`, `172.16.0.0/12`,
+`192.168.0.0/16`, `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `127.0.0.0/8`, and IPv6
+`2001:db8::/32`. Domains must be under `.example`, `.test`, `.invalid`, `.localhost`, `example.com`,
+`example.net` or `example.org`. Organization names in `registry/real-orgs-denylist.txt` are rejected.
+`apcy lint style` checks option wording, key length balance, text encoding and production words in
+explanations.

@@ -1,0 +1,9 @@
+# Minimal fixture registry. Each artifact is owned by exactly one namespace.
+namespaces:
+  exam-1: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
+  exam-2: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
+  exam-3: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
+  exam-4: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
+  exam-5: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
+  study: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
+  fixtures: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [host-a], domains: [fixture.invalid], address_blocks: [], file_names: []}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scenario registry",
+  "type": "object",
+  "required": ["namespaces"],
+  "additionalProperties": false,
+  "properties": {
+    "namespaces": {
+      "type": "object",
+      "required": ["exam-1", "exam-2", "exam-3", "exam-4", "exam-5", "study", "fixtures"],
+      "additionalProperties": {"$ref": "#/$defs/namespace"}
+    }
+  },
+  "$defs": {
+    "namespace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "organizations": {"$ref": "#/$defs/list"}, "sectors": {"$ref": "#/$defs/list"},
+        "settings": {"$ref": "#/$defs/list"}, "people": {"$ref": "#/$defs/list"},
+        "usernames": {"$ref": "#/$defs/list"}, "hostnames": {"$ref": "#/$defs/list"},
+        "domains": {"$ref": "#/$defs/list"}, "address_blocks": {"$ref": "#/$defs/list"},
+        "file_names": {"$ref": "#/$defs/list"}
+      }
+    },
+    "list": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}
