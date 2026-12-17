@@ -73,5 +73,5 @@ fingerprint:
   direction: forward
 scenario: vault-door-intervals
 artifacts: [log]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: logs.door-duration}
 bank: exam
