@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="302" viewBox="0 0 580 302">
+  <title>Measured wireless coverage in the glaze studio</title>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="middle" fill="#162c40">
+    <rect x="63" y="50" width="454" height="178" rx="0" fill="#fafbfc" stroke="#36536d" stroke-width="2"/>
+    <text x="290" y="31" font-size="17" fill="#162c40" font-weight="bold">Glaze studio</text>
+    <text x="30" y="97" font-size="15" fill="#162c40" font-weight="bold">West</text>
+    <text x="548" y="97" font-size="15" fill="#162c40" font-weight="bold">East</text>
+    <path d="M38 139 Q140 0 290 139 Q140 278 38 139 Z" fill="none" stroke="#875821" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <path d="M542 139 Q440 0 290 139 Q440 278 542 139 Z" fill="none" stroke="#875821" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <path d="M105 139 Q180 48 290 139 Q180 230 105 139 Z" fill="#e7f4f3" stroke="#176668" stroke-width="2.5"/>
+    <path d="M475 139 Q400 48 290 139 Q400 230 475 139 Z" fill="#e7f4f3" stroke="#176668" stroke-width="2.5"/>
+    <circle cx="290" cy="139" r="6" fill="#164f60"/>
+    <text x="290" y="202" font-size="15" fill="#162c40" font-weight="bold">Access point</text>
+    <path d="M290 146V184" fill="none" stroke="#36536d" stroke-width="2"/>
+    <circle cx="350" cy="139" r="5" fill="#164f60"/>
+    <circle cx="425" cy="139" r="5" fill="#164f60"/>
+    <text x="350" y="129" font-size="16" fill="#162c40" font-weight="bold">P</text>
+    <text x="425" y="129" font-size="16" fill="#162c40" font-weight="bold">Q</text>
+    <path d="M52 268H104" fill="none" stroke="#176668" stroke-width="2.5"/>
+    <text x="115" y="273" font-size="16" fill="#162c40" text-anchor="start">Reduced power</text>
+    <path d="M322 268H374" fill="none" stroke="#875821" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <text x="385" y="273" font-size="16" fill="#162c40" text-anchor="start">Full power</text>
+  </g>
+</svg>

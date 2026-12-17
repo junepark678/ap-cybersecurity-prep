@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-2-q02
+exam: exam-2
+number: 2
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.A"
+ek: ["3.1.A.3"]
+skill_category: 1
+skill: "1.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Oatspire Radio site checks"
+      rows:
+        - n: 1
+          text: >-
+            May 14 08:05:00 oat-cast audit: Approved address for oatspire.test is
+            203.0.113.100
+        - n: 2
+          text: >-
+            May 14 08:08:24 oat-cast audit: Unauthorized name record for oatspire.test points
+            to 203.0.113.105
+        - n: 3
+          text: >-
+            May 14 08:09:02 oat-cast browser: Looked up oatspire.test and opened 203.0.113.105
+stem:
+  - type: paragraph
+    text: >-
+      The page at 203.0.113.105 imitates the station’s sign-in page to collect passwords.
+      Which attack redirected the browser?
+options:
+  A:
+    - type: paragraph
+      text: "ARP poisoning"
+  B:
+    - type: paragraph
+      text: "Denial of service"
+  C:
+    - type: paragraph
+      text: "DNS poisoning"
+  D:
+    - type: paragraph
+      text: "MAC flooding"
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: >-
+    ARP poisoning would change an IP-to-MAC association. The changed record here pairs a name
+    with an IP address.
+  B: "The browser reached a working imitation page. The issue is redirection."
+  C: >-
+    The browser used the address supplied by the unauthorized name record in row 2.
+  D: "There is no burst of different Ethernet source addresses."
+misconception_tags: ["address-layer-confusion", "redirection-as-outage", "redirection-as-flooding"]
+explanation:
+  - type: paragraph
+    text: >-
+      Row 2 shows a false address for the station’s name. The browser used that address in row
+      3 and reached a fake sign-in page. This is DNS poisoning. ARP poisoning changes a local
+      hardware address mapping. Denial of service disrupts access, and MAC flooding overwhelms
+      a switch with claimed addresses.
+difficulty: easy
+est_seconds: 48
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: misdirected-name-record
+  evidence_kind: log-line
+  direction: forward
+scenario: oatspire-name-check
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

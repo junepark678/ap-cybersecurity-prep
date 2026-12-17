@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-family="sans-serif" font-size="13">
+  <title>Celgrove Studio network segments</title>
+  <desc>From left to right: the internet connects to a router; Segment M sits between the router and FW-A; Segment R sits between FW-A and FW-B; Segment K sits between FW-B and FW-C; Segment T sits behind FW-C. Each segment holds three unlabeled hosts. Path notes: connections started from the internet are permitted to Segment R; connections started from the internet are denied to Segments K and T; Segments K and T may start connections to Segment R.</desc>
+  <rect x="0" y="0" width="680" height="300" fill="#ffffff"/>
+  <ellipse cx="44" cy="110" rx="38" ry="26" fill="#eef1f4" stroke="#333"/>
+  <text x="44" y="115" text-anchor="middle" font-size="12">Internet</text>
+  <rect x="96" y="92" width="52" height="36" fill="#e3ebf3" stroke="#333"/>
+  <text x="122" y="115" text-anchor="middle" font-size="12">Router</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="164" y="60" width="92" height="100" rx="6" fill="none" stroke="#333" stroke-dasharray="6 4"/>
+    <text x="210" y="80" font-weight="bold">Segment M</text>
+    <rect x="272" y="92" width="44" height="36" fill="#f6e2d3" stroke="#333"/>
+    <text x="294" y="115">FW-A</text>
+    <rect x="332" y="60" width="92" height="100" rx="6" fill="none" stroke="#333" stroke-dasharray="6 4"/>
+    <text x="378" y="80" font-weight="bold">Segment R</text>
+    <rect x="440" y="92" width="44" height="36" fill="#f6e2d3" stroke="#333"/>
+    <text x="462" y="115">FW-B</text>
+    <rect x="500" y="60" width="80" height="100" rx="6" fill="none" stroke="#333" stroke-dasharray="6 4"/>
+    <text x="540" y="80" font-weight="bold">Segment K</text>
+    <rect x="590" y="92" width="40" height="36" fill="#f6e2d3" stroke="#333"/>
+    <text x="610" y="115">FW-C</text>
+    <rect x="590" y="186" width="80" height="76" rx="6" fill="none" stroke="#333" stroke-dasharray="6 4"/>
+    <text x="630" y="206" font-weight="bold">Segment T</text>
+  </g>
+  <g fill="#ffffff" stroke="#333">
+    <rect x="176" y="96" width="20" height="14"/><rect x="200" y="96" width="20" height="14"/><rect x="224" y="96" width="20" height="14"/>
+    <rect x="344" y="96" width="20" height="14"/><rect x="368" y="96" width="20" height="14"/><rect x="392" y="96" width="20" height="14"/>
+    <rect x="508" y="96" width="20" height="14"/><rect x="530" y="96" width="20" height="14"/><rect x="552" y="96" width="20" height="14"/>
+    <rect x="598" y="224" width="20" height="14"/><rect x="620" y="224" width="20" height="14"/><rect x="642" y="224" width="20" height="14"/>
+  </g>
+  <g stroke="#333" stroke-width="2">
+    <line x1="82" y1="110" x2="96" y2="110"/><line x1="148" y1="110" x2="164" y2="110"/>
+    <line x1="256" y1="110" x2="272" y2="110"/><line x1="316" y1="110" x2="332" y2="110"/>
+    <line x1="424" y1="110" x2="440" y2="110"/><line x1="484" y1="110" x2="500" y2="110"/>
+    <line x1="580" y1="110" x2="590" y2="110"/><line x1="610" y1="128" x2="610" y2="186"/>
+  </g>
+  <rect x="20" y="186" width="550" height="96" fill="#fbf3dc" stroke="#333"/>
+  <g font-size="12">
+    <text x="32" y="206">Path notes</text>
+    <text x="32" y="226">1. Connections started from the internet: permitted to Segment R.</text>
+    <text x="32" y="246">2. Connections started from the internet: denied to Segments K and T.</text>
+    <text x="32" y="266">3. Segments K and T may start connections to Segment R.</text>
+  </g>
+</svg>

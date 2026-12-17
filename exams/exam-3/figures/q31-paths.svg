@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="324" viewBox="0 0 574 324">
+  <title>Observed connections at Highreed Conservatory</title>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="middle" fill="#162c40">
+    <path d="M119 54H172M310 54H364V172H308M364 172V271H320M466 54H550V271H474" fill="none" stroke="#36536d" stroke-width="2"/>
+    <circle cx="364" cy="172" r="4" fill="#164f60"/>
+    <rect x="8" y="24" width="111" height="60" rx="6" fill="#fff" stroke="#36536d" stroke-width="2"/>
+    <text x="63.5" y="59" font-size="16" fill="#162c40">Internet</text>
+    <rect x="172" y="18" width="138" height="72" rx="6" fill="#fdf3dd" stroke="#886025" stroke-width="2"/>
+    <text x="241" y="48" font-size="16" fill="#162c40" font-weight="bold">Perimeter</text>
+    <text x="241" y="70" font-size="16" fill="#162c40">firewall</text>
+    <rect x="390" y="18" width="138" height="72" rx="6" fill="#fdf3dd" stroke="#886025" stroke-width="2"/>
+    <text x="459" y="48" font-size="16" fill="#162c40" font-weight="bold">Inner</text>
+    <text x="459" y="70" font-size="16" fill="#162c40">firewall</text>
+    <path d="M364 54H390" fill="none" stroke="#36536d" stroke-width="2"/>
+    <rect x="164" y="241" width="156" height="60" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="242" y="276" font-size="16" fill="#162c40" font-weight="bold">Office files</text>
+    <rect x="392" y="241" width="162" height="60" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="473" y="276" font-size="16" fill="#162c40" font-weight="bold">Student files</text>
+    <rect x="155" y="134" width="153" height="76" rx="6" fill="#fff" stroke="#36536d" stroke-width="2"/>
+    <text x="231.5" y="166" font-size="16" fill="#162c40">Unapproved</text>
+    <text x="231.5" y="188" font-size="16" fill="#162c40">access point</text>
+    <rect x="8" y="141" width="100" height="62" rx="6" fill="#fff" stroke="#36536d" stroke-width="2"/>
+    <text x="58" y="166" font-size="16" fill="#162c40">Outside</text>
+    <text x="58" y="188" font-size="16" fill="#162c40">tablet</text>
+    <path d="M108 172H155" fill="none" stroke="#36536d" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="302" y="115" font-size="15" fill="#162c40" font-weight="bold">Staff LAN</text>
+    <text x="465" y="155" font-size="15" fill="#162c40" font-weight="bold">Records</text>
+    <text x="465" y="175" font-size="15" fill="#162c40" font-weight="bold">LAN</text>
+    <path d="M32 271H83" fill="none" stroke="#36536d" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="57" y="296" font-size="14" fill="#162c40">Radio</text>
+  </g>
+</svg>

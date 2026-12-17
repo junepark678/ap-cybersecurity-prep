@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q39
+exam: exam-5
+number: 39
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.A"
+ek: ["3.1.A.2"]
+skill_category: 1
+skill: "1.C"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      MAC flooding puts a switch at Goldfinch Bay Bakery into broadcast mode. Two computers
+      exchange unencrypted wage totals. Bank details stay on disk. A third computer on the
+      switch records frames during the exchange. What does this capture expose?
+options:
+  A:
+    - type: paragraph
+      text: "Device addresses with neither wage totals nor bank details"
+  B:
+    - type: paragraph
+      text: "Device addresses with both wage totals and bank details"
+  C:
+    - type: paragraph
+      text: "Device addresses with bank details but no wage totals"
+  D:
+    - type: paragraph
+      text: "Device addresses with wage totals but no bank details"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Broadcast frames carry readable wage totals in addition to addresses."
+  B: "Bank details stay on disk and do not appear in this exchange."
+  C: >-
+    This reverses which data travels through the switch and which stays on disk.
+  D: >-
+    The third computer receives frames containing addresses and unencrypted wage totals. Bank
+    details stay on disk.
+misconception_tags:
+  - payload-hidden-by-default
+  - network-capture-as-disk-access
+  - stored-and-transmitted-reversed
+explanation:
+  - type: paragraph
+    text: >-
+      In broadcast mode the switch sends copies of the frames to the recording computer as
+      well. The frames reveal device addresses and the wage totals sent without encryption.
+      The bank details stay on disk, so a capture of this exchange cannot reveal them.
+difficulty: medium
+est_seconds: 58
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: broadcast-exposure
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: goldfinch-shared-traffic
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-4-q32
+exam: exam-4
+number: 32
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.B"
+ek: ["3.3.B.4"]
+skill_category: 2
+skill: "2.C"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Atlas warehouse switch settings"
+      row_numbers: true
+      columns: ["Port", "Port security", "Maximum MAC addresses", "At limit"]
+      rows:
+        - ["4", "Enabled", "2", "Reject new addresses"]
+        - ["5", "Enabled", "6", "Reject new addresses"]
+        - ["6", "Disabled", "No cap", "No action"]
+stem:
+  - type: paragraph
+    text: >-
+      Ports 4 and 5 have each learned two MAC addresses. A burst of frames claiming many new
+      addresses arrives on port 4. How does the configuration limit MAC flooding?
+options:
+  A:
+    - type: paragraph
+      text: "It lets port 4 borrow unused address capacity from port 5."
+  B:
+    - type: paragraph
+      text: "It caps port 4 at two addresses and keeps the limit on port 5."
+  C:
+    - type: paragraph
+      text: "It blocks new addresses on both ports when port 4 reaches its limit."
+  D:
+    - type: paragraph
+      text: "It replaces the two addresses on port 4 with each new pair received."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Port 5 has a separate limit and no setting allows transfers."
+  B: >-
+    Port 4 has reached its cap and rejects new addresses independently of port 5.
+  C: >-
+    The table applies the limit to individual ports, so port 5 can still learn addresses.
+  D: >-
+    The configured response rejects new addresses instead of replacing earlier entries.
+misconception_tags: ["pooled-port-cap", "switch-wide-lockout", "replace-at-limit"]
+explanation:
+  - type: paragraph
+    text: >-
+      Port security limits how many MAC addresses a switch learns on each port. Port 4 already
+      has two and rejects additional addresses. It keeps its existing entries and cannot
+      borrow capacity from port 5. Port 5 continues to use its own limit of six.
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: switch-port-limit
+  evidence_kind: config-setting
+  direction: consequence
+scenario: marblebrook-port-limits
+artifacts: ["table"]
+verification:
+  kind: none
+  hook: none
+bank: exam
