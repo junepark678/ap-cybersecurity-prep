@@ -44,12 +44,16 @@ export default defineConfig({
       testMatch: /file\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], browserName: 'chromium' as const, viewport },
     })),
-    {
-      name: 'webkit-smoke',
-      testMatch: /smoke\.spec\.ts/,
-      use: { ...devices['Desktop Safari'], browserName: 'webkit', viewport: { width: 1920, height: 1080 }, baseURL: 'http://127.0.0.1:4173' },
+    ...[
+      { name: 'webkit-1920', viewport: { width: 1920, height: 1080 } },
+      { name: 'webkit-1366', viewport: { width: 1366, height: 768 } },
+      { name: 'webkit-1280', viewport: { width: 1280, height: 800 } },
+    ].map(({ name, viewport }) => ({
+      name,
+      testIgnore: /file\.spec\.ts/,
+      use: { ...devices['Desktop Safari'], browserName: 'webkit' as const, viewport, baseURL: 'http://127.0.0.1:4173' },
       retries: 0,
-    },
+    })),
   ],
   webServer: [
     { command: `node e2e/static-server.mjs "${distDir}" 4173`, url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 15_000 },
