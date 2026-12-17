@@ -1,8 +1,12 @@
 """Log recipes. The log is the question's own `log` block(s); the pattern is the stem's one inline
-code run; an optional window is written `between HH:MM:SS and HH:MM:SS` in the stem.
+code run; an optional window is written `between HH:MM:SS and HH:MM:SS` in the stem, optionally
+followed by a zone (`UTC`, `GMT`, `Z`, `+0900`, `UTC+09:00`).
 
-A stem that states any other time constraint (`from 18:47:10 through 18:47:30`, `after 18:47`,
-`in the first minute`) is a finding: the hook would otherwise ignore it and count the wrong rows.
+A stem that states any other time or position constraint (`from 18:47:10 through 18:47:30`,
+`after 18:47`, `in the first minute`, `the last row`, `in UTC` away from a window, a date) is a
+finding: the hook would otherwise ignore it and count the wrong rows. So is a window that cannot be
+applied unambiguously: a log that spans more than one day (years included) or zone, rows that print
+a non-UTC offset while the stem names no zone, or a stem zone for rows that print no offset.
 Options must be whole non-negative numbers (or, for the top-* recipes, one address or account);
 words such as `three` are findings, not silent misses.
 """
@@ -10,28 +14,44 @@ words such as `three` are findings, not silent misses.
 from __future__ import annotations
 
 import re
-from datetime import time
+from datetime import time, timedelta, timezone, tzinfo
 
 from apcy.verify.helpers import logs as lg
 from apcy.verify.items import ParsedItem
 from apcy.verify.registry import hook
 
 _CLOCK = r"(\d{2}:\d{2}:\d{2})"
+_ZONE = r"((?:UTC|GMT|(?-i:Z))(?:\s?[+-]\d{1,2}(?::?\d{2})?)?|[+-]\d{2}:?\d{2})"
 _WINDOW = re.compile(
-    rf"\bbetween\s+{_CLOCK}\s+and\s+{_CLOCK}\b"
+    rf"\bbetween\s+{_CLOCK}(?:\s+{_ZONE})?\s+and\s+{_CLOCK}(?:\s+{_ZONE})?(?![\w:+-])"
     r"(?:\s*,?\s*(?:both ends included|ends included|inclusively|inclusive))?",
     re.IGNORECASE,
 )
 _MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
+_FULL_MONTH = (
+    r"(?:January|February|April|June|July|August|September|October|November|December|"
+    r"(?:in|during|of|since|until|from|on|by|after|before)\s+(?:March|May))"
+)
+_UNITS = r"(?:milli)?seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|decades?"
 _OTHER_TIME = re.compile(
     r"\b\d{1,2}:\d{2}\b"  # any clock time left over
     r"|\b\d{4}-\d{2}-\d{2}\b"  # a date
+    r"|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b"  # 2/17
     rf"|\b{_MONTH}\s+\d{{1,2}}\b"  # Feb 17
-    r"|\b\d+\s*(?:seconds?|secs?|minutes?|mins?|hours?)\b"  # a duration
+    rf"|\b{_FULL_MONTH}\b"  # in February
+    r"|\b(?:Mon|Tues?|Wednes|Thurs?|Fri|Satur|Sun)day\b"
+    r"|\b\d{1,2}\s*[ap]\.?m\b\.?"  # 6 pm
+    rf"|\b{_UNITS}\b"  # a duration, with or without a digit: `10 seconds`, `the first minute`
     r"|\b(?:before|after|since|until|till|through|thru|during|within|between|inclusively|"
-    r"inclusive|exclusively|exclusive|ends)\b",
+    r"inclusive|exclusively|exclusive|ends?|first|last|final|initial|opening|closing|earliest|"
+    r"latest|earlier|later|next|previous|prior|preceding|beginning|begins?|starts?|starting|"
+    r"started|recent|recently|past|ago|midnight|noon|today|yesterday|tomorrow|tonight|morning|"
+    r"afternoon|evening|night|overnight|daily|hourly|weekly|monthly|yearly|utc|gmt|zulu|"
+    r"timezone|time zone|local time|offset|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\b"
+    r"|\brows?\s+\d+\b",  # a range of row numbers (`rows 3 to 5`)
     re.IGNORECASE,
 )
+_QUOTED = re.compile(r"[\"“]([^\"”]+)[\"”]")
 
 
 def _parts(item: ParsedItem) -> tuple[str, list[str]]:
@@ -55,21 +75,52 @@ def _code_run(item: ParsedItem, *, required: bool) -> str | None:
     return codes[0] if codes else None
 
 
+def _reject_other_scope(prose: str, *, window_allowed: bool) -> None:
+    other = _OTHER_TIME.search(prose)
+    if other:
+        how = (
+            "write the window as `between HH:MM:SS and HH:MM:SS` (ends included, then an "
+            "optional zone) or drop it"
+            if window_allowed
+            else "this recipe reads no time window or row position (first, after, ...); drop it"
+        )
+        raise lg.LogError(
+            f"the stem states a time constraint the hook does not read ({other.group(0)!r}); {how}"
+        )
+
+
+def _zone(text: str) -> tzinfo:
+    """`UTC`, `GMT`, `Z`, `UTC+9`, `UTC+09:30`, `+0900` or `-07:00` as a fixed offset."""
+    if text.upper() in ("UTC", "GMT", "Z"):
+        return timezone.utc
+    found = re.fullmatch(r"(?:UTC|GMT)?\s?([+-])(\d{1,2})(?::?(\d{2}))?", text, re.IGNORECASE)
+    if not found or int(found[2]) > 23 or int(found[3] or 0) > 59:
+        raise lg.LogError(f"cannot read the window's time zone {text!r}")
+    offset = timedelta(hours=int(found[2]), minutes=int(found[3] or 0))
+    return timezone(-offset if found[1] == "-" else offset)
+
+
+def _clock(text: str, zone: tzinfo | None) -> time:
+    try:
+        return time.fromisoformat(text).replace(tzinfo=zone)
+    except ValueError:
+        raise lg.LogError(f"the window time {text!r} is not a time of day") from None
+
+
 def _window(item: ParsedItem) -> tuple[time, time] | None:
     prose = _parts(item)[0]
     found = list(_WINDOW.finditer(prose))
     if len(found) > 1:
         raise lg.LogError("the stem gives more than one `between HH:MM:SS and HH:MM:SS` window")
-    rest = _WINDOW.sub(" ", prose)
-    other = _OTHER_TIME.search(rest)
-    if other:
-        raise lg.LogError(
-            f"the stem states a time constraint the hook does not read ({other.group(0)!r}); "
-            "write the window as `between HH:MM:SS and HH:MM:SS` (ends included) or drop it"
-        )
+    _reject_other_scope(_WINDOW.sub(" ", prose), window_allowed=True)
     if not found:
         return None
-    return time.fromisoformat(found[0][1]), time.fromisoformat(found[0][2])
+    start_text, start_zone, end_text, end_zone = found[0].groups()
+    zones = {_zone(zone).utcoffset(None) for zone in (start_zone, end_zone) if zone}
+    if len(zones) > 1:
+        raise lg.LogError("the window's two ends name different time zones")
+    zone = _zone(end_zone or start_zone) if (end_zone or start_zone) else None
+    return _clock(start_text, zone), _clock(end_text, zone)
 
 
 def _rows(item: ParsedItem, window: tuple[time, time] | None) -> list[lg.LogRow]:
@@ -78,16 +129,44 @@ def _rows(item: ParsedItem, window: tuple[time, time] | None) -> list[lg.LogRow]
         raise lg.LogError("no log block is printed with the question")
     rows = lg.parse_rows([row for block in blocks for row in block.rows])
     if window is not None:
-        # A time-of-day window compares printed clock times, so it is only meaningful when every
-        # row is on one day and in one zone.
-        days = {(row.time.month, row.time.day) for row in rows}
-        zones = {row.time.utcoffset() for row in rows}
-        if len(days) > 1 or len(zones) > 1:
+        _check_window_scope(rows, window[0].tzinfo)
+    return rows
+
+
+def _check_window_scope(rows: list[lg.LogRow], zone: tzinfo | None) -> None:
+    """A time-of-day window carries no date, so it is only meaningful when every row falls on one
+    day (the year included, when the rows print one) and, unless the stem names a zone, in one
+    zone that the window can be read in."""
+    if zone is None:
+        offsets = {row.time.utcoffset() for row in rows}
+        if len(offsets) > 1:
             raise lg.LogError(
                 "the log spans more than one day or time zone; a `between HH:MM:SS and "
                 "HH:MM:SS` window would be ambiguous"
             )
-    return rows
+        if offsets - {None, timedelta(0)}:
+            raise lg.LogError(
+                f"the rows print the offset {sorted(offsets - {None})[0]} but the window names no "
+                "zone; add one after the window (`... and 18:48:00 UTC`, or the row's own offset)"
+            )
+        local = [row.time for row in rows]
+    else:
+        unzoned = [row.number for row in rows if row.time.tzinfo is None]
+        if unzoned:
+            raise lg.LogError(
+                "the window names a time zone but the log's rows print no offset"
+                + (f" (row {unzoned[0]})" if unzoned[0] is not None else "")
+            )
+        local = [row.time.astimezone(zone) for row in rows]
+    dated = {
+        (t.year, t.month, t.day) for t, row in zip(local, rows, strict=True) if not row.year_assumed
+    }
+    days = {(t.month, t.day) for t in local}
+    if len(dated) > 1 or len(days) > 1:
+        raise lg.LogError(
+            "the log spans more than one day or time zone; a `between HH:MM:SS and "
+            "HH:MM:SS` window would be ambiguous"
+        )
 
 
 _COUNT = re.compile(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+")
@@ -178,17 +257,19 @@ def top_account(item: ParsedItem) -> list[bool]:
     return _top(item, "account")
 
 
-_QUOTED = re.compile(r"[\"“]([^\"”]+)[\"”]")
-
-
 @hook("logs.row-containing")
 def row_containing(item: ParsedItem) -> list[bool]:
     """The log rows are read as printed (they need not follow a calibration family). The stem
     gives the text as its one inline code run or one double-quoted string; each option is a row
     number (`3` or `Row 3`) as printed in the block. The option satisfied is the row whose text
-    contains it. The text is a substring: `event 1` also sits inside `event 10`."""
+    contains it. The text is a substring: `event 1` also sits inside `event 10`. The rows are read
+    as printed and not parsed, so a time window or position (`between`, `after`, `the first row`)
+    in the stem is a finding."""
     prose, codes = _parts(item)
     quoted = _QUOTED.findall(prose)
+    # The text to find is the pattern, not a constraint; anything else about time or position
+    # (`between ...`, `after ...`, `the first row`) would be ignored here, so it is a finding.
+    _reject_other_scope(_QUOTED.sub(" ", prose), window_allowed=False)
     sources = [*codes, *quoted]
     if len(sources) != 1:
         raise lg.LogError(
