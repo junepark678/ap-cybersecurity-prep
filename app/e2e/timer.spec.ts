@@ -148,11 +148,11 @@ test.describe('Section I timer', () => {
   test('normal: DEC-22 digits at the measured type size, colour and pill size', {
     tag: ['@UI-TIMER-01', '@UI-TIMER-02', '@UI-TIMER-03', '@UI-TIMER-10', '@UI-TIMER-14', '@UI-TYPE-07', '@UI-HEAD-02', '@UI-HEAD-05', '@UI-HEAD-06', '@DEC-22', '@DEC-23'],
   }, async ({ page, appUrl, shot }) => {
-    const f = await openAt(page, appUrl, EPOCH, EPOCH + 1_000);
+    const f = await openAt(page, appUrl, EPOCH, EPOCH + 10_000);
     await checkRequirement('UI-TIMER-01', () => expect(f.clock).toHaveCount(1));
     await checkRequirement('DEC-22', async () => {
-      // 90 minutes less one second: total minutes, unpadded, and two seconds digits (DEC-22, UI-TIMER-10).
-      await checkRequirement('UI-TIMER-19', () => expect(f.digits).toHaveText(`${PACK.section1.minutes - 1}:59`));
+      // Allow ten seconds for fonts and effects before pausing the running clock.
+      await checkRequirement('UI-TIMER-19', () => expect(f.digits).toHaveText(`${PACK.section1.minutes - 1}:50`));
       await observe(page, DEADLINE.I - 60 * MINUTE);
       await expect(f.digits).toHaveText('60:00');
       await observe(page, DEADLINE.I - 60 * MINUTE + 1);
@@ -459,9 +459,9 @@ test.describe('Section II timer', () => {
   test('the same timer runs in Section II, with its own once-per-section notice', {
     tag: ['@UI-TIMER-01', '@UI-TIMER-03', '@UI-TIMER-05', '@UI-TIMER-11', '@UI-TIMER-12', '@UI-TIMER-15', '@UI-TIMER-16', '@UI-TIMER-22', '@UI-TYPE-07', '@UI-HEAD-05', '@UI-HEAD-06', '@DEC-07', '@DEC-22', '@DEC-23', '@DEC-24'],
   }, async ({ page, appUrl, shot }) => {
-    const f = await openAt(page, appUrl, EPOCH, EPOCH + 1_000, 'II');
+    const f = await openAt(page, appUrl, EPOCH, EPOCH + 10_000, 'II');
     await checkRequirement('DEC-07', () => expect(f.title).toHaveText(text.sectionII));
-    await checkRequirement('UI-TIMER-01', () => expect(f.digits).toHaveText(`${PACK.section2.minutes - 1}:59`));
+    await checkRequirement('UI-TIMER-01', () => expect(f.digits).toHaveText(`${PACK.section2.minutes - 1}:50`));
     await expectStyle(f.digits, 'color', 'UI-TIMER-03');
     await checkRequirement('UI-TYPE-07', async () => near('UI-TYPE-07', await glyphHeight(f.digits, '8'), 'the timer digit height'));
     await expectTimerGeometry(page);
