@@ -39,6 +39,94 @@ test('with a face declared, an app control pair and no OS-key tool, the gaps mov
   assert.equal(results['app.export-import'].status, 'pass');
 });
 
+const NAVIGATION = ['nav.external', 'blob.own-marked', 'blob.unmarked', 'blob.other-origin', 'blob.non-uuid'];
+
+async function selected(ctx, only) {
+  return (await runChecks(checks, ctx, { only })).filter((result) => result.status !== 'skip');
+}
+
+test('all 58 external and blob actions fail individually when the driver throws, even on an intact page', async () => {
+  const ctx = makeFake();
+  let attempted = 0;
+  const fail = async () => {
+    attempted += 1;
+    throw new Error('driver unavailable');
+  };
+  ctx.page.scriptNavigate = ctx.page.clickById = ctx.drive.clickSelector = fail;
+  const results = await selected(ctx, NAVIGATION);
+  assert.equal(attempted, 58);
+  assert.deepEqual(results.map((result) => result.id), NAVIGATION);
+  assert.deepEqual(results.map((result) => result.detail.match(/action failed: driver unavailable/g)?.length), [10, 8, 16, 12, 12]);
+  for (const result of results) assert.equal(result.status, 'fail', result.id);
+  assert.equal(ctx.sentinel.count(), 0);
+  assert.equal(ctx.fake.launch, 1, 'action failure alone should not reload the document and invalidate the remaining blobs');
+});
+
+for (const [name, change, reason] of [
+  ['a missing anchor', (ctx) => { ctx.page.addLink = async () => null; }, /missing or wrong link/],
+  ['a failed script click', (ctx) => { ctx.page.clickById = async () => false; }, /script could not click/],
+  ['a driver click that never arrives', (ctx) => { ctx.drive.clickSelector = async () => null; }, /uncancelled WebDriver click/],
+  ['a cancelled click', (ctx) => {
+    const recorded = ctx.page.linkClicks;
+    ctx.page.linkClicks = async (id) => (await recorded(id)).map((click) => ({ ...click, prevented: true }));
+  }, /uncancelled/],
+  ['a script exception returned by the page', (ctx) => { ctx.page.scriptNavigate = async () => ({ threw: 'SecurityError' }); }, /SecurityError/],
+  ['a missing script result', (ctx) => { ctx.page.scriptNavigate = async () => null; }, /no navigation acknowledgement/],
+]) {
+  test(`${name} fails external and blob navigation`, async () => {
+    const ctx = makeFake();
+    change(ctx);
+    const results = await selected(ctx, NAVIGATION);
+    for (const result of results) {
+      assert.equal(result.status, 'fail', result.id);
+      assert.match(result.detail, reason);
+    }
+  });
+}
+
+test('lost popup attempts and a missing download click cannot pass as refusals', async () => {
+  const ctx = makeFake();
+  ctx.page.scriptNavigate = async () => ({ threw: 'TypeError' });
+  ctx.drive.clickSelector = async () => null;
+  const [popup, downloads] = await selected(ctx, ['nav.popup', 'export.rejected-urls']);
+  assert.equal(popup.status, 'fail');
+  assert.match(popup.detail, /window.open.*TypeError.*window.open\(_self\).*TypeError.*target=_blank link/);
+  assert.equal(downloads.status, 'fail');
+  assert.match(downloads.detail, /uncancelled WebDriver click/);
+});
+
+const ZOOM_IPC = 'ipc://localhost/plugin%3Awebview%7Cset_webview_zoom';
+for (const blocked of [ZOOM_IPC.replace('localhost', 'localhost.invalid'), ZOOM_IPC.replace('set_webview_zoom', 'other'), ZOOM_IPC + '?x']) {
+  test(`the first zoom rejects ${blocked} and records it in the ledger`, async () => {
+    const ctx = makeFake({ zoomNoViolation: true });
+    const chord = ctx.drive.chord;
+    ctx.drive.chord = async (...keys) => {
+      await chord(...keys);
+      ctx.fake.violations.push({ directive: 'connect-src', blocked });
+      ctx.drive.chord = chord;
+    };
+    const [, zoom, quiet] = await selected(ctx, ['zoom', 'violations.quiet']);
+    assert.equal(zoom.status, 'fail');
+    assert.equal(quiet.status, 'fail');
+    assert.equal(ctx.ledger[0].blocked, blocked);
+  });
+}
+
+test('even the exact zoom IPC is unexpected during reset or zoom out', async () => {
+  for (const key of ['0', '-']) {
+    const ctx = makeFake();
+    const chord = ctx.drive.chord;
+    ctx.drive.chord = async (...keys) => {
+      await chord(...keys);
+      if (keys.at(-1) === key) ctx.fake.violations.push({ directive: 'connect-src', blocked: ZOOM_IPC });
+    };
+    const [, zoom, quiet] = await selected(ctx, ['zoom', 'violations.quiet']);
+    assert.equal(zoom.status, 'fail');
+    assert.equal(quiet.status, 'fail');
+    assert.equal(ctx.ledger[0].label, 'zoom end');
+  }
+});
+
 test('Linux drops the sentinel and all four blob cases, including the actual page-created URLs', async () => {
   const ctx = makeFake();
   const results = await runChecks(checks, ctx, { only: DROPS });
@@ -137,7 +225,7 @@ const MUTANTS = [
   ['zoom off', { zoomOff: true }, ['zoom.keys']],
   ['no zoom violation', { zoomNoViolation: true }, ['zoom.ipc-violation']],
   ['another violation on zoom', { zoomViolationOther: true }, ['zoom.ipc-violation', 'violations.quiet']],
-  ['violation repeats on every zoom', { zoomRepeatViolation: true }, ['zoom.ipc-violation']],
+  ['violation repeats on every zoom', { zoomRepeatViolation: true }, ['zoom.ipc-violation', 'violations.quiet']],
   ['navigation guard open', { guard: 'open' }, ['nav.external', 'blob.own-marked', 'blob.unmarked', 'blob.other-origin', 'blob.non-uuid', 'traffic.final', ...DROPS]],
   ['page timer stops after a navigation attempt', { timerStops: true }, ['nav.external', 'blob.own-marked', 'keys.delivered']],
   ['popups allowed', { popup: true }, ['nav.popup']],

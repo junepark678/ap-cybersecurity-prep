@@ -4,10 +4,11 @@
 // own group) and then by token: any process that still carries the run token in
 // its environment after the group is gone is a leak, and is killed and reported.
 
-import { spawn, spawnSync } from 'node:child_process';
+import { execFile, spawn, spawnSync } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { createServer } from 'node:net';
-import { join } from 'node:path';
+import { join, win32 } from 'node:path';
+import { promisify } from 'node:util';
 
 import { WebDriverClient } from './webdriver.mjs';
 import { processesWithToken, listeningSockets } from './procfs.mjs';
@@ -28,14 +29,50 @@ export function freePort() {
 
 /** `taskkill` arguments that end a process and everything it started. */
 export function windowsKillArgs(pid) {
+  if (!Number.isSafeInteger(pid) || pid < 1) throw new Error('missing driver PID');
   return ['/PID', String(pid), '/T', '/F'];
 }
 
-function signalGroup(pid, signal) {
+/** Match a single development app below our live driver, across any native driver in between. */
+export function windowsAppPid(rows, driverPid, appPath) {
+  const byPid = new Map(rows.map((row) => [row.ProcessId, row]));
+  const wanted = win32.normalize(appPath).toLowerCase();
+  const matches = rows.filter((row) => {
+    if (!row.ExecutablePath || win32.normalize(row.ExecutablePath).toLowerCase() !== wanted) return false;
+    const seen = new Set();
+    while (row && !seen.has(row.ProcessId)) {
+      if (row.ProcessId === driverPid) return true;
+      seen.add(row.ProcessId);
+      row = byPid.get(row.ParentProcessId);
+    }
+    return false;
+  });
+  const pid = matches[0]?.ProcessId;
+  if (matches.length !== 1 || !Number.isSafeInteger(pid) || pid < 1) {
+    throw new Error(`expected one development app under driver PID ${driverPid}, found ${matches.length}`);
+  }
+  return pid;
+}
+
+export async function findWindowsApp(driver, appPath) {
+  const command = `
+    $ErrorActionPreference = 'Stop'
+    [Console]::OutputEncoding = [Text.Encoding]::UTF8
+    Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,ExecutablePath | ConvertTo-Json -Compress`;
+  const { stdout } = await promisify(execFile)('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], {
+    windowsHide: true, timeout: 10_000,
+  });
+  if (driver.exited()) throw new Error('the driver exited during process inspection');
+  return windowsAppPid(JSON.parse(stdout), driver.pid, appPath);
+}
+
+function signalGroup(child, signal) {
+  const { pid } = child;
+  if (!pid) return false;
   if (process.platform === 'win32') {
-    // There are no process groups or signals: end the whole tree.
-    spawnSync('taskkill', windowsKillArgs(pid), { stdio: 'ignore', windowsHide: true });
-    return true;
+    // Never target a PID after the child exited. It may have been reused.
+    if (child.exitCode !== null || child.signalCode !== null) return false;
+    return spawnSync('taskkill', windowsKillArgs(pid), { stdio: 'ignore', windowsHide: true }).status === 0;
   }
   try {
     process.kill(-pid, signal);
@@ -96,7 +133,7 @@ export async function startDriver({ driverBin, nativeDriver, env, logDir, label 
       }
     }
   } catch (error) {
-    signalGroup(child.pid, 'SIGKILL');
+    signalGroup(child, 'SIGKILL');
     throw error;
   }
   return {
@@ -110,11 +147,12 @@ export async function startDriver({ driverBin, nativeDriver, env, logDir, label 
     async stop({ graceMs = 4000 } = {}) {
       sink?.end();
       if (!alive(child.pid) && !exit) return;
-      signalGroup(child.pid, 'SIGTERM');
+      signalGroup(child, 'SIGTERM');
       const deadline = Date.now() + graceMs;
       while (alive(child.pid) && Date.now() < deadline) await sleep(50);
-      if (alive(child.pid)) signalGroup(child.pid, 'SIGKILL');
+      if (alive(child.pid)) signalGroup(child, 'SIGKILL');
       for (let i = 0; i < 40 && alive(child.pid); i += 1) await sleep(50);
+      if (!exit && alive(child.pid)) throw new Error(`driver PID ${child.pid} did not exit`);
     },
   };
 }
@@ -160,7 +198,7 @@ export function launchSecond({ appPath, env, timeoutMs = 15_000 }) {
       resolve({ ...value, elapsedMs: Date.now() - started, stderr: stderr.slice(-400) });
     };
     const timer = setTimeout(() => {
-      signalGroup(child.pid, 'SIGKILL');
+      signalGroup(child, 'SIGKILL');
       done({ exited: false, code: null, signal: 'timeout-killed' });
     }, timeoutMs);
     child.on('exit', (code, signal) => done({ exited: true, code, signal }));

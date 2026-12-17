@@ -4,14 +4,14 @@
 // checks stay platform-neutral and can be tested against a stand-in.
 
 import { execFile } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { basename } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
-import { checkpoint } from './checks.mjs';
-import { killLeftovers, launchSecond, startDriver } from './driver.mjs';
+import { checkpoint, EXPORT_NAME } from './checks.mjs';
+import { findWindowsApp, killLeftovers, launchSecond, startDriver } from './driver.mjs';
 import { appFoldersIn, assertIsolated, createProfile, createSharedProfile, realDataRoot, DEV_IDENTIFIER, RELEASE_IDENTIFIER } from './profile.mjs';
 import { externalSockets, listeningSockets, processesWithToken } from './procfs.mjs';
 import * as probes from './probes.mjs';
@@ -74,6 +74,43 @@ function makePage(getClient) {
   return page;
 }
 
+/** A shared Downloads folder can change independently of the smoke, even after verification. */
+export function trackDownloads(dir) {
+  const smokeId = randomUUID();
+  const existing = new Set(readdirSync(dir));
+  const owned = new Map();
+
+  function fingerprint(name, text) {
+    const path = join(dir, name);
+    const file = lstatSync(path, { bigint: true, throwIfNoEntry: false });
+    if (!file?.isFile() || file.ino === 0n || file.nlink !== 1n || file.size !== BigInt(Buffer.byteLength(text))) return null;
+    if (!readFileSync(path).equals(Buffer.from(text))) return null;
+    return [file.dev, file.ino, file.birthtimeNs, file.ctimeNs, file.mtimeNs].join(':');
+  }
+
+  return {
+    smokeId,
+    list: () => readdirSync(dir)
+      .filter((name) => !existing.has(name))
+      .map((name) => ({ name, size: lstatSync(join(dir, name)).size }))
+      .sort((left, right) => left.name.localeCompare(right.name)),
+    verifyExport(name, text) {
+      if (existing.has(name) || !EXPORT_NAME.test(name) || JSON.parse(text).smokeId !== smokeId) return false;
+      const identity = fingerprint(name, text);
+      if (!identity) return false;
+      const previous = owned.get(name);
+      if (previous) return previous.identity === identity && previous.text === text;
+      owned.set(name, { identity, text });
+      return true;
+    },
+    cleanup() {
+      for (const [name, { text, identity }] of owned) {
+        if (fingerprint(name, text) === identity) unlinkSync(join(dir, name));
+      }
+    },
+  };
+}
+
 /**
  * Build everything a run needs. Nothing starts until `start()`.
  *
@@ -94,15 +131,14 @@ export async function createHarness(config) {
     : createSharedProfile({ identifier, token: config.token, acknowledged: Boolean(config.sharedProfile), resetDevData: Boolean(config.resetDevProfile) });
   assertIsolated(profile);
   const realBefore = linux ? appFoldersIn(realDataRoot()) : [];
-  // Export files that already sat in Downloads are not ours to remove at teardown (the shared Windows profile).
-  const downloadsAtStart = !linux ? new Set(readdirSync(profile.downloads).map(String)) : new Set();
+  const downloads = trackDownloads(profile.downloads);
   const inbox = linux ? join(profile.root, 'inbox') : profile.inbox;
   mkdirSync(inbox, { recursive: true });
   const appReal = realpathSync(config.appPath);
 
   const sentinel = await startSentinel();
   const xdotool = platform === 'linux' && process.env.DISPLAY ? await which('xdotool') : null;
-  const state = { driver: null, client: null, launches: 0 };
+  const state = { driver: null, client: null, launches: 0, windowsAppPid: null };
 
   const ctx = {
     platform,
@@ -149,32 +185,29 @@ export async function createHarness(config) {
     });
     state.client = state.driver.client;
     await state.client.newSession({ browserName: 'wry', 'tauri:options': { application: config.appPath } }, { timeoutMs: 90_000 });
+    if (!linux) state.windowsAppPid = await findWindowsApp(state.driver, appReal);
     await state.client.setTimeouts({ script: 120_000, pageLoad: 60_000, implicit: 0 });
     await prepare();
   }
 
-  const appImage = basename(appReal);
-  /** Windows has no /proc: the app is found by its image name, which a CI runner holds one of. */
-  async function windowsImageRunning(image) {
+  // Windows teardown targets only the spawned driver tree. The observed app PID is
+  // for waiting and reporting only, never a reason to kill an orphan or a reused PID.
+  function appIsRunning() {
+    if (linux) return processesWithToken(config.token).some((entry) => entry.exe === appReal);
+    if (!state.windowsAppPid) return false;
     try {
-      const { stdout } = await run('tasklist', ['/FI', `IMAGENAME eq ${image}`, '/FO', 'CSV', '/NH']);
-      return stdout.toLowerCase().includes(`"${image.toLowerCase()}"`);
-    } catch {
+      process.kill(state.windowsAppPid, 0);
+      return true;
+    } catch (error) {
+      if (error.code !== 'ESRCH') return true;
+      state.windowsAppPid = null;
       return false;
     }
-  }
-  async function appIsRunning() {
-    return linux ? processesWithToken(config.token).some((entry) => entry.exe === appReal) : windowsImageRunning(appImage);
-  }
-  async function killWindowsApp() {
-    if (!(await windowsImageRunning(appImage))) return [];
-    await run('taskkill', ['/IM', appImage, '/T', '/F']).catch(() => {});
-    return [{ image: appImage }];
   }
   async function waitForNoApp(timeoutMs = 8000) {
     const end = Date.now() + timeoutMs;
     while (Date.now() < end) {
-      if (!(await appIsRunning())) return true;
+      if (!appIsRunning()) return true;
       await sleep(100);
     }
     return false;
@@ -303,11 +336,6 @@ export async function createHarness(config) {
     },
   };
 
-  const listDownloads = () =>
-    readdirSync(profile.downloads)
-      .filter((name) => !downloadsAtStart.has(name))
-      .map((name) => ({ name, size: statSync(join(profile.downloads, name)).size }))
-      .sort((left, right) => left.name.localeCompare(right.name));
   const walk = (dir, out = []) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, entry.name);
@@ -318,7 +346,9 @@ export async function createHarness(config) {
   };
   ctx.downloads = {
     dir: profile.downloads,
-    list: async () => listDownloads(),
+    smokeId: downloads.smokeId,
+    list: downloads.list,
+    verifyExport: downloads.verifyExport,
     read: async (name) => readFileSync(join(profile.downloads, name)),
     pathOf: (name) => join(profile.downloads, name),
     async place(name, text) {
@@ -385,16 +415,12 @@ export async function createHarness(config) {
       } catch (error) {
         report.closeError = String(error);
       }
-      await waitForNoApp(5000);
-      report.leftovers = linux ? await killLeftovers(config.token) : await killWindowsApp();
+      const exited = await waitForNoApp(5000);
+      if (linux) report.leftovers = await killLeftovers(config.token);
+      else if (!exited) report.leftovers.push({ pid: state.windowsAppPid, exe: appReal });
       await sentinel.close();
       report.realProfileChanges = appFoldersIn(realDataRoot()).filter((name) => !realBefore.includes(name));
-      if (!linux) {
-        // Only what this run exported; the rest of the user's Downloads is theirs.
-        for (const name of readdirSync(profile.downloads)) {
-          if (!downloadsAtStart.has(name) && /^practice-attempt-/.test(name)) rmSync(join(profile.downloads, name), { force: true });
-        }
-      }
+      if (profile.shared) downloads.cleanup();
       if (!keepProfile) {
         profile.cleanup();
         try {

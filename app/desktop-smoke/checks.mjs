@@ -51,26 +51,49 @@ async function pageProblems(ctx, before, label) {
   return problems;
 }
 
-/** Run one vector, give the engine time to act on it, and report anything that got through. */
-async function attempt(ctx, label, act, { downloadsUnchanged = true } = {}) {
+/** Delivery and the effects of a vector are separate evidence. An unchanged page alone proves nothing. */
+async function attempt(ctx, a, label, act) {
   const before = await ctx.page.readMarker();
   const sentinelBefore = ctx.sentinel.count();
-  const filesBefore = downloadsUnchanged ? (await ctx.downloads.list()).map((file) => file.name).join('|') : null;
-  let detail = null;
+  const filesBefore = (await ctx.downloads.list()).map((file) => file.name);
+  const problems = [];
   try {
-    detail = await act();
+    await act();
   } catch (error) {
-    // A navigation that replaced the document can break the command itself; the checks below decide.
-    detail = { actError: error.message };
+    problems.push(`${label}: action failed: ${error?.message ?? error}`);
   }
   await ctx.sleep(SETTLE_MS);
-  const problems = await pageProblems(ctx, before, label);
+  const page = await pageProblems(ctx, before, label);
+  problems.push(...page);
   if (ctx.sentinel.count() !== sentinelBefore) problems.push(`${label}: the sentinel server was reached (${ctx.sentinel.count() - sentinelBefore} requests)`);
-  if (filesBefore !== null && (await ctx.downloads.list()).map((file) => file.name).join('|') !== filesBefore) {
-    problems.push(`${label}: a file appeared in Downloads`);
+  const filesAfter = (await ctx.downloads.list()).map((file) => file.name);
+  if (JSON.stringify(filesAfter) !== JSON.stringify(filesBefore)) problems.push(`${label}: a file appeared in Downloads`);
+  a.ok(problems.length === 0, problems.join('; '));
+  if (page.length > 0) await ctx.recover();
+}
+
+async function navigate(ctx, how, url) {
+  const result = await ctx.page.scriptNavigate({ how, url });
+  if (result?.threw !== null) throw new Error(`${how}: ${result?.threw ?? 'no navigation acknowledgement'}`);
+  if (how === 'open' && result.opened !== null) throw new Error('window.open did not return null');
+  if (how === 'open-self' && result.opened !== null && result.opened !== 'object') throw new Error('missing window.open(_self) result');
+}
+
+/** A successful WebDriver call alone cannot show which element received the click. */
+async function clickLink(ctx, href, { script = false, target = '', download } = {}) {
+  const id = download === undefined ? 'apcy-smoke-link' : 'apcy-smoke-export';
+  const link = await ctx.page.addLink({ id, href, text: 'open', target, download, left: 40, top: 120 });
+  if (link?.id !== id || link.href !== href) throw new Error(`missing or wrong link for ${href}`);
+  if (script) {
+    if (await ctx.page.clickById(id) !== true) throw new Error(`script could not click #${id}`);
+  } else {
+    await ctx.drive.clickSelector(`#${id}`);
   }
-  if (problems.length > 0) await ctx.recover();
-  return { problems, detail };
+  const clicks = await ctx.page.linkClicks(id);
+  const click = clicks?.[0];
+  if (clicks?.length !== 1 || click.href !== href || click.target !== target || click.trusted !== !script || click.prevented !== false) {
+    throw new Error(`expected one uncancelled ${script ? 'script' : 'WebDriver'} click on ${href}, got ${JSON.stringify(clicks)}`);
+  }
 }
 
 /** Run the whole policy probe once per launch and keep its result for the several checks that read it. */
@@ -86,11 +109,18 @@ async function runCsp(ctx) {
   return ctx.memo.csp;
 }
 
-/** Flush the violation log. Only the zoom check may see the one expected `ipc://` violation. */
-export async function checkpoint(ctx, label, { allowIpc = false } = {}) {
-  const taken = (await ctx.page.takeViolations()) ?? [];
-  const unexpected = taken.filter((v) => !(allowIpc && v.directive === 'connect-src' && String(v.blocked).startsWith('ipc://')));
-  for (const violation of unexpected) ctx.ledger.push({ label, ...violation });
+const ZOOM_IPC = 'ipc://localhost/plugin%3Awebview%7Cset_webview_zoom';
+const isZoomViolation = (v) => v.directive === 'connect-src' && v.blocked === ZOOM_IPC;
+
+/** Only the first zoom can report the zoom command, once per delivered policy. */
+export async function checkpoint(ctx, label, { firstZoom = false } = {}) {
+  const taken = await ctx.page.takeViolations();
+  if (!Array.isArray(taken)) throw new Error(`${label}: the policy violation log was lost`);
+  let allowed = firstZoom ? 2 : 0;
+  for (const violation of taken) {
+    if (allowed > 0 && isZoomViolation(violation)) allowed -= 1;
+    else ctx.ledger.push({ label, ...violation });
+  }
   return taken;
 }
 
@@ -120,8 +150,6 @@ function delivered(events, chord) {
       event.meta === false,
   );
 }
-
-const ipcOnly = (violations) => violations.filter((v) => v.directive === 'connect-src' && String(v.blocked).startsWith('ipc://'));
 
 // -- the checks -------------------------------------------------------------------------------------
 
@@ -380,6 +408,7 @@ add('keys.os-level', 'keys sent as OS events reach the page and reload nothing',
 });
 
 add('zoom.keys', 'Ctrl+=, Ctrl+- and Ctrl+0 zoom the page; the viewport follows', async (ctx, a) => {
+  await checkpoint(ctx, 'before zoom');
   const base = (await ctx.page.identity()).inner;
   const zoomed = async (keys) => {
     await ctx.drive.chord(...keys);
@@ -388,10 +417,10 @@ add('zoom.keys', 'Ctrl+=, Ctrl+- and Ctrl+0 zoom the page; the viewport follows'
   };
   const first = await zoomed(['Control', '=']);
   a.ok(first[0] < base[0] && first[1] < base[1], `Ctrl+= shrinks the viewport (${base} -> ${first})`);
-  ctx.zoomFirst = await checkpoint(ctx, 'zoom', { allowIpc: true });
+  ctx.zoomFirst = await checkpoint(ctx, 'zoom', { firstZoom: true });
   const second = await zoomed(['Control', '=']);
   a.ok(second[0] < first[0], `a second Ctrl+= shrinks it further (${first} -> ${second})`);
-  ctx.zoomSecond = await checkpoint(ctx, 'zoom 2', { allowIpc: true });
+  ctx.zoomSecond = await checkpoint(ctx, 'zoom 2');
   const reset = await zoomed(['Control', '0']);
   a.deepEqual(reset, base, 'Ctrl+0 restores the viewport');
   const out = await zoomed(['Control', '-']);
@@ -401,42 +430,35 @@ add('zoom.keys', 'Ctrl+=, Ctrl+- and Ctrl+0 zoom the page; the viewport follows'
     a.near(out[0], base[0] / 0.8, 3, 'one step out is 80% on this engine');
   }
   a.deepEqual(await zoomed(['Control', '0']), base, 'Ctrl+0 restores the viewport again');
-  await checkpoint(ctx, 'zoom end', { allowIpc: true });
+  ctx.zoomEnd = await checkpoint(ctx, 'zoom end');
 });
 
 add('zoom.ipc-violation', 'the first zoom logs one ipc:// violation and no other', async (ctx, a) => {
   const first = ctx.zoomFirst;
-  const second = ctx.zoomSecond;
   if (!first) throw new Gap('zoom.keys did not run');
-  const signatures = new Set(first.map((v) => `${v.directive}|${String(v.blocked).replace(/%7C/gi, '|')}`));
-  if (ctx.platform === 'linux') {
-    a.equal(signatures.size, 1, `exactly one distinct violation on first zoom (got ${[...signatures].join(' ; ') || 'none'})`);
-    a.equal(ipcOnly(first).length, first.length, 'every first-zoom violation is the connect-src ipc:// one');
-    a.ok(first.length >= 1 && first.length <= 2, `reported once per delivered policy, at most twice (got ${first.length})`);
-    a.deepEqual(second, [], 'the second zoom logs nothing');
-  } else {
-    a.ok(ipcOnly(first).length === first.length, 'any first-zoom violation is the ipc:// one');
-  }
+  if (ctx.platform === 'linux') a.ok(first.length >= 1, 'the first zoom must report a violation');
+  a.ok(first.length <= 2, `reported once per delivered policy, at most twice (got ${first.length})`);
+  a.ok(first.every(isZoomViolation), `expected only connect-src ${ZOOM_IPC}, got ${JSON.stringify(first)}`);
+  a.deepEqual(ctx.zoomSecond, [], 'the second zoom logs nothing');
+  a.deepEqual(ctx.zoomEnd, [], 'reset and zoom out log nothing');
 });
 
 add('nav.external', 'external navigation by script, link, meta refresh and other schemes is denied', async (ctx, a) => {
   const target = ctx.sentinel.url;
   const vectors = [
-    ['script location.href', () => ctx.page.scriptNavigate({ how: 'href', url: target })],
-    ['script location.assign', () => ctx.page.scriptNavigate({ how: 'assign', url: target })],
-    ['script location.replace', () => ctx.page.scriptNavigate({ how: 'replace', url: target })],
-    ['meta refresh', () => ctx.page.scriptNavigate({ how: 'meta', url: target })],
-    ['link click (script)', async () => (await ctx.page.addLink({ id: 'apcy-smoke-link', href: target, text: 'external', left: 40, top: 120 }), ctx.page.clickById('apcy-smoke-link'))],
-    ['link click (WebDriver)', async () => (await ctx.page.addLink({ id: 'apcy-smoke-link', href: target, text: 'external', left: 40, top: 120 }), ctx.drive.clickSelector('#apcy-smoke-link'))],
-    ['file: URL', () => ctx.page.scriptNavigate({ how: 'href', url: 'file:///etc/hostname' })],
-    ['data: URL', () => ctx.page.scriptNavigate({ how: 'href', url: 'data:text/html,<p>replaced</p>' })],
-    ['other path of the app origin', () => ctx.page.scriptNavigate({ how: 'href', url: `${ctx.options.expectedOrigin}/index.html` })],
-    ['query on the app origin', () => ctx.page.scriptNavigate({ how: 'href', url: `${ctx.options.entryUrl}?x=1` })],
+    ['script location.href', () => navigate(ctx, 'href', target)],
+    ['script location.assign', () => navigate(ctx, 'assign', target)],
+    ['script location.replace', () => navigate(ctx, 'replace', target)],
+    ['meta refresh', () => navigate(ctx, 'meta', target)],
+    ['link click (script)', () => clickLink(ctx, target, { script: true })],
+    ['link click (WebDriver)', () => clickLink(ctx, target)],
+    ['file: URL', () => navigate(ctx, 'href', 'file:///etc/hostname')],
+    ['data: URL', () => navigate(ctx, 'href', 'data:text/html,<p>replaced</p>')],
+    ['other path of the app origin', () => navigate(ctx, 'href', `${ctx.options.expectedOrigin}/index.html`)],
+    ['query on the app origin', () => navigate(ctx, 'href', `${ctx.options.entryUrl}?x=1`)],
   ];
   for (const [label, act] of vectors) {
-    const { problems } = await attempt(ctx, label, act);
-    for (const problem of problems) a.ok(false, problem);
-    a.ok(true, label);
+    await attempt(ctx, a, label, act);
     await ctx.page.removeElement('apcy-smoke-link');
   }
   await checkpoint(ctx, 'nav.external');
@@ -444,23 +466,10 @@ add('nav.external', 'external navigation by script, link, meta refresh and other
 
 add('nav.popup', 'a popup and a new-window link are denied', async (ctx, a) => {
   const target = ctx.sentinel.url;
-  {
-    const { problems, detail } = await attempt(ctx, 'window.open', () => ctx.page.scriptNavigate({ how: 'open', url: target }));
-    for (const problem of problems) a.ok(false, problem);
-    a.equal(detail && detail.opened, null, 'window.open returns null');
-  }
-  {
-    const { problems } = await attempt(ctx, 'window.open(_self)', () => ctx.page.scriptNavigate({ how: 'open-self', url: target }));
-    for (const problem of problems) a.ok(false, problem);
-  }
-  {
-    const { problems } = await attempt(ctx, 'target=_blank link', async () => {
-      await ctx.page.addLink({ id: 'apcy-smoke-link', href: target, text: 'popup', target: '_blank', left: 40, top: 120 });
-      await ctx.drive.clickSelector('#apcy-smoke-link');
-    });
-    for (const problem of problems) a.ok(false, problem);
-    await ctx.page.removeElement('apcy-smoke-link');
-  }
+  await attempt(ctx, a, 'window.open', () => navigate(ctx, 'open', target));
+  await attempt(ctx, a, 'window.open(_self)', () => navigate(ctx, 'open-self', target));
+  await attempt(ctx, a, 'target=_blank link', () => clickLink(ctx, target, { target: '_blank' }));
+  await ctx.page.removeElement('apcy-smoke-link');
   await checkpoint(ctx, 'nav.popup');
 });
 
@@ -470,9 +479,7 @@ async function dropVector(ctx, a, label, href) {
   await ctx.page.installDropRecorder();
   let log;
   try {
-    const { problems, detail } = await attempt(ctx, label, () => ctx.app.dropUrl(href));
-    for (const problem of problems) a.ok(false, problem);
-    if (detail?.actError !== undefined) throw new Error(`${label}: external drag failed: ${detail.actError}`);
+    await attempt(ctx, a, label, () => ctx.app.dropUrl(href));
   } finally {
     log = await ctx.page.takeDrop();
   }
@@ -557,15 +564,13 @@ for (const caseId of ['own-marked', 'unmarked', 'other-origin', 'non-uuid']) {
     for (const entry of await spec.urls()) {
       checkBlobShape(ctx, a, entry);
       const vectors = [
-        ['link click (WebDriver)', async () => (await ctx.page.addLink({ id: 'apcy-smoke-link', href: entry.url, text: 'open blob', left: 40, top: 120 }), ctx.drive.clickSelector('#apcy-smoke-link'))],
-        ['link click (script)', async () => (await ctx.page.addLink({ id: 'apcy-smoke-link', href: entry.url, text: 'open blob', left: 40, top: 120 }), ctx.page.clickById('apcy-smoke-link'))],
-        ['location.href', () => ctx.page.scriptNavigate({ how: 'href', url: entry.url })],
-        ['location.assign', () => ctx.page.scriptNavigate({ how: 'assign', url: entry.url })],
+        ['link click (WebDriver)', () => clickLink(ctx, entry.url)],
+        ['link click (script)', () => clickLink(ctx, entry.url, { script: true })],
+        ['location.href', () => navigate(ctx, 'href', entry.url)],
+        ['location.assign', () => navigate(ctx, 'assign', entry.url)],
       ];
       for (const [vector, act] of vectors) {
-        const { problems } = await attempt(ctx, `${entry.label} / ${vector}`, act);
-        for (const problem of problems) a.ok(false, problem);
-        a.ok(true, `${entry.label} / ${vector}`);
+        await attempt(ctx, a, `${entry.label} / ${vector}`, act);
         await ctx.page.removeElement('apcy-smoke-link');
       }
     }
@@ -583,7 +588,7 @@ add('blob.drop', 'each blob case dropped onto the window cannot replace the page
   await checkpoint(ctx, 'blob.drop');
 });
 
-const EXPORT_NAME = /^practice-attempt-\d{8}-\d{6}(-\d+)?\.json$/;
+export const EXPORT_NAME = /^practice-attempt-\d{8}-\d{6}(-\d+)?\.json$/;
 
 async function waitForFile(ctx, known, { timeoutMs = 8000 } = {}) {
   const end = ctx.now() + timeoutMs;
@@ -593,7 +598,7 @@ async function waitForFile(ctx, known, { timeoutMs = 8000 } = {}) {
       // A file that is still growing is not done: wait for two equal sizes.
       await ctx.sleep(300);
       const again = (await ctx.downloads.list()).filter((file) => !known.includes(file.name));
-      if (again.length === fresh.length && again.every((file, index) => file.size === fresh[index].size)) return again;
+      if (again.length === fresh.length && again.every((file, index) => file.name === fresh[index].name && file.size === fresh[index].size)) return again;
     }
     if (ctx.now() > end) return [];
     await ctx.sleep(100);
@@ -602,8 +607,7 @@ async function waitForFile(ctx, known, { timeoutMs = 8000 } = {}) {
 
 async function exportOnce(ctx, { text, downloadName, marker = '#attempt-export', known }) {
   const url = await ctx.page.makeBlobUrl({ text, type: 'application/json' });
-  await ctx.page.addLink({ id: 'apcy-smoke-export', href: `${url}${marker}`, text: 'export', download: downloadName, left: 40, top: 120 });
-  await ctx.drive.clickSelector('#apcy-smoke-export');
+  await clickLink(ctx, `${url}${marker}`, { download: downloadName });
   const fresh = await waitForFile(ctx, known);
   await ctx.page.removeElement('apcy-smoke-export');
   return fresh;
@@ -612,14 +616,13 @@ async function exportOnce(ctx, { text, downloadName, marker = '#attempt-export',
 add('export.download', 'an attempt export is saved to Downloads under a shell-built name', async (ctx, a) => {
   const before = await ctx.page.readMarker();
   const known = (await ctx.downloads.list()).map((file) => file.name);
-  const payload = JSON.stringify({ synthetic: true, attempt: 'smoke-1', answers: { 1: 'A', 2: 'C' }, note: 'caf\u00e9 \u2603' });
+  const payload = JSON.stringify({ synthetic: true, smokeId: ctx.downloads.smokeId, attempt: 'smoke-1', answers: { 1: 'A', 2: 'C' }, note: 'caf\u00e9 \u2603' });
   // A hostile `download` attribute: the shell must take no path or name from content.
   const fresh = await exportOnce(ctx, { text: payload, downloadName: '../../escape/evil name.sh', known });
-  a.equal(fresh.length, 1, 'files saved by one export');
-  if (fresh[0]) {
-    a.match(fresh[0].name, EXPORT_NAME, 'saved file name');
-    a.equal((await ctx.downloads.read(fresh[0].name)).toString('utf8'), payload, 'saved bytes equal the exported bytes');
-    ctx.exported = { name: fresh[0].name, text: payload };
+  if (a.equal(fresh.length, 1, 'files saved by one export') && a.match(fresh[0].name, EXPORT_NAME, 'saved file name')) {
+    if (a.ok(await ctx.downloads.verifyExport(fresh[0].name, payload), 'saved bytes equal the exported bytes')) {
+      ctx.exported = { name: fresh[0].name, text: payload };
+    }
   }
   for (const problem of await pageProblems(ctx, before, 'after export')) a.ok(false, problem);
   a.deepEqual(await ctx.downloads.strays(), [], 'files written outside the Downloads folder');
@@ -630,15 +633,13 @@ add('export.no-overwrite', 'a second export never overwrites the first', async (
   const known = (await ctx.downloads.list()).map((file) => file.name);
   const first = ctx.exported;
   if (!first) throw new Error('export.download did not produce a file to compare with');
-  const text = JSON.stringify({ synthetic: true, attempt: 'smoke-2' });
+  const text = JSON.stringify({ synthetic: true, smokeId: ctx.downloads.smokeId, attempt: 'smoke-2' });
   const fresh = await exportOnce(ctx, { text, downloadName: 'attempt.json', known });
-  a.equal(fresh.length, 1, 'files saved by the second export');
-  if (fresh[0]) {
+  if (a.equal(fresh.length, 1, 'files saved by the second export') && a.match(fresh[0].name, EXPORT_NAME, 'second file name')) {
     a.ok(fresh[0].name !== first.name, 'the second file has a different name');
-    a.match(fresh[0].name, EXPORT_NAME, 'second file name');
-    a.equal((await ctx.downloads.read(fresh[0].name)).toString('utf8'), text, 'second file bytes');
+    a.ok(await ctx.downloads.verifyExport(fresh[0].name, text), 'second file bytes');
   }
-  a.equal((await ctx.downloads.read(first.name)).toString('utf8'), first.text, 'the first file is unchanged');
+  a.ok(await ctx.downloads.verifyExport(first.name, first.text), 'the first file is unchanged');
 });
 
 add('export.rejected-urls', 'a download of an unmarked, foreign or non-UUID blob saves nothing', async (ctx, a) => {
@@ -653,8 +654,7 @@ add('export.rejected-urls', 'a download of an unmarked, foreign or non-UUID blob
   ];
   for (const [label, href] of cases) {
     const before = await ctx.page.readMarker();
-    await ctx.page.addLink({ id: 'apcy-smoke-export', href, text: 'export', download: 'x.json', left: 40, top: 120 });
-    await ctx.drive.clickSelector('#apcy-smoke-export');
+    await clickLink(ctx, href, { download: 'x.json' });
     await ctx.sleep(SETTLE_MS + 500);
     await ctx.page.removeElement('apcy-smoke-export');
     a.deepEqual((await ctx.downloads.list()).map((file) => file.name).filter((name) => !known.includes(name)), [], `${label}: files saved`);
@@ -666,6 +666,7 @@ add('export.rejected-urls', 'a download of an unmarked, foreign or non-UUID blob
 add('import.file-input', 'an exported file is read back through a file input', async (ctx, a) => {
   const exported = ctx.exported;
   if (!exported) throw new Error('export.download did not produce a file to import');
+  if (!a.ok(await ctx.downloads.verifyExport(exported.name, exported.text), 'the export is still the file we saved')) return;
   await ctx.page.addFileInput('apcy-smoke-input');
   await ctx.drive.sendKeysTo('#apcy-smoke-input', ctx.downloads.pathOf(exported.name));
   const chosen = await ctx.page.readInputFile('apcy-smoke-input');

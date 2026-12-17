@@ -193,8 +193,8 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     {
       id: 'teardown.no-leftovers',
       title: 'no app, webview or driver process outlives the run',
-      status: teardownReport.leftovers.length === 0 ? 'pass' : 'fail',
-      detail: teardownReport.leftovers.length === 0 ? 'none left' : `killed leftovers: ${JSON.stringify(teardownReport.leftovers)}`,
+      status: !teardownReport.closeError && teardownReport.leftovers.length === 0 ? 'pass' : 'fail',
+      detail: teardownReport.closeError ?? (teardownReport.leftovers.length === 0 ? 'none left' : `leftovers: ${JSON.stringify(teardownReport.leftovers)}`),
     },
     {
       id: 'teardown.profile',
