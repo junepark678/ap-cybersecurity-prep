@@ -318,6 +318,42 @@ test.describe('Section I timer', () => {
     });
   });
 
+  for (const section of ['I', 'II'] as const) {
+    test(`Section ${section} announces a new warning on restore only once and hands off shortcut focus`, async ({ page, appUrl }) => {
+      const deadline = DEADLINE[section];
+      const f = await openAt(page, appUrl, deadline - 299_000, deadline - 295_000, section);
+      await expect(f.notice).toBeVisible();
+      expect(await announcements(page)).toEqual([text.fiveMinuteNotice]);
+      await reloadAt(page, deadline - 285_000);
+      await expect(f.notice).toBeVisible();
+      expect(await announcements(page)).toEqual([]);
+      await f.close.focus();
+      await pressCode(page, 'KeyT', ['Control', 'Alt']);
+      await expect(f.notice).toHaveCount(0);
+      await expect(f.pill).toBeFocused();
+    });
+
+    test(`Section ${section} keeps the caret in the editor when Close is clicked`, async ({ page, appUrl }) => {
+      const deadline = DEADLINE[section];
+      const f = await openAt(page, appUrl, deadline - 310_000, deadline - 301_000, section);
+      await page.locator('.ExamFrame__content').evaluate(element => {
+        const field = document.createElement('div');
+        field.contentEditable = 'true';
+        field.className = 'e2e-editor';
+        element.prepend(field);
+        field.focus();
+      });
+      await page.keyboard.type('abc');
+      await page.keyboard.press('ArrowLeft');
+      await observe(page, deadline - 300_000);
+      await f.close.click();
+      await expect(f.notice).toHaveCount(0);
+      await expect(page.locator('.e2e-editor')).toBeFocused();
+      await page.keyboard.type('d');
+      await expect(page.locator('.e2e-editor')).toHaveText('abdc');
+    });
+  }
+
   test('the notice closes by its control and stays closed after a reload', {
     tag: ['@UI-TIMER-06', '@UI-TIMER-07', '@UI-TIMER-18', '@DEC-24'],
   }, async ({ page, appUrl, shot }) => {

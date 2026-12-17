@@ -47,7 +47,12 @@ export function Timer({ timer, onCommand }: TimerProps) {
     </Pill>
     <div class="Timer__live" role="status">
       {timer.noticeOpen
-        ? <div class="Timer__notice">
+        ? <div class="Timer__notice" onMouseDown={event => {
+          // Keep the editor's caret and selection intact on pointer dismissal.
+          const active = event.currentTarget.ownerDocument.activeElement;
+          if (active instanceof HTMLElement && (active.isContentEditable || active.matches('input, textarea')))
+            event.preventDefault();
+        }}>
           <p class="Timer__message">{text.fiveMinuteNotice}</p>
           <IconButton icon="close" size="close" label={text.close} onClick={close} />
         </div>

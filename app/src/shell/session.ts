@@ -5,6 +5,7 @@ import { attachStorage, browserDependencies, createLocalStorage, type AttemptSto
 
 /** A sitting the shell has opened: its engine, its question package and the storage binding that saves it. */
 export interface Sitting {
+  warningOnRestore: boolean;
   engine: Engine;
   entry: CatalogueEntry;
   questions: QuestionPackage;
@@ -60,9 +61,14 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   const questions = await loader.questions(chosen.entry);
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => (id === chosen.entry.id ? questions : undefined)));
   const storage = attachStorage(engine, store);
-  if (!engine.restore(chosen.record).ok) {
+  // Only a new crossing emits an event. A previously open notice stays silent.
+  let warningOnRestore = false;
+  const off = engine.on('fiveMinuteReached', () => { warningOnRestore = true; });
+  const restored = engine.restore(chosen.record);
+  off();
+  if (!restored.ok) {
     storage.dispose();
     return null;
   }
-  return { engine, entry: chosen.entry, questions, storage, dispose: () => storage.dispose() };
+  return { engine, entry: chosen.entry, questions, storage, warningOnRestore, dispose: () => storage.dispose() };
 }

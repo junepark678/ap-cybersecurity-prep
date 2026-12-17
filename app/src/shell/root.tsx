@@ -25,6 +25,13 @@ function useTimerShortcut(engine: Engine, questions: QuestionPackage, active: bo
       if (!timer) return;
       event.preventDefault();
       const command = shortcutCommand(timer);
+      // Use the same focus hand-off as keyboard activation of Close.
+      const focused = document.activeElement;
+      if (command?.type === 'dismissFiveMinuteNotice' && focused instanceof HTMLButtonElement &&
+          focused.closest('.Timer__notice')) {
+        focused.click();
+        return;
+      }
       if (command) engine.dispatch(command);
     };
     document.addEventListener('keydown', onKeyDown);
@@ -58,18 +65,23 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
  * frame (#76) with the section timer (#82). Section I questions use the question pane (#78).
  * Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
  */
-export function SittingScreen({ questions }: { questions: QuestionPackage }) {
+export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
   const engine = useEngine();
   const model = useEngineState(state => frameModel(state, questions));
   const dispatch = useDispatch();
   const ended = useTimeUp(engine, model);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
+  // Mount the live region empty before inserting a newly due warning.
+  const [deferWarning, setDeferWarning] = useState(warningOnRestore);
+  useEffect(() => { if (deferWarning) setDeferWarning(false); }, [deferWarning]);
+  const visible = deferWarning && model?.timer?.noticeOpen
+    ? { ...model, timer: { ...model.timer, noticeOpen: false } } : model;
   useTimerShortcut(engine, questions, !!model && !ended);
   const onCommand = (command: Command) => { dispatch(command); };
   const screen = ended ? <TimeUp model={ended} />
-    : model ? <ExamFrame model={model} onCommand={onCommand}
+    : visible ? <ExamFrame model={visible} onCommand={onCommand}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}>
-      {model.position ? <QuestionScreen questions={questions} /> : null}
+      {visible.position ? <QuestionScreen questions={questions} /> : null}
     </ExamFrame>
     : <main class="Pending"><p>{text.screenPending}</p></main>;
   return <>
@@ -99,5 +111,7 @@ export function Root({ catalogue }: { catalogue: unknown }) {
     return () => { stop(); sitting.dispose(); };
   }, [sitting]);
   if (!sitting) return <App catalogue={catalogue} />;
-  return <EngineContext.Provider value={sitting.engine}><SittingScreen questions={sitting.questions} /></EngineContext.Provider>;
+  return <EngineContext.Provider value={sitting.engine}>
+    <SittingScreen questions={sitting.questions} warningOnRestore={sitting.warningOnRestore} />
+  </EngineContext.Provider>;
 }
