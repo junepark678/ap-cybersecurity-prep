@@ -1,7 +1,7 @@
 import type { AttemptSnapshot, Engine, Result, SnapshotCheck } from '../engine';
 import type { AttemptStore, Stamp, WriteOutcome } from './index';
 import { parseAttempt, refused, serializeAttempt } from './files';
-import { validate } from './snapshot';
+import { portableRevision, validate } from './snapshot';
 
 export type SaveStatus = 'pending' | 'saved' | 'failed' | 'unavailable' | 'superseded';
 
@@ -18,7 +18,7 @@ const hostTimers: Timers = {
 interface Pending {
   snapshot: AttemptSnapshot;
   base?: Stamp | null;
-  importedRevision?: number;
+  importedRevision?: number | null;
   edited?: boolean;
 }
 
@@ -29,8 +29,8 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
   // Conflict copies are export-only. Keeping them out of the retry queue
   // prevents a later flush, resume or disposal from replaying them.
   const conflicts = new Map<string, string[]>();
-  const preferConflict = new Set<string>();
-  const resets = new Map<string, number>();
+  const unresolvedConflicts = new Set<string>();
+  const confirmations = new Map<string, symbol>();
   let timer: unknown = null;
   let checkpoint = !!engine.getState().attempt;
   let retry = false;
@@ -55,7 +55,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
       const copies = conflicts.get(id) ?? [];
       copies.push(serializeAttempt(snapshot, null));
       conflicts.set(id, copies);
-      preferConflict.add(id);
+      unresolvedConflicts.add(id);
     }
     failed.delete(id);
     if (live) engine.dispatch({ type: 'setReadOnly', readOnly: true });
@@ -81,13 +81,13 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     let outcome: WriteOutcome;
     // A failed import retains its revision floor. A later edit needs one
     // successor on acceptance, however many retries precede that write.
-    const revision = pending.importedRevision === undefined ? undefined :
+    const revision = pending.importedRevision == null ? pending.importedRevision :
       pending.importedRevision + (pending.edited ? 1 : 0);
     try { outcome = store.write(pending.snapshot, pending.base, revision); }
     catch { outcome = { ok: false, error: 'failed' }; }
     if (outcome.ok) {
       failed.delete(id);
-      preferConflict.delete(id);
+      unresolvedConflicts.delete(id);
       return 'saved';
     }
     // Revoke a failed claim inside the restore notification, before the
@@ -156,7 +156,13 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     flush();
   }
   const visibility = () => document.hidden ? visibilityLost() : observe();
-  const unwatch = store.watch?.(checkOwner);
+  const unwatch = store.watch?.(id => {
+    // Another window can reset and reimport identical bytes before either
+    // event arrives. Invalidate consent even if the live read still matches.
+    if (id === null) confirmations.clear();
+    else confirmations.delete(id);
+    checkOwner(id);
+  });
   if (typeof window !== 'undefined') {
     window.addEventListener('pageshow', observe);
     window.addEventListener('pagehide', visibilityLost);
@@ -183,7 +189,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     opening = { id, stamp: current.stamp, takeover };
     try {
       const result = takeover ? engine.dispatch({ type: 'continueHere', snapshot: checked.snapshot }) :
-        engine.restore(checked.snapshot);
+        engine.restore(checked.snapshot, unresolvedConflicts.has(id) ? 'owner' : undefined);
       return result.ok && engine.getState().readOnly ? { ok: false, reason: 'readOnly' } : result;
     } finally { opening = undefined; }
   }
@@ -196,19 +202,19 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     const pending = failed.get(id);
     const current = store.inspect(id);
     const base = current.status === 'ready' ? current.stamp : null;
-    const generation = resets.get(id);
 
     function check(record: ReturnType<AttemptStore['inspect']>) {
       if (engine.getState().phase.kind !== 'home') return refused('attemptInUse');
       if (record.status === 'unreadable' || (record.status === 'unavailable' && store.available) ||
-          pending !== failed.get(id) || generation !== resets.get(id)) return refused('attemptConflict');
+          pending !== failed.get(id)) return refused('attemptConflict');
       // A reset removes the record but the live engine still remembers locks.
       if (!engine.canReplace(null, snapshot)) return refused('attemptLocked');
       if (record.status === 'ready') {
         const old = validate(engine, record.snapshot);
         if (old.status !== 'ready') return refused('attemptConflict');
         if (!engine.canReplace(old.snapshot, snapshot)) return refused('attemptLocked');
-        if (!revision || !record.stamp.revision || revision <= record.stamp.revision) return refused('attemptRevision');
+        const previous = portableRevision(record.stamp);
+        if (!revision || !previous || revision <= previous) return refused('attemptRevision');
       }
       if (pending) {
         if (store.changed(id, pending.base)) return refused('attemptConflict');
@@ -220,7 +226,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     }
 
     function commit() {
-      const status = save(id, { snapshot, base, importedRevision: revision ?? undefined });
+      const status = save(id, { snapshot, base, importedRevision: revision });
       report?.(status);
       if (status === 'superseded') return refused('attemptConflict');
       return { ok: true, id, status } as const;
@@ -228,11 +234,13 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     const refusal = check(current);
     if (refusal) return refusal;
     if (!pending && !base) return commit();
+    const generation = confirmations.get(id) ?? Symbol();
+    confirmations.set(id, generation);
     function replace() {
       // Confirmation may arrive after a package change, reset, or another
       // import by this same writer. Pin the original bytes through write().
       const fresh = store.inspect(id);
-      if (fresh.status !== current.status ||
+      if (confirmations.get(id) !== generation || fresh.status !== current.status ||
           (fresh.status === 'ready' && fresh.stamp.raw !== base?.raw)) return refused('attemptConflict');
       const rechecked = parseAttempt(engine, json);
       if (!rechecked.ok) return rechecked;
@@ -250,14 +258,14 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
       return serializeAttempt(snapshot, pending ? pendingRevision : store.revision(id));
     }
     if (pending) return serializeAttempt(pending.snapshot, pendingRevision);
-    if (preferConflict.has(id)) {
+    if (unresolvedConflicts.has(id)) {
       const copies = conflicts.get(id)!;
       return copies[copies.length - 1];
     }
     const current = store.inspect(id);
     if (current.status !== 'ready') return null;
     const checked = validate(engine, current.snapshot);
-    return checked.status === 'ready' ? serializeAttempt(checked.snapshot, current.stamp.revision || null) : null;
+    return checked.status === 'unreadable' ? null : serializeAttempt(checked.snapshot, portableRevision(current.stamp));
   }
 
   const list = () => [...new Set([...store.list(), ...failed.keys(), ...conflicts.keys()])].sort();
@@ -287,10 +295,10 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
       if (active() === id) return { ok: false, error: 'failed' };
       const result = !store.available && failed.has(id) ? { ok: true } as const : store.reset(id);
       if (result.ok) {
-        resets.set(id, (resets.get(id) ?? 0) + 1);
+        confirmations.delete(id);
         failed.delete(id);
         conflicts.delete(id);
-        preferConflict.delete(id);
+        unresolvedConflicts.delete(id);
       }
       return result;
     },

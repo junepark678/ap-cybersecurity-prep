@@ -1,5 +1,5 @@
 import type { Dependencies, Snapshot } from '../engine';
-import { migrate } from './snapshot';
+import { migrate, portableRevision } from './snapshot';
 
 export { attachStorage, type SaveStatus, type Timers } from './persistence';
 export { downloadAttempt } from './files';
@@ -9,7 +9,7 @@ export type WriteOutcome = { ok: true } |
 
 // A read that authorizes replacement also pins the exact bytes. A reset
 // followed by a fresh import in this window can reuse both stamp fields.
-export interface Stamp { revision: number; writerId: string; raw?: string }
+export interface Stamp { revision: number; writerId: string; unordered?: true; raw?: string }
 type RecordRead = { status: 'ready'; stamp: Stamp; snapshot: Snapshot } |
   { status: 'missing' | 'unreadable' | 'unavailable' };
 
@@ -20,7 +20,7 @@ export interface AttemptStore {
   inspect(id: string): RecordRead;
   revision(id: string): number | null;
   changed(id: string, expected?: Stamp | null): boolean;
-  write(snapshot: Snapshot, expected?: Stamp | null, revision?: number): WriteOutcome;
+  write(snapshot: Snapshot, expected?: Stamp | null, importedRevision?: number | null): WriteOutcome;
   reset(id: string): WriteOutcome;
   usage(): { largeAttempts: string[]; total: number; overBudget: boolean } | null;
   watch?(listener: (id: string | null) => void): () => void;
@@ -70,10 +70,11 @@ function decode(id: string, raw: string | null): RecordRead {
     const record = JSON.parse(raw);
     // B0.5 stored bare v1 snapshots. Only an actual save upgrades one.
     const legacy = record?.version === 1 && !('snapshot' in record);
-    const stamp = legacy ? { revision: 0, writerId: '' } :
+    const stamp: Stamp = legacy ? { revision: 0, writerId: '', unordered: true } :
       { revision: record.revision, writerId: record.writerId };
+    if (record.unordered === true) stamp.unordered = true;
     const snapshot = migrate(legacy ? record : record.snapshot);
-    if (snapshot?.attempt?.id === id && (legacy || (Object.keys(record).length === 3 &&
+    if (snapshot?.attempt?.id === id && (legacy || (Object.keys(record).length === (stamp.unordered ? 4 : 3) &&
         Number.isSafeInteger(stamp.revision) && stamp.revision > 0 &&
         typeof stamp.writerId === 'string' && stamp.writerId.length > 0))) {
       return { status: 'ready', stamp: { ...stamp, raw }, snapshot };
@@ -85,6 +86,7 @@ function decode(id: string, raw: string | null): RecordRead {
 function matches(current: RecordRead, expected: Stamp | null) {
   return expected === null ? current.status === 'missing' : current.status === 'ready' &&
     current.stamp.revision === expected.revision && current.stamp.writerId === expected.writerId &&
+    current.stamp.unordered === expected.unordered &&
     (expected.raw === undefined || current.stamp.raw === expected.raw);
 }
 
@@ -123,7 +125,7 @@ function records(storage: Local | null): AttemptStore {
       try { return scan(); } catch { return []; }
     },
     inspect,
-    revision(id) { return bases.get(id)?.revision || null; },
+    revision(id) { return portableRevision(bases.get(id)); },
     read(id) {
       const entry = inspect(id);
       if (entry.status !== 'ready') return null;
@@ -144,8 +146,12 @@ function records(storage: Local | null): AttemptStore {
       const previousRevision = base?.revision ?? 0;
       const revision = importedRevision ?? previousRevision + 1;
       if (!Number.isSafeInteger(revision) || revision <= previousRevision) return { ok: false, error: 'failed' };
+      // A local write counter cannot establish portable order for a
+      // revisionless import or a legacy snapshot.
+      const stamp: Stamp = { revision, writerId };
+      if (importedRevision === null || base?.unordered) stamp.unordered = true;
       try {
-        const raw = JSON.stringify({ revision, writerId, snapshot });
+        const raw = JSON.stringify({ ...stamp, snapshot });
         const previous = storage.getItem(key);
         const current = decode(id, previous);
         if (!matches(current, base) || (current.status === 'ready' &&
@@ -160,7 +166,7 @@ function records(storage: Local | null): AttemptStore {
           if (stored !== previous) return { ok: false, error: 'superseded' };
           return { ok: false, error: 'failed' };
         }
-        bases.set(id, { revision, writerId });
+        bases.set(id, stamp);
       } catch (error) { return failure(error); }
       rebuild();
       return { ok: true };

@@ -209,6 +209,35 @@ it('never confirms across reset and reimport with a matching writer and revision
   expect(saves.read('test')).toEqual(incoming.snapshot);
 });
 
+it.each(['reset', 'delayed', 'clear', 'unrelated'])('handles a %s storage event during confirmation', event => {
+  const h = example();
+  h.end();
+  const source = local();
+  const owner = attachStorage(harness().engine, createLocalStorage(source));
+  expect(owner.importAttempt(h.json).ok).toBe(true);
+  const key = 'apcy:v1:attempt:test';
+  const original = source.getItem(key);
+  const store = createLocalStorage(source);
+  let notify: (id: string | null) => void;
+  store.watch = listener => { notify = listener; return () => {}; };
+  const other = attachStorage(harness().engine, store);
+  const prompt = other.importAttempt(h.saves.exportAttempt('test')!);
+  if (!('replace' in prompt)) throw new Error('expected confirmation');
+  if (event === 'unrelated') {
+    notify!('other');
+    other.visibilityLost();
+    expect(prompt.replace().ok).toBe(true);
+    return;
+  }
+  expect(owner.reset('test').ok).toBe(true);
+  if (event === 'reset') notify!('test');
+  expect(owner.importAttempt(h.json).ok).toBe(true);
+  expect(source.getItem(key)).toBe(original);
+  notify!(event === 'clear' ? null : 'test');
+  expect(prompt.replace()).toEqual({ ok: false, message: 'attemptConflict' });
+  expect(source.getItem(key)).toBe(original);
+});
+
 it('pins the exact record through the final write even if the stamp is reused after confirmation', () => {
   const h = example();
   const source = local();

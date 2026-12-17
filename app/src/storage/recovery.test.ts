@@ -1,14 +1,14 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { local } from '../testing/local-storage';
-import { full, harness } from '../testing/session-support';
-import { response, sessionFixtures } from '../testing/session-fixtures';
+import { full, harness, mini } from '../testing/session-support';
+import { FakeClock, response, sessionFixtures } from '../testing/session-fixtures';
 import { attachStorage, createLocalStorage, probeLocalStorage } from './index';
 
 const key = 'apcy:v1:attempt:test';
 const index = 'apcy:v1:index';
 const quota = () => { throw new DOMException('full', 'QuotaExceededError'); };
-function sitting(source = local()) {
-  const h = harness();
+function sitting(source = local(), clock = new FakeClock()) {
+  const h = harness(full.pack, clock);
   const store = createLocalStorage(source);
   const report = vi.fn();
   const saves = attachStorage(h.engine, store, report);
@@ -52,10 +52,62 @@ it.each(['json', 'newer', 'hash', 'missing exam', 'shape', 'revision'])(
     expect(source.getItem(index)).toBe('["demo"]');
     expect(saves.entries()).toEqual([{ id: 'demo', status }]);
     expect(saves.read('demo')).toBeNull();
+    const file = saves.exportAttempt('demo');
+    if (status === 'unreadable') expect(file).toBeNull();
+    else expect(JSON.parse(file!)).toMatchObject({ revision: 3, snapshot });
     expect(saves.resume('demo').ok).toBe(false);
     expect(engine.getState().phase.kind).toBe('home');
     saves.dispose();
     expect(source.getItem(name)).toBe(raw);
+  });
+
+it.each(['unknownExam', 'examChanged'])('recovers a readable %s file without authorizing resume or import', status => {
+  const a = sitting();
+  a.start('II');
+  a.send({ type: 'setResponse', part: 'A', doc: response('recover this response') });
+  a.end();
+  a.send({ type: 'openResults', answers: full.answers });
+  a.send({ type: 'scoreCriterion', criterion: 'A.a-r1', value: 1 });
+  a.send({ type: 'exitToHome' });
+  const json = a.saves.exportAttempt('test')!;
+  const original = a.source.getItem(key)!;
+  const pack = status === 'unknownExam' ? mini.pack : { ...mini.pack, exam: full.pack.exam };
+  const b = harness(pack);
+  const saves = attachStorage(b.engine, createLocalStorage(a.source));
+  expect(saves.entries()).toEqual([{ id: 'test', status }]);
+  expect(saves.exportAttempt('test')).toBe(json);
+  expect(saves.read('test')).toBeNull();
+  expect(saves.resume('test')).toEqual({ ok: false, reason: 'invalidPayload' });
+  expect(saves.importAttempt(json)).toEqual({
+    ok: false, message: status === 'unknownExam' ? 'attemptUnknownExam' : 'attemptExamChanged'
+  });
+  expect(b.phase().kind).toBe('home');
+  expect(a.source.getItem(key)).toBe(original);
+  const recovered = sitting();
+  expect(recovered.saves.importAttempt(json).ok).toBe(true);
+  expect(recovered.saves.read('test')).toEqual(a.engine.snapshot());
+});
+
+it.each(['extra', 'answer', 'response', 'decision', 'phase', 'clock', 'marker'])(
+  'does not export malformed %s data when the exam is missing', kind => {
+    const a = sitting();
+    a.start('II');
+    const record = JSON.parse(a.source.getItem(key)!);
+    const { snapshot } = record;
+    const { attempt } = snapshot;
+    if (kind === 'extra') attempt.answers = {};
+    if (kind === 'answer') attempt.questions[1].selected = 'X';
+    if (kind === 'response') attempt.responses.A.paragraphs = [];
+    if (kind === 'decision') attempt.decisions['A.a-r1'] = 1;
+    if (kind === 'phase') snapshot.phase.kind = 'results';
+    if (kind === 'clock') attempt.sections.II.timer.deadline = -1;
+    if (kind === 'marker') record.unordered = false;
+    const raw = JSON.stringify(record);
+    a.source.raw.set(key, raw);
+    const saves = attachStorage(harness(mini.pack).engine, createLocalStorage(a.source));
+    expect(saves.entries()).toEqual([{ id: 'test', status: 'unreadable' }]);
+    expect(saves.exportAttempt('test')).toBeNull();
+    expect(a.source.getItem(key)).toBe(raw);
   });
 
 it('reads a bare B0.5 record and upgrades only on a successful resume', () => {
@@ -68,6 +120,47 @@ it('reads a bare B0.5 record and upgrades only on a successful resume', () => {
   expect(source.getItem(name)).toBe(raw);
   expect(saves.resume('demo')).toEqual({ ok: true });
   expect(JSON.parse(source.getItem(name)!)).toMatchObject({ revision: 1, snapshot: JSON.parse(raw) });
+  expect(JSON.parse(saves.exportAttempt('demo')!).revision).toBeNull();
+});
+
+it.each(['failed exit', 'superseded edit'])('keeps a %s unordered across profiles, retries and writes', mode => {
+  const a = sitting();
+  a.start();
+  a.send({ type: 'selectOption', question: 1, option: 'A' });
+  a.saves.flush();
+  const older = a.saves.exportAttempt('test')!;
+  expect(JSON.parse(older).revision).toBe(3);
+  a.send({ type: 'selectOption', question: 1, option: 'D' });
+  if (mode === 'failed exit') {
+    a.source.setItem.mockImplementationOnce(quota);
+    a.send({ type: 'exitToHome', confirmed: true });
+  } else {
+    expect(sitting(a.source).saves.resume('test').ok).toBe(true);
+    a.saves.visibilityLost();
+  }
+  const file = a.saves.exportAttempt('test')!;
+  expect(JSON.parse(file).revision).toBeNull();
+  const b = sitting();
+  if (mode === 'failed exit') b.source.setItem.mockImplementationOnce(quota);
+  expect(b.saves.importAttempt(file).ok).toBe(true);
+  b.saves.flush();
+  const c = sitting(b.source);
+  expect(c.saves.exportAttempt('test')).toBe(file);
+  expect(c.saves.importAttempt(older)).toEqual({ ok: false, message: 'attemptRevision' });
+  expect(c.saves.resume('test').ok).toBe(true);
+  expect(JSON.parse(c.saves.exportAttempt('test')!).revision).toBeNull();
+  c.send({ type: 'setMarked', question: 1, marked: true });
+  c.send({ type: 'exitToHome', confirmed: true });
+  const saved = b.source.getItem(key)!;
+  expect(JSON.parse(saved).revision).toBe(3);
+  const d = sitting(b.source);
+  const exported = JSON.parse(d.saves.exportAttempt('test')!);
+  expect(exported).toMatchObject({ revision: null, snapshot: {
+    attempt: { questions: { 1: { selected: 'D', marked: true } } }
+  } });
+  const high = JSON.stringify({ ...JSON.parse(older), revision: 999 });
+  expect(d.saves.importAttempt(high)).toEqual({ ok: false, message: 'attemptRevision' });
+  expect(b.source.getItem(key)).toBe(saved);
 });
 
 it('recovers the last response when a deadline locks it inside the coalescing window', () => {
@@ -264,6 +357,142 @@ it.each(['I', 'II'] as const)('retries a failed claim across %s expiry without r
   expect(a.attempt().sections[section].endedBy).toBe('timeUp');
   expect(a.store.read('test')).toEqual(a.engine.snapshot());
   expect(a.saves.exportConflicts('test')).toEqual([]);
+});
+
+it('keeps the owner’s exact finish one millisecond before a stale warning', () => {
+  const a = sitting();
+  a.start('II');
+  a.clock.advance(3_299_999);
+  const b = sitting(a.source, a.clock);
+  expect(b.saves.resume('test').ok).toBe(true);
+  b.send({ type: 'setResponse', part: 'A', doc: response('final edit') });
+  b.end();
+  const finished = b.engine.snapshot();
+  expect(b.attempt().sections.II).toMatchObject({ remainingSeconds: 301, fiveMinuteReached: false });
+  a.advance(1);
+  expect(a.attempt().sections.II.fiveMinuteReached).toBe(true);
+  a.saves.visibilityLost();
+  expect(a.saves.continueHere()).toEqual({ ok: true });
+  expect(a.engine.snapshot()).toEqual(finished);
+  expect(a.store.read('test')).toEqual(finished);
+});
+
+it.each(['warning', 'expiry', 'dismissed'])('checks the owner’s running deadline after a stale %s', mode => {
+  const a = sitting();
+  a.start();
+  a.clock.advance(5_099_999);
+  const b = sitting(a.source, a.clock);
+  expect(b.saves.resume('test').ok).toBe(true);
+  b.send({ type: 'selectOption', question: 1, option: 'D' });
+  b.saves.flush();
+  const owner = a.source.getItem(key);
+  a.advance(1);
+  if (mode === 'dismissed') a.send({ type: 'dismissFiveMinuteNotice' });
+  a.saves.flush();
+  expect(a.engine.getState().readOnly).toBe(true);
+  a.clock.advance(mode === 'expiry' ? 300_000 : -1);
+  if (mode === 'dismissed') {
+    expect(a.saves.continueHere()).toEqual({ ok: false, reason: 'sectionLocked' });
+    expect(a.source.getItem(key)).toBe(owner);
+    return;
+  }
+  expect(a.saves.continueHere()).toEqual({ ok: true });
+  expect(a.attempt().questions[1].selected).toBe('D');
+  if (mode === 'expiry') {
+    expect(a.phase()).toEqual({ kind: 'break', ended: false });
+    expect(a.attempt().sections.I.endedBy).toBe('timeUp');
+  } else {
+    expect(a.attempt().sections.I).toMatchObject({ remainingSeconds: 300, fiveMinuteReached: true, timerHidden: false });
+  }
+  expect(a.store.read('test')).toEqual(a.engine.snapshot());
+});
+
+it.each(['I', 'II'] as const)('discards a competing early end of %s when its immediate write loses ownership', section => {
+  const a = sitting();
+  a.start(section);
+  a.send({ type: 'openReview' });
+  const b = sitting(a.source, a.clock);
+  expect(b.saves.resume('test').ok).toBe(true);
+  b.send({ type: 'goToQuestion', index: 0 });
+  if (section === 'I') b.send({ type: 'selectOption', question: 1, option: 'D' });
+  else b.send({ type: 'setResponse', part: 'A', doc: response('owner edit') });
+  b.end();
+  a.clock.advance(1100);
+  a.send({ type: 'endSection', confirmed: true });
+  expect(a.engine.getState().readOnly).toBe(true);
+  expect(a.saves.continueHere()).toEqual({ ok: true });
+  expect(a.saves.continueHere()).toEqual({ ok: false, reason: 'wrongPhase' });
+  expect(a.attempt().sections[section]).toEqual(b.attempt().sections[section]);
+  expect(a.attempt().questions).toEqual(b.attempt().questions);
+  expect(a.attempt().responses).toEqual(b.attempt().responses);
+  expect(a.attempt().break.deadline).toBe(b.attempt().break.deadline);
+  expect(a.store.read('test')).toEqual(a.engine.snapshot());
+});
+
+it.each(['immediate', 'quota'])('resumes the exact owner finish after a superseded exit (%s)', mode => {
+  const a = sitting();
+  a.start('II');
+  a.clock.advance(1);
+  a.send({ type: 'setResponse', part: 'A', doc: response('recoverable edit') });
+  if (mode === 'quota') {
+    a.source.setItem.mockImplementationOnce(quota);
+    a.send({ type: 'exitToHome', confirmed: true });
+  }
+  const b = sitting(a.source);
+  expect(b.saves.resume('test').ok).toBe(true);
+  b.send({ type: 'setResponse', part: 'A', doc: response('owner edit') });
+  b.end();
+  if (mode === 'immediate') a.send({ type: 'exitToHome', confirmed: true });
+  else a.saves.flush();
+  const [conflict] = a.saves.exportConflicts('test');
+  expect(JSON.parse(conflict).snapshot.attempt.responses.A).toEqual(response('recoverable edit'));
+  a.send({ type: 'openSetup', examId: full.pack.exam });
+  a.send({ type: 'cancelSetup' });
+  expect(a.saves.resume('test')).toEqual({ ok: true });
+  expect(a.engine.snapshot()).toEqual(b.engine.snapshot());
+  expect(a.store.read('test')).toEqual(b.engine.snapshot());
+  expect(a.saves.exportConflicts('test')).toEqual([conflict]);
+});
+
+it.each(['I', 'II'] as const)('locks the owner’s work when a superseded exit crosses %s expiry', section => {
+  const a = sitting();
+  a.start(section);
+  const b = sitting(a.source, a.clock);
+  expect(b.saves.resume('test').ok).toBe(true);
+  if (section === 'I') b.send({ type: 'selectOption', question: 1, option: 'B' });
+  else b.send({ type: 'setResponse', part: 'A', doc: response('last timely edit') });
+  b.saves.flush();
+  const duration = a.attempt().sections[section].remainingSeconds! * 1000;
+  a.clock.advance(duration);
+  a.send({ type: 'exitToHome', confirmed: true });
+  expect(a.phase().kind).toBe('home');
+  expect(a.saves.exportConflicts('test')).toHaveLength(1);
+  a.clock.advance(-duration);
+  expect(a.saves.resume('test')).toEqual({ ok: true });
+  expect(a.attempt().sections[section].endedBy).toBe('timeUp');
+  expect(a.attempt().questions).toEqual(b.attempt().questions);
+  expect(a.attempt().responses).toEqual(b.attempt().responses);
+  expect(a.store.read('test')).toEqual(a.engine.snapshot());
+});
+
+it.each(['prior lock', 'dismissal'])('still guards the %s recorded before a superseded exit at expiry', change => {
+  const a = sitting();
+  a.start('II');
+  a.advance(3_300_000);
+  a.send({ type: 'dismissFiveMinuteNotice' });
+  a.saves.flush();
+  const rival = JSON.parse(a.source.getItem(key)!);
+  rival.writerId = 'other';
+  rival.revision++;
+  if (change === 'prior lock') rival.snapshot.attempt.questions[1].selected = 'B';
+  else rival.snapshot.attempt.sections.II.fiveMinuteNoticeDismissed = false;
+  const raw = JSON.stringify(rival);
+  a.source.raw.set(key, raw);
+  a.clock.advance(300_000);
+  a.send({ type: 'exitToHome', confirmed: true });
+  expect(a.saves.entries()).toEqual([{ id: 'test', status: 'ready', conflicts: 1 }]);
+  expect(a.saves.resume('test')).toEqual({ ok: false, reason: 'sectionLocked' });
+  expect(a.source.getItem(key)).toBe(raw);
 });
 
 it.each(['notification', 'tick'])('locks the owner’s last timely answer when a stale %s crosses expiry', detected => {

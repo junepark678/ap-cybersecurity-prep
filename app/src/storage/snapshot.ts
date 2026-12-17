@@ -1,4 +1,9 @@
 import type { Engine, Snapshot, SnapshotCheck } from '../engine';
+import type { Stamp } from './index';
+
+export function portableRevision(stamp: Stamp | null | undefined): number | null {
+  return stamp && !stamp.unordered ? stamp.revision : null;
+}
 
 // No pre-v1 format shipped. Add conversions here before accepting older versions.
 const migrations = new Map<number, (value: unknown) => Snapshot>([
