@@ -1,0 +1,46 @@
+schema_version: 1
+id: exam-4-s03
+exam: exam-4
+title: Blueheath Observatory overnight controls
+kind: table
+blocks:
+- type: paragraph
+  text: Blueheath Observatory runs telescope sessions from 20:00 to 06:00 at its mountain dome. The facilities
+    lead compiled this table for the overnight review.
+- type: table
+  caption: Overnight review
+  row_numbers: true
+  columns:
+  - Item
+  - Overnight detail
+  rows:
+  - - Mains power
+    - One overhead line feeds the whole site. Ice storms bring it down about twice each winter, usually
+      while rain or snow is falling; repairs take up to two days.
+  - - Electrical panel
+    - In an unlocked service corridor. Tripping its main breaker cuts power to the dome; night staff can
+      reset it in about five minutes.
+  - - Transformer
+    - At the foot of the mountain road, fenced and locked. Damage would cut mains power for up to a week;
+      none recorded in 20 years.
+  - - Parking-lot lights
+    - Fed by a cable along the outer fence. If the cable is unplugged or cut, the lights stay off until
+      morning.
+  - - Telescope control computer
+    - Draws 0.4 kW. A power drop of more than 2 seconds loses the night's observations.
+  - - Dome shutter motor
+    - Draws 6 kW. It must be able to close the shutter during any outage, or rain or snow will damage
+      the telescope mirror.
+  - - Visitor lounge heaters
+    - Draw 9 kW. Comfort only.
+  - - Backup power quotes
+    - 'UPS for one device (up to 1 kW for 30 minutes): $900. Generator for the dome (computer and shutter
+      motor; runs for days on fuel; takes 15 seconds to start): $7,500. Generator for the whole site,
+      heaters included: $16,000. Budget: $9,000.'
+  - - After-hours sign-in alerts
+    - Software on heath-gw automatically checks each sign-in to the telescope control computer and alerts
+      the on-call astronomer to any sign-in outside the session schedule.
+  - - Overnight guards
+    - 'Two guards on duty from 20:00 to 06:00. Requirements: someone present at the dome''s single entrance
+      lobby at all times, and the 1.6 km perimeter fence and parking lot checked at times an intruder
+      cannot predict.'

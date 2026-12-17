@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-3-q21
+exam: exam-3
+number: 21
+set_id: exam-3-s01
+unit: '5'
+topic: '5.6'
+lo: 5.6.B
+ek:
+- 5.6.B.1
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-3-s01
+stem:
+- type: paragraph
+  text: The studio can spend $90 to track transfers of the three listed files. A data loss prevention
+    service monitors one owner’s files for $40. Which plan best covers the transfers within budget?
+options:
+  A:
+  - type: paragraph
+    text: Monitor lroe and check digests on the remaining files for $10.
+  B:
+  - type: paragraph
+    text: Monitor tdel and set up a decoy for the other owner for $10.
+  C:
+  - type: paragraph
+    text: Monitor lroe and tdel under separate owner subscriptions.
+  D:
+  - type: paragraph
+    text: Buy a separate service subscription for each listed file.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: This covers two files directly but leaves the cue file without transfer monitoring.
+option_evidence:
+  A: The cue file belongs to tdel and can be copied without a digest change.
+  B: The decoy does not track transfers of the two files owned by lroe.
+  C: Two $40 subscriptions cover both owners for $80.
+  D: Three subscriptions would cost $120.
+misconception_tags:
+- digests-as-transfer-tracking
+- decoy-covers-real-files
+- one-subscription-per-file
+explanation:
+- type: paragraph
+  text: Count owners to determine the cost. Two files belong to lroe and one to tdel, so two subscriptions
+    cover the three files for $80. Three cost $120. Digest checks can miss a transfer without an edit,
+    and a decoy does not track transfers of the actual files.
+difficulty: medium
+est_seconds: 69
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: transfer-monitoring-across-staff-file-owners
+  evidence_kind: command-output
+  direction: remedy
+scenario: studio-staff-files
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

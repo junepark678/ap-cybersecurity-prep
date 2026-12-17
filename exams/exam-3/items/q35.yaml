@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q35
+exam: exam-3
+number: 35
+set_id: exam-3-s03
+unit: '2'
+topic: '2.2'
+lo: 2.2.A
+ek:
+- 2.2.A.2
+- 2.2.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-3-s03
+stem:
+- type: paragraph
+  text: Which pair of entry methods matches the badge holders’ accounts?
+options:
+  A:
+  - type: paragraph
+    text: Tailgating at the front and at the side
+  B:
+  - type: paragraph
+    text: Piggybacking at the front and tailgating at the side
+  C:
+  - type: paragraph
+    text: Tailgating at the front and piggybacking at the side
+  D:
+  - type: paragraph
+    text: Piggybacking at the front and at the side
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The front badge holder knowingly helped the visitor.
+  B: The front visitor obtained help while the side visitor slipped in unnoticed.
+  C: This swaps the two accounts of awareness.
+  D: The side badge holder did not know about the second entrant.
+misconception_tags:
+- ignores-front-assistance
+- reverses-awareness
+- ignores-unnoticed-entry
+explanation:
+- type: paragraph
+  text: The front badge holder was deceived into helping, which makes the entry piggybacking. The
+    side visitor followed unnoticed, which makes it tailgating. The badge counts look alike, but the
+    two accounts of awareness differ.
+difficulty: easy
+est_seconds: 43
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: assisted-entry-awareness
+  evidence_kind: log-line
+  direction: forward
+scenario: wardrobe-access
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

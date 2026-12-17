@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-1-q26
+exam: exam-1
+number: 26
+set_id: exam-1-s02
+unit: '3'
+topic: '3.5'
+lo: 3.5.B
+ek:
+- 3.5.B.3
+- 3.5.B.4
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  ref: exam-1-s02
+stem:
+- type: paragraph
+  text: A manager asks whether the 90% alert cutoff is letting attacks go unnoticed. Taking the staff
+    review results as correct, which assessment does the table best support?
+options:
+  A:
+  - type: paragraph
+    text: No. Both alerts the model raised were confirmed as malicious, so nothing was missed.
+  B:
+  - type: paragraph
+    text: No. The cutoff is too low, because a benign event scored 52%; raising it would help.
+  C:
+  - type: paragraph
+    text: Yes. Exactly one confirmed attack, ev-43, scored below the cutoff and raised no alert.
+  D:
+  - type: paragraph
+    text: Yes. Two confirmed attacks, ev-43 and ev-46, scored below 90% and raised no alert.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: It correctly identifies ev-43 but misses a second confirmed attack, ev-46, at 84%.
+option_evidence:
+  A: ev-41 and ev-45 were alerts and were malicious, but ev-43 and ev-46 were also malicious and raised
+    no alert, so attacks were missed.
+  B: ev-47 scored 52% and raised no alert, so it adds no false alert; the misses at 88% and 84% show the
+    cutoff is high, not low.
+  C: ev-46 also scored below 90% (84%), raised no alert and was confirmed malicious, so there were two
+    misses, not one.
+  D: 'ev-43 (88%) and ev-46 (84%) were confirmed malicious, fell under the 90% cutoff and raised no alert:
+    the high cutoff let two attacks through.'
+misconception_tags:
+- alert-accuracy-mistaken-for-coverage
+- cutoff-direction-reversed
+- incomplete-miss-count
+explanation:
+- type: paragraph
+  text: 'D is correct. The model gives each event a percentage for how likely it is to be malicious, and
+    the cutoff decides which scores become alerts. A high cutoff lets real attacks pass unnoticed. Comparing
+    the scores with the staff review shows two confirmed attacks below 90%: ev-43 at 88% and ev-46 at
+    84%. Neither raised an alert.'
+- type: paragraph
+  text: 'A looks only at the alerts that fired; their accuracy says nothing about attacks that scored
+    under the cutoff. B has the direction backwards: a benign event at 52% raised no alert, and the misses
+    point to a cutoff set too high. C stops counting after ev-43 and misses ev-46.'
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: model-cutoff-misses
+  evidence_kind: alert-detail
+  direction: consequence
+scenario: elmloop-wireless-zones
+artifacts:
+- log
+- table
+verification:
+  kind: computed
+  hook: logs.reviewed-misses
+bank: exam

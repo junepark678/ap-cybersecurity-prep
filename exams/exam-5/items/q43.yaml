@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q43
+exam: exam-5
+number: 43
+set_id: exam-5-s04
+unit: '5'
+topic: '5.6'
+lo: 5.6.D
+ek:
+- 5.6.D.1
+- 5.6.D.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: Which interval bounds the change to orders.csv between its last observed match with its trusted
+    copy and its earliest observed mismatch?
+options:
+  A:
+  - type: paragraph
+    text: After 08:00 and by 08:20
+  B:
+  - type: paragraph
+    text: After 08:20 and by 08:30
+  C:
+  - type: paragraph
+    text: After 08:45 and by 09:00
+  D:
+  - type: paragraph
+    text: After 08:20 and by 08:45
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The 08:20 digest still agrees with the starting copy.
+  B: The 08:30 comparison covers binmap.txt.
+  C: The digest had changed by 08:45 and repeated at 09:00.
+  D: The last matching reading for orders.csv occurs at 08:20 and the earliest different one at 08:45.
+misconception_tags:
+- initial-as-last-match
+- mixes-filenames
+- uses-two-altered-readings
+explanation:
+- type: paragraph
+  text: Follow orders.csv alone. Its digest still matches at 08:20. The 08:30 reading belongs to binmap.txt,
+    so it cannot narrow the interval. The new digest appears at 08:45 and remains at 09:00. The change
+    falls after 08:20 and no later than 08:45.
+difficulty: hard
+est_seconds: 94
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: change-window-between-last-match-and-first-mismatch
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: workshop-file-monitor
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

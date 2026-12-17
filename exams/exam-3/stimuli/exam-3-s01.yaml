@@ -1,0 +1,21 @@
+schema_version: 1
+id: exam-3-s01
+exam: exam-3
+title: Staff files on frame-nas
+kind: mixed
+blocks:
+- type: paragraph
+  text: Celgrove Studio lists the owners of three staff files and the current permissions of its compiled
+    animation player. Staff use ordinary Linux file permissions.
+- type: code
+  variant: terminal
+  text: |-
+    Owner    File
+    lroe     dialog.csv
+    tdel     cue.txt
+    lroe     frames.bin
+
+    -rwxrw-r-- 1 lroe riglead 8704 Apr 24 09:30 frames.bin
+- type: paragraph
+  text: The studio authorizes lroe alone to edit the player. Of tdel, asorrel and nkern, the first
+    two belong to riglead. The two users signed in during the unauthorized edit were nkern and asorrel.

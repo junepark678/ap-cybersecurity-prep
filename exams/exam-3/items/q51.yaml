@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q51
+exam: exam-3
+number: 51
+set_id: exam-3-s05
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: Which observation warrants investigation as a possible evil twin because its advertised name
+    differs from the staff name by a small transposition?
+options:
+  A:
+  - type: paragraph
+    text: The broadcast from radio 4
+  B:
+  - type: paragraph
+    text: The broadcast from radio 1
+  C:
+  - type: paragraph
+    text: The broadcast from radio 2
+  D:
+  - type: paragraph
+    text: The broadcast from radio 3
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Radio 4 has a different leading word and number.
+  B: Radio 1 reverses the digits in the staff name.
+  C: Radio 2 shares the number but has a different leading word.
+  D: Radio 3 spells the staff name exactly.
+misconception_tags:
+- different-word-and-number
+- suffix-match
+- exact-approved-name
+explanation:
+- type: paragraph
+  text: Radio 1 advertises “Rehearsal 62” where staff expect “Rehearsal 26.” That reversal is easy
+    to overlook and merits investigation. The visitor names use a different word, and radio 3 shows
+    no spelling change. The name alone cannot establish intent.
+difficulty: medium
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: deceptive-network-name
+  evidence_kind: table-row
+  direction: forward
+scenario: highreed-wireless
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

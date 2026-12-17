@@ -1,0 +1,82 @@
+schema_version: 1
+id: exam-1-s02
+exam: exam-1
+title: Elmloop Transit wireless controller events
+kind: mixed
+blocks:
+- type: paragraph
+  text: 'Elmloop Transit''s wireless controller hall-radio writes a summary for each zone every five minutes:
+    how many devices tried to use the zone''s access points, how many stayed connected and how many failed.
+    zone=ticket-hall is the platform ticket hall, zone=staff-lounge is the junction staff lounge and zone=dispatch-office
+    is the commuter dispatch office. No scan of the wireless frequencies was run on 10 March.'
+- type: log
+  caption: hall-radio controller log, 10 March
+  rows:
+  - n: 1
+    text: 'Mar 10 08:05:00 hall-radio wlc[312]: zone=ticket-hall devices=61 connected=60 failed=1'
+  - n: 2
+    text: 'Mar 10 08:05:00 hall-radio wlc[312]: zone=staff-lounge devices=9 connected=9 failed=0'
+  - n: 3
+    text: 'Mar 10 08:10:00 hall-radio wlc[312]: zone=ticket-hall devices=64 connected=50 failed=14'
+  - n: 4
+    text: 'Mar 10 08:10:00 hall-radio wlc[312]: zone=staff-lounge devices=9 connected=0 failed=9'
+  - n: 5
+    text: 'Mar 10 08:15:00 hall-radio wlc[312]: zone=ticket-hall devices=66 connected=51 failed=15'
+  - n: 6
+    text: 'Mar 10 08:15:00 hall-radio wlc[312]: zone=staff-lounge devices=8 connected=0 failed=8'
+  - n: 7
+    text: 'Mar 10 08:20:00 hall-radio wlc[312]: zone=ticket-hall devices=63 connected=62 failed=1'
+  - n: 8
+    text: 'Mar 10 08:20:00 hall-radio wlc[312]: zone=staff-lounge devices=8 connected=8 failed=0'
+  - n: 9
+    text: 'Mar 10 08:40:12 hall-radio wlc[312]: notice: approved interference test in zone=dispatch-office
+      from 09:00 to 09:05, run by railtech; a test emitter will flood the zone''s wireless frequencies
+      with a strong signal'
+- type: paragraph
+  text: A triage model on elm-watch scores other controller events by how likely each is to be malicious
+    and raises an alert when a score is 90% or higher. A staff review later established what each scored
+    event was.
+- type: table
+  caption: elm-watch triage scores and staff review results
+  columns:
+  - Event
+  - Controller observation
+  - Model score
+  - Alert raised
+  - Staff review result
+  rows:
+  - - ev-41
+    - Unregistered device asks again and again to join the staff network
+    - 96%
+    - 'Yes'
+    - Malicious
+  - - ev-42
+    - Access point reports a routine firmware check
+    - 7%
+    - 'No'
+    - Benign
+  - - ev-43
+    - One device tries the staff network password 40 times in a minute
+    - 88%
+    - 'No'
+    - Malicious
+  - - ev-44
+    - Staff tablet rejoins after a battery swap
+    - 35%
+    - 'No'
+    - Benign
+  - - ev-45
+    - Unknown device requests the controller's settings page
+    - 91%
+    - 'Yes'
+    - Malicious
+  - - ev-46
+    - Device copies the hardware address of a registered ticket scanner
+    - 84%
+    - 'No'
+    - Malicious
+  - - ev-47
+    - Passenger phone fails to join twice, then joins the guest network
+    - 52%
+    - 'No'
+    - Benign

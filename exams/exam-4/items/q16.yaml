@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-4-q16
+exam: exam-4
+number: 16
+set_id: exam-4-s01
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.2
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  ref: exam-4-s01
+stem:
+- type: paragraph
+  text: Which report of the AI alert at 09:06 is supported by the logged indicator?
+options:
+  A:
+  - type: paragraph
+    text: Possible cross-site scripting based on submitted markup
+  B:
+  - type: paragraph
+    text: Possible password guessing based on repeated access attempts
+  C:
+  - type: paragraph
+    text: Possible file tampering based on changes to a published revision
+  D:
+  - type: paragraph
+    text: Possible misuse of privileges based on a change to departures
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The alert identifies script tags where the form expects plain text.
+  B: The alert contains no failed authentication attempts.
+  C: It reports a field in a submission, with no change to a published revision.
+  D: The alert names no departure change.
+misconception_tags:
+- views-as-failed-logins
+- save-as-unauthorized-change
+- permission-as-action
+explanation:
+- type: paragraph
+  text: Script tags in a plain text field suggest an attempt at cross-site scripting. The alert does
+    not establish that anything ran. It reports neither failed logins, edits to a published notice
+    nor changes to departures.
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: client-script-alert
+  evidence_kind: alert-detail
+  direction: forward
+scenario: ferry-notice-board
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

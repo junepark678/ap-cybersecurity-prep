@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-5-s05
+exam: exam-5
+title: Bakery equipment inventory
+kind: table
+blocks:
+- type: paragraph
+  text: Goldfinch Bay Bakery is reviewing its equipment. The packing station at 10.55.7.21 needs access
+    to the reading service at 10.55.7.30. A proposed local detector needs at least 12 MB of free memory
+    and 5% spare processing capacity.
+- type: table
+  caption: Equipment
+  columns:
+  - Device
+  - Function
+  - Free memory
+  - Spare processing
+  rows:
+  - - '1'
+    - Laptop for staff reports
+    - 800 MB
+    - 20%
+  - - '2'
+    - Server for order records
+    - 400 MB
+    - 15%
+  - - '3'
+    - Networked oven with a built-in controller
+    - 8 MB
+    - 12%
+  - - '4'
+    - Desktop for package labels
+    - 300 MB
+    - 18%
+- type: table
+  caption: Services at 10.55.7.30
+  columns:
+  - Service
+  - Protocol
+  - Destination port
+  rows:
+  - - Temperature reading
+    - TCP
+    - '8120'
+  - - Temperature adjustment
+    - UDP
+    - '8120'
+  - - Maintenance
+    - TCP
+    - '8121'
+- type: table
+  caption: Host firewall at 10.55.7.30
+  columns:
+  - Rule
+  - Action
+  - Source
+  - Destination
+  - Direction
+  - Port
+  - Protocol
+  rows:
+  - - '1'
+    - Allow
+    - 10.55.7.21
+    - 10.55.7.30
+    - Inbound
+    - ALL
+    - ALL
+  - - '2'
+    - Deny
+    - ALL
+    - 10.55.7.30
+    - Inbound
+    - ALL
+    - ALL
