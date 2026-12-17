@@ -26,17 +26,15 @@
 
 ## Question 3 • D
 
-<p>Use the investigation to decide what really happened. In I the tool warned about harmless activity, a false positive. In II it stayed quiet during an attack, a false negative.</p>
+<p>The model score is an estimate. Use the investigation to establish what actually happened, then check whether the detector warned anyone. In I it flagged routine activity, a false positive. In II it stayed silent during an attack, a false negative. The analyst grouped the errors together and missed the difference between a needless alert and a missing one.</p>
 
-<p>A higher threshold can spare staff some false alarms. It can also suppress warnings about real attacks. With the same scores, moving the cutoff up cannot rescue the attack the tool already missed.</p>
+<p><strong>A.</strong> Only I generated an alert. The error in II was silence during a real attack.</p>
 
-<p><strong>A.</strong> The investigation found routine activity in I, and staff received an alert.</p>
+<p><strong>B.</strong> Only II involved an attack. The investigation cleared the activity in I.</p>
 
-<p><strong>B.</strong> Case II was a real attack that generated no warning.</p>
+<p><strong>C.</strong> This reverses the labels. An alert on harmless activity is a false alarm, and silence during an attack is a miss.</p>
 
-<p><strong>C.</strong> The model already placed II below the cutoff. A higher cutoff would still exclude it.</p>
-
-<p><strong>D.</strong> The alert on routine activity was unnecessary, but a stricter cutoff makes alerts on real attacks harder to trigger too.</p>
+<p><strong>D.</strong> In I staff received a warning about routine activity. In II the attack went undetected.</p>
 
 ## Question 4 • C
 

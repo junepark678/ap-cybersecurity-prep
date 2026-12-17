@@ -2,7 +2,7 @@
 
 The integration starts at `bb46588`. The two judges agreed on every original answer and split on teaching quality. [Astra](astra/verdict.md) preferred A (`dc7d376`, 86 to 75) for its exhibits, varied decisions and coverage. [Opus](opus/verdict-62.md) preferred B (`99b0574`, 88.5 to 84.5) for its explanations and harder applications. Both requested changes.
 
-I used A as the starting point for 34 questions and B for 11. A often made the crucial evidence easier to inspect. B supplied strong cases where a plausible alternative fails a particular constraint. I rewrote explanations around the printed evidence and recorded the closest distractor for each of the 13 judgment questions.
+I used A as the starting point for 34 questions and B for 11. A often made the crucial evidence easier to inspect. B supplied strong cases where a plausible alternative fails a particular constraint. I rewrote explanations around the printed evidence and recorded the closest distractor for each of the 12 judgment questions.
 
 ## Sealed responses
 
@@ -31,7 +31,7 @@ Each cell names the source candidate and its original question number in the sam
 | 3.2 | A1 · recognize a wired port policy | A2 · check the presented address separately from the user | A3 + B3 · judge encryption after capture with a hidden or visible network name | |
 | 3.3 | B1 · require firewall controls on a separate public zone | A2 + B2 · apply an explicit range with misleading partial matches | B3 · separate VLAN containment from port limits with forwarding disabled | |
 | 3.4 | A1 · distinguish packet fields from state and content | A2 · recover a denied packet from disjoint cases | A3 · preserve the current range and identify one exception | A4 + B3 · apply a staff policy on the actual internal route |
-| 3.5 | B3 · recognize the intervention missing from a prompt alert | A2 · filter literal `UFW BLOCK` rows before counting sources | A3 · weigh a higher threshold against investigated outcomes | A4 + B2 · require both checks on loan records and enforce the lab cost limit |
+| 3.5 | B3 · recognize the intervention missing from a prompt alert | A2 · filter literal `UFW BLOCK` rows before counting sources | A3 · compare two detector errors with investigated outcomes | A4 + B2 · require both checks on loan records and enforce the lab cost limit |
 
 The 1.1 replacement retires A2’s single-loss inference (Q10). The 2.3 policy question reverses B1’s decision and supplies both existing and new rules (Q01). The 3.4 test removes overlapping rules and the catchall, so reordering rows cannot affect the answer (Q04). No solution depends on assuming an unprinted firewall default, inferring a scan’s authorization, guessing whether a chatbot reproduced a secret, or treating a traffic profile alone as decisive for hybrid detection.
 
@@ -54,9 +54,13 @@ A record takes one primary objective. Four additional objectives affect the key 
 | 3.4 q03 | `addresses.outside-network` | The source ending in 89 is below the inclusive lower limit of 90. |
 | 3.5 q02 | `logs.top-source` | Source .32 has three blocks. Source .20 has four entries but just one block. |
 
-The other 40 questions are conceptual. The replay, funding decision and threshold review supply the relevant outcomes and ask for a judgment. No arithmetic or unregistered verifier is assumed.
+The other 40 questions are conceptual. The replay and funding decision ask for a judgment. The detector review compares known outcomes. No arithmetic or unregistered verifier is assumed.
 
-## Local checks at integration
+## Follow-up review
+
+The independent solve of c8575b9 matched 45 of 45 keys. The reviewer found that 3.5 q03 asked about the consequence of raising a threshold, a decision already planned for Exam 1 Q26. The revised question keeps the investigation table and correct letter D. It now asks students to distinguish the two observed errors and explain why a proposed classification fails. Its fingerprint describes a forward comparison. No intervention or prediction is required.
+
+## Local checks at initial integration
 
 - Generated and byte-checked 14 worksheets and 14 answer sheets. The check passed again with the compiled `fx-mini` package present. The topic drill suite passed all 49 tests.
 - Each computed answer followed the matching option through all 24 orderings in memory. Changing a printed outcome, range, firewall action or log marker moved each answer as expected. All 24 reorderings of the disjoint firewall rules, renumbered in order, preserved the original verdict.

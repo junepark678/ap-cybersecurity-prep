@@ -64,15 +64,15 @@ Choose one answer for each question.
 </tbody>
 </table>
 
-<p>The model estimates the probability that an event is malicious. An analyst proposes raising the threshold to reduce unnecessary alerts. Which assessment best accounts for both cases?</p>
+<p>The model estimates the probability that an event is malicious. An analyst says that both errors were false alarms because both estimates proved misleading. Which comparison correctly accounts for the detector responses and the investigation results?</p>
 
-<p><strong>A.</strong> Case I was a missed attack. Raising the threshold could help the team catch it.</p>
+<p><strong>A.</strong> Both were false alarms because the detector made the wrong decision in each case.</p>
 
-<p><strong>B.</strong> Case II was a false alarm. Raising the threshold would prevent a repeat warning.</p>
+<p><strong>B.</strong> Both were missed attacks because the detector failed to classify either event correctly.</p>
 
-<p><strong>C.</strong> Case I was a false alarm. Raising the threshold would also bring case II to staff attention.</p>
+<p><strong>C.</strong> Case I was a missed attack and case II was a false alarm, based on the model estimates.</p>
 
-<p><strong>D.</strong> Case I was a false alarm. Raising the threshold could leave more attacks like case II unnoticed.</p>
+<p><strong>D.</strong> Case I was a false alarm on routine activity. Case II was a missed attack with no alert.</p>
 
 ## Question 4
 
