@@ -138,8 +138,19 @@ level of defensive evidence, with no working malicious input.
 
 - Exam 1 Q54 asks what happens to a confirmed malicious file after removal.
   E(iv) asks how quarantine isolates a file that remains on the device.
+- Exam 1 Q58 combines the supplied monitoring duties of two data classes.
+  Weigh gaps in existing coverage against limited capacity.
+  E(iii) prioritizes queue integrity after an alert.
+  Exam 2 Q50 applies a single classification clause in the storage terms.
 - Exam 2 Q25 uses a normal sign-in window and a success timestamp. All
   origins are routine. C(ii) uses an unfamiliar origin during normal hours.
+- Exam 3 Q09 compares risk using logged factory credential status, reachability
+  and account privileges. Include a credential change that affects the ranking.
+  B(i) identifies spraying. On Exam 4 Q37 the campaign is already confirmed.
+  Assess how far the risk extends after one account is secured, given the
+  sequence of attempts across accounts. Supply the common-password finding
+  separately from the sign-in records. Q14 uses a burst of attempts with
+  default credentials.
 - Exam 4 Q53 supplies a confirmed exposure time and a successful sign-in
   from an unusual network that predates it. Require both conclusions.
   The unexpected origin suggests possible credential theft, and the timing
@@ -155,6 +166,32 @@ level of defensive evidence, with no working malicious input.
   with a single transmitter changing channels. The pattern alone cannot
   establish intent. A(i) still needs S2 to compare authorization. Exam 3 Q51
   uses the spelling of a network name in a single observation.
+- Exam 5 Q32 tests an AI alert's conclusion against the period covered by
+  authentication logs and a confirmed hash exposure. Offline guessing can
+  remain possible without being established. Reserve the attack variant,
+  reset duty and salt effect for B(i)–(iii).
+
+### Separating related decisions within each form (#23)
+
+These reservations specify what determines each decision. They keep the same
+positions, keys, difficulty, demand and skill-category totals.
+
+| Form | Evidence and decision |
+|---|---|
+| 1 | Q12 applies a time limit to the relevant scan timing on a constrained endpoint. Require the relative speed of the scan methods to identify the applicable table row. Q14 weighs per-device licence costs against required coverage. |
+| 2 | Q36 evaluates service loss attributable to a confirmed missed attack amid other logged faults. Q47 only requires recognition of the combined detection methods for a critical service. Q52 weighs processor and memory limits against required headroom on a device capable of local monitoring. |
+| 3 | Q01 concerns slowdown of the host application. Q07 weighs peak network throughput and whether signatures are current. Q21 uses the owners in the staff file listing to assess transfer coverage across groups under a cost limit, independently of Q19–20. Q47 alone prioritizes hybrid protection by asset criticality. |
+| 3 | Q13 locates a screened subnet from the public and private paths in a diagram. Q33 predicts how isolation limits the impact of a breach. |
+| 3 | Q32 compares a file with a known malware digest. Q37 uses the file's own trusted baseline to recognize evidence of change. Q38 recognizes the Zsh option for SHA-256 in terminal output (3.A). This preserves coverage of 5.6.A.3 at Q37 without repeating the digest comparison. Exam 4 Q57 selects a utility for a different shell. Keep Exam 3 Q54 on fixed output length. |
+| 4 | Q06 infers which traffic load would account for a wider detection speed gap with other conditions fixed. Q10 weighs unfamiliar threats against resources. Q22 concerns false alarms only. Q11 compares the cost of centralized endpoint alerting. Q12 allocates closer monitoring by data criticality with costs held equal. |
+| 5 | Q51 uses the appliance table to justify why a local detector cannot run. Q14 addresses alert workload. Q54 weighs harm already incurred against loss that endpoint intervention could still prevent after other safeguards failed. |
+
+**Exam 3 Q39 and the calibration exclusion.** Document which host's local
+ACL must receive a specified restriction for traffic within a compromised
+segment. Use the host assignments and paths in the table to preserve access
+on a second machine. Supply the direction and use disjoint rules so reordering
+them cannot affect the answer. This uses the local ACL aspect of 4.3.D.2.
+Section II E(i) diagnoses a reversed direction from transfer records.
 
 ## Verification
 
@@ -169,7 +206,7 @@ can also be run individually. The tables are derived from the plans. Run
 |---|---|
 | `uv run apcy blueprint check` | Five complete forms against `specs/framework`, no waivers. Counts and all ten key distances appear below. |
 | `uv run apcy registry check` | Exam, study and fixture ownership. The isolated test also runs the registry check without exam content. |
-| `uv run pytest -q tests/test_exam_plans.py` | Cross-checks cluster boundaries, set skills, demand, anchors, matrix, registry reservations and generated tables. |
+| `uv run pytest -q tests/test_exam_plans.py` | Cross-checks cluster boundaries, set skills, demand, anchors, matrix, registry reservations and generated tables. Checks repeated facts across objectives and compares planned fingerprints across both sections. |
 | Calibration exclusions | For every avoided MCQ, reject the same shape paired with either its LO or normalized concept regardless of exhibit or direction. Exclude both the sample device role and its second attack independently. |
 | `uv run apcy blueprint check blueprints/fixtures --index blueprints/fixtures/index.yaml --exams 2` | The miniature batch uses the same vocabulary. Refresh it with `uv run python tests/blueprint_fixture_gen.py --write` when the vocabulary changes. |
 
@@ -223,10 +260,10 @@ All allocations below are R6 assumptions. Counts include set members.
 | 2.B | 6 | 4 | 4 | 4 | 4 |
 | 2.C | 6 | 5 | 6 | 7 | 7 |
 | 2.D | 5 | 8 | 5 | 6 | 5 |
-| 3.A | 5 | 4 | 7 | 5 | 6 |
+| 3.A | 5 | 4 | 8 | 5 | 6 |
 | 3.B | 4 | 3 | 3 | 4 | 4 |
 | 3.C | 4 | 5 | 4 | 5 | 3 |
-| 3.D | 5 | 5 | 5 | 4 | 5 |
+| 3.D | 5 | 5 | 4 | 4 | 5 |
 
 | Stimulus | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
@@ -282,7 +319,7 @@ All allocations below are R6 assumptions. Counts include set members.
 | AI output reviews | 4 | 3 | 4 | 4 | 4 |
 | In sets | 16 | 16 | 16 | 16 | 16 |
 | Distinct LOs | 59 | 60 | 59 | 59 | 60 |
-| Distinct EKs | 80 | 76 | 78 | 73 | 83 |
+| Distinct EKs | 80 | 76 | 78 | 73 | 81 |
 | Mean difficulty | 1.983 | 2.000 | 1.983 | 2.017 | 2.017 |
 | Hard by quarter | 3 / 3 / 5 / 4 | 3 / 3 / 4 / 4 | 3 / 3 / 5 / 4 | 4 / 4 / 4 / 3 | 4 / 4 / 3 / 5 |
 
@@ -321,7 +358,7 @@ All allocations below are R6 assumptions. Counts include set members.
 | D | log + table | mixed | table | table | table |
 | E | log + table | mixed + table | log + table | log + table | table |
 
-The planned grids differ in 44–50 positions. Of the 474 same-LO slot pairs, 274 differ in two fingerprint fields and 200 differ in all three. The plans use 300 distinct MCQ concept labels.
+The planned grids differ in 44–50 positions. Of the 474 same-LO slot pairs, 275 differ in two fingerprint fields and 199 differ in all three. The plans use 300 distinct MCQ concept labels.
 
 ## Section I fingerprints by LO and exam
 
@@ -362,7 +399,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 3.1.C (2) | **31** document / scenario-fact / forward<br>low-yield-network-exposure | **10** evaluate / table-row / forward<br>traffic-integrity-rating | **52** justify / table-row / inverse<br>scanner-disclosure-record | **30** document / log-line / consequence<br>service-interruption-risk | **09** compare / diagram-element / consequence<br>critical-segment-spillover |
 | 3.2.A (2) | — | **32** apply-rule / policy-clause / remedy<br>port-security-record | **48** classify / scenario-fact / forward<br>remote-tunnel-policy | **49** locate / scenario-fact / inverse<br>wireless-policy-scope | **24** explain / policy-clause / forward<br>router-account-policy |
 | 3.2.B (2) | **38** apply-rule / scenario-fact / remedy<br>wireless-encryption-upgrade | **27** choose / diagram-element / remedy<br>signal-footprint-adjustment | **50** compare / config-setting / forward<br>beacon-and-protection-settings | — | — |
-| 3.3.A (2) | **19** classify / diagram-element / forward<br>screened-subnet-role | **08** choose / scenario-fact / forward<br>virtual-lan-recognition | **13** locate / diagram-element / inverse<br>subnet-boundary | **04** compare / scenario-fact / inverse<br>public-zone-versus-internal-segment | **03** explain / diagram-element / consequence<br>subnet-breach-containment |
+| 3.3.A (2) | **19** classify / diagram-element / forward<br>screened-subnet-role | **08** choose / scenario-fact / forward<br>virtual-lan-recognition | **13** locate / diagram-element / inverse<br>screened-zone-between-public-and-private-networks | **04** compare / scenario-fact / inverse<br>public-zone-versus-internal-segment | **03** explain / diagram-element / consequence<br>subnet-breach-containment |
 | 3.3.B (2) | **47** choose / diagram-element / remedy<br>isolation-and-zone-policy | — | **33** predict / scenario-fact / consequence<br>restricted-cross-zone-impact | **32** explain / config-setting / consequence<br>switch-port-limit | **21** compare / scenario-fact / forward<br>distinct-zone-safeguards |
 | 3.4.A (3) | **13** explain / message-body / forward<br>connection-state-awareness | — | — | **19** compare / table-row / consequence<br>return-traffic-treatment | **48** locate / scenario-fact / inverse<br>application-inspection-capability |
 | 3.4.B (2) | **33** apply-rule / table-row / forward<br>outbound-service-decision | **54** predict / config-setting / consequence<br>shadowed-outbound-deny | **15** infer / table-row / inverse<br>direction-and-service-match | — | **30** evaluate / config-setting / forward<br>first-applicable-rule |
@@ -370,25 +407,25 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 3.4.D (2) | **34** choose / config-setting / remedy<br>scoped-inbound-exception | **01** apply-rule / table-row / remedy<br>explicit-final-denial | — | **38** justify / config-setting / inverse<br>required-source-boundary | — |
 | 3.5.A (2) | **11** explain / log-line / forward<br>multi-device-correlation | **11** explain / scenario-fact / consequence<br>inline-automatic-blocking | **40** locate / log-line / inverse<br>passive-sensor-alert | **15** infer / scenario-fact / forward<br>network-record-origin | **46** compare / log-line / consequence<br>sensor-and-blocker-events |
 | 3.5.B (2) | **26** evaluate / alert-detail / consequence<br>model-cutoff-misses | **56** explain / alert-detail / forward<br>high-volume-event-sorting | **23** infer / alert-detail / inverse<br>maliciousness-probability | **52** choose / alert-detail / remedy<br>lowered-alarm-threshold | **58** apply-rule / log-line / forward<br>model-score-interpretation |
-| 3.5.C (2) | **45** evaluate / table-row / remedy<br>clean-traffic-baseline | **47** choose / scenario-fact / forward<br>fast-known-pattern-monitor | **07** prioritize / scenario-fact / remedy<br>critical-traffic-hybrid | **10** justify / scenario-fact / inverse<br>novel-threat-resource-fit | **28** apply-rule / log-line / inverse<br>baseline-suitability |
-| 3.5.D (2) | **02** predict / scenario-fact / consequence<br>investigation-fatigue | **36** evaluate / log-line / consequence<br>peak-load-detection-lag | **56** evaluate / scenario-fact / forward<br>detector-budget-tradeoff | **06** infer / scenario-fact / inverse<br>silent-detector-warning | **14** prioritize / table-row / remedy<br>alert-workload-reduction |
+| 3.5.C (2) | **45** evaluate / table-row / remedy<br>clean-traffic-baseline | **47** choose / scenario-fact / forward<br>hybrid-monitoring-for-critical-service | **07** prioritize / scenario-fact / remedy<br>peak-traffic-monitor-with-current-signatures | **10** justify / scenario-fact / inverse<br>novel-threat-resource-fit | **28** apply-rule / log-line / inverse<br>baseline-suitability |
+| 3.5.D (2) | **02** predict / scenario-fact / consequence<br>investigation-fatigue | **36** evaluate / log-line / consequence<br>service-loss-after-a-missed-attack | **56** evaluate / scenario-fact / forward<br>detector-budget-tradeoff | **06** infer / scenario-fact / inverse<br>traffic-volume-behind-network-detection-lag | **14** prioritize / table-row / remedy<br>alert-workload-reduction |
 | 3.5.E (2) | **24** infer / log-line / forward<br>local-radio-interference | **16** trace / event-sequence / forward<br>switch-address-surge | **51** locate / table-row / forward<br>deceptive-network-name | **39** justify / log-line / inverse<br>redirection-record-check | **27** evaluate / alert-detail / forward<br>unusual-internal-scan |
 | 4.1.A (2) | **44** classify / scenario-fact / forward<br>embedded-controller-exposure | **55** infer / scenario-fact / inverse<br>shared-service-role | — | **48** compare / diagram-element / forward<br>handheld-computing-role | **49** locate / table-row / forward<br>connected-appliance-role |
 | 4.1.B (2) | **01** trace / log-line / forward<br>self-propagating-malware | **57** classify / command-output / forward<br>memory-resident-threat | **53** compare / scenario-fact / forward<br>conditional-trigger-versus-encryption | — | **05** locate / log-line / inverse<br>disguised-software-indicator |
 | 4.1.C (2) | — | **39** infer / table-row / consequence<br>unpatched-system-route | **49** trace / log-line / consequence<br>removable-media-autorun | **42** infer / scenario-fact / forward<br>firmware-configuration-risk | **11** compare / command-output / forward<br>unfiltered-service-access |
 | 4.1.D (2) | **21** document / table-row / forward<br>remote-device-risk | **40** evaluate / config-setting / forward<br>essential-node-likelihood | **03** apply-rule / scenario-fact / forward<br>limited-device-damage | **09** infer / log-line / consequence<br>storage-extortion-severity | **17** compare / scenario-fact / consequence<br>sensitive-endpoint-rating |
 | 4.2.A (2) | **10** compare / crypto-parameter / consequence<br>salted-verification-outcomes | **21** choose / crypto-parameter / remedy<br>retired-hash-replacement | **54** explain / scenario-fact / forward<br>repeatable-digest-length | **54** explain / policy-clause / consequence<br>deprecated-digest-collision-weakness | **31** compare / scenario-fact / inverse<br>collision-risk-conditions |
-| 4.2.B (2) | **28** compare / scenario-fact / consequence<br>service-lockout-limits | **44** predict / log-line / consequence<br>reuse-across-accounts | **09** compare / log-line / forward<br>broad-guess-exposure | **37** evaluate / event-sequence / forward<br>default-account-exposure | **37** evaluate / message-body / consequence<br>password-only-rights |
+| 4.2.B (2) | **28** compare / scenario-fact / consequence<br>service-lockout-limits | **44** predict / log-line / consequence<br>reuse-across-accounts | **09** compare / log-line / forward<br>relative-risk-of-unchanged-factory-logins | **37** evaluate / event-sequence / forward<br>account-risk-across-a-confirmed-password-spray | **37** evaluate / message-body / consequence<br>password-only-rights |
 | 4.2.C (2) | **37** evaluate / scenario-fact / remedy<br>independent-factor-pair | **30** compare / scenario-fact / forward<br>possession-and-biometric-pair | — | — | **15** predict / scenario-fact / consequence<br>changed-location-acceptance |
 | 4.2.D (2) | **08** apply-rule / table-row / remedy<br>lockout-threshold | **24** choose / log-line / remedy<br>history-window-setting | **14** evaluate / config-setting / remedy<br>length-and-complexity-policy | **21** predict / config-setting / consequence<br>predictable-replacements-under-mandatory-expiry | **41** document / scenario-fact / forward<br>minimum-length-compliance |
 | 4.3.A (2) | — | **18** classify / policy-clause / forward<br>peripheral-use-policy | **06** apply-rule / message-body / remedy<br>managed-installation-request | **55** document / policy-clause / remedy<br>password-policy-revision | — |
 | 4.3.B (2) | **54** explain / scenario-fact / forward<br>removal-deletes-confirmed-malicious-file | — | **22** choose / scenario-fact / remedy<br>known-malware-containment | **29** infer / scenario-fact / inverse<br>matching-signature-evidence | — |
 | 4.3.C (2) | — | **41** choose / config-setting / remedy<br>os-and-application-updates | — | **40** document / command-output / remedy<br>security-update-status | **13** evaluate / log-line / consequence<br>update-coverage-gap |
-| 4.3.D (2) | **50** apply-rule / config-setting / remedy<br>unauthorized-transfer-filter | — | **39** trace / table-row / forward<br>host-priority-outcome | — | **50** choose / table-row / remedy<br>service-specific-source-filter |
+| 4.3.D (2) | **50** apply-rule / config-setting / remedy<br>unauthorized-transfer-filter | — | **39** document / table-row / forward<br>local-acl-placement-for-internal-traffic | — | **50** choose / table-row / remedy<br>service-specific-source-filter |
 | 4.4.A (2) | **03** trace / event-sequence / inverse<br>prior-process-events<br><br>**48** locate / command-output / inverse<br>unexpected-service-entry | **26** infer / event-sequence / forward<br>elevated-access-trail | **32** compare / crypto-parameter / forward<br>known-malware-digest | **03** apply-rule / log-line / forward<br>system-event-indicator | **40** infer / log-line / inverse<br>expected-behavior-indicator |
-| 4.4.B (2) | **14** choose / scenario-fact / remedy<br>low-memory-monitor | **52** evaluate / scenario-fact / forward<br>fleet-monitoring-cost | **47** prioritize / table-row / remedy<br>sensitive-endpoint-pair | **11** compare / table-row / forward<br>central-alerting-budget | **51** justify / table-row / inverse<br>limited-local-capacity |
-| 4.4.C (2) | **12** compare / table-row / consequence<br>scanning-delay | **12** explain / scenario-fact / consequence<br>late-interception-value | **01** evaluate / scenario-fact / forward<br>resource-contention<br><br>**12** predict / log-line / consequence<br>signature-evasion-gap | **22** infer / scenario-fact / inverse<br>low-false-alarm-profile | **54** prioritize / scenario-fact / remedy<br>low-overhead-scan-tradeoff |
-| 4.4.D (2) | **59** infer / log-line / forward<br>rapid-multi-account-attempts | **25** locate / log-line / inverse<br>successful-login-outside-stated-hours | **25** evaluate / event-sequence / forward<br>single-account-failure-burst | **14** compare / event-sequence / inverse<br>default-login-burst<br><br>**53** explain / message-body / consequence<br>suspicious-origin-predating-reported-exposure | **32** justify / alert-detail / forward<br>offline-guessing-risk-after-confirmed-hash-exposure |
+| 4.4.B (2) | **14** choose / scenario-fact / remedy<br>per-device-licence-coverage | **52** evaluate / scenario-fact / forward<br>detector-fit-under-cpu-and-memory-limits | **47** prioritize / table-row / remedy<br>sensitive-endpoint-pair | **11** compare / table-row / forward<br>central-alerting-budget | **51** justify / table-row / inverse<br>limited-local-capacity |
+| 4.4.C (2) | **12** apply-rule / table-row / consequence<br>endpoint-scan-latency-against-alert-deadline | **12** explain / scenario-fact / consequence<br>late-interception-value | **01** evaluate / scenario-fact / forward<br>resource-contention<br><br>**12** predict / log-line / consequence<br>signature-evasion-gap | **22** infer / scenario-fact / inverse<br>low-false-alarm-profile | **54** prioritize / scenario-fact / remedy<br>preventable-loss-after-perimeter-bypass |
+| 4.4.D (2) | **59** infer / log-line / forward<br>rapid-multi-account-attempts | **25** locate / log-line / inverse<br>successful-login-outside-stated-hours | **25** evaluate / event-sequence / forward<br>single-account-failure-burst | **14** compare / event-sequence / inverse<br>default-login-burst<br><br>**53** explain / message-body / consequence<br>suspicious-origin-predating-reported-exposure | **32** justify / alert-detail / forward<br>limits-of-ai-all-clear-after-hash-exposure |
 | 5.1.A (2) | **51** evaluate / log-line / consequence<br>shared-edit-disruption | **22** predict / scenario-fact / consequence<br>unencrypted-media-theft | **20** trace / permission-bits / consequence<br>unauthorized-edit-path | **13** explain / scenario-fact / forward<br>excessive-administrator-reach | **06** infer / log-line / forward<br>illicit-read-severity |
 | 5.1.B (2) | **46** trace / scenario-fact / consequence<br>excess-input-damage | **09** infer / log-line / forward<br>persistent-script-effect | **44** trace / policy-clause / forward<br>unchecked-input-boundary | **17** evaluate / event-sequence / consequence<br>repeated-viewer-exposure | **19** infer / message-body / inverse<br>input-trust-assumption |
 | 5.1.C (2) | **09** evaluate / scenario-fact / forward<br>sensitive-record-loss | **49** document / message-body / forward<br>restricted-data-risk | **05** apply-rule / scenario-fact / inverse<br>low-sensitivity-file-rating | **23** translate / table-row / forward<br>data-integrity-risk-record | **52** justify / scenario-fact / consequence<br>regulated-file-loss |
@@ -404,7 +441,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 5.5.A (2) | — | **38** evaluate / scenario-fact / consequence<br>vendor-accountability | **04** choose / config-setting / remedy<br>protective-initial-settings | — | **20** evaluate / policy-clause / remedy<br>development-stage-safeguards |
 | 5.5.B (2) | **56** explain / scenario-fact / forward<br>data-entry-checks | — | **43** evaluate / message-body / remedy<br>unsafe-character-filtering | **41** predict / scenario-fact / consequence<br>rejected-untrusted-data | **57** apply-rule / config-setting / remedy<br>boundary-validation-change |
 | 5.6.A (2) | **52** locate / log-line / forward<br>audit-attribution | **45** explain / scenario-fact / forward<br>why-decoy-access-is-unusual | **37** infer / log-line / inverse<br>digest-inventory-signal | **18** trace / event-sequence / inverse<br>audit-sequence-for-submission | **59** predict / scenario-fact / consequence<br>which-file-event-triggers-decoy-alert |
-| 5.6.B (2) | **58** prioritize / scenario-fact / remedy<br>high-value-data-monitoring | **50** choose / policy-clause / remedy<br>classification-led-monitoring | **21** evaluate / command-output / remedy<br>critical-file-review | **12** compare / scenario-fact / forward<br>organization-wide-transfer-monitor | **55** justify / scenario-fact / inverse<br>affordable-integrity-monitoring |
+| 5.6.B (2) | **58** apply-rule / scenario-fact / remedy<br>monitoring-gaps-across-regulated-data-classes | **50** choose / policy-clause / remedy<br>classification-led-monitoring | **21** evaluate / command-output / remedy<br>transfer-monitoring-across-staff-file-owners | **12** compare / scenario-fact / forward<br>closer-monitoring-for-critical-data | **55** justify / scenario-fact / inverse<br>affordable-integrity-monitoring |
 | 5.6.C (2) | **53** predict / alert-detail / consequence<br>unchanged-copy-blind-spot | **58** compare / log-line / forward<br>live-and-late-alerts | **45** explain / message-body / consequence<br>immediate-review-benefit | **05** infer / log-line / inverse<br>decoy-notification-timing | **44** evaluate / command-output / forward<br>retrospective-review-limit |
-| 5.6.D (2) | **60** compare / command-output / forward<br>baseline-digest-mismatch | **46** locate / table-row / forward<br>modified-release-file | **38** infer / command-output / inverse<br>unchanged-file-expectation | **57** choose / command-output / remedy<br>matching-digest-utility | **43** trace / crypto-parameter / forward<br>change-window-between-last-match-and-first-mismatch |
+| 5.6.D (2) | **60** compare / command-output / forward<br>baseline-digest-mismatch | **46** locate / table-row / forward<br>modified-release-file | **38** locate / command-output / inverse<br>zsh-sha256-option | **57** choose / command-output / remedy<br>matching-digest-utility | **43** trace / crypto-parameter / forward<br>change-window-between-last-match-and-first-mismatch |
 | 5.6.E (2) | **04** locate / log-line / forward<br>excessive-request-length | **29** trace / event-sequence / forward<br>suspicious-query-field | **17** compare / log-line / inverse<br>abnormal-path-evidence | **16** infer / alert-detail / forward<br>client-script-alert | **29** evaluate / alert-detail / inverse<br>request-size-outliers |

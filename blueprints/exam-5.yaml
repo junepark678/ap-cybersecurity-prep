@@ -474,7 +474,7 @@ slots:
     unit: "4"
     topic: "4.4"
     lo: 4.4.D
-    ek: [4.4.D.1, 4.4.D.5]
+    ek: [4.4.D.5]
     skill: 3.D
     ai_support: output-review
     stimulus_type: log
@@ -482,7 +482,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: justify, concept: offline-guessing-risk-after-confirmed-hash-exposure, evidence_kind: alert-detail, direction: forward}
+    fingerprint: {task_shape: justify, concept: limits-of-ai-all-clear-after-hash-exposure, evidence_kind: alert-detail, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 33  # application
@@ -807,7 +807,7 @@ slots:
     unit: "4"
     topic: "4.4"
     lo: 4.4.C
-    ek: [4.4.C.1, 4.4.C.3]
+    ek: [4.4.C.2]
     skill: 3.C
     ai_support: none
     stimulus_type: stem-only
@@ -815,7 +815,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: prioritize, concept: low-overhead-scan-tradeoff, evidence_kind: scenario-fact, direction: remedy}
+    fingerprint: {task_shape: prioritize, concept: preventable-loss-after-perimeter-bypass, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.7
   - number: 55  # judgment
