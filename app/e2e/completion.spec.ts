@@ -320,6 +320,8 @@ test('Help opens the guide and returns focus to the strip', { tag: ['@DEC-31', '
   await checkRequirement('DEC-31', async () => {
     await s.help.click();
     const guide = page.getByRole('dialog', { name: text.helpTitle });
+    await expect(guide).toContainText(text.helpFinished);
+    await expect(guide).not.toContainText(text.helpIntro);
     await expect(guide).toContainText(text.helpMovingBody);
     await expect(guide).toContainText(text.helpLicencesHeading);
     await expect(guide.getByRole('region')).toBeFocused();
