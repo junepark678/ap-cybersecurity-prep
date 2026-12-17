@@ -1,0 +1,182 @@
+version: 1
+# MCQ alignment: CED PDF p.174. Demand labels are editorial.
+vocabulary:
+  task_shapes: [classify, choose, compare, infer, explain, locate, trace, translate]
+  demand: [recognition, application, judgment]
+  stimulus_kinds:
+    [none, findings, permissions, email, firewall, digests, web_log, arp_log, article,
+     conditions, capabilities, policy, auth_log, firewall_log, system_log]
+aggregates:
+  mcq_count: 22
+  with_stimulus: {count: 16, share: 0.7273}
+  in_sets: {count: 7, share: 0.3182}
+  stimulus_definition: Count displayed exhibits and structured lists, excluding ordinary prose scenarios.
+  key_counts: {A: 5, B: 6, C: 6, D: 5}
+  option_ordering:
+    - Ordered numeric permission modes appear once.
+    - The firewall swap choices progress by the first rule number.
+    - Category choices have no consistent alphabetical sequence across items.
+  words_per_question:
+    method: Count extracted stem and options, excluding display exhibits and item and option labels.
+    counts: [72, 55, 22, 73, 64, 81, 66, 71, 98, 79, 61, 135, 45, 31, 69, 91, 17, 32, 25, 111, 59, 33]
+    min: 17
+    max: 135
+    mean: 63.18
+  demand:
+    recognition: {count: 2, share: 0.0909}
+    application: {count: 14, share: 0.6364}
+    judgment: {count: 6, share: 0.2727}
+  demand_method:
+    recognition: Retrieve a concept or property directly.
+    application: Map case evidence to a category, mechanism, or representation.
+    judgment: Weigh constraints, consequences, or competing choices.
+sets:
+  email_set: [Q08, Q09, Q10]
+  article_set: [Q17, Q18, Q19, Q20]
+sample_mcq:
+  - {id: Q01, lo: 3.1.C, skill: 1.C, stimulus: findings, set: null, shape: choose, demand: judgment}
+  - {id: Q02, lo: 5.2.D, skill: 2.D, stimulus: permissions, set: null, shape: translate, demand: application}
+  - {id: Q03, lo: 5.2.C, skill: 2.B, stimulus: email, set: null, shape: choose, demand: application}
+  - {id: Q04, lo: 3.4.B, skill: 2.C, stimulus: firewall, set: null, shape: trace, demand: application}
+  - {id: Q05, lo: 4.2.A, skill: 1.A, stimulus: digests, set: null, shape: infer, demand: application}
+  - {id: Q06, lo: 4.2.C, skill: 2.B, stimulus: none, set: null, shape: choose, demand: judgment}
+  - {id: Q07, lo: 4.2.B, skill: 1.B, stimulus: none, set: null, shape: explain, demand: recognition}
+  - {id: Q08, lo: 1.1.A, skill: 1.A, stimulus: email, set: email_set, shape: locate, demand: application, direction: named tactic → message feature}
+  - {id: Q09, lo: 2.1.A, skill: 1.B, stimulus: email, set: email_set, shape: explain, demand: application}
+  - {id: Q10, lo: 1.1.C, skill: 1.C, stimulus: email, set: email_set, shape: infer, demand: judgment}
+  - {id: Q11, lo: 5.6.E, skill: 3.D, stimulus: web_log, set: null, shape: classify, demand: application}
+  - {id: Q12, lo: 4.4.A, skill: 3.A, stimulus: none, set: null, shape: explain, demand: application}
+  - {id: Q13, lo: 3.5.D, skill: 3.C, stimulus: none, set: null, shape: compare, demand: judgment}
+  - {id: Q14, lo: 3.5.E, skill: 3.D, stimulus: arp_log, set: null, shape: classify, demand: application}
+  - {id: Q15, lo: 4.2.A, skill: 2.A, stimulus: none, set: null, shape: classify, demand: recognition}
+  - {id: Q16, lo: 2.2.C, skill: 1.D, stimulus: none, set: null, shape: choose, demand: judgment}
+  - {id: Q17, lo: 2.1.B, skill: 1.A, stimulus: article, set: article_set, shape: classify, demand: application}
+  - {id: Q18, lo: 5.6.E, skill: 3.D, stimulus: article, set: article_set, shape: classify, demand: application}
+  - {id: Q19, lo: 5.5.B, skill: 2.B, stimulus: article, set: article_set, shape: choose, demand: judgment}
+  - {id: Q20, lo: 5.1.B, skill: 1.B, stimulus: article, set: article_set, shape: explain, demand: application}
+  - {id: Q21, lo: 4.2.C, skill: 2.A, stimulus: conditions, set: null, shape: classify, demand: application}
+  - {id: Q22, lo: 3.5.A, skill: 3.A, stimulus: capabilities, set: null, shape: classify, demand: application}
+stem_frames:
+  - 'Classify [event] using [evidence].'
+  - 'Which [feature] shows [named tactic]?'
+  - 'Which [control] fits [constraints]?'
+  - 'What follows if [actor] takes [action]?'
+  - 'Which [edit] changes [result] as specified?'
+  - 'How does [cue] produce [effect]?'
+# Row grammars are Python regular expressions applied to a single logical line.
+# In tables, columns are listed in display order. A folded row counts as one.
+formats:
+  firewall_network:
+    fields: [rule, action, direction, protocol, port, source]
+    separator: whitespace; a range may contain spaces around its hyphen
+    row_numbering: rule column
+    grammar: '\d+\s+(?:Allow|Deny)\s+(?:Inbound|Outbound)\s+\S+\s+(?:\d+|ALL)\s+(?:ALL|[\d./]+(?:\s*-\s*[\d.]+)?)'
+    example: '12 Allow Outbound UDP 123 198.51.100.0 - 198.51.100.63'
+  firewall_host:
+    fields: [rule, action, source, destination, direction, port, protocol]
+    separator: whitespace
+    row_numbering: rule column
+    grammar: '\d+\s+(?:Allow|Deny)\s+\S+\s+\S+\s+(?:Inbound|Outbound)\s+(?:\d+|ALL)\s+\S+'
+    example: '11 Allow 198.51.100.44 192.0.2.90 Inbound 993 IMAPS'
+  arp_log:
+    fields: [date, time, reply_label, ip, link_marker, mac]
+    separator: space
+    row_numbering: none
+    grammar: '\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} ARP Reply: (?:\d{1,3}\.){3}\d{1,3} is-at (?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}'
+    example: '2026-02-16 18:47:06 ARP Reply: 192.0.2.55 is-at 02:b1:52:0a:13:49'
+  web_log_compact:
+    fields: [timestamp, request, status, bytes]
+    separator: spaces; timestamp bracketed; request quoted
+    row_numbering: none
+    grammar: '\[\d{2}/[A-Za-z]{3}/\d{4}:\d{2}:\d{2}:\d{2}\] "[A-Z]+ \S+ HTTP/\d(?:\.\d)?" \d{3} (?:\d+|-)'
+    example: '[17/Feb/2026:18:47:06] "GET /museum/map.svg HTTP/2" 304 0'
+  web_log_combined:
+    fields: [row, client, identity, user, timestamp, request, status, bytes, referer, agent]
+    separator: space; hyphen after row; quoted request, referer, and agent
+    row_numbering: one-based prefix
+    grammar: '\d+ - \S+ \S+ \S+ \[\d{2}/[A-Za-z]{3}/\d{4}:\d{2}:\d{2}:\d{2} [+-]\d{4}\] "[^"]+" \d{3} (?:\d+|-) "[^"]*" "[^"]*"'
+    example: '7 - 203.0.113.88 - kiosk [17/Feb/2026:18:47:06 +0000] "GET /tours HTTP/2" 200 514 "-" "GalleryClient/2.0"'
+  system_log:
+    fields: [row, month, day, time, host, process, pid_optional, message]
+    separator: whitespace; hyphen after row; colon before message
+    row_numbering: one-based prefix
+    grammar: '\d+ - [A-Z][a-z]{2}\s+\d{1,2} \d{2}:\d{2}:\d{2} \S+ [\w.-]+(?:\[\d+\])?: .+'
+    example: '8 - Feb 17 18:47:06 gallery systemd[1]: Started inventory refresh.'
+  auth_log:
+    fields: [row, month, day, time, host, service, pid_optional, message]
+    separator: whitespace; hyphen after row; colon before message
+    row_numbering: one-based prefix
+    grammar: '\d+ - [A-Z][a-z]{2}\s+\d{1,2} \d{2}:\d{2}:\d{2} \S+ [\w.-]+(?:\[\d+\])?: .+'
+    example: '9 - Feb 17 18:47:06 gallery sshd[6184]: Session ended for exhibit.'
+  firewall_log:
+    fields: [row, month, day, time, host, process, verdict, in_interface, out_interface, source, destination, protocol, port, flag_optional]
+    separator: whitespace; bracketed verdict follows process colon; PROTO=value PORT=n followed by an optional flag word
+    row_numbering: one-based prefix
+    grammar: '\d+ - [A-Z][a-z]{2}\s+\d{1,2} \d{2}:\d{2}:\d{2} \S+ [\w.-]+: \[UFW (?:BLOCK|ALLOW)\] IN=\S* OUT=\S* SRC=\S+ DST=\S+ PROTO=[A-Z][A-Z0-9]* PORT=\d+(?: [A-Z]+)?'
+    example: '10 - Feb 17 18:47:06 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.90 PROTO=UDP PORT=5353'
+  permissions:
+    fields: [mode, links_optional, owner, group, bytes, month, day, time_or_year, filename]
+    separator: whitespace
+    row_numbering: none
+    grammar: '[dls-][rwxStTs-]{9}\s+(?:\d+\s+)?\S+\s+\S+\s+\d+\s+[A-Z][a-z]{2}\s+\d{1,2}\s+(?:\d{2}:\d{2}|\d{4})\s+\S.*'
+    example: '-rw-rw---- 2 exhibit archivists 376 Feb 17 18:40 itinerary.csv'
+  digests:
+    fields: [filename, digest]
+    separator: spaced hyphen (file - digest); group rows by hash function
+    row_numbering: none
+    grammar: '\S+ - [0-9a-f]{32,128}'
+    example: 'gallery-index.csv - e3c1a9b475f6082d9c42e6517b30df8a'
+  email_header:
+    fields: [header, value]
+    separator: colon and space; From and To use role names instead of addresses; a horizontal rule separates To from Subject
+    row_numbering: none
+    grammar: '(?:From|To|Subject): \S.*'
+    example: 'Subject: Sculpture inventory window'
+sample_frq:
+  id: FRQ01
+  sources: [firewall, system_log, auth_log, web_log, permissions, policy]
+  skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
+  lo: [3.1.A, 3.4.B, 3.4.D, 3.5.A, 3.5.E, 4.1.C, 4.2.D, 4.3.A, 4.3.C, 4.4.A, 4.4.D, 5.1.B, 5.2.D, 5.5.B, 5.6.E]
+  # Each row has one binary point.
+  criteria:
+    - {part: A, subpart: i, verb: explain, sources: [policy], earns: Link a stated rule to a specific protective effect.}
+    - {part: A, subpart: ii, verb: explain, sources: [policy], earns: Strengthen an existing rule and justify the change concretely.}
+    - {part: B, subpart: i, verb: describe, sources: [auth_log], earns: Cite failed events with a shared origin and compressed timing.}
+    - {part: B, subpart: ii, verb: identify, sources: [auth_log], earns: Give the address supported by the relevant log entries.}
+    - {part: C, subpart: i, verb: explain, sources: [permissions], earns: Interpret all three access classes for a named file.}
+    - {part: C, subpart: ii, verb: describe, sources: [permissions], earns: Name a file and propose an appropriate access grant or removal that preserves some owner access.}
+    - {part: C, subpart: iii, verb: write, sources: [permissions], earns: Write valid chmod syntax implementing the C (ii) proposal., scoring_note: Credit is possible even when C (ii) scores zero.}
+    - {part: D, subpart: i, verb: explain, sources: [firewall, auth_log], earns: Link a logged rejection to the rule responsible.}
+    - {part: D, subpart: ii, verb: describe, sources: [firewall, auth_log], earns: Describe a bounded rule change that admits the selected traffic., scoring_note: Credit is independent of D (i).}
+    - {part: D, subpart: iii, verb: describe, sources: [firewall], earns: Name another traffic consequence of the proposed rule edit.}
+    - {part: E, subpart: i, verb: determine, sources: [web_log], earns: Classify a second attack from the collected evidence.}
+    - {part: E, subpart: ii, verb: describe, sources: [web_log], earns: Cite the relevant requests and the feature that supports classification.}
+    - {part: E, subpart: iii, verb: describe, sources: [web_log], earns: Describe automatic intervention while the attempt is underway.}
+    - {part: E, subpart: iv, verb: identify, sources: [web_log], earns: Name a feasible safeguard outside the classes already considered.}
+# The tuple (shape, concept, evidence, direction) defines a collision to avoid.
+avoid:
+  mcq:
+    - {id: Q01, shape: choose, concept: network exposure, evidence: findings, direction: mixed findings to highest risk}
+    - {id: Q02, shape: translate, concept: Linux file mode, evidence: permissions, direction: symbolic listing to octal command}
+    - {id: Q03, shape: choose, concept: rule-based access, evidence: email, direction: time and origin conditions to model}
+    - {id: Q04, shape: trace, concept: ACL precedence, evidence: firewall, direction: overlapping rules to access-restoring swap}
+    - {id: Q05, shape: infer, concept: hash collision, evidence: digests, direction: two digest groups to collision inference}
+    - {id: Q06, shape: choose, concept: biometric authentication, evidence: none, direction: spoof resistance requirements to factor}
+    - {id: Q08, shape: locate, concept: urgency, evidence: email, direction: named tactic → message feature}
+    - {id: Q09, shape: explain, concept: consensus, evidence: email, direction: participation claim to social pressure}
+    - {id: Q10, shape: infer, concept: impersonation, evidence: email, direction: disclosure of identity details to likely abuse}
+    - {id: Q11, shape: classify, concept: directory traversal, evidence: web_log, direction: rejected path patterns to attack type}
+    - {id: Q12, shape: explain, concept: login records, evidence: none, direction: suspected account misuse to log utility}
+    - {id: Q13, shape: compare, concept: signature detection, evidence: none, direction: detector selection to missed alert tradeoff}
+    - {id: Q14, shape: classify, concept: ARP poisoning, evidence: arp_log, direction: changed address association to attack type}
+    - {id: Q16, shape: choose, concept: physical risk tier, evidence: none, direction: constrained foothold scenario to moderate risk}
+    - {id: Q17, shape: classify, concept: low-skill adversary, evidence: article, direction: reused technique to adversary class}
+    - {id: Q18, shape: classify, concept: SQL injection, evidence: article, direction: reported abnormal query to attack type}
+    - {id: Q19, shape: choose, concept: input validation, evidence: article, direction: reported query manipulation to preventive control}
+    - {id: Q20, shape: explain, concept: SQL injection, evidence: article, direction: reported form misuse to database impact}
+    - {id: Q21, shape: classify, concept: location factor, evidence: conditions, direction: geographic login rule to authentication factor}
+    - {id: Q22, shape: classify, concept: NIDS, evidence: capabilities, direction: observation and alerts to monitoring class}
+  frq:
+    id: FRQ01
+    device: Linux web server
+    attacks: [online password attack, directory traversal]
