@@ -34,7 +34,8 @@ function fixture(context) {
   const files = new Map();
   function pack(item, members) {
     const format = item.name === template ? ['-z'] : ['--format=zip'];
-    const archive = execFileSync(archiveTool(), [...format, '-cf', '-', ...members], { cwd });
+    execFileSync(archiveTool(), [...format, '-cf', 'fixture.archive', ...members], { cwd });
+    const archive = readFileSync(join(cwd, 'fixture.archive'));
     item.sha256 = sha256(archive);
     downloads.set(item.archive, archive);
   }

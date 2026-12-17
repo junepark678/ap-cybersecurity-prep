@@ -32,10 +32,12 @@ node scripts/desktop-ci/windows-notice-inputs.mjs --extract
 
 The [helper](windows-notice-inputs.mjs) uses the exact archive URLs and
 SHA-256 pins from [windows-inputs.mjs](windows-inputs.mjs). It checks the
-download before listing members with `bsdtar -tf -`, requires each path
-exactly once and reads it with `bsdtar -xOf - MEMBER` from the same bytes.
+download before staging it in a private temporary directory. Windows tar
+needs a seekable archive for reliable ZIP listing. The helper requires each
+path exactly once in `bsdtar -tf package`, reads it with
+`bsdtar -xOf package MEMBER` and removes the archive even on failure.
 It checks the candidate's prefix, byte count and full SHA-256 before
-writing any files. The report records upstream sources, download URLs,
+writing review files. The report records upstream sources, download URLs,
 archive hashes, member paths and candidate sizes and hashes. It contains
 no notice text. Missing or changed inputs fail the entire run.
 

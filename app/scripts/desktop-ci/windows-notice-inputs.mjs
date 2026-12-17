@@ -56,10 +56,21 @@ export function archiveTool(platform = process.platform, systemRoot = process.en
   return platform === 'linux' ? 'bsdtar' : 'tar';
 }
 
-// libarchive reads the very same buffer that was hashed. Never unpack a tree
-// of installer files or let archive paths choose destinations on disk.
-function tar(input, ...args) {
-  return execFileSync(archiveTool(), args, { input, timeout: 30_000 });
+// Windows tar can fail to list ZIPs on stdin. Give libarchive a seekable
+// copy of the verified bytes. Member names never choose output paths.
+function readMembers(bytes, members) {
+  const cwd = mkdtempSync(join(tmpdir(), 'windows notice archive '));
+  try {
+    writeFileSync(join(cwd, 'package'), bytes, { flag: 'wx', mode: 0o600 });
+    const tar = (...args) => execFileSync(archiveTool(), args, { cwd, timeout: 30_000 });
+    const listing = tar('-tf', 'package').toString('utf8').split(/\r?\n/);
+    return new Map(members.map(member => {
+      if (listing.filter(path => path === member).length !== 1) throw new Error('missing or duplicate member ' + member);
+      return [member, tar('-xOf', 'package', member)];
+    }));
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
 }
 
 export async function retrieveNotices(fetchBytes = download, sources = packages) {
@@ -68,11 +79,10 @@ export async function retrieveNotices(fetchBytes = download, sources = packages)
   for (const { name, source, archive, sha256: archiveSha256, root, notices, plugin } of sources) {
     const bytes = await fetchBytes(archive);
     check(archive, bytes, archiveSha256);
-    const listing = tar(bytes, '-tf', '-').toString('utf8').split(/\r?\n/);
+    const members = readMembers(bytes, notices.map(([file]) => root + file));
     for (const [file, prefix, size, digest] of notices) {
       const member = root + file;
-      if (listing.filter(path => path === member).length !== 1) throw new Error('missing or duplicate member ' + member);
-      const packed = tar(bytes, '-xOf', '-', member);
+      const packed = members.get(member);
       const input = { name, source, archive, archiveSha256, member, file, size, sha256: digest };
       let candidate = packed;
       if (plugin) {
