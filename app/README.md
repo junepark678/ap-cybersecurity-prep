@@ -4,6 +4,16 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 `pnpm build:release` builds the release variant. It fails before writing anything unless every type role resolves to a vendored WOFF2 face whose bytes match `src/assets/fonts/fonts.json` (ADR 0002 section 6). It also leaves out the gallery and the development fixtures. `APCY_BUILD_OUT=<dir>` writes either build somewhere other than `dist/`.
 
+## Release exam packaging (#96)
+
+The orchestrator maintains [released.yaml](../exams/released.yaml). Its only field, `exams`, is a list of distinct ids from `exam-1` through `exam-5` in Home order. The checked-in list is empty. This builds the version 1 catalogue with zero entries and no exam scripts. The existing empty-catalogue alert is the expected pre-content desktop launch state. Run `pnpm build` for the development fixtures.
+
+For a nonempty list, install the repository tools with `make setup` at the repository root. The build uses `uv run --locked` and the same entry point as `apcy compile` in a temporary directory. It checks all five current hashes together because the batch decision covers all five. Every exam needs council clearance, and the latest batch rounds must approve that same set of hashes at every stage. If the decisions include page inventories, run `apcy render` for those exams in the [print environment](../docs/pdf.md) first. `node scripts/released.ts --renders` lists them. The app job reproduces them on a clean checkout. A missing or changed inventory blocks packaging.
+
+Only listed exams reach the catalogue, the attempt import metadata and the output directory. Each validated package must have 60 questions and 14 distinct one-point criteria. Its scripts are `exams/<id>.questions.js` and `exams/<id>.answers.js`. Only referenced SVGs are copied. The app loads answers at results, and anyone with the distribution can read them. Changing the embedded exams requires rebuilding the desktop app.
+
+The build reports the byte count and checks for development content, source maps and prohibited Python files. The PR job builds this tree separately from its development artifact. `pnpm exec vitest run scripts/release.test.ts` exercises the compiler and gates in temporary repositories with synthetic records. `node --test scripts/check-release-content.test.mjs` exercises the standalone content check.
+
 ## Tokens, fonts, icons and primitives (#73)
 
 - `src/styles/tokens.ts` lists every colour, type role, size and spacing token, each with the requirement, decision or ruling it comes from. `pnpm gen` writes `src/styles/tokens.css` from it. `src/styles/tokens.test.ts` checks every id against `specs/ui` and every measured value against its tolerance.

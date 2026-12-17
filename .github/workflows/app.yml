@@ -36,6 +36,18 @@ jobs:
       - name: Install and generate schema validators
         working-directory: app
         run: pnpm install --frozen-lockfile && pnpm gen
+      - name: Reproduce reviewed page inventories when required for clearance
+        shell: bash
+        run: |
+          renders=$(node app/scripts/released.ts --renders)
+          if [[ -n "$renders" ]]; then
+            mkdir -p build
+            docker build -t apcy-pdf -f .github/pdf.Dockerfile .github
+            for exam in $renders; do
+              docker run --rm -v "$PWD:/src:ro" -v "$PWD/build:/out" apcy-pdf \
+                uv run --locked apcy render "exams/$exam" -o "/out/$exam/pdf"
+            done
+          fi
       - name: Run independent app checks in parallel
         working-directory: app
         shell: bash
@@ -53,6 +65,14 @@ jobs:
           node --test scripts/check-no-python.test.mjs; s6=$?
           printf 'lint=%s type-check=%s test=%s build=%s no-python=%s no-python-test=%s\n' "$s1" "$s2" "$s3" "$s4" "$s5" "$s6"
           test "$s1" -eq 0 && test "$s2" -eq 0 && test "$s3" -eq 0 && test "$s4" -eq 0 && test "$s5" -eq 0 && test "$s6" -eq 0
+      - name: Package the release catalogue separately from the browser fixtures
+        working-directory: app
+        env:
+          APCY_BUILD_OUT: ${{ runner.temp }}/release-dist
+        run: |
+          node --test scripts/check-release-content.test.mjs
+          pnpm build:release
+          node scripts/check-no-python.mjs "$APCY_BUILD_OUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: app-dist-${{ github.sha }}
