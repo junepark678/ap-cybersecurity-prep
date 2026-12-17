@@ -1,0 +1,25 @@
+id: sample-quotes-q01
+number: 1
+stimulus:
+  blocks:
+    - type: table
+      caption: Annual endpoint monitoring quotes
+      columns: [Offer, Per device, Fixed fee, Alert location]
+      rows:
+        - ["F", "$10", "$0", "Individual devices"]
+        - ["E", "$29", "$130", "Central console"]
+        - ["P", "$28", "$120", "Central console"]
+        - ["W", "$27", "$200", "Central console"]
+stem:
+  - type: paragraph
+    text: >-
+      Highland Rail needs alerts from 30 computers in one console. The annual limit is
+      $1,000. Each fixed fee applies once. Which offer best meets the requirement while
+      leaving the most money for other expenses?
+options:
+  A: [{type: paragraph, text: "Offer W, leaving $190 unspent"}]
+  B: [{type: paragraph, text: "Offer E, leaving $0 unspent"}]
+  C: [{type: paragraph, text: "Offer F, leaving $700 unspent"}]
+  D: [{type: paragraph, text: "Offer P, leaving $40 unspent"}]
+key: D
+verification: {kind: computed, hook: capacity.console-budget}

@@ -59,6 +59,10 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
+| `capacity.licence-cost` | tablet and computer counts, an annual per-device rate and a pack quote | the least expensive purchase covering all devices |
+| `capacity.detector-reserves` | free processor capacity and memory, audio reserves and two detectors' requirements | an accurate recommendation that preserves both reserves |
+| `capacity.console-budget` | a computer count, an annual limit and four monitoring quotes | the affordable central offer leaving the most money and its correct balance |
+| `capacity.unsent-orders` | one possible intervention and four transfers of equally valuable, disjoint orders | the computer with the most orders still unsent |
 | `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
 | `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
@@ -393,6 +397,46 @@ assert risk.plan("Remove the upload feature for $2,400 plus $1,850 in upkeep.").
 assert not risk.plan("Disable the upload feature for $800 plus $5,000 in upkeep.").qualifies(loss)
 assert not risk.plan("Screen incoming photos for $150 plus $450 in upkeep.").qualifies(loss)
 ```
+
+### capacity
+
+Follow the wording in the linked examples. Use one paragraph for the stem and one for each option. Only the console recipe takes a stimulus. Substitute a capitalized organization name and use whole numbers without leading zeros. Write prices with a dollar sign and optional thousands separators.
+
+#### Device licences
+
+For [`capacity.licence-cost`](../../tests/fixtures/verify/licence-cost.yaml), give positive counts of guides, shared tablets and desk computers. Quote a price per device and a price for one pack of a stated size. Print purchases for each guide, each tablet, the device total and a single pack. Repeat the pack size in its option.
+
+Add the tablet and computer counts to find the number of licences needed. A single pack qualifies only if it covers all devices. A tie between that pack and individual licences produces two answers. Counting guides can also duplicate a correct purchase if there are exactly as many guides as devices. At a zero per-device rate, even buying extra licences costs the same.
+
+```python
+from apcy.verify.helpers import capacity
+
+quote = capacity.licence_quote(
+    "Clear Lake Trips has 14 guides, 6 shared tablets and 3 desk computers. "
+    "The same detector costs $8 per device annually or $69 for a 10-device pack. "
+    "Which purchase best covers the tablets and computers for a year at the lowest cost?"
+)
+assert quote.cheapest("Buy a single pack for up to 10 devices")
+assert not quote.cheapest("Buy licences for the 9 devices")  # 9 × $8 = $72
+```
+
+#### Detector resources
+
+For [`capacity.detector-reserves`](../../tests/fixtures/verify/detector-reserves.yaml), express processor use as a percentage of total capacity from 0% to 100% and memory in MB. Give free resources, audio reserves, peak signature detector use and anomaly detector use in that order. The reserves must fit before either detector runs.
+
+Start an individual recommendation with `Use signature matching` or `Use anomaly analysis`. Continue with `because it leaves 13% and 320 MB` or `because it leaves 250 MB for audio`, substituting the amounts left after subtracting detector use from free capacity. Both remaining amounts must meet or exceed their reserves even if the option only cites memory. Every stated amount must be correct for the option to qualify.
+
+The “either” recommendation requires both methods to fit after reserving resources. If individual recommendations also qualify, the runner reports multiple answers. For “neither”, each detector must consume more memory than the stated threshold, and that threshold must be at least the free memory minus the reserve.
+
+#### Annual monitoring quotes
+
+For [`capacity.console-budget`](../../tests/fixtures/verify/console-budget.yaml), caption one table `Annual endpoint monitoring quotes`. Give four distinct single-letter offers in uppercase. Use the columns `Offer`, `Per device`, `Fixed fee` and `Alert location` in any order. Each row must specify `Individual devices` or `Central console`. Give each offer one option like `Offer P, leaving $40 unspent`.
+
+Multiply the per-device rate by the computer count and add the fixed fee once. Only central offers at or below the annual limit qualify. The verifier ranks these offers before checking the claimed balances. A wrong balance on a distractor is allowed. A wrong balance on the best offer leaves no answer, and a tie for best fails even if only one balance is correct.
+
+#### Unsent orders
+
+For [`capacity.unsent-orders`](../../tests/fixtures/verify/unsent-orders.yaml), state that staff can stop one of four transfers and that orders have equal value and do not overlap. Give a distinct computer name in each option, starting with a lowercase letter and using lowercase letters, digits and hyphenated segments. The total must be positive and the sent count must be between zero and the total. In `Stop store-2 with 30 of 110 orders sent.` the intervention protects 80 orders. A tie for the greatest number protected fails verification.
 
 ### figures
 
