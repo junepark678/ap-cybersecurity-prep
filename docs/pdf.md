@@ -51,7 +51,12 @@ sets `APCY_PDF_PROOFS` to the output root for the additional end-to-end tests.
 
 ## Study collection
 
-The study target writes to `build/study/pdf` by default. Its 136 booklets
+The study target writes to `build/study/pdf` by default. An exam named
+`study` has its own manifest and renders under `build/exam_study/`.
+The renderer refuses to overwrite proofs from the other kind of target
+even with an explicit output directory.
+
+The collection's 136 booklets
 cover the five unit guides, four references, eight-week plan, checklist,
 glossary, 24 topic drills and 100 procedural sets. Every student Markdown
 page is used once. Directory READMEs and authoring records stay in the

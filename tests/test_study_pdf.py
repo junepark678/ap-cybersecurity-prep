@@ -11,12 +11,31 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import pytest
-from apcy.pdf import render
+from apcy.pdf import default_output, is_study, render
 from apcy.pdf.study import StudyDocument, destination, documents, inventory
 from apcy.pdf.study_checks import check_bounds, check_links, check_literals
 from apcy.study import guide_files
 
 ROOT = Path("study")
+
+
+def test_study_named_exam_keeps_collection_proofs_separate(tmp_path):
+    exam = tmp_path / "exams" / "study"
+    exam.mkdir(parents=True)
+    (exam / "manifest.yaml").write_text("exam: study")
+    assert not is_study(exam)
+    assert is_study(ROOT)
+    for paper in ("a4", "letter"):
+        assert default_output(exam, paper) != default_output(ROOT, paper)
+    for target, marker in [(exam, "sources.json"), (ROOT, "key.csv")]:
+        output = tmp_path / marker.split(".")[0]
+        output.mkdir()
+        files = [output / name for name in (marker, "pages.json", "plan.pdf", "section-i.pdf")]
+        for path in files:
+            path.write_bytes(b"prior proof")
+        assert render(target, output, "a4", False) == 1
+        assert all(path.read_bytes() == b"prior proof" for path in files)
+        assert not (output / "failed").exists()
 
 
 def test_print_inventory_covers_every_student_page_once():

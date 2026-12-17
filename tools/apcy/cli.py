@@ -14,7 +14,7 @@ from apcy.framework import main as framework_main
 from apcy.frq import gate_main as frq_gate_main
 from apcy.frq import main as frq_main
 from apcy.guard import main as guard_main
-from apcy.pdf import render
+from apcy.pdf import default_output, render
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
 from apcy.verify import main as verify_main
@@ -84,8 +84,7 @@ def main() -> None:
     if arguments.command == "drills":
         raise SystemExit(arguments.drill_main(arguments))
     if arguments.command == "render":
-        directory = "pdf" if arguments.paper == "a4" else "pdf-letter"
-        output = arguments.output or Path("build") / arguments.target.name / directory
+        output = arguments.output or default_output(arguments.target, arguments.paper)
         raise SystemExit(render(arguments.target, output, arguments.paper, arguments.check))
     if arguments.command == "compile":
         compile_args = [str(arguments.exam_dir)]

@@ -105,10 +105,24 @@ def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, vers
         raise ValueError(f"LuaLaTeX failed for {name}. See {output}/{name}.log\n" + "\n".join(tail))
 
 
+def is_study(root: Path) -> bool:
+    return root.name == "study" and not (root / "manifest.yaml").is_file()
+
+
+def default_output(root: Path, paper: str) -> Path:
+    # Underscores cannot occur in exam ids. Reserve this distinct path for
+    # the exam whose id coincides with the collection name.
+    name = "exam_study" if root.name == "study" and not is_study(root) else root.name
+    return Path("build") / name / ("pdf" if paper == "a4" else "pdf-letter")
+
+
 def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
     """Invalidate the published build before validation or external tool calls."""
     if (output / "manifest.yaml").exists():
         raise ValueError("use a separate output directory for PDFs")
+    other = "key.csv" if "sources.json" in outputs else "sources.json"
+    if (output / other).exists() or (stage / other).exists():
+        raise ValueError("use separate output directories for exam and study proofs")
     output.mkdir(exist_ok=True, parents=True)
     (output / "pages.json").unlink(missing_ok=True)
     (output / "render-check.json").unlink(missing_ok=True)
@@ -186,7 +200,7 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
     proof = output if check else output / "failed"
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
-        sources = study.inventory(root) if root.name == "study" else {}
+        sources = study.inventory(root) if is_study(root) else {}
         outputs = ["sources.json" if sources else "key.csv"]
         outputs.extend(name + ext for name in sources or DOCUMENTS for ext in (".log", ".pdf"))
         if not check:

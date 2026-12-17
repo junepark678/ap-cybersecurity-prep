@@ -30,6 +30,7 @@ if [[ "$TARGET" == study || "$TARGET" == all ]]; then
 fi
 for exam in "${exams[@]}"; do
   output="/out/${exam##*/}/pdf"
+  if [[ "${exam##*/}" == study ]]; then output=/out/exam_study/pdf; fi
   uv run apcy render "$exam" -o "$output" || status=1
   uv run apcy render "$exam" -o "$output" --check || status=1
   if [[ "$exam" == exams/fixtures/fx-mini ]]; then
