@@ -16,38 +16,38 @@ stimulus:
   ref: exam-2-s02
 stem:
 - type: paragraph
-  text: Which 30-second interval shows a burst of failed attempts consistent with online password
-    guessing when compared with the other intervals from 08:15 to 08:17?
+  text: Which account shows signs of rapid online password guessing in the intervals starting
+    at or after 08:15:00 and before 08:17:00?
 options:
   A:
   - type: paragraph
-    text: The attempts for mivo at 08:15:00
+    text: mivo at 08:15:00
   B:
   - type: paragraph
-    text: The attempts for otern at 08:15:30
+    text: otern at 08:15:30
   C:
   - type: paragraph
-    text: The attempts for icorso at 08:16:00
+    text: icorso at 08:16:00
   D:
   - type: paragraph
-    text: The attempts for nleto at 08:16:30
+    text: nleto at 08:16:30
 key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: Two failures occur in this interval.
-  B: Seventeen failures reach the live service in one short interval.
-  C: Three failures fall well below the largest burst.
+  A: Two failures fall within the usual range.
+  B: Seventeen failures reach the live service in one interval, well above the usual three.
+  C: Three failures reach the usual upper limit without exceeding it.
   D: The final interval shows a single failure.
 misconception_tags:
 - earliest-as-burst
-- later-success-bias
+- treats-limit-as-excess
 - recent-as-dense
 explanation:
 - type: paragraph
-  text: The service recorded 17 failures for otern in half a minute. That concentrated burst suggests
-    online guessing. The other equal intervals show two, three and one failure respectively, much
-    weaker signs on the stated measure.
+  text: The service recorded 17 failures for otern in half a minute. That many attempts against a
+    live sign-in service in such a short time suggest online guessing. The other accounts had two,
+    three and one failure respectively, all within the usual range.
 difficulty: medium
 est_seconds: 61
 calibration_anchor: none
@@ -61,6 +61,6 @@ scenario: kiln-log-access
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.guessing-burst
 bank: exam

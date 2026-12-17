@@ -15,18 +15,18 @@ stimulus:
   ref: exam-2-s04
 stem:
 - type: paragraph
-  text: The archive needs protection against both listed flaws even if staff later enable its network
-    service. Which rollout plan best meets that goal?
+  text: Staff will reactivate the network service at Archive tomorrow. Which rollout plan best
+    protects that station against both listed flaws when service resumes?
 options:
   A:
   - type: paragraph
-    text: Install OS 6 before reactivation and keep App 3.
+    text: Install OS 7 before reactivation and App 5 afterward.
   B:
   - type: paragraph
-    text: Install App 4 before reactivation and keep OS 5.
+    text: Install OS 5 and App 5 before reactivation.
   C:
   - type: paragraph
-    text: Retain OS 5 and App 3 until after reactivation.
+    text: Install App 5 before reactivation and OS 7 afterward.
   D:
   - type: paragraph
     text: Install OS 6 and App 4 before reactivation.
@@ -35,21 +35,21 @@ option_order: free
 judgment: true
 runner_up:
   option: B
-  why: Updating the app protects report viewing today but leaves the network flaw in place for reactivation.
+  why: Both components get updates in time, but OS 5 still has the network flaw.
 option_evidence:
-  A: The App 3 viewer remains vulnerable.
-  B: The OS 5 network flaw remains.
-  C: Both versions would still be vulnerable when the service returns.
+  A: The App 3 viewer remains vulnerable until after reactivation.
+  B: The move from OS 4 to OS 5 leaves the network flaw in place.
+  C: The network service starts on OS 4 before the OS update.
   D: Both installed versions are replaced with fixed versions.
 misconception_tags:
-- os-only-patch
-- app-only-patch
-- patches-too-late
+- late-viewer-fix
+- intermediate-version-as-fixed
+- late-network-fix
 explanation:
 - type: paragraph
-  text: The archive starts with OS 5 and App 3. Install OS 6 and App 4 before the network service
-    returns. An OS update alone leaves the viewer flaw. An app update alone leaves the network flaw.
-    Delaying both updates exposes both components at reactivation.
+  text: Archive starts with OS 4 and App 3. It needs at least OS 6 and App 4 when service resumes.
+    Moving to OS 5 leaves the network flaw in place. Delaying either update until afterward leaves
+    the old viewer or the old network service vulnerable at startup.
 difficulty: medium
 est_seconds: 59
 calibration_anchor: none
@@ -63,6 +63,6 @@ scenario: hatchery-update-round
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: risk.reactivation
 bank: exam
