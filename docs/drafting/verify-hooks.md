@@ -46,6 +46,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
+| `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
@@ -70,6 +71,25 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 - **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+### Alert cutoff replays
+
+Use `verification: {kind: computed, hook: logs.alert-cutoff}`. Give the stem and each option one paragraph. Follow this wording, replacing the values with your own.
+
+> The current cutoff is 72%. The team needs alerts for at least 22 attacks and can investigate at most seven false alarms. Which recommendation best meets both limits on the replay?
+
+Caption one stimulus log `Clay Works · AI replay of 30 attacks and routine traffic, one score per event`, using your organization's title-cased name and the attack total. Print four uniquely numbered rows from one host on one date, each like `Apr 09 08:03:00 clay-1 model: cutoff 42% true alerts 22 false alerts 7`. Each cutoff must occur once. Include the current cutoff. True alerts cannot exceed the number of attacks. With one score per event, raising the cutoff cannot increase either count.
+
+Recommend each printed cutoff once. Start with `Retain 72% to` for the current cutoff or `Move to 42% to` for another cutoff. Finish the sentence with one of these reasons, including the period. All reasons must agree with the replay, even on distractors.
+
+| Reason | Required fact |
+|---|---|
+| `minimize unnecessary investigations.` | The row has the fewest false alerts. |
+| `catch the largest number of attacks.` | The row has the most true alerts. |
+| `keep five investigations in reserve.` | The false alarm limit minus the row's false alerts equals the stated reserve. |
+| `use the full false alarm allowance.` | The row's false alerts equal the limit. |
+
+Write whole percentages from 0% through 100% and nonnegative counts in digits without leading zeros. The stem's limits and the reserve may also use words from zero through twelve. Exactly one row must meet both limits, independently of its reason. In the example, 22 true alerts and seven false alerts meet both limits at equality.
 
 ### Physical access logs
 
