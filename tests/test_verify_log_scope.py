@@ -349,6 +349,24 @@ def test_a_zone_outside_the_window_or_an_impossible_time_is_a_finding(window: st
         run("logs.count-status", utc_stem(window), ["0", "1", "2", "3"], *PLUS_NINE)
 
 
+def test_unparsed_zone_and_year_never_fall_back_to_all_rows(tmp_path: Path) -> None:
+    counts = ["0", "1", "2", "3"]
+    row = web("18:47:00", "+0000")
+    window = "between 18:46:00 and 18:48:00"
+    for index, suffix in enumerate(("(+0900)", "(-0730)", "(+09:00)")):
+        stem = utc_stem(f"{window} {suffix}")
+        fails(
+            cli(tmp_path / str(index), "logs.count-status", stem, counts, "B", row),
+            "time constraint",
+        )
+    stem = utc_stem("in 2025")
+    rows = [row.replace("2026", "2025"), row]
+    fails(cli(tmp_path / "year", "logs.count-status", stem, counts, "C", *rows), "time constraint")
+    # The supported zone syntax must still convert the row into the printed window's zone.
+    stem = utc_stem(f"{window} +0900")
+    passes(cli(tmp_path / "zone", "logs.count-status", stem, counts, "A", row))
+
+
 def test_the_offset_trap_is_caught_through_the_cli(tmp_path: Path) -> None:
     counts = ["0", "1", "2", "3"]
     # 18:47:00 +0900 is not inside 18:46-18:48 UTC: the count is 0, not the 1 the old hook gave

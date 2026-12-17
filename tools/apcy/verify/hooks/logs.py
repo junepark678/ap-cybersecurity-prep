@@ -36,6 +36,8 @@ _UNITS = r"(?:milli)?seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|mont
 _OTHER_TIME = re.compile(
     r"\b\d{1,2}:\d{2}\b"  # any clock time left over
     r"|\b\d{4}-\d{2}-\d{2}\b"  # a date
+    r"|[+\-−]\s?\d{1,2}(?::?\d{2})?\b"  # offset outside a parsed window
+    r"|\b\d{4}\b"  # bare year in prose (literal search terms are removed first)
     r"|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b"  # 2/17
     rf"|\b{_MONTH}\s+\d{{1,2}}\b"  # Feb 17
     rf"|\b{_FULL_MONTH}\b"  # in February
