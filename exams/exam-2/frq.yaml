@@ -1,0 +1,892 @@
+schema_version: 1
+exam: exam-2
+title: Moisture readings at Dewbasket Orchards
+device: orchard-sensor-gateway
+sources:
+  - id: S1
+    title: Gateway map and access requirements
+    kind: mixed
+    blocks:
+      - type: paragraph
+        text: >-
+          At Dewbasket Orchards, dew-hub collects soil readings and displays pump
+          status. The numbers on the map mark separate logical networks on a
+          single switch. Each radio covers one site.
+      - type: code
+        text: |-
+          Switch at dew-hub
+          |
+          +-- 12 --+-- Radio A -- orchard irrigation shed
+          |        +-- Radio B -- ridge pump house
+          +-- 24 ----- Pump controllers
+          +-- 36 ----- Staff desks and service stations
+      - type: table
+        row_numbers: true
+        columns: [Area, Operating notes and requirements]
+        rows:
+          - - Segment 12
+            - >-
+              Radio A serves the orchard irrigation shed. Radio B serves the ridge
+              pump house. All wireless devices at both sites are soil sensors.
+          - [Segment 24, The pump controllers share the switch with the sensors but form their own logical network.]
+          - - Wireless access
+            - >-
+              Both radios admit unregistered devices and send readings in the clear.
+              The sensors support the approved authentication server and three
+              security settings (WEP, original WPA and WPA3).
+          - - Traffic
+            - >-
+              Staff desks are on segment 36. Devices on the same segment can
+              communicate. Only readings bound for dew-hub may leave the sensor segment.
+          - - Wired services
+            - >-
+              The gateway at 10.52.4.20 accepts staff sign-ins on TCP port 443.
+              Service stations use TCP port 8443 for calibration.
+          - - Service stations
+            - >-
+              Maintenance stations use 10.52.9.16 through 10.52.9.31.
+              Packing stations use 10.52.9.32 through 10.52.9.47.
+              Allow calibration from all maintenance stations and nowhere else.
+          - [Pump dashboard, Shift observers need to read pump status. Operators also issue pump commands.]
+          - [Technicians, "Both otern and nleto belong to pumptech. The account rweiss does not."]
+          - - Calibration file
+            - >-
+              The owner checks and corrects values. Other members of the file's
+              group may only read the values. Give nobody else access.
+              Nobody runs the file as a program.
+
+  - id: S2
+    title: Radio diagnostics on dew-hub
+    kind: log
+    blocks:
+      - type: log
+        caption: Each count covers all wireless devices in the indicated radio's coverage area.
+        rows:
+          - {n: 1, text: 'Jun 12 07:40:00 dew-hub radio[210]: B connected=6/6 wired=up'}
+          - {n: 2, text: 'Jun 12 07:41:00 dew-hub radio[210]: B connected=0/6 wired=up'}
+          - {n: 3, text: 'Jun 12 07:41:05 dew-hub radio[210]: B reconnect failed for all 6 devices'}
+          - {n: 4, text: 'Jun 12 07:41:10 dew-hub radio[210]: B self-test passed, wired link healthy'}
+          - {n: 5, text: 'Jun 12 07:42:00 dew-hub radio[210]: B connected=0/6 wired=up'}
+          - {n: 6, text: 'Jun 12 07:44:00 dew-hub radio[210]: B connected=6/6 wired=up'}
+
+  - id: S3
+    title: Local firewall on dew-hub
+    kind: table
+    blocks:
+      - type: table
+        caption: New wired TCP connections use the first matching rule. Ranges include both endpoints.
+        row_numbers: true
+        columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
+        rows:
+          - ["1", Allow, 10.52.6.10-10.52.6.49, 10.52.4.20, Inbound, "443", TCP]
+          - ["2", Allow, 10.52.9.16-10.52.9.47, 10.52.4.20, Inbound, "8443", TCP]
+          - ["3", Deny, ALL, 10.52.4.20, Inbound, ALL, TCP]
+
+  - id: S4
+    title: Staff sign-ins on dew-hub
+    kind: log
+    blocks:
+      - type: log
+        caption: >-
+          The first entry gives the usual shift and source range for these users.
+          An accepted password opens a session immediately. Each tag identifies
+          one exact username and password pair across S4 and S5.
+        rows:
+          - {n: 1, text: 'Jun 12 08:00:00 dew-hub signin[412]: profile loaded shift=08:00-16:00 usual=10.52.6.10-10.52.6.29'}
+          - {n: 2, text: 'Jun 12 08:10:14 dew-hub signin[412]: password accepted user=otern from 10.52.6.13 tag=71'}
+          - {n: 3, text: 'Jun 12 08:17:24 dew-hub signin[412]: password accepted user=nleto from 10.52.6.21 tag=36'}
+          - {n: 4, text: 'Jun 12 09:02:03 dew-hub signin[412]: password denied user=otern from 10.52.6.42 tag=52'}
+          - {n: 5, text: 'Jun 12 09:02:06 dew-hub signin[412]: password denied user=nleto from 10.52.6.42 tag=85'}
+          - {n: 6, text: 'Jun 12 09:02:09 dew-hub signin[412]: password accepted user=rweiss from 10.52.6.42 tag=19'}
+          - {n: 7, text: 'Jun 12 09:19:20 dew-hub signin[412]: password accepted user=abeck from 10.52.6.29 tag=63'}
+
+  - id: S5
+    title: Confirmed exposure at a separate scheduling service
+    kind: table
+    blocks:
+      - type: table
+        caption: >-
+          Investigators confirmed the theft on June 10. Only the listed username
+          and password pairs were taken. The passwords differed across accounts.
+        row_numbers: true
+        columns: [Account, Pair tag, Assigned access card]
+        rows:
+          - [nleto, "85", Still with employee]
+          - [rweiss, "19", Still with employee]
+          - [otern, "52", Still with employee]
+          - [abeck, "40", Still with employee]
+
+  - id: S6
+    title: Calibration file on dew-hub
+    kind: table
+    blocks:
+      - type: table
+        caption: Only the permissions in this record govern file access.
+        row_numbers: true
+        columns: [File, Owner, Group, "Owner in group?", Current permissions]
+        rows:
+          - [calibration.csv, dewops, pumptech, "Yes", "-rw-rw-r--"]
+      - type: code
+        variant: terminal
+        text: "-rw-rw-r-- 1 dewops pumptech 318 Jun 12 06:45 calibration.csv"
+
+parts:
+  - part: A
+    sub: i
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the wireless attack suggested by S2 and the change in connections that
+          points to it.
+    points: 1
+    skill: 3.D
+    lo: [3.5.E]
+    evidence_rows:
+      - {source: S2, row: 1}
+      - {source: S2, row: 2}
+      - {source: S2, row: 3}
+      - {source: S2, row: 4}
+      - {source: S2, row: 5}
+      - {source: S2, row: 6}
+    model_response:
+      - type: paragraph
+        text: >-
+          Suspect wireless jamming. All six devices in radio B's coverage area lost
+          their connections and failed to reconnect at 07:41:05 (S2 rows 1–3).
+    earn_rules:
+      - id: area-loss
+        text: >-
+          Identifies wireless jamming as a possibility and points to all devices in one radio
+          area losing connectivity.
+        points: 1
+    no_earn_rules:
+      - id: symptom
+        text: >-
+          Reports the outage without identifying an attack.
+      - id: scope
+        text: >-
+          Names an attack without the supporting change or describes a single device failure.
+    earn_examples:
+      - "Possible jamming. Radio B went from six connected devices to zero."
+      - "All six lost service together and failed to rejoin, suggesting a jammed signal."
+    no_earn_examples:
+      - "The wired link failed."
+      - "One sensor could have a bad battery."
+    notes: >-
+      The counts support suspicion. Do not require proof of intent or a measurement of noise.
+    fingerprint:
+      task_shape: classify
+      concept: wireless-jamming
+      evidence_kind: event-sequence
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: A
+    sub: ii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe a check of the local radio environment if the outage in S2 recurs. Include
+          the site from S1, what to measure there and the result that would be significant.
+    points: 1
+    skill: 3.B
+    lo: [3.5.E]
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S2, row: 2}
+      - {source: S2, row: 3}
+      - {source: S2, row: 5}
+    model_response:
+      - type: paragraph
+        text: >-
+          Check the ridge pump house. Radio B covers that site (S1 row 1) and lost all six
+          connections (S2 rows 2–3). During another outage, scan the frequencies B uses for
+          unusually high electromagnetic noise.
+    earn_rules:
+      - id: local-scan
+        text: >-
+          Locates the check at the ridge pump house and describes checking the wireless
+          frequencies there for excessive electromagnetic noise during the outage.
+        points: 1
+    no_earn_rules:
+      - id: wrong-site
+        text: >-
+          Checks the coverage area of A or leaves the site unspecified.
+      - id: wrong-test
+        text: >-
+          Counts missed messages or inspects cables without checking for noise in the
+          wireless band.
+    earn_examples:
+      - >-
+        During the failure, scan the channels at the ridge pump house for an unusual rise in
+        noise.
+      - >-
+        Check the frequencies used by B at the ridge pump house for strong interference while
+        the sensors cannot connect.
+    no_earn_examples:
+      - "Scan for excess radio noise at the orchard irrigation shed."
+      - "Count disconnects at the ridge pump house."
+    notes: >-
+      Accept a comparison with normal noise levels. No attack label, instrument name or
+      command is required.
+    fingerprint:
+      task_shape: choose
+      concept: interference-confirmation
+      evidence_kind: diagram-element
+      direction: inverse
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine whether the firewall in S3 lets a station at 10.52.9.38 reach the
+          calibration service. Compare the matching rule with the requirement in S1.
+    points: 1
+    skill: 2.C
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S1, row: 5}
+      - {source: S1, row: 6}
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          Yes. Calibration uses TCP port 8443 at 10.52.4.20 (S1 row 5). The first rule covers
+          port 443. The next allows 10.52.9.16 through 10.52.9.47 on 8443 (S3 rows 1–2). That
+          includes 10.52.9.38, a packing station outside the maintenance range in S1 row 6.
+    earn_rules:
+      - id: packing-access
+        text: >-
+          Concludes that rule 2 permits the connection because its source range includes the
+          packing address despite the maintenance restriction.
+        points: 1
+    no_earn_rules:
+      - id: policy-only
+        text: >-
+          Gives the required outcome in place of the actual firewall decision.
+      - id: missing-comparison
+        text: >-
+          Gives a verdict without relating the applicable rule to the station's
+          authorization.
+    earn_examples:
+      - >-
+        Rule 2 allows the station on TCP 8443. Its range reaches the packing stations, which
+        S1 excludes.
+      - >-
+        The firewall admits 10.52.9.38 under the second rule even though only maintenance
+        stations qualify.
+    no_earn_examples:
+      - "Denied because the station is in packing."
+      - "Allowed because the service is running."
+    notes: >-
+      Accept a clear description of the matching entry in place of its number. This point
+      concerns the current configuration.
+    fingerprint:
+      task_shape: compare
+      concept: overbroad-source-range
+      evidence_kind: table-row
+      direction: forward
+    verification:
+      kind: computed
+      hook: frq.firewall-verdict
+      criterion: packing-access
+      source: S3
+      packet: Inbound TCP port 8443 from 10.52.9.38 to 10.52.4.20
+      expect: allow
+
+  - part: B
+    sub: ii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how changing one field of a rule in S3 would enforce the calibration
+          requirement in S1. Give the replacement value and its effect on both sets of
+          service stations.
+    points: 1
+    skill: 2.D
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S1, row: 5}
+      - {source: S1, row: 6}
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+      - {source: S3, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          Use 10.52.9.16-10.52.9.31 as the source in S3 row 2. That keeps every maintenance
+          station eligible for calibration on TCP port 8443 (S1 rows 5–6). All packing
+          stations now miss that range and reach the denial in S3 row 3.
+    earn_rules:
+      - id: maintenance-source
+        text: >-
+          Replaces the calibration allow rule's source with exactly 10.52.9.16 through
+          10.52.9.31 and explains why all maintenance stations keep access while packing
+          stations are denied.
+        points: 1
+    no_earn_rules:
+      - id: wrong-range
+        text: >-
+          Leaves a packing station eligible or excludes any required maintenance station.
+      - id: no-effect
+        text: >-
+          Omits the replacement value or fails to account for both groups.
+    earn_examples:
+      - >-
+        Limit rule 2 to sources 10.52.9.16 through 10.52.9.31. That allows every maintenance
+        station and leaves all packing stations to rule 3.
+      - >-
+        Change the source for TCP 8443 to 10.52.9.16-10.52.9.31 so the full maintenance range
+        matches and the packing range is blocked.
+    no_earn_examples:
+      - "Change the source to 10.52.9.16-10.52.9.32."
+      - "Deny all incoming connections on port 8443."
+    notes: >-
+      Equivalent notation for exactly the same range earns credit. Score the proposed change
+      independently of the earlier verdict.
+    fingerprint:
+      task_shape: justify
+      concept: restrict-to-maintenance-range
+      evidence_kind: config-setting
+      direction: remedy
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine which password attack the sequence in S4 indicates. Match at least two
+          attempts to entries in S5 and explain what the matches show beyond the timing of
+          the attempts.
+    points: 1
+    skill: 3.D
+    lo: [4.4.D, 4.2.B]
+    evidence_rows:
+      - {source: S4, row: 4}
+      - {source: S4, row: 5}
+      - {source: S4, row: 6}
+      - {source: S5, row: 1}
+      - {source: S5, row: 2}
+      - {source: S5, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          The evidence points to credential stuffing. The same source submitted the pair
+          tagged 52 for otern and the pair tagged 85 for nleto seconds apart (S4 rows 4–5).
+          These match the distinct credentials stolen from the scheduling service (S5 rows 3
+          and 1). Timing suggests a burst, but the exact matches show reuse of stolen pairs.
+    earn_rules:
+      - id: stolen-pairs
+        text: >-
+          Identifies credential stuffing by linking at least two attempts to the
+          corresponding stolen pairs in S5 and explaining that the exact matches show reuse
+          across services.
+        points: 1
+    no_earn_rules:
+      - id: burst-only
+        text: >-
+          Uses speed, a common origin or usernames alone to infer what passwords were
+          submitted.
+      - id: wrong-pairs
+        text: >-
+          Links fewer than two exact pairs or attributes the distinct stolen passwords to a
+          single common guess.
+    earn_examples:
+      - >-
+        Credential stuffing. The gateway received otern with tag 52 and rweiss with tag 19,
+        two distinct pairs stolen from the scheduling service.
+      - >-
+        The nleto attempt with tag 85 and the rweiss attempt with tag 19 both used
+        credentials stolen elsewhere. That is credential stuffing.
+    no_earn_examples:
+      - "It is credential stuffing because three attempts came in six seconds."
+      - >-
+        The gateway saw the stolen pairs for otern and abeck because both usernames appear in
+        the log.
+    notes: >-
+      Accept any two of the three matches, including both denials. Matching rows or other
+      unambiguous references suffice.
+    fingerprint:
+      task_shape: compare
+      concept: credential-stuffing
+      evidence_kind: cross-source-match
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: ii
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the successful sign-in from an unusual origin under the profile in S4.
+          Give the row number and source address.
+    points: 1
+    skill: 3.D
+    lo: [4.4.D]
+    evidence_rows:
+      - {source: S4, row: 1}
+      - {source: S4, row: 2}
+      - {source: S4, row: 3}
+      - {source: S4, row: 4}
+      - {source: S4, row: 5}
+      - {source: S4, row: 6}
+      - {source: S4, row: 7}
+    model_response:
+      - type: paragraph
+        text: >-
+          S4 row 6 records a successful sign-in from 10.52.6.42, outside the usual range in
+          S4 row 1.
+    earn_rules:
+      - id: unusual-source
+        text: >-
+          Identifies the accepted sign-in in S4 row 6 and gives its source as 10.52.6.42.
+        points: 1
+    no_earn_rules:
+      - id: denied
+        text: >-
+          Selects a denied attempt even if the source address is correct.
+      - id: incomplete
+        text: >-
+          Selects a usual source or omits the row number or address.
+    earn_examples:
+      - "Row 6, from 10.52.6.42."
+      - "The session from 10.52.6.42 is in the sixth row."
+    no_earn_examples:
+      - "Row 5, from 10.52.6.42."
+      - "Row 7, from 10.52.6.29."
+    notes: >-
+      No attack classification is needed. The successful session occurs within the usual
+      shift.
+    fingerprint:
+      task_shape: locate
+      concept: anomalous-session-origin
+      evidence_kind: event-sequence
+      direction: inverse
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: iii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how requiring an employee's access card before opening a session would
+          reduce the risk of unauthorized access. Use the sign-in method in S4 and the
+          exposure details in S5.
+    points: 1
+    skill: 2.A
+    lo: [4.2.C]
+    evidence_rows:
+      - {source: S4, row: 6}
+      - {source: S5, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          A password alone opened the rweiss session (S4 row 6). The exposure included the
+          password, but the employee still held the card (S5 row 2). Someone relying on the
+          exposed information could satisfy the password check and still lack the physical
+          card needed for entry.
+    earn_rules:
+      - id: card-check
+        text: >-
+          Explains that a password could open a session under the recorded method, while the
+          exposed pairs alone cannot satisfy a separate check for possession of the
+          employee's card.
+        points: 1
+    no_earn_rules:
+      - id: generic
+        text: >-
+          Names a second factor without relating it to the recorded password method and what
+          the theft provided.
+      - id: wrong-mechanism
+        text: >-
+          Claims that the card changes the password or prevents someone from knowing it.
+    earn_examples:
+      - >-
+        A correct password used to suffice. The stolen data contains the password but cannot
+        supply the card still held by the employee.
+      - >-
+        The gateway admitted users by password alone. Even a matching stolen pair would now
+        leave the card check unmet because staff kept their cards.
+    no_earn_examples:
+      - "A second check is safer."
+      - "The card would invalidate the stolen passwords."
+    notes: >-
+      An explanation about the sign-in method in general is sufficient. Do not require a
+      particular account, session, attack name or factor count.
+    fingerprint:
+      task_shape: explain
+      concept: independent-proof-of-possession
+      evidence_kind: cross-source-match
+      direction: remedy
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: i
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe a wireless security policy for admitting devices and the strongest
+          available encryption setting to pair with it. Show how they address the two
+          weaknesses in S1.
+    points: 1
+    skill: 2.B
+    lo: [3.2.B, 3.2.A]
+    evidence_rows:
+      - {source: S1, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          Require each sensor to authenticate through the approved server before it can join,
+          so unregistered devices are refused. Enable WPA3 on both radios to keep intercepted
+          readings private (S1 row 3).
+    earn_rules:
+      - id: wireless-protection
+        text: >-
+          Combines an enforceable policy restricting admission to approved devices with WPA3
+          to keep intercepted readings private.
+        points: 1
+    no_earn_rules:
+      - id: one-gap
+        text: >-
+          Addresses admission alone or protects the readings without controlling who joins.
+      - id: weak-setting
+        text: >-
+          Selects a weaker available setting even with an appropriate admission rule.
+    earn_examples:
+      - >-
+        Require server authentication for enrolled sensors so unknown devices cannot join.
+        Use WPA3 so listeners cannot read the traffic.
+      - >-
+        Require both radios to admit only registered sensor addresses and to use WPA3 to
+        protect readings in transit.
+    no_earn_examples:
+      - "Use WPA3 but keep admission open."
+      - "Require device authentication and encrypt the readings with WEP."
+    notes: >-
+      Accept an equivalent wireless admission policy with the stated protective effect. No
+      protocol setup steps are needed.
+    fingerprint:
+      task_shape: choose
+      concept: wireless-policy-and-encryption
+      evidence_kind: policy-clause
+      direction: remedy
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: ii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how the traffic limits in S1 affect what a compromised sensor could reach
+          directly. Compare another sensor on its segment with a staff desk.
+    points: 1
+    skill: 2.C
+    lo: [3.3.B]
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          A compromised sensor could contact a peer on segment 12 because traffic within that
+          segment is allowed. It could not contact the staff desk on segment 36 directly
+          because only readings for dew-hub may leave the sensor segment (S1 rows 1 and 4).
+    earn_rules:
+      - id: isolation
+        text: >-
+          Explains that a peer sensor remains reachable on the same segment, whereas the path
+          to a staff desk crosses a boundary that permits only readings to the gateway.
+        points: 1
+    no_earn_rules:
+      - id: blanket
+        text: >-
+          Assumes isolation protects each device from its peers or leaves every device
+          exposed.
+      - id: no-path
+        text: >-
+          States a general benefit without accounting for both paths and the traffic limit.
+    earn_examples:
+      - >-
+        The peer is local, so it can still receive traffic. A desk is outside that segment
+        and is not an allowed destination.
+      - >-
+        The rule lets sensors talk to each other. A sensor cannot directly contact a desk
+        because only gateway readings may leave.
+    no_earn_examples:
+      - "The sensor cannot reach any other device."
+      - "Segmentation improves network security."
+    notes: >-
+      Judge direct reachability only. A reachable device need not be compromised.
+    fingerprint:
+      task_shape: predict
+      concept: sensor-zone-isolation
+      evidence_kind: diagram-element
+      direction: consequence
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: iii
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify by type and number the logical network on the switch in S1 that keeps pump
+          controllers separate from sensors.
+    points: 1
+    skill: 2.A
+    lo: [3.3.A]
+    evidence_rows:
+      - {source: S1, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          The pump controllers are on virtual LAN (VLAN) 24 (S1 row 2).
+    earn_rules:
+      - id: pump-segment
+        text: >-
+          Identifies the pump controllers' logical network on the shared switch as VLAN 24.
+        points: 1
+    no_earn_rules:
+      - id: no-type
+        text: >-
+          Names a number or device without identifying the logical switch network as a VLAN.
+      - id: wrong-number
+        text: >-
+          Selects the sensor or desk network or leaves the number unspecified.
+    earn_examples:
+      - "VLAN 24."
+      - "Virtual local area network number 24."
+    no_earn_examples:
+      - "Segment 24."
+      - "VLAN 12."
+    notes: >-
+      Recognizing the switch feature and its number suffices. No configuration details are
+      required.
+    fingerprint:
+      task_shape: locate
+      concept: separated-control-segment
+      evidence_kind: diagram-element
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine which technician, nleto or rweiss, can currently edit the calibration
+          file through group membership. Use the membership information in S1 and the
+          permissions in S6.
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 8}
+      - {source: S6, row: 1}
+    model_response:
+      - type: paragraph
+        text: >-
+          Of the two, only nleto belongs to pumptech (S1 row 8). The middle rw- grants that
+          group write access to calibration.csv. The r-- for others lets rweiss read only (S6
+          row 1).
+    earn_rules:
+      - id: group-editor
+        text: >-
+          Selects nleto because that account belongs to pumptech and the current group
+          permissions include write.
+        points: 1
+    no_earn_rules:
+      - id: membership-only
+        text: >-
+          Names a member without applying the group write permission.
+      - id: class-mix
+        text: >-
+          Applies owner or other permissions to the group member or treats rweiss as a group
+          member.
+    earn_examples:
+      - >-
+        The file gives pumptech write access. Only nleto of the two technicians belongs to
+        that group.
+      - "The group rw- applies to nleto through pumptech, so nleto can edit."
+    no_earn_examples:
+      - "The technician is nleto because the account is in pumptech."
+      - "Both can edit because both are technicians."
+    notes: >-
+      Use the current permissions even where they depart from the required duties.
+    fingerprint:
+      task_shape: apply-rule
+      concept: technician-group-membership
+      evidence_kind: access-matrix
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: ii
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the access principle that limits dashboard permissions to assigned duties
+          and the limit it sets for shift observers in S1.
+    points: 1
+    skill: 2.A
+    lo: [5.2.C]
+    evidence_rows:
+      - {source: S1, row: 7}
+    model_response:
+      - type: paragraph
+        text: >-
+          Least privilege limits shift observers to reading the status display. The duty in
+          S1 row 7 gives them no need to issue pump commands.
+    earn_rules:
+      - id: observer-limit
+        text: >-
+          Identifies least privilege and limits the observer to viewing status without
+          issuing pump commands.
+        points: 1
+    no_earn_rules:
+      - id: no-principle
+        text: >-
+          Describes a role or limit without identifying least privilege.
+      - id: no-bound
+        text: >-
+          Names the principle without applying it to observers or includes operator
+          privileges.
+    earn_examples:
+      - "Least privilege. Give observers read-only dashboard access."
+      - "Under least privilege, observers can check status but cannot control the pumps."
+    no_earn_examples:
+      - "Use role-based access control."
+      - "Least privilege gives observers the operator controls as well."
+    notes: >-
+      Accept a clear statement of the principle in the student's own words together with the
+      dashboard limit.
+    fingerprint:
+      task_shape: locate
+      concept: least-privilege-bound
+      evidence_kind: policy-clause
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: iii
+    verb: Write
+    prompt:
+      - type: paragraph
+        text: >-
+          Write one chmod command using a numeric mode to apply the file requirements in S1
+          to the file in S6. Assume the owner is in the directory containing the file.
+    points: 1
+    skill: 2.D
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 9}
+      - {source: S6, row: 1}
+    model_response:
+      - type: code
+        text: chmod 640 calibration.csv
+    earn_rules:
+      - id: numeric-mode
+        text: >-
+          Gives one valid numeric chmod command setting calibration.csv to owner read and
+          write, group read and no access for others, with no execute bits.
+        points: 1
+    no_earn_rules:
+      - id: wrong-mode
+        text: >-
+          Leaves any unneeded permission or removes a required permission.
+      - id: wrong-command
+        text: >-
+          Uses symbolic mode, omits the file, names a different file or gives invalid syntax.
+    earn_examples:
+      - "chmod 640 calibration.csv"
+      - "chmod 0640 calibration.csv"
+    no_earn_examples:
+      - "chmod 644 calibration.csv"
+      - "chmod 600 calibration.csv"
+    notes: >-
+      Accept an equivalent numeric command targeting this file. Read plus write gives 6, read
+      alone gives 4 and no permissions gives 0. Score the command independently of any other
+      answer.
+    fingerprint:
+      task_shape: construct
+      concept: numeric-calibration-mode
+      evidence_kind: policy-clause
+      direction: remedy
+    verification:
+      kind: computed
+      hook: frq.chmod-result
+      criterion: numeric-mode
+      source: S6
+      file: calibration.csv
+      command: chmod 640 calibration.csv
+      expect: "640"
+
+  - part: E
+    sub: iv
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe how leaving pumptech would affect the ability of dewops to correct
+          values as required in S1. Refer to the permissions in S6 and assume the
+          listing stays unchanged.
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 9}
+      - {source: S6, row: 1}
+    model_response:
+      - type: paragraph
+        text: >-
+          The account dewops could still correct the values required by S1 row 9. It owns
+          calibration.csv, so the first rw- in S6 row 1 continues to grant read and write
+          access after it leaves the group.
+    earn_rules:
+      - id: owner-edit
+        text: >-
+          States that dewops retains the ability to correct values because its owner
+          permissions still include write, independent of group membership.
+        points: 1
+    no_earn_rules:
+      - id: group-dependent
+        text: >-
+          Says the owner loses write access by leaving the group.
+      - id: no-owner
+        text: >-
+          States an outcome without relating it to the unchanged owner permissions.
+    earn_examples:
+      - "The owner still has rw-, so dewops can continue editing after leaving pumptech."
+      - >-
+        The change affects membership only. The owner write bit still allows dewops to
+        correct the file.
+    no_earn_examples:
+      - "Editing stops because the account leaves pumptech."
+      - "The account can edit because everyone has write access."
+    notes: >-
+      Apply the stated membership change to S6 as printed, regardless of the student's
+      proposed command.
+    fingerprint:
+      task_shape: infer
+      concept: retained-owner-editing
+      evidence_kind: table-row
+      direction: consequence
+    verification: {kind: none, hook: none}
+
+assessed_lo: [3.2.A, 3.2.B, 3.3.A, 3.3.B, 3.5.E, 4.2.B, 4.2.C, 4.3.D, 4.4.D, 5.2.C, 5.2.D]
+assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
