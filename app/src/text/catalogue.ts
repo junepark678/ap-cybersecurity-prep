@@ -1,5 +1,5 @@
 export const text = {
-  title: 'Practice Exam',
+  windowTitle: 'Practice Exam',
   heading: 'Available practice exams',
   loading: 'Loading exam catalogue…',
   loadError: 'The exam catalogue could not be loaded.',

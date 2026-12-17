@@ -31,6 +31,8 @@ jobs:
       - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
         with:
           enable-cache: true
+      - name: Check compiled fixtures against their source records
+        run: uv run --locked apcy validate exams/fixtures/fx-mini exams/fixtures/fx-full
       - name: Install and generate schema validators
         working-directory: app
         run: pnpm install --frozen-lockfile && pnpm gen

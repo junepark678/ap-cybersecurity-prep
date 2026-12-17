@@ -1,15 +1,16 @@
+import { readPackage } from './read-package.ts';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
 const root = resolve('..');
 const dist = resolve('dist');
-const csp = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'";
+
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'exams'), { recursive: true });
 const htmlPath = resolve(dist, 'index.html');
 await cp('index.html', htmlPath);
-await writeFile(htmlPath, (await readFile(htmlPath, 'utf8')).replace('__APCY_CSP__', csp));
+
 await build({
   entryPoints: ['src/main.tsx'], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
   outfile: resolve(dist, 'app.js'), minify: true, legalComments: 'none'
@@ -18,7 +19,7 @@ await build({
 const ids = ['fx-mini', 'fx-full'];
 const exams = [];
 for (const [index, id] of ids.entries()) {
-  const source = JSON.parse(await readFile(resolve(root, 'exams/fixtures', id, 'package.json'), 'utf8'));
+  const source = await readPackage(resolve(root, 'exams/fixtures', id, 'package.json'), id);
   const { answers, ...questions } = source;
   const encode = (key, kind, payload) => {
     const envelope = { format: 1, kind, exam_id: id, exam_hash: source.exam_hash, schema_version: source.schema_version, payload };

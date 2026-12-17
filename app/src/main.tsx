@@ -17,5 +17,5 @@ function App() {
   </main>;
 }
 
-document.title = text.title;
+document.title = text.windowTitle;
 render(<App />, document.getElementById('app')!);

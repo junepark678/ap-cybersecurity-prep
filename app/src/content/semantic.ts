@@ -6,7 +6,7 @@
 //   - the exam hash is read, never computed, so a package that no longer matches its records is
 //     caught by `apcy validate` and the build, not here;
 //   - figure files are separate files; the build copies them and checks they exist (see figureSources).
-import { t } from '../text/catalogue';
+import { t } from '../text/catalogue.ts';
 
 export interface Problem { path: string; reason: string }
 
