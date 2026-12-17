@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useId, useRef } from 'preact/hooks';
+import { useLayoutEffect, useId, useRef } from 'preact/hooks';
 import { Icon, type IconName } from './Icon';
 import { IconButton } from './IconButton';
 import { focusables, isKey } from './focus';
@@ -42,7 +42,7 @@ export function Dialog({ title, closeLabel, onClose, icon, actions, inline = fal
   const titleId = useId();
   const close = useRef(onClose);
   close.current = onClose;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (inline || !panel.current) return undefined;
     const root = panel.current;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -65,7 +65,10 @@ export function Dialog({ title, closeLabel, onClose, icon, actions, inline = fal
     return () => {
       document.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('focusin', onFocusIn);
-      if (opener?.isConnected) opener.focus();
+      // Let the frame remove inert and the dialog unmount before returning focus.
+      queueMicrotask(() => {
+        if (opener?.isConnected && document.activeElement === document.body) opener.focus();
+      });
     };
   }, [inline]);
   return <div class={classes('Dialog', inline && 'Dialog--inline')}>

@@ -79,6 +79,32 @@ export const text = {
   leadHint: 'The full directions stay under Directions at the top left while you work.',
   partsPending: 'The parts of this section are not part of this build yet.',
 
+  // The early-end confirmation (#91, S5): R10, DEC-25, UI-DLG-09, UI-DLG-12, UI-DLG-14. Our own words. The untimed
+  // body leaves out the warning about lost time (practice-and-results, Start and end).
+  earlyEndTitle: 'End {section} now?',
+  earlyEndBodyTimed: 'If you end {section} now, any time still on its clock is given up. The break starts right away.',
+  earlyEndBodyUntimed: 'If you end {section} now, the break starts right away.',
+  earlyEndLock: 'Once it ends you cannot go back to its questions or change any answer in it.',
+  earlyEndCheckbox: 'I understand that I cannot return to {section} after it ends.',
+  returnToSection: 'Return to section',
+  endSection: 'End Section',
+
+  // The scheduled break (#91, S6): UI-BRK-01 to UI-BRK-09, R17, DEC-26. The caption, heading, sentence and guidance
+  // are our own words (UI-BRK-03, UI-BRK-04); the two control labels are DEC-26's.
+  breakCaption: 'Break time left',
+  breakHeadingFirst: 'Section I is over.',
+  breakHeadingSecond: 'Take a short break.',
+  breakResumeNote: 'At 0:00, select Resume Testing Now to start Section II.',
+  breakLeadIn: 'Some ways to use the break:',
+  breakTip1: 'Stand up, stretch and look away from the screen for a while.',
+  breakTip2: 'Drink some water or have a small snack if you need one.',
+  breakTip3: 'Section I is closed. You can no longer change your answers.',
+  breakTip4: 'Section II starts with its full time, whether you wait or skip.',
+  breakTip5: 'Settle back at your screen before starting Section II.',
+  skipBreak: 'Skip Break',
+  resumeTestingNow: 'Resume Testing Now',
+  breakEnded: 'The break is over. Select Resume Testing Now to start Section II.',
+
   // Our own default directions (#81), used when an exam package carries none. Each states the number of questions,
   // the time, how answers are recorded, free movement within the section and the five-minute timer change.
   defaultLeadI: 'Section I has {count} multiple-choice questions and {minutes} minutes. Answer as many as you can before the clock reaches zero.',

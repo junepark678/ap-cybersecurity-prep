@@ -6,7 +6,7 @@ import { readRequirement } from './support/requirements.ts';
 import { questionPackage, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { LAYOUT_VIEWPORTS } from './viewports.ts';
 import type { Command } from '../src/engine/index.ts';
-import { text } from '../src/text/catalogue.ts';
+import { t, text } from '../src/text/catalogue.ts';
 
 /**
  * The question navigator and the Section I review page of #80 in the built app, over HTTP in both browsers. Measured
@@ -520,10 +520,14 @@ test('review Next follows the practice options through the engine: practice offe
   const u = await openSitting(page, appUrl, { commands: SCRIPT, review: true });
   await expect(u.page).toBeVisible();
   await checkRequirement('DEC-25', async () => {
-    // Practice mode (the default): Next is drawn and asks the engine to end the section; without the confirmation
-    // (B3.3) the engine refuses, so the section stays open on the review page.
+    // Practice mode (the default): Next is drawn and opens the early-end confirmation (#91); the section stays open
+    // on the review page until End Section is confirmed there. Return to section cancels.
     await expect(u.next).toHaveCount(1);
     await u.next.click();
+    const dialog = page.getByRole('dialog', { name: t('earlyEndTitle', { section: text.sectionI }) });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: text.returnToSection }).click();
+    await expect(dialog).toHaveCount(0);
     await expect(u.page).toBeVisible();
     const stored = await storedRecord(page);
     expect(stored?.phase).toEqual({ kind: 'review', section: 'I' });

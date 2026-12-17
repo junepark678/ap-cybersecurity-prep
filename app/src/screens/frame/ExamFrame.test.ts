@@ -75,11 +75,33 @@ describe('the exam frame (#76)', () => {
     expect(buttons(draw({ ...at('review'), next: false })).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back]);
   });
 
-  it('sends review Next to the engine as an unconfirmed early end, and Back to the last question (DEC-25, DEC-46)', () => {
+  it('opens the early-end confirmation from review Next and sends no command for it; Back goes to the last question (DEC-25, DEC-46)', () => {
     const sent: Command[] = [];
-    const tree = draw(at('review'), { onCommand: command => { sent.push(command); } });
+    let opened = 0;
+    const tree = draw(at('review'), { onCommand: command => { sent.push(command); }, controls: { onEndSection: () => { opened += 1; } } });
+    const next = buttons(tree).find(button => label(button) === text.next)!;
+    expect(next.props['aria-haspopup']).toBe('dialog');
     for (const button of buttons(tree)) if ([text.back, text.next].includes(label(button) as never)) button.props.onClick(new Event('click'));
-    expect(sent).toEqual([{ type: 'back' }, { type: 'endSection', confirmed: false }]);
+    expect(sent).toEqual([{ type: 'back' }]);
+    expect(opened).toBe(1);
+    // Without a handler review Next is drawn but inert: it never ends the section on its own.
+    const inert = draw(at('review'), { onCommand: command => { sent.push(command); } });
+    buttons(inert).find(button => label(button) === text.next)!.props.onClick(new Event('click'));
+    expect(sent).toEqual([{ type: 'back' }]);
+    // On a question Next is an ordinary move and opens nothing.
+    expect(buttons(draw(at(1))).find(button => label(button) === text.next)!.props['aria-haspopup']).toBeUndefined();
+  });
+
+  it('sends Section II Next as an ordinary move even without a centre pill (#91)', () => {
+    const session = harness();
+    session.start('II');
+    const sent: Command[] = [];
+    let opened = 0;
+    const tree = draw(frameModel(session.engine.getState(), full.pack)!, { onCommand: command => { sent.push(command); }, controls: { onEndSection: () => { opened += 1; } } });
+    const next = buttons(tree).find(button => label(button) === text.next)!;
+    expect(next.props['aria-haspopup']).toBeUndefined();
+    next.props.onClick(new Event('click'));
+    expect([sent, opened]).toEqual([[{ type: 'next' }], 0]);
   });
 
   it('flips the chevrons and the open states the controls report', () => {

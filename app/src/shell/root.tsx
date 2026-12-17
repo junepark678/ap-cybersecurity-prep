@@ -4,6 +4,7 @@ import { readCatalogue } from '../content/exam-catalogue';
 import { questionModel, QuestionScreen } from '../screens/question';
 import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
 import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
+import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } from '../screens/frame';
 import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { text } from '../text/catalogue';
 import { App } from './app';
@@ -56,16 +57,27 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
   }), [engine]);
   useEffect(() => {
     if (!ended) return undefined;
-    const handle = window.setTimeout(() => setEnded(null), TIME_UP_MS);
+    const handle = window.setTimeout(() => setEnded(null), TIME_UP_MS[ended.section]);
     return () => window.clearTimeout(handle);
   }, [ended]);
   return ended;
 }
 
 /**
+ * The early-end confirmation (S5, #91): open only while the review page that offers it is showing. Anything that takes
+ * that page away (the clock reaching zero, a confirmed end) closes it, and it starts unchecked at each opening.
+ */
+function useEarlyEnd(available: boolean) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (!available) setOpen(false); }, [available]);
+  return { open: open && available, show: () => setOpen(true), close: () => setOpen(false) };
+}
+
+/**
  * The phase-to-screen switch for an open sitting. Each section's working screens and review page sit in the exam
- * frame (#76) with the section timer (#82). Section I questions use the question pane (#78).
- * Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
+ * frame (#76) with the section timer (#82). Section I questions use the question pane (#78). The Section I review page
+ * opens the early-end confirmation where the options allow it, and the scheduled break is drawn without the frame
+ * (#91). Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
  */
 export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
   const engine = useEngine();
@@ -74,6 +86,9 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   const dispatch = useDispatch();
   const ended = useTimeUp(engine, model);
   const intro = useEngineState(state => introModel(state, questions));
+  const rest = useEngineState(breakModel);
+  const earlyEnd = useEngineState(earlyEndModel);
+  const ending = useEarlyEnd(!!earlyEnd && !ended);
   const directions = useDirections(model?.section ?? null);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   const menu = useNavigatorState(Boolean(model?.position) && !directions.open);
@@ -95,14 +110,21 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   const onCommand = (command: Command) => { dispatch(command); };
   if (intro) return <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />;
   const blocks = model ? sectionDirections(questions, model.section) : [];
+  const overlay = directions.open ? <DirectionsScrim onPress={directions.close} />
+    : ending.open && earlyEnd ? <EarlyEndDialog model={earlyEnd} onCancel={ending.close}
+      onConfirm={() => { ending.close(); dispatch({ type: 'endSection', confirmed: true }); }} />
+    : null;
   const screen = ended ? <TimeUp model={ended} />
+    // R17, DEC-26: one activation opens Section II directly; the engine ignores any repeat once it has begun.
+    : rest ? <BreakScreen model={rest} onContinue={() => { dispatch(breakCommand(rest)); }} />
     : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
       navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close} /> : null}
-      controls={{ questionButton, navigatorOpen: menu.open, onNavigator: menu.toggle, directionsOpen: directions.open, onDirections: directions.toggle }}
+      controls={{ questionButton, navigatorOpen: menu.open, onNavigator: menu.toggle, directionsOpen: directions.open, onDirections: directions.toggle,
+        onEndSection: ending.show }}
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
-      overlay={directions.open ? <DirectionsScrim onPress={directions.close} /> : null}>
+      modalOpen={ending.open && !directions.open} overlay={overlay}>
       {visible.position ? <QuestionScreen questions={questions} /> : visible.section === 'I' ? <ReviewPage questions={questions}
         onChoose={index => { returningFromReview.current = true; dispatch({ type: 'goToQuestion', index }); }} /> : null}
       {visible.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}>
