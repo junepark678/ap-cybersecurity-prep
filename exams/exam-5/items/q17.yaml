@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-5-q17
+exam: exam-5
+number: 17
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.D
+ek: [4.1.D.2, 4.1.D.3]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Rivermint Dispatch rates two tablets. Unauthorized use of the sorting tablet is possible but unlikely despite a weak sign-in check. Misuse could reroute a batch for manual sorting with hours of rework but no delay to deliveries. The delivery tablet is often left unlocked in public. Misuse is likely and would expose private customer addresses. Neither tablet can reach the other. Which comparison best records both risks?"
+options:
+  A:
+    - type: paragraph
+      text: "Both high. Sorting errors require rework and the delivery tablet exposes private data."
+  B:
+    - type: paragraph
+      text: "Both moderate. Sorting misuse is unlikely and private addresses stay on one device."
+  C:
+    - type: paragraph
+      text: "Sorting high and delivery moderate. Rework ties up staff while disclosure leaves deliveries running."
+  D:
+    - type: paragraph
+      text: "Sorting moderate and delivery high. Rework is unlikely, but private data is likely to leak."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "The delivery rating is justified, but the sorting case combines unlikely misuse with recoverable rework and no stated critical disruption."
+option_evidence:
+  A: "The sorting tablet has a weak check, but its limited consequence and unlikely misuse do not justify high risk."
+  B: "Confining addresses to one device still leaves sensitive information exposed there."
+  C: "The comparison overstates recoverable rework and discounts likely disclosure."
+  D: "The sorting weakness poses a lower probability of bounded harm, while the unlocked tablet makes sensitive disclosure likely."
+misconception_tags:
+  - treats-rework-as-critical
+  - discounts-local-disclosure
+  - availability-over-privacy
+explanation:
+  - type: paragraph
+    text: "Weak sign-in protection leaves the sorting tablet at moderate risk. Misuse is unlikely and the batch can be sorted again. The delivery tablet presents high risk because likely misuse would expose private addresses. Keeping the tablets separate limits spread but does not protect those addresses. Disclosure matters even if deliveries continue."
+difficulty: hard
+est_seconds: 92
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: sensitive-endpoint-rating
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: courier-endpoint-register
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

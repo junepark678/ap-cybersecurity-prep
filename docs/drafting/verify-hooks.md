@@ -42,6 +42,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `hashes.length-matches` | the stem names one algorithm; options are hex strings | the string of exactly that digest length |
 | `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
 | `hashes.displayed-equal` / `hashes.displayed-differ` | rows `file - digest`; options name two files | the pair whose displayed digests are equal / differ |
+| `hashes.simulation-table` | four simulated sign-ins, three distinct two-digit salt columns and two-digit results, as in [the synthetic example](../../tests/test_verify_simulation.py) | the sign-in whose displayed value under the saved salt equals the printed verifier |
 | `addresses.in-network` / `addresses.outside-network` | the stem gives a prefix or range as its first inline code run; options hold one IPv4 address each | the address inside / outside |
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |

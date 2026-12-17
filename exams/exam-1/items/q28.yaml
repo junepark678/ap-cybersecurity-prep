@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-1-q28
+exam: exam-1
+number: 28
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.B
+ek: [4.2.B.2]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Password hashes from two Brightquay Textiles services were copied. The passwords are equally likely to be recovered offline. The dye service locks accounts after three failures and allows changes that could halt production. The swatch service locks accounts after six failures and allows edits to sample captions. Which assessment best ranks the remaining risk?"
+options:
+  A:
+    - type: paragraph
+      text: "Swatch ranks higher because its looser lockout permits more offline guesses."
+  B:
+    - type: paragraph
+      text: "Both rank equally because the recovery chances are the same."
+  C:
+    - type: paragraph
+      text: "Both rank low because both lockouts cap trials on copied hashes."
+  D:
+    - type: paragraph
+      text: "Dye ranks higher because lockouts miss offline trials and a halt costs more."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "Equal recovery chances settle likelihood alone. Production stoppage has greater impact than caption edits."
+option_evidence:
+  A: "The six-failure setting cannot change offline recovery odds."
+  B: "The possible harm differs even with equal likelihood."
+  C: "Neither service can count checks against a separate copy."
+  D: "The lockouts leave the stated odds equal, while a production halt is more serious."
+misconception_tags:
+  - applies-lockout-offline
+  - equates-risk-with-likelihood
+  - assumes-hash-copy-is-controlled
+explanation:
+  - type: paragraph
+    text: "Checks on copied hashes take place outside both services, so neither failure limit caps them or makes swatch passwords easier to recover. Equal recovery chances leave impact to decide the ranking. Stopping production is more serious than changing sample captions."
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: service-lockout-limits
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: textile-service-exposure
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

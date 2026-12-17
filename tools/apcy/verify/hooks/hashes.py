@@ -12,6 +12,47 @@ _HEX_RUN = re.compile(r"(?<![0-9A-Za-z])[0-9a-fA-F]{32,128}(?![0-9A-Za-z])")
 _SHORT_HEX_RUN = re.compile(r"(?<![0-9A-Za-z])[0-9a-fA-F]{8,}(?![0-9A-Za-z])")
 
 
+@hook("hashes.simulation-table")
+def simulation_table(item: ParsedItem) -> list[bool]:
+    """Compare printed two-digit simulation results in the column the account uses."""
+    if (
+        len(item.stimulus) != 2
+        or item.stimulus[0].get("type") != "paragraph"
+        or item.stimulus[1].get("type") != "code"
+        or not re.fullmatch(
+            r"[A-Za-z ]+ tests four sign-ins for one account in a simulation\. "
+            r"Each run uses the same submitted password for that sign-in with a different salt\. "
+            r"The simulation uses two-digit digests, so different inputs "
+            r"can produce the same result\.",
+            item.stimulus[0].get("text", ""),
+        )
+        or item.stem_text.replace("’", "'") != "Which sign-in passes the account's password check?"
+    ):
+        raise hs.HashError("expected a four-sign-in simulation and a matching question")
+    lines = [" ".join(line.split()) for line in item.stimulus[1]["text"].splitlines()]
+    if (
+        len(lines) != 8
+        or not re.fullmatch(r"Account [a-z][a-z0-9-]*", lines[0])
+        or lines[2] != "Sign-in Digest by salt"
+        or not re.fullmatch(r"[0-9]{2}( [0-9]{2}){2}", lines[3])
+    ):
+        raise hs.HashError("expected the account, three salt columns and four simulation rows")
+    saved = re.fullmatch(r"Saved salt ([0-9]{2}) verifier ([0-9]{2})", lines[1])
+    salts = lines[3].split()
+    if not saved or len(set(salts)) != 3 or saved[1] not in salts:
+        raise hs.HashError("the saved salt must identify one of three distinct columns")
+    column = salts.index(saved[1])
+    results = {}
+    for line in lines[4:]:
+        if not re.fullmatch(r"[A-Z][a-z]+( [0-9]{2}){3}", line):
+            raise hs.HashError("expected a sign-in name and three two-digit results")
+        name, *values = line.split()
+        results[f"The {name} sign-in"] = values[column] == saved[2]
+    if len(results) != 4 or set(results) != {option.text for option in item.options}:
+        raise hs.HashError("options must name each sign-in exactly once")
+    return [results[option.text] for option in item.options]
+
+
 def _stem_algorithm(item: ParsedItem) -> str:
     found = hs.algorithms_in(item.stem_text)
     if len(set(found)) != 1:

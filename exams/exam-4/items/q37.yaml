@@ -1,0 +1,83 @@
+schema_version: 1
+id: exam-4-q37
+exam: exam-4
+number: 37
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.4
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Authentication log, staff gateway heath-gw, Blueheath Observatory
+    rows:
+    - n: 1
+      text: 'Sep 21 22:14:02 heath-gw sshd[3110]: Failed password for sarlen from 203.0.113.140 port 50112 ssh2'
+    - n: 2
+      text: 'Sep 21 22:14:05 heath-gw sshd[3110]: Failed password for ealto from 203.0.113.140 port 50118 ssh2'
+    - n: 3
+      text: 'Sep 21 22:14:08 heath-gw sshd[3110]: Accepted password for kfoss from 203.0.113.140 port 50121 ssh2'
+    - n: 4
+      text: 'Sep 21 22:14:11 heath-gw sshd[3110]: Failed password for tbain from 203.0.113.140 port 50127 ssh2'
+    - n: 5
+      text: 'Sep 21 22:14:16 heath-gw portguard[402]: further connections from 203.0.113.140 blocked'
+    - n: 6
+      text: 'Sep 21 22:31:40 heath-gw passwd[3188]: password changed for kfoss'
+stem:
+- type: paragraph
+  text: "The eight accounts are sarlen, kfoss, ealto, phan, lreed, tbain, asorel and ldemir. An audit confirmed password spraying with one common password. Staff closed the kfoss session and replaced that password. Other passwords stayed unchanged. If another round with the same guess reaches the gateway, which accounts remain most exposed?"
+options:
+  A:
+  - type: paragraph
+    text: No other accounts, since the one account the password opened has been reset.
+  B:
+  - type: paragraph
+    text: phan, lreed, asorel and ldemir, since the password was not tried against them.
+  C:
+  - type: paragraph
+    text: sarlen, ealto and tbain, since the adversary has already targeted them once.
+  D:
+  - type: paragraph
+    text: The seven remaining accounts, since each could use a common password.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D rightly keeps the untried accounts in view, but rows 1, 2 and 4 show the common password failed for sarlen, ealto and tbain, so those three do not share the same exposure to this campaign's password.
+option_evidence:
+  A: Rows 1 to 4 cover four of the eight accounts before row 5 blocks the source, so four accounts were never tested with the password.
+  B: The log shows attempts against sarlen, ealto, kfoss and tbain only; phan, lreed, asorel and ldemir were never tried and could use the common password.
+  C: Rows 1, 2 and 4 show the common password failed for sarlen, ealto and tbain, so it does not open those accounts.
+  D: The failures in rows 1, 2 and 4 show three of the seven accounts do not use the campaign's password, so the risk is not equal.
+misconception_tags:
+- securing-one-account-ends-campaign
+- targeted-accounts-most-at-risk
+- ignored-failed-attempt-evidence
+explanation:
+- type: paragraph
+  text: Password spraying tries one commonly used password across many accounts. The log shows that password tried against sarlen, ealto, kfoss and tbain in turn before row 5 blocked the source. It failed for three of them and opened kfoss, which has since been changed. The four accounts the campaign never reached, phan, lreed, asorel and ldemir, could still use that common password, so they remain most at risk if the campaign resumes from elsewhere.
+- type: paragraph
+  text: Resetting kfoss closes the account the password opened, but not the untried ones. The failed attempts show the password does not open sarlen, ealto or tbain, so those accounts are not the most exposed to this campaign, and treating all seven alike ignores that evidence.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: account-risk-across-a-confirmed-password-spray
+  evidence_kind: event-sequence
+  direction: forward
+scenario: blueheath-gateway-confirmed-spray
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Starts after confirmation, as reserved: the common-password finding is supplied in the stem, separate from the sign-in records, and the decision is how far the risk extends after one account is secured. Key rests on 4.2.B.4 (one common password across many accounts). Rows follow the auth_log grammar; 203.0.113.140 lies in the Exam 4 documentation block.'

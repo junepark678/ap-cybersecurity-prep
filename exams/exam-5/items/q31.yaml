@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-5-q31
+exam: exam-5
+number: 31
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.A
+ek: [4.2.A.2, 4.2.A.3]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Tallyfern Supply uses a collision-resistant hash for its parts records. An analyst says that a collision between different records is guaranteed in one collection, even if finding such a pair is difficult. Which condition supports that conclusion?"
+options:
+  A:
+    - type: paragraph
+      text: "There are more distinct inputs than possible digest values."
+  B:
+    - type: paragraph
+      text: "There are more input files than bits in a single digest."
+  C:
+    - type: paragraph
+      text: "The same input appears more than once in the collection."
+  D:
+    - type: paragraph
+      text: "The hash gives a new value each time an input is repeated."
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: "With fewer output values than distinct inputs, some distinct inputs have to share one."
+  B: "The count of possible values exceeds the number of bits used to represent one."
+  C: "Repeating one input does not establish a collision between different inputs."
+  D: "Resistance makes distinct matching inputs hard to find. The same input still produces the same output."
+misconception_tags:
+  - bit-count-as-output-count
+  - repeat-as-collision
+  - resistance-as-randomness
+explanation:
+  - type: paragraph
+    text: "A digest of n bits has 2^n possible values. Once distinct inputs outnumber those values, at least two share a digest. Collision resistance concerns how hard it is to find a pair. Counting bits understates the possibilities, repeating an input adds no distinct record, and the same input still gives the same output."
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: collision-risk-conditions
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: parts-record-digest-space
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
