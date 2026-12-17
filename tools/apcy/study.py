@@ -526,7 +526,13 @@ def main(argv: list[str] | None = None) -> int:
     cov.add_argument("--root", default=".")
     run = sub.add_parser("run-examples")
     run.add_argument("path", nargs="?")
+    drills = sub.add_parser("drills", help="generate worksheets and answers per topic")
+    drills.add_argument("--check", action="store_true", help="check without writing")
     args = parser.parse_args(argv)
+    if args.action == "drills":
+        from apcy.drill_sheets import generate
+
+        return generate(args.check)
     errors: list[str] = []
     paths = (Path(args.path),) if args.path else STUDY_PATHS
     if args.action == "lint":

@@ -397,7 +397,7 @@ LEAK_NAMES = {
 
 
 def scenario_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFile, list[Segment]]]:
-    for item, data in load_content(content_files(root), root, errors):
+    for item, data in load_content(content_files(root, errors), root, errors):
         yield item, content_segments(item.kind, data)
     for directory in STUDY_PATHS:
         guides = root / directory
@@ -635,7 +635,7 @@ def style(root: Path | None = None) -> int:
     except ConfigError as exc:
         return report([str(exc)])
     longest_keys: dict[Path, list[bool]] = {}
-    for item, data in load_content(content_files(root), root, errors):
+    for item, data in load_content(content_files(root, errors), root, errors):
         relative = posix(item.path, root)
         for field_path, text in all_strings(data):
             for problem in broken_text(text):
