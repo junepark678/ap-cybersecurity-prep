@@ -115,7 +115,7 @@ def _plain_text(inline: Token) -> str:
 
 
 def _text_segments(inline: Token) -> list[str]:
-    """Reconstruct literal inline source between links, images, code and raw HTML.
+    """Reconstruct literal inline source between links, images and raw HTML.
 
     Emphasis markers are put back, so ``[**x**][missing]`` is one segment even though
     the parser splits it into several text tokens.
@@ -135,7 +135,11 @@ def _text_segments(inline: Token) -> list[str]:
             current.append(" ")
         elif child.type in {"em_open", "em_close", "strong_open", "strong_close"}:
             current.append(child.markup)
-        else:  # links, images, code spans and raw HTML end the literal run
+        elif child.type == "code_inline":
+            # Opaque placeholder: keeps ``[`x`][missing]`` in one segment without
+            # letting brackets inside the code span shape the reference check.
+            current.append("code")
+        else:  # links, images and raw HTML end the literal run
             flush()
     flush()
     return segments

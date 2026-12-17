@@ -599,10 +599,18 @@ def test_option_after_operand_is_rejected(tmp_path: Path, command: str) -> None:
 
 
 def test_formatted_text_in_undefined_reference_fails(tmp_path: Path) -> None:
-    for body in ["[**formatted**][missing]\n", "[a *b* c][missing]\n", "![**alt**][missing]\n"]:
+    for body in [
+        "[**formatted**][missing]\n",
+        "[a *b* c][missing]\n",
+        "![**alt**][missing]\n",
+        "[`openssl`][missing]\n",
+        "[run `a]b` now][missing]\n",
+    ]:
         errors = _lint(tmp_path, body)
         assert any("undefined reference" in error for error in errors), body
     assert _lint(tmp_path, "[**formatted**][r]\n\n[r]: https://example.com\n") == []
+    assert _lint(tmp_path, "[`openssl`][r]\n\n[r]: https://example.com\n") == []
+    assert _lint(tmp_path, "Run `a[b][c]` here.\n") == []
 
 
 @pytest.mark.parametrize(
