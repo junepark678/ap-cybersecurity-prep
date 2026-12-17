@@ -1,0 +1,50 @@
+name: PDF qualification
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Material to render
+        type: choice
+        options: [fixtures, exam, study, all]
+        default: fixtures
+        required: true
+      exam:
+        description: Exam directory name for the exam target (for example fx-mini)
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'qualify:pdf') ||
+      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'qualify:pdf'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the pinned print environment
+        run: docker build -t apcy-pdf -f .github/pdf.Dockerfile .github
+      - name: Render and check
+        shell: bash
+        env:
+          TARGET: ${{ inputs.target || 'fixtures' }}
+          EXAM: ${{ inputs.exam }}
+        run: |
+          mkdir -p build
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/build:/out" \
+            -e TARGET -e EXAM apcy-pdf bash .github/qualify-pdf.sh 2>&1 | tee build/render-check.log
+      - name: Upload print proofs and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pdf-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/
+          if-no-files-found: warn
