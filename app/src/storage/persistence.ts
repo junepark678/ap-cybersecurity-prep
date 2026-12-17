@@ -322,6 +322,12 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     checkOwnership: () => checkOwner(null),
     record,
     hasFailures: (id?: string) => id === undefined ? failed.size > 0 : failed.has(id),
+    hasConflictCopies: () => conflicts.size > 0,
+    ownsSavedRecord(id: string) {
+      const base = store.base(id);
+      const current = store.inspect(id);
+      return !!base && current.status === 'ready' && !store.changed(id, base, current);
+    },
     read(id: string) {
       if (failed.has(id)) {
         const { checked } = record(id);

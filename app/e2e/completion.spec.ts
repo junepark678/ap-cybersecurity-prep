@@ -7,6 +7,8 @@ import { TIME_UP_MS } from '../src/screens/frame/timer-model.ts';
 import { LAYOUT_VIEWPORTS, REQUIRED_VIEWPORTS } from './viewports.ts';
 import { TOKENS } from '../src/styles/tokens.ts';
 import { text } from '../src/text/catalogue.ts';
+import { serializeAttempt } from '../src/storage/files.ts';
+import type { AttemptSnapshot } from '../src/engine';
 
 /**
  * The completion screen S10 of #94 in the built app, over HTTP in both browsers. Section II ends on the clock with no
@@ -62,15 +64,15 @@ async function openFinished(page: Page, appUrl: string, viewport: Viewport, befo
 }
 
 /** Refuse this attempt's writes after seeding. The probe and any other window still work. */
-async function refuseAttemptWrites(page: Page) {
-  await page.evaluate(key => {
+async function refuseAttemptWrites(page: Page, ids = [ID]) {
+  await page.evaluate(keys => {
     const original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, value) {
-      if (k === key) throw new DOMException('Full', 'QuotaExceededError');
+      if (keys.includes(k)) throw new DOMException('Full', 'QuotaExceededError');
       original.call(this, k, value);
     };
     window.addEventListener('allow-writes', () => { Storage.prototype.setItem = original; }, { once: true });
-  }, recordKey(ID));
+  }, ids.map(recordKey));
 }
 const allowWrites = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('allow-writes')));
 
@@ -231,6 +233,71 @@ test('a refused write is reported, never called saved, survives the way home and
     expect((await storedRecord(page, ID))?.phase).toEqual({ kind: 'finished' });
   });
 });
+
+for (const change of ['resume', 'delete', 'replace']) {
+  test(`Home retry preserves the unsaved response after another window chooses ${change}`, {
+    tag: ['@DEC-30', '@DEC-31'],
+  }, async ({ page, appUrl }) => {
+    const other = 'other-finish';
+    await seedRecords(page, {
+      [ID]: sittingRecord({ id: ID, section: 'II' }),
+      [other]: sittingRecord({ id: other, section: 'II', at: EPOCH - II_MS - 1000 }),
+    });
+    await page.goto(appUrl);
+    await expect(attemptRow(page, ID)).toBeVisible();
+    await refuseAttemptWrites(page, [other, ID]);
+    await resumeFromHome(page, other);
+    await screen(page).home.click();
+    await resumeFromHome(page, ID);
+    await page.locator('#part-A-box').click();
+    await page.keyboard.type('Final unsaved response');
+    await page.locator('.ExamFrame__foot .ExamFrame__zone--centre button').click();
+    await page.getByRole('button', { name: text.goToReview }).click();
+    await page.getByRole('button', { name: text.next, exact: true }).click();
+    await page.getByRole('dialog').getByRole('checkbox').check();
+    await page.getByRole('button', { name: text.endSection }).click();
+    await expect(screen(page).status).toContainText(text.completionFailed);
+    await screen(page).pill.click();
+    await expect(results(page)).toBeFocused();
+
+    const second = await page.context().newPage();
+    await second.goto(appUrl);
+    if (change === 'resume') {
+      await resumeFromHome(second, ID);
+      await expect(second.locator('.Workspace')).toBeVisible();
+    } else {
+      await attemptRow(second, ID).getByRole('button', { name: /^Delete,/ }).click();
+      await second.getByRole('checkbox').check();
+      await second.getByRole('button', { name: text.deleteConfirm, exact: true }).click();
+      await expect(attemptRow(second, ID)).toHaveCount(0);
+      if (change === 'replace') {
+        const replacement = finishedRecord({ id: ID, name: 'Morgan' }) as AttemptSnapshot;
+        await second.locator('.Home__file').setInputFiles({
+          name: 'new.json', mimeType: 'application/json', buffer: Buffer.from(serializeAttempt(replacement, 3)),
+        });
+        await expect(attemptRow(page, ID).locator('.Attempt__name')).toHaveText('Morgan');
+      }
+    }
+    await expect(attemptRow(page, ID)).toContainText(text.attemptConflicts);
+    const stored = () => page.evaluate(key => localStorage.getItem(key), recordKey(ID));
+    const before = await stored();
+    await allowWrites(page);
+    await screen(page).retry.press('Enter');
+    await checkRequirement('DEC-31', async () => {
+      await expect(page.locator('.Home__title')).toBeFocused();
+    });
+    await checkRequirement('DEC-30', async () => {
+      await expect(page.locator('.Home__live')).toHaveText(text.homeSaveConflicts);
+      expect(await stored()).toBe(before);
+      expect((await storedRecord(page, other))?.phase.kind).toBe('finished');
+      await attemptRow(page, ID).getByRole('button', { name: /^Export unsaved copy 1, Robin/ }).click();
+      const download = page.waitForEvent('download');
+      await page.getByRole('dialog').getByRole('button', { name: text.exportAttempt, exact: true }).click();
+      const file = JSON.parse(readFileSync(await (await download).path(), 'utf8'));
+      expect(file.snapshot.attempt.responses.A.paragraphs[0].runs[0].text).toBe('Final unsaved response');
+    });
+  });
+}
 
 test('a retry on the completion screen reports saved once storage accepts the write', { tag: ['@DEC-30'] }, async ({ page, appUrl, shot }) => {
   const s = await openFinished(page, appUrl, REQUIRED_VIEWPORTS[0], () => refuseAttemptWrites(page));

@@ -202,6 +202,7 @@ export const text = {
   storageUnavailable: 'Saving is unavailable in this window. Your work is kept in memory only and is lost when the window closes. Export each attempt to keep it.',
   homeSaveFailed: 'Some work could not be saved. It is kept in memory in this window. Try saving again, or export the attempt.',
   homeSaveRetried: 'Your changes are saved on this device.',
+  homeSaveConflicts: 'Some work is still unsaved. Export each unsaved copy you want to keep before closing this window.',
   saveRetry: 'Try saving again',
   unfinishedHeading: 'Unfinished attempts',
   unfinishedLead: 'Resume an attempt where you left it. A running section clock does not stop while you are away.',
