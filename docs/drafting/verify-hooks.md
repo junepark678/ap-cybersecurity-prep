@@ -50,6 +50,8 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
 | `logs.door-duration` | normal opening times for each door and a badge scan log | the door and badge whose opening exceeds that door's maximum |
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
+| `logs.badge-travel` | two synchronized card scans and the travel time between sites | an attack that can account for both grants |
+| `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
@@ -65,7 +67,7 @@ A **question** the recipe cannot read (no rule table, no inline code run where o
 
 ### Physical access logs
 
-Use one stimulus log with four uniquely numbered syslog rows. Write the stem and each option as a single paragraph. Every event needs exactly one option, including the distractors. Use one name per door, camera or zone, starting with a letter and continuing with letters, digits or hyphenated segments. Names are case-insensitive. Write badge numbers and durations as whole numbers without leading zeros.
+For `logs.door-duration` and `logs.camera-clip`, use one stimulus log with four uniquely numbered syslog rows. Write the stem and each option as a single paragraph. Every event needs exactly one option, including the distractors. Use one name per door, camera or zone, starting with a letter and continuing with letters, digits or hyphenated segments. Names are case-insensitive. Write badge numbers and durations as whole numbers without leading zeros.
 
 For `logs.door-duration`, repeat the first sentence once per door, then ask the question shown here. You can omit the location or write `of the` followed by a place name of one to three words.
 
@@ -80,6 +82,56 @@ For `logs.camera-clip`, state the same movement twice. The location phrase is op
 Pair `Mar 28 11:11:58 hub camera: ramp, north zone, person enters` with `The clip from the ramp camera`. Each camera must occur only once. An `entry into` requires `person enters`. For `exit from`, ask for `that exit` and look for `person leaves`. Write a positive number of seconds in digits or spell out one through ten. Both 11:11:58 and 11:12:04 qualify in this example. Keep all clips and the entire window on one day. The optional caption has the form `Clay Works camera log. Times are synchronized with the motion detectors.`
 
 Use the caption wording shown, replacing the organization with your own title-cased name. Additional rules and conflicting evidence are findings. For items already in these formats, change only the verification block to `{kind: computed, hook: logs.door-duration}` or `{kind: computed, hook: logs.camera-clip}`.
+
+### Badge travel and visitor escorts
+
+These two recipes use one captioned stimulus log with uniquely numbered syslog rows on one day. Row order does not matter. Use the wording below with your own title-cased organization, names, times and numbers. Write the stem and each option as one paragraph.
+
+#### `logs.badge-travel`
+
+Use the caption `Clay Works badge log. The readers share a clock and require a physical card.` Name the same issuer in the stem.
+
+> Travel between the sites takes 20 minutes. Clay Works issued one card with this number. Which attack would explain both successful scans?
+
+Give the travel time in positive whole seconds, minutes or hours using digits. Print exactly two grants for the same badge number at different sites. Use the naming and number conventions for doors above.
+
+```text
+Mar 28 08:24:10 hall reader: site=kiln-2 badge=418 granted
+Mar 28 08:24:13 mill reader: site=loft badge=418 granted
+```
+
+| Example option | When it explains both scans |
+|---|---|
+| Someone used a duplicate card at the kiln-2 site. | Either logged site could have the copy. |
+| Someone stole the card and carried it between sites. | The elapsed time reaches or exceeds the stated travel time. |
+| A stranger followed a worker through the kiln-2 door. | Following someone produces no additional scan. |
+| A visitor persuaded a worker to hold the loft door open. | Holding a door open produces no additional scan. |
+
+With a second scan at 08:44:10 or later, both carrying the card and using a copy would fit this example. The verifier reports both choices.
+
+#### `logs.visitor-escort`
+
+Use the caption `Fern Hill security log with camera observations` and name the room in one to three words.
+
+> A visitor may enter the tree nursery only with a staff escort. The camera covers the entire room and its one doorway. What does the footage establish about the activity around the alert?
+
+Print one event of each kind below on one host. Use the full room name for the badge and alert. Camera observations and options can use the full name or its last word.
+
+```text
+Mar 28 09:59:57 hub entry: tree nursery staff badge accepted
+Mar 28 09:59:59 hub camera: staff member leaves nursery
+Mar 28 10:00:01 hub sensor: tree nursery motion alert
+Mar 28 10:00:03 hub camera: visitor enters empty nursery alone
+```
+
+| Example option | Evidence needed |
+|---|---|
+| The visitor entered without permission after the staff member left. | The camera shows the visitor entering alone after staff left. Use “before” for the reverse order. |
+| The staff member left and the visitor remained outside the nursery. | After the departure the camera reports `visitor remains outside the nursery`. |
+| The visitor came in with an escort who then left the room. | The camera reports `visitor enters nursery with the staff member as escort` before the departure. |
+| The visitor had permission because a staff badge was accepted. | Badge acceptance alone cannot establish the required escort. |
+
+Give the two camera observations distinct times. An alert alone cannot establish who entered or whether the visitor had an escort.
 
 ## The helpers
 
