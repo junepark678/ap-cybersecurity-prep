@@ -23,6 +23,7 @@ from apcy.yamlio import LoadError, load_yaml
 PROSE = "prose"
 CODE = "code"
 LOG = "log"
+HEADER = "header"  # message headers: `Host: router` is read like a Host header in code
 FILE_COLUMN = re.compile(
     r"\b(?:files?|file\s*names?|paths?|attachments?|documents?|scripts?)\b", re.IGNORECASE
 )
@@ -34,7 +35,7 @@ class Segment:
 
     field: str
     text: str
-    ctx: str = PROSE  # prose, code (code blocks) or log (log rows)
+    ctx: str = PROSE  # prose, code (code blocks), log (log rows) or header (message headers)
     visible: bool = True  # False for text that is read aloud but not drawn (figure alt text)
     file_field: bool = False  # a table cell under a column that lists files
 
@@ -209,7 +210,7 @@ def block_segments(blocks: Any, field: str) -> Iterator[Segment]:
             for number, header in enumerate(block.get("headers") or []):
                 if isinstance(header, dict):
                     text = f"{header.get('name', '')}: {header.get('value', '')}"
-                    yield Segment(f"{here}.headers[{number}]", text)
+                    yield Segment(f"{here}.headers[{number}]", text, HEADER)
                 else:
                     yield from _fallback(header, f"{here}.headers[{number}]")
             yield from block_segments(block.get("body"), f"{here}.body")

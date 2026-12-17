@@ -21,8 +21,9 @@ import ipaddress
 import re
 from dataclasses import dataclass, field
 from typing import Literal
+from urllib.parse import unquote_to_bytes
 
-from apcy.content_text import CODE, LOG, scan_text
+from apcy.content_text import CODE, HEADER, LOG, scan_text
 
 IPAddress = ipaddress.IPv4Address | ipaddress.IPv6Address
 IPNetwork = ipaddress.IPv4Network | ipaddress.IPv6Network
@@ -37,8 +38,17 @@ URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://([^\s/?#\\\"'<>`
 EMAIL = re.compile(
     rf"(?<![\w.%+-])([A-Za-z0-9_][A-Za-z0-9._%+-]*)@(\[[0-9A-Fa-f:.%]+\]|{LABEL}(?:\.{LABEL})*)"
 )
-HOST_NAME = re.compile(r"[A-Za-z0-9_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_])?")
+ESCAPE = r"%[0-9A-Fa-f]{2}"
+# A host name as written: letters, digits, `_`, `.`, `-` and percent escapes (`local.test%2eevil.co`
+# is `local.test.evil.co`), starting and ending with a letter, a digit, `_` or an escape.
+HOST_NAME = re.compile(
+    rf"(?:[A-Za-z0-9_]|{ESCAPE})(?:(?:[A-Za-z0-9_.-]|{ESCAPE})*(?:[A-Za-z0-9_]|{ESCAPE}))?"
+)
+HOST_JUNK = re.compile(r"[A-Za-z0-9_.%-]*")  # what a URL host with a broken escape runs on to
 PORT = re.compile(r":\d*")
+# A prefix length or netmask after an IPv4 literal: `192.0.2.0/23`, `192.0.2.0/255.255.254.0`.
+NET_SUFFIX = re.compile(r"/(\d{1,3}(?:\.\d{1,3}){0,3})(?![\w-]|\.\w)")
+PORT_SUFFIX = re.compile(r":\d{1,5}(?![\w-]|\.\w)")  # `bank.sh:443`
 IPV4_TEXT = re.compile(r"(\d{1,3}(?:\.\d{1,3}){3})(?:\.(\d{1,5}))?")
 IPV4 = re.compile(
     r"(?<![\w.])(\d{1,3}(?:\.\d{1,3}){3})"
@@ -46,7 +56,7 @@ IPV4 = re.compile(
 )
 V6_TOKEN = re.compile(r"(?<![\w:.])[\w:][\w:.%/-]*")
 V6_RUN = re.compile(r"[0-9A-Fa-f:.]+(?:%[\w.-]+)?(?:/\d{1,3})?")
-V6_LABEL = re.compile(r"[A-Za-z_][\w-]*")
+V6_LABEL = re.compile(r"[A-Za-z_][\w-]*(?:\.[A-Za-z_][\w-]*)*")
 HEX = frozenset("0123456789abcdefABCDEF")
 BARE_DOMAIN = re.compile(rf"(?<![\w.%+-])((?:{LABEL}\.)+{LABEL})(?![\w-]|\.\w)")
 LOCALHOST = re.compile(r"(?<![\w.@-])localhost(?![\w-]|\.\w)", re.IGNORECASE)
@@ -91,11 +101,15 @@ USER_AUTH = (
         re.MULTILINE,
     ),
 )
-ORG_WORD = r"[A-Z][\w&'’-]*"
+# The legal form closes the name, so no name word is one (`Harbor Point Inc and Lakeview Inc` is two
+# organizations). Capitals are accepted for the forms that are not also a course acronym; `PLC` is a
+# programmable logic controller.
+ORG_FORM = r"(?:Inc|INC|Corp|CORP|Corporation|CORPORATION|LLC|LLP|Ltd|LTD|GmbH|GMBH|Plc|plc)\b"
+ORG_WORD = rf"(?!{ORG_FORM})[A-Z][\w&'’-]*"
 ORG_JOIN = r"(?:of|and|for|the|&)"
 ORG = re.compile(
     rf"(?<![\w&'’-])((?:{ORG_WORD}(?:\s+|\s+{ORG_JOIN}\s+)){{0,7}}{ORG_WORD}),?"
-    r"\s+(?:Inc|Corp|Corporation|LLC|LLP|Ltd|GmbH|Plc|plc)\b\.?"
+    rf"\s+{ORG_FORM}\.?"
 )
 ORG_FILLER = frozenset("the a an this that these those our your their its my".split())
 
@@ -126,6 +140,13 @@ FILE_NOUNS_AFTER = re.compile(
 )
 LS_LINE = re.compile(r"[ \t]*[-dlcbps][-rwxsStT]{9}[ \t.+@]")
 WORD_PUNCT = ",;:()[]{}\"'`"
+# A dotted field name ends in a word that is no top-level domain (`src.ip`, `source.address`), and
+# its value is an address right after the colon. `bank.sh:443` and `evil.com:192.0.2.7` are hosts.
+FIELD_TAILS = frozenset(
+    "ip ipv4 ipv6 addr address src dst source destination client server peer remote gateway "
+    "subnet cidr mask nexthop resolver".split()
+)  # fmt: skip
+FIELD_VALUE = re.compile(r":(?:\d{1,3}(?:\.\d{1,3}){3}(?![\w-])|\[|[0-9A-Fa-f]{0,4}:)")
 FIELD_OPERATOR = re.compile(r"\s*(?:==?|!=|<=|>=|:=|=~|~=)")
 CODE_OPERATOR = re.compile(r"\s+(?:contains|matches|eq|ne|in)\b")
 
@@ -289,17 +310,42 @@ def parse_host(text: str, url: bool = False) -> tuple[Artifact | None, int]:
         return None, 0
     value = name.group(0)
     used = name.end()
+    if url and text.startswith("%", used):  # an escape that is not one: the host cannot be read
+        junk = HOST_JUNK.match(text, used)
+        end = junk.end() if junk else used
+        return Artifact("invalid", text[:end], text[:end]), end
     port = PORT.match(text, used)
+    decoded = _decode_host(value)
+    if decoded is None:
+        return Artifact("invalid", value, value), port.end() if port else used
     if port:
         used = port.end()
-    quad = IPV4_TEXT.fullmatch(value)
+    quad = IPV4_TEXT.fullmatch(decoded)
     if quad is not None:
+        if quad.group(2) is None and port is None:
+            prefix = NET_SUFFIX.match(text, used)
+            if prefix is not None:  # `host=192.0.2.0/23` names the network, not its first address
+                return _network(f"{decoded}/{prefix.group(1)}", text[: prefix.end()]), prefix.end()
         return _quad(quad.group(1), quad.group(2), value), used
-    if re.fullmatch(r"\d+(?:\.\d+){3}", value):
-        return _address(value, value), used
-    dns = normalize_dns(value)
+    if re.fullmatch(r"\d+(?:\.\d+){3}", decoded):
+        return _address(decoded, value), used
+    dns = normalize_dns(decoded)
     kind: Kind = "dns" if "." in dns else "hostname"
     return Artifact(kind, dns, value, url=url), used
+
+
+def _decode_host(value: str) -> str | None:
+    """The host with its percent escapes decoded, or None when the result is not a plain DNS name
+    or address (`%2e` is a dot, `%2f` and `%00` are not part of any host)."""
+    if "%" not in value:
+        return value
+    try:
+        decoded = unquote_to_bytes(value).decode("ascii")
+    except UnicodeDecodeError:
+        return None
+    if DNS_NAME.fullmatch(decoded.rstrip(".")) is None:
+        return None
+    return decoded
 
 
 def _mask(text: str, start: int, end: int) -> str:
@@ -315,6 +361,8 @@ def _code_name(text: str, start: int, end: int, ctx: str) -> bool:
     before = text[max(0, start - 40) : start]
     if FIELD_OPERATOR.match(after):
         return True
+    if text[start:end].rsplit(".", 1)[-1].casefold() in FIELD_TAILS and FIELD_VALUE.match(after):
+        return True  # `src.ip:192.0.2.7`: a field label; its address is read on its own
     if re.search(r"\bimport\s+$", before):
         return True
     if re.search(r"\bfrom\s+$", before) and re.match(r"\s+import\b", after):
@@ -366,7 +414,8 @@ def _dotted(
     if known and last not in lexicon.domain_extensions:
         return Artifact("file", name, token)
     if known or registered:
-        host_shaped = labels[0] == "www" and len(labels) >= 3
+        host_shaped = (labels[0] == "www" and len(labels) >= 3) or PORT_SUFFIX.match(text, end)
+        # a port after the name makes it a host (`Open bank.sh:443`): files have no ports
         if not host_shaped and (file_field or _file_cue(text, start, end, lexicon)):
             return Artifact("file", name, token)
     return Artifact("dns", name, token)
@@ -444,11 +493,18 @@ def harvest(
             found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
             work = _mask(work, start, match.end(1))
 
+    for pattern in USER_AUTH:  # before the dotted names: `alice.smith` is a user, not a domain
+        for match in list(pattern.finditer(text)):
+            start = match.start(1)
+            if work[start] != " ":
+                found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
+                work = _mask(work, start, match.end(1))
+
     for offset, token in _syslog_hosts(work):
         host, used = parse_host(token)
         if used == len(token):
             take(host, offset, used)
-    if ctx in (LOG, CODE):
+    if ctx in (LOG, CODE, HEADER):
         for match in list(HOST_HEADER.finditer(work)):
             host, used = parse_host(match.group(1))
             take(host, match.start(1), used)
@@ -475,9 +531,6 @@ def harvest(
     for match in LOCALHOST.finditer(work):
         found.append(Artifact("hostname", "localhost", match.group(0)))
 
-    for pattern in USER_AUTH:
-        for match in pattern.finditer(text):
-            found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
     for match in ORG.finditer(text):
         words = match.group(1).split()
         while words and words[0].casefold() in ORG_FILLER:
