@@ -130,3 +130,30 @@ test('Linux requires the external drop probes and their GTK build dependencies',
   check();
   for (const probe of ['nav.drop', 'blob.drop']) assert.throws(() => check(probe), new RegExp(probe));
 });
+
+test('Linux omits the static loader archive only during packaging', { skip: process.platform !== 'linux' }, context => {
+  const cwd = mkdtempSync(join(tmpdir(), 'loader tools '));
+  context.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const script = bundle.steps.find(step => step.id === 'package').run
+    .replace('archive=/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/io-wmf.a', 'archive=loaders/io-wmf.a');
+  mkdirSync(join(cwd, 'loaders'));
+  const archive = join(cwd, 'loaders/io-wmf.a');
+  writeFileSync(archive, 'static');
+  writeFileSync(join(cwd, 'loaders/io-wmf.so'), 'runtime');
+  const run = code => execFileSync('bash', ['-eo', 'pipefail', '-c', `
+    sudo() { "$@"; }
+    pnpm() {
+      test "$1" = desktop:build
+      test ! -e loaders/io-wmf.a
+      test -f loaders/io-wmf.so
+      return ${code}
+    }
+    ${script}
+  `], { cwd, env: { ...process.env, RUNNER_OS: 'Linux', TMPDIR: cwd } });
+  run(0);
+  assert.equal(readFileSync(archive, 'utf8'), 'static');
+  assert.throws(() => run(3), { status: 3 });
+  assert.equal(readFileSync(archive, 'utf8'), 'static');
+  rmSync(archive);
+  run(0);
+});

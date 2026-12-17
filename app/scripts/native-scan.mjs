@@ -6,7 +6,11 @@ import {
   checkDependency, checkName, checkText, decodeText, readRegular, sha256, staticAsset, walk,
 } from './check-no-python-files.mjs';
 
-function knownResource(name, bytes) {
+export function knownResource(name, bytes) {
+  // Only the exact NSIS 3.13 wizard image from the pinned tool archive.
+  if (name === '$PLUGINSDIR/modern-wizard.bmp') {
+    return sha256(bytes) === '3ad2dc318056d0a2024af1804ea741146cfc18cc404649a44610cbf8b2056cf2';
+  }
   const magic = bytes.subarray(0, 4).toString('hex');
   return staticAsset(name, bytes) ||
     (/\.icns$/i.test(name) && magic === '69636e73') ||

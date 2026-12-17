@@ -226,7 +226,18 @@ jobs:
         id: package
         env:
           APPIMAGE_EXTRACT_AND_RUN: '1'
-        run: pnpm desktop:build
+        run: |
+          # linuxdeploy copies this entire loader directory, including the
+          # hosted runner's static development archive. Keep the runtime .so.
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            archive=/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/io-wmf.a
+            if [[ -f "$archive" ]]; then
+              saved=$(mktemp -d)
+              sudo mv -- "$archive" "$saved/io-wmf.a"
+              trap 'sudo mv -- "$saved/io-wmf.a" "$archive"' EXIT
+            fi
+          fi
+          pnpm desktop:build
       - name: Record downloaded tool hashes including the continuous AppImage tooling
         if: ${{ !cancelled() && runner.os == 'Linux' && steps.package.outcome != 'skipped' }}
         run: node scripts/desktop-ci/bundles.mjs tools

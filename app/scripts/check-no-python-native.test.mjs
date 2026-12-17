@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { checkText, sha256 } from './check-no-python-files.mjs';
 import { checkRuntime, inspectBinary, run } from './native-binary.mjs';
-import { compareTrees, reconcile, scanNative } from './native-scan.mjs';
+import { compareTrees, knownResource, reconcile, scanNative } from './native-scan.mjs';
 
 const cli = fileURLToPath(new URL('./check-no-python.mjs', import.meta.url));
 const available = (...tools) => tools.every(tool => !spawnSync(tool, ['--version']).error);
@@ -217,4 +217,12 @@ test('deb data and control trees are both required', { skip: !linux || !availabl
     if (dep === 'libc6') assert.equal((await scan).kind, 'deb');
     else await assert.rejects(scan, /dependency/);
   }
+});
+
+
+test('the wizard resource does not allow arbitrary bitmaps or static archives', () => {
+  const image = Buffer.from('BM\0\0other bitmap');
+  assert.equal(knownResource('$PLUGINSDIR/modern-wizard.bmp', image), false);
+  assert.equal(knownResource('other.bmp', image), false);
+  assert.equal(knownResource('io-wmf.a', Buffer.from('!<arch>\n')), false);
 });

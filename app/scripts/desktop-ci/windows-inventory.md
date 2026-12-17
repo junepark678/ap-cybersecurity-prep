@@ -80,9 +80,9 @@ before changing the notice generator or the reviewed policy.
 4. The Linux reproduction used the pinned CLI with the repository config,
    a stand-in PE, Debian makensis 3.13, Tauri's Windows NSIS resources
    and 7-Zip 26.06. It established the two archive layouts. A real
-   Windows installation and launch remain unverified. The independent
+   Windows installation and launch remain unverified. The original independent
    scanner rejected `$PLUGINSDIR/modern-wizard.bmp` as opaque, and the
-   generic inventory rejects nested NSIS archives. Both checks remain
-   intact. Future integration must handle the exact bitmap and inventory
+   generic inventory rejects nested NSIS archives. The scanner now recognizes only the pinned wizard image by its path
+   and SHA-256 digest. Future integration must inventory
    the uninstaller recursively before promotion, and account for every
    transient file in the installed-tree policy.
