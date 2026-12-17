@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 
 from apcy.verify.helpers import permissions as perm
-from apcy.verify.items import ParsedItem, Run
+from apcy.verify.items import ParsedItem, Run, flatten_runs
 from apcy.verify.registry import hook
 
 DEFAULT_UMASK = 0o022
@@ -44,15 +44,6 @@ class Command:
 
     spec: str
     span: range
-
-
-def _flat(runs: list[Run]) -> tuple[str, list[tuple[int, int, Run]]]:
-    """The runs joined into one string, with the span each run occupies."""
-    text, spans = "", []
-    for run in runs:
-        spans.append((len(text), len(text) + len(run.text), run))
-        text += run.text
-    return text, spans
 
 
 def find_command(text: str) -> Command:
@@ -177,7 +168,7 @@ def chmod_result(item: ParsedItem) -> list[bool]:
     finding. A symbolic mode with no who letter depends on the umask: the question's `umask 000`
     (octal, written once) is used, and with none printed the usual 022.
     """
-    text, spans = _flat(item.printed_runs())
+    text, spans = flatten_runs(item.printed_runs())
     command = find_command(text)
     umask = printed_umask(text)
     start, is_dir = start_mode(command, text, spans)

@@ -38,6 +38,15 @@ class Run:
     text: str
 
 
+def flatten_runs(runs: list[Run]) -> tuple[str, list[tuple[int, int, Run]]]:
+    """The runs joined into one string, with the span each run occupies."""
+    text, spans = "", []
+    for run in runs:
+        spans.append((len(text), len(text) + len(run.text), run))
+        text += run.text
+    return text, spans
+
+
 def inline_runs(value: Any) -> list[Run]:
     """The runs of an inline value, in order."""
     if isinstance(value, str):
@@ -121,6 +130,15 @@ class Table:
     rows: tuple[tuple[str, ...], ...]
     caption: str
 
+    @classmethod
+    def from_block(cls, block: dict[str, Any]) -> Table:
+        """Flatten every inline value before passing the printed table to a helper."""
+        return cls(
+            tuple(inline_text(c) for c in block.get("columns", [])),
+            tuple(tuple(inline_text(cell) for cell in row) for row in block.get("rows", [])),
+            inline_text(block.get("caption")),
+        )
+
 
 @dataclass(frozen=True)
 class LogBlock:
@@ -166,15 +184,7 @@ class ParsedItem:
 
     def tables(self) -> list[Table]:
         """Every table in the stimulus, then the stem, cells flattened to text."""
-        return [
-            Table(
-                tuple(inline_text(c) for c in block.get("columns", [])),
-                tuple(tuple(inline_text(cell) for cell in row) for row in block.get("rows", [])),
-                inline_text(block.get("caption")),
-            )
-            for block in self._all_blocks()
-            if block.get("type") == "table"
-        ]
+        return [Table.from_block(b) for b in self._all_blocks() if b.get("type") == "table"]
 
     def logs(self) -> list[LogBlock]:
         """Every log block in the stimulus, then the stem."""

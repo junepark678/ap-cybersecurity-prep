@@ -101,9 +101,10 @@ def _web_time(match: re.Match[str]) -> datetime:
     zone = None
     if match["zone"]:
         sign = -1 if match["zone"][0] == "-" else 1
-        zone = timezone(
-            sign * timedelta(hours=int(match["zone"][1:3]), minutes=int(match["zone"][3:]))
-        )
+        hours, minutes = int(match["zone"][1:3]), int(match["zone"][3:])
+        if hours > 23 or minutes > 59:
+            raise LogError(f"invalid timestamp offset {match['zone']!r}")
+        zone = timezone(sign * timedelta(hours=hours, minutes=minutes))
     return datetime(int(year), month, int(day), hour, minute, second, tzinfo=zone)
 
 
