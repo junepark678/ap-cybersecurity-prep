@@ -1,5 +1,4 @@
 import type { ComponentChildren } from 'preact';
-import { useState } from 'preact/hooks';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
@@ -28,6 +27,7 @@ export interface FrameControls {
 }
 
 export interface ExamFrameProps {
+  onDismissWindowNotice?: () => void;
   model: FrameModel;
   /** Back and Next send their commands here; the shell passes them to the engine. */
   onCommand: (command: Command) => void;
@@ -44,14 +44,6 @@ export interface ExamFrameProps {
   overlay?: ComponentChildren;
 }
 
-function WindowNotice() {
-  const [dismissed, setDismissed] = useState(false);
-  return dismissed ? null : <div class="ExamFrame__notice">
-    {text.smallWindow}
-    <TextButton variant="underlined" onClick={() => setDismissed(true)}>{text.close}</TextButton>
-  </div>;
-}
-
 /**
  * The fixed frame every in-exam screen sits in (UI-FRAME-01): a header band 84 px tall above our dashed rule (DEC-01,
  * R2), a content band that alone scrolls (UI-FRAME-05), and a footer 75 px tall from the top of its rule (UI-FRAME-03),
@@ -62,9 +54,14 @@ function WindowNotice() {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, controls = {}, children, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
-  return <div class="ExamFrame" data-section={model.section}><WindowNotice /><div class="ExamFrame__body">
+  return <div class="ExamFrame" data-section={model.section}>
+    {onDismissWindowNotice && <div class="ExamFrame__notice">
+      {text.smallWindow}
+      <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
+    </div>}
+    <div class="ExamFrame__body">
     <header class="ExamFrame__header" aria-label={text.examHeader}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">

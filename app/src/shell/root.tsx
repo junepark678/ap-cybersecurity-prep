@@ -16,8 +16,10 @@ import { startTicker } from './ticker';
 export function SittingScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => frameModel(state, questions));
   const dispatch = useDispatch();
+  const [noticeDismissed, setNoticeDismissed] = useState(false);
   if (!model) return <main class="Pending"><p>{text.screenPending}</p></main>;
-  return <ExamFrame model={model} onCommand={command => { dispatch(command); }} />;
+  return <ExamFrame model={model} onCommand={command => { dispatch(command); }}
+    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)} />;
 }
 
 /**
