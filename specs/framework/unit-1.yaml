@@ -96,7 +96,7 @@ topics:
             hands_on: "Read a login history listing times, devices and sources, and pick out the rows that fit these signs."
       - id: "1.2.B"
         source_page: 42
-        paraphrase: "Explain what makes weak authentication easy for an attacker to defeat."
+        paraphrase: "Explain how adversaries exploit weak authentication."
         essential_knowledge:
           - id: "1.2.B.1"
             source_page: 42
@@ -143,7 +143,7 @@ topics:
         essential_knowledge:
           - id: "1.3.A.1"
             source_page: 44
-            paraphrase: "Sorting adversaries by skill gives two groups. The low-skilled group depends on purchased, ready-made malicious tools, which only exploit known weaknesses. The high-skilled group writes new tools or modifies existing ones to adapt to defenders' changes, and can discover undocumented vulnerabilities, called zero days."
+            paraphrase: "Sorting adversaries by skill gives two groups. The low-skilled group depends on purchased, ready-made malicious tools, which exploit known weaknesses. The high-skilled group writes new tools or modifies existing ones to adapt to defenders' changes, and can discover undocumented vulnerabilities, called zero days."
             terms: ["low-skilled adversary", "high-skilled adversary", "known vulnerability", "zero day", "undocumented vulnerability"]
             commands: []
             depth: taught
@@ -159,7 +159,7 @@ topics:
         essential_knowledge:
           - id: "1.3.B.1"
             source_page: 44
-            paraphrase: "An evil twin is a rogue wireless access point (WAP) whose SSID matches or closely resembles that of a real network. Anyone who connects without realizing it exposes their traffic to capture by the adversary, except traffic protected by an encrypted protocol such as HTTPS, which the adversary cannot read."
+            paraphrase: "An evil twin is a rogue wireless access point (WAP) whose SSID matches or closely resembles that of a real network. Anyone who connects without realizing it lets the adversary capture their traffic. Encrypted traffic, such as HTTPS, can still be captured, but its contents cannot be read without the key."
             terms: ["evil twin", "wireless access point (WAP)", "service set identifier (SSID)", "HTTPS", "encrypted protocol"]
             commands: []
             depth: taught
@@ -233,7 +233,7 @@ topics:
             depth: taught
           - id: "1.4.A.5"
             source_page: 47
-            paraphrase: "AI tools let an adversary automate reconnaissance by combing social media and public websites for anything a target has posted."
+            paraphrase: "AI tools let an adversary automate reconnaissance, combing social media and public websites for any publicly available information about a target."
             terms: ["reconnaissance", "social media", "public website"]
             commands: []
             depth: taught
@@ -303,7 +303,7 @@ topics:
             classification: "Human review is a stated condition; for detection rules the reviewer is a detection engineer."
       - id: "1.5.B"
         source_page: 48
-        paraphrase: "Explain why AI assistance leads to quicker, less error-prone spotting of threats and reaction to them."
+        paraphrase: "Explain how AI assistance is making threat spotting and response quicker and less error-prone."
         essential_knowledge:
           - id: "1.5.B.1"
             source_page: 48

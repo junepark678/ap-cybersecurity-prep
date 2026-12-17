@@ -12,7 +12,7 @@ topics:
     learning_objectives:
       - id: "2.1.A"
         source_page: 55
-        paraphrase: "Name the kinds of social engineering attack."
+        paraphrase: "Identify the kinds of social engineering attack."
         essential_knowledge:
           - id: "2.1.A.1"
             source_page: 55
@@ -157,7 +157,7 @@ topics:
             depth: taught
           - id: "2.1.D.2"
             source_page: 57
-            paraphrase: "Asset is a broad notion, anything of value to the organization. Assets can be tangible or intangible: physical property and digital infrastructure on one side; data, intellectual property, financial resources and reputation on the other."
+            paraphrase: "Asset is a broad notion, anything of value to the organization. Assets include reputation, physical property, digital infrastructure, data, intellectual property and financial resources."
             terms: ["asset", "financial resources", "intellectual property", "digital infrastructure", "physical property", "reputation"]
             commands: []
             depth: taught
@@ -305,7 +305,7 @@ topics:
             depth: taught
           - id: "2.2.A.2"
             source_page: 63
-            paraphrase: "In piggybacking, the adversary uses social engineering to get an authorized person to let them into a restricted area; the person is manipulated into admitting them."
+            paraphrase: "In piggybacking, the adversary turns to social engineering to get an authorized person to let them into a restricted area. Common ploys: arriving with arms full of something too bulky to open the door, claiming to have forgotten a badge or token, and posing as a maintenance worker or tradesperson with a job to do inside."
             terms: ["piggybacking", "authorized individual", "restricted area", "access token"]
             commands: []
             depth: taught

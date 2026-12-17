@@ -228,7 +228,7 @@ topics:
             depth: named-only
       - id: "3.3.B"
         source_page: 82
-        paraphrase: "Explain how splitting a network into parts can make it safer."
+        paraphrase: "Explain why splitting a network into parts can make it safer."
         essential_knowledge:
           - id: "3.3.B.1"
             source_page: 82
@@ -348,7 +348,7 @@ topics:
             hands_on: "Turn a plain-language requirement into one or more rules."
           - id: "3.4.D.2"
             source_page: 86
-            paraphrase: "A rule can permit or block incoming or outgoing traffic, matching on address, port, service, protocol or application at either end. In the course's notation a rule names the action, the direction, the protocol and the port, and then a source; ALL means any source, and a slash suffix on an address denotes a block of consecutive addresses (CIDR)."
+            paraphrase: "A rule can permit or block incoming or outgoing traffic, matching on address, port, service, protocol or application at either end. In the course's notation a rule names the action, the direction, the protocol and the port, and then a source; ALL means any source, and a slash suffix on an address denotes a block of consecutive addresses (CIDR). Port 22 is the standard port for SSH; a /24 source spans the 256 addresses that share the first three octets (x.x.x.0 to x.x.x.255); and the port in such a rule is matched as the destination port."
             terms: ["rule notation", "ALL", "CIDR", "/24", "source address range", "TCP", "port 22", "port 80", "SSH"]
             commands:
               - "Allow inbound TCP port 22 from ALL;"
@@ -402,7 +402,7 @@ topics:
             depth: taught
       - id: "3.5.B"
         source_page: 90
-        paraphrase: "Explain why AI helps an organization notice and react to threats better."
+        paraphrase: "Explain how organizations can use AI to detect and respond to threats."
         essential_knowledge:
           - id: "3.5.B.1"
             source_page: 90
@@ -412,7 +412,7 @@ topics:
             depth: taught
           - id: "3.5.B.2"
             source_page: 90
-            paraphrase: "AI algorithms under development sort through large volumes of data and label each pattern hostile or ordinary."
+            paraphrase: "Teams focused on threat detection are building AI algorithms that sort through large volumes of data and label each pattern hostile or ordinary."
             terms: ["AI algorithm", "classification", "malicious", "normal"]
             commands: []
             depth: taught
