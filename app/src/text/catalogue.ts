@@ -35,6 +35,13 @@ export const text = {
   optionEliminator: 'Option Eliminator',
   answerChoices: 'Answer choices',
 
+  // The split layout (#79): the divider between the panes, and the set label over a shared stimulus (DEC-38, DEC-39).
+  resizePanes: 'Resize panes',
+  paneShares: 'Left pane {left} percent, right pane {right} percent',
+  setLabel: 'Questions {first}–{last} refer to this material.',
+  stimulusPane: 'Material for this question',
+  questionArea: 'Question area',
+
   // Directions (#81): the panel under the header toggle, the Section I intro (S2, DEC-20) and the Section II lead.
   directionsPanel: '{section} directions',
   directionsText: '{section} directions text',

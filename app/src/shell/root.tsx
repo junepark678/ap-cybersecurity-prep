@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Command, Engine, QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
-import { QuestionScreen } from '../screens/question';
+import { questionModel, QuestionScreen } from '../screens/question';
 import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { text } from '../text/catalogue';
@@ -69,6 +69,7 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
 export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
   const engine = useEngine();
   const model = useEngineState(state => frameModel(state, questions));
+  const split = useEngineState(state => questionModel(state, questions)?.layout === 'split');
   const dispatch = useDispatch();
   const ended = useTimeUp(engine, model);
   const intro = useEngineState(state => introModel(state, questions));
@@ -84,7 +85,7 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   if (intro) return <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />;
   const blocks = model ? sectionDirections(questions, model.section) : [];
   const screen = ended ? <TimeUp model={ended} />
-    : visible ? <ExamFrame model={visible} onCommand={onCommand}
+    : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
       controls={{ directionsOpen: directions.open, onDirections: directions.toggle }}
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
