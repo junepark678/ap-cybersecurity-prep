@@ -1,0 +1,1716 @@
+schema_version: 1
+spec: exam-shell-and-section-1
+
+# Reference viewport, stated once. Every requirement with basis "measured"
+# carries viewport: reference_viewport and uses this frame.
+# Measured values are pixel distances read from official captures of the
+# reference application. Unless a requirement says otherwise:
+#   sizes and offsets tolerance = 2 px (or as stated), colours tolerance = 6 per channel.
+reference_viewport:
+  width_px: 1909
+  height_px: 951
+  device_scale: 1
+  note: >-
+    Window of a desktop application captured at roughly 1909 by 951 px (other
+    captures in the family differ by up to 12 px). The capture includes an
+    operating-system title strip along the top whose height is not measured.
+    Device scale is taken as 1 because glyph sizes match ordinary 1x desktop
+    sizes; this is not independently verified (see UI-FRAME-06).
+
+sources:
+  CAP-QUESTION: Official capture of the question screen, single column, nothing open (1909 by 951).
+  CAP-NAVIGATOR: Official capture of the same screen with the question navigator open (1913 by 951).
+  CAP-DIRECTIONS: Official capture of the same screen with the directions panel open (1914 by 953).
+  CAP-MOREMENU: Official capture of the same screen with the more menu open (1902 by 945).
+  CAP-ANNOTATE: Official capture of the same screen with the annotation sheet open (1920 by 1080, includes desktop surround).
+  CAP-ELIMINATOR: Official quick-start-guide capture, low resolution (691 by 268), showing eliminator mode, a marked question and a red clock.
+  CAP-REVIEW: Official proctor-guide capture of the review page, low resolution, tablet scale; used for qualitative facts only.
+  DOC-SHORTCUTS: Official published keyboard shortcut table.
+  DOC-TOOLS: Official published description of the in-exam tools.
+  DOC-TIMING: Official published statements about timing, navigation and the in-app clock.
+  DOC-EXAM: Official published exam overview (question sets of 2 to 4).
+  RULING-R2: Project ruling R2 on the decorative separator.
+  THIRD-PARTY: Seen only in third-party work or remembered; never an authority for a value.
+
+requirements:
+
+# ------------------------------------------------------------------ FRAME
+- id: UI-FRAME-01
+  area: FRAME
+  kind: layout
+  statement: >-
+    The screen is three horizontal bands stacked top to bottom: a header, a
+    content band and a footer. Header and footer stay fixed and visible while
+    the content band scrolls; they stay visible while panels and popups are open.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 3
+  unit: count
+  tolerance: 0
+- id: UI-FRAME-02
+  area: FRAME
+  kind: style
+  statement: Page background is plain white, edge to edge, with no side gutters, borders or browser chrome inside the app area.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#ffffff"
+  unit: hex-rgb
+  tolerance: 0
+- id: UI-FRAME-03
+  area: FRAME
+  kind: layout
+  statement: >-
+    The footer band, measured from the top edge of its separator to the bottom
+    of the viewport, is 75 px tall.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 75
+  unit: px
+  tolerance: 2
+- id: UI-FRAME-04
+  area: FRAME
+  kind: layout
+  statement: >-
+    The top edge of the header separator sits 104 px below the top of the
+    capture. That figure includes the operating-system title strip, so it is a
+    check on the capture, not a header height for the rebuild; header zone
+    positions are therefore also given as distances above the separator
+    (UI-HEAD-02 to UI-HEAD-06).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 104
+  unit: px
+  tolerance: 2
+- id: UI-FRAME-05
+  area: FRAME
+  kind: layout
+  statement: >-
+    The content band occupies everything between the header separator and the
+    footer separator and scrolls vertically when its content is taller. The
+    header-to-footer distance in the capture is 770 px.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 770
+  unit: px
+  tolerance: 3
+- id: UI-FRAME-06
+  area: FRAME
+  kind: layout
+  statement: >-
+    Height of the operating-system title strip that the capture includes, and
+    the device scale of the captures, are not established. The rebuild is a
+    web page, so it has no such strip.
+  basis: unknown
+  options:
+    - Header band height of 84 px content plus the separator (assumes a strip of about 20 px).
+    - Header band height of 104 px content plus the separator (keeps the capture's offsets literally).
+- id: UI-FRAME-07
+  area: FRAME
+  kind: graphic
+  statement: >-
+    A small status readout (percentage with a battery glyph, about 10 px text)
+    sits in the extreme top-right corner above the header tools. It is
+    device status, not exam function; the rebuild may omit it or draw its own.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 10
+  unit: px
+  tolerance: 2
+  own_design: true
+- id: UI-FRAME-08
+  area: FRAME
+  kind: behaviour
+  statement: >-
+    The student can zoom the whole interface in, out and back to 100 percent
+    from the keyboard.
+  basis: documented
+  source: DOC-TOOLS
+  options:
+    - Browser zoom keys (plus, minus, zero with the platform modifier).
+    - App-level scale applied to the root element.
+- id: UI-FRAME-09
+  area: FRAME
+  kind: behaviour
+  statement: Zoom limits, and whether header and footer scale with the content, are not known.
+  basis: unknown
+  options:
+    - Everything scales together between 50 and 300 percent.
+    - Only the content band scales; header and footer stay fixed size.
+
+# ------------------------------------------------------------------ TYPE
+- id: UI-TYPE-01
+  area: TYPE
+  kind: style
+  statement: >-
+    Interface face (header, bar, buttons, labels, navigator, names) is a
+    neutral grotesque sans that visually matches Roboto. Use an open-licensed
+    family with the same look.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Roboto (Apache-2.0), weights 400, 500, 700.
+    - Inter (OFL), weights 400, 500, 700.
+- id: UI-TYPE-02
+  area: TYPE
+  kind: style
+  statement: >-
+    Reading face (question stems and answer text, directions body) is a serif
+    that visually matches Noto Serif.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Noto Serif (OFL), weights 400 and 700.
+    - Source Serif 4 (OFL).
+- id: UI-TYPE-03
+  area: TYPE
+  kind: style
+  statement: >-
+    Code face is a monospace used for code, binary strings and similar inline
+    material, set on a light grey chip with no border. The exact reference
+    family is not identifiable.
+  basis: unknown
+  options:
+    - Roboto Mono (Apache-2.0).
+    - Noto Sans Mono (OFL).
+    - DejaVu Sans Mono (free licence).
+- id: UI-TYPE-04
+  area: TYPE
+  kind: style
+  statement: Inline code chip background.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#eeeeee"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-TYPE-05
+  area: TYPE
+  kind: style
+  statement: Primary text, numeral boxes and the footer question pill share one near-black.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#1c1c1c"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-TYPE-06
+  area: TYPE
+  kind: style
+  statement: >-
+    Section title cap height is 13 px, matching an interface face of about
+    18 px, medium weight.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 13
+  unit: px
+  tolerance: 1
+- id: UI-TYPE-07
+  area: TYPE
+  kind: style
+  statement: >-
+    Timer digit height is 16 px, matching about 22 px regular weight.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 16
+  unit: px
+  tolerance: 1
+- id: UI-TYPE-08
+  area: TYPE
+  kind: style
+  statement: >-
+    Header secondary labels (the directions toggle) and header tool labels are
+    about 12 to 14 px; the directions toggle capital height is 10 px.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 10
+  unit: px
+  tolerance: 1
+- id: UI-TYPE-09
+  area: TYPE
+  kind: style
+  statement: >-
+    Reading-face line pitch inside the question stem is 22 px, text size about
+    16 px.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 22
+  unit: px
+  tolerance: 1
+- id: UI-TYPE-10
+  area: TYPE
+  kind: style
+  statement: >-
+    Footer student-name capital height is 14 px (about 19 to 20 px interface
+    face, regular weight).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 14
+  unit: px
+  tolerance: 1
+
+# ------------------------------------------------------------------ HEAD
+- id: UI-HEAD-01
+  area: HEAD
+  kind: layout
+  statement: >-
+    The header has three zones across the full width: a left zone (section
+    title over the directions control), a centre zone (timer over the hide
+    control) and a right zone (tool buttons).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 3
+  unit: count
+  tolerance: 0
+- id: UI-HEAD-02
+  area: HEAD
+  kind: layout
+  statement: >-
+    Left zone content starts 32 px from the left edge. The section title line
+    and the timer digits share one centre line, 56 px above the top edge of
+    the header separator.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [32, 56]
+  unit: px
+  tolerance: 3
+- id: UI-HEAD-03
+  area: HEAD
+  kind: text
+  statement: >-
+    Section title shows the section name in the pattern "Section" plus a
+    roman numeral; for the first section the full label is "Section I". Part
+    suffix wording for other sections is not recorded here.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 32
+  unit: px
+  tolerance: 2
+  label: "Section I"
+- id: UI-HEAD-04
+  area: HEAD
+  kind: control
+  label: Directions
+  statement: >-
+    A text button directly under the section title, 24 px above the separator
+    on its centre line, followed by a chevron.
+  states:
+    - name: closed
+      appearance: Label then a downward chevron.
+      basis: measured
+    - name: open
+      appearance: Same label, chevron points upward; the directions panel (UI-DIR-01) is showing.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: measured
+    - name: hover
+      appearance: Not captured.
+      basis: unknown
+  activation: Opens the directions panel when closed and closes it when open.
+  shortcut:
+    windows: Ctrl+Alt+Shift+D
+    mac: Cmd+Ctrl+Shift+D
+  basis: measured
+  source: CAP-DIRECTIONS
+  viewport: reference_viewport
+  value: 24
+  unit: px
+  tolerance: 3
+- id: UI-HEAD-05
+  area: HEAD
+  kind: layout
+  statement: >-
+    The timer and the hide control are centred on the same vertical axis as the
+    question column (x = 948.5 in the reference frame, about 6 px left of the
+    geometric centre; the cause is not known, so the rebuild centres both on
+    the page centre).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 948.5
+  unit: px
+  tolerance: 2
+- id: UI-HEAD-06
+  area: HEAD
+  kind: control
+  label: Hide
+  statement: >-
+    Small outlined pill directly under the timer digits, centre line 22 px
+    above the header separator. Size 50 by 20 px including a 1 px dark border,
+    white fill, fully rounded ends, bold label of about 12 px.
+  states:
+    - name: timer-visible
+      appearance: Reads Hide.
+      basis: measured
+    - name: timer-hidden
+      appearance: Digits replaced by a clock glyph; pill reads Show.
+      basis: unverified
+    - name: after-five-minutes
+      appearance: Whether the pill disappears, greys out or stays active is not known.
+      basis: unknown
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: measured
+  activation: Toggles whether the timer digits are shown. Hiding never pauses or alters the clock.
+  shortcut:
+    windows: Ctrl+Alt+T
+    mac: Cmd+Opt+T
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [50, 20]
+  unit: px-wh
+  tolerance: 2
+- id: UI-HEAD-07
+  area: HEAD
+  kind: layout
+  statement: >-
+    Right zone holds tool buttons side by side, each a vertical stack of an
+    icon about 17 px tall above a label of about 12 px. Left to right: the
+    reference button, the annotate button, the more button. Label centres sit
+    181, 112 and 56 px from the right edge (tolerance 3). The block runs from
+    49 px above the header separator (icon top) down to 20 px above it (label
+    bottom).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [181, 112, 56]
+  unit: px
+  tolerance: 3
+- id: UI-HEAD-08
+  area: HEAD
+  kind: control
+  label: Reference
+  statement: >-
+    Tool button whose icon is an italic bold letter with a small superscript.
+    It opens a movable reference panel (specified with the tools). Whether
+    this exam has any reference material is not known (UI-HEAD-13).
+  states:
+    - name: idle
+      appearance: Icon and label in the primary near-black.
+      basis: measured
+    - name: open
+      appearance: A 2 px dark underline, 54 px wide, sits under the label.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: measured
+  activation: Opens or closes the reference panel; pressing again closes it.
+  shortcut:
+    windows: Ctrl+Alt+R
+    mac: Cmd+Opt+R
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 54
+  unit: px
+  tolerance: 3
+- id: UI-HEAD-09
+  area: HEAD
+  kind: control
+  label: Annotate
+  statement: >-
+    Tool button whose icon is a pencil over a short line. It highlights or
+    notes the selected text; panels and flow are specified with the tools.
+  states:
+    - name: idle
+      appearance: Near-black icon and label.
+      basis: measured
+    - name: while-annotation-sheet-open
+      appearance: Icon and label render in a mid-grey in the capture where the annotation sheet is open.
+      basis: measured
+    - name: needs-selection
+      appearance: Whether the button is disabled until text is selected is not recorded.
+      basis: unknown
+  activation: Applies a highlight to the current text selection and opens the annotation sheet.
+  basis: measured
+  source: CAP-ANNOTATE
+  viewport: reference_viewport
+  value: 47
+  unit: px
+  tolerance: 3
+- id: UI-HEAD-10
+  area: HEAD
+  kind: control
+  label: More
+  statement: >-
+    Right-most tool button; its icon is three dots stacked vertically. It opens
+    a dropdown under the button, right-aligned to the window edge.
+  states:
+    - name: idle
+      appearance: Icon and label in near-black.
+      basis: measured
+    - name: open
+      appearance: 2 px dark underline under the label; dropdown showing.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01; ring box is 34 by 51 px.
+      basis: measured
+  activation: >-
+    Opens the dropdown listing, in order: Help, Shortcuts, Assistive
+    Technology, Unscheduled Break, Exit the Exam. Row behaviour belongs to the
+    tools and flow specification.
+  basis: measured
+  source: CAP-MOREMENU
+  viewport: reference_viewport
+  value: [34, 51]
+  unit: px-wh
+  tolerance: 3
+- id: UI-HEAD-11
+  area: HEAD
+  kind: behaviour
+  statement: >-
+    Only one of the three tool buttons is in its open state at a time; opening
+    one closes the previous. Closing happens through the same button again.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Single-open rule as stated.
+    - Reference and annotate may be open together.
+- id: UI-HEAD-12
+  area: HEAD
+  kind: text
+  statement: >-
+    The annotate button may be labelled differently on a variant of the
+    application (a longer label combining highlights and notes appears in an
+    official capture of a different exam family).
+  basis: unknown
+  options:
+    - Label Annotate.
+    - Label Highlights and Notes.
+- id: UI-HEAD-13
+  area: HEAD
+  kind: layout
+  statement: >-
+    Whether the reference button exists for this exam, and whether a
+    calculator button (which sits left of it on exams that allow one) exists,
+    is not known. Official exam descriptions mention neither.
+  basis: unknown
+  options:
+    - Omit both (record the omission in the flow spec).
+    - Show the reference button with own content.
+
+# ------------------------------------------------------------------ TIMER
+- id: UI-TIMER-01
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    A single countdown clock per section, shown in the header centre. It counts
+    down, starts when the section starts, and is individual to the student.
+  basis: documented
+  source: DOC-TIMING
+  options:
+    - Stored as an absolute deadline, rendered each second.
+- id: UI-TIMER-02
+  area: TIMER
+  kind: text
+  statement: >-
+    Digits are minutes, colon, two-digit seconds ("0:00" seen at its end
+    state). How a start value over 60 minutes is shown is not known.
+  basis: unknown
+  options:
+    - Minutes only, for example eighty minutes shown as 80:00.
+    - Hours, minutes and seconds, for example 1:20:00.
+- id: UI-TIMER-03
+  area: TIMER
+  kind: style
+  statement: Normal timer digit colour.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#1c1c1c"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-TIMER-04
+  area: TIMER
+  kind: behaviour
+  statement: When 5 minutes remain the digits turn red. This is stated to the student in the directions.
+  basis: documented
+  source: DOC-TIMING
+  options:
+    - Threshold 300 seconds, inclusive.
+- id: UI-TIMER-05
+  area: TIMER
+  kind: style
+  statement: >-
+    Exact red of the digits. The only capture is low resolution and anti-aliased;
+    it reads between a brick red and a crimson.
+  basis: unverified
+  source: CAP-ELIMINATOR
+  options:
+    - "#c0213e"
+    - "#cb4846"
+    - "#b82e3f"
+- id: UI-TIMER-06
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    At 5 minutes remaining the clock can no longer be hidden and a dismissible
+    message appears. A shortcut closes that message.
+  basis: documented
+  source: DOC-TOOLS
+  options:
+    - Same shortcut as hide/show (UI-HEAD-06) also closes the message.
+- id: UI-TIMER-07
+  area: TIMER
+  kind: text
+  statement: >-
+    The message's wording, position, styling and whether it blocks input are
+    not known. Write our own text, one or two short sentences.
+  basis: unknown
+  own_design: true
+  options:
+    - Toast anchored under the timer, dismissed by a close control.
+    - Modal banner over the content band, dismissed by a close control.
+- id: UI-TIMER-08
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    Hiding the clock does not pause it.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Hide is cosmetic only.
+- id: UI-TIMER-09
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    A pause control beside Hide exists only for approved accommodations; this
+    app omits it unless a later decision adds it.
+  basis: documented
+  source: DOC-TIMING
+  options:
+    - Omit.
+    - Add as an optional setting.
+
+# ------------------------------------------------------------------ QCOL
+- id: UI-QCOL-01
+  area: QCOL
+  kind: layout
+  statement: >-
+    A single-column question sits in a fixed-width column of 664 px, centred
+    on the page axis (reference frame x from 617 to 1280). The width is the
+    same in three different captures, so it does not scale with the window.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 664
+  unit: px
+  tolerance: 1
+- id: UI-QCOL-02
+  area: QCOL
+  kind: layout
+  statement: >-
+    Empty space between the bottom edge of the header separator and the top
+    of the question bar is 56 px.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 56
+  unit: px
+  tolerance: 2
+- id: UI-QCOL-03
+  area: QCOL
+  kind: layout
+  statement: >-
+    Column order top to bottom: question bar, bar separator, stem, answer
+    choices. The first stem line starts 19 px under the bar separator.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 19
+  unit: px
+  tolerance: 3
+- id: UI-QCOL-04
+  area: QCOL
+  kind: layout
+  statement: >-
+    Gap between the last stem line (including inline code chip) and the top of
+    the first choice box is 21 px.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 21
+  unit: px
+  tolerance: 4
+- id: UI-QCOL-05
+  area: QCOL
+  kind: style
+  statement: Stem text uses the reading face at the size and line pitch of UI-TYPE-09, left aligned, black on white, no hyphenation control recorded.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 22
+  unit: px
+  tolerance: 1
+- id: UI-QCOL-06
+  area: QCOL
+  kind: behaviour
+  statement: The column and everything in it scroll vertically with the content band when taller than it.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Content band scrolls, bar scrolls away.
+    - Question bar is sticky at the top of the band.
+- id: UI-QCOL-07
+  area: QCOL
+  kind: layout
+  statement: Behaviour of the fixed column when the window is narrower than 664 px plus margins is not known.
+  basis: unknown
+  options:
+    - Column shrinks to the window minus 32 px side padding.
+    - Page scrolls horizontally.
+
+# ------------------------------------------------------------------ QBAR
+- id: UI-QBAR-01
+  area: QBAR
+  kind: layout
+  statement: >-
+    The question bar spans the full 664 px column width, is 30 px tall and has a
+    light grey fill. It holds, left to right: the number box, the mark control,
+    and, right-aligned, the eliminator toggle.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [664, 30]
+  unit: px-wh
+  tolerance: 1
+- id: UI-QBAR-02
+  area: QBAR
+  kind: style
+  statement: Question bar fill.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#eeeeee"
+  unit: hex-rgb
+  tolerance: 3
+- id: UI-QBAR-03
+  area: QBAR
+  kind: layout
+  statement: >-
+    Number box is 26 by 30 px, flush with the left and top edges of the bar,
+    square corners, near-black fill, bold white numeral of about 18 px centred
+    in it. It shows the question's number within the section.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [26, 30]
+  unit: px-wh
+  tolerance: 1
+- id: UI-QBAR-04
+  area: QBAR
+  kind: control
+  label: Mark for Review
+  statement: >-
+    Outline bookmark icon (about 17 px wide, 21 px tall, notched bottom edge),
+    starting 16 px right of the number box, then the label in 14 px regular
+    text starting 10 px after the icon. Icon and label together are the
+    control.
+  states:
+    - name: unmarked
+      appearance: Outline bookmark in near-black; label regular weight.
+      basis: measured
+    - name: marked
+      appearance: Bookmark filled red (about #ab2335); label turns bold.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: measured
+    - name: hover
+      appearance: Not captured.
+      basis: unknown
+  activation: >-
+    Toggles the marked state of the current question. A marked question shows
+    a red flag in the navigator (UI-NAV-08) and on the review page.
+  shortcut:
+    windows: Ctrl+Alt+V
+    mac: Cmd+Shift+V
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [17, 21]
+  unit: px-wh
+  tolerance: 2
+- id: UI-QBAR-05
+  area: QBAR
+  kind: style
+  statement: Marked-state flag red, sampled from a low-resolution capture.
+  basis: measured
+  source: CAP-ELIMINATOR
+  viewport: reference_viewport
+  value: "#ab2335"
+  unit: hex-rgb
+  tolerance: 16
+- id: UI-QBAR-06
+  area: QBAR
+  kind: control
+  label: Option Eliminator
+  statement: >-
+    Square icon button at the right end of the bar, 28 wide by 26 tall, inset
+    9 px from the bar's right edge. Icon: the letters A B C crossed by a
+    diagonal slash.
+  states:
+    - name: "off"
+      appearance: Thin dark-grey border, small corner radius, icon in near-black on the bar grey.
+      basis: measured
+    - name: "on"
+      appearance: Solid blue-violet fill (about #4356a6) with a white icon.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+  activation: >-
+    Turns elimination mode on or off for the section. While on, every choice
+    shows its own cross-out control (UI-CHOICE-09).
+  shortcut:
+    windows: Ctrl+Alt+O (mode); Ctrl+Alt+1 to 5 eliminates choice A to E
+    mac: Cmd+Ctrl+O (mode); Cmd+Opt+1 to 5 eliminates choice A to E
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [28, 26]
+  unit: px-wh
+  tolerance: 2
+- id: UI-QBAR-07
+  area: QBAR
+  kind: behaviour
+  statement: >-
+    Eliminated choices are remembered per question and are restored when the
+    student navigates away and back. Whether the mode itself persists across
+    questions is not known.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Mode is global to the section, marks per question.
+    - Mode is per question.
+- id: UI-QBAR-08
+  area: QBAR
+  kind: behaviour
+  statement: >-
+    The marked state and the answer are saved the moment they change and
+    survive navigation within the section; marks do not carry into another
+    section.
+  basis: documented
+  source: DOC-TIMING
+  options:
+    - Persist immediately in local storage.
+- id: UI-QBAR-09
+  area: QBAR
+  kind: layout
+  statement: >-
+    The bar separator (UI-SEP-01) runs along the bottom edge of the bar, 1 px
+    below its last row.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 1
+  unit: px
+  tolerance: 1
+
+# ------------------------------------------------------------------ CHOICE
+- id: UI-CHOICE-01
+  area: CHOICE
+  kind: control
+  label: Answer choice
+  statement: >-
+    Each answer choice is one full-width box of 664 by 49 px (border-box) with
+    a 1 px border, white fill and rounded corners, holding a lettered badge
+    on the left and the answer text. Four choices (A to D) are shown.
+  states:
+    - name: idle
+      appearance: 1 px border in dark grey (about #464646), white fill, badge outlined.
+      basis: measured
+    - name: selected
+      appearance: Not captured. See UI-CHOICE-06.
+      basis: unknown
+    - name: hover
+      appearance: Not captured.
+      basis: unknown
+    - name: eliminated
+      appearance: See UI-CHOICE-09.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+  activation: Selects this choice as the answer; any previously selected choice is cleared.
+  shortcut:
+    windows: Ctrl+Shift+1 to 5 selects A to E
+    mac: Cmd+Ctrl+1 to 5 selects A to E
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [664, 49]
+  unit: px-wh
+  tolerance: 1
+- id: UI-CHOICE-02
+  area: CHOICE
+  kind: style
+  statement: Choice border colour (1 px).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#464646"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-CHOICE-03
+  area: CHOICE
+  kind: style
+  statement: >-
+    Corner radius. The straight top edge begins 8 px in from each corner, so
+    the radius is 8 px.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 8
+  unit: px
+  tolerance: 1
+- id: UI-CHOICE-04
+  area: CHOICE
+  kind: layout
+  statement: >-
+    Vertical gap between consecutive choice boxes is 16 px (box tops at
+    313, 377, 441, 505 in the reference frame).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 16
+  unit: px
+  tolerance: 1
+- id: UI-CHOICE-05
+  area: CHOICE
+  kind: layout
+  statement: >-
+    Letter badge is a circle 24 px across with a stroke of about 2 px in
+    near-black and a white fill, containing the capital letter (about 13 px,
+    medium weight) centred. It sits 13 px from the box's left edge and is
+    vertically centred. The answer text starts 58 px from the box's left edge.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 24
+  unit: px
+  tolerance: 1
+- id: UI-CHOICE-06
+  area: CHOICE
+  kind: style
+  statement: >-
+    Appearance of a selected choice is not in any official capture. The usual
+    remembered treatment is a heavier blue border and a blue-filled badge with
+    a white letter.
+  basis: unknown
+  options:
+    - 2 px blue border (#006abd) and badge filled blue with white letter.
+    - Light blue background tint on the whole box plus blue border.
+    - Badge filled near-black with white letter.
+- id: UI-CHOICE-07
+  area: CHOICE
+  kind: style
+  statement: Hover and pressed appearances of a choice are not known.
+  basis: unknown
+  options:
+    - No change.
+    - Fill #f5f5f5.
+    - Darker border.
+- id: UI-CHOICE-08
+  area: CHOICE
+  kind: behaviour
+  statement: >-
+    Choices are single-select: picking another choice replaces the selection.
+    Whether activating the already selected choice clears it is not known.
+  basis: unknown
+  options:
+    - Clicking the selected choice clears the answer.
+    - Clicking the selected choice does nothing.
+- id: UI-CHOICE-09
+  area: CHOICE
+  kind: control
+  label: Undo
+  statement: >-
+    While elimination mode is on, each choice row gets a control outside the
+    box on its right. Not eliminated: a small circled letter crossed by a
+    horizontal stroke (about 20 px). Eliminated: the box border, badge and
+    text turn light grey (about #bfbcbc), a 2 px near-black horizontal line
+    runs across the middle of the row from just left of the box to just right
+    of it, and the right-hand control becomes the bold underlined text Undo.
+  states:
+    - name: not-eliminated
+      appearance: Circled letter with a strike to the right of the box.
+      basis: measured
+    - name: eliminated
+      appearance: Greyed box, 2 px strike line, bold underlined Undo.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+  activation: >-
+    Eliminates the choice (circled letter) or restores it (Undo). Elimination
+    never selects or clears other choices.
+  basis: measured
+  source: CAP-ELIMINATOR
+  viewport: reference_viewport
+  value: 2
+  unit: px
+  tolerance: 1
+- id: UI-CHOICE-10
+  area: CHOICE
+  kind: behaviour
+  statement: >-
+    What happens when the student selects an eliminated choice, or eliminates
+    the selected one, is not known.
+  basis: unknown
+  options:
+    - Selecting an eliminated choice restores it; eliminating the selected choice clears the answer.
+    - Both actions are refused until Undo is used.
+- id: UI-CHOICE-11
+  area: CHOICE
+  kind: behaviour
+  statement: >-
+    Whether this exam has questions where two choices must be selected, and how
+    they would look (checkbox squares or the same lettered boxes), is not known.
+    One official shortcut note says the space bar selects in multi-select.
+  basis: unknown
+  options:
+    - Single-select only.
+    - Same lettered boxes, any number selectable, a prompt stating how many.
+- id: UI-CHOICE-12
+  area: CHOICE
+  kind: text
+  statement: >-
+    Choice text for code, commands and similar uses the code face on the grey
+    chip (UI-TYPE-03, UI-TYPE-04); ordinary prose uses the reading face.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#eeeeee"
+  unit: hex-rgb
+  tolerance: 4
+
+# ------------------------------------------------------------------ SPLIT
+- id: UI-SPLIT-01
+  area: SPLIT
+  kind: layout
+  statement: >-
+    Questions that belong to a set share a stimulus, so the screen needs a
+    layout with a stimulus pane and a question pane. Sets are 2, 3 or 4
+    questions long; other questions are single-column (UI-QCOL-01).
+  basis: documented
+  source: DOC-EXAM
+  options:
+    - Switch layouts per question based on whether it has a stimulus.
+- id: UI-SPLIT-02
+  area: SPLIT
+  kind: layout
+  statement: Stimulus pane on the left, question pane on the right.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Left stimulus, right question.
+    - Stimulus on top on narrow windows.
+- id: UI-SPLIT-03
+  area: SPLIT
+  kind: layout
+  statement: Width proportions of the two panes are not known.
+  basis: unknown
+  options:
+    - Equal halves, each holding a column no wider than 664 px, centred.
+    - Roughly 48 to 52 percent split.
+- id: UI-SPLIT-04
+  area: SPLIT
+  kind: behaviour
+  statement: >-
+    Whether the divider between the panes can be dragged, and its thickness,
+    colour and cursor, are not known.
+  basis: unknown
+  options:
+    - Fixed 4 px grey divider (#cccccc), not draggable.
+    - Draggable divider with a visible grip, pane minimum 30 percent.
+- id: UI-SPLIT-05
+  area: SPLIT
+  kind: behaviour
+  statement: Each pane scrolls independently inside the content band.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Independent scroll as stated.
+    - Whole band scrolls.
+- id: UI-SPLIT-06
+  area: SPLIT
+  kind: layout
+  statement: >-
+    The question pane carries the same bar, separator, stem and choices as
+    UI-QCOL-03 and UI-QBAR-01. Whether the bar repeats above the stimulus is not known.
+  basis: unknown
+  options:
+    - Bar only in the question pane.
+    - Bar spans both panes.
+- id: UI-SPLIT-07
+  area: SPLIT
+  kind: behaviour
+  statement: >-
+    The stimulus stays the same when moving between questions of one set and
+    changes when moving to a different set.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Same stimulus shown, scroll position kept.
+    - Stimulus reset to top on each question.
+- id: UI-SPLIT-08
+  area: SPLIT
+  kind: layout
+  statement: >-
+    Stimulus content mix (text, tables, code or log blocks) is part of the
+    question content, not of this spec; the pane needs to hold tables and long
+    preformatted text without page scrolling.
+  basis: unknown
+  options:
+    - Render tables as bordered HTML tables with the interface face.
+    - Render logs in the code face with line numbers.
+- id: UI-SPLIT-09
+  area: SPLIT
+  kind: behaviour
+  statement: Annotation by selection works on the stimulus as well as on the stem.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Works in both panes.
+    - Works only in the question pane.
+
+# ------------------------------------------------------------------ FOOT
+- id: UI-FOOT-01
+  area: FOOT
+  kind: layout
+  statement: >-
+    Footer has three zones: student name at the left, the question button at
+    the centre, navigation buttons at the right. Their centre line is 38 px
+    below the top edge of the footer separator.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 38
+  unit: px
+  tolerance: 3
+- id: UI-FOOT-02
+  area: FOOT
+  kind: text
+  statement: >-
+    The student's name, regular weight, about 19 to 20 px, in near-black, 33 px
+    from the left edge. It stays on every screen of the exam. The name text
+    is supplied at run time.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 33
+  unit: px
+  tolerance: 2
+  label: Student name
+- id: UI-FOOT-03
+  area: FOOT
+  kind: control
+  label: "Question N of M"
+  statement: >-
+    Black pill, 154 by 31 px, centred on the page axis, bold white label of
+    about 15 px followed by a chevron. N is the current question number and M
+    the number of questions in the section. The corner radius is about 6 px.
+  states:
+    - name: navigator-closed
+      appearance: Chevron points up.
+      basis: measured
+    - name: navigator-open
+      appearance: Chevron points down.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+    - name: on-review-page
+      appearance: Not shown or replaced; not captured.
+      basis: unknown
+  activation: Opens or closes the question navigator (UI-NAV-01).
+  shortcut:
+    windows: Ctrl+Alt+G
+    mac: Cmd+Ctrl+G
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [154, 31]
+  unit: px-wh
+  tolerance: 2
+- id: UI-FOOT-04
+  area: FOOT
+  kind: control
+  label: Next
+  statement: >-
+    Solid blue pill (about #006abd), 74 by 38 px, fully rounded, bold white
+    label of about 15 px, its right edge 44 px from the right window edge.
+  states:
+    - name: enabled
+      appearance: Solid blue, white label.
+      basis: measured
+    - name: disabled
+      appearance: Not captured on this screen.
+      basis: unknown
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+  activation: >-
+    Moves to the next question; on the last question moves to the review page
+    (UI-REVIEW-01).
+  shortcut:
+    windows: Ctrl+Alt+X
+    mac: Cmd+Ctrl+X
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: [74, 38]
+  unit: px-wh
+  tolerance: 2
+- id: UI-FOOT-05
+  area: FOOT
+  kind: style
+  statement: Fill of the Next pill, also the accent for links, the review-page button and the Save button.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#006abd"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-FOOT-06
+  area: FOOT
+  kind: control
+  label: Back
+  statement: >-
+    A pill identical in style to Next placed to its left. It is absent on the
+    first question (only Next shows there). The gap between the two pills is
+    not measured.
+  states:
+    - name: present
+      appearance: Same blue pill as Next, label Back.
+      basis: unverified
+    - name: first-question
+      appearance: Not rendered.
+      basis: measured
+  activation: Moves to the previous question.
+  shortcut:
+    windows: Ctrl+Alt+B
+    mac: Cmd+Ctrl+B
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 1
+  unit: count
+  tolerance: 0
+- id: UI-FOOT-07
+  area: FOOT
+  kind: layout
+  statement: >-
+    The question pill's centre sits on the same vertical axis as the question
+    column (reference frame x = 948.5).
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 948.5
+  unit: px
+  tolerance: 2
+- id: UI-FOOT-08
+  area: FOOT
+  kind: behaviour
+  statement: >-
+    Moving between questions within the section is free in both directions
+    until the clock reaches zero.
+  basis: documented
+  source: DOC-TIMING
+  options:
+    - Back and Next plus the navigator, no restriction.
+
+# ------------------------------------------------------------------ NAV
+- id: UI-NAV-01
+  area: NAV
+  kind: layout
+  statement: >-
+    The navigator is a white popup opening above the question pill, centred
+    on it, its lower edge resting on the footer separator, with a small
+    downward-pointing caret under the popup toward the pill.
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: 3
+  unit: px
+  tolerance: 3
+- id: UI-NAV-02
+  area: NAV
+  kind: layout
+  statement: >-
+    Popup size is about 492 by 296 px for 17 questions, with about 24 px of
+    padding. A soft shadow about 7 px wide fades out around it; the corner
+    radius is about 8 px.
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: [492, 296]
+  unit: px-wh
+  tolerance: 4
+- id: UI-NAV-03
+  area: NAV
+  kind: text
+  statement: >-
+    Title row: the text "Section I Questions" (section name plus the word
+    Questions) in bold, about 18 px, centred; a close icon about 10 px wide at
+    the right end.
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: 18
+  unit: px
+  tolerance: 2
+  label: "Section I Questions"
+- id: UI-NAV-04
+  area: NAV
+  kind: control
+  label: Close
+  statement: An icon-only cross at the right end of the title row.
+  states:
+    - name: idle
+      appearance: Dark cross glyph, no border.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+  activation: Closes the popup and returns focus to the question pill.
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: 10
+  unit: px
+  tolerance: 2
+- id: UI-NAV-05
+  area: NAV
+  kind: style
+  statement: Hairline dividers (1 px) sit under the title row and under the legend row.
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: "#a9a9a9"
+  unit: hex-rgb
+  tolerance: 6
+- id: UI-NAV-06
+  area: NAV
+  kind: text
+  statement: >-
+    A centred legend row of three entries, each an icon plus a label of about
+    14 px: Current (a map-pin outline), Unanswered (a small dashed square) and
+    For Review (a filled red flag).
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: 3
+  unit: count
+  tolerance: 0
+  label: "Current, Unanswered, For Review"
+- id: UI-NAV-07
+  area: NAV
+  kind: control
+  label: Question number cell
+  statement: >-
+    Grid of numbered cells 1 to M, ten per row, left aligned. Each cell is 29
+    by 29 px with a 1 px dashed dark border and a bold blue (about #006abd)
+    number of about 20 px; horizontal centre-to-centre pitch is 45 px and
+    vertical pitch 53 px. For 60 questions this is six rows.
+  states:
+    - name: unanswered
+      appearance: Dashed border, blue number, white fill.
+      basis: measured
+    - name: current
+      appearance: Blue number underlined and a map-pin glyph about 17 px tall just above the cell.
+      basis: measured
+    - name: answered
+      appearance: See UI-NAV-09.
+      basis: unknown
+    - name: marked-for-review
+      appearance: See UI-NAV-08.
+      basis: unverified
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+  activation: Jumps to that question and closes the popup.
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: [29, 29]
+  unit: px-wh
+  tolerance: 1
+- id: UI-NAV-08
+  area: NAV
+  kind: style
+  statement: >-
+    A marked question shows a small solid red flag (about #bf2b3f) attached to
+    the cell's top-right corner. The red is measured on the legend icon; the
+    in-cell placement is not seen in an official capture.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Flag overlapping the top-right corner, about 16 px.
+    - Flag replacing the pin position above the cell.
+- id: UI-NAV-09
+  area: NAV
+  kind: style
+  statement: >-
+    Fill and number colour of an answered cell in this application are not
+    captured. A different official capture (low resolution, another exam
+    family) shows solid dark-blue squares with white numbers on the review page.
+  basis: unknown
+  options:
+    - Solid blue fill (#006abd), white number, no dashed border.
+    - Solid indigo fill (about #3a4fa8), white number, no dashed border.
+- id: UI-NAV-10
+  area: NAV
+  kind: control
+  label: Go to Review Page
+  statement: >-
+    Outlined pill centred under the grid, 156 by 32 px, fully rounded, 1 px
+    blue (#006abd) border, blue bold label of about 14 px, white fill.
+  states:
+    - name: idle
+      appearance: Outlined as described.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+    - name: hover
+      appearance: Not captured.
+      basis: unknown
+  activation: Closes the popup and opens the review page (UI-REVIEW-01).
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: [156, 32]
+  unit: px-wh
+  tolerance: 2
+- id: UI-NAV-11
+  area: NAV
+  kind: behaviour
+  statement: Pressing outside the popup, or pressing the close control, closes it.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Click outside and the close control both close.
+    - Only the close control and the question pill close it.
+- id: UI-NAV-12
+  area: NAV
+  kind: layout
+  statement: >-
+    How the popup grows for a 60-question section (six rows of ten), and how
+    question sets are grouped in the grid, are not known.
+  basis: unknown
+  options:
+    - Popup height grows by 53 px per extra row; sets are not grouped.
+    - Popup scrolls internally above a maximum height.
+    - Cells of one set are bracketed by a thin label.
+
+# ------------------------------------------------------------------ REVIEW
+- id: UI-REVIEW-01
+  area: REVIEW
+  kind: behaviour
+  statement: >-
+    The review page is reached by Next on the last question, or by the
+    navigator's Go to Review Page control. It replaces the question area; the
+    header and footer stay.
+  basis: documented
+  source: DOC-TIMING
+  options:
+    - Same chrome, content band replaced.
+- id: UI-REVIEW-02
+  area: REVIEW
+  kind: text
+  statement: Centred page title "Check Your Work", regular weight, about 28 px.
+  basis: unverified
+  source: CAP-REVIEW
+  label: Check Your Work
+  options:
+    - 28 px regular, centred over the card.
+    - 24 px medium.
+- id: UI-REVIEW-03
+  area: REVIEW
+  kind: text
+  statement: >-
+    A centred guidance paragraph of about two sentences (roughly 25 words)
+    under the title. Purpose: prompt the student to use leftover time to
+    check the section, pointing at marked and unanswered questions as the
+    places to go back to. Write our own. The wording used in this exam is not
+    known.
+  basis: unknown
+  own_design: true
+  options:
+    - Own two-sentence paragraph.
+    - Own one-sentence paragraph.
+- id: UI-REVIEW-04
+  area: REVIEW
+  kind: layout
+  statement: >-
+    Below the paragraph a white card with rounded corners and a soft shadow
+    holds a bold heading in the same pattern as the navigator title, a legend
+    (Unanswered, For Review) at the right of that heading and the full grid of
+    question cells.
+  basis: unverified
+  source: CAP-REVIEW
+  options:
+    - Reuse the navigator grid component at the same cell size.
+    - Larger cells (about 36 px).
+- id: UI-REVIEW-05
+  area: REVIEW
+  kind: control
+  label: Question number cell
+  statement: Review-page grid cell; same states as UI-NAV-07.
+  states:
+    - name: unanswered
+      appearance: As UI-NAV-07.
+      basis: unverified
+    - name: answered
+      appearance: See UI-NAV-09.
+      basis: unknown
+    - name: marked-for-review
+      appearance: Red flag, see UI-NAV-08.
+      basis: unverified
+  activation: Jumps to that question and leaves the review page.
+  basis: unverified
+  source: CAP-REVIEW
+  options:
+    - Cells are buttons that open the question.
+- id: UI-REVIEW-06
+  area: REVIEW
+  kind: control
+  label: Next
+  statement: >-
+    State of the Next control on the review page. Standard-time students
+    cannot end a timed section early; the break and early-skip rules live in the
+    flow specification.
+  states:
+    - name: standard-time
+      appearance: Not captured (hidden, disabled or enabled).
+      basis: unknown
+    - name: practice-mode
+      appearance: Enabled; behaviour is a flow decision.
+      basis: unknown
+  activation: Leaves the section subject to the flow specification.
+  basis: unknown
+  options:
+    - Hidden until the clock ends.
+    - Disabled grey pill.
+    - Enabled with a confirmation (practice mode).
+- id: UI-REVIEW-07
+  area: REVIEW
+  kind: layout
+  statement: >-
+    On the review page the question pill in the footer is hidden or replaced;
+    Back remains.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Pill hidden, Back and Next remain.
+    - Pill remains and re-opens the navigator.
+
+# ------------------------------------------------------------------ DIR
+- id: UI-DIR-01
+  area: DIR
+  kind: layout
+  statement: >-
+    A white panel drops down from the directions control with a small upward
+    caret toward it. Its left edge is 38 px from the window's left edge, its
+    top sits just under the header separator and it is 862 by 593 px.
+  basis: measured
+  source: CAP-DIRECTIONS
+  viewport: reference_viewport
+  value: [862, 593]
+  unit: px-wh
+  tolerance: 4
+- id: UI-DIR-02
+  area: DIR
+  kind: style
+  statement: >-
+    While the panel is open a flat dim covers the content band and the footer
+    but not the header. White becomes about #b3b3b3, which is a 30 percent
+    black scrim.
+  basis: measured
+  source: CAP-DIRECTIONS
+  viewport: reference_viewport
+  value: "#b3b3b3"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-DIR-03
+  area: DIR
+  kind: text
+  statement: >-
+    Panel body is a lead paragraph plus four short paragraphs, roughly 150 to
+    200 words, in the reading face at about 16 px with 24 px line pitch and 30
+    px between paragraphs; a few phrases are bold. Purpose: orient the
+    student on section length and question count, answer format, freedom to
+    move between questions, scratch-paper policy and the red-clock rule.
+    Write our own.
+  basis: measured
+  source: CAP-DIRECTIONS
+  viewport: reference_viewport
+  value: 24
+  unit: px
+  tolerance: 1
+  own_design: true
+- id: UI-DIR-04
+  area: DIR
+  kind: control
+  label: Close
+  statement: >-
+    Yellow pill at the bottom right of the panel, 84 by 39 px, bold black
+    label of about 14 px, 30 px from the panel's right edge.
+  states:
+    - name: idle
+      appearance: Solid yellow (about #ffd832), black label.
+      basis: measured
+    - name: keyboard-focus
+      appearance: Focus ring per UI-FOCUS-01.
+      basis: unknown
+    - name: hover
+      appearance: Not captured.
+      basis: unknown
+  activation: Closes the panel, removes the dim and restores the chevron to its downward state.
+  basis: measured
+  source: CAP-DIRECTIONS
+  viewport: reference_viewport
+  value: [84, 39]
+  unit: px-wh
+  tolerance: 2
+- id: UI-DIR-05
+  area: DIR
+  kind: layout
+  statement: >-
+    The text area of the panel is a scrollable region that carries the focus
+    ring (UI-FOCUS-01) while it is the focused element; the Close row sits
+    beneath it, outside the ring.
+  basis: measured
+  source: CAP-DIRECTIONS
+  viewport: reference_viewport
+  value: 2
+  unit: px
+  tolerance: 1
+- id: UI-DIR-06
+  area: DIR
+  kind: behaviour
+  statement: >-
+    Whether a directions screen appears automatically before the first
+    question of a section, and its layout if so, is not known.
+  basis: unknown
+  options:
+    - A full screen with the directions text and a primary button before question 1.
+    - The panel opens by itself at section start.
+    - Nothing opens by itself; the student presses the Directions control.
+- id: UI-DIR-07
+  area: DIR
+  kind: behaviour
+  statement: >-
+    Whether pressing the scrim, pressing Escape or other header controls
+    closes the panel, and whether header controls stay operable, is not known.
+  basis: unknown
+  options:
+    - Only Close and the Directions control close it.
+    - Scrim press and Escape also close it.
+
+# ------------------------------------------------------------------ FOCUS
+- id: UI-FOCUS-01
+  area: FOCUS
+  kind: style
+  statement: >-
+    Keyboard focus is shown as a 2 px purple-blue outline with a small corner
+    radius around the focused control or region.
+  basis: measured
+  source: CAP-DIRECTIONS
+  viewport: reference_viewport
+  value: "#6a6fab"
+  unit: hex-rgb
+  tolerance: 8
+- id: UI-FOCUS-02
+  area: FOCUS
+  kind: style
+  statement: >-
+    The ring around the more button in the question-screen capture reads
+    lighter than the one in the directions capture.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: "#9095d1"
+  unit: hex-rgb
+  tolerance: 8
+- id: UI-FOCUS-03
+  area: FOCUS
+  kind: behaviour
+  statement: >-
+    A shortcut moves focus between the three regions (header, content band,
+    footer) and back.
+  basis: documented
+  source: DOC-SHORTCUTS
+  shortcut:
+    windows: F6 and Shift+F6
+    mac: F6 and Shift+F6
+  options:
+    - Region cycling with F6 as documented.
+- id: UI-FOCUS-04
+  area: FOCUS
+  kind: behaviour
+  statement: >-
+    Whether the ring appears for pointer presses as well as keyboard focus is
+    not known.
+  basis: unknown
+  options:
+    - Keyboard-only (focus-visible).
+    - On any focus.
+
+# ------------------------------------------------------------------ SEP
+- id: UI-SEP-01
+  area: SEP
+  kind: graphic
+  statement: >-
+    A decorative multicolour dashed separator, 2 px thick, runs the full width
+    of its container in three places: directly under the header, directly
+    above the footer, and along the bottom of the question bar (664 px wide).
+    Its function is to mark the boundary between those regions.
+  basis: measured
+  source: CAP-QUESTION
+  viewport: reference_viewport
+  value: 2
+  unit: px
+  tolerance: 0
+- id: UI-SEP-02
+  area: SEP
+  kind: graphic
+  statement: >-
+    Under project ruling R2 the app draws its own multicolour dashed
+    separator with its own colour sequence and its own dash rhythm, in the same
+    three places and with the same function. The reference's colours and rhythm
+    are deliberately not recorded in this specification.
+  basis: documented
+  source: RULING-R2
+  own_design: true
+  options:
+    - Own palette of at least three hues, own dash and gap lengths, same 2 px thickness.
+- id: UI-FOCUS-05
+  area: FOCUS
+  kind: style
+  statement: >-
+    Hover appearance of header tool buttons, the directions toggle, the hide
+    pill, bar controls, footer pills, navigator cells and panel buttons is not
+    in any capture except one hovered row of the more menu (light grey row
+    fill, underlined label).
+  basis: unknown
+  options:
+    - Light grey fill (#f0f0f0) on text-like controls and underline on labels.
+    - No hover change.
