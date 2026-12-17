@@ -132,6 +132,8 @@ test('each native build gets the locked compiler and only the render inputs need
   const app = parse(readFileSync(new URL('../../../.github/workflows/app.yml', import.meta.url), 'utf8'));
   const shared = 'bash .github/render-release.sh';
   assert.ok(commands(app.jobs.app).includes(shared));
+  const sweep = parse(readFileSync(new URL('../../../.github/workflows/app-sweep.yml', import.meta.url), 'utf8'));
+  assert.ok(commands(sweep.jobs.sweep).includes(shared));
   assert.ok(commands(inputs).includes('pnpm install --frozen-lockfile'));
   assert.ok(commands(inputs).includes(shared));
   const upload = inputs.steps.at(-1);
