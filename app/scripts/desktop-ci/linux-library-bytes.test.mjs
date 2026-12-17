@@ -112,6 +112,13 @@ function fakeHost(packages) {
       const bytes = this.members.get(listed) ?? item.bytes;
       return { bytes, mode: 0o644, version: '1', architecture: 'amd64', deb: pkg + '.deb', origin: { source: pkg } };
     },
+    bound: [],
+    unbound: new Set(),
+    binding(pkg) {
+      this.bound.push(pkg);
+      if (this.unbound.has(pkg)) throw new Error(pkg + ' 1 amd64 is not in a signed Ubuntu index');
+      return { version: '1', architecture: 'amd64', origin: { source: pkg + '-source', sourceVersion: '1' } };
+    },
   };
 }
 
@@ -224,10 +231,10 @@ test('links resolve only inside the tree, through real directories, without long
   assert.throws(() => resolveLink(entries, 'viaLink'), /through a non-directory|dangling/);
 });
 
-function tiffTree(root, { extraJbigUser = false, onlyLoaderNeedsGdk = false, extraJpegUser = false } = {}) {
+function tiffTree(root, { extraJbigUser = false, onlyLoaderNeedsGdk = false, extraJpegUser = false, pngNeeds = [] } = {}) {
   const loader = makeElf({ needed: ['libtiff.so.5', 'libgdk_pixbuf-2.0.so.0'], buildId: '01'.repeat(20) });
   const png = makeElf({
-    needed: [...(onlyLoaderNeedsGdk ? [] : ['libgdk_pixbuf-2.0.so.0']), ...(extraJpegUser ? ['libjpeg.so.8'] : [])],
+    needed: [...(onlyLoaderNeedsGdk ? [] : ['libgdk_pixbuf-2.0.so.0']), ...(extraJpegUser ? ['libjpeg.so.8'] : []), ...pngNeeds],
     buildId: '06'.repeat(20),
   });
   const tiff = makeElf({ needed: ['libjbig.so.0', 'libjpeg.so.8'], buildId: '02'.repeat(20) });
@@ -281,6 +288,63 @@ test('omitting the TIFF loader removes libtiff, jbigkit and their notices and ke
   assert.ok(!host.downloads.includes('libjbig0') && !host.downloads.includes('libtiff5'), 'no jbigkit package is fetched');
   const cache = readFileSync(join(root, LOADER_CACHE), 'utf8');
   assert.ok(!cache.includes('tiff') && cache.includes('"libpixbufloader-png.so"'));
+  // Every omitted package file keeps its actual owner, bound without a download.
+  assert.deepEqual(Object.fromEntries(Object.entries(report.omission.files).map(([name, item]) => [name, item.package])), {
+    [TIFF_LOADER]: 'libgdk-pixbuf-2.0-0', 'usr/lib/libjbig.so.0': 'libjbig0', 'usr/lib/libtiff.so.5': 'libtiff5',
+    'usr/share/doc/libjbig0/copyright': 'libjbig0', 'usr/share/doc/libtiff5/copyright': 'libtiff5',
+  });
+  assert.equal(report.omission.files['usr/lib/libtiff.so.5'].source, 'libtiff5-source');
+  assert.equal(report.omission.files['usr/lib/libtiff.so.5'].member, lib + 'libtiff.so.5.7.0');
+  assert.equal(report.omission.files['usr/lib/libtiff.so.5'].bundled,
+    sha256(makeElf({ needed: ['libjbig.so.0', 'libjpeg.so.8'], buildId: '02'.repeat(20) })));
+});
+
+test('an omitted package that is not in a signed index stops the run before anything changes', posixOnly, t => {
+  const root = scratch(t);
+  const host = tiffTree(root);
+  host.unbound.add('libjbig0');
+  const { problems } = restoreTree(root, host);
+  assert.ok(problems.some(problem => problem.includes('libjbig0 1 amd64 is not in a signed Ubuntu index')), problems.join('\n'));
+  assert.ok(existsSync(join(root, TIFF_LOADER)) && existsSync(join(root, 'usr/lib/libjbig.so.0')), 'nothing may be removed');
+  assert.match(readFileSync(join(root, LOADER_CACHE), 'utf8'), /tiff/);
+});
+
+// Regressions for the independent review of 0ed2a0f: a library can be needed
+// by the name of a link to it, which goes with it.
+test('a kept library that needs a removed link name stops the omission', posixOnly, async t => {
+  await t.test('on the bundler bytes', t => {
+    const root = scratch(t);
+    const host = tiffTree(root, { pngNeeds: ['libtiff-alias.so'] });
+    // Found through LD_LIBRARY_PATH's usr/lib/x86_64-linux-gnu, not usr/lib.
+    mkdirSync(join(root, 'usr/lib/x86_64-linux-gnu'));
+    symlinkSync('../libtiff.so.5', join(root, 'usr/lib/x86_64-linux-gnu/libtiff-alias.so'));
+    const { problems } = restoreTree(root, host);
+    assert.ok(problems.some(problem => problem.includes(TIFF_LOADER.replace('tiff', 'png') + ' still needs removed libtiff-alias.so')),
+      problems.join('\n'));
+    assert.ok(existsSync(join(root, 'usr/lib/libtiff.so.5')) && existsSync(join(root, 'usr/lib/libjbig.so.0')));
+    assert.deepEqual(host.downloads, [], 'nothing is fetched for a failed plan');
+  });
+  await t.test('on the package bytes', t => {
+    const root = scratch(t);
+    const host = tiffTree(root);
+    mkdirSync(join(root, 'usr/lib/x86_64-linux-gnu'));
+    symlinkSync('../libtiff.so.5', join(root, 'usr/lib/x86_64-linux-gnu/libtiff-alias.so'));
+    // The bundled PNG loader does not need it; its package member does.
+    const member = makeElf({ needed: ['libgdk_pixbuf-2.0.so.0', 'libtiff-alias.so'], buildId: '06'.repeat(20) });
+    host.members.set(lib + 'gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so', member);
+    const { problems } = restoreTree(root, host);
+    assert.ok(problems.some(problem => problem.includes('still needs removed libtiff-alias.so in its package bytes')), problems.join('\n'));
+    assert.ok(existsSync(join(root, 'usr/lib/libtiff.so.5')) && !readFileSync(join(root, TIFF_LOADER.replace('tiff', 'png'))).equals(member));
+  });
+  await t.test('a link directly under usr/lib keeps its library', t => {
+    const root = scratch(t);
+    // Needed only by the alias name: the closure must see the link's file.
+    const host = tiffTree(root, { pngNeeds: ['libjbig-alias.so'] });
+    symlinkSync('libjbig.so.0', join(root, 'usr/lib/libjbig-alias.so'));
+    const { problems } = restoreTree(root, host);
+    assert.ok(problems.some(problem => problem.includes('jbigkit file remains: usr/lib/libjbig.so.0')), problems.join('\n'));
+    assert.ok(existsSync(join(root, TIFF_LOADER)));
+  });
 });
 
 test('jbigkit still reachable from another library fails the omission', posixOnly, t => {
@@ -472,7 +536,8 @@ test('the finished tree is audited against the report', posixOnly, async t => {
 // The redirect, compiled from apcy-webkit-paths.c and exercised with the C
 // fixtures in redirect-fixtures/: a parent that has the redirect as its first
 // DT_NEEDED entry and no LD_PRELOAD, a helper and a module, each built once as
-// the host copy and once as the AppDir copy.
+// the host copy and once as the AppDir copy. The AppDir helper needs a library
+// that only the AppDir's usr/lib has and carries no RUNPATH.
 
 const compiler = process.platform === 'linux' && spawnSync('cc', ['--version']).status === 0;
 const fixture = name => fileURLToPath(new URL('./redirect-fixtures/' + name, import.meta.url));
@@ -481,13 +546,19 @@ function redirectTree(base) {
   const prefix = join(base, 'host', 'webkit2gtk-4.1');
   const root = join(base, 'appdir');
   const cc = (...args) => execFileSync('cc', ['-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', ...args], { stdio: 'inherit' });
-  for (const [dir, origin] of [[prefix, 'host'], [join(root, prefix), 'appdir'], [prefix + '-other', 'sibling']]) {
-    mkdirSync(join(dir, 'injected-bundle'), { recursive: true });
-    cc('-DORIGIN="' + origin + '"', '-o', join(dir, 'helper'), fixture('helper.c'), '-ldl');
-    cc('-DORIGIN="' + origin + '"', '-shared', '-fPIC', '-o', join(dir, 'injected-bundle/module.so'), fixture('module.c'));
-  }
   mkdirSync(join(root, 'usr/lib'), { recursive: true });
   mkdirSync(join(root, 'usr/bin'), { recursive: true });
+  cc('-shared', '-fPIC', '-Wl,-soname,libapcy-fixture-dep.so', '-o', join(root, 'usr/lib/libapcy-fixture-dep.so'),
+    fixture('dependency.c'));
+  for (const [dir, origin] of [[prefix, 'host'], [join(root, prefix), 'appdir'], [prefix + '-other', 'sibling']]) {
+    mkdirSync(join(dir, 'injected-bundle'), { recursive: true });
+    const dependency = origin === 'appdir'
+      ? ['-DDEP', '-Wl,--no-as-needed', '-L' + join(root, 'usr/lib'), '-l:libapcy-fixture-dep.so'] : [];
+    cc('-DORIGIN="' + origin + '"', '-o', join(dir, 'helper'), fixture('helper.c'), ...dependency, '-ldl');
+    cc('-DORIGIN="' + origin + '"', '-shared', '-fPIC', '-o', join(dir, 'injected-bundle/module.so'), fixture('module.c'));
+  }
+  const appdirHelper = elf(readFileSync(join(root, prefix, 'helper')));
+  assert.ok(appdirHelper.needed.includes('libapcy-fixture-dep.so') && !appdirHelper.runpath, 'the AppDir helper needs its AppDir library');
   const work = join(base, 'work');
   mkdirSync(work);
   buildShim(join(root, 'usr/lib', SHIM), { prefix, work });
@@ -509,25 +580,53 @@ test('the WebKit redirect runs only AppDir helpers and modules and never falls b
   const module = join(prefix, 'injected-bundle/module.so');
   // No LD_PRELOAD and no LD_LIBRARY_PATH anywhere: the parent loads the
   // redirect through DT_NEEDED and starts children with a clean environment.
+  // The AppDir helper then finds its dependency only through the
+  // LD_LIBRARY_PATH the redirect gives it.
   const run = (appdir, ...args) => spawnSync(join(appdir, 'usr/bin/parent'), args, {
     encoding: 'utf8', env: { PATH: '/usr/bin:/bin' },
   });
-  const appdirRun = 'helper appdir preload=' + shim + ' libpath=(none)\nmodule appdir\nexit 0\n';
+  const inheriting = (value, appdir, ...args) => spawnSync(join(appdir, 'usr/bin/parent'), args, {
+    encoding: 'utf8', env: { PATH: '/usr/bin:/bin', FIXTURE_CHILD_LIBPATH: value },
+  });
+  const appdirRun = 'helper appdir preload=' + shim + ' libpath=' + join(root, 'usr/lib') + ' dep=appdir\nmodule appdir\nexit 0\n';
+  const calls = ['spawn', 'spawnp', 'execve', 'execv', 'execvp', 'execvpe'];
 
-  for (const how of ['spawn', 'spawnp', 'execve', 'execv', 'execvpe']) {
+  for (const how of calls) {
     await t.test('through ' + how, () => {
       const result = run(root, how, helper, module);
       assert.equal(result.stdout, appdirRun, result.stderr);
     });
   }
+  await t.test('an inherited LD_LIBRARY_PATH follows the AppDir library directory', () => {
+    for (const how of calls) {
+      const result = inheriting('/inherited/a:/inherited/b', root, how, helper, module);
+      assert.equal(result.stdout, appdirRun.replace(' dep=', ':/inherited/a:/inherited/b dep='), how + '\n' + result.stderr);
+    }
+  });
   await t.test('from eight threads at once', () => {
     const result = run(root, 'threads', helper, module);
     const lines = text => text.split('\n').filter(Boolean).sort();
     assert.deepEqual(lines(result.stdout), lines(appdirRun.repeat(8)), result.stderr);
   });
-  await t.test('other paths pass through without the preload', () => {
-    const result = run(root, 'spawn', join(prefix + '-other', 'helper'), join(prefix + '-other', 'injected-bundle/module.so'));
-    assert.equal(result.stdout, 'helper sibling preload=(none) libpath=(none)\nmodule sibling\nexit 0\n');
+  await t.test('other paths pass through with their environment unchanged', () => {
+    const other = [join(prefix + '-other', 'helper'), join(prefix + '-other', 'injected-bundle/module.so')];
+    for (const how of calls) {
+      assert.equal(run(root, how, ...other).stdout, 'helper sibling preload=(none) libpath=(none) dep=none\nmodule sibling\nexit 0\n', how);
+      assert.equal(inheriting('/inherited', root, how, ...other).stdout,
+        'helper sibling preload=(none) libpath=/inherited dep=none\nmodule sibling\nexit 0\n', how);
+    }
+  });
+  await t.test('libc execvpe still runs a script without #! through the shell', () => {
+    // glibc's execvpe and execvp retry a file that fails with ENOEXEC as a
+    // /bin/sh script. Outside the WebKit directory that must not change.
+    const script = join(base, 'no-interpreter');
+    writeFileSync(script, 'echo "script ran as $0"\n', { mode: 0o755 });
+    for (const how of ['execvpe', 'execvp']) {
+      const result = run(root, how, script);
+      assert.equal(result.stdout, 'script ran as ' + script + '\nexit 0\n', how + '\n' + result.stderr);
+    }
+    // execve never did this and still does not.
+    assert.equal(run(root, 'execve', script).stdout, 'error Exec format error\nexit 127\n');
   });
   await t.test('a non-canonical helper path is refused', () => {
     // Inside the AppDir this climbs back out to the host helper.
@@ -538,27 +637,36 @@ test('the WebKit redirect runs only AppDir helpers and modules and never falls b
       assert.match(result.stderr, /refusing .*not canonical/);
     }
   });
+  await t.test('an AppDir path the loader would split or expand disables the redirect', () => {
+    // LD_PRELOAD splits on spaces and colons and LD_LIBRARY_PATH on colons and
+    // semicolons. Both expand $ORIGIN, $LIB and $PLATFORM, which could name a
+    // host directory, so the helper would load host modules.
+    for (const name of ['app dir', 'app:dir', 'app;dir', 'app\tdir', 'app$ORIGIN', 'app${ORIGIN}', 'app$LIB', 'app$PLATFORM', 'app$']) {
+      const unsafe = join(base, name);
+      cpSync(root, unsafe, { recursive: true, verbatimSymlinks: true });
+      for (const how of calls) {
+        const result = run(unsafe, how, helper, module);
+        const exit = how.startsWith('spawn') ? '' : 'exit 127\n';
+        assert.equal(result.stdout, 'error No such file or directory\n' + exit, JSON.stringify(name) + ' ' + how);
+        assert.match(result.stderr, /contains a space, colon, semicolon, tab, newline or '\$'/);
+      }
+      rmSync(unsafe, { recursive: true });
+    }
+  });
   await t.test('a missing AppDir module reports a real dlerror and never opens the host copy', () => {
     rmSync(join(root, prefix, 'injected-bundle/module.so'));
     const result = run(root, 'spawn', helper, module);
-    assert.equal(result.stdout, 'helper appdir preload=' + shim + ' libpath=(none)\ndlerror ' + join(root, module)
-      + ': cannot open shared object file: No such file or directory\nexit 3\n');
+    assert.equal(result.stdout, 'helper appdir preload=' + shim + ' libpath=' + join(root, 'usr/lib') + ' dep=appdir\ndlerror '
+      + join(root, module) + ': cannot open shared object file: No such file or directory\nexit 3\n');
   });
   await t.test('a missing AppDir helper fails and never runs the host copy', () => {
     rmSync(join(root, prefix, 'helper'));
-    for (const how of ['spawn', 'execve', 'execv']) {
+    for (const how of calls) {
       const result = run(root, how, helper);
-      const exit = how === 'spawn' ? '' : 'exit 127\n'; // the forked child reports, then exits
+      const exit = how.startsWith('spawn') ? '' : 'exit 127\n'; // the forked child reports, then exits
       assert.equal(result.stdout, 'error No such file or directory\n' + exit, how + '\n' + result.stderr);
       assert.match(result.stderr, /refusing /);
     }
-  });
-  await t.test('an AppDir path LD_PRELOAD cannot carry disables the redirect', () => {
-    const spaced = join(base, 'app dir');
-    cpSync(root, spaced, { recursive: true, verbatimSymlinks: true });
-    const result = run(spaced, 'spawn', helper, module);
-    assert.equal(result.stdout, 'error No such file or directory\n');
-    assert.match(result.stderr, /contains a space/);
   });
 });
 

@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { gzipSync } from 'node:zlib';
-import { addBinaries, addSources, bindDeb, loadIndexes, paragraphs, parseRelease, reconcileManifest } from './ubuntu-index.mjs';
+import {
+  addBinaries, addSources, bindDeb, bindPackage, loadIndexes, paragraphs, parseRelease, provenanceManifest, readCacheEntry,
+  reconcileManifest, writeCacheEntry,
+} from './ubuntu-index.mjs';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const hash = text => sha256(Buffer.from(text));
@@ -74,6 +77,19 @@ test('a .deb binds to its index entry and its signed source descriptor', () => {
   // A Source field without a version names the binary version.
   const common = bindDeb(index, { name: 'foo-common', version: '1.0-1', architecture: 'all', sha256: hash('common'), size: 9 });
   assert.equal(common.source + ' ' + common.sourceVersion, 'foo 1.0-1');
+});
+
+test('a package that is not downloaded binds by name, version and architecture alone', () => {
+  const index = memoryIndex();
+  const bound = bindPackage(index, { name: 'libfoo1', version: '1.0-1ubuntu0.1', architecture: 'amd64' });
+  assert.equal(bound.source + ' ' + bound.sourceVersion, 'foo 1.0-1');
+  assert.equal(bound.dsc.sha256, hash('dsc'));
+  assert.throws(() => bindPackage(index, { name: 'libfoo1', version: '1.0-2', architecture: 'amd64' }), /not in a signed Ubuntu index/);
+  assert.throws(() => bindPackage(index, { name: 'libbogus1', version: '1.0-1ubuntu0.1', architecture: 'amd64' }),
+    /not in a signed Ubuntu index/);
+  // Two signed entries for the same package that disagree on the source.
+  addBinaries(index.binaries, packages.replace('Source: foo (1.0-1)', 'Source: bar (1.0-1)'), { suite: 'jammy-security', component: 'main' });
+  assert.throws(() => bindPackage(index, { name: 'libfoo1', version: '1.0-1ubuntu0.1', architecture: 'amd64' }), /has entries for/);
 });
 
 test('a source without a signed descriptor, or with two different ones, fails', () => {
@@ -180,6 +196,42 @@ test('indexes load only from InRelease files a pinned key signed', { skip: !gpgA
     files.set(base + 'main/binary-amd64/by-hash/SHA256/' + sha256(packagesGz), gzipSync(Buffer.from(packages + '\n')));
     await assert.rejects(loadIndexes(options(files)), /does not match its signed SHA-256/);
   });
+  await t.test('a cache that is a link, or holds links or special files, is refused', async () => {
+    const { files, packagesGz } = archive(keys.sign);
+    const outside = join(keys.base, 'outside-' + Math.random().toString(16).slice(2));
+    writeFileSync(outside, 'outside');
+    for (const [label, setup, message] of [
+      ['linked cache directory', cache => { rmSync(cache, { recursive: true }); symlinkSync(join(keys.base, 'elsewhere'), cache); },
+        /must be a directory, not a link/],
+      ['linked InRelease', cache => symlinkSync(outside, join(cache, 'jammy_InRelease')), /jammy_InRelease is a link/],
+      ['linked index file', cache => symlinkSync(outside, join(cache, 'sha256-' + sha256(packagesGz))), /is a link/],
+      ['directory as an entry', cache => mkdirSync(join(cache, 'jammy_InRelease')), /not a regular file/],
+      ['named pipe as an entry', cache => execFileSync('mkfifo', [join(cache, 'jammy_InRelease')]), /not a regular file/],
+    ]) {
+      const cache = join(keys.base, 'cache-' + Math.random().toString(16).slice(2));
+      mkdirSync(cache);
+      mkdirSync(join(keys.base, 'elsewhere'), { recursive: true });
+      setup(cache);
+      await assert.rejects(loadIndexes(options(files, { cache })), message, label);
+      assert.equal(readFileSync(outside, 'utf8'), 'outside', label);
+    }
+  });
+  await t.test('new cache entries never write through a predictable or existing name', async () => {
+    const { files, packagesGz } = archive(keys.sign);
+    const cache = join(keys.base, 'cache-' + Math.random().toString(16).slice(2));
+    mkdirSync(cache);
+    const outside = join(keys.base, 'victim-' + Math.random().toString(16).slice(2));
+    writeFileSync(outside, 'victim');
+    // The old fixed temporary names, planted as links to a file outside.
+    for (const name of ['jammy_InRelease.part', 'sha256-' + sha256(packagesGz) + '.part']) symlinkSync(outside, join(cache, name));
+    const index = await loadIndexes(options(files, { cache }));
+    assert.equal(bindDeb(index, want).source, 'foo');
+    assert.equal(readFileSync(outside, 'utf8'), 'victim');
+    assert.ok(lstatSync(join(cache, 'jammy_InRelease')).isFile());
+    assert.ok(readFileSync(join(cache, 'sha256-' + sha256(packagesGz))).equals(packagesGz));
+    assert.deepEqual(readdirSync(cache).filter(name => name.endsWith('.part') && !lstatSync(join(cache, name)).isSymbolicLink()), [],
+      'no temporary file is left behind');
+  });
   await t.test('a tampered cache is fetched again and a tampered cached InRelease fails', async () => {
     const { files, packagesGz } = archive(keys.sign);
     const cache = join(keys.base, 'cache');
@@ -195,52 +247,130 @@ test('indexes load only from InRelease files a pinned key signed', { skip: !gpgA
   });
 });
 
-test('the package report must agree with the packaged source manifest', async t => {
-  const manifest = () => ({
+test('cache entries are read without following links and written through exclusive temporary files', t => {
+  const dir = scratch(t);
+  assert.equal(readCacheEntry(join(dir, 'absent')), null);
+  writeCacheEntry(join(dir, 'entry'), Buffer.from('one'));
+  writeCacheEntry(join(dir, 'entry'), Buffer.from('two'));
+  assert.equal(readCacheEntry(join(dir, 'entry')).toString(), 'two');
+  symlinkSync(join(dir, 'entry'), join(dir, 'link'));
+  assert.throws(() => readCacheEntry(join(dir, 'link')), /is a link/);
+  assert.deepEqual(readdirSync(dir).sort(), ['entry', 'link']);
+  // Writing over a link replaces the link itself, never its target.
+  writeCacheEntry(join(dir, 'link'), Buffer.from('three'));
+  assert.equal(readFileSync(join(dir, 'entry'), 'utf8'), 'two');
+  assert.ok(lstatSync(join(dir, 'link')).isFile());
+});
+
+const gdk = 'https://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.dsc';
+const gcc = 'https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.dsc';
+
+// A manifest shaped like the AppImage record: gdk-pixbuf with the TIFF loader
+// and a typelib package, the TIFF stack, and gcc-12 whose copyright file comes
+// from gcc-12-base through Ubuntu's /usr/share/doc/libatomic1 link.
+function manifest() {
+  return {
     commonLicences: { 'usr/share/common-licenses/GPL-2': hash('gpl') },
     ubuntu: [{
-      name: 'foo', version: '1.0-1', packages: ['libfoo1'], sha256: hash('dsc'),
-      source: 'https://archive.ubuntu.com/ubuntu/' + dsc,
+      name: 'foo', version: '1.0-1', packages: ['libfoo1'], sha256: hash('dsc'), source: 'https://archive.ubuntu.com/ubuntu/' + dsc,
       files: { 'usr/lib/libfoo.so.1': hash('bundled'), 'usr/share/doc/libfoo1/copyright': hash('doc') },
     }, {
+      name: 'gdk-pixbuf', version: '2', packages: ['gir1.2-gdkpixbuf-2.0', 'libgdk-pixbuf-2.0-0'], sha256: hash('gdk'), source: gdk,
+      files: {
+        'usr/lib/libgdk_pixbuf-2.0.so.0': hash('gdk.so'), 'usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib': hash('typelib'),
+        'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so': hash('loader'),
+      },
+    }, {
       name: 'tiff', version: '4', packages: ['libtiff5'], sha256: hash('tiff'), source: 'https://archive.ubuntu.com/ubuntu/pool/t.dsc',
-      files: { 'usr/lib/libtiff.so.5': hash('t') },
+      files: { 'usr/lib/libtiff.so.5': hash('t'), 'usr/share/doc/libtiff5/copyright': hash('tc') },
+    }, {
+      name: 'gcc-12', version: '12', packages: ['gcc-12-base', 'libatomic1'], sha256: hash('gcc'), source: gcc,
+      files: { 'usr/lib/libatomic.so.1': hash('atomic'), 'usr/share/doc/libatomic1/copyright': hash('gcc doc') },
     }],
-  });
-  const record = (sha, extra = {}) => ({
-    package: 'libfoo1:amd64', source: 'foo', sourceVersion: '1.0-1', sha256: sha,
-    dsc: { sha256: hash('dsc'), url: 'https://archive.ubuntu.com/ubuntu/' + dsc }, ...extra,
-  });
-  const files = () => ({
-    'usr/lib/libfoo.so.1': record(hash('member')),
-    'usr/share/doc/libfoo1/copyright': record(hash('doc')),
-    'usr/share/common-licenses/GPL-2': { package: 'base-files', sha256: hash('gpl') },
-  });
-  const bundled = () => ({ 'usr/lib/libfoo.so.1': hash('bundled'), 'usr/share/doc/libfoo1/copyright': hash('doc'), 'usr/share/common-licenses/GPL-2': hash('gpl') });
-  const removed = ['usr/lib/libtiff.so.5'];
-  assert.deepEqual(reconcileManifest(manifest(), files(), removed, bundled()), []);
+  };
+}
+const record = (pkg, source, version, url, dscHash, bundled, extra = {}) => ({
+  package: pkg + ':amd64', source, sourceVersion: version, sha256: hash('member ' + bundled), bundled: hash(bundled),
+  dsc: { sha256: hash(dscHash), url }, ...extra,
+});
+const foo = (bundled, extra) => record('libfoo1', 'foo', '1.0-1', 'https://archive.ubuntu.com/ubuntu/' + dsc, 'dsc', bundled, extra);
+const reportFiles = () => ({
+  'usr/lib/libfoo.so.1': foo('bundled'),
+  'usr/share/doc/libfoo1/copyright': foo('doc'),
+  'usr/lib/libgdk_pixbuf-2.0.so.0': record('libgdk-pixbuf-2.0-0', 'gdk-pixbuf', '2', gdk, 'gdk', 'gdk.so'),
+  'usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib': record('gir1.2-gdkpixbuf-2.0', 'gdk-pixbuf', '2', gdk, 'gdk', 'typelib'),
+  'usr/lib/libatomic.so.1': record('libatomic1', 'gcc-12', '12', gcc, 'gcc', 'atomic'),
+  'usr/share/doc/libatomic1/copyright': record('gcc-12-base', 'gcc-12', '12', gcc, 'gcc', 'gcc doc'),
+  'usr/share/common-licenses/GPL-2': { package: 'base-files:amd64', sha256: hash('gpl'), bundled: hash('gpl') },
+});
+const reportOmitted = () => ({
+  'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so': record('libgdk-pixbuf-2.0-0', 'gdk-pixbuf', '2', gdk, 'gdk', 'loader'),
+  'usr/lib/libtiff.so.5': record('libtiff5', 'tiff', '4', 'https://archive.ubuntu.com/ubuntu/pool/t.dsc', 'tiff', 't'),
+  'usr/share/doc/libtiff5/copyright': record('libtiff5', 'tiff', '4', 'https://archive.ubuntu.com/ubuntu/pool/t.dsc', 'tiff', 'tc'),
+});
+
+test('the package report must agree exactly with the packaged source manifest', async t => {
+  assert.deepEqual(reconcileManifest(manifest(), reportFiles(), reportOmitted()), []);
 
   const cases = {
-    'which the manifest does not list': (m, f) => { f['usr/lib/libbar.so'] = record(hash('x'), { source: 'bar' }); },
-    'manifest does not list usr/lib/libfoo.so.2 under foo': (m, f, b) => {
-      f['usr/lib/libfoo.so.2'] = record(hash('x'));
-      b['usr/lib/libfoo.so.2'] = hash('x');
-    },
+    'which the manifest does not list': (m, f) => { f['usr/lib/libbar.so'] = foo('x', { source: 'bar' }); },
+    'manifest does not list usr/lib/libfoo.so.2 under foo': (m, f) => { f['usr/lib/libfoo.so.2'] = foo('x'); },
     'does not list binary package libfoo-extra': (m, f) => { f['usr/lib/libfoo.so.1'].package = 'libfoo-extra:amd64'; },
     'differs from the signed Sources index': m => { m.ubuntu[0].sha256 = hash('other'); },
-    'bundler bytes differ from the manifest pin': (m, f, b) => { b['usr/lib/libfoo.so.1'] = hash('changed'); },
-    'manifest file usr/share/doc/libfoo1/copyright is missing from the image': (m, f) => { delete f['usr/share/doc/libfoo1/copyright']; },
-    'manifest file usr/lib/libtiff.so.5 is missing from the image': (m, f, b, r) => { r.length = 0; },
+    'usr/lib/libfoo.so.1 bundler bytes differ from the manifest pin': (m, f) => { f['usr/lib/libfoo.so.1'].bundled = hash('changed'); },
+    'manifest file usr/share/doc/libfoo1/copyright is neither in the image nor omitted by its owner': (m, f) => {
+      delete f['usr/share/doc/libfoo1/copyright'];
+    },
     'common licence usr/share/common-licenses/GPL-2 differs': (m, f) => { f['usr/share/common-licenses/GPL-2'].sha256 = hash('edited'); },
     'common licence usr/share/common-licenses/GPL-3 missing': m => { m.commonLicences['usr/share/common-licenses/GPL-3'] = hash('3'); },
-    'manifest package libfoo-doc has no file in the image': m => { m.ubuntu[0].packages.push('libfoo-doc'); },
+    'manifest package libfoo-doc owns no file shipped or omitted under foo': m => { m.ubuntu[0].packages.push('libfoo-doc'); },
+    'manifest foo lists a binary package twice': m => { m.ubuntu[0].packages.push('libfoo1'); },
+    // Regressions for the independent review of 0ed2a0f: an omission in a
+    // source no longer excuses its other packages or a bogus one.
+    'manifest package gir1.2-gdkpixbuf-2.0 owns no file shipped or omitted under gdk-pixbuf': (m, f) => {
+      delete f['usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib'];
+      delete m.ubuntu[1].files['usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib'];
+    },
+    'manifest package bogus-package owns no file shipped or omitted under gdk-pixbuf': m => { m.ubuntu[1].packages.push('bogus-package'); },
+    'manifest package bogus-tiff owns no file shipped or omitted under tiff': m => { m.ubuntu[2].packages.push('bogus-tiff'); },
+    // The omitted files themselves are bound to their real owner.
+    'manifest file usr/lib/libtiff.so.5 is neither in the image nor omitted by its owner': (m, f, o) => { delete o['usr/lib/libtiff.so.5']; },
+    'manifest tiff does not list binary package libtiff-tools, which owns omitted usr/lib/libtiff.so.5': (m, f, o) => {
+      o['usr/lib/libtiff.so.5'].package = 'libtiff-tools:amd64';
+    },
+    'omitted usr/lib/libtiff.so.5 comes from source jbigkit 2.1, which the manifest does not list': (m, f, o) => {
+      Object.assign(o['usr/lib/libtiff.so.5'], { source: 'jbigkit', sourceVersion: '2.1' });
+    },
+    'manifest does not list usr/lib/libtiff.so.5 under gdk-pixbuf': (m, f, o) => {
+      o['usr/lib/libtiff.so.5'] = record('libgdk-pixbuf-2.0-0', 'gdk-pixbuf', '2', gdk, 'gdk', 't');
+    },
+    'usr/lib/libtiff.so.5 bundler bytes differ from the manifest pin': (m, f, o) => { o['usr/lib/libtiff.so.5'].bundled = hash('x'); },
+    'usr/lib/libtiff.so.5 is both shipped and omitted': (m, f, o) => { f['usr/lib/libtiff.so.5'] = o['usr/lib/libtiff.so.5']; },
+    // gcc-12-base owns the libatomic1 copyright file on Ubuntu.
+    'manifest gcc-12 does not list binary package gcc-12-base, which owns shipped usr/share/doc/libatomic1/copyright': m => {
+      m.ubuntu[3].packages = ['libatomic1'];
+    },
   };
   for (const [message, mutate] of Object.entries(cases)) {
     await t.test(message, () => {
-      const m = manifest(), f = files(), b = bundled(), r = [...removed];
-      mutate(m, f, b, r);
-      const problems = reconcileManifest(m, f, r, b);
+      const m = manifest(), f = reportFiles(), o = reportOmitted();
+      mutate(m, f, o);
+      const problems = reconcileManifest(m, f, o);
       assert.ok(problems.some(problem => problem.includes(message)), problems.join('\n'));
     });
   }
+});
+
+test('the provenance manifest names exactly what a record update would change', () => {
+  assert.deepEqual(provenanceManifest(manifest(), reportFiles(), reportOmitted()), []);
+  const m = manifest();
+  m.ubuntu[3].packages = ['libatomic1'];
+  m.ubuntu[1].packages.push('bogus-package');
+  const changes = provenanceManifest(m, reportFiles(), reportOmitted());
+  assert.deepEqual(changes.map(change => [change.name, change.addPackages, change.removePackages]), [
+    ['gcc-12', ['gcc-12-base'], []],
+    ['gdk-pixbuf', [], ['bogus-package']],
+  ]);
+  assert.deepEqual(changes[0].owners['gcc-12-base'], { shipped: ['usr/share/doc/libatomic1/copyright'], omitted: [] });
+  assert.deepEqual(changes[1].owners['libgdk-pixbuf-2.0-0'].omitted, ['usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so']);
 });

@@ -21,7 +21,7 @@ import {
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { bindDeb, loadIndexes, reconcileManifest } from './ubuntu-index.mjs';
+import { bindDeb, bindPackage, loadIndexes, provenanceManifest, reconcileManifest } from './ubuntu-index.mjs';
 
 const posix = path.posix;
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -183,17 +183,29 @@ export function dropLoaderBlock(text, module) {
 
 // Remove `start` and every library it alone brings in. Libraries are found by
 // their DT_NEEDED name directly under usr/lib, which is how linuxdeploy lays
-// them out. A library any other ELF still needs stays.
-export function exclusiveClosure(start, elfs) {
+// them out, following `links` (link name -> regular file) to the file itself.
+// A library that any other ELF still needs, by any of its names, stays.
+export function exclusiveClosure(start, elfs, links = {}) {
+  const fileFor = need => {
+    const name = 'usr/lib/' + need;
+    const file = Object.hasOwn(links, name) ? links[name] : name;
+    return elfs.has(file) ? file : null;
+  };
   const removed = new Set(start);
   for (let changed = true; changed;) {
     changed = false;
     const wanted = new Set();
-    for (const [name, info] of elfs) if (!removed.has(name)) for (const need of info.needed) wanted.add(need);
+    for (const [name, info] of elfs) {
+      if (removed.has(name)) continue;
+      for (const need of info.needed) {
+        const file = fileFor(need);
+        if (file) wanted.add(file);
+      }
+    }
     for (const name of removed) {
       for (const need of elfs.get(name)?.needed ?? []) {
-        const file = 'usr/lib/' + need;
-        if (elfs.has(file) && !removed.has(file) && !wanted.has(need)) {
+        const file = fileFor(need);
+        if (file && !removed.has(file) && !wanted.has(file)) {
           removed.add(file);
           changed = true;
         }
@@ -210,6 +222,8 @@ export function exclusiveClosure(start, elfs) {
 //   read(path) -> Buffer of the installed file
 //   member(pkg, listed) -> { bytes, mode, version, architecture, deb, origin } from a .deb bound to a
 //     signed Ubuntu index; origin carries the index entry and its signed source descriptor
+//   binding(pkg) -> { version, architecture, origin } for an installed package that is not
+//     downloaded, bound by name, version and architecture to a signed Ubuntu index
 
 const usrAliases = file => {
   const out = [file];
@@ -260,7 +274,7 @@ const packageName = located => name => located.get(name)?.pkg.replace(/:.*/, '')
 // and prove that no remaining ELF needs any of it. Changes nothing.
 export function planOmission(entries, located, elfs, links) {
   if (!elfs.has(TIFF_LOADER)) throw new Error('TIFF loader ' + TIFF_LOADER + ' not found');
-  const libraries = exclusiveClosure([TIFF_LOADER], elfs);
+  const libraries = exclusiveClosure([TIFF_LOADER], elfs, links);
   const pkgOf = packageName(located);
   for (const name of libraries) {
     if (name !== TIFF_LOADER && !TIFF_STACK.has(pkgOf(name))) {
@@ -276,11 +290,14 @@ export function planOmission(entries, located, elfs, links) {
   }
   for (const [name, source] of located) if (lost.has(source.pkg) && !remaining.has(source.pkg)) removed.add(name);
   const removedLinks = Object.entries(links).filter(([, target]) => removed.has(target)).map(([name]) => name).sort();
+  // Every name a removed library could be loaded by: its file name, its
+  // soname and the name of every link to it, which goes with it.
   const gone = new Set();
   for (const name of libraries) {
     gone.add(posix.basename(name));
     if (elfs.get(name)?.soname) gone.add(elfs.get(name).soname);
   }
+  for (const name of removedLinks) if (libraries.has(links[name])) gone.add(posix.basename(name));
   for (const [name, info] of elfs) {
     if (removed.has(name)) continue;
     for (const need of info.needed) if (gone.has(need)) throw new Error(name + ' still needs removed ' + need);
@@ -395,6 +412,25 @@ export function restoreTree(root, host, { omitTiff = true } = {}) {
     }
   }
 
+  // Files the omission takes out are still bound to their actual owning
+  // package and its signed source, without fetching the package, so the
+  // manifest can be reconciled against who really owns them.
+  const omitted = {};
+  for (const name of plan?.removed ?? []) {
+    const source = located.get(name);
+    if (!source) continue;
+    try {
+      const owner = host.binding(source.pkg);
+      omitted[name] = {
+        package: source.pkg, version: owner.version, architecture: owner.architecture, member: source.listed,
+        bundled: bundled[name], ...owner.origin,
+      };
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
+  if (problems.length) return { problems, report };
+
   for (const [name, member] of restore) replaceFile(root, name, member.bytes, member.mode);
   if (plan) {
     for (const name of [...plan.removed, ...plan.links]) {
@@ -405,7 +441,7 @@ export function restoreTree(root, host, { omitTiff = true } = {}) {
     }
     replaceFile(root, LOADER_CACHE, Buffer.from(cache), lstatSync(path.join(root, LOADER_CACHE)).mode & 0o777);
     report.removed = [...plan.removed, ...plan.links].sort();
-    report.omission = { gone: plan.gone };
+    report.omission = { gone: plan.gone, files: omitted };
   }
   report.own.sort();
   report.generated.sort();
@@ -625,6 +661,10 @@ export function dpkgHost({ work, debs, index }) {
     installed.set(spec, { spec, name, version, architecture });
     installed.set(name + ':' + architecture, { spec, name, version, architecture });
   }
+  const originOf = entry => ({
+    suite: entry.suite, component: entry.component, pool: entry.filename,
+    source: entry.source, sourceVersion: entry.sourceVersion, dsc: entry.dsc,
+  });
   const downloads = path.join(work, 'debs');
   mkdirSync(downloads, { recursive: true });
   const extracted = new Map();
@@ -650,13 +690,7 @@ export function dpkgHost({ work, debs, index }) {
     const into = path.join(work, 'members', item.name + '_' + item.architecture);
     mkdirSync(into, { recursive: true });
     run('dpkg-deb', ['-x', copy, into]);
-    const result = {
-      into: realpathSync(into), item, deb: file + ' ' + debHash,
-      origin: {
-        suite: origin.suite, component: origin.component, pool: origin.filename,
-        source: origin.source, sourceVersion: origin.sourceVersion, dsc: origin.dsc,
-      },
-    };
+    const result = { into: realpathSync(into), item, deb: file + ' ' + debHash, origin: originOf(origin) };
     extracted.set(pkg, result);
     return result;
   };
@@ -670,6 +704,12 @@ export function dpkgHost({ work, debs, index }) {
     },
     owners: file => [...(owners.get(file) ?? [])],
     read: file => readFileSync(file),
+    binding(pkg) {
+      const item = installed.get(pkg);
+      if (!item) throw new Error('package ' + pkg + ' is not installed');
+      const entry = bindPackage(index, { name: item.name, version: item.version, architecture: item.architecture });
+      return { version: item.version, architecture: item.architecture, origin: originOf(entry) };
+    },
     member(pkg, listed) {
       const { into, item, deb, origin } = unpack(pkg);
       const file = path.join(into, listed);
@@ -759,9 +799,18 @@ export async function main(argv) {
   const { problems, report } = restoreTree(root, host, { omitTiff: !values['keep-tiff'] });
   const distinct = [...new Set(problems)];
   if (distinct.length) throw new Error(distinct.length + ' problems:\n' + distinct.join('\n'));
-  const mismatches = reconcileManifest(review, report.files,
-    report.removed, Object.fromEntries(Object.entries(report.files).map(([name, record]) => [name, record.bundled])));
-  if (mismatches.length) throw new Error('package report and ' + MANIFEST + ' disagree:\n' + mismatches.join('\n'));
+  const omitted = report.omission?.files ?? {};
+  const mismatches = reconcileManifest(review, report.files, omitted);
+  if (mismatches.length) {
+    // Machine-readable: what the record would list if it followed the
+    // provenance found here. The record itself is not changed.
+    const corrections = path.join(work, 'manifest-corrections.json');
+    writeFileSync(corrections, JSON.stringify({
+      manifest: sha256(reviewBytes), problems: mismatches, changes: provenanceManifest(review, report.files, omitted),
+      files: report.files, omitted,
+    }, null, 2) + '\n', { flag: 'wx' });
+    throw new Error('package report and ' + MANIFEST + ' disagree (see ' + corrections + '):\n' + mismatches.join('\n'));
+  }
   report.indexes = index.releases;
   report.shim = installShim(root, { work });
 

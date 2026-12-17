@@ -9,10 +9,15 @@
  *   location, never from the environment.
  * - A rewritten path that the AppDir lacks fails. The host path is never used.
  * - A redirected helper receives exactly LD_PRELOAD=<absolute path of this
- *   library>, so it loads this copy without any library search path. An AppDir
- *   path that LD_PRELOAD cannot carry (space, colon, tab or newline) disables
- *   every redirect, which then fails closed.
- * - Everything else is passed through unchanged. */
+ *   library>, so it loads this copy without any library search path, and
+ *   LD_LIBRARY_PATH=<AppDir>/usr/lib followed by any inherited value, so its
+ *   own dependencies come from the AppDir even from an empty environment.
+ * - An AppDir path that those variables cannot carry literally disables every
+ *   redirect, which then fails closed: a space, colon, semicolon, tab or
+ *   newline splits them, and a '$' would let the loader expand $ORIGIN, $LIB
+ *   or $PLATFORM into some other, possibly host, directory.
+ * - Everything else, including how libc's execvpe and posix_spawnp treat a
+ *   path outside PREFIX, is passed through unchanged. */
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <errno.h>
@@ -33,11 +38,18 @@ extern char **environ;
 static const char prefix[] = PREFIX "/";
 static const char tail[] = "/usr/lib/" NAME;
 static const char preloadKey[] = "LD_PRELOAD=";
+static const char libraryKey[] = "LD_LIBRARY_PATH=";
+static const char libraryDir[] = "/usr/lib";
+/* Characters that split LD_PRELOAD or LD_LIBRARY_PATH, or start a dynamic
+ * string token ($ORIGIN, $LIB, $PLATFORM) that the loader would expand. */
+static const char unsafe[] = " :;\t\n$";
 
 static pthread_once_t once = PTHREAD_ONCE_INIT;
 static char root[PATH_MAX];
 static size_t rootLength;
 static char preload[sizeof preloadKey + PATH_MAX];
+static char library[sizeof libraryKey + PATH_MAX + sizeof libraryDir];
+static size_t libraryLength;
 static const char *disabled = "the redirect library is not inside an AppDir usr/lib";
 
 static int (*realExecve)(const char *, char *const[], char *const[]);
@@ -61,8 +73,8 @@ static void setup(void) {
   if (!dladdr((void *) setup, &info) || !info.dli_fname || !realpath(info.dli_fname, self)) return;
   size_t length = strlen(self);
   if (length <= sizeof tail - 1 || strcmp(self + length - (sizeof tail - 1), tail)) return;
-  if (strpbrk(self, " :\t\n")) {
-    disabled = "the AppDir path contains a space, colon, tab or newline, which LD_PRELOAD cannot carry";
+  if (strpbrk(self, unsafe)) {
+    disabled = "the AppDir path contains a space, colon, semicolon, tab, newline or '$', which LD_PRELOAD and LD_LIBRARY_PATH cannot carry literally";
     return;
   }
   rootLength = length - (sizeof tail - 1);
@@ -70,6 +82,10 @@ static void setup(void) {
   root[rootLength] = '\0';
   memcpy(preload, preloadKey, sizeof preloadKey - 1);
   memcpy(preload + sizeof preloadKey - 1, self, length + 1);
+  libraryLength = sizeof libraryKey - 1 + rootLength + sizeof libraryDir - 1;
+  memcpy(library, libraryKey, sizeof libraryKey - 1);
+  memcpy(library + sizeof libraryKey - 1, root, rootLength);
+  memcpy(library + sizeof libraryKey - 1 + rootLength, libraryDir, sizeof libraryDir);
   disabled = NULL;
 }
 
@@ -108,20 +124,40 @@ static int map(const char *path, char *out) {
   return access(out, F_OK) == 0 ? 1 : -1;
 }
 
-/* The helper's environment: ours first, every other LD_PRELOAD dropped. */
-static int withPreload(char *const envp[], char **out, size_t room) {
+#define ROOM 4096
+#define LIBRARY_ROOM (sizeof library + 8192)
+
+/* A redirected helper's environment: our LD_PRELOAD replacing any other, and
+ * LD_LIBRARY_PATH starting with the AppDir's usr/lib, then the first inherited
+ * value if there is one. Stack only: execve may run between fork and exec. */
+struct helperEnv { char *env[ROOM]; char library[LIBRARY_ROOM]; };
+
+static int helperEnvironment(char *const envp[], struct helperEnv *out) {
   size_t used = 0;
-  out[used++] = preload;
+  const char *inherited = NULL;
+  out->env[used++] = preload;
+  out->env[used++] = out->library;
   for (; envp && *envp; envp++) {
     if (!strncmp(*envp, preloadKey, sizeof preloadKey - 1)) continue;
-    if (used + 1 >= room) return -1;
-    out[used++] = *envp;
+    if (!strncmp(*envp, libraryKey, sizeof libraryKey - 1)) {
+      if (!inherited) inherited = *envp + sizeof libraryKey - 1;
+      continue;
+    }
+    if (used + 1 >= ROOM) return -1;
+    out->env[used++] = *envp;
   }
-  out[used] = NULL;
+  out->env[used] = NULL;
+  size_t extra = inherited && *inherited ? strlen(inherited) + 1 : 0;
+  if (libraryLength + extra + 1 > sizeof out->library) return -1;
+  memcpy(out->library, library, libraryLength);
+  if (extra) {
+    out->library[libraryLength] = ':';
+    memcpy(out->library + libraryLength + 1, inherited, extra);
+  } else {
+    out->library[libraryLength] = '\0';
+  }
   return 0;
 }
-
-#define ROOM 4096
 
 int execve(const char *path, char *const argv[], char *const envp[]) {
   ready();
@@ -130,19 +166,27 @@ int execve(const char *path, char *const argv[], char *const envp[]) {
   int r = map(path, buffer);
   if (r < 0) { refuse(path); errno = ENOENT; return -1; }
   if (!r) return realExecve(path, argv, envp);
-  char *env[ROOM];
-  if (withPreload(envp, env, ROOM)) { errno = E2BIG; return -1; }
-  return realExecve(buffer, argv, env);
+  struct helperEnv env;
+  if (helperEnvironment(envp, &env)) { errno = E2BIG; return -1; }
+  return realExecve(buffer, argv, env.env);
 }
 
 int execv(const char *path, char *const argv[]) { return execve(path, argv, environ); }
 
-/* Only a name with a slash is used as a path; PATH searches stay untouched. */
+/* Only a name with a slash is used as a path; PATH searches stay untouched.
+ * Every call ends in libc's own execvpe, so its behaviour (such as running a
+ * file without a #! line through /bin/sh after ENOEXEC) is kept. */
 int execvpe(const char *file, char *const argv[], char *const envp[]) {
-  if (strchr(file, '/')) return execve(file, argv, envp);
   ready();
   if (!realExecvpe) { errno = ENOSYS; return -1; }
-  return realExecvpe(file, argv, envp);
+  if (!strchr(file, '/')) return realExecvpe(file, argv, envp);
+  char buffer[PATH_MAX];
+  int r = map(file, buffer);
+  if (r < 0) { refuse(file); errno = ENOENT; return -1; }
+  if (!r) return realExecvpe(file, argv, envp);
+  struct helperEnv env;
+  if (helperEnvironment(envp, &env)) { errno = E2BIG; return -1; }
+  return realExecvpe(buffer, argv, env.env);
 }
 
 int execvp(const char *file, char *const argv[]) { return execvpe(file, argv, environ); }
@@ -155,17 +199,24 @@ int posix_spawn(pid_t *pid, const char *path, const posix_spawn_file_actions_t *
   int r = map(path, buffer);
   if (r < 0) { refuse(path); return ENOENT; }
   if (!r) return realSpawn(pid, path, actions, attr, argv, envp);
-  char *env[ROOM];
-  if (withPreload(envp, env, ROOM)) return E2BIG;
-  return realSpawn(pid, buffer, actions, attr, argv, env);
+  struct helperEnv env;
+  if (helperEnvironment(envp, &env)) return E2BIG;
+  return realSpawn(pid, buffer, actions, attr, argv, env.env);
 }
 
+/* Like execvpe: anything not redirected goes to libc's own posix_spawnp. */
 int posix_spawnp(pid_t *pid, const char *file, const posix_spawn_file_actions_t *actions,
                  const posix_spawnattr_t *attr, char *const argv[], char *const envp[]) {
-  if (strchr(file, '/')) return posix_spawn(pid, file, actions, attr, argv, envp);
   ready();
   if (!realSpawnp) return ENOSYS;
-  return realSpawnp(pid, file, actions, attr, argv, envp);
+  if (!strchr(file, '/')) return realSpawnp(pid, file, actions, attr, argv, envp);
+  char buffer[PATH_MAX];
+  int r = map(file, buffer);
+  if (r < 0) { refuse(file); return ENOENT; }
+  if (!r) return realSpawnp(pid, file, actions, attr, argv, envp);
+  struct helperEnv env;
+  if (helperEnvironment(envp, &env)) return E2BIG;
+  return realSpawnp(pid, buffer, actions, attr, argv, env.env);
 }
 
 /* A refused module still goes through the real dlopen with its AppDir path

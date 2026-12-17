@@ -8,10 +8,17 @@
 // indexes for its exact name, version and architecture. Its source package
 // is then bound to the signed Sources index, and from there to the packaged
 // source manifest (SOURCES.json).
+//
+// The cache directory is untrusted input. It must be a real directory, every
+// entry is opened without following links and must be a regular file, and new
+// entries are written to a fresh exclusive temporary file, then renamed.
 
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import {
+  closeSync, constants, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, renameSync, rmSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 
@@ -52,23 +59,69 @@ export function paragraphs(text) {
   return out;
 }
 
-// Verify a clearsigned InRelease and return the signed text only.
-export function verifyRelease(file, { keyring = UBUNTU_KEYRING, keys = UBUNTU_ARCHIVE_KEYS, gpgv = 'gpgv', work }) {
-  const output = path.join(work, path.basename(file) + '.verified');
+// Verify a clearsigned InRelease and return the signed text only. gpgv reads
+// a private copy of `bytes` in a new directory and writes the signed text
+// beside it, so nothing it opens can be a link or another run's file.
+export function verifyRelease(name, bytes, { keyring = UBUNTU_KEYRING, keys = UBUNTU_ARCHIVE_KEYS, gpgv = 'gpgv', work }) {
+  const dir = mkdtempSync(path.join(work, 'gpgv-'));
+  const file = path.join(dir, 'InRelease');
+  const output = path.join(dir, 'signed');
+  writeFileSync(file, bytes, { flag: 'wx', mode: 0o600 });
   let status;
   try {
     status = execFileSync(gpgv, ['--keyring', keyring, '--status-fd', '1', '--output', output, file], {
       encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
     });
   } catch (error) {
-    throw new Error(file + ' has no good signature from the Ubuntu keyring: ' + String(error.stderr || error.message).trim());
+    throw new Error(name + ' has no good signature from the Ubuntu keyring: ' + String(error.stderr || error.message).trim());
   }
   const valid = status.split('\n').filter(line => line.startsWith('[GNUPG:] VALIDSIG '))
     .map(line => line.trim().split(' ').at(-1).toUpperCase());
   if (!valid.some(fingerprint => keys.has(fingerprint))) {
-    throw new Error(file + ' is not signed by a pinned Ubuntu archive key (' + (valid.join(', ') || 'no valid signature') + ')');
+    throw new Error(name + ' is not signed by a pinned Ubuntu archive key (' + (valid.join(', ') || 'no valid signature') + ')');
   }
-  return readFileSync(output, 'utf8');
+  const signed = readFileSync(output, 'utf8');
+  rmSync(dir, { recursive: true });
+  return signed;
+}
+
+// A directory that is really a directory, not a link to one.
+function realDirectory(dir) {
+  mkdirSync(dir, { recursive: true });
+  if (!lstatSync(dir).isDirectory()) throw new Error(dir + ' must be a directory, not a link');
+}
+
+// A cache entry's bytes, or null when there is none. A link or any other
+// non-regular entry is an error, never followed.
+export function readCacheEntry(file) {
+  let fd;
+  try {
+    fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW | (constants.O_NONBLOCK ?? 0));
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    if (error.code === 'ELOOP' || error.code === 'EMLINK') throw new Error('cache entry ' + file + ' is a link');
+    throw error;
+  }
+  try {
+    if (!fstatSync(fd).isFile()) throw new Error('cache entry ' + file + ' is not a regular file');
+    return readFileSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+}
+
+// Write a cache entry through a new, exclusively created temporary file (a
+// random name, O_EXCL, so an existing file or link there is never opened) and
+// rename it over the entry. rename replaces the directory entry itself.
+export function writeCacheEntry(file, bytes) {
+  const temporary = path.join(path.dirname(file), '.' + path.basename(file) + '.' + randomBytes(12).toString('hex') + '.part');
+  writeFileSync(temporary, bytes, { flag: 'wx', mode: 0o644 });
+  try {
+    renameSync(temporary, file);
+  } catch (error) {
+    rmSync(temporary, { force: true });
+    throw error;
+  }
 }
 
 // The signed Release fields and SHA-256 list.
@@ -94,19 +147,16 @@ export async function loadIndexes({
   codename, mirror = MIRROR, components = COMPONENTS, pockets = POCKETS, architecture = 'amd64',
   cache, work, keyring, keys, gpgv, fetchBytes = defaultFetch,
 }) {
-  mkdirSync(work, { recursive: true });
+  realDirectory(work);
   const store = cache ?? path.join(work, 'indexes');
-  mkdirSync(store, { recursive: true });
+  realDirectory(store);
   const get = async (name, url, check) => {
     const file = path.join(store, name);
-    if (existsSync(file)) {
-      const bytes = readFileSync(file);
-      if (!check || check(bytes)) return bytes;
-    }
+    const cached = readCacheEntry(file);
+    if (cached && (!check || check(cached))) return cached;
     const bytes = await fetchBytes(url);
     if (check && !check(bytes)) throw new Error(url + ' does not match its signed SHA-256 and size');
-    writeFileSync(file + '.part', bytes);
-    renameSync(file + '.part', file);
+    writeCacheEntry(file, bytes);
     return bytes;
   };
   const index = { binaries: new Map(), sources: new Map(), releases: {} };
@@ -115,8 +165,7 @@ export async function loadIndexes({
     const base = mirror + '/dists/' + suite + '/';
     // A cached InRelease is always verified again; it is never trusted as is.
     const name = suite + '_InRelease';
-    await get(name, base + 'InRelease', null);
-    const signed = verifyRelease(path.join(store, name), { keyring, keys, gpgv, work });
+    const signed = verifyRelease(name, await get(name, base + 'InRelease', null), { keyring, keys, gpgv, work });
     const release = parseRelease(signed, { codename, suite });
     index.releases[suite] = release.date;
     for (const component of components) {
@@ -169,31 +218,55 @@ export function addSources(map, text, origin) {
   }
 }
 
-// The one index entry a downloaded .deb matches, or an error.
-export function bindDeb(index, { name, version, architecture, sha256: hash, size }) {
-  const entries = index.binaries.get(name + '\0' + version + '\0' + architecture) ?? [];
-  if (!entries.length) throw new Error(name + ' ' + version + ' ' + architecture + ' is not in a signed Ubuntu index');
-  const match = entries.find(entry => entry.sha256 === hash && entry.size === size);
-  if (!match) throw new Error(name + '_' + version + '_' + architecture + '.deb SHA-256 ' + hash + ' is not in a signed Ubuntu index');
-  const sources = (index.sources.get(match.source + '\0' + match.sourceVersion) ?? []);
+function descriptor(index, entry, name) {
+  const sources = (index.sources.get(entry.source + '\0' + entry.sourceVersion) ?? []);
   const dsc = new Set(sources.map(item => item.sha256 + ' ' + item.url));
   if (dsc.size !== 1) {
-    throw new Error('source ' + match.source + ' ' + match.sourceVersion + ' of ' + name + ' has ' + dsc.size + ' signed descriptors');
+    throw new Error('source ' + entry.source + ' ' + entry.sourceVersion + ' of ' + name + ' has ' + dsc.size + ' signed descriptors');
   }
-  return { ...match, dsc: sources[0] };
+  return { ...entry, dsc: sources[0] };
+}
+
+const entriesFor = (index, { name, version, architecture }) => {
+  const entries = index.binaries.get(name + '\0' + version + '\0' + architecture) ?? [];
+  if (!entries.length) throw new Error(name + ' ' + version + ' ' + architecture + ' is not in a signed Ubuntu index');
+  return entries;
+};
+
+// The one index entry a downloaded .deb matches, or an error.
+export function bindDeb(index, { name, version, architecture, sha256: hash, size }) {
+  const entries = entriesFor(index, { name, version, architecture });
+  const match = entries.find(entry => entry.sha256 === hash && entry.size === size);
+  if (!match) throw new Error(name + '_' + version + '_' + architecture + '.deb SHA-256 ' + hash + ' is not in a signed Ubuntu index');
+  return descriptor(index, match, name);
+}
+
+// An installed package that is not downloaded (its files are omitted from the
+// image) still has to be the Ubuntu package of that exact name, version and
+// architecture, and every signed entry for it must name the same source.
+export function bindPackage(index, { name, version, architecture }) {
+  const entries = entriesFor(index, { name, version, architecture });
+  const sources = new Set(entries.map(entry => entry.source + ' ' + entry.sourceVersion));
+  if (sources.size !== 1) throw new Error(name + ' ' + version + ' has entries for ' + [...sources].join(', '));
+  return descriptor(index, entries[0], name);
 }
 
 // Compare the step's package report with the packaged source manifest
-// (appimage-review.json, shipped as SOURCES.json). Hashes in the manifest are
-// the bundler's output; `bundled` holds those bytes for each package file.
-export function reconcileManifest(manifest, files, removed, bundled) {
+// (appimage-review.json, shipped as SOURCES.json). `files` holds every package
+// file in the image and `omitted` every package file the TIFF omission took
+// out, each with its actual owning package and that package's signed source.
+// Ownership must be exact both ways: each file is listed under its owner's
+// source, each listed file is either shipped or omitted by its owner, and each
+// listed binary package owns at least one of those files. Hashes in the
+// manifest are the bundler's output (`bundled` in each record).
+export function reconcileManifest(manifest, files, omitted = {}) {
   const problems = [];
-  const removedSet = new Set(removed);
   const bySource = new Map();
   const listed = new Map();
   for (const entry of manifest.ubuntu ?? []) {
     const key = entry.name + '\0' + entry.version;
     if (bySource.has(key)) problems.push('manifest lists ' + entry.name + ' ' + entry.version + ' twice');
+    if (new Set(entry.packages).size !== entry.packages.length) problems.push('manifest ' + entry.name + ' lists a binary package twice');
     bySource.set(key, { entry, packages: new Set(), files: new Set() });
     for (const name of Object.keys(entry.files)) {
       if (listed.has(name)) problems.push('manifest lists ' + name + ' twice');
@@ -201,38 +274,94 @@ export function reconcileManifest(manifest, files, removed, bundled) {
     }
   }
   const licences = manifest.commonLicences ?? {};
-  for (const [name, record] of Object.entries(files)) {
+  const check = (name, record, how) => {
     const pkg = record.package.replace(/:.*/, '');
+    const key = record.source + '\0' + record.sourceVersion;
+    const group = bySource.get(key);
+    if (!group) {
+      problems.push(how + ' ' + name + ' comes from source ' + record.source + ' ' + record.sourceVersion
+        + ', which the manifest does not list');
+      return;
+    }
+    if (listed.get(name) !== key) problems.push('manifest does not list ' + name + ' under ' + record.source);
+    if (!group.entry.packages.includes(pkg)) {
+      problems.push('manifest ' + record.source + ' does not list binary package ' + pkg + ', which owns ' + how + ' ' + name);
+    }
+    if (!record.dsc || group.entry.sha256 !== record.dsc.sha256 || group.entry.source !== record.dsc.url) {
+      problems.push('manifest descriptor for ' + record.source + ' ' + record.sourceVersion + ' differs from the signed Sources index');
+    }
+    if (record.bundled !== group.entry.files[name]) problems.push(name + ' bundler bytes differ from the manifest pin');
+    group.packages.add(pkg);
+    group.files.add(name);
+  };
+  for (const [name, record] of Object.entries(files)) {
+    if (Object.hasOwn(omitted, name)) problems.push(name + ' is both shipped and omitted');
     if (Object.hasOwn(licences, name)) {
       if (record.sha256 !== licences[name]) problems.push('common licence ' + name + ' differs from the manifest');
       continue;
     }
-    const key = record.source + '\0' + record.sourceVersion;
-    const group = bySource.get(key);
-    if (!group) {
-      problems.push(name + ' comes from source ' + record.source + ' ' + record.sourceVersion + ', which the manifest does not list');
-      continue;
-    }
-    if (listed.get(name) !== key) problems.push('manifest does not list ' + name + ' under ' + record.source);
-    if (!group.entry.packages.includes(pkg)) problems.push('manifest ' + record.source + ' does not list binary package ' + pkg);
-    if (group.entry.sha256 !== record.dsc.sha256 || group.entry.source !== record.dsc.url) {
-      problems.push('manifest descriptor for ' + record.source + ' ' + record.sourceVersion + ' differs from the signed Sources index');
-    }
-    if (bundled[name] !== group.entry.files[name]) problems.push(name + ' bundler bytes differ from the manifest pin');
-    group.packages.add(pkg);
-    group.files.add(name);
+    check(name, record, 'shipped');
+  }
+  for (const [name, record] of Object.entries(omitted)) {
+    if (Object.hasOwn(licences, name)) problems.push('common licence ' + name + ' was omitted');
+    else check(name, record, 'omitted');
   }
   for (const name of Object.keys(licences)) if (!files[name]) problems.push('common licence ' + name + ' missing from the image');
   for (const { entry, packages, files: seen } of bySource.values()) {
-    const names = Object.keys(entry.files);
-    for (const name of names) {
-      if (!seen.has(name) && !removedSet.has(name)) problems.push('manifest file ' + name + ' is missing from the image');
+    for (const name of Object.keys(entry.files)) {
+      if (!seen.has(name)) problems.push('manifest file ' + name + ' is neither in the image nor omitted by its owner');
     }
-    // A listed binary package may be absent only when the omission removed its files.
-    const omitted = names.some(name => removedSet.has(name));
     for (const pkg of entry.packages) {
-      if (!packages.has(pkg) && !omitted) problems.push('manifest package ' + pkg + ' has no file in the image');
+      if (!packages.has(pkg)) problems.push('manifest package ' + pkg + ' owns no file shipped or omitted under ' + entry.name);
     }
   }
   return problems;
+}
+
+// What the manifest would list if it followed the report's provenance
+// exactly: per source, the binary packages that own shipped or omitted files
+// and those files' bundler pins. Machine-readable data for a record update;
+// nothing here changes the record.
+export function provenanceManifest(manifest, files, omitted = {}) {
+  const licences = manifest.commonLicences ?? {};
+  const derived = new Map();
+  for (const [name, record, state] of [
+    ...Object.entries(files).map(([name, record]) => [name, record, 'shipped']),
+    ...Object.entries(omitted).map(([name, record]) => [name, record, 'omitted']),
+  ]) {
+    if (Object.hasOwn(licences, name)) continue;
+    const key = record.source + '\0' + record.sourceVersion;
+    if (!derived.has(key)) {
+      derived.set(key, {
+        name: record.source, version: record.sourceVersion, source: record.dsc?.url, sha256: record.dsc?.sha256, owners: {}, files: {},
+      });
+    }
+    const item = derived.get(key);
+    const pkg = record.package.replace(/:.*/, '');
+    (item.owners[pkg] ??= { shipped: [], omitted: [] })[state].push(name);
+    item.files[name] = record.bundled;
+  }
+  const changes = [];
+  const known = new Map((manifest.ubuntu ?? []).map(entry => [entry.name + '\0' + entry.version, entry]));
+  for (const [key, item] of [...derived].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const entry = known.get(key);
+    const packages = Object.keys(item.owners).sort();
+    const listedPackages = entry?.packages ?? [];
+    const change = {
+      name: item.name, version: item.version,
+      addPackages: packages.filter(pkg => !listedPackages.includes(pkg)),
+      removePackages: listedPackages.filter(pkg => !packages.includes(pkg)),
+      addFiles: Object.keys(item.files).filter(name => !entry || !Object.hasOwn(entry.files, name)).sort(),
+      removeFiles: Object.keys(entry?.files ?? {}).filter(name => !Object.hasOwn(item.files, name)).sort(),
+      changedPins: Object.keys(item.files).filter(name => entry && Object.hasOwn(entry.files, name) && entry.files[name] !== item.files[name]).sort(),
+      descriptor: entry && (entry.source !== item.source || entry.sha256 !== item.sha256) ? { source: item.source, sha256: item.sha256 } : null,
+      owners: Object.fromEntries(packages.map(pkg => [pkg, item.owners[pkg]])),
+    };
+    if (!entry || change.addPackages.length || change.removePackages.length || change.addFiles.length || change.removeFiles.length
+      || change.changedPins.length || change.descriptor) {
+      changes.push({ ...change, newSource: !entry });
+    }
+  }
+  for (const [key, entry] of known) if (!derived.has(key)) changes.push({ name: entry.name, version: entry.version, removeSource: true });
+  return changes;
 }

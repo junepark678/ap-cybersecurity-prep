@@ -1,7 +1,8 @@
 /* Test parent for apcy-webkit-paths.c. Linked with the redirect as its first
  * DT_NEEDED entry, like usr/bin/practice-exam. It starts argv[2] with a clean
  * environment (no LD_PRELOAD, no LD_LIBRARY_PATH) through the call named by
- * argv[1], passing argv[3...] on, and prints how that went. */
+ * argv[1], passing argv[3...] on, and prints how that went. With
+ * FIXTURE_CHILD_LIBPATH set, the child inherits that as LD_LIBRARY_PATH. */
 #define _GNU_SOURCE
 #include <errno.h>
 #include <pthread.h>
@@ -12,7 +13,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-static char *clean[] = { "APCY_FIXTURE=1", NULL };
+static char *clean[] = { "APCY_FIXTURE=1", NULL, NULL };
+static char libpath[4096];
 
 static int finish(pid_t pid) {
   int status;
@@ -27,6 +29,7 @@ static int viaExec(const char *how, char **argv) {
   if (pid == 0) {
     if (!strcmp(how, "execve")) execve(argv[0], argv, clean);
     else if (!strcmp(how, "execv")) { environ = clean; execv(argv[0], argv); }
+    else if (!strcmp(how, "execvp")) { environ = clean; execvp(argv[0], argv); }
     else execvpe(argv[0], argv, clean);
     printf("error %s\n", strerror(errno));
     fflush(stdout);
@@ -48,6 +51,11 @@ int main(int argc, char **argv) {
   const char *how = argv[1];
   char **child = argv + 2;
   if (getenv("LD_PRELOAD")) printf("parent has LD_PRELOAD\n");
+  const char *inherit = getenv("FIXTURE_CHILD_LIBPATH");
+  if (inherit) {
+    snprintf(libpath, sizeof libpath, "LD_LIBRARY_PATH=%s", inherit);
+    clean[1] = libpath;
+  }
   if (!strcmp(how, "threads")) {
     enum { COUNT = 8 };
     pthread_t threads[COUNT];
