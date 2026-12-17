@@ -155,7 +155,7 @@ function BlockView({ block, context }: { block: PlannedBlock; context: Context }
 
 export interface BlocksProps {
   blocks: readonly ContentBlock[];
-  /** Unique on the page; annotations are scoped to it (DEC-51). */
+  /** Unique on the page, even for views sharing an annotation key (DEC-51). */
   scope: string;
   /** The exam the blocks belong to, for figure files. */
   exam: string;

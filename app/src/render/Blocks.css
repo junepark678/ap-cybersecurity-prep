@@ -21,15 +21,18 @@
   .Blocks__em { font-style: italic; }
   /* DEC-48/49. Inset edges keep line boxes unchanged, including wrapped log rows. */
   .Blocks__mark {
+    --mark-edge: var(--colour-highlight-yellow-edge);
+    padding: 0;
     color: inherit;
     background-color: var(--colour-highlight-yellow);
-    box-shadow: inset 0 -1px rgb(0 0 0 / 20%);
+    box-shadow: inset 0 calc(-1 * var(--highlight-edge)) 0 var(--mark-edge);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  .Blocks__mark--blue { background-color: var(--colour-highlight-blue); }
-  .Blocks__mark--pink { background-color: var(--colour-highlight-pink); }
-  .Blocks__mark--underline { box-shadow: inset 0 -2px var(--colour-ink); }
+  .Blocks__mark--blue { background-color: var(--colour-highlight-blue); --mark-edge: var(--colour-highlight-blue-edge); }
+  .Blocks__mark--pink { background-color: var(--colour-highlight-pink); --mark-edge: var(--colour-highlight-pink-edge); }
+  .Blocks__mark--underline { box-shadow: inset 0 calc(-1 * var(--highlight-underline)) 0 var(--colour-ink); }
+  .Blocks__mark--editing { background-color: var(--colour-highlight-editing); }
   .Blocks__chip {
     padding: 0 var(--chip-pad);
     background: var(--colour-chip);

@@ -1,3 +1,4 @@
+import type { AnnotationStore } from '../../annotations';
 import type { EngineState, OptionId, QuestionPackage } from '../../engine';
 import type { ContentBlock } from '../../content/types';
 
@@ -27,6 +28,7 @@ export interface QuestionModel {
   /** Zero-based position in the section, which keys the view so each question opens fresh. */
   index: number;
   question: Question;
+  annotations: AnnotationStore;
   /** The stored answer, or null for a blank (DEC-33). */
   selected: OptionId | null;
   /** Mark for Review (UI-QBAR-04); its navigator and review states belong to B2.2 and B1.5. */
@@ -60,6 +62,7 @@ export function questionModel(state: Readonly<EngineState>, questions: QuestionP
     exam: questions.exam,
     index: phase.index,
     question,
+    annotations: attempt.annotations,
     selected: answer?.selected ?? null,
     marked: answer?.marked ?? false,
     eliminatorMode: attempt.prefs.eliminatorMode,

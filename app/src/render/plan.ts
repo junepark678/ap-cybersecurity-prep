@@ -12,7 +12,7 @@ import type { Highlight } from './dom-contract';
 export type RunKind = 'text' | 'em' | 'code';
 /** One piece of selectable text: drawn as one element holding exactly one text node. */
 export interface Run { kind: RunKind; text: string; start: number; pieces?: RunPiece[] }
-export interface RunPiece { text: string; start: number; highlights: Highlight[] }
+export interface RunPiece { text: string; start: number; highlights: Highlight[]; editing: boolean }
 
 interface Planned<K extends string> {
   type: K;

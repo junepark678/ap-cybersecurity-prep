@@ -1,44 +1,63 @@
-// Selection boundaries are in document order even when the user dragged backwards.
-// Use the renderer's offset model throughout, including after a run has been split.
+// Map a single DOM range to the renderer's text model, including after marks split a run.
 import {
-  ANNOTATIONS_ATTRIBUTE, BLOCK_ATTRIBUTE, SCOPE_ATTRIBUTE, pointAt, rangeFor, rangeOffsets, runsOf, scopeOf, type Anchor,
+  ANNOTATIONS_ATTRIBUTE, BLOCK_ATTRIBUTE, SCOPE_ATTRIBUTE, pointAt, rangeFor, rangeOffsets, runsOf, scopeOf,
+  validTextRange, type Anchor,
 } from '../render/dom-contract';
 
+export interface AnnotationTarget { element: Element; anchor: Anchor }
+
 const editor = 'textarea, input, select, [role="textbox"], [contenteditable]:not([contenteditable="false"])';
-const blockOf = (node: Node) => node.parentElement?.closest('[' + BLOCK_ATTRIBUTE + ']')?.getAttribute(BLOCK_ATTRIBUTE);
+const excluded = editor + ', button, [data-apcy-no-annotate]';
+const elementOf = (node: Node) => node.nodeType === 1 ? node as Element : node.parentElement;
+const blockOf = (node: Node) => elementOf(node)?.closest('[' + BLOCK_ATTRIBUTE + ']')?.getAttribute(BLOCK_ATTRIBUTE);
 
 /**
- * DEC-47: accept a single nonblank range within one opted-in Blocks instance.
- * Reject both directions across a scope boundary, even between two views of the same source.
+ * DEC-47, DEC-53. In document order, clip to the start scope, falling back to the end scope
+ * if the first has no eligible, nonblank text. A triple-click can end at the next heading.
+ * Keep the element for validation at Save. Only the anchor goes into the engine.
  */
-export function selectionAnchor(selection: Selection | null): Anchor | null {
+export function captureSelection(selection: Selection | null): AnnotationTarget | null {
   if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return null;
   const range = selection.getRangeAt(0);
-  const scope = scopeOf(range.startContainer);
-  if (!scope || scopeOf(range.endContainer) !== scope) return null;
-  const key = scope.getAttribute(ANNOTATIONS_ATTRIBUTE);
-  // Text fields can leave the previous document selection intact while their own text is selected.
-  if (!key || scope.closest(editor) || scope.ownerDocument.activeElement?.closest(editor)) return null;
-  for (const excluded of scope.querySelectorAll(editor + ', button, [' + SCOPE_ATTRIBUTE + ']'))
-    if (range.intersectsNode(excluded)) return null;
+  const { startContainer, endContainer } = range;
+  // Text fields can retain a stale document selection while their own text is selected.
+  if (startContainer.ownerDocument?.activeElement?.closest(editor) ||
+      elementOf(startContainer)?.closest(excluded) || elementOf(endContainer)?.closest(excluded)) return null;
 
-  const runs = runsOf(scope);
-  const offsets = rangeOffsets(scope, range, runs);
-  if (!offsets) return null;
-  const { start, end } = offsets;
-  if (!runs.map(run => run.text.data).join('').slice(start, end).trim()) return null;
-  const from = pointAt(scope, start, 'start', runs);
-  const to = pointAt(scope, end, 'end', runs);
-  const startBlock = from && blockOf(from.node);
-  const endBlock = to && blockOf(to.node);
-  return startBlock && endBlock ? { scope: key, startBlock, endBlock, start, end } : null;
+  for (const element of new Set([scopeOf(startContainer), scopeOf(endContainer)])) {
+    const scope = element?.getAttribute(ANNOTATIONS_ATTRIBUTE);
+    if (!element || !scope) continue;
+    for (const child of element.querySelectorAll(excluded + ', [' + SCOPE_ATTRIBUTE + ']'))
+      if (range.intersectsNode(child)) return null;
+
+    const runs = runsOf(element);
+    const offsets = rangeOffsets(element, range, runs);
+    if (!offsets) continue;
+    const text = runs.map(run => run.text.data).join('');
+    if (!validTextRange(text, offsets)) return null;
+    const { start, end } = offsets;
+    if (!text.slice(start, end).trim()) continue;
+    const from = pointAt(element, start, 'start', runs);
+    const to = pointAt(element, end, 'end', runs);
+    const startBlock = from && blockOf(from.node);
+    const endBlock = to && blockOf(to.node);
+    if (!startBlock || !endBlock) return null;
+    return { element, anchor: { scope, startBlock, endBlock, start, end } };
+  }
+  return null;
+}
+
+export function selectionAnchor(selection: Selection | null): Anchor | null {
+  return captureSelection(selection)?.anchor ?? null;
 }
 
 /** Resolve against the current DOM for reading or positioning, without touching the user's selection. */
 export function restoreAnchor(scope: Element, anchor: Anchor): Range | null {
   if (scope.getAttribute(ANNOTATIONS_ATTRIBUTE) !== anchor.scope) return null;
-  if (!Number.isSafeInteger(anchor.start) || !Number.isSafeInteger(anchor.end)) return null;
-  const range = rangeFor(scope, anchor.start, anchor.end);
+  const runs = runsOf(scope);
+  const text = runs.map(run => run.text.data).join('');
+  if (!validTextRange(text, anchor) || !text.slice(anchor.start, anchor.end).trim()) return null;
+  const range = rangeFor(scope, anchor.start, anchor.end, runs);
   if (!range || blockOf(range.startContainer) !== anchor.startBlock || blockOf(range.endContainer) !== anchor.endBlock) return null;
   return range;
 }
