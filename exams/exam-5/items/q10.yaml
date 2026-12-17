@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-5-q10
+exam: exam-5
+number: 10
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.B
+ek: [2.1.B.5]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Two outside crews in different countries target designs they lack permission to
+      access. One steals designs from Northspool Fabrication. The other sells them on an
+      illegal market. They split the proceeds and select targets by resale value.
+  - type: paragraph
+    text: >-
+      Which description matches this threat?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        A hacktivist group seeking support for a political cause
+  B:
+    - type: paragraph
+      text: >-
+        A group of insiders selling data they have permission to read
+  C:
+    - type: paragraph
+      text: >-
+        A transnational criminal organization seeking financial gain
+  D:
+    - type: paragraph
+      text: >-
+        A cyberterrorist group seeking to disrupt public services
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The crews choose designs by resale value and share proceeds. No political goal is described."
+  B: "Neither crew has permission to access the designs."
+  C: "The group coordinates theft and illegal resale across countries to earn money."
+  D: "The crews seek profitable designs. They have no stated aim of disrupting public services."
+misconception_tags:
+  - coordinated-activity-as-activism
+  - access-as-authorization
+  - international-reach-as-disruption
+explanation:
+  - type: paragraph
+    text: >-
+      The crews work across national borders and profit from selling stolen designs. Those
+      features point to a transnational criminal organization. Hacktivists pursue a cause,
+      and cyberterrorists seek major disruption of public services. The crews choose targets
+      for resale value. Insiders would start with authorized access, which the outside group
+      lacks.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: organized-financial-motive
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: northspool-stolen-designs
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

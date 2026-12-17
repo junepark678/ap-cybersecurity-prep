@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-3-q18
+exam: exam-3
+number: 18
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.F
+ek: [2.1.F.3]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      At Firline Sports, a monitor alerts officials when someone edits a score after a game.
+      Officials restore the original score if the edit was unauthorized.
+  - type: paragraph
+    text: >-
+      How do these controls differ in function?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        The alert is preventative because it stops a change. Restoring the score is
+        corrective.
+  B:
+    - type: paragraph
+      text: >-
+        The alert is corrective because it starts a response. Restoring the score is
+        detective.
+  C:
+    - type: paragraph
+      text: >-
+        The alert is detective because it reveals a change. Restoring the score is
+        corrective.
+  D:
+    - type: paragraph
+      text: >-
+        The alert is detective because it flags an edit. Restoring the score is
+        preventative.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The monitor reports an edit that has already occurred. It does not stop the change."
+  B: "The alert leaves the edited score in place. Officials repair it when they restore the score."
+  C: "The warning brings the change to light, and restoring the original score undoes the damage."
+  D: "The restoration fixes a past edit and leaves the ability to make future edits unchanged."
+misconception_tags:
+  - warning-as-prevention
+  - response-trigger-as-repair
+  - restoration-as-prevention
+explanation:
+  - type: paragraph
+    text: >-
+      The monitor performs a detective function by drawing attention to an edit as it
+      happens. The warning neither blocks the edit nor fixes the score. Restoring the score
+      is corrective because it undoes the unauthorized change. That action neither discovers
+      the edit nor blocks future changes.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: corrective-versus-detective
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: firline-score-changes
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam
