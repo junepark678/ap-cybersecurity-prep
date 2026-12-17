@@ -249,7 +249,7 @@ test.describe('content blocks', () => {
         // Pixels: the gutter of row 2 holds its number in the first line band only, so it is not repeated or centred.
         const gutter = row.locator('.Log__n');
         const image = decodePng(readFileSync(await shot(`log-200-gutter-row2-${width}-${viewport.width}x${viewport.height}`, gutter)));
-        // Screenshot pixels per CSS px: 1 in Chromium's desktop device, 2 in WebKit's.
+        // Derive the scale from the captured gutter and its layout height.
         const scale = image.height / (await measure(gutter)).height;
         const top = Math.round(long.numberPad * scale); // the first line starts below the gutter's own top padding
         const line = Math.round(long.textLine * scale);
@@ -297,6 +297,23 @@ test.describe('content blocks', () => {
       expect(scrolled, 'at least the narrow frame makes both tables scroll').toBeGreaterThanOrEqual(2);
     });
   }
+
+  test('inline code with spaces wraps inside an unpadded pane', async ({ page, appUrl }) => {
+    await openBlocks(page, appUrl, { content: 'fx-mini' });
+    const chip = scope(page, 'fx-mini--q1-stem').locator('.Blocks__chip').first();
+    const overflow = await chip.evaluate(element => {
+      const pane = element.parentElement!;
+      pane.replaceChildren(element);
+      element.textContent = 'first field second field third field fourth field '.repeat(3);
+      const widths = [];
+      for (let width = 150; width <= 700; width += 5) {
+        pane.style.width = width + 'px';
+        if (pane.scrollWidth > pane.clientWidth) widths.push(width);
+      }
+      return widths;
+    });
+    expect(overflow).toEqual([]);
+  });
 
   test('message names wrap without squeezing out their values', async ({ page, appUrl }) => {
     await openBlocks(page, appUrl, { content: 'hostile', width: 'narrow', viewport: { width: 960, height: 540 } });

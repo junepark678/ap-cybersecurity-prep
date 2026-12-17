@@ -24,7 +24,7 @@
     background: var(--colour-chip);
     font-family: var(--font-code);
     font-size: var(--type-code);
-    white-space: pre-wrap;
+    white-space: break-spaces;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
