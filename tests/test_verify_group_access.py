@@ -82,7 +82,7 @@ def test_unsupported_or_ambiguous_evidence(item):
 
 OWNER = "permissions.owner-execute"
 TASK = (
-    "After an audit, the owner alone should retain execute permission on start.sh. "
+    "After an audit, the owner alone should retain execute permission on the file start.sh. "
     "The group and others "
     "must keep read access. Which symbolic command does this without changing "
     "any other permissions?"
