@@ -65,12 +65,15 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
 | `logs.badge-travel` | two synchronized card scans and the travel time between sites | an attack that can account for both grants |
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
+| `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers and how many can change departures |
+| `logs.notice-origin` | a publication time and a notice journal | the account, time and submission that supplied the exact published revision |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
 | `keys.midpoint-length` | a [classroom midpoint estimate](../../tests/test_verify_midpoint.py) gives half a binary keyspace as a positive power of two, with distinct lengths in bits as options | the bit length whose keyspace is twice the printed count |
 | `policy.lockout-threshold` | a lockout profiles table, an account class and a duration | the failed sign-in count for that class and duration |
 | `policy.password-configuration` | current settings and a change to the minimum and required character types | the exact new minimum and required types, with no extra requirements |
 | `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
+| `policy.guard-coverage` | entrance and inspection requirements for two guards | the post and patrol that cover each location in person at the required times |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
@@ -78,6 +81,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `capacity.detector-reserves` | free processor capacity and memory, audio reserves and two detectors' requirements | an accurate recommendation that preserves both reserves |
 | `capacity.console-budget` | a computer count, an annual limit and four monitoring quotes | the affordable central offer leaving the most money and its correct balance |
 | `capacity.unsent-orders` | one possible intervention and four transfers of equally valuable, disjoint orders | the computer with the most orders still unsent |
+| `capacity.backup-power` | an outage duration, device loads, interruption limits, quotes and budget | the affordable plan that powers both critical devices in time and for long enough |
 | `scans.alert-deadline` | two scan trials under light and heavy loads, the requested method and load, and an alert deadline from scan start | the trial for that method and its exact margin after scan and delivery |
 | `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
@@ -226,6 +230,54 @@ Mar 28 10:00:03 hub camera: visitor enters empty nursery alone
 | The visitor had permission because a staff badge was accepted. | Badge acceptance alone cannot establish the required escort. |
 
 Give the two camera observations distinct times. An alert alone cannot establish who entered or whether the visitor had an escort.
+
+### Notice journals and overnight operations
+
+Use the wording in the [synthetic examples](../../tests/test_verify_set4.py).
+Give the context in one paragraph followed by one exhibit. Use one paragraph
+for the question and one for each choice. These recipes read the complete
+question and all four distinct choices. Extra conditions require a new check.
+
+#### Notice journals
+
+Print one numbered system log on one host and day, in strictly increasing
+time order. Give each saved notice and revision pair a unique submission
+number. Use positive integers, lowercase account names and 24-hour times
+with seconds. Publish and view events must follow the save they reference.
+A preview can appear before publication. Give each viewer a consistent
+role. A submission alert records neither a display nor a save.
+
+For `logs.notice-exposure`, identify the affected notice and revision in the
+stem. Count each account that displayed that pair once, even if the author
+viewed it or someone viewed it twice. The role rule in the introduction
+determines the second count. For `logs.notice-origin`, supply the exact
+publication time. Each choice must describe a recorded save. Match both
+revision fields before checking the account, time and submission together.
+
+#### Overnight operations
+
+Caption the numbered table `Overnight review` and use `Item` and
+`Overnight detail` as the columns. Give each heading once. Cite the
+applicable row number in the question and update it if the rows move.
+
+For `capacity.backup-power`, give the computer, motor and heater loads in
+positive kW with up to three decimal places. Use whole dollars, whole hours
+for the outage and generator runtime, minutes for UPS runtime and seconds
+for startup and device limits. The outage must extend beyond startup and
+both limits. A UPS powers its assigned device immediately. Compare any
+remaining gap with the computer's tolerance. The motor needs continuous
+power from its deadline onward. Add both critical loads for the dome
+generator and include the heaters for the site generator. Sum the price
+of the generator and each UPS. Capacity, time and budget limits include
+equality. Two adequate plans within budget make the question ambiguous.
+
+For `policy.guard-coverage`, name the entrance and the areas to inspect.
+Use the lobby or gate for the entrance and one or two of the fence, parking
+lot and courtyard for the patrol. Choose a fixed post or a walk between
+the gate and lobby. For the second guard, specify a patrol or camera
+check, the areas covered, whether the schedule is private or posted, and
+whether times repeat or change at random. Check both assignments together.
+A public schedule reveals even randomly chosen times.
 
 ## The helpers
 

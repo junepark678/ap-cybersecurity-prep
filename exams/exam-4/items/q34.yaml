@@ -16,20 +16,21 @@ stimulus:
   ref: exam-4-s03
 stem:
 - type: paragraph
-  text: Which backup power plan best covers the needs in rows 5 to 7 within the budget in row 8?
+  text: Which plan best protects the observations and mirror during a 10-hour outage within
+    the budget in row 8?
 options:
   A:
   - type: paragraph
-    text: A UPS for the telescope computer and the generator for the dome, $8,400 in total
+    text: Dome generator with a UPS for the computer
   B:
   - type: paragraph
-    text: A separate UPS each for the computer, the shutter motor and the heaters, $2,700 in total
+    text: Separate UPS units for the computer and the motor
   C:
   - type: paragraph
-    text: The generator for the whole site, heaters included, $16,000 in total
+    text: Site generator with a UPS for the computer
   D:
   - type: paragraph
-    text: The generator for the dome on its own, $7,500 in total
+    text: Dome generator supplying both devices directly
 key: A
 option_order: free
 judgment: true
@@ -38,30 +39,26 @@ runner_up:
   why: The dome generator covers long outages and fits the budget, but its 15-second start exceeds the
     computer's 2-second limit.
 option_evidence:
-  A: The UPS covers the 15-second generator start so the computer never drops for over 2 seconds, and
-    the dome generator runs the computer and shutter motor for days; $900 + $7,500 = $8,400.
-  B: A UPS supplies up to 1 kW for 30 minutes, which cannot run the 6 kW shutter motor or the 9 kW heaters
-    through a long outage.
-  C: It covers the needs but costs $16,000, well over the $9,000 budget, mostly to keep comfort-only heaters
-    running.
-  D: The generator takes 15 seconds to start, longer than the 2-second drop the computer can survive,
-    so the night's observations are lost.
+  A: The UPS bridges startup for the computer. The 7 kW generator covers 6.4 kW of critical
+    loads within 30 seconds and the pair costs $8,400.
+  B: Each UPS lasts 30 minutes and the motor alone needs six times the output of one unit.
+  C: The site generator and UPS can carry the loads but together cost $9,400.
+  D: The generator's 15-second start leaves the computer without power for more than 2 seconds.
 misconception_tags:
 - ups-scale-overestimated
-- generator-start-delay-ignored
 - budget-ignored
+- generator-start-delay-ignored
 explanation:
 - type: paragraph
-  text: A is correct. A UPS supplies stored power to one device when mains power fails, and a generator
-    can feed a building or a set of critical devices. Mitigations are ranked by weighing severity against
-    cost. The computer needs power within 2 seconds, which a UPS gives; the shutter motor needs power
-    for as long as an outage lasts, which the dome generator gives. Together they cost $8,400, within
-    the $9,000 budget.
+  text: The computer draws 0.4 kW, so one UPS can keep it running while the dome generator starts.
+    After 15 seconds the generator can supply both devices, ahead of the motor's 30-second deadline.
+    Their combined 6.4 kW fits its 7 kW capacity. The pair costs $7,500 plus $900, or $8,400.
 - type: paragraph
-  text: B stretches UPS units past their scale. C covers comfort-only heaters at nearly twice the budget.
-    D leaves the computer without power while the generator starts.
+  text: Separate UPS units run out after half an hour and one cannot drive the 6 kW motor.
+    Adding a UPS to the site generator costs $9,400, over budget for the added benefit of
+    heating the lounge. The dome generator alone starts too late to save the observations.
 difficulty: medium
-est_seconds: 70
+est_seconds: 82
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -73,6 +70,6 @@ scenario: blueheath-overnight-review
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: capacity.backup-power
 bank: exam
