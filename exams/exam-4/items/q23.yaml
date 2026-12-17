@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-4-q23
+exam: exam-4
+number: 23
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.C
+ek: [5.1.C.1]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Marblebrook Maps risk worksheet"
+      columns: ["Field","Finding"]
+      rows:
+        - ["Exposure","A shared form lets visitors change delivery zones."]
+        - ["Test result","Unauthorized changes persisted in 8 of 10 trials."]
+        - ["Effect","Misrouted orders require one shift of rework."]
+        - ["Service","Records remain readable throughout."]
+stem:
+  - type: paragraph
+    text: "The team records a result in most trials as likely and one shift of rework as moderate impact. Which entry captures the risk to the delivery records?"
+options:
+  A:
+    - type: paragraph
+      text: "Likely, moderate integrity loss from incorrect zones"
+  B:
+    - type: paragraph
+      text: "Likely, moderate availability loss from delayed orders"
+  C:
+    - type: paragraph
+      text: "Unlikely, moderate integrity loss from incorrect zones"
+  D:
+    - type: paragraph
+      text: "Likely, low confidentiality loss from visible records"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Eight trials left altered records, and correcting the results takes one shift."
+  B: "The delayed deliveries follow wrong values while the records remain available."
+  C: "The eight successful changes outnumber the two unsuccessful attempts."
+  D: "The worksheet establishes unauthorized alteration and a full shift of rework, not a minor disclosure."
+misconception_tags:
+  - shipping-delay-as-outage
+  - count-unsuccessful-trials
+  - visible-records-as-disclosure
+explanation:
+  - type: paragraph
+    text: "Eight of ten trials produced lasting changes, so the team records the event as likely. Wrong delivery zones compromise integrity, and one shift of rework meets the moderate threshold. A shipping delay does not mean staff lost access to the records. The worksheet gives no evidence that outsiders read private records."
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: translate
+  concept: data-integrity-risk-record
+  evidence_kind: table-row
+  direction: forward
+scenario: atlas-correction-register
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

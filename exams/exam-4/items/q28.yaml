@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q28
+exam: exam-4
+number: 28
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.A
+ek:
+- 5.3.A.2
+- 5.3.A.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Fernpocket Refuge encrypts its aviary intake records with a symmetric tool before emailing them
+    to a partner veterinary clinic. Today the shared key is typed into the same email as the encrypted
+    file. The clinic has no earlier copy of the key, and anyone who reads that email thread gets both
+    items. Which change best protects the records?
+options:
+  A:
+  - type: paragraph
+    text: Keep encrypting, and give the clinic the shared key by phone, apart from the email
+  B:
+  - type: paragraph
+    text: Keep sending the key in the same email, but switch to a longer key for the same tool
+  C:
+  - type: paragraph
+    text: Encrypt with the shared key, and send the clinic a different key that decrypts the file
+  D:
+  - type: paragraph
+    text: Email the records unencrypted, and keep the shared key locked away at the refuge
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: A longer key makes guessing harder, but anyone who reads the thread is handed the key itself and
+    needs to guess nothing.
+option_evidence:
+  A: The clinic still needs the same shared key to decrypt, and sending it apart from the file means a
+    reader of the email thread gets ciphertext without the key.
+  B: The stem's weakness is that the key travels with the file; a longer key does not change that.
+  C: A symmetric tool uses the same shared key to decrypt as to encrypt, so a different key cannot recover
+    the file.
+  D: Without encryption, anyone who reads the email thread can read the records.
+misconception_tags:
+- longer-key-fixes-exposed-key
+- symmetric-uses-two-keys
+- encryption-dropped
+explanation:
+- type: paragraph
+  text: Decryption recovers the original records with the appropriate key, and a symmetric system uses
+    one shared key for both steps. The clinic therefore needs that same key, but it should not travel
+    with the ciphertext. Keeping the encryption and delivering the key by a separate channel means someone
+    who reads the email thread holds only ciphertext.
+- type: paragraph
+  text: A longer key (option B) does not help when the key is in the same email. A symmetric tool cannot
+    decrypt with a different key (option C), and dropping encryption (option D) exposes the records.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: shared-secret-handling
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: fernpocket-shared-key-delivery
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Symmetric key delivery only; private-key custody stays with Section II
+  C and D(i) and Q07.'

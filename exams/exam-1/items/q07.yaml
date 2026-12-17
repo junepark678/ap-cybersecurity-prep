@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q07
+exam: exam-1
+number: 7
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.D
+ek: [5.2.D.2, 5.2.D.3]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        -rw-rw---- 1 famari railtech 2160 Apr 12 08:20 fares.txt
+        -rw-r----- 1 hdaro  railtech 4300 Apr 12 08:25 shifts.log
+stem:
+  - type: paragraph
+    text: "The account ipike belongs to railtech and owns neither file. Based on these Linux permissions, what access does ipike have?"
+options:
+  A:
+    - type: paragraph
+      text: "Read both files and edit fares.txt."
+  B:
+    - type: paragraph
+      text: "Read both files and edit shifts.log."
+  C:
+    - type: paragraph
+      text: "Read and edit both listed files."
+  D:
+    - type: paragraph
+      text: "Read both files without editing either."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The group has rw- on fares.txt and r-- on shifts.log."
+  B: "The group write bit occurs on the fares file, not the shifts file."
+  C: "The two owners have write access, but the group lacks it on shifts.log."
+  D: "The middle triplet for fares.txt includes w."
+misconception_tags:
+  - reverse-file-modes
+  - inherit-owner-rights
+  - overlook-group-write
+explanation:
+  - type: paragraph
+    text: "Look at the middle three permission characters for railtech. Both entries have r, but the w appears there just for fares.txt. Reversing the two rows gives the wrong editable file. Reading the owner bits would allow both edits, while overlooking the group w would rule out both."
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: effective-group-access
+  evidence_kind: permission-bits
+  direction: forward
+scenario: dispatch-group-files
+artifacts: [terminal]
+verification:
+  kind: computed
+  hook: permissions.group-access
+bank: exam

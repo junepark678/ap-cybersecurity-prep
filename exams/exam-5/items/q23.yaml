@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-5-q23
+exam: exam-5
+number: 23
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.A
+ek: [5.3.A.5]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "A design team describes the cipher in a file protection system as a block cipher. Which observation about the cipher itself supports that description?"
+options:
+  A:
+    - type: paragraph
+      text: "It transforms each incoming bit as soon as the bit arrives."
+  B:
+    - type: paragraph
+      text: "It uses a single secret for both protecting and recovering data."
+  C:
+    - type: paragraph
+      text: "It converts fixed-size input groups into corresponding output groups."
+  D:
+    - type: paragraph
+      text: "It treats each complete file as one input unit regardless of file size."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Handling bits successively as they arrive describes a stream cipher."
+  B: "Using one secret identifies symmetric encryption without specifying its processing unit."
+  C: "A block cipher transforms data in groups of a defined size."
+  D: "Files vary in length, so an arbitrary file is not the fixed unit of this cipher."
+misconception_tags:
+  - stream-as-block
+  - shared-key-defines-block
+  - whole-file-as-block
+explanation:
+  - type: paragraph
+    text: "A block cipher works on a fixed amount of input at a time and produces a corresponding block of output. Processing bits as they arrive describes a stream cipher. The number of keys concerns a different distinction. A program can accept a whole file, but that does not make a file of any length one cipher block."
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: chunk-processing-characteristic
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: fabrication-cipher-notes
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

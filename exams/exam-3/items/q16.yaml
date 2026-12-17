@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-3-q16
+exam: exam-3
+number: 16
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.B
+ek: [5.2.B.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Glassmoth Editions labels a requirement as part of its web application security policy. Which requirement supports that label?"
+options:
+  A:
+    - type: paragraph
+      text: "Specify the key lengths permitted for stored manuscripts."
+  B:
+    - type: paragraph
+      text: "Set deadlines for repairing site flaws by risk level."
+  C:
+    - type: paragraph
+      text: "List editors who can approve changes to manuscripts."
+  D:
+    - type: paragraph
+      text: "Define how staff store keys for encrypted submissions."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Allowed key lengths belong to cryptography policy."
+  B: "The requirement ties remediation time to the severity of a web flaw."
+  C: "Editorial approvals set authority over manuscripts."
+  D: "Handling encryption keys belongs to cryptography policy."
+misconception_tags:
+  - cipher-size-as-web-policy
+  - editorial-control-as-web-policy
+  - key-storage-as-web-policy
+explanation:
+  - type: paragraph
+    text: "A web application security policy can set how quickly the team must repair a flaw at each risk level. The permitted lengths and storage of keys are cryptography decisions. Approving manuscript changes is an editorial permission."
+difficulty: easy
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: web-protection-scope
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: editorial-web-policy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
