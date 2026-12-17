@@ -29,11 +29,22 @@ async function put(name, contents = 'fixture') {
 }
 
 test('accepts ordinary app assets and text that discusses Python', async () => {
+  await writeFile(path.join(temp, 'validator.py'), '#!/usr/bin/env python3\n');
   await put('index.html', '<p>Python is a programming language.</p>');
   await put('assets/app.js', 'console.log("The Python topic is discussed here");');
   await put('notes.txt', 'A discussion of Python tools; no runtime is bundled.');
   const result = run();
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('rejects interpreter prefixes, frameworks, and unreadable binary sidecars', async () => {
+  for (const name of ['PyThOn3.14t', 'Python.framework', 'libPython3.so', 'pip3']) {
+    await put(name);
+    assert.match(run().stderr, /forbidden path/);
+    await rm(path.join(dist, name));
+  }
+  await put('resource.bin', Buffer.from([0, 1, 2]));
+  assert.match(run().stderr, /opaque file/);
 });
 
 test('rejects forbidden names at any depth, case insensitively', async () => {
