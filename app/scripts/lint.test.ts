@@ -33,6 +33,8 @@ it.each([
 
 it.each([
   '<p>Seeded words</p>',
+  '<p>{ok ? ["Start", <br/>] : null}</p>',
+  '<p>{[,...["Start"]]}</p>',
   '<p>{ready ? "Start" : text.wait}</p>',
   '<p>{ready ? text.start : `Wait ${count}`}</p>',
   '<p aria-label={busy && (ready ? text.start : "Wait")} />',
@@ -49,6 +51,7 @@ it('allows catalogue calls, control expressions, structural attributes, numbers 
 });
 
 it.each([
+  'element.setHTMLUnsafe(value)',
   'element.innerHTML = value',
   'element["outerHTML"] = value',
   'element.insertAdjacentHTML("beforeend", value)',

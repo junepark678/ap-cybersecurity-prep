@@ -367,6 +367,32 @@ describe('request lifecycle', () => {
   const answerScripts = (env: { injected: string[] }) => env.injected.filter((path) => path === entry.answers).length;
 
   describe('a changed catalogue hash', () => {
+    it('checks questions against the original request even if the caller mutates it', async () => {
+      const { env, served, loader } = setup();
+      const request = { ...entry };
+      const pending = refusal(loader.questions(request));
+      request.hash = rebuiltEntry.hash;
+      Object.assign(served, filesFor(rebuilt));
+      await flush();
+      env.settle(entry.questions);
+      expect((await pending).code).toBe('envelope-hash');
+    });
+
+    it('rejects a different answer build even when the request changes in flight', async () => {
+      const { env, served, loader } = await withQuestions();
+      const request = { ...entry };
+      const pending = refusal(loader.answers(request));
+      await flush();
+      request.hash = rebuiltEntry.hash;
+      Object.assign(served, filesFor(rebuilt));
+      env.settle(entry.answers);
+      expect((await pending).code).toBe('envelope-hash');
+      const retry = refusal(loader.answers(entry));
+      await flush();
+      env.settle(entry.answers);
+      expect((await retry).code).toBe('envelope-hash');
+    });
+
     it('never serves cached answers for a build the loaded questions are not', async () => {
       const { env, loader } = await withQuestions();
       const first = loader.answers(entry);

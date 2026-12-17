@@ -10,6 +10,12 @@ export default {
     // keys and function arguments are not themselves displayed.
     function check(node) {
       switch (node.type) {
+        case 'ArrayExpression':
+          for (const element of node.elements) if (element) check(element);
+          break;
+        case 'SpreadElement':
+          check(node.argument);
+          break;
         case 'ConditionalExpression':
           check(node.consequent);
           check(node.alternate);

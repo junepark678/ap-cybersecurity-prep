@@ -64,6 +64,8 @@ export function readCatalogue(value: unknown): CatalogueReading {
   if (!isRecord(value)) return { ok: false, problems: [{ path: root, reason: t('reasonType', { type: 'object' }) }] };
   const problems: Problem[] = [];
   if (!own(value, 'schema_version')) problems.push({ path: 'schema_version', reason: t('reasonRequired', { field: 'schema_version' }) });
+  else if (typeof value.schema_version !== 'number')
+    problems.push({ path: 'schema_version', reason: t('reasonType', { type: 'number' }) });
   else if (value.schema_version !== CATALOGUE_VERSION)
     problems.push({ path: 'schema_version', reason: t('catalogueVersion', { version: String(value.schema_version), expected: CATALOGUE_VERSION }) });
   for (const field of Object.keys(value)) if (field !== 'schema_version' && field !== 'exams') problems.push({ path: field, reason: t('reasonUnexpected', { field }) });
