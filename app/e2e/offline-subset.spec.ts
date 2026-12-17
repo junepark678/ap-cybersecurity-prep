@@ -1,0 +1,203 @@
+import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, recordCspViolations, test } from './fixtures.ts';
+import { FIXTURES, readDistCatalogue, readFixture } from './support/dist.ts';
+import { distDir } from './support/paths.ts';
+
+/**
+ * The eight checks of ADR 0002 section 7. They are the only specs that run from file:// (project chromium-file
+ * selects them by the @file tag) and they also run over HTTP, where CSP and font assertions must hold too.
+ *
+ * Each check tests what the built app does today. Where a feature is not built yet (an exam-loading UI, a storage
+ * adapter, vendored fonts) the test says so in its annotations and asserts only what is true of the build.
+ */
+const TITLE = 'Practice Exam';
+const HEADING = 'Available practice exams';
+
+async function boot(page: Page, appUrl: string) {
+  await page.goto(appUrl);
+  await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
+}
+const requestsOf = (page: Page) => {
+  const urls: string[] = [];
+  page.on('request', request => urls.push(request.url()));
+  return urls;
+};
+const dataKeys = (page: Page) => page.evaluate(() => Object.keys((window as unknown as { APCY_DATA?: object }).APCY_DATA ?? {}));
+const scriptsFor = (urls: string[], kind: 'questions' | 'answers') => urls.filter(url => new RegExp(`\\.${kind}\\.js(\\?|$)`).test(url));
+
+test.describe('offline subset', () => {
+  test('1 boots from a path with a space and a non-ASCII character', { tag: '@file' }, async ({ page, appUrl, serving, shot }) => {
+    await boot(page, appUrl);
+    await expect(page).toHaveTitle(TITLE);
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    const place = await page.evaluate(() => ({ protocol: window.location.protocol, pathname: decodeURIComponent(window.location.pathname) }));
+    if (serving === 'file') {
+      expect(place.protocol).toBe('file:');
+      expect(place.pathname).toContain('fixture build ü');
+      expect(place.pathname).toContain(' ');
+    } else {
+      expect(place.protocol).toBe('http:');
+    }
+    // The stylesheet was applied (the build's own `color-scheme: only light` token), so app.css loaded as well as app.js.
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toMatch(/^(only light|light only)$/);
+    await shot('boot');
+  });
+
+  test('2 the catalogue lists the fixtures', { tag: '@file' }, async ({ page, appUrl }) => {
+    const fixtures = FIXTURES.map(({ id }) => readFixture(id));
+    // The fixture packages say 8 and 60 questions, and the built catalogue agrees with them (a stale dist fails here).
+    expect(fixtures.map(fixture => fixture.questionCount)).toEqual(FIXTURES.map(fixture => fixture.questionCount));
+    const dist = readDistCatalogue();
+    expect(dist.map(entry => ({ id: entry.id, title: entry.title, hash: entry.hash, count: entry.question_count })))
+      .toEqual(fixtures.map(fixture => ({ id: fixture.id, title: fixture.title, hash: fixture.hash, count: fixture.questionCount })));
+    await boot(page, appUrl);
+    const items = page.locator('.ExamList__item');
+    await expect(items).toHaveCount(fixtures.length);
+    for (const [index, fixture] of fixtures.entries()) {
+      await expect(items.nth(index).getByRole('heading', { level: 2 })).toHaveText(fixture.title);
+      await expect(items.nth(index).locator('p')).toHaveText(`${fixture.questionCount} questions`);
+    }
+  });
+
+  test('3 one exam\'s questions load on demand', { tag: '@file' }, async ({ page, appUrl }) => {
+    test.info().annotations.push({ type: 'limitation', description: 'The app has no exam-selection UI yet, so the page loads the questions script by a harness-injected script tag. This verifies the built payload and the on-demand ordering, not the app loader (covered by the loader unit tests).' });
+    const requested = requestsOf(page);
+    await boot(page, appUrl);
+    const [entry] = readDistCatalogue();
+    const fixture = readFixture(entry.id);
+    expect(scriptsFor(requested, 'questions'), 'no questions script is requested at boot').toEqual([]);
+    expect(await dataKeys(page)).toEqual(['catalog']);
+
+    await page.addScriptTag({ url: new URL(entry.questions, page.url()).href });
+    const envelope = await page.evaluate((key) => (window as unknown as { APCY_DATA: Record<string, unknown> }).APCY_DATA[key], `${entry.id}/questions`) as {
+      kind: string; exam_id: string; exam_hash: string; schema_version: number; payload: { section1: { questions: { id: string }[] } } & Record<string, unknown>;
+    };
+    expect(envelope).toMatchObject({ kind: 'questions', exam_id: fixture.id, exam_hash: fixture.hash, schema_version: 1 });
+    expect(envelope.payload.section1.questions.map(question => question.id)).toEqual(fixture.questionIds);
+    expect(envelope.payload.section1.questions).toHaveLength(8);
+    expect(scriptsFor(requested, 'questions')).toHaveLength(1);
+    expect(await dataKeys(page)).toEqual(['catalog', `${entry.id}/questions`]);
+  });
+
+  test('4 answers are not loaded before results', { tag: '@file' }, async ({ page, appUrl }) => {
+    test.info().annotations.push({ type: 'limitation', description: 'The app has no results view yet. This asserts that nothing in the current app, including a questions load, requests or registers answer data.' });
+    const requested = requestsOf(page);
+    await boot(page, appUrl);
+    expect(scriptsFor(requested, 'answers')).toEqual([]);
+    expect(await dataKeys(page)).not.toContain('fx-mini/answers');
+    const [entry] = readDistCatalogue();
+    await page.addScriptTag({ url: new URL(entry.questions, page.url()).href });
+    expect(scriptsFor(requested, 'answers'), 'loading questions does not load answers').toEqual([]);
+    const keys = await dataKeys(page);
+    expect(keys.filter(key => key.endsWith('/answers'))).toEqual([]);
+    const payloadHasAnswers = await page.evaluate(key => 'answers' in ((window as unknown as { APCY_DATA: Record<string, { payload: object }> }).APCY_DATA[key].payload), `${entry.id}/questions`);
+    expect(payloadHasAnswers, 'the questions payload carries no answer key').toBe(false);
+  });
+
+  test('5 the policy refuses inline script, eval, an inline style attribute and fetch', { tag: '@file' }, async ({ page, appUrl, guard }) => {
+    const violations = await recordCspViolations(page);
+    await boot(page, appUrl);
+
+    const inline = await page.evaluate(() => {
+      const script = document.createElement('script');
+      script.textContent = 'window.__inlineScriptRan = true';
+      document.head.append(script);
+      return (window as unknown as { __inlineScriptRan?: boolean }).__inlineScriptRan === true;
+    });
+    expect(inline, 'inline script must not run').toBe(false);
+
+    // eval and Function are tried by a script the page loads from its own origin: a function run through page.evaluate is
+    // exempt from the page's policy, so it would prove nothing. The probe file is synthesised by the test, not shipped.
+    await page.route('**/__apcy-probe__.js', route => route.fulfill({ contentType: 'text/javascript', body:
+      "const attempt = run => { try { return 'ran:' + String(run()); } catch (error) { return 'refused:' + error.name; } };" +
+      "window.__probe = { eval: attempt(() => eval('1 + 1')), fn: attempt(() => new Function('return 2')()) };" }));
+    await page.addScriptTag({ url: new URL('__apcy-probe__.js', page.url()).href });
+    const probe = await page.evaluate(() => (window as unknown as { __probe: { eval: string; fn: string } }).__probe);
+    expect(probe, 'eval and Function must be refused').toEqual({ eval: 'refused:EvalError', fn: 'refused:EvalError' });
+
+    const styled = await page.evaluate(() => {
+      document.body.insertAdjacentHTML('beforeend', '<p id="styled" style="color: rgb(255, 0, 0)">styled</p>');
+      return getComputedStyle(document.querySelector('#styled')!).color;
+    });
+    expect(styled, 'an inline style attribute must not apply').not.toBe('rgb(255, 0, 0)');
+
+    const fetches = await page.evaluate(async () => {
+      const attempt = (url: string) => fetch(url).then(() => 'allowed', () => 'refused');
+      return { external: await attempt('https://example.invalid/csp'), sibling: await attempt('exams/catalog.js') };
+    });
+    expect(fetches).toEqual({ external: 'refused', sibling: 'refused' });
+
+    const seen = await violations();
+    const directives = new Set(seen.map(violation => violation.directive));
+    for (const wanted of [/^script-src/, /^style-src/, /^connect-src$/]) expect([...directives].some(directive => wanted.test(directive)), `a ${wanted} violation was reported (saw ${[...directives].join(', ')})`).toBe(true);
+    expect(seen.some(violation => violation.blockedURI.includes('example.invalid'))).toBe(true);
+    guard.assertNoAttempts(); // the policy refused them before any request left the page
+  });
+
+  test('6 no network attempts, and any attempt fails the test', { tag: '@file' }, async ({ page, appUrl, guard }) => {
+    // Prove the guard first. A fetch from the app page is refused by the policy before routing, so the seed is made from a
+    // page that has no policy; it shares this browser context and therefore the guard.
+    const seeder = await page.context().newPage();
+    await seeder.goto('about:blank');
+    const seeded = await seeder.evaluate(() => fetch('https://example.invalid/seeded', { mode: 'no-cors' }).then(() => 'sent', () => 'aborted'));
+    await seeder.close();
+    expect(seeded, 'the seeded request was aborted by the guard').toBe('aborted');
+    expect(guard.attempts).toEqual(['https://example.invalid/seeded']);
+    expect(() => guard.assertNoAttempts()).toThrow(/example\.invalid\/seeded/);
+    guard.reset();
+
+    // Then the app itself: boot, reload, and load a data script. The guard must stay empty. A request the policy refuses
+    // never reaches the guard, so the boot must also raise no policy violation.
+    const violations = await recordCspViolations(page);
+    await boot(page, appUrl);
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
+    await page.addScriptTag({ url: new URL(readDistCatalogue()[0].questions, page.url()).href });
+    guard.assertNoAttempts();
+    expect(await violations(), 'the app raised no policy violation while booting').toEqual([]);
+  });
+
+  test('7 a storage round-trip', { tag: '@file' }, async ({ page, appUrl }) => {
+    test.info().annotations.push({ type: 'limitation', description: 'The app has no storage adapter yet (B0.5). This checks that the browser keeps an apcy:v1 key across a reload in this serving mode, not the app\'s own persistence.' });
+    await boot(page, appUrl);
+    const key = 'apcy:v1:harness-roundtrip';
+    const record = { attempt: 'synthetic', answers: { 1: 'B' }, saved: 1 };
+    expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
+    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, JSON.stringify(record)]);
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
+    expect(JSON.parse(await page.evaluate(k => localStorage.getItem(k), key) ?? 'null')).toEqual(record);
+    await page.evaluate(k => localStorage.removeItem(k), key);
+  });
+
+  test('8 fonts load by relative URL', { tag: '@file' }, async ({ page, appUrl, guard }) => {
+    const requested = requestsOf(page);
+    await boot(page, appUrl);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.fonts.status)).toBe('loaded');
+    expect(requested.filter(url => /\.(woff2?|ttf|otf)(\?|$)/i.test(url)), 'no font file is requested unless a face is declared').toEqual([]);
+    guard.assertNoAttempts();
+
+    // Faces the document knows about (FontFaceSet lists CSS-declared faces) and, from disk, how the built stylesheet names
+    // their sources: file:// stylesheets are cross-origin to the page, so their rules cannot be read from inside it.
+    const faces = await page.evaluate(() => Array.from(document.fonts).map(face => face.family));
+    const stylesheet = readFileSync(join(distDir(), 'app.css'), 'utf8');
+    const sources = [...stylesheet.matchAll(/@font-face\s*{[^}]*}/g)].flatMap(block => [...block[0].matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)].map(match => match[1]));
+    test.fixme(faces.length === 0 && sources.length === 0, 'Not covered: the development build declares no @font-face (vendored WOFF2 faces are decided by #73). Only the facts above were asserted; nothing about relative-URL loading was.');
+
+    // Live once a face ships (not exercised yet): every source is a relative URL (no scheme, no leading slash, no data:),
+    // each declared face loads, and each font request stays under the app's own directory.
+    expect(sources.length, 'declared faces have url() sources').toBeGreaterThan(0);
+    for (const source of sources) expect(source, 'font source is a relative URL').not.toMatch(/^([a-z][a-z0-9+.-]*:|\/)/i);
+    for (const family of new Set(faces)) {
+      await page.evaluate(name => document.fonts.load(`16px ${name}`), family);
+      expect(await page.evaluate(name => document.fonts.check(`16px ${name}`), family), `${family} loaded`).toBe(true);
+    }
+    const base = new URL('.', page.url()).href;
+    const fontRequests = requested.filter(url => /\.woff2(\?|$)/i.test(url));
+    expect(fontRequests.length).toBeGreaterThan(0);
+    expect(fontRequests.every(url => url.startsWith(base))).toBe(true);
+  });
+});
