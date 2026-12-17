@@ -165,7 +165,22 @@ Per part:
 | `no_earn_examples` | yes | Inline texts that do not. |
 | `notes` | no | Scorer note or `null`. |
 | `fingerprint` | yes | As for items. |
-| `verification` | no | As for items. |
+| `verification` | no | `kind` and `hook` as for items, with the FRQ hooks and arguments below. |
+
+**FRQ logs.** Store each log line in a `log` block. Use `n` for the row number and `text` for the entry. For example, `{n: 4, text: 'Mar  5 09:10:00 desk systemd[1]: Started task.'}` supplies the complete numbered row. For a format with a one-based prefix, the checker supplies `4 - ` when matching the grammar. An explicit prefix must agree with `n`. Compact web entries have no prefix.
+
+`apcy frq check` matches the whole line against `formats` in [the calibration profile](../specs/calibration.yaml). It accepts `auth_log`, `system_log`, `firewall_log`, `web_log_compact` and `web_log_combined`. Keep timestamps in nondecreasing order across the log blocks of each source. Use one time convention per source. Yearless syslog dates compare by month, day and time, compact web entries include the year, and combined web entries compare by instant using their UTC offsets. The three original fixtures retain ISO timestamps only at their matching repository paths under `exams/fixtures/`.
+
+**FRQ verification.** `kind: none` (hook `none`, no other field) marks a part for judgment only. `kind: computed` names one criterion of the part that `apcy frq check` recomputes from a source; `criterion` (an earn rule id of the part), `source` and `expect` are required, and the hook must be one of:
+
+| Hook | Other fields | Recomputes |
+|---|---|---|
+| `frq.firewall-verdict` | `packet` (`Inbound TCP port 443 from 10.0.0.1`) | The verdict of the source's firewall rule table for the packet (`expect`: `allow` or `deny`). |
+| `frq.chmod-result` | `file`, `command` (`chmod 600 fixture.conf`) | The mode after the command on the source's listing line for `file` (`expect`: nine letters or octal). |
+
+For a computed Write part, use `frq.chmod-result` and put one `chmod` command in the model response. Its flags, mode and target file must match `verification.command`. A mismatch leaves the criterion unverified.
+
+Any other hook name, including an item hook such as `permissions.chmod-result`, fails the check and is not counted as script-verified. `apcy frq check` prints how many criteria were script-verified (a passing hook per criterion) and how many are judgment-only.
 
 ## Exam package
 
