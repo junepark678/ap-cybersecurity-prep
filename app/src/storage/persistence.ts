@@ -340,6 +340,16 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     },
     exportAttempt,
     exportConflicts: (id: string) => [...(conflicts.get(id) ?? [])],
+    // A failed takeover can leave this window permanently off Home. Keep
+    // every local copy exportable without consulting a replacement record.
+    exportUnsaved() {
+      return [...new Set([...conflicts.keys(), ...failed.keys()])].flatMap(id => {
+        const files = [...(conflicts.get(id) ?? [])];
+        const pending = failed.get(id);
+        if (pending) files.push(serializeAttempt(pending.snapshot, pending.edited ? null : pending.importedRevision ?? null));
+        return files.map((json, index) => ({ json, copy: index + 1 }));
+      });
+    },
     reset(id: string, expected = record(id).identity): WriteOutcome {
       if (active() === id) return { ok: false, error: 'failed' };
       const { identity, memory } = record(id);

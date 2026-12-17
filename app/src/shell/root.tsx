@@ -124,7 +124,7 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   useTimerShortcut(engine, questions, !!model && !ended && !readOnly);
   const onCommand = (command: Command) => { dispatch(command); };
   const notice = <ReadOnlyNotice readOnly={readOnly} transitioning={!!ended}
-    copies={readOnly ? session.recoveryFiles(engine.getState().attempt!.id) : []}
+    copies={readOnly ? session.recoveryFiles() : []}
     onContinue={() => session.continueHere().ok} />;
   const blocks = model ? sectionDirections(questions, model.section) : [];
   const overlay = directions.open ? <DirectionsScrim onPress={directions.close} />
@@ -279,7 +279,7 @@ function Screens({ session }: { session: WindowSession }) {
     return <SittingScreen key={attemptId} questions={questions} session={session} />;
   }
   return <InterimScreen phase={phase} onCommand={(command: Command) => { dispatch(command); }}
-    notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly && attemptId ? session.recoveryFiles(attemptId) : []}
+    notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}
       onContinue={() => session.continueHere().ok} />} />;
 }
 

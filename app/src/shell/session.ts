@@ -80,7 +80,7 @@ export interface WindowSession {
    */
   takeRestoreWarning(): boolean;
   openResults(id: string, expected?: AttemptIdentity): Promise<{ ok: true } | { ok: false; detail: string }>;
-  recoveryFiles(id: string): AttemptFile[];
+  recoveryFiles(): AttemptFile[];
   deleteAttempt(identity: RecordIdentity): boolean;
   importAttempt(json: string): Promise<ImportResult>;
   continueHere(): Result;
@@ -149,12 +149,9 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     return { id, examId, form: exam ? formTitle(exam) : text.recordUnknownForm, name: studentName, copy, download: () => download(json()) };
   }
 
-  function recoveryFiles(id: string) {
-    // These are our own immutable portable files, created when a save lost ownership.
-    return saves.exportConflicts(id).map((json, index) => {
-      const { snapshot } = JSON.parse(json) as { snapshot: AttemptSnapshot };
-      return attemptFile(snapshot.attempt, () => json, index + 1);
-    });
+  function recoveryFile(json: string, copy: number) {
+    const { snapshot } = JSON.parse(json) as { snapshot: AttemptSnapshot };
+    return attemptFile(snapshot.attempt, () => json, copy);
   }
 
   async function prepare(ids = saves.list()) {
@@ -209,7 +206,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     prepare,
     attempts: () => saves.list().map(id => {
       const { identity, checked, file, memory } = saves.record(id);
-      const copies = recoveryFiles(id);
+      const copies = saves.exportConflicts(id).map((json, index) => recoveryFile(json, index + 1));
       const attempt = checked.status === 'unreadable' ? undefined : checked.snapshot.attempt;
       return {
         id, identity, status: checked.status, snapshot: checked.status === 'ready' ? checked.snapshot : undefined,
@@ -253,7 +250,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       }
       return { ok: true };
     },
-    recoveryFiles,
+    recoveryFiles: () => saves.exportUnsaved().map(({ json, copy }) => recoveryFile(json, copy)),
     deleteAttempt(identity) {
       const result = saves.reset(identity.id, identity);
       notify();

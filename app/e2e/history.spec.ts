@@ -23,7 +23,7 @@ async function otherHome(page: Page, url: string) {
 
 /** Fail only this window's writes to one attempt. Other attempts, the
  * availability probe, the derived index and the second window still work. */
-async function failWrites(page: Page) {
+async function failWrites(page: Page, blocked = key) {
   await page.evaluate(key => {
     const put = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, value) {
@@ -31,7 +31,7 @@ async function failWrites(page: Page) {
       put.call(this, k, value);
     };
     window.addEventListener('allow-writes', () => { Storage.prototype.setItem = put; }, { once: true });
-  }, key);
+  }, blocked);
 }
 
 async function importFile(page: Page, snapshot: ReturnType<typeof sittingRecord>, memory = false) {
@@ -134,6 +134,30 @@ test('every export names and downloads its exact copy, even after Results', asyn
   expect(recovered.snapshot).toEqual(mine);
   expect(recovered.results.decisions).toEqual(mine.attempt!.decisions);
 });
+
+for (const conflict of [false, true]) {
+  test(`failed takeover keeps another attempt's ${conflict ? 'conflict' : 'pending'} copy exportable`, async ({ page, appUrl }) => {
+    await seedRecords(page, { [id]: sittingRecord({ id, intro: true }) });
+    await page.goto(appUrl);
+    const other = await otherHome(page, appUrl);
+    await failWrites(page, recordKey('work'));
+    const mine = sittingRecord({ id: 'work', name: 'Casey' });
+    await importFile(page, mine, true);
+    if (conflict) {
+      await importFile(other, sittingRecord({ id: 'work', name: 'Morgan' }));
+      await expect(attemptRow(page, 'work').locator('.Attempt__name')).toHaveText('Morgan');
+    }
+    await resumeFromHome(page, id);
+    await expect(button(page, text.introStart)).toBeVisible();
+    await askDelete(other);
+    await button(other, text.deleteConfirm).click();
+    await button(page, text.continueHere).press('Enter');
+    await expect(page.locator('.ReadOnlyNotice')).toContainText(text.continueFailed);
+    const copy = await download(page, /^Export unsaved copy 1, Casey, .*attempt ID work$/, 'Casey');
+    expect(copy.snapshot).toEqual(mine);
+    expect(await saved(page)).toBeNull();
+  });
+}
 
 test('read-only recovery exports a failed edit after the owner disappears', async ({ page, appUrl }) => {
   await seedRecords(page, { [id]: sittingRecord({ id }) });

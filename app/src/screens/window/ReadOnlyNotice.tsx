@@ -48,7 +48,7 @@ export function ReadOnlyNotice({ readOnly, transitioning, copies, onContinue }: 
   return <div class="ReadOnlyNotice" role="alert">
     <div class="ReadOnlyNotice__text">
       <p>{failed ? text.continueFailed : text.readOnlyNotice}</p>
-      {copies.map(file => <div key={file.copy}><ExportButton file={file} /></div>)}
+      {copies.map(file => <div key={`${file.id}:${file.copy}`}><ExportButton file={file} /></div>)}
     </div>
     <Pill variant="attention" size="nav" buttonRef={button} onClick={() => setFailed(!onContinue())}>{text.continueHere}</Pill>
   </div>;
