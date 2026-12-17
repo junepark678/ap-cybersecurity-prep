@@ -1,0 +1,49 @@
+@layer screens {
+  /*
+   * The section timer (#82) in the header's centre zone. UI-HEAD-05, UI-HEAD-06, UI-TYPE-07: the digits' 26 px line
+   * centred 56 px above the header rule and the 20 px Hide pill centred 22 px above it, both on the page axis. The
+   * centre zone places the top of the digits' line; the pill follows it.
+   */
+  .Timer { display: flex; flex-direction: column; align-items: center; }
+  .Timer__clock { display: flex; align-items: center; justify-content: center; min-height: 26px;
+    font-size: var(--type-timer); font-weight: var(--weight-regular); line-height: 26px;
+    font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--colour-ink); }
+  .Timer__digits { display: block; }
+  /* DEC-24, UI-TIMER-05, UI-TIMER-16: red digits at 5:00 or less. */
+  .Timer--warning .Timer__clock { color: var(--colour-timer-warning); }
+  /* DEC-23, UI-TIMER-12: our 16 px timer icon in the digits' place, on the same centre line. */
+  .Timer__hidden { display: flex; align-items: center; justify-content: center; height: 26px; }
+  .Timer__icon { width: var(--timer-icon); height: var(--timer-icon); }
+  .Timer > .Pill { margin-top: calc(var(--head-title-axis) - var(--head-hide-axis) - 13px - 10px); }
+
+  /*
+   * DEC-24 and UI-TIMER-18: the five-minute notice, white, centred under the timer on the page axis, its top 8 px below
+   * the header rule, at most 320 px wide, with a 1 px red border and 8 px corners. It overlaps the content band
+   * without blocking it. The live region is an empty static box (never `display: contents`, which drops it from the
+   * accessibility tree in some engines); the notice is placed against the header row, the nearest positioned box.
+   */
+  .Timer__live { width: 0; height: 0; }
+  .Timer__notice {
+    position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
+    top: calc(var(--header-height) + var(--sep-thickness) + var(--timer-notice-offset));
+    display: flex; align-items: flex-start; gap: 8px;
+    width: max-content; max-width: var(--timer-notice-width); padding: 10px 8px 10px 14px;
+    border: var(--timer-notice-border) solid var(--colour-timer-warning); border-radius: var(--timer-notice-radius);
+    background: var(--colour-page); box-shadow: var(--shadow-popup); color: var(--colour-ink);
+  }
+  .Timer__message { flex: 1 1 auto; min-width: 0; margin: 2px 0 0; font-size: var(--type-control); line-height: 20px; white-space: normal; }
+}
+
+@layer screens {
+  /*
+   * The time-up hand-off (#82, UI-TIMER-20; our design): the ended frame under a light veil with one short message,
+   * held briefly and never operable. Nothing here takes a press.
+   */
+  .TimeUp { position: fixed; inset: 0; }
+  .TimeUp__scrim { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+    background: rgb(255 255 255 / 0.6); cursor: default; }
+  .TimeUp__card { margin: 0; padding: 20px 28px; max-width: min(480px, calc(100vw - 64px));
+    border: var(--timer-notice-border) solid var(--colour-ink); border-radius: var(--timer-notice-radius);
+    background: var(--colour-page); box-shadow: var(--shadow-dialog);
+    font-size: var(--type-section-title); font-weight: var(--weight-medium); line-height: 26px; text-align: center; color: var(--colour-ink); }
+}

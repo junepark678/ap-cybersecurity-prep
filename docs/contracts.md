@@ -20,7 +20,9 @@ exams/<exam>/
 
 `<exam>` is a kebab-case id such as `exam-1` or `fx-mini`; it equals the directory name and the `exam` field of every record. `apcy validate <path>` accepts an exam directory, a directory holding exam directories (for example `exams/fixtures`), a samples directory, or one record file.
 
-A record file given on its own (`manifest.yaml`, `frq.yaml`, an item, a stimulus or `package.json`) is judged inside its exam, so the same semantic checks run as for the directory: figure files must exist, ids must agree with the manifest, containment and set rules hold, and a `package.json` that no longer matches its records fails as stale. Only the errors that belong to the named file are printed. A package outside an exam directory (a sample) gets its figure files checked only when its verdict entry says `check_files` (see Samples).
+With a manifest present, a record file given on its own (`manifest.yaml`, `frq.yaml`, an item, a stimulus or `package.json`) is judged inside its exam. Only errors that belong to the named file are printed. Without a manifest, an individual item or stimulus gets a schema check only. A package outside an exam directory (a sample) gets its figure files checked only when its verdict entry says `check_files` (see Samples).
+
+During drafting, pass one or more exam directories to `apcy validate --partial`. This checks schemas, ids against the directory name, alignment, figures, set references and the other record rules below. The manifest and FRQ are optional until a package is present. If supplied, both are checked. Questions may be missing anywhere, including within a set, but a drafted question cannot interrupt another set or exceed the manifest's `question_count`. A committed package still requires a complete set of records for comparison. Run `apcy verify --partial` on directories with items to recompute the printed answers.
 
 ## Conventions
 
