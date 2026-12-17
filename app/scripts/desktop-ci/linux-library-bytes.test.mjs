@@ -2,15 +2,20 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
-  chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync,
+  chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import {
-  appimagetoolDigest, assemble, buildShim, checkDigest, dropLoaderBlock, elf, exclusiveClosure, imageParts,
-  LOADER_CACHE, resolveLink, restoreTree, runtimePrefix, sha256, SHIM, TIFF_LOADER, walk,
+  appimagetoolDigest, assemble, auditTree, buildShim, checkDigest, dropLoaderBlock, elf, exclusiveClosure, imageParts,
+  LOADER_CACHE, publish, resolveLink, restoreTree, runtimePrefix, sha256, SHIM, TIFF_LOADER, walk,
 } from './linux-library-bytes.mjs';
+
+// Symbolic links, execute bits and the ELF loader need a POSIX host; Windows
+// runs only the pure checks.
+const posixOnly = { skip: process.platform === 'win32' && 'needs POSIX links and file modes' };
 
 // A minimal ELF64 with a dynamic section, a GNU build ID and optional extra
 // PROGBITS sections. `pad` changes bytes without changing the build.
@@ -98,12 +103,14 @@ function fakeHost(packages) {
     realpath: file => (byPath.has(file) ? file : null),
     owners: file => (byPath.get(file) ?? []).map(item => item.pkg),
     read(file) {
-      return this.installed.get(file) ?? byPath.get(file)[0].bytes;
+      return this.installed.get(file) ?? this.members.get(file) ?? byPath.get(file)[0].bytes;
     },
+    members: new Map(),
     member(pkg, listed) {
       this.downloads.push(pkg);
       const item = byPath.get(listed).find(entry => entry.pkg === pkg);
-      return { bytes: item.bytes, mode: 0o644, version: '1', architecture: 'amd64', deb: pkg + '.deb' };
+      const bytes = this.members.get(listed) ?? item.bytes;
+      return { bytes, mode: 0o644, version: '1', architecture: 'amd64', deb: pkg + '.deb', origin: { source: pkg } };
     },
   };
 }
@@ -133,7 +140,7 @@ test('ELF reading finds DT_NEEDED, the GNU build ID and sections and rejects oth
   assert.throws(() => elf(truncated.subarray(0, truncated.length - 10)), /truncated/);
 });
 
-test('a rewritten library is restored to its package member and everything else is accounted for', t => {
+test('a rewritten library is restored to its package member and everything else is accounted for', posixOnly, t => {
   const root = scratch(t);
   const host = goodTree(root);
   const { problems, report } = restoreTree(root, host, { omitTiff: false });
@@ -148,7 +155,7 @@ test('a rewritten library is restored to its package member and everything else 
   assert.ok(!existsSync(join(root, 'usr/lib/libgood.so.1.restore')));
 });
 
-test('unknown, ambiguous and mismatched files fail closed without writing anything', async t => {
+test('unknown, ambiguous and mismatched files fail closed without writing anything', posixOnly, async t => {
   const cases = {
     'no installed package provides usr/lib/mystery.so': (root, host) => {
       put(root, 'usr/lib/mystery.so', rewritten);
@@ -217,13 +224,18 @@ test('links resolve only inside the tree, through real directories, without long
   assert.throws(() => resolveLink(entries, 'viaLink'), /through a non-directory|dangling/);
 });
 
-function tiffTree(root, { extraJbigUser = false, onlyLoaderNeedsGdk = false } = {}) {
+function tiffTree(root, { extraJbigUser = false, onlyLoaderNeedsGdk = false, extraJpegUser = false } = {}) {
   const loader = makeElf({ needed: ['libtiff.so.5', 'libgdk_pixbuf-2.0.so.0'], buildId: '01'.repeat(20) });
-  const png = makeElf({ needed: onlyLoaderNeedsGdk ? [] : ['libgdk_pixbuf-2.0.so.0'], buildId: '06'.repeat(20) });
+  const png = makeElf({
+    needed: [...(onlyLoaderNeedsGdk ? [] : ['libgdk_pixbuf-2.0.so.0']), ...(extraJpegUser ? ['libjpeg.so.8'] : [])],
+    buildId: '06'.repeat(20),
+  });
   const tiff = makeElf({ needed: ['libjbig.so.0', 'libjpeg.so.8'], buildId: '02'.repeat(20) });
   const jbig = makeElf({ buildId: '03'.repeat(20) });
   const jpeg = makeElf({ buildId: '04'.repeat(20) });
-  const gdk = makeElf({ needed: ['libjpeg.so.8', ...(extraJbigUser ? ['libjbig.so.0'] : [])], buildId: '05'.repeat(20) });
+  const gdk = makeElf({
+    needed: [...(extraJpegUser ? [] : ['libjpeg.so.8']), ...(extraJbigUser ? ['libjbig.so.0'] : [])], buildId: '05'.repeat(20),
+  });
   const files = {
     [TIFF_LOADER]: ['libgdk-pixbuf-2.0-0', lib + 'gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so', loader],
     [TIFF_LOADER.replace('tiff', 'png')]: ['libgdk-pixbuf-2.0-0', lib + 'gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so', png],
@@ -254,7 +266,7 @@ function tiffTree(root, { extraJbigUser = false, onlyLoaderNeedsGdk = false } = 
   return host;
 }
 
-test('omitting the TIFF loader removes libtiff, jbigkit and their notices and keeps shared libraries', t => {
+test('omitting the TIFF loader removes libtiff, jbigkit and their notices and keeps shared libraries', posixOnly, t => {
   const root = scratch(t);
   const host = tiffTree(root);
   const { problems, report } = restoreTree(root, host);
@@ -271,14 +283,14 @@ test('omitting the TIFF loader removes libtiff, jbigkit and their notices and ke
   assert.ok(!cache.includes('tiff') && cache.includes('"libpixbufloader-png.so"'));
 });
 
-test('jbigkit still reachable from another library fails the omission', t => {
+test('jbigkit still reachable from another library fails the omission', posixOnly, t => {
   const root = scratch(t);
   const { problems } = restoreTree(root, tiffTree(root, { extraJbigUser: true }));
   assert.ok(problems.some(problem => problem.includes('jbigkit file remains')), problems.join('\n'));
   assert.ok(existsSync(join(root, TIFF_LOADER)), 'a failed omission must not delete files');
 });
 
-test('the omission refuses to take out anything beyond the reviewed TIFF stack', t => {
+test('the omission refuses to take out anything beyond the reviewed TIFF stack', posixOnly, t => {
   const root = scratch(t);
   const { problems } = restoreTree(root, tiffTree(root, { onlyLoaderNeedsGdk: true }));
   assert.ok(problems.some(problem => problem.includes('would also remove usr/lib/libgdk_pixbuf-2.0.so.0')), problems.join('\n'));
@@ -334,35 +346,231 @@ test('only the pinned, unsigned runtime prefix is reused', () => {
   assert.throws(() => runtimePrefix(signed, null), /signed runtimes/);
 });
 
-const compiler = process.platform === 'linux' && spawnSync('cc', ['--version']).status === 0;
 
-test('the WebKit redirect uses only the AppDir copy, passes itself to helpers and never falls back', {
-  skip: !compiler && 'needs a C compiler on Linux',
-}, t => {
-  const base = scratch(t);
-  const prefix = join(base, 'host', 'webkit2gtk-4.1');
-  const root = join(base, 'app dir');
-  const script = label => '#!/bin/sh\necho "' + label + ' $LD_PRELOAD"\n';
-  for (const [dir, label] of [[prefix, 'host'], [join(root, prefix), 'appdir']]) {
-    put(dir, 'helper', script(label));
-    chmodSync(join(dir, 'helper'), 0o755);
+// ---------------------------------------------------------------------------
+// Regressions for the independent review of 0977eab.
+
+test('a linked loaders.cache is refused before anything is written through it', posixOnly, t => {
+  const root = scratch(t);
+  const host = tiffTree(root);
+  const outside = join(dirname(root), 'outside-' + Date.now() + '.cache');
+  const original = '"libpixbufloader-tiff.so"\n"tiff"\n\n"libpixbufloader-png.so"\n"png"\n';
+  writeFileSync(outside, original);
+  t.after(() => rmSync(outside, { force: true }));
+  rmSync(join(root, LOADER_CACHE));
+  symlinkSync(outside, join(root, LOADER_CACHE));
+  const { problems } = restoreTree(root, host);
+  assert.ok(problems.some(problem => problem.includes('absolute link')), problems.join('\n'));
+  assert.ok(problems.some(problem => problem.includes(LOADER_CACHE + ' must be a regular file')), problems.join('\n'));
+  assert.equal(readFileSync(outside, 'utf8'), original, 'the file outside the AppDir must be untouched');
+  assert.ok(existsSync(join(root, TIFF_LOADER)) && existsSync(join(root, 'usr/lib/libjbig.so.0')), 'nothing may be removed');
+});
+
+test('a linked cache that stays inside the AppDir is still refused', posixOnly, t => {
+  const root = scratch(t);
+  const host = tiffTree(root);
+  const real = join(root, 'usr/share/real.cache');
+  put(root, 'usr/share/real.cache', readFileSync(join(root, LOADER_CACHE)));
+  rmSync(join(root, LOADER_CACHE));
+  symlinkSync('../../../share/real.cache', join(root, LOADER_CACHE));
+  const before = readFileSync(real);
+  const { problems } = restoreTree(root, host);
+  assert.ok(problems.some(problem => problem.includes(LOADER_CACHE + ' must be a regular file')), problems.join('\n'));
+  assert.ok(readFileSync(real).equals(before));
+  assert.ok(existsSync(join(root, TIFF_LOADER)));
+});
+
+test('an unsafe link anywhere stops the omission before it deletes anything', posixOnly, t => {
+  const root = scratch(t);
+  const host = tiffTree(root);
+  symlinkSync('/etc/passwd', join(root, 'usr/lib/escape'));
+  const { problems } = restoreTree(root, host);
+  assert.ok(problems.some(problem => problem.includes('absolute link usr/lib/escape')), problems.join('\n'));
+  for (const name of [TIFF_LOADER, 'usr/lib/libtiff.so.5', 'usr/lib/libjbig.so.0', 'usr/share/doc/libjbig0/copyright']) {
+    assert.ok(existsSync(join(root, name)), name + ' must remain');
   }
-  put(prefix + '-other', 'helper', script('sibling'));
-  chmodSync(join(prefix + '-other', 'helper'), 0o755);
+  assert.match(readFileSync(join(root, LOADER_CACHE), 'utf8'), /tiff/);
+  assert.deepEqual(host.downloads, [], 'nothing is fetched for a tree with an unsafe link');
+});
+
+test('restored package bytes that need the TIFF stack stop the omission', posixOnly, t => {
+  const root = scratch(t);
+  const host = tiffTree(root);
+  // Same build ID as the bundled copy, but the package member needs libtiff.
+  const member = makeElf({ needed: ['libjpeg.so.8', 'libtiff.so.5'], buildId: '05'.repeat(20) });
+  host.members.set(lib + 'libgdk_pixbuf-2.0.so.0.4200.8', member);
+  const { problems } = restoreTree(root, host);
+  assert.ok(problems.some(problem => problem.includes('usr/lib/libgdk_pixbuf-2.0.so.0 still needs removed libtiff.so.5')),
+    problems.join('\n'));
+  assert.ok(existsSync(join(root, TIFF_LOADER)) && existsSync(join(root, 'usr/lib/libtiff.so.5')), 'nothing may be removed');
+  assert.ok(!readFileSync(join(root, 'usr/lib/libgdk_pixbuf-2.0.so.0')).equals(member), 'nothing may be restored');
+});
+
+test('restored package bytes that drop a dependency change the plan and fail', posixOnly, t => {
+  const root = scratch(t);
+  const host = tiffTree(root, { extraJpegUser: true });
+  // The bundled PNG loader needs libjpeg; its package member does not, so on
+  // the shipped bytes libjpeg would be taken out with the TIFF stack.
+  host.members.set(lib + 'gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so',
+    makeElf({ needed: ['libgdk_pixbuf-2.0.so.0'], buildId: '06'.repeat(20) }));
+  const { problems } = restoreTree(root, host);
+  assert.ok(problems.some(problem => problem.includes('would also remove usr/lib/libjpeg.so.8')), problems.join('\n'));
+  assert.ok(existsSync(join(root, TIFF_LOADER)));
+});
+
+test('an ELF among the application files or caches has no review and fails', posixOnly, async t => {
+  for (const name of ['usr/lib/Practice Exam/gstreamer-1.0/libextra.so', 'usr/lib/Practice Exam/THIRD-PARTY-LICENSES.txt',
+    'usr/share/doc/practice-exam/SOURCES.json', 'apprun-hooks/linuxdeploy-plugin-gtk.sh', LOADER_CACHE]) {
+    await t.test(name, t => {
+      const root = scratch(t);
+      const host = goodTree(root);
+      put(root, name, makeElf({ buildId: '77'.repeat(20) }));
+      const before = readFileSync(join(root, 'usr/lib/libgood.so.1'));
+      const { problems } = restoreTree(root, host, { omitTiff: false });
+      assert.ok(problems.some(problem => problem.includes(name) && /ELF/.test(problem)), problems.join('\n'));
+      assert.ok(readFileSync(join(root, 'usr/lib/libgood.so.1')).equals(before));
+    });
+  }
+  await t.test('the two reviewed own executables are allowed', t => {
+    const root = scratch(t);
+    const host = goodTree(root);
+    put(root, 'AppRun.wrapped', makeElf({ buildId: '88'.repeat(20) }));
+    put(root, 'usr/bin/practice-exam', makeElf({ buildId: '99'.repeat(20), needed: ['libgood.so.1'] }));
+    assert.deepEqual(restoreTree(root, host, { omitTiff: false }).problems, []);
+  });
+});
+
+test('the finished tree is audited against the report', posixOnly, async t => {
+  const mutations = {
+    'is not accounted for in the report': root => put(root, 'usr/share/extra.txt', 'x'),
+    'unreviewed ELF usr/lib/Practice Exam/late.so': root => put(root, 'usr/lib/Practice Exam/late.so', makeElf()),
+    'package bytes changed usr/lib/libgood.so.1': root => put(root, 'usr/lib/libgood.so.1', rewritten),
+    'link usr/lib/late.so is not in the report': root => symlinkSync('libgood.so.1', join(root, 'usr/lib/late.so')),
+    'reported usr/share/doc/libgood1/copyright is missing': root => rmSync(join(root, 'usr/share/doc/libgood1/copyright')),
+    'reported link usr/lib/libgood.so is missing': root => rmSync(join(root, 'usr/lib/libgood.so')),
+  };
+  for (const [message, mutate] of Object.entries(mutations)) {
+    await t.test(message, t => {
+      const root = scratch(t);
+      const { problems, report } = restoreTree(root, goodTree(root), { omitTiff: false });
+      assert.deepEqual(problems, []);
+      mutate(root);
+      const audit = auditTree(root, report);
+      assert.ok(audit.some(problem => problem.includes(message)), audit.join('\n'));
+    });
+  }
+  await t.test('a removed file that comes back fails', t => {
+    const root = scratch(t);
+    const { problems, report } = restoreTree(root, tiffTree(root));
+    assert.deepEqual(problems, []);
+    put(root, 'usr/lib/libjbig.so.0', makeElf({ buildId: '03'.repeat(20) }));
+    assert.ok(auditTree(root, report).some(problem => problem.includes('removed usr/lib/libjbig.so.0 is still present')));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The redirect, compiled from apcy-webkit-paths.c and exercised with the C
+// fixtures in redirect-fixtures/: a parent that has the redirect as its first
+// DT_NEEDED entry and no LD_PRELOAD, a helper and a module, each built once as
+// the host copy and once as the AppDir copy.
+
+const compiler = process.platform === 'linux' && spawnSync('cc', ['--version']).status === 0;
+const fixture = name => fileURLToPath(new URL('./redirect-fixtures/' + name, import.meta.url));
+
+function redirectTree(base) {
+  const prefix = join(base, 'host', 'webkit2gtk-4.1');
+  const root = join(base, 'appdir');
+  const cc = (...args) => execFileSync('cc', ['-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', ...args], { stdio: 'inherit' });
+  for (const [dir, origin] of [[prefix, 'host'], [join(root, prefix), 'appdir'], [prefix + '-other', 'sibling']]) {
+    mkdirSync(join(dir, 'injected-bundle'), { recursive: true });
+    cc('-DORIGIN="' + origin + '"', '-o', join(dir, 'helper'), fixture('helper.c'), '-ldl');
+    cc('-DORIGIN="' + origin + '"', '-shared', '-fPIC', '-o', join(dir, 'injected-bundle/module.so'), fixture('module.c'));
+  }
   mkdirSync(join(root, 'usr/lib'), { recursive: true });
+  mkdirSync(join(root, 'usr/bin'), { recursive: true });
   const work = join(base, 'work');
   mkdirSync(work);
   buildShim(join(root, 'usr/lib', SHIM), { prefix, work });
-  const run = target => spawnSync('/bin/sh', ['-c', 'exec "$0"', target], {
-    encoding: 'utf8',
-    // By name, as in the helpers: the AppDir path contains a space.
-    env: { PATH: '/usr/bin:/bin', LD_PRELOAD: SHIM, LD_LIBRARY_PATH: join(root, 'usr/lib') },
+  // Linked like usr/bin/practice-exam after installShim: the redirect first,
+  // found through the binary's own RUNPATH.
+  cc('-pthread', '-o', join(root, 'usr/bin/parent'), fixture('parent.c'), '-Wl,--no-as-needed',
+    '-L' + join(root, 'usr/lib'), '-l:' + SHIM, '-Wl,-rpath,$ORIGIN/../lib');
+  assert.equal(elf(readFileSync(join(root, 'usr/bin/parent'))).needed[0], SHIM);
+  return { prefix, root };
+}
+
+test('the WebKit redirect runs only AppDir helpers and modules and never falls back to the host', {
+  skip: !compiler && 'needs a C compiler on Linux',
+}, async t => {
+  const base = scratch(t);
+  const { prefix, root } = redirectTree(base);
+  const shim = join(root, 'usr/lib', SHIM);
+  const helper = join(prefix, 'helper');
+  const module = join(prefix, 'injected-bundle/module.so');
+  // No LD_PRELOAD and no LD_LIBRARY_PATH anywhere: the parent loads the
+  // redirect through DT_NEEDED and starts children with a clean environment.
+  const run = (appdir, ...args) => spawnSync(join(appdir, 'usr/bin/parent'), args, {
+    encoding: 'utf8', env: { PATH: '/usr/bin:/bin' },
   });
-  assert.equal(run(join(prefix, 'helper')).stdout, 'appdir ' + SHIM + '\n');
-  assert.equal(run(join(prefix + '-other', 'helper')).stdout.split(' ')[0], 'sibling');
-  rmSync(join(root, prefix, 'helper'));
-  const missing = run(join(prefix, 'helper'));
-  assert.notEqual(missing.status, 0);
-  assert.equal(missing.stdout, '', 'the host helper must not run');
-  assert.equal(execFileSync('readelf', ['-d', join(root, 'usr/lib', SHIM)], { encoding: 'utf8' }).includes(SHIM), true);
+  const appdirRun = 'helper appdir preload=' + shim + ' libpath=(none)\nmodule appdir\nexit 0\n';
+
+  for (const how of ['spawn', 'spawnp', 'execve', 'execv', 'execvpe']) {
+    await t.test('through ' + how, () => {
+      const result = run(root, how, helper, module);
+      assert.equal(result.stdout, appdirRun, result.stderr);
+    });
+  }
+  await t.test('from eight threads at once', () => {
+    const result = run(root, 'threads', helper, module);
+    const lines = text => text.split('\n').filter(Boolean).sort();
+    assert.deepEqual(lines(result.stdout), lines(appdirRun.repeat(8)), result.stderr);
+  });
+  await t.test('other paths pass through without the preload', () => {
+    const result = run(root, 'spawn', join(prefix + '-other', 'helper'), join(prefix + '-other', 'injected-bundle/module.so'));
+    assert.equal(result.stdout, 'helper sibling preload=(none) libpath=(none)\nmodule sibling\nexit 0\n');
+  });
+  await t.test('a non-canonical helper path is refused', () => {
+    // Inside the AppDir this climbs back out to the host helper.
+    const climb = '../'.repeat((root + prefix).split('/').filter(Boolean).length);
+    for (const target of [prefix + '/injected-bundle/../helper', prefix + '/' + climb + prefix.slice(1) + '/helper']) {
+      const result = run(root, 'spawn', target);
+      assert.equal(result.stdout, 'error No such file or directory\n', target);
+      assert.match(result.stderr, /refusing .*not canonical/);
+    }
+  });
+  await t.test('a missing AppDir module reports a real dlerror and never opens the host copy', () => {
+    rmSync(join(root, prefix, 'injected-bundle/module.so'));
+    const result = run(root, 'spawn', helper, module);
+    assert.equal(result.stdout, 'helper appdir preload=' + shim + ' libpath=(none)\ndlerror ' + join(root, module)
+      + ': cannot open shared object file: No such file or directory\nexit 3\n');
+  });
+  await t.test('a missing AppDir helper fails and never runs the host copy', () => {
+    rmSync(join(root, prefix, 'helper'));
+    for (const how of ['spawn', 'execve', 'execv']) {
+      const result = run(root, how, helper);
+      const exit = how === 'spawn' ? '' : 'exit 127\n'; // the forked child reports, then exits
+      assert.equal(result.stdout, 'error No such file or directory\n' + exit, how + '\n' + result.stderr);
+      assert.match(result.stderr, /refusing /);
+    }
+  });
+  await t.test('an AppDir path LD_PRELOAD cannot carry disables the redirect', () => {
+    const spaced = join(base, 'app dir');
+    cpSync(root, spaced, { recursive: true, verbatimSymlinks: true });
+    const result = run(spaced, 'spawn', helper, module);
+    assert.equal(result.stdout, 'error No such file or directory\n');
+    assert.match(result.stderr, /contains a space/);
+  });
+});
+
+test('outputs are published together, never over an existing file', posixOnly, t => {
+  const dir = scratch(t);
+  const image = join(dir, 'out.AppImage'), report = join(dir, 'report.json');
+  writeFileSync(report, 'earlier');
+  assert.throws(() => publish([[image, 'image', 0o755], [report, '{}', 0o644]]), /EEXIST/);
+  assert.ok(!existsSync(image), 'a partial publish is undone');
+  assert.equal(readFileSync(report, 'utf8'), 'earlier');
+  rmSync(report);
+  publish([[image, 'image', 0o755], [report, '{}', 0o644]]);
+  assert.equal(readFileSync(image, 'utf8'), 'image');
+  assert.equal(execFileSync('ls', ['-A', dir], { encoding: 'utf8' }), 'out.AppImage\nreport.json\n');
 });

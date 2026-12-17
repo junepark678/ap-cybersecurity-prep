@@ -7,19 +7,21 @@
 //
 // Nothing is approved here. Every file must be the application's own, a known
 // generated cache, or a package member whose bytes are proved against a .deb
-// that apt verified. Anything else, any ambiguity and any unsafe link fails
-// the run before an output exists.
+// listed in a signed Ubuntu index. Anything else, any ambiguity and any unsafe
+// link fails the run before the tree changes, and the changed tree is audited
+// again before an output exists.
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
-  chmodSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmdirSync,
-  realpathSync, renameSync, rmSync, writeFileSync,
+  chmodSync, cpSync, existsSync, linkSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmdirSync,
+  realpathSync, renameSync, rmSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { bindDeb, loadIndexes, reconcileManifest } from './ubuntu-index.mjs';
 
 const posix = path.posix;
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -31,6 +33,9 @@ const OWN = [
   /^usr\/share\/applications\/Practice Exam\.desktop$/, /^usr\/share\/doc\/practice-exam\/[^/]+$/,
   /^usr\/share\/icons\/hicolor\/[^/]+\/apps\/practice-exam\.png$/,
 ];
+// The only own files that may be ELF. Anything else that is an ELF, such as a
+// library under usr/lib/Practice Exam/, has no review and fails the run.
+export const OWN_ELF = new Set(['AppRun.wrapped', 'usr/bin/practice-exam']);
 // Generated from package inputs on the build host. No package owns them.
 export const GENERATED = new Set([
   'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache', 'usr/lib/gtk-3.0/3.0.0/immodules.cache',
@@ -42,10 +47,12 @@ export const MULTIARCH = 'x86_64-linux-gnu';
 export const WEBKIT_DIR = '/usr/lib/' + MULTIARCH + '/webkit2gtk-4.1';
 export const WEBKIT_HELPERS = ['WebKitWebProcess', 'WebKitNetworkProcess', 'injected-bundle/libwebkit2gtkinjectedbundle.so'];
 export const SHIM = 'libapcy-webkit-paths.so';
+export const SHIM_SOURCE = fileURLToPath(new URL('./apcy-webkit-paths.c', import.meta.url));
 export const TIFF_LOADER = 'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so';
 // The only packages the TIFF omission may take out besides the loader itself.
 export const TIFF_STACK = new Set(['libtiff5', 'libjbig0', 'libdeflate0']);
 export const LOADER_CACHE = 'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache';
+export const MANIFEST = 'usr/share/doc/practice-exam/SOURCES.json';
 
 // ---------------------------------------------------------------------------
 // ELF64 little-endian reading. Anything else is not an x86_64 payload.
@@ -201,7 +208,8 @@ export function exclusiveClosure(start, elfs) {
 //   realpath(path) -> canonical path or null
 //   owners(path) -> ['pkg' ...] owning that exact listed path
 //   read(path) -> Buffer of the installed file
-//   member(pkg, listed) -> { bytes, mode, version, architecture, deb } from an apt-verified .deb
+//   member(pkg, listed) -> { bytes, mode, version, architecture, deb, origin } from a .deb bound to a
+//     signed Ubuntu index; origin carries the index entry and its signed source descriptor
 
 const usrAliases = file => {
   const out = [file];
@@ -246,50 +254,52 @@ export function sameBuild(current, original, name) {
   return 'restored';
 }
 
+const packageName = located => name => located.get(name)?.pkg.replace(/:.*/, '');
+
+// Decide what the TIFF omission removes, from the given ELF view of the tree,
+// and prove that no remaining ELF needs any of it. Changes nothing.
+export function planOmission(entries, located, elfs, links) {
+  if (!elfs.has(TIFF_LOADER)) throw new Error('TIFF loader ' + TIFF_LOADER + ' not found');
+  const libraries = exclusiveClosure([TIFF_LOADER], elfs);
+  const pkgOf = packageName(located);
+  for (const name of libraries) {
+    if (name !== TIFF_LOADER && !TIFF_STACK.has(pkgOf(name))) {
+      throw new Error('TIFF omission would also remove ' + name + ' from ' + pkgOf(name) + '; review it first');
+    }
+  }
+  const removed = new Set(libraries);
+  const lost = new Set([...libraries].map(name => located.get(name)?.pkg));
+  // Copyright files go with packages that no longer ship anything else.
+  const remaining = new Set();
+  for (const [name, source] of located) {
+    if (!removed.has(name) && !/^usr\/share\/doc\/[^/]+\/copyright$/.test(name)) remaining.add(source.pkg);
+  }
+  for (const [name, source] of located) if (lost.has(source.pkg) && !remaining.has(source.pkg)) removed.add(name);
+  const removedLinks = Object.entries(links).filter(([, target]) => removed.has(target)).map(([name]) => name).sort();
+  const gone = new Set();
+  for (const name of libraries) {
+    gone.add(posix.basename(name));
+    if (elfs.get(name)?.soname) gone.add(elfs.get(name).soname);
+  }
+  for (const [name, info] of elfs) {
+    if (removed.has(name)) continue;
+    for (const need of info.needed) if (gone.has(need)) throw new Error(name + ' still needs removed ' + need);
+  }
+  for (const [name, source] of located) {
+    if (!removed.has(name) && /^libjbig0(?::|$)/.test(source.pkg)) throw new Error('jbigkit file remains: ' + name);
+  }
+  if (entries.get(LOADER_CACHE)?.kind !== 'file') throw new Error(LOADER_CACHE + ' must be a regular file');
+  return { removed, links: removedLinks, gone: [...gone].sort() };
+}
+
+const sameSet = (a, b) => a.size === b.size && [...a].every(item => b.has(item));
+
 export function restoreTree(root, host, { omitTiff = true } = {}) {
   const { entries, problems } = walk(root);
-  const report = { files: {}, removed: [], generated: [], own: [], links: {} };
-  const located = new Map();
-  for (const [name, entry] of entries) {
-    if (entry.kind !== 'file') continue;
-    if (own(name)) report.own.push(name);
-    else if (GENERATED.has(name)) report.generated.push(name);
-    else {
-      try {
-        located.set(name, locate(name, host));
-      } catch (error) {
-        problems.push(error.message);
-      }
-    }
-  }
+  const report = { files: {}, removed: [], generated: [], own: [], links: {}, omission: null };
   if (problems.length) return { problems, report };
 
-  if (omitTiff) {
-    try {
-      omitTiffLoader(root, entries, located, report);
-    } catch (error) {
-      problems.push(error.message);
-      return { problems, report };
-    }
-  }
-
-  // Prove every member first; write nothing until all of them pass.
-  const restore = [];
-  for (const [name, source] of located) {
-    try {
-      const member = host.member(source.pkg, source.listed);
-      const installed = host.read(source.real);
-      if (!installed.equals(member.bytes)) throw new Error('installed ' + source.real + ' differs from ' + source.pkg);
-      const status = sameBuild(readFileSync(path.join(root, name)), member.bytes, name);
-      report.files[name] = {
-        package: source.pkg, version: member.version, architecture: member.architecture,
-        member: source.listed, deb: member.deb, sha256: sha256(member.bytes), status,
-      };
-      if (status === 'restored') restore.push([name, member]);
-    } catch (error) {
-      problems.push(error.message);
-    }
-  }
+  // Links and cache types first: nothing below reads or writes through a link.
   for (const [name, entry] of entries) {
     if (entry.kind !== 'link') continue;
     try {
@@ -298,11 +308,112 @@ export function restoreTree(root, host, { omitTiff = true } = {}) {
       problems.push(error.message);
     }
   }
+  for (const name of GENERATED) {
+    if (entries.has(name) && entries.get(name).kind !== 'file') problems.push(name + ' must be a regular file');
+  }
+  if (omitTiff && entries.get(LOADER_CACHE)?.kind !== 'file') problems.push(LOADER_CACHE + ' must be a regular file');
   if (problems.length) return { problems, report };
+
+  const located = new Map();
+  const current = new Map(); // ELF view of the bundler's tree
+  const bundled = {};
+  for (const [name, entry] of entries) {
+    if (entry.kind !== 'file') continue;
+    const bytes = readFileSync(path.join(root, name));
+    const binary = isElf(bytes);
+    try {
+      if (own(name)) {
+        report.own.push(name);
+        if (binary && !OWN_ELF.has(name)) throw new Error(name + ' is an ELF among the application files and has no review');
+      } else if (GENERATED.has(name)) {
+        report.generated.push(name);
+        if (binary) throw new Error('generated cache ' + name + ' is an ELF');
+      } else {
+        located.set(name, locate(name, host));
+        bundled[name] = sha256(bytes);
+      }
+      if (binary) current.set(name, elf(bytes));
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
+  if (problems.length) return { problems, report };
+
+  // Which files the omission takes out is first decided on the bundler's
+  // bytes, so that their packages are never fetched.
+  let plan = null;
+  if (omitTiff) {
+    try {
+      plan = planOmission(entries, located, current, report.links);
+    } catch (error) {
+      return { problems: [error.message], report };
+    }
+  }
+
+  // Prove every kept member first; write nothing until all of them pass.
+  const restore = [];
+  const final = new Map(current);
+  for (const [name, source] of located) {
+    if (plan?.removed.has(name)) continue;
+    try {
+      const member = host.member(source.pkg, source.listed);
+      const installed = host.read(source.real);
+      if (!installed.equals(member.bytes)) throw new Error('installed ' + source.real + ' differs from ' + source.pkg);
+      const status = sameBuild(readFileSync(path.join(root, name)), member.bytes, name);
+      report.files[name] = {
+        package: source.pkg, version: member.version, architecture: member.architecture,
+        member: source.listed, deb: member.deb, sha256: sha256(member.bytes), bundled: bundled[name], status,
+        ...member.origin,
+      };
+      if (status === 'restored') {
+        restore.push([name, member]);
+        final.set(name, elf(member.bytes));
+      }
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
+  if (problems.length) return { problems, report };
+
+  // The shipped files are the package bytes, whose DT_NEEDED may differ from
+  // what linuxdeploy left. The omission must come out the same on them.
+  let cache = null;
+  if (plan) {
+    try {
+      const gone = new Set(plan.gone);
+      for (const [name, info] of final) {
+        if (plan.removed.has(name)) continue;
+        for (const need of info.needed) if (gone.has(need)) throw new Error(name + ' still needs removed ' + need + ' in its package bytes');
+      }
+      const again = planOmission(entries, located, final, report.links);
+      if (!sameSet(again.removed, plan.removed)) {
+        throw new Error('TIFF omission differs on the package bytes: ' + [...again.removed].sort().join(', '));
+      }
+      cache = dropLoaderBlock(readFileSync(path.join(root, LOADER_CACHE), 'utf8'), posix.basename(TIFF_LOADER));
+    } catch (error) {
+      return { problems: [error.message], report };
+    }
+  }
+
   for (const [name, member] of restore) replaceFile(root, name, member.bytes, member.mode);
-  return { problems, report };
+  if (plan) {
+    for (const name of [...plan.removed, ...plan.links]) {
+      rmSync(path.join(root, name));
+      delete report.links[name];
+      const parent = posix.dirname(name);
+      if (parent.startsWith('usr/share/doc/') && !readdirSync(path.join(root, parent)).length) rmdirSync(path.join(root, parent));
+    }
+    replaceFile(root, LOADER_CACHE, Buffer.from(cache), lstatSync(path.join(root, LOADER_CACHE)).mode & 0o777);
+    report.removed = [...plan.removed, ...plan.links].sort();
+    report.omission = { gone: plan.gone };
+  }
+  report.own.sort();
+  report.generated.sort();
+  return { problems: auditTree(root, report), report };
 }
 
+// Replace a regular file by renaming a new file over it. The rename acts on
+// the directory entry itself and never follows a link.
 function replaceFile(root, name, bytes, mode) {
   const file = path.join(root, name);
   assert.ok(lstatSync(file).isFile(), name + ' is no longer a regular file');
@@ -312,173 +423,70 @@ function replaceFile(root, name, bytes, mode) {
   renameSync(temporary, file);
 }
 
-function omitTiffLoader(root, entries, located, report) {
-  const elfs = new Map();
+// Check a finished tree against the report: every entry accounted for exactly
+// once, links safe and as recorded, package bytes as proved, no unreviewed
+// ELF, nothing removed left behind and nothing needing what was removed.
+export function auditTree(root, report, { shim = null } = {}) {
+  const { entries, problems } = walk(root);
+  const owned = new Set(report.own), generated = new Set(report.generated), removed = new Set(report.removed);
+  const gone = new Set(report.omission?.gone ?? []);
+  const seenLinks = new Set();
   for (const [name, entry] of entries) {
+    if (removed.has(name)) problems.push('removed ' + name + ' is still present');
+    if (entry.kind === 'link') {
+      seenLinks.add(name);
+      try {
+        const target = resolveLink(entries, name);
+        if (report.links[name] !== target) problems.push('link ' + name + ' is not in the report as ' + target);
+      } catch (error) {
+        problems.push(error.message);
+      }
+      continue;
+    }
     if (entry.kind !== 'file') continue;
     const bytes = readFileSync(path.join(root, name));
-    if (isElf(bytes)) elfs.set(name, elf(bytes));
-  }
-  if (!elfs.has(TIFF_LOADER)) throw new Error('TIFF loader ' + TIFF_LOADER + ' not found');
-  const removed = exclusiveClosure([TIFF_LOADER], elfs);
-  const packageName = name => located.get(name)?.pkg.replace(/:.*/, '');
-  for (const name of removed) {
-    if (name !== TIFF_LOADER && !TIFF_STACK.has(packageName(name))) {
-      throw new Error('TIFF omission would also remove ' + name + ' from ' + packageName(name) + '; review it first');
-    }
-  }
-  const lost = new Set([...removed].map(name => located.get(name)?.pkg));
-  // Copyright files go with packages that no longer ship anything else.
-  const remaining = new Set();
-  for (const [name, source] of located) {
-    if (!removed.has(name) && !/^usr\/share\/doc\/[^/]+\/copyright$/.test(name)) remaining.add(source.pkg);
-  }
-  for (const [name, source] of located) {
-    if (lost.has(source.pkg) && !remaining.has(source.pkg)) removed.add(name);
-  }
-  const links = [];
-  for (const [name, entry] of entries) {
-    if (entry.kind !== 'link') continue;
+    const record = report.files[name];
+    const kinds = [record, owned.has(name), generated.has(name), name === shim?.library].filter(Boolean).length;
+    if (kinds !== 1) problems.push(name + (kinds ? ' is accounted for more than once' : ' is not accounted for in the report'));
+    if (record && sha256(bytes) !== record.sha256) problems.push('package bytes changed ' + name);
+    if (name === shim?.library && sha256(bytes) !== shim.sha256) problems.push('redirect library changed');
+    if (!isElf(bytes)) continue;
+    if (!record && !OWN_ELF.has(name) && name !== shim?.library) problems.push('unreviewed ELF ' + name);
+    let info;
     try {
-      if (removed.has(resolveLink(entries, name))) links.push(name);
-    } catch {
-      // Reported with every other link later.
+      info = elf(bytes);
+    } catch (error) {
+      problems.push(name + ': ' + error.message);
+      continue;
     }
+    for (const need of info.needed) if (gone.has(need)) problems.push(name + ' needs removed ' + need);
   }
-  const cache = path.join(root, LOADER_CACHE);
-  const text = dropLoaderBlock(readFileSync(cache, 'utf8'), posix.basename(TIFF_LOADER));
-  // Check the result before deleting anything.
-  const gone = new Set([...removed].map(name => posix.basename(name)));
-  for (const [name, info] of elfs) {
-    if (removed.has(name)) continue;
-    for (const need of info.needed) if (gone.has(need)) throw new Error(name + ' still needs removed ' + need);
+  for (const name of Object.keys(report.files)) if (entries.get(name)?.kind !== 'file') problems.push('reported ' + name + ' is missing');
+  for (const name of [...owned, ...generated]) if (entries.get(name)?.kind !== 'file') problems.push('reported ' + name + ' is missing');
+  for (const name of Object.keys(report.links)) if (!seenLinks.has(name)) problems.push('reported link ' + name + ' is missing');
+  if (report.omission && entries.get(LOADER_CACHE)?.kind === 'file'
+    && readFileSync(path.join(root, LOADER_CACHE), 'utf8').includes(posix.basename(TIFF_LOADER, '.so'))) {
+    problems.push(LOADER_CACHE + ' still names the TIFF loader');
   }
-  for (const [name, source] of located) {
-    if (!removed.has(name) && /^libjbig0(?::|$)/.test(source.pkg)) throw new Error('jbigkit file remains: ' + name);
-  }
-  for (const name of [...removed, ...links]) {
-    rmSync(path.join(root, name));
-    entries.delete(name);
-    located.delete(name);
-    const parent = posix.dirname(name);
-    if (parent.startsWith('usr/share/doc/') && !readdirSync(path.join(root, parent)).length) {
-      rmdirSync(path.join(root, parent));
-      entries.delete(parent);
-    }
-  }
-  writeFileSync(cache, text);
-  report.removed = [...removed, ...links].sort();
+  return problems;
 }
 
 // ---------------------------------------------------------------------------
 // WebKitGTK release builds spawn helpers from the compiled-in PKGLIBEXECDIR
 // and load the injected bundle from PKGLIBDIR. With unmodified library bytes
-// those are host paths. This loader-level redirect maps exactly WEBKIT_DIR to
-// the same path inside the AppDir, never falls back to the host, and passes
-// itself only to the helpers it redirected.
-
-export const shimSource = `// Generated by linux-library-bytes.mjs. MIT, part of this application.
-#define _GNU_SOURCE
-#include <dlfcn.h>
-#include <errno.h>
-#include <limits.h>
-#include <spawn.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-
-static const char prefix[] = PREFIX "/";
-static const char preload[] = "LD_PRELOAD=" NAME;
-static char root[PATH_MAX];
-static size_t rootLength;
-
-__attribute__((constructor)) static void init(void) {
-  Dl_info info;
-  char self[PATH_MAX];
-  static const char tail[] = "/usr/lib/" NAME;
-  if (!dladdr((void *) init, &info) || !info.dli_fname || !realpath(info.dli_fname, self)) return;
-  size_t length = strlen(self);
-  if (length <= sizeof tail - 1 || strcmp(self + length - (sizeof tail - 1), tail)) return;
-  rootLength = length - (sizeof tail - 1);
-  memcpy(root, self, rootLength);
-}
-
-/* 0: another path; 1: rewritten; -1: a helper path this AppDir cannot provide. */
-static int map(const char *path, char *out) {
-  if (!path || strncmp(path, prefix, sizeof prefix - 1)) return 0;
-  size_t length = strlen(path);
-  if (!rootLength || strstr(path, "/../") || rootLength + length >= PATH_MAX) return -1;
-  memcpy(out, root, rootLength);
-  memcpy(out + rootLength, path, length + 1);
-  return access(out, F_OK) == 0 ? 1 : -1;
-}
-
-/* The helper finds this library by name through the AppDir library path. */
-static int withPreload(char *const envp[], char **out, size_t room) {
-  size_t used = 0;
-  out[used++] = (char *) preload;
-  for (; envp && *envp; envp++) {
-    if (!strncmp(*envp, "LD_PRELOAD=", 11)) continue;
-    if (used + 1 >= room) return -1;
-    out[used++] = *envp;
-  }
-  out[used] = NULL;
-  return 0;
-}
-
-#define NEXT(name) static __typeof__(name) *next; if (!next) next = (__typeof__(name) *) dlsym(RTLD_NEXT, #name)
-#define ROOM 4096
-extern char **environ;
-
-int execve(const char *path, char *const argv[], char *const envp[]) {
-  NEXT(execve);
-  char buffer[PATH_MAX];
-  int r = map(path, buffer);
-  if (r < 0) { errno = ENOENT; return -1; }
-  if (!r) return next(path, argv, envp);
-  char *env[ROOM];
-  if (withPreload(envp, env, ROOM)) { errno = E2BIG; return -1; }
-  return next(buffer, argv, env);
-}
-
-int execv(const char *path, char *const argv[]) { return execve(path, argv, environ); }
-
-int posix_spawn(pid_t *pid, const char *path, const posix_spawn_file_actions_t *actions,
-                const posix_spawnattr_t *attr, char *const argv[], char *const envp[]) {
-  NEXT(posix_spawn);
-  char buffer[PATH_MAX];
-  int r = map(path, buffer);
-  if (r < 0) return ENOENT;
-  if (!r) return next(pid, path, actions, attr, argv, envp);
-  char *env[ROOM];
-  if (withPreload(envp, env, ROOM)) return E2BIG;
-  return next(pid, buffer, actions, attr, argv, env);
-}
-
-int posix_spawnp(pid_t *pid, const char *path, const posix_spawn_file_actions_t *actions,
-                 const posix_spawnattr_t *attr, char *const argv[], char *const envp[]) {
-  if (path[0] == '/') return posix_spawn(pid, path, actions, attr, argv, envp);
-  NEXT(posix_spawnp);
-  return next(pid, path, actions, attr, argv, envp);
-}
-
-void *dlopen(const char *path, int flags) {
-  NEXT(dlopen);
-  char buffer[PATH_MAX];
-  int r = map(path, buffer);
-  if (r < 0) return NULL;
-  return next(r ? buffer : path, flags);
-}
-`;
+// those are host paths. apcy-webkit-paths.c maps exactly WEBKIT_DIR to the
+// same path inside the AppDir and never falls back to the host.
 
 export function buildShim(output, { prefix = WEBKIT_DIR, name = SHIM, cc = 'cc', work }) {
   const source = path.join(work, 'apcy-webkit-paths.c');
-  writeFileSync(source, shimSource, { flag: 'wx' });
+  writeFileSync(source, readFileSync(SHIM_SOURCE), { flag: 'wx' });
   execFileSync(cc, [
-    '-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '-s',
-    '-ffile-prefix-map=' + work + '=.', '-Wl,--build-id=sha1', '-Wl,-soname,' + name,
+    '-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '-pthread', '-s',
+    '-ffile-prefix-map=' + work + '=.', '-Wl,--build-id=sha1', '-Wl,-soname,' + name, '-Wl,-z,noexecstack',
     '-DPREFIX=' + JSON.stringify(prefix), '-DNAME=' + JSON.stringify(name), '-o', output, source, '-ldl',
   ], { stdio: ['ignore', 'inherit', 'inherit'] });
+  const info = elf(readFileSync(output));
+  assert.deepEqual(info.needed.filter(item => item !== 'libdl.so.2'), ['libc.so.6'], 'the redirect may link only libc');
   return readFileSync(output);
 }
 
@@ -495,6 +503,7 @@ export function installShim(root, { cc = 'cc', patchelf = 'patchelf', work }) {
   const bytes = buildShim(library, { cc, work });
   chmodSync(library, 0o644);
   const native = path.join(root, 'usr/bin/practice-exam');
+  assert.ok(lstatSync(native).isFile(), 'usr/bin/practice-exam must be a regular file');
   execFileSync(patchelf, ['--add-needed', SHIM, native]);
   const needed = elf(readFileSync(native)).needed;
   // It must come before libc and GLib in the global lookup scope.
@@ -597,7 +606,7 @@ export function assemble(prefix, squashfs) {
 // ---------------------------------------------------------------------------
 // Host access on the Ubuntu build machine.
 
-export function dpkgHost({ work, debs }) {
+export function dpkgHost({ work, debs, index }) {
   const run = (command, args, options = {}) => execFileSync(command, args, { encoding: 'utf8', maxBuffer: 1 << 28, ...options });
   const owners = new Map();
   const info = '/var/lib/dpkg/info';
@@ -627,24 +636,27 @@ export function dpkgHost({ work, debs }) {
     const file = item.name + '_' + item.version.replace(':', '%3a') + '_' + item.architecture + '.deb';
     let deb = debs && existsSync(path.join(debs, file)) ? path.join(debs, file) : path.join(downloads, file);
     if (!existsSync(deb)) run('apt-get', ['download', want], { cwd: downloads, stdio: ['ignore', 'ignore', 'inherit'] });
-    if (!existsSync(deb)) throw new Error('apt did not download ' + file);
-    deb = realpathSync(deb);
-    // apt checked the file against the signed index; confirm it here too.
-    const digests = new Set();
-    for (const record of run('apt-cache', ['show', want]).split(/\n\n+/)) {
-      const field = key => new RegExp('^' + key + ': (.+)$', 'm').exec(record)?.[1];
-      if (field('Package') === item.name && field('Version') === item.version && field('Architecture') === item.architecture) {
-        if (field('SHA256')) digests.add(field('SHA256'));
-      }
-    }
-    const debHash = sha256(readFileSync(deb));
-    if (!digests.has(debHash)) throw new Error(file + ' SHA-256 ' + debHash + ' is not in the apt index');
-    const control = run('dpkg-deb', ['-f', deb, 'Package', 'Version', 'Architecture']);
+    if (!lstatSync(deb, { throwIfNoEntry: false })?.isFile()) throw new Error('no regular file ' + file);
+    const bytes = readFileSync(deb);
+    const debHash = sha256(bytes);
+    // Whatever fetched it, the .deb must be listed in a signed Ubuntu index.
+    const origin = bindDeb(index, {
+      name: item.name, version: item.version, architecture: item.architecture, sha256: debHash, size: bytes.length,
+    });
+    const copy = path.join(work, 'verified-' + file);
+    writeFileSync(copy, bytes, { flag: 'wx' });
+    const control = run('dpkg-deb', ['-f', copy, 'Package', 'Version', 'Architecture']);
     assert.equal(control, 'Package: ' + item.name + '\nVersion: ' + item.version + '\nArchitecture: ' + item.architecture + '\n');
     const into = path.join(work, 'members', item.name + '_' + item.architecture);
     mkdirSync(into, { recursive: true });
-    run('dpkg-deb', ['-x', deb, into]);
-    const result = { into: realpathSync(into), item, deb: file + ' ' + debHash };
+    run('dpkg-deb', ['-x', copy, into]);
+    const result = {
+      into: realpathSync(into), item, deb: file + ' ' + debHash,
+      origin: {
+        suite: origin.suite, component: origin.component, pool: origin.filename,
+        source: origin.source, sourceVersion: origin.sourceVersion, dsc: origin.dsc,
+      },
+    };
     extracted.set(pkg, result);
     return result;
   };
@@ -659,12 +671,14 @@ export function dpkgHost({ work, debs }) {
     owners: file => [...(owners.get(file) ?? [])],
     read: file => readFileSync(file),
     member(pkg, listed) {
-      const { into, item, deb } = unpack(pkg);
+      const { into, item, deb, origin } = unpack(pkg);
       const file = path.join(into, listed);
       const stat = lstatSync(file);
       if (!stat.isFile()) throw new Error(pkg + ' member ' + listed + ' is not a regular file');
       if (!realpathSync(file).startsWith(into + path.sep)) throw new Error(pkg + ' member ' + listed + ' escapes its package');
-      return { bytes: readFileSync(file), mode: stat.mode & 0o755, version: item.version, architecture: item.architecture, deb };
+      return {
+        bytes: readFileSync(file), mode: stat.mode & 0o755, version: item.version, architecture: item.architecture, deb, origin,
+      };
     },
   };
 }
@@ -685,10 +699,43 @@ function compareTrees(left, right) {
   return problems;
 }
 
-export function main(argv) {
+function codename() {
+  const release = readFileSync('/etc/os-release', 'utf8');
+  const field = key => new RegExp('^' + key + '="?([^"\\n]*)"?$', 'm').exec(release)?.[1];
+  assert.equal(field('ID'), 'ubuntu', 'the build host must be Ubuntu');
+  const name = field('VERSION_CODENAME');
+  assert.match(name ?? '', /^[a-z]+$/, 'missing VERSION_CODENAME');
+  return name;
+}
+
+// Stage every output beside its destination (work may be another
+// filesystem), then link each into place. link() never replaces a file, and a
+// failure removes whatever this run already published.
+export function publish(outputs) {
+  const staged = outputs.map(([file, bytes, mode]) => {
+    const temporary = path.join(path.dirname(path.resolve(file)), '.' + path.basename(file) + '.' + process.pid + '.partial');
+    writeFileSync(temporary, bytes, { flag: 'wx', mode });
+    chmodSync(temporary, mode);
+    return [file, temporary];
+  });
+  const done = [];
+  try {
+    for (const [file, temporary] of staged) {
+      linkSync(temporary, file);
+      done.push(file);
+    }
+  } catch (error) {
+    for (const file of done) unlinkSync(file);
+    throw error;
+  } finally {
+    for (const [, temporary] of staged) rmSync(temporary, { force: true });
+  }
+}
+
+export async function main(argv) {
   const { values } = parseArgs({ args: argv, options: {
     appdir: { type: 'string' }, appimage: { type: 'string' }, output: { type: 'string' },
-    report: { type: 'string' }, work: { type: 'string' }, debs: { type: 'string' },
+    report: { type: 'string' }, work: { type: 'string' }, debs: { type: 'string' }, indexes: { type: 'string' },
     'keep-tiff': { type: 'boolean', default: false },
   } });
   for (const key of ['appdir', 'appimage', 'output', 'report', 'work']) assert.ok(values[key], 'missing --' + key);
@@ -698,14 +745,24 @@ export function main(argv) {
   assert.equal(readdirSync(work).length, 0, '--work must be empty');
   const input = readFileSync(values.appimage);
   checkDigest(input); // Proves the digest port against the bundler's own image.
-  const review = JSON.parse(readFileSync(new URL('../native-inventory-linux/appimage-review.json', import.meta.url)));
+  const reviewBytes = readFileSync(new URL('../native-inventory-linux/appimage-review.json', import.meta.url));
+  const review = JSON.parse(reviewBytes);
   const prefix = runtimePrefix(input, review.launcher);
 
   const root = path.join(work, 'AppDir');
   cpSync(values.appdir, root, { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false });
-  const host = dpkgHost({ work, debs: values.debs && path.resolve(values.debs) });
+  // The packaged source manifest must be the reviewed one.
+  const shipped = path.join(root, MANIFEST);
+  assert.ok(lstatSync(shipped).isFile() && readFileSync(shipped).equals(reviewBytes), MANIFEST + ' must equal appimage-review.json');
+  const index = await loadIndexes({ codename: codename(), cache: values.indexes && path.resolve(values.indexes), work: path.join(work, 'index') });
+  const host = dpkgHost({ work, debs: values.debs && path.resolve(values.debs), index });
   const { problems, report } = restoreTree(root, host, { omitTiff: !values['keep-tiff'] });
-  if (problems.length) throw new Error(problems.length + ' problems:\n' + problems.join('\n'));
+  const distinct = [...new Set(problems)];
+  if (distinct.length) throw new Error(distinct.length + ' problems:\n' + distinct.join('\n'));
+  const mismatches = reconcileManifest(review, report.files,
+    report.removed, Object.fromEntries(Object.entries(report.files).map(([name, record]) => [name, record.bundled])));
+  if (mismatches.length) throw new Error('package report and ' + MANIFEST + ' disagree:\n' + mismatches.join('\n'));
+  report.indexes = index.releases;
   report.shim = installShim(root, { work });
 
   // Package the AppDir as appimagetool does, then reopen it independently.
@@ -720,20 +777,16 @@ export function main(argv) {
   const candidate = path.join(work, 'candidate.AppImage');
   writeFileSync(candidate, image, { flag: 'wx', mode: 0o755 });
   execFileSync('unsquashfs', ['-no-progress', '-offset', String(prefix.length), '-d', check, candidate], { stdio: ['ignore', 'ignore', 'inherit'] });
-  const differences = compareTrees(root, check);
-  for (const [name, record] of Object.entries(report.files)) {
-    if (sha256(readFileSync(path.join(check, name))) !== record.sha256) differences.push('package bytes changed ' + name);
-  }
+  const differences = [...compareTrees(root, check), ...auditTree(check, report, { shim: report.shim })];
   if (differences.length) throw new Error('repacked image differs:\n' + differences.join('\n'));
   report.digest = checkDigest(image);
   report.runtime = { prefixBytes: prefix.length, sha256: sha256(prefix) };
   report.input = sha256(input);
   report.output = sha256(image);
-  writeFileSync(values.report, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  renameSync(candidate, values.output);
+  publish([[values.output, image, 0o755], [values.report, JSON.stringify(report, null, 2) + '\n', 0o644]]);
   console.log('linux-library-bytes: ' + Object.keys(report.files).length + ' package files identical to their .deb members, '
     + Object.values(report.files).filter(item => item.status === 'restored').length + ' restored, '
     + report.removed.length + ' removed; ' + report.output);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main(process.argv.slice(2));
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) await main(process.argv.slice(2));
