@@ -141,15 +141,18 @@ level of defensive evidence, with no working malicious input.
 - Exam 2 Q25 uses a normal sign-in window and a success timestamp. All
   origins are routine. C(ii) uses an unfamiliar origin during normal hours.
 - Exam 4 Q53 supplies a confirmed exposure time and a successful sign-in
-  from an unusual network that predates it. Explain why the timing rules
-  out this particular exposure as the cause even though the sign-in merits
-  investigation. B(ii) concerns the visibility of offline guesses.
+  from an unusual network that predates it. Require both conclusions.
+  The unexpected origin suggests possible credential theft, and the timing
+  excludes this particular exposure as its cause. Include alternatives that
+  each get just one conclusion right. B(ii) concerns the visibility of offline guesses.
 - Exam 4 Q54 uses the digest retirement clause and asks why efficient
   collisions matter. Q55 uses a separate password rule. Exam 5 B(iii)
   reserves the effect of distinct salts on equal passwords.
-- Exam 4 A(ii) uses timestamps for repeated observations of a specified
-  radio identifier in S1. Identify when it reappeared after the first scan.
-  A(i) still needs S2 to compare authorization. Exam 3 Q51 uses the spelling
+- Exam 4 A(ii) asks which repeated observation in S1 warrants investigation
+  for impersonation. Require two scan times showing the same network name
+  advertised concurrently by different radio identifiers. Contrast this
+  with a single transmitter changing channels. The pattern alone cannot
+  establish intent. A(i) still needs S2 to compare authorization. Exam 3 Q51 uses the spelling
   of a network name in a single observation.
 
 ## Verification
@@ -384,7 +387,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 4.4.A (2) | **03** trace / event-sequence / inverse<br>prior-process-events<br><br>**48** locate / command-output / inverse<br>unexpected-service-entry | **26** infer / event-sequence / forward<br>elevated-access-trail | **32** compare / crypto-parameter / forward<br>known-malware-digest | **03** apply-rule / log-line / forward<br>system-event-indicator | **40** infer / log-line / inverse<br>expected-behavior-indicator |
 | 4.4.B (2) | **14** choose / scenario-fact / remedy<br>low-memory-monitor | **52** evaluate / scenario-fact / forward<br>fleet-monitoring-cost | **47** prioritize / table-row / remedy<br>sensitive-endpoint-pair | **11** compare / table-row / forward<br>central-alerting-budget | **51** justify / table-row / inverse<br>limited-local-capacity |
 | 4.4.C (2) | **12** compare / table-row / consequence<br>scanning-delay | **12** explain / scenario-fact / consequence<br>late-interception-value | **01** evaluate / scenario-fact / forward<br>resource-contention<br><br>**12** predict / log-line / consequence<br>signature-evasion-gap | **22** infer / scenario-fact / inverse<br>low-false-alarm-profile | **54** prioritize / scenario-fact / remedy<br>low-overhead-scan-tradeoff |
-| 4.4.D (2) | **59** infer / log-line / forward<br>rapid-multi-account-attempts | **25** locate / log-line / inverse<br>successful-login-outside-stated-hours | **25** evaluate / event-sequence / forward<br>single-account-failure-burst | **14** compare / event-sequence / inverse<br>default-login-burst<br><br>**53** explain / message-body / consequence<br>sign-in-predating-exposure-cannot-result-from-it | **32** justify / alert-detail / forward<br>offline-guessing-risk-after-confirmed-hash-exposure |
+| 4.4.D (2) | **59** infer / log-line / forward<br>rapid-multi-account-attempts | **25** locate / log-line / inverse<br>successful-login-outside-stated-hours | **25** evaluate / event-sequence / forward<br>single-account-failure-burst | **14** compare / event-sequence / inverse<br>default-login-burst<br><br>**53** explain / message-body / consequence<br>suspicious-origin-predating-reported-exposure | **32** justify / alert-detail / forward<br>offline-guessing-risk-after-confirmed-hash-exposure |
 | 5.1.A (2) | **51** evaluate / log-line / consequence<br>shared-edit-disruption | **22** predict / scenario-fact / consequence<br>unencrypted-media-theft | **20** trace / permission-bits / consequence<br>unauthorized-edit-path | **13** explain / scenario-fact / forward<br>excessive-administrator-reach | **06** infer / log-line / forward<br>illicit-read-severity |
 | 5.1.B (2) | **46** trace / scenario-fact / consequence<br>excess-input-damage | **09** infer / log-line / forward<br>persistent-script-effect | **44** trace / policy-clause / forward<br>unchecked-input-boundary | **17** evaluate / event-sequence / consequence<br>repeated-viewer-exposure | **19** infer / message-body / inverse<br>input-trust-assumption |
 | 5.1.C (2) | **09** evaluate / scenario-fact / forward<br>sensitive-record-loss | **49** document / message-body / forward<br>restricted-data-risk | **05** apply-rule / scenario-fact / inverse<br>low-sensitivity-file-rating | **23** translate / table-row / forward<br>data-integrity-risk-record | **52** justify / scenario-fact / consequence<br>regulated-file-loss |

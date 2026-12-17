@@ -800,7 +800,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: explain, concept: sign-in-predating-exposure-cannot-result-from-it, evidence_kind: message-body, direction: consequence}
+    fingerprint: {task_shape: explain, concept: suspicious-origin-predating-reported-exposure, evidence_kind: message-body, direction: consequence}
     calibration_anchor: none
     cluster: A3.10
   - number: 54  # recognition
@@ -932,7 +932,7 @@ frq:
       skill: 3.D
       lo: [3.5.E]
       source_refs: [S1]
-      fingerprint: {task_shape: locate, concept: repeat-sighting-time, evidence_kind: event-sequence, direction: inverse}
+      fingerprint: {task_shape: locate, concept: persistent-impersonation-signal-across-scans, evidence_kind: event-sequence, direction: inverse}
     - part: A
       sub: iii
       verb: Describe
