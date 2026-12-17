@@ -9,6 +9,7 @@ export const text = {
 
   // The exam frame (#76): header, footer and the labels a student operates (UI-HEAD, UI-FOOT, DEC-07, DEC-09).
   sectionI: 'Section I',
+  smallWindow: 'Enlarge the window or zoom out to see the full exam.',
   sectionII: 'Section II',
   directions: 'Directions',
   hideTimer: 'Hide',

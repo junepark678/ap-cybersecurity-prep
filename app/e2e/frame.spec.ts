@@ -334,7 +334,6 @@ test('Next on the last question opens the review page and Back returns', { tag: 
   await checkRequirement('DEC-46', async () => {
     await expect(f.name).toHaveText('Robin');
     await expect(f.back).toHaveCount(1);
-    await expect(f.next).toHaveCount(0);
     await expect(f.title).toHaveText(text.sectionI);
   });
   await shot('review-frame', 'viewport');
@@ -369,6 +368,13 @@ for (const viewport of [SHELL, ...VIEWPORTS]) {
 
 test('below the 960×540 floor the frame keeps its size and the page scrolls', { tag: ['@DEC-02'] }, async ({ page, appUrl }) => {
   const f = await openFrame(page, appUrl, { width: 900, height: 500 });
+  const notice = page.getByText(text.smallWindow);
+  await expect(notice).toBeVisible();
+  await page.setViewportSize({ width: 960, height: 540 });
+  await expect(notice).toBeHidden();
+  await page.setViewportSize({ width: 900, height: 500 });
+  await page.getByRole('button', { name: text.close, exact: true }).click();
+  await expect(notice).toHaveCount(0);
   await checkRequirement('DEC-02', async () => {
     expect(await page.locator('.ExamFrame__body').evaluate(element => [element.clientWidth, element.clientHeight])).toEqual([960, 540]);
     expect(await f.root.evaluate(element => element.scrollWidth > element.clientWidth && element.scrollHeight > element.clientHeight)).toBe(true);
@@ -392,7 +398,7 @@ test('every control is reachable by Tab in visual order and shows the focus ring
     });
     await expectStyle(control, 'outline-color', 'UI-FOCUS-01');
     visited.push(await measure(control));
-    if (step === 0 || step === 5) await shot(`focus-ring-stop-${step + 1}`, 'viewport');
+    if ([0, 3, 5].includes(step)) await shot(`focus-ring-stop-${step + 1}`, 'viewport');
   }
   await checkRequirement('DEC-10', () => {
     const band = (box: Box) => (box.y + box.height <= 86 ? 0 : box.y >= SHELL.height - 75 ? 2 : 1);

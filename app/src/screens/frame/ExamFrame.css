@@ -6,6 +6,13 @@
    * distances below its rule (UI-FOOT-01); the header band itself is 84 px (DEC-01).
    */
   .ExamFrame { position: fixed; inset: 0; overflow: auto; background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui); }
+  .ExamFrame__notice { display: none; }
+  @media (width < 960px), (height < 540px) {
+    .ExamFrame__notice {
+      display: flex; align-items: center; gap: 8px; width: max-content; padding: 4px 12px;
+      font-size: var(--type-caption); background: var(--colour-chip);
+    }
+  }
   .ExamFrame__body {
     position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
     height: 100%; min-width: var(--viewport-min-width); min-height: var(--viewport-min-height);

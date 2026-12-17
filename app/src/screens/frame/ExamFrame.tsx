@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { useState } from 'preact/hooks';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
@@ -43,6 +44,14 @@ export interface ExamFrameProps {
   overlay?: ComponentChildren;
 }
 
+function WindowNotice() {
+  const [dismissed, setDismissed] = useState(false);
+  return dismissed ? null : <div class="ExamFrame__notice">
+    {text.smallWindow}
+    <TextButton variant="underlined" onClick={() => setDismissed(true)}>{text.close}</TextButton>
+  </div>;
+}
+
 /**
  * The fixed frame every in-exam screen sits in (UI-FRAME-01): a header band 84 px tall above our dashed rule (DEC-01,
  * R2), a content band that alone scrolls (UI-FRAME-05), and a footer 75 px tall from the top of its rule (UI-FRAME-03),
@@ -55,7 +64,7 @@ export interface ExamFrameProps {
  */
 export function ExamFrame({ model, onCommand, controls = {}, children, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
-  return <div class="ExamFrame" data-section={model.section}><div class="ExamFrame__body">
+  return <div class="ExamFrame" data-section={model.section}><WindowNotice /><div class="ExamFrame__body">
     <header class="ExamFrame__header" aria-label={text.examHeader}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
@@ -92,7 +101,7 @@ export function ExamFrame({ model, onCommand, controls = {}, children, direction
       <Separator placement="band" />
       <div class="ExamFrame__foot">
         <div class="ExamFrame__zone ExamFrame__zone--left">
-          <span class="ExamFrame__name">{model.studentName}</span>
+          <span class="ExamFrame__name" title={model.studentName}>{model.studentName}</span>
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--centre">
           {model.position ? <PopoverAnchor>
