@@ -219,7 +219,7 @@ how the panel can be dismissed, are unknown (UI-DIR-06, UI-DIR-07).
 
 ## 11. Focus indication (UI-FOCUS)
 
-A 2 px purple-blue outline (about #6a6fab) with a small radius around the
+A 3 px purple-blue outline (about #6a6fab) with a small radius around the
 focused control or region (UI-FOCUS-01); one capture shows a lighter tint
 (UI-FOCUS-02). F6 and Shift+F6 cycle between header, content and footer
 (UI-FOCUS-03). Whether the ring shows for pointer presses (UI-FOCUS-04) and

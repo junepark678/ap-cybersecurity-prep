@@ -899,7 +899,7 @@ requirements:
   basis: measured
   source: CAP-QUESTION
   viewport: reference_viewport
-  value: 16
+  value: 15
   unit: px
   tolerance: 1
 - id: UI-CHOICE-05
