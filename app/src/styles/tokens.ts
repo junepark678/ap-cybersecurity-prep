@@ -122,7 +122,7 @@ export const TOKENS: Token[] = [
   { name: '--tool-bottom', value: px(20), ids: ['UI-HEAD-07'], note: 'Tool label bottom above the rule' },
   { name: '--tool-annotate-axis', value: px(112), ids: ['UI-HEAD-07', 'DEC-15'], note: 'Annotate label centre from the right edge' },
   { name: '--tool-more-axis', value: px(56), ids: ['UI-HEAD-07', 'DEC-15'], note: 'More label centre from the right edge' },
-  { name: '--tool-ring-width', value: px(34), ids: ['UI-HEAD-10'], note: 'Tool button focus-ring box, width' },
+  { name: '--tool-ring-width', value: px(37), ids: ['UI-HEAD-10'], note: 'Tool button focus-ring box, width' },
   { name: '--tool-ring-height', value: px(51), ids: ['UI-HEAD-10'], note: 'Tool button focus-ring box, height' },
   { name: '--tool-underline', value: px(2), ids: ['UI-HEAD-08', 'UI-HEAD-10', 'UI-MORE-03'], note: 'Open tool underline thickness' },
   { name: '--timer-icon', value: px(16), ids: ['DEC-23', 'UI-TIMER-12'], note: 'Timer-hidden icon' },

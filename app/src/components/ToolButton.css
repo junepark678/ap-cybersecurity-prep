@@ -1,6 +1,6 @@
 @layer components {
   /* Header tool button. UI-HEAD-07: an icon about 11 px tall over a 12 px label, the block 29 px from icon top to
-     label bottom. UI-HEAD-10: the ring box is 34 x 51 px, so the ring is drawn inside the button box. */
+     label bottom. UI-HEAD-10: use the upper width tolerance (37 px) to clear the label inside the ring. */
   .ToolButton {
     position: relative; display: inline-flex; flex-direction: column; align-items: center;
     min-width: var(--tool-ring-width); height: var(--tool-ring-height); padding: 11px 3px 0;

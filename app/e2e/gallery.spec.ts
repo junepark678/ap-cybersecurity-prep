@@ -116,6 +116,18 @@ test.describe('primitive gallery', () => {
       await shot(`section-${id}`, page.locator(`#${id}`));
   });
 
+  test('the modal fits a 1280×768 window at 200% zoom', async ({ page, appUrl }) => {
+    await openGallery(page, appUrl, { width: 640, height: 384 });
+    await page.locator('#live-dialog .Pill').click();
+    const panel = page.locator('.Dialog:not(.Dialog--inline) .Dialog__panel');
+    await expect(panel).toBeVisible();
+    const box = await measure(panel);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(384);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
   for (const viewport of [SHELL, ...REQUIRED_VIEWPORTS]) {
     test(`separator rhythm scales with its container at ${viewport.width}×${viewport.height}`, { tag: ['@UI-SEP-01', '@UI-SEP-02', '@R2'] }, async ({ page, appUrl, shot }) => {
       await openGallery(page, appUrl, viewport);
@@ -181,9 +193,16 @@ function measureControls(reference: { width: number; height: number }) {
       expect(await pill.evaluate(element => element.scrollWidth <= element.clientWidth), await pill.innerText()).toBe(true);
   });
 
-  test('tool, mark and eliminator controls', { tag: ['@UI-HEAD-09', '@UI-HEAD-10', '@UI-ANN-18', '@UI-QBAR-04', '@UI-QBAR-05', '@UI-QBAR-06', '@DEC-11'] }, async ({ page, appUrl, shot }) => {
+  test('tool, mark and eliminator controls', { tag: ['@UI-NAV-04', '@UI-HEAD-09', '@UI-HEAD-10', '@UI-ANN-18', '@UI-QBAR-04', '@UI-QBAR-05', '@UI-QBAR-06', '@DEC-11'] }, async ({ page, appUrl, shot }) => {
     await openGallery(page, appUrl, reference);
-    await expectBox(cell(page, 'tool', 'more', 'default', '.ToolButton'), 'UI-HEAD-10');
+    await expectBox(cell(page, 'iconbutton', 'plain', 'default', '.IconButton__icon'), 'UI-NAV-04', { property: 'width' });
+    const focused = cell(page, 'tool', 'more', 'focus', '.ToolButton');
+    await expectBox(focused, 'UI-HEAD-10');
+    const ring = await measure(focused);
+    const label = await measure(focused.locator('.ToolButton__label'));
+    const inset = Number.parseFloat(await css(focused, 'outline-width'));
+    expect(label.x - ring.x).toBeGreaterThan(inset);
+    expect(ring.x + ring.width - label.x - label.width).toBeGreaterThan(inset);
     await expectBox(cell(page, 'tool', 'annotate', 'default', '.ToolButton__label'), 'UI-HEAD-09');
     await expectStyle(cell(page, 'tool', 'annotate', 'muted', '.ToolButton'), 'color', 'UI-ANN-18');
     await checkRequirement('UI-ANN-18', async () => expect(await css(cell(page, 'tool', 'annotate', 'muted', '.ToolButton__label'), 'background-color', '::after')).toBe('rgba(0, 0, 0, 0)'));
@@ -225,6 +244,20 @@ function measureControls(reference: { width: number; height: number }) {
       ['iconbutton', 'off', '.IconButton', 'background-color'], ['iconbutton', 'on', '.IconButton', 'background-image'],
     ];
     await checkRequirement('DEC-11', async () => {
+      // DEC-11 values are independent of both the generated tokens and the forced-state samples.
+      for (const [row, hover, pressed] of [
+        ['primary', '#005da6', '#005190'], ['attention', '#e0be2c', '#c2a426'],
+        ['dark', '#333333', '#464646'], ['secondary', '#f5f5f5', '#eeeeee'],
+        ['outlined', '#f5f5f5', '#eeeeee'],
+      ]) {
+        for (const [state, fill] of [['hover', hover], ['pressed', pressed], ['disabled', '#e6e6e6']])
+          await expect(cell(page, 'pills', row, state, '.Pill')).toHaveCSS('background-color', rgb(fill));
+        await expect(cell(page, 'pills', row, 'disabled', '.Pill')).toHaveCSS('color', rgb('#767676'));
+      }
+      for (const [matrix, row, control] of [['text', 'plain', '.TextButton'], ['tool', 'more', '.ToolButton'], ['iconbutton', 'plain', '.IconButton']]) {
+        await expect(cell(page, matrix, row, 'hover', control)).toHaveCSS('background-color', rgb('#eeeeee'));
+        await expect(cell(page, matrix, row, 'pressed', control)).toHaveCSS('background-color', rgb('#e0e0e0'));
+      }
       for (const [matrix, row, control, property] of pairs) {
         const live = cell(page, matrix, row, 'default', control);
         const rest = await css(live, property);

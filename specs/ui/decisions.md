@@ -12,7 +12,7 @@ unverified reference screen. All icons, decoration and explanatory text are our 
 
 ## Fixed inputs
 
-- **R2** fixes the function and position of UI-SEP-01 and UI-SEP-02. Draw an original multicolour dashed rule across the full container width below the header, above the footer and below each question bar. It marks the boundary of each region. B0.4 will enter its original sequence and rhythm here.
+- **R2** fixes the function and position of UI-SEP-01 and UI-SEP-02. Draw an original multicolour dashed rule across the full container width below the header, above the footer and below each question bar. It marks the boundary of each region. The table below records the sequence and rhythm. The five colour tokens are named `--sep-colour-1` through `--sep-colour-5`.
 - **R10** requires confirmation for a practice early end (UI-DEV-02, UI-FLOW-15, UI-DLG-09). With both review pages present, only S4 and S9 can open that dialog. See DEC-25.
 - **R11** replaces check-in with home and setup (UI-DEV-03). See DEC-18.
 - **R17** requires Skip Break under constraint 8 (UI-DEV-01, UI-FLOW-17, UI-BRK-08). Both break controls go directly from S6 to S8. See DEC-26.

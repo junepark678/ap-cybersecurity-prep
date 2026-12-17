@@ -15,6 +15,10 @@
     display: flex; flex-direction: column; width: min(var(--dialog-width), calc(100vw - 2 * var(--column-gutter)));
     min-height: var(--dialog-min-height); max-height: calc(100vh - var(--dialog-top) - 16px); overflow: auto;
     padding: 20px 28px 24px; border-radius: var(--radius-popup); background: var(--colour-page); box-shadow: var(--shadow-dialog); color: var(--colour-ink); }
+  .Dialog:not(.Dialog--inline) {
+    --dialog-top: clamp(8px, calc(100vh - var(--dialog-min-height) - 16px), 38vh);
+    --dialog-min-height: min(251px, calc(100vh - 24px));
+  }
   .Dialog--inline .Dialog__panel { position: relative; top: auto; left: auto; transform: none; width: min(var(--dialog-width), 100%); max-height: none; }
   .Dialog__panel:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
   .Dialog__titleRow { display: flex; align-items: center; gap: 10px; }
