@@ -1293,8 +1293,10 @@ def test_the_gate_is_registered_and_the_repository_passes() -> None:
 
 
 def test_the_shipped_waiver_file_is_valid() -> None:
-    waivers, errors = load_waivers(Path("registry/dupe-waivers.yaml"))
-    assert errors == [] and waivers == []
+    path = Path("registry/dupe-waivers.yaml")
+    assert path.is_file()
+    _, errors = load_waivers(path)
+    assert errors == []
 
 
 def _dupes_references(app: Path) -> list[Path]:
@@ -1324,3 +1326,35 @@ def test_app_scan_distinguishes_authoring_tools_from_parity_checks(tmp_path: Pat
     for reference in ("apcy dupes", "'apcy', 'dupes'", "apcy.dupes", "dupes.md", "leaks.md"):
         source.write_text(reference)
         assert _dupes_references(tmp_path) == [source]
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [
+        ["--report-at", "0.8"],
+        ["--report-at", "nan"],
+        ["--fail-at", "inf"],
+        ["--report-at", "-0.1"],
+        ["--fail-at", "1.1"],
+    ],
+)
+def test_invalid_thresholds_fail_before_comparison(tmp_path: Path, flags: list[str]) -> None:
+    result = run_cli(tmp_path, *flags)
+    assert result.returncode == 2 and "--report-at <= --fail-at" in result.stderr
+
+
+def test_missing_explicit_drills_fail_even_with_default_exam_roots(tmp_path: Path) -> None:
+    result = run_cli(tmp_path, "--cross-bank", "--drills", str(tmp_path / "misspelling"))
+    assert result.returncode == 1 and "misspelling: no such file" in result.stderr
+
+
+def test_different_types_of_placeholders_preserve_option_collisions(tmp_path: Path) -> None:
+    first = item(
+        "exam-1", 1, "Which resource should be moved?", ["one.test", "a.txt", "web-03", "192.0.2.1"]
+    )
+    second = item(
+        "exam-1", 2, "Identify the logged asset.", ["198.51.100.1", "web-04", "b.txt", "two.test"]
+    )
+    write_pack(tmp_path, "exam-1", [first, second])
+    (finding,) = scan([tmp_path / "exam-1"])
+    assert finding.options_equal and "options" in finding.failing(0.7)

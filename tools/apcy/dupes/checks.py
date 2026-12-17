@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+from itertools import combinations
 
 from apcy.dupes.bank import FINGERPRINT_PARTS, SECTION, Bank, Unit, padded
 from apcy.dupes.minhash import LshIndex, MinHasher, jaccard, prefix_pairs, shingles
@@ -55,9 +56,9 @@ def _score(a: Unit, b: Unit, sets: dict[tuple[str, str], frozenset[str]]) -> tup
     return jaccard(sets[(a.id, mode)], sets[(b.id, mode)]), mode
 
 
-def _candidates(units: list[Unit], sets: dict[tuple[str, str], frozenset[str]]) -> set[
-    tuple[int, int]
-]:
+def _candidates(
+    units: list[Unit], sets: dict[tuple[str, str], frozenset[str]]
+) -> set[tuple[int, int]]:
     """Pairs worth scoring: MinHash bands (fast, probabilistic) plus the exact prefix filter.
 
     The prefix filter guarantees that no pair at Jaccard 0.5 or more is left out, which MinHash
@@ -109,7 +110,13 @@ def compare(
             found[(i, j)] = Finding(units[i], units[j])
         return found[(i, j)]
 
-    for i, j in sorted(_candidates(units, sets)):
+    # The prefix filter only guarantees recall down to the default reporting threshold.
+    candidates = (
+        combinations(range(len(units)), 2)
+        if report_at < REPORT_AT
+        else sorted(_candidates(units, sets))
+    )
+    for i, j in candidates:
         if not comparable(i, j):
             continue
         score, mode = _score(units[i], units[j], sets)

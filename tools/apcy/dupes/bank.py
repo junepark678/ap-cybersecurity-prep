@@ -56,14 +56,14 @@ class Unit:
     def option_key(self) -> tuple[str, ...] | None:
         """The sorted tuple of all four normalized options, kept with their multiplicity.
 
-        When every option reduces to placeholders (four port numbers all become `<n>`), masking
+        When all four options collapse to the same placeholder (such as `<n>`), masking
         has erased what tells the options apart, so the lower-cased raw texts are compared instead.
         A mixed set keeps its placeholders (two addresses and two phrases): re-addressing it or
         reordering it does not make it a new set.
         """
         if not self.options:
             return None
-        if all(placeholder_only(option) for option in self.options):
+        if len(set(self.options)) == 1 and placeholder_only(self.options[0]):
             return ("raw", *self.options_light)
         return ("norm", *self.options)
 

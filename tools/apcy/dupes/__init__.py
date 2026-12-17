@@ -102,6 +102,9 @@ def run(
     skip_fixtures: bool,
     cross_bank: bool = False,
 ) -> int:
+    if not 0 <= report_at <= fail_at <= 1:
+        print("expected 0 <= --report-at <= --fail-at <= 1", file=sys.stderr)
+        return 2
     started = time.monotonic()
     entries, errors = registry_entries(registry_path)
     masks: RegistryMasks | None = registry_masks(entries)
@@ -149,7 +152,8 @@ def main(arguments: argparse.Namespace) -> int:
         drill_roots = [] if explicit else [Path("study/drills")]
     if not explicit:
         exam_roots = [root for root in exam_roots if root.exists()]
-        drill_roots = [root for root in drill_roots if root.exists()]
+        if arguments.drills is None:
+            drill_roots = [root for root in drill_roots if root.exists()]
     return run(
         exam_roots,
         drill_roots,
