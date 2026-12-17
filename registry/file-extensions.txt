@@ -53,6 +53,7 @@ config
 env
 key
 pem
+enc
 crt
 cer
 csr
