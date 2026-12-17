@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Checkbox, Dialog, ExportButton, Pill, Separator, TextButton, type AttemptFile } from '../../components';
 import { sameRecord, type RecordIdentity } from '../../storage';
 import { t, text } from '../../text/catalogue';
-import type { AttemptRow, ExamCard, HomeModel, ProblemRow } from './model';
+import type { AttemptEntry, AttemptRow, ExamCard, HomeModel, ProblemRow } from './model';
 import './Home.css';
 
 /** What an import came to, as the shell reports it: done, refused with a sentence, or waiting for the student's word. */
@@ -14,7 +14,7 @@ export type ImportOutcome =
 export interface HomeNotice { tone: 'info' | 'error'; text: string; retry?: () => void }
 
 /** The control home moves focus to when it opens (B3.1: returning from a sitting lands on that attempt). */
-export type HomeFocus = { kind: 'choose'; id: string } | { kind: 'attempt'; id: string; record?: RecordIdentity } | { kind: 'heading' } | null;
+export type HomeFocus = { kind: 'choose'; id: string } | { kind: 'attempt'; id: string; record?: RecordIdentity; examId?: string; examHash?: string } | { kind: 'heading' } | null;
 
 export interface HomeActions {
   onChoose(examId: string): void;
@@ -28,7 +28,7 @@ export interface HomeActions {
 
 export interface HomeProps extends HomeActions {
   model: HomeModel;
-  records: ReadonlyMap<string, { identity: RecordIdentity; file?: AttemptFile; copies: AttemptFile[]; memoryOnly: boolean }>;
+  records: ReadonlyMap<string, Pick<AttemptEntry, 'snapshot'> & { identity: RecordIdentity; file?: AttemptFile; copies: AttemptFile[]; memoryOnly: boolean }>;
   storageAvailable: boolean;
   saveFailed: boolean;
   budgetWarning: boolean;
@@ -82,7 +82,11 @@ export function HomeScreen(props: HomeProps) {
     // A refresh can replace a row between requesting focus and this effect.
     if (pendingFocus.kind === 'attempt' && pendingFocus.record) {
       const current = props.records.get(pendingFocus.id);
-      if (!current || !sameRecord(pendingFocus.record, current.identity)) {
+      const attempt = current?.snapshot?.attempt;
+      if (!current || !attempt || !sameRecord(pendingFocus.record, current.identity) ||
+          (pendingFocus.examId !== undefined && pendingFocus.examId !== attempt.examId) ||
+          (pendingFocus.examHash !== undefined && pendingFocus.examHash !== attempt.examHash) ||
+          !targets.current.has(`attempt:${pendingFocus.id}`)) {
         heading.current?.focus();
         setPendingFocus(null);
         return;

@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { ExportButton, Pill, Tabs, tabIds, tabPanel, type ExportSource, type SaveState } from '../../components';
+import { Pill, Tabs, tabIds, tabPanel, useExportConfirmation, type ExportSource, type SaveState } from '../../components';
 import type { ExamAnswers } from '../../content/types';
 import type { Attempt, Decision, QuestionPackage, Results } from '../../engine';
 import { useDispatch, useEngineState } from '../../shell/hooks';
@@ -33,16 +33,17 @@ export interface ResultsScreenProps {
 }
 
 function SaveNotice({ status, file, onRetry }: { status: SaveState; file?: ExportSource; onRetry: () => void }) {
-  if (status === 'failed' || status === 'unavailable') {
-    return <div class="ResultsNotice ResultsNotice--warning" role="alert" data-save={status}>
+  const { trigger, dialog } = useExportConfirmation(file);
+  const notice = status === 'failed' || status === 'unavailable'
+    ? <div class="ResultsNotice ResultsNotice--warning" role="alert" data-save={status}>
       <p>{status === 'failed' ? text.resultsSaveFailed : text.resultsSaveUnavailable}</p>
       {status === 'failed' ? <Pill variant="secondary" size="nav" onClick={onRetry}>{text.saveRetry}</Pill> : null}
-      {file ? <ExportButton file={file} /> : null}
-    </div>;
-  }
-  return <p class="ResultsNotice ResultsNotice--quiet" role="status" data-save={status ?? undefined}>
-    {status === 'saved' ? text.resultsSaved : status === 'pending' ? text.resultsSaving : null}
-  </p>;
+      {trigger}
+    </div>
+    : <p class="ResultsNotice ResultsNotice--quiet" role="status" data-save={status ?? undefined}>
+      {status === 'saved' ? text.resultsSaved : status === 'pending' ? text.resultsSaving : null}
+    </p>;
+  return <>{notice}{dialog}</>;
 }
 
 /**
