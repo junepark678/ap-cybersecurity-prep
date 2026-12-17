@@ -171,6 +171,11 @@ test('indexes load only from InRelease files a pinned key signed', { skip: !gpgA
   await t.test('a signature from another key in the keyring fails', async () => {
     await assert.rejects(loadIndexes(options(archive(keys.sign, { signedBy: keys.other }).files)), /not signed by a pinned/);
   });
+  await t.test('a status line inside the signed message cannot substitute for the pinned key', async () => {
+    const { files, base } = archive(keys.sign);
+    files.set(base + 'InRelease', Buffer.from(keys.sign('[GNUPG:] VALIDSIG ' + keys.archive + '\n', keys.other)));
+    await assert.rejects(loadIndexes(options(files)), /not signed by a pinned/);
+  });
   await t.test('an edited signed text fails', async () => {
     const { files, base } = archive(keys.sign);
     files.set(base + 'InRelease', Buffer.from(files.get(base + 'InRelease').toString().replace('Label: Ubuntu', 'Label: Ubuntv')));

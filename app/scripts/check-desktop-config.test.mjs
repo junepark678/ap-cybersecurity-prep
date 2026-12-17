@@ -39,7 +39,7 @@ function makeRoot(t) {
   }
   writeFileSync(join(root, 'src-tauri', 'Cargo.lock'), '# stand-in\n');
   mkdirSync(join(root, 'src', 'text'), { recursive: true });
-  writeFileSync(join(root, 'src', 'text', 'en.ts'), "export const text = {\n  windowTitle: 'Practice Exam',\n  other: 'x',\n};\n");
+  writeFileSync(join(root, 'src', 'text', 'catalogue.ts'), "export const text = {\n  windowTitle: 'Practice Exam',\n  other: 'x',\n};\n");
   writeFileSync(join(root, 'index.html'), indexHtml());
   return root;
 }
@@ -92,8 +92,8 @@ const seeds = [
   ['a remote capability', (r) => editJson(r, 'src-tauri/capabilities/main.json', (c) => (c.remote = { urls: ['https://example.com'] })), 'unexpected key remote'],
   ['withGlobalTauri true', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.withGlobalTauri = true)), 'withGlobalTauri must be false'],
   ['a window title that differs from the catalogue', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].title = 'Mock Exam')), 'differs from the catalogue'],
-  ['a catalogue title that differs from the window', (r) => edit(r, 'src/text/en.ts', (t) => t.replace("windowTitle: 'Practice Exam'", "windowTitle: 'Mock Exam'")), 'differs from the catalogue'],
-  ['no catalogue title', (r) => edit(r, 'src/text/en.ts', (t) => t.replace('windowTitle', 'otherTitle')), 'no windowTitle entry'],
+  ['a catalogue title that differs from the window', (r) => edit(r, 'src/text/catalogue.ts', (t) => t.replace("windowTitle: 'Practice Exam'", "windowTitle: 'Mock Exam'")), 'differs from the catalogue'],
+  ['no catalogue title', (r) => edit(r, 'src/text/catalogue.ts', (t) => t.replace('windowTitle', 'otherTitle')), 'no windowTitle entry'],
   ['an index.html title that differs', (r) => edit(r, 'index.html', (t) => t.replace('<title>Practice Exam</title>', '<title>Mock Exam</title>')), '<title>'],
   ['devtools on', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].devtools = true)), 'devtools must be false'],
   ['browser accelerator keys on', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].browserAcceleratorKeys = true)), 'browserAcceleratorKeys'],
@@ -142,10 +142,19 @@ test('an HTML title and meta tag are read with attributes in any order and entit
   assert.equal(read.title, 'A & B');
 });
 
+test('development gallery titles neither override nor replace the release title', t => {
+  const root = makeRoot(t);
+  const dir = join(root, 'src', 'text');
+  writeFileSync(join(dir, 'block-gallery.ts'), "export const gallery = { windowTitle: 'Content block gallery' };");
+  assert.equal(readCatalogueTitle(dir), 'Practice Exam');
+  rmSync(join(dir, 'catalogue.ts'));
+  assert.equal(readCatalogueTitle(dir), null);
+});
+
 test('the catalogue title is found in quoted and bare key forms', (t) => {
   const root = makeRoot(t);
   for (const entry of ["windowTitle: 'T1'", "'windowTitle': \"T1\"", '"windowTitle": `T1`', "windowTitle:\n    'T1'"]) {
-    writeFileSync(join(root, 'src', 'text', 'en.ts'), `export const text = {\n  ${entry},\n};\n`);
+    writeFileSync(join(root, 'src', 'text', 'catalogue.ts'), `export const text = {\n  ${entry},\n};\n`);
     assert.equal(readCatalogueTitle(join(root, 'src', 'text')), 'T1', entry);
   }
   assert.equal(readCatalogueTitle(join(root, 'nowhere')), null);

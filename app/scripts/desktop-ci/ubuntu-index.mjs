@@ -13,7 +13,7 @@
 // entry is opened without following links and must be a regular file, and new
 // entries are written to a fresh exclusive temporary file, then renamed.
 
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import {
   closeSync, constants, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, renameSync, rmSync,
@@ -61,29 +61,29 @@ export function paragraphs(text) {
 }
 
 // Verify a clearsigned InRelease and return the signed text only. gpgv reads
-// a private copy of `bytes` in a new directory and writes the signed text
-// beside it, so nothing it opens can be a link or another run's file.
+// a private copy of `bytes`. Keep the authenticated plaintext on stdout
+// separate from the status channel so it cannot introduce a VALIDSIG.
 export function verifyRelease(name, bytes, { keyring = UBUNTU_KEYRING, keys = UBUNTU_ARCHIVE_KEYS, gpgv = 'gpgv', work }) {
   const dir = mkdtempSync(path.join(work, 'gpgv-'));
   const file = path.join(dir, 'InRelease');
-  const output = path.join(dir, 'signed');
-  writeFileSync(file, bytes, { flag: 'wx', mode: 0o600 });
-  let status;
   try {
-    status = execFileSync(gpgv, ['--keyring', keyring, '--status-fd', '1', '--output', output, file], {
-      encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+    writeFileSync(file, bytes, { flag: 'wx', mode: 0o600 });
+    const result = spawnSync(gpgv, ['--keyring', keyring, '--status-fd', '3', '--output', '-', file], {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe', 'pipe'], maxBuffer: 8 * 1024 * 1024,
     });
-  } catch (error) {
-    throw new Error(name + ' has no good signature from the Ubuntu keyring: ' + String(error.stderr || error.message).trim());
+    if (result.error || result.status !== 0) {
+      throw new Error(name + ' has no good signature from the Ubuntu keyring: ' + String(result.error?.message || result.stderr).trim());
+    }
+    const valid = result.output[3].split('\n').filter(line => line.startsWith('[GNUPG:] VALIDSIG '))
+      .map(line => line.trim().split(' ').at(-1).toUpperCase());
+    if (!valid.some(fingerprint => keys.has(fingerprint))) {
+      throw new Error(name + ' is not signed by a pinned Ubuntu archive key (' + (valid.join(', ') || 'no valid signature') + ')');
+    }
+    if (!result.stdout.trim()) throw new Error(name + ' has no verified release text');
+    return result.stdout;
+  } finally {
+    rmSync(dir, { recursive: true });
   }
-  const valid = status.split('\n').filter(line => line.startsWith('[GNUPG:] VALIDSIG '))
-    .map(line => line.trim().split(' ').at(-1).toUpperCase());
-  if (!valid.some(fingerprint => keys.has(fingerprint))) {
-    throw new Error(name + ' is not signed by a pinned Ubuntu archive key (' + (valid.join(', ') || 'no valid signature') + ')');
-  }
-  const signed = readFileSync(output, 'utf8');
-  rmSync(dir, { recursive: true });
-  return signed;
 }
 
 // A directory that is really a directory, not a link to one.

@@ -102,13 +102,9 @@ export function readCatalogueTitle(textDir, id = CATALOGUE_TITLE_ID) {
     String.raw`(?:^|[\s,{])["'\`]?${id.replace(/\./g, '\\.')}["'\`]?\s*:\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|\`((?:[^\`\\]|\\.)*)\`)`,
     'm',
   );
-  const walk = (dir) =>
-    readdirSync(dir).flatMap((name) => {
-      const path = join(dir, name);
-      if (statSync(path).isDirectory()) return walk(path);
-      return /\.(?:ts|js|mjs|json)$/.test(name) && !/\.test\./.test(name) ? [path] : [];
-    });
-  for (const file of walk(textDir).sort()) {
+  // Development galleries have their own windowTitle and never ship.
+  const file = join(textDir, 'catalogue.ts');
+  if (existsSync(file)) {
     const match = pattern.exec(readText(file));
     if (match) return (match[1] ?? match[2] ?? match[3]).replace(/\\(["'`\\])/g, '$1');
   }
