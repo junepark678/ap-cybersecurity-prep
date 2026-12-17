@@ -56,9 +56,7 @@ topics:
             depth: taught
           - id: 5.1.B.2
             source_page: 128
-            paraphrase: An open-ended field can accept letters, digits or punctuation. Data validation can
-              enforce an expected type, such as requiring a number in a quantity field and rejecting other
-              input.
+            paraphrase: "An open-ended field can accept letters, digits or punctuation. Data validation can enforce an expected type, such as requiring a number in a quantity field and rejecting other input. An application that skips this check is open to injection attacks, in which an adversary inserts unexpected character strings into a field to change how the program behaves."
             terms:
               - input validation
               - injection
@@ -68,8 +66,7 @@ topics:
             source_page: 128
             paraphrase: SQL retrieves or changes database information. Queries that use unvalidated or unsanitized
               input can expose an application to injection.
-            terms:
-              - SQL
+            terms: ["SQL", "structured query language (SQL)"]
             commands: []
             depth: taught
           - id: 5.1.B.4
@@ -84,9 +81,7 @@ topics:
             source_page: 128
             paraphrase: HTML structures web pages. JavaScript runs client-side to make pages interactive and
               may have access to browser-held credentials and cryptographic keys.
-            terms:
-              - HTML
-              - JavaScript
+            terms: ["HTML", "hypertext markup language (HTML)", "JavaScript"]
             commands: []
             depth: taught
           - id: 5.1.B.6
@@ -121,18 +116,16 @@ topics:
           - id: 5.1.B.9
             source_page: 129
             paraphrase: A browser can use an HTTP GET request to retrieve a resource from a server's file system.
-            terms:
-              - HTTP GET
+            terms: ["HTTP GET", "hypertext transfer protocol (HTTP)"]
             commands: []
             depth: taught
           - id: 5.1.B.10
             source_page: 129
-            paraphrase: Directory traversal occurs when a path resolves outside the location that an
-              application intended to expose. The `..` path component means one directory level up.
-            terms:
-              - directory traversal
+            paraphrase: "In directory traversal the adversary alters a URL or GET request so that it reaches sensitive files on a server, such as ones holding usernames and passwords. The `..` path component means one directory level up, so a request that starts in the site's image directory and stacks three of them climbs to the root, from where a path such as ../../../etc/passwd points at the file listing the device's authorized usernames."
+            terms: ["directory traversal", "/var/www/images/", "../../../etc/passwd", "root directory"]
             commands: []
             depth: taught
+            hands_on: "Work out where a path such as ../../../etc/passwd lands when a request for an image under /var/www/images/ is altered to use it."
       - id: 5.1.C
         source_page: 129
         paraphrase: Assess what risks arise from weaknesses in applications or data, then document your
@@ -155,7 +148,7 @@ topics:
               - high risk
             commands: []
             depth: taught
-            classification: high
+            classification: "High: highly sensitive data, such as data governed by law or regulation, exposed to a highly likely exploit. The framework's example is unencrypted storage of sensitive technical specifications for a military aircraft engine."
           - id: 5.1.C.3
             source_page: 130
             paraphrase: Sensitive data may rate as moderate risk when encryption is weak or access restrictions
@@ -164,7 +157,7 @@ topics:
               - moderate risk
             commands: []
             depth: taught
-            classification: moderate
+            classification: "Moderate: sensitive data protected by encryption that is too weak or by access rules that are too lax. The framework's example is a customer PII spreadsheet encrypted with a small key."
           - id: 5.1.C.4
             source_page: 130
             paraphrase: Less sensitive data may rate as low risk when keys are short or permissions are too
@@ -173,7 +166,7 @@ topics:
               - low risk
             commands: []
             depth: taught
-            classification: low
+            classification: "Low: usually less sensitive data, with shorter keys or looser access controls. Sensitivity is one factor alongside key length and access controls, not a deciding one; the framework's example is an executive's private memos on an unencrypted share with no access controls."
   - id: '5.2'
     title: 'Protecting Applications and Data: Managerial Controls and Access Controls'
     suggested_skills:
@@ -213,24 +206,8 @@ topics:
             depth: taught
           - id: 5.2.A.4
             source_page: 131
-            paraphrase: PII identifies a person through data such as a name, signature, contact details,
-              biometrics, Social Security number or date of birth. The framework associates PII with the
-              Privacy Act of 1974. The Children's Online Privacy Protection Act of 1998 protects the data of
-              children under 13. PHI covers health, treatment and healthcare payment information, including
-              results, clinical records and bills, and is covered by HIPAA (1996). PCI includes the
-              cardholder's name, account number, expiry, address and CVV, and falls under PCI DSS.
-            terms:
-              - PII
-              - Privacy Act of 1974
-              - COPPA
-              - HIPAA
-              - PHI
-              - PCI DSS
-              - cardholder data
-              - Children’s Online Privacy Protection Act of 1998
-              - Health Insurance Portability and Accountability Act of 1996
-              - payment card information (PCI)
-              - Payment Card Industry Data Security Standard (PCI DSS)
+            paraphrase: "PII (personally identifiable information) is data that can identify a person, such as a name, signature, contact details, biometrics, Social Security number or date of birth; the Privacy Act of 1974 is the main law associated with it, and the Children's Online Privacy Protection Act of 1998 adds protection for children under 13. PHI (protected health information) is data about a person's health, treatment or healthcare payment, such as results, clinical records and bills, and the Health Insurance Portability and Accountability Act of 1996 covers it. PCI (payment card information) is what is collected to process card payments: name, account number, expiry, address and CVV; the Payment Card Industry Data Security Standard (PCI DSS) governs it."
+            terms: ["PII", "personally identifiable information (PII)", "PHI", "protected health information (PHI)", "payment card information (PCI)", "PCI DSS", "Payment Card Industry Data Security Standard (PCI DSS)", "Privacy Act of 1974", "Children’s Online Privacy Protection Act of 1998", "Health Insurance Portability and Accountability Act of 1996"]
             commands: []
             depth: taught
           - id: 5.2.A.5
@@ -279,40 +256,32 @@ topics:
             depth: taught
           - id: 5.2.C.2
             source_page: 133
-            paraphrase: RBAC assigns subjects to roles, with each role carrying permissions for the objects
-              its members work with.
-            terms:
-              - RBAC
+            paraphrase: "Under role-based access control (RBAC), a subject's access comes from its assigned role; the model specifies, for each role, the types of access allowed on each object."
+            terms: ["RBAC", "role-based access control", "role"]
             commands: []
             depth: taught
           - id: 5.2.C.3
             source_page: 133
-            paraphrase: A rule can constrain authorization based on conditions such as the time of the request,
-              including when another access model already grants it.
-            terms:
-              - RuBAC
+            paraphrase: "Rule-based access control (RuBAC) evaluates a set of rules on each attempt and allows or denies the type of access accordingly. It usually sits on top of another model, so a rule such as a working-hours limit can refuse a subject who would otherwise be authorized."
+            terms: ["RuBAC", "rule-based access control"]
             commands: []
             depth: taught
           - id: 5.2.C.4
             source_page: 134
-            paraphrase: An owner may decide who else can access an object, subject to administrator authority.
-            terms:
-              - DAC
+            paraphrase: "Discretionary access control (DAC) leaves the owner of an object free to choose what access other subjects get to it. Administrators, or super users, can override the access settings that other subjects have established."
+            terms: ["DAC", "discretionary access control", "administrator", "super user"]
             commands: []
             depth: taught
           - id: 5.2.C.5
             source_page: 134
-            paraphrase: A centrally administered policy determines access using assigned classifications and
-              clearances.
-            terms:
-              - MAC
+            paraphrase: "Mandatory access control (MAC) applies strict rules that depend on how a subject's level compares with an object's level: above, equal or below. An external administrator, not the subjects, assigns every level."
+            terms: ["MAC", "mandatory access control", "subject level", "object level"]
             commands: []
             depth: taught
+            classification: "In Unit 5 the letters MAC stand for mandatory access control. In Unit 3 the same letters abbreviate media access control, a hardware address. Always write out the full name of whichever meaning is intended."
           - id: 5.2.C.6
             source_page: 134
-            paraphrase: Bell-LaPadula is a mandatory model often used for government or military information.
-              The simple security property prevents reading above one's clearance, and the star property prevents
-              writing below it. The mnemonic is WURD, “write up, read down.”
+            paraphrase: "Bell-LaPadula is a confidentiality-oriented mandatory access control model, popular with governments and the military. It rests on two properties: under the simple security property a subject may not read an object above its own level, and under the star property a subject may not write to an object below its level. The mnemonic is WURD, “write up, read down.”"
             terms:
               - Bell-LaPadula
               - simple security property
@@ -322,7 +291,7 @@ topics:
               - '* (Star) Security Property'
             commands: []
             depth: taught
-            classification: Bell-LaPadula is an example of mandatory access control focused on confidentiality.
+            classification: "Bell-LaPadula is an example of mandatory access control (the access model, not a hardware address) focused on confidentiality."
           - id: 5.2.C.7
             source_page: 134
             paraphrase: Least privilege limits each subject to the access its work requires.
@@ -380,10 +349,8 @@ topics:
             depth: taught
           - id: 5.2.D.6
             source_page: 135
-            paraphrase: Each of the three octal digits represents one class in owner, group, others order.
-              Read contributes 4, write contributes 2 and execute contributes 1. Zero grants no permissions.
-            terms:
-              - octal
+            paraphrase: "Each of the three digits stands for one class, in owner, group, others order. Read contributes 4, write contributes 2 and execute contributes 1, and the contributions are added. Zero grants no permissions."
+            terms: ["numeric method"]
             commands:
               - 'chmod ### filename'
               - chmod 750 test
@@ -417,10 +384,8 @@ topics:
         essential_knowledge:
           - id: 5.3.A.1
             source_page: 139
-            paraphrase: Encryption converts readable information to ciphertext to protect its contents.
-            terms:
-              - plaintext
-              - ciphertext
+            paraphrase: "Cryptography exists to hide information. Encryption is the hiding step, turning readable information into ciphertext; decryption is the reverse step that recovers the original information. A cryptographic algorithm defines the process for both."
+            terms: ["plaintext", "ciphertext", "encryption", "decryption"]
             commands: []
             depth: taught
           - id: 5.3.A.2
@@ -514,7 +479,7 @@ topics:
         essential_knowledge:
           - id: 5.4.A.1
             source_page: 142
-            paraphrase: Public-key encryption can protect a message without first exchanging a shared password.
+            paraphrase: "Public-key encryption lets two parties communicate securely without first arranging a shared secret key between them."
             terms:
               - asymmetric encryption
             commands: []
@@ -669,8 +634,7 @@ topics:
         essential_knowledge:
           - id: 5.5.B.1
             source_page: 147
-            paraphrase: Delimiters and other control characters can change how an interpreter handles input
-              if code and data are mixed.
+            paraphrase: "When an application processes user input, it normally wraps that input in special characters, and those wrapping characters are called control characters; single quotes, double quotes and semicolons are examples. Typed text that contains them can interfere with how the application processes the input."
             terms:
               - control character
               - single quote
@@ -680,9 +644,7 @@ topics:
             depth: taught
           - id: 5.5.B.2
             source_page: 147
-            paraphrase: Validation tests whether input fits the field and excludes control characters that
-              could alter processing. A system can strip risky characters or reject the input and request a
-              replacement. This helps defend against SQL injection, XSS and directory traversal.
+            paraphrase: "Input checking takes two forms. Sanitizing cleans the data: risky characters are removed and the cleaned value is used. Rejecting refuses the value and makes the user submit something different. Either way, the programmer's check must confirm that the value fits what the field expects and carries no control characters able to change how the system behaves. Defended against this way are directory traversal, XSS and SQL injection."
             terms:
               - input validation
               - input sanitization
@@ -930,6 +892,13 @@ open_points:
       - 5.2.C.7
     note: Least privilege is listed in the same entry group as the access control models but is a principle,
       not a model.
+  - ids:
+      - "5"
+    note: "Entries under terms are working labels for question writers. Some are our own descriptive labels, not wording the framework uses (for example capitalized SQL keywords, real-time detection, numeric method). A question must not present a label of that kind as vocabulary the framework teaches; use the framework's own name for the idea or describe it."
+  - ids:
+      - "5.2.C.5"
+      - "5.2.C.6"
+    note: "MAC in this unit is mandatory access control, an access model; the same letters mean media access control, a hardware address, in Unit 3. The four access models (role-based, rule-based, discretionary, mandatory) are distinct, and a question must use the full name of the model it asks about."
 not_taught:
   - chown
   - chgrp

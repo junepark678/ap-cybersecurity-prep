@@ -96,7 +96,7 @@ topics:
             hands_on: "Read a login history listing times, devices and sources, and pick out the rows that fit these signs."
       - id: "1.2.B"
         source_page: 42
-        paraphrase: "Explain how adversaries exploit weak authentication."
+        paraphrase: "Describe the method an adversary uses to turn predictable password habits into guesses it can submit."
         essential_knowledge:
           - id: "1.2.B.1"
             source_page: 42
@@ -143,13 +143,13 @@ topics:
         essential_knowledge:
           - id: "1.3.A.1"
             source_page: 44
-            paraphrase: "Sorting adversaries by skill gives two groups. The low-skilled group depends on purchased, ready-made malicious tools, which exploit known weaknesses. The high-skilled group writes new tools or modifies existing ones to adapt to defenders' changes, and can discover undocumented vulnerabilities, called zero days."
+            paraphrase: "Skill level splits adversaries into two groups, and the dividing line is who makes the tools. The low-skilled group buys ready-made malicious tools online, so it is limited to weaknesses that are already known. The high-skilled group writes new tools or reworks existing ones as defenses change, and is able to find flaws nobody has documented, known as zero days."
             terms: ["low-skilled adversary", "high-skilled adversary", "known vulnerability", "zero day", "undocumented vulnerability"]
             commands: []
             depth: taught
           - id: "1.3.A.2"
             source_page: 44
-            paraphrase: "Motives vary: money, wanting notice, loyalty to a cause, payback, political aims, or personal convictions."
+            paraphrase: "Six motives are listed, with no ranking among them: financial gain, a wish to be noticed, vengeance, political agendas, personal convictions and devotion to a cause."
             terms: ["greed", "recognition", "dedication to a cause", "revenge", "politics", "beliefs"]
             commands: []
             depth: named-only
@@ -172,7 +172,7 @@ topics:
             classification: "Jamming is filed as a denial of service attack."
           - id: "1.3.B.3"
             source_page: 45
-            paraphrase: "War driving is walking or driving around a target hunting for wireless beacons. Any signal found tells the adversary what type of wireless network is in use and where its coverage leaks out of the building."
+            paraphrase: "War driving means scouting a target on foot or by vehicle for wireless beacons. A beacon that turns up reveals what kind of wireless network is deployed, and shows the spots where the signal can be picked up outside the building."
             terms: ["war driving", "beacon", "wireless signal"]
             commands: []
             depth: taught
@@ -194,7 +194,7 @@ topics:
             depth: taught
           - id: "1.3.C.3"
             source_page: 45
-            paraphrase: "Routing traffic through a virtual private network (VPN) encrypts everything as far as the VPN operator's system, hiding it from the local network or service provider. The VPN provider itself, however, can still see that traffic."
+            paraphrase: "Using a VPN changes who can observe the traffic. Everything is encrypted on its way to the VPN operator's system, so a service provider cannot view it, but the operator can."
             terms: ["virtual private network (VPN)", "VPN provider", "service provider"]
             commands: []
             depth: taught
@@ -210,7 +210,7 @@ topics:
           - id: "1.4.A.1"
             source_page: 46
             paraphrase: "Voice impersonation matters more as organizations adopt voice-based authentication. AI tools that learn from recordings and photos of a real person can generate a digital avatar of them, letting an adversary pose as that person on phone or video calls and cause financial loss or leak private information."
-            terms: ["voice cloning", "digital avatar", "impersonation", "voice-based authentication"]
+            terms: ["voice impersonation", "digital avatar", "impersonation", "voice-based authentication"]
             commands: []
             depth: taught
           - id: "1.4.A.2"
@@ -228,7 +228,7 @@ topics:
           - id: "1.4.A.4"
             source_page: 47
             paraphrase: "LLMs can be made to repeat falsehoods when an adversary plants those claims on new or modified web pages that end up in the training set."
-            terms: ["training set", "false information", "data poisoning"]
+            terms: ["training set", "false information"]
             commands: []
             depth: taught
           - id: "1.4.A.5"
@@ -338,3 +338,5 @@ open_points:
     note: "The source sentence contains a small typographical duplication; the intended meaning (a link or file that installs malware, steals browser data, or leads to a credential-capture page) is clear."
   - ids: ["1.1.A.2", "1.3.A.1"]
     note: "Intimidation and urgency are introduced here with short definitions and are restated more fully in Unit 2; low-skilled adversaries are also described again there (script kiddies). The wording across units is consistent, but a question should say which unit's vocabulary it uses."
+  - ids: ["1"]
+    note: "Entries under terms are working labels for question writers. Some are our own descriptive labels, not wording the framework uses (for example unknown device, personally significant date, network name). A question must not present a label of that kind as vocabulary the framework teaches; use the framework's own name for the idea or describe it."
