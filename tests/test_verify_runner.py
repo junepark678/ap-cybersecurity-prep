@@ -56,6 +56,11 @@ def test_every_helper_has_a_hook_in_the_fixtures() -> None:
         verification = load_yaml(path)["verification"]
         if verification["kind"] == "computed":
             used.add(verification["hook"])
+    # Supplemental printed records exercise new helpers without changing the fixture exams.
+    for path in sorted(Path("tests/fixtures/verify").glob("*.yaml")):
+        record = load_yaml(path)
+        assert runner.check_item(record, {}) == (runner.VERIFIED, "")
+        used.add(record["verification"]["hook"])
     assert {name.split(".")[0] for name in used} == set(registry.helpers())
     assert used <= set(registry.registered())
 
