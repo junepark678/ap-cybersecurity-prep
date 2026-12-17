@@ -13,7 +13,7 @@ _SHORT_HEX_RUN = re.compile(r"(?<![0-9A-Za-z])[0-9a-fA-F]{8,}(?![0-9A-Za-z])")
 
 
 def _stem_algorithm(item: ParsedItem) -> str:
-    found = hs.find_algorithms(item.stem_text)
+    found = hs.algorithms_in(item.stem_text)
     if len(set(found)) != 1:
         raise hs.HashError(f"the stem must name exactly one hash algorithm, found {found}")
     return found[0]
@@ -22,15 +22,20 @@ def _stem_algorithm(item: ParsedItem) -> str:
 @hook("hashes.algorithm-of-digest")
 def algorithm_of_digest(item: ParsedItem) -> list[bool]:
     """A hex digest is printed (stem or stimulus); each option names a hash algorithm. The option
-    satisfied is an algorithm whose digest has exactly that many hex characters."""
+    satisfied is an algorithm whose digest has exactly that many hex characters. An option that
+    names an algorithm outside the table (`SHA3-256`) or two different algorithms is a finding."""
     digests = _HEX_RUN.findall(item.printed_text)
     if len(digests) != 1:
         raise hs.HashError(f"expected one digest in the printed material, found {len(digests)}")
     candidates = hs.algorithms_for_hex_length(len(digests[0]))
     flags = []
     for option in item.options:
-        named = hs.find_algorithms(option.text)
-        flags.append(len(named) == 1 and named[0] in candidates)
+        named = set(hs.algorithms_in(option.text))
+        if len(named) > 1:
+            raise hs.HashError(
+                f"option {option.label} names more than one algorithm: {option.text!r}"
+            )
+        flags.append(len(named) == 1 and next(iter(named)) in candidates)
     return flags
 
 
@@ -50,21 +55,24 @@ def _algorithm_and_input(item: ParsedItem) -> tuple[str, str]:
     """The one algorithm and the one input a `real-digest` stem names.
 
     The algorithm is named in prose or as an inline code run that is nothing but its name; the
-    input is the one other inline code run. An algorithm name inside the input text (`md5 sum`)
-    is part of the input, not a second algorithm. No input, two inputs, no algorithm or two
-    algorithms make the stem ambiguous and are findings.
+    input is the one other inline code run. A code run is the algorithm only when the whole run is
+    an algorithm name: `md5-sum` or `md5 sum` is input text. A code run written like an algorithm
+    outside the table (`SHA3-256`) is a finding, as is an unsupported name in the prose. No input,
+    two inputs, no algorithm or two algorithms make the stem ambiguous and are findings.
     """
     named: list[str] = []
     inputs: list[str] = []
     for run in item.stem_runs():
         if run.kind == "code":
-            as_name = hs.find_algorithms(run.text)
-            if len(as_name) == 1 and re.fullmatch(r"[\s`]*[\w-]+[\s`]*", run.text):
-                named += as_name
+            whole = run.text.strip(" `\n\t")
+            if hs.is_supported_algorithm(whole):
+                named.append(hs.normalize_algorithm(whole))
+            elif hs.find_unsupported(whole) == [whole]:
+                raise hs.HashError(f"unsupported hash algorithm {whole!r}")
             else:
                 inputs.append(run.text)
         else:
-            named += hs.find_algorithms(run.text)
+            named += hs.algorithms_in(run.text)
     if len(set(named)) != 1:
         raise hs.HashError(f"the stem must name exactly one hash algorithm, found {named}")
     if len(inputs) != 1:

@@ -63,6 +63,48 @@ def find_algorithms(text: str) -> list[str]:
     return [key for _, key in sorted(found)]
 
 
+# Anything written like a hash or password-hash name: `SHA3-256`, `SHA-512/256`, `BLAKE2b`,
+# `RIPEMD-160`, `HMAC-SHA256`, `bcrypt`. Those the table does not hold are unsupported.
+_ALGORITHM_LIKE = re.compile(
+    r"(?<![A-Za-z0-9])(?:"
+    r"(?:SHA|MD|CRC|XXH|FNV|HAVAL)[-_ ]?\d[A-Za-z0-9]*(?:[-_/]\d[A-Za-z0-9]*)*"
+    r"|SHAKE[-_ ]?\d*"
+    r"|NT[-_ ]?Hash|LM[-_ ]?Hash"
+    r"|HMAC(?:[-_][A-Za-z0-9]+)*|BLAKE[-_]?[A-Za-z0-9]*|RIPEMD[-_ ]?[A-Za-z0-9]*"
+    r"|Whirlpool|Streebog|Keccak[-_A-Za-z0-9]*|bcrypt|scrypt|argon2(?:id|i|d)?|PBKDF2"
+    r")(?![A-Za-z0-9])",
+    re.IGNORECASE,
+)
+
+
+def is_supported_algorithm(name: str) -> bool:
+    """Is `name`, as a whole, one of the algorithms in the table?"""
+    try:
+        normalize_algorithm(name.strip())
+    except HashError:
+        return False
+    return True
+
+
+def find_unsupported(text: str) -> list[str]:
+    """Names written like a hash algorithm that the table does not hold, in order. The table
+    matches by length and value, so a name it cannot read must be reported, never ignored:
+    `SHA3-256` is not `SHA-256`, and an option naming it would otherwise vanish."""
+    return [
+        match.group(0)
+        for match in _ALGORITHM_LIKE.finditer(text)
+        if not is_supported_algorithm(match.group(0))
+    ]
+
+
+def algorithms_in(text: str) -> list[str]:
+    """`find_algorithms`, but text that also names an unsupported algorithm is a HashError."""
+    unsupported = find_unsupported(text)
+    if unsupported:
+        raise HashError(f"unsupported hash algorithm {unsupported} in {text!r}")
+    return find_algorithms(text)
+
+
 def digest_bits(algorithm: str) -> int:
     return DIGEST_BITS[normalize_algorithm(algorithm)]
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 
 
@@ -70,14 +71,31 @@ def asymmetric_key(purpose: str, operation: str, sender: str, receiver: str) -> 
     raise KeyFlowError(f"unknown purpose {purpose!r}")
 
 
-_OWNED = re.compile(r"\b([A-Z][A-Za-z]*)(?:'s|’s)\s+(public|private)\s+key\b")
+def clean_text(text: str) -> str:
+    """Printed text with the typographic variants folded: curly apostrophes, the Unicode dashes,
+    non-breaking and repeated spaces. Key wording is read from this form only."""
+    folded = unicodedata.normalize("NFKC", text)
+    folded = folded.replace("\u2018", "'").replace("\u2019", "'").replace("\u02bc", "'")
+    folded = re.sub("[\u2010-\u2015\u2212]", "-", folded)
+    return re.sub(r"\s+", " ", folded)
+
+
+# The owner may be written in any case (`BOB's`, `Bob's`); the kind and the word `key` too.
+_OWNED = re.compile(r"\b([A-Za-z]+)'(?i:s) ((?i:public|private))[ -](?i:key)\b")
+_SHARED = re.compile(r"\b(?:shared|same)\b.*?\b(?:key|secret)\b|\bsymmetric key\b", re.IGNORECASE)
 
 
 def parse_key_ref(text: str) -> KeyRef | None:
-    """Read a key named in text: `Bob's public key`, `the shared secret key`; None otherwise."""
-    owned = _OWNED.search(text)
-    if owned:
-        return KeyRef(owned[2], owned[1])
-    if re.search(r"\b(shared|same)\b.*\b(key|secret)\b|\bsymmetric key\b", text, re.IGNORECASE):
-        return KeyRef("shared")
-    return None
+    """Read the one key named in text: `Bob's public key` (in any letter case), `the shared secret
+    key`; None when it names no key. Text that names more than one key (`Bob's public key and
+    Alice's private key`, a private key that is also called shared) is a KeyFlowError, never the
+    first of them."""
+    folded = clean_text(text)
+    found: list[KeyRef] = []
+    for owned in _OWNED.finditer(folded):
+        found.append(KeyRef(owned[2].lower(), owned[1].capitalize()))
+    if _SHARED.search(folded):
+        found.append(KeyRef("shared"))
+    if len(set(found)) > 1:
+        raise KeyFlowError(f"{text!r} names more than one key")
+    return found[0] if found else None
