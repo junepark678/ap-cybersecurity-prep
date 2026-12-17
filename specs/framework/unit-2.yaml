@@ -1,0 +1,579 @@
+schema_version: 1
+unit:
+  id: "2"
+  title: "Securing Spaces"
+  description: "Workplace-level foundations: manipulation tactics, adversary types, attack phases, risk assessment and control vocabulary, then the physical side of security: how spaces are attacked, hardened and watched."
+  suggested_periods: 21
+topics:
+  - id: "2.1"
+    title: "Cyber Foundations"
+    suggested_skills: [1, 2]
+    summary: "The vocabulary the rest of the course reuses: seven manipulation tactics, five adversary types, six attack phases, how risk is assessed and handled, how controls are classified, and why controls are layered."
+    learning_objectives:
+      - id: "2.1.A"
+        source_page: 55
+        paraphrase: "Identify the kinds of social engineering attack."
+        essential_knowledge:
+          - id: "2.1.A.1"
+            source_page: 55
+            paraphrase: "Every social engineering attack works by psychologically steering a target toward the action the adversary wants."
+            terms: ["social engineering", "psychological tactics"]
+            commands: []
+            depth: taught
+          - id: "2.1.A.2"
+            source_page: 55
+            paraphrase: "Pretexting means inventing a believable justification for approaching the target."
+            terms: ["pretexting"]
+            commands: []
+            depth: taught
+            classification: "Pretexting is one of seven named tactics; a scenario question must fit exactly one of them."
+          - id: "2.1.A.3"
+            source_page: 55
+            paraphrase: "In an authority attack the adversary acts as someone the target must obey, or as that person's messenger."
+            terms: ["authority", "impersonation"]
+            commands: []
+            depth: taught
+          - id: "2.1.A.4"
+            source_page: 55
+            paraphrase: "Intimidation relies on warning the target that refusing will bring unpleasant results."
+            terms: ["intimidation", "negative consequences"]
+            commands: []
+            depth: taught
+          - id: "2.1.A.5"
+            source_page: 55
+            paraphrase: "Consensus manufactures social pressure by making the target believe that the requested action is already what everyone else does."
+            terms: ["consensus", "social pressure"]
+            commands: []
+            depth: taught
+          - id: "2.1.A.6"
+            source_page: 55
+            paraphrase: "Scarcity creates an impression that something is in short supply."
+            terms: ["scarcity", "limited availability"]
+            commands: []
+            depth: taught
+          - id: "2.1.A.7"
+            source_page: 55
+            paraphrase: "Trust is the goal of familiarity: the adversary passes as, or as an acquaintance of, someone near the target."
+            terms: ["familiarity", "trust"]
+            commands: []
+            depth: taught
+          - id: "2.1.A.8"
+            source_page: 55
+            paraphrase: "Urgency attaches a deadline to the request, so the target feels forced to act promptly or suffer a bad outcome."
+            terms: ["urgency", "deadline"]
+            commands: []
+            depth: taught
+            classification: "Urgency couples a deadline with a consequence to avoid, while scarcity is about limited supply. Keep the two distinct in answer options."
+      - id: "2.1.B"
+        source_page: 56
+        paraphrase: "Recognize the different categories of adversary."
+        essential_knowledge:
+          - id: "2.1.B.1"
+            source_page: 56
+            paraphrase: "A script kiddie is an unskilled attacker who runs other people's tools without understanding them; money or attention is what typically drives them."
+            terms: ["script kiddie", "low-skilled", "greed", "recognition"]
+            commands: []
+            depth: taught
+          - id: "2.1.B.2"
+            source_page: 56
+            paraphrase: "Believing the end excuses illegal means, hacktivists compromise computers and networks to advance a social, political or personal cause or to halt something they see as harmful."
+            terms: ["hacktivist", "social cause", "political cause"]
+            commands: []
+            depth: taught
+          - id: "2.1.B.3"
+            source_page: 56
+            paraphrase: "Insiders start with authorized access, which is what makes them a special threat: valid credentials plus reach into systems and data. Their motive may be greed or revenge, and outside attackers can enlist them."
+            terms: ["insider", "legitimate credentials", "recruited", "greed", "revenge"]
+            commands: []
+            depth: taught
+          - id: "2.1.B.4"
+            source_page: 56
+            paraphrase: "Cyberterrorists, moved by politics or beliefs, strike civil infrastructure in order to disrupt whole communities, regions or countries. Some work independently; others act for a government or a criminal group."
+            terms: ["cyberterrorist", "civil infrastructure", "politics", "beliefs"]
+            commands: []
+            depth: taught
+          - id: "2.1.B.5"
+            source_page: 56
+            paraphrase: "Profit is the main aim of transnational criminal organizations, which pursue it chiefly through ransomware and by taking intellectual property (IP) from companies and selling it on illegal markets."
+            terms: ["transnational criminal organization", "ransomware", "intellectual property (IP)", "illegal market"]
+            commands: []
+            depth: taught
+      - id: "2.1.C"
+        source_page: 56
+        paraphrase: "Describe, step by step, how an attack unfolds from first research to covering tracks."
+        essential_knowledge:
+          - id: "2.1.C.1"
+            source_page: 56
+            paraphrase: "Cyberattacks aim to disrupt, damage, steal from or wreck devices, networks or data. They proceed through six ordered phases, reconnaissance first and evasion of detection last, though any given attack may leave some of them out."
+            terms: ["reconnaissance", "initial access", "persistence", "lateral movement", "taking action", "evading detection"]
+            commands: []
+            depth: taught
+            classification: "Six phases in this fixed order: reconnaissance, initial access, persistence, lateral movement, taking action, evading detection. Use the phase names as given; an attack need not use every phase."
+          - id: "2.1.C.2"
+            source_page: 56
+            paraphrase: "Reconnaissance is information collection: the adversary learns all they can about the target, frequently from OSINT (open source intelligence), meaning anything freely available to the public."
+            terms: ["reconnaissance", "open source intelligence (OSINT)"]
+            commands: []
+            depth: taught
+          - id: "2.1.C.3"
+            source_page: 57
+            paraphrase: "Initial access is the first foothold on a target machine, commonly won by tricking a person or by exploiting weak or already-compromised credentials."
+            terms: ["initial access", "foothold", "compromised credentials", "weak credentials"]
+            commands: []
+            depth: taught
+          - id: "2.1.C.4"
+            source_page: 57
+            paraphrase: "To avoid breaking in repeatedly, the adversary entrenches (persistence). A common method is malware, such as a RAT (remote access trojan) or a rootkit, that opens a command and control (C2) channel for issuing orders to the device and collecting what it returns."
+            terms: ["persistence", "command and control (C2)", "remote access trojan (RAT)", "rootkit"]
+            commands: []
+            depth: taught
+          - id: "2.1.C.5"
+            source_page: 57
+            paraphrase: "Escalating privileges is the point of lateral movement: the adversary pivots to other computers and user accounts that hold wider permissions over services and data."
+            terms: ["lateral movement", "privilege escalation", "elevated permissions"]
+            commands: []
+            depth: taught
+          - id: "2.1.C.6"
+            source_page: 57
+            paraphrase: "The taking-action phase is where goals are achieved: wanted data is collected and exfiltrated, and services may be disrupted or data destroyed."
+            terms: ["taking action", "exfiltration", "disruption", "data destruction"]
+            commands: []
+            depth: taught
+          - id: "2.1.C.7"
+            source_page: 57
+            paraphrase: "Many adversaries finish by hiding what they did: they remove or tamper with log files and clean up files they placed on devices, malware included."
+            terms: ["evading detection", "log file", "malware"]
+            commands: []
+            depth: taught
+      - id: "2.1.D"
+        source_page: 57
+        paraphrase: "Describe how an organization goes about rating its risks."
+        essential_knowledge:
+          - id: "2.1.D.1"
+            source_page: 57
+            paraphrase: "Three elements combine to make a risk: a threat, a vulnerability that the threat can exploit, and an asset whose compromise would result."
+            terms: ["risk", "threat", "vulnerability", "asset", "exploit"]
+            commands: []
+            depth: taught
+          - id: "2.1.D.2"
+            source_page: 57
+            paraphrase: "Asset is a broad notion, anything of value to the organization. Assets include reputation, physical property, digital infrastructure, data, intellectual property and financial resources."
+            terms: ["asset", "financial resources", "intellectual property", "digital infrastructure", "physical property", "reputation"]
+            commands: []
+            depth: taught
+          - id: "2.1.D.3"
+            source_page: 57
+            paraphrase: "For each vulnerability, an assessment pairs the likelihood of an attack with the severity of the damage expected."
+            terms: ["likelihood", "severity"]
+            commands: []
+            depth: taught
+          - id: "2.1.D.4"
+            source_page: 58
+            paraphrase: "Likelihood of exploitation rises with the value of the target as the adversary sees it, falls as the skill the exploit demands grows (well-documented exploits need less skill, so more adversaries can carry them out), and rises with the motivation and capability of the probable adversaries, who can attempt more complex exploits the more motivated and skilled they are."
+            terms: ["likelihood", "value of the target", "difficulty", "skill required", "well-documented exploit", "adversary motivation", "adversary capability"]
+            commands: []
+            depth: taught
+            classification: "Target value is judged from the adversary's own viewpoint and motive, which need not be financial."
+          - id: "2.1.D.5"
+            source_page: 58
+            paraphrase: "Damage severity is usually stated as a financial cost, which can fold in reputational and operational effects too."
+            terms: ["severity", "financial cost", "reputational impact", "operational impact"]
+            commands: []
+            depth: taught
+          - id: "2.1.D.6"
+            source_page: 58
+            paraphrase: "Quantitative results attach numbers to a vulnerability: a score on a fixed scale, or a measurable impact such as annual money lost. Qualitative results use ranked descriptive labels instead, either on one ordinal scale or as a likelihood-by-impact pairing."
+            terms: ["quantitative", "qualitative", "numeric scale", "annual risk", "likelihood and impact"]
+            commands: []
+            depth: taught
+            classification: "Quantitative means a numeric value or money figure; qualitative means ordered words. The qualitative description is inferred from the source's surrounding examples because the source gives no defining statement of its own (see open_points)."
+          - id: "2.1.D.7"
+            source_page: 58
+            paraphrase: "A complete risk assessment write-up answers four questions: what is at stake and what it is worth; what threatens it; where the weaknesses are and how each could be exploited; and how damaging and how probable a compromise would be. It ends with a final rating, as a number or label, for every risk."
+            terms: ["risk assessment documentation", "asset value", "threat description", "severity", "likelihood", "final rating", "scaled score", "monetary value"]
+            commands: []
+            depth: taught
+            hands_on: "Read or complete a risk record that has these fields."
+      - id: "2.1.E"
+        source_page: 59
+        paraphrase: "Recognize the ways an organization can respond to a risk it has found."
+        essential_knowledge:
+          - id: "2.1.E.1"
+            source_page: 59
+            paraphrase: "An identified, assessed risk can be handled in exactly four ways: by avoiding, transferring, mitigating or accepting it."
+            terms: ["avoid", "transfer", "mitigate", "accept"]
+            commands: []
+            depth: taught
+            classification: "Exactly four strategies: avoid, transfer, mitigate, accept."
+          - id: "2.1.E.2"
+            source_page: 59
+            paraphrase: "Avoidance works only by ceasing the activity that creates the risk, so an organization cannot avoid a risk whose source activity is central to its mission."
+            terms: ["risk avoidance", "mission"]
+            commands: []
+            depth: taught
+          - id: "2.1.E.3"
+            source_page: 59
+            paraphrase: "Passing a risk to someone else is transference: an insurance company is the usual recipient, with governments and consumers also named."
+            terms: ["risk transference", "insurance", "consumers"]
+            commands: []
+            depth: taught
+          - id: "2.1.E.4"
+            source_page: 59
+            paraphrase: "Mitigation lowers a risk's likelihood or its impact by deploying security controls."
+            terms: ["risk mitigation", "security controls"]
+            commands: []
+            depth: taught
+          - id: "2.1.E.5"
+            source_page: 59
+            paraphrase: "Perfect security is unattainable, which is what acceptance recognizes. Whatever risk survives avoidance, transference and mitigation is the residual risk, and it equals the level the organization is willing to tolerate."
+            terms: ["residual risk", "risk acceptance", "absolute security"]
+            commands: []
+            depth: taught
+          - id: "2.1.E.6"
+            source_page: 59
+            paraphrase: "A solution is cost-effective when what it costs to put in and keep up is less than the loss an attack would be expected to cause. Organizations lean toward such solutions, and toward ones that are easy to deploy and maintain, to preserve money and staff capacity."
+            terms: ["cost-effective", "expected loss"]
+            commands: []
+            depth: taught
+      - id: "2.1.F"
+        source_page: 60
+        paraphrase: "Distinguish the categories into which security controls fall."
+        essential_knowledge:
+          - id: "2.1.F.1"
+            source_page: 60
+            paraphrase: "The CIA triad names three principles, and every control serves at least one. Lacking confidentiality (access limited to authorized people, systems and processes) exposes data to theft or destruction. Lacking integrity (accurate, trustworthy data) permits manipulation. Lacking availability (authorized access to data and services whenever needed) brings unplanned downtime."
+            terms: ["confidentiality", "integrity", "availability", "CIA triad", "data theft", "data manipulation", "downtime"]
+            commands: []
+            depth: taught
+          - id: "2.1.F.2"
+            source_page: 60
+            paraphrase: "Classified by type, controls are physical (protecting the physical space), technical (protecting the digital space) or managerial (the rules, policies and procedures that dictate what protection must exist)."
+            terms: ["physical control", "technical control", "managerial control", "incident response plan (IRP)", "access review", "password policy"]
+            commands: []
+            depth: taught
+            classification: "Physical examples: locks, fences, cameras, bollards, guards. Technical: encryption, anti-malware tools, firewalls. Managerial: password policies, incident response plans, scheduled access reviews."
+          - id: "2.1.F.3"
+            source_page: 60
+            paraphrase: "Classified by function, a control either prevents an attack before it happens, detects it while it occurs, or corrects problems and restores normal operation afterward."
+            terms: ["preventative control", "detective control", "corrective control", "IDS", "IPS", "SIEM", "vulnerability patching"]
+            commands: []
+            depth: taught
+            classification: "Examples: preventative, locks and encryption; detective, IDS, cameras and SIEM; corrective, patching, fixing a faulty card reader and IPS. The framework files IPS as corrective, not preventative or detective, and a question must follow that filing."
+      - id: "2.1.G"
+        source_page: 61
+        paraphrase: "Explain what makes stacking several kinds of protection essential for a well-defended organization."
+        essential_knowledge:
+          - id: "2.1.G.1"
+            source_page: 61
+            paraphrase: "Layered defense (defense in depth) means protecting sensitive data and systems with a mixture of control types rather than a single one."
+            terms: ["defense in depth", "layered defense", "security controls"]
+            commands: []
+            depth: taught
+          - id: "2.1.G.2"
+            source_page: 61
+            paraphrase: "Because threats differ, layering lets the organization pair each of them with whichever control handles it best."
+            terms: ["defense in depth", "threat", "control"]
+            commands: []
+            depth: taught
+          - id: "2.1.G.3"
+            source_page: 61
+            paraphrase: "The layers give resilience: another control may still stop access or limit damage after an adversary bypasses one."
+            terms: ["resilience", "bypass"]
+            commands: []
+            depth: taught
+          - id: "2.1.G.4"
+            source_page: 61
+            paraphrase: "Six layers are named, ordered from the human element at one end to the data at the other, with the physical, network, device and application layers in between."
+            terms: ["human layer", "physical layer", "network layer", "device layer", "application layer", "data layer"]
+            commands: []
+            depth: named-only
+            classification: "The six layers: human, physical, network, device, application, data."
+  - id: "2.2"
+    title: "Physical Vulnerabilities and Attacks"
+    suggested_skills: [1]
+    summary: "How adversaries get at physical spaces and devices, what they can do once there, and how to rate physical risk."
+    learning_objectives:
+      - id: "2.2.A"
+        source_page: 63
+        paraphrase: "Recognize the physical attacks that occur most often."
+        essential_knowledge:
+          - id: "2.2.A.1"
+            source_page: 63
+            paraphrase: "Social engineering frequently plays a part in physical attacks."
+            terms: ["physical attack", "social engineering"]
+            commands: []
+            depth: taught
+          - id: "2.2.A.2"
+            source_page: 63
+            paraphrase: "In piggybacking, the adversary turns to social engineering to get an authorized person to let them into a restricted area. Common ploys: arriving with arms full of something too bulky to open the door, claiming to have forgotten a badge or token, and posing as a maintenance worker or tradesperson with a job to do inside."
+            terms: ["piggybacking", "authorized individual", "restricted area", "access token"]
+            commands: []
+            depth: taught
+            classification: "Piggybacking: the authorized person is manipulated into admitting the adversary. Keep distinct from tailgating."
+          - id: "2.2.A.3"
+            source_page: 63
+            paraphrase: "Tailgating gets an adversary into a restricted area by following closely behind an authorized person who does not notice."
+            terms: ["tailgating", "unauthorized access"]
+            commands: []
+            depth: taught
+            classification: "Tailgating: the authorized person is unaware of the adversary. Keep distinct from piggybacking."
+          - id: "2.2.A.4"
+            source_page: 63
+            paraphrase: "Shoulder surfing is watching a user view or enter sensitive information so that it can be exploited later; a camera may record the session for later study."
+            terms: ["shoulder surfing", "camera"]
+            commands: []
+            depth: taught
+          - id: "2.2.A.5"
+            source_page: 63
+            paraphrase: "Dumpster diving is rummaging through a target's discarded physical trash for anything that could advance the adversary's goal."
+            terms: ["dumpster diving", "physical trash"]
+            commands: []
+            depth: taught
+          - id: "2.2.A.6"
+            source_page: 64
+            paraphrase: "A cloned access card gives the adversary every resource its legitimate holder is authorized to use; card cloning is the act of duplicating it."
+            terms: ["card cloning", "access card"]
+            commands: []
+            depth: taught
+      - id: "2.2.B"
+        source_page: 64
+        paraphrase: "Explain how ordinary weaknesses in physical security allow threats to cause an asset to be lost, harmed, knocked offline or destroyed."
+        essential_knowledge:
+          - id: "2.2.B.1"
+            source_page: 64
+            paraphrase: "Natural disasters count as threats alongside human adversaries who set out to cause harm or disruption; a disaster can physically wreck computers and data and knock out the digital services they provide."
+            terms: ["threat", "natural disaster", "human adversary"]
+            commands: []
+            depth: taught
+          - id: "2.2.B.2"
+            source_page: 64
+            paraphrase: "A vulnerability is any flaw or weakness through which an asset could be compromised. Compromise takes four common forms: unauthorized entry to restricted spaces or sensitive data, disrupted services, stolen or destroyed resources (digital or physical), and unauthorized changes to data."
+            terms: ["vulnerability", "compromise", "disruption of services", "theft", "unauthorized modification"]
+            commands: []
+            depth: taught
+          - id: "2.2.B.3"
+            source_page: 64
+            paraphrase: "Power attacks take three forms (tampering with an electrical panel's fuses or breakers, unplugging or cutting cables, and damaging distribution equipment such as substations and transformers), and each leaves the device and its services unavailable."
+            terms: ["power disruption", "fuse", "breaker", "substation", "transformer"]
+            commands: []
+            depth: taught
+          - id: "2.2.B.4"
+            source_page: 64
+            paraphrase: "Entry to a space where sensitive information is kept gives an adversary the chance to take or duplicate it."
+            terms: ["sensitive information", "theft", "copying"]
+            commands: []
+            depth: taught
+          - id: "2.2.B.5"
+            source_page: 64
+            paraphrase: "Hands-on access to a device exposes it to two kinds of abuse. Plugging into its ports lets the adversary add a keylogger or a malware-laden external drive, harvesting user data or possibly taking control. Outright destruction of the hardware is also possible, which removes the device along with its data and services."
+            terms: ["keylogger", "external drive", "malware", "port", "physical destruction"]
+            commands: []
+            depth: taught
+      - id: "2.2.C"
+        source_page: 65
+        paraphrase: "Rate the risk that a physical weakness creates and write that rating up."
+        essential_knowledge:
+          - id: "2.2.C.1"
+            source_page: 65
+            paraphrase: "Many technical controls and security layers lose their value once an adversary can physically touch the device."
+            terms: ["physical access", "technical controls", "layers"]
+            commands: []
+            depth: taught
+          - id: "2.2.C.2"
+            source_page: 65
+            paraphrase: "Risk is high when sensitive systems or information sit in a space where entry is not restricted or controlled enough."
+            terms: ["high risk", "restricted access", "controlled access"]
+            commands: []
+            depth: taught
+            classification: "High: sensitive assets exposed in a space lacking adequate access restriction and control."
+            hands_on: "Rate a described physical situation high, moderate or low and justify the rating."
+          - id: "2.2.C.3"
+            source_page: 65
+            paraphrase: "Risk is moderate when an unimportant or nonsensitive element of the organization is exposed in a manner that could give an adversary a stepping stone to further resources."
+            terms: ["moderate risk", "foothold", "noncritical"]
+            commands: []
+            depth: taught
+            classification: "Moderate: the exposed item is itself of little value but offers a route to other resources."
+          - id: "2.2.C.4"
+            source_page: 65
+            paraphrase: "Little value together with a small chance of exploitation makes a physical vulnerability low risk."
+            terms: ["low risk", "low value", "unlikely exploitation"]
+            commands: []
+            depth: taught
+            classification: "Low: a low-value asset plus unlikely exploitation."
+  - id: "2.3"
+    title: "Protecting Physical Spaces"
+    suggested_skills: [2]
+    summary: "Policies and training that shape staff behavior, then the physical and power controls that mitigate physical risk, chosen by severity and cost."
+    learning_objectives:
+      - id: "2.3.A"
+        source_page: 66
+        paraphrase: "Recognize the policies and training programs that serve as managerial protections for physical spaces."
+        essential_knowledge:
+          - id: "2.3.A.1"
+            source_page: 66
+            paraphrase: "Awareness training for employees covers three ways to help protect the organization: spotting social engineering such as phishing, never letting someone into a restricted area on their own badge, and preventing device theft."
+            terms: ["security awareness training", "phishing", "badging", "device theft"]
+            commands: []
+            depth: taught
+          - id: "2.3.A.2"
+            source_page: 66
+            paraphrase: "Protecting a physical workplace is the job of a workstation security policy, which can have tiers that follow the sensitivity of the data handled at each workstation. Typical rules: lock devices whenever they are left unattended; clear sensitive papers off desks (a clean desk policy); use privacy screen filters or similar barriers against onlookers; plug devices into surge protectors or an uninterruptible power supply (UPS)."
+            terms: ["workstation security policy", "clean desk policy", "privacy screen filter", "surge protector", "uninterruptible power supply (UPS)"]
+            commands: []
+            depth: taught
+      - id: "2.3.B"
+        source_page: 67
+        paraphrase: "Choose suitable ways to reduce risk that stems from physical weaknesses."
+        essential_knowledge:
+          - id: "2.3.B.1"
+            source_page: 67
+            paraphrase: "A defender selects a control by first imagining the attack: how could this weakness be taken advantage of, and what would prevent it, detect it or correct its effects?"
+            terms: ["prevent", "detect", "correct", "control selection"]
+            commands: []
+            depth: taught
+          - id: "2.3.B.2"
+            source_page: 67
+            paraphrase: "A ring of barriers (fences, gates, bollards) around a facility discourages adversaries from attempting physical entry to the organization's property."
+            terms: ["fence", "gate", "bollard", "deter"]
+            commands: []
+            depth: taught
+          - id: "2.3.B.3"
+            source_page: 67
+            paraphrase: "Devices stay out of reach, and cannot be carried off, when doors, server cabinets and the machines themselves are locked."
+            terms: ["lock", "server cabinet"]
+            commands: []
+            depth: taught
+          - id: "2.3.B.4"
+            source_page: 67
+            paraphrase: "A card reader keeps a record of badge use (which badge, which entrance, what time) and turns away badges that are not authorized."
+            terms: ["card reader", "badge", "access log"]
+            commands: []
+            depth: taught
+          - id: "2.3.B.5"
+            source_page: 67
+            paraphrase: "Vestibules and turnstiles at entry points make it hard for a badge holder to bring an unauthorized person through, whether deliberately or by accident."
+            terms: ["access control vestibule", "turnstile"]
+            commands: []
+            depth: taught
+          - id: "2.3.B.6"
+            source_page: 67
+            paraphrase: "With USB ports switched off, a plugged-in external drive cannot put malware on the machine."
+            terms: ["USB port", "external drive", "malware"]
+            commands: []
+            depth: taught
+          - id: "2.3.B.7"
+            source_page: 67
+            paraphrase: "Backup power comes in two scales: a UPS supplies stored power to one device when mains power fails, while a generator can feed an entire building or a set of critical devices."
+            terms: ["uninterruptible power supply (UPS)", "power generator", "power outage"]
+            commands: []
+            depth: taught
+          - id: "2.3.B.8"
+            source_page: 67
+            paraphrase: "Organizations rank mitigations by weighing how severe each risk is against what each proposed fix would cost."
+            terms: ["severity", "cost", "prioritize"]
+            commands: []
+            depth: taught
+  - id: "2.4"
+    title: "Detecting Physical Attacks"
+    suggested_skills: [3]
+    summary: "The detective controls for physical spaces (cameras, guards, motion sensors, staff), where to place them, and how to use them and door logs to spot an intrusion."
+    learning_objectives:
+      - id: "2.4.A"
+        source_page: 68
+        paraphrase: "Name the means by which a physical attack can be noticed."
+        essential_knowledge:
+          - id: "2.4.A.1"
+            source_page: 68
+            paraphrase: "A camera is most effective when its feed is both recorded and monitored; the footage documents what an adversary did and is particularly valuable for investigating after an incident."
+            terms: ["camera", "recording", "monitoring", "after-incident investigation"]
+            commands: []
+            depth: taught
+          - id: "2.4.A.2"
+            source_page: 68
+            paraphrase: "Guards observe an area and respond once they see something suspicious."
+            terms: ["security guard"]
+            commands: []
+            depth: taught
+          - id: "2.4.A.3"
+            source_page: 68
+            paraphrase: "A motion sensor tells security staff that something is moving somewhere it should not be."
+            terms: ["motion sensor"]
+            commands: []
+            depth: taught
+          - id: "2.4.A.4"
+            source_page: 68
+            paraphrase: "Often it is the staff who work in a space who first notice an intruder, and they can alert security."
+            terms: ["employee", "unauthorized person"]
+            commands: []
+            depth: taught
+            classification: "Cameras, guards, motion sensors and employees are the four detection methods named for physical attacks."
+      - id: "2.4.B"
+        source_page: 68
+        paraphrase: "Decide where detection controls should be positioned to work well against physical attacks."
+        essential_knowledge:
+          - id: "2.4.B.1"
+            source_page: 68
+            paraphrase: "Where to mount a camera depends on how much it can see, from what angle, and how easily an adversary could interfere with it, along with how useful its footage of an adversary's activity at that location would be. Entry and exit points are common camera sites."
+            terms: ["coverage", "angle", "tampering", "ingress", "egress"]
+            commands: []
+            depth: taught
+          - id: "2.4.B.2"
+            source_page: 68
+            paraphrase: "A motion sensor in a busy area triggers frequent false alarms, so real alerts stop being taken seriously. Better sites are places where movement is not expected, such as server rooms, or where sensitive material is stored and few people go."
+            terms: ["motion sensor", "false alarm", "high-traffic area", "server room"]
+            commands: []
+            depth: taught
+          - id: "2.4.B.3"
+            source_page: 69
+            paraphrase: "Every entrance to an area holding sensitive information or systems should have a lock; the most sensitive areas can add an access control vestibule, which counters piggybacking and tailgating."
+            terms: ["lock", "access control vestibule", "piggybacking", "tailgating"]
+            commands: []
+            depth: taught
+          - id: "2.4.B.4"
+            source_page: 69
+            paraphrase: "Guard deployment depends on the spot. Stationary guards give continuous cover for a particular area, entrance or valuable item, and work best at choke points where traffic funnels, such as gates, lobbies and doors into more secure zones. Patrolling guards suit perimeters and exterior areas; they are harder for an adversary to predict and put the adversary under time pressure."
+            terms: ["stationary guard", "patrolling guard", "perimeter", "chokepoint"]
+            commands: []
+            depth: taught
+            classification: "Stationary guards: choke points where traffic funnels. Patrolling guards: perimeters and outdoor zones."
+      - id: "2.4.C"
+        source_page: 69
+        paraphrase: "Apply detective measures and records to tell when a physical attack is underway."
+        essential_knowledge:
+          - id: "2.4.C.1"
+            source_page: 69
+            paraphrase: "After a physical breach is detected, defenders can retrace the adversary's path and actions using live and recorded camera footage. Cameras also provide ongoing visual monitoring of a space, and facial recognition software can add alerts when unauthorized people enter controlled areas."
+            terms: ["camera", "facial recognition", "physical breach", "footage"]
+            commands: []
+            depth: taught
+          - id: "2.4.C.2"
+            source_page: 69
+            paraphrase: "Pairing a motion detector with cameras lets defenders look at the space when an alert triggers and verify whether a physical breach is genuine."
+            terms: ["motion detector", "camera", "verify"]
+            commands: []
+            depth: taught
+          - id: "2.4.C.3"
+            source_page: 69
+            paraphrase: "Piggybacking or tailgating may show up in a door's entry log as open durations longer than normal, when employees unlock that restricted door with an electronic badge and a sensor records how long it stays open."
+            terms: ["electronic badge", "door sensor", "entry log", "piggybacking", "tailgating"]
+            commands: []
+            depth: taught
+            hands_on: "Read a door entry log with open-duration values and flag the entries that are unusually long."
+open_points:
+  - ids: ["2.1.D.6"]
+    note: "The statement defining qualitative assessment is missing from the source page; only quantitative is defined, followed by examples of qualitative-style ratings. Our paraphrase of qualitative is inferred from those examples."
+  - ids: ["2.1.D.4", "2.1.D.5"]
+    note: "A worked example about a non-monetary motive for attacking a valuable target is attached to the severity statement (2.1.D.5) although it illustrates the value-of-target factor in 2.1.D.4. We keep only the principle, under 2.1.D.4."
+  - ids: ["2.1.F.3"]
+    note: "Intrusion prevention systems are filed as corrective, even though an IPS is usually thought of as preventing or blocking attacks and Unit 3 describes network IPS tools as able to halt attacks. Questions must follow the corrective filing."
+  - ids: ["2.1.E.1", "2.1.E.5"]
+    note: "Four strategies are listed, but residual risk is defined as what remains after avoidance, transference and mitigation, and acceptance is described together with it. Acceptance is therefore both a strategy and the name for living with residual risk."
+  - ids: ["2.1.B.4"]
+    note: "Cyberterrorists may be acting for a government or a criminal group, which overlaps with the description of transnational criminal organizations. The framework does not say how to tell the two apart beyond motive."
+  - ids: ["2.2.A.2", "2.2.A.3"]
+    note: "The framework separates piggybacking (an authorized person is manipulated and admits the adversary) from tailgating (the adversary follows unnoticed). Everyday usage often treats the words as synonyms, so questions must state which sense is meant."
+  - ids: ["2.4.B.3", "2.4"]
+    note: "A statement about locks and entry vestibules sits under detection placement although both are mainly preventative. Questions that use it should not label them detective."
+  - ids: ["2.1.G.4"]
+    note: "The layers are listed without any explanation of what each layer contains, and a figure accompanies the topic; the figure content was not captured in this index."
