@@ -154,4 +154,25 @@
   /* Excerpts: a titled passage set off by a rule. */
   .Excerpt { padding-left: var(--block-pad); border-left: 3px solid var(--colour-rule); }
   .Excerpt__title { margin: 0 0 6px; font-weight: var(--weight-bold); }
+
+  /*
+   * Painted marks (#84). Each <mark> wraps one run; a later mark sits inside an earlier one, so where two overlap the
+   * later fill shows. The fill is the resting colour of DEC-48 with a thin lower edge of that colour darkened, or, with
+   * the underline on, one solid dark underline instead (DEC-49). The passage being edited takes the editing fill.
+   * Every line fragment of a wrapped mark draws its own edge.
+   */
+  .Mark {
+    --mark-fill: var(--colour-highlight-yellow);
+    --mark-edge: var(--colour-highlight-yellow-edge);
+    padding: 0;
+    background: var(--mark-fill);
+    color: inherit;
+    box-shadow: inset 0 calc(-1 * var(--highlight-edge)) 0 var(--mark-edge);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .Mark--blue { --mark-fill: var(--colour-highlight-blue); --mark-edge: var(--colour-highlight-blue-edge); }
+  .Mark--pink { --mark-fill: var(--colour-highlight-pink); --mark-edge: var(--colour-highlight-pink-edge); }
+  .Mark--underline { box-shadow: inset 0 calc(-1 * var(--highlight-underline)) 0 var(--colour-ink); }
+  .Mark--active { --mark-fill: var(--colour-highlight-editing); }
 }

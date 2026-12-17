@@ -40,6 +40,9 @@
     --colour-highlight-blue: #c2e2f9;                          /* DEC-48 */
     --colour-highlight-pink: #f8c9dc;                          /* DEC-48 */
     --colour-highlight-editing: #fbcb38;                       /* UI-ANN-13, DEC-48 */
+    --colour-highlight-yellow-edge: #c8b87a;                   /* DEC-48 */
+    --colour-highlight-blue-edge: #9bb5c7;                     /* DEC-48 */
+    --colour-highlight-pink-edge: #c6a1b0;                     /* DEC-48 */
     --scrim-panel: rgb(0 0 0 / 0.3);                           /* UI-DIR-02, DEC-21 */
     --scrim-dialog: rgb(0 0 0 / 0.804);                        /* UI-DLG-05, UI-DLG-01 */
     --scrim-line-reader: rgb(0 0 0 / 0.3);                     /* DEC-53 */
@@ -172,6 +175,8 @@
     --notes-width: 747px;                                      /* UI-ANN-08 */
     --notes-height: 138px;                                     /* UI-ANN-08 */
     --swatch-size: 24px;                                       /* UI-ANN-25, UI-ANN-26 */
+    --highlight-edge: 1px;                                     /* DEC-48 */
+    --highlight-underline: 2px;                                /* DEC-49 */
     --divider-rule: 2px;                                       /* DEC-39 */
     --divider-hit: 16px;                                       /* DEC-39, UI-SPLIT-04 */
     --grip-width: 6px;                                         /* DEC-39 */

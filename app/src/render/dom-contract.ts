@@ -4,14 +4,31 @@
 //   [data-apcy-scope="<id>"]   one scope: a stem, an option, a stimulus, a source, a prompt, directions or an explanation
 //   [data-apcy-block="<path>"] one block of the scope ("0", "1", "2.0" for the first block of a message or excerpt body)
 //   [data-apcy-o="<start>"]    one run: an element whose only child is one text node, starting at that offset
+//   [data-apcy-mark="<id>"]    one painted piece of a mark (#84): a <mark> around exactly one run, or around another
+//                              <mark> of an earlier mark that covers the same characters
 //
 // A scope's text is its runs' text joined in document order, and an offset is a position in it (plan.ts). Everything
 // that is not a run (row numbers, the colon after a message header name, figure images) is drawn by CSS or is not
 // text, so a selection never starts or ends inside it and no offset counts it.
+//
+// Marks (#84) are a rendering input, never a change made to the DOM afterwards (ADR 0001 section 2): `<Blocks marks>`
+// splits each run at the marks' edges, so a marked run is drawn as several runs, each still one element holding one
+// text node at its own offset. Everything above holds with or without marks.
 
 export const SCOPE_ATTRIBUTE = 'data-apcy-scope';
 export const BLOCK_ATTRIBUTE = 'data-apcy-block';
 export const OFFSET_ATTRIBUTE = 'data-apcy-o';
+export const MARK_ATTRIBUTE = 'data-apcy-mark';
+
+/** The resting fills of DEC-48. */
+export type MarkColour = 'yellow' | 'blue' | 'pink';
+/** DEC-49: off draws the thin lower edge of the fill's colour, `solid` one solid dark underline instead. */
+export type MarkUnderline = 'none' | 'solid';
+/**
+ * A painted range of a scope's text, offsets [start, end). Marks are drawn in the order given: where two overlap, the
+ * later one is drawn inside, over the earlier. `active` draws the fill of the passage being edited (DEC-48).
+ */
+export interface TextMark { id: string; start: number; end: number; colour: MarkColour; underline: MarkUnderline; active?: boolean }
 
 export interface DomRun { element: Element; text: Text; start: number; end: number }
 export interface TextPoint { node: Text; offset: number }

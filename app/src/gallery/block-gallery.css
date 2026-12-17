@@ -24,6 +24,11 @@
   .BlockGallery__field { display: grid; gap: 2px; font-size: 12px; color: #4a4a4a; }
   .BlockGallery__field input { width: 12em; padding: 4px 6px; border: 1px solid var(--colour-choice-border); border-radius: 4px; }
   .BlockGallery__field input[type="number"] { width: 6em; }
+  .BlockGallery__field--wide { flex: 1 1 280px; }
+  .BlockGallery__field textarea, .BlockGallery__editor { min-height: 3em; padding: 4px 6px; border: 1px solid var(--colour-choice-border); border-radius: 4px; font: inherit; font-size: 13px; color: var(--colour-ink); }
+  .BlockGallery__annotationList { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+  .BlockGallery__annotationList li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; overflow-wrap: anywhere; }
+  .BlockGallery__annotationList li + li { margin-top: 4px; }
 
   .BlockGallery__status, .BlockGallery__count { color: #4a4a4a; font-size: 13px; }
   .BlockGallery__stage { padding-top: 24px; }

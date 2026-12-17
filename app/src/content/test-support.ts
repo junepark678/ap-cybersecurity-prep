@@ -1,13 +1,16 @@
 // Shared helpers for the content tests. Imported by tests only, never by the app.
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { resolve, sep } from 'node:path';
 import { ENVELOPE_FORMAT, ExamDataError, type ExamDataSource, type ScriptEnvironment } from './loader';
 import type { CatalogueEntry } from './types';
 
 type Json = Record<string, any>;
 
-/** The repository root, found from this file so no test depends on a working directory or a home path. */
-export const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
+/**
+ * The repository root, found from this file so no test depends on a working directory or a home path. A directory
+ * path, not `new URL(..., import.meta.url)`: under the jsdom environment Vite rewrites that pattern as an asset URL.
+ */
+export const repoRoot = resolve(import.meta.dirname, '../../..') + sep;
 
 export function readRepoJson(relative: string): Json {
   return JSON.parse(readFileSync(`${repoRoot}${relative}`, 'utf8')) as Json;

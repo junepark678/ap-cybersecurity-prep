@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { createEngine, type Command, type EngineEvent, type PracticeOptions, type QuestionPackage, type SectionId } from '../engine';
 import type { ExamPackage } from '../content/types';
 import { FakeClock, practice } from './session-fixtures';
 
 function fixture(name: string) {
-  const path = new URL('../../../exams/fixtures/' + name + '/package.json', import.meta.url);
+  // A path, not `new URL(..., import.meta.url)`, which Vite rewrites under the jsdom environment.
+  const path = resolve(import.meta.dirname, '../../../exams/fixtures', name, 'package.json');
   const { answers, ...pack } = JSON.parse(readFileSync(path, 'utf8')) as ExamPackage;
   return { pack, answers };
 }
