@@ -162,6 +162,15 @@ def test_mcq_key_bases_leave_frq_decisions_open() -> None:
         assert ek not in covered[exam], (exam, concept)
 
 
+def test_exam_three_reserves_reversed_direction_for_section_two() -> None:
+    slot = slot_at(3, 15)
+    assert slot["ek"] == ["3.4.B.3"]
+    assert slot["fingerprint"]["concept"] == "source-address-and-action-match"
+    parts = MATRIX["exam-3"]["parts"]
+    diagnosis = next(p for p in parts if (p["part"], p["sub"]) == ("E", "i"))
+    assert diagnosis["fingerprint"]["concept"] == "reversed-filter-direction"
+
+
 def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
     # Some statements cover both sides of a distinction. Keep the decisions from #162.
     for exam, number, concept in (

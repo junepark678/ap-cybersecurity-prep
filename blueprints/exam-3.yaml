@@ -225,7 +225,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: infer, concept: direction-and-service-match, evidence_kind: table-row, direction: inverse}
+    fingerprint: {task_shape: infer, concept: source-address-and-action-match, evidence_kind: table-row, direction: inverse}
     calibration_anchor: none
     cluster: A3.5
   - number: 16  # recognition

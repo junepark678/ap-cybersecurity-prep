@@ -255,6 +255,12 @@ positions, keys, difficulty, demand and skill-category totals.
 
 | Form | Evidence and decision |
 |---|---|
+| 1 | Q03 traces a later process event to an earlier one. Leave file-change volume and ransom alerts to E(ii). Q50 filters an unauthorized transfer with one rule or disjoint rules. D(i) and D(ii) own the effect of rule order. |
+| 1 | Q07 reads effective group access. Reserve the others-write repair for C(i). Q51 assesses service disruption visible in an edit log. C(ii) assesses queue integrity after a mode change. |
+| 3 | Q15 infers which traffic could have produced a recorded verdict. Use disjoint source address blocks and hold direction, service, protocol and destination constant in every row and candidate. Only source address and action decide. E(i) diagnoses reversed direction, E(iii) specifies the protocol and E(iv) preserves unrelated traffic. |
+| 3 | Q12 predicts which logged sample evades signature detection. Omit approval controls. C(iii) needs the approval and scanning evidence in S1 and S3. Q19 reads a proposed mode change with owner execute held constant so D(iii) retains that repair. |
+| 4 | Q07 selects the file needed for decryption from tool output. Leave key custody to C and D(i). Q08 derives likely guesses from research without naming the attack tested by B(i). Q45 weighs data sensitivity and the trusted network name without the duplicate names used in A(i). |
+| 5 | Q30 identifies the first of two matching rules. C(i) diagnoses the missing exception using a numbered final deny. Q45 identifies an authorized writer with group write held constant, leaving its repair to D(i). |
 | 1 | Q12 applies a time limit to the relevant scan timing on a constrained endpoint. Require the relative speed of the scan methods to identify the applicable table row. Q14 weighs per-device licence costs against required coverage. |
 | 2 | Q01 implements an explicit final denial. Use the table's required exceptions to place the fallback so all exceptions remain usable. Q54 fixes the order and predicts which named outbound traffic an added deny fails to stop because an earlier permit already covers it. Keep the fallback out of Q54 and overlapping exceptions out of Q01. Neither asks for a rule trace or a swap. |
 | 2 | Q36 evaluates service loss attributable to a confirmed missed attack amid other logged faults. Q47 only requires recognition of the combined detection methods for a critical service. Q52 weighs processor and memory limits against required headroom on a device capable of local monitoring. |
@@ -306,6 +312,17 @@ covered and keep their answers out of the other prompts and options.
 | 5.6.C | E3 Q45 tests the AI memo's claim about what prompt review can save. Give completed and pending actions at the time of intervention and explain which loss can still be limited. E5 Q44 uses a known change and a scheduled digest run to test whether evidence will arrive by a deadline. Supply a change time for a different file from Q43 so the output leaves Q43's comparison window open. E1 Q53 alone tests an unchanged copy escaping digest detection. |
 | 5.6.D | E1 Q60 compares same-algorithm terminal results across a rename. Supply file identities and a rename known to preserve content. Require both the expected digest agreement for the rename and recognition of a separate mismatch. E2 Q46 locates a changed release file from paired baseline and current values in a table with fixed names. E3 Q37 starts with a suspected change and selects the log evidence comparing that file with its trusted baseline. Keep attribution and intent open. |
 | 5.6.E | E1 Q04 locates a single outlier against the stated limit for one request-length field. E5 Q29 starts with a claim about one component of several large requests. Require the alert detail exceeding that component's own limit. Give separate limits for query, cookie and total request sizes. Size alone cannot establish success. |
+
+Additional decisions that share a framework statement across forms
+
+| LO | Evidence and decision |
+|---|---|
+| 3.1.A | E1 Q22 recognizes flooding from many claimed addresses. E5 Q39 supplies the flooding and asks what traffic becomes observable. |
+| 3.4.B | E1 Q33 uses service and direction. E3 Q15 uses only source address and verdict. E2 Q54 predicts the effect of adding a deny. E5 Q30 chooses between two existing matches without changing the table. |
+| 4.3.B | E1 Q54 concerns the effect of removing a confirmed file. E3 Q22 chooses containment for a known match without defining removal in an option. |
+| 4.4.C | E2 Q12 explains the value of a late interception without quantities. E5 Q54 compares losses already incurred with the amount still preventable. |
+| 5.1.A | E1 Q51 establishes disruption after edits. E3 Q20 identifies the class whose permissions made an edit possible. E5 Q06 assesses exposure from unauthorized reading. |
+| 5.3.B | E1 Q06 selects the decryption operation. E4 Q59 traces whether both operations use the same password. Neither key depends on a cipher suffix or an output filename. |
 
 ## Verification
 
@@ -516,7 +533,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 3.3.A (2) | **19** classify / diagram-element / forward<br>screened-subnet-role | **08** choose / scenario-fact / forward<br>virtual-lan-recognition | **13** locate / diagram-element / inverse<br>screened-zone-between-public-and-private-networks | **04** compare / scenario-fact / inverse<br>public-zone-versus-internal-segment | **03** explain / diagram-element / consequence<br>subnet-breach-containment |
 | 3.3.B (2) | **47** choose / diagram-element / remedy<br>isolation-and-zone-policy | — | **33** predict / scenario-fact / consequence<br>restricted-cross-zone-impact | **32** explain / config-setting / consequence<br>switch-port-limit | **21** compare / scenario-fact / forward<br>distinct-zone-safeguards |
 | 3.4.A (3) | **13** explain / message-body / forward<br>connection-state-awareness | — | — | **19** compare / table-row / consequence<br>return-traffic-treatment | **48** locate / scenario-fact / inverse<br>application-inspection-capability |
-| 3.4.B (2) | **33** apply-rule / table-row / forward<br>outbound-service-decision | **54** predict / config-setting / consequence<br>shadowed-outbound-deny | **15** infer / table-row / inverse<br>direction-and-service-match | — | **30** evaluate / config-setting / forward<br>first-applicable-rule |
+| 3.4.B (2) | **33** apply-rule / table-row / forward<br>outbound-service-decision | **54** predict / config-setting / consequence<br>shadowed-outbound-deny | **15** infer / table-row / inverse<br>source-address-and-action-match | — | **30** evaluate / config-setting / forward<br>first-applicable-rule |
 | 3.4.C (2) | — | **60** choose / scenario-fact / remedy<br>all-internet-boundaries | **58** prioritize / diagram-element / remedy<br>independent-zone-filters | — | **12** locate / diagram-element / forward<br>uncovered-egress-path |
 | 3.4.D (2) | **34** choose / config-setting / remedy<br>scoped-inbound-exception | **01** apply-rule / table-row / remedy<br>explicit-final-denial | — | **38** justify / config-setting / inverse<br>required-source-boundary | — |
 | 3.5.A (2) | **11** explain / log-line / forward<br>multi-device-correlation | **11** explain / scenario-fact / consequence<br>inline-automatic-blocking | **40** locate / log-line / inverse<br>passive-sensor-alert | **15** infer / scenario-fact / forward<br>network-record-origin | **46** compare / log-line / consequence<br>sensor-and-blocker-events |

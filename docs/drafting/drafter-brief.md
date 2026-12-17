@@ -64,7 +64,13 @@ Base revision: `{{BASE_REVISION}}`. You own only: {{OWNED_PATHS}}
 2. `docs/contracts.md`: the item, stimulus and FRQ record fields.
 3. `docs/drafting/blueprint-rules.md`: the values your slots were planned against.
 4. `docs/drafting/verify-hooks.md`: how to name a hook for a computable key.
-5. The framework index sections for your slots:
+5. Read the evidence and decision reservations in `blueprints/README.md`
+   and the same form's entry in `blueprints/frq-matrix.yaml`. Keep decisions
+   reserved for other slots or criteria out of your answer basis and options.
+   Check each set member with its neighbors covered. For risk judgments in
+   2.2.C, 3.1.C, 4.1.D and 5.1.C, require supporting evidence or reasoning
+   for the rating. A bare choice of tier is insufficient.
+6. The framework index sections for your slots:
 
 {{INDEX_SECTIONS}}
 
