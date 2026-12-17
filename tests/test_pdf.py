@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from apcy.assemble import _records
 from apcy.pdf import prepare, render, typeset
-from apcy.pdf.blocks import text
+from apcy.pdf.blocks import Document, text
 from apcy.pdf.checks import check_fonts, check_info, check_log, check_text, check_worksheet, inspect
 from apcy.pdf.documents import composite, documents, page_breaks
 from apcy.pdf.report import Report
@@ -46,6 +46,23 @@ def test_worksheet_rejects_wrong_printed_values(missing):
     check_worksheet(valid)
     with pytest.raises(ValueError):
         check_worksheet(valid.replace(missing, "wrong"))
+
+
+def test_log_continuations_preserve_fields_and_literal_spacing():
+    doc = Document("Demo", "Evidence")
+    doc.literal("x" * 64 + " from 192.0.2.1 port 41320", "7")
+    doc.literal("a" * 78)
+    doc.literal("b" * 90, "8")
+    doc.literal("")
+    rows = [node["c"][1] for node in doc.inlines if node["c"][1].startswith(r"\literal{")]
+    assert rows == [
+        r"\literal{7}{" + "x" * 64 + r"\char32{}}",
+        r"\literal{→}{from\char32{}192.0.2.1\char32{}port\char32{}41320}",
+        r"\literal{}{" + "a" * 78 + "}",
+        r"\literal{8}{" + "b" * 86 + "}",
+        r"\literal{→}{bbbb}",
+        r"\literal{}{}",
+    ]
 
 
 def test_literal_breaks_do_not_interpolate_record_text_into_latex():
