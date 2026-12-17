@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="840" height="368"
+     role="img" aria-labelledby="title description" font-family="DejaVu Sans, sans-serif">
+  <title id="title">Two enrollments and one successful password check</title>
+  <desc id="description">Accounts A and B use the same password. Each gets a separate random salt and normally a different hash. To check account A, use its saved salt and settings with the submitted password. Here the hash A matches.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#405762"/>
+    </marker>
+    <g id="function">
+      <rect width="198" height="60" rx="8" fill="#e3eefb" stroke="#2f5f98" stroke-width="1.5"/>
+      <text x="99" y="25" text-anchor="middle" fill="#152e3b" font-size="17">Password hashing<tspan x="99" dy="21">function</tspan></text>
+    </g>
+    <g id="arrows" stroke="#405762" stroke-width="2.5" marker-end="url(#tip)">
+      <path d="M269 0h43"/>
+      <path d="M528 0h43"/>
+    </g>
+  </defs>
+  <rect width="840" height="368" fill="#ffffff"/>
+  <rect x="9" y="9" width="822" height="200" rx="14" fill="#e7f5f2"/>
+  <rect x="9" y="223" width="822" height="136" rx="14" fill="#fff3df"/>
+  <g font-weight="bold" font-size="18">
+    <text x="32" y="40" fill="#005950">Enrollment · Two accounts choose the same password</text>
+    <text x="32" y="255" fill="#83350a">Sign-in · Account A supplies the correct password</text>
+  </g>
+  <g fill="#ffffff" stroke-width="1.5" stroke="#147467">
+    <rect x="32" y="56" width="228" height="60" rx="8"/>
+    <rect x="32" y="130" width="228" height="60" rx="8"/>
+    <rect x="584" y="56" width="224" height="60" rx="8"/>
+    <rect x="584" y="130" width="224" height="60" rx="8"/>
+    <rect x="32" y="275" width="228" height="60" rx="8" stroke="#9d4b19"/>
+    <rect x="584" y="275" width="224" height="60" rx="8" stroke="#9d4b19"/>
+  </g>
+  <use href="#function" x="321" y="56"/>
+  <use href="#function" x="321" y="130"/>
+  <use href="#function" x="321" y="275"/>
+  <use href="#arrows" y="86"/>
+  <use href="#arrows" y="160"/>
+  <use href="#arrows" y="305"/>
+  <g fill="#152e3b" text-anchor="middle" font-size="17">
+    <text x="146" y="81">Password<tspan x="146" dy="21" font-weight="bold">+ fresh salt A</tspan></text>
+    <text x="146" y="155">Password<tspan x="146" dy="21" font-weight="bold">+ fresh salt B</tspan></text>
+    <text x="146" y="300">Submitted password<tspan x="146" dy="21" font-weight="bold">+ saved salt A</tspan></text>
+    <text x="696" y="81">Save salt A, settings<tspan x="696" dy="21" font-weight="bold">and hash A</tspan></text>
+    <text x="696" y="155">Save salt B, settings<tspan x="696" dy="21" font-weight="bold">and hash B</tspan></text>
+    <text x="696" y="300">With A’s settings,<tspan x="696" dy="21" font-weight="bold">hash A matches</tspan></text>
+  </g>
+</svg>
