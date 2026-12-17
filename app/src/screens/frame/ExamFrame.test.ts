@@ -104,6 +104,16 @@ describe('the exam frame (#76)', () => {
     expect(inside(byClass(tree, 'ExamFrame__body')[0], 'overlay')).toBe(true);
   });
 
+  it('lays the content overlay beside the band, outside the header and footer, only when given (#88, DEC-53)', () => {
+    expect(byClass(draw(at(0)), 'ExamFrame__contentOverlay')).toEqual([]);
+    const tree = draw(at(0), { contentOverlay: h('div', { id: 'mask' }) });
+    const body = byClass(tree, 'ExamFrame__body')[0];
+    const bands = (body.props.children as VNode<Json>[]).filter(Boolean).map(child => child.props.class);
+    expect(bands).toEqual(['ExamFrame__header', 'ExamFrame__content', 'ExamFrame__contentOverlay', 'ExamFrame__footer']);
+    const overlay = byClass(tree, 'ExamFrame__contentOverlay')[0];
+    expect(nodes(overlay.props.children).map(node => node.props?.id)).toEqual(['mask']);
+  });
+
   it('draws a hostile name as text, never as markup', () => {
     const hostile = '<img src=x onerror=alert(1)>';
     const tree = draw({ ...at(0), studentName: hostile });

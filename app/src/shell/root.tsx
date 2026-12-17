@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Command, Engine, QuestionPackage } from '../engine';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { Command, Engine, EngineState, QuestionPackage } from '../engine';
+import { LineReaderMask, useLineReader } from '../components';
 import { readCatalogue } from '../content/exam-catalogue';
 import { questionModel, QuestionScreen } from '../screens/question';
 import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
@@ -8,8 +9,14 @@ import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, Ti
 import { text } from '../text/catalogue';
 import { App } from './app';
 import { EngineContext, useDispatch, useEngine, useEngineState } from './hooks';
+import { useShortcuts } from './keys';
+import { lineReaderShortcut, lineReaderShown } from './reader';
 import { openSitting, type Sitting } from './session';
 import { startTicker } from './ticker';
+
+/** Names the screen on show, so leaving it (to another question, the review page or a new section) is a change. */
+const screenKey = ({ phase }: Readonly<EngineState>) =>
+  [phase.kind, 'section' in phase ? phase.section : '', 'index' in phase ? phase.index : ''].join(':');
 
 /**
  * The timer shortcut (UI-KEY-05, UI-TIMER-22) while a framed screen is drawn: the engine decides what it does from
@@ -66,6 +73,9 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
  * The phase-to-screen switch for an open sitting. Each section's working screens and review page sit in the exam
  * frame (#76) with the section timer (#82). Section I questions use the question pane (#78).
  * Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
+ *
+ * The line reader (#88) dims the content band, which is the single column's one reading pane, and its shortcut is
+ * registered with the shell's key dispatcher.
  */
 export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
   const engine = useEngine();
@@ -86,6 +96,10 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
       button.focus();
     }
   };
+  const content = useRef<HTMLElement>(null);
+  const reader = useLineReader(content, useEngineState(lineReaderShown) && !split);
+  const shortcuts = useMemo(() => [lineReaderShortcut(engine)], [engine]);
+  useShortcuts(shortcuts, useEngineState(screenKey));
   // Mount the live region empty before inserting a newly due warning.
   const [deferWarning, setDeferWarning] = useState(warningOnRestore);
   useEffect(() => { if (deferWarning) setDeferWarning(false); }, [deferWarning]);
@@ -97,6 +111,7 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   const blocks = model ? sectionDirections(questions, model.section) : [];
   const screen = ended ? <TimeUp model={ended} />
     : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
+      contentRef={content} contentOverlay={reader === null ? null : <LineReaderMask top={reader} />}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
       navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close} /> : null}
       controls={{ questionButton, navigatorOpen: menu.open, onNavigator: menu.toggle, directionsOpen: directions.open, onDirections: directions.toggle }}
