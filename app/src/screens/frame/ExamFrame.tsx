@@ -108,7 +108,9 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
           {model.back ? <Pill variant="primary" size="nav" onClick={() => onCommand({ type: 'back' })}>{text.back}</Pill> : null}
-          {model.next ? <Pill variant="primary" size="nav" onClick={() => onCommand({ type: 'next' })}>{text.next}</Pill> : null}
+          {/* On the review page Next asks the engine to end the section; it refuses until the student confirms, and the
+              confirmation dialog (B3.3, DEC-25) answers that refusal. */}
+          {model.next ? <Pill variant="primary" size="nav" onClick={() => onCommand(model.position ? { type: 'next' } : { type: 'endSection', confirmed: false })}>{text.next}</Pill> : null}
         </div>
       </div>
     </footer>

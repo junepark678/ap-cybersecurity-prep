@@ -1,0 +1,93 @@
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
+import type { QuestionPackage } from '../../engine';
+import { IconButton, Pill, Popover } from '../../components';
+import { useDispatch, useEngineState } from '../../shell/hooks';
+import { text } from '../../text/catalogue';
+import { Legend, NAVIGATOR_LEGEND } from './Legend';
+import { navigatorModel, sameNavigator } from './model';
+import { QuestionGrid } from './QuestionGrid';
+import './navigator.css';
+
+/**
+ * Whether the navigator is open: view state of the sitting window, never part of the attempt. `available` is false
+ * where there is no question pill (the review page, DEC-46); leaving a question screen closes the navigator, so it
+ * never reopens by itself on return.
+ */
+export function useNavigatorState(available: boolean) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (!available) setOpen(false); }, [available]);
+  return {
+    open: open && available,
+    toggle: useCallback(() => setOpen(value => !value), []),
+    close: useCallback(() => setOpen(false), []),
+  };
+}
+
+/** Swallows the click that ends a press already used to dismiss the popup, so it reaches nothing underneath (DEC-43). */
+function consumeNextClick() {
+  const swallow = (event: Event) => { event.preventDefault(); event.stopPropagation(); done(); };
+  // A press that never becomes a click (a drag off the page) must not swallow the next real click.
+  const done = () => { window.removeEventListener('click', swallow, true); window.removeEventListener('pointerdown', done, true); };
+  window.addEventListener('click', swallow, true);
+  window.addEventListener('pointerdown', done, true);
+}
+
+/** The question pill that opened the popover: the frame draws it beside the popover in the same anchor. */
+const openerOf = (element: Element | null) =>
+  element?.closest('.PopoverAnchor')?.querySelector<HTMLElement>(':scope > button[aria-haspopup="dialog"]') ?? null;
+
+/**
+ * The question navigator (UI-NAV-01 to UI-NAV-13, DEC-42, DEC-43): a labelled popover above the question pill with
+ * a title and Close, a legend, the grid of every Section I question and Go to Review Page. A cell jumps to its
+ * question and Go to Review Page opens the review page, both through the engine, and both close the popover. Close,
+ * Escape and a press anywhere outside (including the pill) dismiss it and return focus to the pill; that press is
+ * consumed and acts on nothing else (DEC-43).
+ */
+export function Navigator({ questions, onClose }: { questions: QuestionPackage; onClose: () => void }) {
+  const model = useEngineState(state => navigatorModel(state, questions), sameNavigator);
+  const dispatch = useDispatch();
+  const root = useRef<HTMLDivElement>(null);
+  const latest = useRef(onClose);
+  latest.current = onClose;
+
+  /** Close, and on a dismissal or a jump return focus to the pill, which stays on a question screen. */
+  const leave = useCallback((focusPill: boolean) => {
+    const pill = openerOf(root.current);
+    latest.current();
+    if (focusPill) pill?.focus({ preventScroll: true });
+  }, []);
+
+  useEffect(() => {
+    const press = (event: PointerEvent) => {
+      const popup = root.current?.closest('.Popover');
+      if (!popup || popup.contains(event.target as Node)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      consumeNextClick();
+      leave(true);
+    };
+    window.addEventListener('pointerdown', press, true);
+    return () => window.removeEventListener('pointerdown', press, true);
+  }, [leave]);
+
+  if (!model) return null;
+  return <Popover placement="above" class="Navigator__popover" label={model.title} onDismiss={() => leave(true)}>
+    <div ref={root} class="Navigator">
+      <div class="Navigator__head">
+        <h2 class="Navigator__title">{model.title}</h2>
+        <span class="Navigator__close"><IconButton icon="close" size="close" label={text.close} onClick={() => leave(true)} /></span>
+      </div>
+      <div class="Navigator__legend"><Legend entries={NAVIGATOR_LEGEND} /></div>
+      <QuestionGrid cells={model.cells} label={model.title} showCurrent autoFocusCurrent onChoose={cell => {
+        leave(true);
+        dispatch({ type: 'goToQuestion', index: cell.index });
+      }} />
+      <div class="Navigator__foot">
+        <Pill variant="outlined" size="review" onClick={() => {
+          leave(false);
+          dispatch({ type: 'openReview' });
+        }}>{text.goToReview}</Pill>
+      </div>
+    </div>
+  </Popover>;
+}

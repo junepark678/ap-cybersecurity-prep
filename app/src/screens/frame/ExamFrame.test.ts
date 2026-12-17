@@ -67,11 +67,19 @@ describe('the exam frame (#76)', () => {
     expect(nodes(draw(at(0))).filter(node => String(node.props?.class ?? '').includes('Icon--battery'))).toEqual([]);
   });
 
-  it('shows the engine digits and the name, and no pill or Next on the review page (DEC-22, DEC-46)', () => {
+  it('shows the engine digits and the name, and no pill on the review page (DEC-22, DEC-46)', () => {
     const tree = draw(at(0));
     expect(words(byClass(tree, 'ExamFrame__digits'))).toEqual(['90:00']);
     expect(words(byClass(tree, 'ExamFrame__name'))).toEqual(['Robin']);
-    expect(buttons(draw(at('review'))).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back]);
+    expect(buttons(draw(at('review'))).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back, text.next]);
+    expect(buttons(draw({ ...at('review'), next: false })).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back]);
+  });
+
+  it('sends review Next to the engine as an unconfirmed early end, and Back to the last question (DEC-25, DEC-46)', () => {
+    const sent: Command[] = [];
+    const tree = draw(at('review'), { onCommand: command => { sent.push(command); } });
+    for (const button of buttons(tree)) if ([text.back, text.next].includes(label(button) as never)) button.props.onClick(new Event('click'));
+    expect(sent).toEqual([{ type: 'back' }, { type: 'endSection', confirmed: false }]);
   });
 
   it('flips the chevrons and the open states the controls report', () => {

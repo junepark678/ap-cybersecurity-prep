@@ -35,13 +35,21 @@ describe('the frame model (#76)', () => {
     expect(frameModel(h.engine.getState(), full.pack)).toMatchObject({ position: { label: 'Question 60 of 60' }, back: true, next: true });
   });
 
-  it('frames the review page with Back, no centre pill and no Next (DEC-46)', () => {
-    const h = harness();
-    h.start();
-    h.send({ type: 'goToQuestion', index: 59 });
-    h.send({ type: 'next' });
-    expect(h.phase()).toEqual({ kind: 'review', section: 'I' });
-    expect(frameModel(h.engine.getState(), full.pack)).toMatchObject({ position: null, back: true, next: false });
+  it('frames the review page with Back and no centre pill; Next follows the practice options (DEC-46, DEC-25)', () => {
+    const review = (options?: Parameters<ReturnType<typeof harness>['start']>[1]) => {
+      const h = harness();
+      h.start('I', options);
+      h.send({ type: 'goToQuestion', index: 59 });
+      h.send({ type: 'next' });
+      expect(h.phase()).toEqual({ kind: 'review', section: 'I' });
+      return frameModel(h.engine.getState(), full.pack);
+    };
+    // Practice mode on (the default): review Next offers the confirmed early end.
+    expect(review()).toMatchObject({ position: null, back: true, next: true });
+    // A strict timed sitting has no review Next until expiry; untimed always allows a confirmed end.
+    expect(review({ timing: 'standard', allowEarlyEnd: false, breakMinutes: 10, clockOnExit: 'runs' })).toMatchObject({ position: null, back: true, next: false });
+    expect(review({ timing: 'extended', extendedMinutes: { I: 120, II: 75 }, allowEarlyEnd: false, breakMinutes: 10, clockOnExit: 'runs' })).toMatchObject({ next: false });
+    expect(review({ timing: 'untimed', allowEarlyEnd: true, breakMinutes: 10, clockOnExit: 'runs' })).toMatchObject({ next: true });
   });
 
   it('counts the package it is given and reads the remaining time on every tick', () => {
