@@ -10,11 +10,14 @@ import { galleryText } from '../src/text/gallery.ts';
  * values come from the certified specs in specs/ui through the requirement helpers, so every assertion carries its
  * requirement, decision or ruling id; the same ids are the tests' tags.
  */
-const FULL = { width: 1909, height: 951 };
+const SHELL = { width: 1909, height: 951 };
+const FLOW = REQUIRED_VIEWPORTS[0];
+test.use({ deviceScaleFactor: 1 });
 const PERIOD = SEPARATOR.rhythm.reduce((sum, length) => sum + length, 0);
 
-async function openGallery(page: Page, appUrl: string, viewport: { width: number; height: number } = FULL) {
+async function openGallery(page: Page, appUrl: string, viewport: { width: number; height: number } = SHELL) {
   await page.setViewportSize(viewport);
+  expect(await page.evaluate(() => window.devicePixelRatio)).toBe(1);
   await page.goto(new URL('gallery.html', appUrl).href);
   await expect(page.getByRole('heading', { level: 1, name: galleryText.title })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
@@ -111,7 +114,7 @@ test.describe('primitive gallery', () => {
       await shot(`section-${id}`, page.locator(`#${id}`));
   });
 
-  for (const viewport of REQUIRED_VIEWPORTS) {
+  for (const viewport of [SHELL, ...REQUIRED_VIEWPORTS]) {
     test(`separator rhythm scales with its container at ${viewport.width}×${viewport.height}`, { tag: ['@UI-SEP-01', '@UI-SEP-02', '@R2'] }, async ({ page, appUrl, shot }) => {
       await openGallery(page, appUrl, viewport);
       // The rule under the masthead spans the window; the bar rule spans the 664 px column (or less on a narrow window).
@@ -136,8 +139,17 @@ test.describe('primitive gallery', () => {
     });
   }
 
+});
+
+// Some primitives serve both the shell and Section II. Check each at both certified sizes.
+for (const reference of [SHELL, FLOW]) {
+  test.describe(`primitive gallery at ${reference.width}×${reference.height}`, () => measureControls(reference));
+}
+
+function measureControls(reference: { width: number; height: number }) {
+  const prefix = reference === SHELL ? 'shell-' : 'flow-';
   test('pill sizes, fills and radii', { tag: ['@UI-FOOT-03', '@UI-FOOT-04', '@UI-FOOT-05', '@UI-FOOT-06', '@UI-HEAD-06', '@UI-NAV-10', '@UI-DIR-04', '@UI-ANN-09', '@UI-ANN-10', '@UI-UBK-08', '@UI-UBK-12', '@UI-TYPE-05'] }, async ({ page, appUrl }) => {
-    await openGallery(page, appUrl);
+    await openGallery(page, appUrl, reference);
     const sized = (key: string, index: number) => page.locator(`#pill-size-${key}-${index} .Pill`);
     await expectBox(sized('nav', 0), 'UI-FOOT-04');
     await expectBox(sized('nav', 1), 'UI-FOOT-04');
@@ -168,7 +180,7 @@ test.describe('primitive gallery', () => {
   });
 
   test('tool, mark and eliminator controls', { tag: ['@UI-HEAD-09', '@UI-HEAD-10', '@UI-ANN-18', '@UI-QBAR-04', '@UI-QBAR-05', '@UI-QBAR-06', '@DEC-11'] }, async ({ page, appUrl, shot }) => {
-    await openGallery(page, appUrl);
+    await openGallery(page, appUrl, reference);
     await expectBox(cell(page, 'tool', 'more', 'default', '.ToolButton'), 'UI-HEAD-10');
     await expectBox(cell(page, 'tool', 'annotate', 'default', '.ToolButton__label'), 'UI-HEAD-09');
     await expectStyle(cell(page, 'tool', 'annotate', 'muted', '.ToolButton'), 'color', 'UI-ANN-18');
@@ -196,13 +208,13 @@ test.describe('primitive gallery', () => {
     await expect(eliminator).toHaveAttribute('aria-pressed', 'true');
     await page.mouse.move(0, 0);
     await checkRequirement('UI-QBAR-06', async () => expect(await css(eliminator, 'background-color')).toBe(rgb('#4356a6')));
-    await shot('live-marked', page.locator('#live'));
+    await shot(prefix + 'live-marked', page.locator('#live'));
     await eliminator.click();
     await expect(eliminator).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('real hover, press and keyboard focus look like the forced-state samples', { tag: ['@DEC-10', '@DEC-11', '@UI-FOCUS-01', '@UI-DIR-05'] }, async ({ page, appUrl, shot }) => {
-    await openGallery(page, appUrl);
+    await openGallery(page, appUrl, reference);
     const pairs: [string, string, string, string][] = [
       ['pills', 'primary', '.Pill', 'background-color'], ['pills', 'secondary', '.Pill', 'background-color'],
       ['pills', 'outlined', '.Pill', 'background-color'], ['pills', 'dark', '.Pill', 'background-color'],
@@ -216,7 +228,7 @@ test.describe('primitive gallery', () => {
         const rest = await css(live, property);
         await live.hover();
         expect(await css(live, property), `${matrix} ${row} hover`).toBe(await css(cell(page, matrix, row, 'hover', control), property));
-        if (row === 'primary') { await shot('real-hover-primary', page.locator('#pills')); await live.hover(); }
+        if (row === 'primary') { await shot(prefix + 'real-hover-primary', page.locator('#pills')); await live.hover(); }
         await page.mouse.down();
         expect(await css(live, property), `${matrix} ${row} pressed`).toBe(await css(cell(page, matrix, row, 'pressed', control), property));
         await page.mouse.move(0, 0);
@@ -248,7 +260,7 @@ test.describe('primitive gallery', () => {
     expect(await focusVisible(focused), `keyboard focus on ${await activeDescription(page)} is visible`).toBe(true);
     await expectStyle(focused, 'outline-color', 'UI-FOCUS-01');
     await expectStyle(focused, 'outline-width', 'UI-DIR-05');
-    await shot('real-keyboard-focus', page.locator('#live'));
+    await shot(prefix + 'real-keyboard-focus', page.locator('#live'));
     for (const sample of await page.locator('#focus-samples > *').all()) {
       const ringed = (await sample.evaluate(element => element.classList.contains('is-focus'))) ? sample : sample.locator('.is-focus');
       await expectStyle(ringed, 'outline-color', 'UI-FOCUS-01');
@@ -258,7 +270,7 @@ test.describe('primitive gallery', () => {
   });
 
   test('scrims dim a white page to the measured colours', { tag: ['@UI-DIR-02', '@UI-DLG-05'] }, async ({ page, appUrl }) => {
-    await openGallery(page, appUrl);
+    await openGallery(page, appUrl, reference);
     for (const [id, requirement] of [['scrim-panel', 'UI-DIR-02'], ['scrim-dialog', 'UI-DLG-05']] as const) {
       const stage = page.locator(`#${id}`);
       await stage.scrollIntoViewIfNeeded();
@@ -268,7 +280,7 @@ test.describe('primitive gallery', () => {
   });
 
   test('dialog traps focus, closes on Escape and returns focus to its opener', { tag: ['@UI-DLG-02', '@UI-DLG-03', '@UI-DLG-04', '@UI-DLG-05', '@UI-DLG-06', '@UI-DLG-08', '@UI-DLG-11'] }, async ({ page, appUrl, shot }) => {
-    await openGallery(page, appUrl);
+    await openGallery(page, appUrl, reference);
     const opener = page.locator('#live-dialog .Pill');
     const dialog = page.locator('#live').getByRole('dialog', { name: galleryText.sampleDialogTitle });
     const panel = page.locator('.Dialog:not(.Dialog--inline) .Dialog__panel');
@@ -292,13 +304,13 @@ test.describe('primitive gallery', () => {
     await expect(checkbox).not.toBeChecked();
     await expectBox(panel, 'UI-DLG-02');
     await expectBox(panel, 'UI-DLG-03', { property: 'height' });
-    await expectBox(panel, 'UI-DLG-04', { property: 'y', box: box => ({ ...box, y: box.y / FULL.height * 100 }) });
+    await expectBox(panel, 'UI-DLG-04', { property: 'y', box: box => ({ ...box, y: box.y / reference.height * 100 }) });
     await checkRequirement('UI-DLG-11', async () => {
       const box = await measure(panel);
-      expect(Math.abs(box.x - (FULL.width - box.x - box.width))).toBeLessThanOrEqual(10);
+      expect(Math.abs(box.x - (reference.width - box.x - box.width))).toBeLessThanOrEqual(10);
     });
-    await expectPixel(page, { x: 6, y: Math.round(FULL.height / 2) }, 'UI-DLG-05');
-    await shot('dialog-open', 'viewport');
+    await expectPixel(page, { x: 6, y: Math.round(reference.height / 2) }, 'UI-DLG-05');
+    await shot(prefix + 'dialog-open', 'viewport');
 
     // Tab and Shift+Tab cycle inside the panel: Close, checkbox, return link, confirm.
     const seen: string[] = [];
@@ -329,7 +341,7 @@ test.describe('primitive gallery', () => {
       await expect(checkbox).toBeChecked();
       await expect(confirm).not.toHaveAttribute('aria-disabled', /.*/);
     });
-    await shot('dialog-checked', 'viewport');
+    await shot(prefix + 'dialog-checked', 'viewport');
 
     await checkRequirement('UI-DLG-08', async () => {
       await page.keyboard.press('Escape');
@@ -351,7 +363,7 @@ test.describe('primitive gallery', () => {
   });
 
   test('menu: rows, hover, keys, alignment and focus return', { tag: ['@UI-MORE-03', '@UI-MORE-04', '@UI-MORE-05', '@UI-HEAD-10'] }, async ({ page, appUrl, shot }) => {
-    await openGallery(page, appUrl);
+    await openGallery(page, appUrl, reference);
     await expectStyle(page.locator('#menu-static .Menu__item.is-hover'), 'background-color', 'UI-MORE-05');
     await expectBox(page.locator('#menu-static .Menu__item').first(), 'UI-MORE-04', { property: 'height' });
 
@@ -384,7 +396,7 @@ test.describe('primitive gallery', () => {
     await rows.nth(2).hover();
     await expectStyle(rows.nth(2), 'background-color', 'UI-MORE-05');
     expect(await css(rows.nth(2).locator('.Menu__label'), 'text-decoration-line')).toBe('underline');
-    await shot('menu-open', page.locator('#live'));
+    await shot(prefix + 'menu-open', page.locator('#live'));
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);
     await expect(more).toBeFocused();
@@ -392,7 +404,7 @@ test.describe('primitive gallery', () => {
   });
 
   test('popover opens with a pointer and closes on Escape', { tag: ['@UI-NAV-02'] }, async ({ page, appUrl, shot }) => {
-    await openGallery(page, appUrl);
+    await openGallery(page, appUrl, reference);
     await checkRequirement('UI-NAV-02', async () => {
       for (const popover of await page.locator('#popover .Popover').all()) {
         expect(await css(popover, 'border-top-left-radius')).toBe('8px');
@@ -409,10 +421,10 @@ test.describe('primitive gallery', () => {
     const caret = await measure(popover.locator('.Popover__caret'));
     expect(above.y + above.height, 'the popup sits above its opener').toBeLessThan(opener.y);
     expect(Math.abs(caret.x + caret.width / 2 - (opener.x + opener.width / 2)), 'the caret points at the opener').toBeLessThanOrEqual(1);
-    await shot('popover-open', page.locator('#live'));
+    await shot(prefix + 'popover-open', page.locator('#live'));
     await expect(popover.getByRole('button').first()).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
     await expect(pill).toBeFocused();
   });
-});
+}
