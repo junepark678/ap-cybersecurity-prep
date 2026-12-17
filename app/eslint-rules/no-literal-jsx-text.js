@@ -1,6 +1,6 @@
 const structural = new Set(['class', 'className', 'role', 'id', 'type',
   // Enumerated props of our primitive components (#73) and SVG geometry: values chosen from a fixed list, never shown.
-  'icon', 'iconAfter', 'variant', 'size', 'placement', 'state', 'focusable', 'preserveAspectRatio', 'viewBox']);
+  'icon', 'iconAfter', 'art', 'variant', 'size', 'placement', 'state', 'focusable', 'preserveAspectRatio', 'viewBox']);
 // ARIA attributes that carry words a person hears; every other aria-* attribute is a state or a reference.
 const spokenAria = new Set(['aria-label', 'aria-description', 'aria-roledescription', 'aria-valuetext', 'aria-placeholder', 'aria-braillelabel', 'aria-brailleroledescription']);
 const isStructural = name => structural.has(name) || (name.startsWith('aria-') && !spokenAria.has(name));

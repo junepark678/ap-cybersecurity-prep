@@ -11,7 +11,8 @@ import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
 import { createWorkspaceView, Workspace, type WorkspaceView } from '../screens/workspace';
 import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } from '../screens/frame';
-import { UnscheduledBreak, beneathBreak, useMoreTools } from '../screens/more';
+import { HelpDialog, UnscheduledBreak, beneathBreak, useMoreTools } from '../screens/more';
+import { Completion, type CompletionProps } from '../screens/completion';
 import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
@@ -80,8 +81,8 @@ function useEarlyEnd(available: boolean) {
  * The phase-to-screen switch for an open sitting. Each section's working screens and review page sit in the exam
  * frame (#76) with the section timer (#82). Section I questions use the question pane (#78); the Section II working
  * screen is the workspace of sources and parts (#92). Both review pages open the early-end confirmation where the
- * options allow it, and the scheduled break is drawn without the frame (#91). Any other phase is not drawn by this
- * build yet. A polite live region, always present, says the time-up message.
+ * options allow it. The scheduled break (#91) and completion (#94) follow the time-up hand-off without the frame.
+ * A polite live region, always present, says the time-up message.
  *
  * The line reader (#88) covers the content band for single questions. Split questions and Section II draw their
  * own mask in the active reading pane. All three share the switch and the shell's shortcut.
@@ -92,8 +93,9 @@ function useEarlyEnd(available: boolean) {
  * the source tab and scroll positions survive the review page (DEC-54, DEC-55).
  */
 type SittingSession = Pick<WindowSession, 'takeRestoreWarning' | 'recoveryFiles' | 'continueHere'>;
-export function SittingScreen({ questions, session, flush, saveStatus }: {
+export function SittingScreen({ questions, session, flush, saveStatus, recovery, checkOwnership }: {
   questions: QuestionPackage; session: SittingSession; flush?: () => void; saveStatus?: ReturnType<WindowSession['saveStatus']>;
+  recovery?: CompletionProps['recovery']; checkOwnership?: () => void;
 }) {
   const view: WorkspaceView = useMemo(createWorkspaceView, []);
   useContextMenuPolicy();
@@ -111,6 +113,8 @@ export function SittingScreen({ questions, session, flush, saveStatus }: {
   const earlyEnd = useEngineState(earlyEndModel);
   const ending = useEarlyEnd(!!earlyEnd && !ended && !readOnly);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
+  const [completionHelp, setCompletionHelp] = useState(false);
+  useLayoutEffect(() => { if (readOnly) setCompletionHelp(false); }, [readOnly]);
   // DEC-14: Directions (button or chord) discards an open draft. The covered footer cannot host a navigator.
   const annotate = useAnnotateTool({ resetKey: readOnly ? null : place });
   const directions = useDirections(readOnly || onBreak ? null : model?.section ?? null, () => { annotate.close(); more.close(); });
@@ -185,6 +189,16 @@ export function SittingScreen({ questions, session, flush, saveStatus }: {
       onConfirm={() => { ending.close(); dispatch({ type: 'endSection', confirmed: true }); }} />
     : null);
   const screen = ended ? <TimeUp model={ended} />
+    : phase.kind === 'finished' ? <>
+      <Completion save={saveStatus ?? null} recovery={recovery}
+        onHelp={() => setCompletionHelp(true)} onRetry={() => flush?.()}
+        onReturnHome={() => {
+          // Both routes recheck before exit. The phase change forces the finished snapshot to storage (DEC-31).
+          checkOwnership?.();
+          dispatch({ type: 'exitToHome' });
+        }} />
+      {completionHelp && !readOnly ? <HelpDialog onClose={() => setCompletionHelp(false)} /> : null}
+    </>
     // R17, DEC-26: one activation opens Section II directly; the engine ignores any repeat once it has begun.
     : intro ? <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />
     : rest ? <BreakScreen model={rest} onContinue={() => { dispatch(breakCommand(rest)); }} />
@@ -295,6 +309,15 @@ function Home({ session }: { session: WindowSession }) {
       setFocus({ kind: 'attempt', id });
     });
   }
+  function retrySave() {
+    session.saves.flush();
+    const status = session.saveStatus();
+    if (status === 'failed') return;
+    if (status === 'saved') setNotice({ tone: 'info', text: text.homeSaveRetried });
+    const target = session.returnFocus();
+    setFocus(status === 'saved' && target?.kind === 'attempt' && byId.get(target.id)?.status === 'ready'
+      ? { ...target } : { kind: 'heading' });
+  }
   async function importFile(file: File): Promise<ImportOutcome> {
     let json: string;
     try { json = await file.text(); } catch { return { kind: 'error', message: text.importUnreadableFile }; }
@@ -307,7 +330,7 @@ function Home({ session }: { session: WindowSession }) {
     notice={notice} loadingExam={loadingExam} examErrors={examErrors} busy={busy} focus={focus}
     onChoose={choose} onResume={resume} onResults={results}
     records={byId} onDelete={id => session.deleteAttempt(byId.get(id)!.identity)}
-    onImport={importFile} onRetrySave={() => session.saves.flush()} />;
+    onImport={importFile} onRetrySave={retrySave} />;
 }
 
 /** Setup (S1) for the exam the engine opened it for. */
@@ -340,6 +363,7 @@ function Screens({ session }: { session: WindowSession }) {
   if (questions) {
     const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId ?? undefined);
     return <SittingScreen key={attemptId} questions={questions} session={session}
+      recovery={phase.kind === 'finished' ? session.completionFile() : undefined} checkOwnership={session.saves.checkOwnership}
       flush={session.saves.flush} saveStatus={saveStatus} />;
   }
   return <InterimScreen phase={phase} onCommand={(command: Command) => { dispatch(command); }}
