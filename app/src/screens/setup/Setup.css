@@ -39,6 +39,7 @@
   .Setup__radio::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--colour-accent); transform: scale(0); }
   .Setup__radio:checked { border-color: var(--colour-accent); }
   .Setup__radio:checked::before { transform: scale(1); }
+  .Setup__timing[data-radio-arrows] .Setup__radio:focus { outline: var(--focus-width) solid var(--colour-focus); }
 
   /*
    * The Practice mode switch: a native checkbox with the switch role, drawn as a track and knob of our own. The off

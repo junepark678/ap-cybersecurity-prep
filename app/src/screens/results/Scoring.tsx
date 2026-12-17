@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { annotationScope, type AnnotationStore } from '../../annotations';
 import { Disclosure, Segmented, Tabs, tabPanel } from '../../components';
@@ -94,10 +95,10 @@ function Sources({ questions, store }: { questions: QuestionPackage; store: Anno
         const scope = annotationScope.source(source.id);
         const blocks = blocksOf(source.blocks);
         return <section key={source.id} class="ScoringSources__source" aria-labelledby={`scoring-source-${source.id}`}>
-          <h4 class="ScoringSources__title" id={`scoring-source-${source.id}`}>{t('sourceName', { number: index + 1, title: source.title })}</h4>
+          <h3 class="ScoringSources__title" id={`scoring-source-${source.id}`}>{t('sourceName', { number: index + 1, title: source.title })}</h3>
           <Blocks blocks={blocks} scope={domId('scoring-source', source.id, 'blocks')} exam={questions.exam}
             annotations={layer(store, scope)} />
-          <Notes notes={notesIn(store, [[scope, blocks]])} />
+          <Notes notes={notesIn(store, [[scope, blocks]])} nested />
         </section>;
       }) : null}
     </div>
@@ -111,7 +112,7 @@ function PartPanel({ part, questions, store, readOnly, onDecide }: {
   const exam = questions.exam;
   const notes = notesIn(store, part.subparts.map(sub => [sub.promptKey, sub.prompt] as [string, readonly ContentBlock[]]));
   return <div class="PartScoring" data-part={part.letter}>
-    <div class="PartScoring__work">
+    <section class="PartScoring__work" tabIndex={0} aria-label={t('scoringWork', { part: part.letter })}>
       <section class="PartScoring__prompts" aria-labelledby={`prompt-${part.letter}`}>
         <h3 class="PartScoring__heading" id={`prompt-${part.letter}`}>{text.scoringPrompt}</h3>
         {part.subparts.map(sub => <div class="PartScoring__prompt" key={sub.sub ?? '-'}>
@@ -127,7 +128,7 @@ function PartPanel({ part, questions, store, readOnly, onDecide }: {
       </section>
       <Notes notes={notes} />
       <Sources questions={questions} store={store} />
-    </div>
+    </section>
     <section class="PartScoring__guidelines" aria-labelledby={`guidelines-${part.letter}`}>
       <h3 class="PartScoring__heading" id={`guidelines-${part.letter}`}>{text.scoringGuidelines}</h3>
       {part.subparts.map(sub => <Guidelines key={sub.sub ?? '-'} letter={part.letter} subpart={sub} exam={exam} readOnly={readOnly} onDecide={onDecide} />)}
@@ -142,23 +143,27 @@ function PartPanel({ part, questions, store, readOnly, onDecide }: {
  * `scoreCriterion`, saved with the attempt, and the progress line updates at once. A read-only window shows the
  * judgments but cannot change them until it takes the attempt back.
  */
-export function Scoring({ parts, questions, store, readOnly, scored, total, onDecide }: {
+export function Scoring({ parts, questions, store, readOnly, scored, total, onDecide, summaryLink }: {
   parts: PartScoring[]; questions: QuestionPackage; store: AnnotationStore; readOnly: boolean; scored: number; total: number;
   onDecide: (id: string, value: Decision) => void;
+  summaryLink: ComponentChildren;
 }) {
   const [selected, setSelected] = useState(parts[0]?.letter ?? '');
+  const complete = total > 0 && scored === total;
   return <div class="Scoring">
     <div class="Scoring__progress">
+      <h2 class="Scoring__part">{t('scoringPartTab', { part: selected })}</h2>
       <p class="Scoring__count" role="status" {...data('figure', 'scoring-progress')}>
-        {t('scoringProgress', { scored, total })}{scored === total && total ? <span class="Scoring__done"> {text.scoringDone}</span> : null}
+        {t('scoringProgress', { scored, total })}{complete ? <span class="Scoring__done"> {text.scoringDone}</span> : null}
       </p>
       {readOnly ? <p class="Scoring__readOnly">{text.resultsReadOnly}</p> : null}
+      {complete ? summaryLink : null}
     </div>
     <Tabs label={text.scoringPartList} prefix={PARTS} size={COMPACT} selected={selected} onSelect={setSelected}
       tabs={parts.map(part => ({
         id: part.letter, name: t('scoringPartName', { part: part.letter, scored: part.scored, total: part.criteria }),
         label: <><span class="Scoring__tabLetter">{t('scoringPartTab', { part: part.letter })}</span>
-          <span class={part.scored === part.criteria ? 'Scoring__tabCount Scoring__tabCount--done' : 'Scoring__tabCount'}>
+          <span class="Scoring__tabCount">
             {t('scoringPartCount', { scored: part.scored, total: part.criteria })}</span></>,
       }))} />
     {parts.map(part => <div key={part.letter} {...tabPanel(PARTS, part.letter, selected)} class="Scoring__panel">

@@ -67,6 +67,10 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
   const items = useMemo(() => reviewItems(attempt, questions, answers), [attempt, questions, answers]);
   const parts = useMemo(() => scoringModel(attempt, results, questions, answers), [attempt, results, questions, answers]);
   const decide = (criterion: string, value: Decision) => { dispatch({ type: 'scoreCriterion', criterion, value }); };
+  const openView = (id: ResultsView) => {
+    setView(id);
+    document.getElementById(tabIds(VIEWS, id).tab)?.focus();
+  };
   const tabs = [
     { id: 'summary', label: text.resultsTabSummary },
     { id: 'review', label: text.resultsTabReview },
@@ -94,10 +98,7 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
     <div class="Results__body">
       <SaveNotice status={saveStatus} file={file} onRetry={onRetrySave} />
       <section {...tabPanel(VIEWS, 'summary', view)} class="Results__panel Results__panel--summary">
-        <Summary model={summary} onScoring={() => {
-          setView('scoring');
-          document.getElementById(tabIds(VIEWS, 'scoring').tab)?.focus();
-        }} />
+        <Summary model={summary} onScoring={() => openView('scoring')} />
       </section>
       <section {...tabPanel(VIEWS, 'review', view)} class="Results__panel Results__panel--review">
         {view === 'review' ? <Review items={items} store={attempt.annotations} filters={filters} onFilters={next => { setFilters(next); }}
@@ -105,7 +106,11 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
       </section>
       <section {...tabPanel(VIEWS, 'scoring', view)} class="Results__panel Results__panel--scoring">
         {view === 'scoring' ? <Scoring parts={parts} questions={questions} store={attempt.annotations} readOnly={readOnly}
-          scored={summary.scored} total={summary.criteria} onDecide={decide} /> : null}
+          scored={summary.scored} total={summary.criteria} onDecide={decide}
+          summaryLink={<a href={`#${tabIds(VIEWS, 'summary').tab}`} onClick={event => {
+            event.preventDefault();
+            openView('summary');
+          }}>{text.scoringSummary}</a>} /> : null}
       </section>
     </div>
   </main>;
