@@ -36,6 +36,16 @@ def licence_cost(item: ParsedItem) -> list[bool]:
     return _choices(item, capacity.licence_quote(_stem(item)).cheapest)
 
 
+@hook("capacity.integrity-cost")
+def integrity_cost(item: ParsedItem) -> list[bool]:
+    """Check both totals for complete monitoring of the production files."""
+    costs = capacity.integrity_cost(_stem(item))
+    claims = _choices(item, capacity.integrity_claim)
+    if len(set(claims)) != 4:
+        raise ValueError("print four distinct cost comparisons")
+    return [claim == costs for claim in claims]
+
+
 @hook("capacity.detector-reserves")
 def detector_reserves(item: ParsedItem) -> list[bool]:
     """Check each recommendation's resource claims and both audio reserves."""

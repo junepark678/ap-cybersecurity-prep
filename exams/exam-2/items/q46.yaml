@@ -13,19 +13,19 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "SHA-256 comparison for a release package"
-      columns: ["File", "Approved digest start", "Current digest start"]
+      caption: "Release package and SHA-256 digest starts"
+      columns: ["File", "Required revision", "Approved R1", "Approved R2", "Current"]
       rows:
-        - ["moisture.log", "34fc92ba", "34fc92ba"]
-        - ["glaze.png", "f7a9bc34", "f7a8bc34"]
-        - ["spoke.csv", "34fc28ab", "34fc28ab"]
-        - ["stockroom.pdf", "f7a8cb43", "f7a8cb43"]
+        - ["moisture.log", "R2", "34fc92ba", "ec105aa9", "ec105aa9"]
+        - ["glaze.png", "R2", "f7a9bc34", "be4021c3", "f7a9bc34"]
+        - ["spoke.csv", "R1", "34fc28ab", "89aa92cb", "34fc28ab"]
+        - ["stockroom.pdf", "R2", "f7a8cb43", "50d3aac1", "50d3aac1"]
 stem:
   - type: paragraph
     text: >-
-      The table shows the first eight characters of each digest. For each file, the
-      remaining characters match its approved digest. Which file shows evidence of a change
-      since approval?
+      A release package requires a specific revision of each file. The table shows the
+      first eight characters of each digest. Staff confirmed each apparent match using
+      the full digests. Which current file differs from its required revision?
 options:
   A:
     - type: paragraph
@@ -44,21 +44,22 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The two moisture.log entries both begin 34fc92ba."
-  B: "The fourth character differs between f7a9bc34 and f7a8bc34."
-  C: "The two spoke.csv entries both begin 34fc28ab."
-  D: "The two stockroom.pdf entries both begin f7a8cb43."
+  A: "The current moisture.log matches the required R2 value ec105aa9."
+  B: "The current glaze.png matches R1, but its required R2 digest starts with be4021c3."
+  C: "The package calls for R1 of spoke.csv, which matches the current file."
+  D: "The current stockroom.pdf matches R2 as required."
 misconception_tags:
-  - compare-across-files
-  - transpose-digest-characters
-  - similar-prefix-confusion
+  - use-first-approval-for-each-file
+  - assume-latest-revision-required
+  - compare-approved-revisions-to-each-other
 explanation:
   - type: paragraph
     text: >-
-      Read across each row. For glaze.png the fourth character changed from 9 to 8, evidence
-      that the contents changed. For moisture.log, spoke.csv and stockroom.pdf the displayed
-      characters match and the remaining characters are known to agree. Similarities between
-      different files do not enter this check.
+      Use the required revision to choose the approved digest in each row. For glaze.png,
+      the required R2 digest starts with be4021c3. The current digest starts with
+      f7a9bc34 and matches R1 instead. The other R2 files, moisture.log and stockroom.pdf,
+      match their required versions. The package calls for R1 of spoke.csv, so its match
+      with the older revision is correct.
 difficulty: easy
 est_seconds: 50
 calibration_anchor: none
@@ -72,5 +73,5 @@ scenario: release-copy-integrity
 artifacts: [table]
 verification:
   kind: computed
-  hook: hashes.changed-file
+  hook: hashes.required-revision
 bank: exam
