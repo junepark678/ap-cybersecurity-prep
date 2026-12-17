@@ -31,6 +31,11 @@ EXTRACTED_TEXT_NAMES = {
     "ap-cybersecurity-ced.txt",
 }
 APP_MARKS = re.compile(r"College Board|Bluebook|Advanced Placement|AP\s*®", re.IGNORECASE)
+SKIPPED_PATHS = {
+    ("app", "src-tauri", "target"),
+    ("app", "src-tauri", "gen"),
+    ("app", "src-tauri", "icons"),
+}
 
 
 def violations(root: Path) -> list[str]:
@@ -38,6 +43,8 @@ def violations(root: Path) -> list[str]:
     found: list[str] = []
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
+        if any(relative.parts[: len(prefix)] == prefix for prefix in SKIPPED_PATHS):
+            continue
         ignored = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "node_modules"}
         if any(part in ignored for part in relative.parts):
             continue
