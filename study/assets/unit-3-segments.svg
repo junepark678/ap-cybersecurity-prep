@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Pinecross Library network segments</title>
+  <desc id="d">The edge firewall has three connections: the internet, the screened subnet holding the catalog server, and the core router. Below the core router, the staff LAN, patron Wi-Fi and reading room each sit behind their own firewall.</desc>
+  <rect x="0" y="0" width="760" height="430" fill="#ffffff"/>
+  <g font-family="sans-serif" font-size="13" fill="#1f2933">
+    <!-- internet -->
+    <rect x="290" y="16" width="180" height="44" rx="22" fill="#e4e7eb" stroke="#52606d"/>
+    <text x="380" y="43" text-anchor="middle">Internet (203.0.113.x)</text>
+    <line x1="380" y1="60" x2="380" y2="100" stroke="#52606d" stroke-width="2"/>
+    <!-- edge firewall -->
+    <rect x="310" y="100" width="140" height="40" rx="4" fill="#f9d7c4" stroke="#b44d12"/>
+    <text x="380" y="125" text-anchor="middle">Edge firewall</text>
+    <!-- DMZ leg -->
+    <line x1="450" y1="120" x2="500" y2="120" stroke="#52606d" stroke-width="2"/>
+    <rect x="500" y="88" width="245" height="66" rx="6" fill="#fff4d6" stroke="#b7791f"/>
+    <text x="622" y="110" text-anchor="middle" font-weight="bold">Screened subnet (DMZ)</text>
+    <text x="622" y="128" text-anchor="middle">10.42.5.0/24, catalog 10.42.5.10</text>
+    <text x="622" y="146" text-anchor="middle" font-size="11">lower protection: the public reaches in</text>
+    <text x="40" y="112" font-size="11" fill="#52606d">Every path to the catalog server,</text>
+    <text x="40" y="127" font-size="11" fill="#52606d">from outside or inside, crosses</text>
+    <text x="40" y="142" font-size="11" fill="#52606d">the edge firewall's DMZ rules.</text>
+    <!-- core -->
+    <line x1="380" y1="140" x2="380" y2="200" stroke="#52606d" stroke-width="2"/>
+    <rect x="290" y="200" width="180" height="32" rx="4" fill="#d9e2ec" stroke="#334e68"/>
+    <text x="380" y="221" text-anchor="middle">Core router and switches</text>
+    <line x1="330" y1="232" x2="130" y2="290" stroke="#52606d" stroke-width="2"/>
+    <line x1="380" y1="232" x2="380" y2="290" stroke="#52606d" stroke-width="2"/>
+    <line x1="430" y1="232" x2="630" y2="290" stroke="#52606d" stroke-width="2"/>
+    <!-- segment firewalls -->
+    <rect x="65" y="290" width="130" height="28" rx="4" fill="#f9d7c4" stroke="#b44d12"/>
+    <text x="130" y="309" text-anchor="middle">Staff firewall</text>
+    <rect x="315" y="290" width="130" height="28" rx="4" fill="#f9d7c4" stroke="#b44d12"/>
+    <text x="380" y="309" text-anchor="middle">Wi-Fi firewall</text>
+    <rect x="555" y="290" width="150" height="28" rx="4" fill="#f9d7c4" stroke="#b44d12"/>
+    <text x="630" y="309" text-anchor="middle">Reading-room firewall</text>
+    <line x1="130" y1="318" x2="130" y2="350" stroke="#52606d" stroke-width="2"/>
+    <line x1="380" y1="318" x2="380" y2="350" stroke="#52606d" stroke-width="2"/>
+    <line x1="630" y1="318" x2="630" y2="350" stroke="#52606d" stroke-width="2"/>
+    <!-- segments -->
+    <rect x="20" y="350" width="220" height="64" rx="6" fill="#d3f2e0" stroke="#2f855a"/>
+    <text x="130" y="372" text-anchor="middle" font-weight="bold">Staff LAN 10.42.1.0/24</text>
+    <text x="130" y="390" text-anchor="middle">desk-01, patron records</text>
+    <text x="130" y="406" text-anchor="middle" font-size="11">higher security zone</text>
+    <rect x="270" y="350" width="220" height="64" rx="6" fill="#e9e3f8" stroke="#6b46c1"/>
+    <text x="380" y="372" text-anchor="middle" font-weight="bold">Patron Wi-Fi 10.42.8.0/24</text>
+    <text x="380" y="390" text-anchor="middle">visitors' own devices</text>
+    <text x="380" y="406" text-anchor="middle" font-size="11">lower security zone</text>
+    <rect x="520" y="350" width="220" height="64" rx="6" fill="#e9e3f8" stroke="#6b46c1"/>
+    <text x="630" y="372" text-anchor="middle" font-weight="bold">Reading room 10.42.9.0/24</text>
+    <text x="630" y="390" text-anchor="middle">public-use computers</text>
+    <text x="630" y="406" text-anchor="middle" font-size="11">lower security zone</text>
+  </g>
+</svg>
