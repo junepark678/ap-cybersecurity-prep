@@ -23,12 +23,11 @@ case "$TARGET" in
   study) ;;
   *) echo "Unknown target $TARGET" >&2; exit 1 ;;
 esac
-if [[ "$TARGET" == study || "$TARGET" == all ]]; then
-  echo "::notice::Study PDF rendering is reserved for A7.1. No study documents to build."
-  if [[ "$TARGET" == study ]]; then exit 0; fi
-fi
-
 uv sync --locked
+if [[ "$TARGET" == study || "$TARGET" == all ]]; then
+  uv run apcy render study -o /out/study/pdf || status=1
+  uv run apcy render study -o /out/study/pdf --check || status=1
+fi
 for exam in "${exams[@]}"; do
   output="/out/${exam##*/}/pdf"
   uv run apcy render "$exam" -o "$output" || status=1
@@ -52,4 +51,8 @@ for pdf in */*/*.pdf */*/failed/*.pdf; do
 done
 find . -type f \( -name '*.pdf' -o -name '*.png' -o -name '*.json' \) -print0 \
   | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+if [[ "$TARGET" == study || "$TARGET" == all ]]; then
+  cd /src
+  APCY_PDF_PROOFS=/out uv run pytest -p no:cacheprovider -v tests/test_study_pdf.py || status=1
+fi
 exit "$status"

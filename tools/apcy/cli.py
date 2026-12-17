@@ -31,8 +31,8 @@ def main() -> None:
     compile_parser.add_argument("exam_dir", type=Path)
     compile_parser.add_argument("-o", "--output", type=Path)
     compile_parser.add_argument("--check", action="store_true")
-    pdf = subparsers.add_parser("render", help="typeset and check printable exam documents")
-    pdf.add_argument("exam_dir", type=Path)
+    pdf = subparsers.add_parser("render", help="typeset and check an exam or the study collection")
+    pdf.add_argument("target", type=Path, metavar="EXAM_DIR|study")
     pdf.add_argument("-o", "--output", type=Path)
     pdf.add_argument("--paper", choices=["a4", "letter"], default="a4")
     pdf.add_argument("--check", action="store_true", help="only inspect existing output")
@@ -76,8 +76,8 @@ def main() -> None:
         raise SystemExit(arguments.drill_main(arguments))
     if arguments.command == "render":
         directory = "pdf" if arguments.paper == "a4" else "pdf-letter"
-        output = arguments.output or Path("build") / arguments.exam_dir.name / directory
-        raise SystemExit(render(arguments.exam_dir, output, arguments.paper, arguments.check))
+        output = arguments.output or Path("build") / arguments.target.name / directory
+        raise SystemExit(render(arguments.target, output, arguments.paper, arguments.check))
     if arguments.command == "compile":
         compile_args = [str(arguments.exam_dir)]
         if arguments.output is not None:
