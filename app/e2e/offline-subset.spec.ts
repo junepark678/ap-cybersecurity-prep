@@ -24,7 +24,7 @@ async function boot(page: Page, appUrl: string) {
 }
 /** Choose on an exam's home card loads its questions through the app's own loader and opens setup. */
 async function choose(page: Page, entry: { id: string }) {
-  await page.locator(`[data-exam="${entry.id}"]`).getByRole('button', { name: 'Choose', exact: true }).click();
+  await page.locator(`[data-exam="${entry.id}"]`).getByRole('button', { name: /^Choose\b/ }).click();
   await expect(page.getByRole('button', { name: 'Begin', exact: true })).toBeVisible();
 }
 const requestsOf = (page: Page) => {

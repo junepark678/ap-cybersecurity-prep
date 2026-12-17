@@ -222,7 +222,7 @@ describe('the window session', () => {
     second.engine.dispatch({ type: 'exitToHome', confirmed: true });
     expect(second.deleteAttempt('copy')).toBe(true);
     first.engine.dispatch({ type: 'exitToHome', confirmed: true });
-    expect(first.attempts()).toEqual([expect.objectContaining({ id: 'copy', status: 'unreadable', conflicts: 1 })]);
+    expect(first.attempts()).toEqual([expect.objectContaining({ id: 'copy', status: 'unreadable', conflicts: 1, examId: 'fx-full' })]);
     expect(first.exportAttempt('copy')).toBe(true);
     expect(JSON.parse(kept[0]).snapshot.phase).toMatchObject({ section: 'I', index: 3 });
     first.dispose();

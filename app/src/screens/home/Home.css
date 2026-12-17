@@ -10,7 +10,8 @@
 
   .Home__notices { display: grid; gap: 12px; }
   .Home__notices:empty { display: none; }
-  .Home__live:empty { display: none; }
+  /* The outcome region stays in the accessibility tree while empty, so its next text is announced. */
+  .Home__live:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .Notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; padding: 12px 16px;
     border: 1px solid var(--colour-divider); border-left: 4px solid var(--colour-accent); border-radius: var(--radius-popup);
     font-size: var(--type-control); line-height: 20px; }

@@ -113,13 +113,16 @@ describe('the home model', () => {
       { id: 'changed', status: 'examChanged', examId: 'fx-full' },
       { id: 'stranger', status: 'unknownExam', examId: 'exam-9', conflicts: 2 },
       { id: 'failed', status: 'unknownExam', examId: 'fx-mini' },
+      { id: 'copied', status: 'unreadable', conflicts: 1 },
     ];
     const model = homeModel({ exams: [fullEntry, miniEntry], entries, packages, failedExams: new Set(['fx-mini']), now, formatDate });
+    // Readable records of another build keep a recovery export, and so does a superseded copy whose record is gone.
     expect(model.problems).toEqual([
-      { id: 'broken', form: text.recordUnknownForm, reason: text.recordUnreadable, conflicts: 0 },
-      { id: 'changed', form: fullEntry.title, reason: `This attempt was made with a different version of ${fullEntry.title}.`, conflicts: 0 },
-      { id: 'stranger', form: text.recordUnknownForm, reason: text.recordUnknownExam, conflicts: 2 },
-      { id: 'failed', form: miniEntry.title, reason: text.recordExamFailed, conflicts: 0 },
+      { id: 'broken', form: text.recordUnknownForm, reason: text.recordUnreadable, conflicts: 0, exportable: false },
+      { id: 'changed', form: fullEntry.title, reason: `This attempt was made with a different version of ${fullEntry.title}.`, conflicts: 0, exportable: true },
+      { id: 'stranger', form: text.recordUnknownForm, reason: text.recordUnknownExam, conflicts: 2, exportable: true },
+      { id: 'failed', form: miniEntry.title, reason: text.recordExamFailed, conflicts: 0, exportable: true },
+      { id: 'copied', form: text.recordUnknownForm, reason: text.recordUnreadable, conflicts: 1, exportable: true },
     ]);
     expect(model.unfinished).toEqual([]);
     expect(model.exams.every(card => card.status === 'notStarted')).toBe(true);

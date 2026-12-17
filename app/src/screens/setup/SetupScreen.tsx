@@ -79,11 +79,13 @@ export function SetupScreen({ title, pack, storageAvailable, earlierRunning, onB
         </ul>
       </section>
 
-      <form class="Setup__form" onSubmit={event => { event.preventDefault(); begin(); }}>
+      <form class="Setup__form" noValidate onSubmit={event => { event.preventDefault(); begin(); }}>
         <div class="Setup__field">
-          <label class="Setup__label" for={ids.name}>{text.setupName}</label>
+          <label class="Setup__label" for={ids.name}>{text.setupName} <span class="Setup__required">{text.setupRequired}</span></label>
+          {/* Required, but Begin (not the browser's own bubble) holds the form until the trimmed name is nonblank. */}
           <input ref={nameInput} id={ids.name} class="Setup__input" type="text" name={NAME_FIELD} autoComplete={NO_AUTOFILL}
-            spellcheck={false} value={name} aria-describedby={ids.nameHint} onInput={event => setName((event.currentTarget as HTMLInputElement).value)} />
+            spellcheck={false} value={name} required aria-describedby={ids.nameHint}
+            onInput={event => setName((event.currentTarget as HTMLInputElement).value)} />
           <p class="Setup__hint" id={ids.nameHint}>{text.setupNameHint}</p>
         </div>
 
@@ -94,10 +96,11 @@ export function SetupScreen({ title, pack, storageAvailable, earlierRunning, onB
             return <div class="Setup__choice" key={timing}>
               <input id={id} class="Setup__radio" type="radio" name={TIMING_FIELD} value={timing} checked={choices.timing === timing}
                 aria-describedby={`${id}-hint`} onChange={() => setChoices(current => chooseTiming(current, timing))} />
-              <label for={id}>
-                <span class="Setup__choiceLabel">{text[TIMING_LABELS[timing]]}</span>
+              {/* The hint is the description only, outside the label, so it is not read twice as name and description. */}
+              <div class="Setup__choiceText">
+                <label class="Setup__choiceLabel" for={id}>{text[TIMING_LABELS[timing]]}</label>
                 <span class="Setup__hint" id={`${id}-hint`}>{text[TIMING_HINTS[timing]]}</span>
-              </label>
+              </div>
             </div>;
           })}
         </fieldset>
@@ -106,10 +109,10 @@ export function SetupScreen({ title, pack, storageAvailable, earlierRunning, onB
           <input id={ids.practice} class="Setup__switch" type="checkbox" role="switch" checked={choices.practice} disabled={untimed}
             aria-describedby={ids.practiceHint}
             onChange={event => { const practice = (event.currentTarget as HTMLInputElement).checked; setChoices(current => ({ ...current, practice, timedPractice: practice })); }} />
-          <label for={ids.practice}>
-            <span class="Setup__choiceLabel">{text.setupPractice}</span>
+          <div class="Setup__choiceText">
+            <label class="Setup__choiceLabel" for={ids.practice}>{text.setupPractice}</label>
             <span class="Setup__hint" id={ids.practiceHint}>{practiceHint}</span>
-          </label>
+          </div>
         </div>
 
         <p class="Setup__fixed">{text.setupFixed}</p>

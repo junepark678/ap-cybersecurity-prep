@@ -22,7 +22,7 @@ for (const { width, height } of VIEWPORTS) {
       const box = await measure(items.nth(index));
       expect(box.x, `item ${index} starts inside the viewport`).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width, `item ${index} ends inside the viewport`).toBeLessThanOrEqual(width);
-      await expectInside(items.nth(index).getByRole('button', { name: 'Choose', exact: true }), items.nth(index));
+      await expectInside(items.nth(index).getByRole('button', { name: /^Choose\b/ }), items.nth(index));
     }
     const [head, first, second] = [await measure(heading), await measure(items.nth(0)), await measure(items.nth(1))];
     expect(head.y + head.height, 'the heading sits above the list').toBeLessThanOrEqual(first.y);

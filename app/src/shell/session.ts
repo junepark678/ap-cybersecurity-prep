@@ -141,7 +141,15 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     if (pending) return pending.attempt.examId;
     const raw = store.inspect(id);
     const attempt = raw.status === 'ready' ? raw.snapshot.attempt : null;
-    return isObject(attempt) && typeof attempt.examId === 'string' ? attempt.examId : undefined;
+    if (isObject(attempt) && typeof attempt.examId === 'string') return attempt.examId;
+    // A superseded copy outlives a record another window removed; it still names its exam.
+    const copies = saves.exportConflicts(id);
+    const copy = copies[copies.length - 1];
+    if (copy === undefined) return undefined;
+    try {
+      const examId = (JSON.parse(copy) as { examId?: unknown }).examId;
+      return typeof examId === 'string' ? examId : undefined;
+    } catch { return undefined; }
   }
 
   async function prepare() {

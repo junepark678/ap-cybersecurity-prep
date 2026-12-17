@@ -31,10 +31,13 @@ restore guards, clock high-water mark and deadline reconciliation. A
 successful restore forces a save. Check the save status separately.
 
 The shell can pass a predicate to `resume(id, eligible)`. It checks the
-validated snapshot that the restore will claim. While questions load,
-the owner can change position or leave the frame. The shell accepts a
-new position in the same section. It leaves a different section or an
-unframed phase with the current owner.
+validated snapshot that the restore will claim. Between Home's listing
+and a press of Resume or Results, another window can move, finish or
+replace the attempt. Home's Resume (#90) accepts only the same attempt id,
+exam id and exam hash that its row showed, with a catalogue package
+loaded, and only while the record is unfinished. Results asks for a
+finished record. Any other record stays with its current owner, unwritten.
+A new position or section of the same attempt is accepted.
 Expiry during reconciliation still forces a save.
 
 `reset(id)` removes only the chosen record, its pending retry, its local

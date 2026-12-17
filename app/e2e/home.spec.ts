@@ -7,7 +7,7 @@ import {
   EPOCH, attemptRow, finishedRecord, questionPackage, recordKey, resumeFromHome, seedRecords, sittingRecord
 } from './support/sitting.ts';
 import type { Snapshot } from '../src/engine/index.ts';
-import { text } from '../src/text/catalogue.ts';
+import { t, text } from '../src/text/catalogue.ts';
 
 /**
  * Home (S0), setup (S1) and Resume, #90, in the built app over HTTP in both browsers. Every sitting is written by the
@@ -51,9 +51,24 @@ async function openHome(page: Page, appUrl: string) {
 }
 
 async function chooseExam(page: Page, id: string) {
-  await card(page, id).getByRole('button', { name: text.choose, exact: true }).click();
+  await card(page, id).getByRole('button', { name: /^Choose\b/ }).click();
   await expect(setup(page).begin).toBeVisible();
 }
+
+/** WCAG 2.x relative luminance contrast of two `rgb(...)` colours. */
+function contrast(a: string, b: string): number {
+  const luminance = (colour: string) => {
+    const [r, g, b] = colour.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number).map(value => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+const css = (locator: ReturnType<Page['locator']>, property: string) =>
+  locator.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
 
 /** Writes one more record into storage and reloads, as if it had been saved earlier. */
 async function storeAndReload(page: Page, record: Snapshot) {
@@ -120,6 +135,36 @@ test('setup needs a nonblank name, shows the options and puts the name in the ex
     await expect(s.practice).toBeChecked();
     await expect(page.getByText(text.homeStorage)).toBeVisible();
   });
+  await test.step('the name is marked required and each hint is a description, read once', async () => {
+    await expect(s.name).toHaveAttribute('required', '');
+    await expect(s.name).toHaveJSProperty('required', true);
+    await expect(s.name).toHaveAccessibleName(`${text.setupName} ${text.setupRequired}`);
+    await expect(s.name).toHaveAccessibleDescription(text.setupNameHint);
+    await expect(s.standard).toHaveAccessibleName(text.timingStandard);
+    await expect(s.standard).toHaveAccessibleDescription(text.setupStandardHint);
+    await expect(s.untimed).toHaveAccessibleName(text.timingUntimed);
+    await expect(s.untimed).toHaveAccessibleDescription(text.setupUntimedHint);
+    await expect(s.practice).toHaveAccessibleName(text.setupPractice);
+    await expect(s.practice).toHaveAccessibleDescription(text.setupPracticeOn);
+  });
+  await test.step('the unchecked radio ring and the off switch track keep 3:1 against the page (WCAG 1.4.11)', async () => {
+    const page_ = await css(page.locator('.Setup'), 'background-color');
+    expect(contrast(await css(s.extended, 'border-top-color'), page_), 'unchecked radio ring').toBeGreaterThanOrEqual(3);
+    expect(contrast(await css(s.standard, 'border-top-color'), page_), 'checked radio ring').toBeGreaterThanOrEqual(3);
+    await s.practice.uncheck();
+    expect(contrast(await css(s.practice, 'background-color'), page_), 'off switch track').toBeGreaterThanOrEqual(3);
+    await expect(s.practice).toHaveAccessibleDescription(text.setupPracticeOff);
+    await shot('setup-practice-off', 'viewport');
+    await s.untimed.check();
+    await expect(s.practice).toBeChecked();
+    await expect(s.practice).toBeDisabled();
+    await expect(s.practice).toHaveAccessibleDescription(text.setupPracticeUntimed);
+    await expect(page.locator('.Setup__fact--I')).toContainText(text.durationUntimed);
+    await shot('setup-untimed', 'viewport');
+    await s.standard.check();
+    await expect(s.practice).not.toBeChecked();
+    await s.practice.check();
+  });
   await checkRequirement('DEC-18', async () => {
     await expect(s.begin).toHaveAttribute('aria-disabled', 'true');
     await s.name.fill('   ');
@@ -156,7 +201,7 @@ test('setup needs a nonblank name, shows the options and puts the name in the ex
   await checkRequirement('UI-FOOT-02', async () => {
     await expect(page.locator('.ExamFrame__name')).toHaveText('Robin Q');
   });
-  await expect(page.locator('.ExamFrame__digits')).toHaveText(`${FULL.section1.minutes}:00`);
+  await expect(page.locator('.Timer__digits')).toHaveText(`${FULL.section1.minutes}:00`);
 });
 
 test('each setup option reaches the engine options of the new attempt', { tag: ['@UI-FLOW-37', '@DEC-19'] }, async ({ page, appUrl }) => {
@@ -222,7 +267,7 @@ test('Resume returns to the same question with the time the exit ruling leaves',
   await checkRequirement('DEC-29', async () => {
     await resumeFromHome(page);
     await expect(page.locator('.ExamFrame__foot .Pill--question')).toHaveText(`Question 7 of ${FULL.section1.questions.length}`);
-    await expect(page.locator('.ExamFrame__digits')).toHaveText(`${FULL.section1.minutes - 3}:00`);
+    await expect(page.locator('.Timer__digits')).toHaveText(`${FULL.section1.minutes - 3}:00`);
     const stored = (await storedAttempts(page))['e2e-frame'];
     expect(stored.phase).toEqual({ kind: 'question', section: 'I', index: 6 });
     expect(stored.attempt!.lastObservedNow).toBe(EPOCH + 3 * MINUTE);
@@ -324,6 +369,7 @@ test('with storage blocked, home and setup say so and a sitting runs in memory',
   await chooseExam(page, 'fx-mini');
   await expect(page.locator('.Notice--storage')).toHaveText(text.storageUnavailable);
   await shot('storage-notice-setup', 'viewport');
+  await shot('setup-storage-unavailable', page.locator('.Setup__notices'));
   await setup(page).name.fill('Memo');
   await setup(page).begin.click();
   await button(page, text.interimStart).click();
@@ -348,11 +394,19 @@ test('a superseded window shows the read-only notice and Continue here takes the
 
   const notice = page.locator('.ReadOnlyNotice');
   await expect(notice).toContainText(text.readOnlyNotice);
+  // Superseded, the window moves focus to the one control that still does something.
+  await expect(notice.getByRole('button', { name: text.continueHere })).toBeFocused();
   await shot('read-only-notice', 'viewport');
   await button(page, text.next).click();
   await expect(position(page), 'a read-only window changes nothing').toHaveText(`Question 3 of ${FULL.section1.questions.length}`);
-  await notice.getByRole('button', { name: text.continueHere }).click();
+  await notice.getByRole('button', { name: text.continueHere }).focus();
+  await page.keyboard.press('Enter');
   await expect(notice).toHaveCount(0);
+  // Taken back, focus lands on the sitting again, never on the page body.
+  await expect.poll(() => page.evaluate(() => {
+    const active = document.activeElement;
+    return !!active && active !== document.body && !!active.closest('.ExamFrame');
+  })).toBe(true);
   await expect(position(page), 'the newest record is restored').toHaveText(`Question 4 of ${FULL.section1.questions.length}`);
   await button(page, text.next).click();
   await expect(position(page)).toHaveText(`Question 5 of ${FULL.section1.questions.length}`);
@@ -378,12 +432,28 @@ test('unreadable, changed and unmatched records are listed with their status and
   await expect(problems.getByRole('button', { name: text.resume })).toHaveCount(0);
   await expect(problems.getByRole('button', { name: text.results })).toHaveCount(0);
   await expect(card(page, 'fx-full').locator('.ExamCard__status')).toHaveText(text.examNotStarted);
+  // A record that can still be read keeps a recovery export with its own exam id and hash; an unreadable one cannot.
+  await expect(attemptRow(page, 'broken').getByRole('button', { name: /^Export\b/ })).toHaveCount(0);
+  for (const [id, examId, examHash] of [['changed', FULL.exam, 'f'.repeat(64)], ['stranger', 'exam-9', undefined]] as const) {
+    const exportButton = attemptRow(page, id).getByRole('button', { name: /^Export\b/ });
+    await expect(exportButton).toHaveAccessibleName(t('recordAction', { action: text.exportAttempt, form: id === 'changed' ? FULL.title : text.recordUnknownForm, id }));
+    await exportButton.click();
+    const dialog = page.getByRole('dialog', { name: text.exportTitle });
+    await expect(dialog).toContainText(`attempt ID ${id}.`);
+    const download = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: text.exportAttempt, exact: true }).click();
+    const file = JSON.parse(readFileSync(await (await download).path()).toString());
+    expect(file).toMatchObject({ format: 'apcy-attempt', examId, snapshot: { attempt: { id, studentName: 'Robin' } } });
+    if (examHash) expect(file.examHash).toBe(examHash);
+    await expect(exportButton).toBeFocused();
+  }
   await shot('home-problem-records');
   await attemptRow(page, 'broken').getByRole('button', { name: text.deleteAttempt }).click();
   const dialog = page.getByRole('dialog', { name: text.deleteTitle });
   await dialog.getByRole('checkbox').check();
   await dialog.getByRole('button', { name: text.deleteConfirm }).click();
   await expect(attemptRow(page, 'broken')).toHaveCount(0);
+  await expect(page.locator('.Notice--action')).toHaveText(text.deleted);
   expect(Object.keys(await storedAttempts(page)).sort()).toEqual(['changed', 'stranger']);
 });
 
@@ -455,4 +525,42 @@ test('cards are named by form, titles are drawn as text and no screen carries a 
     await expect(page.locator('input:not([type=file])')).toHaveCount(0);
   });
   await expectNoHorizontalOverflow(page);
+});
+
+test('repeated controls name their exam or attempt, and the outcome region is always present', { tag: ['@R11'] }, async ({ page, appUrl }) => {
+  await seedRecords(page, {
+    first: sittingRecord({ id: 'first', exit: true }),
+    second: sittingRecord({ id: 'second', index: 3, exit: true }),
+    done: finishedRecord({ id: 'done' }),
+  });
+  await openHome(page, appUrl);
+  const live = page.locator('.Home__live');
+  await test.step('the outcome region is in the accessibility tree before any action', async () => {
+    await expect(live).toHaveCount(1);
+    await expect(live).toHaveAttribute('role', 'status');
+    await expect(live).toBeEmpty();
+    expect(await css(live, 'display')).not.toBe('none');
+  });
+  await test.step('every button on home has its own name, and each starts with its visible label', async () => {
+    const buttons = page.locator('.Home button');
+    const names = await buttons.evaluateAll(elements => elements.map(element => [element.getAttribute('aria-label') ?? element.textContent!.trim(), element.textContent!.trim()]));
+    expect(new Set(names.map(([name]) => name)).size, names.map(([name]) => name).join('\n')).toBe(names.length);
+    for (const [name, label] of names) expect(name.startsWith(label), `${name} starts with ${label}`).toBe(true);
+    await expect(card(page, 'fx-full').getByRole('button', { name: /^Choose\b/ })).toHaveAccessibleName(t('examAction', { action: text.choose, exam: FULL.title }));
+    await expect(attemptRow(page, 'second').getByRole('button', { name: /^Resume\b/ }))
+      .toHaveAccessibleName(t('attemptAction', { action: text.resume, form: FULL.title, name: 'Robin', id: 'second' }));
+    await expect(attemptRow(page, 'done').getByRole('button', { name: /^Results\b/ }))
+      .toHaveAccessibleName(t('attemptAction', { action: text.results, form: FULL.title, name: 'Robin', id: 'done' }));
+  });
+  await test.step('an outcome is written into the same region, which stays mounted after it clears', async () => {
+    const handle = await live.elementHandle();
+    await attemptRow(page, 'first').getByRole('button', { name: /^Delete\b/ }).click();
+    const dialog = page.getByRole('dialog', { name: text.deleteTitle });
+    await dialog.getByRole('checkbox').check();
+    await dialog.getByRole('button', { name: text.deleteConfirm }).click();
+    await expect(live).toHaveText(text.deleted);
+    expect(await live.evaluate((element, original) => element === original, handle), 'the same element').toBe(true);
+    await attemptRow(page, 'second').getByRole('button', { name: /^Resume\b/ }).click();
+    await expect(page.locator('.ExamFrame')).toBeVisible();
+  });
 });

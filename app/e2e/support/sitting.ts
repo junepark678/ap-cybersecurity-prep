@@ -99,9 +99,12 @@ export async function seedRecords(page: Page, records: Record<string, string | S
 /** The home row of an attempt (#90). */
 export const attemptRow = (page: Page, id: string) => page.locator(`[data-attempt="${id}"]`);
 
-/** Home lists the stored attempt; Resume reopens it (DEC-29). Nothing reopens on load. */
+/**
+ * Home lists the stored attempt; Resume reopens it (DEC-29). Nothing reopens on load. Each row's Resume is named
+ * "Resume, <form>, <name>, attempt ID <id>", so the name alone finds the one for this attempt.
+ */
 export async function resumeFromHome(page: Page, id = 'e2e-frame'): Promise<void> {
-  await attemptRow(page, id).getByRole('button', { name: 'Resume', exact: true }).click();
+  await attemptRow(page, id).getByRole('button', { name: new RegExp(`^Resume, .*, attempt ID ${id}$`) }).click();
 }
 
 /**

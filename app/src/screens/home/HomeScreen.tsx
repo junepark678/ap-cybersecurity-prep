@@ -88,6 +88,19 @@ export function HomeScreen(props: HomeProps) {
   const shown = importNotice ?? notice;
   const rowFor = (id: string) => [...model.unfinished, ...model.exams.flatMap(exam => exam.finished)].find(row => row.id === id);
   const problemFor = (id: string) => model.problems.find(row => row.id === id);
+  /** The sentence that names one record exactly: its form, its student and its attempt ID, as the row shows them. */
+  const which = (id: string) => {
+    const row = rowFor(id);
+    return row ? t('attemptWhich', { form: row.form, name: row.name, id }) : t('recordWhich', { form: problemFor(id)?.form ?? text.recordUnknownForm, id });
+  };
+  /**
+   * Every row repeats Resume, Results, Export and Delete, so each control's name starts with its visible label and
+   * goes on to name its record (WCAG 2.4.6, 2.5.3); the visible label stays short.
+   */
+  const named = (action: string, id: string) => {
+    const row = rowFor(id);
+    return row ? t('attemptAction', { action, form: row.form, name: row.name, id }) : t('recordAction', { action, form: problemFor(id)?.form ?? text.recordUnknownForm, id });
+  };
 
   async function settle(outcome: ImportOutcome) {
     if (outcome.kind === 'confirm') { setDialog({ kind: 'replace', message: outcome.message, replace: outcome.replace }); return; }
@@ -111,19 +124,18 @@ export function HomeScreen(props: HomeProps) {
     if (ok) setPendingFocus({ kind: 'heading' });
   }
   function askDelete(id: string) {
-    const row = rowFor(id);
-    const problem = problemFor(id);
-    const which = row ? t('attemptWhich', { form: row.form, name: row.name, id }) : t('recordWhich', { form: problem?.form ?? text.recordUnknownForm, id });
     setImportNotice(null);
-    setDialog({ kind: 'delete', id, which, acknowledged: false });
+    setDialog({ kind: 'delete', id, which: which(id), acknowledged: false });
   }
 
-  const opening = (label: string, onClick: () => void, key: string, variant: 'primary' | 'outlined' = 'primary') =>
-    <Pill variant={variant} size="nav" disabled={props.busy} buttonRef={target(key)} onClick={onClick}>{label}</Pill>;
-  const fileActions = (id: string) => <>
-    <TextButton variant="link" onClick={() => { setImportNotice(null); setDialog({ kind: 'export', id }); }}>{text.exportAttempt}</TextButton>
-    <TextButton variant="danger" onClick={() => askDelete(id)}>{text.deleteAttempt}</TextButton>
-  </>;
+  const opening = (label: string, onClick: () => void, id: string, variant: 'primary' | 'outlined' = 'primary') =>
+    <Pill variant={variant} size="nav" disabled={props.busy} buttonRef={target(`attempt:${id}`)} aria-label={named(label, id)} onClick={onClick}>{label}</Pill>;
+  const exportAction = (id: string) =>
+    <TextButton variant="link" aria-label={named(text.exportAttempt, id)} onClick={() => { setImportNotice(null); setDialog({ kind: 'export', id }); }}>{text.exportAttempt}</TextButton>;
+  const deleteAction = (id: string) =>
+    <TextButton variant="danger" aria-label={named(text.deleteAttempt, id)} onClick={() => askDelete(id)}>{text.deleteAttempt}</TextButton>;
+  const deleteCopies = (id: string) => (rowFor(id) ?? problemFor(id))?.conflicts ?? 0;
+  const fileActions = (id: string) => <>{exportAction(id)}{deleteAction(id)}</>;
   const notes = (row: AttemptRow | ProblemRow) => row.conflicts > 0 ? <p class="Attempt__note">{t('attemptConflicts', { count: row.conflicts })}</p> : null;
 
   const unfinishedRow = (row: AttemptRow) => <li class="Attempt" key={row.id} data-attempt={row.id}>
@@ -135,7 +147,7 @@ export function HomeScreen(props: HomeProps) {
       {notes(row)}
     </div>
     <div class="Attempt__actions">
-      {opening(text.resume, () => props.onResume(row.id), `attempt:${row.id}`)}
+      {opening(text.resume, () => props.onResume(row.id), row.id)}
       {fileActions(row.id)}
     </div>
   </li>;
@@ -147,7 +159,7 @@ export function HomeScreen(props: HomeProps) {
       {notes(row)}
     </div>
     <div class="Attempt__actions">
-      {opening(text.results, () => props.onResults(row.id), `attempt:${row.id}`, 'outlined')}
+      {opening(text.results, () => props.onResults(row.id), row.id, 'outlined')}
       {fileActions(row.id)}
     </div>
   </li>;
@@ -161,7 +173,8 @@ export function HomeScreen(props: HomeProps) {
           <h3 class="ExamCard__title">{exam.title}</h3>
           <p class="ExamCard__meta">{exam.questions}</p>
         </div>
-        <Pill variant="primary" size="nav" disabled={props.busy || loading} buttonRef={target(`choose:${exam.id}`)} onClick={() => props.onChoose(exam.id)}>
+        <Pill variant="primary" size="nav" disabled={props.busy || loading} buttonRef={target(`choose:${exam.id}`)}
+          aria-label={loading ? undefined : t('examAction', { action: text.choose, exam: exam.title })} onClick={() => props.onChoose(exam.id)}>
           {loading ? text.loadingExam : text.choose}
         </Pill>
       </div>
@@ -174,7 +187,6 @@ export function HomeScreen(props: HomeProps) {
     </li>;
   };
 
-  const exportRow = dialog?.kind === 'export' ? rowFor(dialog.id) : undefined;
   return <div class="Home">
     <header class="Home__header">
       <div class="Home__headerInner">
@@ -192,6 +204,7 @@ export function HomeScreen(props: HomeProps) {
           <TextButton variant="link" onClick={props.onRetrySave}>{text.saveRetry}</TextButton>
         </div> : null}
         {props.budgetWarning ? <p class="Notice Notice--budget" role="status">{text.attemptBudget}</p> : null}
+        {/* Kept mounted, empty or not, so each outcome is a change a screen reader announces. */}
         <div role="status" aria-live="polite" class="Home__live">
           {shown ? <div class={`Notice Notice--action${shown.tone === 'error' ? ' Notice--warning' : ''}`}>
             <p>{shown.text}</p>
@@ -223,7 +236,8 @@ export function HomeScreen(props: HomeProps) {
             {notes(row)}
           </div>
           <div class="Attempt__actions">
-            <TextButton variant="danger" onClick={() => askDelete(row.id)}>{text.deleteAttempt}</TextButton>
+            {row.exportable ? exportAction(row.id) : null}
+            {deleteAction(row.id)}
           </div>
         </li>)}</ul>
       </section> : null}
@@ -244,7 +258,7 @@ export function HomeScreen(props: HomeProps) {
         if (!ok) setImportNotice({ tone: 'error', text: text.exportUnavailable });
       }}>{text.exportAttempt}</Pill>
     </>}>
-      {exportRow ? <p>{t('attemptWhich', { form: exportRow.form, name: exportRow.name, id: exportRow.id })}</p> : null}
+      <p>{which(dialog.id)}</p>
       <p>{text.exportPrivacy}</p>
       <p>{text.exportWhere}</p>
     </Dialog> : null}
@@ -255,6 +269,7 @@ export function HomeScreen(props: HomeProps) {
     </>}>
       <p>{dialog.which}</p>
       <p>{text.deleteEffect}</p>
+      {deleteCopies(dialog.id) ? <p class="Dialog__warning">{t('deleteConflicts', { count: deleteCopies(dialog.id) })}</p> : null}
       <Checkbox checked={dialog.acknowledged} onChange={acknowledged => setDialog({ ...dialog, acknowledged })}>{text.deleteAcknowledge}</Checkbox>
     </Dialog> : null}
 

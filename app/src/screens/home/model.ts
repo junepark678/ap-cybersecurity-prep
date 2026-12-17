@@ -39,7 +39,12 @@ export interface AttemptRow {
   conflicts: number;
 }
 
-export interface ProblemRow { id: string; form: string; reason: string; conflicts: number }
+/**
+ * A record Home cannot open. `exportable` is true when the binding can still write a recovery file for it: a readable
+ * record of a changed or missing exam keeps its own exam id, hash and work (storage contract, portable files), and a
+ * superseded copy this window holds survives even when the stored record is gone.
+ */
+export interface ProblemRow { id: string; form: string; reason: string; conflicts: number; exportable: boolean }
 
 export type ExamStatus = 'notStarted' | 'inProgress' | 'completed';
 export interface ExamCard {
@@ -153,7 +158,7 @@ export function homeModel({ exams, entries, packages, failedExams = new Set(), n
       const reason = entry.status === 'examChanged' ? t('recordExamChanged', { exam: formOf(examId) })
         : entry.status === 'unknownExam' ? (examId !== undefined && failedExams.has(examId) ? text.recordExamFailed : text.recordUnknownExam)
         : text.recordUnreadable;
-      problems.push({ id: entry.id, form: formOf(examId), reason, conflicts });
+      problems.push({ id: entry.id, form: formOf(examId), reason, conflicts, exportable: entry.status !== 'unreadable' || conflicts > 0 });
       continue;
     }
     const { attempt } = entry.snapshot;
