@@ -62,7 +62,7 @@ async function synthetic(t, specs, edges) {
     else lock += `[[package]]\nname = "${spec.name}"\nversion = "${version}"\n\n`;
     packages.push({
       name: spec.name, version, id, license: spec.license === undefined ? 'MIT' : spec.license,
-      source: member ? null : spec.source ?? REGISTRY,
+      source: member ? null : spec.source ?? REGISTRY, repository: spec.repository ?? null,
       manifest_path: at('crates', spec.name + '-' + version, 'Cargo.toml'),
       targets: [{ kind: spec.kinds ?? ['lib'], name: spec.name }],
     });
@@ -245,14 +245,17 @@ test('extended licences need a reviewed entry pinned to the exact texts', async 
 });
 
 test('a crate that ships no licence text needs a reviewed notice file', async t => {
-  const specs = [shellSpec, { name: 'bare', license: 'MIT', files: {} }];
+  const commit = 'a'.repeat(40);
+  const specs = [shellSpec, { name: 'bare', license: 'MIT', repository: 'https://github.com/someone/bare',
+    files: { '.cargo_vcs_info.json': JSON.stringify({ git: { sha1: commit }, path_in_vcs: 'bare' }) } }];
   const edges = [['shell', 'bare', null]];
   await assert.rejects(inventoryOf(t, specs, edges), /ships no licence text/);
   const { at, put } = await workspace(t);
   void at;
   const notice = await put('n/bare.txt', 'Copyright (c) Someone\n');
   const review = { name: 'bare', version: '1.0.0', applied: ['MIT'], basis: 'ADR 0001 section 7', unmodified: true,
-    notice: { path: 'n/bare.txt', sha256: hash('Copyright (c) Someone\n') } };
+    notice: { path: 'n/bare.txt', sha256: hash('Copyright (c) Someone\n'),
+      upstream: { repository: 'https://github.com/someone/bare', repositoryDeclared: true, commit, crateDir: 'bare', file: 'LICENSE' } } };
   const policyDir = path.dirname(path.dirname(notice));
   const made = await synthetic(t, specs, edges);
   const options = { policy: parsePolicy(basePolicy({ crates: [review] })), policyDir, metadata: [made.metadata], lock: made.lock,
@@ -524,5 +527,21 @@ test('the shipped policy only names crates whose licence evidence is a hash', as
   for (const item of policy.crates) {
     assert.ok(item.texts || item.notice, item.name + ' needs pinned texts or a reviewed notice');
     if (item.notice) assert.match(item.notice.sha256, /^[0-9a-f]{64}$/);
+  }
+});
+
+test('every shipped notice file matches its pinned hash and names where it came from', async () => {
+  const policy = await loadPolicy(defaultPolicy);
+  const withNotice = policy.crates.filter(item => item.notice);
+  assert.deepEqual(withNotice.map(item => item.name).sort(),
+    ['alloc-stdlib', 'dlopen2', 'libappindicator-sys', 'selectors', 'webview2-com', 'webview2-com-sys']);
+  for (const item of withNotice) {
+    const bytes = await readFile(path.join(path.dirname(defaultPolicy), item.notice.path));
+    assert.equal(hash(bytes), item.notice.sha256, item.name);
+    assert.ok(Boolean(item.notice.upstream) !== Boolean(item.notice.sibling), item.name);
+    if (item.notice.upstream) {
+      assert.match(item.notice.upstream.commit, /^[0-9a-f]{40}$/);
+      assert.ok(!bytes.includes(13), item.name + ' notice must be the upstream bytes, not re-encoded');
+    }
   }
 });

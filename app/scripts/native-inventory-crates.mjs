@@ -53,6 +53,35 @@ export function provision(pkg, checksum) {
   };
 }
 
+const repositoryKey = value => String(value).trim().replace(/\/+$/, '').replace(/\.git$/, '').toLowerCase();
+
+// Offline half of upstream verification: the crate's own published VCS record must name the commit and folder the
+// reviewed notice was taken from, and the repository must be the one the crate declares (or the review must say the
+// crate declares none). The online half, native-inventory-upstream.mjs, re-reads the file at that commit.
+async function checkUpstream(pkg, upstream, fail) {
+  let vcs = null;
+  try {
+    vcs = JSON.parse(await readFile(path.join(path.dirname(pkg.manifest_path), '.cargo_vcs_info.json'), 'utf8'));
+  } catch {
+    fail('notice provenance needs the crate\'s .cargo_vcs_info.json, which is missing or unreadable');
+    return;
+  }
+  if (vcs?.git?.sha1 !== upstream.commit) {
+    fail('reviewed notice is from commit ' + upstream.commit + ' but the published crate records ' + JSON.stringify(vcs?.git?.sha1));
+  }
+  if ((vcs?.path_in_vcs ?? '') !== (upstream.crateDir ?? '')) {
+    fail('reviewed notice is for folder ' + JSON.stringify(upstream.crateDir ?? '') + ' but the published crate records ' +
+      JSON.stringify(vcs?.path_in_vcs ?? ''));
+  }
+  if (upstream.repositoryDeclared) {
+    if (!pkg.repository || repositoryKey(pkg.repository) !== repositoryKey(upstream.repository)) {
+      fail('reviewed repository ' + upstream.repository + ' differs from the declared ' + JSON.stringify(pkg.repository ?? null));
+    }
+  } else if (pkg.repository) {
+    fail('review says the crate declares no repository but it declares ' + pkg.repository);
+  }
+}
+
 // Approve one locked third-party crate or record why it cannot ship. Permissive
 // crates that carry their own texts need no review. A crate that needs an
 // extended licence, or ships no text at all, needs a pinned, reviewed entry.
@@ -116,8 +145,18 @@ export async function evaluateCrate(pkg, { lock, policy, policyDir, problems }) 
       const bytes = await readFile(path.join(policyDir, review.notice.path)).catch(() => null);
       if (!bytes) fail('reviewed notice file is missing: ' + review.notice.path);
       else if (sha256(bytes) !== review.notice.sha256) fail('reviewed notice file changed: ' + review.notice.path + ' ' + sha256(bytes));
-      else notice = [{ file: review.notice.path, sha256: review.notice.sha256, text: decode(bytes, review.notice.path) }];
+      else {
+        notice = [{
+          file: review.notice.path, sha256: review.notice.sha256, text: decode(bytes, review.notice.path),
+          source: review.notice.upstream
+            ? review.notice.upstream.file + ' at ' + review.notice.upstream.repository + ' commit ' + review.notice.upstream.commit
+            : review.notice.sibling.file + ' shipped by ' + review.notice.sibling.crate + ' ' + review.notice.sibling.version,
+        }];
+        if (review.notice.upstream) await checkUpstream(pkg, review.notice.upstream, fail);
+      }
     }
+  } else if (review?.notice && texts.length) {
+    fail('the crate ships licence text, so its reviewed notice file is not used; remove the notice from the review');
   }
   return {
     record: {
@@ -127,10 +166,29 @@ export async function evaluateCrate(pkg, { lock, policy, policyDir, problems }) 
         : review ? review.basis : null,
       reviewed: Boolean(review),
       notice: notice.map(item => ({ file: item.file, sha256: item.sha256 })),
+      noticeSource: !texts.length && review?.notice ? (review.notice.upstream ? { upstream: review.notice.upstream }
+        : { sibling: review.notice.sibling }) : null,
       source: provision(pkg, locked?.checksum ?? null),
     },
     texts: notice,
   };
+}
+
+// A sibling notice must be byte-identical to a licence file that another locked runtime crate really ships.
+// Returns [{ name, version, message }] for each crate whose sibling evidence does not hold.
+export function checkSiblings(evaluated) {
+  const found = [];
+  for (const { record, texts } of evaluated) {
+    const sibling = record.noticeSource?.sibling;
+    if (!sibling) continue;
+    const source = evaluated.find(item => item.record.name === sibling.crate && item.record.version === sibling.version);
+    const shipped = source?.texts.find(item => item.file === sibling.file && !item.source);
+    const issue = message => found.push({ name: record.name, version: record.version, message });
+    if (!source) issue('sibling crate ' + sibling.crate + ' ' + sibling.version + ' is not in the graph');
+    else if (!shipped) issue(sibling.crate + ' does not ship ' + sibling.file);
+    else if (shipped.sha256 !== texts[0]?.sha256) issue('notice differs from ' + sibling.crate + ' ' + sibling.file + ' (' + shipped.sha256 + ')');
+  }
+  return found;
 }
 
 const compareCrate = (a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version, 'en', { numeric: true });
@@ -143,7 +201,7 @@ export function renderNotices(shell, evaluated, copyleft) {
     for (const item of texts) {
       const hash = sha256(item.text.trimEnd());
       const group = groups.get(hash) ?? { text: item.text, files: new Set(), users: [] };
-      group.files.add(item.file);
+      group.files.add(item.source ? item.source : item.file);
       group.users.push(record.name + ' ' + record.version);
       groups.set(hash, group);
     }

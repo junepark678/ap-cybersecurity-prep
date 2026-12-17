@@ -80,8 +80,48 @@ function crate(value, where) {
       if (!SHA256.test(hash) || /[\\/]/.test(name)) throw new Error(where + '.texts.' + name + ': invalid evidence');
     }
   }
-  if (value.notice !== undefined) value.notice = evidence({ root: 'policy', ...value.notice }, where + '.notice');
+  if (value.notice !== undefined) value.notice = notice(value.notice, where + '.notice');
   return value;
+}
+
+const GITHUB = /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/;
+const COMMIT = /^[0-9a-f]{40}$/;
+
+// Where a notice file a crate does not ship itself came from. Exactly one of:
+//   upstream: the file at an exact commit of the crate's own repository. The commit and the folder must equal the
+//     crate's published .cargo_vcs_info.json, and the file must sit in that folder or one above it.
+//   sibling: byte-identical to a licence text another locked crate ships (checked against that crate's files).
+// An unprovenanced notice file is an error: a reviewer's own text would be an unreviewed exception.
+function notice(value, where) {
+  // `root` is what an earlier parse of the same object added; only "policy" is meaningful here.
+  object(value, where, ['path', 'sha256'], ['upstream', 'sibling', 'root']);
+  if (value.root !== undefined && value.root !== 'policy') throw new Error(where + '.root: a notice file is read from the policy folder');
+  const { upstream, sibling, root: _root, ...file } = value;
+  if ((upstream === undefined) === (sibling === undefined)) throw new Error(where + ': needs exactly one of upstream or sibling');
+  const checked = { ...evidence({ root: 'policy', ...file }, where) };
+  if (upstream !== undefined) {
+    object(upstream, where + '.upstream', ['repository', 'repositoryDeclared', 'commit', 'file'], ['crateDir']);
+    if (!GITHUB.test(text(upstream.repository, where + '.upstream.repository'))) {
+      throw new Error(where + '.upstream.repository: expected https://github.com/OWNER/REPO');
+    }
+    if (typeof upstream.repositoryDeclared !== 'boolean') throw new Error(where + '.upstream.repositoryDeclared: expected boolean');
+    if (!COMMIT.test(upstream.commit)) throw new Error(where + '.upstream.commit: expected a 40-hex commit');
+    relative(upstream.file, where + '.upstream.file');
+    if (upstream.crateDir !== undefined) relative(upstream.crateDir, where + '.upstream.crateDir');
+    const dir = path.posix.dirname(upstream.file);
+    const crateDir = upstream.crateDir ?? '';
+    if (dir !== '.' && crateDir !== dir && !crateDir.startsWith(dir + '/')) {
+      throw new Error(where + '.upstream.file: must be in the crate folder or a folder above it');
+    }
+    checked.upstream = upstream;
+  } else {
+    object(sibling, where + '.sibling', ['crate', 'version', 'file']);
+    text(sibling.crate, where + '.sibling.crate');
+    text(sibling.version, where + '.sibling.version');
+    if (/[\\/]/.test(text(sibling.file, where + '.sibling.file'))) throw new Error(where + '.sibling.file: expected a file name');
+    checked.sibling = sibling;
+  }
+  return checked;
 }
 
 function component(value, where) {
