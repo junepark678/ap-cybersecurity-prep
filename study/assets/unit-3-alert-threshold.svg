@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="252" viewBox="0 0 870 252" role="img" aria-labelledby="t d">
+  <title id="t">Count scores at or above each alert threshold</title>
+  <desc id="d">From left to right, harmless D at 60 percent, harmless C at 68, harmful B at 78 and harmful A at 91. Dashed lines mark the 60, 70 and 80 percent thresholds. An event on the line triggers an alert.</desc>
+  <rect width="870" height="252" rx="14" fill="#f5f8fb"/>
+  <g font-family="sans-serif" font-size="17" fill="#182d46">
+    <text x="42" y="36" font-size="19" font-weight="bold">Model score</text>
+    <circle cx="545" cy="30" r="8" stroke="#21765e" stroke-width="3" fill="white"/>
+    <text x="562" y="36">Harmless</text>
+    <circle cx="703" cy="30" r="9" fill="#b23827"/>
+    <text x="720" y="36">Harmful</text>
+    <!-- The visible axis starts at 50%, with 15 units per percentage point. -->
+    <path d="M60 106H810 M60 99V113 M660 99V113 M810 99V113" fill="none" stroke="#52667e" stroke-width="2"/>
+    <path d="M210 93V170 M360 93V170 M510 93V170" stroke="#254767" stroke-width="2" stroke-dasharray="5 4"/>
+    <g fill="white" stroke="#21765e" stroke-width="3">
+      <circle cx="210" cy="106" r="10"/>
+      <circle cx="330" cy="106" r="10"/>
+    </g>
+    <g fill="#b23827">
+      <circle cx="480" cy="106" r="11"/>
+      <circle cx="675" cy="106" r="11"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-weight="bold">
+        <text x="210" y="78">D · 60%</text>
+        <text x="330" y="78">C · 68%</text>
+        <text x="480" y="78">B · 78%</text>
+        <text x="675" y="78">A · 91%</text>
+      </g>
+      <text x="60" y="139">50%</text>
+      <text x="660" y="139">90%</text>
+      <text x="810" y="139">100%</text>
+      <text x="210" y="192">60% cutoff</text>
+      <text x="360" y="192">70% cutoff</text>
+      <text x="510" y="192">80% cutoff</text>
+      <text x="435" y="230" font-weight="bold">Count the dots on the cutoff line and to its right.</text>
+    </g>
+  </g>
+</svg>
