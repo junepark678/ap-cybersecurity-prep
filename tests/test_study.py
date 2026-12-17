@@ -671,3 +671,22 @@ def test_coverage_rejects_structurally_invalid_front_matter(
     (root / "study/guides/g.md").write_text(f"---\n{front}---\n# T [coverage: LO-1]\n")
     _, problems = coverage(root / "study/guides", root, require_full)
     assert any("g.md" in p and "front matter requires" in p for p in problems)
+
+
+def test_certified_framework_maps_to_guide_tags(tmp_path: Path) -> None:
+    root = Path(__file__).resolve().parents[1]
+    los, eks = framework_ids(root)
+    assert (len(los), len(eks)) == (79, 335)
+    assert len([key for key in los if key.startswith("LO-1.")]) == 13
+    assert len([key for key in eks if key.startswith("EK-1.")]) == 40
+    guide = tmp_path / "unit-1.md"
+    guide.write_text(
+        "---\nunit: 1\ntitle: Safety\ntopics: []\n---\n"
+        "# Pressure [coverage: LO-1.1.A, EK-1.1.A.1]\n"
+    )
+    assert validate_guide(guide, los, eks) == []
+    report, errors = coverage(tmp_path, root, False)
+    assert not errors
+    assert "LO-1.1.A: uncovered" not in report
+    assert "EK-1.1.A.1: uncovered" not in report
+    assert "EK-1.1.A.2: uncovered" in report

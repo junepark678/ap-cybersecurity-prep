@@ -251,7 +251,7 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
     los: set[str] = set()
     eks: set[str] = set()
 
-    def visit(value: object) -> None:
+    def visit(value: object, collection: str = "") -> None:
         if isinstance(value, dict):
             identifier = value.get("id")
             if isinstance(identifier, str):
@@ -259,11 +259,19 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
                     los.add(identifier)
                 elif re.fullmatch(r"EK-[A-Za-z0-9.-]+", identifier):
                     eks.add(identifier)
-            for child in value.values():
-                visit(child)
+                elif collection == "learning_objectives" and re.fullmatch(
+                    r"\d+\.\d+\.[A-Z]", identifier
+                ):
+                    los.add(f"LO-{identifier}")
+                elif collection == "essential_knowledge" and re.fullmatch(
+                    r"\d+\.\d+\.[A-Z]\.\d+", identifier
+                ):
+                    eks.add(f"EK-{identifier}")
+            for name, child in value.items():
+                visit(child, name)
         elif isinstance(value, list):
             for child in value:
-                visit(child)
+                visit(child, collection)
 
     for path in sorted((root / "specs/framework").rglob("*")):
         if path.is_file() and path.suffix.lower() in {".yaml", ".yml"}:
