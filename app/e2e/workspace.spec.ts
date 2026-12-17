@@ -920,7 +920,10 @@ test.describe('the Section II review page (#92, S9)', () => {
       const record = await stored(page);
       expect(record.attempt!.sections.II).toMatchObject({ status: 'ended', endedBy: 'student' });
       expect(plain(record.attempt!.responses.A)).toBe('kept at the end');
+      await expect(page.locator('.Completion__heading')).toBeFocused();
+      await expect(page.locator('#completion-status')).toHaveText(text.completionSaved);
     });
+    await shot('completion-early-end', 'viewport');
   });
 
   test('strict timing has no S9 Next', { tag: ['@DEC-25'] }, async ({ page, appUrl }) => {

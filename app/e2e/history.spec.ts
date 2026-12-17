@@ -195,6 +195,6 @@ for (const section of ['I', 'II'] as const) {
     await page.clock.setFixedTime(EPOCH + (minutes + 4) * 60_000);
     await claim.press('Enter');
     await expect(page.locator('.TimeUp')).toBeVisible();
-    await expect(page.locator(section === 'I' ? '.BreakScreen__heading' : '.Interim[data-phase="finished"]')).toBeFocused();
+    await expect(page.locator(section === 'I' ? '.BreakScreen__heading' : '.Completion__heading')).toBeFocused();
   });
 }

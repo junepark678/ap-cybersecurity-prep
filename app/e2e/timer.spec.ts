@@ -521,6 +521,7 @@ test.describe('Section II timer', () => {
     // The hand-off's timer is set by an effect after the next frame; run a little past it.
     await page.clock.runFor(TIME_UP_MS.II + 100);
     await expect(page.locator('.TimeUp')).toHaveCount(0);
-    await expect(page.locator('.Interim[data-phase="finished"]')).toBeVisible();
+    await expect(page.locator('.Completion__heading')).toBeFocused();
+    await expect(page.locator('#completion-status')).toHaveText(text.completionSaved);
   });
 });

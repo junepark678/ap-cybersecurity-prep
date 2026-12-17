@@ -127,7 +127,7 @@ export function useMoreTools({ onOpen }: { onOpen?: () => void } = {}): MoreTool
   </div> : null;
 
   let overlay: ComponentChildren = null;
-  if (view === 'help') overlay = <Dialog scrollable class="MoreView" title={text.helpTitle} closeLabel={text.close} onClose={closeView}><HelpBody /></Dialog>;
+  if (view === 'help') overlay = <HelpDialog onClose={closeView} />;
   else if (view === 'shortcuts') overlay = <Dialog scrollable class="MoreView" title={text.shortcutsTitle} closeLabel={text.close} onClose={closeView}><ShortcutsBody /></Dialog>;
   else if (view === 'assistive') overlay = <Dialog class="MoreView" title={text.assistiveTitle} closeLabel={text.close} onClose={closeView}>
     <AssistiveBody lineReader={lineReader} onLineReader={value => { dispatch({ type: 'setPref', key: 'lineReader', value }); }} />
@@ -176,7 +176,13 @@ const HELP_SECTIONS = [
   ['helpLeavingHeading', 'helpLeavingBody'],
 ] as const;
 
-/** Our own short guide to the tools (UI-MORE-06), then the licence notices (ADR 0002 section 13). */
+/** The same guide and licences open from More and the completion strip (DEC-17, DEC-31). */
+export function HelpDialog({ onClose }: { onClose: () => void }) {
+  return <Dialog scrollable class="MoreView" title={text.helpTitle} closeLabel={text.close} onClose={onClose}>
+    <HelpBody />
+  </Dialog>;
+}
+
 function HelpBody() {
   return <div class="MoreHelp">
     <p>{text.helpIntro}</p>
