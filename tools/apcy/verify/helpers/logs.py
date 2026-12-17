@@ -111,9 +111,14 @@ def normalize_address(value: str, what: str = "address") -> str:
     """The canonical text of an IP address. A malformed address, or one written with leading zeros
     (`203.0.113.032`, which some readers take as octal), is an error rather than a guess."""
     try:
-        return str(ip_address(value))
+        address = ip_address(value)
     except ValueError:
         raise LogError(f"{what} {value!r} is not an IP address") from None
+    if address.version == 6 and address.ipv4_mapped is not None:
+        # `::ffff:203.0.113.9` names the same host as `203.0.113.9`; counting them apart (or
+        # together) is a guess, so it is a finding.
+        raise LogError(f"{what} {value!r} is an IPv4-mapped IPv6 address; write the IPv4 address")
+    return str(address)
 
 
 def parse_row(
@@ -247,13 +252,15 @@ class FieldEquals:
 
     A bare string pattern is a substring of the whole row, so `404` also matches a row whose byte
     count is 404. `FieldEquals("status", "404")` matches the status field and nothing else.
+    `source` and `account` are read the way `source_address` and `account` read them, so they
+    cover an `sshd` row (`from 2001:db8::1`, `for root`) as well as a web row.
     """
 
     name: str
     value: str
 
     def __call__(self, row: LogRow) -> bool:
-        return row.fields.get(self.name) == self.value
+        return field_value(row, self.name) == self.value
 
 
 Pattern = str | re.Pattern[str] | Callable[[LogRow], bool]
@@ -288,6 +295,7 @@ FIELD_NAMES = frozenset(
         "out",
     }
 )
+_ADDRESS_FIELDS = frozenset({"source", "destination", "client", "ip"})
 _QUALIFIED = re.compile(r"([a-z_]+)=(.+)", re.DOTALL)
 
 
@@ -297,7 +305,10 @@ def parse_pattern(text: str) -> Pattern:
     found = _QUALIFIED.fullmatch(text)
     if found and found[1] in FIELD_NAMES:
         name = "account" if found[1] == "user" else found[1]
-        return FieldEquals(name, found[2])
+        value = found[2]
+        if name in _ADDRESS_FIELDS:  # `2001:DB8:0:0::1` and `2001:db8::1` are one address
+            value = normalize_address(value, f"{name}= pattern")
+        return FieldEquals(name, value)
     return text
 
 
@@ -324,8 +335,10 @@ def matches(row: LogRow, pattern: Pattern) -> bool:
 def in_window(row: LogRow, start: time | datetime, end: time | datetime) -> bool:
     """Is the row inside the window, both ends included?
 
-    Times of day compare the row's printed clock time (a `+0100` offset does not shift it); a
-    window with start after end wraps midnight. Datetimes compare the full timestamp (and must not
+    Times of day compare the row's printed clock time (a `+0100` offset does not shift it) unless
+    both ends carry a zone (`time(18, 46, tzinfo=timezone.utc)`), when the row is converted to
+    that zone first (a row with no offset is then refused); a window with start after end wraps
+    midnight. Datetimes compare the full timestamp (and must not
     be reversed); a row printed with an offset needs offset-aware datetimes, and a syslog row
     needs a year (`parse_rows(..., year=2026)`), or the comparison is refused.
     """
@@ -345,7 +358,19 @@ def in_window(row: LogRow, start: time | datetime, end: time | datetime) -> bool
             ) from None
     if isinstance(start, datetime) or isinstance(end, datetime):
         raise LogError("give the window as two times of day or two datetimes, not a mix")
-    clock = row.clock
+    if start.tzinfo is not None or end.tzinfo is not None:
+        if (
+            start.utcoffset() is None
+            or end.utcoffset() is None
+            or (start.utcoffset() != end.utcoffset())
+        ):
+            raise LogError("both ends of a time-of-day window need the same zone")
+        if row.time.tzinfo is None:
+            raise LogError("the window names a time zone but the row prints no offset")
+        clock = row.time.astimezone(start.tzinfo).time()  # the row's clock in the window's zone
+        start, end = start.replace(tzinfo=None), end.replace(tzinfo=None)
+    else:
+        clock = row.clock
     if start <= end:
         return start <= clock <= end
     return clock >= start or clock <= end
@@ -357,7 +382,9 @@ def select(
     window: tuple[time | datetime, time | datetime] | None = None,
 ) -> list[LogRow]:
     chosen = list(rows)
-    if isinstance(pattern, FieldEquals) and not any(pattern.name in row.fields for row in chosen):
+    if isinstance(pattern, FieldEquals) and not any(
+        field_value(row, pattern.name) is not None for row in chosen
+    ):
         raise LogError(f"no row carries the field {pattern.name!r}")
     if pattern is not None:
         chosen = [row for row in chosen if matches(row, pattern)]
@@ -387,9 +414,10 @@ def count_status(
     return len(select(web, status_pattern(code), window))
 
 
-_IPV4 = r"(?:\d{1,3}\.){3}\d{1,3}"
-_FROM = re.compile(rf"\bfrom ({_IPV4})\b")
-_SRC_FIELD = re.compile(rf"\bSRC=({_IPV4})\b")
+_FROM = re.compile(r"\bfrom (?P<token>\S+)")
+_SRC_FIELD = re.compile(r"\bSRC=(?P<token>\S+)")
+_IPV4_TOKEN = re.compile(r"(?P<address>(?:\d{1,3}\.){3}\d{1,3})(?::\d+)?")
+_IPV6_BRACKET = re.compile(r"\[(?P<address>[^\]]+)\](?::\d+)?")
 _NAME = r"(?P<name>[A-Za-z_][\w.-]*)"
 # The message shapes in which an auth-family row names the account it concerns. Nothing else
 # counts: `waiting for connection` names no account.
@@ -407,13 +435,35 @@ _ACCOUNT_SHAPES = tuple(
 )
 
 
+def _address_in(token: str, what: str) -> str | None:
+    """The normalised address a token names. None for a plain word (`from the console`); a token
+    that has the look of an address or host name (a `.` or `:` in it) but is not a valid IPv4 or
+    IPv6 address is an error, so the row cannot silently drop out of a count."""
+    token = token.rstrip(".,;)")
+    bracket = _IPV6_BRACKET.fullmatch(token)
+    if bracket:
+        return normalize_address(bracket["address"], what)
+    ipv4 = _IPV4_TOKEN.fullmatch(token)
+    if ipv4:
+        return normalize_address(ipv4["address"], what)
+    if ":" in token or "." in token:
+        return normalize_address(token, what)
+    return None
+
+
 def source_address(row: LogRow) -> str | None:
-    """The address the event came from: SRC, the client, the ARP reply's IP, or `from <addr>`.
-    Addresses are normalised; a malformed one (`203.0.113.032`, `999.1.1.1`) is an error."""
+    """The address the event came from: SRC, the client, the ARP reply's IP, or `from <addr>`
+    (IPv4 or IPv6). Addresses are normalised, so `2001:DB8:0:0::1` and `2001:db8::1` are one
+    source; a malformed one (`203.0.113.032`, `999.1.1.1`, `2001:db8:::1`) or a host name is an
+    error rather than a row that silently disappears."""
     if "source" in row.fields:
-        return row.fields["source"]
-    found = _FROM.search(row.text) or _SRC_FIELD.search(row.text)
-    return normalize_address(found.group(1), "source address") if found else None
+        return None if row.fields["source"] == "-" else row.fields["source"]  # `-`: no client
+    for pattern in (_FROM, _SRC_FIELD):
+        for found in pattern.finditer(row.text):
+            address = _address_in(found["token"], "source address")
+            if address is not None:
+                return address
+    return None
 
 
 def account(row: LogRow) -> str | None:
@@ -431,6 +481,16 @@ def account(row: LogRow) -> str | None:
         if found:
             return found["name"].rstrip(".,;:")
     return None
+
+
+def field_value(row: LogRow, name: str) -> str | None:
+    """The row's value for a field name: `source` and `account` are derived (an `sshd` row has no
+    parsed `source` or `account` field of its own), every other name is a parsed field."""
+    if name == "source":
+        return source_address(row)
+    if name == "account":
+        return account(row)
+    return row.fields.get(name)
 
 
 def group_by(rows: Sequence[LogRow], key: str | Callable[[LogRow], str | None]) -> Counter[str]:
