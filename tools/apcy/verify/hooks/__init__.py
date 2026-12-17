@@ -6,6 +6,7 @@ and give it a unit test.
 """
 
 from apcy.verify.hooks import (  # noqa: F401
+    access,
     addresses,
     firewall,
     hashes,

@@ -49,6 +49,8 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
+| `logs.door-duration` | normal opening times for each door and a badge scan log | the door and badge whose opening exceeds that door's maximum |
+| `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
@@ -63,6 +65,24 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 - **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+### Physical access logs
+
+Use one stimulus log with four uniquely numbered syslog rows. Write the stem and each option as a single paragraph. Every event needs exactly one option, including the distractors. Use one name per door, camera or zone, starting with a letter and continuing with letters, digits or hyphenated segments. Names are case-insensitive. Write badge numbers and durations as whole numbers without leading zeros.
+
+For `logs.door-duration`, repeat the first sentence once per door, then ask the question shown here. You can omit the location or write `of the` followed by a place name of one to three words.
+
+> The rear door of the music room normally stays open for 3 to 8 seconds. The front door normally stays open for 8 to 12 seconds. Which finding warrants investigation for a possible second person entering on one scan?
+
+Pair `Mar 28 07:12:08 reader door: rear badge=9 open=9s` with `The rear door event for badge 9`. A badge may occur at different doors. Each door and badge pair must occur only once. Here 9 seconds exceeds the rear door’s 8-second maximum. Openings at the maximum or below the minimum do not qualify. The optional caption has the form `Clay Works records one opening per badge scan. Times in seconds show how long the door stayed open.`
+
+For `logs.camera-clip`, state the same movement twice. The location phrase is optional here too.
+
+> Security confirmed an unauthorized entry into the north zone of the music room. To document the motion alert at 11:12:01, staff need footage of that entry within three seconds before or after the alert. Which camera clip meets the rule?
+
+Pair `Mar 28 11:11:58 hub camera: ramp, north zone, person enters` with `The clip from the ramp camera`. Each camera must occur only once. An `entry into` requires `person enters`. For `exit from`, ask for `that exit` and look for `person leaves`. Write a positive number of seconds in digits or spell out one through ten. Both 11:11:58 and 11:12:04 qualify in this example. Keep all clips and the entire window on one day. The optional caption has the form `Clay Works camera log. Times are synchronized with the motion detectors.`
+
+Use the caption wording shown, replacing the organization with your own title-cased name. Additional rules and conflicting evidence are findings. For items already in these formats, change only the verification block to `{kind: computed, hook: logs.door-duration}` or `{kind: computed, hook: logs.camera-clip}`.
 
 ## The helpers
 
