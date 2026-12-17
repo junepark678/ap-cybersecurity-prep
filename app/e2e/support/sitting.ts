@@ -32,19 +32,38 @@ export function sittingRecord({ id = 'e2e-frame', name = 'Robin', index = 0, rev
   return engine.snapshot();
 }
 
+/**
+ * A sitting with Section I ended early and Section II begun at `at` (part A open), as the engine would save it. Its
+ * Section II deadline is `at` plus the package's Section II minutes.
+ */
+export function sectionTwoRecord({ id = 'e2e-finish', name = 'Robin', pack = questionPackage(), at = EPOCH }: Omit<SittingOptions, 'index' | 'review'> = {}): Snapshot {
+  const engine = createEngine({ clock: { now: () => at }, newId: () => id, getQuestions: exam => (exam === pack.exam ? pack : undefined) });
+  for (const command of [
+    { type: 'openSetup', examId: pack.exam },
+    { type: 'startAttempt', studentName: name, options: { timing: 'standard', allowEarlyEnd: true, breakMinutes: pack.break_minutes, clockOnExit: 'runs' } },
+    { type: 'beginSection' }, { type: 'openReview' }, { type: 'endSection', confirmed: true }, { type: 'skipBreak' },
+  ] as Command[]) {
+    const result = engine.dispatch(command);
+    if (!result.ok) throw new Error(`${command.type} was refused: ${result.reason}`);
+  }
+  return engine.snapshot();
+}
+
 export const recordKey = (id: string) => `apcy:v1:attempt:${id}`;
 
-/**
- * Freezes the page clock at the record's time and stores the record before the first load only; a later reload
- * finds whatever the app itself saved since.
- */
-export async function seedSitting(page: Page, record: Snapshot, at = EPOCH): Promise<void> {
-  await page.clock.setFixedTime(at);
+/** Stores the record before the first load only; a later reload finds whatever the app itself saved since. */
+export async function storeRecord(page: Page, record: Snapshot): Promise<void> {
   await page.addInitScript(([key, value]) => {
     if (sessionStorage.getItem('apcy-e2e-seeded')) return;
     localStorage.setItem(key, value);
     sessionStorage.setItem('apcy-e2e-seeded', '1');
   }, [recordKey(record.attempt!.id), JSON.stringify(record)] as const);
+}
+
+/** Freezes the page clock at `at` and stores the record before the first load (see storeRecord). */
+export async function seedSitting(page: Page, record: Snapshot, at = EPOCH): Promise<void> {
+  await page.clock.setFixedTime(at);
+  await storeRecord(page, record);
 }
 
 /** The record the app has saved for `id`, as JSON. */

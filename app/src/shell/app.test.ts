@@ -72,4 +72,43 @@ describe('the first screen', () => {
     expect(titled).toBe(true); // the title is a child string, which Preact draws as a text node
     expect(sinks).toEqual([]);
   });
+
+  describe('finished attempts (#94)', () => {
+    const attempts = [
+      { id: 'a1', examId: full.id, studentName: 'Robin', seen: 3 },
+      { id: 'a2', examId: mini.id, studentName: 'Sam', seen: 2 },
+      { id: 'a3', examId: 'not-listed', studentName: 'Kit', seen: 1 },
+    ];
+    const tree = (props: Record<string, unknown> = {}) => App({ catalogue: catalogue([full, mini]), attempts, ...props }) as VNode<Json>;
+    const all = (value: unknown) => { const out: VNode<Json>[] = []; walk(value, node => { if (typeof node !== 'string') out.push(node); }); return out; };
+    const shown = (value: unknown) => { const out: string[] = []; walk(value, node => { if (typeof node === 'string') out.push(node); }); return out; };
+
+    it('lists each under its own exam as completed, with a Results control and no score', () => {
+      const items = all(tree()).filter(node => node.props?.class === 'ExamList__item');
+      expect(items.map(shown)).toEqual([
+        [mini.title, '8 questions', 'Sam · Completed', text.results],
+        [full.title, '60 questions', 'Robin · Completed', text.results],
+      ]);
+      const results = all(tree()).filter(node => node.type === 'button');
+      expect(results.map(button => button.props['aria-label'])).toEqual(['Results for Sam', 'Results for Robin']);
+      expect(shown(tree()).join(' ')).not.toMatch(/%|\d+\/\d+|score/i);
+    });
+
+    it('hands the focus ref to the attempt just finished only', () => {
+      const ref = { current: null };
+      const buttons = all(tree({ focusAttempt: 'a1', resultsRef: ref })).filter(node => node.type === 'button');
+      // Pill puts the ref on its button.
+      expect(buttons.map(button => button.ref === ref)).toEqual([false, true]);
+    });
+
+    it('keeps the unsaved warning with a retry while a finished attempt is only in memory (DEC-30, DEC-31)', () => {
+      let retried = 0;
+      const warned = tree({ onRetrySave: () => { retried += 1; } });
+      const alert = all(warned).find(node => node.props?.role === 'alert')!;
+      expect(shown(alert)).toEqual([text.homeSaveWarning, text.saveRetry]);
+      all(alert).find(node => node.type === 'button')!.props.onClick({ preventDefault() {} });
+      expect(retried).toBe(1);
+      expect(all(tree()).filter(node => node.props?.role === 'alert')).toEqual([]);
+    });
+  });
 });

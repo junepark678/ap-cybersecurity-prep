@@ -1,0 +1,54 @@
+@layer screens {
+  /*
+   * S10, the completion screen (#94). UI-END-01: a thin white strip with Help at the left and Home at the right (DEC-31);
+   * below it the full-bleed dark blue of UI-END-02 with our own motif; a centred heading and save line above a white,
+   * rounded card holding our illustration and three guidance groups (UI-END-03); one yellow pill below the card,
+   * outside it (UI-END-04). Sizes not measured by the spec are our own. Like the frame, the screen keeps at least
+   * 960 x 540 (DEC-02) and scrolls as a whole below that floor or when the card needs more height.
+   */
+  .Completion {
+    position: fixed; inset: 0; overflow: auto; display: flex; flex-direction: column;
+    background: var(--colour-completion); color: var(--colour-page); font-family: var(--font-ui);
+  }
+  .Completion > * { min-width: var(--viewport-min-width); }
+
+  .Completion__strip {
+    flex: none; display: flex; align-items: center; justify-content: space-between;
+    height: 44px; padding: 0 24px; background: var(--colour-page); color: var(--colour-ink);
+  }
+
+  .Completion__stage {
+    position: relative; flex: 1 0 auto; display: flex; justify-content: center; align-items: center;
+    min-height: calc(var(--viewport-min-height) - 44px); padding: 40px 32px 48px; overflow: hidden;
+    background: var(--colour-completion);
+  }
+  .Completion__motif { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .Completion__body { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 880px; }
+
+  .Completion__heading { margin: 0; font-size: 32px; font-weight: var(--weight-medium); line-height: 1.25; text-align: center; }
+  /* The heading takes focus only so the screen is announced on arrival; it is not a control and draws no ring. */
+  .Completion__heading:focus-visible { outline: none; }
+  .Completion__status {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    max-width: 720px; margin: 12px 0 0; text-align: center;
+  }
+  .Completion__statusText { margin: 0; font-size: 18px; line-height: 1.4; }
+  .Completion__status--problem {
+    padding: 10px 14px; border: 1px solid var(--colour-attention); border-radius: var(--radius-popup);
+    background: var(--tint-light-hover); text-align: left;
+  }
+  .Completion__status--problem .Pill { flex: none; }
+  .Completion__statusIcon { flex: none; width: 20px; height: 20px; color: var(--colour-attention); }
+
+  .Completion__card {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 40px;
+    width: 100%; margin-top: 32px; padding: 32px 40px;
+    border-radius: 12px; background: var(--colour-page); color: var(--colour-ink); box-shadow: var(--shadow-popup);
+  }
+  .Completion__illustration { width: 240px; height: 200px; }
+  .Completion__group + .Completion__group { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--colour-divider); }
+  .Completion__groupTitle { margin: 0; font-size: 16px; font-weight: var(--weight-bold); line-height: 1.3; }
+  .Completion__groupText { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+
+  .Completion__action { margin-top: 32px; }
+}

@@ -24,6 +24,34 @@ export const text = {
   timeRemaining: 'Time remaining',
   screenPending: 'This screen of the sitting is not part of this build yet.',
 
+  // The completion screen S10 (#94: UI-END-01 to UI-END-04, DEC-30, DEC-31). The save lines report what storage did
+  // and nothing more: "saved" only after storage accepted the write (ADR 0002 section 13).
+  help: 'Help',
+  home: 'Home',
+  completionLinks: 'Completion links',
+  completionHeading: 'This practice exam is over',
+  saveSaving: 'Saving your answers on this device…',
+  saveSaved: 'Your answers are saved on this device.',
+  saveFailed: 'Your answers could not be saved on this device. They are kept in this window only until it closes.',
+  saveUnavailable: 'Storage on this device cannot be used, so your answers are kept in this window only until it closes.',
+  saveSuperseded: 'This attempt is now open in another window, so this window no longer saves it.',
+  saveRetry: 'Try saving again',
+  completionGuidance: 'After the exam',
+  guideDeviceTitle: 'Only on this computer',
+  guideDevice: 'This app keeps attempts on this computer and sends nothing anywhere.',
+  guideResultsTitle: 'Your results',
+  guideResults: 'On the home page, choose Results beside this attempt to see your Section I score and to score your Section II answers.',
+  guideAgainTitle: 'Practise again',
+  guideAgain: 'You can sit this exam again or try another one. A new attempt never replaces this one.',
+  returnHome: 'Return to Homepage',
+
+  // A finished attempt on the home screen (#94): its Results control takes focus on the way back from S10.
+  finishedAttempts: 'Finished attempts',
+  attemptFinished: '{name} · Completed',
+  results: 'Results',
+  resultsFor: 'Results for {name}',
+  homeSaveWarning: 'A finished attempt is not saved on this device yet. It is kept in this window only until it closes.',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',

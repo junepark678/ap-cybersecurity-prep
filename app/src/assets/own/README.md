@@ -48,3 +48,17 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `underline.svg` | Underline: underlines the selected response text or a saved highlight. |
 | `undo.svg` | Undo: reverses the last change to the response. |
 | `warning.svg` | Warning: marks a message about an action that cannot be undone. |
+
+## Screen artwork
+
+`artwork/` holds the larger drawings of whole screens (#94). They are original to this project and drawn from each
+screen's function alone; nothing is traced, copied or adapted from another drawing. They pass the same element and
+attribute checks as the icons, but keep their own colours (six-digit hex values only, most of them the separator and
+screen tokens). Each file starts with its `<!-- Function: ... -->` line, then a `<!-- Drawn by: ... -->` line naming
+who drew it. `scripts/icons.mjs` checks both lines and the drawing on each `pnpm gen` and writes
+`src/assets/generated/artwork.ts`, which `components/Artwork` draws as inline SVG.
+
+| File | Function | Drawn by |
+|---|---|---|
+| `artwork/completion-illustration.svg` | Completion card illustration: a finished answer sheet, an emptied timer and a tick badge, for the end-of-exam card. | Claude (Opus 5.5), the implementation agent for issue #94, on 2026-12-17, from the screen's function alone. |
+| `artwork/completion-motif.svg` | Completion background motif: faint linked nodes and rings in two corners of the dark end-of-exam screen. | Claude (Opus 5.5), the implementation agent for issue #94, on 2026-12-17, from the screen's function alone. |

@@ -6,7 +6,8 @@
 //   exam-package-questions.ts   types of the question-only package
 //   info.ts             the expected schema_version and a digest of the schemas the output came from
 //
-// It also turns our own icons (src/assets/own/*.svg) into src/assets/generated/icons.ts (git-ignored too; see
+// It also turns our own icons (src/assets/own/*.svg) into src/assets/generated/icons.ts and our own screen artwork
+// (src/assets/own/artwork/*.svg) into src/assets/generated/artwork.ts (git-ignored too; see
 // scripts/icons.mjs for the checks applied to each drawing), and rewrites two committed style sheets from their
 // sources: src/styles/tokens.css from src/styles/tokens.ts and src/styles/fonts.css from src/assets/fonts/fonts.json.
 // Both are deterministic, so a clean checkout regenerates them byte for byte (tests check that they are in sync).
@@ -28,7 +29,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import standaloneCode from 'ajv/dist/standalone/index.js';
 import { build } from 'esbuild';
 import { compile } from 'json-schema-to-typescript';
-import { iconModule, readIcons } from './icons.mjs';
+import { artworkModule, iconModule, readArtwork, readIcons } from './icons.mjs';
 import { fontFaceCss, fontsCssPath, readManifest } from './fonts.mjs';
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -141,6 +142,7 @@ export async function generate() {
   await rm(iconDir, { recursive: true, force: true });
   await mkdir(iconDir, { recursive: true });
   await writeFile(resolve(iconDir, 'icons.ts'), icons);
+  await writeFile(resolve(iconDir, 'artwork.ts'), artworkModule(readArtwork()));
   const { tokensCss } = await import('../src/styles/tokens.ts');
   await writeFile(resolve(appRoot, 'src/styles/tokens.css'), tokensCss());
   await writeFile(fontsCssPath, fontFaceCss(readManifest().manifest));
