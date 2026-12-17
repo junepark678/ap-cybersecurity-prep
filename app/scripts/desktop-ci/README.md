@@ -1,0 +1,75 @@
+# Desktop CI evidence
+
+[ADR 0002](../../../docs/decisions/0002-tauri-desktop-shell.md) defines the desktop checks for #132.
+[The workflow](../../../.github/workflows/desktop.yml) runs on the following events.
+
+| Event | Linux smoke | Windows smoke | All three bundle builds |
+| --- | --- | --- | --- |
+| Push to `main` or `cand/**` | Required | Advisory | Required |
+| PR changing `app/**` | Required | — | Only for `app/src-tauri/**` or a workflow change |
+| PR changing the desktop workflow alone | — | — | Required |
+| Manual run | — | — | Required |
+
+After ten consecutive successful Windows smoke jobs on `main`, remove the job's
+`continue-on-error` in a reviewed change. Count the smoke job and its report,
+since the overall workflow can pass when that job fails.
+
+## What the artifacts prove
+
+The smoke jobs record the executable hash, results, gaps, screenshot and logs.
+Linux fails on any skipped check or gap beyond the four documented in the
+[smoke harness](../../desktop-smoke/README.md). Windows uses a fresh hosted
+runner and the development identifier's own data folder.
+
+Bundle jobs derive Rust notices before the release build and check the installed
+licence file against the combined web and Rust notices. The inventory must derive
+the same Rust notices after installation. It uses both targets for a universal Mac.
+The no-Python scanner reopens each package and checks the installed tree against
+the independent inventory. A final check binds the native and package filenames
+and hashes to the reports. Only a successful job uploads installers, notices,
+per-package inventories and reports, launch evidence and `SHA256SUMS`. On failure
+only the evidence folder can be uploaded. Files ending in `-unverified.json`
+are diagnostic inspections after a failed inventory. They cannot qualify a package.
+
+Until #96 provides release exams, the release build registers an empty catalogue.
+The current UI renders the heading, a load error and the specific empty-list
+validation detail. The Linux and Windows checks require these lines, a registered
+empty catalogue, zero listed items, the correct origin and title. A missing script
+or a blank page fails. Update the release expectation and its tests with #96.
+The development smoke separately requires both fixtures.
+
+- Linux installs the deb with a private dpkg database. For the AppImage the runtime
+  extracts its own tree and WebDriver starts its `AppRun`. The scanner uses
+  `unsquashfs` independently. The job logs hashes of the actual bundler tools.
+- Windows installs NSIS silently into a new directory, launches the installed
+  executable with a driver matched to WebView2 and scans the generated NSIS script.
+- macOS copies the app from the read-only DMG, checks both signed slices, archives
+  the installed app with `ditto` and verifies the archive as well. Each launch must
+  stay up ten seconds, create or reuse the app's WebKit data folder and present the
+  expected title and content. The probe uses Accessibility or System Events with
+  text recognition inside the captured window. It quits, rejects a real blank
+  WKWebView with the same decorations and relaunches. A failed capture is a failure
+  of the test, including for the negative control.
+
+## Verification status
+
+From `app/`, run `pnpm install --frozen-lockfile` and
+`node --test scripts/desktop-ci/*.test.mjs`. Use actionlint 1.7.12 or another
+version with YAML anchor support. Run the smoke client unit tests before installing
+WebKitWebDriver because the CLI's missing-driver test searches the system path.
+
+Local integration on Debian 12 with WebKitGTK 2.50.6, Node 26.15.0, pnpm 12.29.0,
+Rust 1.100.1 and tauri-driver 2.2.0 used the shell at `31c3e21`, smoke at `f9cee60`
+and inventory at `feaeccb`. Both lockfile mutations failed as expected. The Linux
+smoke recorded 42 passes and four gaps covering external navigation and blob drops,
+vendored fonts and the app's own export/import controls. Both release packages
+launched, showed the expected empty-catalogue state and carried matching notices.
+The extracted and installed trees matched for the deb and AppImage. The inventory
+blocked promotion on unreviewed components including the GStreamer plugin,
+deb dependencies and AppImage libraries. No approved installer resulted.
+
+Pending evidence includes the hosted Ubuntu PR and main runs, inventory approvals
+for the actual shipped components and macOS crate notices, successful Windows
+smoke and NSIS installation, macOS compilation, signed slices, window captures and
+the blank control, and verified artifact listings with checksums on all three
+platforms. The manual platform checks remain with B0.8 and the release gate.

@@ -1,0 +1,265 @@
+name: Desktop
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/desktop.yml'
+  push:
+    branches: [main, 'cand/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.event_name }}-${{ github.ref }}${{ github.ref == 'refs/heads/main' && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+defaults:
+  run:
+    working-directory: app
+    shell: bash
+
+env:
+  TAURI_DRIVER_VERSION: '2.2.0'
+
+jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      smoke: ${{ steps.diff.outputs.smoke }}
+      bundle: ${{ steps.diff.outputs.bundle }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        working-directory: .
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed() {
+            if git diff --quiet --no-renames "$BASE...$HEAD_SHA" -- "$@"; then
+              echo false
+            elif [[ $? == 1 ]]; then
+              echo true
+            else
+              exit 1
+            fi
+          }
+          smoke=$(changed app/)
+          bundle=$(changed app/src-tauri/ .github/workflows/desktop.yml)
+          printf 'smoke=%s\nbundle=%s\n' "$smoke" "$bundle" >> "$GITHUB_OUTPUT"
+
+  desktop-smoke:
+    needs: changes
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.smoke == 'true') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - &checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - &pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          package_json_file: app/package.json
+      - &node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: app/.node-version
+      - &pins
+        name: Select the locked toolchain and locate caches
+        id: pins
+        run: |
+          node scripts/desktop-ci/setup.mjs
+          test "$(pnpm --version)" = 12.29.0
+          store=$(pnpm store path)
+          echo "store=$store" >> "$GITHUB_OUTPUT"
+      - &store
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ steps.pins.outputs.store }}
+          key: pnpm-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.node }}-${{ steps.pins.outputs.pnpm }}-${{ hashFiles('app/pnpm-lock.yaml') }}
+      - &rust
+        name: Cache Cargo registry and compiled dependencies only
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('app/src-tauri/Cargo.lock', 'app/src-tauri/rust-toolchain.toml') }}
+          path: |
+            ~/.cargo/registry/cache
+            ~/.cargo/registry/index
+            app/src-tauri/target/**/release/build/*
+            !app/src-tauri/target/**/release/build/practice-exam*
+      # The CLI negative test exercises the missing-WebKitWebDriver path.
+      - name: Test the smoke client before installing native drivers
+        run: node --test desktop-smoke/*.test.mjs
+      - &linux
+        name: Install WebKitGTK, WebDriver and packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            librsvg2-dev libssl-dev patchelf file wget curl squashfs-tools \
+            libarchive-tools binutils webkit2gtk-driver xvfb xauth dbus-x11 xdotool fonts-dejavu-core
+      - &install
+        run: pnpm install --frozen-lockfile
+      - &tests
+        name: Validate the workflow and verification helpers
+        run: node --test scripts/desktop-ci/*.test.mjs
+      - name: Check negative fixtures and lockfile drift
+        run: |
+          sudo apt-get install -y --no-install-recommends clang lld llvm
+          export PATH="$(llvm-config --bindir):$PATH"
+          node --test scripts/check-*.test.mjs scripts/native-inventory*.test.mjs
+          pnpm desktop:check-locks
+      - &dev
+        run: pnpm desktop:dev-build
+      - name: Test shell hooks and scan the development executable
+        run: |
+          cargo test --locked --release --manifest-path src-tauri/Cargo.toml
+          node scripts/check-no-python.mjs --native src-tauri/target/release/practice-exam
+      - &driver-cache
+        if: runner.os != 'macOS'
+        id: driver
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/desktop-driver/bin
+          key: tauri-driver-${{ runner.os }}-${{ runner.arch }}-${{ env.TAURI_DRIVER_VERSION }}
+      - &driver-install
+        name: Install the test driver
+        if: runner.os != 'macOS' && steps.driver.outputs.cache-hit != 'true'
+        run: cargo install --locked --root "$RUNNER_TEMP/desktop-driver" --version "=$TAURI_DRIVER_VERSION" tauri-driver
+      - &driver-path
+        if: runner.os != 'macOS'
+        run: echo "$RUNNER_TEMP/desktop-driver/bin" >> "$GITHUB_PATH"
+      - name: Smoke the development build with WebKitGTK
+        run: |
+          mkdir -p "$RUNNER_TEMP/smoke"
+          xvfb-run -a -s '-screen 0 1920x1080x24' dbus-run-session -- \
+            node desktop-smoke/smoke.mjs --report "$RUNNER_TEMP/smoke/report.json" \
+            --artifacts-dir "$RUNNER_TEMP/smoke" 2>&1 | tee "$RUNNER_TEMP/smoke/smoke.log"
+          node scripts/desktop-ci/check-smoke.mjs "$RUNNER_TEMP/smoke/report.json"
+      - &smoke-evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desktop-smoke-${{ github.sha }}-${{ runner.os }}-${{ runner.arch }}
+          path: ${{ runner.temp }}/smoke/
+          if-no-files-found: error
+          retention-days: 14
+
+  desktop-smoke-windows:
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    # Remove after ten consecutive successful Windows smoke runs on main (ADR 0002 §7).
+    continue-on-error: true
+    timeout-minutes: 50
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *pins
+      - *store
+      - *rust
+      - *install
+      - *dev
+      - *driver-cache
+      - *driver-install
+      - *driver-path
+      - &edge
+        name: Match msedgedriver to the installed Evergreen WebView2
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/desktop-ci/edge-driver.ps1
+      - name: Smoke the development build with WebView2 on a fresh runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/smoke"
+          node desktop-smoke/smoke.mjs --shared-profile --app src-tauri/target/release/practice-exam.exe \
+            --report "$RUNNER_TEMP/smoke/report.json" --artifacts-dir "$RUNNER_TEMP/smoke" \
+            2>&1 | tee "$RUNNER_TEMP/smoke/smoke.log"
+      - *smoke-evidence
+
+  desktop-bundle:
+    needs: changes
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.bundle == 'true') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            arch: x86_64
+          - os: macos-latest
+            arch: universal
+          - os: windows-latest
+            arch: x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *pins
+      - *store
+      - *rust
+      - *linux
+      - *install
+      - *tests
+      - name: Type-check the macOS launch probe
+        if: runner.os == 'macOS'
+        run: xcrun swiftc -typecheck scripts/desktop-ci/mac-launch.swift
+      - name: Cache Tauri bundler downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ steps.pins.outputs.tools }}
+          key: tauri-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('app/pnpm-lock.yaml', 'app/src-tauri/Cargo.lock') }}
+      - name: Generate Rust notices for this installer
+        run: node scripts/desktop-ci/bundles.mjs notices
+      - name: Build clean release content and native installers
+        id: package
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: pnpm desktop:build
+      - name: Record downloaded tool hashes including the continuous AppImage tooling
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.package.outcome != 'skipped' }}
+        run: node scripts/desktop-ci/bundles.mjs tools
+      # These tools are for installed-app testing only. They never enter the build.
+      - *driver-cache
+      - *driver-install
+      - *driver-path
+      - *edge
+      - name: Locate the PE inspector and NSIS extractor
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($tool in 'LLVM\bin\llvm-readobj.exe', '7-Zip\7z.exe') {
+            $file = Get-Item (Join-Path $env:ProgramFiles $tool) -ErrorAction Stop
+            $file.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          }
+      - name: Check contents, inventory, installed trees and actual release launches
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a -s '-screen 0 1920x1080x24' dbus-run-session -- node scripts/desktop-ci/bundles.mjs verify
+          else
+            node scripts/desktop-ci/bundles.mjs verify
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: desktop-diagnostics-${{ github.sha }}-${{ runner.os }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/desktop/evidence/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload only verified packages and their evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desktop-${{ github.sha }}-${{ runner.os }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/desktop/
+          if-no-files-found: error
