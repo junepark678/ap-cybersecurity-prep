@@ -62,6 +62,6 @@ fingerprint:
 scenario: survey-alert-replay
 artifacts: ["log"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.alert-cutoff
 bank: exam
