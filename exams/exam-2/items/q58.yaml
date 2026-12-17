@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-2-q58
+exam: exam-2
+number: 58
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.C
+ek: [5.6.C.1, 5.6.C.2]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Transfer log and notices for event 62 on the same clock"
+      rows:
+        - n: 1
+          text: "Oct 11 09:12:00 reed-store file: event=62 transfer began"
+        - n: 2
+          text: "Oct 11 09:12:04 reed-store monitor: automated alert delivered event=62 event_time=09:12:00"
+        - n: 3
+          text: "Oct 11 09:16:00 reed-store file: event=62 transfer ended"
+        - n: 4
+          text: "Oct 11 11:30:00 reed-store review: scheduled review began"
+        - n: 5
+          text: "Oct 11 11:32:00 reed-store review: report delivered event=62 event_time=09:12:00"
+stem:
+  - type: paragraph
+    text: >-
+      Reedmarsh Storage wants a warning while a transfer can still be interrupted. Which
+      assessment best describes the opportunity each notice gave the staff?
+options:
+  A:
+    - type: paragraph
+      text: "Both gave time to act because each carries the start time."
+  B:
+    - type: paragraph
+      text: "The alert arrived in time, but the report came too late."
+  C:
+    - type: paragraph
+      text: "The report gave more time because its event time precedes alert delivery."
+  D:
+    - type: paragraph
+      text: "Both came too late because the transfer had already begun."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    Both notices describe the same start time, but the team could act on a notice only after
+    receiving it.
+option_evidence:
+  A: "The common event time is the transfer start, separate from delivery."
+  B: "The alert arrived at 09:12:04 before completion. The report arrived at 11:32:00."
+  C: "The report refers back to the earlier start but was delivered after the transfer."
+  D: "There were nearly four minutes left when the alert arrived."
+misconception_tags:
+  - event-time-as-delivery
+  - retrospective-time-advantage
+  - start-as-intervention-deadline
+explanation:
+  - type: paragraph
+    text: >-
+      The automated alert reached staff four seconds after the transfer began. It was still
+      possible to interrupt the transfer before 09:16. The scheduled review began at 11:30,
+      and its report arrived two minutes later. The repeated 09:12 time identifies the
+      original event. It gives neither notice an earlier delivery time.
+difficulty: medium
+est_seconds: 76
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: live-and-late-alerts
+  evidence_kind: log-line
+  direction: forward
+scenario: automated-transfer-warning
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

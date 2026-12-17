@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-1-q58
+exam: exam-1
+number: 58
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.B
+ek: [5.6.B.3]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Elmloop Transit has separate monitoring duties for two regulated data classes. For
+      passenger records it must track reads and exports. For payment records it must track
+      exports and edits. Current monitoring tracks passenger reads and edits plus payment
+      reads and exports.
+  - type: paragraph
+    text: >-
+      Each new monitor covers one action for one class. Existing coverage will stay in
+      place. Which two additions best meet the duties with capacity for two new monitors?
+options:
+  A:
+    - type: paragraph
+      text: "Track passenger reads and payment edits."
+  B:
+    - type: paragraph
+      text: "Track passenger exports and payment exports."
+  C:
+    - type: paragraph
+      text: "Track passenger exports and payment edits."
+  D:
+    - type: paragraph
+      text: "Track passenger edits and payment reads."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    Monitoring exports across both classes covers the passenger gap, but duplicates the
+    payment export monitor and leaves edits uncovered.
+option_evidence:
+  A: "Passenger reads are covered, leaving passenger exports untracked."
+  B: "Payment exports are covered, leaving payment edits untracked."
+  C: "The two additions cover the missing action for each class."
+  D: "Both actions are already recorded and neither gap closes."
+misconception_tags:
+  - duplicate-read-coverage
+  - same-rule-for-both-classes
+  - incidental-coverage-as-duty
+explanation:
+  - type: paragraph
+    text: >-
+      Passenger reads are already recorded, so the missing passenger action is export.
+      Payment exports are already recorded, so payment edits need the other monitor.
+      Repeating either existing check wastes one of the two openings. Passenger edits and
+      payment reads are also covered and fall outside the listed duties.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: monitoring-gaps-across-regulated-data-classes
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: rail-record-coverage
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

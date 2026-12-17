@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-1-q36
+exam: exam-1
+number: 36
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.A
+ek: [5.4.A.2, 5.4.A.4]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Inez Pike and Finn Amari each have a key pair. Inez sends a confidential lab note to
+      Finn using public-key encryption. Which key encrypts the note?
+options:
+  A:
+    - type: paragraph
+      text: "Inez's public key"
+  B:
+    - type: paragraph
+      text: "Finn's public key"
+  C:
+    - type: paragraph
+      text: "Finn's private key"
+  D:
+    - type: paragraph
+      text: "Inez's private key"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Inez’s public key addresses a message to Inez."
+  B: "Finn’s public key pairs with the private key Finn holds."
+  C: "Finn needs his private key for recovery."
+  D: "Inez’s private key belongs to the sender’s pair."
+misconception_tags:
+  - sender-as-recipient
+  - recovery-key-for-encryption
+  - sender-secret-for-confidentiality
+explanation:
+  - type: paragraph
+    text: >-
+      The sender uses Finn’s public key so that Finn can recover the note with his matching
+      private key. That private key stays with Finn. Inez’s public key would direct a
+      confidential message to Inez, and her private key belongs to a different pair.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: public-encryption-role
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: confidential-lab-note
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: exam

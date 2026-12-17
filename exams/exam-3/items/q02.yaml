@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q02
+exam: exam-3
+number: 2
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.C
+ek: [5.4.C.1]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Celgrove Studio groups its security tools by the kind of protection they use. Which
+      entry correctly lists two families of asymmetric cryptography?
+options:
+  A:
+    - type: paragraph
+      text: "Group RSA with elliptic curve cryptography."
+  B:
+    - type: paragraph
+      text: "Group AES with elliptic curve cryptography."
+  C:
+    - type: paragraph
+      text: "Group RSA with the SHA-256 algorithm."
+  D:
+    - type: paragraph
+      text: "Group AES with the SHA-256 algorithm."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "RSA and elliptic curve cryptography are both asymmetric."
+  B: "AES is symmetric even though elliptic curve cryptography is asymmetric."
+  C: "SHA-256 is a hash function, paired here with RSA."
+  D: "The pair consists of a symmetric cipher and a hash function."
+misconception_tags:
+  - aes-as-asymmetric
+  - hash-as-asymmetric
+  - mixed-functions-as-key-families
+explanation:
+  - type: paragraph
+    text: >-
+      RSA and elliptic curve cryptography belong together in the asymmetric group. AES
+      belongs in the symmetric group, so pairing it with elliptic curve cryptography or
+      SHA-256 is incorrect. SHA-256 is a hash function, which also rules out the pairing
+      with RSA.
+difficulty: easy
+est_seconds: 36
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: asymmetric-family-recognition
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: studio-cryptography-index
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

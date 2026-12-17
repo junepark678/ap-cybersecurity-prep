@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-4-q12
+exam: exam-4
+number: 12
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.B
+ek: [5.6.B.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Lowbell Ferry can add continuous monitoring to one of four files at the same cost. The
+      files are equally accessible. A wrong entry in the sailing clearance list could halt
+      departures. Staff can quickly rebuild the brochure index, menu and photo catalog
+      without interrupting service. The index is largest, the menu changes most often and
+      the catalog is oldest. Which choice best reflects the need for closer monitoring?
+options:
+  A:
+    - type: paragraph
+      text: "The clearance list because service depends on its accuracy"
+  B:
+    - type: paragraph
+      text: "The brochure index because it takes up the most storage space"
+  C:
+    - type: paragraph
+      text: "The menu because it has the highest rate of routine edits"
+  D:
+    - type: paragraph
+      text: "The photo catalog because it is the oldest of the four files"
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    A busy file may merit attention, but routine menu edits carry less consequence here than
+    a mistaken clearance.
+option_evidence:
+  A: "An error here can halt departures."
+  B: "The largest file can be rebuilt without interrupting service."
+  C: "Frequent edits are routine and a replacement menu is easy to produce."
+  D: "Age does not outweigh the stated ability to rebuild the catalog."
+misconception_tags:
+  - size-as-criticality
+  - edit-rate-as-impact
+  - age-as-criticality
+explanation:
+  - type: paragraph
+    text: >-
+      The clearance list warrants the extra attention because an incorrect entry could halt
+      sailings. The brochure index is larger, the menu changes more often and the photo
+      catalog is older. Each of those three can be rebuilt without interrupting service.
+      With costs and access equal, the service impact decides the choice.
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: closer-monitoring-for-critical-data
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: ferry-file-priority
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

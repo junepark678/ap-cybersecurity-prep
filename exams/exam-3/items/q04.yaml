@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-3-q04
+exam: exam-3
+number: 4
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.A
+ek: [5.5.A.1, 5.5.A.3]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Built-in settings on a new installation"
+      columns: ["Profile", "Sign-in to play", "Sharing by public link"]
+      rows:
+        - ["Pine", "Required", "Enabled"]
+        - ["Birch", "Optional", "Disabled"]
+        - ["Oak", "Required", "Disabled"]
+        - ["Maple", "Optional", "Enabled"]
+stem:
+  - type: paragraph
+    text: >-
+      Highreed Conservatory needs two safeguards for rehearsal recordings. Listeners must
+      sign in, and staff must be unable to create public links. Administrators can adjust
+      settings after installation, but a class may record before then. Which installation
+      plan best protects that class from the start?
+options:
+  A:
+    - type: paragraph
+      text: "Use the Pine defaults at installation."
+  B:
+    - type: paragraph
+      text: "Use the Birch defaults at installation."
+  C:
+    - type: paragraph
+      text: "Use the Oak defaults at installation."
+  D:
+    - type: paragraph
+      text: "Use the Maple defaults at installation."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    Birch prevents public sharing immediately, but a listener could still play a recording
+    without signing in.
+option_evidence:
+  A: "Pine requires sign-in but starts with public links enabled."
+  B: "Birch disables public links but lets listeners skip sign-in."
+  C: "Oak requires sign-in and disables public links at installation."
+  D: "Maple permits both public links and playback without signing in."
+misconception_tags:
+  - authentication-as-sharing-control
+  - link-block-as-authentication
+  - deferred-hardening
+explanation:
+  - type: paragraph
+    text: >-
+      The class may record before an administrator makes changes. Oak starts with both
+      safeguards active. Pine still allows staff to create public links, and Birch leaves
+      sign-in optional. Maple leaves both gaps open. The ability to change these settings
+      later would leave the first recording exposed.
+difficulty: medium
+est_seconds: 69
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: protective-initial-settings
+  evidence_kind: config-setting
+  direction: remedy
+scenario: rehearsal-recording-defaults
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

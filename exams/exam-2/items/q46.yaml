@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-2-q46
+exam: exam-2
+number: 46
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.D
+ek: [5.6.D.3]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "SHA-256 comparison for a release package"
+      columns: ["File", "Approved digest start", "Current digest start"]
+      rows:
+        - ["moisture.log", "34fc92ba", "34fc92ba"]
+        - ["glaze.png", "f7a9bc34", "f7a8bc34"]
+        - ["spoke.csv", "34fc28ab", "34fc28ab"]
+        - ["stockroom.pdf", "f7a8cb43", "f7a8cb43"]
+stem:
+  - type: paragraph
+    text: >-
+      The table shows the first eight characters of each digest. For each file, the
+      remaining characters match its approved digest. Which file shows evidence of a change
+      since approval?
+options:
+  A:
+    - type: paragraph
+      text: "moisture.log"
+  B:
+    - type: paragraph
+      text: "glaze.png"
+  C:
+    - type: paragraph
+      text: "spoke.csv"
+  D:
+    - type: paragraph
+      text: "stockroom.pdf"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The two moisture.log entries both begin 34fc92ba."
+  B: "The fourth character differs between f7a9bc34 and f7a8bc34."
+  C: "The two spoke.csv entries both begin 34fc28ab."
+  D: "The two stockroom.pdf entries both begin f7a8cb43."
+misconception_tags:
+  - compare-across-files
+  - transpose-digest-characters
+  - similar-prefix-confusion
+explanation:
+  - type: paragraph
+    text: >-
+      Read across each row. For glaze.png the fourth character changed from 9 to 8, evidence
+      that the contents changed. For moisture.log, spoke.csv and stockroom.pdf the displayed
+      characters match and the remaining characters are known to agree. Similarities between
+      different files do not enter this check.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: modified-release-file
+  evidence_kind: table-row
+  direction: forward
+scenario: release-copy-integrity
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam
