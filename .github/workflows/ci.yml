@@ -1,0 +1,69 @@
+name: Core CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'cand/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@v5.4.1
+        with:
+          enable-cache: true
+      - name: Set up and check content
+        id: checks
+        shell: bash
+        run: |
+          set +e
+          make setup > check.log 2>&1
+          setup_status=$?
+          if [ "$setup_status" -eq 0 ]; then
+            export PYTEST_ADDOPTS="${PYTEST_ADDOPTS:+$PYTEST_ADDOPTS }--junitxml=junit.xml"
+            make check >> check.log 2>&1
+            check_status=$?
+          else
+            check_status=$setup_status
+          fi
+          cat check.log
+          {
+            printf 'make setup: %s\n' "$setup_status"
+            printf 'make check: %s\n' "$check_status"
+            printf '\nFull output:\n'
+            cat check.log
+          } > gate-summary.txt
+          exit "$check_status"
+      - name: Upload content check evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: content-checks-${{ github.sha }}
+          path: |
+            junit.xml
+            gate-summary.txt
+          if-no-files-found: warn
+
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@v5.4.1
+        with:
+          enable-cache: true
+      - name: Install guard dependencies
+        run: uv sync --locked
+      - name: Check clean-room guard
+        run: uv run apcy guard
