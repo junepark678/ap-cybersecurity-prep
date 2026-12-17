@@ -121,6 +121,8 @@
     --badge-size: 24px;                                        /* UI-CHOICE-05 */
     --badge-inset: 13px;                                       /* UI-CHOICE-05 */
     --choice-text-inset: 58px;                                 /* UI-CHOICE-05 */
+    --choice-text-end: 16px;                                   /* UI-CHOICE-01, DEC-32 (own design) */
+    --column-bottom: 56px;                                     /* UI-QCOL-06, DEC-32 (own design) */
     --foot-axis: 38px;                                         /* UI-FOOT-01 */
     --name-inset: 33px;                                        /* UI-FOOT-02 */
     --next-inset: 43px;                                        /* UI-FOOT-04 */

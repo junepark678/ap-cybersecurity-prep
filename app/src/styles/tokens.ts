@@ -151,6 +151,8 @@ export const TOKENS: Token[] = [
   { name: '--badge-size', value: px(24), ids: ['UI-CHOICE-05'], note: 'Choice letter badge' },
   { name: '--badge-inset', value: px(13), ids: ['UI-CHOICE-05'], note: 'Badge from the box edge' },
   { name: '--choice-text-inset', value: px(58), ids: ['UI-CHOICE-05'], note: 'Choice text from the box edge' },
+  { name: '--choice-text-end', value: px(16), ids: ['UI-CHOICE-01', 'DEC-32'], note: 'Choice text to the box right edge, where long text wraps', own: true },
+  { name: '--column-bottom', value: px(56), ids: ['UI-QCOL-06', 'DEC-32'], note: 'Space under the last choice before the band ends (the column top space again)', own: true },
 
   // -------------------------------------------------------------------------------------------- footer
   { name: '--foot-axis', value: px(38), ids: ['UI-FOOT-01'], note: 'Footer centre line below its rule' },
