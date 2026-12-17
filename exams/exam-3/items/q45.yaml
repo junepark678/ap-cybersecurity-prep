@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-3-q45
+exam: exam-3
+number: 45
+set_id: exam-3-s04
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.2
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: Which explanation best evaluates the AI's export claim at the moment staff see the alert?
+options:
+  A:
+  - type: paragraph
+    text: Staff can cancel both queued transfers, but the first draft has already left the company.
+  B:
+  - type: paragraph
+    text: Staff can prevent disclosure of the three drafts by canceling the remaining queue.
+  C:
+  - type: paragraph
+    text: Staff can document the first loss, but the queued drafts are already beyond recall.
+  D:
+  - type: paragraph
+    text: Staff can wait for a later review because the alert has suspended the queued transfers.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Canceling queued work protects two drafts but cannot undo the completed delivery.
+option_evidence:
+  A: The queued drafts are still cancelable while a completed delivery has already exposed one.
+  B: Canceling queued work protects two drafts but cannot undo the completed delivery.
+  C: The memo explicitly says staff can still cancel the pending transfers.
+  D: The alert informs staff without suspending delivery.
+misconception_tags:
+- full-recovery-assumed
+- late-means-useless
+- alert-as-containment
+explanation:
+- type: paragraph
+  text: Prompt review gives staff time to cancel two queued transfers. Canceling them cannot
+    undo the first disclosure. Treating the entire batch as lost overlooks the pending work,
+    and waiting risks further loss because the alert itself has not stopped the queue.
+difficulty: medium
+est_seconds: 67
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: immediate-review-benefit
+  evidence_kind: message-body
+  direction: consequence
+scenario: glassmoth-triage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

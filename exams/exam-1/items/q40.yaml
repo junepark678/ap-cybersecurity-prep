@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-1-q40
+exam: exam-1
+number: 40
+set_id: exam-1-s04
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.1
+- 2.2.C.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-1-s04
+stem:
+- type: paragraph
+  text: Which entry best records the risk of unauthorized disclosure under the conditions found
+    during the inspection?
+options:
+  A:
+  - type: paragraph
+    text: Low likelihood, severe impact, moderate risk. A catalog login limits who can see the
+      deeds.
+  B:
+  - type: paragraph
+    text: High likelihood, minor impact, low risk. The exposed property is replaceable scanning
+      equipment.
+  C:
+  - type: paragraph
+    text: High likelihood, severe impact, high risk. Visitors can read confidential deeds without
+      signing in.
+  D:
+  - type: paragraph
+    text: Low likelihood, severe impact, moderate risk. Reading a deed requires taking it from
+      the vault.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Severe impact is supported, but routine access to open pages allows reading them in place.
+option_evidence:
+  A: The login protects a catalog while the same information is open on paper.
+  B: Damage from disclosure concerns deed owners even if equipment is inexpensive.
+  C: Routine unsupervised access to open deeds bypasses the digital check and exposes owners
+    to serious harm.
+  D: Severe impact is supported, but routine access to open pages allows reading them in place.
+misconception_tags:
+- digital-login-covers-paper
+- low-value-scanner
+- reading-requires-removal
+explanation:
+- type: paragraph
+  text: Visitors routinely reach open deeds without supervision. Reading the paper bypasses
+    the login and requires no removal, so exposure is likely. The harm is disclosure of confidential
+    information regardless of the scanner's price. Likely access and serious harm support a
+    high rating.
+difficulty: hard
+est_seconds: 87
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: open-records-room-rating
+  evidence_kind: message-body
+  direction: forward
+scenario: barrowmere-facilities
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

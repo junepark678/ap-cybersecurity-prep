@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-2-q18
+exam: exam-2
+number: 18
+set_id: exam-2-s01
+unit: '4'
+topic: '4.3'
+lo: 4.3.A
+ek:
+- 4.3.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-2-s01
+stem:
+- type: paragraph
+  text: Which protective measure does the booth rule illustrate?
+options:
+  A:
+  - type: paragraph
+    text: A software approval policy limiting which programs staff install
+  B:
+  - type: paragraph
+    text: An account policy limiting which employees can sign in
+  C:
+  - type: paragraph
+    text: A backup policy limiting which recordings staff can archive
+  D:
+  - type: paragraph
+    text: An acceptable use policy limiting which devices staff connect
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The rule covers equipment, with no installation requirement.
+  B: The rule distinguishes devices without naming permitted account holders.
+  C: The rule says nothing about retaining or archiving recordings.
+  D: Allowing station headphones and barring personal drives sets terms for using peripherals.
+misconception_tags:
+- installation-as-peripheral
+- device-policy-as-login-policy
+- external-storage-as-backup
+explanation:
+- type: paragraph
+  text: Acceptable use rules can allow some peripherals and bar others on a work computer. The
+    distinction here is between headphones and personal storage. It concerns neither software
+    installation nor who may sign in or which recordings to archive.
+difficulty: easy
+est_seconds: 39
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: peripheral-use-policy
+  evidence_kind: policy-clause
+  direction: forward
+scenario: oatspire-media
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

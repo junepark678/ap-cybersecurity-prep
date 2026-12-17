@@ -1,0 +1,32 @@
+schema_version: 1
+id: exam-5-s03
+exam: exam-5
+title: Rivermint Dispatch sign-in report
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Driver report
+  body:
+  - type: paragraph
+    text: A driver followed a link and submitted a username and password to a page resembling
+      the courier portal. The page belonged to an outsider. No download occurred.
+- type: excerpt
+  title: Enrollment policy
+  body:
+  - type: paragraph
+    text: Public profiles show each driver's team and birth month. New accounts should resist
+      guesses based on those profiles and use two different kinds of proof.
+- type: excerpt
+  title: Existing account review
+  body:
+  - type: paragraph
+    text: A nonmanager's dispatch account still uses a password alone. Its password is known to
+      an outsider who can reach the service. The account can change delivery routes and read
+      addresses. Managers alone can approve refunds. Rerouting a van can delay a full day's
+      deliveries.
+- type: excerpt
+  title: Two notices
+  body:
+  - type: paragraph
+    text: One offer says just three training places remain. Another says drivers who miss Friday's
+      deadline will lose their parking permits.

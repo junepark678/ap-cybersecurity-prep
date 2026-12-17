@@ -1,0 +1,19 @@
+schema_version: 1
+id: exam-1-s01
+exam: exam-1
+title: Elmloop Transit callback memo
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Calls about the shift list
+  body:
+  - type: paragraph
+    text: One caller asked for the private roster and added, “Refuse and you could lose your
+      paid shifts.” Another said, “I am your supervisor. Sending me the list is a direct order.”
+- type: excerpt
+  title: Callback rule
+  body:
+  - type: paragraph
+    text: A copied voice can sound like a colleague. Before releasing a roster by phone, call
+      the supervisor at the number on file and require proof known to the two of you alone.
+      You arranged a private phrase together last week.
