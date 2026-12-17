@@ -1,7 +1,7 @@
 import { annotationScope, type AnnotationStore } from '../../annotations';
 import { ratioOf } from '../../components/split';
 import type { ContentBlock } from '../../content/types';
-import type { EngineState, QuestionPackage } from '../../engine';
+import { partLetters, type EngineState, type QuestionPackage } from '../../engine';
 import { t } from '../../text/catalogue';
 
 /** The tab that stacks every source in package order (DEC-55). Source ids are `S<n>`, so this never collides. */
@@ -47,24 +47,21 @@ export interface WorkspaceContent {
 const blocksOf = (list: unknown) => list as readonly ContentBlock[];
 
 /**
- * The sources and lettered parts of Section II, from the question package alone. Parts are grouped by letter in the
- * order the package lists them, which is the order the engine keys its responses in, so a part's position is the
- * engine's working index (`goToQuestion`).
+ * The sources and lettered parts of Section II. The package defines the working indices, even when a restored
+ * response object lists its keys in a different order.
  */
 export function workspaceContent(questions: QuestionPackage): WorkspaceContent {
   const sources = questions.section2.sources.map((source, index): SourceView => ({
     id: source.id, number: index + 1, name: t('sourceName', { number: index + 1, title: source.title }),
     blocks: blocksOf(source.blocks), annotationKey: annotationScope.source(source.id), scope: `source-${source.id}`,
   }));
-  const parts: PartView[] = [];
-  for (const prompt of questions.section2.parts) {
-    let part = parts.find(entry => entry.letter === prompt.part);
-    if (!part) parts.push(part = { letter: prompt.part, index: parts.length, prompts: [] });
-    part.prompts.push({
-      sub: prompt.sub, blocks: blocksOf(prompt.prompt), annotationKey: annotationScope.prompt(prompt.part, prompt.sub),
-      scope: `prompt-${prompt.part}${prompt.sub ? `-${prompt.sub}` : ''}`,
-    });
-  }
+  const parts = partLetters(questions).map((letter, index): PartView => ({
+    letter, index,
+    prompts: questions.section2.parts.filter(prompt => prompt.part === letter).map(prompt => ({
+      sub: prompt.sub, blocks: blocksOf(prompt.prompt), annotationKey: annotationScope.prompt(letter, prompt.sub),
+      scope: `prompt-${letter}${prompt.sub ? `-${prompt.sub}` : ''}`,
+    })),
+  }));
   return { exam: questions.exam, sources, parts };
 }
 

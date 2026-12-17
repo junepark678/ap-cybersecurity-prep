@@ -1,4 +1,4 @@
-import type { EngineState, QuestionPackage, SectionId } from '../../engine';
+import { partLetters, type EngineState, type QuestionPackage, type SectionId } from '../../engine';
 import { t, text } from '../../text/catalogue';
 import { timerModel, type TimerModel } from './timer-model';
 
@@ -49,8 +49,7 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
     return { ...base, position: null, review: true, back: true, next: timing === 'untimed' || allowEarlyEnd };
   }
   if (id === 'II') {
-    // The engine keeps one response per part letter, in package order; its working index is the current part.
-    const letters = Object.keys(attempt.responses);
+    const letters = partLetters(questions);
     const part = letters[phase.index] ?? letters[0];
     const position = { number: phase.index + 1, total: letters.length, label: t('partPosition', { part, last: letters[letters.length - 1] }) };
     return { ...base, position, review: false, back: phase.index > 0, next: true };

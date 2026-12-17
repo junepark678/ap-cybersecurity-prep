@@ -602,6 +602,172 @@ test.describe('the Section II workspace (#92, S8)', () => {
   });
 });
 
+test.describe('part identity across editing, reading and review (#92)', () => {
+  const laptop = { width: 1366, height: 768 };
+  const menuCell = (v: View, part: string) => v.menu.locator(`.QuestionCell[data-part="${part}"]`);
+  const tool = (v: View, part: string, fn: string) => v.editor(part).locator(`[data-function="${fn}"]`);
+  async function readPart(page: Page, v: View, delta: number, part: string) {
+    await v.right.hover();
+    await page.mouse.wheel(0, delta);
+    await expect(v.pill).toHaveText(`Part ${part} of E`);
+    await settled(v.right);
+  }
+
+  test('clicking B’s toolbar directs formatting and typing to B while A had focus', { tag: ['@DEC-56', '@DEC-59'] }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, laptop);
+    await v.box('A').click();
+    await page.keyboard.type('first');
+    await readPart(page, v, 570, 'B');
+    await expect(v.box('A')).toBeFocused();
+    await tool(v, 'B', 'bold').click();
+    await expect(v.box('B')).toBeFocused();
+    await page.keyboard.type('second');
+    await savedText(page, 'B').toBe('second');
+    const { responses } = (await stored(page)).attempt!;
+    expect(responses.A.paragraphs[0].runs).toEqual([{ text: 'first', marks: [] }]);
+    expect(responses.B.paragraphs[0].runs).toEqual([{ text: 'second', marks: ['bold'] }]);
+  });
+
+  test('clicking or typing in a still-focused box reclaims the current part after reading', { tag: ['@DEC-59'] }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, laptop);
+    await v.next.click();
+    await page.keyboard.type('my B');
+    await readPart(page, v, -100, 'A');
+    await expect(v.box('B')).toBeFocused();
+    await v.box('B').click();
+    await expect(v.pill).toHaveText('Part B of E');
+    await page.keyboard.press('End');
+    await readPart(page, v, -100, 'A');
+    await page.keyboard.type('++');
+    await savedText(page, 'B').toBe('my B++');
+    const record = await stored(page);
+    expect(record.phase).toMatchObject({ index: 1 });
+    expect(record.attempt!.sections.II.index).toBe(1);
+    await v.next.click();
+    await expect(v.box('C')).toBeFocused();
+  });
+
+  test('paste permission arriving after Next changes neither the previous response nor focus', { tag: ['@DEC-63', '@DEC-59'] }, async ({ page, appUrl }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: {
+        readText: () => new Promise<string>(resolve => {
+          window.addEventListener('allow-paste', () => resolve('late'), { once: true });
+          document.body.dataset.pastePending = 'true';
+        }),
+      } });
+    });
+    const v = await open(page, appUrl, laptop);
+    await v.box('A').click();
+    await page.keyboard.type('old');
+    await tool(v, 'A', 'paste').click();
+    await expect(page.locator('body')).toHaveAttribute('data-paste-pending', 'true');
+    await v.next.click();
+    await page.keyboard.type('new');
+    await page.evaluate(() => window.dispatchEvent(new Event('allow-paste')));
+    await page.keyboard.type('!');
+    await expect(v.box('B')).toBeFocused();
+    await savedText(page, 'B').toBe('new!');
+    expect(plain((await stored(page)).attempt!.responses.A)).toBe('old');
+    await expect(v.box('A')).toHaveText('old');
+  });
+
+  test('the parts menu keeps Tab clear of the editor it covers and Escape returns to the pill', { tag: ['@DEC-43', '@DEC-59'] }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, { width: 960, height: 540 });
+    await v.pill.press('Enter');
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('five');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await expect(menuCell(v, 'E')).toBeFocused();
+    for (const key of ['Shift+Tab', 'Tab']) {
+      for (let i = 0; i < 3; i++) {
+        await page.keyboard.press(key);
+        await expect(v.menu.locator(':focus')).toHaveCount(1);
+      }
+      await expect(menuCell(v, 'E')).toBeFocused();
+    }
+    await page.keyboard.type('x');
+    await expect(v.box('E')).toHaveText('five');
+    await page.keyboard.press('Escape');
+    await expect(v.menu).toHaveCount(0);
+    await expect(v.pill).toBeFocused();
+  });
+
+  test('a review letter restores the caret and pane position inside a long response', { tag: ['@DEC-55', '@DEC-60'] }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, laptop);
+    await v.pill.click();
+    await menuCell(v, 'D').click();
+    const prefix = 'First line. '.repeat(250);
+    await page.keyboard.insertText(prefix);
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('alpha beta');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    const before = await settled(v.right);
+    expect((await measure(v.box('D'))).y).toBeLessThan((await measure(v.right)).y);
+    await v.pill.click();
+    await v.menu.getByRole('button', { name: text.goToReview }).click();
+    await v.reviewCell('D').press('Enter');
+    await expect(v.box('D')).toBeFocused();
+    close(await settled(v.right), before, 'right pane after review');
+    await page.keyboard.type('|');
+    await savedText(page, 'D').toBe(prefix + '\nalpha be|ta');
+  });
+
+  test('a reload reveals the saved part and its answer', { tag: ['@DEC-58', '@DEC-59'] }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, laptop);
+    await v.pill.click();
+    await menuCell(v, 'D').click();
+    await page.keyboard.type('saved');
+    await page.reload();
+    await expect(v.pill).toHaveText('Part D of E');
+    await expect(v.box('D')).toHaveText('saved');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(v.box('D')).toBeInViewport();
+    await expect(v.heading('D')).toBeInViewport();
+  });
+
+  test('narrowing the split keeps the selected source tab in view', { tag: ['@DEC-55'] }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl);
+    await v.tabs.first().press('End');
+    const last = v.tabs.last();
+    await expect(last).toHaveAttribute('aria-selected', 'true');
+    await divideAt(v, 30);
+    await expect(last).toBeInViewport({ ratio: 0.99 });
+    await expect(v.divider).toBeFocused();
+  });
+
+  test('restored response key order cannot reorder parts, answers or jump destinations', { tag: ['@DEC-59', '@DEC-60'] }, async ({ page, appUrl }) => {
+    const record = sittingRecord({ id: ID, section: 'II' });
+    record.attempt!.responses = Object.fromEntries(Object.entries(record.attempt!.responses).reverse());
+    await seedSitting(page, record);
+    await page.goto(appUrl);
+    const v = view(page);
+    await expect(v.pill).toHaveText('Part A of E');
+    await v.next.click();
+    await expect(v.box('B')).toBeFocused();
+    await page.keyboard.type('for B');
+    await savedText(page, 'B').toBe('for B');
+    await v.pill.click();
+    await expect(v.menu.locator('.QuestionCell')).toHaveText([...LETTERS]);
+    await expect(menuCell(v, 'B')).toHaveAttribute('aria-current', 'location');
+    await menuCell(v, 'D').click();
+    await expect(v.box('D')).toBeFocused();
+    await expect(v.pill).toHaveText('Part D of E');
+    await v.pill.click();
+    await v.menu.getByRole('button', { name: text.goToReview }).click();
+    await expect(v.review.locator('.QuestionCell')).toHaveText([...LETTERS]);
+    await expect(v.reviewCell('B')).toHaveClass(/QuestionCell--answered/);
+    await expect(v.reviewCell('D')).toHaveClass(/QuestionCell--blank/);
+    await v.reviewCell('B').click();
+    await expect(v.box('B')).toBeFocused();
+    await expect(v.pill).toHaveText('Part B of E');
+    await v.back.click();
+    await expect(v.box('A')).toBeFocused();
+  });
+});
+
 test.describe('the Section II review page (#92, S9)', () => {
   test('S9 lists the five letters, flags only empty parts and returns to a part\'s editor', {
     tag: ['@DEC-60', '@DEC-61', '@DEC-44', '@DEC-46', '@UI-REVIEW-02', '@DEC-54', '@DEC-55'],

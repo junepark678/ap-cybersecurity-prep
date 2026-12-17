@@ -8,7 +8,7 @@ export type * from './types';
 export { choiceCommand } from './commands';
 export { criterionId } from './criterion';
 export { displayComposite } from './scoring';
-export { isAnswered } from './validation';
+export { isAnswered, parts as partLetters } from './validation';
 
 // Only small clock and preference records are mutable in the draft. Edits
 // replace the affected branch, sharing the rest of the frozen trees.

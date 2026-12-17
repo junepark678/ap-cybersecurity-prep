@@ -44,9 +44,16 @@ function SourceTabs({ tabs, selected, controls, onSelect }: {
     const box = strip.current;
     const tab = box?.querySelector<HTMLElement>('[aria-selected="true"]');
     if (!box || !tab) return;
-    const [view, own] = [box.getBoundingClientRect(), tab.getBoundingClientRect()];
-    if (own.left < view.left) box.scrollLeft -= Math.ceil(view.left - own.left);
-    else if (own.right > view.right) box.scrollLeft += Math.ceil(own.right - view.right);
+    const reveal = () => {
+      const [view, own] = [box.getBoundingClientRect(), tab.getBoundingClientRect()];
+      if (own.left < view.left || own.width > view.width) box.scrollLeft += own.left - view.left;
+      else if (own.right > view.right) box.scrollLeft += Math.ceil(own.right - view.right);
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(box);
+    observer.observe(tab);
+    return () => observer.disconnect();
   }, [selected]);
   const onKeyDown = (event: KeyboardEvent) => {
     const key = (['ArrowLeft', 'ArrowRight', 'Home', 'End'] as const).find(name => isKey(event, name));
@@ -81,10 +88,11 @@ function SourcesColumn({ content, tab, annotations }: { content: WorkspaceConten
  * box labelled "Part A response" with the autosave caption and the toolbar. The box is the B3.5 editor, bound to the
  * engine's response for this letter; every edit is a `setResponse` (DEC-58).
  */
-function PartSection({ part, exam, annotations, engine, flush, saveStatus }: {
+function PartSection({ part, exam, annotations, engine, positions, flush, saveStatus }: {
   part: PartView; exam: string; annotations: AnnotationStore; engine: Engine; flush?: () => void; saveStatus: SaveState;
+  positions: WorkspaceView['positions'];
 }) {
-  const mount = useResponseEditor({ engine, part: part.letter, flush });
+  const mount = useResponseEditor({ engine, part: part.letter, positions, flush });
   const heading = `part-${part.letter}-heading`;
   return <section class="PartSection" data-part-section={part.letter} aria-labelledby={heading}>
     <h2 class="PartSection__heading" id={heading}>{t('partHeading', { part: part.letter })}</h2>
@@ -160,14 +168,19 @@ export function Workspace({ questions, view, lead, flush, saveStatus = null }: W
     const scroller = scrollerOf(root.current, 'right');
     if (!scroller) return undefined;
     scroller.scrollTop = view.right;
-    const jump = () => {
-      const letter = view.takeFocus();
-      const section = letter ? scroller.querySelector<HTMLElement>(`[data-part-section="${letter}"]`) : null;
-      if (!section) return;
+    const jump = (mounting = false) => {
+      const requested = view.takeFocus();
+      // A reload has no window offsets. Reveal the stored part without taking focus, leaving A's lead visible.
+      const letter = requested ?? (mounting && !view.rightPart && state?.index ? content.parts[state.index].letter : null);
+      if (!letter) return;
       scrolling.current = false;
-      scroller.scrollTop += section.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      // Returning to the same part from review keeps the precise offset, including deep inside a long response.
+      if (!mounting || view.rightPart !== letter) {
+        const section = scroller.querySelector<HTMLElement>(`[data-part-section="${letter}"]`);
+        if (section) scroller.scrollTop += section.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      }
+      if (requested) view.positions.get(letter)?.focus?.();
       view.right = scroller.scrollTop;
-      section.querySelector<HTMLElement>('.ResponseEditor__box [contenteditable]')?.focus({ preventScroll: true });
     };
     const onScroll = () => {
       view.right = scroller.scrollTop;
@@ -185,7 +198,7 @@ export function Workspace({ questions, view, lead, flush, saveStatus = null }: W
     scroller.addEventListener('touchstart', student, { passive: true });
     scroller.addEventListener('keydown', onKeyDown);
     scroller.addEventListener('pointerdown', onPointerDown);
-    jump();
+    jump(true);
     const off = view.subscribe(jump);
     return () => {
       off();
@@ -197,12 +210,18 @@ export function Workspace({ questions, view, lead, flush, saveStatus = null }: W
     };
   }, [view, content, ready]);
 
+  useLayoutEffect(() => {
+    if (state) view.rightPart = content.parts[state.index].letter;
+  }, [view, content, state?.index]);
+
   if (!state) return null;
   const select = (id: string) => { view.tab = id; setTab(id); };
   const tabs = sourceTabs(content);
   const tabLabel = tabs.find(entry => entry.id === tab)?.label ?? text.allSources;
-  // Focus in a part's editor or toolbar makes that part current (DEC-59).
-  const onFocusIn = (event: FocusEvent) => {
+  // Reading can change the current part while focus stays in a box. A click or renewed typing in that box
+  // has to reclaim the part even when the browser sends no new focus event (DEC-59). Use click so a new
+  // box receives focus before the navigation command flushes its selection.
+  const engage = (event: Event) => {
     const target = event.target as Element | null;
     if (!target?.closest('.ResponseEditor')) return;
     scrolling.current = false;
@@ -215,10 +234,11 @@ export function Workspace({ questions, view, lead, flush, saveStatus = null }: W
       {...panes(tab)} leftLabel={tabLabel} rightLabel={text.partsArea}
       leftHeader={<SourceTabs tabs={tabs} selected={tab} {...TAB_CONTROLS} onSelect={select} />}
       left={<SourcesColumn content={content} tab={tab} annotations={state.annotations} />}
-      right={<div class="PartsColumn" {...READING.prompts} onFocusIn={onFocusIn}>
+      right={<div class="PartsColumn" {...READING.prompts} onFocusIn={engage} onClick={engage}
+        onKeyDownCapture={engage} onBeforeInput={engage}>
         {lead}
         {content.parts.map(part => <PartSection key={part.letter} part={part} exam={content.exam} annotations={state.annotations}
-          engine={engine} flush={flush} saveStatus={saveStatus} />)}
+          engine={engine} positions={view.positions} flush={flush} saveStatus={saveStatus} />)}
       </div>} />
   </div>;
 }

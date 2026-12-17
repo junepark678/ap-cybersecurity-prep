@@ -1,4 +1,4 @@
-import { isAnswered, type EngineState, type QuestionPackage } from '../../engine';
+import { isAnswered, partLetters, type EngineState, type QuestionPackage } from '../../engine';
 import { t, text } from '../../text/catalogue';
 
 /** One numbered cell of the question grid (UI-NAV-07, DEC-42). The states combine freely on one cell. */
@@ -39,12 +39,12 @@ export const ROW_LENGTH = 10;
  * counts as answered only when its response holds a non-whitespace character, by the engine's own rule; there are no
  * Section II marks.
  */
-function partsModel(state: Readonly<EngineState>): NavigatorModel | null {
+function partsModel(state: Readonly<EngineState>, questions: QuestionPackage): NavigatorModel | null {
   const { phase, attempt } = state;
   if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review') || phase.section !== 'II') return null;
   const currentIndex = phase.kind === 'question' ? phase.index : null;
-  const cells = Object.entries(attempt.responses).map(([letter, doc], index) =>
-    ({ number: index + 1, letter, index, answered: isAnswered(doc), marked: false, current: index === currentIndex }));
+  const cells = partLetters(questions).map((letter, index) =>
+    ({ number: index + 1, letter, index, answered: isAnswered(attempt.responses[letter]), marked: false, current: index === currentIndex }));
   return { title: t('sectionParts', { section: text.sectionII }), parts: true, cells, currentIndex };
 }
 
@@ -55,7 +55,7 @@ function partsModel(state: Readonly<EngineState>): NavigatorModel | null {
 export function navigatorModel(state: Readonly<EngineState>, questions: QuestionPackage): NavigatorModel | null {
   const { phase, attempt } = state;
   if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review')) return null;
-  if (phase.section === 'II') return partsModel(state);
+  if (phase.section === 'II') return partsModel(state, questions);
   const currentIndex = phase.kind === 'question' ? phase.index : null;
   const cells = questions.section1.questions.map((question, index) => {
     const saved = attempt.questions[question.number];

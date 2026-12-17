@@ -154,7 +154,7 @@ describe('the editable box', () => {
     return { resolveRead: (text: string) => resolveRead(text), resolveWrite: () => resolveWrite(), writeText };
   }
 
-  it.each(['unchanged', 'moved', 'replaced', 'locked', 'destroyed'])('only cuts the copied selection after permission (%s)', async scenario => {
+  it.each(['unchanged', 'moved', 'replaced', 'blurred', 'locked', 'destroyed'])('only cuts the copied selection after permission (%s)', async scenario => {
     mount();
     editor.insertText('one two');
     editor.focus();
@@ -169,6 +169,7 @@ describe('the editable box', () => {
     expect(writeText).toHaveBeenCalledWith('two');
     if (scenario === 'moved') select(0, 3);
     if (scenario === 'replaced') editor.setDoc(formatted);
+    if (scenario === 'blurred') editor.dom.blur();
     if (scenario === 'locked') editor.setEditable(false);
     if (scenario === 'destroyed') editor.destroy();
     resolveWrite();
@@ -176,12 +177,13 @@ describe('the editable box', () => {
     expect(changes.map(responseText)).toEqual(scenario === 'unchanged' ? ['one two', 'one '] : ['one two']);
   });
 
-  it.each(['unchanged', 'edited', 'locked', 'reopened', 'destroyed'])('discards stale toolbar Paste results (%s)', async scenario => {
+  it.each(['unchanged', 'edited', 'refocused', 'locked', 'reopened', 'destroyed'])('discards stale toolbar Paste results (%s)', async scenario => {
     mount();
     editor.insertText('kept');
     const { resolveRead } = delayClipboard();
     const operation = editor.clipboard('paste');
     if (scenario === 'edited') editor.insertText('!');
+    if (scenario === 'refocused') { editor.dom.blur(); editor.focus(); }
     if (scenario === 'locked' || scenario === 'reopened') editor.setEditable(false);
     if (scenario === 'reopened') editor.setEditable(true);
     if (scenario === 'destroyed') editor.destroy();

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { QuestionPackage } from '../../engine';
 import { IconButton, Pill, Popover } from '../../components';
-import { isKey } from '../../components/focus';
+import { focusables, isKey } from '../../components/focus';
 import { useDispatch, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, NAVIGATOR_LEGEND, PARTS_LEGEND } from './Legend';
@@ -94,8 +94,17 @@ export function Navigator({ questions, onClose, onJump }: {
   }, [leave]);
 
   if (!model) return null;
+  // The parts menu can cover the last response. Keep Tab on its Close, grid and review controls until dismissed.
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (!model.parts || !isKey(event, 'Tab') || !root.current) return;
+    const items = focusables(root.current);
+    const first = items[0], last = items[items.length - 1];
+    if (event.target !== (event.shiftKey ? first : last)) return;
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  };
   return <Popover placement="above" class="Navigator__popover" label={model.title} onDismiss={() => leave(true)}>
-    <div ref={root} class="Navigator">
+    <div ref={root} class="Navigator" onKeyDown={onKeyDown}>
       <div class="Navigator__head">
         <h2 class="Navigator__title">{model.title}</h2>
         <span class="Navigator__close"><IconButton icon="close" size="close" label={text.close} onClick={() => leave(true)} /></span>

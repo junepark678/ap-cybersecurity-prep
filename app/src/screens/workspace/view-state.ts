@@ -1,3 +1,4 @@
+import type { ResponsePosition } from '../../shell/hooks/response-editor';
 import { ALL_SOURCES } from './model';
 
 /** Where one view of the left pane was scrolled: the pane itself and each wide table inside it, in order. */
@@ -14,8 +15,10 @@ export interface PaneOffsets { top: number; left: number; wide: number[] }
 export interface WorkspaceView {
   tab: string;
   readonly offsets: Map<string, PaneOffsets>;
-  /** The right pane's scrollTop. */
+  readonly positions: Map<string, ResponsePosition>;
+  /** The right pane's scrollTop and the part current when it was last shown. */
   right: number;
+  rightPart: string | null;
   /** Ask for `letter`'s editor to be scrolled to and focused. */
   requestFocus(letter: string): void;
   /** The pending request, cleared. */
@@ -29,7 +32,9 @@ export function createWorkspaceView(): WorkspaceView {
   return {
     tab: ALL_SOURCES,
     offsets: new Map(),
+    positions: new Map(),
     right: 0,
+    rightPart: null,
     requestFocus(letter) {
       pending = letter;
       for (const listener of [...listeners]) listener();

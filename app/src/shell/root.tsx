@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Command, Engine, QuestionPackage } from '../engine';
+import { partLetters, type Command, type Engine, type QuestionPackage } from '../engine';
 import { allowsNativeContextMenu } from '../components/focus';
 import { readCatalogue } from '../content/exam-catalogue';
 import { questionModel, QuestionScreen } from '../screens/question';
@@ -25,10 +25,10 @@ function useContextMenuPolicy() {
 }
 
 /** The letter of the Section II part the engine has open, or null anywhere else. */
-function openPart(engine: Engine): string | null {
+function openPart(engine: Engine, questions: QuestionPackage): string | null {
   const { phase, attempt } = engine.getState();
   if (!attempt || phase.kind !== 'question' || phase.section !== 'II') return null;
-  return Object.keys(attempt.responses)[phase.index] ?? null;
+  return partLetters(questions)[phase.index] ?? null;
 }
 
 /** A sitting opened without a storage status (tests drawing the screen alone): the caption keeps its usual text. */
@@ -146,7 +146,7 @@ export function SittingScreen({ questions, warningOnRestore = false, saveStatus 
   const onCommand = (command: Command) => {
     const result = dispatch(command);
     if (!result.ok || (command.type !== 'next' && command.type !== 'back')) return;
-    const part = openPart(engine);
+    const part = openPart(engine, questions);
     if (part) view.requestFocus(part);
   };
   const workspace = !!model?.position && model.section === 'II';
