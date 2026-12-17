@@ -39,7 +39,7 @@ async function dashShares(separator: Locator) {
       width: whole.width, height: whole.height,
       dashes: Array.from(element.querySelectorAll('rect'), rect => {
         const box = rect.getBoundingClientRect();
-        return { share: box.width / whole.width, offset: (box.left - whole.left) / whole.width, fill: getComputedStyle(rect).fill };
+        return { height: box.height, share: box.width / whole.width, offset: (box.left - whole.left) / whole.width, fill: getComputedStyle(rect).fill };
       }),
     };
   });
@@ -48,12 +48,14 @@ const rgb = (hex: string) => `rgb(${[1, 3, 5].map(index => Number.parseInt(hex.s
 
 /** Checks every dash of a separator against the R2 rhythm: n periods, each the same share of the width. */
 async function expectRhythm(separator: Locator, periods: number) {
-  const { width, dashes } = await dashShares(separator);
+  const { width, height, dashes } = await dashShares(separator);
+  await expectBox(separator.locator('.Separator__svg'), 'UI-SEP-01', { property: 'height' });
   const colours = SEPARATOR.colours.length;
   expect(dashes).toHaveLength(periods * colours);
   const span = PERIOD * periods;
   let offset = 0;
   for (const [index, dash] of dashes.entries()) {
+    expect(dash.height, `dash ${index} thickness`).toBeCloseTo(height, 2);
     const step = index % colours;
     // Within half a CSS pixel of the proportional position and length at this width.
     expect(Math.abs(dash.share - SEPARATOR.rhythm[step * 2] / span) * width, `dash ${index} length`).toBeLessThanOrEqual(0.5);
