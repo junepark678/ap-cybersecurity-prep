@@ -172,7 +172,11 @@ def check_firewall(record, inventory, prompts, models, hook):
     assert [r.number for r in rules] == [1, 2, 3, 4]
     assert rules[-1] == firewall.make_rule(4, "deny", "inbound", "ALL", "ALL", "ALL"), "fallback"
     assert [r.number for r in rules if r.matches(packet)] == [3, 4], "original matches"
-    assert firewall.evaluate(rules, packet).action == hook["expect"] == "allow"
+    verdict = firewall.evaluate(rules, packet)
+    assert verdict.action == hook["expect"] == "allow" and verdict.rule is not None
+    assert models["Bi"].startswith(f"Rule {verdict.rule.number} allows the request."), (
+        "model deciding rule"
+    )
     number, old, new = fields(
         r"In rule (\d+), replace the source ([\d./]+) with ([\d.]+/\d+)", models["Bii"]
     )
@@ -239,7 +243,10 @@ def check_signins(record, inventory, accounts, prompts, models):
     unusual = [n for n in accepted if attempts[n][1] not in usual]
     assert unusual == [9], "unusual success"
     user, origin, _ = attempts[unusual[0]]
-    assert (user, origin) == ("koren", "10.52.60.37") and origin in models["Cii"]
+    assert (user, origin) == ("koren", "10.52.60.37")
+    assert models["Cii"].startswith(f"S4 row {unusual[0]} accepts {user} from {origin}."), (
+        "model success row"
+    )
     assert attempts[2][0] == user and attempts[2][1] in usual
     assert attempts[11][:2] == attempts[12][:2] and attempts[11][2] == "wrong password"
     assert accepted == [1, 2, 3, 4, 9, 10, 12, 13]
@@ -323,6 +330,9 @@ def check_files(record, inventory, register, accounts, parts):
         "icorso": ("others", "r--"),
         "koren": ("others", "r--"),
     }
+    category, rights = access(current)["nleto"]
+    claim = f"The {category} bits {rights} allow reading and writing."
+    assert claim in blocks_text(parts["Ei"]["model_response"]), "model access"
     part = parts["Eiii"]
     hook = part["verification"]
     command = part["model_response"][0]["text"]
@@ -393,6 +403,9 @@ def test_exam_2_evidence(record):
         ("S6", 7, 1, "otern", "nleto", "file register"),
         ("S6", 0, "text", "-rw-rw-r--", "-rw-r-----", "file register"),
         ("Bi", 0, "prompt", "10.52.60.25", "10.52.60.26", "tablet packet"),
+        ("Bi", 0, "model_response", "Rule 3", "Rule 2", "model deciding rule"),
+        ("Cii", 0, "model_response", "row 9", "row 10", "model success row"),
+        ("Ei", 0, "model_response", "reading and writing", "reading only", "model access"),
         ("Bii", 0, "model_response", "10.52.8.0/28", "10.52.8.0/29", "repair range"),
         ("Dii", 0, "model_response", "25 other", "26 other", "model peer counts"),
         ("Eiii", 0, "model_response", "640", "644", "model command"),
