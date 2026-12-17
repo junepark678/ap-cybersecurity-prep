@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Command, Engine, QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
 import { QuestionScreen } from '../screens/question';
+import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { text } from '../text/catalogue';
 import { App } from './app';
@@ -70,6 +71,8 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   const model = useEngineState(state => frameModel(state, questions));
   const dispatch = useDispatch();
   const ended = useTimeUp(engine, model);
+  const intro = useEngineState(state => introModel(state, questions));
+  const directions = useDirections(model?.section ?? null);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   // Mount the live region empty before inserting a newly due warning.
   const [deferWarning, setDeferWarning] = useState(warningOnRestore);
@@ -78,10 +81,19 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
     ? { ...model, timer: { ...model.timer, noticeOpen: false } } : model;
   useTimerShortcut(engine, questions, !!model && !ended);
   const onCommand = (command: Command) => { dispatch(command); };
+  if (intro) return <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />;
+  const blocks = model ? sectionDirections(questions, model.section) : [];
   const screen = ended ? <TimeUp model={ended} />
     : visible ? <ExamFrame model={visible} onCommand={onCommand}
-      onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}>
+      onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
+      controls={{ directionsOpen: directions.open, onDirections: directions.toggle }}
+      directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
+        exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
+      overlay={directions.open ? <DirectionsScrim onPress={directions.close} /> : null}>
       {visible.position ? <QuestionScreen questions={questions} /> : null}
+      {visible.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}>
+        <p class="DirectionsLead__pending">{text.partsPending}</p>
+      </DirectionsLead> : null}
     </ExamFrame>
     : <main class="Pending"><p>{text.screenPending}</p></main>;
   return <>

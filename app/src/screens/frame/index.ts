@@ -4,3 +4,7 @@ export { frameModel, formatClock, type FrameModel } from './model';
 export { Timer, type TimerProps } from './Timer';
 export { isTimerShortcut, shortcutCommand, timerModel, toggleCommand, TIME_UP_MS, WARNING_SECONDS, type TimerModel } from './timer-model';
 export { TimeUp, endedFrame, timeUpMessage } from './TimeUp';
+
+export { DirectionsPanel, DirectionsScrim, useDirections, type DirectionsPanelProps } from './DirectionsPanel';
+export { DirectionsLead, SectionIntro } from './SectionIntro';
+export { defaultDirections, introModel, isDirectionsChord, sectionDirections, shortcutPlatform, type IntroModel } from './directions';

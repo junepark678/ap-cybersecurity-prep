@@ -1,0 +1,55 @@
+@layer screens {
+  /*
+   * Directions (#81). The reading face at 16 px on a 24 px pitch (UI-DIR-03, DEC-05), 30 px from one single-line
+   * paragraph to the next, and a bold lead: the first paragraph of a section's directions.
+   */
+  .Directions__blocks { --block-gap: calc(30px - var(--line-directions)); }
+  .Directions__blocks > .Blocks__paragraph:first-child { font-weight: var(--weight-bold); }
+
+  /* ----------------------------------------------------------------------------------------------- panel */
+  /*
+   * UI-DIR-01: the panel is placed against the header's own box, not the toggle's, so its left edge sits 38 px from
+   * the window and its top just under the header rule (the 11 px drop leaves room for the pointer, our size, under the rule).
+   */
+  .ExamFrame__head .PopoverAnchor:has(> .DirectionsPanel) { position: static; }
+  .DirectionsPanel {
+    --directions-drop: 11px;
+    position: absolute; z-index: 5;
+    left: var(--directions-inset); top: calc(100% + var(--sep-thickness) + var(--directions-drop));
+    width: min(var(--directions-width), calc(100% - var(--directions-inset) - var(--column-gutter)));
+    height: min(var(--directions-height), calc(max(100vh, var(--viewport-min-height)) - var(--header-height) - var(--sep-thickness) - var(--directions-drop) - var(--column-gutter)));
+    border-radius: var(--radius-popup); background: var(--colour-page); box-shadow: var(--shadow-popup); color: var(--colour-ink);
+    font-family: var(--font-reading); text-align: left; white-space: normal;
+  }
+  .DirectionsPanel__caret {
+    position: absolute; top: 0; left: var(--directions-caret-x, 48px);
+    width: calc(var(--popup-caret) * 1.42); height: calc(var(--popup-caret) * 1.42);
+    background: var(--colour-page); box-shadow: var(--shadow-popup); transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .DirectionsPanel__inner { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%;
+    border-radius: var(--radius-popup); background: var(--colour-page); }
+  /* UI-DIR-05, DEC-10: the text area scrolls and shows the 3 px ring on any focus, drawn inside its edges. */
+  .DirectionsPanel__text { flex: 1; min-height: 0; overflow: auto; margin: 12px 12px 0; padding: 20px 18px;
+    border-radius: var(--focus-radius); }
+  .DirectionsPanel__text:focus { outline: var(--focus-width) solid var(--colour-focus); outline-offset: calc(-1 * var(--focus-width)); }
+  /* UI-DIR-04: Close under the text, outside the ring, its right edge 30 px from the panel's. */
+  .DirectionsPanel__actions { display: flex; justify-content: flex-end; padding: 14px var(--pill-close-inset) 18px; }
+
+  /* UI-DIR-02: the dim covers the content band and the footer; the header and the panel stay above it. */
+  .ExamFrame__body > .Scrim--panel { z-index: 3; }
+  .ExamFrame__body:has(.DirectionsPanel) > .ExamFrame__header { z-index: 4; }
+
+  /* ----------------------------------------------------------------------------------------------- intro (S2) */
+  /* DEC-20, DEC-32: one column, the smaller of 664 px and the window less 32 px a side, on the white page. */
+  .SectionIntro { position: fixed; inset: 0; overflow: auto; background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui); }
+  .SectionIntro__column { width: min(var(--column-width), calc(100% - 2 * var(--column-gutter))); margin: 0 auto; padding: var(--column-top) 0 48px; }
+  .SectionIntro__title { margin: 0; font-size: var(--type-popup-title); font-weight: var(--weight-bold); line-height: 28px; }
+  .SectionIntro__time { margin: 8px 0 28px; font-size: var(--type-control); line-height: 22px; font-variant-numeric: tabular-nums; }
+  .SectionIntro__note { margin: 28px 0 0; font-size: var(--type-control); line-height: 22px; }
+  .SectionIntro__actions { display: flex; justify-content: flex-end; margin-top: 32px; }
+
+  /* ----------------------------------------------------------------------------------------------- Section II lead */
+  .DirectionsLead { width: min(var(--column-width), calc(100% - 2 * var(--column-gutter))); margin: 0 auto; padding: 32px 0 0; }
+  .DirectionsLead__hint { margin: 8px 0 0; font-family: var(--font-ui); font-size: var(--type-control); line-height: 22px; }
+  .DirectionsLead__pending { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--colour-divider); font-size: var(--type-control); line-height: 22px; }
+}
