@@ -18,9 +18,9 @@ stimulus:
         - n: 1
           text: "Apr 12 06:40:03 rail-gate monitor: Malicious program active"
         - n: 2
-          text: "Apr 12 06:40:09 hall-radio monitor: Program copied itself from rail-gate and started"
+          text: "Apr 12 06:40:09 hall-radio monitor: Program received from rail-gate, new process started"
         - n: 3
-          text: "Apr 12 06:40:15 line-ops monitor: Program copied itself from hall-radio and started"
+          text: "Apr 12 06:40:15 line-ops monitor: Program received from hall-radio, new process started"
         - n: 4
           text: "Apr 12 06:40:16 line-ops display: Departure updates interrupted"
 stem:
@@ -45,7 +45,7 @@ judgment: false
 option_evidence:
   A: "No operator opened a host file on either receiving device."
   B: "No installation by an operator links the three devices."
-  C: "The copy on hall-radio became the source for line-ops without user action."
+  C: "After receiving and starting the program, hall-radio sent it to line-ops without user action."
   D: "The program itself was the source of each transfer, with no staff download."
 misconception_tags:
   - assumes-file-open
