@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ContentBlock } from '../../content/types';
 import type { SectionId } from '../../engine';
 import { Pill, Scrim } from '../../components';
@@ -91,8 +91,12 @@ export function DirectionsScrim({ onPress }: { onPress: () => void }) {
  * header control and by its chord (UI-KEY-04), closed by Close, Escape and a scrim press (DEC-21). No chord is
  * handled while a modal dialog is open.
  */
-export function useDirections(section: SectionId | null) {
+export function useDirections(section: SectionId | null, onToggle?: () => void) {
   const [open, setOpen] = useState(false);
+  const toggle = useCallback(() => {
+    onToggle?.();
+    setOpen(value => !value);
+  }, [onToggle]);
   useEffect(() => { setOpen(false); }, [section]);
   useEffect(() => {
     if (!section) return undefined;
@@ -101,10 +105,10 @@ export function useDirections(section: SectionId | null) {
       if (!isDirectionsChord(event, platform) || modalOpen()) return;
       event.preventDefault();
       event.stopPropagation();
-      setOpen(value => !value);
+      toggle();
     };
     document.addEventListener('keydown', onKeyDown, true);
     return () => document.removeEventListener('keydown', onKeyDown, true);
-  }, [section]);
-  return { open: Boolean(section) && open, toggle: () => setOpen(value => !value), close: () => setOpen(false) };
+  }, [section, toggle]);
+  return { open: Boolean(section) && open, toggle, close: () => setOpen(false) };
 }

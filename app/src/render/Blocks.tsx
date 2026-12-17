@@ -9,7 +9,7 @@ import type { BlockKind, ContentBlock } from '../content/types';
 import { t, text } from '../text/catalogue';
 import { ANNOTATIONS_ATTRIBUTE, BLOCK_ATTRIBUTE, SCOPE_ATTRIBUTE, type AnnotationLayer } from './dom-contract';
 import { paintHighlights, runProps } from './highlights';
-import { figureUrl, planBlocks, type PlannedBlock, type PlannedByKind, type PlannedFlow, type Run } from './plan';
+import { figureUrl, planBlocks, type HighlightStop, type PlannedBlock, type PlannedByKind, type PlannedFlow, type Run } from './plan';
 import './Blocks.css';
 
 /** Where a scope is shown: `stem` sets reading text at the stem pitch (UI-TYPE-09), `directions` at 24 px (UI-DIR-03). */
@@ -169,10 +169,20 @@ export interface BlocksProps {
  * One scope of content. Its text and offsets are those of `planBlocks(blocks)`. Planning is a single pass over the
  * blocks, so it is simply redone on each render; Preact's diff keeps the DOM, and with it any selection, in place.
  */
-export function Blocks({ blocks, scope, exam, annotations, variant = 'stem', class: extra }: BlocksProps) {
+export function Blocks(props: BlocksProps) {
+  return renderBlocks(props);
+}
+
+/** A radio's descendants are presentational. Give its caller the controls to draw alongside it instead. */
+export function blocksWithSeparateStops(props: BlocksProps) {
+  const stops: HighlightStop[] = [];
+  return { content: renderBlocks(props, stops), stops };
+}
+
+function renderBlocks({ blocks, scope, exam, annotations, variant = 'stem', class: extra }: BlocksProps, stops?: HighlightStop[]) {
   const context: Context = { scope, exam };
   const plan = planBlocks(blocks);
-  if (annotations?.records.length) paintHighlights(plan, annotations);
+  if (annotations?.records.length) paintHighlights(plan, annotations, stops);
   return <div class={`Blocks Blocks--${variant}${extra ? ` ${extra}` : ''}`} {...{ [SCOPE_ATTRIBUTE]: scope, [ANNOTATIONS_ATTRIBUTE]: annotations?.scope }}>
     {plan.map((block) => <BlockView key={block.path} block={block} context={context} />)}
   </div>;

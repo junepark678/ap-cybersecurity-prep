@@ -90,7 +90,7 @@ function SelectionPanel({ annotate }: { annotate: (action: 'add' | 'remove') => 
 function ScopeCard({ scope, exam, store }: { scope: GalleryScope; exam: string; store: AnnotationStore }) {
   return <section class="BlockGallery__scope" aria-label={scope.label} data-scope-id={scope.id}>
     <h3 class="BlockGallery__scopeLabel">{scope.label}</h3>
-    <Blocks blocks={scope.blocks} scope={scope.id} exam={exam} variant={scope.variant} annotations={scope.annotationKey ? annotationsFor(store, scope.annotationKey) : undefined} />
+    <Blocks blocks={scope.blocks} scope={scope.id} exam={exam} variant={scope.variant} annotations={scope.annotationKey ? { ...annotationsFor(store, scope.annotationKey), reopen: false } : undefined} />
   </section>;
 }
 

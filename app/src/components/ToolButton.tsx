@@ -13,6 +13,8 @@ export type ToolButtonProps = {
   icon: IconName;
   open?: boolean;
   muted?: boolean;
+  /** `aria-expanded` when it differs from `open`: the annotation sheet is open without the underline (UI-ANN-18). */
+  expanded?: boolean;
   /** Shown but not operable: the disabled ink, no hover or press, and `onClick` is not called. */
   disabled?: boolean;
   onClick?: (event: MouseEvent) => void;
@@ -22,10 +24,10 @@ export type ToolButtonProps = {
   children?: ComponentChildren;
 };
 
-export function ToolButton({ icon, open = false, muted = false, disabled = false, onClick, state, buttonRef, children, ...aria }: ToolButtonProps) {
+export function ToolButton({ icon, open = false, muted = false, expanded, disabled = false, onClick, state, buttonRef, children, ...aria }: ToolButtonProps) {
   return <button type="button" ref={buttonRef}
     class={classes('ToolButton', open && 'ToolButton--open', muted && 'ToolButton--muted', stateClass(state))}
-    aria-expanded={aria['aria-haspopup'] ? open : undefined} aria-disabled={disabled ? 'true' : undefined} {...aria}
+    aria-expanded={aria['aria-haspopup'] ? (expanded ?? open) : undefined} aria-disabled={disabled ? 'true' : undefined} {...aria}
     onClick={disabled ? undefined : onClick}>
     <Icon icon={icon} class="ToolButton__icon" />
     <span class="ToolButton__label">{children}</span>

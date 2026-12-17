@@ -1,5 +1,6 @@
 import { createContext } from 'preact';
 import { useContext, useLayoutEffect, useReducer, useRef } from 'preact/hooks';
+import type { AnnotationStore } from '../annotations';
 import type { Command, Engine, EngineState, Result } from '../engine';
 
 /** The sitting's engine, provided by the shell to every screen under it (ADR 0001 section 2). */
@@ -44,6 +45,18 @@ export function useEngineState<T>(selector: (state: Readonly<EngineState>) => T,
     return unsubscribe;
   }, [engine]);
   return latest.current.value;
+}
+
+/**
+ * What reading views draw for annotations (#85): the attempt's records with an open sheet's draft applied, and the
+ * record the sheet is editing (DEC-48). The annotate tool provides it; without a provider a view draws the engine's
+ * records as they are.
+ */
+export interface AnnotationView { store: AnnotationStore; editing?: number }
+export const AnnotationViewContext = createContext<AnnotationView | null>(null);
+
+export function useAnnotationView(store: AnnotationStore): AnnotationView {
+  return useContext(AnnotationViewContext) ?? { store };
 }
 
 /** Sends a command to the sitting's engine. Refusals come back as results and as `commandRejected` events. */
