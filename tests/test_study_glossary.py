@@ -117,7 +117,7 @@ def test_glossary_links_resolve_with_the_repo_link_checker() -> None:
     assert _link_errors(parsed) == []
     slugs = {}
     for line in GLOSSARY.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("- ") or ": see " in line:
+        if not line.startswith("- "):
             continue
         links = LINK.findall(line)
         assert links, line
@@ -187,25 +187,26 @@ def test_alias_terms_and_parenthesized_abbreviations(tmp_path: Path) -> None:
     sentence = "**Defense in depth**, also called **layered defense**, mixes controls."
     assert sentence in found["**defense in depth**"]
     assert sentence in found["**layered defense**"]
-    assert found["**OTP**"] == "- **OTP**: see **one-time password (OTP)**."
-    expanded = found["**one-time password**"]
-    assert expanded == "- **one-time password**: see **one-time password (OTP)**."
-    assert found["**EM signal**"] == "- **EM signal**: see **electromagnetic (EM) signal**."
-    assert "**electromagnetic signal**" in found
+    for alias, full in [
+        ("OTP", "one-time password (OTP)"),
+        ("one-time password", "one-time password (OTP)"),
+        ("EM signal", "electromagnetic (EM) signal"),
+        ("electromagnetic signal", "electromagnetic (EM) signal"),
+    ]:
+        row = found[f"**{alias}**"]
+        assert row.startswith(f"- **{alias}**: see **{full}**. (")
+        assert LINK.findall(row) == LINK.findall(found[f"**{full}**"]) != []
 
 
-def test_alias_that_is_also_its_own_term_is_kept_separate(tmp_path: Path) -> None:
+def test_conflicting_abbreviation_cannot_hide_behind_an_alias(tmp_path: Path) -> None:
     body = guide(
         1,
-        "- **Service set identifier (SSID)** is the technical name for the label.\n"
-        "  **SSID** refers to its exact sequence of characters.\n",
+        "- A **wireless access point (WAP)** links wireless devices to a network.\n"
+        "- A **WAP** cannot connect wireless devices.\n",
     )
-    root = make_repo(tmp_path, {1: body}, {1: ["SSID", "service set identifier (SSID)"]})
-    found = entries(render_glossary(root))
-    assert "refers to its exact sequence" in found["**SSID**"]
-    assert found["**SSID**"].endswith("See also **service set identifier (SSID)**.")
-    full = found["**service set identifier (SSID)**"]
-    assert "technical name" in full and full.endswith("See also **SSID**.")
+    root = make_repo(tmp_path, {1: body}, {1: ["WAP", "wireless access point (WAP)"]})
+    with pytest.raises(ValueError, match="conflicting definitions for 'wap'"):
+        render_glossary(root)
 
 
 def test_tables_row_labels_and_run_in_labels(tmp_path: Path) -> None:

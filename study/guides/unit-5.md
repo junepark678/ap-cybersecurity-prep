@@ -175,8 +175,7 @@ listing protected witnesses could change the rating dramatically.
   `../../../etc/passwd` is the recorded relative path that climbed three
   levels to the **root directory**, the top of the tree, before naming an
   account file.
-- Use **high risk** for credible threats to essential services or sensitive
-  data. Here it fits highly likely exposure of very sensitive data with
+- Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it fits highly likely exposure of very sensitive data with
   serious consequences. Use **moderate risk** for meaningful but constrained
   exposure or harm. It can arise here when weak encryption or lax permissions
   expose sensitive data to more limited harm. Use **low risk** where little
@@ -430,7 +429,7 @@ subtracts one from each of the first two digits.
 **Key terms**
 
 - **Compliance** means meeting applicable obligations. **Data classification**
-  assigns a handling category. **Data labeling** marks the record with it.
+  assigns a handling category. **Data labeling** marks a record with its handling category.
 - **Data at rest** sit in storage. **Data in transit** travel between
   endpoints. **Data in use** are being examined or processed.
 - **Personally identifiable information (PII)** can single out a person.
@@ -463,7 +462,7 @@ subtracts one from each of the first two digits.
 - The **owner** is the account holding the file. The **group** is its
   associated set of users. **Others** are outside those two classes.
 - **rwx** gives the position order. **r = read** contents, **w = write**
-  changes, **x = execute** a program. An **ACL** is an access control list. It
+  changes, **x = execute** a program. An **access control list (ACL)** specifies which actions are permitted or denied for a resource or network connection. It
   can record additional grants.
 - **chmod** changes permissions. The **numeric method** sets bit totals per
   class. **Symbolic mode** adds or removes specified rights.
@@ -650,12 +649,10 @@ question of unauthorized modification to a separate integrity check.
 **Key terms**
 
 - **Plaintext** is the original usable data. **Ciphertext** is the protected
-  result. **Encryption** produces that result and **decryption** restores
-  the original.
-- An **encryption algorithm** gives the procedure. A **key** is the value
-  that directs it. The **keyspace** contains the possible keys at the
+  result. **Encryption** turns plaintext into ciphertext and **decryption** restores the plaintext.
+- An **encryption algorithm** gives the procedure. A **key** is a value that controls how a cryptographic algorithm transforms data. The **keyspace** contains the possible keys at the
   chosen size.
-- **Symmetric encryption** shares one secret between the two operations.
+- **Symmetric encryption** uses the same secret key to encrypt and decrypt.
   **Asymmetric encryption** uses a related key pair.
 - A **block cipher** transforms fixed-width groups. A **stream cipher**
   processes a succession of small units.
@@ -854,8 +851,7 @@ the private key across the line, revisit who needs to open the message.
   exhaustively. `2^(n-1) expected guesses` is the course estimate for reaching
   a uniformly placed secret about halfway through a list of `2^n`
   possibilities.
-- **AES** is the Advanced Encryption Standard, a method of scrambling data
-  with a shared secret key. **RSA** and **ECC** (elliptic curve cryptography)
+- The **Advanced Encryption Standard (AES)** is a symmetric cipher with a 128-bit block size, the data width per block. AES uses a shared secret key. **RSA** and **ECC** (elliptic curve cryptography)
   are families using paired keys.
 - A **digital signature** provides evidence about the signer and integrity
   of signed data. A **digital certificate** connects a key with an identity.

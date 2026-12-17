@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import re
 import shutil
-import sys
 from pathlib import Path
-from types import SimpleNamespace
 from urllib.parse import unquote
 
 import pytest
@@ -22,7 +20,7 @@ PAGES = ("checklist.md", "plan.md", "glossary.md", "README.md")
 
 
 @pytest.fixture
-def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+def repo(tmp_path: Path) -> Path:
     study = tmp_path / "study"
     shutil.copytree("specs/framework", tmp_path / "specs/framework")
     shutil.copytree("study/guides", study / "guides")
@@ -37,13 +35,6 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
             (folder / "worksheet.md").write_text(f"# Topic {code} practice\n\n## Question 1\n")
             (folder / "answers.md").touch()
 
-    def stand_in(root: Path) -> str:
-        assert root == tmp_path
-        return "# Glossary\n\n- [Fixture term](guides/unit-1.md)\n"
-
-    monkeypatch.setitem(
-        sys.modules, "apcy.study_glossary", SimpleNamespace(render_glossary=stand_in)
-    )
     return tmp_path
 
 
@@ -87,7 +78,7 @@ def test_real_guide_sections_and_same_topic_worksheets_for_all_objectives(repo: 
     assert len(sheets) == 24
     assert "../exams/" not in checklist
     assert checklist.count("not yet released") == 5
-    assert parse_guide(study / "glossary.md").destinations == ["guides/unit-1.md"]
+    assert (study / "glossary.md").read_bytes() == Path("study/glossary.md").read_bytes()
 
 
 def test_eight_weeks_follow_framework_periods_and_link_every_reference(repo: Path) -> None:
@@ -162,13 +153,14 @@ def test_check_is_read_only_for_missing_stale_and_current_pages(repo: Path) -> N
             assert generate_index(repo) == []
 
 
-def test_glossary_conflict_leaves_existing_pages_untouched(repo: Path, monkeypatch) -> None:
-    def conflict(root: Path) -> str:
-        raise ValueError("conflicting definitions for fixture term")
-
-    monkeypatch.setattr(sys.modules["apcy.study_glossary"], "render_glossary", conflict)
-    for name in PAGES:
-        (repo / "study" / name).write_text("previous\n")
+def test_glossary_conflict_leaves_existing_pages_untouched(repo: Path) -> None:
+    assert generate_index(repo) == []
+    assert generate_index(repo, check=True) == []
+    path = repo / "study/guides/unit-3.md"
+    text = path.read_text()
+    seeded = text.replace("A **firewall** filters traffic.", "A **firewall** blocks traffic.", 1)
+    assert seeded != text
+    path.write_text(seeded)
     before = _snapshot(repo)
     for check in (False, True):
         assert "conflicting definitions" in generate_index(repo, check)[0]

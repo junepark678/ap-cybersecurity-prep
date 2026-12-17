@@ -484,11 +484,9 @@ whether to trust that provider with the information it can observe.
 - **Politics** involves pursuing political goals. **Beliefs** are personal
   convictions. **Dedication to a cause** means commitment to advancing a goal.
 - A **wireless access point (WAP)** links wireless devices to a network.
-  **Access point (AP)** is the shorter name for that device here. An **evil
+  An **access point (AP)** connects wireless devices to a network. An **evil
   twin** imitates a trusted network to attract users.
-- A **network name** is the label users see. **Service set identifier (SSID)**
-  is the technical name for the Wi-Fi label. **SSID** refers to its exact
-  sequence of characters.
+- A **network name** is the label users see. A **service set identifier (SSID)** is the exact sequence of characters that names a Wi-Fi network.
 - An **encrypted protocol** uses agreed rules to protect the contents of
   messages. **HTTPS** is the encrypted protocol used for secure web connections.
 - An **electromagnetic (EM) signal** carries energy through electric and
@@ -655,7 +653,7 @@ different words.
   identity using vocal characteristics.
 - **Generative AI** makes new content from learned patterns. A
   **large language model (LLM)** learns patterns in language to process and
-  produce text. **LLM** is its abbreviation.
+  produce text.
 - **Phishing** uses misleading messages to induce risky actions.
   **Unnatural language** is wording that sounds awkward or out of place.
 - A **prompt** is a request given to an AI tool. **User input** includes

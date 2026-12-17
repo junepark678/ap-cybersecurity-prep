@@ -47,7 +47,7 @@ A library service goes offline during a public debate. The timing alone tells Mi
 - A **hacktivist** treats an illegal compromise as justified by a cause. A **social cause** seeks change in community life. A **political cause** concerns public policy or power. Personal campaigns and efforts to stop perceived harm also fit.
 - An **insider** misuses access granted for work. **Legitimate credentials** are valid proof of an approved identity. An insider may act for money or revenge, or be **recruited**, persuaded to help an outsider. **Revenge** aims to repay a perceived wrong.
 - A **cyberterrorist** aims for widespread disruption of **civil infrastructure**, essentials such as water and electricity. Politics or beliefs drive the act. **Politics** involves pursuing political goals. **Beliefs** are personal convictions. The person may act alone or for a state or criminal group.
-- A **transnational criminal organization** operates across borders for profit. It may use ransomware or sell stolen **intellectual property (IP)**, valuable creations such as designs, on an **illegal market**, a place to trade prohibited goods. With **ransomware**, the operator demands payment to restore access.
+- A **transnational criminal organization** operates across borders for profit. **Intellectual property (IP)** includes original creations such as designs and learning materials. An **illegal market** is a place to trade prohibited goods, which can include stolen designs. With **ransomware**, the operator demands payment to restore access.
 
 **Course rule.** Ask who received permission. A stranger using a stolen staff password is still an outsider. A clerk paid to abuse an assigned account is an insider.
 
@@ -92,14 +92,14 @@ Complete the sentence “A ___ could take advantage of ___ and harm ___.” If y
 **Key terms for what can go wrong**
 
 - A **threat** is a potential source of harm. A **vulnerability** is a weakness that could be exploited. To **exploit** a flaw is to take advantage of it. An **asset** is something worth protecting. **Risk** describes the possibility and consequences of a threat exploiting a weakness to harm an asset.
-- **Physical property** includes tangible possessions such as desks. **Digital infrastructure** includes the devices, networks and services that keep digital work running. Data includes records of loans. **Intellectual property** includes the library's original learning materials.
+- **Physical property** includes tangible possessions such as desks. **Digital infrastructure** includes the devices, networks and services that keep digital work running. Data includes records of loans. **Intellectual property (IP)** includes original creations such as designs and learning materials.
 - **Financial resources** are funds available to do the work. **Reputation** means standing in the eyes of others. A free service can depend on both.
 
 **Course rule.** Judge a target's appeal from the adversary's point of view and the damage from the owner's. Ask two different people to value the same resource. To a protester, a reading schedule may be valuable because thousands see it. To the library, the loss depends on whether a change would waste a few minutes or send hundreds of families to the wrong place.
 
 **Key terms for judging likelihood and impact**
 
-- **Likelihood** estimates the chance of a compromise. The **value of the target** is its appeal to the adversary. **Adversary motivation** measures willingness to pursue it. **Adversary capability** means the skills and resources available to do so. More of any of these generally raises likelihood.
+- **Likelihood** estimates the chance of a compromise. The **value of the target** is its appeal to the adversary. **Adversary motivation** measures willingness to pursue a target. **Adversary capability** means the skills and resources available to do so. More of any of these generally raises likelihood.
 - **Difficulty** describes how hard exploitation is. The **skill required** is the expertise needed to succeed. Harder tasks usually narrow the field, though a capable, determined actor may still succeed. A **well-documented exploit** is a widely explained way to use a weakness, which lowers the expertise needed.
 - **Severity** measures how bad the harm would be. **Operational impact** is the effect on daily work. **Reputational impact** is the change in public confidence. **Financial cost** expresses damage in money, including estimates for lost work and lost support where defensible.
 - **Likelihood and impact** pair chance with harm. A **qualitative** assessment uses ordered descriptions such as low, moderate and high for that pair or for an overall result. A **quantitative** assessment uses numbers. A **numeric scale** defines a range of possible scores. **Annual risk** expresses exposure over one year, for example as expected dollars lost.
@@ -177,7 +177,7 @@ Next identify the kind of protection, then its job in the incident. A camera and
 **Key terms by function**
 
 - A **preventative control** acts ahead of harm. Locks restrict entry and encryption protects information from being read.
-- A **detective control** identifies suspicious events. An intrusion detection system (**IDS**) raises alerts. A security information and event management system (**SIEM**) combines event records to spot related activity. A camera lets a guard see an entry.
+- A **detective control** identifies suspicious events. An intrusion detection system (**IDS**) raises alerts. **Security information and event management (SIEM)** brings records together to find related events. A camera lets a guard see an entry.
 - A **corrective control** fixes a problem or restores operation. **Vulnerability patching** applies software fixes to known weaknesses. Repairing a faulty card reader also qualifies.
 - An intrusion prevention system (**IPS**) can intervene to halt an attack. The framework assigns IPS to the corrective category.
 
@@ -296,7 +296,7 @@ Mira groups power incident reports by where the loss occurred. Tampering with pa
 **Key terms for a desk inspection**
 
 - **Sensitive information** needs protection from disclosure. **Copying** creates a second version. A paper list still in its usual place can have lost confidentiality.
-- A **port** is a connection point on a device. A **keylogger** records keystrokes and can expose private input. An **external drive** is separate storage that connects to a computer. An untrusted drive can carry malware capable of collecting data or giving someone control. The term **malware** covers software intended to cause harm or unauthorized access.
+- A **port** can be a physical connector on a device or a numbered logical endpoint for network traffic. A **keylogger** records keystrokes and can expose private input. An **external drive** is separate storage that connects to a computer. An untrusted drive can carry malware capable of collecting data or giving someone control. The term **malware** covers software intended to cause harm or unauthorized access.
 - **Physical destruction** damages hardware beyond use. Services on it stop, and information stored only there may be lost.
 
 Inspect the *reach* of each weakness. When visitors can touch an unattended terminal, staff need to account for attached devices as well as the screen and papers. A sign-in rule by itself does little for a printed list or a damaged power cable.
@@ -306,8 +306,8 @@ Inspect the *reach* of each weakness. When visitors can touch an unattended term
 **Key terms for rating exposure**
 
 - **Physical access** is the ability to reach a place or object. **Technical controls** are digital safeguards. Several **layers**, successive protections, can lose effectiveness together when someone can handle the equipment.
-- **Restricted access** sets limits on who belongs. **Controlled access** enforces those limits. A sign can announce the restriction while an unstaffed, open doorway leaves it unenforced.
-- Use **high risk** for credible threats to essential services or sensitive data. Here it applies when inadequate access protection exposes sensitive resources directly.
+- **Restricted access** sets limits on who belongs. **Controlled access** enforces limits on who may enter. A sign can announce the restriction while an unstaffed, open doorway leaves it unenforced.
+- Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it applies when inadequate access protection exposes sensitive resources directly.
 - Use **moderate risk** for meaningful but constrained exposure or harm. Here it applies when a **noncritical** item, something of little importance by itself, offers a foothold. A **foothold** is an initial route to other resources.
 - Use **low risk** where little harm is likely. Here it requires both **low value**, little worth at stake, and **unlikely exploitation**, little chance of the weakness being used.
 
@@ -385,7 +385,7 @@ Mira drafts a policy using the most sensitive information handled at a station t
 
 - To **deter** is to discourage an attempt. A **fence** marks and obstructs a boundary. A **gate** controls a crossing through it. A **bollard** is a sturdy post that limits vehicle passage.
 - A **lock** secures an opening or fastens an object in place. A **server cabinet** is an enclosure for computing equipment. Locks can protect the room, the cabinet inside it and individual machines against removal.
-- A **badge** carries an access credential. A **card reader** checks it against permissions and refuses unauthorized badges. Its **access log** records which badge was presented, at which entrance and when.
+- A **badge** carries an access credential. A **card reader** checks a badge credential against permissions and refuses unauthorized badges. Its **access log** records which badge was presented, at which entrance and when.
 - An **access control vestibule** is a small entry space with controlled doors that separate admission steps. A **turnstile** meters people through a passage one at a time. Both make it harder for an extra person to pass on a single approval.
 - A **USB port** is a device connection that can carry data. An **external drive** is separate storage that connects to a computer. The term **malware** covers software intended to cause harm or unauthorized access. Such a drive might carry it. Disabling unused USB data ports closes that route from drive to machine.
 

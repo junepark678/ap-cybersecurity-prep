@@ -72,12 +72,12 @@ Walk from the street to the desk and look for a missing check at each step.
 
 **Key terms for exposure**
 
-- A **firewall** filters traffic. **Malicious traffic** serves a harmful purpose such as **DoS**, the disruption of service.
+- A **firewall** filters traffic. **Malicious traffic** serves a harmful purpose such as DoS, the disruption of service.
 - **Network mapping** discovers machines and links. **Spoofing** fakes a claimed identity.
-- A **local area network (LAN)** connects nearby devices. The library's **LAN** is the network serving its building.
+- A **local area network (LAN)** connects nearby devices. The library's LAN is the network serving its building.
 - **Lateral movement** reaches other accounts or machines. It spreads access from a **compromised device**, one under unauthorized control, to other systems.
 - A wall **data port** connects to a switch port. A **switch port** is a point of attachment. **Port security** limits attachments at a switch port. It restricts which or how many device addresses the switch accepts there.
-- A **wireless access point** connects radio users to a network. A **beacon frame** periodically announces network information.
+- A **wireless access point (WAP)** links wireless devices to a network. A **beacon frame** periodically announces network information.
 - **Authentication** checks a claimed identity. On a device, **Join network** means to gain access to that network. The device joins only if the request succeeds.
 - A **rogue access point** is an unauthorized radio connection to a network. An **open network port** here means a usable, unrestricted jack. **Firewall bypass** means reaching a resource along an unchecked route around the firewall.
 - **Wireless encryption** scrambles radio traffic for privacy. A **cryptographic attack** attempts to defeat such protection. To **intercept** a message is to obtain it en route.
@@ -108,7 +108,7 @@ Here are three excerpts from a fictional report, followed by Mira's site notes.
 - **Data in transit** travel between endpoints. To **capture traffic** is to save a copy of messages in motion.
 - A **vulnerability scanner** checks for a known vulnerability. A **known vulnerability** is an already identified weakness. **Severity** measures how bad the harm would be. A **mitigation recommendation** suggests how to reduce exposure or harm.
 - To **exploit** a flaw is to take advantage of it. **Technical ability** is the skill required or available. **Likelihood** estimates the chance of a compromise.
-- Use **high risk** for credible threats to essential services or sensitive data. Here it pairs easy exploitation with serious harm. Use **moderate risk** for meaningful but constrained exposure or harm. Here it involves mainly **information gathering**, learning details of systems.
+- Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it pairs easy exploitation with serious harm. Use **moderate risk** for meaningful but constrained exposure or harm. Here it involves mainly **information gathering**, learning details of systems.
 - Use **low risk** where little harm is likely. Here it combines **difficult to exploit**, requiring unusual skill or access, with **minimal impact**, meaning little damage.
 
 ### Check yourself [coverage: LO-3.1.A, EK-3.1.A.1, EK-3.1.A.3, EK-3.1.A.4, LO-3.1.B, EK-3.1.B.6, LO-3.1.C, EK-3.1.C.1, EK-3.1.C.5]
@@ -155,7 +155,7 @@ For remote work, separate **permission** from **proof of identity**. A library e
 - A **public/private key** pair connects a shareable key with a secret one so a user can demonstrate possession of the secret. **Multifactor authentication (MFA)** checks identity using at least two different kinds of evidence.
 - **Split tunneling**, also called **dual tunneling** here, lets some traffic travel outside the VPN while the VPN is in use.
 - A **wireless security policy** states rules for radio connections. **Extensible authentication protocol (EAP)** provides a framework for authentication, often with a central server.
-- **AES** is the Advanced Encryption Standard, a method of scrambling data with a shared secret key. **Key length** counts the bits in the key.
+- The **Advanced Encryption Standard (AES)** is a symmetric cipher with a 128-bit block size, the data width per block. AES uses a shared secret key. **Key length** counts the bits in the key.
 
 ### Worked example · Review a staff wireless installation [coverage: LO-3.2.A, EK-3.2.A.4, LO-3.2.B, EK-3.2.B.1, EK-3.2.B.2, EK-3.2.B.3, EK-3.2.B.4]
 
@@ -316,7 +316,7 @@ A **stateless firewall** evaluates each packet independently. A packet can carry
 
 - A **router** forwards packets between networks. A **firewall** filters traffic. **Allow** lets traffic pass, and **deny** stops it at that point.
 - A **packet header** carries control and addressing details. An **IP address** identifies an interface on a network. A **protocol** specifies rules for communication.
-- A **port** is a connection point on a device. Here a **logical port** is a number used to direct traffic to a program. A **service** is a function offered over the network. An **application** is executable software for a task.
+- A **port** can be a physical connector on a device or a numbered logical endpoint for network traffic. Here a **logical port** is a number used to direct traffic to a program. A **service** is a function offered over the network. An **application** is executable software for a task.
 - A **stateless firewall** checks the current header alone. A **stateful firewall** uses **dynamic packet filtering**, checking **connection state**, its record of ongoing exchanges.
 - A **next-generation firewall (NGFW)** adds capabilities such as **application filtering**, selecting traffic by program, **deep packet inspection**, examining more than basic headers, and **intrusion prevention**, intervening against detected attacks.
 
@@ -348,7 +348,7 @@ A staff request for a different service fails the first row's service test. It f
 
 **Key terms for lists**
 
-- An **access control list (ACL)** is an ordered set of traffic instructions. Each **rule** in the ACL specifies conditions and a result.
+- An **access control list (ACL)** specifies which actions are permitted or denied for a resource or network connection. A firewall checks the traffic rules in order. Each **rule** in the ACL specifies conditions and a result.
 - **Direction** identifies the crossing as **inbound**, entering, or **outbound**, leaving.
 - A **criterion** is a test on traffic. The **action** is what the firewall does on a match. **Permit** means allow.
 - **Rule order** is the sequence of tests. The **first match** is the earliest row satisfying every condition.
@@ -456,7 +456,7 @@ A security analyst checks the evidence against known changes and the organizatio
 
 - A **log file** stores a history of events. An **automated detection tool** examines evidence for signs of trouble. An **alert** calls attention to a possible problem.
 - A **switch** connects devices for local communication. A **router** forwards packets between networks. A **server** supplies a network resource. A **firewall** filters traffic. All four can produce records.
-- A **network intrusion detection system (NIDS)** watches traffic and reports threats. A **network intrusion prevention system (NIPS)** can also interrupt them.
+- A **network intrusion detection system (NIDS)** watches traffic and reports threats. A **network intrusion prevention system (NIPS)** monitors network traffic and can block suspected threats.
 - **Close port** means stop traffic through that port. **Block IP address** and **block MAC address** exclude traffic by network or local interface address, respectively. **Reject protocol** refuses a kind of communication.
 - **Security information and event management (SIEM)** brings records together to find related events.
 - A **security analyst** investigates alerts. A **standard operating procedure** sets the response steps. To **escalate** is to refer the case for further action.
@@ -521,7 +521,7 @@ Speed matters because the team cannot respond to a warning until it arrives. So 
 - **Traffic volume** measures how much traffic passes. **Traffic consistency** describes how predictable it is. **Sensitivity** concerns harm from exposure. **Criticality** measures dependence on an asset.
 - **Signature-based detection** looks for known patterns. An **indicator of compromise (IoC)** is a clue to intrusion. A **signature database** stores known indicators for matching.
 - **Anomaly-based detection** flags departures from a **baseline**, the normal pattern recorded on an **uncompromised system**, one free from unauthorized control. A **tolerance range** defines acceptable variation.
-- **Hybrid detection** combines both methods. A **novel attack** uses a previously unfamiliar approach.
+- **Hybrid detection** combines signature matching with anomaly detection. A **novel attack** uses a previously unfamiliar approach.
 - **Cost** includes purchase and operation. A **budget** limits available spending. **Hardware** is the physical equipment needed.
 - **Detection speed** describes how quickly activity is recognized. **Response time** measures the delay until action. **Investigation time** is the effort spent checking a case.
 - **Alert volume** counts warnings. A **false positive** flags a benign event. **Alert fatigue** reduces attention after too many warnings.
@@ -602,7 +602,7 @@ If every wireless device in one area loses service at once, investigate **jammin
 
 **Key terms for radio evidence**
 
-- An **access point** connects wireless users. **Service set identifier (SSID)** is the technical name for the Wi-Fi label. **SSID** refers to its exact sequence of characters. An **evil twin** imitates a trusted network to attract users.
+- An **access point (AP)** connects wireless devices to a network. A **service set identifier (SSID)** is the exact sequence of characters that names a Wi-Fi network. An **evil twin** imitates a trusted network to attract users.
 - **Signal triangulation** uses observations from several places to locate a transmitter. **Wireless range** is the area where a signal is usable.
 - **Jamming** disrupts radio communication with interference. **Electromagnetic (EM) noise** is unwanted energy that can obscure a signal.
 

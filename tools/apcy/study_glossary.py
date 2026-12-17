@@ -15,8 +15,7 @@ and takes the first sentence of the next cell in that row as its definition.
 
 A term written ``long form (ABBR)`` or ``long (ABBR) tail`` also answers to ``long form`` and
 ``ABBR`` (``long tail`` and ``ABBR tail``). Those aliases count for coverage and are listed as
-cross-references; they never merge two entries, so a guide that defines ``SSID`` and
-``service set identifier (SSID)`` separately keeps both.
+cross-references. A separately defined abbreviation must agree with its expanded entry.
 
 Terms are compared case-insensitively. A term listed more than once must carry the same
 definition every time; otherwise rendering fails and names every differing definition.
@@ -352,9 +351,14 @@ def collect(root: Path) -> tuple[dict[str, Entry], dict[str, list[str]]]:
             problems.append(
                 f"{path}: framework terms missing from key-terms lists: {', '.join(missing)}"
             )
-    for key in sorted(entries):
+    by_name: dict[str, list[Occurrence]] = {}
+    for key, entry in entries.items():
+        for occurrence in entry.occurrences:
+            for name in {key, *(normalize(alias) for alias in aliases(occurrence))}:
+                by_name.setdefault(name, []).append(occurrence)
+    for key in sorted(by_name):
         definitions: dict[str, list[Occurrence]] = {}
-        for occurrence in entries[key].occurrences:
+        for occurrence in by_name[key]:
             definitions.setdefault(plain_text(occurrence.definition), []).append(occurrence)
         if len(definitions) > 1:
             lines = [f"conflicting definitions for {key!r}:"]
@@ -403,6 +407,13 @@ def sort_key(name: str) -> tuple[bool, str, str]:
     return (group(name) != "Symbols and numbers", normalize(unwrap(name)), name)
 
 
+def _guide_links(entries: list[Entry]) -> str:
+    locations = dict.fromkeys(item.location for entry in entries for item in entry.occurrences)
+    return "; ".join(
+        dict.fromkeys(f"[{loc.label}]({loc.guide}#{loc.slug})" for loc in locations)
+    )
+
+
 def render_glossary(root: Path) -> str:
     """Render the glossary for the repository at ``root``.
 
@@ -424,10 +435,7 @@ def render_glossary(root: Path) -> str:
                 alias_names.setdefault(alias_key, framework.get(alias_key, alias))
     for key, entry in entries.items():
         definition = _squash(entry.occurrences[0].definition)
-        locations = list(dict.fromkeys(occurrence.location for occurrence in entry.occurrences))
-        links = "; ".join(
-            f"[{location.label}]({location.guide}#{location.slug})" for location in locations
-        )
+        links = _guide_links([entry])
         line = f"- {displays[key]}: {definition} ({links})"
         own_aliases = {
             normalize(alias) for occurrence in entry.occurrences for alias in aliases(occurrence)
@@ -444,10 +452,10 @@ def render_glossary(root: Path) -> str:
         if alias_key in entries:
             continue
         name = f"**{alias_names[alias_key]}**"
-        see = ", ".join(
-            displays[target] for target in sorted(targets, key=lambda t: sort_key(displays[t]))
-        )
-        lines_by_name.append((name, f"- {name}: see {see}."))
+        ordered = sorted(targets, key=lambda t: sort_key(displays[t]))
+        see = ", ".join(displays[target] for target in ordered)
+        links = _guide_links([entries[target] for target in ordered])
+        lines_by_name.append((name, f"- {name}: see {see}. ({links})"))
     lines_by_name.sort(key=lambda item: sort_key(item[0]))
     guides = ", ".join(f"[Unit {unit}](guides/unit-{unit}.md)" for unit in sorted(units, key=int))
     output = [
