@@ -35,6 +35,13 @@ export const text = {
   optionEliminator: 'Option Eliminator',
   answerChoices: 'Answer choices',
 
+  // The split layout (#79): the divider between the panes, and the set label over a shared stimulus (DEC-38, DEC-39).
+  resizePanes: 'Resize panes',
+  paneShares: 'Left pane {left} percent, right pane {right} percent',
+  setLabel: 'Questions {first}–{last} refer to this material.',
+  stimulusPane: 'Material for this question',
+  questionArea: 'Question area',
+
   // The question navigator and the review page (#80): UI-NAV, UI-REVIEW, DEC-42 to DEC-46. Legend captions and the
   // guidance are our own words (UI-NAV-06, UI-REVIEW-03, DEC-44, DEC-45).
   sectionQuestions: '{section} Questions',
