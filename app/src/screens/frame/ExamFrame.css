@@ -32,14 +32,10 @@
   .ExamFrame__title { margin: 0; font-size: var(--type-section-title); font-weight: var(--weight-medium); line-height: 22px; white-space: nowrap; }
   .ExamFrame__head .ExamFrame__zone--left > .PopoverAnchor { margin-top: calc(var(--head-title-axis) - var(--head-control-axis) - 11px - 12px); margin-left: -6px; }
 
-  /* Centre zone (UI-HEAD-05, UI-HEAD-06, UI-TYPE-07): the digits' 26 px line centred 56 px above the rule and the
-     20 px Hide pill centred 22 px above it, both on the page axis. */
+  /* Centre zone (UI-HEAD-05, UI-HEAD-06, UI-TYPE-07): the timer (#82, Timer.css) with its digits' 26 px line centred
+     56 px above the rule and the 20 px Hide pill centred 22 px above it, both on the page axis. */
   .ExamFrame__head .ExamFrame__zone--centre { display: flex; flex-direction: column; align-items: center;
     padding-top: calc(var(--header-height) - var(--head-title-axis) - 13px); }
-  .ExamFrame__timer { min-height: 26px; font-size: var(--type-timer); font-weight: var(--weight-regular); line-height: 26px;
-    font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--colour-ink); }
-  .ExamFrame__digits { display: block; }
-  .ExamFrame__head .ExamFrame__zone--centre > .Pill { margin-top: calc(var(--head-title-axis) - var(--head-hide-axis) - 13px - 10px); }
 
   /* Right zone (UI-HEAD-07, DEC-15): each tool's label centred 112 (Annotate) and 56 px (More) from the right edge;
      icon tops 49 px above the rule. Each wrapper is a zero-width column on that axis with its button centred over it. */
