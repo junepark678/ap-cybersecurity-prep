@@ -419,7 +419,18 @@ test.describe('content blocks', () => {
   test('selections map to stable text offsets and back, in either direction, at every width', { tag: ['@DEC-41', '@DEC-51', '@UI-SPLIT-09'] }, async ({ page, appUrl, shot }) => {
     const texts = expectedText('fx-full');
     const readout = page.locator('#selection-readout');
-    const read = async () => ({ scope: await readout.getAttribute('data-scope'), start: Number(await readout.getAttribute('data-start')), end: Number(await readout.getAttribute('data-end')), text: await readout.getAttribute('data-text') });
+    const read = () => readout.evaluate(element => ({
+      scope: element.getAttribute('data-scope'), start: Number(element.getAttribute('data-start')),
+      end: Number(element.getAttribute('data-end')), text: element.getAttribute('data-text')
+    }));
+    // selectionchange is queued after pointer actions. Wait for the gallery to
+    // reflect the browser's final selection before checking the exact offsets.
+    const pointerSelection = async () => {
+      const text = await page.evaluate(() => document.getSelection()!.toString().replace(/\s+/g, ''));
+      expect(text).not.toBe('');
+      await expect.poll(async () => (await read()).text?.replace(/\s+/g, '')).toBe(text);
+      return read();
+    };
     const selectOffsets = async (id: string, start: number, end: number) => {
       await page.locator('#select-scope').fill(id);
       await page.locator('#select-start').fill(String(start));
@@ -440,7 +451,7 @@ test.describe('content blocks', () => {
       for (const [id, start, end] of cases) {
         await selectOffsets(id, start, end);
         await checkRequirement('UI-SPLIT-09', async () => {
-          expect(await read()).toEqual({ scope: id, start, end, text: texts.get(id)!.slice(start, end) });
+          await expect.poll(read).toEqual({ scope: id, start, end, text: texts.get(id)!.slice(start, end) });
           // What the browser selected is that text; row numbers, header colons and other CSS never enter it.
           const selected = await page.evaluate(() => document.getSelection()!.toString());
           expect(selected.replace(/\s+/g, '')).toBe(texts.get(id)!.slice(start, end).replace(/\s+/g, ''));
@@ -450,7 +461,7 @@ test.describe('content blocks', () => {
       const logText = texts.get('fx-full--q5-stimulus')!;
       const word = scope(page, 'fx-full--q5-stimulus').locator('.Log__text').nth(3);
       await word.dblclick({ position: { x: 16, y: 8 } });
-      const clicked = await read();
+      const clicked = await pointerSelection();
       expect(clicked.scope).toBe('fx-full--q5-stimulus');
       expect(clicked.text).toBe(logText.slice(clicked.start, clicked.end));
       expect(clicked.start, 'the word lies in row 4').toBeGreaterThanOrEqual(logText.indexOf('2026-01-01T00:00:03Z'));
@@ -463,7 +474,7 @@ test.describe('content blocks', () => {
       await page.mouse.down();
       await page.mouse.move(to.x + 60, to.y + 10, { steps: 8 });
       await page.mouse.up();
-      const dragged = await read();
+      const dragged = await pointerSelection();
       expect(dragged.scope).toBe('fx-full--q5-stimulus');
       // Row 1 starts after the caption "Placeholder log."; the drag begins on its first character and ends in row 3.
       const rowOne = logText.indexOf('2026-01-01T00:00:00Z');
