@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-3-q57
+exam: exam-3
+number: 57
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.B
+ek: [5.4.B.3, 5.4.B.5]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Publishing service tests on the same equipment"
+      columns: ["Profile", "Algorithm", "Key bits", "Processing time per job"]
+      rows:
+        - ["P", "AES", "128", "4 ms"]
+        - ["Q", "AES", "256", "6 ms"]
+        - ["R", "RSA", "2048", "14 ms"]
+        - ["S", "RSA", "4096", "30 ms"]
+stem:
+  - type: paragraph
+    text: >-
+      Glassmoth Editions can spend up to 20 milliseconds per job. It wants stronger keys
+      than it uses now in profile P. The team needs evidence for any strength comparison it
+      makes. Which assessment best meets both requirements?
+options:
+  A:
+    - type: paragraph
+      text: "Keep P because the shorter processing time indicates stronger protection."
+  B:
+    - type: paragraph
+      text: "Use Q because the longer AES key improves strength for two extra milliseconds."
+  C:
+    - type: paragraph
+      text: "Use R because its higher bit count gives stronger protection than either AES profile."
+  D:
+    - type: paragraph
+      text: "Use S because the longer RSA key strengthens protection within its family."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    R meets the time budget, yet the RSA bit count alone cannot establish an improvement
+    over P.
+option_evidence:
+  A: "P is the starting profile, so keeping it does not strengthen the key."
+  B: "Q doubles the AES key length and takes 6 ms, up from 4 ms."
+  C: "R fits the time limit, but bit counts cannot rank RSA against AES."
+  D: "S improves on R within RSA but takes 30 ms."
+misconception_tags:
+  - speed-as-strength
+  - bit-count-across-algorithms
+  - cost-limit-ignored
+explanation:
+  - type: paragraph
+    text: >-
+      Within AES, moving from 128 to 256 bits strengthens the key. Q takes 6 milliseconds,
+      just 2 more than P and well within the budget. Keeping P offers no improvement. R fits
+      the budget, but raw key lengths cannot rank RSA against AES. S improves on R within
+      RSA and exceeds the time limit.
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: same-algorithm-strength
+  evidence_kind: crypto-parameter
+  direction: consequence
+scenario: publishing-key-profiles
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

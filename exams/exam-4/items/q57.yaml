@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-4-q57
+exam: exam-4
+number: 57
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.D
+ek: [5.6.D.2]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        Integrity check summary
+        Shell             PowerShell
+        Baseline          SHA-256 for ridges.png
+        Recent check      SHA-256 for bearings.csv
+        Baseline check    awaiting digest
+stem:
+  - type: paragraph
+    text: >-
+      Marblebrook Maps uses the standard PowerShell hashing command on a workstation without
+      Bash or Zsh utilities. All checks use SHA-256. Which utility and file should the
+      technician select to complete the pending comparison?
+options:
+  A:
+    - type: paragraph
+      text: "Use sha256sum on ridges.png."
+  B:
+    - type: paragraph
+      text: "Use shasum on ridges.png."
+  C:
+    - type: paragraph
+      text: "Use Get-FileHash on bearings.csv."
+  D:
+    - type: paragraph
+      text: "Use Get-FileHash on ridges.png."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The Bash utility is unavailable on this workstation."
+  B: "The listed Zsh approach uses shasum, which this workstation lacks."
+  C: "The PowerShell utility is correct, but the recent check already covered bearings.csv."
+  D: "The PowerShell utility targets the file named in the pending baseline check."
+misconception_tags:
+  - bash-in-powershell
+  - zsh-in-powershell
+  - recent-file-as-target
+explanation:
+  - type: paragraph
+    text: >-
+      PowerShell uses Get-FileHash for this check. The baseline belongs to ridges.png, so
+      another digest of bearings.csv would compare different files. The workstation lacks
+      the Bash utility sha256sum and the Zsh utility shasum.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: matching-digest-utility
+  evidence_kind: command-output
+  direction: remedy
+scenario: atlas-shell-check
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

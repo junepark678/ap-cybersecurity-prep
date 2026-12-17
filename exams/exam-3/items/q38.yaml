@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-3-q38
+exam: exam-3
+number: 38
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.D
+ek: [5.6.D.2]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        Zsh session
+        % shasum -a 256 frames.bin
+        Digest report
+        frames.bin - 6bed8a2e159bf8c3914370db251d5e6a03ef56c4f87981232c966807acf98e0e
+stem:
+  - type: paragraph
+    text: >-
+      A technician is marking the part of a recorded command that selected SHA-256 for an
+      integrity check. Which text should the technician mark?
+options:
+  A:
+    - type: paragraph
+      text: "The option and value -a 256"
+  B:
+    - type: paragraph
+      text: "The program name shasum"
+  C:
+    - type: paragraph
+      text: "The input name frames.bin"
+  D:
+    - type: paragraph
+      text: "The opening characters 6bed"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The -a option and its value select the algorithm."
+  B: "The utility name identifies the program invoked."
+  C: "The file name specifies the input."
+  D: "The displayed prefix is part of the result."
+misconception_tags:
+  - utility-as-algorithm
+  - input-as-selector
+  - output-as-option
+explanation:
+  - type: paragraph
+    text: >-
+      In this Zsh command, -a 256 tells shasum to use SHA-256. The word shasum names the
+      program, and frames.bin names its input. The digits and letters beginning with 6bed
+      belong to the digest produced afterward.
+difficulty: medium
+est_seconds: 52
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: zsh-sha256-option
+  evidence_kind: command-output
+  direction: inverse
+scenario: zsh-frame-check
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

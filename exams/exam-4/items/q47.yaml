@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q47
+exam: exam-4
+number: 47
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.B
+ek: [5.4.B.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A classroom model estimates that finding a uniformly chosen binary key takes about 512
+      distinct guesses on average. Using the usual midpoint estimate for the number of
+      guesses, what key length fits this result?
+options:
+  A:
+    - type: paragraph
+      text: "8 bits"
+  B:
+    - type: paragraph
+      text: "9 bits"
+  C:
+    - type: paragraph
+      text: "10 bits"
+  D:
+    - type: paragraph
+      text: "11 bits"
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Eight bits give a half-space estimate of 128."
+  B: "Nine bits give 512 possibilities and an estimate of 256."
+  C: "Ten bits give 1,024 possibilities and an estimate of 512."
+  D: "Eleven bits give an estimate of 1,024."
+misconception_tags:
+  - two-doublings-short
+  - average-as-full-space
+  - extra-bit-after-doubling
+explanation:
+  - type: paragraph
+    text: >-
+      Double 512 to recover the full count of 1,024 possible keys. Ten bits give that count
+      because 2 raised to the tenth power is 1,024. With 8 or 9 bits the estimates would be
+      128 or 256 guesses. With 11 bits the estimate would rise to 1,024.
+difficulty: medium
+est_seconds: 63
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: key-length-from-average-guesses
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: classroom-average-estimate
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

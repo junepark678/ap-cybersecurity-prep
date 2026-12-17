@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-3-q37
+exam: exam-3
+number: 37
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.A
+ek: [5.6.A.3]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "File inventory comparisons using SHA-256"
+      rows:
+        - n: 1
+          text: "Sep 18 08:42:20 plume-mix audit: check=H2 file=cue.txt against=timings.txt result=different"
+        - n: 2
+          text: "Sep 18 08:42:21 plume-mix audit: check=M6 file=timings.txt against=own-baseline result=different"
+        - n: 3
+          text: "Sep 18 08:42:22 plume-mix audit: check=K9 file=cue.txt against=own-baseline result=different"
+        - n: 4
+          text: "Sep 18 08:42:23 plume-mix audit: check=B4 file=cue.txt against=dialog.csv result=equal"
+stem:
+  - type: paragraph
+    text: >-
+      An engineer suspects a change to cue.txt since its approval. Each baseline is the
+      trusted digest saved when that file was approved. Which comparison gives the engineer
+      evidence for this suspicion?
+options:
+  A:
+    - type: paragraph
+      text: "The result of check H2"
+  B:
+    - type: paragraph
+      text: "The result of check M6"
+  C:
+    - type: paragraph
+      text: "The result of check K9"
+  D:
+    - type: paragraph
+      text: "The result of check B4"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The first row compares separate files rather than two versions of cue.txt."
+  B: "The second row checks a different file against its own baseline."
+  C: "The third row reports a mismatch with the approved digest of cue.txt."
+  D: "The fourth row compares the cue file to another current file."
+misconception_tags:
+  - different-files-as-versions
+  - wrong-baseline-owner
+  - current-match-as-approval
+explanation:
+  - type: paragraph
+    text: >-
+      Check K9 in row 3 compares cue.txt with the digest saved for that file at approval.
+      The difference signals a change without revealing who made it or why. Row 2 gives a
+      similar signal for timings.txt. Rows 1 and 4 compare cue.txt with other files, so
+      neither tells how cue.txt compares with its approved contents.
+difficulty: medium
+est_seconds: 66
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: digest-inventory-signal
+  evidence_kind: log-line
+  direction: inverse
+scenario: sound-cue-inventory
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

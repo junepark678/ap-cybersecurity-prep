@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-5-q29
+exam: exam-5
+number: 29
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.E
+ek: [5.6.E.3]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Large request alerts with sizes in bytes"
+      rows:
+        - n: 1
+          text: "Feb 18 11:32:14 parcel-mon web: id=Q8 query=910 cookie=1030 total=2440"
+        - n: 2
+          text: "Feb 18 11:32:16 parcel-mon web: id=D2 query=1220 cookie=990 total=2920"
+        - n: 3
+          text: "Feb 18 11:32:17 parcel-mon web: id=J7 query=920 cookie=1024 total=3240"
+        - n: 4
+          text: "Feb 18 11:32:19 parcel-mon web: id=M5 query=1030 cookie=1040 total=2580"
+stem:
+  - type: paragraph
+    text: >-
+      An analyst reports a possible buffer overflow attempt in which the cookie alone
+      exceeded its limit. The service allows up to 960 bytes for the query, 1,024 for the
+      cookie and 2,800 for the whole request. Which alert supports the analyst’s specific
+      claim?
+options:
+  A:
+    - type: paragraph
+      text: "Q8 with a 1,030-byte cookie and a 2,440-byte total"
+  B:
+    - type: paragraph
+      text: "D2 with a 990-byte cookie and a 2,920-byte total"
+  C:
+    - type: paragraph
+      text: "J7 with a 1,024-byte cookie and a 3,240-byte total"
+  D:
+    - type: paragraph
+      text: "M5 with a 1,040-byte cookie and a 2,580-byte total"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Q8 is 6 bytes over on cookie size. Its query and total remain within their limits."
+  B: "D2 exceeds the query and total limits, but its cookie is 990 bytes."
+  C: "J7 has the largest total, but the cookie is exactly at the allowed maximum."
+  D: "M5 exceeds both the cookie limit and the 960-byte query limit."
+misconception_tags:
+  - total-as-cookie-breach
+  - inclusive-cookie-limit
+  - second-component-overlooked
+explanation:
+  - type: paragraph
+    text: >-
+      In Q8 the cookie is 6 bytes over its limit, while the 910-byte query and 2,440-byte
+      total are within bounds. M5 also has an oversized cookie, but its 1,030-byte query
+      exceeds 960. D2 exceeds the query and total limits. J7 exceeds the total limit and its
+      cookie is exactly at the maximum. These sizes suggest where to investigate without
+      establishing that an overflow occurred.
+difficulty: hard
+est_seconds: 94
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: request-size-outliers
+  evidence_kind: alert-detail
+  direction: inverse
+scenario: parcel-cookie-alerts
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

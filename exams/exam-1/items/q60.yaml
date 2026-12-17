@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-1-q60
+exam: exam-1
+number: 60
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.D
+ek: [5.6.D.1, 5.6.D.3]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        Trusted baseline   SHA-256
+        release.csv - 3ac9d178af8b712530ec047fb71d90ef8ea124baa509ad28f029bca613a763be
+        swatch.png - b183ad965ac772d184b69cc26529ef879e4716b92f419825b837c9ec22b87610
+        Current files      SHA-256
+        weave.csv - 3ac9d178af8b712530ec047fb71d90ef8ea124baa509ad28f029bca613a763be
+        swatch.png - 613fe50683cfceb4eda2b283c7d31a1f73a94747d1231f8823dbb58b4ea840c2
+stem:
+  - type: paragraph
+    text: >-
+      After the baseline check, Brightquay Textiles renamed release.csv to weave.csv without
+      changing its contents. The swatch.png file kept its name. The terminal report hashes
+      file contents. Which finding accounts for both current results?
+options:
+  A:
+    - type: paragraph
+      text: "A new name should change the first digest, and swatch.png still matches."
+  B:
+    - type: paragraph
+      text: "A new name should change the first digest, and swatch.png has changed."
+  C:
+    - type: paragraph
+      text: "The renamed file matches as expected, and swatch.png has changed."
+  D:
+    - type: paragraph
+      text: "The renamed file matches as expected, and swatch.png still matches."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The rename preserves the first digest, and the two image results differ."
+  B: "The image changed, but renaming alone should preserve the first digest."
+  C: "The two CSV results agree, while the two image results differ."
+  D: "The first comparison agrees but the image baseline begins b183 and the current value begins 613f."
+misconception_tags:
+  - filename-as-content
+  - rename-changes-digest
+  - name-stability-as-integrity
+explanation:
+  - type: paragraph
+    text: >-
+      Compare release.csv with weave.csv because the two names refer to the same contents.
+      The same algorithm gives the same digest after a rename. Compare swatch.png with its
+      own baseline. Its digest now starts with 613f instead of b183, so its contents changed
+      despite the unchanged name. These results do not identify who made the change.
+difficulty: medium
+est_seconds: 82
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: baseline-digest-mismatch
+  evidence_kind: command-output
+  direction: forward
+scenario: weave-publication-check
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

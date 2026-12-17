@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q55
+exam: exam-5
+number: 55
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.B
+ek: [5.6.B.1, 5.6.B.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Goldfinch Bay Bakery chose a local digest comparison for its master recipe file. A
+      change to this file can spoil an entire batch. The bakery can afford a local check on
+      one file, but a service that tracks transfers across the business exceeds its budget.
+      Which reason best justifies the choice?
+options:
+  A:
+    - type: paragraph
+      text: "It can reveal changes to a critical recipe at an affordable cost."
+  B:
+    - type: paragraph
+      text: "It can show which employee read the recipe without changing the contents."
+  C:
+    - type: paragraph
+      text: "It can trace the destinations of recipe copies across the business."
+  D:
+    - type: paragraph
+      text: "It can reveal changes to related files stored beside the recipe."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: >-
+    It identifies the right kind of event, but the budget covers a single file and the check
+    covers the master recipe itself.
+option_evidence:
+  A: "A digest comparison checks for changes in the real file within the budget."
+  B: "A digest comparison cannot identify a reader."
+  C: "The local comparison does not track where copies travel."
+  D: "The bakery compares the master file and has no check on neighboring files."
+misconception_tags:
+  - digest-as-reader-log
+  - digest-as-transfer-monitor
+  - file-check-as-folder-check
+explanation:
+  - type: paragraph
+    text: >-
+      An altered recipe can ruin a batch. Comparing the recipe with its trusted digest
+      offers an affordable way to spot a change. The check covers the master file and says
+      nothing about changes to nearby files. The digest cannot name readers or follow copies
+      to their destinations, and the wider transfer service costs too much.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: affordable-integrity-monitoring
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: bakery-recipe-check
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

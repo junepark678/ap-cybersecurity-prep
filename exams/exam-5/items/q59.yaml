@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q59
+exam: exam-5
+number: 59
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.A
+ek: [5.6.A.2]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Slatebird Design uses colors.png and steps.pdf for real projects. It also keeps a
+      decoy price list called binmap.txt beside the working files. The decoy has an alert
+      for opens. Which activity would trigger that alert?
+options:
+  A:
+    - type: paragraph
+      text: "A designer replaces colors.png with a revised image."
+  B:
+    - type: paragraph
+      text: "A designer opens steps.pdf to review the project."
+  C:
+    - type: paragraph
+      text: "A designer opens binmap.txt to look up a price."
+  D:
+    - type: paragraph
+      text: "A designer changes the text in steps.pdf."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The image replacement affects a working file."
+  B: "The document open concerns a real project."
+  C: "The price lookup opens the monitored decoy."
+  D: "The document edit changes a genuine project file."
+misconception_tags:
+  - working-file-replacement
+  - generic-open-as-decoy
+  - real-file-edit-as-trigger
+explanation:
+  - type: paragraph
+    text: >-
+      The price lookup opens binmap.txt, the file watched by the decoy alert. Opening or
+      editing steps.pdf affects a working document, and replacing colors.png affects the
+      project image. Those actions leave the decoy untouched.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: which-file-event-triggers-decoy-alert
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: sample-library-honeypot
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

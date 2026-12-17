@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q07
+exam: exam-5
+number: 7
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.A
+ek: [5.4.A.1, 5.4.A.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Ravi Eames and Eva Jin have not agreed on a secret in advance. Ravi sends a dispatch
+      note to Eva encrypted with Eva’s public key. Eva recovers the note successfully. Which
+      key decrypts the note?
+options:
+  A:
+    - type: paragraph
+      text: "Ravi's private key"
+  B:
+    - type: paragraph
+      text: "Eva's public key"
+  C:
+    - type: paragraph
+      text: "Ravi's public key"
+  D:
+    - type: paragraph
+      text: "Eva's private key"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Ravi’s private key belongs to the sender’s pair."
+  B: "Eva’s public key was the encryption input and recovery requires its partner."
+  C: "Ravi’s public key belongs to a different pair."
+  D: "Eva holds the matching half of the pair used to encrypt the note."
+misconception_tags:
+  - sender-private-for-recovery
+  - same-key-both-ways
+  - sender-public-for-recovery
+explanation:
+  - type: paragraph
+    text: >-
+      The successful recovery required Eva’s private key, the partner of the public key Ravi
+      used. The two people did not need to arrange a shared secret. Reusing Eva’s public key
+      would miss the matching half, and neither of Ravi’s keys belongs to Eva’s pair.
+difficulty: medium
+est_seconds: 54
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: recipient-key-requirement
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: courier-message-recovery
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: exam

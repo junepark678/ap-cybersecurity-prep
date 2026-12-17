@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-5-q57
+exam: exam-5
+number: 57
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.B
+ek: [5.5.B.2]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Label processing order"
+      columns: ["Stage", "Current action"]
+      rows:
+        - ["Intake", "Receive the label as text"]
+        - ["Layout", "Use the label to prepare a badge"]
+        - ["Storage", "Save the label with the registration"]
+stem:
+  - type: paragraph
+    text: >-
+      Bricklace Workshops accepts a label of exactly six characters. Each character may be
+      an uppercase letter or a digit. Control characters can change how the layout step
+      behaves. The form rejects entries that fail the check. Which change enforces the rule
+      while preserving valid labels?
+options:
+  A:
+    - type: paragraph
+      text: "Before layout, accept six characters if the label contains a letter or digit."
+  B:
+    - type: paragraph
+      text: "Before storage, require six characters, each an uppercase letter or digit."
+  C:
+    - type: paragraph
+      text: "Before layout, require six characters, each an uppercase letter or digit."
+  D:
+    - type: paragraph
+      text: "Before layout, require six characters including both a letter and a digit."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "One acceptable character leaves room for unsafe ones elsewhere."
+  B: "Layout would already have used the input by the time storage begins."
+  C: "This checks both length and the full character set before use."
+  D: "A label made entirely of digits would fail the extra mixing requirement."
+misconception_tags:
+  - partial-character-test
+  - validate-after-first-use
+  - require-both-character-types
+explanation:
+  - type: paragraph
+    text: >-
+      Layout uses the label before storage, so the check belongs before layout. Checking
+      each of six positions excludes unsafe characters. Finding one acceptable character
+      leaves other positions unchecked. Waiting until storage is too late. Requiring a
+      mixture of letters and digits would reject valid labels made entirely of one kind.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: boundary-validation-change
+  evidence_kind: config-setting
+  direction: remedy
+scenario: workshop-label-validation
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam
