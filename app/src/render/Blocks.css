@@ -1,0 +1,157 @@
+/*
+ * Content blocks (#77). Reading face for prose (UI-TYPE-02, DEC-05), code face for code, terminal output and logs
+ * (UI-TYPE-03, DEC-06), interface face for tables, captions and header names (DEC-41). Long lines wrap inside the
+ * pane; only a table too wide for it scrolls, inside its own box. Row numbers are drawn from data-n by CSS, so they
+ * are never selected, copied or counted as text (DEC-41).
+ */
+@layer components {
+  .Blocks {
+    min-width: 0;
+    color: var(--colour-ink);
+    font-family: var(--font-reading);
+    font-size: var(--type-reading);
+    line-height: var(--line-stem);
+    overflow-wrap: anywhere;
+  }
+  .Blocks--directions { line-height: var(--line-directions); }
+  .Blocks :where(p, ol, ul, pre, figure, figcaption, dl, dd) { margin: 0; }
+  .Blocks > * + *, .Message__body > * + *, .Excerpt__body > * + * { margin-top: var(--block-gap); }
+
+  /* Inline runs. */
+  .Blocks__em { font-style: italic; }
+  .Blocks__chip {
+    padding: 0 var(--chip-pad);
+    background: var(--colour-chip);
+    font-family: var(--font-code);
+    font-size: var(--type-code);
+    white-space: pre-wrap;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Lists. */
+  .Blocks__list { padding-left: 28px; }
+  .Blocks__item + .Blocks__item { margin-top: 4px; }
+
+  .Blocks__caption {
+    margin-bottom: 6px;
+    font-family: var(--font-ui);
+    font-size: var(--type-caption);
+    font-weight: var(--weight-medium);
+    line-height: 20px;
+  }
+
+  /* Code and terminal output: preformatted, wrapping at the pane edge. */
+  .Code {
+    padding: var(--block-pad);
+    background: var(--colour-chip);
+    font-family: var(--font-code);
+    font-size: var(--type-code);
+    line-height: var(--line-code);
+    white-space: pre-wrap;
+    tab-size: 4;
+  }
+  .Code--terminal { border-left: 3px solid var(--colour-ink); }
+  .Code__text { font: inherit; }
+
+  /* Logs: a gutter of row numbers, then the row text; a wrapped row keeps its number on its first line. */
+  .Log__rows {
+    border: 1px solid var(--colour-rule);
+    font-family: var(--font-code);
+    font-size: var(--type-code);
+    line-height: var(--line-code);
+  }
+  .Log__row {
+    display: grid;
+    grid-template-columns: calc(var(--blocks-digits, 1) * 1ch + var(--block-pad) + var(--gutter-gap)) minmax(0, 1fr);
+    align-items: start;
+  }
+  .Log__n {
+    align-self: stretch;
+    padding: 0 var(--gutter-gap) 0 var(--block-pad);
+    background: var(--colour-chip);
+    color: var(--colour-gutter);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .Log__n::before { content: attr(data-n); }
+  .Log__text { padding: 0 var(--block-pad) 0 var(--gutter-gap); font: inherit; white-space: pre-wrap; }
+  .Log__row:first-child > * { padding-top: 6px; }
+  .Log__row:last-child > * { padding-bottom: 6px; }
+
+  /* Tables: a bordered grid with a styled header row; a wide table scrolls inside its own box. */
+  .Table__scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--colour-rule);
+  }
+  .Table__table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--font-ui);
+    font-size: var(--type-table);
+    line-height: var(--line-table);
+    overflow-wrap: normal;
+  }
+  .Table__table :is(th, td) {
+    padding: var(--cell-pad-y) var(--cell-pad-x);
+    border-right: 1px solid var(--colour-rule);
+    border-bottom: 1px solid var(--colour-rule);
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  .Table__table tr > :last-child { border-right: 0; }
+  .Table__table tbody tr:last-child > * { border-bottom: 0; }
+  .Table__head { background: var(--colour-bar); font-weight: var(--weight-bold); }
+  .Table__table .Blocks__chip { white-space: pre; }
+  /* Row numbers stay pinned at the left edge while the table scrolls. */
+  .Table__table .Table__n {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    /* As narrow as its digits; a table stretched to its box gives the extra width to the content columns. */
+    width: calc(var(--blocks-digits, 1) * 1ch + 2 * var(--cell-pad-x));
+    min-width: calc(var(--blocks-digits, 1) * 1ch + 2 * var(--cell-pad-x));
+    background: var(--colour-page);
+    color: var(--colour-gutter);
+    font-family: var(--font-code);
+    font-weight: var(--weight-regular);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .Table__table thead .Table__n { background: var(--colour-bar); }
+  .Table__n::before { content: attr(data-n); }
+
+  /* Figures: our own SVG, scaled down to the pane, never past its own size. */
+  .Figure__image { display: block; max-width: 100%; height: auto; }
+  .Figure .Blocks__caption { margin: 6px 0 0; }
+  .Figure__missing { padding: var(--block-pad); border: 1px dashed var(--colour-rule); font-family: var(--font-ui); font-size: var(--type-caption); }
+
+  /* Messages: header fields above the body. */
+  .Message { border: 1px solid var(--colour-rule); }
+  .Message__headers {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 2px 10px;
+    padding: var(--block-pad);
+    border-bottom: 1px solid var(--colour-rule);
+    font-family: var(--font-ui);
+    font-size: var(--type-caption);
+    line-height: 20px;
+  }
+  .Message__header { display: contents; }
+  .Message__name { font-weight: var(--weight-bold); }
+  .Message__name::after { content: ":"; }
+  .Message__body { padding: var(--block-pad); }
+
+  /* Excerpts: a titled passage set off by a rule. */
+  .Excerpt { padding-left: var(--block-pad); border-left: 3px solid var(--colour-rule); }
+  .Excerpt__title { margin: 0 0 6px; font-weight: var(--weight-bold); }
+}
