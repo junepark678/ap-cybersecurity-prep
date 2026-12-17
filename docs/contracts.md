@@ -414,3 +414,45 @@ It warns, without failing, when an item's longest option has more than 1.8 times
 | `registry/course-phrases.txt` | course vocabulary containing a denylisted word, blanked out before the denylist is applied |
 
 One entry per line; blank lines and `#` comments are ignored; a missing file fails the gate.
+
+## Review ledger
+
+`reviews/<exam>/ledger.yaml` records the council's review rounds. `reviews/batch/ledger.yaml` records batch diversity rounds. Both use strict YAML with unique keys. The schemas are `review-ledger.schema.json` and `review-batch-ledger.schema.json`. The [review brief](drafting/review-brief.md) gives the rubric, report format and example entries. Only the exam records feed content hashes. Editing reviews leaves all hashes unchanged.
+
+### Exam ledger
+
+The top-level fields are `exam` (the directory name) and `rounds` in chronological order. Each round records the following fields.
+
+| Field | Meaning |
+| --- | --- |
+| `stage` | `astra`, `opus` or `fable`, in that order. |
+| `reviewer_model`, `date` | Reviewer model id and a `YYYY-MM-DD` date. Dates never decrease down the file. |
+| `exam_hash` | The hash of the build reviewed. |
+| `scores` | Integers 0 to 100 for quoted keys `"1"` through `"9"` and `overall`. Absent and `null` scores are unset. Zero is a recorded failing score. Overall stays unset while any criterion is unset and otherwise takes the lowest score. |
+| `covered_items` | Rows with `id`, `hash` and `full_solve`. The free-response section has id `frq` and uses `frq_hash`. |
+| `findings` | Each has an `id` and a `status` of `open`, `fixed`, `disputed` or `withdrawn`. Optional fields are `item`, `criterion` (a quoted digit 1 to 9) and `summary`. |
+| `report` | Repository-relative path to an existing report inside the repository. |
+| `pages` | Optional copy of the reviewed build's page rows, each with `document`, 1-based `page` and `sha256`. |
+
+Each stage needs approval of the same exam hash and page inventory from the preceding stages before its round. Page rows match by document, page number and digest, in any order. An omitted inventory matches only another omitted inventory. If only the pages change, review presentation again in order from Astra through Opus to Fable. Only the latest round of each stage counts. Approval needs every score at 100, no open or disputed finding and full coverage. Every unresolved finding must reappear with its new status in the next round of its stage. Finding ids stay with their original stage.
+
+A score of 100 for any of criteria 1, 2, 3, 4 or 6 requires a nonempty list of fully solved rows. An incomplete round may record findings and other scores. Coverage accumulates separately for each stage. The latest row for each item counts only if `full_solve` is true and its hash matches the current item. Hashes are exactly 64 lowercase hexadecimal characters. A round naming the current exam hash must match the current item hashes and cannot claim 100 on an item criterion while any question or the FRQ lacks a full solve. When a re-review needs no new solves, include the carried rows at their unchanged hashes.
+
+### Batch ledger
+
+The top-level field is `rounds`. Each round has `stage`, `reviewer_model`, `date`, `exams`, `scores`, `findings` and `report`. List `exam-1` through `exam-5` once each with distinct `exam_hash` values. Each exam needs approval by the same stage at the listed hash by the batch date. The ledger records days, so the gate accepts an approval on that date or one still in effect at the start of that day. Batch stages follow the same order over the same five pairs. Chronology and carried findings follow the exam rules. Batch findings have no criterion. The two scores `diversity` and `overall` are equal or both unset.
+
+### Commands
+
+All commands accept `--root <repository>` (default `.`).
+
+- `apcy council check` runs in `make check`. It validates every ledger, including the batch prerequisites. It checks current coverage from canonical records, falling back to compiled hashes when only a build exists. Historical hashes without their records receive structural and cross-round checks. With no ledgers the gate passes.
+- `apcy council status <exam>` prints the current hash, `cleared` and each stage's missing items, whole-exam criteria due, unresolved findings, unset scores and scores below 100. All three stages must approve the current exam to clear it. With no ledger every item is missing.
+- `apcy council next <exam>` gives the first unsatisfied stage. Its first round covers the whole exam. Later rounds cover changed or unsolved items, unresolved findings and every criterion below 100 or unset. A changed exam hash also reopens criteria 5, 7 and 9 for the whole exam and criterion 8 for changed pages. A page change alone reopens criterion 8. New or changed text hashes are listed by document and page, with removed pages listed separately. Missing either inventory or lacking an earlier 100 on presentation calls for all pages when criterion 8 is due. Reviewers must also check layout changes that leave text hashes unchanged.
+- `apcy council bundle <exam> --stage <stage> [--output <dir>]` writes the booklets, a `sealed/` folder, `bundle.json` and a blank `solve-table.yaml` with one row per current question and the FRQ (`id`, `hash`, `answer`, `full_solve`). Use `next` to identify the rows to solve. Only `section-i.pdf`, `section-ii.pdf` and an available `answer-sheet.pdf` go outside `sealed/`. The sealed files are `answer-key.pdf`, `explanations.pdf`, `scoring-guidelines.pdf` and an available `score-worksheet.pdf`. The default destination is `build/review-bundle/<exam>/<stage>/`. Output must stay under `build/` or outside the repository. The command refuses any nonempty destination, including a previous bundle. For a new round, choose a fresh directory with `--output` to preserve earlier solves and notes. Bundling requires no ledger.
+
+Status, next and bundle read `build/<exam>/hashes.json` from `apcy compile`. They verify the combined hash against its parts and compare the hashes with fresh ones when records exist in `exams/<exam>` or `exams/fixtures/<exam>`.
+
+The renderer writes an independent copy of the compiler's `key.csv` under `build/<exam>/pdf/`. Each row identifies the exam, exam hash and question number. If PDFs or a page inventory exist, the two copies must agree and identify the current build. On a mismatch or missing key, `status` reports `render_error` alongside current item coverage and withholds clearance. Both `next` and `bundle` refuse the obsolete render. Run `apcy render` again after recompiling changed content.
+
+The renderer writes `pdf/pages.json` with a `pages` list after checking the PDFs. Without that inventory, `next` scopes all pages when presentation is due and `bundle` refuses to publish. Bundling checks PDF headers and separates files by name. Reviewers still need to verify the rendered contents.

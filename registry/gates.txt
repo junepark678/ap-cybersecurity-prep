@@ -12,3 +12,4 @@ uv run apcy dupes
 uv run apcy verify exams/fixtures
 uv run apcy blueprint check
 uv run apcy blueprint check blueprints/fixtures --index blueprints/fixtures/index.yaml --exams 2
+uv run apcy council check
