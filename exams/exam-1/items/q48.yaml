@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-1-q48
+exam: exam-1
+number: 48
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.A
+ek: [4.4.A.4]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        dye-tab   Service status
+        Service           State
+        Color matching    Running
+        Label printing    Stopped
+        Remote support    Stopped
+        File sharing      Running
+stem:
+  - type: paragraph
+    text: >-
+      In the dye loft, the tablet should run color matching. Label printing is optional. Remote
+      support and file sharing should be inactive. Which entry shows an unexpected active
+      service?
+options:
+  A:
+    - type: paragraph
+      text: "Color matching is running."
+  B:
+    - type: paragraph
+      text: "Label printing is stopped."
+  C:
+    - type: paragraph
+      text: "Remote support is stopped."
+  D:
+    - type: paragraph
+      text: "File sharing is running."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The running color matching service is required."
+  B: "The optional print service is stopped."
+  C: "Remote support is inactive as required."
+  D: "File sharing is running even though the tablet should keep it inactive."
+misconception_tags:
+  - required-service-as-indicator
+  - optional-service-stopped
+  - installed-means-active
+explanation:
+  - type: paragraph
+    text: >-
+      File sharing is running despite the restriction. Color matching is supposed to run, and
+      an optional print service may be stopped. Remote support appears in the list but is
+      stopped, as required.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: unexpected-service-entry
+  evidence_kind: command-output
+  direction: inverse
+scenario: dye-loft-services
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

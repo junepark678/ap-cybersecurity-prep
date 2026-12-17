@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-1-q59
+exam: exam-1
+number: 59
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.D
+ek: [4.4.D.3]
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: log
+      caption: "Sign-in failures by staff group"
+      rows:
+        - n: 1
+          text: "Jun 16 12:41:03 elm-watch auth: Dispatch ipike failed from 10.51.4.8"
+        - n: 2
+          text: "Jun 16 12:41:04 elm-watch auth: Dispatch famari failed from 10.51.4.8"
+        - n: 3
+          text: "Jun 16 12:41:05 elm-watch auth: Dispatch hdaro failed from 10.51.4.8"
+        - n: 4
+          text: "Jun 16 12:41:06 elm-watch auth: Dispatch alind failed from 10.51.4.8"
+        - n: 5
+          text: "Jun 16 12:41:07 elm-watch auth: Dispatch jmelin failed from 10.51.4.8"
+        - n: 6
+          text: "Jun 16 12:41:08 elm-watch auth: Station zrist failed from 10.51.4.8"
+        - n: 7
+          text: "Jun 16 12:41:09 elm-watch auth: Station zrist failed from 10.51.4.8"
+        - n: 8
+          text: "Jun 16 12:41:10 elm-watch auth: Station zrist failed from 10.51.4.8"
+        - n: 9
+          text: "Jun 16 12:41:11 elm-watch auth: Station zrist failed from 10.51.4.8"
+        - n: 10
+          text: "Jun 16 12:41:12 elm-watch auth: Station zrist failed from 10.51.4.8"
+    - type: paragraph
+      text: "AI alert — Possible password spraying in Dispatch and Station."
+stem:
+  - type: paragraph
+    text: "Which revision to the alert is supported by the sign-in records?"
+options:
+  A:
+    - type: paragraph
+      text: "Keep both groups because their attempts came from one address."
+  B:
+    - type: paragraph
+      text: "Retain Dispatch because its rapid failures span five accounts."
+  C:
+    - type: paragraph
+      text: "Retain Station because its rapid failures repeat one account."
+  D:
+    - type: paragraph
+      text: "Drop both groups because the attempts failed to gain access."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The shared address does not make the Station attempts span multiple accounts."
+  B: "Rows 1–5 show a single source reaching five Dispatch accounts in seconds."
+  C: "Rows 6–10 repeat zrist, so Station lacks the spread across accounts."
+  D: "A failed attempt can contribute to a suspicious pattern."
+misconception_tags:
+  - same-source-sufficient
+  - repeated-account-as-spray
+  - success-required
+explanation:
+  - type: paragraph
+    text: >-
+      The Dispatch attempts cover five accounts in a four-second span from one address, which
+      fits possible spraying. Station has the same pace and source but repeats zrist. The
+      failures still matter despite the lack of a recorded success. The records do not show
+      whether the same password was tried.
+difficulty: medium
+est_seconds: 77
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: account-group-scope-of-rapid-attempt-alert
+  evidence_kind: log-line
+  direction: forward
+scenario: transit-group-alert
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

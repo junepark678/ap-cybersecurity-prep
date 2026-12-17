@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-5-q13
+exam: exam-5
+number: 13
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.C
+ek: [4.3.C.1]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Bakery update log"
+      rows:
+        - n: 1
+          text: "Apr 23 16:00:00 proof-box updater: Mixer display version 4 detected"
+        - n: 2
+          text: "Apr 23 16:01:00 proof-box updater: Order viewer version 4 detected"
+        - n: 3
+          text: "Apr 23 16:03:00 proof-box updater: Mixer display patch installed"
+        - n: 4
+          text: "Apr 23 16:05:00 proof-box updater: Order viewer patch failed"
+        - n: 5
+          text: "Apr 23 16:06:00 proof-box updater: Update job finished"
+stem:
+  - type: paragraph
+    text: >-
+      The two applications have separate security flaws. Each patch fixes its application’s
+      flaw when installed. No other changes occurred. Which assessment best describes the
+      effect of the update job on exposure to these flaws?
+options:
+  A:
+    - type: paragraph
+      text: "Both flaws remain because one installation failed."
+  B:
+    - type: paragraph
+      text: "Both flaws were fixed when the update job finished."
+  C:
+    - type: paragraph
+      text: "The viewer is protected because the versions match."
+  D:
+    - type: paragraph
+      text: "The viewer remains exposed despite the display fix."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    The failed viewer patch leaves a real gap, but there is no rollback of the display patch.
+option_evidence:
+  A: "The log records a successful installation for the display and no reversal."
+  B: "A finished job includes a failed patch in row 4."
+  C: "Equal version numbers on different applications do not make their patches interchangeable."
+  D: "Rows 3 and 4 show that the display received its fix and the viewer did not."
+misconception_tags:
+  - assumed-rollback
+  - job-finished-as-success
+  - same-version-shared-fix
+explanation:
+  - type: paragraph
+    text: >-
+      The mixer display received its own fix. The order viewer’s patch failed, leaving that
+      flaw exposed. Finishing the job did not repair the failed installation or undo the
+      successful one. The matching version numbers do not let one program's patch fix the other
+      program.
+difficulty: medium
+est_seconds: 67
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: update-coverage-gap
+  evidence_kind: log-line
+  direction: consequence
+scenario: bakery-patch-coverage
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-3-q39
+exam: exam-3
+number: 39
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.D
+ek: [4.3.D.1, 4.3.D.2]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Host assignments and paths for file transfers"
+      columns: ["Host", "Role", "Path from loan desk"]
+      rows:
+        - ["kit-scan", "Loan desk", "Local"]
+        - ["tone-desk", "Lesson archive", "Direct"]
+        - ["reed-cache", "Practice library", "Direct"]
+        - ["leaf-edge", "Internet gateway", "Direct"]
+stem:
+  - type: paragraph
+    text: >-
+      On this compromised segment, direct traffic stays between the two hosts. Apply an inbound
+      deny for file transfers from the loan desk to the lesson archive. The practice library
+      must remain accessible. Existing rules cover separate traffic. Which entry documents the
+      required change?
+options:
+  A:
+    - type: paragraph
+      text: "Add the deny to the local ACL on kit-scan."
+  B:
+    - type: paragraph
+      text: "Add the deny to the local ACL on leaf-edge."
+  C:
+    - type: paragraph
+      text: "Add the deny to the ACLs on tone-desk and reed-cache."
+  D:
+    - type: paragraph
+      text: "Add the deny to the local ACL on tone-desk."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The source machine's inbound ACL governs traffic arriving at the loan desk."
+  B: "The direct path to the archive does not cross the Internet gateway."
+  C: "Restricting both receivers also cuts off access to reed-cache."
+  D: "The archive receives transfers at tone-desk, while reed-cache has a separate local ACL."
+misconception_tags:
+  - source-host-placement
+  - perimeter-covers-internal-path
+  - overblocking-peer
+explanation:
+  - type: paragraph
+    text: >-
+      The lesson archive is on tone-desk, so its local firewall can reject the incoming
+      transfer. The separate ACL on reed-cache can still admit transfers to the practice
+      library. Applying the restriction at both receivers would lose that access. An inbound
+      rule at the loan desk governs traffic arriving there, and the gateway is outside the
+      direct path.
+difficulty: hard
+est_seconds: 91
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: local-acl-placement-for-internal-traffic
+  evidence_kind: table-row
+  direction: forward
+scenario: internal-rehearsal-paths
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

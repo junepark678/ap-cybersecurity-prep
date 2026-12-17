@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-1-q03
+exam: exam-1
+number: 3
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.A
+ek: [4.4.A.1]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      rows:
+        - n: 1
+          text: "May 12 08:31:02 vault-scan indexer[42]: Started preview process 310"
+        - n: 2
+          text: "May 12 08:31:05 vault-scan reader[65]: Started preview process 312"
+        - n: 3
+          text: "May 12 08:31:06 vault-scan preview[310]: Opened folios.pdf"
+        - n: 4
+          text: "May 12 08:31:09 vault-scan preview[312]: Started helper process 401"
+        - n: 5
+          text: "May 12 08:31:10 vault-scan helper[401]: Requested network access"
+stem:
+  - type: paragraph
+    text: >-
+      A helper unexpectedly requested network access. The numbers in brackets identify running
+      processes. Which earlier event started the preview process that launched this helper?
+options:
+  A:
+    - type: paragraph
+      text: "The indexer started a preview at 08:31:02."
+  B:
+    - type: paragraph
+      text: "The reader started a preview at 08:31:05."
+  C:
+    - type: paragraph
+      text: "A preview opened a document at 08:31:06."
+  D:
+    - type: paragraph
+      text: "A preview started a helper at 08:31:09."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The indexer started process 310, which did not launch 401."
+  B: "Row 2 created 312, the process that launched 401 in row 4."
+  C: "Row 3 records activity by 310, a different preview."
+  D: "Row 4 created the helper, one step later than the requested launch."
+misconception_tags:
+  - same-process-name
+  - nearest-file-event
+  - direct-parent-confusion
+explanation:
+  - type: paragraph
+    text: >-
+      Start with the network request by helper 401. Row 4 links it to preview 312. The reader
+      started that preview in row 2. The indexer and document events both concern preview 310.
+      The event at 08:31:09 started the helper itself.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: prior-process-events
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: vault-preview-process
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

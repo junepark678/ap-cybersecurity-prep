@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q54
+exam: exam-5
+number: 54
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.C
+ek: [4.4.C.2]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      At Rivermint Dispatch, four computers are leaking private orders after an intruder
+      bypassed network controls. Staff can stop one transfer through an endpoint alert before
+      the others finish. Orders have equal value and do not overlap. Which response best limits
+      further disclosure?
+options:
+  A:
+    - type: paragraph
+      text: "Stop mint-sort with 15 of 80 orders sent."
+  B:
+    - type: paragraph
+      text: "Stop parcel-mon with 90 of 140 orders sent."
+  C:
+    - type: paragraph
+      text: "Stop fern-dock with 5 of 60 orders sent."
+  D:
+    - type: paragraph
+      text: "Stop part-scan with 150 of 180 orders sent."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    The smallest loss so far may look attractive, but 55 orders remain there, ten fewer than in
+    the batch of 80.
+option_evidence:
+  A: "Stopping the 80-order batch protects 80 − 15 = 65 orders."
+  B: "The 140-order batch has 50 left."
+  C: "The 60-order batch has 55 left despite its small loss so far."
+  D: "The largest batch has 30 left and its 150 prior disclosures cannot be prevented."
+misconception_tags:
+  - total-over-remainder
+  - smallest-prior-loss
+  - largest-prior-loss
+explanation:
+  - type: paragraph
+    text: >-
+      Stopping a transfer protects orders that have yet to leave the computer. Subtract the
+      orders already sent. That leaves 65 on mint-sort, 50 on parcel-mon, 55 on fern-dock and
+      30 on part-scan. Stopping mint-sort protects the most orders, even though part-scan
+      started with the largest batch and fern-dock has lost the fewest.
+difficulty: hard
+est_seconds: 96
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: preventable-loss-after-perimeter-bypass
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: remaining-order-loss
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

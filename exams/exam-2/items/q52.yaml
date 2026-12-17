@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q52
+exam: exam-2
+number: 52
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.B
+ek: [4.4.B.1]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      During broadcasts, a computer has 30% of its processor capacity and 600 MB of memory
+      free. Audio needs 12% of total processor capacity and 200 MB kept in reserve. A signature
+      detector uses 16% and 380 MB at peak. An anomaly detector uses 20% and 350 MB. Which
+      assessment best preserves both reserves while monitoring locally?
+options:
+  A:
+    - type: paragraph
+      text: "Use anomaly analysis because it leaves 250 MB for audio."
+  B:
+    - type: paragraph
+      text: "Use either method because each fits in the free capacity."
+  C:
+    - type: paragraph
+      text: "Use signature matching because it leaves 14% and 220 MB."
+  D:
+    - type: paragraph
+      text: "Use neither method because each consumes more than 200 MB."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    Anomaly analysis leaves 250 MB free, but the remaining 10% processor capacity falls short
+    of 12%.
+option_evidence:
+  A: "The anomaly detector leaves 30% − 20% = 10% processor capacity."
+  B: "The full free amounts include capacity reserved for audio."
+  C: "Signature matching leaves 14% and 220 MB, above both minimums."
+  D: "The 200 MB is a reserve to leave free, not a ceiling on detector use."
+misconception_tags:
+  - memory-alone
+  - gross-free-resources
+  - reserve-as-consumption-limit
+explanation:
+  - type: paragraph
+    text: >-
+      The detector can use up to 18% of total processor capacity and 400 MB after allowing for
+      audio. Signature matching fits both limits. Anomaly analysis needs less memory but too
+      much processor time. Both fit before the reserve is set aside. Comparing detector memory
+      use directly with 200 MB mistakes the reserve for a spending limit.
+difficulty: hard
+est_seconds: 94
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: detector-fit-under-cpu-and-memory-limits
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: broadcast-booth-reserve
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

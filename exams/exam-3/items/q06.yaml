@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-3-q06
+exam: exam-3
+number: 6
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.A
+ek: [4.3.A.3]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: message
+      headers:
+        - name: From
+          value: "Software support"
+        - name: To
+          value: "Rehearsal staff"
+        - name: Subject
+          value: "Requesting programs"
+      body:
+        - type: paragraph
+          text: >-
+            Use the service portal for programs missing from the catalog. Include the program
+            name, the computer name and the work it will support. Use email for problems with
+            existing installations.
+stem:
+  - type: paragraph
+    text: >-
+      A teacher needs an unlisted music editor on tone-desk to prepare rehearsal scores. Which
+      request follows the installation policy?
+options:
+  A:
+    - type: paragraph
+      text: "Email support with the editor name, tone-desk and the reason for the request."
+  B:
+    - type: paragraph
+      text: "List the editor, the teacher and the reason for the request in the portal."
+  C:
+    - type: paragraph
+      text: "List the editor, tone-desk and the requested installation date in the portal."
+  D:
+    - type: paragraph
+      text: "List the editor, tone-desk and the reason for the request in the portal."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Email is for problems with installed software, not new requests."
+  B: "The teacher’s name does not identify the computer."
+  C: "A date gives no work purpose for the new software."
+  D: "The portal submission includes the program, the target computer and the work purpose."
+misconception_tags:
+  - wrong-request-channel
+  - requester-as-device
+  - date-as-justification
+explanation:
+  - type: paragraph
+    text: >-
+      The editor is missing from the catalog, so the teacher needs a portal request naming the
+      editor, tone-desk and the work of preparing scores. Email is for existing installations.
+      A teacher’s name cannot replace the computer name, and an installation date cannot
+      explain the work.
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: managed-installation-request
+  evidence_kind: message-body
+  direction: remedy
+scenario: rehearsal-software-request
+artifacts: [message]
+verification:
+  kind: none
+  hook: none
+bank: exam
