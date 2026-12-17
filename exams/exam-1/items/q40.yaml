@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-1-q40
+exam: exam-1
+number: 40
+set_id: exam-1-s04
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.1
+- 2.2.C.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-1-s04
+stem:
+- type: paragraph
+  text: Which risk register entry for the copy room is best supported by the findings?
+options:
+  A:
+  - type: paragraph
+    text: Low, because the files concern family-history requests, so their loss would do little harm.
+  B:
+  - type: paragraph
+    text: Moderate, because the copy room holds little of value itself and mainly offers a first step
+      toward the deed vault.
+  C:
+  - type: paragraph
+    text: High, because personal records sit where entry is uncontrolled, and a PC password cannot stop
+      someone carrying off files or the PC.
+  D:
+  - type: paragraph
+    text: Moderate, because the records hold personal details, but the scanning PC's sign-in password
+      keeps the scanned copies safe from visitors.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D recognizes that the records are sensitive, but a sign-in password does not protect a machine
+    that a visitor can handle or remove, and the paper files sit in unlocked cabinets regardless, so the
+    open room leaves the records directly exposed.
+option_evidence:
+  A: The files hold names, home addresses and birth dates, which are sensitive personal details, so their
+    loss is not minor.
+  B: The copy room itself holds sensitive records, so it is not a low-value foothold; the harm is direct.
+  C: Sensitive records sit in unlocked cabinets in a room open to the public lobby with no card reader,
+    and physical access defeats the PC's sign-in password.
+  D: The PC password protects nothing once someone can take the PC, and the paper originals are in unlocked
+    cabinets anyway.
+misconception_tags:
+- underrates-personal-data
+- foothold-tier-misapplied
+- technical-control-trusted-under-physical-access
+explanation:
+- type: paragraph
+  text: C is correct. Risk is high when sensitive information sits in a space where entry is not adequately
+    restricted or controlled. The copy room holds names, home addresses and birth dates, has no card reader
+    and is open to the public lobby. Once someone can physically handle a device, technical controls such
+    as a sign-in password lose most of their value, and the paper files need no password at all.
+- type: paragraph
+  text: A is wrong because these are sensitive personal details. B is wrong because moderate risk describes
+    a low-value spot that serves as a foothold toward other resources; here the valuable records are in
+    the room itself. D is wrong because the password cannot protect a PC that can be carried away, and
+    it does nothing for the paper files.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: open-records-room-rating
+  evidence_kind: message-body
+  direction: forward
+scenario: barrowmere-walkthrough
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Each option pairs a tier with a reason; D is right on sensitivity and wrong
+  on the surviving safeguard. Rating is not stated in the brief.

@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-1-q43
+exam: exam-1
+number: 43
+set_id: exam-1-s04
+unit: '2'
+topic: '2.1'
+lo: 2.1.G
+ek:
+- 2.1.G.1
+- 2.1.G.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-1-s04
+stem:
+- type: paragraph
+  text: Suppose that after 18:00 an intruder uses a stolen staff badge to head for the deed vault. Under
+    P3, which layer would still keep the intruder from reaching the deeds?
+options:
+  A:
+  - type: paragraph
+    text: The lobby guard desk, which watches each person who heads toward the staff corridor
+  B:
+  - type: paragraph
+    text: The corridor card reader, which checks the badge presented at the door
+  C:
+  - type: paragraph
+    text: The vault motion sensor, which alerts the night monitoring service
+  D:
+  - type: paragraph
+    text: The vault door's combination lock, which needs a code the badge does not carry
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: P3 staffs the guard desk only from 08:00 to 18:00, so no guard is present after 18:00.
+  B: The stolen badge is a valid staff badge, so the corridor reader admits it.
+  C: The sensor reports movement inside the vault after the intruder is already there; it does not block
+    entry.
+  D: The combination is held by the two duty archivists and is not on any badge, so this layer still blocks
+    entry after the guard and badge layers are bypassed.
+misconception_tags:
+- staffing-hours-ignored
+- valid-credential-misuse-overlooked
+- detection-mistaken-for-prevention
+explanation:
+- type: paragraph
+  text: D is correct. Layered defense protects an asset with several different controls, so if an adversary
+    gets past one, another may still stop access or limit the damage. After 18:00 the guard desk is unstaffed
+    and a stolen staff badge passes the corridor reader, but the vault door's combination lock depends
+    on something the badge does not provide.
+- type: paragraph
+  text: A is wrong because the guard desk is staffed only until 18:00. B is wrong because the reader accepts
+    the stolen badge as a staff badge. C is wrong because the motion sensor raises an alert once the intruder
+    is inside; it does not keep the intruder out of the vault.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: surviving-access-barrier
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: barrowmere-walkthrough
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application. Separate room and layers from Q41's copy room; the surviving layer is
+  not a Q41 option.

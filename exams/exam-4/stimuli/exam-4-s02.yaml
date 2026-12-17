@@ -1,0 +1,27 @@
+schema_version: 1
+id: exam-4-s02
+exam: exam-4
+title: Lowbell Ferry public information advisory
+kind: message
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Lowbell Ferry security team
+  - name: To
+    value: Riverside terminal and ticket desk staff
+  - name: Subject
+    value: 'Advisory: false service information'
+  body:
+  - type: paragraph
+    text: Since early March, a dozen newly created web pages have claimed that the Lowbell night ferry
+      has been cancelled for good. The same group also altered the riverside terminal's public notice
+      page to carry the claim. Its posts say the night sailings must stop because, in the group's view,
+      their wash is harming the estuary's seal colony. The pages are written in fluent language with no
+      errors.
+  - type: paragraph
+    text: In April, a public chatbot was refreshed with recently published web pages. It now tells travelers
+      that the night ferry no longer runs.
+  - type: paragraph
+    text: The night ferry is running as normal. The official timetable is printed at the terminal and
+      posted on the ticket office board.

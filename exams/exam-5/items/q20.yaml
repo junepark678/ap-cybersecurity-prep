@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-5-q20
+exam: exam-5
+number: 20
+set_id: exam-5-s01
+unit: '5'
+topic: '5.5'
+lo: 5.5.A
+ek:
+- 5.5.A.1
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-5-s01
+stem:
+- type: paragraph
+  text: The team plans protections for a new pickup request form. Which plan best follows R2?
+options:
+  A:
+  - type: paragraph
+    text: Specify the form's input checks in the design, then test them once the form is live.
+  B:
+  - type: paragraph
+    text: Write input checks during coding, and switch them on after the first problem is reported by
+      customers.
+  C:
+  - type: paragraph
+    text: Set the input checks in the design, build and review them in code, and test them before release.
+  D:
+  - type: paragraph
+    text: Test the finished form before release, and add input checks for any problem the tests find.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D tests before release, but protections first appear at the end of development, so design and coding
+    proceed without them.
+option_evidence:
+  A: Testing after the form is live means it ships before its protections are confirmed, and coding is
+    skipped.
+  B: Checks left switched off until a problem is reported are not part of what ships.
+  C: Protections are part of design, coding and testing, and are confirmed before release, which is what
+    R2 requires.
+  D: Protections enter at the testing stage alone, missing design and coding.
+misconception_tags:
+- security-added-after-release
+- protection-left-disabled
+- testing-only-security
+explanation:
+- type: paragraph
+  text: C is correct. Secure by design means building protection into the product throughout development.
+    Setting the checks at design, building and reviewing them in code and testing them before release
+    covers each stage, as R2 requires.
+- type: paragraph
+  text: A is wrong because the checks are not confirmed until after launch. B is wrong because the protections
+    are not active when the form ships. D is wrong because protection is added only at the end, after
+    design and coding are complete.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: development-stage-safeguards
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: rivermint-booking-review
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment.

@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-2-q48
+exam: exam-2
+number: 48
+set_id: exam-2-s05
+unit: '5'
+topic: '5.2'
+lo: 5.2.A
+ek:
+- 5.2.A.3
+- 5.2.A.5
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-2-s05
+stem:
+- type: paragraph
+  text: Term 4.1 requires a label on each folder before upload. What purpose do these labels serve?
+options:
+  A:
+  - type: paragraph
+    text: They tell staff which safeguards apply to each folder, so stronger protection goes to more sensitive
+      records.
+  B:
+  - type: paragraph
+    text: They encrypt each folder's contents, so the storage provider cannot read any file that carries
+      a label.
+  C:
+  - type: paragraph
+    text: They let the provider give identical protection to each folder, whatever kind of records the
+      folder contains.
+  D:
+  - type: paragraph
+    text: They record who created each file, so any later edit can be traced back to its author.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Term 4.2 ties each label to its own monitoring duty, with the heaviest for Financial records, which
+    is how labels direct safeguards by sensitivity.
+  B: A label names a class; it does not encrypt anything.
+  C: Term 4.2 gives each label different monitoring, not identical protection.
+  D: Labels describe sensitivity, not authorship.
+misconception_tags:
+- label-mistaken-for-encryption
+- uniform-protection-assumed
+- label-mistaken-for-audit-trail
+explanation:
+- type: paragraph
+  text: 'A is correct. Organizations sort information into sensitivity tiers so that stronger safeguards
+    can be reserved for more sensitive information, and classification labels with handling rules tell
+    staff which safeguards apply to regulated records. The terms show this: each label carries its own
+    monitoring duty.'
+- type: paragraph
+  text: B is wrong because a label is a marking, not encryption. C is wrong because labels exist to vary
+    protection by sensitivity. D is wrong because labels say how sensitive data are, not who wrote them.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: handling-label-purpose
+  evidence_kind: policy-clause
+  direction: forward
+scenario: oatspire-storage-move
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Asks for the purpose only; it does not apply 4.2 to any folder (Q50).

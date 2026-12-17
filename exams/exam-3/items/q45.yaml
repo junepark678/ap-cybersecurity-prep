@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-3-q45
+exam: exam-3
+number: 45
+set_id: exam-3-s04
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.2
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: Which evaluation of the assistant's claim that no data was lost is best supported by the 10:02
+    timeline?
+options:
+  A:
+  - type: paragraph
+    text: 'The claim overstates: the 12 rows were already lost, but prompt review could still stop the
+      10:10 export.'
+  B:
+  - type: paragraph
+    text: 'The claim holds: a live alert reviewed within two minutes stops harm before any change takes
+      effect.'
+  C:
+  - type: paragraph
+    text: 'The claim overstates: a live alert shows evidence once the attack is over, so neither loss
+      could be limited.'
+  D:
+  - type: paragraph
+    text: 'The claim understates: prompt review also reverses the 12 deletions that were made before 10:04.'
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C rightly rejects the claim but treats the live alert as an after-the-fact report; the alert came
+    while the attack was still running, with the export not yet started.
+option_evidence:
+  A: At 10:04 the 12 deletions were complete, while the export was still queued for 10:10, so intervening
+    then can prevent the export.
+  B: The timeline shows 12 rows deleted before the review, so harm had already taken effect.
+  C: The alert arrived during the attack, six minutes before the export, so a loss could still be limited.
+  D: Reviewing an alert does not undo deletions that have already happened.
+misconception_tags:
+- live-alert-assumed-total-prevention
+- live-alert-mistaken-for-retrospective
+- detection-assumed-to-reverse-harm
+explanation:
+- type: paragraph
+  text: A is correct. Some tools, such as decoys and automated log analysis, alert defenders during an
+    attack, when intervening can still limit harm. When staff reviewed the alert at 10:04, the 12 deletions
+    had already happened, but the customer table export was not due until 10:10, so acting then could
+    still stop that loss.
+- type: paragraph
+  text: B is wrong because harm had already occurred before the review. C is wrong because a live alert
+    arrives while the attack is underway, unlike retrospective log review. D is wrong because a review
+    does not undo changes already made.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: immediate-review-benefit
+  evidence_kind: message-body
+  direction: consequence
+scenario: thorncap-booking-triage
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Completed and pending actions at the time of intervention are both printed.

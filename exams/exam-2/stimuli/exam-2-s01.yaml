@@ -1,0 +1,24 @@
+schema_version: 1
+id: exam-2-s01
+exam: exam-2
+title: Reedmarsh Storage staff bulletin
+kind: message
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Security office
+  - name: To
+    value: All Reedmarsh Storage staff
+  - name: Subject
+    value: 'Bulletin: client archive copying'
+  body:
+  - type: paragraph
+    text: Last month a night-shift records clerk opened the client archive with her own badge and her
+      own login, both valid for her job. She went into the scanning room, which had been left unlocked
+      overnight, plugged a personal USB drive into the scanning station and copied scanned client files.
+      She also took paper originals from the shelves. Days later she offered the files to a rival firm
+      for payment.
+  - type: paragraph
+    text: 'New rule from Monday: work computers accept only company-issued encrypted USB drives. Personal
+      drives, phones and cameras may not be connected to work computers.'

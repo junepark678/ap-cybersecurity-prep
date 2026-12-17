@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-3-q44
+exam: exam-3
+number: 44
+set_id: exam-3-s04
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: Following the input handling policy, by which route can a rental days value reach the stock database
+    without a type check?
+options:
+  A:
+  - type: paragraph
+    text: Typed into the web booking form and passed on by the booking server
+  B:
+  - type: paragraph
+    text: Read from the stock database and printed as a total on a customer receipt
+  C:
+  - type: paragraph
+    text: Entered on the counter tablet and copied in by the stock sync service
+  D:
+  - type: paragraph
+    text: Typed into the web booking form from a phone rather than from a computer
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The booking server checks each field's type before the value reaches the database.
+  B: This is output leaving the database, not input reaching it.
+  C: The sync service copies tablet values unchanged into the database, so no step checks that rental
+    days is a whole number.
+  D: A web form entry still passes through the booking server's type check, whatever device is used.
+misconception_tags:
+- device-confused-with-route
+- output-confused-with-input
+explanation:
+- type: paragraph
+  text: C is correct. Data validation can enforce an expected type, such as requiring a whole number.
+    An application that skips the check is open to injection, where unexpected characters change how the
+    program behaves. Values from the counter tablet go through the sync service, which copies them unchanged,
+    so a rental days entry from that route reaches the database unchecked.
+- type: paragraph
+  text: A and D are wrong because both web form routes pass through the booking server's type check. B
+    is wrong because a receipt total is data leaving the database, not input going in.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: unchecked-input-boundary
+  evidence_kind: policy-clause
+  direction: forward
+scenario: thorncap-booking-triage
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application. Separate field and path from Q43; no option mentions fitting notes or
+  sanitizing.

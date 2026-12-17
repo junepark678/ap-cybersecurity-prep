@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-4-q44
+exam: exam-4
+number: 44
+set_id: exam-4-s04
+unit: '1'
+topic: '1.3'
+lo: 1.3.B
+ek:
+- 1.3.B.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-4-s04
+stem:
+- type: paragraph
+  text: Which wireless attack does the car's activity at the warehouse describe?
+options:
+  A:
+  - type: paragraph
+    text: War driving
+  B:
+  - type: paragraph
+    text: Jamming
+  C:
+  - type: paragraph
+    text: Evil twin
+  D:
+  - type: paragraph
+    text: Rogue access point
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Moving around a site by vehicle to find and record wireless signals and where they can be picked
+    up is war driving.
+  B: Nothing was transmitted to drown out the network; the car only listened and recorded.
+  C: The car did not broadcast a lookalike network name.
+  D: No access point was connected to the warehouse network.
+misconception_tags:
+- survey-confused-with-denial
+- survey-confused-with-impersonation
+- survey-confused-with-rogue-ap
+explanation:
+- type: paragraph
+  text: A is correct. War driving means scouting a target on foot or by vehicle for wireless beacons.
+    What is found reveals what kind of wireless network is in use and where its signal reaches outside
+    the building, which matches a car circling the lot and recording the networks it detects.
+- type: paragraph
+  text: B is wrong because jamming floods the area with interference to block traffic. C is wrong because
+    an evil twin broadcasts a network name that matches or resembles a real one. D is wrong because a
+    rogue access point is a device attached to a network port inside the network.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: beacon-survey-activity
+  evidence_kind: message-body
+  direction: forward
+scenario: marblebrook-fair-travel
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Single-term options; no option names the consequence asked in Q46.

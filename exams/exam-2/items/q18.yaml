@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-2-q18
+exam: exam-2
+number: 18
+set_id: exam-2-s01
+unit: '4'
+topic: '4.3'
+lo: 4.3.A
+ek:
+- 4.3.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-2-s01
+stem:
+- type: paragraph
+  text: The bulletin's new rule limits which drives and devices may be connected to work computers. Which
+    kind of policy does this rule belong to?
+options:
+  A:
+  - type: paragraph
+    text: An installation policy, which controls which programs users may install
+  B:
+  - type: paragraph
+    text: A password policy, which sets how passwords are chosen and kept
+  C:
+  - type: paragraph
+    text: A switch security policy, which sets the baseline that network switches meet
+  D:
+  - type: paragraph
+    text: An acceptable use policy, which governs how organizational devices are used
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The rule is about connecting storage devices, not about installing programs.
+  B: The rule says nothing about passwords.
+  C: The rule concerns work computers and what is plugged into them, not network switches.
+  D: Restricting external storage and which peripherals may be connected to organizational devices is
+    an acceptable use rule.
+misconception_tags:
+- device-rule-read-as-installation
+- policy-type-confusion
+explanation:
+- type: paragraph
+  text: D is correct. An acceptable use policy can restrict the use of external storage and say which
+    peripherals are allowed on organizational devices. Limiting work computers to company-issued encrypted
+    drives and banning personal drives, phones and cameras is that kind of rule.
+- type: paragraph
+  text: A is wrong because an installation policy controls which software users may install. B is wrong
+    because a password policy covers password length, age, reuse and storage. C is wrong because a switch
+    security policy sets the configuration baseline for network switches.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: peripheral-use-policy
+  evidence_kind: policy-clause
+  direction: forward
+scenario: reedmarsh-archive-copying
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition.

@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-4-q46
+exam: exam-4
+number: 46
+set_id: exam-4-s04
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.7
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-4-s04
+stem:
+- type: paragraph
+  text: Suppose someone near the warehouse broke the encryption on the warehouse wireless network. What
+    could that person then do with the scanners' traffic?
+options:
+  A:
+  - type: paragraph
+    text: Drown out the scanners' signal, which needs the encryption to be broken first.
+  B:
+  - type: paragraph
+    text: See which devices are connected, while the counts that they send stay unreadable to the listener.
+  C:
+  - type: paragraph
+    text: Change the stock system's stored passwords directly from the road outside.
+  D:
+  - type: paragraph
+    text: Read the stock counts in transit and alter them before they reach the stock system.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Drowning out a signal needs strong interference, not a broken key.
+  B: The brief says the network's encryption protects the counts; once it is broken, the counts can be
+    read.
+  C: Breaking wireless encryption exposes traffic on the air; it does not grant control of the stock system's
+    stored passwords.
+  D: The scanners send counts over the network, so defeating its encryption lets an adversary intercept
+    and tamper with them in transit.
+misconception_tags:
+- jamming-thought-to-need-key
+- encryption-assumed-intact
+- interception-overextended
+explanation:
+- type: paragraph
+  text: D is correct. Defeating a wireless network's encryption lets an adversary intercept, steal or
+    tamper with the data it carries. The scanners send stock counts over this network, so those counts
+    could be read and changed on their way to the stock system.
+- type: paragraph
+  text: A is wrong because blocking a signal uses interference and needs no key. B is wrong because the
+    counts rely on the broken encryption, so they become readable. C is wrong because reading wireless
+    traffic does not give direct control of another system's stored passwords.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: exposed-wireless-payload
+  evidence_kind: message-body
+  direction: forward
+scenario: marblebrook-fair-travel
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application.

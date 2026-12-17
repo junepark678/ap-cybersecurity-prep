@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-1-q16
+exam: exam-1
+number: 16
+set_id: exam-1-s01
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-1-s01
+stem:
+- type: paragraph
+  text: In line 1 of the call record, the caller says the operations director has instructed dispatch
+    to hand over the code. Which social engineering tactic does that claim use?
+options:
+  A:
+  - type: paragraph
+    text: Authority
+  B:
+  - type: paragraph
+    text: Consensus
+  C:
+  - type: paragraph
+    text: Familiarity
+  D:
+  - type: paragraph
+    text: Scarcity
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: The caller relays an instruction from the operations director, someone the dispatcher must obey,
+    acting as that person's messenger.
+  B: Line 1 does not claim that other staff have already complied.
+  C: The caller does not pose as someone the dispatcher knows or as a friend of a colleague; he relays
+    an order.
+  D: Line 1 says nothing about limited supply.
+misconception_tags:
+- consensus-for-relayed-order
+- familiarity-for-relayed-order
+- scarcity-misread
+explanation:
+- type: paragraph
+  text: A is correct. In an authority attack the adversary acts as someone the target must obey, or as
+    that person's messenger. Line 1 relays a supposed instruction from the operations director, whom dispatch
+    staff follow.
+- type: paragraph
+  text: B is wrong because the caller does not claim that others have already done what he asks. C is
+    wrong because he does not present himself as an acquaintance of the dispatcher or of someone close
+    to the dispatcher. D is wrong because nothing in line 1 suggests something is in short supply.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: authority-claim
+  evidence_kind: message-body
+  direction: forward
+scenario: elmloop-override-call
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Options exclude intimidation, urgency and pretexting so that the line
+  3 fear cue cannot supply a second key.

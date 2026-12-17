@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-3-q29
+exam: exam-3
+number: 29
+set_id: exam-3-s02
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: The bulletin's author classifies the call as pretexting. Which detail in the bulletin supports
+    that classification?
+options:
+  A:
+  - type: paragraph
+    text: The caller said he was from the help desk and was finishing a mailbox upgrade.
+  B:
+  - type: paragraph
+    text: The six-digit code arrived on the editor's phone shortly before the call began.
+  C:
+  - type: paragraph
+    text: The call came at 08:50, one minute after the 08:49 sign-in attempt.
+  D:
+  - type: paragraph
+    text: The editor read the code aloud, and the call ended straight afterward.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The caller invented a believable role and reason (a help desk upgrade) to approach the editor, which
+    is pretexting; the bulletin notes the help desk does not ask for codes.
+  B: The code's arrival is part of the sign-in, not part of the caller's persuasion.
+  C: The timing links the call to the sign-in but says nothing about how the caller persuaded her.
+  D: Her reading the code is the result of the persuasion, not the tactic itself.
+misconception_tags:
+- timing-mistaken-for-tactic
+- outcome-mistaken-for-tactic
+explanation:
+- type: paragraph
+  text: A is correct. Pretexting means inventing a believable justification for approaching the target.
+    The caller made up a help desk role and a mailbox upgrade to explain why he needed the code, and the
+    bulletin confirms the help desk does not ask for codes.
+- type: paragraph
+  text: B and C describe when the code and the call happened, which shows the call was linked to a sign-in
+    but not how the caller persuaded her. D describes what she did as a result, not the tactic that led
+    her to do it.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: fabricated-support-role
+  evidence_kind: message-body
+  direction: inverse
+scenario: glassmoth-code-call
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Inverse; the other options are true details from the bulletin.

@@ -1,0 +1,49 @@
+schema_version: 1
+id: exam-3-s04
+exam: exam-3
+title: Thorncap Costume Hire AI triage memo
+kind: mixed
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Triage assistant (AI tool)
+  - name: To
+    value: Thorncap Costume Hire booking team
+  - name: Subject
+    value: Overnight triage summary
+  body:
+  - type: paragraph
+    text: 'My trained model labeled each of last night''s 48,000 booking form submissions as it arrived:
+      47,997 harmless and 3 probably hostile. All 3 came from one customer account and put quote and semicolon
+      characters into the fitting notes field.'
+  - type: paragraph
+    text: At 10:02 today I flagged a fourth submission like them, and staff reviewed it at 10:04. By then
+      it had deleted 12 booking rows, and it had queued an export of the customer table to run at 10:10.
+      Because the alert was reviewed within two minutes, no data was lost.
+- type: message
+  headers:
+  - name: From
+    value: Triage assistant (AI tool)
+  - name: To
+    value: Thorncap Costume Hire booking team
+  - name: Subject
+    value: Proposed fix for fitting notes
+  body:
+  - type: paragraph
+    text: 'Your field specification: fitting notes hold letters, digits, spaces and periods, for example
+      "Hem 4.5 cm shorter".'
+  - type: paragraph
+    text: 'Proposed sanitizing rule: before saving, delete each character in fitting notes that is not
+      a letter or a space, then save the cleaned value.'
+- type: excerpt
+  title: Input handling policy (excerpt)
+  body:
+  - type: list
+    style: unordered
+    items:
+    - 'Web booking form: values go to the booking server, which checks each field''s type, and then to
+      the stock database.'
+    - 'Counter tablet: values go to the stock sync service, which copies them unchanged into the stock
+      database.'
+    - Rental days is a whole-number field on both the web form and the counter tablet.

@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-1-q42
+exam: exam-1
+number: 42
+set_id: exam-1-s04
+unit: '2'
+topic: '2.4'
+lo: 2.4.A
+ek:
+- 2.4.A.2
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: exam-1-s04
+stem:
+- type: paragraph
+  text: The brief's author concludes that a person, not a device, stopped the 14:20 attempt while it was
+    happening. Which detail in the brief supports that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: The guard saw the visitor at the staff door and stepped in before it was opened.
+  B:
+  - type: paragraph
+    text: The corridor reader logged no badge use at the time of the attempt.
+  C:
+  - type: paragraph
+    text: The corridor camera recording was reviewed on the following morning.
+  D:
+  - type: paragraph
+    text: The visitor was not wearing a visitor sticker when he reached the staff corridor door.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The brief says the guard observed the attempt and responded at once by leading the visitor back,
+    which is a person stopping it as it happened.
+  B: The absence of a badge record shows that no badge was used; it does not show who or what stopped
+    the attempt.
+  C: A review the next morning came after the event, so it could not have stopped the attempt.
+  D: The missing sticker is what made the visitor look suspicious; it does not show who intervened.
+misconception_tags:
+- absent-record-as-intervention
+- retrospective-review-as-intervention
+- suspicion-cue-as-conclusion
+explanation:
+- type: paragraph
+  text: A is correct. Guards watch an area and respond when they see something suspicious. The brief records
+    that the guard saw the visitor at the staff door and stepped in before the door was opened, so a person
+    stopped the attempt in real time.
+- type: paragraph
+  text: B is wrong because a missing badge record only shows that no badge was presented. C is wrong because
+    a recording reviewed the next morning reveals the event afterward and cannot stop it. D is wrong because
+    the missing sticker is the cue that raised suspicion, not evidence of who acted on it.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: guard-intervention-cue
+  evidence_kind: message-body
+  direction: inverse
+scenario: barrowmere-walkthrough
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand recognition. Inverse: the conclusion is given; B, C and D are true details from the
+  brief that do not establish it.'

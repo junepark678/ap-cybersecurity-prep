@@ -1,0 +1,39 @@
+schema_version: 1
+id: exam-5-s01
+exam: exam-5
+title: Rivermint Dispatch application review
+kind: mixed
+blocks:
+- type: excerpt
+  title: 'Design review: parcel booking application'
+  body:
+  - type: paragraph
+    text: The parcel booking application is a web application on the mint-sort server. Customers reach
+      it over the internet from their own browsers.
+  - type: list
+    style: unordered
+    items:
+    - Customers sign in with an email address and a password before booking.
+    - Parcel weight is an open text box. A script running in the customer's browser checks that it holds
+      a number; the server saves the value as it arrives.
+    - Delivery notes are free text that the customer types on the booking page.
+  - type: paragraph
+    text: 'Requirements:'
+  - type: list
+    style: unordered
+    items:
+    - 'R1. Delivery notes: at most 200 characters, with quotes and semicolons removed before saving.'
+    - 'R2. Secure by design: a feature ships only when its protections were part of the work at each stage
+      of its development.'
+- type: message
+  headers:
+  - name: From
+    value: Code assistant (AI tool)
+  - name: To
+    value: Booking developers
+  - name: Subject
+    value: Patch for R1
+  body:
+  - type: paragraph
+    text: 'Suggested patch: cut delivery notes to their first 200 characters before saving. This patch
+      satisfies R1 and can be applied now.'

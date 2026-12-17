@@ -1,0 +1,82 @@
+schema_version: 1
+id: exam-2-q49
+exam: exam-2
+number: 49
+set_id: exam-2-s05
+unit: '5'
+topic: '5.1'
+lo: 5.1.C
+ek:
+- 5.1.C.3
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-2-s05
+stem:
+- type: paragraph
+  text: Which risk entry for the volunteer contacts folder is best supported by the station manager's
+    message?
+options:
+  A:
+  - type: paragraph
+    text: Low, because the folder is encrypted, so its contents stay unreadable to anyone without the
+      key.
+  B:
+  - type: paragraph
+    text: Low, because contact details have little sensitivity, so a short key is acceptable for them.
+  C:
+  - type: paragraph
+    text: High, because the folder holds personal details, and any folder kept by an outside provider
+      is likely to be breached.
+  D:
+  - type: paragraph
+    text: Moderate, because the folder holds sensitive personal details, but the key protecting them is
+      too short.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: 'C recognizes the sensitivity, but nothing in the message makes a breach likely: access is limited
+    to the coordinator, and storage with a provider is not itself evidence of likely loss. The defect
+    given is weak encryption.'
+option_evidence:
+  A: The message says the 40-bit key is far below the provider's minimum, so the encryption is too weak
+    to rely on.
+  B: Names, home addresses and phone numbers identify people and are sensitive.
+  C: No fact makes a breach likely; access is restricted to the coordinator, and an outside provider alone
+    is not evidence of likely loss.
+  D: Sensitive personal data protected by encryption that is too weak, with access otherwise restricted,
+    is the moderate case.
+misconception_tags:
+- weak-encryption-trusted
+- personal-data-underrated
+- provider-assumed-breach
+explanation:
+- type: paragraph
+  text: D is correct. Sensitive data can rate as moderate risk when the encryption protecting it is too
+    weak or the access rules are too permissive. The folder holds names, home addresses and phone numbers,
+    its 40-bit key is far below the provider's minimum, and only the coordinator can read it.
+- type: paragraph
+  text: A is wrong because a key that short does not give dependable protection. B is wrong because these
+    details identify people, so they are sensitive. C is wrong because a high rating needs facts that
+    make a breach of highly sensitive or regulated information likely, and the message gives none.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: restricted-data-risk
+  evidence_kind: message-body
+  direction: forward
+scenario: oatspire-storage-move
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application. Each option states a tier with its reason.

@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-3-q28
+exam: exam-3
+number: 28
+set_id: exam-3-s02
+unit: '1'
+topic: '1.2'
+lo: 1.2.C
+ek:
+- 1.2.C.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: The office will keep requiring a one-time code at sign-in. Which evaluation of what that requirement
+    still provides is best supported?
+options:
+  A:
+  - type: paragraph
+    text: It also blocks sign-ins with her password on other sites where she may have reused it.
+  B:
+  - type: paragraph
+    text: It stops someone who has a staff password but cannot get that person's phone code from signing
+      in.
+  C:
+  - type: paragraph
+    text: It makes a weak staff password as hard to guess as a long random one would be.
+  D:
+  - type: paragraph
+    text: It keeps staff passwords from leaking if the passwords held on the mail server are copied by
+      an intruder.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C mixes up two layers. The code does not change how hard the password is to guess; it adds a separate
+    check that a guessed or stolen password cannot pass alone.
+option_evidence:
+  A: The code requirement applies to the office mailboxes; other sites have their own sign-in rules.
+  B: Sign-in needs a password plus a code sent to the owner's phone, so a password alone, however it was
+    obtained, is not enough.
+  C: The password itself is unchanged; the code is an additional factor, not a stronger password.
+  D: The code is checked at sign-in; it does nothing to stop stored passwords from being copied.
+misconception_tags:
+- mfa-scope-overextended
+- mfa-mistaken-for-password-strength
+- mfa-mistaken-for-storage-protection
+explanation:
+- type: paragraph
+  text: B is correct. Multifactor authentication makes the user prove identity with something beyond the
+    password, such as a single-use code sent to their phone. That layer still holds against anyone who
+    has only a password, for example from a leak or a guess. It does not hold when a staff member hands
+    the code over, which is why the bulletin matters.
+- type: paragraph
+  text: A is wrong because the requirement protects only the mailboxes it applies to. C is wrong because
+    the password is just as guessable as before; the code is a second check. D is wrong because the code
+    plays no part in how passwords are stored.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: code-sharing-residual-risk
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: glassmoth-code-call
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Tests what the added factor still prevents; no option restates what the
+  disclosed code enabled (Q27).

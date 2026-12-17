@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-2-q50
+exam: exam-2
+number: 50
+set_id: exam-2-s05
+unit: '5'
+topic: '5.6'
+lo: 5.6.B
+ek:
+- 5.6.B.3
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-2-s05
+stem:
+- type: paragraph
+  text: The station is moving the donor payments folder. Which monitoring option from term 4.3 is the
+    lowest-cost one that still meets term 4.2 for that folder?
+options:
+  A:
+  - type: paragraph
+    text: A weekly digest check of the folder's files
+  B:
+  - type: paragraph
+    text: A decoy file placed among the donor records
+  C:
+  - type: paragraph
+    text: A scheduled monthly review of the folder's logs
+  D:
+  - type: paragraph
+    text: The provider's DLP service watching the folder
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: A decoy alerts at once, but only when the decoy itself is opened; access to the real donor records
+    and transfers out of the folder would go unreported, so it does not meet the Financial clause.
+option_evidence:
+  A: A digest check reports changed files once a week; it does not log access or alert as transfers happen.
+  B: A decoy alerts only when the decoy is opened, so access to real records and transfers out are missed.
+  C: A monthly report is retrospective, not an alert as each access happens.
+  D: The Financial label requires each access and transfer to be logged and alerted as it happens, and
+    only the DLP service watches access, use and transfers, despite its higher fee.
+misconception_tags:
+- cost-over-requirement
+- decoy-coverage-overestimated
+- retrospective-review-as-live-alert
+explanation:
+- type: paragraph
+  text: 'D is correct. Payment card records carry their own legal and regulatory monitoring requirements,
+    and the terms turn that into the Financial clause: each access and each transfer out must be logged
+    and alerted as it happens. Of the four options, the DLP service is the one that watches access, use
+    and transfers, so it is the cheapest choice that meets the clause even though its fee is highest.'
+- type: paragraph
+  text: A is wrong because a digest check reveals changed files, not reading or copying. B is wrong because
+    a decoy alerts on the decoy alone. C is wrong because a monthly review reports long after the event.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: classification-led-monitoring
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: oatspire-storage-move
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Applies the single Financial clause in 4.2; Exam 1 Q58's two-class weighing
+  is not used.

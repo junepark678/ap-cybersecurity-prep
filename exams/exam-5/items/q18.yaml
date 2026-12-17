@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-5-q18
+exam: exam-5
+number: 18
+set_id: exam-5-s01
+unit: '1'
+topic: '1.5'
+lo: 1.5.A
+ek:
+- 1.5.A.2
+skill_category: 2
+skill: 2.C
+ai_support: output-review
+stimulus:
+  ref: exam-5-s01
+stem:
+- type: paragraph
+  text: Before the assistant's patch is applied, a programmer compares it with R1. Which comparison is
+    best supported?
+options:
+  A:
+  - type: paragraph
+    text: The patch meets R1, since the assistant states that it satisfies R1 and is ready to apply.
+  B:
+  - type: paragraph
+    text: The patch enforces the 200-character limit but leaves quotes and semicolons, so R1 is unmet.
+  C:
+  - type: paragraph
+    text: The patch meets R1 once a senior programmer signs it off, since a sign-off completes the check.
+  D:
+  - type: paragraph
+    text: The patch goes beyond R1 by removing quotes and semicolons that the requirement allows.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C brings in a person, but a sign-off does not change what the patch does; it still leaves quotes
+    and semicolons in the notes, so R1 remains unmet.
+option_evidence:
+  A: The assistant's own claim is what needs checking; the patch only shortens the notes.
+  B: R1 has two parts; the patch handles the length and does nothing about quotes or semicolons.
+  C: A sign-off alone leaves the missing removal of quotes and semicolons in place.
+  D: The patch removes no characters other than those past the 200th, and R1 requires quotes and semicolons
+    to be removed.
+misconception_tags:
+- ai-claim-accepted
+- sign-off-substituted-for-check
+- patch-misread
+explanation:
+- type: paragraph
+  text: B is correct. An AI tool can suggest fixes for application code, but a knowledgeable programmer
+    must look over each suggestion before it is applied. Here the comparison finds that the patch handles
+    R1's length limit and ignores R1's second part, removing quotes and semicolons.
+- type: paragraph
+  text: A is wrong because the assistant's claim is what the programmer is checking. C is wrong because
+    naming a person to approve the patch does not fix the gap. D is wrong because the patch removes nothing
+    except text beyond 200 characters.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: code-review-accountability
+  evidence_kind: message-body
+  direction: forward
+scenario: rivermint-booking-review
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Uses R1 (delivery notes), separate from the weight field in Q19.

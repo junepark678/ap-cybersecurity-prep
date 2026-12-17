@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-2-q33
+exam: exam-2
+number: 33
+set_id: exam-2-s03
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.3
+skill_category: 1
+skill: 1.C
+ai_support: output-review
+stimulus:
+  ref: exam-2-s03
+stem:
+- type: paragraph
+  text: Which evaluation of the assistant's finding about ports 18 to 24 is best supported?
+options:
+  A:
+  - type: paragraph
+    text: The low rating fits, because the perimeter firewall inspects anything from the lobby ports before
+      it reaches the tank probes.
+  B:
+  - type: paragraph
+    text: The rating is too high, because a wall port gives no access to the LAN until someone signs in
+      to a hatchery computer.
+  C:
+  - type: paragraph
+    text: The rating should be moderate, because the lobby ports reach little of value directly and serve
+      as no more than a foothold.
+  D:
+  - type: paragraph
+    text: 'The rating is too low: anyone in the public lobby can plug in and disrupt the probes'' LAN,
+      out of the firewall''s view.'
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C treats the lobby ports as a mere foothold, but the notes put the ports on the same LAN as the
+    tank probes and pond-fs, so a connected device reaches valuable systems directly.
+option_evidence:
+  A: The firewall sits at the perimeter; lobby ports, probes and pond-fs share one LAN behind it, so their
+    traffic never passes it.
+  B: With port security off, a device plugged into a live wall port joins the LAN through the switch without
+    any sign-in.
+  C: The lobby ports share a LAN with the tank probes and file server, so the reach is direct, not a distant
+    foothold.
+  D: The lobby is public, port security is off, and the ports share the LAN with the probes, so disruption
+    is both likely and harmful.
+misconception_tags:
+- perimeter-firewall-assumed-internal
+- sign-in-assumed-for-port-access
+- direct-exposure-rated-as-foothold
+explanation:
+- type: paragraph
+  text: D is correct. Where port security is not enabled, anyone who physically connects to a wall data
+    port reaches the LAN through the switch, opening the way to denial of service, MAC flooding or MAC
+    spoofing. The ports are in a public lobby, which makes that likely, and they share a LAN with the
+    tank probes, which makes the damage serious. A perimeter firewall does not inspect traffic that stays
+    inside the LAN.
+- type: paragraph
+  text: A is wrong because the firewall never sees traffic between lobby ports and probes on the same
+    LAN. B is wrong because the switch carries a connected device's traffic onto the LAN without any computer
+    sign-in. C is wrong because the ports reach the probes and file server directly.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: exposed-switch-risk
+  evidence_kind: message-body
+  direction: consequence
+scenario: spiralfin-switch-review
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Evaluates the AI's low rating; options avoid naming port 22's copied address
+  from Q31.

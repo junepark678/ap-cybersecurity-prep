@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-2-q19
+exam: exam-2
+number: 19
+set_id: exam-2-s01
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.4
+- 2.2.B.5
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-2-s01
+stem:
+- type: paragraph
+  text: Leaving the scanning room unlocked exposed the archive to more than the copying that took place.
+    Which explanation of that exposure is correct?
+options:
+  A:
+  - type: paragraph
+    text: A person in the room could copy or remove records, plug a keylogger or malware drive into the
+      station, or wreck it.
+  B:
+  - type: paragraph
+    text: A person in the room could read files on screen, but copying them needs network access that
+      a room lock does not affect.
+  C:
+  - type: paragraph
+    text: Little was exposed, because the station's sign-in password blocks a person who reaches the machine
+      in person.
+  D:
+  - type: paragraph
+    text: The paper originals were exposed, but files on the station stayed safe from anyone without network
+      access.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The bulletin shows that being in the room allowed copying to a drive and removal of originals; the
+    same hands-on access to the station's ports allows a keylogger or malware drive, or destruction of
+    the hardware.
+  B: The clerk copied files through a USB port in the room, with no network step.
+  C: Files were copied from the station by someone standing at it, so physical presence was enough.
+  D: The station's files were copied to a drive in the room, so they were not safe.
+misconception_tags:
+- network-needed-for-copying
+- password-trusted-under-physical-access
+- paper-only-exposure
+explanation:
+- type: paragraph
+  text: A is correct. Getting into a space where sensitive information is kept lets an adversary take
+    or duplicate it. Hands-on access to a device also lets an adversary use its ports, for example to
+    add a keylogger or a drive carrying malware, or simply to destroy the hardware along with its data.
+- type: paragraph
+  text: B is wrong because the bulletin shows files copied through a port in the room. C is wrong because
+    a sign-in password did not stop copying by someone at the machine. D is wrong because the files on
+    the station were copied to a drive without any network access.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: physical-copy-exposure
+  evidence_kind: message-body
+  direction: consequence
+scenario: reedmarsh-archive-copying
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application. Options do not label the clerk's category (Q17) or the policy type (Q18).

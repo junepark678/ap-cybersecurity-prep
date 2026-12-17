@@ -1,0 +1,32 @@
+schema_version: 1
+id: exam-4-s04
+exam: exam-4
+title: Marblebrook Maps travel brief
+kind: message
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Marblebrook Maps IT
+  - name: To
+    value: Staff traveling to the trade fair
+  - name: Subject
+    value: 'Travel brief: wireless use'
+  body:
+  - type: paragraph
+    text: 'Warehouse note: on Thursday night, staff saw a car circle the atlas warehouse lot slowly with
+      a laptop and an external antenna. It stopped at the spots where the warehouse wireless network can
+      be picked up from the road and recorded the networks it detected.'
+  - type: paragraph
+    text: The warehouse's handheld scanners send stock counts to the stock system over that network, which
+      still uses an old encryption setting that can be broken quickly.
+  - type: paragraph
+    text: 'At the fair:'
+  - type: list
+    style: ordered
+    items:
+    - Before joining a wireless network, confirm that its name matches the name on the venue's printed
+      notice, character for character.
+    - The visitor wireless lounge network is unencrypted. On unencrypted networks, do not send customer
+      order files; send them later over an encrypted connection. Others on such a network can still see
+      some traffic, such as DNS lookups.

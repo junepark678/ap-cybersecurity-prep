@@ -1,0 +1,48 @@
+schema_version: 1
+id: exam-2-s03
+exam: exam-2
+title: Spiralfin Hatchery switch review
+kind: mixed
+blocks:
+- type: excerpt
+  title: Switch review notes, fish nursery
+  body:
+  - type: paragraph
+    text: The nursery switch connects the tank probes, the pond-fs file server and wall ports 18 to 24
+      in the public visitor lobby, all on one LAN behind the perimeter firewall. Port security is off
+      on ports 18 to 24. MAC filtering is on for the probe ports. The switch holds one local login account,
+      pondshift.
+  - type: paragraph
+    text: 'Events seen during testing:'
+  - type: list
+    style: ordered
+    items:
+    - 'Port 19: 2,400 new MAC addresses in one minute.'
+    - 'Port 21: 35 new MAC addresses in one minute.'
+    - 'Port 22: a laptop sent traffic using the MAC address of the tank-probe on port 3.'
+    - 'Port 23: 60 new MAC addresses in one minute.'
+- type: message
+  headers:
+  - name: From
+    value: Network assistant (AI tool)
+  - name: To
+    value: Hatchery IT
+  - name: Subject
+    value: Suggestions after the switch review
+  body:
+  - type: list
+    style: ordered
+    items:
+    - 'Detection rule, ready to deploy: alert when a port learns more than 20 new MAC addresses within
+      one minute.'
+    - 'Finding: port security is off on lobby ports 18 to 24. Risk: low, because the perimeter firewall
+      inspects internet traffic.'
+- type: excerpt
+  title: Switch security policy (excerpt)
+  body:
+  - type: list
+    style: unordered
+    items:
+    - No local user accounts; logins go through the approved authentication server.
+    - Port security on each access port, allowing one learned address per port.
+    - MAC filtering on ports that serve fixed devices.

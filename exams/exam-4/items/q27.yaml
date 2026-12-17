@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-4-q27
+exam: exam-4
+number: 27
+set_id: exam-4-s02
+unit: '2'
+topic: '2.1'
+lo: 2.1.B
+ek:
+- 2.1.B.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-4-s02
+stem:
+- type: paragraph
+  text: The advisory treats the group behind the false pages as hacktivists. Which detail in the advisory
+    supports that classification?
+options:
+  A:
+  - type: paragraph
+    text: The false pages first appeared on a dozen newly created web pages.
+  B:
+  - type: paragraph
+    text: The group's posts say the night sailings should stop to protect the seals.
+  C:
+  - type: paragraph
+    text: The false pages are written in fluent language with no spelling or grammar errors.
+  D:
+  - type: paragraph
+    text: A public chatbot now tells travelers that the night ferry has stopped.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: New pages show how the claim spread, not why the group acted.
+  B: Wanting to halt something they see as harmful to the seals is a cause-driven motive, the mark of
+    hacktivists, and they pursued it by altering the terminal's notice page.
+  C: Fluent writing says nothing about the group's motive.
+  D: The chatbot's answer is a consequence of the campaign, not evidence of the group's motive.
+misconception_tags:
+- method-mistaken-for-motive
+- consequence-mistaken-for-motive
+explanation:
+- type: paragraph
+  text: B is correct. Hacktivists compromise computers and networks to advance a social, political or
+    personal cause or to halt something they consider harmful. The group's stated aim of stopping the
+    night sailings to protect the seal colony is that kind of cause, and it altered the terminal's notice
+    page to pursue it.
+- type: paragraph
+  text: A and C describe how the claim was published and written, which does not reveal why. D describes
+    an effect of the campaign rather than the group's motive.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: cause-driven-motive
+  evidence_kind: message-body
+  direction: inverse
+scenario: lowbell-false-cancellation
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Inverse; every option is a true detail from the advisory.

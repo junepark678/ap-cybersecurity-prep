@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-3-q27
+exam: exam-3
+number: 27
+set_id: exam-3-s02
+unit: '1'
+topic: '1.1'
+lo: 1.1.C
+ek:
+- 1.1.C.2
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: What could the caller do with the code the editor read out?
+options:
+  A:
+  - type: paragraph
+    text: Install harmful software on her phone through the text message that carried the code
+  B:
+  - type: paragraph
+    text: Answer her security questions on other sites, using personal details held in the code
+  C:
+  - type: paragraph
+    text: Complete the 08:49 sign-in and use her mailbox in her name while that session lasts
+  D:
+  - type: paragraph
+    text: Sign in to the other editors' mailboxes, since one valid code works across the office
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The code is a number she read aloud; reading it out installs nothing on her phone.
+  B: A six-digit sign-in code holds no personal details such as a birth date or address.
+  C: Someone had entered her correct password at 08:49, and the code arriving at 08:50 is the second step
+    of that sign-in, so revealing it lets the caller into her mailbox as her.
+  D: Each code is sent to the owner's phone for that owner's sign-in; it does not open other people's
+    mailboxes.
+misconception_tags:
+- code-mistaken-for-malware-vector
+- code-mistaken-for-identity-details
+- single-code-overextended
+explanation:
+- type: paragraph
+  text: C is correct. A victim who reveals a one-time password or a login confirmation code gives the
+    adversary a way into that service in the victim's name. Here a sign-in with her correct password was
+    already waiting for its second step, so the code let the caller finish it and act in her mailbox.
+- type: paragraph
+  text: A is wrong because reading a number aloud does not install software. B is wrong because the code
+    carries no personal details. D is wrong because a code sent to one person's phone completes that person's
+    sign-in only.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: exposed-login-code
+  evidence_kind: message-body
+  direction: consequence
+scenario: glassmoth-code-call
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Consequence of disclosing a code; the bulletin does not say whether the
+  caller signed in.

@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-2-q32
+exam: exam-2
+number: 32
+set_id: exam-2-s03
+unit: '3'
+topic: '3.2'
+lo: 3.2.A
+ek:
+- 3.2.A.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-2-s03
+stem:
+- type: paragraph
+  text: Which change record would bring the nursery switch into line with the switch security policy?
+options:
+  A:
+  - type: paragraph
+    text: Delete the pondshift account and enable port security, one address per port, on ports 18 to
+      24.
+  B:
+  - type: paragraph
+    text: Turn on port security on ports 18 to 24 and keep pondshift as a spare login in case the server
+      is down.
+  C:
+  - type: paragraph
+    text: Delete the pondshift account and apply MAC filtering on ports 18 to 24 in place of port security.
+  D:
+  - type: paragraph
+    text: Delete the pondshift account and create a separate local login on the switch for each technician.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Removing the local account meets the first clause, and port security with one address on the lobby
+    ports meets the second; the probe ports already have MAC filtering.
+  B: Keeping pondshift breaks the clause that bans local user accounts.
+  C: The policy requires port security on each access port; MAC filtering does not replace it.
+  D: New local logins on the switch break the clause that sends logins through the authentication server.
+misconception_tags:
+- local-account-kept-as-backup
+- filtering-substituted-for-port-security
+- local-accounts-multiplied
+explanation:
+- type: paragraph
+  text: A is correct. A switch security policy sets the baseline every switch must meet. This one bans
+    local user accounts, requires port security on each access port and calls for MAC filtering on ports
+    for fixed devices. The notes show a local account, pondshift, and port security switched off on ports
+    18 to 24; the probe ports already have filtering.
+- type: paragraph
+  text: B is wrong because it keeps a local account. C is wrong because MAC filtering is a separate requirement
+    and does not stand in for port security. D is wrong because it adds local accounts instead of routing
+    logins through the authentication server.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: port-security-record
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: spiralfin-switch-review
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application.

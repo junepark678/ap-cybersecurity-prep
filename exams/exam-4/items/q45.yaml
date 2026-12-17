@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-4-q45
+exam: exam-4
+number: 45
+set_id: exam-4-s04
+unit: '1'
+topic: '1.3'
+lo: 1.3.C
+ek:
+- 1.3.C.1
+- 1.3.C.2
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-4-s04
+stem:
+- type: paragraph
+  text: At the fair, Kenji Foss needs to check the weather forecast and send three customer order files
+    from the visitor wireless lounge. Which plan best follows both instructions in the brief?
+options:
+  A:
+  - type: paragraph
+    text: Join the lounge network without comparing its name, since it is the venue's own, and send the
+      order files there.
+  B:
+  - type: paragraph
+    text: Confirm the lounge network's name against the notice, join it, then check the weather and send
+      the order files.
+  C:
+  - type: paragraph
+    text: Skip the name check because the lounge network needs no password, then check the weather and
+      hold the files.
+  D:
+  - type: paragraph
+    text: Confirm the lounge network's name against the notice, join it, check the weather, and send the
+      files later.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B performs the name check correctly, but it sends customer order files over the unencrypted lounge
+    network, which the second instruction forbids.
+option_evidence:
+  A: It skips the character-for-character name check and sends order files over an unencrypted network.
+  B: It meets the name check but sends sensitive order files over the unencrypted network.
+  C: Needing no password is no reason to skip the name check.
+  D: It checks the name exactly, uses the open network for the low-sensitivity weather lookup, and holds
+    the order files for an encrypted connection.
+misconception_tags:
+- name-check-skipped
+- data-sensitivity-ignored
+- open-network-trusted
+explanation:
+- type: paragraph
+  text: 'D is correct. Confirming that a network''s name matches the intended one character for character
+    comes before joining. Whether to use an unencrypted network depends on how sensitive the data are:
+    a weather lookup carries little risk, while customer order files should wait for an encrypted connection,
+    as the brief directs.'
+- type: paragraph
+  text: A is wrong on both counts. B confirms the name but sends the sensitive files over the open network.
+    C holds the files but skips the name check.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: trusted-name-and-data-sensitivity
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: marblebrook-fair-travel
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Single network name at the fair; the duplicate-name pattern reserved for
+  the written response is not used.

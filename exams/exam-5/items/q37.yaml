@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-5-q37
+exam: exam-5
+number: 37
+set_id: exam-5-s03
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.1
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-5-s03
+stem:
+- type: paragraph
+  text: Which assessment of what the adversary can do with Dara's password is best supported by the report?
+options:
+  A:
+  - type: paragraph
+    text: 'Act with Dara''s own portal rights: view invoices, change delivery addresses, approve payments
+      to $2,000.'
+  B:
+  - type: paragraph
+    text: Approve payments of any size, since the portal password unlocks the bakery's whole supplier
+      account at once.
+  C:
+  - type: paragraph
+    text: Repeat the single address change already made, since a stolen password works for one sign-in.
+  D:
+  - type: paragraph
+    text: View invoices but change nothing, since changes in the portal need a second approver first.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: 'B rightly treats the harm as serious but overstates it: payments above $2,000 need a second approver,
+    which the adversary does not control.'
+option_evidence:
+  A: The portal accepts a password alone, so whoever holds it acts with Dara's permissions, which the
+    report lists.
+  B: Payments above $2,000 need a second approver, so Dara's password does not reach them.
+  C: A password keeps working for later sign-ins until it is changed.
+  D: The second approver applies to payments above $2,000; Dara can change addresses herself, and the
+    adversary already did.
+misconception_tags:
+- rights-overstated
+- password-assumed-single-use
+- approval-limit-misread
+explanation:
+- type: paragraph
+  text: 'A is correct. Without MFA or another safeguard, a stolen password can give an adversary the legitimate
+    user''s permissions. The portal accepts a password alone, so the adversary can do whatever Dara can:
+    view invoices, change delivery addresses and approve payments up to $2,000.'
+- type: paragraph
+  text: B is wrong because larger payments need a second approver. C is wrong because the password keeps
+    working until it is changed. D is wrong because the approver rule covers large payments, not address
+    changes.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: password-only-rights
+  evidence_kind: message-body
+  direction: consequence
+scenario: goldfinch-portal-misuse
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. No option names MFA, so Q36's comparison stays independent.

@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-5-q35
+exam: exam-5
+number: 35
+set_id: exam-5-s03
+unit: '1'
+topic: '1.1'
+lo: 1.1.C
+ek:
+- 1.1.C.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-5-s03
+stem:
+- type: paragraph
+  text: Which sequence accounts for how the adversary obtained the password used on Wednesday?
+options:
+  A:
+  - type: paragraph
+    text: The link installed malware on Dara's laptop, which recorded her keystrokes and sent them on.
+  B:
+  - type: paragraph
+    text: The link let the adversary copy the passwords that Dara's browser had saved for her.
+  C:
+  - type: paragraph
+    text: The adversary watched Dara's sign-in at the real portal and read the password in transit.
+  D:
+  - type: paragraph
+    text: The link opened a counterfeit sign-in page, which captured the password Dara typed into it.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The scan of her laptop found no malware.
+  B: Her browser saves no passwords, so there were none to copy.
+  C: She did not visit the real portal that day.
+  D: The page looked like the portal but had a different address, and she typed her username and password
+    there; the next day the password was used at the real portal.
+misconception_tags:
+- malware-route-assumed
+- browser-theft-assumed
+- interception-assumed
+explanation:
+- type: paragraph
+  text: D is correct. Following a link can install malware, pull stored data out of the browser, or lead
+    to a counterfeit page that harvests whatever credentials are typed in. The report rules out the first
+    two, and she never used the real portal, so the lookalike page captured the password she typed.
+- type: paragraph
+  text: A is wrong because the scan found no malware. B is wrong because her browser stores no passwords.
+    C is wrong because she did not sign in to the real portal that day.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: counterfeit-sign-in-loss
+  evidence_kind: message-body
+  direction: forward
+scenario: goldfinch-portal-misuse
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application. Options do not mention personal-meaning passwords (Q36) or the account's
+  rights (Q37).

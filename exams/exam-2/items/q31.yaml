@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-2-q31
+exam: exam-2
+number: 31
+set_id: exam-2-s03
+unit: '1'
+topic: '1.5'
+lo: 1.5.A
+ek:
+- 1.5.A.3
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  ref: exam-2-s03
+stem:
+- type: paragraph
+  text: A detection engineer reviews the assistant's proposed rule against the testing events before it
+    goes live. Which event would the rule, as written, fail to flag?
+options:
+  A:
+  - type: paragraph
+    text: The 2,400 new MAC addresses learned on port 19
+  B:
+  - type: paragraph
+    text: The 35 new MAC addresses learned on port 21
+  C:
+  - type: paragraph
+    text: The tank-probe's MAC address seen on port 22
+  D:
+  - type: paragraph
+    text: The 60 new MAC addresses learned on port 23
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 2,400 new addresses in one minute is far above the rule's limit of 20, so the rule alerts.
+  B: 35 new addresses in one minute is above 20, so the rule alerts.
+  C: Port 22 shows one address, copied from a legitimate device, so the count never exceeds 20 and the
+    rule stays silent.
+  D: 60 new addresses in one minute is above 20, so the rule alerts.
+misconception_tags:
+- volume-rule-assumed-complete
+- threshold-misread
+- ai-rule-accepted-unreviewed
+explanation:
+- type: paragraph
+  text: C is correct. The rule counts how many new addresses a port learns in a minute. A device that
+    copies one legitimate device's address adds a single address, so the rule never fires, even though
+    the traffic is suspicious. This is the kind of gap a detection engineer must catch before an AI-generated
+    detection rule is put into an automated detection system.
+- type: paragraph
+  text: A, B and D are wrong because each port learned more than 20 new addresses within one minute, so
+    the proposed rule would raise an alert for each of them.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: unreviewed-detection-rule
+  evidence_kind: message-body
+  direction: consequence
+scenario: spiralfin-switch-review
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. The AI output is the rule; the decision is the specific event the rule misses,
+  not who reviews it.

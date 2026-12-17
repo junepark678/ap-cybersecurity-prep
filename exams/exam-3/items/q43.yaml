@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-3-q43
+exam: exam-3
+number: 43
+set_id: exam-3-s04
+unit: '5'
+topic: '5.5'
+lo: 5.5.B
+ek:
+- 5.5.B.1
+- 5.5.B.2
+skill_category: 2
+skill: 2.C
+ai_support: output-review
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: Which evaluation of the assistant's proposed sanitizing rule for fitting notes is best supported
+    by the field specification?
+options:
+  A:
+  - type: paragraph
+    text: 'Sound: deleting each non-letter removes the quotes and semicolons, and the cleaned notes keep
+      their full meaning.'
+  B:
+  - type: paragraph
+    text: 'Unsound: sanitizing cannot protect this field, so notes containing quotes should be refused
+      instead.'
+  C:
+  - type: paragraph
+    text: 'Unsound as written: it removes quotes and semicolons but also deletes digits and periods that
+      valid notes need.'
+  D:
+  - type: paragraph
+    text: 'Unsound: it leaves semicolons in place, and they can still change how the booking system reads
+      the notes.'
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A is right that quotes and semicolons would be removed, but the rule also deletes the digits and
+    the period, turning "Hem 4.5 cm shorter" into "Hem  cm shorter", so valid notes lose their meaning.
+option_evidence:
+  A: Applied to the specification's own example, the rule removes 4, the period and 5, so the cleaned
+    note no longer says how much to shorten.
+  B: Sanitizing that removes control characters and keeps valid data is an accepted way to check input;
+    refusing is not the sole option.
+  C: The specification allows digits and periods, and the rule deletes them along with the quotes and
+    semicolons.
+  D: A semicolon is neither a letter nor a space, so the rule deletes it.
+misconception_tags:
+- over-sanitizing-ignored
+- rejection-assumed-sole-check
+- sanitizer-misread
+explanation:
+- type: paragraph
+  text: C is correct. Characters such as single quotes, double quotes and semicolons can change how an
+    application processes input, so a check must remove or refuse them. Sanitizing removes risky characters
+    and keeps the cleaned value, but the check must still let through what the field expects. This rule
+    strips digits and periods, which the specification allows, so valid notes are damaged.
+- type: paragraph
+  text: A is wrong because the cleaned example loses its measurement. B is wrong because sanitizing and
+    rejecting are both legitimate forms of input checking. D is wrong because the rule deletes semicolons
+    along with every other non-letter character.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: unsafe-character-filtering
+  evidence_kind: message-body
+  direction: remedy
+scenario: thorncap-booking-triage
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Fitting notes only; rental days and the tablet route belong to Q44.

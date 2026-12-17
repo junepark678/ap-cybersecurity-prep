@@ -1,0 +1,35 @@
+schema_version: 1
+id: exam-5-s03
+exam: exam-5
+title: Goldfinch Bay Bakery sign-in report
+kind: message
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Goldfinch Bay Bakery office manager
+  - name: To
+    value: Bakery staff
+  - name: Subject
+    value: 'Report: supplier portal account misuse'
+  body:
+  - type: paragraph
+    text: 'On Tuesday, Dara Neal received an email with three lines:'
+  - type: list
+    style: ordered
+    items:
+    - Just 12 discounted flour pallets remain this week.
+    - Sign in by 17:00 today or your supplier account will be suspended.
+    - Sign in here (link).
+  - type: paragraph
+    text: Dara followed the link. The page looked like the Tallyfern Supply portal, but its address was
+      not the supplier's, and she typed her username and password there. A scan of her laptop found no
+      malware, and her browser saves no passwords. She did not visit the real portal that day.
+  - type: paragraph
+    text: On Wednesday someone signed in to the real portal as Dara and changed the bakery's delivery
+      address. The portal accepts a password alone. Dara's portal account can view invoices, change delivery
+      addresses and approve payments up to $2,000; larger payments need a second approver.
+  - type: paragraph
+    text: 'New guidance: (1) do not build passwords from names, dates or other words with personal meaning;
+      (2) turn on MFA wherever a service offers it, as the portal does. Omar Glen''s portal password is
+      his dog''s name followed by the year he joined.'

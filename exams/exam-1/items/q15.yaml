@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-1-q15
+exam: exam-1
+number: 15
+set_id: exam-1-s01
+unit: '1'
+topic: '1.1'
+lo: 1.1.B
+ek:
+- 1.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-1-s01
+stem:
+- type: paragraph
+  text: In line 3 of the call record, the caller describes what could follow if the code is withheld.
+    How does this statement push the dispatcher toward giving the code?
+options:
+  A:
+  - type: paragraph
+    text: It suggests other dispatchers have already shared the code, so refusing would seem out of step
+      with coworkers.
+  B:
+  - type: paragraph
+    text: It makes the dispatcher picture injured passengers and personal blame, so the urge to avoid
+      harm invites haste.
+  C:
+  - type: paragraph
+    text: It presents the override code as scarce, so the dispatcher hurries to act before the chance
+      to use it disappears.
+  D:
+  - type: paragraph
+    text: It implies that the caller and the dispatcher know each other well, so the request feels like
+      a favor between friends.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Line 3 makes no claim about other dispatchers, so no peer pressure is applied.
+  B: Line 3 spotlights a harmful outcome (signal failure under a full train) and blame for the dispatcher,
+    which provokes a quick reaction to avoid it.
+  C: Nothing in line 3 says the code is in short supply or about to become unavailable.
+  D: The caller never claims to know the dispatcher; he identifies himself only by a contractor role.
+misconception_tags:
+- consensus-mistaken-for-fear
+- scarcity-mistaken-for-fear
+- familiarity-mistaken-for-fear
+explanation:
+- type: paragraph
+  text: 'B is correct. Line 3 points the dispatcher at what might go wrong: signals failing under a full
+    train, people hurt, and the dispatcher blamed. People are strongly driven to steer away from harmful
+    outcomes, so a message that spotlights harm can provoke a hasty reaction instead of a careful check.'
+- type: paragraph
+  text: A is wrong because the caller never says other dispatchers have already shared the code. C is
+    wrong because nothing suggests the code is in short supply. D is wrong because the caller makes no
+    claim to know the dispatcher personally.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: fear-driven-compliance
+  evidence_kind: message-body
+  direction: forward
+scenario: elmloop-override-call
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Fear cue only; options avoid naming the line 1 tactic tested by Q16 and
+  use no deadline wording.

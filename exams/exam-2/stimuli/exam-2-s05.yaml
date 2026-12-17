@@ -1,0 +1,35 @@
+schema_version: 1
+id: exam-2-s05
+exam: exam-2
+title: Oatspire Radio storage terms and folders
+kind: mixed
+blocks:
+- type: excerpt
+  title: Storage service terms, section 4 (excerpt)
+  body:
+  - type: list
+    style: unordered
+    items:
+    - '4.1 Each folder carries one label before upload: Public, Private, Educational or Financial.'
+    - '4.2 Monitoring by label. Public: none. Private: access review each quarter. Educational: access
+      review each month. Financial: each access to the folder and each transfer out of it is logged and
+      alerted to the customer as it happens, as card payment rules require.'
+    - '4.3 Monitoring options: weekly digest check (reports changed files); decoy file (alerts when the
+      decoy is opened); scheduled log review (monthly report); data loss prevention (DLP) service (watches
+      access, use and transfers; highest fee).'
+- type: message
+  headers:
+  - name: From
+    value: Station manager
+  - name: To
+    value: Volunteer committee
+  - name: Subject
+    value: Folders moving to the storage service
+  body:
+  - type: list
+    style: unordered
+    items:
+    - 'Donor payments: card numbers and expiry dates from listener donations. Label: Financial.'
+    - 'Volunteer contacts: names, home addresses and phone numbers. Label: Private. Encrypted with a 40-bit
+      key, far below the provider''s current minimum. Readable by the volunteer coordinator alone.'
+    - 'Youth workshop roster: student names and session marks. Label: Educational.'

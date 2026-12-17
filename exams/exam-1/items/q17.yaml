@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-1-q17
+exam: exam-1
+number: 17
+set_id: exam-1-s01
+unit: '1'
+topic: '1.4'
+lo: 1.4.B
+ek:
+- 1.4.B.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-1-s01
+stem:
+- type: paragraph
+  text: The same caller phones again. His voice sounds like the contractor's usual technician, and he
+    correctly names the junction and the operations director. Under the revised rules, what should the
+    dispatcher do?
+options:
+  A:
+  - type: paragraph
+    text: Release the code, because the caller's voice matches the technician the dispatcher already knows.
+  B:
+  - type: paragraph
+    text: Release the code once the caller repeats the director's full name and the junction number.
+  C:
+  - type: paragraph
+    text: Release the code after the contractor sends an email naming the junction and the time.
+  D:
+  - type: paragraph
+    text: Ask for the challenge phrase agreed in person, and release nothing if the caller cannot give
+      it.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Rule 1 says a familiar voice does not prove identity because AI tools can imitate voices.
+  B: Rule 1 says knowledge of staff and junction names does not prove identity, and rule 2 requires the
+    phrase before any release.
+  C: Rule 2 requires the challenge phrase before release; an email is not the agreed phrase, which is
+    never put in email.
+  D: Rules 2 and 3 require the phrase agreed in person before any release and say to release nothing without
+    it.
+misconception_tags:
+- voice-trusted-as-identity
+- public-knowledge-as-proof
+- written-channel-as-proof
+explanation:
+- type: paragraph
+  text: D is correct. A word or phrase agreed in person and known only to the two parties lets them confirm
+    each other's identity in a high-stakes request. An imitator, even one using an AI-generated copy of
+    a voice, does not know it.
+- type: paragraph
+  text: A is wrong because a voice can be imitated, as rule 1 states. B is wrong because names of staff
+    and junctions can be learned by outsiders, so rule 1 does not accept them. C is wrong because an email
+    is not the agreed phrase; rule 2 keeps the phrase out of email entirely.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: shared-secret-check
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: elmloop-override-call
+artifacts:
+- excerpt
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application. Every distractor is excluded by memo rule 1 or 2.

@@ -1,0 +1,26 @@
+schema_version: 1
+id: exam-3-s02
+exam: exam-3
+title: Glassmoth Editions sign-in code bulletin
+kind: message
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Editorial office security lead
+  - name: To
+    value: Glassmoth Editions editorial staff
+  - name: Subject
+    value: 'Bulletin: sign-in code read out by phone'
+  body:
+  - type: paragraph
+    text: At 08:49 on Monday, sign-in records show that someone entered an editor's correct mailbox password
+      from an unfamiliar network. At 08:50 the editor received a call from a man who said he worked for
+      the help desk and was finishing a mailbox upgrade for the editorial office. He said the upgrade
+      would finish once she read him the six-digit code that had just arrived on her phone. She read it
+      out, and the call ended.
+  - type: paragraph
+    text: Our mailboxes ask for a password plus a one-time code sent to the owner's phone. Each code works
+      once and expires after five minutes. The editor's password has since been changed.
+  - type: paragraph
+    text: The help desk does not ask staff for sign-in codes.

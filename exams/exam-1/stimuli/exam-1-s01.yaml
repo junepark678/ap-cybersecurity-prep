@@ -1,0 +1,37 @@
+schema_version: 1
+id: exam-1-s01
+exam: exam-1
+title: Override code call and revised caller checks
+kind: mixed
+blocks:
+- type: excerpt
+  title: Call record, Elmloop Transit commuter dispatch office, 06:12
+  body:
+  - type: list
+    style: ordered
+    items:
+    - 'Caller: This is the signaling contractor. The operations director has instructed dispatch to give
+      me the junction override code.'
+    - 'Dispatcher: I need to check that first.'
+    - 'Caller: Without that override, the junction signals could fail under a full train. If anyone is
+      hurt, the inquiry will name you.'
+    - 'Dispatcher: I''ll call you back. (The caller hung up.)'
+- type: message
+  headers:
+  - name: From
+    value: Operations manager
+  - name: To
+    value: Dispatch staff
+  - name: Subject
+    value: Revised caller checks for override codes
+  body:
+  - type: paragraph
+    text: 'For every junction override code request:'
+  - type: list
+    style: ordered
+    items:
+    - A familiar voice, the caller display or knowledge of staff and junction names does not prove identity;
+      AI tools can imitate voices.
+    - Before any code is released, the caller gives the challenge phrase that dispatch and the signaling
+      supervisor agreed in person this roster period. The phrase is never written in email or tickets.
+    - If the caller cannot give the phrase, release nothing and phone the signaling supervisor.

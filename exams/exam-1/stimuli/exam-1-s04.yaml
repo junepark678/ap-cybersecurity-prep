@@ -1,0 +1,37 @@
+schema_version: 1
+id: exam-1-s04
+exam: exam-1
+title: Barrowmere Archives facilities brief
+kind: message
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Facilities coordinator
+  - name: To
+    value: Records director
+  - name: Subject
+    value: Walk-through findings and draft access policy
+  body:
+  - type: paragraph
+    text: 'Findings:'
+  - type: list
+    style: ordered
+    items:
+    - 'Copy room beside the lobby: request files holding requesters'' names, home addresses and birth
+      dates sit in unlocked cabinets. The room has no card reader, and its door stands open to the public
+      lobby during opening hours. Its scanning PC asks for a password at sign-in.'
+    - At 14:20 the lobby guard saw a visitor with no visitor sticker trying the staff corridor door, walked
+      over and led him back to the desk. The corridor reader logged no badge use at 14:20. The corridor
+      camera recording was reviewed the next morning.
+  - type: paragraph
+    text: 'Draft policy:'
+  - type: list
+    style: unordered
+    items:
+    - P1. Rooms holding personal records log who enters and when, and refuse badges that are not on the
+      room's list.
+    - P2. Personal records are locked away whenever no staff member is in the room.
+    - 'P3. Deed vault: guard desk in the lobby (staffed 08:00 to 18:00), staff-badge reader on the corridor
+      door, combination lock on the vault door (combination held by the two duty archivists), and a motion
+      sensor in the vault that alerts the night monitoring service.'

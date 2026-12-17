@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-1-q41
+exam: exam-1
+number: 41
+set_id: exam-1-s04
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.3
+- 2.3.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-1-s04
+stem:
+- type: paragraph
+  text: The records director must meet P1 and P2 in the copy room without funding any new staff post.
+    Which pair of safeguards best satisfies both clauses?
+options:
+  A:
+  - type: paragraph
+    text: A card reader on the copy room door and locking cabinets for the request files
+  B:
+  - type: paragraph
+    text: A recorded camera over the copy room door and locking cabinets for the request files
+  C:
+  - type: paragraph
+    text: A card reader on the copy room door and a sign asking staff to tidy files at closing
+  D:
+  - type: paragraph
+    text: A visitor sign-in sheet at the copy room door and a guard who checks the room each evening
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Locking cabinets satisfy P2 and the camera records entries, but a camera cannot refuse a badge
+    that is not on the room's list, which P1 requires.
+option_evidence:
+  A: A card reader logs which badge entered and when and turns away unlisted badges (P1); locked cabinets
+    keep records locked away when no one is present (P2).
+  B: The camera records entries but cannot refuse an unlisted badge, so P1 is not met.
+  C: The card reader meets P1, but a sign does not lock the records away, so P2 is not met.
+  D: A sign-in sheet cannot refuse anyone, and an evening guard round needs a new staff post and leaves
+    records unlocked during the day.
+misconception_tags:
+- recording-mistaken-for-refusal
+- reminder-mistaken-for-lock
+- staffing-constraint-ignored
+explanation:
+- type: paragraph
+  text: A is correct. A card reader keeps a record of which badge was used, at which door and when, and
+    it turns away badges that are not authorized, which covers P1. Locking the cabinets keeps the request
+    files out of reach when no staff member is present, which covers P2. Neither needs a new staff post.
+- type: paragraph
+  text: B is wrong because a camera can record who enters but cannot refuse entry. C is wrong because
+    a sign does not lock anything. D is wrong because a sign-in sheet refuses no one and the evening guard
+    round is a new staff post that still leaves the files unlocked between checks.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: badge-and-cabinet-layers
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: barrowmere-walkthrough
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Applies to the copy room only; the deed vault layers belong to Q43 and no
+  option names the vault.

@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-5-q38
+exam: exam-5
+number: 38
+set_id: exam-5-s03
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.6
+- 2.1.A.8
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-5-s03
+stem:
+- type: paragraph
+  text: Compare the first two lines of the email Dara received. How does the pressure that each line creates
+    differ?
+options:
+  A:
+  - type: paragraph
+    text: The first suggests the pallets are in short supply; the second ties a deadline to a penalty
+      to avoid.
+  B:
+  - type: paragraph
+    text: The first ties a deadline to a penalty to avoid; the second suggests the account is in short
+      supply.
+  C:
+  - type: paragraph
+    text: The first claims other bakeries have already ordered; the second claims to come from a manager.
+  D:
+  - type: paragraph
+    text: Both lines set deadlines, but the second also claims that other customers have already acted
+      on it.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Line 1 says few pallets remain (limited supply); line 2 sets 17:00 today and threatens suspension
+    (deadline plus consequence).
+  B: This swaps the two lines.
+  C: Neither line mentions other bakeries or a manager.
+  D: Line 1 has no deadline, and neither line mentions other customers.
+misconception_tags:
+- scarcity-urgency-swapped
+- consensus-misattributed
+- authority-misattributed
+explanation:
+- type: paragraph
+  text: A is correct. Scarcity creates the impression that something is in short supply, as in the claim
+    that just 12 discounted pallets remain. Urgency attaches a deadline to the request so the target feels
+    forced to act or suffer a bad outcome, as in the warning to sign in by 17:00 or be suspended.
+- type: paragraph
+  text: B swaps the two cues. C and D describe peer behavior or a claimed manager, which neither line
+    contains.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: scarcity-versus-urgency-effects
+  evidence_kind: message-body
+  direction: consequence
+scenario: goldfinch-portal-misuse
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition.

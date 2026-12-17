@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q25
+exam: exam-4
+number: 25
+set_id: exam-4-s02
+unit: '1'
+topic: '1.4'
+lo: 1.4.B
+ek:
+- 1.4.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-4-s02
+stem:
+- type: paragraph
+  text: Desk staff sometimes use an AI assistant to draft answers about sailings. In light of the advisory,
+    which checks should staff make before passing such an answer on to travelers?
+options:
+  A:
+  - type: paragraph
+    text: Compare it with the printed timetable and the ticket office board, neither of them AI-generated.
+  B:
+  - type: paragraph
+    text: Ask a second chatbot the same question, and pass the answer on if the two chatbots agree.
+  C:
+  - type: paragraph
+    text: Check that the answer links to a web page, and pass it on if that linked page says the same
+      thing.
+  D:
+  - type: paragraph
+    text: Ask the same assistant again in different words, and accept the answer if it is repeated.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C checks against an outside source, but the advisory shows that newly created web pages are carrying
+    the false claim, so a matching page is not a trustworthy reference.
+option_evidence:
+  A: The advisory names the printed timetable and the ticket office board as official, durable references
+    that do not come from AI.
+  B: A second chatbot may draw on the same false pages; agreement between AI tools is not independent
+    confirmation.
+  C: The advisory reports a dozen new web pages making the false claim, so a page that agrees can itself
+    be false.
+  D: Asking the same assistant again repeats the same source of error.
+misconception_tags:
+- ai-agreement-as-confirmation
+- any-web-page-as-reference
+- repetition-as-confirmation
+explanation:
+- type: paragraph
+  text: A is correct. AI output should not be taken at face value; it should be confirmed against trustworthy,
+    durable references that are not themselves AI-generated. The printed timetable and the ticket office
+    board are official references of that kind, and using both gives two independent checks.
+- type: paragraph
+  text: B is wrong because another chatbot is still AI output and may have learned from the same false
+    pages. C is wrong because the advisory shows that web pages are where the false claim is being spread.
+    D is wrong because rephrasing a question to the same tool does not bring in any new source.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: independent-checks
+  evidence_kind: message-body
+  direction: remedy
+scenario: lowbell-false-cancellation
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. The reason the chatbot is wrong (Q26) is not stated in any option.

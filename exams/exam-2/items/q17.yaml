@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q17
+exam: exam-2
+number: 17
+set_id: exam-2-s01
+unit: '2'
+topic: '2.1'
+lo: 2.1.B
+ek:
+- 2.1.B.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-2-s01
+stem:
+- type: paragraph
+  text: Which adversary category fits the clerk described in the bulletin?
+options:
+  A:
+  - type: paragraph
+    text: A hacktivist, since she copied the files to promote a social cause she supports
+  B:
+  - type: paragraph
+    text: A script kiddie, since she relied on borrowed tools she did not understand
+  C:
+  - type: paragraph
+    text: A cyberterrorist, since she set out to disrupt a critical public service
+  D:
+  - type: paragraph
+    text: An insider, since she reached the files with her own valid badge and login
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The bulletin gives payment from a rival firm as her aim; no cause is mentioned.
+  B: She used her own authorized access and a USB drive, not borrowed attack tools.
+  C: Nothing was disrupted; she copied and sold files, and no civil infrastructure is involved.
+  D: The bulletin says her badge and login were her own and valid for her job, which is authorized access.
+misconception_tags:
+- profit-read-as-cause
+- simple-method-read-as-low-skill
+- harm-read-as-terrorism
+explanation:
+- type: paragraph
+  text: 'D is correct. Insiders begin with authorized access: valid credentials and reach into systems
+    and data. The clerk used her own badge and login, both valid for her job, and her motive was greed,
+    one of the motives insiders commonly have.'
+- type: paragraph
+  text: A is wrong because she acted for payment, not for a social or political cause. B is wrong because
+    a script kiddie runs other people's attack tools; she simply used access she already had. C is wrong
+    because cyberterrorists aim at large-scale disruption of civil infrastructure, and nothing was disrupted
+    here.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: authorized-insider-status
+  evidence_kind: message-body
+  direction: forward
+scenario: reedmarsh-archive-copying
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand recognition. Transnational criminal organizations are left out of the options because
+  payment from a rival could make that label arguable.
