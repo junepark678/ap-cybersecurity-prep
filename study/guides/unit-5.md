@@ -459,8 +459,9 @@ subtracts one from each of the first two digits.
   bars reading up. Its **star property**, also called the `* (Star) Security Property`,
   bars writing down. **WURD** recalls the permitted directions, **write up, read down**.
 - **Least privilege** limits authority to what the work requires.
-- The **owner** is the account holding the file. The **group** is its
-  associated set of users. **Others** are outside those two classes.
+- The **owner** is the account holding the file. The **group** is the set
+  of users associated with a file for permission checks. **Others** are
+  users who neither own the file nor belong to its group.
 - **rwx** gives the position order. **r = read** contents, **w = write**
   changes, **x = execute** a program. An **access control list (ACL)** specifies which actions are permitted or denied for a resource or network connection. It
   can record additional grants.
