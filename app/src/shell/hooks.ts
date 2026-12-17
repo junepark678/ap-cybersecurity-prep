@@ -1,5 +1,5 @@
 import { createContext } from 'preact';
-import { useContext, useEffect, useReducer, useRef } from 'preact/hooks';
+import { useContext, useLayoutEffect, useReducer, useRef } from 'preact/hooks';
 import type { Command, Engine, EngineState, Result } from '../engine';
 
 /** The sitting's engine, provided by the shell to every screen under it (ADR 0001 section 2). */
@@ -34,10 +34,15 @@ export function useEngineState<T>(selector: (state: Readonly<EngineState>) => T,
   latest.current.selector = selector;
   latest.current.equal = equal;
   latest.current.value = selector(engine.getState());
-  useEffect(() => engine.subscribe(() => {
-    const { selector: select, equal: same, value } = latest.current;
-    if (!same(value, select(engine.getState()))) redraw(0);
-  }), [engine]);
+  useLayoutEffect(() => {
+    const reconcile = () => {
+      const { selector: select, equal: same, value } = latest.current;
+      if (!same(value, select(engine.getState()))) redraw(0);
+    };
+    const unsubscribe = engine.subscribe(reconcile);
+    reconcile();
+    return unsubscribe;
+  }, [engine]);
   return latest.current.value;
 }
 

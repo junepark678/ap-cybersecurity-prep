@@ -323,9 +323,25 @@ test('Back is absent on question 1; Next and Back call the engine and the positi
   await shot('navigated-question-2', 'viewport');
 });
 
-test('Next on the last question opens the review page and Back returns', { tag: ['@UI-FOOT-04', '@UI-FOOT-06', '@DEC-46'] }, async ({ page, appUrl, shot }) => {
+test('Next works as soon as the first question is mounted', async ({ page, appUrl }) => {
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const next = document.querySelector<HTMLButtonElement>('.ExamFrame__foot .Pill--nav');
+      if (!next) return;
+      observer.disconnect();
+      next.click();
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+  const f = await openFrame(page, appUrl, SHELL);
+  await expect(f.position).toHaveText(`Question 2 of ${TOTAL}`);
+  expect((await storedRecord(page))?.phase).toEqual({ kind: 'question', section: 'I', index: 1 });
+});
+
+test('Next on the last question opens the review page and Back returns', { tag: ['@UI-FOOT-03', '@UI-FOOT-04', '@UI-FOOT-06', '@DEC-46'] }, async ({ page, appUrl, shot }) => {
   const f = await openFrame(page, appUrl, SHELL, { index: TOTAL - 1 });
   await expect(f.position).toHaveText(`Question ${TOTAL} of ${TOTAL}`);
+  await expectBox(f.position, 'UI-FOOT-03');
   await checkRequirement('UI-FOOT-04', async () => {
     await f.next.click();
     await expect(f.position).toHaveCount(0);

@@ -4,7 +4,7 @@ import { createMemoryStorage, browserDependencies } from '../storage';
 import { entryFor, readRepoJson } from '../content/test-support';
 import type { ExamDataLoader } from '../content/loader';
 import { FakeClock, practice } from '../testing/session-fixtures';
-import { full, mini } from '../testing/session-support';
+import { full, harness, mini } from '../testing/session-support';
 import { chooseRecord, openSitting } from './session';
 import { startTicker, TICK_MS, type TickerHost } from './ticker';
 
@@ -34,6 +34,24 @@ const loaderOf = (log: string[] = []): ExamDataLoader => ({
 });
 
 describe('reopening a stored sitting', () => {
+  it.each(['runs', 'freezes'] as const)('saves the restored phase and timer immediately when the clock %s', async clockOnExit => {
+    const h = harness();
+    h.start('I', { ...practice, clockOnExit });
+    h.advance(240_000);
+    h.send({ type: 'exitToHome', confirmed: true });
+    const store = storeWith(h.engine.snapshot());
+    h.clock.advance(87 * 60_000);
+    const opened = (await openSitting([fullEntry], { store, loader: loaderOf(), dependencies: () => h.deps }))!;
+    const saved = store.read('test') as Snapshot;
+    expect(saved).toEqual(opened.engine.snapshot());
+    if (clockOnExit === 'runs') expect(saved.phase.kind).toBe('break');
+    else {
+      expect(saved.attempt!.sections.I.timer.mode).toBe('deadline');
+      expect(saved.attempt!.sections.I.remainingSeconds).toBe(86 * 60);
+    }
+    opened.dispose();
+  });
+
   it('chooses the framed record that observed the clock last, among exams in the catalogue', () => {
     const early = sitting('early', 3, new FakeClock(1_000));
     const late = sitting('late', 7, new FakeClock(5_000));

@@ -48,8 +48,8 @@ export interface SessionHost {
 }
 
 /**
- * Reopens the chosen stored sitting: loads its exam's questions (never its answers), restores the engine from the
- * record and binds storage so every later change is saved. Resolves to null when there is nothing to reopen or the
+ * Loads only questions and binds storage before restore so a deadline crossed while closed is saved immediately.
+ * Resolves to null when there is nothing to reopen or the
  * engine refuses the record; the catalogue screen then stays.
  */
 export async function openSitting(exams: readonly CatalogueEntry[], host: SessionHost = {}): Promise<Sitting | null> {
@@ -59,7 +59,10 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   const loader = host.loader ?? createExamDataLoader();
   const questions = await loader.questions(chosen.entry);
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => (id === chosen.entry.id ? questions : undefined)));
-  if (!engine.restore(chosen.record).ok) return null;
   const storage = attachStorage(engine, store);
+  if (!engine.restore(chosen.record).ok) {
+    storage.dispose();
+    return null;
+  }
   return { engine, entry: chosen.entry, questions, storage, dispose: () => storage.dispose() };
 }
