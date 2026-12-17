@@ -108,7 +108,7 @@ export function Root({ catalogue }: { catalogue: unknown }) {
   }, [catalogue]);
   useEffect(() => {
     if (!sitting) return undefined;
-    const stop = startTicker(sitting.engine, sitting.storage);
+    const stop = startTicker(sitting.engine);
     return () => { stop(); sitting.dispose(); };
   }, [sitting]);
   if (!sitting) return <App catalogue={catalogue} />;

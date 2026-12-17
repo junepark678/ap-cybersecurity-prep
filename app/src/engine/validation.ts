@@ -1,8 +1,8 @@
 import type {
-  Decision, Dependencies, OptionId, Phase, PracticeOptions, QuestionPackage, ResponseDoc, SavedAttempt,
+  AttemptSnapshot, Decision, Dependencies, OptionId, Phase, PracticeOptions, QuestionPackage, ResponseDoc, SavedAttempt,
   SectionId, Snapshot
 } from './types';
-import { initialSection, minute, remainingMs, seconds } from './time';
+import { minute, remainingMs, seconds } from './time';
 
 export const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
@@ -82,44 +82,56 @@ export function isAnswered(doc: ResponseDoc): boolean {
 
 // Rule names arrive with the answer package. Until then, check the visible
 // part/subpart, the rule id grammar and the available number of points.
-function validDecisions(a: SavedAttempt, pack: QuestionPackage, done: boolean): boolean {
+function validDecisions(a: SavedAttempt, pack: QuestionPackage | undefined, done: boolean): boolean {
   if (!record(a.decisions)) return false;
-  const available = new Map(pack.section2.parts.map(p => [[p.part, p.sub].filter(Boolean).join('.'), p.points]));
+  const available = pack && new Map(pack.section2.parts.map(p => [[p.part, p.sub].filter(Boolean).join('.'), p.points]));
   for (const [id, value] of Object.entries(a.decisions)) {
     const dot = id.lastIndexOf('.');
     const part = id.slice(0, dot);
+    if (!done || (value !== 0 && value !== 1) || dot < 1 || !ruleId(id.slice(dot + 1))) return false;
+    if (!available) {
+      if (!/^[A-Z](\.(i|ii|iii|iv|v|vi))?$/.test(part) || !a.responses[part[0]]) return false;
+      continue;
+    }
     const points = available.get(part);
-    if (!done || (value !== 0 && value !== 1) || dot < 1 || !points || !ruleId(id.slice(dot + 1))) return false;
+    if (!points) return false;
     available.set(part, points - 1);
   }
   return true;
 }
 
-function validSection(a: SavedAttempt, pack: QuestionPackage, id: SectionId, expected: string): boolean {
+function sectionMinutes(a: SavedAttempt, pack: QuestionPackage | undefined, id: SectionId) {
+  if (a.options.timing === 'extended') return a.options.extendedMinutes[id];
+  return id === 'I' ? pack?.section1.minutes : pack?.section2.minutes;
+}
+
+function validSection(a: SavedAttempt, pack: QuestionPackage | undefined, id: SectionId, expected: string): boolean {
   const s = a.sections[id];
   if (!fields(s, 'status', 'index', 'timer', 'remainingSeconds', 'timerHidden', 'fiveMinuteReached',
       'fiveMinuteNoticeDismissed', 'endedBy') || s.status !== expected ||
-      !integer(s.index) || s.index >= (id === 'I' ? pack.section1.questions.length : parts(pack).length) ||
+      !integer(s.index) || s.index >= Object.keys(id === 'I' ? a.questions : a.responses).length ||
       !bool(s.timerHidden) || !bool(s.fiveMinuteReached) || !bool(s.fiveMinuteNoticeDismissed) ||
       (s.fiveMinuteReached ? s.timerHidden : s.fiveMinuteNoticeDismissed)) return false;
   if (expected === 'ended' ? s.endedBy !== 'student' && s.endedBy !== 'timeUp' : s.endedBy !== null) return false;
   const t = s.timer;
   if (!record(t)) return false;
-  const initial = initialSection(id, id === 'I' ? pack.section1.minutes : pack.section2.minutes, a.options);
-  if (expected === 'notStarted' && (s.index !== 0 || s.fiveMinuteReached || s.timerHidden ||
-      s.remainingSeconds !== initial.remainingSeconds || t.mode !== initial.timer.mode)) return false;
+  if (expected === 'notStarted' && (s.index !== 0 || s.fiveMinuteReached || s.timerHidden)) return false;
   if (a.options.timing === 'untimed') {
     return fields(t, 'mode') && t.mode === 'untimed' && s.remainingSeconds === null && s.endedBy !== 'timeUp' &&
       !s.fiveMinuteReached && !s.timerHidden;
   }
   if (s.endedBy === 'student' && !a.options.allowEarlyEnd) return false;
-  if (s.remainingSeconds === null || !integer(s.remainingSeconds) || s.remainingSeconds > initial.remainingSeconds! ||
+  const minutes = sectionMinutes(a, pack, id);
+  if (s.remainingSeconds === null || !integer(s.remainingSeconds) ||
+      (minutes !== undefined && s.remainingSeconds > minutes * 60) ||
       (s.remainingSeconds === 0) !== (s.endedBy === 'timeUp')) return false;
+  if (expected === 'notStarted' && (t.mode !== 'frozen' || s.remainingSeconds % 60 !== 0 ||
+      (minutes !== undefined && s.remainingSeconds !== minutes * 60))) return false;
   if ((expected === 'running' || s.endedBy === 'student') && s.fiveMinuteReached !== (s.remainingSeconds <= 300)) return false;
   if (t.mode === 'frozen') {
     return fields(t, 'mode', 'remainingMs') && milliseconds(t.remainingMs) &&
       seconds(t.remainingMs) === s.remainingSeconds && (expected === 'notStarted'
-        ? t.remainingMs === initial.remainingSeconds! * 1000
+        ? t.remainingMs === s.remainingSeconds * 1000
         : expected === 'running' && a.options.clockOnExit === 'freezes');
   }
   if (t.mode !== 'deadline' || !fields(t, 'mode', 'deadline') || !milliseconds(t.deadline)) return false;
@@ -155,7 +167,7 @@ function possibleSkip(end: number, displayed: number, now: number, duration: num
   }
 }
 
-function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): boolean {
+function validProgress(a: SavedAttempt, phase: Phase, pack?: QuestionPackage): boolean {
   const active = phase.kind === 'question' || phase.kind === 'review' || phase.kind === 'unscheduledBreak';
   const done = phase.kind === 'finished';
   if (active && phase.section !== 'I' && phase.section !== 'II') return false;
@@ -196,7 +208,8 @@ function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): bo
   const two = a.sections.II.timer;
   if (b.remainingSeconds < seconds(remainingMs(b.deadline, a.lastObservedNow))) return false;
   if (two.mode !== 'untimed') {
-    const minutes = a.options.timing === 'extended' ? a.options.extendedMinutes.II : pack.section2.minutes;
+    const minutes = sectionMinutes(a, pack, 'II');
+    if (minutes === undefined) return true; // A recovery export has no standard duration to check.
     // A pause can only move the effective start later. The rounded break
     // display bounds the earliest possible skip, even after multiple pauses.
     const deadline = two.mode === 'deadline' ? two.deadline : a.lastObservedNow + two.remainingMs;
@@ -209,26 +222,42 @@ function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): bo
 
 /** Validate before replacing live state. The loader owns the question package. */
 export function validSnapshot(value: unknown, getQuestions: Dependencies['getQuestions']): value is Snapshot {
+  const a = (value as Partial<Snapshot> | null)?.attempt;
+  if (a !== null) {
+    if (!text(a?.examId)) return false;
+    const pack = getQuestions(a.examId);
+    return !!pack && validAttemptSnapshot(value, pack);
+  }
+  if (!fields(value, 'version', 'phase', 'attempt') || !isJson(value)) return false;
+  const { version, phase } = value as Snapshot;
+  if (version !== 1 || !record(phase)) return false;
+  return (phase.kind === 'home' && fields(phase, 'kind')) ||
+    (phase.kind === 'setup' && fields(phase, 'kind', 'examId') && text(phase.examId) && getQuestions(phase.examId)?.exam === phase.examId);
+}
+
+/** Without a matching package, only establish readability for recovery export. */
+export function validAttemptSnapshot(value: unknown, pack?: QuestionPackage): value is AttemptSnapshot {
   if (!fields(value, 'version', 'phase', 'attempt') || !isJson(value)) return false;
   const { version, attempt: a, phase } = value as Snapshot;
-  if (version !== 1 || !record(phase)) return false;
-  if (a === null) return (phase.kind === 'home' && fields(phase, 'kind')) ||
-    (phase.kind === 'setup' && fields(phase, 'kind', 'examId') && text(phase.examId) && getQuestions(phase.examId)?.exam === phase.examId);
+  if (version !== 1 || !record(phase) || !a) return false;
   if (!fields(a, 'id', 'examId', 'examHash', 'studentName', 'options', 'sections', 'questions', 'annotations',
       'responses', 'break', 'prefs', 'decisions', 'lastObservedNow') || !text(a.id) || !text(a.studentName) ||
-      !text(a.examId) || !validOptions(a.options) || !validClock(a.lastObservedNow)) return false;
-  const pack = getQuestions(a.examId);
-  if (!pack || pack.exam !== a.examId || pack.exam_hash !== a.examHash ||
-      !fields(a.sections, 'I', 'II') || !fields(a.break, 'deadline', 'ended', 'skipped', 'remainingSeconds') ||
+      !text(a.examId) || !text(a.examHash) || !validOptions(a.options) || !validClock(a.lastObservedNow)) return false;
+  if (!fields(a.sections, 'I', 'II') || !fields(a.break, 'deadline', 'ended', 'skipped', 'remainingSeconds') ||
       !fields(a.prefs, 'eliminatorMode', 'lineReader', 'dividerRatio') || !bool(a.prefs.lineReader) ||
       !bool(a.prefs.eliminatorMode) || !ratio(a.prefs.dividerRatio)) return false;
   if (a.break.deadline !== null && !milliseconds(a.break.deadline)) return false;
-  if (!fields(a.questions, ...pack.section1.questions.map(q => String(q.number)))) return false;
+  if (pack) {
+    if (pack.exam !== a.examId || pack.exam_hash !== a.examHash ||
+        !fields(a.questions, ...pack.section1.questions.map(q => String(q.number))) ||
+        !fields(a.responses, ...parts(pack))) return false;
+  } else if (!record(a.questions) || !Object.keys(a.questions).every((key, i) => key === String(i + 1)) ||
+      !record(a.responses) || !Object.keys(a.responses).every(key => /^[A-Z]$/.test(key))) return false;
   for (const q of Object.values(a.questions)) {
     if (!fields(q, 'selected', 'eliminated', 'marked') || !bool(q.marked) ||
         !Array.isArray(q.eliminated) || !q.eliminated.every(option) || new Set(q.eliminated).size !== q.eliminated.length ||
         (q.selected !== null && (!option(q.selected) || q.eliminated.includes(q.selected)))) return false;
   }
-  return fields(a.responses, ...parts(pack)) && Object.values(a.responses).every(validResponse) &&
+  return Object.values(a.responses).every(validResponse) &&
     record(a.annotations) && Object.keys(a.annotations).every(k => /^II?:/.test(k) && text(k.slice(k.indexOf(':') + 1))) && validProgress(a, phase, pack);
 }

@@ -1,17 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { harness, full } from '../testing/session-support';
+import { local } from '../testing/local-storage';
 import { sessionFixtures, response } from '../testing/session-fixtures';
 import { attachStorage, browserDependencies, createLocalStorage, createMemoryStorage, probeLocalStorage } from './index';
-
-function local() {
-  const raw = new Map<string, string>([['other', 'untouched']]);
-  return {
-    raw, get length() { return raw.size; },
-    key: (i: number) => Array.from(raw.keys())[i] ?? null,
-    getItem: (k: string) => raw.get(k) ?? null,
-    setItem: vi.fn((k: string, value: string) => { raw.set(k, value); })
-  };
-}
 
 afterEach(() => vi.useRealTimers());
 
@@ -131,11 +122,10 @@ it('probes throwing getters, null storage and denied writes without throwing', (
   expect(probeLocalStorage(() => { throw new Error('blocked'); })).toBeNull();
   expect(probeLocalStorage(() => null)).toBeNull();
   const storage = local();
-  const source = { ...storage, removeItem: (key: string) => storage.raw.delete(key) } as unknown as Storage;
-  expect(probeLocalStorage(() => source)).toBe(source);
+  expect(probeLocalStorage(() => storage)).toBe(storage);
   expect([...storage.raw.keys()]).toEqual(['other']);
   storage.setItem.mockImplementation(() => { throw new Error('full'); });
-  expect(probeLocalStorage(() => source)).toBeNull();
+  expect(probeLocalStorage(() => storage)).toBeNull();
   const unavailable = createLocalStorage(null);
   expect(unavailable.list()).toEqual([]);
   expect(unavailable.read('demo')).toBeNull();
@@ -153,13 +143,12 @@ it('probes throwing getters, null storage and denied writes without throwing', (
 it('reports quota, access and record failures and tolerates a missing or stale index', () => {
   const source = local();
   const snapshot = sessionFixtures(full.pack).fresh;
-  source.setItem.mockImplementationOnce(() => { throw new Error('index blocked'); });
-  const store = createLocalStorage(source);
   const set = source.setItem.getMockImplementation()!;
   source.setItem.mockImplementation((key, value) => {
     if (key.endsWith(':index')) throw new Error('index blocked');
     set(key, value);
   });
+  const store = createLocalStorage(source);
   expect(store.write(snapshot)).toEqual({ ok: true });
   expect(store.list()).toEqual(['demo']);
   source.setItem.mockImplementation(set);

@@ -1,12 +1,13 @@
-import type { Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, RejectReason, Result, Snapshot } from './types';
+import type { Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, RejectReason, Result, SavedAttempt, Snapshot } from './types';
 import { applyCommand } from './commands';
 import { regresses } from './progress';
 import { changePhase, reconcile, type Events } from './time';
-import { copy, freeze, record, validClock, validSnapshot } from './validation';
+import { copy, freeze, record, validAttemptSnapshot, validClock, validSnapshot } from './validation';
 
 export type * from './types';
 export { choiceCommand } from './commands';
-export { criterionId, displayComposite } from './scoring';
+export { criterionId } from './criterion';
+export { displayComposite } from './scoring';
 export { isAnswered } from './validation';
 
 // Only small clock and preference records are mutable in the draft. Edits
@@ -41,7 +42,11 @@ type Source = Extract<EngineEvent, { type: 'commandRejected' }>['command'];
 export function createEngine(deps: Dependencies): Engine {
   const { clock, getQuestions } = deps;
   let state: EngineState = freeze({ phase: { kind: 'home' }, readOnly: false, attempt: null });
-  const latest = new Map<string, Attempt>();
+  // Local progress guards ordinary restores, including memory-only sittings.
+  // Only a validated storage read or accepted write establishes which locks
+  // and deadlines must also hold when yielding to another owner.
+  const latest = new Map<string, SavedAttempt>();
+  const checkpoints = new Map<string, SavedAttempt>();
   const listeners = new Set<(event: EngineEvent) => void>();
 
   function on<T extends EngineEvent['type']>(type: T, handler: (event: Extract<EngineEvent, { type: T }>) => void) {
@@ -62,7 +67,7 @@ export function createEngine(deps: Dependencies): Engine {
           before?.fiveMinuteNoticeDismissed !== after?.fiveMinuteNoticeDismissed;
       });
       state = freeze(next);
-      if (state.attempt) latest.set(state.attempt.id, state.attempt);
+      if (state.attempt && !state.readOnly) latest.set(state.attempt.id, state.attempt);
       events.push({ type: 'changed', durable, flush });
     }
     if (reason) events.push({ type: 'commandRejected', command, reason });
@@ -73,36 +78,40 @@ export function createEngine(deps: Dependencies): Engine {
     return reason ? { ok: false, reason } : { ok: true };
   }
 
-  function load(value: unknown, command: 'restore' | 'continueHere'): Result {
+  function load(value: unknown, command: 'restore' | 'continueHere', source?: 'stored' | 'owner'): Result {
     const reject = (reason: RejectReason) => publish(state, [], command, reason);
     if (command === 'restore' && state.readOnly) return reject('readOnly');
     if (command === 'restore' ? state.phase.kind !== 'home' : !state.readOnly) return reject('wrongPhase');
     if (!validSnapshot(value, getQuestions)) return reject('invalidPayload');
     const { phase, attempt: saved } = copy(value);
     if (command === 'continueHere' && saved?.id !== state.attempt?.id) return reject('invalidPayload');
-    const previous = saved && latest.get(saved.id);
+    const known = saved ? latest.get(saved.id) : undefined;
+    const owner = source === 'owner';
+    const previous = owner && saved ? checkpoints.get(saved.id) ?? known : known;
     if (previous && saved) {
       if (previous.examId !== saved.examId || previous.examHash !== saved.examHash) return reject('invalidPayload');
-      // An idle window may have observed more ticks than the last durable
-      // record. Catch up that clock without accepting changed locks or latches.
-      if (command === 'continueHere' && phase.kind !== 'finished') {
-        saved.lastObservedNow = Math.max(previous.lastObservedNow, saved.lastObservedNow);
-      }
-      if (regresses(previous, saved)) return reject('sectionLocked');
+      if (regresses(previous, saved, owner ? known : undefined)) return reject('sectionLocked');
     }
-    const attempt = saved && { ...saved, results: null };
     const events: Events = [];
     changePhase(events, state.phase, phase, 'restore');
     const now = clock.now();
     if (!validClock(now)) return reject('invalidPayload');
-    const current = attempt ? reconcile(attempt, phase, now, events) : phase;
+    // Apply the highest observation, including expiry during a failed
+    // claim, to the owner's validated answers before accepting input.
+    const observed = owner ? Math.max(now, known?.lastObservedNow ?? 0,
+      command === 'continueHere' ? state.attempt!.lastObservedNow : 0) : now;
+    // A resume or takeover can observe a durable lock and then fail to
+    // save. Keep the validated record separate from the reconciled draft.
+    if (saved && source) checkpoints.set(saved.id, freeze(saved));
+    const attempt = saved && draft({ ...saved, results: null });
+    const current = attempt ? reconcile(attempt, phase, observed, events) : phase;
     return publish({ phase: current, attempt, readOnly: false }, events, command);
   }
 
   function dispatch(command: Command): Result {
     const malformed = !record(command) || typeof command.type !== 'string';
     if (state.readOnly) {
-      if (!malformed && command.type === 'continueHere') return load(command.snapshot, 'continueHere');
+      if (!malformed && command.type === 'continueHere') return load(command.snapshot, 'continueHere', 'owner');
       return publish(state, [], malformed ? 'unknown' : command.type, 'readOnly');
     }
     const now = clock.now();
@@ -126,7 +135,40 @@ export function createEngine(deps: Dependencies): Engine {
   return {
     dispatch, on, getState: () => state,
     subscribe: listener => on('changed', listener),
-    restore: value => load(value, 'restore'),
+    restore: (value, source) => load(value, 'restore', source),
+    recordSaved({ attempt }) {
+      checkpoints.set(attempt.id, freeze(attempt));
+      latest.set(attempt.id, attempt);
+    },
+    // Listing and file validation must not start clocks, publish, or open results.
+    inspectSnapshot(value, source) {
+      const a = (value as Partial<Snapshot> | null)?.attempt;
+      if (!a || typeof a.examId !== 'string' || typeof a.examHash !== 'string') return { status: 'unreadable' };
+      const pack = getQuestions(a.examId);
+      if (!pack || pack.exam !== a.examId || pack.exam_hash !== a.examHash) {
+        if (!validAttemptSnapshot(value)) return { status: 'unreadable' };
+        const status = !pack || pack.exam !== a.examId ? 'unknownExam' : 'examChanged';
+        return { status, snapshot: value };
+      }
+      if (!validAttemptSnapshot(value, pack)) return { status: 'unreadable' };
+      // The general engine also supports test clocks and custom allowances.
+      // A portable sitting must be one that Practice Setup could start.
+      if (source === 'import') {
+        const o = a.options;
+        if (o.clockOnExit !== 'runs' || o.breakMinutes !== pack.break_minutes ||
+            (o.timing === 'untimed' && !o.allowEarlyEnd) || (o.timing === 'extended' &&
+              (o.extendedMinutes.I !== Math.ceil(pack.section1.minutes * 1.5) ||
+               o.extendedMinutes.II !== Math.ceil(pack.section2.minutes * 1.5)))) return { status: 'unreadable' };
+      }
+      return { status: 'ready', snapshot: value };
+    },
+    canReplace(previous, next) {
+      const known = latest.get(next.attempt.id);
+      // Revision order alone cannot authorize changing locked work or
+      // clearing a judgment. Those edits belong to scoreCriterion.
+      return [previous?.attempt, known].every(old => !old || (!regresses(old, next.attempt) &&
+        Object.entries(old.decisions).every(([id, n]) => next.attempt.decisions[id] === n)));
+    },
     snapshot(): Snapshot {
       const { attempt, phase } = state;
       // DEC-29 reopens the last working position after an explicit exit.
