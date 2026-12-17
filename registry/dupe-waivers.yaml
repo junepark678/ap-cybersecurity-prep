@@ -1,0 +1,8 @@
+# Waivers for `apcy dupes` (see docs/dupes.md). Each entry waives exactly one pair of unit ids
+# (items `<exam>-qNN`, FRQ parts `<exam>-frq-<part>[-<sub>]`) and needs a non-empty reason.
+#
+# waivers:
+#   - pair: [exam-1-q07, exam-3-q22]
+#     reason: Same fixed option list on purpose; the stems test different skills.
+schema_version: 1
+waivers: []
