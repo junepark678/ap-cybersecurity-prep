@@ -21,6 +21,7 @@ export type TextButtonProps = {
   state?: ForcedState;
   buttonRef?: Ref<HTMLButtonElement>;
   'aria-expanded'?: boolean;
+  'aria-haspopup'?: 'dialog';
   'aria-label'?: string;
   children?: ComponentChildren;
 };

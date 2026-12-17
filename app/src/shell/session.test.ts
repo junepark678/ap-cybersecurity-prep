@@ -56,9 +56,11 @@ describe('reopening a stored sitting', () => {
   it('chooses the framed record that observed the clock last, among exams in the catalogue', () => {
     const early = sitting('early', 3, new FakeClock(1_000));
     const late = sitting('late', 7, new FakeClock(5_000));
-    const store = storeWith(early, late, sitting('intro', 'intro', new FakeClock(9_000)));
+    const store = storeWith(early, late);
     expect(chooseRecord(store, [fullEntry])?.record.attempt?.id).toBe('late');
     expect(chooseRecord(store, [miniEntry])).toBeNull();
+    // #81 draws the Section I intro too, so a later intro record is chosen.
+    expect(chooseRecord(storeWith(early, late, sitting('intro', 'intro', new FakeClock(9_000))), [fullEntry])?.record.phase).toEqual({ kind: 'sectionIntro', section: 'I' });
     expect(chooseRecord(storeWith(sitting('review', 'review')), [fullEntry])?.record.phase).toEqual({ kind: 'review', section: 'I' });
   });
 

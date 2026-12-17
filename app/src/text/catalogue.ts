@@ -53,6 +53,29 @@ export const text = {
   stimulusPane: 'Material for this question',
   questionArea: 'Question area',
 
+  // Directions (#81): the panel under the header toggle, the Section I intro (S2, DEC-20) and the Section II lead.
+  directionsPanel: '{section} directions',
+  directionsText: '{section} directions text',
+  introTime: 'Time for this section: {time}',
+  introUntimed: 'Time for this section: untimed',
+  introClockNote: 'The clock for this section starts when you select Start.',
+  introStart: 'Start',
+  leadHint: 'The full directions stay under Directions at the top left while you work.',
+  partsPending: 'The parts of this section are not part of this build yet.',
+
+  // Our own default directions (#81), used when an exam package carries none. Each states the number of questions,
+  // the time, how answers are recorded, free movement within the section and the five-minute timer change.
+  defaultLeadI: 'Section I has {count} multiple-choice questions and {minutes} minutes. Answer as many as you can before the clock reaches zero.',
+  defaultAnswerI: 'Select one choice for each question. Your selection is saved as soon as you make it, and selecting it again clears it.',
+  defaultMoveI: 'Move freely among the questions of this section with Back, Next and the question menu in the footer.',
+  defaultMarkI: 'Mark any question for review to find it again on the review page before the section ends.',
+  defaultScratch: 'Work on scratch paper if it helps. Only what you enter on screen is scored.',
+  defaultTimer: 'When five minutes or less remain, the timer turns red and stays visible until the section ends.',
+  defaultLeadII: 'Section II has one free-response question in {count} parts and {minutes} minutes. Respond to every part before the clock reaches zero.',
+  defaultAnswerII: 'Type each response in the box under its part. Your typing is saved as you go.',
+  defaultMoveII: 'Move freely among the parts and the sources of this section, and return to any part to revise it.',
+  defaultSourcesII: 'Read the sources on the left and keep them open while you write on the right.',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
