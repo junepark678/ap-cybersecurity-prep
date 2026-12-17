@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import random
 import re
 import subprocess
@@ -1296,10 +1297,30 @@ def test_the_shipped_waiver_file_is_valid() -> None:
     assert errors == [] and waivers == []
 
 
+def _dupes_references(app: Path) -> list[Path]:
+    # Build-time schema parity tests legitimately invoke apcy validate.
+    reference = re.compile(r"""\bapcy[\s./\\'",]+dupes\b|\b(?:dupes|leaks)\.md\b""")
+    matches = []
+    for root, dirs, files in os.walk(app):
+        dirs[:] = [d for d in dirs if d not in {"node_modules", "dist", "target", "gen"}]
+        for name in files:
+            path = Path(root) / name
+            if path.suffix in {".ts", ".tsx", ".js", ".mjs", ".json", ".rs", ".toml"}:
+                if reference.search(path.read_text(encoding="utf-8")):
+                    matches.append(path)
+    return matches
+
+
 def test_dupes_stays_out_of_the_app() -> None:
-    sources = "".join(
-        path.read_text(encoding="utf-8")
-        for path in Path("app").rglob("*")
-        if path.is_file() and path.suffix in {".ts", ".tsx", ".js", ".json", ".rs", ".toml"}
-    )
-    assert not re.search(r"apcy|dupes\.md", sources)
+    assert _dupes_references(Path("app")) == []
+
+
+def test_app_scan_distinguishes_authoring_tools_from_parity_checks(tmp_path: Path) -> None:
+    (tmp_path / "node_modules").mkdir()
+    (tmp_path / "node_modules/vendor.js").write_text("apcy dupes")
+    source = tmp_path / "loader.ts"
+    source.write_text("spawn('uv', ['run', 'apcy', 'validate'])")
+    assert _dupes_references(tmp_path) == []
+    for reference in ("apcy dupes", "'apcy', 'dupes'", "apcy.dupes", "dupes.md", "leaks.md"):
+        source.write_text(reference)
+        assert _dupes_references(tmp_path) == [source]
