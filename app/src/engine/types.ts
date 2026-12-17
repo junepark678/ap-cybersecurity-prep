@@ -42,6 +42,10 @@ export type RejectReason =
   | 'needsConfirmation' | 'timeExpired' | 'readOnly' | 'invalidPayload';
 export type Result = { ok: true } | { ok: false; reason: RejectReason };
 
+export type AttemptSnapshot = Snapshot & { attempt: NonNullable<Snapshot['attempt']> };
+export type SnapshotCheck = { status: 'ready' | 'unknownExam' | 'examChanged'; snapshot: AttemptSnapshot } |
+  { status: 'unreadable' };
+
 export type EngineEvent =
   | { type: 'changed'; durable: boolean; flush: boolean }
   | { type: 'phaseChanged'; from: Phase; to: Phase; cause: 'command' | 'timeUp' | 'restore' }
@@ -65,7 +69,11 @@ export interface Engine {
   subscribe(listener: () => void): () => void;
   on<T extends EngineEvent['type']>(type: T, handler: (e: Extract<EngineEvent, { type: T }>) => void): () => void;
   snapshot(): Snapshot;
-  restore(snapshot: unknown): Result;
+  inspectSnapshot(value: unknown, source?: 'import'): SnapshotCheck;
+  canReplace(previous: AttemptSnapshot | null, next: AttemptSnapshot): boolean;
+  /** Storage binding only. Acknowledge the exact snapshot accepted by the store. */
+  recordSaved(snapshot: AttemptSnapshot): void;
+  restore(snapshot: unknown, source?: 'stored' | 'owner'): Result;
 }
 
 export interface Dependencies {

@@ -7,6 +7,17 @@ export const text = {
   fixtureNote: 'Development fixtures',
   close: 'Close',
 
+  attemptInvalid: 'This file does not contain a readable practice attempt.',
+  attemptVersion: 'This version of the attempt file is unsupported.',
+  attemptUnknownExam: 'Load the exam for this attempt before importing it.',
+  attemptExamChanged: 'This attempt belongs to a different version of the exam.',
+  attemptRevision: 'This file does not have a newer revision than the saved attempt.',
+  attemptLocked: 'Import would undo a section lock or other progress.',
+  attemptConflict: 'The saved attempt changed or could not be read. Check it before importing.',
+  attemptInUse: 'Return home before importing an attempt.',
+  attemptConfirm: 'Replace the saved attempt with this file?',
+  attemptBudget: 'Storage is filling up. Export completed attempts for safekeeping.',
+
   // The exam frame (#76): header, footer and the labels a student operates (UI-HEAD, UI-FOOT, DEC-07, DEC-09).
   sectionI: 'Section I',
   smallWindow: 'Enlarge the window or zoom out to see the full exam.',
@@ -22,6 +33,11 @@ export const text = {
   examContent: 'Exam content',
   examFooter: 'Exam footer',
   timeRemaining: 'Time remaining',
+  // The timer (#82): Hide and Show (DEC-23), the five-minute notice (DEC-24) and the time-up hand-off (UI-TIMER-20).
+  showTimer: 'Show',
+  timerHidden: 'Timer hidden',
+  fiveMinuteNotice: 'Five minutes or less remain. The timer will stay visible.',
+  timeUp: 'Time is up. {section} has ended.',
   screenPending: 'This screen of the sitting is not part of this build yet.',
 
   // The question view (#78): the question bar and the answer choices (UI-QBAR, UI-CHOICE).
@@ -29,6 +45,36 @@ export const text = {
   markForReview: 'Mark for Review',
   optionEliminator: 'Option Eliminator',
   answerChoices: 'Answer choices',
+
+  // The split layout (#79): the divider between the panes, and the set label over a shared stimulus (DEC-38, DEC-39).
+  resizePanes: 'Resize panes',
+  paneShares: 'Left pane {left} percent, right pane {right} percent',
+  setLabel: 'Questions {first}–{last} refer to this material.',
+  stimulusPane: 'Material for this question',
+  questionArea: 'Question area',
+
+  // Directions (#81): the panel under the header toggle, the Section I intro (S2, DEC-20) and the Section II lead.
+  directionsPanel: '{section} directions',
+  directionsText: '{section} directions text',
+  introTime: 'Time for this section: {time}',
+  introUntimed: 'Time for this section: untimed',
+  introClockNote: 'The clock for this section starts when you select Start.',
+  introStart: 'Start',
+  leadHint: 'The full directions stay under Directions at the top left while you work.',
+  partsPending: 'The parts of this section are not part of this build yet.',
+
+  // Our own default directions (#81), used when an exam package carries none. Each states the number of questions,
+  // the time, how answers are recorded, free movement within the section and the five-minute timer change.
+  defaultLeadI: 'Section I has {count} multiple-choice questions and {minutes} minutes. Answer as many as you can before the clock reaches zero.',
+  defaultAnswerI: 'Select one choice for each question. Your selection is saved as soon as you make it, and selecting it again clears it.',
+  defaultMoveI: 'Move freely among the questions of this section with Back, Next and the question menu in the footer.',
+  defaultMarkI: 'Mark any question for review to find it again on the review page before the section ends.',
+  defaultScratch: 'Work on scratch paper if it helps. Only what you enter on screen is scored.',
+  defaultTimer: 'When five minutes or less remain, the timer turns red and stays visible until the section ends.',
+  defaultLeadII: 'Section II has one free-response question in {count} parts and {minutes} minutes. Respond to every part before the clock reaches zero.',
+  defaultAnswerII: 'Type each response in the box under its part. Your typing is saved as you go.',
+  defaultMoveII: 'Move freely among the parts and the sources of this section, and return to any part to revise it.',
+  defaultSourcesII: 'Read the sources on the left and keep them open while you write on the right.',
 
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',

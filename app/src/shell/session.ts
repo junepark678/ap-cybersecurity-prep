@@ -5,6 +5,7 @@ import { attachStorage, browserDependencies, createLocalStorage, type AttemptSto
 
 /** A sitting the shell has opened: its engine, its question package and the storage binding that saves it. */
 export interface Sitting {
+  warningOnRestore: boolean;
   engine: Engine;
   entry: CatalogueEntry;
   questions: QuestionPackage;
@@ -16,9 +17,12 @@ type Candidate = { record: Snapshot; entry: CatalogueEntry; seen: number };
 
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 
-/** The phases this build draws a frame for: Section I's working screens and its review page (#76). */
+/**
+ * The phases this build draws: Section I's working screens and its review page (#76), the Section I intro and the
+ * Section II working screen with its directions (#81).
+ */
 function framed(phase: unknown): boolean {
-  return isObject(phase) && (phase.kind === 'question' || phase.kind === 'review') && phase.section === 'I';
+  return isObject(phase) && (phase.kind === 'sectionIntro' || ((phase.kind === 'question' || phase.kind === 'review') && (phase.section === 'I' || phase.section === 'II')));
 }
 
 /**
@@ -27,7 +31,7 @@ function framed(phase: unknown): boolean {
  * it is restored; this only chooses. Until B3.2 builds home and its Resume button (DEC-29), this is how a reload, and
  * a test that seeds storage before load (ADR 0001 section 1), comes back to the question it left.
  */
-export function chooseRecord(store: Pick<AttemptStore, 'list' | 'read'>, exams: readonly CatalogueEntry[]): { record: Snapshot; entry: CatalogueEntry } | null {
+export function chooseRecord(store: { list(): string[]; read(id: string): unknown }, exams: readonly CatalogueEntry[]): { record: Snapshot; entry: CatalogueEntry } | null {
   let best: Candidate | null = null;
   for (const id of store.list()) {
     const record = store.read(id);
@@ -60,9 +64,18 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   const questions = await loader.questions(chosen.entry);
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => (id === chosen.entry.id ? questions : undefined)));
   const storage = attachStorage(engine, store);
-  if (!engine.restore(chosen.record).ok) {
+  // Only a new crossing emits an event. A previously open notice stays silent.
+  let warningOnRestore = false;
+  const off = engine.on('fiveMinuteReached', () => { warningOnRestore = true; });
+  // A different section may now be active in the owner's window.
+  const initial = chosen.record.phase;
+  const restored = storage.resume(chosen.record.attempt!.id, ({ phase, attempt }) =>
+    framed(phase) && 'section' in phase && 'section' in initial && phase.section === initial.section &&
+    attempt.examId === chosen.entry.id && attempt.examHash === chosen.entry.hash);
+  off();
+  if (!restored.ok) {
     storage.dispose();
     return null;
   }
-  return { engine, entry: chosen.entry, questions, storage, dispose: () => storage.dispose() };
+  return { engine, entry: chosen.entry, questions, storage, warningOnRestore, dispose: () => storage.dispose() };
 }

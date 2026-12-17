@@ -162,6 +162,15 @@ def test_mcq_key_bases_leave_frq_decisions_open() -> None:
         assert ek not in covered[exam], (exam, concept)
 
 
+def test_exam_three_reserves_reversed_direction_for_section_two() -> None:
+    slot = slot_at(3, 15)
+    assert slot["ek"] == ["3.4.B.3"]
+    assert slot["fingerprint"]["concept"] == "source-address-and-action-match"
+    parts = MATRIX["exam-3"]["parts"]
+    diagnosis = next(p for p in parts if (p["part"], p["sub"]) == ("E", "i"))
+    assert diagnosis["fingerprint"]["concept"] == "reversed-filter-direction"
+
+
 def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
     # Some statements cover both sides of a distinction. Keep the decisions from #162.
     for exam, number, concept in (
@@ -293,14 +302,17 @@ def test_reserved_mcq_decisions(
     [
         (1, "B(i)", "temporary-lockout-purpose", ["S2"]),
         (1, "B(ii)", "second-factor-and-throttling", ["S1", "S2"]),
+        (1, "C(iii)", "remove-other-write", ["S2", "S5"]),
         (2, "C(i)", "credential-stuffing", ["S4", "S5"]),
         (2, "C(iii)", "independent-proof-of-possession", ["S4", "S5"]),
         (3, "A(i)", "installation-approval-boundary", ["S1"]),
         (3, "A(ii)", "unapproved-plugin-impact", ["S1", "S3"]),
         (3, "C(iii)", "approval-plus-scanning", ["S1", "S3"]),
+        (3, "D(ii)", "grant-owner-execute", ["S1", "S2"]),
         (4, "B(iii)", "salt-and-length-controls", ["S4"]),
         (5, "A(iii)", "live-query-event-review", ["S2"]),
         (5, "A(iv)", "input-check-and-restricted-role", ["S1", "S2"]),
+        (5, "D(ii)", "add-group-write", ["S1", "S4"]),
     ],
 )
 def test_reserved_frq_decisions(

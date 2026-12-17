@@ -13,6 +13,10 @@ The index command rewrites changed pages in `study/`. Commit the checklist, glos
 
 Each objective needs a guide section and a worksheet for its topic. Coverage is measured against the five guides alone. The glossary takes definitions from the guides’ key-term lists. When definitions disagree, resolve the wording in the guides, including any separately listed abbreviations, then regenerate. Keep unit-specific examples after the shared definition.
 
+The glossary shows each key-term sentence alone, away from the sentences around it. Write it so it makes sense without them. Name the subject instead of opening with “It”, “Its”, “Such” or “Here it”. Replace “that path” or “these settings” with the thing meant. The glossary tests reject a key-term sentence that opens with a word that depends on the sentence before it.
+
+An abbreviation may stand for more than one term. Spell each meaning out in its own key-term sentence, for example `**Mandatory access control (MAC)**` and `**media access control (MAC) address**`, and do not define the bare abbreviation by itself. The glossary then lists the abbreviation with a link to every meaning, and each meaning names the others. A bare abbreviation defined on its own must still agree with every term that spells it out.
+
 The plan orders units by increasing suggested periods. Weeks 4 through 8 each reserve one timed exam and one unit review. Until an exam is available, use that session to revisit unchecked objectives.
 
 ## Exam links

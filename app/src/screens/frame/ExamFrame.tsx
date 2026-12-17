@@ -2,7 +2,8 @@ import type { ComponentChildren } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
-import { formatClock, type FrameModel } from './model';
+import type { FrameModel } from './model';
+import { Timer } from './Timer';
 import './ExamFrame.css';
 
 /**
@@ -13,8 +14,6 @@ export interface FrameControls {
   /** B1.6: the directions panel (UI-HEAD-04). */
   directionsOpen: boolean;
   onDirections: () => void;
-  /** B2.1: hide and show the digits (UI-HEAD-06). */
-  onHideTimer: () => void;
   /** B2.4: the annotate tool (UI-HEAD-09, DEC-47). */
   annotateMuted: boolean;
   onAnnotate: () => void;
@@ -29,18 +28,23 @@ export interface FrameControls {
 export interface ExamFrameProps {
   onDismissWindowNotice?: () => void;
   model: FrameModel;
-  /** Back and Next send their commands here; the shell passes them to the engine. */
+  /** Back, Next and the timer's Hide, Show and Close send their commands here; the shell passes them to the engine. */
   onCommand: (command: Command) => void;
   controls?: Partial<FrameControls>;
   /** The scrolling content band (B1.3 question column, B1.4 split panes, B1.5 review page). */
   children?: ComponentChildren;
+  /**
+   * The content scrolls inside its own panes (the split layout, DEC-40): the band then neither scrolls nor takes a
+   * Tab stop, and its content fills it edge to edge.
+   */
+  panes?: boolean;
   /** Drops from the Directions toggle (B1.6, UI-DIR-01). */
   directionsPanel?: ComponentChildren;
   /** Opens above the question pill (B1.5, UI-NAV-01). */
   navigatorPopover?: ComponentChildren;
   /** Drops under the More button (B2.5, UI-MORE-03). */
   moreMenu?: ComponentChildren;
-  /** Layers over the whole frame: the timer notice, annotation sheet, dialogs and scrims (B2.x). */
+  /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
 }
 
@@ -49,13 +53,23 @@ export interface ExamFrameProps {
  * R2), a content band that alone scrolls (UI-FRAME-05), and a footer 75 px tall from the top of its rule (UI-FRAME-03),
  * edge to edge on white (UI-FRAME-02). It is drawn from the model alone and keeps no state of its own.
  *
- * Header (UI-HEAD-01): the section title over Directions at the left, the timer over Hide on the page axis, and the
+ * Header (UI-HEAD-01): the section title over Directions at the left, the timer over Hide on the page axis (#82), and the
  * tools the decisions keep at the right: Annotate and More (DEC-15 omits Reference and Calculator; DEC-01 omits the
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
+  // Inert removes the dimmed bands from focus and accessibility navigation.
+  // Also intercept direct activation from clients holding a previous button reference.
+  const dimmed = {
+    'aria-hidden': directionsOpen || undefined,
+    ref: (band: HTMLElement | null) => { band?.toggleAttribute('inert', directionsOpen); },
+    onClickCapture: directionsOpen ? (event: MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+    } : undefined,
+  };
   return <div class="ExamFrame" data-section={model.section}>
     {onDismissWindowNotice && <div class="ExamFrame__notice">
       {text.smallWindow}
@@ -67,15 +81,12 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
         <div class="ExamFrame__zone ExamFrame__zone--left">
           <h1 class="ExamFrame__title">{model.title}</h1>
           <PopoverAnchor>
-            <TextButton iconAfter={directionsOpen ? 'chevron-up' : 'chevron-down'} aria-expanded={directionsOpen} onClick={controls.onDirections}>{text.directions}</TextButton>
+            <TextButton iconAfter={directionsOpen ? 'chevron-up' : 'chevron-down'} aria-haspopup="dialog" aria-expanded={directionsOpen} onClick={controls.onDirections}>{text.directions}</TextButton>
             {directionsPanel}
           </PopoverAnchor>
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--centre">
-          <div class="ExamFrame__timer" role="timer" aria-label={text.timeRemaining}>
-            {model.remainingSeconds === null ? null : <span class="ExamFrame__digits">{formatClock(model.remainingSeconds)}</span>}
-          </div>
-          {model.remainingSeconds === null ? null : <Pill variant="secondary" size="hide" onClick={controls.onHideTimer}>{text.hideTimer}</Pill>}
+          {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
           <span class="ExamFrame__tool ExamFrame__tool--annotate">
@@ -92,9 +103,10 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main class="ExamFrame__content" tabIndex={0} aria-label={text.examContent}>{children}</main>
+    <main {...dimmed} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
+      aria-label={text.examContent}>{children}</main>
 
-    <footer class="ExamFrame__footer" aria-label={text.examFooter}>
+    <footer {...dimmed} class="ExamFrame__footer" aria-label={text.examFooter}>
       <Separator placement="band" />
       <div class="ExamFrame__foot">
         <div class="ExamFrame__zone ExamFrame__zone--left">

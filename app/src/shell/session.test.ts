@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine, type Snapshot } from '../engine';
-import { createMemoryStorage, browserDependencies } from '../storage';
+import { attachStorage, createLocalStorage, createMemoryStorage, browserDependencies } from '../storage';
+import { local } from '../testing/local-storage';
 import { entryFor, readRepoJson } from '../content/test-support';
 import type { ExamDataLoader } from '../content/loader';
 import { FakeClock, practice } from '../testing/session-fixtures';
@@ -55,10 +56,22 @@ describe('reopening a stored sitting', () => {
   it('chooses the framed record that observed the clock last, among exams in the catalogue', () => {
     const early = sitting('early', 3, new FakeClock(1_000));
     const late = sitting('late', 7, new FakeClock(5_000));
-    const store = storeWith(early, late, sitting('intro', 'intro', new FakeClock(9_000)));
+    const store = storeWith(early, late);
     expect(chooseRecord(store, [fullEntry])?.record.attempt?.id).toBe('late');
     expect(chooseRecord(store, [miniEntry])).toBeNull();
+    // #81 draws the Section I intro too, so a later intro record is chosen.
+    expect(chooseRecord(storeWith(early, late, sitting('intro', 'intro', new FakeClock(9_000))), [fullEntry])?.record.phase).toEqual({ kind: 'sectionIntro', section: 'I' });
     expect(chooseRecord(storeWith(sitting('review', 'review')), [fullEntry])?.record.phase).toEqual({ kind: 'review', section: 'I' });
+  });
+
+  it('reopens a Section II sitting too, so its timer survives a reload (#82)', () => {
+    const clock = new FakeClock(7_000);
+    const engine = createEngine({ clock, newId: () => 'two', getQuestions: exam => (exam === full.pack.exam ? full.pack : undefined) });
+    for (const command of [{ type: 'openSetup', examId: full.pack.exam }, { type: 'startAttempt', studentName: 'Robin', options: practice },
+      { type: 'beginSection' }, { type: 'openReview' }, { type: 'endSection', confirmed: true }, { type: 'skipBreak' }] as const)
+      expect(engine.dispatch(command)).toEqual({ ok: true });
+    const chosen = chooseRecord(storeWith(sitting('one', 3, new FakeClock(1_000)), engine.snapshot()), [fullEntry]);
+    expect(chosen?.record.phase).toEqual({ kind: 'question', section: 'II', index: 0 });
   });
 
   it('ignores another build of the exam and records that are not sittings', () => {
@@ -84,49 +97,69 @@ describe('reopening a stored sitting', () => {
   it('opens nothing when storage holds no framed sitting, or the engine refuses the record', async () => {
     expect(await openSitting([fullEntry], { store: createMemoryStorage(), loader: loaderOf() })).toBeNull();
     const record = sitting('odd', 1);
-    const store = { list: () => ['odd'], read: () => ({ ...record, extra: true }), write: () => ({ ok: true as const }) };
+    const store = storeWith({ ...record, extra: true } as Snapshot);
     expect(await openSitting([fullEntry], { store, loader: loaderOf() })).toBeNull();
+  });
+  it('resumes the latest revision if the stored position changed while loading', async () => {
+    const clock = new FakeClock();
+    const store = storeWith(sitting('changed', 0, clock));
+    const loader = loaderOf();
+    loader.questions = async () => {
+      expect(store.write(sitting('changed', 7, clock))).toEqual({ ok: true });
+      return full.pack;
+    };
+    const opened = (await openSitting([fullEntry], { store, loader, dependencies: get => ({ ...browserDependencies(get), clock }) }))!;
+    expect(opened.engine.getState().phase).toEqual({ kind: 'question', section: 'I', index: 7 });
+    expect(store.read('changed')?.phase).toEqual(opened.engine.getState().phase);
+    opened.dispose();
+  });
+
+  it.each(['break', 'Section II', 'finished'])('leaves the owner alone if it moves to %s while loading', async phase => {
+    const source = local();
+    const owner = harness();
+    const saves = attachStorage(owner.engine, createLocalStorage(source));
+    owner.start();
+    const store = createLocalStorage(source);
+    const loader = loaderOf();
+    const key = 'apcy:v1:attempt:test';
+    let saved: string | null = null;
+    loader.questions = async () => {
+      owner.end();
+      if (phase !== 'break') owner.send({ type: 'skipBreak' });
+      if (phase === 'finished') owner.end();
+      saved = source.getItem(key);
+      return full.pack;
+    };
+    expect(await openSitting([fullEntry], { store, loader, dependencies: () => owner.deps })).toBeNull();
+    expect(source.getItem(key)).toBe(saved);
+    saves.visibilityLost();
+    expect(owner.engine.getState().readOnly).toBe(false);
+    saves.dispose();
   });
 });
 
 describe('the ticker', () => {
   function fakeHost() {
-    const listeners = new Map<string, () => void>();
     const intervals: { callback: () => void; ms: number }[] = [];
-    let hidden = false;
     const host: TickerHost = {
       setInterval: (callback, ms) => intervals.push({ callback, ms }),
       clearInterval: () => { intervals.length = 0; },
-      addEventListener: (type, listener) => { listeners.set(type, listener); },
-      removeEventListener: type => { listeners.delete(type); },
-      hidden: () => hidden,
     };
-    return { host, listeners, intervals, hide: (value: boolean) => { hidden = value; } };
+    return { host, intervals };
   }
 
-  it('ticks every 250 ms and on show, flushes on hide and pagehide, and stops cleanly', () => {
+  it('ticks every 250 ms and stops cleanly', () => {
     const clock = new FakeClock();
     const engine = createEngine({ clock, newId: () => 't', getQuestions: () => full.pack });
-    const calls: string[] = [];
     engine.restore(sitting('t', 0, clock));
     const fake = fakeHost();
-    const stop = startTicker(engine, { flush: () => calls.push('flush'), visibilityLost: () => calls.push('lost') }, fake.host);
+    const stop = startTicker(engine, fake.host);
     expect(fake.intervals.map(i => i.ms)).toEqual([TICK_MS]);
     const before = engine.getState().attempt!.sections.I.remainingSeconds!;
     clock.advance(2_000);
     fake.intervals[0].callback();
     expect(engine.getState().attempt!.sections.I.remainingSeconds).toBe(before - 2);
-    fake.hide(true);
-    fake.listeners.get('visibilitychange')!();
-    fake.listeners.get('pagehide')!();
-    expect(calls).toEqual(['lost', 'flush']);
-    fake.hide(false);
-    clock.advance(1_000);
-    fake.listeners.get('visibilitychange')!();
-    fake.listeners.get('pageshow')!();
-    expect(engine.getState().attempt!.sections.I.remainingSeconds).toBe(before - 3);
     stop();
     expect(fake.intervals).toEqual([]);
-    expect([...fake.listeners.keys()]).toEqual([]);
   });
 });

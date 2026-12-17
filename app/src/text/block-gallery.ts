@@ -25,6 +25,8 @@ export const blockGalleryText = {
   startField: 'Start',
   endField: 'End',
   selectOffsets: 'Select offsets',
+  paintSelection: 'Paint selection',
+  removeHighlight: 'Remove first highlight',
 
   scopeDirections1: 'Section I directions',
   scopeDirections2: 'Section II directions',

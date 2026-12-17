@@ -1,0 +1,42 @@
+@layer components {
+  /*
+   * The split layout (#79). DEC-38: left and right panes share the width beside the divider, equal halves at first;
+   * DEC-40 and UI-SPLIT-05: each pane scrolls on its own and the split itself never scrolls. The grid columns come
+   * from the ratio on the element; the divider column is the 16 px hit area of DEC-39.
+   */
+  .SplitPanes {
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--divider-hit) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden;
+  }
+  .SplitPanes__pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .SplitPanes__scroll { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-gutter: stable; }
+  /* DEC-10: a scroll region takes the ring on keyboard focus, drawn inside its edges. */
+  .SplitPanes__scroll:focus-visible, .SplitPanes__divider:focus-visible {
+    outline-offset: calc(-1 * var(--focus-width)); border-radius: var(--focus-radius);
+  }
+
+  /* ADR 0002 section 6: scrollbars are styled, as in the frame's content band. */
+  .SplitPanes__scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+  .SplitPanes__scroll::-webkit-scrollbar-track { background: var(--colour-page); }
+  .SplitPanes__scroll::-webkit-scrollbar-thumb { border: 3px solid var(--colour-page); border-radius: 6px; background: var(--colour-divider); }
+  @supports (scrollbar-color: auto) {
+    .SplitPanes__scroll { scrollbar-color: var(--colour-divider) var(--colour-page); }
+  }
+
+  /*
+   * DEC-39 and UI-SPLIT-04: a 16 px hit area with the column-resize cursor, holding a full-height 2 px #a9a9a9 rule
+   * and a 6 x 36 px grip, both centred in it.
+   */
+  .SplitPanes__divider { position: relative; min-height: 0; cursor: col-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .SplitPanes__rule {
+    position: absolute; top: 0; bottom: 0; left: calc(50% - var(--divider-rule) / 2);
+    width: var(--divider-rule); background: var(--colour-divider);
+  }
+  .SplitPanes__grip {
+    position: absolute; top: calc(50% - var(--grip-height) / 2); left: calc(50% - var(--grip-width) / 2);
+    width: var(--grip-width); height: var(--grip-height); border-radius: calc(var(--grip-width) / 2); background: var(--colour-divider);
+  }
+
+  /* While dragging, the cursor stays the resize cursor over either pane and no text is selected. */
+  .SplitPanes--dragging { cursor: col-resize; user-select: none; -webkit-user-select: none; }
+}

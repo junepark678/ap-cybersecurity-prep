@@ -66,6 +66,9 @@ export const TOKENS: Token[] = [
   { name: '--colour-highlight-blue', value: '#c2e2f9', ids: ['DEC-48'], note: 'Highlight Blue' },
   { name: '--colour-highlight-pink', value: '#f8c9dc', ids: ['DEC-48'], note: 'Highlight Pink' },
   { name: '--colour-highlight-editing', value: '#fbcb38', ids: ['UI-ANN-13', 'DEC-48'], note: 'The passage being edited' },
+  { name: '--colour-highlight-yellow-edge', value: '#c8b87a', ids: ['DEC-48'], note: 'Lower edge of a saved Yellow highlight: its fill darkened by 20%' },
+  { name: '--colour-highlight-blue-edge', value: '#9bb5c7', ids: ['DEC-48'], note: 'Lower edge of a saved Blue highlight: its fill darkened by 20%' },
+  { name: '--colour-highlight-pink-edge', value: '#c6a1b0', ids: ['DEC-48'], note: 'Lower edge of a saved Pink highlight: its fill darkened by 20%' },
   { name: '--scrim-panel', value: 'rgb(0 0 0 / 0.3)', ids: ['UI-DIR-02', 'DEC-21'], note: 'Directions dim: white reads #b3b3b3' },
   { name: '--scrim-dialog', value: 'rgb(0 0 0 / 0.804)', ids: ['UI-DLG-05', 'UI-DLG-01'], note: 'Dialog dim: white reads #323232' },
   { name: '--scrim-line-reader', value: 'rgb(0 0 0 / 0.3)', ids: ['DEC-53'], note: 'Line reader mask' },
@@ -128,6 +131,8 @@ export const TOKENS: Token[] = [
   { name: '--timer-icon', value: px(16), ids: ['DEC-23', 'UI-TIMER-12'], note: 'Timer-hidden icon' },
   { name: '--timer-notice-width', value: px(320), ids: ['DEC-24', 'UI-TIMER-18'], note: 'Five-minute notice, maximum width' },
   { name: '--timer-notice-offset', value: px(8), ids: ['DEC-24'], note: 'Five-minute notice below the header rule' },
+  { name: '--timer-notice-border', value: px(1), ids: ['DEC-24'], note: 'Five-minute notice red border' },
+  { name: '--timer-notice-radius', value: px(8), ids: ['DEC-24'], note: 'Five-minute notice corner radius' },
 
   // -------------------------------------------------------------------------------------- question column
   { name: '--column-width', value: px(664), ids: ['UI-QCOL-01', 'DEC-32'], note: 'Question column' },
@@ -212,6 +217,8 @@ export const TOKENS: Token[] = [
   { name: '--notes-width', value: px(747), ids: ['UI-ANN-08'], note: 'Notes box' },
   { name: '--notes-height', value: px(138), ids: ['UI-ANN-08'], note: 'Notes box' },
   { name: '--swatch-size', value: px(24), ids: ['UI-ANN-25', 'UI-ANN-26'], note: 'Colour swatch and underline button' },
+  { name: '--highlight-edge', value: px(1), ids: ['DEC-48'], note: 'Lower edge of a saved highlight' },
+  { name: '--highlight-underline', value: px(2), ids: ['DEC-49'], note: 'Underline of a saved highlight, in the ink colour' },
   { name: '--divider-rule', value: px(2), ids: ['DEC-39'], note: 'Split divider rule' },
   { name: '--divider-hit', value: px(16), ids: ['DEC-39', 'UI-SPLIT-04'], note: 'Split divider hit area' },
   { name: '--grip-width', value: px(6), ids: ['DEC-39'], note: 'Divider grip' },

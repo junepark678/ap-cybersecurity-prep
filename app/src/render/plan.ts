@@ -7,10 +7,12 @@
 // Row numbers of logs and tables, message header colons and figure images are not runs: they are drawn by CSS or are
 // not text, so they can be neither selected nor counted (DEC-41).
 import type { BlockKind, ContentBlock, FlowBlock, Inline } from '../content/types';
+import type { Highlight } from './dom-contract';
 
 export type RunKind = 'text' | 'em' | 'code';
 /** One piece of selectable text: drawn as one element holding exactly one text node. */
-export interface Run { kind: RunKind; text: string; start: number }
+export interface Run { kind: RunKind; text: string; start: number; pieces?: RunPiece[] }
+export interface RunPiece { text: string; start: number; highlights: Highlight[]; editing: boolean }
 
 interface Planned<K extends string> {
   type: K;
@@ -117,24 +119,29 @@ export function planBlocks(blocks: readonly ContentBlock[]): PlannedBlock[] {
   });
 }
 
-/** Every run of a plan, in document order. */
-export function planRuns(plan: readonly PlannedBlock[]): Run[] {
-  const runs: Run[] = [];
-  const inline = (list: Run[] | undefined) => { if (list) runs.push(...list); };
+/** Visit each run with its innermost block path, in document order. */
+export function visitRuns(plan: readonly PlannedBlock[], accept: (run: Run, path: string) => void): void {
   const visit = (block: PlannedBlock): void => {
+    const take = (run: Run) => accept(run, block.path);
+    const inline = (list: Run[] | undefined) => list?.forEach(take);
     switch (block.type) {
       case 'paragraph': inline(block.text); break;
       case 'list': block.items.forEach(inline); break;
-      case 'code': runs.push(block.text); break;
-      case 'log': inline(block.caption); block.rows.forEach((row) => runs.push(row.text)); break;
+      case 'code': take(block.text); break;
+      case 'log': inline(block.caption); block.rows.forEach((row) => take(row.text)); break;
       case 'table': inline(block.caption); block.columns.forEach(inline); block.rows.forEach((row) => row.cells.forEach(inline)); break;
       case 'figure': inline(block.caption); break;
-      case 'message': block.headers.forEach((header) => runs.push(header.name, header.value)); block.body.forEach(visit); break;
-      case 'excerpt': runs.push(block.title); block.body.forEach(visit); break;
+      case 'message': block.headers.forEach((header) => { take(header.name); take(header.value); }); block.body.forEach(visit); break;
+      case 'excerpt': take(block.title); block.body.forEach(visit); break;
       default: { const unknown: never = block; throw new Error(`No text model for ${JSON.stringify(unknown)}.`); }
     }
   };
   plan.forEach(visit);
+}
+
+export function planRuns(plan: readonly PlannedBlock[]): Run[] {
+  const runs: Run[] = [];
+  visitRuns(plan, run => runs.push(run));
   return runs;
 }
 

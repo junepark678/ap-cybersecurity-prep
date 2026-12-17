@@ -127,31 +127,27 @@ timing uses the supplied durations. All modes support Skip Break.
 
 ## Clock and persistence
 
-The shell sends `tick` about every 250 ms and on visibility change or page
-show. Effective time is `max(lastObservedNow, now)` in epoch milliseconds.
+The shell sends `tick` about every 250 ms. The storage binding ticks on
+visibility change and page show. Effective time is
+`max(lastObservedNow, now)` in epoch milliseconds.
 Remaining seconds are `max(0, ceil((deadline - effectiveTime) / 1000))`.
 Timeout anchors the break to I's deadline. Early end anchors it to the
 confirmation instant. Waiting at zero never consumes II time. An unscheduled
 break consumes section time. Explicit exit from review resumes the last
 working position under DEC-29. An ordinary reload of review restores review.
 
-`createMemoryStorage()` and `createLocalStorage(storage)` expose `list()`,
-`read(id)` and `write(snapshot)`. Omitting the local argument invokes
-`probeLocalStorage()`, which guards property access and a test write.
-Reads return null for missing, unreadable or mismatched records. Pass
-other records to `restore` for validation. Writes return `{ok: true}` or
-`{ok: false, error}` with `quota`, `unavailable` or `failed`. Local writes
-replace `apcy:v1:attempt:<id>` first. The sorted id array in
-`apcy:v1:index` is rebuilt from prefixed keys on startup even if it parses.
-An index failure leaves saved records readable. Corrupt records remain in place.
+The [storage contract](storage.md) covers local records, memory fallback,
+attempt files and recovery. `createLocalStorage()` probes browser storage
+before use. `createMemoryStorage()` provides a standalone test store.
 
 `attachStorage(engine, store, report, timers?)` returns a binding for the
-engine's lifetime. Use its `list()` and `read(id)` on home to include
-unsaved records. It coalesces edits from the first dirty event. Clock-only
-updates schedule no ordinary writes. Phase changes, position changes,
+engine's lifetime. Use its `entries()` and `resume(id)` on home to include
+unsaved records and check package identity. It coalesces edits from the
+first dirty event. Clock-only updates schedule no ordinary writes.
+Phase changes, position changes,
 exit and locking flush immediately. Commit editor input before navigation
-and on each edit. Forward blur to `flush()` and visibility loss to
-`visibilityLost()`, which also ticks and checkpoints the latest clock.
+and on each edit. The binding forwards blur to `flush()` and visibility
+loss to `visibilityLost()`, which also ticks and checkpoints the latest clock.
 A `pagehide` flush is best effort. `dispose()` flushes and unsubscribes.
 
 The adapter reports `pending`, `saved`, `failed`, `unavailable` or
@@ -163,22 +159,31 @@ precedes disk commit.
 
 The durability bound is the 250 ms coalescing window plus the web engine's
 commit delay. [ADR 0002 §4](../decisions/0002-tauri-desktop-shell.md)
-reports up to 393 ms lost in WebKitGTK kill tests. B0.6 owns fallbacks,
-revision and writer ordering, recovery UI, attempt files and kill-test
-evidence. Desktop normally has one window. Browser takeover uses T19.
+reports up to 393 ms lost in its WebKitGTK spike. See the
+[adapter kill measurements](storage.md#linux-kill-measurements-2026-12-17)
+for the response-edit workload. Desktop normally has one window.
+Browser takeover uses T19 through the binding's `continueHere()`.
 Windows kill testing remains a release prerequisite under B0.8.
 
 ## Snapshot v1
 
 `snapshot()` returns a detached JSON tree at the last observation. After
 exit, home retains the just-exited attempt for flushing. Opening setup
-releases the current reference. For each id, this engine retains the most
-recent frozen attempt to protect locks, deadlines, break progress and
-warning latches on restore or takeover. An idle checkpoint may trail
-the window's observed clock. Takeover keeps the higher reading and
-reconciles it before publishing. These checks last only for the
-engine's lifetime. Selecting the newest record across windows or processes
-requires B0.6 revisions.
+releases the current reference. For each id, the most recent writable
+attempt guards ordinary restores, including memory-only progress. A
+validated storage resume or takeover captures the record before
+reconciliation, including when resuming after a conflict. This preserves
+locks read from another window even if the next write fails.
+After a successful write the binding calls `recordSaved` with the accepted
+snapshot. This checkpoint protects locks, deadlines and break progress
+on takeover and on resume after a conflict. A start or lock that lost
+ownership cannot displace the owner's work. Local clock observations and
+warning dismissals still count. On retry the latest clock reading
+applies to that work before another edit. A finished sitting retains its
+final clock and display even when a stale window saw a later time.
+These checks last only for the
+engine's lifetime. The binding checks local revisions and writer ids
+across windows that share live storage.
 
 | Field | Value |
 |---|---|
