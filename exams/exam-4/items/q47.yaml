@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-4-q47
+exam: exam-4
+number: 47
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.B
+ek:
+- 5.4.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A test report on the door lock at Marblebrook Maps' atlas warehouse says that, across many trials,
+    random guessing found the lock's binary key after an average of 32,768 attempts, which is 2 to the
+    15th power.
+- type: paragraph
+  text: Using the average number of guesses for an n-bit key, how long is the lock's key?
+options:
+  A:
+  - type: paragraph
+    text: 8 bits
+  B:
+  - type: paragraph
+    text: 15 bits
+  C:
+  - type: paragraph
+    text: 16 bits
+  D:
+  - type: paragraph
+    text: 30 bits
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: 8 bits halves the exponent 15 and rounds up; an 8-bit key would need about 2 to the 7th power, or
+    128, guesses on average.
+  B: 15 bits treats the average as the whole keyspace; a 15-bit key would need 2 to the 14th power guesses
+    on average.
+  C: The average for an n-bit key is 2 to the power n minus 1. Setting n minus 1 equal to 15 gives n equal
+    to 16.
+  D: 30 bits doubles the exponent; a 30-bit key would need 2 to the 29th power guesses on average.
+misconception_tags:
+- average-as-keyspace
+- exponent-doubled
+- exponent-halved
+explanation:
+- type: paragraph
+  text: By random guessing, the average number of attempts to find a binary n-bit key is 2 to the power
+    n minus 1, half of the 2 to the n possible keys.
+- type: paragraph
+  text: The report gives an average of 2 to the 15th power, so n minus 1 equals 15 and the key is 16
+    bits long, option C. Option B mistakes the average for the full keyspace. Options A and D halve
+    or double the exponent, which the formula does not support.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: key-length-from-average-guesses
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: marblebrook-lock-key-length
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

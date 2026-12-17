@@ -1,0 +1,89 @@
+schema_version: 1
+id: exam-2-q35
+exam: exam-2
+number: 35
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.C
+ek:
+- 5.4.C.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      nleto@pond-fs:~$ openssl genrsa -out keys/pond.key 2048
+      nleto@pond-fs:~$ openssl rsa -pubout -in keys/pond.key -outform PEM
+      writing RSA key
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs4Rk2Vq9Lw7NfT3cYp0e
+      [five lines omitted]
+      -----END PUBLIC KEY-----
+stem:
+- type: paragraph
+  text: Spiralfin Hatchery's feed supplier will send encrypted delivery files that the hatchery will
+    decrypt. Nia Leto ran the commands shown and must now give the supplier what it needs to encrypt
+    those files.
+- type: paragraph
+  text: Which item from the session should Nia send to the supplier?
+options:
+  A:
+  - type: paragraph
+    text: A copy of the file pond.key, which the first command wrote
+  B:
+  - type: paragraph
+    text: The printed block from BEGIN PUBLIC KEY to END PUBLIC KEY
+  C:
+  - type: paragraph
+    text: The first command line, so the supplier can create the same pair
+  D:
+  - type: paragraph
+    text: No key, since the supplier can encrypt with a new pair of its own
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The file pond.key, written by genrsa, holds the private key the hatchery needs to decrypt; it is
+    kept by the hatchery, not sent out.
+  B: The second command used -pubout to export the public portion of the pair, printed here between
+    the BEGIN and END PUBLIC KEY lines; senders encrypt with it.
+  C: Running genrsa again creates a new, different key pair, so the supplier would not hold the hatchery's
+    public key and the hatchery could not decrypt.
+  D: A file encrypted with the supplier's own pair needs the supplier's private key to decrypt, so the
+    hatchery could not recover it with the file pond.key.
+misconception_tags:
+- shares-private-key-file
+- genrsa-is-repeatable
+- any-pair-works
+explanation:
+- type: paragraph
+  text: openssl genrsa created a 2048-bit RSA key pair and saved it as the file pond.key, which holds the private
+    key. The second command, with -pubout, exported the public portion of that pair. With no output
+    file named, the public key was printed on the screen between the BEGIN PUBLIC KEY and END PUBLIC
+    KEY lines.
+- type: paragraph
+  text: Senders encrypt with the recipient's public key, and decryption uses the original private key.
+    The supplier therefore needs the printed public key, option B. Sending the file pond.key (option A) would
+    hand over the private key. Rerunning genrsa (option C) makes a different pair. A pair of the supplier's
+    own (option D) would leave the hatchery unable to decrypt.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: public-export-artifact
+  evidence_kind: command-output
+  direction: forward
+scenario: spiralfin-supplier-public-key
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

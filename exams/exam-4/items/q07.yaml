@@ -1,0 +1,86 @@
+schema_version: 1
+id: exam-4-q07
+exam: exam-4
+number: 7
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.C
+ek:
+- 5.4.C.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      sarlen@route-ws:~$ file keys/*
+      keys/contours.bin: data
+      keys/survey.key:   ASCII text
+      sarlen@route-ws:~$ head -n 1 keys/survey.key
+      -----BEGIN PRIVATE KEY-----
+stem:
+- type: paragraph
+  text: In June, Sol Arlen of Cairnpath Survey created the file survey.key with openssl genrsa, exported
+    its public portion and sent that public key to Blueheath Observatory. The observatory used it to
+    encrypt contour data and returned the result as the file contours.bin.
+- type: paragraph
+  text: Sol will run openssl pkeyutl -decrypt on the file contours.bin. What should Sol give the command
+    as its key, after -inkey, to recover the data?
+options:
+  A:
+  - type: paragraph
+    text: The file contours.bin, which the observatory encrypted
+  B:
+  - type: paragraph
+    text: The public key that Sol sent to the observatory in June
+  C:
+  - type: paragraph
+    text: The file survey.key, which the genrsa command wrote
+  D:
+  - type: paragraph
+    text: A new key file made today with the same genrsa command
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: contours.bin is the encrypted data the command reads with -in; it is not a key and cannot decrypt
+    itself.
+  B: The public key was used to encrypt the data; decryption needs the matching private key, not the
+    public key.
+  C: The output shows the file survey.key holds a private key, the one genrsa created and the partner
+    of the public key the observatory used, so it can decrypt the file.
+  D: Running genrsa again creates a different key pair, whose private key does not match the public
+    key the observatory used.
+misconception_tags:
+- ciphertext-as-key
+- public-key-decrypts
+- regenerated-key-matches
+explanation:
+- type: paragraph
+  text: With RSA file encryption, the sender encrypts with the recipient's public key, and decryption
+    uses the original private key from the same pair. openssl genrsa writes that private key, and the
+    head command confirms the file survey.key begins with BEGIN PRIVATE KEY.
+- type: paragraph
+  text: Sol should give the file survey.key after -inkey, option C. The file contours.bin is the encrypted
+    input, not a key. The public key sent to the observatory can encrypt but cannot decrypt. A key made
+    today with genrsa belongs to a new pair and does not match the public key used for encryption.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: decryption-key-selection
+  evidence_kind: command-output
+  direction: remedy
+scenario: cairnpath-contour-decryption
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

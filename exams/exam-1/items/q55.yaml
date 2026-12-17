@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-1-q55
+exam: exam-1
+number: 55
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.B
+ek:
+- 5.4.B.1
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A ticket gate at Elmloop Transit protects its maintenance channel with a 12-bit binary key.
+    To judge how much protection this gives, a technician counts the different key values an attacker
+    would face in a search of the whole keyspace.
+- type: paragraph
+  text: How many different key values are possible?
+options:
+  A:
+  - type: paragraph
+    text: '24'
+  B:
+  - type: paragraph
+    text: '144'
+  C:
+  - type: paragraph
+    text: 2,048
+  D:
+  - type: paragraph
+    text: 4,096
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: 24 is 12 multiplied by 2, which treats the key length as if each bit added two values rather than
+    doubling the count.
+  B: 144 is 12 squared, which raises the length to a power instead of raising 2 to the length.
+  C: 2,048 is 2 to the 11th power, which is the count for an 11-bit key, one bit short.
+  D: A binary key of n bits gives 2 to the n values; 2 to the 12th power is 4,096.
+misconception_tags:
+- keyspace-as-multiplication
+- keyspace-as-square
+- off-by-one-exponent
+explanation:
+- type: paragraph
+  text: Each bit of a binary key can be 0 or 1, so every added bit doubles the number of possible keys.
+    A key of n bits therefore has 2 to the n possible values.
+- type: paragraph
+  text: For 12 bits, 2 to the 12th power is 4,096, so option D is correct. Option A multiplies 12 by
+    2, and option B squares 12; neither follows the doubling rule. Option C, 2,048, is the count for
+    an 11-bit key.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: calculate
+  concept: binary-keyspace
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: elmloop-gate-key-length
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.keyspace-size
+bank: exam

@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-4-q12
+exam: exam-4
+number: 12
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.B
+ek:
+- 5.6.B.2
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Lowbell Ferry can add closer monitoring to one of four data stores this season. Monitoring
+    any one of them costs the same.
+- type: paragraph
+  text: Which store should receive the closer monitoring?
+options:
+  A:
+  - type: paragraph
+    text: Passenger manifests, needed for each sailing and holding passengers' contact details
+  B:
+  - type: paragraph
+    text: Public timetables, read by passengers daily and posted on the ferry's website
+  C:
+  - type: paragraph
+    text: Last season's fuel reports, kept for reference and holding no personal details
+  D:
+  - type: paragraph
+    text: Annual survey replies, read once a year and holding passengers' names and contact details
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The survey replies are sensitive, like the manifests, but they are read once a year and nothing
+    depends on them day to day. With costs equal, the manifests are both sensitive and critical to each
+    sailing, so they warrant the closer monitoring.
+option_evidence:
+  A: The manifests hold personal contact details and each sailing depends on them, so they are both
+    sensitive and critical, which attracts attacks and warrants closer monitoring.
+  B: The timetables are used daily but are already public, so they hold nothing sensitive to protect.
+  C: The fuel reports hold no personal details and are kept only for reference, so they are neither
+    sensitive nor critical.
+  D: The survey replies are sensitive, but they are used once a year, so they are less critical than
+    the manifests.
+misconception_tags:
+- sensitivity-without-criticality
+- daily-use-as-sensitivity
+- volume-over-value
+explanation:
+- type: paragraph
+  text: Sensitive or critical applications and data attract more attacks and warrant closer monitoring.
+    With the cost held equal, choose the store that is both sensitive and critical.
+- type: paragraph
+  text: The passenger manifests hold personal contact details, so they are sensitive, and each sailing
+    depends on them, so they are critical. That makes option A the best choice. The survey replies
+    are sensitive but rarely used. The public timetables are used often but hold nothing sensitive. The
+    fuel reports are neither sensitive nor critical.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: closer-monitoring-for-critical-data
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: lowbell-monitoring-by-criticality
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-1-q56
+exam: exam-1
+number: 56
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.B
+ek:
+- 5.5.B.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Cloudspur Bindery's online order form checks the contents of each field before the order system
+    processes the value.
+- type: paragraph
+  text: How does this check reduce the risk of attack?
+options:
+  A:
+  - type: paragraph
+    text: It encrypts each field's value so that an intercepted order cannot be read by outsiders.
+  B:
+  - type: paragraph
+    text: It confirms the identity of the customer before the bindery accepts any order from them.
+  C:
+  - type: paragraph
+    text: It confirms each value fits the field and has no characters able to alter processing.
+  D:
+  - type: paragraph
+    text: It keeps a record of each submitted value so that staff can trace an attack afterward.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Checking field contents examines the value; it does not encrypt anything, so it offers no protection
+    against interception.
+  B: Confirming who the customer is concerns authentication, not whether a typed value is safe to process.
+  C: An input check confirms that a value matches what the field expects and carries no control characters
+    that could change how the system behaves.
+  D: Recording values helps later review but does not stop a harmful value from being processed.
+misconception_tags:
+- validation-as-encryption
+- validation-as-authentication
+- validation-as-logging
+explanation:
+- type: paragraph
+  text: When an application processes typed input, characters such as quotes and semicolons can change
+    how that input is handled. Checking the input means confirming that the value fits what the field
+    expects and contains no control characters that could change system behavior, which defends against
+    attacks such as SQL injection, XSS and directory traversal.
+- type: paragraph
+  text: Option C states this purpose. Option A describes encryption, which hides data in transit. Option
+    B describes authentication of the customer. Option D describes keeping records for later review,
+    which does not stop the harmful value from being used.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: data-entry-checks
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: cloudspur-order-form-checks
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

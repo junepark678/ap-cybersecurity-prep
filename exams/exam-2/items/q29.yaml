@@ -1,0 +1,94 @@
+schema_version: 1
+id: exam-2-q29
+exam: exam-2
+number: 29
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Box-lookup requests to reed-store, 12 May (query strings shown decoded)
+    rows:
+    - n: 1
+      text: 10.52.4.18 - - [12/May/2026:14:02:11 +0000] "GET /boxes?box=R-1180 HTTP/1.1" 200 812 "-"
+        "StoreClient/3.1"
+    - n: 2
+      text: 203.0.113.101 - - [12/May/2026:14:02:40 +0000] "GET /boxes?box=R-2231 HTTP/1.1" 200 790
+        "-" "LanternWeb/7.1"
+    - n: 3
+      text: 203.0.113.99 - - [12/May/2026:14:02:58 +0000] "GET /boxes?box=R-7' OR 1=1 -- HTTP/1.1"
+        500 0 "-" "LanternWeb/7.1"
+    - n: 4
+      text: 203.0.113.101 - - [12/May/2026:14:03:15 +0000] "GET /boxes?box=R-2231' HTTP/1.1" 500 0
+        "-" "LanternWeb/7.1"
+    - n: 5
+      text: 203.0.113.101 - - [12/May/2026:14:03:41 +0000] "GET /boxes?box=R-2231' OR 1=1 -- HTTP/1.1"
+        500 0 "-" "LanternWeb/7.1"
+stem:
+- type: paragraph
+  text: Reedmarsh Storage's box field should hold a box code such as R-2231. Staff suspect that the
+    visitor at 203.0.113.101 began probing the box-lookup page.
+- type: paragraph
+  text: Following that address's requests in time order, which entry is the earliest one in which the
+    box field carries a SQL delimiter, keyword or operator?
+options:
+  A:
+  - type: paragraph
+    text: Entry 4
+  B:
+  - type: paragraph
+    text: Entry 5
+  C:
+  - type: paragraph
+    text: Entry 3
+  D:
+  - type: paragraph
+    text: Entry 2
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Entry 4 comes from 203.0.113.101 and adds a single quote, a SQL delimiter, after the box code; it
+    is that address's earliest request with SQL syntax in the box field.
+  B: Entry 5 from 203.0.113.101 carries OR, 1=1 and a comment marker, but it comes after entry 4, so it
+    is not the earliest.
+  C: Entry 3 carries SQL syntax but comes from 203.0.113.99, a different address from the one being traced.
+  D: Entry 2 from 203.0.113.101 holds an ordinary box code, R-2231, with no SQL characters.
+misconception_tags:
+- ignores-traced-address
+- most-obvious-not-earliest
+- lone-quote-overlooked
+explanation:
+- type: paragraph
+  text: Signs of SQL injection in a log include SQL keywords, operators or delimiters such as a single
+    quote, OR 1=1 or a double hyphen in a field meant for ordinary data. Here the box field should contain
+    a code like R-2231.
+- type: paragraph
+  text: Entries 2, 4 and 5 come from 203.0.113.101. Entry 2 is an ordinary lookup. Entry 4 adds a single quote,
+    a delimiter, right after the code, and the server answers with an error. Entry 5 follows with a fuller
+    OR 1=1 pattern. The earliest of these with SQL syntax is entry 4, so option A is correct. Entry 3 also
+    contains SQL syntax, but it comes from a different address.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: suspicious-query-field
+  evidence_kind: event-sequence
+  direction: forward
+scenario: reedmarsh-box-lookup-probe
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

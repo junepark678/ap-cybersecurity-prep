@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-2-q43
+exam: exam-2
+number: 43
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.A
+ek:
+- 5.4.A.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Cinderbay Kilns publishes the public key of its key pair so that suppliers can send it encrypted
+    glaze orders. A laptop holding the matching private key was stolen from the glaze studio.
+- type: paragraph
+  text: Which response should Arturo Beck carry out and record for the key pair?
+options:
+  A:
+  - type: paragraph
+    text: Keep the pair, but ask suppliers to stop using the published public key for a month
+  B:
+  - type: paragraph
+    text: Discard the pair, generate a new one and publish the new public key to suppliers
+  C:
+  - type: paragraph
+    text: Generate a new public key and pair it with the private key from the stolen laptop
+  D:
+  - type: paragraph
+    text: Keep the pair, and rename the private key file on the studio's remaining devices
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Pausing use for a month leaves the stolen private key valid; when suppliers resume, the thief can
+    still decrypt their orders.
+  B: Theft of the private key is a compromise, and a compromised private key requires discarding the
+    pair and generating a new one; the new public key is then published.
+  C: The two keys of a pair are generated together, so a new public key cannot be matched to the old
+    private key, and the stolen key would still be in use.
+  D: Renaming files changes nothing about the key itself; the stolen copy can still decrypt orders sent
+    with the old public key.
+misconception_tags:
+- pause-instead-of-replace
+- keys-generated-separately
+- rename-protects-key
+explanation:
+- type: paragraph
+  text: The recipient publishes the public key and safeguards the private key. If the private key is
+    exposed, stolen, damaged or otherwise compromised, the whole pair must be discarded and a new pair
+    generated.
+- type: paragraph
+  text: The stolen laptop held the private key, so option B is the correct response. Option A only delays
+    the problem, because the old pair would come back into use. Option C is not possible, because the
+    two keys of a pair are created together. Option D leaves the stolen key able to decrypt anything
+    sent with the old public key.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: private-key-custody
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: cinderbay-stolen-key-laptop
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

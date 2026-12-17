@@ -1,0 +1,91 @@
+schema_version: 1
+id: exam-3-q17
+exam: exam-3
+number: 17
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.4
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Asset server cel-forge, 21 September
+    rows:
+    - n: 1
+      text: 10.53.6.21 - - [21/Sep/2026:16:40:02 +0000] "GET /cels/v2..v3/cel.png HTTP/1.1" 404 196 "-"
+        "FrameView/4.2"
+    - n: 2
+      text: 10.53.6.21 - - [21/Sep/2026:16:40:09 +0000] "GET /cels/./cel.png HTTP/1.1" 200 48120 "-"
+        "FrameView/4.2"
+    - n: 3
+      text: 203.0.113.118 - - [21/Sep/2026:16:41:37 +0000] "GET /cels/../../private/keys HTTP/1.1" 403
+        211 "-" "QuickPeek/2.6"
+    - n: 4
+      text: 203.0.113.118 - - [21/Sep/2026:16:41:52 +0000] "DELETE /cels/cel.png HTTP/1.1" 403 211 "-"
+        "QuickPeek/2.6"
+stem:
+- type: paragraph
+  text: After reviewing the asset server's web log, an analyst at Celgrove Studio concluded that someone
+    attempted directory traversal.
+- type: paragraph
+  text: Which line of the log provides evidence for that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: Line 1
+  B:
+  - type: paragraph
+    text: Line 2
+  C:
+  - type: paragraph
+    text: Line 3
+  D:
+  - type: paragraph
+    text: Line 4
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Line 1 has two dots inside a folder name, v2..v3, but no ../ segment; the dots are part of the name
+    and do not climb to a parent folder.
+  B: Line 2 has ./, which refers to the current folder; it stays inside /cels and holds no ../ segment.
+  C: Line 3 is a GET request whose path contains literal ../ segments, climbing out of /cels toward a
+    private folder, the marker of directory traversal.
+  D: Line 4 is an unusual DELETE request, but its path has no ../ segment, so it is not evidence of directory
+    traversal.
+misconception_tags:
+- double-dot-in-name-as-traversal
+- current-folder-as-parent
+- unusual-method-as-traversal
+explanation:
+- type: paragraph
+  text: A literal ../ segment in the path of a logged HTTP GET request can indicate directory traversal,
+    because each ../ asks for the parent folder and can lead outside the folders the site is meant to
+    serve.
+- type: paragraph
+  text: Line 3 requests /cels/../../private/keys, which climbs two levels up from /cels, so option C is
+    correct. Line 1 contains two dots, but they sit inside a folder name with no slash after them. Line
+    2 contains ./, which means the current folder. Line 4 uses an unusual request method, but its path has
+    no ../ segment.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: abnormal-path-evidence
+  evidence_kind: log-line
+  direction: inverse
+scenario: celgrove-asset-server-paths
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

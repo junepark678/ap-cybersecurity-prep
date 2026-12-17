@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-5-q07
+exam: exam-5
+number: 7
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.A
+ek:
+- 5.4.A.1
+- 5.4.A.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Ravi Eames and Eva Jin work at different Tallyfern Supply depots and have never exchanged any
+    secret in advance. Ravi encrypts a price list with Eva's public key and sends it to Eva. Eva then
+    recovers the price list.
+- type: paragraph
+  text: Which key did Eva use to decrypt the price list?
+options:
+  A:
+  - type: paragraph
+    text: Ravi's private key
+  B:
+  - type: paragraph
+    text: Eva's public key
+  C:
+  - type: paragraph
+    text: The shared secret key
+  D:
+  - type: paragraph
+    text: Eva's private key
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Ravi's private key belongs to Ravi's own pair and stays with Ravi; it is not the partner of Eva's
+    public key.
+  B: Eva's public key encrypted the list; decryption requires the other key of the pair.
+  C: The stem says Ravi and Eva never exchanged any secret in advance, so no shared secret key exists.
+  D: The list was encrypted with Eva's public key, and decryption requires its partner, Eva's private
+    key.
+misconception_tags:
+- sender-key-decrypts
+- same-key-decrypts
+- assumes-shared-secret
+explanation:
+- type: paragraph
+  text: Public-key encryption lets two parties communicate securely without first arranging a shared
+    secret. Each key pair is generated together, and whatever one key of the pair encrypts, its partner
+    decrypts.
+- type: paragraph
+  text: Ravi encrypted the list with Eva's public key, so Eva needed the partner of that key, Eva's private
+    key, option D. Eva's public key cannot undo its own encryption. Ravi's private key belongs to a different
+    pair. A shared secret key was never arranged.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: recipient-key-requirement
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: tallyfern-price-list-recovery
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: exam

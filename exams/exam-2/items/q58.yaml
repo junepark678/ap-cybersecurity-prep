@@ -1,0 +1,92 @@
+schema_version: 1
+id: exam-2-q58
+exam: exam-2
+number: 58
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.1
+- 5.6.C.2
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Records server kiln-log, 14 July
+    rows:
+    - n: 1
+      text: 'Jul 14 02:13:05 kiln-log fileaudit[402]: open file=stockroom.pdf user=kilnlead src=172.21.8.40'
+    - n: 2
+      text: 'Jul 14 02:13:07 kiln-log autoalert[519]: ALERT event_time=02:13:05 file=stockroom.pdf user=kilnlead
+        rule=after-hours-open'
+    - n: 3
+      text: 'Jul 14 09:30:12 kiln-log logreview[777]: REPORT event_time=02:13:05 file=stockroom.pdf user=kilnlead
+        reviewer=icorso'
+stem:
+- type: paragraph
+  text: Cinderbay Kilns runs automated log analysis on its records server, and an analyst also reviews
+    the previous night's logs each morning. Rows 2 and 3 both refer to the event in row 1.
+- type: paragraph
+  text: Which statement best compares the two reports?
+options:
+  A:
+  - type: paragraph
+    text: Both rows were live warnings, because each one carries the event time 02:13:05.
+  B:
+  - type: paragraph
+    text: Row 2 warned during the activity, while row 3 reported it about seven hours later.
+  C:
+  - type: paragraph
+    text: Row 3 warned first, because the analyst confirmed the event before the alert was sent.
+  D:
+  - type: paragraph
+    text: Neither row warned in time, because both were written after the file was opened.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Both rows do come after the open, but row 2 arrived two seconds later, while the activity could
+    still be interrupted. Only the 09:30:12 report came after the fact, so B fits the times and D does
+    not.
+option_evidence:
+  A: The event time inside rows 2 and 3 is the time of the open, not the time each report was written;
+    row 3 was written at 09:30:12.
+  B: Row 2 was written at 02:13:07, two seconds after the open, while row 3 was written at 09:30:12,
+    a retrospective report more than seven hours later.
+  C: Row 3 is timestamped 09:30:12, long after row 2 at 02:13:07, so it could not have come first.
+  D: Row 2 followed the open by two seconds, which is soon enough to warn defenders while harm can
+    still be limited.
+misconception_tags:
+- event-time-as-report-time
+- reviewer-precedes-alert
+- any-delay-is-too-late
+explanation:
+- type: paragraph
+  text: Automated log analysis speeds detection and can warn defenders while an attack is under way,
+    when stepping in can still limit harm. A retrospective review of logs reveals evidence after the
+    event. To tell them apart, compare when each report was written with the event time it describes.
+- type: paragraph
+  text: Both reports describe the 02:13:05 open, so the event time cannot separate them. Row 2 was written
+    at 02:13:07, a live warning. Row 3 was written at 09:30:12 during the morning review, more than
+    seven hours later. Option B is the best comparison. Option A mistakes the event time for the report
+    time, option C reverses the order, and option D ignores how quickly row 2 arrived.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: live-and-late-alerts
+  evidence_kind: log-line
+  direction: forward
+scenario: cinderbay-records-live-and-review
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

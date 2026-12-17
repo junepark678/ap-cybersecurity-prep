@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-1-q04
+exam: exam-1
+number: 4
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Fare site gateway on loop-edge, 4 March
+    rows:
+    - n: 1
+      text: 'Mar  4 10:15:02 loop-edge gatewayd[812]: GET /fares url_len=41 resp_bytes=96404'
+    - n: 2
+      text: 'Mar  4 10:15:09 loop-edge gatewayd[812]: GET /fares/search url_len=252 resp_bytes=2240'
+    - n: 3
+      text: 'Mar  4 10:15:13 loop-edge gatewayd[812]: GET /timetable url_len=4187 resp_bytes=318'
+    - n: 4
+      text: 'Mar  4 10:15:20 loop-edge gatewayd[812]: GET /maps url_len=40 resp_bytes=980'
+    - n: 5
+      text: 'Mar  4 10:15:26 loop-edge gatewayd[812]: GET /tickets url_len=63 resp_bytes=0'
+stem:
+- type: paragraph
+  text: Elmloop Transit designed its fare site so that no request URL is longer than 256 characters.
+    In the log, url_len is the length of each request URL and resp_bytes is the size of the reply.
+- type: paragraph
+  text: Which row records a request whose URL exceeds the design limit, a sign of a possible buffer
+    overflow attempt?
+options:
+  A:
+  - type: paragraph
+    text: Row 1, the request for /fares
+  B:
+  - type: paragraph
+    text: Row 2, the request for /fares/search
+  C:
+  - type: paragraph
+    text: Row 3, the request for /timetable
+  D:
+  - type: paragraph
+    text: Row 5, the request for /tickets
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 1 has a URL of 41 characters; its large value is resp_bytes, the size of the reply, which
+    is not a request length.
+  B: Row 2 has a URL of 252 characters, which is close to the 256-character limit but does not exceed
+    it.
+  C: Row 3 has a URL of 4,187 characters, far above the stated 256-character limit, so it is the oversized
+    request.
+  D: Row 5 has a URL of 63 characters; an empty reply says nothing about the length of the request.
+misconception_tags:
+- response-size-as-request-length
+- near-limit-as-over-limit
+- empty-reply-as-overflow-sign
+explanation:
+- type: paragraph
+  text: An oversized web request can indicate a buffer overflow attempt, and the URL is one of the request
+    lengths worth checking. The site's URLs are designed to be at most 256 characters, so compare each
+    url_len value with 256.
+- type: paragraph
+  text: Row 3 is correct. Its URL is 4,187 characters long, many times the design limit. Row 1 is wrong
+    because its large number is the size of the reply sent back, not the length of the request. Row
+    2 is wrong because 252 characters is under the limit. Row 5 is wrong because an empty reply does
+    not make the request oversized; its URL is 63 characters.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: excessive-request-length
+  evidence_kind: log-line
+  direction: forward
+scenario: elmloop-fare-gateway-lengths
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

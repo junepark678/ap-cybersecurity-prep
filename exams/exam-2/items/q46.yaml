@@ -1,0 +1,98 @@
+schema_version: 1
+id: exam-2-q46
+exam: exam-2
+number: 46
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.D
+ek:
+- 5.6.D.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Irrigation controller release on rainpost (SHA-256 digests, first 16 hexadecimal characters
+      shown)
+    columns:
+    - File
+    - Last saved
+    - Baseline digest, 1 June
+    - Current digest, 8 June
+    rows:
+    - - calibration.csv
+      - 28 May
+      - 4d4414aad5096152…
+      - 4d4414aad5096152…
+    - - kettle.bin
+      - 29 May
+      - 329dd105b5ddfde1…
+      - 77b7aafc18613c61…
+    - - rotation.txt
+      - 7 June
+      - 11f6888ebe2c10cf…
+      - 11f6888ebe2c10cf…
+    - - moisture.log
+      - 30 May
+      - 4c11ae1fe2690575…
+      - 4c11ae1fe2690575…
+stem:
+- type: paragraph
+  text: Dewbasket Orchards recorded baseline digests for its irrigation controller release on 1 June
+    and computed them again on 8 June with the same algorithm.
+- type: paragraph
+  text: Which file changed between the two measurements?
+options:
+  A:
+  - type: paragraph
+    text: calibration.csv
+  B:
+  - type: paragraph
+    text: kettle.bin
+  C:
+  - type: paragraph
+    text: rotation.txt
+  D:
+  - type: paragraph
+    text: moisture.log
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The baseline and current digests of calibration.csv are identical, so its contents did not change.
+  B: The current digest of kettle.bin differs from its baseline digest, so the file changed between
+    1 June and 8 June.
+  C: rotation.txt was saved on 7 June, but its current digest equals its baseline, so its contents
+    are the same as on 1 June.
+  D: The baseline and current digests of moisture.log are identical, so its contents did not change.
+misconception_tags:
+- save-date-as-change
+- digest-comparison-skipped
+explanation:
+- type: paragraph
+  text: When the same hash algorithm is used, a current digest that differs from the recorded baseline
+    means the file changed between the two measurements. Matching digests mean the contents are the
+    same.
+- type: paragraph
+  text: Only the kettle.bin row has different baseline and current digests, so option B is correct.
+    rotation.txt has a later save date, but its digest is unchanged, which means it was saved without
+    any change to its contents. The other two files also have matching digests.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: modified-release-file
+  evidence_kind: table-row
+  direction: forward
+scenario: dewbasket-controller-release-digests
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-3-q37
+exam: exam-3
+number: 37
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.3
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: File server frame-nas, 8 September (digests shortened by the tool)
+    rows:
+    - n: 1
+      text: 'Sep  8 01:00:02 frame-nas integrity[311]: check file=jacket.pdf baseline=2886683843cd… current=2886683843cd…
+        result=MATCH'
+    - n: 2
+      text: 'Sep  8 01:00:02 frame-nas fileaudit[208]: open file=frames.bin user=bsung mode=read'
+    - n: 3
+      text: 'Sep  8 01:00:03 frame-nas fileaudit[208]: copy file=dialog.csv user=mcole dest=/archive/weekly'
+    - n: 4
+      text: 'Sep  8 01:00:04 frame-nas integrity[311]: check file=dialog.csv baseline=8735b21bcf31… current=472afd7e7c28…
+        result=MISMATCH'
+    - n: 5
+      text: 'Sep  8 01:00:09 frame-nas fileaudit[208]: open file=dialog.csv user=tdel mode=read'
+stem:
+- type: paragraph
+  text: Celgrove Studio keeps a trusted baseline digest for each approved production file. Mina Cole
+    suspects that dialog.csv was altered after it was approved.
+- type: paragraph
+  text: Which log row shows that the content of dialog.csv has changed since its baseline was recorded?
+options:
+  A:
+  - type: paragraph
+    text: Log row 3
+  B:
+  - type: paragraph
+    text: Log row 5
+  C:
+  - type: paragraph
+    text: Log row 4
+  D:
+  - type: paragraph
+    text: Log row 1
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Log row 3 shows a copy of dialog.csv to an archive folder; copying a file does not show that its
+    content differs from the baseline.
+  B: Log row 5 shows a read-only open of dialog.csv; reading a file does not change it and says nothing
+    about its digest.
+  C: Log row 4 compares dialog.csv with its trusted baseline and the current digest differs, which shows
+    the content has changed.
+  D: Log row 1 is an integrity check, but of jacket.pdf, a different file, and its digests match.
+misconception_tags:
+- access-as-change
+- copy-as-change
+- wrong-file-integrity-check
+explanation:
+- type: paragraph
+  text: A file's current digest that differs from its trusted baseline indicates that the file has changed.
+    The change may come from malicious activity, but the digest alone does not say who made it or why.
+- type: paragraph
+  text: Log row 4 is the integrity check for dialog.csv, and its current digest does not match the baseline,
+    so option C is correct. Log rows 3 and 5 show a copy and a read, which are activity on the file but
+    not evidence that its content differs. Log row 1 is a matching check on a different file, and log row 2
+    concerns another file entirely.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: digest-inventory-signal
+  evidence_kind: log-line
+  direction: inverse
+scenario: celgrove-dialog-baseline-check
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

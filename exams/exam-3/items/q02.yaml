@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-3-q02
+exam: exam-3
+number: 2
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.C
+ek:
+- 5.4.C.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A certificate request form at Glassmoth Editions asks which key type the editorial office will
+    use and offers two choices, RSA and elliptic curve cryptography (ECC).
+- type: paragraph
+  text: How are RSA and ECC classified?
+options:
+  A:
+  - type: paragraph
+    text: Asymmetric families for signatures and certificates
+  B:
+  - type: paragraph
+    text: Symmetric ciphers in which both parties share one key
+  C:
+  - type: paragraph
+    text: Hash functions that give fixed-length digests of files
+  D:
+  - type: paragraph
+    text: Wireless security protocols that protect network links
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: RSA and ECC are asymmetric families, and certificates and signatures are among their applications,
+    which matches the certificate request in the stem.
+  B: Symmetric ciphers use one shared key; RSA and ECC each use a public and private key pair.
+  C: Hash functions such as SHA-256 produce digests and use no keys; RSA and ECC are encryption families.
+  D: Wireless protocols secure network links; RSA and ECC are cryptographic families, not network protocols.
+misconception_tags:
+- asymmetric-as-symmetric
+- encryption-as-hashing
+- crypto-family-as-protocol
+explanation:
+- type: paragraph
+  text: RSA and elliptic curve cryptography (ECC) are both asymmetric families, which use a public and
+    private key pair. Their applications include digital signatures and digital certificates, which
+    is why a certificate request asks the office to pick one of them.
+- type: paragraph
+  text: Option A is correct. Option B describes symmetric ciphers such as AES, option C describes hash
+    functions, and option D describes wireless security protocols.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: asymmetric-family-recognition
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: glassmoth-certificate-key-type
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

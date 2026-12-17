@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-1-q58
+exam: exam-1
+number: 58
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.B
+ek:
+- 5.6.B.3
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Barrowmere Archives holds two regulated data classes with different monitoring duties. Donor
+    health records: each access must be logged. Payment card records: any transfer out of the archive
+    must raise an alert. Health-record access is already logged. Nothing monitors the card records yet.'
+- type: paragraph
+  text: Staff time allows one new monitoring task this quarter. Which task best meets the archive's
+    stated duties?
+options:
+  A:
+  - type: paragraph
+    text: Add a second access log for the donor health records
+  B:
+  - type: paragraph
+    text: Add access logging for the payment card records
+  C:
+  - type: paragraph
+    text: Add transfer alerts for the payment card records
+  D:
+  - type: paragraph
+    text: Add a weekly review of the health-record access log
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Option B monitors the uncovered card records, but their stated duty is an alert on transfers
+    out of the archive. Access logging leaves that duty unmet, while option C meets it within the one
+    task the archive can afford.
+option_evidence:
+  A: The health-record duty is already met by the existing access log, so a second log spends the one
+    task without closing any gap.
+  B: Covers the right data class but with the wrong kind of monitoring; the card duty requires alerts
+    on transfers, not access logs.
+  C: The card records are the class with no coverage, and their stated duty is transfer alerting, so
+    this single task closes the open gap.
+  D: Adds review to a class whose duty is already met while the card-record duty stays uncovered.
+misconception_tags:
+- duplicate-coverage
+- right-class-wrong-duty
+- one-duty-fits-all-classes
+explanation:
+- type: paragraph
+  text: Different kinds of data can carry different legal or regulatory monitoring requirements. Start
+    with the duty each class carries, then check which duty is not yet met.
+- type: paragraph
+  text: The health-record duty, logging each access, is already met. The card-record duty, alerting
+    on transfers out, is met by nothing. With one task available, option C is the best choice because
+    it supplies exactly the missing monitoring. Option B looks at the right records but logs access
+    instead of alerting on transfers, so the card duty would still be unmet. Options A and D add more
+    work to the health records, which are already covered.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: monitoring-gaps-across-regulated-data-classes
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: barrowmere-regulated-records-monitoring
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

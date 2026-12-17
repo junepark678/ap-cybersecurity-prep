@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-2-q38
+exam: exam-2
+number: 38
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.A
+ek:
+- 5.5.A.1
+- 5.5.A.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Russetwheel Repair is choosing booking software for its shared cycle workshop. Vendor 1 builds
+    protection in at every development stage, publishes security news promptly, has a named security
+    lead and accepts responsibility for customers' security outcomes. Vendor 2 adds security features
+    after release when customers ask and discloses flaws once a year.
+- type: paragraph
+  text: What is the most likely consequence for Russetwheel of choosing Vendor 1?
+options:
+  A:
+  - type: paragraph
+    text: Russetwheel can stop running safeguards of its own, since the vendor now carries the risk.
+  B:
+  - type: paragraph
+    text: Russetwheel hears of flaws sooner and relies on protections built in during development.
+  C:
+  - type: paragraph
+    text: Russetwheel gets new security features sooner, since they are added on customer request.
+  D:
+  - type: paragraph
+    text: Russetwheel's booking software will contain no flaws, since it was designed securely.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Vendor 1 accepts responsibility for customer security outcomes, which makes A tempting, but
+    accepting responsibility does not remove the risk from Russetwheel's own systems. Option B follows
+    directly from prompt disclosure and protection built in during development.
+option_evidence:
+  A: Taking responsibility for outcomes is part of Vendor 1's approach, but nothing in the stem says
+    the customer's own safeguards become unnecessary.
+  B: Prompt sharing of security news means flaws are reported sooner, and building protection in at
+    each development stage means the product ships with safeguards already present.
+  C: Adding features after release on request describes Vendor 2, not Vendor 1.
+  D: Secure design reduces flaws, and prompt disclosure exists because flaws can still be found.
+misconception_tags:
+- responsibility-transfers-all-risk
+- vendor-attributes-swapped
+- secure-design-means-flawless
+explanation:
+- type: paragraph
+  text: A secure-by-design vendor builds protection into the product throughout development, takes
+    responsibility for customers' security outcomes, shares security news promptly and appoints leaders
+    to carry out the work. Vendor 1 matches this description.
+- type: paragraph
+  text: The most likely consequence is option B. Russetwheel will learn of flaws quickly and starts
+    with protections already built in. Option A goes too far, because the vendor's accountability does
+    not make Russetwheel's own safeguards unnecessary. Option C describes Vendor 2. Option D is wrong
+    because secure design lowers the number of flaws without guaranteeing there are none.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: vendor-accountability
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: russetwheel-booking-vendor-choice
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

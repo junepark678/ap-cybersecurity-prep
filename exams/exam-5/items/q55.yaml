@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-5-q55
+exam: exam-5
+number: 55
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.B
+ek:
+- 5.6.B.1
+- 5.6.B.2
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Goldfinch Bay Bakery decided to watch its recipe files with digest checks and a decoy file rather
+    than buy a third-party data loss prevention (DLP) service.
+- type: paragraph
+  text: Which fact best justifies that decision?
+options:
+  A:
+  - type: paragraph
+    text: The budget is tight, and the concern is a few critical recipes being changed or opened.
+  B:
+  - type: paragraph
+    text: The bakery needs to track how its data is used and moved across its whole network of shops.
+  C:
+  - type: paragraph
+    text: The recipe files are rarely used, so attackers are unlikely to show any interest in them.
+  D:
+  - type: paragraph
+    text: The bakery wants alerts when recipes are copied out, even when no file content changes.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Option D names a real risk to the recipes, but a digest check misses copying that changes no
+    file, which is a reason to choose DLP. Option A fits the inexpensive methods the bakery chose to
+    the kind of activity it most needs to see.
+option_evidence:
+  A: Digest checks and decoys are inexpensive, and together they reveal changes to the critical files
+    and openings of the decoy, which fits a small budget and this concern.
+  B: Monitoring use and transfers across the organization is what the costlier DLP service offers, so
+    this fact argues for DLP, not against it.
+  C: If the files were unlikely targets, there would be little reason to monitor them at all; it does
+    not support choosing these particular methods.
+  D: A digest check misses disclosure that leaves files unchanged, so this need argues for DLP rather
+    than digest checks.
+misconception_tags:
+- needs-favoring-dlp
+- low-value-justifies-monitoring
+- digest-detects-copying
+explanation:
+- type: paragraph
+  text: Decoys and digest checks can be inexpensive. A third-party DLP service costs more but can monitor
+    access, use and transfers across a whole organization. Critical data warrants closer monitoring.
+- type: paragraph
+  text: Option A best justifies the bakery's choice. The budget is tight, and the need is to notice
+    changes to a few critical files, which digest checks reveal, along with openings of the decoy. Options
+    B and D describe needs that DLP serves and digest checks do not. Option C undercuts any monitoring
+    of the recipes, so it cannot justify this decision.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: affordable-integrity-monitoring
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: goldfinch-recipe-monitoring-choice
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

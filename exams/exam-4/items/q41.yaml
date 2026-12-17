@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-4-q41
+exam: exam-4
+number: 41
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.B
+ek:
+- 5.5.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Spindlevale Camping's booking form handles its campsite code field by rejecting, rather than
+    sanitizing, any value that contains a control character. A visitor types a campsite code that includes
+    a semicolon.
+- type: paragraph
+  text: What happens next?
+options:
+  A:
+  - type: paragraph
+    text: The form removes the semicolon and books the site with the rest of the code.
+  B:
+  - type: paragraph
+    text: The form refuses the code, and the visitor has to submit a different one.
+  C:
+  - type: paragraph
+    text: The form accepts the code and stores the semicolon for staff to review.
+  D:
+  - type: paragraph
+    text: The form accepts the code after encrypting it before any processing.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Removing the risky character and using the cleaned value describes sanitizing, which the form does
+    not use.
+  B: Rejecting refuses the value and makes the user submit something different, so the visitor must
+    enter the code again.
+  C: A rejecting check does not accept a value with a control character, so the code is not stored or
+    processed.
+  D: Encrypting the value is not an input check; under rejection the code is refused, not accepted.
+misconception_tags:
+- rejection-as-sanitizing
+- flag-and-accept
+- encryption-as-validation
+explanation:
+- type: paragraph
+  text: Input checking takes two forms. Sanitizing removes risky characters and uses the cleaned value.
+    Rejecting refuses the value, so the user has to submit something different.
+- type: paragraph
+  text: This form rejects values with control characters, and a semicolon is one of them. The code is
+    refused and the visitor has to enter a different code, option B. Option A describes sanitizing.
+    Options C and D both let the value through, which a rejecting check does not do.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: rejected-untrusted-data
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: spindlevale-campsite-code-rejection
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

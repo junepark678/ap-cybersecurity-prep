@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-5-q59
+exam: exam-5
+number: 59
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.2
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Slatebird Design''s file server holds four files. colors.png is the palette designers edit
+    each day. steps.pdf is the client handover guide, printed weekly. orders.csv lists supplier orders
+    and is updated by the buyer. The file bench.key looks like a list of administrator passwords; no workflow
+    uses it, and a monitor raises an alert when it is opened.'
+- type: paragraph
+  text: Which operation can trigger that alert?
+options:
+  A:
+  - type: paragraph
+    text: Omar Glen saving a new set of shades to colors.png
+  B:
+  - type: paragraph
+    text: Lilah Perri printing the weekly handover guide steps.pdf
+  C:
+  - type: paragraph
+    text: Tess Novik opening bench.key to look at its contents
+  D:
+  - type: paragraph
+    text: Sam Irie adding two new supplier orders to orders.csv
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: colors.png is a genuine working file that designers edit daily; editing it does not touch the
+    decoy.
+  B: steps.pdf is a genuine guide printed every week as routine work; printing it does not open the
+    decoy.
+  C: The file bench.key imitates valuable passwords and no workflow uses it, so it is the decoy, and
+    opening it raises the alert.
+  D: orders.csv is a genuine file the buyer updates; adding orders to it is routine and leaves the decoy
+    untouched.
+misconception_tags:
+- busy-file-as-decoy
+- routine-edit-triggers-decoy
+explanation:
+- type: paragraph
+  text: A decoy file imitates valuable content, such as passwords, and routine work never needs it.
+    An alert on the decoy is raised when someone opens it, because no legitimate task should.
+- type: paragraph
+  text: The file bench.key is the decoy, since it looks like stored passwords and no workflow uses it.
+    Opening it to look at its contents raises the alert whoever does it, option C, and because no
+    task needs the file, that opening deserves investigation. The other three operations are
+    routine edits or prints of genuine files, so they do not touch the decoy.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: which-file-event-triggers-decoy-alert
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: slatebird-password-decoy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

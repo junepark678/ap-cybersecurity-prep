@@ -1,0 +1,93 @@
+schema_version: 1
+id: exam-5-q29
+exam: exam-5
+number: 29
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Large requests flagged by the size monitor on mint-sort, 16 November
+    rows:
+    - n: 1
+      text: 'Nov 16 03:41:08 mint-sort sizewatch[340]: FLAG src=203.0.113.170 query_len=96 cookie_len=1850
+        total_len=2410 status=400'
+    - n: 2
+      text: 'Nov 16 03:41:15 mint-sort sizewatch[340]: FLAG src=203.0.113.171 query_len=40 cookie_len=880
+        total_len=12030 status=413'
+    - n: 3
+      text: 'Nov 16 03:41:29 mint-sort sizewatch[340]: FLAG src=203.0.113.172 query_len=900 cookie_len=610
+        total_len=1950 status=200'
+    - n: 4
+      text: 'Nov 16 03:41:47 mint-sort sizewatch[340]: FLAG src=203.0.113.173 query_len=88 cookie_len=990
+        total_len=1500 status=200'
+stem:
+- type: paragraph
+  text: 'Rivermint Dispatch''s web application allows at most a 512-character query string, a 1,024-character
+    cookie and an 8,192-character total request. An analyst claims that an oversized cookie in one of
+    these flagged requests shows a possible buffer overflow attempt.'
+- type: paragraph
+  text: Which alert detail supports the analyst's claim?
+options:
+  A:
+  - type: paragraph
+    text: Row 1, where the cookie length is above the cookie limit
+  B:
+  - type: paragraph
+    text: Row 2, where the total length is the largest of the four
+  C:
+  - type: paragraph
+    text: Row 3, where an oversized request received status 200
+  D:
+  - type: paragraph
+    text: Row 4, where the cookie length is above the query limit
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 1 has cookie_len=1850, which exceeds the 1,024-character cookie limit; it is the one row with
+    an oversized cookie.
+  B: Row 2's total of 12,030 exceeds the total limit, but its cookie, 880 characters, is within the
+    cookie limit, so it does not support a claim about cookies.
+  C: Row 3's query string, 900 characters, exceeds the query limit, but its cookie, 610 characters, is
+    within its limit; a status code also cannot show what the request achieved.
+  D: Row 4's cookie, 990 characters, is longer than 512, but 512 is the query limit; the cookie limit
+    is 1,024, so this cookie is within its own limit.
+misconception_tags:
+- largest-total-as-cookie-evidence
+- status-as-proof-of-success
+- wrong-component-limit
+explanation:
+- type: paragraph
+  text: An oversized web request can indicate a buffer overflow attempt, and each part of the request
+    has its own limit here. To support a claim about cookies, a row must show a cookie longer than the
+    1,024-character cookie limit.
+- type: paragraph
+  text: Row 1's cookie is 1,850 characters, so option A is correct. Row 2 is oversized in total and
+    row 3 in its query string, but neither has an oversized cookie. Row 4's cookie is under 1,024 characters;
+    comparing it with the 512-character query limit applies the wrong limit. The size of a request does
+    not show whether an attack succeeded, so a status code adds nothing to the cookie claim.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: request-size-outliers
+  evidence_kind: alert-detail
+  direction: inverse
+scenario: rivermint-request-size-flags
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

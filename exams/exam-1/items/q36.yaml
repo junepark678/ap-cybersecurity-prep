@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-1-q36
+exam: exam-1
+number: 36
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.A
+ek:
+- 5.4.A.2
+- 5.4.A.4
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Inez Pike at Elmloop Transit is sending a fare file to Finn Amari using public-key encryption.
+    Inez wants Finn to be the one person able to read the file.
+- type: paragraph
+  text: Which statement correctly explains whose public key Inez should use to encrypt the file?
+options:
+  A:
+  - type: paragraph
+    text: Inez's public key, because Finn can download it from the staff directory to open the file.
+  B:
+  - type: paragraph
+    text: Finn's public key, because recovery needs Finn's matching private key, which Finn keeps.
+  C:
+  - type: paragraph
+    text: Inez's public key, because a key belonging to the sender shows that the file came from Inez.
+  D:
+  - type: paragraph
+    text: Finn's public key, because anyone holding that public key can then decrypt the file.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A file encrypted with Inez's public key needs Inez's private key to decrypt, and Finn does not
+    have it; downloading Inez's public key does not help Finn open it.
+  B: The sender encrypts with the recipient's public key, and decryption needs the partner private
+    key, which Finn safeguards, so Finn is the one reader.
+  C: Encrypting with Inez's public key proves nothing about the sender and leaves Finn unable to decrypt;
+    the stem asks about confidentiality.
+  D: Names the right key but gives the wrong reason; a public key is published, so if it could decrypt,
+    the file would not stay confidential.
+misconception_tags:
+- sender-key-for-confidentiality
+- public-key-decrypts
+- encryption-as-sender-proof
+explanation:
+- type: paragraph
+  text: In public-key encryption the recipient makes a key pair, publishes the public key and keeps
+    the private key. A file encrypted with one key of the pair can be decrypted with its partner.
+- type: paragraph
+  text: Option B is correct. Inez encrypts with Finn's public key, and Finn recovers the file with
+    the matching private key, which Finn keeps safe. Option D picks the right key but for the wrong
+    reason; the public key is shared openly, so it does not unlock the file. Options A and C use Inez's
+    public key, which would require Inez's private key to decrypt, so Finn could not read the file.
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: public-encryption-role
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: elmloop-fare-file-to-recipient
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

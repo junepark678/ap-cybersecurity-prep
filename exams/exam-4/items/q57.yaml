@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-4-q57
+exam: exam-4
+number: 57
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.D
+ek:
+- 5.6.D.2
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      phan@ridge-mon ~ % shasum -a 256 stars.txt
+      ea6d4a6ae8565b2739e2424fcdc30939230a3b41075804b30db0138e4742fd30  stars.txt
+stem:
+- type: paragraph
+  text: At Blueheath Observatory, Petra Han recorded this digest of stars.txt in the Zsh shell. Emmy
+    Alto has a copy of stars.txt on a mountain dome laptop that offers only PowerShell and wants a digest
+    that can be compared directly with Petra's.
+- type: paragraph
+  text: Which command should Emmy run?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: shasum -a 256 stars.txt
+  B:
+  - type: paragraph
+    text:
+    - code: sha256sum stars.txt
+  C:
+  - type: paragraph
+    text:
+    - code: Get-FileHash stars.txt -Algorithm SHA512
+  D:
+  - type: paragraph
+    text:
+    - code: Get-FileHash stars.txt -Algorithm SHA256
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: This is the Zsh form of the SHA-256 command, which Petra used; the laptop offers PowerShell, not
+    Zsh.
+  B: sha256sum is the Bash command for a SHA-256 digest; the laptop offers PowerShell, not Bash.
+  C: Get-FileHash is the PowerShell command, but SHA-512 is a different algorithm from SHA-256, so its
+    digest cannot be compared with Petra's.
+  D: Get-FileHash with -Algorithm SHA256 is the PowerShell command for a SHA-256 digest, the same algorithm
+    Petra used, so the two digests can be compared.
+misconception_tags:
+- wrong-shell-utility
+- algorithm-mismatch
+explanation:
+- type: paragraph
+  text: Digests can be compared only when both were made with the same hash algorithm. Petra's command,
+    shasum -a 256, gives a SHA-256 digest in Zsh. For SHA-256, Bash uses sha256sum and PowerShell uses
+    Get-FileHash with -Algorithm SHA256.
+- type: paragraph
+  text: Emmy's laptop offers PowerShell, so option D is correct. Options A and B use the Zsh and Bash
+    commands. Option C runs in PowerShell but computes a SHA-512 digest, which cannot be compared with
+    a SHA-256 digest even though both names begin with SHA.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: matching-digest-utility
+  evidence_kind: command-output
+  direction: remedy
+scenario: blueheath-cross-shell-digest
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-5-q04
+exam: exam-5
+number: 4
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.B
+ek:
+- 5.4.B.4
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: In 2016, Northspool Fabrication chose the key lengths for its symmetric and asymmetric encryption
+    to meet that year's recommendations, and it has not changed them since. The computers available
+    to attackers are now much faster than they were in 2016.
+- type: paragraph
+  text: What is the most likely consequence for Northspool's keys?
+options:
+  A:
+  - type: paragraph
+    text: The keys become stronger, because faster computers also speed up Northspool's encryption.
+  B:
+  - type: paragraph
+    text: Guessing a key takes less time, so current recommendations may call for longer keys.
+  C:
+  - type: paragraph
+    text: Each keyspace holds fewer possible keys, because faster computers shrink the keyspace.
+  D:
+  - type: paragraph
+    text: The symmetric keys lose margin, while the asymmetric keys keep their original margin.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Option D sees that guessing gets easier but limits the effect to symmetric keys. Faster computers
+    shorten guessing time for both kinds, and recommended sizes for both rise, so B is the better prediction.
+option_evidence:
+  A: Faster encryption on Northspool's side does not make a key harder to guess; the attacker's faster
+    computers shorten guessing time.
+  B: Faster and more efficient computers shorten the time needed to guess a key, which is why recommended
+    key sizes rise periodically.
+  C: The number of possible keys depends on key length, not on computer speed; the keyspace is unchanged.
+  D: Recommendations rise for both symmetric and asymmetric key sizes, so faster computers affect both
+    kinds of key.
+misconception_tags:
+- speed-strengthens-key
+- speed-shrinks-keyspace
+- symmetric-only-effect
+explanation:
+- type: paragraph
+  text: Faster and more efficient computers shorten the time needed to guess a key. Recommendations
+    for both symmetric and asymmetric key sizes therefore rise from time to time.
+- type: paragraph
+  text: Northspool's key lengths stayed the same while attackers' computers got faster, so guessing
+    its keys now takes less time and newer recommendations may call for longer keys. That is option
+    B. Option A confuses Northspool's speed with the attacker's. Option C is wrong because the number
+    of possible keys is set by the key length. Option D wrongly leaves asymmetric keys unaffected.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: hardware-speed-and-key-choice
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: northspool-aging-key-lengths
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

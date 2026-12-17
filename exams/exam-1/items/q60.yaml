@@ -1,0 +1,91 @@
+schema_version: 1
+id: exam-1-q60
+exam: exam-1
+number: 60
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.D
+ek:
+- 5.6.D.1
+- 5.6.D.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      jmelin@line-ops:~$ date; sha256sum fares.txt seal.bin
+      Mon Mar  2 08:00:11 UTC 2026
+      1e9e6fc3ff4cf26ad4621a68412a3dcd348bc19e712a004e85927652fc915d8a  fares.txt
+      10e33a2d17c6037c8c81082e3343dff659dbe067181ba13e40366e6fed791020  seal.bin
+      jmelin@line-ops:~$ mv fares.txt trail.txt
+      jmelin@line-ops:~$ date; sha256sum trail.txt seal.bin
+      Mon Mar  9 08:00:07 UTC 2026
+      1e9e6fc3ff4cf26ad4621a68412a3dcd348bc19e712a004e85927652fc915d8a  trail.txt
+      eda2caaf2b9a32ce53f449c8ee738f1dc7c4b439273f14261d836437945de261  seal.bin
+stem:
+- type: paragraph
+  text: Jo Melin recorded baseline digests on 2 March, renamed fares.txt to trail.txt without opening
+    or editing it, and computed the digests again on 9 March with the same command.
+- type: paragraph
+  text: Which conclusion does the output support?
+options:
+  A:
+  - type: paragraph
+    text: trail.txt changed when it was renamed, and seal.bin has not changed since 2 March.
+  B:
+  - type: paragraph
+    text: trail.txt has not changed since the rename, and seal.bin is unchanged because its name is
+      the same.
+  C:
+  - type: paragraph
+    text: trail.txt holds the same content fares.txt held, and seal.bin changed after 2 March.
+  D:
+  - type: paragraph
+    text: trail.txt and seal.bin both changed, because a renamed file cannot match its old digest.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The trail.txt digest on 9 March equals the fares.txt baseline, so the rename did not change the
+    content; and the seal.bin digest differs from its baseline, so seal.bin did change.
+  B: Correct about trail.txt, but the seal.bin digest on 9 March differs from its 2 March baseline;
+    keeping the same name does not mean keeping the same content.
+  C: The trail.txt digest matches the fares.txt baseline character for character, as expected for an
+    unchanged rename, and the seal.bin digests differ, so seal.bin changed between the two runs.
+  D: Correct about seal.bin, but the digest depends on file contents, not the name, so the renamed file
+    matches its old digest.
+misconception_tags:
+- name-affects-digest
+- same-name-means-unchanged
+- rename-breaks-baseline
+explanation:
+- type: paragraph
+  text: A digest is computed from a file's contents. Identical contents give the same digest when the
+    same algorithm is used, and a digest that differs from the recorded baseline means the file changed
+    between the two measurements. A file's name is not part of its contents.
+- type: paragraph
+  text: Both runs use sha256sum. The 9 March digest for trail.txt is identical to the 2 March digest
+    for fares.txt, which fits a rename that left the content alone. The seal.bin digest is different
+    on 9 March, so seal.bin changed after the baseline. Option C states both conclusions. Option A gets
+    both wrong, option B misses the seal.bin change, and option D wrongly treats the rename as a change.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: baseline-digest-mismatch
+  evidence_kind: command-output
+  direction: forward
+scenario: elmloop-line-ops-digest-rename
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

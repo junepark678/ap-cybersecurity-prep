@@ -1,0 +1,111 @@
+schema_version: 1
+id: exam-3-q04
+exam: exam-3
+number: 4
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.A
+ek:
+- 5.5.A.1
+- 5.5.A.3
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Proposed settings when a new kiosk is first switched on
+    columns:
+    - Setting at first start
+    - Plan Fir
+    - Plan Oak
+    - Plan Ash
+    - Plan Yew
+    rows:
+    - - Administrator password
+      - Shared factory value
+      - Shared factory value
+      - Unique per kiosk, change required at first sign-in
+      - Unique per kiosk
+    - - Remote administration
+      - 'On'
+      - 'Off'
+      - 'Off'
+      - 'On'
+    - - Automatic security updates
+      - 'On'
+      - 'On'
+      - 'On'
+      - 'Off'
+    - - Printed guide to turning on protections
+      - Included
+      - Included
+      - Included
+      - Included
+stem:
+- type: paragraph
+  text: Thorncap Costume Hire is ordering self-service booking kiosks for its wardrobe entrance. The
+    kiosks will sit on a shared wireless network, and staff rarely change settings after setup. The
+    supplier offers four plans for how the kiosks start.
+- type: paragraph
+  text: Which plan best addresses these weaknesses by making the product secure by default?
+options:
+  A:
+  - type: paragraph
+    text: Plan Fir
+  B:
+  - type: paragraph
+    text: Plan Oak
+  C:
+  - type: paragraph
+    text: Plan Ash
+  D:
+  - type: paragraph
+    text: Plan Yew
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Plan Yew also avoids a shared factory password, but it starts with remote administration on and
+    automatic updates off. Plan Ash is the plan that switches on every protective setting at first start,
+    which matters when staff rarely change settings later.
+option_evidence:
+  A: Plan Fir starts with a shared factory password and remote administration on, leaving protection to
+    a guide that staff who rarely change settings may not follow.
+  B: Plan Oak turns remote administration off but keeps a shared factory password on every kiosk.
+  C: Plan Ash starts with a unique password that must be changed, remote administration off and updates
+    on, so every protective setting is active when the kiosk is first used.
+  D: Plan Yew has unique passwords but leaves remote administration on and automatic updates off, which
+    staff are unlikely to fix later.
+misconception_tags:
+- guide-as-secure-default
+- partial-default-protection
+- one-setting-suffices
+explanation:
+- type: paragraph
+  text: A secure-by-default product activates its protective settings when it is first used, so safety
+    does not depend on someone changing settings later. That matters here because staff rarely change
+    settings after setup, and the kiosks share a wireless network.
+- type: paragraph
+  text: Plan Ash is the best choice. It starts with a unique password that must be changed, with remote
+    administration off and with automatic updates on. Plan Yew fixes the password but leaves two weaker
+    settings in place. Plan Oak fixes remote access but keeps a shared password. Plan Fir relies on the
+    printed guide, which every plan includes and which protects nothing until someone acts on it.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: protective-initial-settings
+  evidence_kind: config-setting
+  direction: remedy
+scenario: thorncap-kiosk-first-start
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-2-q45
+exam: exam-2
+number: 45
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.2
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Reedmarsh Storage placed a decoy file on its records server. The file is made to look like a
+    list of customer card details, and no staff member's duties involve it. Opening the file raises
+    an alert.
+- type: paragraph
+  text: Why does an opening of this file point to possible attack activity?
+options:
+  A:
+  - type: paragraph
+    text: Opening the file encrypts it, which stops the opener from reading the card details inside.
+  B:
+  - type: paragraph
+    text: Routine work gives no reason to open the file, so an opening stands out as unusual access.
+  C:
+  - type: paragraph
+    text: The file holds genuine card numbers, so each opening is a confirmed loss of customer data.
+  D:
+  - type: paragraph
+    text: The file stores the password of each opener, which identifies the attacker by name.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Nothing in the stem says the decoy encrypts itself; its role is to raise an alert, not to block
+    reading.
+  B: No duty involves the file, so legitimate work has no reason to open it, and an opening is unusual
+    activity worth investigating.
+  C: The file only looks like card details; it is a decoy, so an opening is a warning sign rather than
+    a confirmed loss of real data.
+  D: The stem says opening raises an alert; nothing records passwords, and an alert alone does not name
+    the person responsible.
+misconception_tags:
+- decoy-as-encryption
+- decoy-holds-real-data
+- alert-identifies-attacker
+explanation:
+- type: paragraph
+  text: A decoy file imitates valuable content, such as card details, personal information or passwords.
+    Because no one's normal work requires it, opening it is out of the ordinary, so an alert on that
+    opening points to someone exploring data they have no reason to touch.
+- type: paragraph
+  text: Option B gives this reason. Option A describes encryption, which a decoy does not perform. Option
+    C forgets that the decoy's contents are fake. Option D claims the file collects passwords and identifies
+    the attacker, which the scenario does not support.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: why-decoy-access-is-unusual
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: reedmarsh-card-list-decoy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

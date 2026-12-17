@@ -1,0 +1,87 @@
+schema_version: 1
+id: exam-4-q05
+exam: exam-4
+number: 5
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.1
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: File server ferry-07, 3 October
+    rows:
+    - n: 1
+      text: 'Oct  3 21:58:10 ferry-07 fileaudit[208]: open file=passage.pdf user=tbain'
+    - n: 2
+      text: 'Oct  3 21:58:12 ferry-07 fileaudit[208]: open file=camps.csv user=ldemir'
+    - n: 3
+      text: 'Oct  3 21:58:13 ferry-07 decoywatch[95]: NOTIFY decoy=passage.pdf event=open'
+    - n: 4
+      text: 'Oct  3 22:31:40 ferry-07 fileaudit[208]: open file=stars.txt user=kfoss'
+stem:
+- type: paragraph
+  text: Lowbell Ferry keeps passage.pdf on its file server as a decoy that looks like passenger records.
+    The security lead claims that opening the decoy produces a notification within 5 seconds.
+- type: paragraph
+  text: Which pair of rows supports the claim?
+options:
+  A:
+  - type: paragraph
+    text: Rows 2 and 3
+  B:
+  - type: paragraph
+    text: Rows 1 and 2
+  C:
+  - type: paragraph
+    text: Rows 1 and 3
+  D:
+  - type: paragraph
+    text: Rows 3 and 4
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 3 follows row 2 by one second, but row 2 opens camps.csv, not the decoy, so the pair does not
+    show the decoy being opened.
+  B: Both rows are file opens; neither is a notification, so the pair cannot show how fast one arrives.
+  C: Row 1 opens the decoy passage.pdf at 21:58:10 and row 3 notifies about passage.pdf at 21:58:13,
+    three seconds later, within the claimed 5 seconds.
+  D: Row 4 comes after the notification in row 3 and opens a different file, so it cannot be the open
+    that row 3 reports.
+misconception_tags:
+- time-match-without-file-match
+- open-without-notification
+- notification-before-event
+explanation:
+- type: paragraph
+  text: An alert on interaction with a decoy can arrive almost immediately. To check the claim, find
+    an open of the decoy and the notification about that same file, then measure the gap between their
+    times.
+- type: paragraph
+  text: Row 1 is the open of passage.pdf at 21:58:10, and row 3 is the notification for passage.pdf
+    at 21:58:13. The gap is three seconds, within the claimed 5 seconds, so option C is correct. Option
+    A matches the time but pairs the notification with a different file. Option B has no notification.
+    Option D pairs the notification with a later open of another file.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: decoy-notification-timing
+  evidence_kind: log-line
+  direction: inverse
+scenario: lowbell-passenger-decoy-timing
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

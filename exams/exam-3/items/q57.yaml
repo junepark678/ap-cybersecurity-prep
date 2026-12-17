@@ -1,0 +1,99 @@
+schema_version: 1
+id: exam-3-q57
+exam: exam-3
+number: 57
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.B
+ek:
+- 5.4.B.3
+- 5.4.B.5
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Encryption settings at Whiteplume Acoustics
+    columns:
+    - Service
+    - Algorithm
+    - Current key length
+    - Proposed key length
+    rows:
+    - - Mix archive on plume-mix
+      - AES
+      - 128 bits
+      - 256 bits
+    - - Client portal sign-in
+      - RSA
+      - 2,048 bits
+      - 2,048 bits
+    - - Session recordings
+      - AES
+      - 256 bits
+      - 256 bits
+stem:
+- type: paragraph
+  text: Whiteplume Acoustics plans to change the key length for its mix archive and leave the other
+    services as they are.
+- type: paragraph
+  text: What is the most likely consequence of the proposed change for the mix archive?
+options:
+  A:
+  - type: paragraph
+    text: Its key stays weaker than the portal's key, because 256 bits is fewer than 2,048 bits.
+  B:
+  - type: paragraph
+    text: Its key becomes stronger, and encrypting and decrypting need more computation.
+  C:
+  - type: paragraph
+    text: Its key becomes stronger, and encrypting and decrypting need less computation.
+  D:
+  - type: paragraph
+    text: Its key strength stays the same, because the archive keeps using the same algorithm.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Option C gets the gain in strength right, but a longer key needs more computation for each cryptographic
+    operation, not less. Option B states both effects of moving from 128 to 256 bits within AES.
+option_evidence:
+  A: The archive uses AES and the portal uses RSA; bit counts cannot establish relative strength between
+    different algorithms, so this comparison is not supported.
+  B: Within AES, a 256-bit key is stronger than a 128-bit key, and longer keys require more computation
+    for cryptographic operations.
+  C: The strength gain is right, but longer keys require more computation, not less.
+  D: Staying with AES does not keep strength the same; within one algorithm, the longer key is stronger.
+misconception_tags:
+- cross-algorithm-bit-comparison
+- longer-key-is-faster
+- algorithm-fixes-strength
+explanation:
+- type: paragraph
+  text: Within one algorithm, a longer key is stronger, so a 256-bit AES key is stronger than a 128-bit
+    AES key. Longer keys also require more computation for cryptographic operations. Bit counts cannot
+    be used to compare strength between different algorithms such as AES and RSA.
+- type: paragraph
+  text: The archive moves from 128 to 256 bits within AES, so its key becomes stronger and encryption
+    and decryption take more computation, which is option B. Option C reverses the cost. Option D ignores
+    the effect of length within the same algorithm. Option A compares an AES key length with an RSA
+    key length, which cannot show which is stronger.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: same-algorithm-strength
+  evidence_kind: crypto-parameter
+  direction: consequence
+scenario: whiteplume-archive-key-length
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

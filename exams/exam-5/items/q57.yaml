@@ -1,0 +1,92 @@
+schema_version: 1
+id: exam-5-q57
+exam: exam-5
+number: 57
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.B
+ek:
+- 5.5.B.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: 'Kit code field of the class booking service. Required format: two capital letters, a hyphen
+      and four digits, such as KT-2041'
+    columns:
+    - Step
+    - What happens to the kit code
+    rows:
+    - - '1'
+      - Received from the booking form
+    - - '2'
+      - Written into the kit order record
+    - - '3'
+      - Order record sent to the packing station
+    - - '4'
+      - Checked for quotes and semicolons (current check)
+stem:
+- type: paragraph
+  text: Bricklace Workshops found that its check on the kit code field runs after the code has already
+    been used. The developer must change the check so that it protects the steps that use the code.
+- type: paragraph
+  text: Which change should the developer make and record?
+options:
+  A:
+  - type: paragraph
+    text: Keep the check at step 4 and have it reject any kit code that contains quotes or semicolons
+  B:
+  - type: paragraph
+    text: Move the check before step 2 and have it remove single quotes from each kit code that it receives
+  C:
+  - type: paragraph
+    text: Move the check before step 2 and have it reject kit codes that depart from the required format
+  D:
+  - type: paragraph
+    text: Move the check before step 2 and have it reject any kit code that is longer than seven characters
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A check at step 4 still runs after the code has been written into the record and sent to packing,
+    so a harmful code has already been used.
+  B: Removing single quotes leaves double quotes, semicolons and other unexpected characters in place,
+    and it does not confirm the code fits the required format.
+  C: Checking before step 2 stops a bad code before any use, and accepting just the required pattern
+    admits valid codes while excluding every control character.
+  D: A length limit alone lets a seven-character value such as KT;2041 through, so a control character
+    can still reach steps 2 and 3.
+misconception_tags:
+- check-after-use
+- partial-character-removal
+- length-as-format-check
+explanation:
+- type: paragraph
+  text: An input check protects an application only if it runs before the value is used. It must also
+    confirm that the value fits what the field expects and carries no control characters, such as quotes
+    or semicolons, that could change how the system behaves.
+- type: paragraph
+  text: Option C moves the check ahead of step 2 and accepts a code exactly when it has two capital
+    letters, a hyphen and four digits. A valid code such as KT-2041 passes, and any code with a quote
+    or semicolon fails. Option A leaves the check after use. Option B removes one character and ignores
+    the format. Option D checks length, which a code with a semicolon can still meet.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: boundary-validation-change
+  evidence_kind: config-setting
+  direction: remedy
+scenario: bricklace-kit-code-check
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
