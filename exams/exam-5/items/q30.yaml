@@ -13,47 +13,54 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "Goldfinch Bay Bakery · network access control list"
+      caption: "Goldfinch Bay Bakery · network access control list (ranges include both endpoints)"
       columns: ["Rule","Action","Direction","Protocol","Port","Source"]
       rows:
         - ["1","Deny","Inbound","UDP","443","10.55.3.38"]
-        - ["2","Allow","Outbound","TCP","443","10.55.3.38"]
+        - ["2","Allow","Outbound","TCP","443","10.55.3.38 - 10.55.3.57"]
         - ["3","Deny","Inbound","TCP","443","10.55.3.18 - 10.55.3.37"]
         - ["4","Allow","Inbound","TCP","443","10.55.3.38 - 10.55.3.57"]
-        - ["5","Allow","Inbound","TCP","80","10.55.3.38"]
+        - ["5","Deny","Inbound","TCP","443","10.55.3.39 - 10.55.3.67"]
         - ["6","Deny","Inbound","TCP","443","10.55.3.38"]
-        - ["7","Deny","Inbound","TCP","443","10.55.3.39 - 10.55.3.57"]
+        - ["7","Allow","Inbound","TCP","8443","10.55.3.38 - 10.55.3.57"]
 stem:
   - type: paragraph
-    text: "Which rule decides the outcome for this packet? Inbound TCP port 443 from 10.55.3.38"
+    text: >-
+      A firewall receives an inbound TCP packet from 10.55.3.38 on destination port 443.
+      Which entry identifies the rule that decides the outcome and the other rule
+      whose traffic criteria also match this packet?
 options:
   A:
     - type: paragraph
-      text: "Rule 4"
+      text: "Rule 4 decides. Rule 6 also matches."
   B:
     - type: paragraph
-      text: "Rule 5"
+      text: "Rule 3 decides. Rule 4 also matches."
   C:
     - type: paragraph
-      text: "Rule 6"
+      text: "Rule 6 decides. Rule 7 also matches."
   D:
     - type: paragraph
-      text: "Rule 7"
+      text: "Rule 2 decides. Rule 6 also matches."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Rule 4 includes .38 at its lower endpoint and matches the protocol, direction and port."
-  B: "Rule 5 uses port 80, but this packet uses port 443."
-  C: "The exact source in rule 6 matches, but rule 4 has already permitted the packet."
-  D: "The final range begins at .39, one higher than the source."
-misconception_tags: ["port-mismatch","specificity-over-order","nearby-source-block"]
+  A: "Rule 4 includes .38 and permits the packet before the exact address denial in rule 6."
+  B: "The source is one address beyond the upper endpoint of rule 3."
+  C: "Rule 6 is too late to decide, and rule 7 covers port 8443."
+  D: "Rule 2 covers outbound traffic from the range, but the packet is inbound."
+misconception_tags: ["range-end-overrun","specificity-over-order","wrong-direction"]
 explanation:
   - type: paragraph
-    text: "Work down the list until a rule matches. Rule 1 uses UDP, rule 2 is outbound and rule 3 ends at .37. Rule 4 includes .38 and permits this packet. The more specific denial in rule 6 comes too late. Rule 5 uses port 80 and rule 7 starts at .39."
+    text: >-
+      Rule 1 uses UDP, rule 2 is outbound and rule 3 ends at .37. Rule 4 starts at
+      .38 and matches the direction, protocol and port, so it allows the packet.
+      Rule 6 names the exact address, but the firewall stops at the earlier match.
+      Rule 5 starts at .39 and rule 7 is for port 8443.
 difficulty: hard
-est_seconds: 88
+est_seconds: 94
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -65,5 +72,5 @@ scenario: bakery-acl-decision
 artifacts: ["table"]
 verification:
   kind: computed
-  hook: firewall.matching-rule
+  hook: firewall.overlapping-rules
 bank: exam

@@ -49,6 +49,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `firewall.packet-allowed` | a rule table; options are packets `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]` (protocol TCP, UDP or ICMP; port 0-65535) | the packet the table lets through |
 | `firewall.packet-denied` | as above | the packet that is blocked (implicit final deny included) |
 | `firewall.matching-rule` | one packet and a rule table. Use `Rule 4`, `4`, `Implicit deny` or `No rule: implicit deny`. An implicit allow is a readable distractor. | first matching rule, or implicit deny when no rule matches |
+| `firewall.overlapping-rules` | a six-column network ACL with inclusive ranges and one TCP or UDP packet, as in [the example](../../tests/test_verify_set5.py). Use `Rule 2 decides. Rule 4 also matches.` | exactly two rules match the packet and the option names both with the deciding rule first |
 | `firewall.uncovered-service` | one terminal listing of listeners, inbound rules and the default | the externally bound service whose port no rule covers and whose traffic the default admits |
 | `firewall.revoke-ftp` | three outbound Allow actions and the FTP and web ports | the edit that removes FTP to the web server and preserves every other connection |
 | `firewall.local-acl` | a host inventory with paths, a local ACL and two clients with different requirements | the device and added rule that stop one client while preserving access for the other |
@@ -104,6 +105,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
 | `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
+| `figures.egress-outage` | two origins with internal firewalls, solid internet routes and dashed backups | the origin and single outage that divert traffic past the other exit’s firewall |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -193,6 +195,7 @@ consistent wherever they recur. Unsupported wording, extra blocks and duplicate 
 | `hashes.review-deadline` | Find the earliest check after a persistent edit. Compare the report time and signed margin with the deadline. |
 | `permissions.writer-class` | Determine which permission triplet applies to each applicant. Both the claimed class and its write bit must support the approval. |
 | `firewall.restrict-service` | Apply each proposed edit and evaluate an inbound packet for each listed service. Exactly the requested service must remain accessible. |
+| `firewall.restrict-sources` | Edit both numbered allowances. Evaluate every listed service separately for each source and compare the resulting access to both requirements. |
 | `capacity.installation-shortfall` | Find the single device below either minimum. Match its number and the complete set of insufficient resources. |
 
 **Switch log.** Use one dated, numbered log from one host with strictly increasing times.
@@ -208,14 +211,22 @@ A later return to the starting digest leaves the earliest mismatch unchanged. Fo
 file, list ordered report times bracketing the edit and an explicit deadline. Use `on time`
 for zero margin, otherwise whole minutes early or late. Finish with a regular file listing
 and its group's complete roster. Owner permissions take precedence over membership.
+For four applicants, give one claim per account. For the two-member form, include the
+owner in the roster, state how ownership affects the check and give each member one
+claim under owner permissions and one under group permissions.
 
 **Equipment tables.** Give four devices. Keep the three captions and column orders shown in the examples.
-The two endpoints in the introduction must have distinct inventory addresses. Use whole MB
+Every endpoint in the introduction must have a distinct inventory address. Use whole MB
 and percentages from 0 to 100. Equality meets a minimum. Each service needs a distinct name
-and a unique TCP or UDP destination port and protocol combination. Print the station’s broad
-inbound allow followed by a numbered denial covering the host. Options change one or both of
-the port and protocol fields. A retained wildcard can make an additional edit valid, so check
-both shared ports and shared protocols when designing distractors.
+and a unique TCP or UDP destination port and protocol combination. Print a broad inbound
+allow for each source followed by a numbered denial covering the host.
+
+In the one-source form, options change one or both of the port and protocol fields.
+In the two-source form, give the packing station one service and the service desk two
+different services. Omit rule priority from the introduction. Each option supplies a
+protocol and destination port for each Allow rule in either order. Match by rule
+number and source address. Use `both protocols` or `any port` to retain that wildcard.
+Check for extra grants as well as lost services.
 
 ### Request sizes
 
@@ -746,6 +757,15 @@ assert expected != scans.claim("Trial R would be 6 seconds early.", trials)
 Use one figure as the entire stimulus. Its caption sets the scope and its `alt` supplies the facts. Write the stem in paragraphs and each option in one paragraph. The linked synthetic records show the wording each recipe accepts. Keep the questions and captions in those forms, substituting capitalized names. Extra conditions, unknown options, duplicate choices and incomplete diagrams are findings.
 
 The hooks read text only. **Compare the rendered SVG with the description by hand** whenever either changes. Check every label, dot, shaded boundary, height, connecting line and storage period. A passing hook cannot detect a line that moved in the drawing alone.
+
+#### Outbound routes during an outage
+
+Follow the [two-link example](../../tests/fixtures/verify/egress-outage.yaml). Describe
+each two-word origin and its junction, the solid route to its normal link through a
+numbered firewall, and the dashed route to the other link. Say whether that route
+joins before or after the other link’s firewall. Give one choice for each origin
+and failed link. The junction switches routes only when its own link fails. Draw
+connections and crossings distinctly and check the direction of each arrow.
 
 #### Camera placement
 
