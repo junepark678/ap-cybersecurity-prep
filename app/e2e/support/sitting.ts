@@ -64,19 +64,24 @@ export function answersPackage(name = 'fx-full') {
 
 /**
  * A sitting scripted through to the end (start, both sections ended early, Skip Break) and saved as finished, as
- * Results saves it; `decisions` are explicit 0/1 judgments of the first criteria in package order.
+ * Results saves it; `decisions` are explicit 0/1 judgments of the first criteria in package order. `section1` and
+ * `section2` are commands sent while each section is open (answers, marks, strikes, annotations, responses), and
+ * `minutes` how long each section's clock ran before its early end.
  */
-export function finishedRecord({ id = 'e2e-done', name = 'Robin', pack = questionPackage(), at = EPOCH, decisions = [] as (0 | 1)[] } = {}): Snapshot {
+export function finishedRecord({ id = 'e2e-done', name = 'Robin', pack = questionPackage(), at = EPOCH, decisions = [] as (0 | 1)[],
+  section1 = [] as Command[], section2 = [] as Command[], minutes = [1, 1] as [number, number], options = undefined as PracticeOptions | undefined } = {}): Snapshot {
   let now = at;
   const { engine, send } = scripted(pack, id, { now: () => now });
   send({ type: 'openSetup', examId: pack.exam });
-  send({ type: 'startAttempt', studentName: name, options: { timing: 'standard', allowEarlyEnd: true, breakMinutes: pack.break_minutes, clockOnExit: 'runs' } });
+  send({ type: 'startAttempt', studentName: name, options: options ?? { timing: 'standard', allowEarlyEnd: true, breakMinutes: pack.break_minutes, clockOnExit: 'runs' } });
   send({ type: 'beginSection' });
-  now += 60_000;
+  for (const command of section1) send(command);
+  now += minutes[0] * 60_000;
   send({ type: 'openReview' });
   send({ type: 'endSection', confirmed: true });
   send({ type: 'skipBreak' });
-  now += 60_000;
+  for (const command of section2) send(command);
+  now += minutes[1] * 60_000;
   send({ type: 'openReview' });
   send({ type: 'endSection', confirmed: true });
   if (decisions.length) {
