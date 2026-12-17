@@ -1,0 +1,60 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q15
+exam: fx-verify
+number: 15
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.C
+ek:
+- 4.2.C.1
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Alice sends a confidential message to Bob using public-key (asymmetric) encryption. Which key does Bob use to decrypt the message?
+options:
+  A:
+  - type: paragraph
+    text: Alice's public key
+  B:
+  - type: paragraph
+    text: Alice's private key
+  C:
+  - type: paragraph
+    text: Bob's public key
+  D:
+  - type: paragraph
+    text: Bob's private key
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: the receiver decrypts with the receiver''s private key.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 15. Option D is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: placeholder-asymmetric-decrypt
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: exam

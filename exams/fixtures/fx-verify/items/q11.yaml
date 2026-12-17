@@ -1,0 +1,72 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q11
+exam: fx-verify
+number: 11
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    text: 'site-map.csv - f97c5d29941bfb1b2fdab0874906ab82
+
+      visitors.csv - b8a9f715dbb64fd5c56e7783c6820a61
+
+      site-map-copy.csv - f97c5d29941bfb1b2fdab0874906ab82
+
+      exhibits.csv - 35d6d33467aae9a2e3dccb4b6b027878
+
+      exhibits-old.csv - 35d6d33467aae9a2e3dccb4b6b027870'
+stem:
+- type: paragraph
+  text: Which two files show the same digest?
+options:
+  A:
+  - type: paragraph
+    text: site-map.csv and visitors.csv
+  B:
+  - type: paragraph
+    text: visitors.csv and exhibits.csv
+  C:
+  - type: paragraph
+    text: site-map-copy.csv and exhibits.csv
+  D:
+  - type: paragraph
+    text: site-map.csv and site-map-copy.csv
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: the two displayed digests are identical.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 11. Option D is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: placeholder-digest-equality
+  evidence_kind: code
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- code
+verification:
+  kind: computed
+  hook: hashes.displayed-equal
+bank: exam

@@ -1,0 +1,63 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q07
+exam: fx-verify
+number: 7
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'Which address is NOT inside '
+  - code: 203.0.113.16 - 203.0.113.31
+  - '?'
+options:
+  A:
+  - type: paragraph
+    text: 203.0.113.16
+  B:
+  - type: paragraph
+    text: 203.0.113.31
+  C:
+  - type: paragraph
+    text: 203.0.113.32
+  D:
+  - type: paragraph
+    text: 203.0.113.20
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: one past the end of the range.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 7. Option C is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: placeholder-range-membership
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: computed
+  hook: addresses.outside-network
+bank: exam

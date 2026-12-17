@@ -1,0 +1,68 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q04
+exam: fx-verify
+number: 4
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.1
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A file is listed as follows.
+- type: code
+  text: -rw-r----- 1 owner staff 120 Jan 1 00:00 notes.txt
+- type: paragraph
+  text:
+  - 'After '
+  - code: chmod u+x,g+w,o=r notes.txt
+  - ', which permission string does the file show?'
+options:
+  A:
+  - type: paragraph
+    text: rwxrwxr--
+  B:
+  - type: paragraph
+    text: rw-rw-r--
+  C:
+  - type: paragraph
+    text: rwxrw-r--
+  D:
+  - type: paragraph
+    text: rwxr--r--
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: owner gains x, group gains w and others are set to r.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 4. Option C is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: translate
+  concept: placeholder-symbolic-chmod
+  evidence_kind: code
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- code
+verification:
+  kind: computed
+  hook: permissions.chmod-result
+bank: exam
