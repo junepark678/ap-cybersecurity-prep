@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
+import { annotationsFor } from '../../annotations';
 import { SplitPanes } from '../../components';
 import { choiceCommand, type OptionId, type QuestionPackage } from '../../engine';
 import { Blocks } from '../../render';
 import { useDispatch, useEngine, useEngineState } from '../../shell/hooks';
 import { t, text } from '../../text/catalogue';
-import { questionModel, type QuestionModel, type StimulusView } from './model';
+import { questionModel, stimulusKey, type QuestionModel, type StimulusView } from './model';
 import { QuestionPane } from './QuestionPane';
 
 /** The nearest ancestor that scrolls vertically: the frame's content band, or a pane of the split layout. */
@@ -21,11 +22,11 @@ function scroller(element: HTMLElement): HTMLElement | null {
  * stimulus title, then its blocks; an inline stimulus has its blocks alone. It is centred in the pane at the width
  * rule of the question column (DEC-38), and the blocks keep the stimulus's own scope (DEC-51).
  */
-export function StimulusColumn({ stimulus, exam }: { stimulus: StimulusView; exam: string }) {
+export function StimulusColumn({ stimulus, exam, annotations }: { stimulus: StimulusView; exam: string; annotations: ReturnType<typeof annotationsFor> }) {
   return <div class="StimulusColumn" data-stimulus={stimulus.scope}>
     {stimulus.set ? <p class="StimulusColumn__label">{t('setLabel', { first: stimulus.set.first, last: stimulus.set.last })}</p> : null}
     {stimulus.title ? <h2 class="StimulusColumn__title">{stimulus.title}</h2> : null}
-    <Blocks blocks={stimulus.blocks} scope={stimulus.scope} exam={exam} class="StimulusColumn__blocks" />
+    <Blocks blocks={stimulus.blocks} scope={stimulus.scope} annotations={annotations} exam={exam} class="StimulusColumn__blocks" />
   </div>;
 }
 
@@ -60,7 +61,7 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
     const attempt = engine.getState().attempt;
     if (attempt) dispatch(choiceCommand(attempt, number, option));
   };
-  const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected}
+  const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected} annotations={model.annotations}
     marked={model.marked} eliminatorMode={model.eliminatorMode} stimulus={stacked} onChoose={choose}
     onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }} />;
   if (model.layout === 'split' && model.stimulus) {
@@ -69,7 +70,7 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
       leftKey={stimulus.scope} rightKey={String(model.index)} id="question-split"
       leftLabel={stimulus.set ? t('setLabel', { first: stimulus.set.first, last: stimulus.set.last }) : text.stimulusPane}
       rightLabel={text.questionArea}
-      left={<StimulusColumn stimulus={stimulus} exam={model.exam} />}
+      left={<StimulusColumn stimulus={stimulus} exam={model.exam} annotations={annotationsFor(model.annotations, stimulusKey(model.question))} />}
       right={<div class="QuestionColumn QuestionColumn--split">{pane(null)}</div>} />;
   }
   return <div class="QuestionColumn" ref={column} key={model.index}>{pane(model.stimulus)}</div>;

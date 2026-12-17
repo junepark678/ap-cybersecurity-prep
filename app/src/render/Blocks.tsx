@@ -7,7 +7,8 @@
 import type { CSSProperties, JSX } from 'preact';
 import type { BlockKind, ContentBlock } from '../content/types';
 import { t, text } from '../text/catalogue';
-import { BLOCK_ATTRIBUTE, OFFSET_ATTRIBUTE, SCOPE_ATTRIBUTE } from './dom-contract';
+import { ANNOTATIONS_ATTRIBUTE, BLOCK_ATTRIBUTE, SCOPE_ATTRIBUTE, type AnnotationLayer } from './dom-contract';
+import { paintHighlights, runProps } from './highlights';
 import { figureUrl, planBlocks, type PlannedBlock, type PlannedByKind, type PlannedFlow, type Run } from './plan';
 import './Blocks.css';
 
@@ -22,7 +23,6 @@ interface Context {
 }
 type RendererProps<K extends BlockKind> = { block: PlannedByKind[K]; context: Context };
 
-const runAttributes = (run: Run) => ({ [OFFSET_ATTRIBUTE]: run.start });
 const blockAttributes = (block: PlannedBlock) => ({ [BLOCK_ATTRIBUTE]: block.path });
 const elementId = (context: Context, block: PlannedBlock, part: string) => `${context.scope}--b${block.path}--${part}`;
 // Fixed attribute values, held in constants so the text-catalogue lint rule sees that they are not words shown.
@@ -32,9 +32,9 @@ const ROW_HEADER = 'row';
 /** Inline runs: plain text, emphasis and inline code chips, each one element holding one text node. */
 function Runs({ runs }: { runs: Run[] }) {
   return <>{runs.map((run) => {
-    if (run.kind === 'em') return <em class="Blocks__em" key={run.start} {...runAttributes(run)}>{run.text}</em>;
-    if (run.kind === 'code') return <code class="Blocks__chip" key={run.start} {...runAttributes(run)}>{run.text}</code>;
-    return <span class="Blocks__text" key={run.start} {...runAttributes(run)}>{run.text}</span>;
+    if (run.kind === 'em') return <em class="Blocks__em" key={run.start} {...runProps(run)} />;
+    if (run.kind === 'code') return <code class="Blocks__chip" key={run.start} {...runProps(run)} />;
+    return <span class="Blocks__text" key={run.start} {...runProps(run)} />;
   })}</>;
 }
 
@@ -55,7 +55,7 @@ function ListBlock({ block }: RendererProps<'list'>) {
 /** Code and terminal output: preformatted in the code face, wrapping inside the pane (DEC-06, DEC-41). */
 function CodeBlock({ block }: RendererProps<'code'>) {
   return <pre class={`Code Code--${block.variant}`} data-lang={block.lang} {...blockAttributes(block)}>
-    <code class="Code__text" {...runAttributes(block.text)}>{block.text.text}</code>
+    <code class="Code__text" {...runProps(block.text)} />
   </pre>;
 }
 
@@ -71,7 +71,7 @@ function LogBlock({ block, context }: RendererProps<'log'>) {
     <div class="Log__rows" role="list" style={gutter} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockLog}>
       {block.rows.map((row) => <div class="Log__row" role="listitem" key={row.text.start}>
         <span class="Log__n" data-n={row.n} />
-        <code class="Log__text" {...runAttributes(row.text)}>{row.text.text}</code>
+        <code class="Log__text" {...runProps(row.text)} />
       </div>)}
     </div>
   </figure>;
@@ -120,8 +120,8 @@ function FlowBody({ blocks, context }: { blocks: PlannedFlow[]; context: Context
 function MessageBlock({ block, context }: RendererProps<'message'>) {
   return <article class="Message" {...blockAttributes(block)}>
     <dl class="Message__headers">{block.headers.map((header) => <div class="Message__header" key={header.name.start}>
-      <dt class="Message__name" {...runAttributes(header.name)}>{header.name.text}</dt>
-      <dd class="Message__value" {...runAttributes(header.value)}>{header.value.text}</dd>
+      <dt class="Message__name" {...runProps(header.name)} />
+      <dd class="Message__value" {...runProps(header.value)} />
     </div>)}</dl>
     <div class="Message__body"><FlowBody blocks={block.body} context={context} /></div>
   </article>;
@@ -131,7 +131,7 @@ function MessageBlock({ block, context }: RendererProps<'message'>) {
 function ExcerptBlock({ block, context }: RendererProps<'excerpt'>) {
   const titleId = elementId(context, block, 'title');
   return <section class="Excerpt" aria-labelledby={titleId} {...blockAttributes(block)}>
-    <p class="Excerpt__title" id={titleId} {...runAttributes(block.title)}>{block.title.text}</p>
+    <p class="Excerpt__title" id={titleId} {...runProps(block.title)} />
     <div class="Excerpt__body"><FlowBody blocks={block.body} context={context} /></div>
   </section>;
 }
@@ -155,10 +155,12 @@ function BlockView({ block, context }: { block: PlannedBlock; context: Context }
 
 export interface BlocksProps {
   blocks: readonly ContentBlock[];
-  /** Unique on the page; annotations are scoped to it (DEC-51). */
+  /** Unique on the page, even for views sharing an annotation key (DEC-51). */
   scope: string;
   /** The exam the blocks belong to, for figure files. */
   exam: string;
+  /** Omit for directions, explanations and other read-only content. */
+  annotations?: AnnotationLayer;
   variant?: BlocksVariant;
   class?: string;
 }
@@ -167,9 +169,11 @@ export interface BlocksProps {
  * One scope of content. Its text and offsets are those of `planBlocks(blocks)`. Planning is a single pass over the
  * blocks, so it is simply redone on each render; Preact's diff keeps the DOM, and with it any selection, in place.
  */
-export function Blocks({ blocks, scope, exam, variant = 'stem', class: extra }: BlocksProps) {
+export function Blocks({ blocks, scope, exam, annotations, variant = 'stem', class: extra }: BlocksProps) {
   const context: Context = { scope, exam };
-  return <div class={`Blocks Blocks--${variant}${extra ? ` ${extra}` : ''}`} {...{ [SCOPE_ATTRIBUTE]: scope }}>
-    {planBlocks(blocks).map((block) => <BlockView key={block.path} block={block} context={context} />)}
+  const plan = planBlocks(blocks);
+  if (annotations?.records.length) paintHighlights(plan, annotations);
+  return <div class={`Blocks Blocks--${variant}${extra ? ` ${extra}` : ''}`} {...{ [SCOPE_ATTRIBUTE]: scope, [ANNOTATIONS_ATTRIBUTE]: annotations?.scope }}>
+    {plan.map((block) => <BlockView key={block.path} block={block} context={context} />)}
   </div>;
 }

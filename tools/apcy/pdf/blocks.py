@@ -34,10 +34,11 @@ def text(value: Inline) -> list[Record]:
 
 
 class Document:
-    def __init__(self, title: str, section: str, heading: str, summary: str):
+    def __init__(self, title: str, section: str, heading: str = "", summary: str = ""):
         self.inlines: list[Record] = []
         self.line(r"\folio{", text(title), "}{", text(section), "}")
-        self.line(r"\heading{", text(heading), "}{", text(summary), "}")
+        if heading:
+            self.line(r"\heading{", text(heading), "}{", text(summary), "}")
 
     def line(self, *parts: str | list[Record]) -> None:
         for part in (*parts, "\n"):
@@ -61,22 +62,26 @@ class Document:
 
         data = [header, *rows]
         weights = [2 + min(36, max(map(width, column))) for column in zip(*data, strict=True)]
+        self.grid_rows(weights, ([text(cell) for cell in row] for row in data))
+
+    def grid_rows(self, weights: list[int], rows: Iterable[list[list[Record]]]) -> None:
+        """Lay out a table of Pandoc inlines, including any links or emphasis in a cell."""
         columns = "".join(f"L{{{weight / sum(weights):.6f}}}" for weight in weights)
         self.line(r"\begin{grid}{" + columns + "}")
-        for index, row in enumerate(data):
+        for index, row in enumerate(rows):
             if index % 2 == 0:
                 self.line(r"\rowcolor{wash}")
             for column, cell in enumerate(row):
-                self.line("&" if column else "", r"\bfseries " if not index else "", text(cell))
+                self.line("&" if column else "", r"\bfseries " if not index else "", cell)
             self.line(r"\\" + (r"\midrule" if not index else ""))
         self.line(r"\end{grid}")
 
-    def literal(self, line: str, label: str = "") -> None:
+    def literal(self, line: str, label: str = "", *, cells: int = 76) -> None:
         # Source Code Pro at 9 pt, 5.4 pt per cell. Even on A4, 76 cells leave
         # room for the 31 pt number gutter and a right inset. Keep spaces literal.
         line = line.expandtabs(4)
-        for offset in range(0, max(1, len(line)), 76):
-            span = line[offset : offset + 76]
+        for offset in range(0, max(1, len(line)), cells):
+            span = line[offset : offset + cells]
             content = "".join(
                 rf"\char{ord(char)}{{}}" if char in r" \{}$%&#_^~" else char for char in span
             )

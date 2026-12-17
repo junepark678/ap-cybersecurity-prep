@@ -1,11 +1,23 @@
 \documentclass[11pt,$paper$paper]{article}
+$if(compact)$
+\usepackage[margin=11mm,top=16mm,bottom=16mm,headheight=14pt,headsep=6pt,footskip=21pt]{geometry}
+$else$
 \usepackage[margin=19mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=29pt]{geometry}
+$endif$
 \usepackage{fontspec,graphicx,fancyhdr,booktabs,tikz}
 \usepackage{colortbl}
 \defaultfontfeatures{Path=fonts/,Extension=.otf,RawFeature={-liga;-tlig}}
 \setmainfont{SourceSerif4}[UprightFont=*-Regular,ItalicFont=*-RegularIt,BoldFont=*-Semibold]
 \setsansfont{SourceSans3}[UprightFont=*-Regular,BoldFont=*-Bold]
+$if(study)$
+% Answer keys emphasize code with the accent ink. Only the regular mono face is vendored.
+\setmonofont{SourceCodePro-Regular}[Scale=0.92,BoldFont=SourceCodePro-Regular,BoldFeatures={Color=006961}]
+% Source Serif lacks the bidirectional arrow used in rule swaps.
+\catcode"2194=\active
+\def↔{{\sffamily\char"2194}}
+$else$
 \setmonofont{SourceCodePro-Regular}[Scale=0.92]
+$endif$
 \pdfvariable suppressoptionalinfo 767
 \pdfextension info {/Author (Practice) /Creator (Practice) /Producer (Practice)}
 \definecolor{ink}{HTML}{182E42}
@@ -69,14 +81,17 @@
   \par\hangindent=22pt\noindent\makebox[22pt][l]{\kern4pt\labeltext{#1}}\ignorespaces}
 \newcommand{\capline}[2]{\par\vskip2pt\labeltext{#1}\quad{\sffamily #2}\par\nobreak\vskip3pt}
 \newcommand{\literalbreak}{\discretionary{}{\hbox{\labeltext{→}\kern3pt}}{}}
+\newcommand{\literalfont}{\fontsize{9}{12}\selectfont}
+\newcommand{\gutter}{23pt}
 \newcommand{\literal}[2]{%
   \par\nointerlineskip\begingroup\parskip=0pt\fboxsep=0pt
   \colorbox{wash}{\hbox to \linewidth{%
-    \makebox[23pt][r]{\sffamily\bfseries\footnotesize\color{accent}#1}\kern8pt
-    \ttfamily\fontsize{9}{12}\selectfont\strut #2\hfil}}\par\endgroup}
+    \makebox[\gutter][r]{\sffamily\bfseries\footnotesize\color{accent}#1}\kern8pt
+    \ttfamily\literalfont\strut #2\hfil}}\par\endgroup}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep\relax}}
+\newcommand{\gridfont}{\small\renewcommand{\arraystretch}{1.21}}
 \newenvironment{grid}[1]{%
-  \par\begingroup\sffamily\small\renewcommand{\arraystretch}{1.21}\arrayrulecolor{line}%
+  \par\begingroup\sffamily\gridfont\arrayrulecolor{line}%
   \begin{tabular}{#1}\toprule}
   {\bottomrule\end{tabular}\par\endgroup\vskip3pt}
 \newcommand{\bubble}[1]{%
@@ -86,5 +101,51 @@
   {\color{line}\cleaders\vbox to 23pt{\vfil\hrule width \linewidth height .45pt}\vfill\kern0pt}}
 \begin{document}
 \color{ink}\raggedright\raggedbottom
+$if(study)$
+\newcommand{\studytitle}{\fontsize{22}{25}\selectfont\bfseries}
+\newcommand{\studysection}{\sffamily\Large\bfseries\color{accent}}
+\newcommand{\studylesson}{\sffamily\large\bfseries}
+\newcommand{\coverage}{\sffamily\mdseries\footnotesize\color{muted}}
+\newcommand{\studyspace}{7pt}
+\newcommand{\studyanchor}[1]{\pdfextension dest name{#1} xyz}
+\newcommand{\studylink}[2]{\leavevmode\begingroup\color{accent}%
+  \pdfextension startlink attr{/Border [0 0 0]} user{/Subtype /Link /A <<#1>>}%
+  #2\pdfextension endlink\endgroup}
+\newcommand{\studyhead}[4]{%
+  \par\addvspace{\studyspace}\nointerlineskip
+  \vbox{\studyanchor{#1}#2#3\if\relax\detokenize{#4}\relax\else\tagsep\coverage #4\fi\par}\nobreak}
+\newcommand{\tagsep}{\par\nobreak}
+\newcommand{\tickbox}{\begingroup\color{accent}\fboxsep=0pt\fbox{\rule{0pt}{9pt}\kern9pt}\endgroup}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\gutter}{7pt}
+$if(procedural)$
+\renewcommand{\studysection}{\sffamily\large\bfseries\color{accent}}
+\renewcommand{\studyspace}{3pt}
+$endif$
+$if(compact)$
+\renewcommand{\studytitle}{\fontsize{16}{18}\selectfont\bfseries}
+\renewcommand{\studysection}{\sffamily\fontsize{11}{12}\selectfont\bfseries\color{accent}}
+\renewcommand{\studylesson}{\sffamily\fontsize{9}{10}\selectfont\bfseries}
+\renewcommand{\coverage}{\sffamily\mdseries\fontsize{7}{8}\selectfont\color{muted}}
+\renewcommand{\literalfont}{\fontsize{7}{8}\selectfont}
+$if(dense)$
+\renewcommand{\tagsep}{\quad}
+\renewcommand{\studyspace}{2pt}
+\renewcommand{\gridfont}{\fontsize{8}{8.5}\selectfont}
+\renewcommand{\choice}[1]{\par\hangindent=11pt\makebox[11pt][l]{\color{accent}#1}\ignorespaces}
+\sffamily
+\ifdim\paperheight<810pt % Letter has less vertical space than A4.
+  \setlength{\parskip}{.5pt}\fontsize{7.7}{8.5}\selectfont
+\else
+  \setlength{\parskip}{.6pt}\fontsize{8}{9}\selectfont
+\fi
+$else$
+\renewcommand{\studyspace}{3pt}
+\setlength{\parskip}{1pt}
+\renewcommand{\gridfont}{\fontsize{8}{9}\selectfont}
+\fontsize{8.5}{9.5}\selectfont
+$endif$
+$endif$
+$endif$
 $body$
 \end{document}

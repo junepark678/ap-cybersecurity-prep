@@ -1,3 +1,4 @@
+import { annotationScope, type AnnotationStore } from '../../annotations';
 import type { EngineState, OptionId, QuestionPackage } from '../../engine';
 import type { ContentBlock } from '../../content/types';
 import { ratioOf } from '../../components/split';
@@ -27,6 +28,11 @@ export interface SetSpan { first: number; last: number }
  */
 export interface StimulusView { scope: string; blocks: readonly ContentBlock[]; title: string | null; set: SetSpan | null }
 
+export function stimulusKey(question: Question) {
+  return question.stimulus && 'ref' in question.stimulus
+    ? annotationScope.stimulus(question.stimulus.ref) : annotationScope.inlineStimulus(question.number);
+}
+
 /**
  * What the question view (#78, #79) shows for the open Section I question, read from the engine state alone. Every
  * change it asks for goes back to the engine as a command; the view keeps no answer of its own.
@@ -36,6 +42,7 @@ export interface QuestionModel {
   /** Zero-based position in the section, which keys the question pane so each question opens fresh. */
   index: number;
   question: Question;
+  annotations: AnnotationStore;
   /** The stored answer, or null for a blank (DEC-33). */
   selected: OptionId | null;
   /** Mark for Review (UI-QBAR-04); its navigator and review states belong to B2.2 and B1.5. */
@@ -82,6 +89,7 @@ export function questionModel(state: Readonly<EngineState>, questions: QuestionP
     exam: questions.exam,
     index: phase.index,
     question,
+    annotations: attempt.annotations,
     selected: answer?.selected ?? null,
     marked: answer?.marked ?? false,
     eliminatorMode: attempt.prefs.eliminatorMode,
