@@ -7,6 +7,17 @@ export const text = {
   fixtureNote: 'Development fixtures',
   close: 'Close',
 
+  attemptInvalid: 'This file does not contain a readable practice attempt.',
+  attemptVersion: 'This version of the attempt file is unsupported.',
+  attemptUnknownExam: 'Load the exam for this attempt before importing it.',
+  attemptExamChanged: 'This attempt belongs to a different version of the exam.',
+  attemptRevision: 'This file does not have a newer revision than the saved attempt.',
+  attemptLocked: 'Import would undo a section lock or other progress.',
+  attemptConflict: 'The saved attempt changed or could not be read. Check it before importing.',
+  attemptInUse: 'Return home before importing an attempt.',
+  attemptConfirm: 'Replace the saved attempt with this file?',
+  attemptBudget: 'Storage is filling up. Export completed attempts for safekeeping.',
+
   // The exam frame (#76): header, footer and the labels a student operates (UI-HEAD, UI-FOOT, DEC-07, DEC-09).
   sectionI: 'Section I',
   smallWindow: 'Enlarge the window or zoom out to see the full exam.',

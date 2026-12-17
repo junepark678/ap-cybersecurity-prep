@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { questionPackage, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { EPOCH, questionPackage, recordKey, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { LAYOUT_VIEWPORTS, REQUIRED_VIEWPORTS, VIEWPORTS } from './viewports.ts';
 import { SEPARATOR } from '../src/styles/tokens.ts';
 import { text } from '../src/text/catalogue.ts';
@@ -54,6 +54,23 @@ async function openFrame(page: Page, appUrl: string, viewport: Viewport, sitting
   expect(await page.evaluate(() => [window.innerWidth, window.innerHeight, window.devicePixelRatio])).toEqual([viewport.width, viewport.height, 1]);
   return frame(page);
 }
+
+test('page hide saves the current clock once and page show reconciles without another write', async ({ page, appUrl }) => {
+  const f = await openFrame(page, appUrl, SHELL);
+  await page.clock.setFixedTime(EPOCH + 3000);
+  const revisions = await page.evaluate(key => {
+    const revision = () => JSON.parse(localStorage.getItem(key)!).revision ?? 0;
+    const before = revision();
+    window.dispatchEvent(new Event('pagehide'));
+    return [before, revision()];
+  }, recordKey('e2e-frame'));
+  expect(revisions[1]).toBe(revisions[0] + 1);
+  expect((await storedRecord(page))?.attempt?.lastObservedNow).toBe(EPOCH + 3000);
+  await page.clock.setFixedTime(EPOCH + 5000);
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  await expect(f.timer).toHaveText(`${questionPackage().section1.minutes - 1}:55`);
+  expect((await storedRecord(page))?.attempt?.lastObservedNow).toBe(EPOCH + 3000);
+});
 
 const css = (locator: Locator, property: string) => locator.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
 const centreX = (box: Box) => box.x + box.width / 2;
