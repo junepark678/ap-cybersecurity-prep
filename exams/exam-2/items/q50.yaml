@@ -42,7 +42,7 @@ option_evidence:
   D: This plan keeps a read history and promptly alerts on external transfers regardless of
     approval.
 misconception_tags:
-- alert-instead-of-record
+- alerts-on-routine-reads
 - authorized-transfer-exception
 - delayed-review
 explanation:
