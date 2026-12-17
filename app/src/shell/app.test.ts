@@ -27,8 +27,8 @@ const render = (value: unknown) => App({ catalogue: value }) as VNode<Json>;
 const words = (value: unknown): string[] => { const out: string[] = []; walk(render(value), (node) => { if (typeof node === 'string') out.push(node); }); return out; };
 
 describe('the first screen', () => {
-  it('lists the fixtures with their question counts, in catalogue order', () => {
-    expect(words(catalogue([full, mini]))).toEqual([text.fixtureNote, text.heading, mini.title, '8 questions', full.title, '60 questions']);
+  it('draws nothing for a usable catalogue, which opens home instead (#90)', () => {
+    expect(render(catalogue([full, mini]))).toBeNull();
   });
 
   it('shows a plain failure when no catalogue was registered', () => {
@@ -60,16 +60,16 @@ describe('the first screen', () => {
     expect(alert).toBe(text.loadError);
   });
 
-  it('draws exam titles as text, never as markup', () => {
+  it('draws the problem as text, never as markup', () => {
     const hostile = '<img src=x onerror=alert(1)>';
-    const tree = render(catalogue([{ ...mini, title: hostile }]));
+    const tree = render(catalogue([{ ...mini, id: hostile }]));
     const sinks: string[] = [];
-    let titled = false;
+    const shown: string[] = [];
     walk(tree, (node) => {
-      if (typeof node === 'string') { if (node === hostile) titled = true; return; }
+      if (typeof node === 'string') { shown.push(node); return; }
       for (const prop of Object.keys(node.props ?? {})) if (/^(dangerouslySetInnerHTML|innerHTML|outerHTML|srcdoc|href|src)$/i.test(prop) || /^on/i.test(prop)) sinks.push(prop);
     });
-    expect(titled).toBe(true); // the title is a child string, which Preact draws as a text node
+    expect(shown).toEqual([text.heading, text.loadError, 'The exam catalogue is invalid at exams[0].id: the value is not in the expected format.']);
     expect(sinks).toEqual([]);
   });
 });

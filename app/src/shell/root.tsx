@@ -1,13 +1,21 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Command, Engine, QuestionPackage } from '../engine';
-import { readCatalogue } from '../content/exam-catalogue';
+import { formTitle, readCatalogue } from '../content/exam-catalogue';
+import type { CatalogueEntry } from '../content/types';
 import { questionModel, QuestionScreen } from '../screens/question';
 import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
-import { text } from '../text/catalogue';
+import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
+import { InterimScreen } from '../screens/interim';
+import { SetupScreen } from '../screens/setup';
+import { ReadOnlyNotice } from '../screens/window';
+import { t, text } from '../text/catalogue';
 import { App } from './app';
 import { EngineContext, useDispatch, useEngine, useEngineState } from './hooks';
-import { openSitting, type Sitting } from './session';
+import { createWindowSession, type AttemptIdentity, type WindowSession } from './session';
 import { startTicker } from './ticker';
+
+/** Home's countdowns move once a second; the engine's own 250 ms ticker drives the sitting. */
+const HOME_TICK_MS = 1000;
 
 /**
  * The timer shortcut (UI-KEY-05, UI-TIMER-22) while a framed screen is drawn: the engine decides what it does from
@@ -61,58 +69,169 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
 }
 
 /**
- * The phase-to-screen switch for an open sitting. Each section's working screens and review page sit in the exam
- * frame (#76) with the section timer (#82). Section I questions use the question pane (#78).
- * Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
+ * Every phase of an open sitting (ADR 0001 section 2). Each section's working screens and review page sit in the exam
+ * frame (#76) with the section timer (#82); Section I questions use the question pane (#78) and the split layout
+ * (#79). The section intro, the break, completion and results are stand-ins (#90) until their own issues replace them
+ * here. The component stays mounted across those phases, so the time-up hand-off can hold the ended frame while the
+ * engine has already moved on, and a polite live region, always present, says the time-up message. A superseded
+ * window shows the read-only notice over whatever is drawn (B0.6).
  */
-export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
+export function SittingScreen({ questions, session }: { questions: QuestionPackage; session: WindowSession }) {
   const engine = useEngine();
+  const phase = useEngineState(state => state.phase);
   const model = useEngineState(state => frameModel(state, questions));
   const split = useEngineState(state => questionModel(state, questions)?.layout === 'split');
+  const readOnly = useEngineState(state => state.readOnly);
   const dispatch = useDispatch();
   const ended = useTimeUp(engine, model);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
-  // Mount the live region empty before inserting a newly due warning.
-  const [deferWarning, setDeferWarning] = useState(warningOnRestore);
+  // Mount the live region empty before inserting a warning the resume itself made due (DEC-24).
+  const [deferWarning, setDeferWarning] = useState(() => session.takeRestoreWarning());
   useEffect(() => { if (deferWarning) setDeferWarning(false); }, [deferWarning]);
   const visible = deferWarning && model?.timer?.noticeOpen
     ? { ...model, timer: { ...model.timer, noticeOpen: false } } : model;
   useTimerShortcut(engine, questions, !!model && !ended);
   const onCommand = (command: Command) => { dispatch(command); };
+  const notice = readOnly && !ended ? <ReadOnlyNotice onContinue={() => session.continueHere().ok} /> : undefined;
   const screen = ended ? <TimeUp model={ended} />
-    : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
+    : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand} overlay={notice}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}>
       {visible.position ? <QuestionScreen questions={questions} /> : null}
     </ExamFrame>
-    : <main class="Pending"><p>{text.screenPending}</p></main>;
+    : <InterimScreen phase={phase} onCommand={onCommand} notice={notice} />;
   return <>
     <div class="SittingScreen__announcer" role="status">{ended ? timeUpMessage(ended) : null}</div>
     {screen}
   </>;
 }
 
+/** Redraws on storage, package and save changes, which the engine's state does not carry. */
+function useSessionVersion(session: WindowSession): number {
+  const [version, setVersion] = useState(0);
+  useEffect(() => session.subscribe(() => setVersion(value => value + 1)), [session]);
+  return version;
+}
+
+const resumeReasons: Partial<Record<string, keyof typeof text>> = { readOnly: 'openReadOnly', sectionLocked: 'openLocked', wrongPhase: 'openChanged' };
+
+/** Home (S0): the history from the storage binding, the exam cards, and every action home offers. */
+function Home({ session }: { session: WindowSession }) {
+  const version = useSessionVersion(session);
+  const [now, setNow] = useState(() => Date.now());
+  const [notice, setNotice] = useState<HomeNotice | null>(null);
+  const [loadingExam, setLoadingExam] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [focus, setFocus] = useState<HomeFocus>(() => session.returnFocus());
+  useEffect(() => {
+    const handle = setInterval(() => setNow(Date.now()), HOME_TICK_MS);
+    return () => clearInterval(handle);
+  }, []);
+  const entries = useMemo(() => session.attempts(), [session, version]);
+  const model = useMemo(() => homeModel({
+    exams: session.exams, entries, packages: id => session.questions(id), failedExams: new Set(session.examErrors.keys()), now: Math.max(now, Date.now())
+  }), [session, entries, now]);
+  const usage = useMemo(() => session.saves.usage(), [session, version]);
+  const examErrors = Object.fromEntries([...session.examErrors].map(([id, detail]) => [id, t('examLoadFailed', { detail })]));
+  /** The exam build Home showed for a row, so Resume and Results open that record and no other. */
+  const identity = (id: string): AttemptIdentity | undefined => {
+    const attempt = entries.find(entry => entry.id === id)?.snapshot?.attempt;
+    return attempt && { examId: attempt.examId, examHash: attempt.examHash };
+  };
+
+  function choose(examId: string) {
+    const exam = session.entry(examId);
+    if (!exam) return;
+    setNotice(null);
+    setLoadingExam(examId);
+    session.ensureQuestions(exam).then(
+      () => { setLoadingExam(null); session.engine.dispatch({ type: 'openSetup', examId }); },
+      () => setLoadingExam(null));
+  }
+  function resume(id: string) {
+    setNotice(null);
+    const expected = identity(id);
+    const result = expected ? session.resume(id, expected) : { ok: false as const, reason: 'invalidPayload' as const };
+    if (result.ok) return;
+    const reason = text[resumeReasons[result.reason] ?? 'openInvalid'];
+    setNotice({ tone: 'error', text: t('openFailed', { reason }), retry: () => resume(id) });
+    setFocus({ kind: 'attempt', id });
+  }
+  function results(id: string) {
+    setNotice(null);
+    setBusy(true);
+    void session.openResults(id, identity(id)).then(outcome => {
+      setBusy(false);
+      if (outcome.ok) return;
+      setNotice({ tone: 'error', text: t('resultsFailed', { detail: outcome.detail }), retry: () => results(id) });
+      setFocus({ kind: 'attempt', id });
+    });
+  }
+  async function importFile(file: File): Promise<ImportOutcome> {
+    let json: string;
+    try { json = await file.text(); } catch { return { kind: 'error', message: text.importUnreadableFile }; }
+    return session.importAttempt(json);
+  }
+
+  return <HomeScreen model={model} storageAvailable={session.storageAvailable}
+    saveFailed={session.saveStatus() === 'failed'}
+    budgetWarning={!!usage && (usage.overBudget || usage.largeAttempts.length > 0)}
+    notice={notice} loadingExam={loadingExam} examErrors={examErrors} busy={busy} focus={focus}
+    onChoose={choose} onResume={resume} onResults={results}
+    onExport={id => session.exportAttempt(id)} onDelete={id => session.deleteAttempt(id)}
+    onImport={importFile} onRetrySave={() => session.saves.flush()} />;
+}
+
+/** Setup (S1) for the exam the engine opened it for. */
+function Setup({ session, examId }: { session: WindowSession; examId: string }) {
+  useSessionVersion(session);
+  const exam = session.entry(examId);
+  const pack = session.questions(examId);
+  const dispatch = useDispatch();
+  if (!exam || !pack) return <main class="Pending"><p>{text.screenPending}</p></main>;
+  const running = homeModel({ exams: [exam], entries: session.attempts(), packages: id => session.questions(id), now: Date.now() })
+    .unfinished.some(row => row.examId === examId && row.clockRunning);
+  return <SetupScreen title={formTitle(exam)} pack={pack} storageAvailable={session.storageAvailable} earlierRunning={running}
+    onBack={() => dispatch({ type: 'cancelSetup' })}
+    onBegin={(studentName, options) => dispatch({ type: 'startAttempt', studentName, options })} />;
+}
+
 /**
- * The page root. It shows the catalogue screen and, if storage holds a sitting this build can draw, reopens it and
- * runs the ticker for as long as it is open.
+ * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; every phase of an open attempt is the
+ * sitting's, which draws the frame or a stand-in for it.
+ */
+function Screens({ session }: { session: WindowSession }) {
+  const phase = useEngineState(state => state.phase);
+  const examId = useEngineState(state => state.attempt?.examId ?? null);
+  const attemptId = useEngineState(state => state.attempt?.id ?? null);
+  const readOnly = useEngineState(state => state.readOnly);
+  const dispatch = useDispatch();
+  const questions = examId === null ? undefined : session.questions(examId);
+  if (phase.kind === 'home') return <Home session={session} />;
+  if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
+  if (questions) {
+    return <SittingScreen key={attemptId} questions={questions} session={session} />;
+  }
+  return <InterimScreen phase={phase} onCommand={(command: Command) => { dispatch(command); }}
+    notice={readOnly ? <ReadOnlyNotice onContinue={() => session.continueHere().ok} /> : undefined} />;
+}
+
+/** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
+function Window({ exams }: { exams: CatalogueEntry[] }) {
+  const [session] = useState(() => createWindowSession(exams));
+  useEffect(() => {
+    const stop = startTicker(session.engine);
+    void session.prepare();
+    return () => { stop(); session.dispose(); };
+  }, [session]);
+  return <EngineContext.Provider value={session.engine}><Screens session={session} /></EngineContext.Provider>;
+}
+
+/**
+ * The page root. A catalogue that cannot be used ends in a sentence on screen; otherwise the window opens on home,
+ * and nothing reopens until the student chooses Resume (DEC-29).
  */
 export function Root({ catalogue }: { catalogue: unknown }) {
-  const [sitting, setSitting] = useState<Sitting | null>(null);
-  useEffect(() => {
-    const reading = readCatalogue(catalogue);
-    if (!reading.ok) return undefined;
-    let live = true;
-    openSitting(reading.exams).then(
-      opened => { if (live) setSitting(opened); else opened?.dispose(); },
-      () => { /* An unreadable package leaves the catalogue screen in place. */ });
-    return () => { live = false; };
-  }, [catalogue]);
-  useEffect(() => {
-    if (!sitting) return undefined;
-    const stop = startTicker(sitting.engine);
-    return () => { stop(); sitting.dispose(); };
-  }, [sitting]);
-  if (!sitting) return <App catalogue={catalogue} />;
-  return <EngineContext.Provider value={sitting.engine}>
-    <SittingScreen questions={sitting.questions} warningOnRestore={sitting.warningOnRestore} />
-  </EngineContext.Provider>;
+  const reading = useMemo(() => catalogue === undefined ? null : readCatalogue(catalogue), [catalogue]);
+  if (!reading?.ok) return <App catalogue={catalogue} />;
+  return <Window exams={reading.exams} />;
 }
