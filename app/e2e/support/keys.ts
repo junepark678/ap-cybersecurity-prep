@@ -37,5 +37,15 @@ export function modifiersOf(chord: KeyChord): Modifier[] {
   return held;
 }
 
+/** Auto-repeat once with the modifiers held, then again with only the command key still down. */
+export async function holdShortcut(page: Page, code: string, modifiers: Modifier[] = ['Control']) {
+  for (const modifier of modifiers) await page.keyboard.down(modifier);
+  await page.keyboard.down(code);
+  await page.keyboard.down(code);
+  for (const modifier of [...modifiers].reverse()) await page.keyboard.up(modifier);
+  await page.keyboard.down(code);
+  await page.keyboard.up(code);
+}
+
 /** The chord as a person would read it, for test titles and messages. */
 export const chordName = (chord: KeyChord): string => [...modifiersOf(chord), chord.code].join('+');

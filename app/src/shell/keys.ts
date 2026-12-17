@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { EDITOR_COMMAND_EVENT, EDITOR_SCOPE_ATTRIBUTE } from '../components';
+import { EDITOR_SHORTCUT_EVENT } from '../editor';
 import { KEY_ACTIONS, type KeyAction, type KeyActionId } from './hooks/keymap.generated';
 
 /**
@@ -17,7 +18,8 @@ import { KEY_ACTIONS, type KeyAction, type KeyActionId } from './hooks/keymap.ge
  * - In a typing field native editing wins: a shortcut runs there only when it opts in (`inEditable`) and its chord
  *   cannot type or edit text: a function key, or Ctrl or Cmd held together with Alt, Option or the other of the two.
  *   Letter chords with one modifier (Ctrl+H, Ctrl+L, Alt+P, Cmd+Shift+V, Ctrl+Shift+1) and unmodified keys never act
- *   in a field. Keys the editor owns (UI-KEY-14 to UI-KEY-18, DEC-63) are never handled here.
+ *   in a field. The editor handles its own commands (UI-KEY-14 to UI-KEY-18, DEC-63) and reports the physical
+ *   key so the same repeat guard works across focus changes.
  * - A key that runs nothing is left alone: its default is prevented only when a shortcut handles it. Zoom keys are never
  *   handled, so the host zooms (DEC-02).
  * - A held chord runs once: its repeats are consumed and do nothing.
@@ -131,8 +133,8 @@ const consume = (event: KeyEventLike) => { event.preventDefault(); event.stopPro
 
 /**
  * A dispatcher over a live list of shortcuts. `keydown` returns whether it handled the event (and then has prevented
- * its default and stopped it); `keyup` does the same for the release of a key it consumed; `cancel` drops an armed
- * prefix, and `release` also forgets a held second key (focus left the window, so its release may never arrive).
+ * its default and stopped it); `keyup` does the same for the release of a key it consumed. Losing focus cancels
+ * the prefix but does not prove a key was released. Only keyup or a fresh press of that key does.
  *
  * The key that follows the prefix is consumed as a physical key: its press, every repeat while it is held, and its
  * release, so a held Escape, Enter or Space never reaches a control, a panel or the line reader after the first press
@@ -142,6 +144,7 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
   let armed = false;
   // A second fallback may start before the previous key is released.
   const held = new Set<string>();
+  const hold = (code: string) => { if (code) held.add(code); };
   /** The shortcuts that may act now: under a modal, only the ones it owns. */
   const inScope = () => {
     if (!environment.modalOpen()) return shortcuts();
@@ -153,8 +156,8 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
   return {
     get armed() { return armed; },
     isHeld(code: string) { return held.has(code); },
+    hold,
     cancel() { armed = false; },
-    release() { armed = false; held.clear(); },
     keyup(event: KeyEventLike): boolean {
       if (!held.delete(event.code)) return false;
       consume(event);
@@ -178,7 +181,7 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
           return true;
         }
         armed = false;
-        if (event.code) held.add(event.code);
+        hold(event.code);
         consume(event);
         const plain = !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
         if (!plain || event.repeat) return true;
@@ -191,7 +194,7 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
         return true;
       }
       if (isPrefix(event)) {
-        held.add(event.code);
+        hold(event.code);
         consume(event);
         if (!event.repeat) armed = true;
         return true;
@@ -201,7 +204,7 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
         if (!chord) continue;
         if (!runnable(shortcut, event.target, chord)) return false;
         // Modifier release can turn the next repeat into ordinary text in a newly focused field.
-        if (event.code) held.add(event.code);
+        hold(event.code);
         consume(event);
         if (!event.repeat) shortcut.run();
         return true;
@@ -272,7 +275,7 @@ export function useShortcuts(shortcuts: readonly Shortcut[], screen: string): vo
   const latest = useRef(shortcuts);
   latest.current = shortcuts;
   const dispatcher = useRef<ReturnType<typeof createKeyDispatcher> | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const keys = createKeyDispatcher(() => latest.current, {
       platform: platformOf(navigator as NavigatorLike),
       modalOpen: () => openModal() !== null,
@@ -283,23 +286,27 @@ export function useShortcuts(shortcuts: readonly Shortcut[], screen: string): vo
     dispatcher.current = keys;
     const onKeyDown = (event: KeyboardEvent) => { keys.keydown(event); };
     const onKeyUp = (event: KeyboardEvent) => { keys.keyup(event); };
-    const onBlur = () => keys.release();
+    // The editor owns the initial command. Its physical key can repeat in a different box or control.
+    const onEditorShortcut = (event: Event) => keys.hold((event as CustomEvent<string>).detail);
     // DEC-64: focus loss cancels, inside the window too: focus moving to another control (a click on Directions,
     // a panel taking focus) drops the armed prefix, so the next key acts where focus now is.
     const onFocusMove = () => keys.cancel();
     window.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('keyup', onKeyUp, true);
-    window.addEventListener('blur', onBlur);
+    window.addEventListener(EDITOR_SHORTCUT_EVENT, onEditorShortcut);
+    window.addEventListener('blur', onFocusMove);
     document.addEventListener('focusin', onFocusMove, true);
     document.addEventListener('focusout', onFocusMove, true);
     return () => {
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('keyup', onKeyUp, true);
-      window.removeEventListener('blur', onBlur);
+      window.removeEventListener(EDITOR_SHORTCUT_EVENT, onEditorShortcut);
+      window.removeEventListener('blur', onFocusMove);
       document.removeEventListener('focusin', onFocusMove, true);
       document.removeEventListener('focusout', onFocusMove, true);
       dispatcher.current = null;
     };
   }, []);
-  useEffect(() => { dispatcher.current?.cancel(); }, [screen]);
+  // Cancel during the transition. A post-paint effect could cancel a new prefix typed at the destination.
+  useLayoutEffect(() => { dispatcher.current?.cancel(); }, [screen]);
 }

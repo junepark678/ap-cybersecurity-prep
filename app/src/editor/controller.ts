@@ -1,6 +1,6 @@
 import { baseKeymap, chainCommands, splitBlockAs, toggleMark } from 'prosemirror-commands';
 import { closeHistory, history, redo, redoDepth, undo, undoDepth } from 'prosemirror-history';
-import { keymap } from 'prosemirror-keymap';
+import { keydownHandler, keymap } from 'prosemirror-keymap';
 import type { MarkType, Node as PMNode, Slice } from 'prosemirror-model';
 import { EditorState, Plugin, TextSelection, type Command, type Transaction } from 'prosemirror-state';
 import { EditorView } from 'prosemirror-view';
@@ -127,6 +127,12 @@ export const SHORTCUTS = {
   symbols: ['Mod-Shift-?', 'Mod-Shift-/'], toolbar: ['Alt-F10']
 } as const;
 
+/** Tell the shell which physical key to guard until release, even if the command moved focus. */
+export const EDITOR_SHORTCUT_EVENT = 'apcy-editor-shortcut';
+
+// Let the base keymap and native editing handle Select All and the clipboard once (DEC-63).
+const nativeShortcut = keydownHandler({ 'Mod-a': () => true, 'Mod-c': () => true, 'Mod-v': () => true, 'Mod-x': () => true });
+
 export function createResponseEditor(host: HTMLElement, options: ResponseEditorOptions = {}): ResponseEditorHandle {
   let editable = options.editable ?? true;
   let clipboardVersion = 0;
@@ -140,8 +146,11 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     for (const key of SHORTCUTS[action]) bindings[key] = (state, dispatch) => editable && formatCommands[action](state, dispatch);
   for (const key of SHORTCUTS.symbols) bindings[key] = (state, dispatch, view) => editable && request('symbols')(state, dispatch, view);
   for (const key of SHORTCUTS.toolbar) bindings[key] = request('toolbar');
-  bindings.Enter = chainCommands(splitKeepingIndent, baseKeymap.Enter);
-  bindings.Backspace = chainCommands(outdentAtStart, baseKeymap.Backspace);
+  const shortcut = keydownHandler(bindings);
+  const editing = keymap({
+    Enter: chainCommands(splitKeepingIndent, baseKeymap.Enter),
+    Backspace: chainCommands(outdentAtStart, baseKeymap.Backspace)
+  });
 
   let refusedThisTick = false;
   const limit = new Plugin({
@@ -173,13 +182,21 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
   const makeState = (doc: PMNode, selection?: ResponseSelection) => EditorState.create({
     doc, schema,
     selection: selection && TextSelection.between(doc.resolve(selection.anchor), doc.resolve(selection.head)),
-    plugins: [history({ depth: 200 }), keymap(bindings), keymap(baseKeymap), limit]
+    plugins: [history({ depth: 200 }), editing, keymap(baseKeymap), limit]
   });
 
   const view: EditorView = new EditorView(host, {
     state: makeState(fromResponseDoc(options.doc), options.selection),
     attributes: () => ({ ...attributes, 'aria-readonly': editable ? 'false' : 'true' }),
     editable: () => editable,
+    handleKeyDown(view, event) {
+      if (event.isComposing || event.keyCode === 229 || event.key === 'Dead' || event.getModifierState('AltGraph')) return false;
+      const handled = shortcut(view, event);
+      if (event.code && (handled || nativeShortcut(view, event))) {
+        view.dom.dispatchEvent(new CustomEvent(EDITOR_SHORTCUT_EVENT, { bubbles: true, detail: event.code }));
+      }
+      return handled;
+    },
     clipboardParser,
     transformPastedHTML: ignoreSliceMetadata,
     clipboardTextParser: (text, $context) => parsePlainText(text, $context),
