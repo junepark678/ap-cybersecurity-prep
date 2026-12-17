@@ -108,6 +108,10 @@ assert perm.chmod(perm.Mode(0o1777), "o=r").octal == "774"  # o= clears the stic
 
 ### hashes
 
+For `hashes.algorithm-of-digest`, give one supported algorithm per option. A length identifies a candidate only within the printed choices. SHA-256 and SHA3-256 both produce 64 hexadecimal characters. The verifier flags the unsupported SHA3-256 choice so that it cannot silently make SHA-256 the unique answer.
+
+For `hashes.real-digest`, name the algorithm in prose and put the exact input in one inline code span. In a question asking for the SHA-256 digest of `md5-sum`, the entire seven-character string is the input. Avoid inputs that are themselves algorithm names, since the verifier reserves those spans for the algorithm.
+
 Digest sizes for MD5, NTHash, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 (the table is `DIGEST_BITS`; the framework index names MD5, SHA-1, SHA-256, SHA-512 and NTHash; add a row when it names another function), real digests of stated inputs, and equality of displayed digests (case ignored, length must agree).
 
 ```python
@@ -174,7 +178,9 @@ assert lg.count_status(web, 404) == 1
 
 ### keys
 
-Which key encrypts and which decrypts in a symmetric or an asymmetric flow (confidentiality, or a signature), and the size of an n-bit keyspace.
+For `keys.which-key`, describe one sender and one receiver, then ask one affirmative question. For example, “Alice sends an encrypted message to Bob. Which key decrypts the message?” Use one key per option, such as `Bob's private key`. Changing capitalization or the apostrophe does not create a different choice.
+
+Ask about one operation when a key pair is involved. The sender signs with their private key and the recipient verifies with the sender's public key. For confidentiality, the sender encrypts with the recipient's public key and the recipient decrypts with their private key. A symmetric question can ask about both encryption and decryption with the shared key. Hybrid scenarios fall outside this recipe.
 
 ```python
 from apcy.verify.helpers import keys as ky
