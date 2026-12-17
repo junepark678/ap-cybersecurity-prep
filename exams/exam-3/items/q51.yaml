@@ -15,8 +15,8 @@ stimulus:
   ref: exam-3-s05
 stem:
 - type: paragraph
-  text: Which observation warrants investigation as a possible evil twin because its advertised name
-    differs from the staff name by a small transposition?
+  text: Which broadcast in the survey warrants investigation as a possible evil twin of the staff
+    network?
 options:
   A:
   - type: paragraph
@@ -37,16 +37,16 @@ option_evidence:
   A: Radio 4 has a different leading word and number.
   B: Radio 1 reverses the digits in the staff name.
   C: Radio 2 shares the number but has a different leading word.
-  D: Radio 3 spells the staff name exactly.
+  D: Technicians confirmed that radio 3 belongs to the staff network.
 misconception_tags:
 - different-word-and-number
 - suffix-match
 - exact-approved-name
 explanation:
 - type: paragraph
-  text: Radio 1 advertises “Rehearsal 62” where staff expect “Rehearsal 26.” That reversal is easy
-    to overlook and merits investigation. The visitor names use a different word, and radio 3 shows
-    no spelling change. The name alone cannot establish intent.
+  text: Radio 1 reverses the digits of “Rehearsal 26” to advertise “Rehearsal 62” instead. That change is easy
+    to overlook and could lure staff to a different network. Lobby and Visitor look quite different
+    from Rehearsal, and technicians confirmed radio 3 as genuine. The survey alone cannot establish intent.
 difficulty: medium
 est_seconds: 50
 calibration_anchor: none
@@ -60,6 +60,6 @@ scenario: highreed-wireless
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: policy.network-lookalike
 bank: exam

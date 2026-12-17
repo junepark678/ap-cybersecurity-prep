@@ -16,38 +16,39 @@ stimulus:
   ref: exam-3-s05
 stem:
 - type: paragraph
-  text: An analyst records a high likelihood of obtaining the information in the scanner report and
-    rates the risk moderate. Which justification fits both entries?
+  text: An analyst records a high likelihood of exploiting the directory weakness and a moderate
+    network risk. Which note explains both entries despite the scanner’s severity rating?
 options:
   A:
   - type: paragraph
-    text: Repeated access exposed private files but left equipment online.
+    text: Visitors can readily identify devices and use the directory to control them.
   B:
   - type: paragraph
-    text: Access rarely succeeded and revealed installed device models.
+    text: Visitors could research devices from the results, but the low severity suggests access is rare.
   C:
   - type: paragraph
-    text: Repeated requests let visitors change settings but left files intact.
+    text: Visitors can easily identify devices, but the exposure poses little risk while services stay online.
   D:
   - type: paragraph
-    text: Repeated access identified equipment without disrupting it.
+    text: Visitors can readily identify devices and use the results to research weaknesses.
 key: D
 option_order: free
 judgment: false
 option_evidence:
-  A: The scanner obtained no files.
-  B: Repeated successful queries support high likelihood.
-  C: The test produced no configuration changes.
-  D: Visitors consistently learned about devices, the limited exposure that warrants a moderate rating.
+  A: Knowing a model number does not give the visitor control over that device.
+  B: Visitors succeeded without signing in. The severity label does not measure how often they succeeded.
+  C: The service stayed online, but identifying equipment can still help an adversary.
+  D: Visitors readily learned which devices were present, giving them a starting point for research.
 misconception_tags:
-- adds-private-records
-- confuses-limited-impact-with-rarity
-- adds-write-impact
+- assumes-control-from-disclosure
+- confuses-severity-with-likelihood
+- equates-availability-with-safety
 explanation:
 - type: paragraph
-  text: Repeated successful queries support the likelihood entry. Learning what equipment is present
-    helps someone study the network, a moderate risk here. The test showed no private file access,
-    changes to settings or interruption. Calling access rare conflicts with the test results.
+  text: Visitors saw model numbers without signing in, so access is easy despite the low scanner
+    rating. The numbers could help someone research weaknesses in those devices. That exposure
+    supports a moderate risk even while the network stays online. The test showed no ability to
+    control the devices.
 difficulty: hard
 est_seconds: 83
 calibration_anchor: none

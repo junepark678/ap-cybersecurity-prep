@@ -60,6 +60,6 @@ scenario: studio-staff-files
 artifacts:
 - terminal
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: permissions.edit-path
 bank: exam
