@@ -20,4 +20,5 @@ from apcy.verify.hooks import (  # noqa: F401
     permissions,
     policy,
     risk,
+    sizes,
 )
