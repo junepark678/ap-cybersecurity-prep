@@ -59,8 +59,8 @@ def test_log_continuations_preserve_fields_and_literal_spacing():
         r"\literal{7}{" + "x" * 64 + r"\char32{}}",
         r"\literal{→}{from\char32{}192.0.2.1\char32{}port\char32{}41320}",
         r"\literal{}{" + "a" * 78 + "}",
-        r"\literal{8}{" + "b" * 86 + "}",
-        r"\literal{→}{bbbb}",
+        r"\literal{8}{" + "b" * 88 + "}",
+        r"\literal{→}{bb}",
         r"\literal{}{}",
     ]
 

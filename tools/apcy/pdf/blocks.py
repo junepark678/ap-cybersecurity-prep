@@ -76,9 +76,9 @@ class Document:
             self.line(r"\\" + (r"\midrule" if not index else ""))
         self.line(r"\end{grid}")
 
-    def literal(self, line: str, label: str = "", *, cells: int = 86) -> None:
+    def literal(self, line: str, label: str = "", *, cells: int = 88) -> None:
         # 9 pt Source Code Pro scaled by 0.92 uses 4.97 pt per cell.
-        # On A4, 86 cells and the 31 pt gutter fit inside 172 mm.
+        # On A4, 88 cells and the 31 pt gutter fit inside 172 mm.
         line = line.expandtabs(4)
         mark = label
         while True:
@@ -89,7 +89,8 @@ class Document:
                 space = line.rfind(" ", 0, cells)
                 if origin > 0 and len(line) - origin - 1 <= cells:
                     end = origin + 1
-                elif space > 0:
+                elif space > 0 and len(line[space + 1 :].partition(" ")[0]) <= cells:
+                    # If a token must split anyway, use the full width of this row.
                     end = space + 1
             span, line = line[:end], line[end:]
             content = "".join(
