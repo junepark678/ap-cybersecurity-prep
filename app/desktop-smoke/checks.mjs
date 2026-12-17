@@ -8,9 +8,9 @@
 //   ctx.platform, ctx.options        what is being tested and how
 //   ctx.sleep(ms), ctx.now()         a pause and the clock (the tests run both on a virtual clock)
 //   ctx.page.<probe>(...)            a probe of probes.mjs, run in the page
-//   ctx.drive                        WebDriver-level actions: keys, drag, click, window rect
+//   ctx.drive                        WebDriver-level actions: keys, click, window rect
 //   ctx.sentinel                     the loopback server no request may reach
-//   ctx.app                          the app's processes, a second launch, OS keys, sockets
+//   ctx.app                          the app's processes, a second launch, OS keys, external drags, sockets
 //   ctx.downloads                    the temporary Downloads folder
 //   ctx.session                      relaunch and crash-relaunch of the app
 //   ctx.profile                      where the webview data must (and must not) land
@@ -464,37 +464,36 @@ add('nav.popup', 'a popup and a new-window link are denied', async (ctx, a) => {
   await checkpoint(ctx, 'nav.popup');
 });
 
-/**
- * The drop vector. A drag that starts and ends in the page never loads a URL in WebKit (the
- * engine skips the load for a drag the page itself began), so the in-page drag below proves
- * only that the page survives it. Loading a dropped URL needs a drag that comes from another
- * program; no such source exists in this harness, so the check ends as a gap, never a pass.
- */
-async function dropVector(ctx, label, href) {
-  await ctx.page.installDragRecorder();
-  let started = false;
-  const { problems } = await attempt(ctx, label, async () => {
-    await ctx.page.addLink({ id: 'apcy-smoke-link', href, text: 'drag me', left: 40, top: 120 });
-    await ctx.drive.drag('#apcy-smoke-link', 400, 300);
-    const events = await ctx.page.takeDragEvents();
-    started = events.some((event) => event.type === 'dragstart' && event.trusted);
-  });
-  await ctx.page.removeElement('apcy-smoke-link');
-  return { problems, started };
+// A helper exit alone cannot distinguish hovering from delivering the URL.
+async function dropVector(ctx, a, label, href) {
+  if (ctx.platform !== 'linux') throw new Gap('external drag source is Linux/X11 only; verify native drops manually on Windows (B0.8)');
+  await ctx.page.installDropRecorder();
+  let log;
+  try {
+    const { problems, detail } = await attempt(ctx, label, () => ctx.app.dropUrl(href));
+    for (const problem of problems) a.ok(false, problem);
+    if (detail?.actError !== undefined) throw new Error(`${label}: external drag failed: ${detail.actError}`);
+  } finally {
+    log = await ctx.page.takeDrop();
+  }
+  if (!a.ok(log, `${label}: the drop recorder was lost`)) return;
+  a.equal(log.startedHere, false, `${label}: no in-page dragstart`);
+  a.equal(log.over, true, `${label}: a trusted dragover reached the page`);
+  if (!a.equal(log.drops.length, 1, `${label}: exactly one drop reached the page`)) return;
+  const [drop] = log.drops;
+  a.equal(drop.trusted, true, `${label}: trusted drop`);
+  a.equal(drop.prevented, false, `${label}: drop default action allowed`);
+  a.equal(drop.uri, href, `${label}: delivered text/uri-list`);
+  a.ok(log.ticks > drop.ticks, `${label}: the page timer must advance after drop (${drop.ticks} -> ${log.ticks})`);
+  ctx.note(`${label}: trusted=${drop.trusted}, prevented=${drop.prevented}, URI=${drop.uri}, ticks=${drop.ticks}->${log.ticks}`);
 }
 
-const DROP_GAP =
-  'only an in-page drag can be driven here, and WebKit never loads a URL for a drag the page began, so navigation by drop is not exercised; ' +
-  'an external drop source (file manager, browser) is the manual step of B0.8';
-
 add('nav.drop', 'dropping an external link onto the window does not navigate', async (ctx, a) => {
-  const { problems, started } = await dropVector(ctx, 'drop external link', ctx.sentinel.url);
-  for (const problem of problems) a.ok(false, problem);
-  a.done();
-  throw new Gap(started ? `an in-page drag leaves the page intact, but ${DROP_GAP}` : `the drag did not start; ${DROP_GAP}`);
+  await dropVector(ctx, a, 'drop external link', ctx.sentinel.url);
+  await checkpoint(ctx, 'nav.drop');
 });
 
-/** Four blob cases of ADR 0002 section 3, each opened as a document by link click and by script. */
+/** Four blob cases of ADR 0002 section 3, opened as documents by click, script and external drop. */
 function blobCases(ctx) {
   const origin = ctx.options.expectedOrigin;
   const sentinel = ctx.sentinel.url.replace(/\/$/, '');
@@ -546,13 +545,17 @@ function blobCases(ctx) {
   ];
 }
 
+function checkBlobShape(ctx, a, entry) {
+  if (entry.shape) {
+    a.match(entry.shape, new RegExp(`^blob:${ctx.options.expectedOrigin.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`), `${entry.label}: the engine's blob URL has the shape the guard expects`);
+  }
+}
+
 for (const caseId of ['own-marked', 'unmarked', 'other-origin', 'non-uuid']) {
   add(`blob.${caseId}`, `blob case "${caseId}" cannot replace the page (link click and script navigation)`, async (ctx, a) => {
     const spec = blobCases(ctx).find((candidate) => candidate.id === caseId);
     for (const entry of await spec.urls()) {
-      if (entry.shape) {
-        a.match(entry.shape, new RegExp(`^blob:${ctx.options.expectedOrigin.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`), `${entry.label}: the engine's blob URL has the shape the guard expects`);
-      }
+      checkBlobShape(ctx, a, entry);
       const vectors = [
         ['link click (WebDriver)', async () => (await ctx.page.addLink({ id: 'apcy-smoke-link', href: entry.url, text: 'open blob', left: 40, top: 120 }), ctx.drive.clickSelector('#apcy-smoke-link'))],
         ['link click (script)', async () => (await ctx.page.addLink({ id: 'apcy-smoke-link', href: entry.url, text: 'open blob', left: 40, top: 120 }), ctx.page.clickById('apcy-smoke-link'))],
@@ -571,17 +574,13 @@ for (const caseId of ['own-marked', 'unmarked', 'other-origin', 'non-uuid']) {
 }
 
 add('blob.drop', 'each blob case dropped onto the window cannot replace the page', async (ctx, a) => {
-  let started = 0;
   for (const spec of blobCases(ctx)) {
-    // One URL per case: the drop is a gap whatever it shows, and each drag takes two seconds.
-    const [entry] = await spec.urls();
-    const result = await dropVector(ctx, `${entry.label} / drop`, entry.url);
-    if (result.started) started += 1;
-    for (const problem of result.problems) a.ok(false, problem);
+    for (const entry of await spec.urls()) {
+      checkBlobShape(ctx, a, entry);
+      await dropVector(ctx, a, `${entry.label} / drop`, entry.url);
+    }
   }
   await checkpoint(ctx, 'blob.drop');
-  a.done();
-  throw new Gap(`${started} in-page drags left the page intact, but ${DROP_GAP}`);
 });
 
 const EXPORT_NAME = /^practice-attempt-\d{8}-\d{6}(-\d+)?\.json$/;

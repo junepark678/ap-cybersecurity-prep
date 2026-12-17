@@ -4,8 +4,8 @@ The smoke drives the real development build of the Tauri shell through
 `tauri-driver` and asserts what the shell adds to the page (ADR 0002 section 7):
 the origin, the window, the policy as it behaves in the webview, the navigation
 guard, the download hook, storage across a relaunch, single instance and a
-forced kill. It has no dependency: the client is our own W3C WebDriver code over
-`fetch` (`webdriver.mjs`). The release bundles get a launch-and-list check only,
+forced kill. The client is our own W3C WebDriver code over `fetch`
+(`webdriver.mjs`) with no npm dependencies. The release bundles get a launch-and-list check only,
 elsewhere.
 
 It runs against a build of the development `dist/` (the fixtures) with the
@@ -25,11 +25,17 @@ xvfb-run -a dbus-run-session -- \
   node desktop-smoke/smoke.mjs --report smoke-report.json --artifacts-dir smoke-artifacts
 ```
 
-Needs on `PATH`: `tauri-driver` 2.2.0, `WebKitWebDriver` (Debian and Ubuntu:
-`webkit2gtk-driver`), `xvfb-run` with `xauth`. Optional: `xdotool` (OS-level
-key events and the native window title; without it those two checks say so).
-No window manager is needed. The session bus is required: without one the
-single-instance guard is inert, so the script refuses to start.
+Install `tauri-driver` 2.2.0 on `PATH`. On Debian and Ubuntu the other smoke
+dependencies, including the GTK 3, X11 and XTEST development files, are available with
+
+```sh
+sudo apt-get install webkit2gtk-driver xvfb xauth dbus-daemon xdotool \
+  build-essential pkg-config libgtk-3-dev libx11-dev libxtst-dev
+```
+
+Use a private Xvfb display because the smoke moves the pointer and sends real
+button and key events. No window manager is needed. The session bus enables the
+single-instance guard. Only OS keys and the native title use `xdotool`.
 
 | Option | Env | Default |
 |---|---|---|
@@ -90,6 +96,7 @@ this build or on this platform, with the reason) and `skip` are the outcomes.
 | Zoom | Ctrl+=, Ctrl+-, Ctrl+0 change and restore the viewport (120% and 80% steps on WebKitGTK); the first zoom logs exactly one `connect-src` violation for `ipc://localhost` and no other, the second none; no other violation anywhere outside the deliberate policy checks |
 | Navigation | location set, assigned, replaced; meta refresh; link click by script and by WebDriver; `file:`, `data:`, another path and a query on the app origin; popups and `target=_blank`; none replaces the page, resets its timer or typed state, opens a window or reaches the sentinel |
 | Blobs | the four cases (marked own-origin UUID, unmarked, other origin, non-UUID path, with variants and both HTML and JSON content) each opened by link click and by script navigation: none replaces the page, its state or its timer, and no file is saved |
+| External drops (Linux) | the sentinel URL and all 12 blob variants reach the page as trusted drops with the exact URL and the default action enabled; the page, typed state, timer, window count, Downloads and sentinel checks hold for each |
 | Export | a marked own-origin blob with a hostile `download` name is saved under `practice-attempt-<stamp>.json` with the exact bytes; a second export never overwrites the first; nothing is written outside Downloads; an unmarked, foreign or non-UUID blob saves nothing |
 | Import | the exported file is read back through a file input, also with a name holding spaces and non-ASCII characters |
 | Storage | values (including 120 000 characters of non-ASCII text) survive a close and a relaunch; the store is in the `.dev` identifier folder of the profile |
@@ -97,18 +104,41 @@ this build or on this platform, with the reason) and `skip` are the outcomes.
 | Kill | SIGTERM of the app, SIGKILL of the app, SIGKILL of the app and its web helpers, each while a record is written every 100 ms: the store opens, no record below the recovered head is missing, at most `--kill-loss-ms` of writes are lost, and a write after recovery reads back |
 | Teardown | no app, web helper or driver process outlives the run; the profile folder is gone; nothing new in the real data root |
 
+## External drops on Linux
+
+To check the drop paths and a real download on the same development binary, run
+
+```sh
+xvfb-run -a dbus-run-session -- node desktop-smoke/smoke.mjs \
+  --only nav.drop,blob.drop,export.download --fail-on-gap --report smoke-report.json
+```
+
+WebKit skips URL navigation for drags that start in the page. The harness builds
+`drop-source.c` once per run with `cc` and `pkg-config` in the isolated profile.
+Each URL gets its own GTK process and source window. XTEST presses the button
+inside that window, drags to the centre of the app's WebDriver window rectangle
+and releases it. The helper offers the GTK browser link target `_NETSCAPE_URL`.
+Offering `text/uri-list` directly gave a hover followed by a leave on the tested
+shell, even with the navigation guard disabled.
+
+The probe cancels only `dragover` to let WebKit dispatch `drop`. It requires a
+trusted dragover, no page dragstart and exactly one trusted drop. It reads
+`text/uri-list` during dispatch, checks the full URL including any fragment, and
+checks `defaultPrevented` after dispatch. The report records the delivered URL,
+trust, cancellation and timer ticks at and after delivery. A missing compiler
+or library, helper error, eight-second drag timeout or missing delivery fails
+the Linux check. The helper is test-only and never enters the app or installers.
+
 ## Negative tests
 
-`checks.test.mjs` runs every check against a scripted stand-in (`fake-app.mjs`)
-and requires that the unmodified stand-in passes, and that each of 90
-mutations (a wrong origin, `eval` allowed, an inline style applied, a form
-submitted, a navigation reaching the sentinel, a marked blob replacing the page,
-a missing download hook, an overwritten export, a lost store, a hole after a kill,
-a second launch that does not exit, ...) fails the check that guards it. A final
-test requires that every check is failed by at least one mutation. The client,
+`checks.test.mjs` runs every check against a scripted stand-in (`fake-app.mjs`).
+The unmodified stand-in must pass with the documented gaps. Each mutation must
+fail its corresponding check, and every check must have at least one mutation.
+Drop controls include a hover without a drop, a wrong URL, an untrusted or
+cancelled event, lost typed state and a timer that stops at delivery. The client,
 the profile, the `/proc` parsing, the PNG reader and the runner have their own
-tests (`webdriver.test.mjs`, `support.test.mjs`); the client's tests run against a
-fake WebDriver server over real loopback HTTP.
+tests in `webdriver.test.mjs` and `support.test.mjs`. The client tests run against
+a fake WebDriver server over real loopback HTTP.
 
 The same properties were also checked against the real shell: copies of `src-tauri`
 (kept outside the repository) with one defect each were built and the smoke was run
@@ -116,8 +146,8 @@ against each. Every defect was caught:
 
 | Defect in the real shell | Failed checks |
 |---|---|
-| navigation guard allows everything | `nav.external`, `nav.popup`, `blob.non-uuid` (the response-policy layer still stops the blob documents that exist, so the other blob cases hold) |
-| response-policy layer below the guard removed | `blob.own-marked` (the page is replaced by the blob document) |
+| navigation guard allows everything | `nav.external`, `nav.popup`, `blob.non-uuid`, `nav.drop` (the dropped link replaced the page and reached the sentinel) |
+| response-policy layer below the guard removed | `blob.own-marked`, `blob.drop` (both marked HTML and JSON drops replaced the page) |
 | download hook removed | `export.download`, `export.no-overwrite` (WebKit then saves under the page's own `download` name) |
 | download hook with a fixed name that overwrites | `export.download`, `export.no-overwrite` |
 | single-instance plugin removed | `instance.second-launch` (the second process keeps running) |
@@ -126,21 +156,24 @@ against each. Every defect was caught:
 | title, width, minimum size and zoom keys changed in the config | `identity.title` (native title), `window.size`, `window.minimum`, `zoom.keys`, `zoom.ipc-violation` |
 | a build with the release identifier | refused before anything starts (exit 2) |
 
+Four more controls changed only temporary copies of the smoke against the
+intact binary. Offering only `text/uri-list` produced zero drops, appending
+`wrong` to the URL caused a payload mismatch and cancelling `drop` produced
+`defaultPrevented=true`. Stopping the timer in the drop handler left its tick
+count unchanged after delivery. Each made `nav.drop` fail even though the page
+survived.
+
 ## Evidence of the Linux run
 
 On 2026-12-17 in a Debian 12 container (WebKitGTK 2.50.6, `WebKitWebDriver` 2.50.6,
 `tauri-driver` 2.2.0, Tauri 2.13.1 with wry 0.58.2, Rust 1.100.1, Node 26.15.0), under
 `xvfb-run -a dbus-run-session --`, against the development binary built from the
-static app of #71 and the `src-tauri` of B0.7: 42 checks passed, none failed, 4 were gaps
-(listed below), in about 95 s.
+static app of #71 and the `src-tauri` of B0.7, 44 checks passed, none failed
+and two were gaps in about 102 s. The cached development binary's SHA-256 was
+`0f6b822d6e91542ce09826f596f698824aae8eda1768462b9ebb4800ec6421c1`.
 
 ## Gaps (what this build cannot yet show)
 
-- **Drop.** `nav.drop` and `blob.drop` drive a real in-page drag with pointer
-  actions and check the page survives it, but they end as gaps: WebKit never
-  loads a URL for a drag the page began, so only a drag from another program can
-  exercise navigation by drop. That is a manual step (B0.8) until a drop source is
-  added to the harness.
 - **Fonts.** The development build declares no `@font-face`, so `fonts.loaded` is a
   gap until vendored faces land (B0.4, #73); the check is written and tested.
 - **The app's own export and import.** The app has no export or import control yet
@@ -152,7 +185,8 @@ static app of #71 and the `src-tauri` of B0.7: 42 checks passed, none failed, 4 
   the `/proc` socket check carry the evidence.
 - **Violations before the first probe.** The violation log starts when the first
   probe of a launch runs, so a violation during page load is not seen.
-- **Windows** is written and unit-tested for its logic but has not been run: process
-  inspection, the kill test, native title, OS-level keys, socket checks and
-  `storage.location` end as gaps there. B0.8 verifies it.
+- **Windows** has unit tests but has not been run. `nav.drop` and `blob.drop`
+  remain gaps there until native drops are verified in B0.8. Process inspection,
+  the kill test, native title, OS-level keys, socket checks and `storage.location`
+  also have platform limitations.
 - **macOS** has no `tauri-driver`; its launch check is in the bundle job.

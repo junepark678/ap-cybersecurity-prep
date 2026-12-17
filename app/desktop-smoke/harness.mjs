@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 import { checkpoint } from './checks.mjs';
@@ -15,7 +16,7 @@ import { appFoldersIn, assertIsolated, createProfile, createSharedProfile, realD
 import { externalSockets, listeningSockets, processesWithToken } from './procfs.mjs';
 import * as probes from './probes.mjs';
 import { startSentinel } from './sentinel.mjs';
-import { ELEMENT_KEY, KEYS } from './webdriver.mjs';
+import { KEYS } from './webdriver.mjs';
 
 const run = promisify(execFile);
 const sleep = (ms) => new Promise((resolveSleep) => setTimeout(resolveSleep, ms));
@@ -39,6 +40,17 @@ export async function which(tool) {
   } catch {
     return null;
   }
+}
+
+// Compile once, only when a Linux drop check runs. The source process and its
+// temporary binary belong to the isolated smoke profile, outside the app.
+async function buildDropSource(profile) {
+  const source = fileURLToPath(new URL('./drop-source.c', import.meta.url));
+  const binary = join(profile.logs, 'drop-source');
+  const options = { env: profile.env, timeout: 30_000 };
+  const { stdout } = await run('pkg-config', ['--cflags', '--libs', 'gtk+-3.0', 'x11', 'xtst'], options);
+  await run('cc', ['-std=c11', '-Wall', source, '-o', binary, ...stdout.trim().split(/\s+/)], options);
+  return binary;
 }
 
 /** The page probes as async methods bound to whatever session is current. */
@@ -197,26 +209,6 @@ export async function createHarness(config) {
     clickSelector: async (selector) => state.client.clickElement(await state.client.css(selector)),
     sendKeysTo: async (selector, text) => state.client.sendKeys(await state.client.css(selector), text),
     screenshot: () => state.client.screenshot(),
-    async drag(selector, dx, dy) {
-      const id = await state.client.css(selector);
-      const origin = { [ELEMENT_KEY]: id };
-      const mouse = [
-        { type: 'pointerMove', duration: 0, origin, x: 0, y: 0 },
-        { type: 'pointerDown', button: 0 },
-        { type: 'pause', duration: 150 },
-        { type: 'pointerMove', duration: 250, origin: 'pointer', x: Math.round(dx / 4), y: Math.round(dy / 4) },
-        { type: 'pointerMove', duration: 250, origin: 'pointer', x: Math.round(dx / 4), y: Math.round(dy / 4) },
-        { type: 'pointerMove', duration: 250, origin: 'pointer', x: Math.round(dx / 4), y: Math.round(dy / 4) },
-        { type: 'pointerMove', duration: 250, origin: 'pointer', x: Math.round(dx / 4), y: Math.round(dy / 4) },
-        { type: 'pause', duration: 150 },
-        { type: 'pointerUp', button: 0 },
-      ];
-      try {
-        await state.client.performActions([{ type: 'pointer', id: 'mouse', parameters: { pointerType: 'mouse' }, actions: mouse }]);
-      } finally {
-        await state.client.releaseActions().catch(() => {});
-      }
-    },
   };
 
   const appProcesses = () => (linux ? processesWithToken(config.token) : []);
@@ -249,6 +241,13 @@ export async function createHarness(config) {
         }
       }
       return null;
+    },
+    async dropUrl(href) {
+      state.dropSource ??= buildDropSource(profile);
+      const binary = await state.dropSource;
+      const { x, y, width, height } = await ctx.drive.getRect();
+      const target = [Math.round(x + width / 2), Math.round(y + height / 2)];
+      await run(binary, [...target.map(String), href], { env: profile.env, timeout: 8000 });
     },
     async sendOsKey(spec) {
       const [id] = await windowIds();

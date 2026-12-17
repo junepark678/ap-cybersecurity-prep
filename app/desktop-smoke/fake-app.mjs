@@ -72,7 +72,8 @@ export function makeFake(mutation = {}) {
     persisted: new Map(),
     violations: [],
     keys: [],
-    drags: [],
+    droppedUrls: [],
+    dropLog: null,
     blobs: new Map(),
     link: null,
     downloads: new Map(),
@@ -169,8 +170,10 @@ export function makeFake(mutation = {}) {
     },
     async readMarker() {
       if (!s.alive) return { alive: false, token: null, ticks: -1, href: s.href, title: '', fieldValue: null, appChildren: -1, bodyLength: 5, readyState: 'complete' };
-      s.ticks += m.timerStops ? 0 : 10;
-      return { alive: true, token: s.token, ticks: s.ticks, href: s.href, title: 'Practice Exam', fieldValue: s.token, appChildren: 1, bodyLength: 110, readyState: 'complete' };
+      const dropped = s.dropLog?.drops.length > 0;
+      if (!m.timerStops && !(dropped && m.stopAtDrop)) s.ticks += 10;
+      const fieldValue = dropped && m.clearOnDrop ? '' : s.token;
+      return { alive: true, token: s.token, ticks: s.ticks, href: s.href, title: 'Practice Exam', fieldValue, appChildren: 1, bodyLength: 110, readyState: 'complete' };
     },
     async installViolationLog() {
       return { installed: true };
@@ -281,12 +284,13 @@ export function makeFake(mutation = {}) {
       s.blobs.set(m.blobShapeBroken ? url : url, text);
       return m.blobShapeBroken ? url.replace('blob:tauri://localhost/', 'blob:tauri://localhost/x/') : url;
     },
-    async installDragRecorder() {
-      s.drags = [];
-      return true;
+    async installDropRecorder() {
+      s.dropLog = { startedHere: false, over: false, drops: [] };
     },
-    async takeDragEvents() {
-      return s.drags.splice(0, s.drags.length);
+    async takeDrop() {
+      const result = { ...s.dropLog, ticks: s.ticks };
+      s.dropLog = null;
+      return result;
     },
     async scriptNavigate({ how, url }) {
       if (how === 'open' || how === 'open-self') {
@@ -387,11 +391,6 @@ export function makeFake(mutation = {}) {
         s.chosen = { name, text: text ?? '' };
       },
       screenshot: async () => fakePng({ blank: Boolean(m.blankView), width: inner()[0], height: inner()[1] }),
-      async drag() {
-        if (m.noDrag) return;
-        s.drags.push({ type: 'dragstart', trusted: true, target: 'apcy-smoke-link' }, { type: 'drop', trusted: true });
-        if (m.dragNavigates) replace(s.link.href);
-      },
     },
     app: {
       mainProcesses: () => (m.twoInstances ? [{ pid: 1 }, { pid: 2 }] : [{ pid: 1 }]),
@@ -399,6 +398,21 @@ export function makeFake(mutation = {}) {
       canKill: () => !m.noProcfs,
       canSendOsKeys: () => !m.noOsKeys,
       nativeTitle: async () => (m.noNativeTitle ? null : m.nativeTitle ?? 'Practice Exam'),
+      async dropUrl(href) {
+        s.droppedUrls.push(href);
+        s.dropLog.startedHere = Boolean(m.inPageDrag);
+        s.dropLog.over = !m.noDragOver;
+        if (m.hoverOnly) return;
+        // Time spent dragging cannot count as timer progress after the drop.
+        if (!m.timerStops) s.ticks += 10;
+        const drop = { trusted: true, prevented: false, uri: href, ticks: s.ticks, ...m.drop };
+        s.dropLog.drops.push(drop);
+        if (m.doubleDrop) s.dropLog.drops.push(drop);
+        if (m.dropError) throw new Error('drag source exited with an error');
+        if (m.downloadOnDrop) s.downloads.set(`drop-${s.droppedUrls.length}.json`, '{}');
+        if (m.dragNavigates) replace(href);
+        else navigate(href);
+      },
       async sendOsKey(spec) {
         const parts = spec.toLowerCase().split('+');
         const key = parts.pop();

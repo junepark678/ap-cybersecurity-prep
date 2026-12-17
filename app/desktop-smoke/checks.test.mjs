@@ -7,10 +7,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { checks } from './checks.mjs';
-import { makeFake } from './fake-app.mjs';
+import { makeFake, SENTINEL } from './fake-app.mjs';
 import { runChecks } from './kit.mjs';
 
-const GOLDEN_GAPS = ['fonts.loaded', 'nav.drop', 'blob.drop', 'app.export-import'];
+const GOLDEN_GAPS = ['fonts.loaded', 'app.export-import'];
+const DROPS = ['nav.drop', 'blob.drop'];
 
 async function run(mutation) {
   const ctx = makeFake(mutation);
@@ -33,9 +34,33 @@ test('the unmodified stand-in passes every check and leaves only the documented 
 test('with a face declared, an app control pair and no OS-key tool, the gaps move accordingly', async () => {
   const results = await run({ ...withFace({}), selectors: true, noOsKeys: true });
   assert.deepEqual(statuses(results, 'fail'), []);
-  assert.deepEqual(statuses(results, 'gap'), ['keys.os-level', 'nav.drop', 'blob.drop']);
+  assert.deepEqual(statuses(results, 'gap'), ['keys.os-level']);
   assert.equal(results['fonts.loaded'].status, 'pass');
   assert.equal(results['app.export-import'].status, 'pass');
+});
+
+test('Linux drops the sentinel and all four blob cases, including the actual page-created URLs', async () => {
+  const ctx = makeFake();
+  const results = await runChecks(checks, ctx, { only: DROPS });
+  assert.deepEqual(results.filter((result) => result.status === 'pass').map((result) => result.id), DROPS);
+  const [external, ...urls] = ctx.fake.droppedUrls;
+  assert.equal(external, SENTINEL);
+  assert.equal(new Set(urls).size, 12);
+  const own = [...ctx.fake.blobs.keys()];
+  assert.equal(own.length, 4);
+  for (const url of own.slice(0, 2)) assert.ok(urls.includes(`${url}#attempt-export`));
+  for (const url of own.slice(2)) assert.ok(urls.includes(url));
+  assert.ok(urls.some((url) => url.startsWith(`blob:${SENTINEL}`) && url.endsWith('#attempt-export')));
+  assert.ok(urls.includes('blob:tauri://localhost/not-a-uuid#attempt-export'));
+  assert.equal(ctx.fake.dropLog, null);
+});
+
+test('Windows reports both external drops as gaps without invoking the Linux helper', async () => {
+  const ctx = makeFake();
+  ctx.platform = 'win32';
+  const results = await runChecks(checks, ctx, { only: DROPS });
+  assert.deepEqual(results.filter((result) => result.status === 'gap').map((result) => result.id), DROPS);
+  assert.deepEqual(ctx.fake.droppedUrls, []);
 });
 
 test('without /proc the process-based checks end as gaps, never as passes', async () => {
@@ -113,14 +138,25 @@ const MUTANTS = [
   ['no zoom violation', { zoomNoViolation: true }, ['zoom.ipc-violation']],
   ['another violation on zoom', { zoomViolationOther: true }, ['zoom.ipc-violation', 'violations.quiet']],
   ['violation repeats on every zoom', { zoomRepeatViolation: true }, ['zoom.ipc-violation']],
-  ['navigation guard open', { guard: 'open' }, ['nav.external', 'blob.own-marked', 'blob.unmarked', 'blob.other-origin', 'blob.non-uuid', 'traffic.final']],
+  ['navigation guard open', { guard: 'open' }, ['nav.external', 'blob.own-marked', 'blob.unmarked', 'blob.other-origin', 'blob.non-uuid', 'traffic.final', ...DROPS]],
   ['page timer stops after a navigation attempt', { timerStops: true }, ['nav.external', 'blob.own-marked', 'keys.delivered']],
   ['popups allowed', { popup: true }, ['nav.popup']],
-  ['marked blob replaces the page', { blobDocument: true }, ['blob.own-marked']],
+  ['marked blob replaces the page', { blobDocument: true }, ['blob.own-marked', 'blob.drop']],
   ['any blob replaces the page', { blobAny: true }, ['blob.own-marked', 'blob.unmarked', 'blob.other-origin', 'blob.non-uuid']],
   ['foreign blob replaces the page', { blobForeign: true }, ['blob.other-origin', 'blob.non-uuid']],
-  ['blob URL has an unexpected shape', { blobShapeBroken: true }, ['blob.own-marked', 'blob.unmarked']],
-  ['a drop navigates', { dragNavigates: true }, ['nav.drop', 'blob.drop']],
+  ['blob URL has an unexpected shape', { blobShapeBroken: true }, ['blob.own-marked', 'blob.unmarked', 'blob.drop']],
+  ['a drop navigates', { dragNavigates: true }, DROPS],
+  ['a drag originates in the page', { inPageDrag: true }, DROPS],
+  ['no trusted dragover', { noDragOver: true }, DROPS],
+  ['hover without a drop', { hoverOnly: true }, DROPS],
+  ['two drops for one drag', { doubleDrop: true }, DROPS],
+  ['untrusted drop', { drop: { trusted: false } }, DROPS],
+  ['drop default action cancelled', { drop: { prevented: true } }, DROPS],
+  ['wrong drop payload', { drop: { uri: 'about:blank' } }, DROPS],
+  ['source failure despite delivery', { dropError: true }, DROPS],
+  ['typed state cleared by a drop', { clearOnDrop: true }, DROPS],
+  ['timer stops at drop after ticking during the drag', { stopAtDrop: true }, DROPS],
+  ['a drop saves a file', { downloadOnDrop: true }, DROPS],
   ['export has no download hook', { exportNoHook: true }, ['export.download', 'export.no-overwrite']],
   ['export overwrites', { exportOverwrite: true }, ['export.no-overwrite']],
   ['export takes the name from content', { exportNameFromContent: true }, ['export.download']],
