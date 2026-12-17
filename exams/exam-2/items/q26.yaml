@@ -45,9 +45,9 @@ misconception_tags:
 - denial-as-grant
 explanation:
 - type: paragraph
-  text: Follow the session numbers across the two logs. Session 46 belongs to icorso, received the
-    grant and changed a policy that required admin rights. Session 47 belongs to mivo. Its request
-    failed, and reading the public schedule did not require elevation.
+  text: Follow the session numbers across the sign-in and access records. In session 46, icorso
+    gained admin rights and changed a policy that required those rights. Session 47 belongs to
+    mivo. Its request failed, and reading the public schedule did not require elevation.
 difficulty: hard
 est_seconds: 88
 calibration_anchor: none
@@ -61,6 +61,6 @@ scenario: kiln-log-access
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.elevated-session
 bank: exam

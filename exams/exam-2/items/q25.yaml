@@ -15,37 +15,37 @@ stimulus:
   ref: exam-2-s02
 stem:
 - type: paragraph
-  text: Which event warrants a check for use of a stolen password because a sign-in succeeded outside
-    normal hours?
+  text: Which event suggests that someone may have signed in with a stolen password?
 options:
   A:
   - type: paragraph
-    text: The 07:04 event for abeck
+    text: The 07:04:00 event for abeck
   B:
   - type: paragraph
-    text: The 10:13 event for icorso
+    text: The 10:13:00 event for icorso
   C:
   - type: paragraph
-    text: The 18:09 event for nleto
+    text: The 23:09:00 event for nleto
   D:
   - type: paragraph
-    text: The 18:10 event for otern
+    text: The 23:10:00 event for otern
 key: C
 option_order: free
 judgment: false
 option_evidence:
   A: 07:04 falls after the start of the usual window.
   B: 10:13 is within the sign-in window.
-  C: Session 58 began nine minutes after normal hours ended.
-  D: The 18:10 record reports failures.
+  C: Session 58 began more than five hours after normal sign-ins end.
+  D: The 23:10 record reports failures.
 misconception_tags:
 - morning-within-hours
 - daytime-login
 - failure-as-success
 explanation:
 - type: paragraph
-  text: The success at 18:09 is outside the 07:00 to 18:00 window. Both earlier successes are within
-    it. The 18:10 activity was also late, but those attempts failed.
+  text: The 23:09 sign-in started a session long after the usual 18:00 close. Its timing warrants
+    checking with the account owner even though the device and address were familiar. The 07:04
+    and 10:13 sign-ins fall within normal hours. The attempts at 23:10 failed.
 difficulty: easy
 est_seconds: 44
 calibration_anchor: none
@@ -59,6 +59,6 @@ scenario: kiln-log-access
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.unusual-sign-in
 bank: exam

@@ -227,6 +227,32 @@ Mar 28 10:00:03 hub camera: visitor enters empty nursery alone
 
 Give the two camera observations distinct times. An alert alone cannot establish who entered or whether the visitor had an escort.
 
+### Shared sign-in history and rollout inventory
+
+Use the [synthetic examples](../../tests/test_verify_set2.py) for the exact prose, field names and option formats. Each question uses one shared exhibit, a one-paragraph stem and four distinct one-paragraph choices. The recipes in [set2.py](../../tools/apcy/verify/hooks/set2.py) read the exhibit afresh for each question. Changing a stem's conditions or adding a qualifier to a distractor requires a corresponding change in the recipe and tests.
+
+#### Sign-in records
+
+Give the inclusive normal hours, usual devices and addresses, interval length in seconds and usual upper bound on failures per account. Use `HH:MM:SS` throughout. Follow this paragraph with a single uncaptioned system log on one host and date. Number the rows from 1 in increasing time order. Print both policy lines, the failed-attempt summaries, the successful sign-ins and the access records. Each session number belongs to one success. Each administrator request precedes one recorded operation in that session. A restricted operation requires a grant.
+
+| Hook | Decision from the records |
+|---|---|
+| `logs.guessing-burst` | Compare four consecutive equal intervals for different accounts. Include the lower start time and exclude the upper one. Exactly one failure count must exceed the usual limit. Match the account and start time, such as `lee at 08:11:00`. |
+| `policy.password-history` | The rejected count includes the current password. Permit older choices, so the number of prior hashes must be exactly one less. Use whole numbers in ascending order. |
+| `logs.unusual-sign-in` | Match the account and time of the sole success outside the normal window. A late failure does not open a session. Keep hours in the exhibit so the student must recognize the warning sign. |
+| `logs.elevated-session` | Join the sign-in, grant and subsequent operation by session number. Match the owner and operation that required the grant. Even a granted session can perform a public operation without using elevated rights. |
+
+#### Software inventory
+
+Print the first fixed OS and App versions, then the table captioned `Installed software and use`, then the consequences of losing the alarm. Give each station a distinct name, positive whole versions, its network service scope and its job. The columns and rows may be reordered. The sole alarm must belong to the station named in the closing paragraph.
+
+| Hook | Decision from the inventory |
+|---|---|
+| `risk.crash-route` | Name two stations whose staff will open a damaged report. Give each station one option for a remote request and one for the report. A request requires public access and an affected OS. Opening the report requires an affected viewer for that route to work. |
+| `risk.reactivation` | Name a station with service off. Give one update per product in each plan. Each version must advance the installed one. Apply only updates scheduled before reactivation, retaining the installed version of a deferred component. Both versions must reach their respective fixes at startup. |
+
+The inventory can also support a qualitative risk assessment. A reviewer weighs how strongly hostile traffic and the consequences of losing an essential service support the proposed rating. Neither version check supplies that judgment.
+
 ## The helpers
 
 The recipes are thin. The computing lives in `tools/apcy/verify/helpers/`, each helper with its own unit tests (`tests/test_verify_helpers.py`). You use them directly when you write a custom hook. One worked example per helper follows; each block runs as part of the test suite, so it stays true.
