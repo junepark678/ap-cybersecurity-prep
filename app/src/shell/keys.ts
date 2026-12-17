@@ -13,8 +13,7 @@ import { KEY_ACTIONS, type KeyAction, type KeyActionId } from './hooks/keymap.ge
  * - A letter matches by `key` where the layout gives an ASCII letter, otherwise by physical `code`; digits, function
  *   keys and punctuation always match by `code`, because Shift or Option changes their glyph, and a key reported as
  *   `Unidentified` (WebKitGTK under injected input) matches by `code` too.
- * - Nothing runs during IME composition, or with AltGraph unless the press is Ctrl+Alt reporting the chord's own key
- *   (Windows reports Ctrl+Alt itself as AltGraph). Behind a modal dialog only the shortcuts that dialog owns run.
+ * - Composition, dead keys and AltGraph belong to text input. A modal dialog owns its own shortcuts exclusively.
  * - In a typing field native editing wins: a shortcut runs there only when it opts in (`inEditable`) and its chord
  *   cannot type or edit text: a function key, or Ctrl or Cmd held together with Alt, Option or the other of the two.
  *   Letter chords with one modifier (Ctrl+H, Ctrl+L, Alt+P, Cmd+Shift+V, Ctrl+Shift+1) and unmodified keys never act
@@ -116,11 +115,7 @@ function letterOf(chord: Chord): string | null {
 export function matches(event: KeyEventLike, chord: Chord): boolean {
   if (event.ctrlKey !== !!chord.ctrl || event.altKey !== !!chord.alt || event.shiftKey !== !!chord.shift || event.metaKey !== !!chord.meta) return false;
   const letter = letterOf(chord);
-  // Windows reports Ctrl+Alt as AltGraph on many layouts: accept it only where the key still reads as the chord's own.
-  if (event.getModifierState?.('AltGraph')) {
-    if (!(event.ctrlKey && event.altKey)) return false;
-    if (event.key.length === 1 && event.key.toLowerCase() !== letter) return false;
-  }
+  if (event.getModifierState?.('AltGraph') || event.key === 'Dead') return false;
   // Letters follow the layout; everything else, and a key the engine cannot name, is the physical key.
   if (/^Key[A-Z]$/.test(chord.code) && printable(event.key) && /^[a-z]$/i.test(event.key)) return event.key.toLowerCase() === letter;
   return event.code === chord.code;
@@ -173,8 +168,7 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
         return true;
       }
       if (event.isComposing || event.keyCode === 229) return false;
-      const altGraph = !!event.getModifierState?.('AltGraph') && !(event.ctrlKey && event.altKey);
-      if (altGraph) return false;
+      if (event.getModifierState?.('AltGraph') || event.key === 'Dead') return false;
       const scoped = inScope();
       if (environment.modalOpen() && !scoped.length) { armed = false; return false; }
       if (armed) {
@@ -196,7 +190,8 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
         }
         return true;
       }
-      if (isPrefix(event) && !event.getModifierState?.('AltGraph')) {
+      if (isPrefix(event)) {
+        held.add(event.code);
         consume(event);
         if (!event.repeat) armed = true;
         return true;
@@ -205,6 +200,8 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
         const chord = chordsOf(shortcut[environment.platform]).find(item => matches(event, item));
         if (!chord) continue;
         if (!runnable(shortcut, event.target, chord)) return false;
+        // Modifier release can turn the next repeat into ordinary text in a newly focused field.
+        if (event.code) held.add(event.code);
         consume(event);
         if (!event.repeat) shortcut.run();
         return true;

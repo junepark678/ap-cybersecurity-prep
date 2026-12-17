@@ -4,7 +4,6 @@ import { checkRequirement, dispatchKeyByCode, pressCode } from './harness.ts';
 import { chordName, modifiersOf, reportPlatform } from './support/keys.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { KEY_ACTIONS, KEY_ROWS, TAKEN_CHORDS, type KeyAction, type KeyActionId, type KeyChord } from '../src/shell/hooks/keymap.generated.ts';
-import { typingSafe } from '../src/shell/keys.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
 /**
@@ -65,6 +64,54 @@ const fallback = async (page: Page, action: KeyAction) => {
 };
 const positionOf = async (u: Ui) => Number(/Question (\d+) of/.exec(await u.position.innerText())?.[1]);
 const focusedRegion = (page: Page) => page.evaluate(() => document.activeElement?.closest('[data-region]')?.getAttribute('data-region') ?? null);
+
+test('AltGraph and held shortcut letters cannot change a note or answer', { tag: ['@DEC-64'] }, async ({ page, appUrl }) => {
+  const u = await open(page, appUrl, STYLES[0]);
+  await u.content.focus();
+  await selectStem(page);
+  await page.keyboard.down('Control');
+  await page.keyboard.down('KeyH');
+  await page.keyboard.up('Control');
+  await expect(u.note).toBeFocused();
+  await page.keyboard.down('KeyH');
+  await page.keyboard.up('KeyH');
+  await page.keyboard.type('draft');
+  await checkRequirement('DEC-64', async () => {
+    for (const [code, key] of [['Digit1', 'Dead'], ['KeyT', 'Unidentified'], ['KeyH', 'h']]) {
+      const ignored = await u.note.evaluate((element, [code, key]) => {
+        const event = new KeyboardEvent('keydown', { code, key, ctrlKey: true, altKey: true,
+          modifierAltGraph: true, bubbles: true, cancelable: true });
+        return event.getModifierState('AltGraph') && element.dispatchEvent(event);
+      }, [code, key]);
+      expect(ignored).toBe(true);
+    }
+    await expect(u.note).toHaveValue('draft');
+    await expect(u.choice('A')).not.toHaveClass(/Choice--eliminated/);
+    await expect(u.hiddenTimer).toHaveCount(0);
+  });
+});
+
+test('shortcut dismissal returns to a persistent button after focus moves', { tag: ['@DEC-43', '@DEC-17'] }, async ({ page, appUrl }) => {
+  const u = await open(page, appUrl, STYLES[0]);
+  await checkRequirement('DEC-43', async () => {
+    await page.keyboard.press('Control+Alt+g');
+    await expect(u.navigator).toBeVisible();
+    await page.keyboard.press('F6');
+    await page.keyboard.press('Control+Alt+g');
+    await expect(u.navigator).toHaveCount(0);
+    await expect(u.position).toBeFocused();
+  });
+  await checkRequirement('DEC-17', async () => {
+    for (const button of [u.more, u.position]) {
+      await button.press('Enter');
+      await expect(button === u.more ? page.locator('.MoreMenu') : u.navigator).toBeVisible();
+      await page.keyboard.press('F1');
+      await expect(u.shortcuts).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(button).toBeFocused();
+    }
+  });
+});
 
 /** Selects the first characters of the open question's stem, as a student's drag would. */
 async function selectStem(page: Page) {
@@ -348,8 +395,9 @@ test.describe('guards (DEC-64, DEC-17)', () => {
       });
       const start = await state();
       await checkRequirement('DEC-64', async () => {
-        // Chords that could type or edit (one modifier and a letter or digit): nothing at all happens.
-        const letters = SHELL.flatMap(action => action[style.column].filter(chord => !typingSafe(chord)).map(chord => ({ action, chord })));
+        // The timer and focus cycling remain available. The sheet disables navigation.
+        const letters = SHELL.filter(action => !['timer', 'regionNext', 'regionPrevious'].includes(action.id))
+          .flatMap(action => action[style.column].map(chord => ({ action, chord })));
         expect(letters.length).toBeGreaterThan(0);
         for (const { action, chord } of letters) {
           await press(page, chord);
@@ -392,7 +440,7 @@ test.describe('the response editor lab (DEC-64, UI-KEY-14 to UI-KEY-18)', () => 
       await page.keyboard.type('abc');
       const value = () => box.innerText();
       await checkRequirement('DEC-64', async () => {
-        for (const action of SHELL) for (const chord of action[style.column].filter(item => !typingSafe(item))) {
+        for (const action of SHELL.filter(item => !['timer', 'regionNext', 'regionPrevious', 'back', 'next', 'questionMenu'].includes(item.id))) for (const chord of action[style.column]) {
           await press(page, chord);
           await expect(last, `${action.id} ${chordName(chord)}`).toHaveText(/none/);
           // On a Mac, Control+H may be the editor's own Delete Backward (native editing wins): the app never acts on it,
