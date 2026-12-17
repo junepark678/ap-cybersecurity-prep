@@ -94,7 +94,7 @@ export const text = {
   breakCaption: 'Break time left',
   breakHeadingFirst: 'Section I is over.',
   breakHeadingSecond: 'Take a short break.',
-  breakResumeNote: 'At 0:00, select Resume Testing Now below to start Section II.',
+  breakResumeNote: 'At 0:00, select Resume Testing Now to start Section II.',
   breakLeadIn: 'Some ways to use the break:',
   breakTip1: 'Stand up, stretch and look away from the screen for a while.',
   breakTip2: 'Drink some water or have a small snack if you need one.',

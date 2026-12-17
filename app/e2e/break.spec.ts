@@ -683,5 +683,13 @@ for (const viewport of VIEWPORTS) {
       expect(control.width).toBeGreaterThan(0);
     });
     await shot(`break-${viewport.width}x${viewport.height}`, 'viewport');
+    if (viewport.width === 960) {
+      await observe(page, BREAK_END);
+      await checkRequirement('UI-BRK-09', async () => {
+        await expect(u.resume).toBeInViewport({ ratio: 1 });
+        expect(await u.screen.evaluate(screen => screen.scrollTop)).toBe(0);
+      });
+      await shot('break-ended-960x540', 'viewport');
+    }
   });
 }
