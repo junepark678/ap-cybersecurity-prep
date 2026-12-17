@@ -732,3 +732,74 @@ def test_stale_sample_is_rejected_at_the_package() -> None:
     assert len(errors) == 1 and "package.json: (file): package.json is stale" in errors[0]
     assert run_validate(Path("schemas/samples/invalid/smp-stale/package.json"))
     assert run_validate(Path("schemas/samples")) == []  # the verdicts expect that rejection
+
+
+# -- round-2 council follow-ups (orchestrator) ----------------------------------
+
+
+def _figure_blocks(root: Path) -> list[dict[str, Any]]:
+    """A one-block list holding the fixture's figure, pointed at a missing file."""
+    q05 = load_yaml(root / "items" / "q05.yaml")
+    block = copy.deepcopy(q05["stimulus"]["blocks"][0])
+    assert block["type"] == "figure"
+    block["src"] = "figures/nope.svg"
+    return [block]
+
+
+def _write_json(path: Path, data: Any) -> None:
+    import json
+
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("where", "field"),
+    [
+        (lambda d, b: d["section1"].update(directions=b), "section1.directions[0].src"),
+        (lambda d, b: d["section2"].update(directions=b), "section2.directions[0].src"),
+        (
+            lambda d, b: d["answers"]["explanations"][0].update(explanation=b),
+            "answers.explanations[0].explanation[0].src",
+        ),
+        (
+            lambda d, b: d["answers"]["scoring"]["parts"][0].update(model_response=b),
+            "answers.scoring.parts[0].model_response[0].src",
+        ),
+    ],
+)
+def test_package_target_checks_figures_in_every_block_field(
+    tmp_path: Path, where: Any, field: str
+) -> None:
+    root = copy_fixture(tmp_path)
+    path = root / "package.json"
+    data = load_json(path)
+    where(data, _figure_blocks(root))
+    _write_json(path, data)
+    errors = run_validate(path)
+    assert any(f"{field}: figure file" in e for e in errors), errors
+
+
+def test_committed_split_layout_for_an_inline_stimulus_is_not_stale(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path)
+    path = root / "package.json"
+    data = load_json(path)
+    question = data["section1"]["questions"][2]
+    assert "blocks" in question["stimulus"]
+    question["layout"] = "split"
+    _write_json(path, data)
+    assert run_validate(root) == []
+
+
+def test_validate_dot_inside_an_exam_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = copy_fixture(tmp_path)
+    monkeypatch.chdir(root)
+    assert run_validate(Path(".")) == []
+
+
+def test_package_target_is_not_silently_ok_when_records_are_broken(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path)
+    edit_yaml(root / "items" / "q03.yaml", _drop_option)
+    errors = run_validate(root / "package.json")
+    assert any("package.json" in e and "not compared" in e for e in errors), errors

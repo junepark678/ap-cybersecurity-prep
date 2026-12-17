@@ -200,10 +200,9 @@ def _load_records(root: Path, report: Report) -> Records:
 def _check_records(records: Records, report: Report) -> None:
     root = records.root
     exam = records.manifest["exam"] if records.manifest else None
-    if exam is not None and exam != root.name:
-        report.add(
-            records.manifest_path, "exam", f"{exam!r} does not match directory {root.name!r}"
-        )
+    name = root.resolve().name  # "." has an empty name
+    if exam is not None and exam != name:
+        report.add(records.manifest_path, "exam", f"{exam!r} does not match directory {name!r}")
     stimuli = {data["id"]: (path, data) for path, data in records.stimuli.items()}
     for path, data in records.stimuli.items():
         if path.stem != data["id"]:
@@ -335,17 +334,37 @@ def _check_records(records: Records, report: Report) -> None:
             )
 
 
-def _check_committed_package(records: Records, report: Report, records_ok: bool) -> None:
+def _check_committed_package(
+    records: Records, report: Report, records_ok: bool, note_uncompared: bool = False
+) -> None:
     path = records.root / "package.json"
     if not path.exists():
         return
     problems = validate_package_file(path, report, base_dir=records.root)
-    if problems or not records_ok or not (records.manifest and records.frq):
+    if problems:
+        return
+    if not records_ok or not (records.manifest and records.frq):
+        if not note_uncompared:  # a directory run already reports the record errors
+            return
+        report.add(
+            path,
+            "(file)",
+            "package.json was not compared with its records because the records have errors",
+        )
         return
     stimuli = {data["id"]: data for data in records.stimuli.values()}
     items = sorted(records.items.values(), key=lambda item: item["number"])
     expected = pkg.build_package(records.manifest, items, stimuli, records.frq)
-    if load_json(path) != expected:
+    committed = load_json(path)
+    # layout is the assembler's hint for an inline stimulus (single or split); keep the committed
+    # choice there so it is not reported as stale. Shared sets and stem-only questions are fixed.
+    by_number = {q["number"]: q for q in committed["section1"]["questions"]}
+    for question in expected["section1"]["questions"]:
+        slot = question["stimulus"]
+        mine = by_number.get(question["number"])
+        if mine is not None and isinstance(slot, dict) and "blocks" in slot:
+            question["layout"] = mine["layout"]
+    if committed != expected:
         report.add(
             path,
             "(file)",
@@ -354,12 +373,16 @@ def _check_committed_package(records: Records, report: Report, records_ok: bool)
         )
 
 
-def validate_exam_dir(root: Path, report: Report) -> None:
+def validate_exam_dir(root: Path, report: Report, note_uncompared: bool = False) -> None:
+    """note_uncompared: say so at package.json when broken records prevent the stale check
+    (used when package.json itself is the target, whose other errors are filtered out)."""
     report.checked.append(str(root))
     before = len(report.errors)
     records = _load_records(root, report)
     _check_records(records, report)
-    _check_committed_package(records, report, records_ok=len(report.errors) == before)
+    _check_committed_package(
+        records, report, records_ok=len(report.errors) == before, note_uncompared=note_uncompared
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -373,6 +396,11 @@ def package_problems(data: Any, schema: str, base_dir: Path | None) -> list[Prob
     if problems:
         return problems
     problems = []
+    for section in ("section1", "section2"):
+        problems += [
+            (f"{section}.{f}", m)
+            for f, m in blk.check_blocks(data[section]["directions"], "directions", base_dir)
+        ]
     section1 = data["section1"]
     stimuli = {}
     for index, stimulus in enumerate(section1["stimuli"]):
@@ -463,6 +491,16 @@ def _answers_problems(data: dict[str, Any], base_dir: Path | None) -> list[Probl
         got = [row["number"] for row in answers[name]]
         if got != expected:
             problems.append((f"answers.{name}", f"question numbers {got} do not match {expected}"))
+    for index, row in enumerate(answers["explanations"]):
+        problems += [
+            (f"answers.explanations[{index}].{f}", m)
+            for f, m in blk.check_blocks(row["explanation"], "explanation", base_dir)
+        ]
+    for index, part in enumerate(answers["scoring"]["parts"]):
+        problems += [
+            (f"answers.scoring.parts[{index}].{f}", m)
+            for f, m in blk.check_blocks(part["model_response"], "model_response", base_dir)
+        ]
     for index, row in enumerate(answers["alignment"]):
         problems += alignment_problems(
             row["unit"],
@@ -719,7 +757,7 @@ def validate_path(path: Path, report: Report) -> None:
             # A record file is judged inside its exam: figure files, ids that must agree with the
             # manifest and a package.json that must match its records all need the siblings.
             inner = Report()
-            validate_exam_dir(root, inner)
+            validate_exam_dir(root, inner, note_uncompared=path.name == "package.json")
             report.errors.extend(e for e in inner.errors if e.startswith(f"{path}:"))
             return
         if schema == "exam-package":
