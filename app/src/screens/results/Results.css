@@ -145,7 +145,7 @@
   .ReviewNote { padding: 8px 12px; border-left: 4px solid var(--colour-highlight-yellow-edge); background: var(--colour-sheet-body); border-radius: 0 var(--focus-radius) var(--focus-radius) 0; }
   .ReviewNote--blue { border-left-color: var(--colour-highlight-blue-edge); }
   .ReviewNote--pink { border-left-color: var(--colour-highlight-pink-edge); }
-  .ReviewNote__quote { display: block; font-family: var(--font-reading); font-size: 15px; line-height: 21px; }
+  .ReviewNote__quote { display: block; font-family: var(--font-reading); font-size: 15px; line-height: 21px; overflow-wrap: anywhere; }
   .ReviewNote__text { margin: 4px 0 0; font-size: var(--type-control); line-height: 20px; overflow-wrap: anywhere; }
 
   /* Section II self-scoring */
@@ -169,6 +169,7 @@
   .PartScoring__sub { font-family: var(--font-reading); font-size: var(--type-reading); font-weight: var(--weight-bold); line-height: var(--line-stem); }
   .PartScoring__response .ResponseView { padding: 14px 16px; border: 1px solid var(--colour-divider); border-radius: var(--focus-radius); background: var(--colour-sheet-body); }
   .PartScoring__empty { margin: 0; padding: 14px 16px; border: 1px dashed var(--colour-divider); border-radius: var(--focus-radius); color: var(--colour-disabled-ink); font-size: var(--type-reading); }
+  .ScoringSources, .ScoringSources__source { min-width: 0; }
   .ScoringSources__body { display: grid; gap: 16px; margin-top: 8px; }
   .ScoringSources__source { padding: 12px 16px; border: 1px solid var(--colour-chip); border-radius: var(--radius-popup); }
   .ScoringSources__title { margin: 0 0 8px; font-size: var(--type-reading); font-weight: var(--weight-bold); line-height: var(--line-stem); }
