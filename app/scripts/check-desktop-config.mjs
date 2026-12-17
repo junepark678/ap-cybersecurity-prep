@@ -8,6 +8,7 @@
 // Usage: node scripts/check-desktop-config.mjs [appDir]
 // Exit 0 when clean, 1 with one line per finding otherwise.
 
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -240,8 +241,20 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
   const nodeVersion = join(appDir, '.node-version');
   if (!existsSync(nodeVersion) || readText(nodeVersion).trim() !== '26.15.0') errors.push('.node-version: pin Node to 26.15.0');
   const tauriDir = join(appDir, 'src-tauri');
+  // Only the reviewed notice mappings may supplement the Linux installer.
+  // Pin the complete overlay, including any duplicate keys, across checkout line endings.
+  const linuxFile = 'tauri.linux.conf.json';
+  const linuxPath = join(tauriDir, linuxFile);
+  if (!existsSync(linuxPath) || !statSync(linuxPath).isFile()) {
+    errors.push(`${linuxFile}: missing Linux installer notices`);
+  } else {
+    const digest = createHash('sha256').update(readText(linuxPath).replaceAll('\r\n', '\n')).digest('hex');
+    if (digest !== 'c35ef78fe19d5d9d8e5076d6123e1eea0613d66d64c7398ec8990bb31aa71963') {
+      errors.push(`${linuxFile}: unexpected change to reviewed notice mappings`);
+    }
+  }
   for (const file of existsSync(tauriDir) ? readdirSync(tauriDir) : []) {
-    if (['tauri.conf.json', 'tauri.dev.conf.json'].includes(file)) continue;
+    if (['tauri.conf.json', 'tauri.dev.conf.json', linuxFile].includes(file)) continue;
     if (/^tauri(?:\..+)?\.conf\.json5?$/i.test(file) || /^tauri(?:\..+)?\.toml$/i.test(file)) {
       errors.push(`${file}: unexpected Tauri configuration override`);
     }

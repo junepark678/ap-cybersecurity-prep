@@ -34,7 +34,7 @@ function makeRoot(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'src-tauri', 'capabilities'), { recursive: true });
   for (const file of ['package.json', '.node-version']) cpSync(join(appDir, file), join(root, file));
-  for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'Cargo.toml', 'rust-toolchain.toml', 'capabilities/main.json']) {
+  for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'tauri.linux.conf.json', 'Cargo.toml', 'rust-toolchain.toml', 'capabilities/main.json']) {
     cpSync(join(shipped, file), join(root, 'src-tauri', file));
   }
   writeFileSync(join(root, 'src-tauri', 'Cargo.lock'), '# stand-in\n');
@@ -173,3 +173,15 @@ for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'capabilities/main
     }
   });
 }
+
+test('Linux packaging requires reviewed notice paths and tolerates CRLF checkouts', t => {
+  const root = makeRoot(t);
+  const path = join(root, 'src-tauri', 'tauri.linux.conf.json');
+  const original = readFileSync(path, 'utf8');
+  writeFileSync(path, original.replace(/\r?\n/g, '\r\n'));
+  assert.deepEqual(checkDesktopConfig({ appDir: root }).errors, []);
+  writeFileSync(path, original.replace('gst-plugin-tauri.txt', 'different.txt'));
+  assert.equal(checkDesktopConfig({ appDir: root }).ok, false);
+  rmSync(path);
+  assert.equal(checkDesktopConfig({ appDir: root }).ok, false);
+});
