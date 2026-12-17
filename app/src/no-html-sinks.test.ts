@@ -24,7 +24,7 @@ describe('no HTML sinks in shipped code', () => {
     expect('node.setHTMLUnsafe(value)').toMatch(SINKS);
   });
   it('finds the source files it is meant to check', () => {
-    expect(shipped.map((path) => path.slice(root.length))).toEqual(expect.arrayContaining(['shell/app.tsx', 'main.tsx', 'content/loader.ts', 'content/exam-catalogue.ts', 'text/catalogue.ts']));
+    expect(shipped.map((path) => path.slice(root.length))).toEqual(expect.arrayContaining(['shell/app.tsx', 'main.tsx', 'content/loader.ts', 'content/exam-catalogue.ts', 'text/catalogue.ts', 'components/Dialog.tsx', 'gallery/Gallery.tsx']));
   });
   for (const path of shipped)
     it(`${path.slice(root.length)} uses none`, () => { expect(code(readFileSync(path, 'utf8'))).not.toMatch(SINKS); });

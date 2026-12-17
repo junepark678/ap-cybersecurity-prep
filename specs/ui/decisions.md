@@ -20,8 +20,8 @@ unverified reference screen. All icons, decoration and explanatory text are our 
 | Separator token | Value |
 |---|---|
 | `--sep-thickness` | `2px` |
-| `--sep-colours` | Pending B0.4, ordered sequence of at least three hues |
-| `--sep-rhythm` | Pending B0.4, repeating dash and gap lengths in px |
+| `--sep-colours` | `#0e7c86` `#e2a21b` `#d4523d` `#4a4fb0` `#3e9a4b`, in this order: one dash of each per period (B0.4, our own sequence) |
+| `--sep-rhythm` | `28 4 10 4 18 4 6 4 14 4` px (dash, gap, one dash per colour), a 96 px period at the 1920 px reference band. Each rule draws whole periods across its container, 20 for a band and 7 for a question bar, so dashes and gaps scale with the container's width (B0.4) |
 
 ## Frame, type and labels
 

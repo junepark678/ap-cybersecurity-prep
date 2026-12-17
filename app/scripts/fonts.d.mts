@@ -1,0 +1,20 @@
+// Types for fonts.mjs (a Node script the build runs directly).
+export type SfntTables = Map<string, { data: Uint8Array; transformed: boolean }>;
+export type FontFace = { file: string; weight: number; style: string; subset: string; unicodeRange: string; sha256: string; bytes?: number; fontVersion: string; nameTableFamily: string; glyphs?: number };
+export type FontRole = { family: string; directory: string; requirement?: string; licence: string; licenceFile: string; copyright?: string;
+  source: { package: string; version: string; integrity: string; repository?: string; upstream?: string }; faces: FontFace[] };
+export type FontManifest = { note?: string; roles: Record<string, FontRole> };
+export const appRoot: string;
+export const fontsRoot: string;
+export const defaultManifestPath: string;
+export const fontsCssPath: string;
+export const ROLES: Record<'ui' | 'reading' | 'code' | 'symbols', string>;
+export const ALLOWED_FONT_LICENCES: Set<string>;
+export function readWoff2Tables(buffer: Uint8Array): SfntTables;
+export function readNames(tables: SfntTables): Record<number, string>;
+export function readCodePoints(tables: SfntTables): Set<number>;
+export function sha256(bytes: Uint8Array): string;
+export function readManifest(path?: string): { path: string; manifest: FontManifest };
+export function parseUnicodeRange(range: string): [number, number][];
+export function fontFaceCss(manifest: FontManifest): string;
+export function checkFonts(manifest: FontManifest, options?: { release?: boolean; root?: string }): { problems: string[]; copies: { from: string; to: string }[] };
