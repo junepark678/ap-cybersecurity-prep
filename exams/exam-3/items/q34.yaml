@@ -22,32 +22,32 @@ options:
     text: Front door, wardrobe, fitting room, side exit
   B:
   - type: paragraph
-    text: Side door, fitting room, wardrobe, front exit
+    text: Side door, fitting room, wardrobe, side exit
   C:
   - type: paragraph
     text: Front door, fitting room, wardrobe, side exit
   D:
   - type: paragraph
-    text: Side door, wardrobe, fitting room, front exit
+    text: Front door, fitting room, wardrobe, front exit
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: The striped visitor left the fitting room for the wardrobe.
-  B: The side entrance and front exit belong to the other visitor.
-  C: Rows 2, 5 and 7 put the striped coat at each stage in this order.
-  D: This is the path of the plain coat.
+  A: The camera saw the striped coat in the fitting room before the wardrobe.
+  B: The side entrance belongs to the visitor in the plain coat.
+  C: Rows 2, 5, 8 and 9 put the striped coat at each stage in this order.
+  D: The visitor in the plain coat used the front exit.
 misconception_tags:
 - reverses-interior-movement
-- mixes-entry-and-exit
-- tracks-plain-coat
+- switches-visitors-at-entry
+- switches-visitors-at-exit
 explanation:
 - type: paragraph
-  text: Follow the striped coat across rows 2, 5 and 7. Its wearer came in at the front, went from
-    the fitting room to the wardrobe and left by the side exit. The reverse interior movement, side
-    entry and front exit belong to the plain coat.
+  text: Track the coat across camera records. Row 2 shows the striped coat coming in at the front.
+    Rows 5 and 8 show it in the fitting room and then the wardrobe. Row 9 puts it at the side exit.
+    The side entrance, reverse room order and front exit belong to the visitor in the plain coat.
 difficulty: hard
-est_seconds: 86
+est_seconds: 95
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -59,6 +59,6 @@ scenario: wardrobe-access
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.visitor-route
 bank: exam

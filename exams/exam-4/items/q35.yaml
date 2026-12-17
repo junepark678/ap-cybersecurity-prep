@@ -16,47 +16,43 @@ stimulus:
   ref: exam-4-s03
 stem:
 - type: paragraph
-  text: How should the review classify the control in row 9?
+  text: Row 9 describes a detective control. Which choice identifies its type and explains
+    how it detects unusual access?
 options:
   A:
   - type: paragraph
-    text: A technical control with a detective function
+    text: Technical, because software checks sign-in times against the observing schedule
   B:
   - type: paragraph
-    text: A physical control with a detective function
+    text: Physical, because the alert concerns access to equipment inside the dome
   C:
   - type: paragraph
-    text: A managerial control with a detective function
+    text: Managerial, because an astronomer receives reports of departures from a schedule
   D:
   - type: paragraph
-    text: A technical control with a corrective function
+    text: Technical, because software flags sign-ins from previously unknown devices
 key: A
 option_order: free
 judgment: false
-runner_up: null
 option_evidence:
-  A: Row 9 is software on heath-gw that checks sign-ins automatically (technical) and alerts staff to
-    after-hours sign-ins as they happen (detective).
-  B: Physical controls protect the space, such as locks and cameras; row 9 runs as software on a network
-    device.
-  C: Managerial controls are policies and procedures such as a scheduled access review done by staff;
-    row 9 is automated software.
-  D: Row 9 alerts people to a sign-in; it does not fix a problem or restore normal operation.
+  A: Software on heath-gw automatically compares a digital event with the schedule and signals
+    exceptions as they occur.
+  B: The location of the computer does not make monitoring sign-ins a check on physical entry.
+  C: The astronomer receives the alert after software has detected the exception.
+  D: Row 9 checks the time of access and gives no test for an unfamiliar device.
 misconception_tags:
-- review-word-read-as-managerial
 - location-read-as-physical
-- alert-read-as-fix
+- alert-recipient-as-managerial-control
+- unfamiliar-device-as-trigger
 explanation:
 - type: paragraph
-  text: A is correct. Controls are classified by type (physical, technical or managerial) and by function
-    (preventative, detective or corrective). Row 9's control is software that checks sign-ins automatically,
-    which makes it technical, and it reveals out-of-schedule sign-ins as they happen, which makes it detective.
-- type: paragraph
-  text: 'B and C keep the right function but the wrong type: the control is neither hardware guarding
-    a space nor a written procedure carried out by staff. D keeps the right type but calls an alert a
-    correction.'
+  text: The software detects a sign-in outside the observing hours and alerts the astronomer
+    immediately. That automatic check of digital access is technical. The dome's location does
+    not turn it into a physical entry check. A policy might set observing hours, but software
+    performs the check before the astronomer receives anything. An unfamiliar device would be
+    a different reason to raise an alert.
 difficulty: medium
-est_seconds: 70
+est_seconds: 62
 calibration_anchor: none
 novelty: original
 fingerprint:

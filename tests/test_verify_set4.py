@@ -1,0 +1,308 @@
+"""Exercise each recipe with different names, amounts, conditions and choice orders."""
+
+from itertools import permutations
+
+import pytest
+from apcy.verify import registry, runner
+from apcy.verify.items import parse_item
+
+EXPOSURE = "logs.notice-exposure"
+ORIGIN = "logs.notice-origin"
+POWER = "capacity.backup-power"
+GUARDS = "policy.guard-coverage"
+
+NOTICE = (
+    "Bay Transit accepts plain text notices. Each saved revision has a unique submission "
+    "number. Readers and dispatchers can read notices. Only dispatchers can change departures. "
+    "A view records a browser displaying a revision, including a preview."
+)
+EVENTS = (
+    "10:11:01 hub-5 save: user=leo submission=12 notice=3 revision=1",
+    "10:11:02 hub-5 save: user=ada submission=13 notice=4 revision=1",
+    "10:11:04 hub-5 save: user=eli submission=14 notice=3 revision=2",
+    "10:11:07 hub-5 save: user=ada submission=15 notice=4 revision=2",
+    "10:11:09 hub-5 publish: notice=3 revision=2",
+    "10:11:10 hub-5 view: notice=3 revision=2 user=eli reader",
+    "10:11:11 hub-5 view: notice=4 revision=2 user=ren dispatcher",
+    "10:11:12 hub-5 view: notice=3 revision=2 user=ty dispatcher",
+    "10:11:13 hub-5 view: notice=3 revision=1 user=ada reader",
+    "10:11:14 hub-5 view: notice=3 revision=2 user=eli reader",
+    "10:11:15 hub-5 view: notice=3 revision=2 user=joe reader",
+    "10:11:16 hub-5 publish: notice=4 revision=1",
+    "10:11:19 hub-5 AI: flag submission=16 unexpected script tags in plain text field",
+)
+SESSION = "Pine Hill runs telescope sessions from 21:00 to 05:00 at its mountain dome."
+REVIEW = (
+    ("Visitor lounge heaters", "Draw 3 kW. Comfort only."),
+    (
+        "Backup power quotes",
+        "A UPS powers one device immediately for 20 minutes at up to 0.7 kW for $250. "
+        "Dome generator (3 kW) $3,050. Site generator (6.2 kW) $3,700. "
+        "Both start in 20 seconds and run for 6 hours. Both serve the computer and motor. "
+        "The site model also feeds the heaters. Budget $3,950.",
+    ),
+    (
+        "Dome shutter motor",
+        "Draws 2.5 kW. From 20 seconds into an outage the motor needs power to close the "
+        "shutter whenever rain or snow threatens the mirror.",
+    ),
+    (
+        "Overnight guards",
+        "Two guards cover the shift. The gate is a three-minute walk from the lobby. "
+        "Anyone entering the dome through its single gate "
+        "must meet a guard there immediately. Inspect the courtyard and fence in person at "
+        "times an observer cannot predict.",
+    ),
+    (
+        "Telescope control computer",
+        "Draws 0.7 kW. A power gap over 4 seconds costs the night's observations.",
+    ),
+)
+STEMS = {
+    EXPOSURE: (
+        "Investigators found harmful code stored in notice 3, revision 2. It can act with the "
+        "permissions of the session in which it runs. Which assessment best describes the "
+        "potential impact on accounts in this log?"
+    ),
+    ORIGIN: (
+        "A passenger reported an unauthorized notice published at 10:11:09. Which earlier "
+        "save identifies the account and submission that supplied its content?"
+    ),
+    POWER: (
+        "Which plan best protects the observations and mirror during a 6-hour outage within "
+        "the budget in row 2?"
+    ),
+    GUARDS: "Which assignment best meets the overnight detection requirements in row 4?",
+}
+
+
+def patrol(post, areas, timing="private schedule randomized"):
+    return f"One guard stays {post} while the other patrols the {areas} on a {timing} nightly."
+
+
+OPTIONS = {
+    EXPOSURE: (
+        "3 accounts at risk, including 1 with permission to change departures",
+        "3 accounts at risk, including 2 with permission to change departures",
+        "4 accounts at risk, including 1 with permission to change departures",
+        "1 account at risk, including 1 with permission to change departures",
+    ),
+    ORIGIN: (
+        "ada at 10:11:02 with submission 13",
+        "eli at 10:11:04 with submission 14",
+        "leo at 10:11:01 with submission 12",
+        "ada at 10:11:07 with submission 15",
+    ),
+    POWER: (
+        "Dome generator supplying both devices directly",
+        "Dome generator with a UPS for the computer",
+        "Separate UPS units for the computer and the motor",
+        "Site generator with a UPS for the computer",
+    ),
+    GUARDS: (
+        patrol("in the lobby", "fence and courtyard"),
+        patrol("at the gate", "courtyard"),
+        patrol("at the gate", "fence and courtyard"),
+        patrol("at the gate", "fence and courtyard", "private schedule repeated"),
+    ),
+}
+KEYS = {EXPOSURE: "A", ORIGIN: "B", POWER: "D", GUARDS: "C"}
+
+
+def sample(name, *, intro=None, events=EVENTS, rows=REVIEW, stem=None, options=None):
+    def paragraph(text):
+        return {"type": "paragraph", "text": text}
+
+    if name in (EXPOSURE, ORIGIN):
+        exhibit = {
+            "type": "log",
+            "rows": [{"n": i, "text": "May 31 " + t} for i, t in enumerate(events, 1)],
+        }
+        context = NOTICE
+    else:
+        exhibit = {
+            "type": "table",
+            "caption": "Overnight review",
+            "columns": ["Item", "Overnight detail"],
+            "row_numbers": True,
+            "rows": [list(row) for row in rows],
+        }
+        context = SESSION
+    return parse_item(
+        {
+            "id": "synthetic",
+            "number": 77,
+            "stem": [paragraph(stem or STEMS[name])],
+            "stimulus": {"ref": "shared"},
+            "options": {
+                label: [paragraph(text)]
+                for label, text in zip("ABCD", options or OPTIONS[name], strict=True)
+            },
+        },
+        {"shared": {"blocks": [paragraph(intro or context), exhibit]}},
+    )
+
+
+@pytest.mark.parametrize("name", KEYS)
+@pytest.mark.parametrize("order", list(permutations("ABCD")))
+def test_all_option_orders_and_stale_keys(name, order):
+    choices = dict(zip("ABCD", OPTIONS[name], strict=True))
+    item = sample(name, options=[choices[label] for label in order])
+    expected = order.index(KEYS[name])
+    assert registry.lookup(name)(item) == [i == expected for i in range(4)]
+    assert runner.check_hook(item, name, "ABCD"[expected]) is None
+    assert "wrong key letter" in runner.check_hook(item, name, "ABCD"[(expected + 1) % 4])
+
+
+@pytest.mark.parametrize("name", KEYS)
+def test_extra_conditions_duplicates_and_bad_distractors(name):
+    read = registry.lookup(name)
+    choices = list(OPTIONS[name])
+    wrong = int(KEYS[name] == "A")
+    choices[wrong] += " unless otherwise instructed"
+    with pytest.raises(ValueError, match=f"option {'ABCD'[wrong]}"):
+        read(sample(name, options=choices))
+    choices[wrong] = OPTIONS[name][2]
+    with pytest.raises(ValueError, match="duplicate"):
+        read(sample(name, options=choices))
+    with pytest.raises(ValueError):
+        read(sample(name, stem=STEMS[name] + " Consider the first three rows."))
+    with pytest.raises(ValueError):
+        read(sample(name, intro=(NOTICE if name in (EXPOSURE, ORIGIN) else SESSION) + " Extra."))
+
+
+def test_revision_role_and_publication_are_selected_from_print():
+    # The author is a viewer too. Repeated views count once, previews count, saves do not.
+    item = sample(EXPOSURE, intro=NOTICE.replace("Only dispatchers", "Only readers"))
+    assert runner.check_hook(item, EXPOSURE, "B") is None
+    events = [event.replace("user=joe reader", "user=joe dispatcher") for event in EVENTS]
+    assert runner.check_hook(sample(EXPOSURE, events=events), EXPOSURE, "B") is None
+    stem = STEMS[EXPOSURE].replace("notice 3", "notice 4")
+    assert runner.check_hook(sample(EXPOSURE, stem=stem), EXPOSURE, "D") is None
+    stem = STEMS[ORIGIN].replace("10:11:09", "10:11:16")
+    assert runner.check_hook(sample(ORIGIN, stem=stem), ORIGIN, "A") is None
+    events = [event.replace("publish: notice=3", "publish: notice=4") for event in EVENTS]
+    assert runner.check_hook(sample(ORIGIN, events=events), ORIGIN, "D") is None
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("10:11:16", "10:11:09"),
+        ("10:11:16", "10:11:60"),
+        ("10:11:19 hub-5", "10:11:19 hub-6"),
+        ("submission=15", "submission=12"),
+        ("submission=15 notice=4", "submission=15 notice=3"),
+        ("publish: notice=3", "publish: notice=7"),
+        ("user=ty dispatcher", "user=eli dispatcher"),
+        ("user=ty dispatcher", "user=ty owner"),
+        ("user=ty dispatcher", "user=ty dispatcher disabled"),
+        ("revision=1 user=ada", "revision=8 user=ada"),
+        ("script tags", "unparsed"),
+        ("save:", "delete:"),
+    ],
+)
+def test_malformed_or_ambiguous_journal(old, new):
+    events = [event.replace(old, new) for event in EVENTS]
+    for name in (EXPOSURE, ORIGIN):
+        with pytest.raises(ValueError):
+            registry.lookup(name)(sample(name, events=events))
+
+
+@pytest.mark.parametrize(
+    "name,old,new",
+    [
+        (EXPOSURE, "revision 2", "revision 5"),
+        (ORIGIN, "10:11:09", "10:11:10"),
+        (POWER, "row 2", "row 4"),
+        (GUARDS, "row 4", "row 40"),
+    ],
+)
+def test_missing_or_misdirected_reference(name, old, new):
+    with pytest.raises(ValueError):
+        registry.lookup(name)(sample(name, stem=STEMS[name].replace(old, new)))
+
+
+def revised(*edits):
+    rows = REVIEW
+    for old, new in edits:
+        assert any(old in detail for _, detail in rows)
+        rows = [(name, detail.replace(old, new)) for name, detail in rows]
+    return rows
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("$3,950", "$3,949"),  # site plus UPS now over budget
+        ("6.2 kW", "6.199 kW"),  # heater demand counts for the site model
+        ("Draws 0.7", "Draws 0.701"),  # UPS too small
+        ("up to 0.7", "up to 0.699"),
+        ("start in 20", "start in 21"),  # motor deadline
+        ("run for 6", "run for 5"),
+    ],
+)
+def test_one_failed_constraint_leaves_no_power_plan(old, new):
+    item = sample(POWER, rows=revised((old, new)))
+    assert "no option" in runner.check_hook(item, POWER, KEYS[POWER])
+
+
+def test_cost_load_start_and_duration_boundaries_change_the_choice():
+    rows = revised(("3 kW)", "3.2 kW)"))
+    assert "not unique" in runner.check_hook(sample(POWER, rows=rows), POWER, "D")
+    rows = revised(("3 kW)", "3.2 kW)"), ("$3,950", "$3,300"))
+    assert runner.check_hook(sample(POWER, rows=rows), POWER, "B") is None
+    rows = revised(("3 kW)", "3.2 kW)"), ("$3,950", "$3,050"), ("start in 20", "start in 4"))
+    assert runner.check_hook(sample(POWER, rows=rows), POWER, "A") is None
+    rows = revised(("20 minutes", "360 minutes"), ("up to 0.7", "up to 2.5"), ("$3,950", "$500"))
+    assert runner.check_hook(sample(POWER, rows=rows), POWER, "C") is None
+    rows = revised(("start in 20", "start in 1204"), ("From 20", "From 1300"))
+    assert runner.check_hook(sample(POWER, rows=rows), POWER, "D") is None
+    rows = revised(("start in 20", "start in 1205"), ("From 20", "From 1300"))
+    assert "no option" in runner.check_hook(sample(POWER, rows=rows), POWER, "D")
+
+
+def test_post_and_in_person_inspection_of_each_area_at_unpredictable_times():
+    rows = revised(("single gate", "single lobby"))
+    assert runner.check_hook(sample(GUARDS, rows=rows), GUARDS, "A") is None
+    rows = revised(("courtyard and fence", "courtyard"))
+    assert "not unique" in runner.check_hook(sample(GUARDS, rows=rows), GUARDS, "C")
+    for change in (
+        ("stays at the gate", "walks between the lobby and gate"),
+        ("patrols the fence and courtyard", "checks the fence and courtyard by camera"),
+        ("fence and courtyard", "fence"),
+        ("private", "publicly posted"),
+    ):
+        choices = list(OPTIONS[GUARDS])
+        choices[2] = choices[2].replace(*change)
+        assert "no option" in runner.check_hook(sample(GUARDS, options=choices), GUARDS, "C")
+
+
+@pytest.mark.parametrize(
+    "name,old,new",
+    [
+        (POWER, "3,950", "3,95"),
+        (POWER, "3,950", "3,950. A discount applies"),
+        (POWER, "20 minutes", "20 hours"),
+        (POWER, "0.7 kW", "0 kW"),
+        (POWER, "0.7 kW", "0.7 kWh"),
+        (GUARDS, "Two guards", "Three guards"),
+        (GUARDS, "in person", "by camera"),
+        (GUARDS, "courtyard and fence", "courtyard and courtyard"),
+        (GUARDS, "cannot predict", "can predict"),
+    ],
+)
+def test_reject_bad_or_unreadable_requirements(name, old, new):
+    with pytest.raises(ValueError):
+        registry.lookup(name)(sample(name, rows=revised((old, new))))
+
+
+@pytest.mark.parametrize("name", [GUARDS, POWER])
+def test_no_silent_table_or_reference_changes(name):
+    for row in (REVIEW[1], REVIEW[3], ("Extra rule", "Choose the cheapest"), ("Blank",)):
+        with pytest.raises(ValueError):
+            registry.lookup(name)(sample(name, rows=(*REVIEW, row)))
+    item = sample(name)
+    item.stimulus[1]["row_numbers"] = False
+    with pytest.raises(ValueError):
+        registry.lookup(name)(item)

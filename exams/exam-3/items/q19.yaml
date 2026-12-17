@@ -20,37 +20,37 @@ stem:
   text:
   - 'The administrator proposes '
   - code: chmod 754 frames.bin
-  - . Which permission string should the administrator record for the player after that change?
+  - . Which entry correctly records the file group’s permissions before and after this change?
 options:
   A:
   - type: paragraph
-    text: rwxr--r-x
+    text: [{code: 'r--'}, ' to ', {code: 'r-x'}]
   B:
   - type: paragraph
-    text: rwxrw-r--
+    text: [{code: 'rw-'}, ' to ', {code: 'r--'}]
   C:
   - type: paragraph
-    text: rwxr-xr--
+    text: [{code: 'rw-'}, ' to ', {code: 'r-x'}]
   D:
   - type: paragraph
-    text: rwxr-xrw-
+    text: [{code: 'r--'}, ' to ', {code: 'rw-'}]
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: The group and other digits are reversed.
-  B: Group read and write total 6, not 5.
-  C: The digits map to rwx, r-x and r-- respectively.
-  D: The last triplet totals 6 rather than 4.
+  A: The middle triplet already grants write as well as read.
+  B: The new digit 5 includes execute as well as read.
+  C: The group starts with read and write and ends with read and execute.
+  D: This starts with the last triplet and ends with the old group permissions.
 misconception_tags:
-- swapped-lower-digits
-- confuses-five-and-six
-- adds-other-write
+- overlooks-existing-group-write
+- drops-new-execute
+- reads-adjacent-classes-as-change
 explanation:
 - type: paragraph
-  text: The owner keeps read, write and execute for 7. Group read and execute add up to 5. Others
-    get read for 4. Swapping the last two classes gives the wrong users execute access, and a write
-    bit in either lower triplet would change its total.
+  text: Read the middle triplet in the listing. The group can read and write, while the last
+    triplet gives other users read access alone. In 754 the middle digit is 5, the sum of 4 for
+    read and 1 for execute. The group loses write and gains execute. The owner keeps all three rights.
 difficulty: medium
 est_seconds: 73
 calibration_anchor: none
@@ -65,5 +65,5 @@ artifacts:
 - terminal
 verification:
   kind: computed
-  hook: permissions.chmod-result
+  hook: permissions.group-transition
 bank: exam

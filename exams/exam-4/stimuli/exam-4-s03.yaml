@@ -5,8 +5,7 @@ title: Blueheath Observatory overnight controls
 kind: table
 blocks:
 - type: paragraph
-  text: Blueheath Observatory runs telescope sessions from 20:00 to 06:00 at its mountain dome. The facilities
-    lead compiled this table for the overnight review.
+  text: Blueheath Observatory runs telescope sessions from 20:00 to 06:00 at its mountain dome.
 - type: table
   caption: Overnight review
   row_numbers: true
@@ -15,32 +14,31 @@ blocks:
   - Overnight detail
   rows:
   - - Mains power
-    - One overhead line feeds the whole site. Ice storms bring it down about twice each winter, usually
-      while rain or snow is falling; repairs take up to two days.
+    - One overhead line feeds the site. Ice storms bring it down about twice each winter, usually
+      during rain or snow. Repairs take up to two days.
   - - Electrical panel
-    - In an unlocked service corridor. Tripping its main breaker cuts power to the dome; night staff can
-      reset it in about five minutes.
+    - The main breaker in an unlocked corridor cuts power to the dome. Staff reset it in five
+      minutes after the one trip in the past five winters.
   - - Transformer
-    - At the foot of the mountain road, fenced and locked. Damage would cut mains power for up to a week;
-      none recorded in 20 years.
+    - Fenced and locked. Damage could cut site power for a week. No damage in 20 years.
   - - Parking-lot lights
-    - Fed by a cable along the outer fence. If the cable is unplugged or cut, the lights stay off until
-      morning.
+    - A separate cable feeds these lights. A cut leaves the lot dark until morning.
   - - Telescope control computer
-    - Draws 0.4 kW. A power drop of more than 2 seconds loses the night's observations.
+    - Draws 0.4 kW. A power gap over 2 seconds costs the night's observations.
   - - Dome shutter motor
-    - Draws 6 kW. It must be able to close the shutter during any outage, or rain or snow will damage
-      the telescope mirror.
+    - Draws 6 kW. From 30 seconds into an outage the motor needs power to close the shutter
+      whenever rain or snow threatens the mirror.
   - - Visitor lounge heaters
     - Draw 9 kW. Comfort only.
   - - Backup power quotes
-    - 'UPS for one device (up to 1 kW for 30 minutes): $900. Generator for the dome (computer and shutter
-      motor; runs for days on fuel; takes 15 seconds to start): $7,500. Generator for the whole site,
-      heaters included: $16,000. Budget: $9,000.'
+    - A UPS powers one device immediately for 30 minutes at up to 1 kW for $900.
+      Dome generator (7 kW) $7,500. Site generator (16 kW) $8,500.
+      Both start in 15 seconds and run for 48 hours. Both serve the computer and motor.
+      The site model also feeds the heaters. Budget $9,000.
   - - After-hours sign-in alerts
-    - Software on heath-gw automatically checks each sign-in to the telescope control computer and alerts
-      the on-call astronomer to any sign-in outside the session schedule.
+    - Software on heath-gw compares each computer sign-in time with the session schedule and
+      immediately alerts the on-call astronomer to exceptions.
   - - Overnight guards
-    - 'Two guards on duty from 20:00 to 06:00. Requirements: someone present at the dome''s single entrance
-      lobby at all times, and the 1.6 km perimeter fence and parking lot checked at times an intruder
-      cannot predict.'
+    - Two guards cover the shift. The gate is a three-minute walk from the lobby.
+      Anyone entering the dome through its single lobby must meet a guard there immediately.
+      Inspect the fence and parking lot in person at times an observer cannot predict.
