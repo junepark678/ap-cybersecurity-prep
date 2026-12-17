@@ -22,4 +22,4 @@ it('limits import metadata to one-point ids from the installed exam builds', asy
         .map(r => (p.sub ? p.part + '.' + p.sub : p.part) + '.' + r.id))]));
     expect(JSON.parse(define.__ATTEMPT_CRITERIA__)).toEqual(expected);
   }
-});
+}, 60_000); // A populated release also runs the compiler and the council checks.
