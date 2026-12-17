@@ -5,7 +5,7 @@
  * binds the two to the engine and the storage status.
  */
 export { createResponseEditor, SHORTCUTS, type ClipboardAction, type ClipboardOutcome, type EditorRequest, type EditorStatus,
-  type FormatAction, type ResponseEditorHandle, type ResponseEditorOptions } from './controller';
+  type FormatAction, type ResponseEditorHandle, type ResponseEditorOptions, type ResponseSelection } from './controller';
 export { emptyResponse, fromResponseDoc, responseLength, responseText, toResponseDoc } from './convert';
 export { MAX_INDENT, MAX_LENGTH } from './schema';
 export { ResponseView } from './ResponseView';

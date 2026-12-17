@@ -1,7 +1,7 @@
 import type { ComponentChildren, Ref } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 import { t, text } from '../text/catalogue';
-import { LineReaderMask, pointed, readerDirection, useLineReader, type ReaderStart } from './LineReader';
+import { LineReaderMask, outsideReading, pointed, readerDirection, useLineReader, type ReaderStart } from './LineReader';
 import { classes } from './state';
 import { clampRatio, keyRatio, percentOf, pointerRatio, SPLIT_RATIO } from './split';
 import './SplitPanes.css';
@@ -24,6 +24,8 @@ export interface SplitContent {
   rightLabel: string;
   /** Fixed above the left scroll region, outside it: the Section II tab strip (DEC-55). */
   leftHeader?: ComponentChildren;
+  /** A tab strip may label and control the scroll region beneath it. */
+  leftTabId?: string;
 }
 
 /** One of the two panes. */
@@ -72,7 +74,7 @@ const keyName = (event: KeyboardEvent) => (event.key === 'Unidentified' ? event.
  * reports its range and value. Each scroll region sits in a stage of its own size, which also holds that pane's line
  * reader mask when one is drawn (#88).
  */
-export function SplitLayout({ left, right, leftKey, rightKey, leftLabel, rightLabel, leftHeader, ratio, dragging = false, id = 'split',
+export function SplitLayout({ left, right, leftKey, rightKey, leftLabel, rightLabel, leftHeader, leftTabId, ratio, dragging = false, id = 'split',
   onDividerKeyDown, onDividerPointerDown, onDividerPointerMove, onDividerPointerUp, onDividerDoubleClick, rootRef, dividerRef,
   leftScrollRef, rightScrollRef, leftReader = null, rightReader = null, onActivate, onPaneKeyDown }: SplitLayoutProps) {
   const share = clampRatio(ratio);
@@ -81,7 +83,7 @@ export function SplitLayout({ left, right, leftKey, rightKey, leftLabel, rightLa
   // the left pane's fixed header, the divider, or the header and footer bands (DEC-53).
   const stage = (side: SplitSide, scroll: ComponentChildren, reader: number | null) => <div class="SplitPanes__stage"
     onPointerMove={onActivate && (event => { if (pointed(event)) onActivate(side, { y: event.clientY }); })}
-    onFocusIn={onActivate && (() => onActivate(side, null))}
+    onFocusIn={onActivate && (event => { if (!outsideReading(event)) onActivate(side, null); })}
     onKeyDown={onPaneKeyDown && (event => onPaneKeyDown(side, event))}>
     {scroll}
     {reader === null ? null : <LineReaderMask top={reader} />}
@@ -90,8 +92,9 @@ export function SplitLayout({ left, right, leftKey, rightKey, leftLabel, rightLa
     style={{ gridTemplateColumns: `minmax(0, ${share}fr) var(--divider-hit) minmax(0, ${clampRatio(1 - share)}fr)` }}>
     <div class="SplitPanes__pane SplitPanes__pane--left" id={`${id}-left`}>
       {leftHeader}
-      {stage('left', <div key={leftKey} ref={leftScrollRef} class="SplitPanes__scroll SplitPanes__scroll--left" role="region" aria-label={leftLabel}
-        tabIndex={0}>{left}</div>, leftReader)}
+      {stage('left', <div key={leftKey} ref={leftScrollRef} class="SplitPanes__scroll SplitPanes__scroll--left" tabIndex={0}
+        id={leftTabId ? `${id}-panel` : undefined} role={leftTabId ? 'tabpanel' : 'region'}
+        aria-labelledby={leftTabId} aria-label={leftTabId ? undefined : leftLabel}>{left}</div>, leftReader)}
     </div>
     <div class="SplitPanes__divider" ref={dividerRef} role="separator" tabIndex={0} aria-orientation="vertical" aria-controls={`${id}-left`}
       aria-label={text.resizePanes} aria-valuemin={percentOf(SPLIT_RATIO.min)} aria-valuemax={percentOf(SPLIT_RATIO.max)} aria-valuenow={percent}

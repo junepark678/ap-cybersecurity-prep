@@ -635,15 +635,16 @@ test('after Section II starts, neither the browser\'s back action nor any contro
   await expect(u.title).toHaveText(text.sectionII);
   await checkRequirement('UI-FLOW-17', async () => {
     expect(await page.evaluate(() => history.length), 'the app adds no history entries').toBe(entries);
-    // Every in-app control: walk Next and Back to both ends of Section II; nothing leads to Section I or the break.
+    // Every in-app control: Next walks the five parts to Section II's own review page (S9, #92) and Back walks back
+    // to part A; nothing leads to a Section I question, Section I's review or the break.
     const stillSectionII = async () => {
       await expect(u.title).toHaveText(text.sectionII);
       await expect(u.question).toHaveCount(0);
-      await expect(u.review).toHaveCount(0);
+      await expect(page.locator('.ReviewPage:not(.ReviewPage--parts)')).toHaveCount(0);
       await expect(u.screen).toHaveCount(0);
     };
-    for (let step = 0; step < 12 && await u.next.count(); step += 1) { await u.next.click(); await stillSectionII(); }
-    await expect(u.next).toHaveCount(0);
+    for (let step = 0; step < 12 && !(await u.review.count()); step += 1) { await u.next.click(); await stillSectionII(); }
+    await expect(u.review).toHaveClass(/ReviewPage--parts/);
     for (let step = 0; step < 12 && await u.back.count(); step += 1) { await u.back.click(); await stillSectionII(); }
     await expect(u.back).toHaveCount(0);
     // The browser's back action leaves the app rather than reopening an earlier screen; coming forward again restores

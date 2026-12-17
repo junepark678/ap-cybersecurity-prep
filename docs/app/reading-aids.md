@@ -6,7 +6,8 @@
 [switch](../../app/src/shell/reader.ts) · [key dispatcher](../../app/src/shell/keys.ts) ·
 [split panes](../../app/src/components/SplitPanes.tsx) ·
 [browser tests](../../app/e2e/reader.spec.ts) · [split browser tests](../../app/e2e/reader-split.spec.ts) ·
-[focus and prefix regressions](../../app/e2e/reader-focus.spec.ts)
+[focus and prefix regressions](../../app/e2e/reader-focus.spec.ts) ·
+[Section II browser tests](../../app/e2e/reader-workspace.spec.ts)
 
 This follows [DEC-02, DEC-03, DEC-53 and DEC-64](../../specs/ui/decisions.md),
 [ADR 0001 §§12–13](../decisions/0001-exam-app-architecture.md) and
@@ -105,7 +106,7 @@ outside a reading pane is clear of the mask.
   So does the DEC-64 fallback, Control + comma, then L. The visible switch is
   the Assistive Technology panel's (DEC-16), which belongs to the More menu
   (B2.5, #86). It calls `toggleLineReader`.
-- **Mask.** The mask is drawn only on working screens (S3 now, S8 later).
+- **Mask.** The mask is drawn only on working screens (S3 and S8).
   It covers the reading pane, 30% black, except a clear band 66 px tall. The
   band starts centred, follows a mouse or pen, and moves 22 px per Up or Down
   while focus is in the pane. At a pane edge the pane scrolls instead. Arrow
@@ -120,7 +121,8 @@ outside a reading pane is clear of the mask.
   the capture phase, before any other key listener. It matches exact
   modifiers. It does nothing during IME composition, with AltGraph held, or
   behind an `aria-modal` dialog, and by default it does nothing from a
-  typing field. It prevents the default, and stops the key, only for keys it
+  typing field. Inside a response or its toolbar the editor handles its
+  own Control + comma sequences. The shell prevents the default and stops only keys it
   handles: a shortcut it runs, the prefix, and the key after the prefix. So
   Escape after the prefix cancels the prefix without also closing Directions
   or the navigator. The directions and timer chords pressed after the prefix
@@ -160,7 +162,7 @@ stops drawing the band-level mask while a split question is open.
   The pane's stage handles the key as it bubbles, after every listener
   inside the pane, and `readerDirection` applies the same field, control
   and dialog rules as the active pane.
-- Each scroll region has `isolation: isolate`. Anything it pins with a
+- Each Section I scroll region has `isolation: isolate`. Anything it pins with a
   z-index, such as a table's sticky row numbers (DEC-41), therefore stays
   under the mask and is dimmed outside the band like its row.
 - A scroll region is keyed by what it shows. `identity` moves the reader to
@@ -169,9 +171,27 @@ stops drawing the band-level mask while a split question is open.
   at the place, the student left it. A single question hands the band back
   to the content band.
 
-Section II's sources and prompts will use the same `SplitPanes` property.
-Section II response editors are not reading panes and get no mask
-(UI-FRQ-15, DEC-53). The gallery's "Line reader" section shows two
-stand-alone panes, and `e2e/gallery.spec.ts` tests it.
-`app/e2e/reader-split.spec.ts` tests the real split on fx-full's first item
-set in both engines.
+The gallery's "Line reader" section shows two stand-alone panes, and
+`e2e/gallery.spec.ts` tests it. `app/e2e/reader-split.spec.ts` tests the
+real split on fx-full's first item set in both engines.
+
+### Section II
+
+The [workspace](workspace.md) uses the same switch and `SplitPanes` mask
+(UI-FRQ-15, DEC-53). Each source tab supplies its own scroll element
+labelled by the selected tab. The fixed tabs sit above the mask. The
+entire source pane stacks below its mask, including sticky row numbers.
+
+The right pane scrolls prompts and all five responses together. Each
+prompt and the directions lead form their own stacking contexts below
+the mask. Each response has an opaque page background and stacks above
+the mask, keeping the caption, toolbar, picker and writing area clear as
+the answer grows. A response marked `data-reader-exclude` leaves the
+active reading pane and the band position alone on pointer moves, focus
+and keystrokes. Jumping to a part therefore preserves the reader while
+placing the caret in the requested editor.
+
+The Section II browser tests exercise the switch in Assistive Technology,
+source tabs, pinned cells, growing responses, part jumps and review,
+selection and notes on both sides, and keyboard focus at 80%, 125%, 150%
+and 200% of the default window.

@@ -208,7 +208,11 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     </div>
     <EditorToolbar label={t('editorToolbar', { name: label })} controls={ids.box} names={NAMES} tips={tips} shortcuts={keys.keys}
       states={states} active={active} onActive={setActive} toolbarRef={toolbar} symbolsRef={symbolsButton}
-      onAction={fn => { void perform(fn); }} onEscape={() => handle.current?.focus()} />
+      onAction={(fn, via) => {
+        // Mouse down preserves the selection, but focus may still belong to another part.
+        if (via === 'pointer') handle.current?.focus();
+        void perform(fn);
+      }} onEscape={() => handle.current?.focus()} />
     {picker ? <div class="ResponseEditor__picker" style={{ left: `${picker.left}px`, top: `${picker.top}px` }}>
       <SymbolPicker onDismiss={() => closePicker(true)}
         onChoose={char => { handle.current?.insertText(char); closePicker(true); }} />

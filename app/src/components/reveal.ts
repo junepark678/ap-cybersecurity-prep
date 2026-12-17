@@ -54,7 +54,8 @@ const scrolls = (value: string) => value === 'auto' || value === 'scroll';
  * Brings `element` and the whole of its focus ring into view in every box that scrolls it, from the innermost out to
  * `outer` included, each by the least scroll as `scrollIntoView` with `nearest` would (DEC-10: the ring of a focused
  * control is never cut off by a pane, the content band or, below the 960 × 540 floor, the frame). A box that only
- * clips, or has nothing to scroll, is left alone; a control wider or taller than a box shows its start there.
+ * clips, or has nothing to scroll, is left alone. A control too large to fit shows its start, except that a
+ * growing editor can already show the restored caret deep in a response (DEC-55, DEC-60).
  */
 export function revealWithRing(element: Element, outer: HTMLElement): void {
   const ring = ringExtent(getComputedStyle(element));
@@ -62,7 +63,13 @@ export function revealWithRing(element: Element, outer: HTMLElement): void {
     const style = getComputedStyle(node);
     const x = scrolls(style.overflowX) && node.scrollWidth > node.clientWidth;
     const y = scrolls(style.overflowY) && node.scrollHeight > node.clientHeight;
-    if (x || y) revealIn(node, inflate(element.getBoundingClientRect(), ring), { x, y });
+    if (x || y) {
+      const rect = element.getBoundingClientRect();
+      const view = node.getBoundingClientRect();
+      const keepCaret = element.matches('[contenteditable="true"]') && rect.height > node.clientHeight &&
+        rect.top < view.bottom && rect.bottom > view.top;
+      revealIn(node, inflate(rect, ring), { x, y: y && !keepCaret });
+    }
     if (node === outer) break;
   }
 }

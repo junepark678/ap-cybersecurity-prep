@@ -1,4 +1,4 @@
-import { choiceCommand, type Engine, type OptionId, type QuestionPackage } from '../engine';
+import { choiceCommand, type Command, type Engine, type OptionId, type QuestionPackage } from '../engine';
 import { frameModel, shortcutCommand } from '../screens/frame';
 import { KEY_SCOPES } from '../screens/more';
 import { questionModel } from '../screens/question';
@@ -18,6 +18,8 @@ import { cycleRegion, hasRegions } from './regions';
 export interface SittingKeys {
   engine: Engine;
   questions: QuestionPackage;
+  /** Use the frame's input commit and part-focus handoff for keyboard navigation too. */
+  dispatch(command: Command): void;
   /** The exam frame is drawn and live: not the time-up hand-off, not under the unscheduled break. */
   framed(): boolean;
   /** The directions panel dims the content band and the footer (UI-DIR-02). */
@@ -56,7 +58,7 @@ export function sittingShortcuts(keys: SittingKeys): Shortcut[] {
   const question = () => questionModel(state(), questions);
   const footerLive = () => live() && !keys.directionsOpen() && !keys.sheetOpen();
   const contentLive = () => live() && !keys.directionsOpen() && question() !== null;
-  const dispatch = (command: Parameters<Engine['dispatch']>[0]) => { engine.dispatch(command); };
+  const dispatch = keys.dispatch;
 
   const handlers: Partial<Record<KeyActionId, ActionHandler>> = {
     back: { available: () => footerLive() && !!frame()?.back, run: () => dispatch({ type: 'back' }) },

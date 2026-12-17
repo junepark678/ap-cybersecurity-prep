@@ -8,6 +8,18 @@ import {
   type AttemptStore, type RecordIdentity, type SaveStatus
 } from '../storage';
 import { text } from '../text/catalogue';
+import { commitResponseInput } from './hooks/response-editor';
+
+const LIFECYCLE: [target: 'document' | 'window', type: string][] = [
+  ['document', 'visibilitychange'], ['window', 'pagehide'], ['window', 'pageshow'], ['window', 'blur'],
+];
+function commitOnLifecycle(): () => void {
+  // A host without a page (the unit tests in Node) has no lifecycle to follow.
+  if (typeof document === 'undefined' || typeof window === 'undefined') return () => undefined;
+  const targets = { document, window };
+  for (const [target, type] of LIFECYCLE) targets[target].addEventListener(type, commitResponseInput);
+  return () => { for (const [target, type] of LIFECYCLE) targets[target].removeEventListener(type, commitResponseInput); };
+}
 
 type Binding = ReturnType<typeof attachStorage>;
 
@@ -60,7 +72,7 @@ export interface WindowSession {
   entry(examId: string): CatalogueEntry | undefined;
   questions(examId: string): QuestionPackage | undefined;
   /** Outstanding failures take priority over a successful save of another attempt. */
-  saveStatus(): SaveStatus | null;
+  saveStatus(id?: string): SaveStatus | null;
   /** The control home should focus next, set as a sitting or setup returns home. */
   returnFocus(): ReturnFocus;
   /** Storage, package and save changes that the engine's own state does not show. */
@@ -105,6 +117,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   let restoreWarning = false;
 
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => packages.get(id)));
+  const stopCommitting = commitOnLifecycle();
   const saves = attachStorage(engine, store, reported => { status = reported; notify(); });
   const entry = (examId: string) => exams.find(exam => exam.id === examId);
 
@@ -198,7 +211,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     engine, saves, exams, examErrors, storageAvailable: store.available,
     entry,
     questions: examId => packages.get(examId),
-    saveStatus: () => !store.available ? 'unavailable' : saves.hasFailures() ? 'failed'
+    saveStatus: id => !store.available ? 'unavailable' : saves.hasFailures(id) ? 'failed'
       : status === 'failed' || status === 'unavailable' ? null : status,
     returnFocus: () => focus,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
@@ -268,6 +281,8 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     },
     continueHere: () => saves.continueHere(),
     dispose() {
+      commitResponseInput();
+      stopCommitting();
       offPhase();
       unwatch?.();
       release();

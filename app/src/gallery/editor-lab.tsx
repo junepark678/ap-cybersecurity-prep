@@ -6,7 +6,7 @@ import { ResponseEditor } from '../components';
 import { readCatalogue } from '../content/exam-catalogue';
 import { createExamDataLoader } from '../content/loader';
 import { ResponseView } from '../editor';
-import { createEngine, type Engine, type EngineState } from '../engine';
+import { createEngine, partLetters, type Engine, type EngineState } from '../engine';
 import { attachStorage, browserDependencies, createLocalStorage } from '../storage';
 import { commitResponseInput, createSaveStatusStore, useResponseEditor, useSaveStatus, type SaveStatusStore } from '../shell/hooks/response-editor';
 import { KEY_ACTIONS } from '../shell/hooks/keymap.generated';
@@ -51,12 +51,11 @@ function useLabShortcuts(onAction: (id: string) => void) {
   useShortcuts(shortcuts, 'lab');
 }
 
-function Lab({ engine, storage, status }: { engine: Engine; storage: Storage; status: SaveStatusStore }) {
+function Lab({ engine, storage, status, parts }: { engine: Engine; storage: Storage; status: SaveStatusStore; parts: string[] }) {
   const state = useEngine(engine);
   const saveStatus = useSaveStatus(status);
   const [lastShortcut, setLastShortcut] = useState<string | null>(null);
   useLabShortcuts(setLastShortcut);
-  const parts = Object.keys(state.attempt?.responses ?? {}).sort();
   return <main class="Lab">
     <header class="Lab__masthead">
       <p class="Lab__eyebrow">{labText.devNote}</p>
@@ -123,7 +122,7 @@ async function start(root: HTMLElement) {
     engine.dispatch({ type: 'tick' });
   };
   setInterval(tick, 250);
-  render(<Lab engine={engine} storage={storage} status={status} />, root);
+  render(<Lab engine={engine} storage={storage} status={status} parts={partLetters(pack)} />, root);
 }
 
 const failure = (error: unknown) => labText.failed.replace('{reason}', String((error as Error)?.message ?? error));

@@ -1,8 +1,14 @@
 import { useMemo, useEffect, useState } from 'preact/hooks';
 import type { EditorHandle, MountEditor, SaveState } from '../../components/ResponseEditor';
-import { createResponseEditor, emptyResponse, type ResponseEditorHandle } from '../../editor';
-import type { Engine, EngineState } from '../../engine';
+import { createResponseEditor, emptyResponse, type ResponseEditorHandle, type ResponseSelection } from '../../editor';
+import type { Engine, EngineState, ResponseDoc } from '../../engine';
 import type { SaveStatus } from '../../storage';
+
+/** A mounted editor focuses its own selection. While away, keep only its position and the immutable response it fits. */
+export interface ResponsePosition {
+  focus?: () => void;
+  saved?: { doc: ResponseDoc; selection: ResponseSelection };
+}
 
 /**
  * The engine binding of a response box (DEC-58, ADR 0001 sections 5 and 6):
@@ -21,6 +27,7 @@ import type { SaveStatus } from '../../storage';
 export interface ResponseBinding {
   engine: Engine;
   part: string;
+  positions?: Map<string, ResponsePosition>;
   /** The storage adapter's flush (`attachStorage(...).flush`). */
   flush?: () => void;
 }
@@ -41,12 +48,14 @@ export function canEditResponse(state: Readonly<EngineState>, part: string): boo
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 /** A `MountEditor` for `components/ResponseEditor`, bound to one part of the engine's attempt. */
-export function bindResponseEditor({ engine, part, flush }: ResponseBinding): MountEditor {
+export function bindResponseEditor({ engine, part, positions, flush }: ResponseBinding): MountEditor {
   return (host, events, names) => {
     const stored = () => engine.getState().attempt?.responses[part] ?? emptyResponse();
+    const saved = positions?.get(part)?.saved;
     let writing = false;
     const editor: ResponseEditorHandle = createResponseEditor(host, {
       doc: stored(),
+      selection: saved?.doc === stored() ? saved.selection : undefined,
       editable: canEditResponse(engine.getState(), part),
       labelledBy: names.labelledBy,
       describedBy: names.describedBy,
@@ -63,11 +72,14 @@ export function bindResponseEditor({ engine, part, flush }: ResponseBinding): Mo
       }
     });
     open.add(editor);
+    positions?.set(part, { focus: editor.focus });
     const sync = () => {
       editor.setEditable(canEditResponse(engine.getState(), part));
       if (!writing && !same(stored(), editor.getDoc())) editor.setDoc(stored());
     };
     const off = engine.subscribe(sync);
+    // The reading rule can change the current part without blurring the old box.
+    const offPosition = engine.on('positionChanged', editor.cancelClipboard);
     const handle: EditorHandle = {
       dom: editor.dom,
       run: action => editor.run(action),
@@ -78,7 +90,9 @@ export function bindResponseEditor({ engine, part, flush }: ResponseBinding): Mo
       subscribe: listener => editor.subscribe(listener),
       destroy() {
         off();
+        offPosition();
         editor.commit();
+        positions?.set(part, { saved: { doc: stored(), selection: editor.getSelection() } });
         open.delete(editor);
         editor.destroy();
       }
@@ -89,8 +103,8 @@ export function bindResponseEditor({ engine, part, flush }: ResponseBinding): Mo
 
 /** `bindResponseEditor` for a component: stable while the engine and part stay the same. */
 export function useResponseEditor(binding: ResponseBinding): MountEditor {
-  const { engine, part, flush } = binding;
-  return useMemo(() => bindResponseEditor({ engine, part, flush }), [engine, part, flush]);
+  const { engine, part, positions, flush } = binding;
+  return useMemo(() => bindResponseEditor({ engine, part, positions, flush }), [engine, part, positions, flush]);
 }
 
 /**
