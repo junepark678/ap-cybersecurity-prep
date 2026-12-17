@@ -94,7 +94,7 @@ USER_AUTH = (
     ),
     re.compile(
         rf"\b(?:[Ii]nvalid|[Aa]uthenticating)\s+user\s+({NAME})"
-        rf"(?={FROM_ADDRESS}|\s+(?:\d{{1,3}}\.){{3}}\d{{1,3}}\b)"
+        rf"(?={FROM_ADDRESS}|\s+(?:\d{{1,3}}\.){{3}}\d{{1,3}}\b|\s+\[?[\da-fA-F]*:[\da-fA-F:.]*:)"
     ),
     re.compile(
         rf"\bsession\s+(?:opened|closed)\s+for\s+user\s+({NAME})(?=\s*\(uid=|\s+by\s|[ \t]*$)",
@@ -105,8 +105,8 @@ USER_AUTH = (
 # organizations). Capitals are accepted for the forms that are not also a course acronym; `PLC` is a
 # programmable logic controller.
 ORG_FORM = r"(?:Inc|INC|Corp|CORP|Corporation|CORPORATION|LLC|LLP|Ltd|LTD|GmbH|GMBH|Plc|plc)\b"
-ORG_WORD = rf"(?!{ORG_FORM})[A-Z][\w&'’-]*"
-ORG_JOIN = r"(?:of|and|for|the|&)"
+ORG_WORD = rf"(?!AND\b|{ORG_FORM})[A-Z][\w&'’-]*"
+ORG_JOIN = r"(?:of|and|AND|for|the|&)"
 ORG = re.compile(
     rf"(?<![\w&'’-])((?:{ORG_WORD}(?:\s+|\s+{ORG_JOIN}\s+)){{0,7}}{ORG_WORD}),?"
     rf"\s+{ORG_FORM}\.?"
@@ -146,7 +146,7 @@ FIELD_TAILS = frozenset(
     "ip ipv4 ipv6 addr address src dst source destination client server peer remote gateway "
     "subnet cidr mask nexthop resolver".split()
 )  # fmt: skip
-FIELD_VALUE = re.compile(r":(?:\d{1,3}(?:\.\d{1,3}){3}(?![\w-])|\[|[0-9A-Fa-f]{0,4}:)")
+FIELD_VALUE = re.compile(r":[ \t]*(?:\d{1,3}(?:\.\d{1,3}){3}(?![\w-])|\[|[0-9A-Fa-f]{0,4}:)")
 FIELD_OPERATOR = re.compile(r"\s*(?:==?|!=|<=|>=|:=|=~|~=)")
 CODE_OPERATOR = re.compile(r"\s+(?:contains|matches|eq|ne|in)\b")
 
@@ -307,10 +307,13 @@ def parse_host(text: str, url: bool = False) -> tuple[Artifact | None, int]:
             return reading
     name = HOST_NAME.match(text)
     if name is None:
+        if text.startswith("%"):
+            value = HOST_JUNK.match(text).group(0)
+            return Artifact("invalid", value, value), len(value)
         return None, 0
     value = name.group(0)
     used = name.end()
-    if url and text.startswith("%", used):  # an escape that is not one: the host cannot be read
+    if text.startswith("%", used):  # an escape that is not one: the host cannot be read
         junk = HOST_JUNK.match(text, used)
         end = junk.end() if junk else used
         return Artifact("invalid", text[:end], text[:end]), end

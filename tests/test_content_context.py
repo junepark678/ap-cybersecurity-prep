@@ -43,6 +43,8 @@ def both_fail(repo: Repo, *needles: str) -> None:
         ("Open https://%6f%75%74%73%69%64%65.co/ now.", "%6f%75%74%73%69%64%65.co"),
         ("Open https://local%2etest%2eoutside.co/ now.", "local%2etest%2eoutside.co"),
         ("Open https://inside.test%2f@outside.co/ now.", "outside.co"),
+        ("Open https://%zzoutside.co/ now.", "%zzoutside.co"),
+        ("host=local.test%zz", "local.test%zz"),
         ("Open https://local.test%zz/ now.", "local.test%zz"),
         ("Open https://local.test%25.outside.co/ now.", "local.test%25.outside.co"),
         ("Open https://local.test%00/ now.", "local.test%00"),
@@ -191,6 +193,7 @@ def test_file_context_without_a_port_still_names_files(repo: Repo, text: str) ->
         "Failed password for invalid user alice.smith from 192.0.2.5 port 22",
         "Accepted publickey for alice.smith from 2001:db8::5 port 22",
         "Invalid user alice.smith from 192.0.2.5 port 22",
+        "Connection closed by invalid user alice.smith 2001:db8::5 port 22",
         "Connection closed by invalid user alice.smith 192.0.2.5 port 22",
         "pam_unix(sshd:session): session opened for user alice.smith(uid=1000) by (uid=0)",
         "session opened for user alice.smith by root",
@@ -207,6 +210,7 @@ def test_a_registered_dotted_username_passes_both_gates(repo: Repo, text: str) -
     ("text", "value"),
     [
         ("Failed password for mallory.jones from 192.0.2.5", "mallory.jones"),
+        ("Connection closed by invalid user mallory 2001:db8::5 port 22", "mallory"),
         ("Invalid user mallory.jones from 192.0.2.5 port 22", "mallory.jones"),
         ("session opened for user mallory.jones by root", "mallory.jones"),
     ],
@@ -239,6 +243,7 @@ def test_a_username_does_not_hide_a_host_next_to_it(repo: Repo) -> None:
 @pytest.mark.parametrize(
     "text",
     [
+        "src.ip: 192.0.2.7 dst.ip: 2001:db8::5",
         "src.ip:192.0.2.7 dst.ip:2001:db8::5",
         "src.ip:192.0.2.7\ndst.ip:2001:db8::5",
         "The fields src.ip:192.0.2.7 and dst.ip:2001:db8::5 appear.",
@@ -436,4 +441,10 @@ def test_registered_suffix_does_not_own_a_longer_name(repo: Repo, prefix: str) -
 def test_chmod_file_operand_is_not_a_domain(repo: Repo, mode: str) -> None:
     repo.registry(exam_1={"file_names": ["run.sh"]})
     write_item(repo, stem=f"chmod {mode} run.sh")
+    both_pass(repo)
+
+
+def test_uppercase_conjunction_separates_companies(repo: Repo) -> None:
+    repo.registry(exam_1={"organizations": ["Lakeview Inc", "North Ridge High School Inc"]})
+    write_item(repo, stem="LAKEVIEW INC AND NORTH RIDGE HIGH SCHOOL INC")
     both_pass(repo)
