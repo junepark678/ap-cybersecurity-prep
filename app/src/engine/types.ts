@@ -69,7 +69,7 @@ export interface Engine {
   subscribe(listener: () => void): () => void;
   on<T extends EngineEvent['type']>(type: T, handler: (e: Extract<EngineEvent, { type: T }>) => void): () => void;
   snapshot(): Snapshot;
-  inspectSnapshot(value: unknown): SnapshotCheck;
+  inspectSnapshot(value: unknown, source?: 'import'): SnapshotCheck;
   canReplace(previous: AttemptSnapshot | null, next: AttemptSnapshot): boolean;
   restore(snapshot: unknown): Result;
 }

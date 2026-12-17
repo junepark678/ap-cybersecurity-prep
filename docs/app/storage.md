@@ -22,14 +22,15 @@ const takeover = saves.continueHere();
 saves.dispose();
 ```
 
-Use `entries()` for the home list. It returns sorted `{id, status}` rows.
+Use `entries()` for the home list. It returns sorted `{id, status}` rows
+with a `conflicts` count when the window also holds unsaved copies.
 `list()` returns just ids. `read(id)` returns a detached, validated saved
 snapshot or null. A failed save stays available by id across exit, setup
 and other sittings. `resume(id)` reads again and uses the engine's normal
 restore guards, clock high-water mark and deadline reconciliation. A
 successful restore forces a save. Check the save status separately.
-`reset(id)` removes only the chosen record, its pending retry and its
-index entry. Exit that attempt before resetting it.
+`reset(id)` removes only the chosen record, its pending retry, its local
+conflict copies and its index entry. Exit that attempt before resetting it.
 
 | Row status | Meaning |
 |---|---|
@@ -96,13 +97,23 @@ replacement. A stale retry cannot turn a finished attempt into an open one.
 A different writer at the same revision also invalidates the previous owner.
 Storage events prompt a live read. Event payloads never grant ownership.
 
-On conflict the binding cancels buffered edits for that id and dispatches
-`setReadOnly` for an open sitting. `continueHere()` fetches the current
-stored record, validates it, and dispatches the engine's takeover command.
-It claims the next local revision via the synchronous restore flush.
-If it cannot claim the write the sitting stays read-only. The engine still
-rejects changed locks, inflated timers and incompatible progress. There is
-no merge of divergent edits.
+On conflict the binding removes that id from the retry queue and dispatches
+`setReadOnly` for an open sitting. Buffered edits and failed saves, including
+a failed exit, remain in memory as export-only conflict copies. Offer export
+before closing this window or deleting the attempt. `exportConflicts(id)`
+returns their JSON strings in creation order, even after a successful
+takeover. Until this window saves again, `exportAttempt(id)` defaults to the
+latest conflict copy. `read(id)` and Resume use the current owner's record.
+No retry, disposal or takeover merges a conflict copy into the owner's work.
+
+`continueHere()` reads and validates the current record and claims its next
+revision through the synchronous restore flush. An unsuccessful claim
+leaves the window read-only. Time observed while yielding or during a
+failed claim counts toward running deadlines on retry. A stale window
+cannot lock its own copy in place of the owner's last timely edit. A
+finished record keeps its actual final clock even if the stale window
+observed a later tick. The engine still rejects changed prior locks,
+inflated timers and lost warning dismissals.
 
 Individual replacements are atomic. Web Storage provides no atomic
 compare-and-swap across windows. Two truly concurrent writers can both
@@ -127,23 +138,48 @@ fresh name in Downloads. The page cannot tell whether the download completed.
 |---|---|
 | `format` | `"apcy-attempt"` |
 | `version` | 1, independent of the snapshot version |
+| `revision` | Positive safe integer for the exported record, or null for an unordered copy |
 | `examId`, `examHash` | Exact copies of the attempt's package identity |
 | `snapshot` | One validated attempt with no window state, revision, answer key or derived score |
-| `results` | Finished only. Contains `decisions` and `scores`. Scores are the engine's report when results are open, otherwise null. Export never requests answers. |
+| `results` | Finished only. Contains only `decisions`, identical to the snapshot's explicit judgments. |
+
+An active export includes buffered edits and uses this window's base
+revision. Export never claims a write or borrows a newer writer's revision.
+Conflict copies, legacy snapshots and unsaved attempts without a known
+revision use null. A revisionless file can start a new record. A new
+record keeps the file's revision when known, otherwise the first successful
+write starts at one. Subsequent local saves increment the stored revision.
+The file carries no writer id. Revisions order records under normal use,
+and provide no authentication or proof against deliberate file editing.
 
 At home pass `await file.text()` from a user-selected file to
 `saves.importAttempt(json)`. A refusal supplies a `message` key for the
 text catalogue. On `attemptConfirm` ask the user, then invoke the returned
 `replace()` only on confirmation. Dismissal requires no call. Replacement
-rechecks the saved revision and pending copy. A successful import returns
+rechecks the exact original record, pending copy, installed package,
+revision order and progress guards. A reset invalidates outstanding
+confirmations even on same-window reimport. A successful import returns
 `{ok: true, id, status}`. Inspect the status for memory-only imports.
 
-Import runs the same version, package, progress and shape checks as storage.
-It refuses to overwrite unreadable records, roll back known progress, change
-locked work or remove existing scores. Local revisions never travel in files.
-Only the snapshot is retained. An imported report cannot grant points.
-The engine verifies criterion ids and recomputes scores when results open
-with validated answers. Attempt files contain personal work in plain text.
+For duplicate ids both revisions must be known and the file's revision
+must be strictly greater. A pending save of unknown order also blocks
+replacement. A later clock reading alone proves nothing about order.
+Reject unreadable records, rollback, extended deadlines, altered locked
+work, changed existing judgments and unfinished replacements for finished
+sittings, even when the revision increases.
+
+Import also checks the Practice Setup rules against the installed package.
+The clock runs on exit and the break uses the package duration. Untimed
+requires early end. Extended requires each section's minutes multiplied
+by 1.5 and rounded up. Standard and Extended allow either early-end setting.
+Every decision must match a one-point earn rule for the exact exam id,
+hash, part and subpart. The [build](../../app/scripts/read-package.ts)
+derives the qualified ids alone from validated installed packages. Missing
+membership data fails closed for scored files. Neither Home nor import
+requests answer scripts. Opening Results loads validated answers and
+recomputes scores on every visit. Neither snapshots nor exports include
+keys, guidelines or calculated scores. Attempt files contain names, notes
+and student work in plain text.
 
 Updates and reinstalls preserve records only while the profile and origin
 remain intact. Export and import are the portable path.

@@ -1,5 +1,5 @@
 import { shellHtml } from './shell-html.ts';
-import { readPackage } from './read-package.ts';
+import { installedExams } from './read-package.ts';
 import { checkFonts, readManifest } from './fonts.mjs';
 import { copyFile, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -23,7 +23,9 @@ const indexHtml = shellHtml(process.cwd());
 await writeFile(htmlPath, indexHtml);
 
 // Font files are not bundled: app.css names them by a URL relative to itself, and they are copied below.
+const { packages, define } = await installedExams(release);
 const bundle = (entry, outfile) => build({
+  define,
   entryPoints: [entry], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
   outfile: resolve(dist, outfile), minify: true, legalComments: 'none', external: ['fonts/*']
 });
@@ -42,11 +44,9 @@ if (!release) {
   await bundle('src/gallery.tsx', 'gallery.js');
 }
 
-// #96 supplies the release manifest. Until then, embed an empty catalogue.
-const ids = release ? [] : ['fx-mini', 'fx-full'];
 const exams = [];
-for (const [index, id] of ids.entries()) {
-  const source = await readPackage(resolve(root, 'exams/fixtures', id, 'package.json'), id);
+for (const [index, source] of packages.entries()) {
+  const id = source.exam;
   const { answers, ...questions } = source;
   const encode = (key, kind, payload) => {
     const envelope = { format: 1, kind, exam_id: id, exam_hash: source.exam_hash, schema_version: source.schema_version, payload };

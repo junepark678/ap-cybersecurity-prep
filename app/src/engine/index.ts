@@ -6,7 +6,8 @@ import { copy, freeze, record, validClock, validSnapshot } from './validation';
 
 export type * from './types';
 export { choiceCommand } from './commands';
-export { criterionId, displayComposite } from './scoring';
+export { criterionId } from './criterion';
+export { displayComposite } from './scoring';
 export { isAnswered } from './validation';
 
 // Only small clock and preference records are mutable in the draft. Edits
@@ -53,6 +54,10 @@ export function createEngine(deps: Dependencies): Engine {
   }
 
   function publish(next: EngineState, events: Events, command: Source, reason?: RejectReason | void): Result {
+    // T18 still observes time. A lock first seen while yielding, or on
+    // a compulsory flush that immediately loses ownership, belongs to a
+    // stale draft. Only the owner's work may become the G17 baseline.
+    const tentative = command === 'continueHere' || events.some(e => e.type === 'timeUp' || e.type === 'breakEnded');
     if (events.length || state.readOnly !== next.readOnly || state.attempt?.lastObservedNow !== next.attempt?.lastObservedNow) {
       const flush = events.some(e => e.type === 'phaseChanged' || e.type === 'positionChanged');
       const durable = events.some(e => {
@@ -62,7 +67,7 @@ export function createEngine(deps: Dependencies): Engine {
           before?.fiveMinuteNoticeDismissed !== after?.fiveMinuteNoticeDismissed;
       });
       state = freeze(next);
-      if (state.attempt) latest.set(state.attempt.id, state.attempt);
+      if (state.attempt && !state.readOnly && !tentative) latest.set(state.attempt.id, state.attempt);
       events.push({ type: 'changed', durable, flush });
     }
     if (reason) events.push({ type: 'commandRejected', command, reason });
@@ -70,6 +75,7 @@ export function createEngine(deps: Dependencies): Engine {
       freeze(event);
       for (const listener of [...listeners]) listener(event);
     }
+    if (tentative && !state.readOnly && state.attempt) latest.set(state.attempt.id, state.attempt);
     return reason ? { ok: false, reason } : { ok: true };
   }
 
@@ -83,19 +89,24 @@ export function createEngine(deps: Dependencies): Engine {
     const previous = saved && latest.get(saved.id);
     if (previous && saved) {
       if (previous.examId !== saved.examId || previous.examHash !== saved.examHash) return reject('invalidPayload');
-      // An idle window may have observed more ticks than the last durable
-      // record. Catch up that clock without accepting changed locks or latches.
-      if (command === 'continueHere' && phase.kind !== 'finished') {
-        saved.lastObservedNow = Math.max(previous.lastObservedNow, saved.lastObservedNow);
-      }
-      if (regresses(previous, saved)) return reject('sectionLocked');
+      // Compare at the same clock reading, retaining all existing G17
+      // checks. A finished record must keep its exact final clock in the
+      // published snapshot, even when this window saw a later tick.
+      const progress = command === 'continueHere'
+        ? { ...saved, lastObservedNow: Math.max(previous.lastObservedNow, saved.lastObservedNow) }
+        : saved;
+      if (regresses(previous, progress)) return reject('sectionLocked');
     }
     const attempt = saved && { ...saved, results: null };
     const events: Events = [];
     changePhase(events, state.phase, phase, 'restore');
     const now = clock.now();
     if (!validClock(now)) return reject('invalidPayload');
-    const current = attempt ? reconcile(attempt, phase, now, events) : phase;
+    // Apply the highest observation, including expiry during a failed
+    // claim, to the owner's validated answers before accepting input.
+    const observed = command === 'continueHere' && state.attempt ?
+      Math.max(now, state.attempt.lastObservedNow, previous?.lastObservedNow ?? 0) : now;
+    const current = attempt ? reconcile(attempt, phase, observed, events) : phase;
     return publish({ phase: current, attempt, readOnly: false }, events, command);
   }
 
@@ -128,19 +139,28 @@ export function createEngine(deps: Dependencies): Engine {
     subscribe: listener => on('changed', listener),
     restore: value => load(value, 'restore'),
     // Listing and file validation must not start clocks, publish, or open results.
-    inspectSnapshot(value) {
+    inspectSnapshot(value, source) {
       const a = (value as Partial<Snapshot> | null)?.attempt;
       if (!a || typeof a.examId !== 'string' || typeof a.examHash !== 'string') return { status: 'unreadable' };
       const pack = getQuestions(a.examId);
       if (!pack || pack.exam !== a.examId) return { status: 'unknownExam' };
       if (pack.exam_hash !== a.examHash) return { status: 'examChanged' };
       if (!validSnapshot(value, getQuestions)) return { status: 'unreadable' };
+      // The general engine also supports test clocks and custom allowances.
+      // A portable sitting must be one that Practice Setup could start.
+      if (source === 'import') {
+        const o = a.options;
+        if (o.clockOnExit !== 'runs' || o.breakMinutes !== pack.break_minutes ||
+            (o.timing === 'untimed' && !o.allowEarlyEnd) || (o.timing === 'extended' &&
+              (o.extendedMinutes.I !== Math.ceil(pack.section1.minutes * 1.5) ||
+               o.extendedMinutes.II !== Math.ceil(pack.section2.minutes * 1.5)))) return { status: 'unreadable' };
+      }
       return { status: 'ready', snapshot: { ...value, attempt: a } };
     },
     canReplace(previous, next) {
       const known = latest.get(next.attempt.id);
-      // Portable files have no trusted revision. They may add scores, but
-      // changing or clearing an existing decision belongs to scoreCriterion.
+      // Revision order alone cannot authorize changing locked work or
+      // clearing a judgment. Those edits belong to scoreCriterion.
       return [previous?.attempt, known].every(old => !old || (!regresses(old, next.attempt) &&
         Object.entries(old.decisions).every(([id, n]) => next.attempt.decisions[id] === n)));
     },

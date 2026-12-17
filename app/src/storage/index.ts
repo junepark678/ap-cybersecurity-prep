@@ -7,7 +7,9 @@ export { downloadAttempt } from './files';
 export type WriteOutcome = { ok: true } |
   { ok: false; error: 'quota' | 'unavailable' | 'failed' | 'superseded' };
 
-export interface Stamp { revision: number; writerId: string }
+// A read that authorizes replacement also pins the exact bytes. A reset
+// followed by a fresh import in this window can reuse both stamp fields.
+export interface Stamp { revision: number; writerId: string; raw?: string }
 type RecordRead = { status: 'ready'; stamp: Stamp; snapshot: Snapshot } |
   { status: 'missing' | 'unreadable' | 'unavailable' };
 
@@ -16,8 +18,9 @@ export interface AttemptStore {
   list(): string[];
   read(id: string): Snapshot | null;
   inspect(id: string): RecordRead;
+  revision(id: string): number | null;
   changed(id: string, expected?: Stamp | null): boolean;
-  write(snapshot: Snapshot, expected?: Stamp | null): WriteOutcome;
+  write(snapshot: Snapshot, expected?: Stamp | null, revision?: number): WriteOutcome;
   reset(id: string): WriteOutcome;
   usage(): { largeAttempts: string[]; total: number; overBudget: boolean } | null;
   watch?(listener: (id: string | null) => void): () => void;
@@ -73,7 +76,7 @@ function decode(id: string, raw: string | null): RecordRead {
     if (snapshot?.attempt?.id === id && (legacy || (Object.keys(record).length === 3 &&
         Number.isSafeInteger(stamp.revision) && stamp.revision > 0 &&
         typeof stamp.writerId === 'string' && stamp.writerId.length > 0))) {
-      return { status: 'ready', stamp, snapshot };
+      return { status: 'ready', stamp: { ...stamp, raw }, snapshot };
     }
   } catch { /* Keep the original bytes, including unparseable JSON. */ }
   return { status: 'unreadable' };
@@ -81,7 +84,8 @@ function decode(id: string, raw: string | null): RecordRead {
 
 function matches(current: RecordRead, expected: Stamp | null) {
   return expected === null ? current.status === 'missing' : current.status === 'ready' &&
-    current.stamp.revision === expected.revision && current.stamp.writerId === expected.writerId;
+    current.stamp.revision === expected.revision && current.stamp.writerId === expected.writerId &&
+    (expected.raw === undefined || current.stamp.raw === expected.raw);
 }
 
 function records(storage: Local | null): AttemptStore {
@@ -119,6 +123,7 @@ function records(storage: Local | null): AttemptStore {
       try { return scan(); } catch { return []; }
     },
     inspect,
+    revision(id) { return bases.get(id)?.revision || null; },
     read(id) {
       const entry = inspect(id);
       if (entry.status !== 'ready') return null;
@@ -129,15 +134,16 @@ function records(storage: Local | null): AttemptStore {
       const entry = inspect(id);
       return entry.status !== 'unavailable' && !matches(entry, expected);
     },
-    write(snapshot, expected) {
+    write(snapshot, expected, importedRevision) {
       if (!storage) return { ok: false, error: 'unavailable' };
       if (!snapshot.attempt) return { ok: false, error: 'failed' };
       const id = snapshot.attempt.id;
       const key = prefix + id;
       const base = expected === undefined ? bases.get(id) ?? null : expected;
       if (!bases.has(id)) bases.set(id, base);
-      const revision = (base?.revision ?? 0) + 1;
-      if (!Number.isSafeInteger(revision)) return { ok: false, error: 'failed' };
+      const previousRevision = base?.revision ?? 0;
+      const revision = importedRevision ?? previousRevision + 1;
+      if (!Number.isSafeInteger(revision) || revision <= previousRevision) return { ok: false, error: 'failed' };
       try {
         const raw = JSON.stringify({ revision, writerId, snapshot });
         const previous = storage.getItem(key);

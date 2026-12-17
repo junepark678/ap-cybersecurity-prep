@@ -11,6 +11,7 @@ export const text = {
   attemptVersion: 'This version of the attempt file is unsupported.',
   attemptUnknownExam: 'Load the exam for this attempt before importing it.',
   attemptExamChanged: 'This attempt belongs to a different version of the exam.',
+  attemptRevision: 'This file does not have a newer revision than the saved attempt.',
   attemptLocked: 'Import would undo a section lock or other progress.',
   attemptConflict: 'The saved attempt changed or could not be read. Check it before importing.',
   attemptInUse: 'Return home before importing an attempt.',
