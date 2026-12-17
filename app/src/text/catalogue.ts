@@ -53,6 +53,22 @@ export const text = {
   stimulusPane: 'Material for this question',
   questionArea: 'Question area',
 
+  // The question navigator and the review page (#80): UI-NAV, UI-REVIEW, DEC-42 to DEC-46. Legend captions and the
+  // guidance are our own words (UI-NAV-06, UI-REVIEW-03, DEC-44, DEC-45).
+  sectionQuestions: '{section} Questions',
+  legendLabel: 'Key to the question cells',
+  legendCurrent: 'Open now',
+  legendUnanswered: 'No answer',
+  legendMarked: 'Marked',
+  goToReview: 'Go to Review Page',
+  reviewTitle: 'Check Your Work',
+  reviewGuidance: 'Use your remaining time to check the questions you marked or left blank. Choose a number to return to that question.',
+  cellQuestion: 'Question {number}',
+  cellAnswered: 'answered',
+  cellUnanswered: 'no answer',
+  cellMarked: 'marked for review',
+  cellCurrent: 'open now',
+
   // Directions (#81): the panel under the header toggle, the Section I intro (S2, DEC-20) and the Section II lead.
   directionsPanel: '{section} directions',
   directionsText: '{section} directions text',

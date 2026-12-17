@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { createEngine, type Command, type QuestionPackage, type Snapshot } from '../../src/engine/index.ts';
+import { createEngine, type Command, type PracticeOptions, type QuestionPackage, type Snapshot } from '../../src/engine/index.ts';
 import { repoRoot } from './paths.ts';
 
 /**
@@ -15,22 +15,29 @@ export function questionPackage(name = 'fx-full'): QuestionPackage {
   return questions as QuestionPackage;
 }
 
-export type SittingOptions = { id?: string; name?: string; index?: number; review?: boolean; pack?: QuestionPackage; at?: number; section?: 'I' | 'II' };
+export type SittingOptions = {
+  id?: string; name?: string; index?: number; review?: boolean; pack?: QuestionPackage; at?: number; section?: 'I' | 'II';
+  /** Practice options at Begin; by default standard timing with Practice mode on (early end allowed). */
+  options?: PracticeOptions;
+  /** Commands sent after Section I opens and before moving to `index`: answers and marks for a scripted state. */
+  commands?: Command[];
+};
 
 /**
  * A sitting opened at `index` (zero-based) or on the review page, as the engine would save it. Section II is reached
  * the way a student reaches it at `at`: Section I ended early from its review page, then Skip Break (R17), so the
  * Section II clock starts at `at` with its full time.
  */
-export function sittingRecord({ id = 'e2e-frame', name = 'Robin', index = 0, review = false, pack = questionPackage(), at = EPOCH, section = 'I' }: SittingOptions = {}): Snapshot {
+export function sittingRecord({ id = 'e2e-frame', name = 'Robin', index = 0, review = false, pack = questionPackage(), at = EPOCH, section = 'I', options, commands = [] }: SittingOptions = {}): Snapshot {
   const engine = createEngine({ clock: { now: () => at }, newId: () => id, getQuestions: exam => (exam === pack.exam ? pack : undefined) });
   const send = (command: Command) => {
     const result = engine.dispatch(command);
     if (!result.ok) throw new Error(`${command.type} was refused: ${result.reason}`);
   };
   send({ type: 'openSetup', examId: pack.exam });
-  send({ type: 'startAttempt', studentName: name, options: { timing: 'standard', allowEarlyEnd: true, breakMinutes: pack.break_minutes, clockOnExit: 'runs' } });
+  send({ type: 'startAttempt', studentName: name, options: options ?? { timing: 'standard', allowEarlyEnd: true, breakMinutes: pack.break_minutes, clockOnExit: 'runs' } });
   send({ type: 'beginSection' });
+  for (const command of commands) send(command);
   if (section === 'II') {
     send({ type: 'openReview' });
     send({ type: 'endSection', confirmed: true });

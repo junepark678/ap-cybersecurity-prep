@@ -22,6 +22,7 @@ export interface FrameControls {
   onMore: () => void;
   /** B1.5: the question navigator (UI-FOOT-03). */
   navigatorOpen: boolean;
+  questionButton: (button: HTMLButtonElement | null) => void;
   onNavigator: () => void;
 }
 
@@ -114,13 +115,15 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--centre">
           {model.position ? <PopoverAnchor>
-            <Pill variant="dark" size="question" iconAfter={navigatorOpen ? 'chevron-down' : 'chevron-up'} aria-expanded={navigatorOpen} aria-haspopup="dialog" onClick={controls.onNavigator}>{model.position.label}</Pill>
+            <Pill variant="dark" size="question" buttonRef={controls.questionButton} iconAfter={navigatorOpen ? 'chevron-down' : 'chevron-up'} aria-expanded={navigatorOpen} aria-haspopup="dialog" onClick={controls.onNavigator}>{model.position.label}</Pill>
             {navigatorPopover}
           </PopoverAnchor> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
           {model.back ? <Pill variant="primary" size="nav" onClick={() => onCommand({ type: 'back' })}>{text.back}</Pill> : null}
-          {model.next ? <Pill variant="primary" size="nav" onClick={() => onCommand({ type: 'next' })}>{text.next}</Pill> : null}
+          {/* On the review page Next asks the engine to end the section; it refuses until the student confirms, and the
+              confirmation dialog (B3.3, DEC-25) answers that refusal. */}
+          {model.next ? <Pill variant="primary" size="nav" onClick={() => onCommand(model.position ? { type: 'next' } : { type: 'endSection', confirmed: false })}>{text.next}</Pill> : null}
         </div>
       </div>
     </footer>
