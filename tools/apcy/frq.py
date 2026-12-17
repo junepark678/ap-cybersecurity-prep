@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -16,8 +17,8 @@ from typing import Any
 from apcy import blocks
 from apcy.schemas import schema_errors
 from apcy.verify.helpers import addresses, firewall, logs, permissions
-from apcy.verify.hooks.permissions import find_command
-from apcy.verify.items import blocks_text, inline_text
+from apcy.verify.hooks.permissions import find_command, printed_umask
+from apcy.verify.items import Table, blocks_runs, blocks_text, flatten_runs, inline_text
 from apcy.yamlio import LoadError, load_yaml
 
 Problem = tuple[str, str]
@@ -35,6 +36,7 @@ ISO_FIXTURES = PARTIAL_FIXTURES | {"fx-full"}
 CALIBRATION = ROOT / "specs" / "calibration.yaml"
 LOG_FAMILIES = ("web_log_compact", "web_log_combined", "auth_log", "firewall_log", "system_log")
 LogProfile = dict[str, tuple[re.Pattern[str], bool]]
+Listings = dict[str, list[tuple[str, permissions.Decoded]]]  # source -> (filename, mode) entries
 
 # The only verification hooks an FRQ part may name. `kind: computed` with any other hook (an
 # item hook, a misspelling, an invented name) is an error, never a pass: nothing would run it.
@@ -42,16 +44,25 @@ FIREWALL_HOOK = "frq.firewall-verdict"
 CHMOD_HOOK = "frq.chmod-result"
 FRQ_HOOKS = (FIREWALL_HOOK, CHMOD_HOOK)
 
-_ROW_CITATION = re.compile(r"\brows?\s+(\d+(?:\s*(?:,|and|&|to|–|—|-)\s*\d+)*)", re.IGNORECASE)
+_SOURCE_ID = re.compile(r"\bS[1-9][0-9]?\b")
+_ROW_CITATION = re.compile(
+    rf"(?:(?P<before>{_SOURCE_ID.pattern})[,:]?\s+)?"
+    r"\brows?\s+(?P<rows>\d+(?:\s*(?:,\s*(?:and|&)?|and|&|to|–|—|-)\s*\d+)*)"
+    rf"(?:\s+(?:of|in|from)\s+(?P<after>{_SOURCE_ID.pattern}))?",
+    re.IGNORECASE,
+)
 _NUMBER = re.compile(r"\d+")
-_SOURCE_ID = re.compile(r"\bS([1-9][0-9]?)\b")
-_PORT = re.compile(r"\b(?:port|dport|sport|dpt|spt)\b\s*[=:]?\s*(-?\d+)\b", re.IGNORECASE)
 # A dotted quad, or an IPv6 candidate written with `::` or all eight groups. A clock time such
 # as 10:15:03 is not an address.
-_IP = re.compile(
-    r"(?<![\w.:])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])"
-    r"|(?<![\w:])(?:[0-9a-fA-F]{0,4}:){1,7}:[0-9a-fA-F:]*(?![\w:])"
-    r"|(?<![\w:])(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}(?![\w:])"
+_IPV4 = r"(?<![\w.:])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])"
+_IPV6 = (
+    r"(?<![\w:])(?:(?:[0-9a-f]{0,4}:){1,7}:[0-9a-f:]*"
+    r"|(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4})(?![\w:])"
+)
+_IP = re.compile(rf"{_IPV4}|{_IPV6}", re.IGNORECASE)
+_PORT = re.compile(
+    rf"(?:\b(?:port|dport|sport|dpt|spt)\b\s*[=:]?\s*|{_IPV4}:|\[{_IPV6}\]:)(-?\d+)\b",
+    re.IGNORECASE,
 )
 
 # Only the three original contract fixtures print ISO timestamps and invented daemon messages.
@@ -71,33 +82,13 @@ def _source_rows(source: dict[str, Any]) -> set[int]:
     return set(blocks.row_numbers(source.get("blocks")))
 
 
-def _source_lines(source: dict[str, Any]) -> list[tuple[int, str]]:
-    """(block index, line) for every code line and log row of a source."""
-    lines: list[tuple[int, str]] = []
-    for block_index, block in enumerate(source.get("blocks", [])):
-        if block.get("type") == "code":
-            texts = inline_text(block.get("text", "")).splitlines()
-        elif block.get("type") == "log":
-            texts = [str(row.get("text", "")) for row in block.get("rows", [])]
-        else:
-            continue
-        lines += [(block_index, text) for text in texts if text.strip()]
-    return lines
+def _source_tables(source: dict[str, Any]) -> Iterator[tuple[int, Table]]:
+    for index, block in enumerate(source.get("blocks", [])):
+        if block.get("type") == "table":
+            yield index, Table.from_block(block)
 
 
-def _table_blocks(source: dict[str, Any]) -> list[dict[str, Any]]:
-    return [b for b in source.get("blocks", []) if b.get("type") == "table"]
-
-
-def _is_permission_source(source: dict[str, Any]) -> bool:
-    return (
-        "permission" in str(source.get("title", "")).lower()
-        or "permission" in str(source.get("id", "")).lower()
-    )
-
-
-def _load_log_profile() -> LogProfile:
-    formats = load_yaml(CALIBRATION)["formats"]
+def _log_profile(formats: dict[str, Any]) -> LogProfile:
     profile = {}
     for family in LOG_FAMILIES:
         entry = formats[family]
@@ -180,53 +171,72 @@ def _check_log(
 def _check_firewall_tables(source: dict[str, Any], source_index: int) -> list[Problem]:
     problems: list[Problem] = []
     named_rules = (
-        "firewall" in str(source.get("title", "")).lower()
+        source.get("kind") == "table"
+        and "firewall" in str(source.get("title", "")).lower()
         and "rule" in str(source.get("title", "")).lower()
     )
-    for block_index, table in enumerate(_table_blocks(source)):
-        columns = table.get("columns", [])
-        if not (firewall.is_rule_header(columns) or named_rules):
+    for block_index, table in _source_tables(source):
+        if not (firewall.is_rule_header(table.columns) or named_rules):
             continue
         field = f"sources[{source_index}].blocks[{block_index}]"
         try:
-            firewall.parse_rule_table(columns, table.get("rows", []))
+            firewall.parse_rule_table(table.columns, table.rows)
         except ValueError as error:
             problems.append((field, f"firewall rule table does not parse: {error}"))
     return problems
 
 
-def _check_permission_listing(source: dict[str, Any], source_index: int) -> list[Problem]:
+def _check_permission_listing(
+    source: dict[str, Any], where: str, pattern: re.Pattern[str]
+) -> tuple[list[Problem], list[tuple[str, permissions.Decoded]]]:
+    """Only complete listing lines can supply the initial mode for a chmod verification."""
     problems: list[Problem] = []
-    for block_index, block in enumerate(source.get("blocks", [])):
-        for line_index, (_, line) in enumerate(_source_lines({"blocks": [block]})):
+    entries = []
+    named = "permission" in source.get("title", "").lower()
+    for path, block in blocks.iter_blocks(source.get("blocks"), where):
+        if block.get("type") != "code":
+            continue
+        for index, raw in enumerate(block["text"].splitlines()):
+            line = raw.strip()
+            if not line:
+                continue
+            mode = line.split(maxsplit=1)[0]
+            if not named and not re.fullmatch(r"[dls-][rwxStTs-]{9}", mode):
+                continue
             try:
-                permissions.decode(line.split()[0])
+                if mode == "umask":
+                    printed_umask(line)
+                    continue
+                decoded = permissions.decode(mode)
+                if not pattern.fullmatch(line):
+                    raise ValueError("expected a complete listing including a filename")
+                entries.append((line.split()[-1], decoded))
             except ValueError as error:
                 problems.append(
-                    (
-                        f"sources[{source_index}].blocks[{block_index}].lines[{line_index}]",
-                        f"permission listing does not parse: {error}",
-                    )
+                    (f"{path}.lines[{index}]", f"permission listing does not parse: {error}")
                 )
-    return problems
+    return problems, entries
 
 
-def _check_sources(frq: dict[str, Any], *, fixture: bool) -> list[Problem]:
+def _check_sources(frq: dict[str, Any], *, fixture: bool) -> tuple[list[Problem], Listings]:
     problems: list[Problem] = []
+    listings: Listings = {}
     try:
-        profile = None if fixture else _load_log_profile()
+        formats = load_yaml(CALIBRATION)["formats"]
+        profile = None if fixture else _log_profile(formats)
+        listing_pattern = re.compile(formats["permissions"]["grammar"])
     except (LoadError, KeyError, TypeError, ValueError, re.error) as error:
-        return [("sources", f"cannot load log patterns from {CALIBRATION}: {error}")]
+        message = f"cannot load log patterns or permission grammar from {CALIBRATION}: {error}"
+        return [("sources", message)], {}
     for index, source in enumerate(frq.get("sources", [])):
         where = f"sources[{index}].blocks"
         problems += blocks.check_blocks(source.get("blocks"), where, None)
         problems += blocks.check_unique_rows(source.get("blocks"), where)
         problems += _check_log(source, index, profile)
-        if source.get("kind") == "table":
-            problems += _check_firewall_tables(source, index)
-        if _is_permission_source(source):
-            problems += _check_permission_listing(source, index)
-    return problems
+        problems += _check_firewall_tables(source, index)
+        issues, listings[source["id"]] = _check_permission_listing(source, where, listing_pattern)
+        problems += issues
+    return problems, listings
 
 
 def _source_by_id(frq: dict[str, Any], source_id: Any) -> dict[str, Any] | None:
@@ -234,7 +244,7 @@ def _source_by_id(frq: dict[str, Any], source_id: Any) -> dict[str, Any] | None:
 
 
 def _verify_firewall(source: dict[str, Any], verification: dict[str, Any]) -> list[str]:
-    tables = [t for t in _table_blocks(source) if firewall.is_rule_header(t.get("columns", []))]
+    tables = [t for _, t in _source_tables(source) if firewall.is_rule_header(t.columns)]
     if not tables:
         return [f"source {source['id']} holds no firewall rule table"]
     packet_text = verification.get("packet")
@@ -244,7 +254,7 @@ def _verify_firewall(source: dict[str, Any], verification: dict[str, Any]) -> li
     if wanted not in {"allow", "deny"}:
         return [f"expect must be `allow` or `deny`, got {verification.get('expect')!r}"]
     try:
-        rules = firewall.parse_rule_table(tables[0]["columns"], tables[0].get("rows", []))
+        rules = firewall.parse_rule_table(tables[0].columns, tables[0].rows)
         verdict = firewall.evaluate(rules, firewall.parse_packet(str(packet_text), whole=True))
     except ValueError as error:
         return [f"cannot recompute the firewall verdict: {error}"]
@@ -254,50 +264,62 @@ def _verify_firewall(source: dict[str, Any], verification: dict[str, Any]) -> li
     return []
 
 
-def _verify_chmod(
-    source: dict[str, Any], verification: dict[str, Any], response: str | None
-) -> list[str]:
+def _write_context(response: Any, command: str, file_name: str) -> str:
+    """Check the printed command and return any setup printed before it."""
+    text, spans = flatten_runs(blocks_runs(response))
+    printed = find_command(text)
+    target = re.compile(rf"[ \t]+{re.escape(file_name)}(?P<punct>[`'\".,;:!?)]*)(?=\s|$)")
+    match = target.match(text, printed.span.stop)
+    if match and text[printed.span.start : match.start("punct")].split() == command.split():
+        # Prose may punctuate a command. In literal code a final period belongs to the file.
+        if not match["punct"] or not any(
+            run.kind in {"code", "codeblock"} and start < match.end() and end > match.start("punct")
+            for start, end, run in spans
+        ):
+            return text[: printed.span.start]
+    raise ValueError(f"Write model_response must give the verification command {command!r}")
+
+
+def _verify_chmod(source: dict[str, Any], part: dict[str, Any], listings: Listings) -> list[str]:
+    verification = part["verification"]
     file_name = verification.get("file")
     command = str(verification.get("command", ""))
     if not file_name or not command:
         return ["a chmod verification names no `file` or no `command`"]
-    listings = [line for _, line in _source_lines(source) if line.split()[-1:] == [str(file_name)]]
-    if len(listings) != 1:
+    modes = [mode for name, mode in listings.get(source["id"], []) if name == file_name]
+    if len(modes) != 1:
         return [
-            f"source {source['id']} must list file {file_name!r} exactly once, not {len(listings)}"
+            f"source {source['id']} must list file {file_name!r} exactly once, not {len(modes)}"
         ]
+    decoded = modes[0]
     try:
-        decoded = permissions.decode(listings[0].split()[0])
         declared = find_command(command)
         if (
             command[: declared.span.start].strip()
             or command[declared.span.stop :].strip() != file_name
         ):
             raise ValueError(f"command {command!r} does not name file {file_name!r}")
-        spec = declared.spec
-        if response is not None:
-            printed = find_command(response)
-            prefix = response[printed.span.start : printed.span.stop]
-            target = response[printed.span.stop :]
-            if prefix.split() != command[: declared.span.stop].split() or not re.match(
-                rf"[ \t]+{re.escape(file_name)}(?=[`'\".,;:!?)]*(?:\s|$))", target
-            ):
-                return [f"Write model_response must give the verification command {command!r}"]
-            spec = printed.spec
+        context = [blocks_text(source.get("blocks")), blocks_text(part.get("prompt"))]
+        if part.get("verb") == "Write":
+            context.append(_write_context(part.get("model_response"), command, file_name))
+        umask = printed_umask("\n".join(context))
         expected = permissions.parse_mode_text(str(verification.get("expect", "")))
-        result = permissions.chmod(decoded.mode, spec, is_dir=decoded.file_type == "d")
+        result = permissions.chmod(
+            decoded.mode, declared.spec, is_dir=decoded.file_type == "d", umask=umask
+        )
     except ValueError as error:
         return [f"cannot recompute the chmod result: {error}"]
     if result.bits != expected.bits:
+        start = decoded.mode.symbolic(decoded.file_type or "-")
         return [
-            f"`chmod {spec}` on {listings[0].split()[0]} gives {result.symbolic()[1:]} "
+            f"`chmod {declared.spec}` on {start} gives {result.symbolic()[1:]} "
             f"({result.octal}), not the stated {verification.get('expect')!r}"
         ]
     return []
 
 
 def _check_verification(
-    frq: dict[str, Any], part: dict[str, Any], label: str
+    frq: dict[str, Any], part: dict[str, Any], label: str, listings: Listings
 ) -> tuple[list[Problem], str | None]:
     """Run the part's verification. Returns the problems and the id of the criterion that a
     passing script verified (None when nothing ran or it failed)."""
@@ -326,8 +348,7 @@ def _check_verification(
             return [(f"{field}.hook", f"a computed Write part needs {CHMOD_HOOK}")], None
         messages = _verify_firewall(source, verification)
     else:
-        response = blocks_text(part.get("model_response")) if write else None
-        messages = _verify_chmod(source, verification, response)
+        messages = _verify_chmod(source, part, listings)
     if messages:
         return [(field, message) for message in messages], None
     return [], str(criterion)
@@ -349,14 +370,6 @@ def _check_write_commands(text: str, label: str) -> list[Problem]:
     return problems
 
 
-def _cited_rows(text: str) -> list[int]:
-    return [
-        int(number)
-        for match in _ROW_CITATION.finditer(text)
-        for number in _NUMBER.findall(match.group(1))
-    ]
-
-
 def _check_citations(frq: dict[str, Any], part: dict[str, Any], label: str) -> list[Problem]:
     problems: list[Problem] = []
     for evidence_index, evidence in enumerate(part.get("evidence_rows", [])):
@@ -375,12 +388,12 @@ def _check_citations(frq: dict[str, Any], part: dict[str, Any], label: str) -> l
         "notes": inline_text(part.get("notes") or ""),
     }
     for name, text in fields.items():
-        part_sources = [f"S{x}" for x in _SOURCE_ID.findall(text)]
+        part_sources = _SOURCE_ID.findall(text)
         for match in _ROW_CITATION.finditer(text):
-            nearby = text[max(0, match.start() - 20) : match.end() + 20]
-            ids = [f"S{x}" for x in _SOURCE_ID.findall(nearby)] or part_sources
+            explicit = match["before"] or match["after"]
+            ids = [explicit.upper()] if explicit else part_sources
             candidates = [s for s in frq.get("sources", []) if not ids or s.get("id") in ids]
-            for number in _cited_rows(match.group(0)):
+            for number in map(int, _NUMBER.findall(match["rows"])):
                 if not any(number in _source_rows(source) for source in candidates):
                     where = f" in {', '.join(ids)}" if ids else ""
                     problems.append(
@@ -402,7 +415,7 @@ def frq_problems(frq: dict[str, Any], *, path: Path | None = None) -> tuple[list
         and path.absolute() == path.resolve() == FIXTURE_ROOT / exam / "frq.yaml"
     )
     partial = fixture and exam in PARTIAL_FIXTURES
-    problems: list[Problem] = []
+    problems, listings = _check_sources(frq, fixture=fixture)
     seen: set[str] = set()
     verified: set[tuple[int, str]] = set()
     for part_index, part in enumerate(frq.get("parts", [])):
@@ -433,7 +446,7 @@ def frq_problems(frq: dict[str, Any], *, path: Path | None = None) -> tuple[list
         problems += _check_citations(frq, part, label)
         if part.get("verb") == "Write":
             problems += _check_write_commands(blocks_text(part.get("model_response", [])), label)
-        found, criterion = _check_verification(frq, part, label)
+        found, criterion = _check_verification(frq, part, label, listings)
         problems += found
         if criterion is not None:
             verified.add((part_index, criterion))
@@ -457,7 +470,6 @@ def frq_problems(frq: dict[str, Any], *, path: Path | None = None) -> tuple[list
                         f"{skill} is outside skill categories 2 and 3",
                     )
                 )
-    problems += _check_sources(frq, fixture=fixture)
     return problems, len(verified)
 
 
