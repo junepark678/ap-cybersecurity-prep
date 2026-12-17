@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-5-4-q01
+exam: drill-5-4
+number: 1
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.A
+ek: [5.4.A.3, 5.4.A.4]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Request from Kim Soto"
+      body:
+        - type: paragraph
+          text: "Please use public-key encryption for the notice. We each have our own key pair."
+stem:
+  - type: paragraph
+    text: >-
+      Ren Mori responds to the request. Ren sends a confidential notice to Kim. Which key decrypts
+      the notice?
+options:
+  A:
+    - type: paragraph
+      text: "Kim's private key"
+  B:
+    - type: paragraph
+      text: "Kim's public key"
+  C:
+    - type: paragraph
+      text: "Ren's private key"
+  D:
+    - type: paragraph
+      text: "Ren's public key"
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Kim is the intended recipient and holds the matching private key."
+  B: "Kim’s public key is used to prepare the encrypted notice."
+  C: "Ren’s private key belongs to the sender’s pair."
+  D: "Ren’s public key would be used to direct a confidential notice to Ren."
+misconception_tags: [wrong-half, sender-private, sender-public]
+explanation:
+  - type: paragraph
+    text: >-
+      Follow the direction of the notice. Ren uses Kim’s public key so Kim can open it with the
+      matching private key. Kim’s public key handles the sending step, and neither half of Ren’s
+      pair is needed to recover a notice addressed to Kim.
+difficulty: medium
+est_seconds: 39
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: recipient-recovery-key
+  evidence_kind: message-body
+  direction: forward
+scenario: confidential-notice
+artifacts: [excerpt]
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: drill
+review_note: application

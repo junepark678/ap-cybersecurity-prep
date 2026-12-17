@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-4-3-q01
+exam: drill-4-3
+number: 1
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.A
+ek: [4.3.A.1, 4.3.A.2, 4.3.A.3]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Asha Flint is drafting handbook guidance on keeping login credentials safe. Which
+      instruction belongs in that section?
+options:
+  A:
+    - type: paragraph
+      text: "Use an approved password manager."
+  B:
+    - type: paragraph
+      text: "Request permission to install a new editor."
+  C:
+    - type: paragraph
+      text: "Use approved drives for transferring files."
+  D:
+    - type: paragraph
+      text: "Apply device updates by the end of the week."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Choosing a secure place to keep credentials is part of password handling."
+  B: "Requesting an editor concerns permission to install software."
+  C: "A restriction on removable storage governs device use."
+  D: "A device update deadline concerns maintenance of the device."
+misconception_tags: [installation-policy, storage-media-policy, update-policy]
+explanation:
+  - type: paragraph
+    text: >-
+      A password policy can direct staff to use a password manager instead of writing credentials
+      down. Requests for new programs belong under software installation. Rules for removable
+      drives and required updates govern acceptable use of devices.
+difficulty: easy
+est_seconds: 29
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: manager-guidance
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: staff-handbook
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

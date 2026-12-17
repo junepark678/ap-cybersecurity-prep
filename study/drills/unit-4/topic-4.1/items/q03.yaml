@@ -1,0 +1,75 @@
+schema_version: 1
+id: drill-4-1-q03
+exam: drill-4-1
+number: 3
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.C
+ek: [4.1.C.4, 4.1.C.5, 4.1.C.6, 4.1.C.7]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Pinecross Library incident report"
+      body:
+        - type: paragraph
+          text: >-
+            The returns desk computer was offline with its network cable unplugged and wireless
+            access disabled. Inserting a borrowed drive immediately started a program stored on
+            it. The attendant had not opened a file.
+stem:
+  - type: paragraph
+    text: "Which gap allowed the program to start without a staff member choosing to run it?"
+options:
+  A:
+    - type: paragraph
+      text: "The firewall accepted connections to the desk computer."
+  B:
+    - type: paragraph
+      text: "Automatic execution from external storage was enabled."
+  C:
+    - type: paragraph
+      text: "The computer lacked a scanner for suspicious programs."
+  D:
+    - type: paragraph
+      text: "An extra network service was available on the computer."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The event took place with the network disconnected."
+  B: "Inserting the drive was enough to launch the program."
+  C: "A missing scanner could leave the program undetected but does not launch it."
+  D: "A reachable service creates a network exposure, and the drive was the source here."
+misconception_tags: [traffic-versus-execution, detection-versus-launch, service-exposure]
+explanation:
+  - type: paragraph
+    text: >-
+      Separate what started the program from what might have stopped it. Inserting the drive
+      launched the program before the attendant opened anything. That points to automatic
+      execution from removable storage.
+  - type: paragraph
+    text: >-
+      A scanner might have detected or quarantined the program. Its absence would explain a
+      missed warning. An open service or a permissive firewall would matter for incoming
+      traffic, but the computer was offline.
+difficulty: medium
+est_seconds: 53
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: local-execution-exposure
+  evidence_kind: incident-finding
+  direction: consequence
+scenario: returns-desk-drive
+artifacts: [excerpt]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

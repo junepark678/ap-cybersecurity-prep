@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-5-4-q02
+exam: drill-5-4
+number: 2
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.C
+ek: [5.4.C.3]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      text: |-
+        openssl genrsa -out ./library.key 2048
+stem:
+  - type: paragraph
+    text: "What operation does the displayed command perform?"
+options:
+  A:
+    - type: paragraph
+      text: "Export the public part of an existing 2048-bit RSA pair"
+  B:
+    - type: paragraph
+      text: "Generate a new 2048-bit RSA key pair"
+  C:
+    - type: paragraph
+      text: "Encrypt a file with a 2048-bit RSA public key"
+  D:
+    - type: paragraph
+      text: "Decrypt a file with a 2048-bit RSA private key"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The command creates new material and supplies no existing key to export."
+  B: "The generation command selects RSA and gives the size as 2048 bits."
+  C: "There is no plaintext input or encryption request."
+  D: "There is no encrypted input or decryption request."
+misconception_tags: [export-as-generation, encryption-as-generation, decryption-as-generation]
+explanation:
+  - type: paragraph
+    text: >-
+      The genrsa command creates a new 2048-bit RSA pair. It writes one private-key file,
+      ./library.key, which also contains the public components. Keep that file private.
+  - type: paragraph
+    text: >-
+      Exporting the public key separately would require another step using the existing pair.
+      Encryption and decryption would each need input data to transform.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: rsa-generation-operation
+  evidence_kind: config-setting
+  direction: forward
+scenario: key-generation
+artifacts: [code]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition
