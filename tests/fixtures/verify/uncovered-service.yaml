@@ -1,0 +1,31 @@
+id: example-q01
+number: 1
+verification: {kind: computed, hook: firewall.uncovered-service}
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        $ svclist --listening
+        PORT  SERVICE        ACCEPTS CONNECTIONS FROM
+        7100  room calendar  any network interface
+        7101  sound mixer    this host only
+        7102  seat map       any network interface
+        7103  ticket desk    any network interface
+        $ fwstatus
+        Rule  Action  Direction  Protocol  Port  Source
+        1     Allow   Inbound    TCP       7100  ALL
+        2     Allow   Inbound    TCP       7103  192.0.2.0/24
+        3     Deny    Inbound    TCP       7103  ALL
+        Default inbound action: Allow
+stem:
+  - type: paragraph
+    text: >-
+      Birch Hall's theater server stage-1 produced the output shown. Which service can
+      devices elsewhere on the network reach even though no rule in the table covers its port?
+options:
+  A: [{type: paragraph, text: The room calendar on port 7100}]
+  B: [{type: paragraph, text: The sound mixer on port 7101}]
+  C: [{type: paragraph, text: The seat map on port 7102}]
+  D: [{type: paragraph, text: The ticket desk service on port 7103}]
+key: C
