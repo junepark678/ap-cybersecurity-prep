@@ -125,7 +125,12 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {/* On the review page Next never ends the section by itself: it opens the early-end confirmation (B3.3,
               DEC-25), and only that dialog's End Section sends the confirmed command. */}
           {model.next ? <Pill variant="primary" size="nav" aria-haspopup={model.review ? 'dialog' : undefined}
-            onClick={() => { if (model.review) controls.onEndSection?.(); else onCommand({ type: 'next' }); }}>{text.next}</Pill> : null}
+            onClick={event => {
+              if (!model.review) return onCommand({ type: 'next' });
+              // WebKit does not focus a pointer-activated button. Give the dialog a return target.
+              (event.currentTarget as HTMLButtonElement | null)?.focus({ preventScroll: true });
+              controls.onEndSection?.();
+            }}>{text.next}</Pill> : null}
         </div>
       </div>
     </footer>

@@ -238,7 +238,7 @@ test.describe('Section I ends', () => {
     await observe(page, SECTION_I_END);
     await expect(page.locator('.TimeUp')).toBeVisible();
     // The hand-off of #82 holds the ended frame for TIME_UP_MS; the break then draws with no press at any point.
-    await page.clock.runFor(TIME_UP_MS + 100);
+    await page.clock.runFor(TIME_UP_MS.I + 100);
     await checkRequirement('UI-FLOW-05', async () => {
       await expect(u.screen).toBeVisible();
       await expect(page.locator('.TimeUp')).toHaveCount(0);
@@ -250,7 +250,7 @@ test.describe('Section I ends', () => {
     });
     await checkRequirement('UI-BRK-07', async () => {
       await expect(u.skip).toBeVisible();
-      await expect(u.digits).toHaveText('9:59');
+      await expect(u.digits).toHaveText('10:00');
     });
     await expectBreakLayout(page);
     await expectSkipPill(page);
@@ -269,7 +269,7 @@ test.describe('Section I ends', () => {
     const u = await openAt(page, appUrl, record('review'), EPOCH, EPOCH + 4_000);
     await expect(u.review).toBeVisible();
     await expect(u.next).toHaveAttribute('aria-haspopup', 'dialog');
-    // Opened from the keyboard, so Next is the opener in both engines (WebKit does not focus a clicked button).
+    // Reopen by keyboard after testing the pointer path.
     const openDialog = async () => {
       await u.next.focus();
       await page.keyboard.press('Enter');
@@ -278,7 +278,9 @@ test.describe('Section I ends', () => {
       await expect(u.checkbox).toBeFocused();
     };
 
-    await openDialog();
+    await u.next.click();
+    await flush(page);
+    await expect(u.checkbox).toBeFocused();
     await checkRequirement('UI-DLG-06', async () => {
       await expect(u.checkbox).not.toBeChecked();
       await expect(u.endSection).toHaveText(text.endSection);
@@ -437,7 +439,7 @@ test.describe('Section I ends', () => {
     await checkRequirement('UI-FLOW-05', async () => {
       await expect(u.dialog).toHaveCount(0);
       await expect(page.locator('.TimeUp')).toBeVisible();
-      await page.clock.runFor(TIME_UP_MS + 100);
+      await page.clock.runFor(TIME_UP_MS.I + 100);
       await expect(u.screen).toBeVisible();
       await expect(u.dialog).toHaveCount(0);
       await expect(page.locator('[role="dialog"]')).toHaveCount(0);
@@ -478,6 +480,7 @@ test.describe('the break', () => {
       expect(saved.attempt!.sections.II.status).toBe('notStarted');
     });
     await checkRequirement('UI-BRK-09', () => expect(u.digits).toHaveText('0:00'));
+    await expect(u.screen).not.toContainText(text.skipBreak);
     await expectBreakLayout(page);
     await page.mouse.move(FLOW.width - 4, 4);
     await shot('break-ended-resume', 'viewport');
@@ -645,8 +648,10 @@ for (const viewport of VIEWPORTS) {
       expect(group.x + group.width).toBeLessThanOrEqual(viewport.width);
       expect(name.x).toBeLessThan(box.x);
       expect(name.y + name.height).toBeLessThanOrEqual(viewport.height);
-      await u.control.scrollIntoViewIfNeeded();
-      await expect(u.skip).toBeInViewport();
+      expect(await u.screen.evaluate(screen => screen.scrollTop)).toBe(0);
+      expect(control.y).toBeGreaterThanOrEqual(0);
+      expect(control.y + control.height).toBeLessThanOrEqual(viewport.height);
+      await expect(u.skip).toBeInViewport({ ratio: 1 });
       expect(control.width).toBeGreaterThan(0);
     });
     await shot(`break-${viewport.width}x${viewport.height}`, 'viewport');

@@ -31,6 +31,12 @@
   /* DEC-26: the control sits below the guidance; Resume Testing Now replaces Skip Break in the same place. */
   .BreakScreen__actions { display: flex; margin-top: 32px; }
   .BreakScreen .Pill--break, .BreakScreen .Pill--resume { padding: 0 24px; }
+  @media (max-height: 640px) {
+    .BreakScreen__stage { padding-block: 16px 24px; }
+    .BreakScreen__heading, .BreakScreen__note, .BreakScreen__lead { margin-bottom: 8px; }
+    .BreakScreen__tips > li + li { margin-top: 4px; }
+    .BreakScreen__actions { margin-top: 16px; }
+  }
 
   .BreakScreen__name { position: absolute; left: var(--name-inset); bottom: 24px; max-width: 40vw; margin: 0;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-name); line-height: 26px; }

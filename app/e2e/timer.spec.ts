@@ -445,7 +445,7 @@ test.describe('Section I timer', () => {
     });
     await shot('time-up-section-i', 'viewport');
     // The hand-off's timer is set by an effect after the next frame; run a little past it.
-    await page.clock.runFor(TIME_UP_MS + 100);
+    await page.clock.runFor(TIME_UP_MS.I + 100);
     await checkRequirement('UI-TIMER-20', async () => {
       await expect(page.locator('.TimeUp')).toHaveCount(0);
       await expect(page.locator('.ExamFrame')).toHaveCount(0);
@@ -513,7 +513,7 @@ test.describe('Section II timer', () => {
     });
     await shot('time-up-section-ii', 'viewport');
     // The hand-off's timer is set by an effect after the next frame; run a little past it.
-    await page.clock.runFor(TIME_UP_MS + 100);
+    await page.clock.runFor(TIME_UP_MS.II + 100);
     await expect(page.locator('.TimeUp')).toHaveCount(0);
     await expect(page.locator('.Pending')).toBeVisible();
   });

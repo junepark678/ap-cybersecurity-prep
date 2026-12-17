@@ -57,7 +57,7 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
   }), [engine]);
   useEffect(() => {
     if (!ended) return undefined;
-    const handle = window.setTimeout(() => setEnded(null), TIME_UP_MS);
+    const handle = window.setTimeout(() => setEnded(null), TIME_UP_MS[ended.section]);
     return () => window.clearTimeout(handle);
   }, [ended]);
   return ended;
