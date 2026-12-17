@@ -3,6 +3,7 @@ import type { QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
 import { ExamFrame, frameModel } from '../screens/frame';
 import { QuestionScreen } from '../screens/question';
+import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
 import { text } from '../text/catalogue';
 import { App } from './app';
 import { EngineContext, useDispatch, useEngineState } from './hooks';
@@ -18,10 +19,15 @@ export function SittingScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => frameModel(state, questions));
   const dispatch = useDispatch();
   const [noticeDismissed, setNoticeDismissed] = useState(false);
+  // B1.5: the navigator opens only over a question's pill; the review page fills the content band (DEC-46).
+  const menu = useNavigatorState(Boolean(model?.position));
   if (!model) return <main class="Pending"><p>{text.screenPending}</p></main>;
+  const navigatorOpen = menu.open;
   return <ExamFrame model={model} onCommand={command => { dispatch(command); }}
-    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}>
-    {model.position ? <QuestionScreen questions={questions} /> : null}
+    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
+    controls={{ navigatorOpen, onNavigator: menu.toggle }}
+    navigatorPopover={navigatorOpen ? <Navigator questions={questions} onClose={menu.close} /> : null}>
+    {model.position ? <QuestionScreen questions={questions} /> : <ReviewPage questions={questions} />}
   </ExamFrame>;
 }
 

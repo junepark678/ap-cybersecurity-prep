@@ -30,6 +30,22 @@ export const text = {
   optionEliminator: 'Option Eliminator',
   answerChoices: 'Answer choices',
 
+  // The question navigator and the review page (#80): UI-NAV, UI-REVIEW, DEC-42 to DEC-46. Legend captions and the
+  // guidance are our own words (UI-NAV-06, UI-REVIEW-03, DEC-44, DEC-45).
+  sectionQuestions: '{section} Questions',
+  legendLabel: 'Key to the question cells',
+  legendCurrent: 'Open now',
+  legendUnanswered: 'No answer',
+  legendMarked: 'Marked',
+  goToReview: 'Go to Review Page',
+  reviewTitle: 'Check Your Work',
+  reviewGuidance: 'Use your remaining time to check the questions you marked or left blank. Choose a number to return to that question.',
+  cellQuestion: 'Question {number}',
+  cellAnswered: 'answered',
+  cellUnanswered: 'no answer',
+  cellMarked: 'marked for review',
+  cellCurrent: 'open now',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',

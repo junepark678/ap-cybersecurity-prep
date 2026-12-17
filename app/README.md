@@ -36,6 +36,12 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they are loaded only when a future results view requests them and are not secret.
 
+## Question navigator and review page (#80)
+
+- `src/screens/navigator/` draws the question navigator in the frame's popover slot and the Section I review page (S4) in its content band, both from `navigatorModel(state, questions)`. The grid is shared: ten 29 px cells a row, blank cells dashed, answered cells filled, marked cells with our corner triangle and the open question with our marker and an underline (DEC-42, DEC-43, DEC-45). The navigator is a labelled dialog. Its grid is one Tab stop with arrow, Home and End keys. A cell jumps through `goToQuestion`, Go to Review Page through `openReview`, and Close, Escape, the pill or a consumed outside press dismiss it to the pill.
+- On the review page the frame draws Next only where the practice options allow an early end (Practice mode, or untimed; DEC-25). It sends an unconfirmed `endSection`, which the engine refuses until the confirmation dialog of B3.3 supplies the acknowledgment. A strict timed sitting has no review Next.
+- `e2e/navigator.spec.ts` seeds scripted sittings (answers, marks, an open question) and asserts the grid, cell states without colour, the popup and card geometry, dismissal, keyboard operation and the review flow against `specs/ui`.
+
 ## Browser tests
 
 `pnpm build`, then `pnpm exec playwright test` runs the three projects of ADR 0002 section 7 against `dist/`: `chromium-http` and `webkit-http` run the whole suite over a static server on a free loopback port, and `chromium-file` runs only the eight specs tagged `@file`, from a copy of `dist/` in a directory whose name has a space and a non-ASCII character, with every non-`file:` request aborted and recorded. Install the browsers once with `pnpm exec playwright install chromium webkit` (Playwright 1.66.0).
