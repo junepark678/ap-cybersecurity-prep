@@ -509,13 +509,13 @@ def harvest(
     # anchors without losing the surrounding file cues for the dotted-name pass.
     for left, right in ((0, len(text)), *inline_code):
         for pattern in USER_AUTH:
-            for match in pattern.finditer(text, left, right):
-                start = match.start(1)
+            for match in pattern.finditer(text[left:right]):
+                start = left + match.start(1)
                 if work[start] != " ":
                     found.append(
                         Artifact("username", normalize_name(match.group(1)), match.group(1))
                     )
-                    work = _mask(work, start, match.end(1))
+                    work = _mask(work, start, left + match.end(1))
 
         for offset, token in _syslog_hosts(work[left:right]):
             host, used = parse_host(token)

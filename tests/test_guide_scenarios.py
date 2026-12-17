@@ -89,8 +89,9 @@ def test_inline_syslog_preserves_line_start(tmp_path, guide, capsys):
     "command",
     ["session opened for user mallory", "session closed for user alice.smith", "id admin"],
 )
-def test_inline_user_checks(tmp_path, guide, capsys, command):
-    guide.write_text(f"Run `{command}` now.")
+@pytest.mark.parametrize("prefix", ["Run ", "Find"])
+def test_inline_user_checks(tmp_path, guide, capsys, command, prefix):
+    guide.write_text(f"{prefix}`{command}` now.")
     assert check_registry(tmp_path) == 1
     assert command.split()[-1] in capsys.readouterr().err
     assert safety(tmp_path) == 0
