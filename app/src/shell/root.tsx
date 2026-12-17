@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Command, Engine, Phase, QuestionPackage } from '../engine';
+import { LineReaderMask, useLineReader } from '../components';
 import { formTitle, readCatalogue } from '../content/exam-catalogue';
 import type { CatalogueEntry } from '../content/types';
 import { useAnnotateTool } from '../screens/annotate';
@@ -16,6 +17,8 @@ import { ReadOnlyNotice } from '../screens/window';
 import { t, text } from '../text/catalogue';
 import { App } from './app';
 import { AnnotationViewContext, EngineContext, useDispatch, useEngine, useEngineState } from './hooks';
+import { useShortcuts } from './keys';
+import { lineReaderShortcut, lineReaderShown } from './reader';
 import { createWindowSession, type AttemptIdentity, type WindowSession } from './session';
 import { startTicker } from './ticker';
 
@@ -88,6 +91,10 @@ function useEarlyEnd(available: boolean) {
  * frame (#76) with the section timer (#82). Section I questions use the question pane (#78). The Section I review page
  * opens the early-end confirmation where the options allow it, and the scheduled break is drawn without the frame
  * (#91). Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
+ *
+ * The line reader (#88) dims the content band, which is the single column's one reading pane; a split question's
+ * panes are dimmed by the split layout instead, so the band's own mask is off there. Its shortcut is registered with
+ * the shell's key dispatcher.
  */
 type SittingSession = Pick<WindowSession, 'takeRestoreWarning' | 'recoveryFiles' | 'continueHere'>;
 export function SittingScreen({ questions, session }: { questions: QuestionPackage; session: SittingSession }) {
@@ -119,6 +126,11 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
       button.focus();
     }
   };
+  const content = useRef<HTMLElement>(null);
+  const lineReader = useEngineState(state => lineReaderShown(beneathBreak(state)));
+  const reader = useLineReader(content, lineReader && !split);
+  const shortcuts = useMemo(() => [lineReaderShortcut(engine)], [engine]);
+  useShortcuts(shortcuts, place);
   // Mount the live region empty before inserting a warning the resume itself made due (DEC-24).
   const [deferWarning, setDeferWarning] = useState(() => session.takeRestoreWarning());
   useEffect(() => { if (deferWarning) setDeferWarning(false); }, [deferWarning]);
@@ -139,6 +151,7 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
     : intro ? <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />
     : rest ? <BreakScreen model={rest} onContinue={() => { dispatch(breakCommand(rest)); }} />
     : visible ? <div class="SittingFrame" inert={onBreak}><ExamFrame model={visible} panes={split} onCommand={onCommand}
+      contentRef={content} contentOverlay={reader === null ? null : <LineReaderMask top={reader} />}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
       moreMenu={more.menu}
       navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close} /> : null}
@@ -150,7 +163,7 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
       modalOpen={!!more.view || (ending.open && !directions.open)} overlay={<>{overlay}{annotate.overlay}</>}>
       <AnnotationViewContext.Provider value={annotate.view}>
-        {visible.position ? <QuestionScreen questions={questions} /> : visible.section === 'I' ? <ReviewPage questions={questions}
+        {visible.position ? <QuestionScreen questions={questions} lineReader={lineReader} /> : visible.section === 'I' ? <ReviewPage questions={questions}
           onChoose={index => { returningFromReview.current = true; dispatch({ type: 'goToQuestion', index }); }} /> : null}
         {visible.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}>
           <p class="DirectionsLead__pending">{text.partsPending}</p>

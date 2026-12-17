@@ -85,6 +85,8 @@
   /* End the scrollports at the sheet so native Tab and arrow-key focus scrolling sees the same area as the reader.
      The footer stays in its grid row, covered and inert (UI-ANN-17). */
   .ExamFrame--sheet .ExamFrame__content { margin-bottom: calc(var(--sheet-height) - var(--footer-height)); }
+  /* The single column's line reader mask (#88, DEC-53) ends with the content band, so it never reaches the sheet. */
+  .ExamFrame--sheet .ExamFrame__contentOverlay { bottom: calc(var(--sheet-height) - var(--footer-height)); }
   .ExamFrame--sheet :is(.ExamFrame__content, .SplitPanes__scroll) { scroll-padding-block: var(--focus-width); }
 
   /*

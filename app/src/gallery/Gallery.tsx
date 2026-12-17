@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 import { icons } from '../assets/generated/icons';
-import { Checkbox, Dialog, Icon, ICON_NAMES, IconButton, Menu, Pill, Popover, PopoverAnchor, Scrim, Separator, TextButton, ToolButton,
-  type ForcedState, type MenuItem, type PillSize, type PillVariant } from '../components';
+import { Checkbox, Dialog, Icon, ICON_NAMES, IconButton, LineReaderMask, Menu, Pill, Popover, PopoverAnchor, Scrim, Separator, TextButton, ToolButton,
+  useLineReader, type ForcedState, type MenuItem, type PillSize, type PillVariant } from '../components';
 import { SEPARATOR, TOKENS } from '../styles/tokens';
 import { galleryText as text } from '../text/gallery';
 
@@ -300,6 +300,29 @@ function DialogSamples() {
   </Section>;
 }
 
+/** One reading pane with its own line reader, as each pane of the split layout (B1.4) and of Section II will have. */
+function ReaderPane({ id, label, on, onActivate }: { id: string; label: string; on: boolean; onActivate: () => void }) {
+  const pane = useRef<HTMLDivElement>(null);
+  const top = useLineReader(pane, on);
+  return <div class="Gallery__readerStage" id={id}>
+    <div ref={pane} class="Gallery__readerPane" role="region" aria-label={label} tabIndex={0} onPointerEnter={onActivate} onFocus={onActivate}>
+      {[0, 1, 2].map(index => <p key={index}>{text.readerSample}</p>)}
+    </div>
+    {top === null ? null : <LineReaderMask top={top} />}
+  </div>;
+}
+
+/** The line reader over two panes: the active pane alone is dimmed (DEC-53). */
+function LineReaderSample() {
+  const [active, setActive] = useState<'left' | 'right'>('left');
+  return <Section id="line-reader" title={text.readerTitle} note={text.readerNote}>
+    <div class="Gallery__readerSplit">
+      <ReaderPane id="line-reader-left" label={text.readerLeft} on={active === 'left'} onActivate={() => setActive('left')} />
+      <ReaderPane id="line-reader-right" label={text.readerRight} on={active === 'right'} onActivate={() => setActive('right')} />
+    </div>
+  </Section>;
+}
+
 function LiveSamples() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [checked, setChecked] = useState(false);
@@ -359,6 +382,7 @@ export function Gallery() {
       <PopoverSamples />
       <MenuSamples />
       <DialogSamples />
+      <LineReaderSample />
       <LiveSamples />
     </div>
   </main>;
