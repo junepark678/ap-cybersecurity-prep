@@ -137,3 +137,35 @@ it('C03 preserves fractional milliseconds in a timer and a JSON reload', () => {
   other.dispatch({ type: 'tick' });
   expect(other.getState().attempt!.sections.I.remainingSeconds).toBe(300);
 });
+
+it.each(['deadline', 'frozen', 'finished'])('G18 rejects impossible Section II chronology with freezes and %s', mode => {
+  const h = harness();
+  h.start('II', { timing: 'standard', clockOnExit: 'freezes', allowEarlyEnd: false, breakMinutes: 10 });
+  if (mode === 'frozen') h.send({ type: 'exitToHome', confirmed: true });
+  const s = h.engine.snapshot();
+  expect(createEngine(h.deps).restore(s)).toEqual({ ok: true });
+  const section = s.attempt!.sections.II;
+  if (mode === 'finished') {
+    s.phase = { kind: 'finished' };
+    Object.assign(section, { status: 'ended', endedBy: 'timeUp', remainingSeconds: 0,
+      timer: { mode: 'deadline', deadline: h.clock.now() - 5_400_000 } });
+  } else {
+    section.remainingSeconds = 300;
+    section.fiveMinuteReached = true;
+    section.timer = mode === 'frozen' ? { mode: 'frozen', remainingMs: 300_000 }
+      : { mode: 'deadline', deadline: h.clock.now() + 300_000 };
+  }
+  expect(createEngine(h.deps).restore(s)).toEqual({ ok: false, reason: 'invalidPayload' });
+});
+
+it('G18 bounds clock arithmetic while accepting fractional timestamps', () => {
+  const h = harness();
+  h.clock.advance(0.25);
+  h.setup();
+  const s = h.engine.snapshot();
+  expect(createEngine(h.deps).restore(s)).toEqual({ ok: true });
+  s.attempt!.lastObservedNow = 1e24;
+  expect(createEngine(h.deps).restore(s)).toEqual({ ok: false, reason: 'invalidPayload' });
+  h.clock.time = 1e24;
+  expect(h.engine.dispatch({ type: 'beginSection' })).toEqual({ ok: false, reason: 'invalidPayload' });
+});

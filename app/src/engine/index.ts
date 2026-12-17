@@ -2,7 +2,7 @@ import type { Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, 
 import { applyCommand } from './commands';
 import { regresses } from './progress';
 import { changePhase, reconcile, type Events } from './time';
-import { copy, freeze, record, validSnapshot } from './validation';
+import { copy, freeze, record, validClock, validSnapshot } from './validation';
 
 export type * from './types';
 export { choiceCommand } from './commands';
@@ -93,7 +93,9 @@ export function createEngine(deps: Dependencies): Engine {
     const attempt = saved && { ...saved, results: null };
     const events: Events = [];
     changePhase(events, state.phase, phase, 'restore');
-    const current = attempt ? reconcile(attempt, phase, clock.now(), events) : phase;
+    const now = clock.now();
+    if (!validClock(now)) return reject('invalidPayload');
+    const current = attempt ? reconcile(attempt, phase, now, events) : phase;
     return publish({ phase: current, attempt, readOnly: false }, events, command);
   }
 
@@ -104,6 +106,7 @@ export function createEngine(deps: Dependencies): Engine {
       return publish(state, [], malformed ? 'unknown' : command.type, 'readOnly');
     }
     const now = clock.now();
+    if (!validClock(now)) return publish(state, [], malformed ? 'unknown' : command.type, 'invalidPayload');
     const events: Events = [];
     const next = { ...state };
     if (state.attempt && state.phase.kind !== 'home') {

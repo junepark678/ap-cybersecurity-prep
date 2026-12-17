@@ -55,6 +55,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
       cancel();
       checkpoint = retry = false;
       if (readOnly) report?.('superseded');
+      else if (event.flush) flush();
       return;
     }
     checkpoint = true;

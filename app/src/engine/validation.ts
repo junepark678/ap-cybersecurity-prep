@@ -42,7 +42,10 @@ export const option = (v: unknown): v is OptionId => v === 'A' || v === 'B' || v
 export const decision = (v: unknown): v is Decision => v === null || v === 0 || v === 1;
 export const ratio = (v: unknown) => v === null || (typeof v === 'number' && v >= 0.3 && v <= 0.7);
 export const ruleId = (v: unknown): v is string => typeof v === 'string' && v.length <= 64 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v);
-const milliseconds = (n: number) => Number.isFinite(n) && n >= 0;
+// Keep millisecond resolution even after adding a section and a break to a Date.
+const maxClock = 8_640_000_000_000_000;
+const milliseconds = (n: number) => Number.isFinite(n) && n >= 0 && n <= Number.MAX_SAFE_INTEGER;
+export const validClock = (n: number) => milliseconds(n) && n <= maxClock;
 const integer = (n: number) => Number.isSafeInteger(n) && n >= 0;
 export const parts = (pack: QuestionPackage) => [...new Set(pack.section2.parts.map(p => p.part))];
 
@@ -52,7 +55,7 @@ export function validOptions(o: PracticeOptions): boolean {
   const keys = ['timing', 'breakMinutes', 'allowEarlyEnd', 'clockOnExit'];
   if (o.timing === 'extended') {
     return fields(o, ...keys, 'extendedMinutes') && fields(o.extendedMinutes, 'I', 'II') &&
-      Object.values(o.extendedMinutes).every(m => integer(m) && m > 0 && Number.isSafeInteger(m * 60000));
+      Object.values(o.extendedMinutes).every(m => integer(m) && m > 0 && m * minute <= Number.MAX_SAFE_INTEGER - maxClock - 60 * minute);
   }
   return fields(o, ...keys) && (o.timing === 'standard' || o.timing === 'untimed');
 }
@@ -170,11 +173,16 @@ function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): bo
   }
   if ((!b.ended && !b.skipped) || (b.ended && b.deadline > a.lastObservedNow)) return false;
   const two = a.sections.II.timer;
-  if (two.mode === 'deadline' && a.options.clockOnExit === 'runs') {
+  if (b.remainingSeconds < seconds(remainingMs(b.deadline, a.lastObservedNow))) return false;
+  if (two.mode !== 'untimed') {
     const minutes = a.options.timing === 'extended' ? a.options.extendedMinutes.II : pack.section2.minutes;
-    const start = two.deadline - minutes * minute;
-    if (start < anchor - Number.EPSILON * Math.max(b.deadline, two.deadline) ||
-        seconds(remainingMs(b.deadline + minutes * minute, two.deadline)) !== b.remainingSeconds) return false;
+    // A pause can only move the effective start later. The rounded break
+    // display bounds the earliest possible skip, even after multiple pauses.
+    const deadline = two.mode === 'deadline' ? two.deadline : a.lastObservedNow + two.remainingMs;
+    const earliest = b.deadline - b.remainingSeconds * 1000;
+    if (deadline - minutes * minute < earliest - Number.EPSILON * Math.max(b.deadline, deadline)) return false;
+    if (a.options.clockOnExit === 'runs' &&
+        seconds(remainingMs(b.deadline + minutes * minute, deadline)) !== b.remainingSeconds) return false;
   }
   return true;
 }
@@ -188,7 +196,7 @@ export function validSnapshot(value: unknown, getQuestions: Dependencies['getQue
     (phase.kind === 'setup' && fields(phase, 'kind', 'examId') && text(phase.examId) && getQuestions(phase.examId)?.exam === phase.examId);
   if (!fields(a, 'id', 'examId', 'examHash', 'studentName', 'options', 'sections', 'questions', 'annotations',
       'responses', 'break', 'prefs', 'decisions', 'lastObservedNow') || !text(a.id) || !text(a.studentName) ||
-      !text(a.examId) || !validOptions(a.options) || !milliseconds(a.lastObservedNow)) return false;
+      !text(a.examId) || !validOptions(a.options) || !validClock(a.lastObservedNow)) return false;
   const pack = getQuestions(a.examId);
   if (!pack || pack.exam !== a.examId || pack.exam_hash !== a.examHash ||
       !fields(a.sections, 'I', 'II') || !fields(a.break, 'deadline', 'ended', 'skipped', 'remainingSeconds') ||

@@ -293,3 +293,22 @@ it.each(['I', 'II'] as const)('DEC-29 reopens the working index after a saved ex
   expect(other.phase()).toEqual({ kind: 'question', section, index: 2 });
   saves.dispose();
 });
+
+it.each(['openSetup', 'cancelSetup'])('retries a failed exit on %s without an attached attempt', transition => {
+  const h = harness();
+  const store = createMemoryStorage();
+  const saves = attachStorage(h.engine, store);
+  h.start();
+  h.send({ type: 'selectOption', question: 1, option: 'B' });
+  const write = vi.spyOn(store, 'write').mockImplementation(() => { throw new Error('quota'); });
+  h.send({ type: 'exitToHome', confirmed: true });
+  const expected = h.engine.snapshot();
+  if (transition === 'openSetup') write.mockRestore();
+  h.send({ type: 'openSetup', examId: full.pack.exam });
+  if (transition === 'cancelSetup') {
+    write.mockRestore();
+    h.send({ type: 'cancelSetup' });
+  }
+  expect(store.read('test')).toEqual(expected);
+  saves.dispose();
+});
