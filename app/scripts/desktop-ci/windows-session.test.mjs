@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,23 +14,33 @@ import { launchWindows } from './windows-session.mjs';
 test.beforeEach(t => { t.mock.method(console, 'error', () => {}); });
 
 const page = { title: 'Practice Exam', origin: 'https://tauri.localhost', items: 0, catalogue, lines: expected };
+const publishPort = `
+  function publish(port) {
+    const fs = require('node:fs');
+    const dir = require('node:path').dirname(process.env.MARKER);
+    fs.mkdirSync(dir + '/Default', { recursive: true });
+    fs.writeFileSync(process.env.MARKER, port + '\\r\\n/devtools/browser/private-endpoint');
+  }
+`;
 const webview = `
-  const port = Number(process.argv[1]);
-  require('node:http').createServer((request, response) => {
+  const server = require('node:http').createServer((request, response) => {
     if (request.url !== '/json/list') return response.writeHead(404).end();
     response.end(JSON.stringify([{ type: 'page', url: 'https://tauri.localhost/' }]));
-  }).listen(port, '127.0.0.1');
+  }).listen(0, '127.0.0.1', () => publish(server.address().port));
 `;
 
 // Exercise the real loopback target probe, WebDriver serialization and release
 // assertions. Stand in for the two Windows programs and OS process inspection.
-function fixture(context, { program = webview, window = page } = {}) {
+function fixture(context, { program = webview, window = page, handshake = '12345 12288 8192' } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'nsis session '));
   const application = join(root, 'practice-exam.exe');
   const nativeDriver = join(root, 'msedgedriver.exe');
   writeFileSync(application, '');
   writeFileSync(nativeDriver, '');
-  const env = { LOCALAPPDATA: root, APCY_EDGE_DRIVER: nativeDriver, WebView2_User_Data_Folder: 'other' };
+  const marker = join(root, RELEASE_IDENTIFIER, 'EBWebView', 'DevToolsActivePort');
+  const publishedPort = () => Number(readFileSync(marker, 'utf8').split('\n')[0]);
+  const env = { LOCALAPPDATA: root, APCY_EDGE_DRIVER: nativeDriver, WebView2_User_Data_Folder: 'other',
+    WebView2_Additional_Browser_Arguments: '--remote-debugging-port=9222', MARKER: marker };
   const events = [];
   const client = new WebDriverClient('http://127.0.0.1:4444', {
     async fetch(url, request) {
@@ -40,7 +50,7 @@ function fixture(context, { program = webview, window = page } = {}) {
       if (path === '/session') {
         assert.deepEqual(JSON.parse(request.body), {
           capabilities: { alwaysMatch: {
-            browserName: 'webview2', 'ms:edgeOptions': { debuggerAddress: '127.0.0.1:' + port },
+            browserName: 'webview2', 'ms:edgeOptions': { debuggerAddress: '127.0.0.1:' + publishedPort() },
           } },
         });
         return Response.json({ value: { sessionId: 'one', capabilities: { browserVersion: '158' } } });
@@ -51,7 +61,7 @@ function fixture(context, { program = webview, window = page } = {}) {
       throw new Error('unexpected command ' + path);
     },
   });
-  let child, port;
+  let child;
   const options = {
     env, startupMs: 5000,
     async start(config) {
@@ -61,21 +71,27 @@ function fixture(context, { program = webview, window = page } = {}) {
       events.push('driver');
       return { client, pid: 123, async stop() { events.push('stop driver'); } };
     },
-    spawnApp(file, args, config) {
+    async spawnApp(file, appEnv, work) {
       assert.equal(file, application);
-      assert.deepEqual(args, []);
-      assert.notEqual(config.env, env);
-      assert.equal(config.env.WebView2_User_Data_Folder, undefined);
-      const flags = config.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS;
-      assert.match(flags, /^--remote-debugging-address=127\.0\.0\.1 --remote-debugging-port=\d+$/);
-      port = Number(flags.split('=').at(-1));
+      assert.notEqual(appEnv, env);
+      assert.deepEqual(Object.keys(appEnv).filter(key => /^WEBVIEW2_/i.test(key)), ['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS']);
+      assert.equal(appEnv.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS,
+        '--remote-debugging-address=127.0.0.1 --remote-debugging-port=0');
+      context.after(() => assert.ok(!existsSync(work)));
       events.push('launch');
-      child = spawn(process.execPath, ['-e', program, String(port)], { stdio: 'ignore' });
+      child = spawn(process.execPath, ['-e', `console.log('${handshake}');` + publishPort + program], {
+        stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, ...appEnv },
+      });
+      await once(child, 'spawn');
       return child;
     },
-    async inspect(pid, debugPort) {
-      assert.equal(pid, child.pid);
-      assert.equal(debugPort, port);
+    async inspect(pid, debugPort, diagnostics) {
+      assert.equal(pid, 12345);
+      if (diagnostics) {
+        events.push('diagnostics');
+        return { browsers: [], listeners: [], browserListeningPorts: [], portFlagSeen: false };
+      }
+      assert.equal(debugPort, publishedPort());
       events.push('inspect');
       return { listeners: [{ LocalAddress: '127.0.0.1', OwningProcess: 456 }], browsers: [456] };
     },
@@ -94,7 +110,7 @@ function fixture(context, { program = webview, window = page } = {}) {
   });
   return {
     options, root, events, client,
-    launch: () => launchWindows(application, root, driver => verifyWindow(driver, 'nsis', root, 'win32'), options),
+    launch: (exe = application) => launchWindows(exe, root, driver => verifyWindow(driver, 'nsis', root, 'win32'), options),
     report: () => JSON.parse(readFileSync(join(root, 'nsis-session.json'))),
   };
 }
@@ -103,10 +119,15 @@ test('launch the installed exe once, attach only after ownership, verify the rel
   const { launch, report, root, events } = fixture(t);
   await launch();
   assert.deepEqual(events, [
-    'driver', 'launch', 'inspect', 'POST /session', 'inspect', 'POST /session/one/execute/sync',
+    'driver', 'launch', 'inspect', 'inspect', 'POST /session', 'inspect', 'POST /session/one/execute/sync',
     'GET /session/one/screenshot', 'DELETE /session/one', 'stop app', 'stop driver',
   ]);
   assert.equal(report().browserPid, 456);
+  assert.equal(report().appPid, 12345);
+  assert.equal(report().launcherIntegrity, 12288);
+  assert.equal(report().appIntegrity, 8192);
+  assert.equal(report().activePortFileCreated, true);
+  assert.ok(!JSON.stringify(report()).includes('private-endpoint'));
   assert.equal(report().driverVersion, '158');
   assert.equal(report().browserVersion, '158');
   assert.deepEqual(report().errors, []);
@@ -137,15 +158,58 @@ test('an early app exit fails before attachment and records the exit code', asyn
   const { launch, report, events } = fixture(t, { program: 'process.exit(7)' });
   await assert.rejects(launch, /exited early \(7\)/);
   assert.equal(report().appExitBeforeCleanup, 7);
-  assert.equal(report().phases.at(-1).name, 'webview');
+  assert.equal(report().phases.at(-1).name, 'listener');
   assert.deepEqual(events, ['driver', 'launch', 'stop app', 'stop driver']);
+});
+
+test('launcher errors fail closed without a second launch at elevated integrity', async t => {
+  const { launch, report, events } = fixture(t, { handshake: 'error restrict 5', program: '' });
+  await assert.rejects(launch, /Windows launcher error restrict 5/);
+  assert.equal(report().phases.at(-1).name, 'launch');
+  assert.deepEqual(events, ['driver', 'launch', 'stop app', 'stop driver']);
+  const elevated = fixture(t, { handshake: '12345 12288 12288' });
+  await assert.rejects(elevated.launch, /standard integrity/);
+  assert.deepEqual(elevated.events, events);
+});
+
+test('a live host can create the release folder without ever starting a WebView2 browser', async t => {
+  const program = `
+    require('node:fs').mkdirSync(require('node:path').resolve(process.env.MARKER, '../..'));
+    setInterval(() => {}, 1000);
+  `;
+  const { launch, report, events, options } = fixture(t, { program });
+  options.startupMs = 400;
+  await assert.rejects(launch, /DevToolsActivePort \(ENOENT\)/);
+  assert.equal(report().releaseProfileCreated, true);
+  assert.equal(report().webViewProfileCreated, false);
+  assert.equal(report().activePortFileCreated, false);
+  assert.deepEqual(report().diagnostics.browsers, []);
+  assert.deepEqual(events, ['driver', 'launch', 'diagnostics', 'stop app', 'stop driver']);
+});
+
+test('invalid ports never select an endpoint, and diagnostic failures preserve the original error', async t => {
+  for (const port of ['0', '65536', '1234/private']) {
+    const { launch, report, events, options, root } = fixture(t, {
+      program: `publish('${port}'); setInterval(() => {}, 1000);`,
+    });
+    options.startupMs = 400;
+    options.inspect = async () => { throw new Error('private diagnostic data'); };
+    await assert.rejects(launch, /DevToolsActivePort \(invalid\)/);
+    assert.equal(report().debuggerAddress, undefined);
+    assert.equal(report().defaultProfileCreated, true);
+    assert.equal(report().activePortFileCreated, true);
+    assert.deepEqual(report().diagnostics, { unavailable: true });
+    assert.ok(!JSON.stringify(report()).includes('private'));
+    assert.ok(!readFileSync(join(root, 'nsis-session.json'), 'utf8').includes('nsis session '));
+    assert.deepEqual(events, ['driver', 'launch', 'stop app', 'stop driver']);
+  }
 });
 
 test('a live executable with the wrong target cannot qualify', async t => {
   const { launch, options, events } = fixture(t, { program: webview.replace('tauri.localhost', 'wrong.localhost') });
   options.startupMs = 500;
   await assert.rejects(launch, /WebView2 did not expose the release page/);
-  assert.deepEqual(events, ['driver', 'launch', 'stop app', 'stop driver']);
+  assert.deepEqual(events, ['driver', 'launch', 'inspect', 'diagnostics', 'stop app', 'stop driver']);
 });
 
 for (const [name, address, owner] of [['foreign owner', '127.0.0.1', 999], ['wildcard', '0.0.0.0', 456]]) {
@@ -168,12 +232,82 @@ test('a process change during attachment invalidates the session before reading 
   assert.deepEqual(events, ['driver', 'launch', 'POST /session', 'DELETE /session/one', 'stop app', 'stop driver']);
 });
 
-test('Windows rejects a real Node listener and tears down its process', { skip: process.platform !== 'win32' }, async t => {
+test('ownership is checked again between discovery and attachment', async t => {
   const { launch, options, events } = fixture(t);
+  let count = 0;
+  options.inspect = async () => {
+    const pid = ++count === 1 ? 456 : 789;
+    return { listeners: [{ LocalAddress: '127.0.0.1', OwningProcess: pid }], browsers: [pid] };
+  };
+  await assert.rejects(launch, /WebView2 changed before attachment/);
+  assert.deepEqual(events, ['driver', 'launch', 'stop app', 'stop driver']);
+});
+
+test('inspect only the app browser, relevant sockets and policy indicators without dumping private data', {
+  skip: process.platform !== 'win32' && spawnSync('pwsh', ['-Version']).status !== 0,
+}, () => {
+  const command = `
+    function Get-CimInstance {
+      param($ClassName, $Filter)
+      if ($Filter -ne "Name = 'msedgewebview2.exe' AND ParentProcessId = 12345") { throw 'wrong filter' }
+      [pscustomobject]@{ ProcessId=456; CommandLine="private --remote-debugging-port=0 private" }
+    }
+    function Get-NetTCPConnection {
+      param($State)
+      [pscustomobject]@{ LocalAddress='127.0.0.1'; LocalPort=4567; OwningProcess=456 }
+      [pscustomobject]@{ LocalAddress='192.0.2.4'; LocalPort=4321; OwningProcess=888 }
+      [pscustomobject]@{ LocalAddress='127.0.0.1'; LocalPort=9876; OwningProcess=777 }
+    }
+    function Get-Item {
+      param($LiteralPath, $ErrorAction)
+      if ($LiteralPath -eq 'HKLM:\\Software\\Policies\\Microsoft\\Edge') {
+        $key = [pscustomobject]@{}
+        $key | Add-Member ScriptMethod GetValue { if ($args[0] -eq 'RemoteDebuggingAllowed') { 0 } }
+        $key
+      }
+      if ($LiteralPath -eq 'HKCU:\\Software\\Policies\\Microsoft\\Edge\\WebView2\\UserDataFolder') {
+        $key = [pscustomobject]@{}
+        $key | Add-Member ScriptMethod GetValueNames { 'practice-exam.exe', 'private' }
+        $key
+      }
+    }
+    & ./windows-inspect.ps1 -AppPid 12345 -Port 4321 -Diagnostics
+  `;
+  const output = execFileSync('pwsh', ['-NoProfile', '-NonInteractive', '-Command', command], {
+    cwd: import.meta.dirname, encoding: 'utf8',
+  });
+  assert.deepEqual(JSON.parse(output), {
+    browsers: [456], browserListeningPorts: [4567], portFlagSeen: true,
+    listeners: [{ LocalAddress: 'non-loopback', OwningProcess: 888 }],
+    policies: [
+      { hive: 'HKLM', debugBlocked: true, devToolsBlocked: false, webViewOverrides: [] },
+      { hive: 'HKCU', debugBlocked: false, devToolsBlocked: false, webViewOverrides: ['UserDataFolder'] },
+    ],
+  });
+});
+
+test('Windows launches a real standard integrity child, rejects its Node listener and stops the tree', {
+  skip: process.platform !== 'win32',
+}, async t => {
+  const { launch, options, events, root, report } = fixture(t);
+  const preload = join(root, 'fake.cjs');
+  writeFileSync(preload, `
+    if (process.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS !==
+        '--remote-debugging-address=127.0.0.1 --remote-debugging-port=0') process.exit(7);
+  ` + publishPort + webview);
+  options.env = { ...process.env, ...options.env, NODE_OPTIONS: '--require="' + preload.replaceAll('\\', '/') + '"' };
+  options.startupMs = 15_000;
+  delete options.spawnApp;
   delete options.inspect;
   delete options.stop;
-  await assert.rejects(launch, /loopback listener/);
-  assert.deepEqual(events, ['driver', 'launch', 'stop driver']);
+  await assert.rejects(() => launch(process.execPath), /loopback listener/);
+  const { appPid, launcherPid, appIntegrity, listener, diagnostics } = report();
+  assert.notEqual(appPid, launcherPid);
+  assert.equal(appIntegrity, 8192);
+  assert.equal(listener.listeners[0].OwningProcess, appPid);
+  assert.deepEqual(diagnostics.browsers, []);
+  await t.waitFor(() => assert.throws(() => process.kill(appPid, 0), { code: 'ESRCH' }), { timeout: 5000 });
+  assert.deepEqual(events, ['driver', 'stop driver']);
 });
 
 test('a session timeout is diagnosed, cleaned up and rethrown without retry or page evidence', async t => {
@@ -185,7 +319,7 @@ test('a session timeout is diagnosed, cleaned up and rethrown without retry or p
     throw timeout;
   };
   await assert.rejects(launch, error => error === timeout);
-  assert.deepEqual(events, ['driver', 'launch', 'inspect', 'timeout', 'stop app', 'stop driver']);
+  assert.deepEqual(events, ['driver', 'launch', 'inspect', 'inspect', 'timeout', 'stop app', 'stop driver']);
   assert.equal(report().phases.at(-1).name, 'session');
   assert.deepEqual(report().errors, [{ code: 'timeout', message: timeout.message }]);
   assert.deepEqual(JSON.parse(console.error.mock.calls[0].arguments[1]), report());

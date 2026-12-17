@@ -1,51 +1,65 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, writeFileSync } from 'node:fs';
-import { isAbsolute, join } from 'node:path';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, dirname, isAbsolute, join } from 'node:path';
+import { createInterface } from 'node:readline';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
-import { freePort, startDriver, windowsKillArgs } from '../../desktop-smoke/driver.mjs';
+import { startDriver } from '../../desktop-smoke/driver.mjs';
 import { RELEASE_IDENTIFIER } from '../../desktop-smoke/profile.mjs';
 
 const run = promisify(execFile);
 const commandOptions = { windowsHide: true, timeout: 10_000 };
 
-function running(app) {
-  return app.exitCode === null && app.signalCode === null;
+function running(launcher) {
+  return launcher.exitCode === null && launcher.signalCode === null;
 }
 
-function requireRunning(app) {
-  assert.ok(running(app), 'installed app exited early (' + (app.exitCode ?? app.signalCode) + ')');
+function requireRunning(launcher) {
+  assert.ok(running(launcher), 'installed app exited early (' + (launcher.exitCode ?? launcher.signalCode) + ')');
 }
 
-async function stopApp(app) {
-  if (!running(app)) return;
-  // The app is a sibling of tauri-driver in attach mode. Only target our live child tree.
-  let failure;
-  try {
-    await run('taskkill.exe', windowsKillArgs(app.pid), commandOptions);
-  } catch (error) {
-    if (!running(app)) return;
-    failure = error;
-    app.kill();
+async function stopApp(launcher) {
+  if (!running(launcher)) return;
+  // The live child owns the only handle to its kill-on-close Windows job.
+  const exited = once(launcher, 'exit', { signal: AbortSignal.timeout(5000) });
+  launcher.kill();
+  await exited;
+}
+
+// Build outside both the installed tree and uploaded evidence. The launcher
+// waits on the installed process handle, so teardown targets its live tree.
+async function spawnInstalled(application, env, work) {
+  const launcher = join(work, 'windows-launch.exe');
+  const clang = join(process.env.ProgramFiles, 'LLVM', 'bin', 'clang.exe');
+  await run(clang, [join(import.meta.dirname, 'windows-launch.c'), '-o', launcher, '-fuse-ld=lld', '-ladvapi32'],
+    { ...commandOptions, cwd: work, timeout: 30_000 });
+  const child = spawn(launcher, [application], {
+    cwd: dirname(application), windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'], env,
+  });
+  await once(child, 'spawn');
+  return child;
+}
+
+async function readLaunch(launcher) {
+  const lines = createInterface({ input: launcher.stdout, signal: AbortSignal.timeout(10_000) });
+  for await (const line of lines) {
+    if (/^error [a-z]+ \d+$/.test(line)) throw new Error('Windows launcher ' + line);
+    assert.match(line, /^[1-9]\d* \d+ \d+$/, 'invalid Windows launcher response');
+    const [appPid, launcherIntegrity, appIntegrity] = line.split(' ').map(Number);
+    assert.ok(appIntegrity <= 8192, 'expected a standard integrity WebView2 host');
+    return { appPid, launcherIntegrity, appIntegrity };
   }
-  if (running(app)) await once(app, 'exit', { signal: AbortSignal.timeout(5000) });
-  if (failure) throw failure;
+  throw new Error('Windows launcher did not report the installed process');
 }
 
-// A free port can be claimed between allocation and launch. Require a loopback
-// listener owned by the WebView2 browser of this particular installed process.
-async function inspectListener(pid, port) {
-  const command = `
-    $ErrorActionPreference = 'Stop'
-    $listeners = Get-NetTCPConnection -State Listen -LocalPort ${port}
-    $children = Get-CimInstance Win32_Process -Filter "Name = 'msedgewebview2.exe' AND ParentProcessId = ${pid}"
-    @{
-      listeners = @($listeners | Select-Object LocalAddress,OwningProcess)
-      browsers = @($children | ForEach-Object ProcessId)
-    } | ConvertTo-Json -Compress`;
-  const { stdout } = await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], commandOptions);
+async function inspectListener(pid, port, diagnostics = false) {
+  const args = ['-NoProfile', '-NonInteractive', '-File', join(import.meta.dirname, 'windows-inspect.ps1'),
+    '-AppPid', String(pid), '-Port', String(port), ...(diagnostics ? ['-Diagnostics'] : [])];
+  const { stdout } = await run('pwsh.exe', args, commandOptions);
   return JSON.parse(stdout);
 }
 
@@ -57,92 +71,125 @@ function browserPid({ listeners, browsers }) {
   return pid;
 }
 
-async function waitForPage(app, address, timeoutMs) {
-  const deadline = Date.now() + timeoutMs;
-  let reason = 'no reply';
+// WebView2 binds its own port and publishes it in the fresh user data folder.
+// Never use or log the WebSocket endpoint on the second line.
+async function waitForPort(launcher, webview, deadline) {
+  const marker = join(webview, 'DevToolsActivePort');
+  let reason = 'missing';
   do {
-    requireRunning(app);
+    requireRunning(launcher);
+    try {
+      const port = Number(readFileSync(marker, 'utf8').match(/^([1-9]\d{0,4})\r?\n/)?.[1]);
+      if (port <= 65535) return port;
+      reason = 'invalid';
+    } catch (error) {
+      reason = error.code;
+    }
+    await delay(200);
+  } while (Date.now() < deadline);
+  throw new Error('WebView2 did not publish a valid DevToolsActivePort (' + reason + ')');
+}
+
+async function waitForPage(launcher, address, deadline) {
+  let reason = 'no reply';
+  while (Date.now() < deadline) {
+    requireRunning(launcher);
     try {
       const reply = await fetch('http://' + address + '/json/list', {
-        redirect: 'error', signal: AbortSignal.timeout(1500),
+        redirect: 'error', signal: AbortSignal.timeout(Math.max(1, Math.min(1500, deadline - Date.now()))),
       });
       const targets = await reply.json();
-      if (reply.ok && targets.some(target => target.url === 'https://tauri.localhost/')) return;
+      if (reply.ok && targets.some(target => target.type === 'page' && target.url === 'https://tauri.localhost/')) return;
       reason = 'HTTP ' + reply.status + ', missing release target';
     } catch (error) {
       reason = error.cause?.code ?? error.name;
     }
     await delay(200);
-  } while (Date.now() < deadline);
-  throw new Error(`WebView2 did not expose the release page within ${timeoutMs} ms (${reason})`);
+  }
+  throw new Error(`WebView2 did not expose the release page within the startup budget (${reason})`);
 }
 
 // Use WebView2's attach flow so a stalled POST /session cannot hide whether
 // the installed exe started, created a browser and loaded its own entry URL.
 export async function launchWindows(application, evidence, verifyWindow, {
-  env = process.env, start = startDriver, spawnApp = spawn, inspect = inspectListener, stop = stopApp,
+  env = process.env, start = startDriver, spawnApp = spawnInstalled, inspect = inspectListener, stop = stopApp,
   startupMs = 60_000,
 } = {}) {
   const started = Date.now();
   const profile = env.LOCALAPPDATA && join(env.LOCALAPPDATA, RELEASE_IDENTIFIER);
-  const report = { application, nativeDriver: env.APCY_EDGE_DRIVER, startupMs, sessionMs: 90_000, phases: [] };
+  const webview = profile && join(profile, 'EBWebView');
+  const nativeDriver = env.APCY_EDGE_DRIVER;
+  const report = { application: basename(application), nativeDriver: nativeDriver && basename(nativeDriver),
+    startupMs, sessionMs: 90_000, phases: [] };
   const phase = name => report.phases.push({ name, elapsedMs: Date.now() - started });
   const errors = [];
-  let driver, app;
+  let driver, launcher, work, port;
   try {
     phase('preflight');
     assert.ok(isAbsolute(application) && existsSync(application), 'missing installed executable');
     assert.ok(profile && isAbsolute(profile), 'missing LOCALAPPDATA');
     assert.ok(!existsSync(profile), 'refusing an existing release profile');
-    assert.ok(report.nativeDriver && isAbsolute(report.nativeDriver) && existsSync(report.nativeDriver),
+    assert.ok(nativeDriver && isAbsolute(nativeDriver) && existsSync(nativeDriver),
       'missing matched EdgeDriver from edge-driver.ps1');
     phase('driver');
     driver = await start({
-      driverBin: 'tauri-driver', nativeDriver: report.nativeDriver, env, logDir: evidence, label: 'nsis-driver',
+      driverBin: 'tauri-driver', nativeDriver, env, logDir: evidence, label: 'nsis-driver',
     });
     report.driverPid = driver.pid;
     const { client } = driver;
     const status = await client.status();
     report.driverVersion = status.build?.version;
     assert.equal(status.ready, true, 'EdgeDriver is not ready for a new session');
-    const port = await freePort();
-    const debuggerAddress = '127.0.0.1:' + port;
-    report.debuggerAddress = debuggerAddress;
     phase('launch');
     // Inherited WebView2 overrides can redirect the profile or pause script execution.
     const appEnv = Object.fromEntries(Object.entries(env).filter(([key]) => !/^WEBVIEW2_/i.test(key)));
     appEnv.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS =
-      '--remote-debugging-address=127.0.0.1 --remote-debugging-port=' + port;
-    app = spawnApp(application, [], { stdio: 'ignore', env: appEnv });
-    await once(app, 'spawn');
-    report.appPid = app.pid;
-    phase('webview');
-    await waitForPage(app, debuggerAddress, startupMs);
+      '--remote-debugging-address=127.0.0.1 --remote-debugging-port=0';
+    work = mkdtempSync(join(tmpdir(), 'nsis-launch-'));
+    launcher = await spawnApp(application, appEnv, work);
+    report.launcherPid = launcher.pid;
+    Object.assign(report, await readLaunch(launcher));
+    const deadline = Date.now() + startupMs;
+    phase('listener');
+    port = await waitForPort(launcher, webview, deadline);
+    const debuggerAddress = '127.0.0.1:' + port;
+    report.debuggerAddress = debuggerAddress;
     phase('ownership');
-    report.listener = await inspect(app.pid, port);
+    report.listener = await inspect(report.appPid, port);
     report.browserPid = browserPid(report.listener);
-    requireRunning(app);
+    phase('webview');
+    await waitForPage(launcher, debuggerAddress, deadline);
+    requireRunning(launcher);
+    assert.equal(browserPid(await inspect(report.appPid, port)), report.browserPid, 'WebView2 changed before attachment');
+    requireRunning(launcher);
     phase('session');
     // tauri:options would ask EdgeDriver to launch a second copy of the app.
     await client.newSession({
       browserName: 'webview2', 'ms:edgeOptions': { debuggerAddress },
     }, { timeoutMs: report.sessionMs });
     report.browserVersion = client.capabilities.browserVersion;
-    assert.equal(browserPid(await inspect(app.pid, port)), report.browserPid, 'WebView2 changed during attachment');
-    requireRunning(app);
+    assert.equal(browserPid(await inspect(report.appPid, port)), report.browserPid, 'WebView2 changed during attachment');
+    requireRunning(launcher);
     phase('window');
     await verifyWindow(client);
-    requireRunning(app);
+    requireRunning(launcher);
     phase('teardown');
   } catch (error) {
     errors.push(error);
+    if (report.appPid && running(launcher) && ['listener', 'ownership', 'webview'].includes(report.phases.at(-1).name)) {
+      report.diagnostics = await inspect(report.appPid, port ?? 0, true).catch(() => ({ unavailable: true }));
+    }
   } finally {
-    if (app) {
-      report.appExitBeforeCleanup = app.exitCode ?? app.signalCode;
+    if (launcher) {
+      report.appExitBeforeCleanup = launcher.exitCode ?? launcher.signalCode;
       report.releaseProfileCreated = existsSync(profile);
+      report.webViewProfileCreated = existsSync(webview);
+      report.defaultProfileCreated = existsSync(join(webview, 'Default'));
+      report.activePortFileCreated = existsSync(join(webview, 'DevToolsActivePort'));
     }
     if (driver?.client.sessionId) await driver.client.deleteSession().catch(error => errors.push(error));
-    if (app?.pid) await stop(app).catch(error => errors.push(error));
+    if (launcher?.pid) await stop(launcher).catch(error => errors.push(error));
+    if (work) await rm(work, { recursive: true, force: true }).catch(error => errors.push(error));
     if (driver) await driver.stop().catch(error => errors.push(error));
     report.elapsedMs = Date.now() - started;
     report.errors = errors.map(error => ({ code: error.code, message: error.message.slice(0, 2000) }));
