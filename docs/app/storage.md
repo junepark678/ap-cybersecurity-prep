@@ -31,10 +31,13 @@ restore guards, clock high-water mark and deadline reconciliation. A
 successful restore forces a save. Check the save status separately.
 
 The shell can pass a predicate to `resume(id, eligible)`. It checks the
-validated snapshot that the restore will claim. While questions load,
-the owner can change position or leave the frame. The shell accepts a
-new position in the same section. It leaves a different section or an
-unframed phase with the current owner.
+validated snapshot that the restore will claim. Between Home's listing
+and a press of Resume or Results, another window can move, finish or
+replace the attempt. Home's Resume (#90) accepts only the same attempt id,
+exam id and exam hash that its row showed, with a catalogue package
+loaded, and only while the record is unfinished. Results asks for a
+finished record. Any other record stays with its current owner, unwritten.
+A new position or section of the same attempt is accepted.
 Expiry during reconciliation still forces a save.
 
 `reset(id)` removes only the chosen record, its pending retry, its local
@@ -227,7 +230,8 @@ uses a [test-only entry](../../app/e2e/support/storage-page.ts) with the
 real loader, engine, adapter and built `fx-mini` scripts. It runs in
 Chromium over HTTP and `file://`, and WebKit over HTTP. The trace includes
 blocked storage, visibility loss, reload, two windows taking turns,
-download and reimport through a file input. The catalogue has no sitting UI.
+download and reimport through a file input. Home and Setup (#90) drive the
+same binding through the app; `app/e2e/home.spec.ts` covers them.
 
 ### Linux kill measurements, 2026-12-17
 

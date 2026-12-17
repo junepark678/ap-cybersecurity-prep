@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectPixel, expectStyle, measure, pressCode, type Box, type Modifier } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { EPOCH, questionPackage, recordKey, storedRecord } from './support/sitting.ts';
+import { EPOCH, questionPackage, resumeFromHome, recordKey, storedRecord } from './support/sitting.ts';
 import { VIEWPORTS } from './viewports.ts';
 import { createEngine, type Command, type QuestionPackage, type Snapshot } from '../src/engine/index.ts';
 import type { ContentBlock } from '../src/content/types.ts';
@@ -52,6 +52,7 @@ async function open(page: Page, appUrl: string, stage: Stage, viewport: Viewport
     sessionStorage.setItem('apcy-e2e-seeded', '1');
   }, [recordKey(ID), JSON.stringify(record(stage))] as const);
   await page.goto(appUrl);
+  await resumeFromHome(page, ID);
   await expect(page.locator(stage === 'intro' ? '.SectionIntro' : '.ExamFrame')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }

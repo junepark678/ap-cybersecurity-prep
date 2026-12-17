@@ -1,0 +1,55 @@
+@layer screens {
+  /* Home (S0), #90: our own design under R11 and R14 over the shared tokens. No requirement records its measures. */
+  .Home { min-height: 100vh; background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui); }
+  .Home__header { background: var(--colour-page); }
+  .Home__headerInner, .Home__main { max-width: 1040px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+  .Home__headerInner { padding-top: 40px; padding-bottom: 24px; }
+  .Home__title { margin: 0 0 12px; font-size: 32px; font-weight: var(--weight-medium); line-height: 40px; }
+  .Home__lead { margin: 4px 0 0; max-width: 72ch; font-size: var(--type-reading); line-height: var(--line-stem); }
+  .Home__main { padding-top: 24px; padding-bottom: 64px; }
+
+  .Home__notices { display: grid; gap: 12px; }
+  .Home__notices:empty { display: none; }
+  /* The outcome region stays in the accessibility tree while empty, so its next text is announced. */
+  .Home__live:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .Notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; padding: 12px 16px;
+    border: 1px solid var(--colour-divider); border-left: 4px solid var(--colour-accent); border-radius: var(--radius-popup);
+    font-size: var(--type-control); line-height: 20px; }
+  .Notice p { margin: 0; flex: 1 1 32ch; }
+  .Notice--warning { border-left-color: var(--colour-timer-warning); }
+
+  .Home__section { margin-top: 40px; }
+  .Home__heading { margin: 0; font-size: 22px; font-weight: var(--weight-medium); line-height: 28px; }
+  .Home__sectionLead { margin: 6px 0 16px; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
+
+  .ExamList, .AttemptList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .ExamCard { padding: 20px 24px; border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); background: var(--colour-page); }
+  .ExamCard__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .ExamCard__title { margin: 0; font-size: var(--type-section-title); font-weight: var(--weight-bold); line-height: 24px; }
+  .ExamCard__meta { margin: 4px 0 0; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
+  .ExamCard__status { display: inline-block; margin: 12px 0 0; padding: 2px 10px; border-radius: var(--radius-pill);
+    background: var(--colour-chip); font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; }
+  .ExamCard__status--inProgress { background: var(--colour-accent); color: var(--colour-page); }
+  .ExamCard__status--completed { background: var(--colour-ink); color: var(--colour-page); }
+  .ExamCard__error { margin: 12px 0 0; color: var(--colour-timer-warning); font-size: var(--type-control); }
+  .ExamCard__finished { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--colour-chip); }
+  .ExamCard__subhead { margin: 0 0 8px; font-size: var(--type-control); font-weight: var(--weight-bold); line-height: 20px; }
+  .ExamCard .Attempt { border-color: var(--colour-chip); }
+
+  .Attempt { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px;
+    padding: 16px 20px; border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); }
+  .Attempt__main { flex: 1 1 420px; min-width: 0; }
+  .Attempt__form { margin: 0; font-size: var(--type-reading); font-weight: var(--weight-bold); line-height: 22px; }
+  .Attempt__status { margin: 2px 0 0; font-size: var(--type-reading); font-weight: var(--weight-medium); line-height: 22px; }
+  .Attempt--problem .Attempt__status { color: var(--colour-timer-warning); }
+  .Attempt__facts { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 0; font-size: var(--type-control); line-height: 20px; }
+  .Attempt__facts > div { display: flex; gap: 6px; min-width: 0; }
+  .Attempt__facts dt { color: var(--colour-disabled-ink); }
+  .Attempt__facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .Attempt__id { font-family: var(--font-code); font-size: 13px; }
+  .Attempt__note { margin: 8px 0 0; font-size: var(--type-control); line-height: 20px; }
+  .Attempt__note--clock { color: var(--colour-timer-warning); }
+  .Attempt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+  .Home__file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

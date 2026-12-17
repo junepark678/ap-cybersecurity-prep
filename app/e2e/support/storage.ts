@@ -100,9 +100,11 @@ export async function exerciseStorage(page: Page, appUrl: string) {
       if (!saves.reset(id).ok || saves.read(id)) throw new Error('Unable to reset');
       const input = document.createElement('input');
       input.type = 'file';
+      // Home has its own import input (#90); this one is the test entry's.
+      input.id = 'e2e-import';
       document.body.append(input);
     }, id);
-    const input = page.locator('input[type=file]');
+    const input = page.locator('#e2e-import');
     await input.setInputFiles({ name: file.suggestedFilename(), mimeType: 'application/json', buffer });
     expect(await input.evaluate(async element => {
       const { saves } = await window.sitting;

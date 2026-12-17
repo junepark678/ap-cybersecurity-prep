@@ -4,16 +4,17 @@ import { attachStorage, createLocalStorage, createMemoryStorage, browserDependen
 import { local } from '../testing/local-storage';
 import { entryFor, readRepoJson } from '../content/test-support';
 import type { ExamDataLoader } from '../content/loader';
+import type { CatalogueEntry } from '../content/types';
 import { FakeClock, practice } from '../testing/session-fixtures';
 import { full, harness, mini } from '../testing/session-support';
-import { chooseRecord, openSitting } from './session';
+import { createWindowSession, type SessionHost } from './session';
 import { startTicker, TICK_MS, type TickerHost } from './ticker';
 
-const fullEntry = entryFor(readRepoJson('exams/fixtures/fx-full/package.json'));
+const fullEntry = { ...entryFor(readRepoJson('exams/fixtures/fx-full/package.json')), order: 1 };
 const miniEntry = entryFor(readRepoJson('exams/fixtures/fx-mini/package.json'));
 
 /** A stored record of a sitting at `index` (or on the review page, or still at the intro), written by the engine. */
-function sitting(id: string, at: number | 'review' | 'intro', clock = new FakeClock(), pack = full.pack): Snapshot {
+function sitting(id: string, at: number | 'review' | 'intro', clock = new FakeClock(), pack = full.pack, exit = false): Snapshot {
   const engine = createEngine({ clock, newId: () => id, getQuestions: exam => (exam === pack.exam ? pack : undefined) });
   const send = (command: Parameters<typeof engine.dispatch>[0]) => { const result = engine.dispatch(command); if (!result.ok) throw new Error(result.reason); };
   send({ type: 'openSetup', examId: pack.exam });
@@ -21,140 +22,315 @@ function sitting(id: string, at: number | 'review' | 'intro', clock = new FakeCl
   if (at !== 'intro') send({ type: 'beginSection' });
   if (typeof at === 'number' && at) send({ type: 'goToQuestion', index: at });
   if (at === 'review') send({ type: 'openReview' });
+  if (exit) send({ type: 'exitToHome', confirmed: true });
   return engine.snapshot();
 }
+
+/** A finished fx-full sitting with two explicit judgments, saved as the engine saves Results (finished). */
+function finished(clock = new FakeClock()) {
+  const h = harness(full.pack, clock);
+  h.start('II');
+  h.end();
+  h.send({ type: 'openResults', answers: full.answers });
+  const criteria = Object.keys(h.engine.getState().attempt!.results!.criteria);
+  h.send({ type: 'scoreCriterion', criterion: criteria[0], value: 1 });
+  h.send({ type: 'scoreCriterion', criterion: criteria[1], value: 0 });
+  h.send({ type: 'exitToHome' });
+  return { record: h.engine.snapshot(), criteria };
+}
+
 function storeWith(...records: Snapshot[]) {
   const store = createMemoryStorage();
-  for (const record of records) store.write(record);
+  for (const record of records) expect(store.write(record)).toEqual({ ok: true });
   return store;
 }
-const loaderOf = (log: string[] = []): ExamDataLoader => ({
-  questions: async entry => { log.push(entry.id); return entry.id === full.pack.exam ? full.pack : mini.pack; },
-  answers: async () => { throw new Error('answers must not load'); },
-  releaseAnswers: () => {},
-});
 
-describe('reopening a stored sitting', () => {
-  it.each(['runs', 'freezes'] as const)('saves the restored phase and timer immediately when the clock %s', async clockOnExit => {
-    const h = harness();
-    h.start('I', { ...practice, clockOnExit });
-    h.advance(240_000);
-    h.send({ type: 'exitToHome', confirmed: true });
-    const store = storeWith(h.engine.snapshot());
-    h.clock.advance(87 * 60_000);
-    const opened = (await openSitting([fullEntry], { store, loader: loaderOf(), dependencies: () => h.deps }))!;
-    const saved = store.read('test') as Snapshot;
-    expect(saved).toEqual(opened.engine.snapshot());
-    if (clockOnExit === 'runs') expect(saved.phase.kind).toBe('break');
-    else {
-      expect(saved.attempt!.sections.I.timer.mode).toBe('deadline');
-      expect(saved.attempt!.sections.I.remainingSeconds).toBe(86 * 60);
-    }
-    opened.dispose();
+function loaderOf(log: string[] = []) {
+  const released: string[] = [];
+  const loader: ExamDataLoader = {
+    questions: async entry => { log.push(entry.id); return entry.id === full.pack.exam ? full.pack : mini.pack; },
+    answers: async entry => { log.push(`${entry.id}/answers`); return full.answers; },
+    releaseAnswers: entry => { released.push(entry.id); },
+  };
+  return { loader, log, released };
+}
+
+function open(store = createMemoryStorage(), clock = new FakeClock(), host: Partial<SessionHost> = {}, exams: CatalogueEntry[] = [miniEntry, fullEntry]) {
+  const { loader, log, released } = loaderOf();
+  const downloads: string[] = [];
+  const session = createWindowSession(exams, {
+    store, loader, download: json => downloads.push(json), dependencies: get => ({ ...browserDependencies(get), clock }), ...host
   });
+  return { session, store, clock, log, released, downloads };
+}
 
-  it('chooses the framed record that observed the clock last, among exams in the catalogue', () => {
-    const early = sitting('early', 3, new FakeClock(1_000));
-    const late = sitting('late', 7, new FakeClock(5_000));
-    const store = storeWith(early, late);
-    expect(chooseRecord(store, [fullEntry])?.record.attempt?.id).toBe('late');
-    expect(chooseRecord(store, [miniEntry])).toBeNull();
-    // #81 draws the Section I intro too, so a later intro record is chosen.
-    expect(chooseRecord(storeWith(early, late, sitting('intro', 'intro', new FakeClock(9_000))), [fullEntry])?.record.phase).toEqual({ kind: 'sectionIntro', section: 'I' });
-    expect(chooseRecord(storeWith(sitting('review', 'review')), [fullEntry])?.record.phase).toEqual({ kind: 'review', section: 'I' });
-  });
-
-  it('reopens a Section II sitting too, so its timer survives a reload (#82)', () => {
-    const clock = new FakeClock(7_000);
-    const engine = createEngine({ clock, newId: () => 'two', getQuestions: exam => (exam === full.pack.exam ? full.pack : undefined) });
-    for (const command of [{ type: 'openSetup', examId: full.pack.exam }, { type: 'startAttempt', studentName: 'Robin', options: practice },
-      { type: 'beginSection' }, { type: 'openReview' }, { type: 'endSection', confirmed: true }, { type: 'skipBreak' }] as const)
-      expect(engine.dispatch(command)).toEqual({ ok: true });
-    const chosen = chooseRecord(storeWith(sitting('one', 3, new FakeClock(1_000)), engine.snapshot()), [fullEntry]);
-    expect(chosen?.record.phase).toEqual({ kind: 'question', section: 'II', index: 0 });
-  });
-
-  it('reopens a sitting on the scheduled break, running or held at 0:00, and saves the reconciled break (#91)', async () => {
-    const clock = new FakeClock(3_000);
-    const engine = createEngine({ clock, newId: () => 'rest', getQuestions: exam => (exam === full.pack.exam ? full.pack : undefined) });
-    for (const command of [{ type: 'openSetup', examId: full.pack.exam }, { type: 'startAttempt', studentName: 'Robin', options: practice },
-      { type: 'beginSection' }, { type: 'openReview' }, { type: 'endSection', confirmed: true }] as const)
-      expect(engine.dispatch(command)).toEqual({ ok: true });
-    const store = storeWith(sitting('one', 3, new FakeClock(1_000)), engine.snapshot());
-    expect(chooseRecord(store, [fullEntry])?.record.phase).toEqual({ kind: 'break', ended: false });
-    clock.advance(4 * 60_000);
-    const running = (await openSitting([fullEntry], { store, loader: loaderOf(), dependencies: get => ({ ...browserDependencies(get), clock }) }))!;
-    expect(running.engine.getState().attempt!.break.remainingSeconds).toBe(6 * 60);
-    running.dispose();
-    clock.advance(8 * 60_000);
-    const waiting = (await openSitting([fullEntry], { store, loader: loaderOf(), dependencies: get => ({ ...browserDependencies(get), clock }) }))!;
-    expect(waiting.engine.getState().phase).toEqual({ kind: 'break', ended: true });
-    expect((store.read('rest') as Snapshot).phase).toEqual({ kind: 'break', ended: true });
-    expect(waiting.engine.getState().attempt!.sections.II.status).toBe('notStarted');
-    waiting.dispose();
-  });
-
-  it('ignores another build of the exam and records that are not sittings', () => {
-    const store = createMemoryStorage();
-    store.write(sitting('built', 2));
-    expect(chooseRecord(store, [{ ...fullEntry, hash: 'f'.repeat(64) }])).toBeNull();
-    const junk = { list: () => ['a', 'b', 'c'], read: (id: string) => ({ a: null, b: { version: 2 }, c: { version: 1, phase: { kind: 'question', section: 'I', index: 0 }, attempt: 'x' } })[id] };
-    expect(chooseRecord(junk, [fullEntry])).toBeNull();
-  });
-
-  it('restores the engine at the stored question and saves later changes', async () => {
+describe('the window session', () => {
+  it('opens at home with nothing reopened, and loads only the questions stored attempts name', async () => {
     const clock = new FakeClock();
-    const store = storeWith(sitting('kept', 4, clock));
-    const log: string[] = [];
-    const opened = (await openSitting([miniEntry, fullEntry], { store, loader: loaderOf(log), dependencies: get => ({ ...browserDependencies(get), clock }) }))!;
+    const { session, log } = open(storeWith(sitting('kept', 4, clock)), clock);
+    expect(session.engine.getState()).toMatchObject({ phase: { kind: 'home' }, attempt: null });
+    expect(session.exams.map(exam => exam.id)).toEqual(['fx-mini', 'fx-full']);
+    expect(session.attempts()).toEqual([{ id: 'kept', status: 'unknownExam', examId: 'fx-full', snapshot: undefined }]);
+    await session.prepare();
     expect(log).toEqual(['fx-full']);
-    expect(opened.engine.getState().phase).toEqual({ kind: 'question', section: 'I', index: 4 });
-    expect(opened.engine.dispatch({ type: 'next' })).toEqual({ ok: true });
-    expect((store.read('kept') as Snapshot).phase).toEqual({ kind: 'question', section: 'I', index: 5 });
-    opened.dispose();
+    const [row] = session.attempts();
+    expect(row.status).toBe('ready');
+    expect(row.snapshot?.phase).toEqual({ kind: 'question', section: 'I', index: 4 });
+    expect(session.engine.getState().phase.kind).toBe('home');
+    session.dispose();
   });
 
-  it('opens nothing when storage holds no framed sitting, or the engine refuses the record', async () => {
-    expect(await openSitting([fullEntry], { store: createMemoryStorage(), loader: loaderOf() })).toBeNull();
-    const record = sitting('odd', 1);
-    const store = storeWith({ ...record, extra: true } as Snapshot);
-    expect(await openSitting([fullEntry], { store, loader: loaderOf() })).toBeNull();
-  });
-  it('resumes the latest revision if the stored position changed while loading', async () => {
+  it('resumes only on request, at the stored question, with the time that ran while it was closed (DEC-29)', async () => {
     const clock = new FakeClock();
-    const store = storeWith(sitting('changed', 0, clock));
-    const loader = loaderOf();
-    loader.questions = async () => {
-      expect(store.write(sitting('changed', 7, clock))).toEqual({ ok: true });
-      return full.pack;
-    };
-    const opened = (await openSitting([fullEntry], { store, loader, dependencies: get => ({ ...browserDependencies(get), clock }) }))!;
-    expect(opened.engine.getState().phase).toEqual({ kind: 'question', section: 'I', index: 7 });
-    expect(store.read('changed')?.phase).toEqual(opened.engine.getState().phase);
-    opened.dispose();
+    const record = sitting('away', 6, clock, full.pack, true);
+    const left = record.attempt!.sections.I.remainingSeconds!;
+    const { session, store } = open(storeWith(record), clock);
+    await session.prepare();
+    clock.advance(3 * 60_000);
+    expect(session.resume('away')).toEqual({ ok: true });
+    const { phase, attempt } = session.engine.getState();
+    expect(phase).toEqual({ kind: 'question', section: 'I', index: 6 });
+    expect(attempt!.sections.I.remainingSeconds).toBe(left - 180);
+    expect((store.read('away') as Snapshot).attempt!.lastObservedNow).toBe(clock.time);
+    session.dispose();
   });
 
-  it.each(['break', 'Section II', 'finished'])('leaves the owner alone if it moves to %s while loading', async phase => {
+  it('starts a new attempt from setup with the chosen options and keeps the earlier one', async () => {
+    const clock = new FakeClock();
+    const { session, store } = open(storeWith(sitting('earlier', 2, clock, full.pack, true)), clock, { dependencies: get => ({ ...browserDependencies(get), clock, newId: () => 'fresh' }) });
+    await session.ensureQuestions(fullEntry);
+    expect(session.engine.dispatch({ type: 'openSetup', examId: 'fx-full' })).toEqual({ ok: true });
+    const options = { timing: 'extended', extendedMinutes: { I: 135, II: 90 }, allowEarlyEnd: false, breakMinutes: 10, clockOnExit: 'runs' } as const;
+    expect(session.engine.dispatch({ type: 'startAttempt', studentName: 'Sam', options })).toEqual({ ok: true });
+    expect((store.read('fresh') as Snapshot).attempt).toMatchObject({ studentName: 'Sam', options });
+    expect(store.list()).toEqual(['earlier', 'fresh']);
+    session.dispose();
+  });
+
+  it('remembers what home should focus after setup or a sitting returns there', async () => {
+    const clock = new FakeClock();
+    const { session } = open(storeWith(sitting('back', 1, clock)), clock);
+    await session.prepare();
+    session.engine.dispatch({ type: 'openSetup', examId: 'fx-full' });
+    session.engine.dispatch({ type: 'cancelSetup' });
+    expect(session.returnFocus()).toEqual({ kind: 'choose', id: 'fx-full' });
+    session.resume('back');
+    session.engine.dispatch({ type: 'exitToHome', confirmed: true });
+    expect(session.returnFocus()).toEqual({ kind: 'attempt', id: 'back' });
+    session.dispose();
+  });
+
+  it('resumes a Section II sitting into the frame phase it left (#82)', async () => {
+    const clock = new FakeClock(7_000);
+    const h = harness(full.pack, clock);
+    h.start('II');
+    h.send({ type: 'exitToHome', confirmed: true });
+    const { session } = open(storeWith(h.engine.snapshot()), clock);
+    await session.prepare();
+    expect(session.resume('test', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.engine.getState().phase).toEqual({ kind: 'question', section: 'II', index: 0 });
+    session.dispose();
+  });
+
+  it('opens only the exact attempt and exam build Home listed', async () => {
+    const clock = new FakeClock();
+    const { session } = open(storeWith(sitting('exact', 2, clock, full.pack, true)), clock);
+    await session.prepare();
+    expect(session.resume('exact', { examId: 'fx-full', examHash: 'f'.repeat(64) })).toEqual({ ok: false, reason: 'wrongPhase' });
+    expect(session.resume('exact', { examId: 'fx-mini', examHash: fullEntry.hash })).toEqual({ ok: false, reason: 'wrongPhase' });
+    expect(session.engine.getState().phase.kind).toBe('home');
+    expect(session.resume('exact', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.engine.getState().attempt?.id).toBe('exact');
+    session.dispose();
+  });
+
+  it.each(['finished', 'Results'])('leaves the owner alone when the listed attempt became %s in its window', async state => {
     const source = local();
     const owner = harness();
     const saves = attachStorage(owner.engine, createLocalStorage(source));
     owner.start();
-    const store = createLocalStorage(source);
-    const loader = loaderOf();
-    const key = 'apcy:v1:attempt:test';
-    let saved: string | null = null;
-    loader.questions = async () => {
-      owner.end();
-      if (phase !== 'break') owner.send({ type: 'skipBreak' });
-      if (phase === 'finished') owner.end();
-      saved = source.getItem(key);
-      return full.pack;
-    };
-    expect(await openSitting([fullEntry], { store, loader, dependencies: () => owner.deps })).toBeNull();
-    expect(source.getItem(key)).toBe(saved);
+    const clock = owner.clock;
+    const { session } = open(createLocalStorage(source), clock as FakeClock);
+    await session.prepare();
+    const [listed] = session.attempts();
+    expect(listed.snapshot?.phase.kind).toBe('question');
+    owner.end();
+    owner.send({ type: 'skipBreak' });
+    owner.end();
+    if (state === 'Results') owner.send({ type: 'openResults', answers: full.answers });
+    saves.flush();
+    const saved = source.getItem('apcy:v1:attempt:test');
+    expect(session.resume('test', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: false, reason: 'wrongPhase' });
+    expect(source.getItem('apcy:v1:attempt:test')).toBe(saved);
     saves.visibilityLost();
     expect(owner.engine.getState().readOnly).toBe(false);
     saves.dispose();
+    session.dispose();
+  });
+
+  it('reports a five-minute warning only when the resume itself crossed it (DEC-24)', async () => {
+    const clock = new FakeClock();
+    const record = sitting('late', 3, clock, full.pack, true);
+    const left = record.attempt!.sections.I.remainingSeconds!;
+    const { session } = open(storeWith(record), clock);
+    await session.prepare();
+    clock.advance((left - 290) * 1000);
+    expect(session.resume('late', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.engine.getState().attempt!.sections.I.remainingSeconds).toBe(290);
+    expect(session.takeRestoreWarning()).toBe(true);
+    expect(session.takeRestoreWarning()).toBe(false);
+    session.engine.dispatch({ type: 'exitToHome', confirmed: true });
+    clock.advance(5_000);
+    expect(session.resume('late', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    expect(session.takeRestoreWarning()).toBe(false);
+    session.dispose();
+  });
+
+  it('exports a readable record of a changed or missing exam with its original identity, for recovery', async () => {
+    const clock = new FakeClock();
+    const changed = sitting('changed', 1, clock);
+    changed.attempt!.examHash = 'f'.repeat(64);
+    const stranger = sitting('stranger', 2, clock, { ...full.pack, exam: 'exam-9' });
+    const { session, downloads } = open(storeWith(changed, stranger), clock);
+    await session.prepare();
+    expect(session.exportAttempt('changed')).toBe(true);
+    expect(session.exportAttempt('stranger')).toBe(true);
+    const [first, second] = downloads.map(json => JSON.parse(json));
+    expect(first).toMatchObject({ examId: 'fx-full', examHash: 'f'.repeat(64), snapshot: { attempt: { id: 'changed' } } });
+    expect(second).toMatchObject({ examId: 'exam-9', snapshot: { attempt: { id: 'stranger', studentName: 'Robin' } } });
+    expect(session.resume('changed')).toMatchObject({ ok: false });
+    session.dispose();
+  });
+
+  it('keeps a superseded copy exportable after another window takes the attempt and deletes it', async () => {
+    const source = local();
+    const clock = new FakeClock();
+    const kept: string[] = [];
+    const ids = () => ({ dependencies: (get: Parameters<typeof browserDependencies>[0]) => ({ ...browserDependencies(get), clock, newId: () => 'copy' }) });
+    const first = open(createLocalStorage(source), clock, { ...ids(), download: json => kept.push(json) }).session;
+    await first.ensureQuestions(fullEntry);
+    first.engine.dispatch({ type: 'openSetup', examId: 'fx-full' });
+    first.engine.dispatch({ type: 'startAttempt', studentName: 'Kim', options: practice });
+    first.engine.dispatch({ type: 'beginSection' });
+    first.saves.flush();
+    const second = open(createLocalStorage(source), clock, ids()).session;
+    await second.prepare();
+    expect(second.resume('copy', { examId: 'fx-full', examHash: fullEntry.hash })).toEqual({ ok: true });
+    first.engine.dispatch({ type: 'goToQuestion', index: 3 });
+    first.saves.flush();
+    expect(first.engine.getState().readOnly).toBe(true);
+    second.engine.dispatch({ type: 'exitToHome', confirmed: true });
+    expect(second.deleteAttempt('copy')).toBe(true);
+    first.engine.dispatch({ type: 'exitToHome', confirmed: true });
+    expect(first.attempts()).toEqual([expect.objectContaining({ id: 'copy', status: 'unreadable', conflicts: 1, examId: 'fx-full' })]);
+    expect(first.exportAttempt('copy')).toBe(true);
+    expect(JSON.parse(kept[0]).snapshot.phase).toMatchObject({ section: 'I', index: 3 });
+    first.dispose();
+    second.dispose();
+  });
+
+  it('lists unreadable, changed and unmatched records and refuses to open them', async () => {
+    const clock = new FakeClock();
+    const changed = sitting('changed', 1, clock);
+    changed.attempt!.examHash = 'f'.repeat(64);
+    const stranger = sitting('stranger', 1, clock, { ...full.pack, exam: 'exam-9' });
+    const store = storeWith(changed, stranger);
+    const raw = new Map<string, string>([['apcy:v1:attempt:broken', '{not json']]);
+    const original = store.list.bind(store);
+    store.list = () => [...original(), 'broken'].sort();
+    store.inspect = (inspect => (id: string) => raw.has('apcy:v1:attempt:' + id) ? { status: 'unreadable' as const } : inspect(id))(store.inspect.bind(store));
+    const { session } = open(store, clock);
+    await session.prepare();
+    const rows = Object.fromEntries(session.attempts().map(row => [row.id, [row.status, row.examId]]));
+    expect(rows).toEqual({ broken: ['unreadable', undefined], changed: ['examChanged', 'fx-full'], stranger: ['unknownExam', 'exam-9'] });
+    for (const id of ['broken', 'changed', 'stranger']) expect(session.resume(id).ok).toBe(false);
+    expect(session.engine.getState().phase.kind).toBe('home');
+    session.dispose();
+  });
+
+  it('opens Results with answers loaded only then, and releases them on leaving', async () => {
+    const clock = new FakeClock();
+    const { record } = finished(clock);
+    const { session, log, released } = open(storeWith(record), clock);
+    await session.prepare();
+    expect(log).toEqual(['fx-full']);
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    expect(log).toEqual(['fx-full', 'fx-full/answers']);
+    expect(session.engine.getState().phase.kind).toBe('results');
+    expect(session.engine.dispatch({ type: 'exitToHome' })).toEqual({ ok: true });
+    expect(released).toEqual(['fx-full']);
+    session.dispose();
+  });
+
+  it('keeps the locked work and stays home when the answers cannot be used', async () => {
+    const clock = new FakeClock();
+    const { record } = finished(clock);
+    const failing = loaderOf();
+    failing.loader.answers = async () => { throw new Error('The answers could not be checked.'); };
+    const { session, store } = open(storeWith(record), clock, { loader: failing.loader });
+    await session.prepare();
+    expect(await session.openResults('test')).toEqual({ ok: false, detail: 'The answers could not be checked.' });
+    expect(session.engine.getState().phase.kind).toBe('home');
+    expect(store.read('test')).toEqual(record);
+    const wrong = loaderOf();
+    wrong.loader.answers = async () => ({ ...full.answers, keys: [] }) as unknown as typeof full.answers;
+    const second = open(storeWith(record), clock, { loader: wrong.loader });
+    await second.session.prepare();
+    expect(await second.session.openResults('test')).toMatchObject({ ok: false });
+    expect(second.session.engine.getState().phase.kind).toBe('home');
+    expect(wrong.released).toEqual(['fx-full']);
+    session.dispose();
+    second.session.dispose();
+  });
+
+  it('exports, deletes and imports a finished attempt back with its judgments', async () => {
+    const clock = new FakeClock();
+    const { record } = finished(clock);
+    const { session, store, downloads } = open(storeWith(record), clock);
+    await session.prepare();
+    expect(session.exportAttempt('test')).toBe(true);
+    expect(session.deleteAttempt('test')).toBe(true);
+    expect(store.list()).toEqual([]);
+    expect(session.attempts()).toEqual([]);
+    expect(await session.importAttempt(downloads[0])).toEqual({ kind: 'done', id: 'test', memoryOnly: false });
+    expect(store.read('test')).toEqual(record);
+    expect(Object.keys(record.attempt!.decisions)).toHaveLength(2);
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    session.dispose();
+  });
+
+  it('asks before replacing a saved attempt with a newer file and refuses an older one', async () => {
+    const clock = new FakeClock();
+    const { session, store, downloads } = open(storeWith(sitting('same', 1, clock, full.pack, true)), clock);
+    await session.prepare();
+    session.exportAttempt('same');
+    expect(await session.importAttempt(downloads[0])).toEqual({ kind: 'error', message: 'This file does not have a newer revision than the saved attempt.' });
+    const file = JSON.parse(downloads[0]);
+    file.revision += 1;
+    const asked = await session.importAttempt(JSON.stringify(file));
+    expect(asked).toMatchObject({ kind: 'confirm', message: 'Replace the saved attempt with this file?' });
+    expect(asked.kind === 'confirm' && await asked.replace()).toEqual({ kind: 'done', id: 'same', memoryOnly: false });
+    expect(store.revision('same')).toBe(file.revision);
+    expect(await session.importAttempt('{not json')).toEqual({ kind: 'error', message: 'This file does not contain a readable practice attempt.' });
+    session.dispose();
+  });
+
+  it('runs a sitting in memory when storage is unavailable', async () => {
+    const clock = new FakeClock();
+    const blocked = createMemoryStorage();
+    Object.assign(blocked, { available: false, write: () => ({ ok: false, error: 'unavailable' }) });
+    const { session } = open(blocked, clock, { dependencies: get => ({ ...browserDependencies(get), clock, newId: () => 'memory' }) });
+    expect(session.storageAvailable).toBe(false);
+    expect(session.saveStatus()).toBe('unavailable');
+    await session.ensureQuestions(miniEntry);
+    session.engine.dispatch({ type: 'openSetup', examId: 'fx-mini' });
+    session.engine.dispatch({ type: 'startAttempt', studentName: 'Kim', options: practice });
+    session.engine.dispatch({ type: 'beginSection' });
+    session.engine.dispatch({ type: 'exitToHome', confirmed: true });
+    expect(session.attempts().map(row => [row.id, row.status])).toEqual([['memory', 'ready']]);
+    expect(session.resume('memory')).toEqual({ ok: true });
+    expect(session.engine.getState().attempt?.studentName).toBe('Kim');
+    session.dispose();
   });
 });
 
