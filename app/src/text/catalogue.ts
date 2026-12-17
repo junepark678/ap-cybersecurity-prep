@@ -7,6 +7,23 @@ export const text = {
   fixtureNote: 'Development fixtures',
   close: 'Close',
 
+  // The exam frame (#76): header, footer and the labels a student operates (UI-HEAD, UI-FOOT, DEC-07, DEC-09).
+  sectionI: 'Section I',
+  smallWindow: 'Enlarge the window or zoom out to see the full exam.',
+  sectionII: 'Section II',
+  directions: 'Directions',
+  hideTimer: 'Hide',
+  annotate: 'Annotate',
+  more: 'More',
+  questionPosition: 'Question {number} of {total}',
+  back: 'Back',
+  next: 'Next',
+  examHeader: 'Exam header',
+  examContent: 'Exam content',
+  examFooter: 'Exam footer',
+  timeRemaining: 'Time remaining',
+  screenPending: 'This screen of the sitting is not part of this build yet.',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
@@ -72,7 +89,13 @@ export const text = {
   evidenceSource: 'The source {source} does not exist.',
   evidenceRow: 'The row {row} does not exist in source {source}.',
   assessedLo: 'The assessed learning objectives must equal the union of the parts’ objectives.',
-  assessedSkills: 'The assessed skills must equal the set of the parts’ skills.'
+  assessedSkills: 'The assessed skills must equal the set of the parts’ skills.',
+
+  // Content blocks (#77): names a screen reader gives the parts that carry no visible words of their own.
+  blockRowNumber: 'Row',
+  blockTable: 'Table',
+  blockLog: 'Log',
+  blockFigureUnavailable: 'Figure: {alt}'
 } as const;
 
 export function t<K extends keyof typeof text>(id: K, values: Record<string, string | number> = {}): string {

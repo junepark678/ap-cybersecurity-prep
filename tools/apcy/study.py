@@ -528,7 +528,18 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("path", nargs="?")
     drills = sub.add_parser("drills", help="generate worksheets and answers per topic")
     drills.add_argument("--check", action="store_true", help="check without writing")
+    index = sub.add_parser("index", help="generate the study checklist, plan, glossary and index")
+    index.add_argument("--check", action="store_true", help="check without writing")
     args = parser.parse_args(argv)
+    if args.action == "index":
+        from apcy.study_index import generate_index
+
+        problems = generate_index(Path.cwd(), check=args.check)
+        if problems:
+            print("\n".join(problems), file=sys.stderr)
+            return 1
+        print("study index passed")
+        return 0
     if args.action == "drills":
         from apcy.drill_sheets import generate
 
