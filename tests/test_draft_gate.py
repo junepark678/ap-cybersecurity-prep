@@ -101,6 +101,22 @@ def test_registered_gate_skips_readmes_and_fixtures(tmp_path, monkeypatch, capsy
     assert run("validate", "--partial", EXAM) == 1
 
 
+@pytest.mark.parametrize("name", ["unit-1/q05.yaml", "q05.yml", "q05.YAML", "../q05.yaml"])
+def test_gate_rejects_unloaded_records_even_when_only_record(drafts, capsys, name):
+    target = INLINE.parent / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    INLINE.rename(target)
+    assert run("draft", "gate") == 1
+    assert "unexpected draft record path" in capsys.readouterr().out
+
+
+def test_partial_verify_rejects_duplicates_without_manifest(drafts, capsys):
+    shutil.copyfile(INLINE, INLINE.with_name("q005.yaml"))
+    assert run("verify", "--partial", INLINE.parents[1]) == 1
+    output = capsys.readouterr()
+    assert "repeated 5" in output.out + output.err
+
+
 def test_gate_checks_both_partial_exams_and_reports_coverage(drafts, capsys):
     assert run("draft", "gate") == 0
     out = capsys.readouterr().out

@@ -13,7 +13,20 @@ def draft_gate() -> int:
     for root in sorted(Path("exams").glob("exam-[0-9]*")):
         if not root.is_dir():
             continue
-        if not any(root.rglob("*.yaml")) and not (root / "package.json").exists():
+        records = [
+            p for p in root.rglob("*") if p.suffix.lower() in {".yaml", ".yml"} and p.is_file()
+        ]
+        for path in sorted(records):
+            if path in (root / "manifest.yaml", root / "frq.yaml"):
+                continue
+            if path.parent in (root / "items", root / "stimuli") and path.suffix == ".yaml":
+                continue
+            print(
+                f"{path}: unexpected draft record path; use manifest.yaml, frq.yaml, "
+                "items/*.yaml or stimuli/*.yaml"
+            )
+            failed = True
+        if not records and not (root / "package.json").exists():
             print(f"{root}: no draft records yet")
             continue
         # Conformance and key rules assume schema-valid records. A broken exam

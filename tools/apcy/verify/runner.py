@@ -119,7 +119,11 @@ def _check_manifest(
 ) -> None:
     """Only an explicit draft run may omit the manifest or leave questions open."""
     path = root / "manifest.yaml"
+    numbers = sorted(item["number"] for item in items)
+    repeated = sorted({n for n in numbers if numbers.count(n) > 1})
     if partial and not path.exists():
+        if repeated:
+            result.errors.append(f"{root}: (exam): repeated {', '.join(map(str, repeated))}")
         if not items and not result.errors:
             result.errors.append(f"{root}: (exam): no question records in items/ (empty exam)")
         return
@@ -144,10 +148,8 @@ def _check_manifest(
             f"{path}: section1.question_count: manifest says {expected} question(s) but "
             f"{len(items)} item record(s) were read"
         )
-    numbers = sorted(item["number"] for item in items)
     missing = [] if partial else sorted(set(range(1, expected + 1)) - set(numbers))
     extra = sorted(set(numbers) - set(range(1, expected + 1)))
-    repeated = sorted({n for n in numbers if numbers.count(n) > 1})
     if missing or extra or repeated:
         detail = [
             f"{label} {', '.join(map(str, values))}"
