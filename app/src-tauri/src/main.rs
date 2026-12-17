@@ -1,7 +1,8 @@
 // The window, its two hooks and the single-instance guard (ADR 0002 section 3).
-// The page calls no Tauri API; the rules themselves are in guard.rs.
+// The page calls no Tauri API; guard.rs checks URLs and export.rs handles downloads.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod export;
 mod guard;
 mod platform;
 
@@ -27,6 +28,7 @@ fn main() {
                 .clone();
             let entry = guard::entry_url(config.use_https_scheme);
             let download_entry = entry.clone();
+            let exports = export::Exports::default();
             let window = WebviewWindowBuilder::from_config(app.handle(), &config)?
                 .on_navigation(move |url| guard::allows_navigation(url, &entry))
                 .on_download(move |webview, event| {
@@ -35,7 +37,7 @@ fn main() {
                         .download_dir()
                         .ok()
                         .or_else(|| path.home_dir().ok().map(|home| home.join("Downloads")));
-                    guard::allows_download(event, &download_entry, dir)
+                    exports.handle(event, &download_entry, dir)
                 })
                 .on_new_window(|_url, _features| NewWindowResponse::Deny)
                 .build()?;
