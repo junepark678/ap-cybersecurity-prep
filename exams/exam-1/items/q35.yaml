@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-1-q35
+exam: exam-1
+number: 35
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.C
+ek: [2.4.C.3]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Barrowmere Archives records one opening per badge scan. Times in seconds show how long the door stayed open."
+      rows:
+        - n: 1
+          text: "Aug 12 09:08:16 vault-scan door: main badge=35 open=16s"
+        - n: 2
+          text: "Aug 12 09:10:28 vault-scan door: side badge=82 open=6s"
+        - n: 3
+          text: "Aug 12 09:14:20 vault-scan door: side badge=35 open=13s"
+        - n: 4
+          text: "Aug 12 09:21:05 vault-scan door: main badge=82 open=18s"
+stem:
+  - type: paragraph
+    text: >-
+      The main door of the deed vault normally stays open for 12 to 18 seconds. The side door
+      normally stays open for 4 to 7 seconds. Which finding warrants investigation for a
+      possible second person entering on one scan?
+options:
+  A:
+    - type: paragraph
+      text: "The main door event for badge 82"
+  B:
+    - type: paragraph
+      text: "The main door event for badge 35"
+  C:
+    - type: paragraph
+      text: "The side door event for badge 35"
+  D:
+    - type: paragraph
+      text: "The side door event for badge 82"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The 18 seconds in row 4 are at the upper limit for the main door."
+  B: "Row 1 shows 16 seconds, within the main door’s 12–18 second range."
+  C: "Row 3 shows 13 seconds at the side door, 6 seconds beyond its normal maximum."
+  D: "Row 2 shows 6 seconds, within the side door’s 4–7 second range."
+misconception_tags:
+  - largest-raw-duration
+  - shared-threshold-across-doors
+  - fastest-passage-as-extra-entry
+explanation:
+  - type: paragraph
+    text: >-
+      Compare each opening with the usual time for that door. Badge 35 opened the side door for
+      13 seconds, nearly twice its usual upper limit of 7. A second person could have entered
+      during that interval, though the sensor cannot tell how many did. The other side opening
+      lasted a normal 6 seconds, and both 16 and 18 seconds are routine at the main door.
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: abnormal-door-dwell
+  evidence_kind: log-line
+  direction: forward
+scenario: vault-door-intervals
+artifacts: [log]
+verification: {kind: none, hook: none}
+bank: exam

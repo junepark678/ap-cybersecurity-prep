@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-4-q50
+exam: exam-4
+number: 50
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.A
+ek: [2.4.A.1]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q50.svg
+      alt: >-
+        The ramp camera feeds a live monitor and a recorder. The waiting area camera feeds a
+        live monitor. The ticket counter camera feeds a live monitor. The pier camera feeds a
+        recorder. The recorder keeps video for seven days.
+      caption: "Riverside terminal video feeds yesterday. Each camera covers one area. Lines show where it sends video."
+stem:
+  - type: paragraph
+    text: >-
+      A Lowbell Ferry supervisor watched the live monitor throughout yesterday’s shift. Security
+      needs to replay an incident that the supervisor could also have seen live. Where could
+      that incident have taken place?
+options:
+  A:
+    - type: paragraph
+      text: "On the boarding ramp"
+  B:
+    - type: paragraph
+      text: "In the waiting area"
+  C:
+    - type: paragraph
+      text: "At the ticket counter"
+  D:
+    - type: paragraph
+      text: "At the end of the pier"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The boarding ramp camera connects to both the live monitor and the seven-day recorder."
+  B: "The waiting area feed goes to the live monitor alone."
+  C: "The ticket counter feed has no connection to the recorder."
+  D: "The pier has a recording but no feed to the supervisor’s monitor."
+misconception_tags:
+  - live-feed-as-recording
+  - assuming-shared-recorder
+  - recorded-feed-as-live
+explanation:
+  - type: paragraph
+    text: >-
+      To see the incident during the shift and replay it later, the supervisor needs both a live
+      feed and a saved recording. The ramp feed goes to both, and seven days of storage includes
+      yesterday. The waiting area and ticket counter appear live without being saved. The pier
+      feed is saved without appearing on the live monitor.
+difficulty: easy
+est_seconds: 46
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: recorded-camera-coverage
+  evidence_kind: diagram-element
+  direction: forward
+scenario: terminal-camera-retention
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam

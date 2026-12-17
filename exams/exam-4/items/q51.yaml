@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-4-q51
+exam: exam-4
+number: 51
+set_id: null
+unit: "2"
+topic: "2.2"
+lo: 2.2.C
+ek: [2.2.C.2]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Fernpocket Refuge recorded a high risk of visitors seeing confidential donor records at
+      aviary intake. The entry cites both frequent exposure and serious harm from disclosure.
+      Which finding best supports that entry?
+options:
+  A:
+    - type: paragraph
+      text: "Visitors often reach an open desk that holds public donation forms."
+  B:
+    - type: paragraph
+      text: "Staff frequently open donor files in a room protected by a badge reader."
+  C:
+    - type: paragraph
+      text: "A visitor once reached a private file during an isolated lock failure."
+  D:
+    - type: paragraph
+      text: "Visitors often reach exposed donor files through an unlocked side door."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "The isolated failure did expose a private file, but it does not establish the frequent exposure cited in this risk entry."
+option_evidence:
+  A: "The desk is accessible, but the forms there are public."
+  B: "Staff viewing records behind a badge check does not show visitors can reach them."
+  C: "One failure supports a possible disclosure without showing frequent exposure."
+  D: "The unlocked route often lets visitors reach exposed confidential records."
+misconception_tags:
+  - frequent-public-access
+  - authorized-use-as-visitor-access
+  - isolated-failure-as-routine
+explanation:
+  - type: paragraph
+    text: >-
+      The entry needs evidence for both likelihood and harm. Visitors often get through the
+      unlocked door, and the exposed donor files contain confidential information. Public forms
+      lack that sensitivity. Frequent access by staff behind a badge check says little about
+      visitor access. One isolated lock failure shows that harm could occur, but it does not
+      support frequent exposure.
+difficulty: medium
+est_seconds: 67
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: uncontrolled-entry-rating
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: intake-access-rating
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

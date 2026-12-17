@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-5-q02
+exam: exam-5
+number: 2
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.A
+ek: [2.4.A.4]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      While preparing dough at Goldfinch Bay Bakery, a baker spots an unauthorized person near
+      the loading door and calls security. Which detection method produced the initial warning?
+options:
+  A:
+    - type: paragraph
+      text: "Camera monitoring"
+  B:
+    - type: paragraph
+      text: "Employee reporting"
+  C:
+    - type: paragraph
+      text: "Guard patrol report"
+  D:
+    - type: paragraph
+      text: "Motion sensing"
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The baker saw the person directly. The account mentions no video."
+  B: "An employee at work spotted the person and called security."
+  C: "The call came from a baker at work. A guard on patrol did not spot the person."
+  D: "A person noticed the intruder without a reported sensor signal."
+misconception_tags:
+  - assuming-camera-source
+  - confusing-recipient-with-observer
+  - movement-as-sensor-detection
+explanation:
+  - type: paragraph
+    text: >-
+      The baker noticed the intruder while working and alerted security. That is employee
+      reporting. A guard taking the call would be receiving the warning. A camera feed or a
+      motion alert would be a different source for the warning, and neither is described here.
+difficulty: easy
+est_seconds: 32
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: personnel-reporting
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: baker-reports-intruder
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

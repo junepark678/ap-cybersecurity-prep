@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-3-q55
+exam: exam-3
+number: 55
+set_id: null
+unit: "2"
+topic: "2.2"
+lo: 2.2.C
+ek: [2.2.C.1, 2.2.C.3]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q55.svg
+      alt: >-
+        On-site access to the court display bypasses the remote sign-in check. The display can
+        edit the practice board. The practice board can update the public schedule. A separate
+        approval blocks changes from the board to official scores. A staff sign-in blocks access
+        from the display to player files.
+      caption: "Access from the indoor playing court. Arrows show available actions. Crossbars mark checks that still block access."
+stem:
+  - type: paragraph
+    text: >-
+      At Firline Sports, spectators frequently handle a low-cost display that stores no private
+      data. Local edits take effect immediately, and unauthorized edits are likely.
+  - type: paragraph
+    text: >-
+      Which assessment best describes how far the damage from those edits could spread?
+options:
+  A:
+    - type: paragraph
+      text: "It stops at the display because remote sign-in protects the board."
+  B:
+    - type: paragraph
+      text: "It extends to the public schedule through the practice board."
+  C:
+    - type: paragraph
+      text: "It reaches official scores through the board’s update function."
+  D:
+    - type: paragraph
+      text: "It exposes player files because local use bypasses sign-in."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "The practice board really can send updates, but posting official scores still requires separate approval. The public schedule has no such check."
+option_evidence:
+  A: "The local controls bypass remote sign-in and permit edits to the practice board."
+  B: "The board can update the public schedule without crossing a remaining check."
+  C: "The score approval check interrupts the route to official scores."
+  D: "The separate staff sign-in blocks access to player files."
+misconception_tags:
+  - remote-check-applied-to-local-access
+  - assuming-shared-update-rights
+  - bypassing-independent-controls
+explanation:
+  - type: paragraph
+    text: >-
+      Physical access lets a spectator skip the remote sign-in and edit the practice board.
+      Those edits can change the public schedule, so a cheap display can still cause trouble
+      elsewhere. The effect is limited. Score changes need separate approval, and the player
+      files still require a staff sign-in. Neither check is bypassed by touching the display.
+difficulty: hard
+est_seconds: 96
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: secondary-access-foothold
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: court-pad-service-access
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam

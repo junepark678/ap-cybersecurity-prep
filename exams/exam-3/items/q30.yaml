@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-3-q30
+exam: exam-3
+number: 30
+set_id: null
+unit: "2"
+topic: "2.3"
+lo: 2.3.A
+ek: [2.3.A.1]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Thorncap Costume Hire wants employees to stop others from entering the wardrobe area on an
+      employee’s badge. Which exercise addresses that training objective?
+options:
+  A:
+    - type: paragraph
+      text: "Practice locking a tablet away between fittings."
+  B:
+    - type: paragraph
+      text: "Check a message requesting a change of password."
+  C:
+    - type: paragraph
+      text: "Ask a coworker at the door to scan a separate badge."
+  D:
+    - type: paragraph
+      text: "Report a missing employee badge to the shift supervisor."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Securing a tablet addresses equipment theft between fittings."
+  B: "Checking a password request helps identify a deceptive message."
+  C: "Having the coworker scan separately makes entry depend on that person’s authorization."
+  D: "Reporting a lost card addresses a missing credential, not sharing a passage."
+misconception_tags:
+  - device-theft-training
+  - phishing-training
+  - lost-card-response
+explanation:
+  - type: paragraph
+    text: >-
+      Practicing a request for a separate scan prepares employees to refuse entry on their own
+      badge. The coworker has to present a credential too. Reporting a missing card concerns a
+      different badge problem. Locking up a tablet addresses theft, and checking a password
+      message helps spot deception.
+difficulty: easy
+est_seconds: 38
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: badge-training-objective
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: wardrobe-badge-practice
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam
