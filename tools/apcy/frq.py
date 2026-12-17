@@ -15,8 +15,9 @@ from typing import Any
 
 from apcy import blocks
 from apcy.schemas import schema_errors
-from apcy.verify.helpers import addresses, firewall, permissions
+from apcy.verify.helpers import addresses, firewall, logs, permissions
 from apcy.verify.hooks.permissions import find_command
+from apcy.verify.items import blocks_text, inline_text
 from apcy.yamlio import LoadError, load_yaml
 
 Problem = tuple[str, str]
@@ -28,7 +29,12 @@ ALLOWED_VERBS = {"Identify", "Explain", "Describe", "Determine", "Write"}
 # only when the file is exams/fixtures/<name>/frq.yaml; every other check still applies. The
 # exemption is keyed on the path as well as the exam id, so a real exam cannot claim it.
 PARTIAL_FIXTURES = frozenset({"fx-mini", "fx-verify"})
-FIXTURE_ROOT = Path("exams") / "fixtures"
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURE_ROOT = ROOT / "exams" / "fixtures"
+ISO_FIXTURES = PARTIAL_FIXTURES | {"fx-full"}
+CALIBRATION = ROOT / "specs" / "calibration.yaml"
+LOG_FAMILIES = ("web_log_compact", "web_log_combined", "auth_log", "firewall_log", "system_log")
+LogProfile = dict[str, tuple[re.Pattern[str], bool]]
 
 # The only verification hooks an FRQ part may name. `kind: computed` with any other hook (an
 # item hook, a misspelling, an invented name) is an error, never a pass: nothing would run it.
@@ -39,7 +45,7 @@ FRQ_HOOKS = (FIREWALL_HOOK, CHMOD_HOOK)
 _ROW_CITATION = re.compile(r"\brows?\s+(\d+(?:\s*(?:,|and|&|to|–|—|-)\s*\d+)*)", re.IGNORECASE)
 _NUMBER = re.compile(r"\d+")
 _SOURCE_ID = re.compile(r"\bS([1-9][0-9]?)\b")
-_PORT = re.compile(r"\b(?:port|dport|sport|dpt|spt)\b\s*[=:]?\s*(\d+)\b", re.IGNORECASE)
+_PORT = re.compile(r"\b(?:port|dport|sport|dpt|spt)\b\s*[=:]?\s*(-?\d+)\b", re.IGNORECASE)
 # A dotted quad, or an IPv6 candidate written with `::` or all eight groups. A clock time such
 # as 10:15:03 is not an address.
 _IP = re.compile(
@@ -48,9 +54,7 @@ _IP = re.compile(
     r"|(?<![\w:])(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}(?![\w:])"
 )
 
-# Placeholder log families for the fixtures (ISO 8601 timestamp, invented daemon messages).
-# specs/calibration.yaml holds the real row grammars; they use syslog-style dates, so they are
-# not wired in here. A profile is {family name: compiled regex}.
+# Only the three original contract fixtures print ISO timestamps and invented daemon messages.
 FIXTURE_LOG_PROFILE = {
     "authentication": re.compile(r"\b(?:sshd|sudo|su|login|passwd|authentication|auth)\b", re.I),
     "web access": re.compile(r"\b(?:GET|POST|PUT|DELETE|HEAD)\s+\S+\s+HTTP/\d", re.I),
@@ -59,28 +63,8 @@ FIXTURE_LOG_PROFILE = {
 }
 
 
-def _plain_text(value: Any) -> str:
-    if isinstance(value, str):
-        return value
-    if isinstance(value, list):
-        return " ".join(_plain_text(item) for item in value)
-    if isinstance(value, dict):
-        if "text" in value:
-            return _plain_text(value["text"])
-        return " ".join(_plain_text(item) for item in value.values())
-    return ""
-
-
-def _response_text(blocks_value: Any) -> str:
-    pieces: list[str] = []
-    for _, block in blocks.iter_blocks(blocks_value, "model_response"):
-        if block.get("type") in {"paragraph", "code", "log", "table"}:
-            pieces.append(_plain_text(block.get("text", "")))
-    return "\n".join(pieces)
-
-
 def _examples_text(examples: Any) -> str:
-    return "\n".join(_plain_text(example) for example in examples or [])
+    return "\n".join(inline_text(example) for example in examples or [])
 
 
 def _source_rows(source: dict[str, Any]) -> set[int]:
@@ -92,7 +76,7 @@ def _source_lines(source: dict[str, Any]) -> list[tuple[int, str]]:
     lines: list[tuple[int, str]] = []
     for block_index, block in enumerate(source.get("blocks", [])):
         if block.get("type") == "code":
-            texts = _plain_text(block.get("text", "")).splitlines()
+            texts = inline_text(block.get("text", "")).splitlines()
         elif block.get("type") == "log":
             texts = [str(row.get("text", "")) for row in block.get("rows", [])]
         else:
@@ -112,28 +96,72 @@ def _is_permission_source(source: dict[str, Any]) -> bool:
     )
 
 
-def _check_log(source: dict[str, Any], source_index: int) -> list[Problem]:
+def _load_log_profile() -> LogProfile:
+    formats = load_yaml(CALIBRATION)["formats"]
+    profile = {}
+    for family in LOG_FAMILIES:
+        entry = formats[family]
+        numbering = entry["row_numbering"]
+        if numbering not in {"one-based prefix", "none"}:
+            raise ValueError(f"unsupported row numbering for {family}: {numbering!r}")
+        profile[family] = (re.compile(entry["grammar"]), numbering == "one-based prefix")
+    return profile
+
+
+def _log_time(text: str, number: int, profile: LogProfile | None) -> tuple[datetime, bool]:
+    """Return the timestamp and whether the row omits the year."""
+    if profile is None:
+        if not any(pattern.search(text) for pattern in FIXTURE_LOG_PROFILE.values()):
+            raise ValueError("row does not match a fixture log-family pattern")
+        return datetime.fromisoformat(text.split(maxsplit=1)[0]), False
+
+    parsed = logs.parse_row(text)
+    family = parsed.family
+    # The generic syslog grammar also accepts broken firewall messages as arbitrary prose.
+    if re.match(r"\[UFW\b", parsed.fields.get("message", ""), re.I):
+        family = "firewall_log"
+    if family == "auth_log":
+        logs.source_address(parsed)
+    if family not in profile:
+        raise ValueError(f"{family} is not an FRQ log family")
+    pattern, numbered = profile[family]
+    if parsed.number is not None and parsed.number != number:
+        raise ValueError(f"printed row number {parsed.number} disagrees with n={number}")
+    # The schema stores n separately. Reconstruct the printed line only for numbered formats.
+    line = f"{number} - {text}" if numbered and parsed.number is None else text
+    if not pattern.fullmatch(line):
+        raise ValueError(f"row does not match the {family} log-family pattern")
+    return parsed.time, parsed.year_assumed
+
+
+def _check_log(
+    source: dict[str, Any], source_index: int, profile: LogProfile | None
+) -> list[Problem]:
     problems: list[Problem] = []
-    for block_index, block in enumerate(source.get("blocks", [])):
+    where = f"sources[{source_index}].blocks"
+    prior: datetime | None = None
+    prior_year_assumed = False
+    found = False
+    for block_path, block in blocks.iter_blocks(source.get("blocks"), where):
         if block.get("type") != "log":
             continue
-        prior: datetime | None = None
-        for row_index, row in enumerate(block.get("rows", [])):
-            field = f"sources[{source_index}].blocks[{block_index}].rows[{row_index}].text"
-            text = str(row.get("text", ""))
-            stamp = text.split(maxsplit=1)[0] if text.strip() else ""
+        found = True
+        for row_index, row in enumerate(block["rows"]):
+            field = f"{block_path}.rows[{row_index}].text"
+            text = row["text"]
             try:
-                current: datetime | None = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-            except ValueError:
-                problems.append((field, "timestamp is not ISO 8601"))
-                current = None
-            if current is not None and prior is not None:
-                if (current.tzinfo is None) != (prior.tzinfo is None):
-                    problems.append((field, "timestamp zone differs from the previous row's"))
-                elif current < prior:
-                    problems.append((field, "timestamp decreases from the previous row"))
-            if current is not None:
-                prior = current
+                current, year_assumed = _log_time(text, row["n"], profile)
+            except ValueError as error:
+                problems.append((field, f"invalid log row or timestamp: {error}"))
+            else:
+                if prior is not None:
+                    if (current.tzinfo is None) != (prior.tzinfo is None):
+                        problems.append((field, "timestamp zone differs from the previous row's"))
+                    elif year_assumed != prior_year_assumed:
+                        problems.append((field, "cannot compare timestamps with and without years"))
+                    elif current < prior:
+                        problems.append((field, "timestamp decreases from the previous row"))
+                prior, prior_year_assumed = current, year_assumed
             for match in _PORT.finditer(text):
                 port = int(match.group(1))
                 if not 1 <= port <= 65535:
@@ -143,8 +171,8 @@ def _check_log(source: dict[str, Any], source_index: int) -> list[Problem]:
                     addresses.parse_address(match.group(0))
                 except ValueError as error:
                     problems.append((field, f"invalid address {match.group(0)!r}: {error}"))
-            if not any(pattern.search(text) for pattern in FIXTURE_LOG_PROFILE.values()):
-                problems.append((field, "row does not match a log-family pattern"))
+    if source.get("kind") == "log" and not found:
+        problems.append((where, "a log source must contain a log block"))
     return problems
 
 
@@ -182,11 +210,17 @@ def _check_permission_listing(source: dict[str, Any], source_index: int) -> list
     return problems
 
 
-def _check_sources(frq: dict[str, Any]) -> list[Problem]:
+def _check_sources(frq: dict[str, Any], *, fixture: bool) -> list[Problem]:
     problems: list[Problem] = []
+    try:
+        profile = None if fixture else _load_log_profile()
+    except (LoadError, KeyError, TypeError, ValueError, re.error) as error:
+        return [("sources", f"cannot load log patterns from {CALIBRATION}: {error}")]
     for index, source in enumerate(frq.get("sources", [])):
-        if source.get("kind") == "log":
-            problems += _check_log(source, index)
+        where = f"sources[{index}].blocks"
+        problems += blocks.check_blocks(source.get("blocks"), where, None)
+        problems += blocks.check_unique_rows(source.get("blocks"), where)
+        problems += _check_log(source, index, profile)
         if source.get("kind") == "table":
             problems += _check_firewall_tables(source, index)
         if _is_permission_source(source):
@@ -219,7 +253,9 @@ def _verify_firewall(source: dict[str, Any], verification: dict[str, Any]) -> li
     return []
 
 
-def _verify_chmod(source: dict[str, Any], verification: dict[str, Any]) -> list[str]:
+def _verify_chmod(
+    source: dict[str, Any], verification: dict[str, Any], response: str | None
+) -> list[str]:
     file_name = verification.get("file")
     command = str(verification.get("command", ""))
     if not file_name or not command:
@@ -231,9 +267,22 @@ def _verify_chmod(source: dict[str, Any], verification: dict[str, Any]) -> list[
         ]
     try:
         decoded = permissions.decode(listings[0].split()[0])
-        spec = find_command(command).spec
-        if str(file_name) not in command.split():
-            return [f"command {command!r} does not name file {file_name!r}"]
+        declared = find_command(command)
+        if (
+            command[: declared.span.start].strip()
+            or command[declared.span.stop :].strip() != file_name
+        ):
+            raise ValueError(f"command {command!r} does not name file {file_name!r}")
+        spec = declared.spec
+        if response is not None:
+            printed = find_command(response)
+            prefix = response[printed.span.start : printed.span.stop]
+            target = response[printed.span.stop :]
+            if prefix.split() != command[: declared.span.stop].split() or not re.match(
+                rf"[ \t]+{re.escape(file_name)}(?=[`'\".,;:!?)]*(?:\s|$))", target
+            ):
+                return [f"Write model_response must give the verification command {command!r}"]
+            spec = printed.spec
         expected = permissions.parse_mode_text(str(verification.get("expect", "")))
         result = permissions.chmod(decoded.mode, spec, is_dir=decoded.file_type == "d")
     except ValueError as error:
@@ -270,8 +319,14 @@ def _check_verification(
     source = _source_by_id(frq, verification.get("source"))
     if source is None:
         return [(f"{field}.source", f"source {verification.get('source')} does not exist")], None
-    run = _verify_firewall if hook == FIREWALL_HOOK else _verify_chmod
-    messages = run(source, verification)
+    write = part.get("verb") == "Write"
+    if hook == FIREWALL_HOOK:
+        if write:
+            return [(f"{field}.hook", f"a computed Write part needs {CHMOD_HOOK}")], None
+        messages = _verify_firewall(source, verification)
+    else:
+        response = blocks_text(part.get("model_response")) if write else None
+        messages = _verify_chmod(source, verification, response)
     if messages:
         return [(field, message) for message in messages], None
     return [], str(criterion)
@@ -313,10 +368,10 @@ def _check_citations(frq: dict[str, Any], part: dict[str, Any], label: str) -> l
                 )
             )
     fields = {
-        "model_response": _response_text(part.get("model_response", [])),
+        "model_response": blocks_text(part.get("model_response", [])),
         "earn_examples": _examples_text(part.get("earn_examples")),
         "no_earn_examples": _examples_text(part.get("no_earn_examples")),
-        "notes": _plain_text(part.get("notes") or ""),
+        "notes": inline_text(part.get("notes") or ""),
     }
     for name, text in fields.items():
         part_sources = [f"S{x}" for x in _SOURCE_ID.findall(text)]
@@ -336,9 +391,16 @@ def _check_citations(frq: dict[str, Any], part: dict[str, Any], label: str) -> l
     return problems
 
 
-def frq_problems(frq: dict[str, Any], *, partial: bool = False) -> tuple[list[Problem], int]:
+def frq_problems(frq: dict[str, Any], *, path: Path | None = None) -> tuple[list[Problem], int]:
     """Deterministic FRQ defects as (field path, message) pairs, and the number of criteria a
-    passing script verified. `partial` is the fixture exemption (see PARTIAL_FIXTURES)."""
+    passing script verified. Records without a path get all production checks."""
+    exam = frq.get("exam")
+    fixture = (
+        path is not None
+        and exam in ISO_FIXTURES
+        and path.resolve() == FIXTURE_ROOT / exam / "frq.yaml"
+    )
+    partial = fixture and exam in PARTIAL_FIXTURES
     problems: list[Problem] = []
     seen: set[str] = set()
     verified: set[tuple[int, str]] = set()
@@ -369,7 +431,7 @@ def frq_problems(frq: dict[str, Any], *, partial: bool = False) -> tuple[list[Pr
             problems.append((f"{label}.model_response", "every criterion needs a model response"))
         problems += _check_citations(frq, part, label)
         if part.get("verb") == "Write":
-            problems += _check_write_commands(_response_text(part.get("model_response", [])), label)
+            problems += _check_write_commands(blocks_text(part.get("model_response", [])), label)
         found, criterion = _check_verification(frq, part, label)
         problems += found
         if criterion is not None:
@@ -394,21 +456,13 @@ def frq_problems(frq: dict[str, Any], *, partial: bool = False) -> tuple[list[Pr
                         f"{skill} is outside skill categories 2 and 3",
                     )
                 )
-    problems += _check_sources(frq)
+    problems += _check_sources(frq, fixture=fixture)
     return problems, len(verified)
 
 
 def _skill_in_scope(skill: Any) -> bool:
     head = str(skill).split(".")[0]
     return head.isdigit() and 2 <= int(head) <= 3
-
-
-def _is_partial(path: Path, frq: dict[str, Any]) -> bool:
-    exam = frq.get("exam")
-    return (
-        exam in PARTIAL_FIXTURES
-        and path.resolve() == (FIXTURE_ROOT / str(exam) / "frq.yaml").resolve()
-    )
 
 
 def check_file(path: Path) -> tuple[list[str], int, int]:
@@ -420,7 +474,7 @@ def check_file(path: Path) -> tuple[list[str], int, int]:
     schema_problems = schema_errors("frq", frq)
     if schema_problems:
         return [f"{path}: {field}: {message}" for field, message in schema_problems], 0, 0
-    problems, script_verified = frq_problems(frq, partial=_is_partial(path, frq))
+    problems, script_verified = frq_problems(frq, path=path)
     errors = [f"{path}: {field}: {message}" for field, message in problems]
     criterion_count = sum(len(part.get("earn_rules", [])) for part in frq["parts"])
     return errors, script_verified, criterion_count - script_verified

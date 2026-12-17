@@ -178,7 +178,7 @@ uv run apcy frq check exams/<exam>/frq.yaml
 uv run apcy frq gate
 ```
 
-Check every evidence row and line grammar by hand against `formats` in the calibration profile. The checker's log patterns come from placeholder fixtures and may reject a line the profile allows. Keep the profile's grammar and report the conflict. The checker reads a `chmod` command in a Write part's model response. If the plan asks for another command, report it.
+Check each citation by hand for the evidence it claims. The FRQ checker reads the authentication, system, firewall and web access grammars from `formats` in `specs/calibration.yaml`. Put the row number in `n` and the entry in `text`. Keep timestamps in order within each source. For a computed Write part, use `frq.chmod-result` and put the same `chmod` command in the model response and `verification.command`. Report any plan that asks for another command.
 
 **4. Complete exam.** Run these once the manifest and every promised question exist.
 

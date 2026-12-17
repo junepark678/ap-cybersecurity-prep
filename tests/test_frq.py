@@ -21,11 +21,15 @@ LISTING = "-rw-r--r-- 1 user group 12 Jan 1 00:00 fixture.conf"
 
 @pytest.fixture
 def frq() -> dict[str, Any]:
-    return copy.deepcopy(load_yaml(FIXTURE))
+    record = load_yaml(FIXTURE)
+    record["exam"] = "exam-1"
+    for row in record["sources"][0]["blocks"][0]["rows"]:
+        row["text"] = f"Mar  5 00:0{row['n']}:00 desk systemd[1]: Started task."
+    return record
 
 
-def messages(frq: dict[str, Any], *, partial: bool = False) -> list[str]:
-    problems, _ = frq_problems(frq, partial=partial)
+def messages(frq: dict[str, Any], *, path: Path | None = None) -> list[str]:
+    problems, _ = frq_problems(frq, path=path)
     return [f"{field}: {message}" for field, message in problems]
 
 
@@ -56,7 +60,7 @@ def verify(frq: dict[str, Any], **fields: Any) -> None:
 
 
 def test_fx_full_frq_passes() -> None:
-    assert messages(load_yaml(FIXTURE)) == []
+    assert messages(load_yaml(FIXTURE), path=FIXTURE) == []
 
 
 def test_check_reports_criterion_counts() -> None:
@@ -85,7 +89,9 @@ def test_partial_fixture_still_gets_the_other_checks() -> None:
     mini = copy.deepcopy(load_yaml(Path("exams/fixtures/fx-mini/frq.yaml")))
     mini["parts"][0]["no_earn_rules"].clear()
     mini["parts"][0]["no_earn_examples"].clear()
-    assert any("no-earn" in error for error in messages(mini, partial=True))
+    assert any(
+        "no-earn" in error for error in messages(mini, path=Path("exams/fixtures/fx-mini/frq.yaml"))
+    )
 
 
 def test_seeded_total_of_13_names_parts(frq: dict[str, Any]) -> None:
@@ -110,16 +116,17 @@ def test_nonexistent_evidence_row_is_reported(frq: dict[str, Any]) -> None:
 
 def test_backwards_timestamp_is_reported(frq: dict[str, Any]) -> None:
     frq["sources"][0]["blocks"][0]["rows"][2]["text"] = (
-        "2026-01-01T00:00:30Z host-b fixture-daemon[2]: placeholder entry"
+        "Mar  5 00:00:30 desk systemd[1]: Started task."
     )
     assert any("timestamp decreases" in e and "rows[2]" in e for e in messages(frq))
 
 
-def test_mixed_timestamp_zones_are_reported_not_a_crash(frq: dict[str, Any]) -> None:
+def test_mixed_timestamp_zones_are_reported_not_a_crash() -> None:
+    frq = load_yaml(FIXTURE)
     frq["sources"][0]["blocks"][0]["rows"][1]["text"] = (
         "2026-01-01T00:02:00 host-b fixture-daemon[2]: placeholder entry"
     )
-    assert any("zone differs" in e and "rows[1]" in e for e in messages(frq))
+    assert any("zone differs" in e and "rows[1]" in e for e in messages(frq, path=FIXTURE))
 
 
 @pytest.mark.parametrize("suffix", [" port=70000", " dport 70000", " DPT=70000", " port=0"])
@@ -144,9 +151,138 @@ def test_valid_ipv6_address_is_accepted(frq: dict[str, Any]) -> None:
     assert messages(frq) == []
 
 
-def test_row_outside_every_log_family_is_reported(frq: dict[str, Any]) -> None:
+def test_row_outside_every_log_family_is_reported() -> None:
+    frq = load_yaml(FIXTURE)
     frq["sources"][0]["blocks"][0]["rows"][0]["text"] = "2026-01-01T00:01:00Z nothing recognisable"
-    assert any("log-family pattern" in e and "rows[0]" in e for e in messages(frq))
+    assert any("log-family pattern" in e and "rows[0]" in e for e in messages(frq, path=FIXTURE))
+
+
+# --- certified FRQ logs -----------------------------------------------------------------------
+
+
+AUTH = "Mar  5 00:01:00 desk sshd[91]: Failed password for clerk from 192.0.2.8 port 443"
+SYSTEM = "Mar  5 00:01:00 desk systemd[1]: Started task."
+FIREWALL = (
+    "Mar  5 00:01:00 desk kernel: [UFW BLOCK] IN=eth0 OUT= "
+    "SRC=192.0.2.8 DST=192.0.2.4 PROTO=TCP PORT=443 SYN"
+)
+COMPACT = '[05/Mar/2026:00:01:00] "GET / HTTP/2" 200 18'
+COMBINED = '192.0.2.8 - clerk [05/Mar/2026:00:01:00 +0000] "GET / HTTP/2" 200 18 "-" "-"'
+
+
+def set_log(frq: dict[str, Any], text: str) -> list[dict[str, Any]]:
+    rows = frq["sources"][0]["blocks"][0]["rows"]
+    for row in rows:
+        row["text"] = text
+    return rows
+
+
+@pytest.mark.parametrize("path", ALL_FIXTURES)
+def test_iso_logs_are_scoped_to_the_real_fixture_path(path: Path, tmp_path: Path) -> None:
+    copied = tmp_path / path
+    copied.parent.mkdir(parents=True)
+    shutil.copy(path, copied)
+    assert any("rows[0].text" in e for e in check_file(copied)[0])
+    assert any("rows[0].text" in e for e in messages(load_yaml(path)))
+    wrong_exam = load_yaml(path)
+    wrong_exam["exam"] = "exam-1"
+    assert any("rows[0].text" in e for e in messages(wrong_exam, path=path))
+
+
+@pytest.mark.parametrize("line", [AUTH, SYSTEM, FIREWALL, COMPACT, COMBINED])
+def test_each_production_format_checks_calendar_and_order(
+    frq: dict[str, Any], line: str, tmp_path: Path
+) -> None:
+    rows = set_log(frq, line)
+    path = tmp_path / "frq.yaml"
+    path.write_text(yaml.safe_dump(frq), encoding="utf-8")
+    assert check_file(path) == ([], 0, 14)  # equal timestamps are allowed
+    rows[1]["text"] = line.replace("00:01:00", "00:00:59")
+    rows[2]["text"] = line.replace("Mar  5", "Feb 30").replace("05/Mar", "30/Feb")
+    rows[3]["text"] = line.replace("00:01:00", "24:00:00")
+    rows[4]["text"] = line.replace("Mar", "Foo")
+    found = messages(frq)
+    assert any("rows[1].text" in e and "timestamp decreases" in e for e in found)
+    for index in (2, 3, 4):
+        assert any(f"rows[{index}].text" in e and "timestamp" in e for e in found)
+
+
+@pytest.mark.parametrize("line", [AUTH, SYSTEM, FIREWALL, COMBINED])
+def test_numbered_records_accept_a_matching_prefix_only(frq: dict[str, Any], line: str) -> None:
+    rows = set_log(frq, line)
+    rows[-1].update(n=19, text=f"19 - {line}")
+    frq["parts"][-1]["evidence_rows"][0]["row"] = 19
+    assert messages(frq) == []
+    rows[-1]["text"] = f"6 - {line}"
+    assert any("rows[5].text" in e and "n=19" in e for e in messages(frq))
+
+
+def test_production_row_numbers_increase_and_are_unique(frq: dict[str, Any]) -> None:
+    rows = set_log(frq, AUTH)
+    rows[2]["n"] = 1
+    found = messages(frq)
+    assert any("rows[2].n" in e for e in found)
+    assert any("row number 1 appears more than once" in e for e in found)
+
+
+def test_chronology_carries_across_blocks_in_a_mixed_source(frq: dict[str, Any]) -> None:
+    source = frq["sources"][0]
+    source["kind"] = "mixed"
+    source["blocks"].append({"type": "log", "rows": [{"n": 7, "text": AUTH}]})
+    assert any("blocks[1].rows[0]" in e and "timestamp decreases" in e for e in messages(frq))
+
+
+def test_web_timestamps_compare_instants_and_reject_incomparable_rows(frq: dict[str, Any]) -> None:
+    rows = set_log(frq, COMBINED)
+    rows[1]["text"] = COMBINED.replace("00:01:00 +0000", "01:01:00 +0100")
+    assert messages(frq) == []
+    rows[1]["text"] = COMBINED.replace("+0000", "+0100")
+    rows[2]["text"] = COMPACT
+    rows[3]["text"] = AUTH
+    found = messages(frq)
+    assert any("rows[1]" in e and "timestamp decreases" in e for e in found)
+    assert any("rows[2]" in e and "zone differs" in e for e in found)
+    assert any("rows[3]" in e and "without years" in e for e in found)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        COMBINED.replace("+0000", "+0060"),
+        COMBINED.replace("+0000", "-2400"),
+        COMBINED.replace(" +0000", ""),
+        COMBINED.replace("192.0.2.8", "invalid"),
+        COMPACT.replace("HTTP/2", "HTTP/2.10"),
+        COMPACT.replace("00:01:00", "00:01:00 +0100"),
+        "1 - " + COMPACT,
+        FIREWALL.replace("BLOCK", "DENY"),
+        FIREWALL.replace("PORT=", "DPT="),
+        FIREWALL + " extra",
+        FIREWALL.replace("192.0.2.4", "no-address"),
+        FIREWALL.replace("443", "0"),
+        FIREWALL.replace("443", "70000"),
+        AUTH.replace("192.0.2.8", "192.0.2.0999"),
+        AUTH.replace("443", "-1"),
+        "2026-03-05 00:01:00 ARP Reply: 192.0.2.8 is-at 02:00:00:00:00:08",
+        "2026-03-05T00:01:00Z desk sshd[1]: Session ended.",
+    ],
+)
+def test_malformed_or_out_of_scope_production_row_fails(frq: dict[str, Any], line: str) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][0]["text"] = line
+    assert any("sources[0].blocks[0].rows[0].text" in e for e in messages(frq))
+
+
+def test_production_uses_the_profile_and_fails_closed(
+    frq: dict[str, Any], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    profile = load_yaml(Path("specs/calibration.yaml"))
+    profile["formats"]["system_log"]["grammar"] = "cannot match a system row"
+    path = tmp_path / "calibration.yaml"
+    path.write_text(yaml.safe_dump(profile), encoding="utf-8")
+    monkeypatch.setattr("apcy.frq.CALIBRATION", path)
+    assert any("system_log log-family pattern" in e for e in messages(frq))
+    path.unlink()
+    assert any("cannot load log patterns" in e for e in messages(frq))
 
 
 def test_category_one_skill_is_reported(frq: dict[str, Any]) -> None:
@@ -383,6 +519,49 @@ def test_write_command_with_flags_or_symbolic_mode_is_accepted(
 def test_every_chmod_command_in_a_write_response_is_parsed(frq: dict[str, Any]) -> None:
     frq["parts"][-1]["model_response"][0]["text"] = "Run `chmod 640 a.conf`, then `chmod zz b`."
     assert any("chmod command does not parse" in e for e in messages(frq))
+
+
+def computed_write(frq: dict[str, Any]) -> dict[str, Any]:
+    add_listing(frq)
+    part = frq["parts"][-1]
+    part["verification"] = {
+        "kind": "computed",
+        "criterion": "e-r1",
+        "hook": "frq.chmod-result",
+        "source": "S7",
+        "file": "fixture.conf",
+        "command": "chmod 640 fixture.conf",
+        "expect": "640",
+    }
+    return part
+
+
+def test_computed_write_matches_inline_command_and_filename(frq: dict[str, Any]) -> None:
+    part = computed_write(frq)
+    assert frq_problems(frq) == ([], 1)
+    part["model_response"][0]["text"] = ["Run ", {"code": "chmod  -R g+w,o-r fixture.conf"}, "."]
+    part["verification"].update(command="chmod -R g+w,o-r fixture.conf", expect="660")
+    assert frq_problems(frq) == ([], 1)
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        "chmod 600 fixture.conf",
+        "chmod -R 640 fixture.conf",
+        "chmod 640 fixture.conf.bak",
+        "chmod 640 other.conf instead of fixture.conf",
+        "chmod 640",
+        "chmod 640 fixture.conf; chmod 777 fixture.conf",
+        "Make it private.",
+    ],
+)
+def test_computed_write_must_agree_with_printed_command(frq: dict[str, Any], response: str) -> None:
+    part = computed_write(frq)
+    part["model_response"][0]["text"] = response
+    problems, verified = frq_problems(frq)
+    assert verified == 0
+    assert any("parts[5] (E).verification" in field for field, _ in problems)
 
 
 # --- invented verification hooks ---------------------------------------------------------------
