@@ -28,7 +28,7 @@ options:
     text: Anomaly-based detection on its own
   C:
   - type: paragraph
-    text: A weekly manual review of the annex logs
+    text: Signature detection with daily rule updates
   D:
   - type: paragraph
     text: Hybrid signature-and-anomaly detection
@@ -41,11 +41,10 @@ option_evidence:
     criticality.'
   B: 'Defeated: anomaly-based detection alone suits consistent traffic or novel threats on a limited budget;
     the stem stresses criticality.'
-  C: 'Defeated: a weekly manual review is not an automated detection approach and would find problems
-    late.'
+  C: Daily updates improve coverage of known patterns without adding anomaly detection.
   D: 'Supported: the annex network is described as the most critical service, and high criticality points
     to hybrid detection.'
-misconception_tags: [single-method-suffices, manual-review-is-detection, volume-rule-misapplied]
+misconception_tags: [volume-rule-misapplied, budget-rule-misapplied, updates-as-second-method]
 explanation:
 - type: paragraph
   text: D is correct. Hybrid detection combines signature-based and anomaly-based methods. It is the likely
@@ -53,8 +52,8 @@ explanation:
     drawbacks are higher cost and more alerts, which a critical service justifies.
 - type: paragraph
   text: Signature-based detection alone is favored by high traffic volume, and anomaly-based detection
-    alone by consistent traffic or by likely novel attacks when hybrid costs too much. A weekly manual
-    review is not an automated detection method.
+    alone by consistent traffic or by likely novel attacks when hybrid costs too much. Daily rule updates
+    keep signatures current but do not add a second way of spotting unusual activity.
 difficulty: easy
 est_seconds: 45
 calibration_anchor: none
