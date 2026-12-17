@@ -15,47 +15,43 @@ stimulus:
   ref: exam-1-s02
 stem:
 - type: paragraph
-  text: Row 9 announces a controlled test. What will happen to wireless devices in the commuter dispatch
-    office while the test emitter runs?
+  text: In the commuter dispatch office, a tablet sends reports to the wireless access point
+    and receives schedules from it. A desktop sends print jobs over a separate cable. Which
+    transfers will the test in row 9 interrupt?
 options:
   A:
   - type: paragraph
-    text: They join a lookalike network that the emitter advertises.
+    text: Reports, while schedules and print jobs get through
   B:
   - type: paragraph
-    text: Their traffic is captured and its contents read by the emitter.
+    text: Schedules, while reports and print jobs get through
   C:
   - type: paragraph
-    text: They cannot reach the access point, so service is down.
+    text: Reports and schedules, while print jobs get through
   D:
   - type: paragraph
-    text: They stay connected, but their data is altered before it arrives.
+    text: Reports, schedules and print jobs throughout the test
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Row 9 describes a strong signal on the zone's frequencies, not a broadcast of a network name that
-    resembles Elmloop's.
-  B: Flooding the frequencies with interference blocks traffic; nothing in row 9 describes capturing or
-    decrypting it.
-  C: Row 9 says the emitter floods the zone's wireless frequencies with a strong signal, which keeps traffic
-    between devices and the access point from getting through.
-  D: Strong interference stops traffic rather than letting it through in altered form; row 9 gives no
-    sign of tampering with data.
+  A: The schedules use the same wireless link as the reports, in the opposite direction.
+  B: The reports also travel on the frequencies the emitter floods.
+  C: The emitter interferes with both directions of the tablet's wireless link. The print jobs
+    use a separate cable.
+  D: The emitter targets the wireless frequencies, which the desktop's cable connection does
+    not use.
 misconception_tags:
-- jamming-confused-with-evil-twin
-- availability-attack-read-as-confidentiality
-- interference-confused-with-data-tampering
+- interference-affects-sender-alone
+- interference-affects-receiver-alone
+- wireless-outage-extends-to-cable
 explanation:
 - type: paragraph
-  text: 'C is correct. Row 9 describes jamming conditions: strong electromagnetic interference tuned to
-    the network''s frequencies. Jamming is a wireless denial of service, because legitimate traffic between
-    devices and the access point cannot get through, so the zone loses wireless service for the five minutes.'
-- type: paragraph
-  text: A describes an evil twin, which advertises a lookalike network name. B and D describe threats
-    to confidentiality and integrity; an emitter that drowns the frequencies in noise blocks traffic instead
-    of reading or changing it.
+  text: The emitter floods the frequencies used by the access point. This is jamming.
+    It prevents messages from getting through in either direction. The tablet cannot send
+    its reports or receive schedules during the test. The desktop can still print because
+    the cable carries the print jobs independently of the wireless link.
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none
@@ -70,6 +66,6 @@ artifacts:
 - log
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.radio-test
 bank: exam

@@ -8,16 +8,18 @@ blocks:
   title: Rehearsal account
   body:
   - type: paragraph
-    text: An outsider already knew a teacher's password. The teacher gave the outsider the current
-      sign-in code for a pending request the teacher had not made.
+    text: An outsider knew a teacher's password and tried to sign in as the teacher to
+      the rehearsal calendar and the music library. Each service sent a separate sign-in
+      code. The teacher shared the current calendar code with the outsider.
 - type: excerpt
   title: Policy trial
   body:
   - type: paragraph
-    text: A password used to be enough. Now each new login also requires a fresh code from a
-      staff phone. The change leaves existing sessions open. In a test, an outsider knows the
-      password and has an open session from before the change. A previously shared code has
-      expired.
+    text: In a separate test at 11:50, a teacher opened session 16 and an outsider with
+      the password opened session 19. At 12:00 the service added phone approval to the
+      password requirement for new logins. At 12:01 it issued a two-minute code for
+      the outsider's tablet login. The teacher shared it. At 12:04 the service closed
+      session 16 and accepted an edit from session 19.
 - type: excerpt
   title: Call review
   body:

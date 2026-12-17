@@ -15,39 +15,39 @@ stimulus:
   ref: exam-3-s02
 stem:
 - type: paragraph
-  text: What risk did disclosing the code add to the pending request?
+  text: In the rehearsal account incident, what did sharing the code enable the outsider to do?
 options:
   A:
   - type: paragraph
-    text: The outsider could redirect future codes to a different phone.
+    text: Complete the sign-in to the music library as the teacher
   B:
   - type: paragraph
-    text: The outsider could use the code to open unrelated teaching accounts.
+    text: Reset the teacher's password for the rehearsal calendar
   C:
   - type: paragraph
-    text: The outsider could finish the pending login in the teacher's name.
+    text: Complete the sign-in to the rehearsal calendar as the teacher
   D:
   - type: paragraph
-    text: The outsider could replace the teacher's password by reading the code.
+    text: Complete both sign-ins as the teacher with the shared code
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The teacher disclosed a code for a pending request, with no change to its delivery destination.
-  B: The code concerns the teacher's pending request at this service.
-  C: The outsider knew the password and now had the live code for this sign-in.
-  D: The code confirms a login and the report describes no password change.
+  A: The music library sent a separate code that the teacher did not share.
+  B: The calendar issued a code for a pending login. A password reset is a different request.
+  C: The outsider had the password and now had the current code for the calendar sign-in.
+  D: The two services issued separate codes, so the calendar code cannot complete both requests.
 misconception_tags:
-- code-changes-delivery
-- general-account-access
+- wrong-service
 - login-code-as-reset
+- code-valid-across-services
 explanation:
 - type: paragraph
-  text: The outsider already had the password. Sharing the current code could let that person
-    finish signing in as the teacher. A one-time code belongs to that request. Disclosing it
-    does not itself change the destination of future codes, grant access to other accounts or
-    replace a password.
+  text: The outsider already knew the password. The current calendar code could let the
+    outsider finish signing in to the calendar as the teacher. The library issued its own
+    code, so its login still lacks approval. The calendar code authorizes a sign-in and
+    gives no permission to reset the password.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none
@@ -61,6 +61,6 @@ scenario: highreed-approval
 artifacts:
 - excerpt
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: policy.disclosed-code
 bank: exam

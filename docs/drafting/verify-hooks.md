@@ -82,6 +82,8 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers and how many can change departures |
 | `logs.notice-origin` | a publication time and a notice journal | the account, time and submission that supplied the exact published revision |
 | `logs.visitor-route` | a named coat and a timeline of badge scans, camera sightings and interviews | the entry, two rooms in order and exit seen for that coat |
+| `logs.radio-evidence` | two controller report times, zone counts and the status of a frequency scan | the zone with no connected devices at both times and the need for a scan |
+| `logs.radio-test` | a test notice, two wireless transfers and a separate wired transfer | the two transfers using the affected frequencies |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
 | `keys.midpoint-length` | a [classroom midpoint estimate](../../tests/test_verify_midpoint.py) gives half a binary keyspace as a positive power of two, with distinct lengths in bits as options | the bit length whose keyspace is twice the printed count |
@@ -90,6 +92,10 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
 | `policy.guard-coverage` | entrance and inspection requirements for two guards | the post and patrol that cover each location in person at the required times |
 | `policy.wireless-profile` | replacement settings listing beacon broadcasts and protection by profile | the profile with broadcasts off and WPA3 protection |
+| `policy.profile-comparison` | two candidate profiles from the wireless inventory | the less discoverable profile with an accurate comparison of frame protection |
+| `policy.disclosed-code` | two services with separate sign-in codes, one shared | the pending sign-in for the service that sent the disclosed code |
+| `policy.login-trial` | two earlier sessions, a new approval requirement, a code lifetime and subsequent activity | the outcome of a new login and whether the outsider's earlier session still works |
+| `policy.reference-type` | an order policy with separate form and import checks | an accepted reference containing a letter where a whole number is required |
 | `policy.network-lookalike` | the confirmed staff radio and name, plus a single survey of broadcasts | the radio advertising a near copy of that name under the restricted convention below |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
@@ -114,6 +120,32 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
 
+### Shared controller log
+
+Use the [synthetic controller examples](../../tests/test_verify_radio.py) for the wording.
+Map three zone identifiers to distinct names. Give one dated log with paired five-minute
+summaries for two zones, then a test notice for the third. Keep the model review separate.
+
+- For `logs.radio-evidence`, state that no frequency scan ran that day. Each device total
+  must be positive and equal the connected and failed counts combined. Ask about two
+  different report times. Repeating the observation cannot establish the cause.
+- For `logs.radio-test`, name the notice row and site. Name distinct transfers in each
+  direction on the wireless link and one over a cable. Each choice accounts for all three.
+
+### Shared account bulletin and order policy
+
+Use the [synthetic excerpts](../../tests/test_verify_set3.py) for the wording. Each recipe
+reads one titled paragraph independently of the other excerpts.
+
+- For `policy.disclosed-code`, identify two services by two-word names with different
+  final words. Identify the shared sign-in code by that last word.
+- For `policy.login-trial`, use one day and a two-minute code. At the time of submission,
+  show one earlier session closing and an accepted edit from the other. Avoid testing the
+  minute of expiry because the printed times omit seconds.
+- For `policy.reference-type`, assign the full digit check to one path and the first
+  and last digit checks to the other. Use letters and digits in the choices. A whole
+  number beyond the page limit still has the required type.
+
 ### Shared file, camera and wireless exhibits
 
 Use the [synthetic questions and exhibits](../../tests/test_verify_set3.py) as wording templates. Each recipe expects one paragraph per stem and per choice. The examples vary the names, prices, numbers, order and correct responses independently of the exam records.
@@ -126,9 +158,10 @@ Use the [synthetic questions and exhibits](../../tests/test_verify_set3.py) as w
 
 **Camera records.** For `logs.visitor-route`, use one host and date with consecutively numbered rows in strictly increasing time order. Each of two distinct coats enters through a scanned door, appears in both rooms and leaves through a recorded door. The recipe reads the coat from the question and follows its camera events. The interviews identify badge holders by door. Judging their awareness and explaining a physical safeguard remain separate tasks.
 
-**Wireless inventory.** Separate observed radios, proposed profiles and the scanner report into three tables. Use distinct positive numbers within each of the first two tables. Offer each relevant number once.
+**Wireless inventory.** Separate observed radios, proposed profiles and the scanner report into three tables. Use distinct positive numbers within each of the first two tables. Offer each relevant number once for single-profile selection and radio identification.
 
 - For `policy.wireless-profile`, repeat each profile’s actual beacon setting in its option. Use `Yes` or `No` in the table and choose among `WPA3`, `WEP` and `Original WPA`. Exactly one profile must meet both goals.
+- For `policy.profile-comparison`, name two profiles with different beacon settings. The one with broadcasts off uses WPA3. Each option names one candidate and claims equal or stronger protection compared with the other. Hold encryption constant to test what changing the beacon setting does.
 - For `policy.network-lookalike`, use a capitalized word and two digits separated by a space. Confirm the genuine transmitter independently in the exhibit. This recipe supports a single adjacent swap in a second name. Distinct unrelated words must share no two-letter sequence with the staff word, ignoring case. Repeated names, multiple swaps on different radios and other potentially similar spellings require review. This narrow convention checks the spelling evidence. It cannot establish malicious intent.
 
 ### Host policies and sign-in history
