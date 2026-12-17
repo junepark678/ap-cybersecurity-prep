@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-4-q01
+exam: exam-4
+number: 1
+set_id: null
+unit: "1"
+topic: "1.5"
+lo: 1.5.B
+ek: [1.5.B.3]
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: log
+      caption: "Export monitor in alert mode"
+      rows:
+        - n: 1
+          text: "Oct 20 09:13:00 atlas-pc export: Transfer started"
+        - n: 2
+          text: "Oct 20 09:14:00 atlas-pc monitor: AI flagged transfer and alerted staff"
+        - n: 3
+          text: "Oct 20 09:18:00 atlas-pc export: Analyst paused transfer"
+        - n: 4
+          text: "Oct 20 09:19:00 atlas-pc monitor: AI proposes automatic pause at detection, no alert"
+stem:
+  - type: paragraph
+    text: >-
+      An analyst wants faster intervention without losing staff notifications. If the
+      monitor flags the transfer at the same time, which assessment best describes the
+      effect of the AI proposal?
+options:
+  A:
+    - type: paragraph
+      text: "The transfer stops at its start and staff keep the alert."
+  B:
+    - type: paragraph
+      text: "The wait for staff action remains and staff lose the alert."
+  C:
+    - type: paragraph
+      text: "The wait after detection ends and staff lose the alert."
+  D:
+    - type: paragraph
+      text: "The wait after detection ends and staff keep the alert."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: >-
+    A pause on detection removes the analyst delay, but row 4 explicitly drops the
+    alert that this choice assumes would continue.
+option_evidence:
+  A: "The transfer starts a minute before detection, and row 4 would turn off the alert."
+  B: "Pausing on detection removes the need to wait for the analyst’s action in row 3."
+  C: "Action at the flag removes the four-minute wait, while the proposal in row 4 eliminates notice."
+  D: "The proposal calls for no alerts even though the current monitor sends one."
+misconception_tags:
+  - detection-equals-transfer-start
+  - automatic-pause-needs-manual-action
+  - automatic-action-implies-notice
+explanation:
+  - type: paragraph
+    text: >-
+      The transfer began at 09:13. The monitor flagged it at 09:14, so a pause on
+      detection would still let the transfer run for a minute. It would remove the
+      four-minute wait for the analyst to act at 09:18. The proposal also turns off
+      alerts. That meets the speed goal but leaves staff without the required notice.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: automatic-response-delay
+  evidence_kind: alert-detail
+  direction: consequence
+scenario: atlas-export-alert
+artifacts: [log]
+verification: {kind: none, hook: none}
+bank: exam

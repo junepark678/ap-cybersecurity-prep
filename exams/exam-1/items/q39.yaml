@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-1-q39
+exam: exam-1
+number: 39
+set_id: null
+unit: "1"
+topic: "1.5"
+lo: 1.5.A
+ek: [1.5.A.1]
+skill_category: 2
+skill: 2.C
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: paragraph
+      text: >-
+        At Barrowmere Archives, staff must enter the catalog before they can open
+        a deed. Assistants need access to public deeds. Archivists need access
+        to both types of deeds and are the sole authorized readers of sealed
+        deeds. Each person holds one role.
+    - type: table
+      caption: "Roles granted each permission"
+      columns: ["Permission", "Current setting", "AI proposal"]
+      rows:
+        - ["Enter catalog", "Both roles", "Archivists"]
+        - ["Open public deeds", "Both roles", "Both roles"]
+        - ["Open sealed deeds", "Both roles", "Archivists"]
+stem:
+  - type: paragraph
+    text: >-
+      Which response to the AI proposal best protects sealed deeds while preserving
+      required access?
+options:
+  A:
+    - type: paragraph
+      text: "Have a security technician approve the proposal because both roles retain the public deed permission."
+  B:
+    - type: paragraph
+      text: "Apply the proposal and then have a security technician restore catalog entry for assistants."
+  C:
+    - type: paragraph
+      text: "Have a security technician retain catalog entry for both roles and approve the other settings."
+  D:
+    - type: paragraph
+      text: "Have a security technician reject the proposal and preserve both roles’ current permissions."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    Restoring entry would eventually repair the access loss, but applying the
+    unreviewed settings first interrupts authorized work.
+option_evidence:
+  A: "The public deed setting is useless to assistants if they cannot enter the catalog."
+  B: "Applying the proposal before the technician checks it cuts off assistants until the repair."
+  C: "Retaining entry lets assistants reach public deeds and leaves the proposed restriction on sealed deeds in place."
+  D: "Keeping the existing settings leaves assistants able to enter the catalog and open sealed deeds."
+misconception_tags:
+  - ignore-prerequisite-permission
+  - defer-human-check-until-deployment
+  - preserve-excess-permissions-for-continuity
+explanation:
+  - type: paragraph
+    text: >-
+      A security technician should check the AI settings before they take effect.
+      Assistants need two permissions to read public deeds. The proposal keeps their
+      right to open those deeds but takes away catalog entry. Keeping entry for both
+      roles and restricting sealed deeds to archivists meets both requirements.
+      Restoring entry after deployment would leave a gap in service. Leaving the
+      current settings in place would still expose sealed deeds to assistants.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: proposed-access-restriction
+  evidence_kind: config-setting
+  direction: remedy
+scenario: deed-catalog-access
+artifacts: [table]
+verification: {kind: none, hook: none}
+bank: exam

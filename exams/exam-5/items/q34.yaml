@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-5-q34
+exam: exam-5
+number: 34
+set_id: null
+unit: "1"
+topic: "1.3"
+lo: 1.3.A
+ek: [1.3.A.2]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      An investigator is looking for evidence that an adversary acted out of
+      vengeance. Which statement by the adversary expresses that motive?
+options:
+  A:
+    - type: paragraph
+      text: "“I wanted people to know what I was capable of doing.”"
+  B:
+    - type: paragraph
+      text: "“I wanted people to support a cause I believe in.”"
+  C:
+    - type: paragraph
+      text: "“I wanted to change the outcome of a local election.”"
+  D:
+    - type: paragraph
+      text: "“I wanted to get even for what they had done to me.”"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Wanting others to notice an ability expresses a desire for recognition."
+  B: "Seeking support for a cause expresses dedication to it."
+  C: "Seeking a particular election result expresses a political motive."
+  D: "The wish to get even for past treatment expresses revenge."
+misconception_tags:
+  - recognition-as-vengeance
+  - dedication-as-vengeance
+  - political-goal-as-vengeance
+explanation:
+  - type: paragraph
+    text: >-
+      Getting even for a past wrong expresses vengeance. Wanting others to notice an
+      ability expresses a wish for recognition. Seeking support for a cause shows
+      dedication to that cause, and wanting to change an election result expresses a
+      political goal.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: adversary-motivation
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: motive-statement
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

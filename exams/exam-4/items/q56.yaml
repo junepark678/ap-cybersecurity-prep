@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q56
+exam: exam-4
+number: 56
+set_id: null
+unit: "1"
+topic: "1.1"
+lo: 1.1.B
+ek: [1.1.B.3]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A caller says that a link will expire in seconds and urges a worker to open it.
+      How can the countdown increase the chance that the worker follows an unsafe
+      link?
+options:
+  A:
+    - type: paragraph
+      text: "It makes the caller appear to have authority over the worker."
+  B:
+    - type: paragraph
+      text: "It suggests that coworkers have already accepted the request."
+  C:
+    - type: paragraph
+      text: "It leaves little time to consider whether the request is safe."
+  D:
+    - type: paragraph
+      text: "It makes the caller seem familiar from an earlier conversation."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A time limit says nothing about the caller’s role or power over the worker."
+  B: "The caller gives no information about anyone else’s response."
+  C: "A deadline of seconds encourages the worker to act before assessing the request."
+  D: "The countdown gives the worker no reason to recognize the caller."
+misconception_tags:
+  - time-limit-confers-authority
+  - urgency-implies-peer-agreement
+  - urgency-implies-familiarity
+explanation:
+  - type: paragraph
+    text: >-
+      A countdown encourages a quick reaction. The worker may open the link before
+      considering whether the request makes sense or the link is safe. The time limit
+      gives no evidence that the caller has authority, that coworkers have agreed or
+      that the worker knows the caller.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: compressed-deliberation
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: countdown-prompt
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam
