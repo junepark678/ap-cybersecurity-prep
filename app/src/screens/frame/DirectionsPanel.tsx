@@ -8,6 +8,8 @@ import { t, text } from '../../text/catalogue';
 import { directionsScope, isDirectionsChord, shortcutPlatform } from './directions';
 import './Directions.css';
 
+const modalOpen = () => Boolean(document.querySelector('[aria-modal="true"]'));
+
 export interface DirectionsPanelProps {
   section: SectionId;
   title: string;
@@ -40,9 +42,9 @@ export function DirectionsPanel({ section, title, exam, blocks, onClose }: Direc
       panel.style.setProperty('--directions-caret-x', `${anchor.left + anchor.width / 2 - own.left}px`);
     };
     place();
-    body.current?.focus({ preventScroll: true });
+    if (!modalOpen()) body.current?.focus({ preventScroll: true });
     const onKeyDown = (event: KeyboardEvent) => {
-      if (document.querySelector('.Dialog:not(.Dialog--inline)')) return;
+      if (modalOpen()) return;
       if (isKey(event, 'Escape')) { event.preventDefault(); event.stopPropagation(); close.current(); return; }
       if (!isKey(event, 'Tab')) return;
       const items = focusables(scope);
@@ -52,7 +54,9 @@ export function DirectionsPanel({ section, title, exam, blocks, onClose }: Direc
       if (event.shiftKey && (outside || active === items[0])) { event.preventDefault(); items[items.length - 1].focus(); }
       else if (!event.shiftKey && (outside || active === items[items.length - 1])) { event.preventDefault(); items[0].focus(); }
     };
-    const onFocusIn = (event: FocusEvent) => { if (!scope.contains(event.target as Node)) body.current?.focus({ preventScroll: true }); };
+    const onFocusIn = (event: FocusEvent) => {
+      if (!modalOpen() && !scope.contains(event.target as Node)) body.current?.focus({ preventScroll: true });
+    };
     document.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('focusin', onFocusIn);
     window.addEventListener('resize', place);
@@ -60,7 +64,7 @@ export function DirectionsPanel({ section, title, exam, blocks, onClose }: Direc
       document.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('focusin', onFocusIn);
       window.removeEventListener('resize', place);
-      if (toggle?.isConnected) toggle.focus({ preventScroll: true });
+      if (toggle?.isConnected && !modalOpen()) toggle.focus();
     };
   }, []);
   const label = t('directionsPanel', { section: title });
@@ -94,7 +98,7 @@ export function useDirections(section: SectionId | null) {
     if (!section) return undefined;
     const platform = shortcutPlatform(navigator.platform);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!isDirectionsChord(event, platform) || document.querySelector('.Dialog:not(.Dialog--inline)')) return;
+      if (!isDirectionsChord(event, platform) || modalOpen()) return;
       event.preventDefault();
       event.stopPropagation();
       setOpen(value => !value);

@@ -35,6 +35,7 @@ export interface IntroModel {
   title: string;
   /** "Time for this section: 80:00" from the engine's full allowance (DEC-22), or the untimed line. */
   time: string;
+  timed: boolean;
   exam: string;
   directions: readonly ContentBlock[];
 }
@@ -46,6 +47,7 @@ export function introModel(state: EngineState, pack: QuestionPackage): IntroMode
   const seconds = attempt.sections.I.remainingSeconds;
   return {
     section: 'I', title: text.sectionI, exam: pack.exam, directions: sectionDirections(pack, 'I'),
+    timed: seconds !== null,
     time: seconds === null ? text.introUntimed : t('introTime', { time: formatClock(seconds) }),
   };
 }

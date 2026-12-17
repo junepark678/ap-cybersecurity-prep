@@ -19,7 +19,7 @@ export function SectionIntro({ model, onStart }: { model: IntroModel; onStart: (
       <h1 class="SectionIntro__title" id={INTRO_TITLE}>{model.title}</h1>
       <p class="SectionIntro__time">{model.time}</p>
       <Blocks blocks={model.directions} scope={directionsScope('intro', model.section)} exam={model.exam} variant="directions" class="Directions__blocks" />
-      <p class="SectionIntro__note">{text.introClockNote}</p>
+      {model.timed && <p class="SectionIntro__note">{text.introClockNote}</p>}
       <div class="SectionIntro__actions">
         <Pill variant="primary" size="nav" onClick={onStart}>{text.introStart}</Pill>
       </div>

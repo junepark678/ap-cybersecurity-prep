@@ -68,7 +68,7 @@ describe('the Section I intro (S2, DEC-20)', () => {
     h.setup();
     expect(introModel(h.engine.getState(), full.pack)).toEqual({
       section: 'I', title: text.sectionI, exam: full.pack.exam, directions: full.pack.section1.directions,
-      time: `Time for this section: ${full.pack.section1.minutes}:00`,
+      timed: true, time: `Time for this section: ${full.pack.section1.minutes}:00`,
     });
     h.send({ type: 'beginSection' });
     expect(introModel(h.engine.getState(), full.pack)).toBeNull();
@@ -77,7 +77,9 @@ describe('the Section I intro (S2, DEC-20)', () => {
   it('reads untimed and extended allowances from the engine', () => {
     const untimed = harness();
     untimed.setup({ ...practice, timing: 'untimed' });
-    expect(introModel(untimed.engine.getState(), full.pack)!.time).toBe(text.introUntimed);
+    const model = introModel(untimed.engine.getState(), full.pack)!;
+    expect(model.time).toBe(text.introUntimed);
+    expect(words(SectionIntro({ model, onStart: () => {} }))).not.toContain(text.introClockNote);
     const extended = harness();
     extended.setup({ ...practice, timing: 'extended', extendedMinutes: { I: 135, II: 90 } });
     expect(introModel(extended.engine.getState(), full.pack)!.time).toBe('Time for this section: 135:00');

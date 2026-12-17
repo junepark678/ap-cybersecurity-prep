@@ -249,6 +249,40 @@ test('the panel opens and closes by click, its shortcut, Close, Escape and the s
   });
 });
 
+test('Directions yields focus and Escape to an active modal', async ({ page, appUrl }) => {
+  await open(page, appUrl, 'I');
+  const d = ui(page);
+  await d.toggle.click();
+  await expectOpen(page);
+  await page.evaluate(() => {
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.tabIndex = -1;
+    document.body.append(dialog);
+    dialog.focus();
+  });
+  const modal = page.locator('[aria-modal="true"]');
+  await expect(modal).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(d.text).toBeVisible();
+  await modal.evaluate(node => node.remove());
+  await d.content.evaluate(node => (node as HTMLElement).focus());
+  await expect(d.text).toBeFocused();
+});
+
+test('keyboard close brings the toggle back into the small viewport', async ({ page, appUrl }) => {
+  await open(page, appUrl, 'I', { width: 640, height: 384 });
+  const d = ui(page);
+  await d.toggle.click();
+  await expectOpen(page);
+  await page.keyboard.press('Tab');
+  await expect(d.close).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(d.toggle).toBeFocused();
+  await expect(d.toggle).toBeInViewport({ ratio: 1 });
+});
+
 test('focus is held in the header while the panel is open', { tag: ['@DEC-21', '@UI-DIR-07', '@DEC-10'] }, async ({ page, appUrl }) => {
   await open(page, appUrl, 'I');
   const d = ui(page);
