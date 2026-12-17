@@ -4,142 +4,200 @@ title: Stockroom database host at Tallyfern Supply
 device: stockroom-database-host
 sources:
 - id: S1
-  title: Stock application and host policy for tally-bay
+  title: Stockroom operations on tally-bay
   kind: table
   blocks:
   - type: paragraph
-    text: Tallyfern Supply, a parts wholesaler, keeps its stock application and stock database on the host tally-bay in the component cage. The policy below applies to that host.
+    text: >-
+      On November 1, Tallyfern Supply retired the parts counter configuration of tally-bay.
+      Staff moved the host to the component cage and replaced its services and firewall rules.
+      It now runs the stockroom database and the application that staff use to look up parts.
+      All six sources concern this new installation. Times are local.
   - type: table
-    caption: Policy rows for tally-bay and the stock application.
+    caption: Operating requirements for the December stock count
     row_numbers: true
-    columns:
-    - Area
-    - Requirement
+    columns: [Area, Requirement]
     rows:
-    - - Host
-      - tally-bay (10.55.2.10) runs the stock application on TCP port 8443 and holds the stock database.
-    - - Part number field
-      - A part number is two capital letters, one hyphen and five digits, such as TF-20418. The application rejects any other value before it builds a database query.
-    - - Application database login
-      - The application reaches the stock database through one login. That login may read stock rows and change the quantity column. It cannot delete rows, change prices or read the supplier and price tables.
+    - - Daily count
+      - >-
+        Staff compare the quantities on screen with parts on the shelves. The count team
+        records discrepancies on a separate worksheet. Saving the worksheet does not change a
+        quantity in the live database. A stock lead checks each report before making a correction.
+    - - Part number
+      - >-
+        A lookup takes two capital letters, one hyphen and exactly five digits, in that order.
+        Leading zeros count. The application rejects the whole entry if it fails this check.
+        Only accepted entries go into a database query.
+    - - Database login
+      - >-
+        All stock application requests use one database login. Its only rights are to read
+        part numbers and quantities and to update quantities on existing stock rows. Prices
+        and supplier records are in separate tables that this login cannot access.
     - - Job profiles
-      - 'Each application account is assigned one job profile, and the application grants operations to profiles rather than to individual accounts. Counter clerk: look up parts and record sales. Stock lead: also change quantities and add parts. Auditor: look up parts and view the change history.'
-    - - Profile assignments
-      - 'Counter clerk: ejin, oglen, stockclerk, shifttech. Stock lead: reames. Auditor: dneal.'
-    - - Connections to the application
-      - Parts counter terminals (10.55.3.0/24) must reach the application on TCP port 8443. From Dec 15, the packing station terminal fern-dock (10.55.4.21) must reach it too. The label printers at the packing station (10.55.4.40 to 10.55.4.49) must not.
-    - - Count sheet counts.csv
-      - Members of the stock group must be able to read and change counts.csv. Every other staff account may read counts.csv but may not change it. The owner keeps its current rights.
+      - >-
+        The application assigns operations to job profiles. A counter clerk can look up parts.
+        A stock lead can also correct quantities. An auditor can look up parts and export
+        the displayed part numbers and quantities. These are the complete sets of operations.
+    - - Assignments
+      - >-
+        Each user gets the operations of one assigned profile. For example, stockclerk
+        is a counter clerk, floorlead is a stock lead and bayops is an auditor.
+        A transfer changes the profile assignment without changing the account name.
+    - - Application service
+      - >-
+        Counter terminals in 10.55.13.0/24 use TCP port 8443 on tally-bay (10.55.2.10).
+        Starting December 15, one packing station terminal, 10.55.4.21, also needs that
+        service. No other device gains access. In particular, the label printers at
+        10.55.4.40 through 10.55.4.49 must stay out of the application.
+    - - Order worksheet
+      - >-
+        The stock group must be able to read and edit orders.csv to flag orders affected
+        by discrepancies. The owner keeps the existing rights on this file. Anyone who
+        is neither the owner nor a stock group member must have no access. No one needs
+        to execute the worksheet.
 - id: S2
-  title: Stock application validation events on tally-bay
+  title: Part number checks on tally-bay
   kind: log
   blocks:
   - type: log
-    caption: Part number lookups on Dec 14. Each value appears between square brackets exactly as it was typed.
+    caption: >-
+      The application logs each stock database lookup request as it checks the part
+      number. Brackets enclose field contents. The log shows any text following a
+      complete number in a separate suffix field. In that field it spells out
+      punctuation marks by name.
     rows:
     - n: 1
-      text: 'Dec 14 09:58:02 tally-bay stockapp[2207]: lookup accepted field=part_no value=[TF-20418] user=stockclerk src=10.55.3.14'
+      text: 'Dec 14 09:58:02 tally-bay stockapp[2207]: lookup accepted part=[TF-20418] user=stockclerk src=10.55.13.14'
     - n: 2
-      text: 'Dec 14 10:03:15 tally-bay stockapp[2207]: lookup rejected field=part_no value=[TF-2O418] reason=format user=stockclerk src=10.55.3.14'
+      text: 'Dec 14 10:03:15 tally-bay stockapp[2207]: lookup rejected part=[TF-2K418] reason=format user=stockclerk src=10.55.13.14'
     - n: 3
-      text: 'Dec 14 10:41:07 tally-bay stockapp[2207]: lookup rejected field=part_no value=[TF-20418''] reason=format user=shifttech src=10.55.3.27'
+      text: 'Dec 14 10:41:07 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[single quote] reason=format user=bayops src=10.55.13.27'
     - n: 4
-      text: 'Dec 14 10:42:31 tally-bay stockapp[2207]: lookup rejected field=part_no value=[TF-20418''--] reason=format user=shifttech src=10.55.3.27'
+      text: 'Dec 14 10:42:31 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[two hyphens] reason=format user=bayops src=10.55.13.27'
     - n: 5
-      text: 'Dec 14 10:45:54 tally-bay stockapp[2207]: lookup rejected field=part_no value=[TF-20418" FROM] reason=format user=shifttech src=10.55.3.27'
+      text: 'Dec 14 10:45:54 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[FROM] reason=format user=bayops src=10.55.13.27'
     - n: 6
-      text: 'Dec 14 10:49:12 tally-bay stockapp[2207]: lookup rejected field=part_no value=[TF-20418'' WHERE] reason=format user=shifttech src=10.55.3.27'
+      text: 'Dec 14 10:49:12 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[WHERE] reason=format user=bayops src=10.55.13.27'
     - n: 7
-      text: 'Dec 14 10:55:40 tally-bay stockapp[2207]: lookup accepted field=part_no value=[TF-31007] user=ejin src=10.55.3.19'
+      text: 'Dec 14 10:50:26 tally-bay stockapp[2207]: lookup accepted part=[TF-31007] user=floorlead src=10.55.13.19'
+    - n: 8
+      text: 'Dec 14 10:51:44 tally-bay stockapp[2207]: lookup accepted part=[TF-20418] user=stockclerk src=10.55.13.14'
+    - n: 9
+      text: 'Dec 14 10:53:12 tally-bay stockapp[2207]: lookup rejected part=[TF-9072] reason=format user=floorlead src=10.55.13.19'
+    - n: 10
+      text: 'Dec 14 10:53:29 tally-bay stockapp[2207]: lookup accepted part=[TF-09072] user=floorlead src=10.55.13.19'
+    - n: 11
+      text: 'Dec 14 10:55:40 tally-bay stockapp[2207]: lookup accepted part=[IN-09072] user=stockclerk src=10.55.13.14'
 - id: S3
-  title: Sign-in verifier incident findings and salt comparison
+  title: Findings from the staff sign-in investigation
   kind: table
   blocks:
   - type: table
-    caption: Confirmed findings for the copy of tally-bay's staff sign-in verifier file and its replacement.
+    caption: >-
+      Investigators distinguished the records taken from tally-bay from material the
+      intruder already had. The dates below refer to the same year. The report omits
+      passwords and full digest values.
     row_numbers: true
-    columns:
-    - Finding
-    - Detail
+    columns: [Record, Confirmed finding]
     rows:
-    - - Exposed copy
-      - On Dec 9, a copy of tally-bay's staff sign-in verifier file, dated Nov 30, was found on an unmanaged laptop at the packing station.
-    - - Accounts in the copy
-      - reames, ejin, dneal, oglen, lperri, sirie, tnovik, byu
-    - - Stored form in the copy
-      - One SHA-256 digest of each account's password. No salt was used.
-    - - Lookup file on the laptop
-      - A file created on Nov 21, before the copy existed, holding password and digest pairs sorted by digest value.
-    - - Passwords recovered
-      - reames, dneal, oglen, sirie and byu. Each was found by looking up the account's digest in the row 4 file. No candidate passwords were hashed after the copy was taken. The digests for ejin, lperri and tnovik were not in that file, and their passwords were not recovered.
-    - - Sign-in records, Nov 30 to Dec 9
-      - No failed sign-ins for any account in row 2.
-    - - Shared password
-      - The recovered passwords show that dneal and sirie used the same password, and their digests in the copy are identical.
-    - - Replacement store, from Dec 10
-      - Each account receives its own random salt. The store keeps the salt beside a SHA-256 digest of the salt and the password together. Salt for dneal begins 3f9c01a7; salt for sirie begins b2617e0d.
+    - - November 30 copy
+      - >-
+        An intruder copied the entire staff sign-in file from tally-bay on November 30.
+        Investigators found the copy on an unauthorized laptop on December 9. They
+        confirmed that the copy contained every entry in the file at the time of the theft.
+    - - Account roster
+      - >-
+        The file had eight entries, one for each active staff account. None of these
+        passwords changed between November 30 and December 9.
+        Two more staff accounts were first created on December 11.
+    - - Original storage
+      - >-
+        Each entry contained an account name and the SHA-256 digest of the password
+        alone. The old system used no salt. Staff used this file to authenticate
+        to tally-bay, independently of the application's database login.
+    - - November 21 file
+      - >-
+        A separate file on the laptop paired possible passwords with their SHA-256
+        digests, sorted by digest. Investigators confirmed that this file was complete
+        on November 21 and remained unchanged through December 9.
+    - - Recovery records
+      - >-
+        The intruder's records showed successful matches for five accounts. For each,
+        the intruder found the copied digest in the November 21 file and obtained the
+        corresponding password. The other three entries had no match in that file.
+    - - Incident timeline
+      - >-
+        On December 9, staff suspended access to the affected accounts and took the old
+        sign-in file out of service. They prepared a notice covering the incident.
+        The replacement system opened the following morning.
+    - - Comparison test
+      - >-
+        In a separate test, staff used one made-up password for two test accounts.
+        The original system gave the same digest for both. Neither test account was
+        in the stolen copy.
+    - - Replacement storage
+      - >-
+        The new system combines a random salt for each account with its password
+        and hashes the combination. It stores the salt alongside the resulting digest.
+        The two test accounts have salt prefixes 3f9c01a7 and b2617e0d. The rest
+        of each salt is omitted.
 - id: S4
-  title: Inventory file access classes on tally-bay
+  title: Inventory files on tally-bay
   kind: table
   blocks:
+  - type: paragraph
+    text: >-
+      Staff open the worksheet directly in /srv/stock under their own host accounts.
+      All staff can reach this directory. The files have no additional access rules,
+      and staff use ordinary account privileges. The directory also holds a list of
+      replacement parts for flour mills and a script for preparing joinery orders.
   - type: table
-    caption: Access by class for the files in /srv/stock, read from the listing below.
+    caption: >-
+      December 14 access review. The listing below supplies the owner, group and
+      permission bits. The last column comes from the host's separate group roster
+      and includes every member of each listed group.
     row_numbers: true
-    columns:
-    - File
-    - Owner (rights)
-    - Group (rights)
-    - Others (rights)
-    - Accounts in the group
+    columns: [File, Owner (rights), Group (rights), Others (rights), Group members]
     rows:
-    - - counts.csv
-      - floorlead (rw-)
-      - stock (r--)
-      - r--
-      - reames, dneal, ejin
-    - - orders.csv
-      - floorlead (rw-)
-      - stock (rw-)
-      - '---'
-      - reames, dneal, ejin
-    - - binmap.txt
-      - bayops (rw-)
-      - ops (r--)
-      - '---'
-      - bayops, reames
+    - [orders.csv, floorlead (rw-), stock (r--), '---', 'bayops, reames']
+    - [flour.txt, floorlead (rw-), stock (r--), r--, 'bayops, reames']
+    - [joinery.sh, bayops (rwx), stock (r-x), '---', 'bayops, reames']
   - type: code
     variant: terminal
     text: |-
-      -rw-r--r-- 1 floorlead stock 18240 Dec 11 16:05 counts.csv
-      -rw-rw---- 1 floorlead stock 9312 Dec 11 16:05 orders.csv
-      -rw-r----- 1 bayops ops 2210 Dec 2 08:40 binmap.txt
+      -rw-r----- 1 floorlead stock 18240 Dec 11 16:05 orders.csv
+      -rw-r--r-- 1 floorlead stock 9312 Dec 11 16:05 flour.txt
+      -rwxr-x--- 1 bayops stock 2210 Dec 2 08:40 joinery.sh
 - id: S5
-  title: tally-bay host firewall incoming service rules
+  title: Incoming firewall rules on tally-bay
   kind: table
   blocks:
+  - type: paragraph
+    text: >-
+      The host checks incoming packets in rule order. All fields in a row must match
+      for that rule to apply. ALL accepts any value in that column. Port means the
+      destination port. The range 10.55.13.0/24 covers 10.55.13.0 through 10.55.13.255.
+      The range 10.55.4.0/24 covers 10.55.4.0 through 10.55.4.255.
   - type: table
-    caption: Rules are checked in order, and the first rule that matches decides.
+    caption: Complete incoming rules in effect during the December 15 connection tests
     row_numbers: true
-    columns:
-    - Rule
-    - Action
-    - Source
-    - Destination
-    - Direction
-    - Port
-    - Protocol
+    columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
     rows:
-    - ['1', Allow, 10.55.3.0/24, 10.55.2.10, Inbound, '8443', TCP]
+    - ['1', Allow, 10.55.13.0/24, 10.55.2.10, Inbound, '8443', TCP]
     - ['2', Allow, 10.55.1.5, 10.55.2.10, Inbound, '22', TCP]
     - ['3', Allow, 10.55.4.0/24, 10.55.2.10, Inbound, ALL, ICMP]
     - ['4', Allow, 10.55.2.20, 10.55.2.10, Inbound, '5432', TCP]
     - ['5', Deny, ALL, 10.55.2.10, Inbound, ALL, ALL]
 - id: S6
-  title: Blocked connections to tally-bay
+  title: Blocked connections and comparison tests
   kind: log
   blocks:
   - type: log
-    caption: Connections the tally-bay host firewall blocked on Dec 15.
+    caption: >-
+      Staff tested the packing station terminal, two label printers and a parts
+      counter terminal. They also checked the management connection and a separate
+      database reporting service. Each line shows one incoming packet at tally-bay.
+      SRC and DST give the source and destination addresses. PORT is the destination port.
     rows:
     - n: 1
       text: 'Dec 15 08:02:11 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.4.21 DST=10.55.2.10 PROTO=TCP PORT=8443 SYN'
@@ -150,14 +208,28 @@ sources:
     - n: 4
       text: 'Dec 15 08:06:02 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.4.21 DST=10.55.2.10 PROTO=TCP PORT=8443 SYN'
     - n: 5
-      text: 'Dec 15 08:09:30 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.3.27 DST=10.55.2.10 PROTO=TCP PORT=22 SYN'
+      text: 'Dec 15 08:09:30 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.13.27 DST=10.55.2.10 PROTO=TCP PORT=22 SYN'
+    - n: 6
+      text: 'Dec 15 08:10:17 tally-bay kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.55.13.27 DST=10.55.2.10 PROTO=TCP PORT=8443 SYN'
+    - n: 7
+      text: 'Dec 15 08:12:04 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.4.45 DST=10.55.2.10 PROTO=TCP PORT=8443 SYN'
+    - n: 8
+      text: 'Dec 15 08:13:48 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.4.21 DST=10.55.2.10 PROTO=UDP PORT=8443'
+    - n: 9
+      text: 'Dec 15 08:14:03 tally-bay kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.55.1.5 DST=10.55.2.10 PROTO=TCP PORT=22 SYN'
+    - n: 10
+      text: 'Dec 15 08:16:19 tally-bay kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.55.2.20 DST=10.55.2.10 PROTO=TCP PORT=5432 SYN'
+    - n: 11
+      text: 'Dec 15 08:16:51 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.4.21 DST=10.55.2.10 PROTO=TCP PORT=5432 SYN'
 parts:
 - part: A
   sub: i
   verb: Determine
   prompt:
   - type: paragraph
-    text: Determine which attack the rejected values in S2 show being attempted against the stock application. Cite the S2 rows that support your answer.
+    text: >-
+      Determine which type of attack the pattern of rejected lookups under the bayops account in S2
+      most strongly suggests.
   points: 1
   skill: 3.D
   lo:
@@ -169,23 +241,37 @@ parts:
   - {source: S2, row: 6}
   model_response:
   - type: paragraph
-    text: S2 shows attempted SQL injection. In S2 rows 3 to 6, the part number field received a single quote, a double hyphen, a double quote and the capitalized SQL keywords FROM and WHERE. Those are query characters and keywords, not part number data.
+    text: >-
+      The pattern in S2 rows 3 through 6 suggests an attempted SQL injection.
   earn_rules:
   - id: a-i-attack
-    text: Determines that the activity is SQL injection (attempted or probing counts) and cites at least one of S2 rows 3 to 6 as holding a quote, a double hyphen or a SQL keyword in the part number field.
+    text: >-
+      Identifies SQL injection as the suspected attack, by name or by describing an attempt to
+      change a database query through the part number field.
     points: 1
   no_earn_rules:
-  - id: a-i-no-row
-    text: Names SQL injection but cites no supporting row, or cites only S2 row 2, whose value is a typing error.
+  - id: a-i-format-only
+    text: >-
+      Reports only invalid input or a possible typing mistake without identifying an attack.
   - id: a-i-wrong-attack
-    text: Names another attack, such as cross-site scripting, directory traversal, a buffer overflow or a password attack.
+    text: >-
+      Classifies the pattern as a different attack or claims the log proves a successful
+      compromise.
   earn_examples:
-  - SQL injection was being tried. S2 row 4 shows a quote and -- typed into the part number field.
-  - Someone was testing for SQL injection, because rows 5 and 6 of S2 put SQL words like FROM and WHERE into a part number.
+  - >-
+    SQL injection.
+  - >-
+    Someone appears to be trying to make part of the lookup text act as instructions in a
+    database query.
   no_earn_examples:
-  - SQL injection, because S2 row 2 was rejected.
-  - Cross-site scripting, because S2 rows 3 to 6 show odd characters in user input.
-  notes: Accept "attempted", "probing" or "testing for" SQL injection. Every value in rows 3 to 6 was rejected, so a response need not claim that a query ran.
+  - >-
+    The user probably mistyped a number.
+  - >-
+    This looks like cross-site scripting.
+  notes: >-
+    Score the classification alone from S2. Accept SQLi or equivalent wording. No marker or row
+    citation is required here. The pattern suggests an attempt. A lone rejection cannot establish
+    intent.
   fingerprint:
     task_shape: infer
     concept: sql-injection
@@ -199,36 +285,56 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: Using S1, identify two characters or words in the rejected values in S2 that do not fit the part number format and are not simple typing errors. Cite the S2 row for each.
+    text: >-
+      Identify two different marks or words in the rejected S2 entries that could affect a database
+      query. Give the S2 row for each and use S1 to show where the valid part number ends.
   points: 1
   skill: 3.D
   lo:
   - 5.6.E
   evidence_rows:
   - {source: S1, row: 2}
+  - {source: S2, row: 2}
   - {source: S2, row: 3}
   - {source: S2, row: 4}
   - {source: S2, row: 5}
   - {source: S2, row: 6}
+  - {source: S2, row: 9}
+  - {source: S2, row: 11}
   model_response:
   - type: paragraph
-    text: S1 row 2 allows only two capital letters, one hyphen and five digits. The single quote after TF-20418 in S2 row 3 is outside that format. The double hyphen in S2 row 4 is also outside it, because only the one hyphen between TF and 20418 is part number data.
+    text: >-
+      S1 row 2 ends the number after five digits. S2 row 3 adds a single quote after TF-20418 and
+      S2 row 5 adds FROM there.
   earn_rules:
   - id: a-ii-markers
-    text: Identifies two different elements from rejected rows 3 to 6, each with a correct S2 row, chosen from the single quote, the double hyphen, the double quote, FROM and WHERE (a space alone does not count). The response does not treat the hyphen after TF as one of the two.
+    text: >-
+      Locates two distinct markers in their correct S2 rows and shows that both follow the complete
+      part number, which ends with the fifth digit.
     points: 1
   no_earn_rules:
-  - id: a-ii-data-hyphen
-    text: Names the hyphen in TF-20418 as an element that does not fit, or gives only one qualifying element.
-  - id: a-ii-typo
-    text: Relies on the letter O in S2 row 2, which is a typing error, as one of the two elements.
+  - id: a-ii-one-marker
+    text: >-
+      Gives fewer than two correct marker and row pairs, or counts the required hyphen inside the
+      part number.
+  - id: a-ii-no-boundary
+    text: >-
+      Lists markers without distinguishing the extra material from the valid part number, or counts
+      a permitted prefix.
   earn_examples:
-  - The ' in row 3 and the word FROM in row 5 of S2.
-  - Row 6 adds WHERE and row 4 adds -- after the part number; neither fits two letters, a hyphen and five digits.
+  - >-
+    After the fifth digit, S2 row 4 has two hyphens and S2 row 6 has WHERE.
+  - >-
+    TF-20418 is already complete under S1. S2 rows 5 and 6 append FROM and WHERE respectively.
   no_earn_examples:
-  - The hyphen in TF-20418 and the quote in S2 row 3.
-  - The letter O in S2 row 2 and the quote in S2 row 3.
-  notes: A response may quote the elements or describe them, such as "an apostrophe" or "two dashes". A response that cites one row for both elements earns only if both elements appear in that row.
+  - >-
+    The hyphen in TF-20418 and the single quote after it in S2 row 3.
+  - >-
+    S2 row 2 has a K in the digits and S2 row 9 is one digit short.
+  notes: >-
+    Use S1 row 2 and S2 regardless of the attack named. Accept any two of single quote (3),
+    double hyphen (4), FROM (5) and WHERE (6). Identifying TF-20418 as complete suffices. IN in
+    S2 row 11 is a permitted prefix. No judgment about intent is needed.
   fingerprint:
     task_shape: locate
     concept: non-data-query-markers
@@ -242,7 +348,10 @@ parts:
   verb: Describe
   prompt:
   - type: paragraph
-    text: Tallyfern staff read the stock application's validation events once a week. Describe a detection approach for these events that would let staff respond while activity like that in S2 is still under way. Use the times S2 records to support your choice.
+    text: >-
+      Describe how staff could monitor the application events in S2 to receive a warning while the
+      repeated rejections for bayops are still occurring. They currently read the log once a week.
+      Give a trigger and use S2 times to show when it could alert staff before a later rejection.
   points: 1
   skill: 3.B
   lo:
@@ -250,26 +359,44 @@ parts:
   - 5.6.C
   evidence_rows:
   - {source: S2, row: 3}
+  - {source: S2, row: 4}
+  - {source: S2, row: 5}
   - {source: S2, row: 6}
   model_response:
   - type: paragraph
-    text: Tallyfern should analyze the validation events automatically as they are written. It should raise an alert at once when a rejected value holds quotes, double hyphens or SQL keywords, or when one account has repeated rejections. In S2, the attempts from shifttech at 10.55.3.27 ran from 10:41:07 (row 3) to 10:49:12 (row 6). An alert at the first rejection would reach staff within that eight-minute window, in time to suspend the account or the terminal. A weekly reading would find the rows days afterward.
+    text: >-
+      Alert staff as soon as an account has two rejected lookups within two minutes. The 10:41:07
+      and 10:42:31 events for bayops would trigger a warning well before 10:49:12. Weekly review
+      could miss that opportunity.
   earn_rules:
   - id: a-iii-live
-    text: Describes automated or real-time review of the application's validation or query events that alerts staff during the activity, and supports it with S2 timing (the attempts span minutes, from about 10:41 to 10:49, so a weekly read comes too late to intervene).
+    text: >-
+      Describes live review of lookup events with a trigger that occurs during the sequence and
+      uses S2 times to show that a warning could precede another rejection in it.
     points: 1
   no_earn_rules:
-  - id: a-iii-retro
-    text: Proposes a more frequent scheduled or manual review (daily, hourly) with no alert while events are being written, or a file digest check, which reveals evidence only afterward.
+  - id: a-iii-too-late
+    text: >-
+      Proposes a review or trigger that would give no warning until the sequence ended.
   - id: a-iii-no-timing
-    text: Names real-time alerting without using any time from S2 to show why it fits.
+    text: >-
+      Omits the trigger or gives no timing evidence that it would warn early enough.
   earn_examples:
-  - Run automated log analysis on the validation events that flags quote or keyword rejections immediately. The probes in S2 lasted from 10:41 to 10:49, so an alert on row 3 leaves time to lock the shifttech account.
-  - Send an instant alert after two rejected lookups from one account. S2 rows 3 and 4 came 84 seconds apart, so staff would hear about it within two minutes instead of next week.
+  - >-
+    Watch rejections as they arrive and notify staff on any suffix. That would warn at 10:41,
+    before the 10:42 rejection.
+  - >-
+    Send an immediate warning on the third rejection by one user within five minutes. For bayops
+    the third rejection since 10:41:07 is at 10:45:54, with another rejection at 10:49:12.
   no_earn_examples:
-  - Read the validation events every morning instead of weekly.
-  - Use real-time alerts because they are faster.
-  notes: Accept any equivalent wording of automated or live analysis, such as a rule that alerts on matching events as they are logged. Blocking the source address is a response, not a detection approach, and earns only with an alert that triggers it.
+  - >-
+    Read the log at 11:00 every day to catch the morning problems.
+  - >-
+    Set an alert for repeated rejections so staff can respond sooner.
+  notes: >-
+    Judge the proposed warning against the printed times, independent of any attack or marker
+    answer. Accept rounded times, relative intervals or timed row references and any feasible
+    equivalent live process. Weekly review could come too late. Its exact time is unknown.
   fingerprint:
     task_shape: choose
     concept: live-query-event-review
@@ -283,7 +410,10 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: S1 pairs the part number check in row 2 with the limits on the application's database login in row 3. Explain why Tallyfern needs both safeguards. Use what S2 shows the check doing, and say what row 3 would still limit if a value that should have been rejected reached the database.
+    text: >-
+      Explain why Tallyfern pairs the part number check with the database login restrictions in S1.
+      Use one rejected entry from S2 to explain what the check prevents. Give a specific limit that
+      would still apply to a query if the check failed.
   points: 1
   skill: 2.B
   lo:
@@ -292,26 +422,49 @@ parts:
   evidence_rows:
   - {source: S1, row: 2}
   - {source: S1, row: 3}
+  - {source: S2, row: 2}
+  - {source: S2, row: 3}
   - {source: S2, row: 4}
+  - {source: S2, row: 5}
+  - {source: S2, row: 6}
+  - {source: S2, row: 9}
   model_response:
   - type: paragraph
-    text: The check in S1 row 2 stops values with control characters before any query is built. S2 rows 3 to 6 were all rejected for format, for example. A check can still miss a value. The login in S1 row 3 caps what any query from the application can do. Even an altered query could only read stock rows or change quantities. It could not delete rows, change prices or read the supplier and price tables. The two layers cover each other's gap.
+    text: >-
+      The rejection in S2 row 4 keeps the extra hyphens out of the query. Even if a bad entry got
+      through, the login in S1 row 3 lacks permission to delete stock rows.
   earn_rules:
   - id: a-iv-layers
-    text: Explains that the input check rejects values with control characters before a query is built (citing S2 rejections), and that if the check fails, the restricted login in S1 row 3 still limits the query to reading stock rows and changing quantities, blocking at least one excluded operation (deleting rows, changing prices, reading the supplier or price tables).
+    text: >-
+      Explains how one actual S2 rejection keeps invalid input out of a query. Also gives a
+      remaining restriction if validation fails, either one specific forbidden operation or the
+      complete set of permitted operations.
     points: 1
   no_earn_rules:
-  - id: a-iv-one-layer
-    text: Explains only one safeguard, or says the login limits make the check unnecessary.
+  - id: a-iv-missing-check
+    text: >-
+      Omits a specific S2 rejection or fails to explain how the rejection protects the query.
   - id: a-iv-wrong-limit
-    text: Claims the login prevents the application from reading stock rows or changing quantities, which S1 row 3 allows.
+    text: >-
+      Gives no specific remaining limit or rules out an operation that the login allows.
   earn_examples:
-  - The check threw out the quoted values in S2 rows 3 to 6. If one ever slipped through, the database login still could not delete rows or touch prices, so the damage stays small.
-  - Input checking is the first line, as the S2 rejections show. Least privilege on the login is the backup, because a bad query could still only read stock and change quantities.
+  - >-
+    The check kept the input in S2 row 6 out of the query. Even if it missed that input, the
+    login could not change a price.
+  - >-
+    Validation stopped the short number in S2 row 9 from reaching the database. After a missed
+    rejection the login could still only read part numbers and quantities and update existing
+    quantities.
   no_earn_examples:
-  - The database login limits are enough on their own, so the check is extra.
-  - Both are needed because the login stops the application from reading any stock data.
-  notes: The response must address both layers. "Least privilege" earns only with a limit taken from S1 row 3.
+  - >-
+    Both layers help. Even if the check fails, the login cannot delete rows.
+  - >-
+    The check kept S2 row 3 out of the query. If it failed, the login would still prevent every
+    quantity change.
+  notes: >-
+    Use S1 and any actual rejection in S2, regardless of earlier identifications or monitoring
+    choices. A single concrete denial suffices for the second layer. A correct exhaustive limit
+    needs no separate denial. Quantity changes could still cause harm.
   fingerprint:
     task_shape: explain
     concept: input-check-and-restricted-role
@@ -325,36 +478,55 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: Identify the password attack that recovered the passwords listed in S3, and cite the S3 evidence that supports your answer.
+    text: >-
+      Identify the specific password attack that accounts for the five recoveries in S3. Cite what
+      the intruder matched and how the timing of the files distinguishes this attack from fresh
+      guesses after the theft.
   points: 1
   skill: 3.D
   lo:
   - 4.4.D
   - 4.2.B
   evidence_rows:
+  - {source: S3, row: 1}
   - {source: S3, row: 3}
   - {source: S3, row: 4}
   - {source: S3, row: 5}
-  - {source: S3, row: 6}
   model_response:
   - type: paragraph
-    text: This was a rainbow table attack. S3 row 3 shows unsalted digests. Row 4 shows a file of password and digest pairs that was built before the copy existed and sorted by digest value. Row 5 shows that each password was recovered by looking up its digest in that file. Row 6 shows no failed sign-ins, so no guesses reached the sign-in service.
+    text: >-
+      A rainbow table attack. The intruder matched stolen digests to password and digest pairs in
+      the November 21 file (S3 rows 4 and 5), already complete before the November 30 theft.
   earn_rules:
   - id: b-i-rainbow
-    text: Identifies a rainbow table attack and cites at least one supporting S3 detail, either the precomputed digest-sorted lookup file (rows 4 and 5) or the unsalted digests (row 3).
+    text: >-
+      Identifies a rainbow table attack by name or equivalent description and ties actual matches
+      of stolen digests to a password and digest index built before the copy was taken.
     points: 1
   no_earn_rules:
-  - id: b-i-dictionary
-    text: Identifies a dictionary or brute-force attack, which would hash candidates against the copy after it was taken rather than look digests up in a file built beforehand.
-  - id: b-i-online
-    text: Identifies online guessing, password spraying or credential stuffing, which S3 row 6 does not support.
+  - id: b-i-exposure-only
+    text: >-
+      Gives only the absence of salt, an exposure, or the existence of a file without showing that
+      earlier computations supplied the matches.
+  - id: b-i-other-method
+    text: >-
+      Attributes the recoveries to online attempts or to computing new guesses after the theft.
   earn_examples:
-  - A rainbow table, because row 4 of S3 is a precomputed list of passwords and digests sorted by digest.
-  - Rainbow table attack. The digests in S3 row 3 had no salt, so each one could be looked up directly.
+  - >-
+    Rainbow table attack. Five of the copied hashes matched entries in a password index built
+    before the theft.
+  - >-
+    The intruder used the stolen digests to find passwords in a table of pairs built on November
+    21, before the November 30 copy.
   no_earn_examples:
-  - A dictionary attack using the file in S3 row 4.
-  - An offline attack, because S3 row 6 shows no failed sign-ins.
-  notes: A response that names "offline attack" without the rainbow table variant does not earn.
+  - >-
+    It was a rainbow table attack because the passwords had no salt.
+  - >-
+    The intruder ran a dictionary attack by hashing a new list after November 30.
+  notes: >-
+    Score only the recovery evidence in S3. Accept precomputed lookup described in the student's
+    own words. Exact dates or row numbers are optional if prior construction and actual use are
+    clear. Neither a label alone nor a generic reference to an offline attack suffices.
   fingerprint:
     task_shape: classify
     concept: rainbow-table-attack
@@ -368,7 +540,10 @@ parts:
   verb: Describe
   prompt:
   - type: paragraph
-    text: Describe the password reset requirement that Tallyfern's incident notice should record for the accounts in S3. State which accounts it covers and use S3 to justify that scope.
+    text: >-
+      Describe the password reset requirement that belongs in the December 9 incident notice.
+      Specify which accounts must change passwords before access resumes and justify that scope
+      using the exposure and recovery findings in S3.
   points: 1
   skill: 2.D
   lo:
@@ -378,25 +553,44 @@ parts:
   - {source: S3, row: 1}
   - {source: S3, row: 2}
   - {source: S3, row: 5}
+  - {source: S3, row: 6}
   model_response:
   - type: paragraph
-    text: The notice should require all eight accounts in S3 row 2 to set a new password at their next sign-in. That includes ejin, lperri and tnovik, whose passwords were not recovered (row 5). The whole verifier file was copied (row 1), so no password in it can be trusted. The password history setting should also block reuse of the exposed passwords.
+    text: >-
+      Require new passwords before restoring any of the eight accounts. The copy contained all
+      eight current records (S3 rows 1 and 2), so the three without a match in S3 row 5 are at risk
+      too.
   earn_rules:
   - id: b-ii-scope
-    text: Requires a reset for every account in the copied file (all eight in S3 row 2, or explicitly including ejin, lperri and tnovik), and justifies it by the exposure of the whole verifier file rather than by which passwords were recovered.
+    text: >-
+      Requires new passwords for every account in the stolen file before ordinary access resumes
+      and explains that the exposure extends beyond the known recoveries.
     points: 1
   no_earn_rules:
-  - id: b-ii-recovered-only
-    text: Limits the reset to the five recovered accounts in S3 row 5.
+  - id: b-ii-subset
+    text: >-
+      Covers only the five known recoveries, includes unrelated accounts in the incident
+      requirement or leaves passwords usable after access resumes.
   - id: b-ii-no-reason
-    text: Covers all eight accounts but gives no reason tied to the exposed file, or gives only a general expiry schedule such as every 90 days.
+    text: >-
+      Gives a reset scope without tying it to exposure or relies on a routine expiration schedule.
   earn_examples:
-  - Force all eight accounts in row 2 of S3 to change passwords, even the three not cracked, because the entire file was copied and any of them could still be recovered.
-  - Every account in the exposed copy must be reset, ejin, lperri and tnovik included, since S3 row 1 shows the full file left tally-bay.
+  - >-
+    Reset all eight before reactivation. Even the three unmatched hashes were copied and might be
+    matched later.
+  - >-
+    Keep access suspended until every account in the stolen file has a new password. The intruder
+    got all the hashes, including ones the index could not match.
   no_earn_examples:
-  - Reset reames, dneal, oglen, sirie and byu, whose passwords were recovered.
-  - Set every password to expire after 90 days.
-  notes: Mentioning password history or a ban on reusing exposed passwords is welcome but not required.
+  - >-
+    Change the five recovered passwords before those users return.
+  - >-
+    Require new passwords for all eight before reopening because the calendar year is ending.
+  notes: >-
+    Use the December 9 facts independently of the attack label. Accept a clear reference to every
+    account in the copy. A mandatory reset at next sign-in before ordinary access is equivalent.
+    The December 11 accounts fall outside this incident. Saying all eight current hashes were
+    taken shows the scope even without giving the recovery count.
   fingerprint:
     task_shape: document
     concept: exposed-account-reset-policy
@@ -410,7 +604,10 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: Suppose the copy in S3 had been taken from the replacement store described in S3 row 8, with dneal and sirie still using the same password as each other. Explain what the copy would have shown for those two accounts' stored digests, and why.
+    text: >-
+      Explain whether you would expect the two test accounts in S3 to have matching stored digests
+      under the replacement system if staff repeated the test with the same password for both. Use
+      the test findings and the new storage method.
   points: 1
   skill: 2.A
   lo:
@@ -420,23 +617,39 @@ parts:
   - {source: S3, row: 8}
   model_response:
   - type: paragraph
-    text: The two stored digests would differ. Under S3 row 8, each account has its own random salt, and dneal's salt differs from sirie's. Each salt is hashed together with the password. The same password therefore gives a different input, and so a different digest, for each account. The copy would not show the match that S3 row 7 records for the unsalted file.
+    text: >-
+      Different digests are expected. The prefixes in S3 row 8 show that different salts go into
+      the hash with the same test password. The inputs now differ even though the password is
+      unchanged.
   earn_rules:
   - id: b-iii-differ
-    text: Predicts that the two stored digests would differ, and explains that each account's own salt is combined with the password before hashing, so equal passwords produce different digests.
+    text: >-
+      Predicts different digests and explains that combining the shared password with different
+      account salts changes the inputs to the hash.
     points: 1
   no_earn_rules:
   - id: b-iii-same
-    text: Predicts identical digests, for example because the hash function and password are the same.
+    text: >-
+      Predicts a match solely because the test passwords or the hashing algorithms agree.
   - id: b-iii-no-mechanism
-    text: Predicts different digests without explaining that the per-account salt changes the hashed input, or attributes the difference to encrypting the password.
+    text: >-
+      Predicts a difference without explaining how separate salts affect the inputs.
   earn_examples:
-  - They would be different, because dneal's salt 3f9c01a7 and sirie's salt b2617e0d are each hashed with the password, so the inputs differ.
-  - Different digests. Salting gives every account its own random value mixed into the hash, so a shared password no longer looks shared.
+  - >-
+    The digests should differ. Each account mixes its own distinct salt into the password before
+    hashing.
+  - >-
+    The salt prefixes differ, so the two values being hashed differ despite the common password.
+    A match is unlikely.
   no_earn_examples:
-  - The same digest, because both use SHA-256 on the same password.
-  - Different, because the new store is more secure.
-  notes: A response may add that one lookup no longer recovers both accounts. That point is not required.
+  - >-
+    The digests will match because both accounts have the same password.
+  - >-
+    They should be different because the new system has salt.
+  notes: >-
+    Score the S3 test independently of the breach and any reset recommendation. Do not require a
+    collision discussion or the actual prefix characters. Credit the expected result with the
+    mechanism even if a student notes a possible collision.
   fingerprint:
     task_shape: predict
     concept: distinct-salts-equal-passwords-different-digests
@@ -450,37 +663,57 @@ parts:
   verb: Determine
   prompt:
   - type: paragraph
-    text: Determine which rule in S5 blocked the connections from 10.55.4.21 recorded in S6, and explain why none of the earlier rules matched them.
+    text: >-
+      Determine which S5 rule blocked the incoming packets in S6 rows 1, 2 and 4. Use the packet
+      fields to show why each earlier rule fails to match. You may group rules that fail for the
+      same reason.
   points: 1
   skill: 2.C
   lo:
   - 4.3.D
   evidence_rows:
   - {source: S5, row: 1}
+  - {source: S5, row: 2}
   - {source: S5, row: 3}
+  - {source: S5, row: 4}
   - {source: S5, row: 5}
   - {source: S6, row: 1}
   - {source: S6, row: 2}
   - {source: S6, row: 4}
   model_response:
   - type: paragraph
-    text: Rule 5, the final deny, blocked them. S6 rows 1, 2 and 4 are inbound TCP connections to port 8443 from 10.55.4.21. Rule 1 allows TCP 8443 only from 10.55.3.0/24, which does not contain 10.55.4.21. Rule 3 covers 10.55.4.0/24 but allows only ICMP. Rules 2 and 4 name other sources and ports. The first rule that matches is rule 5, which denies all inbound traffic.
+    text: >-
+      Rule 5 denies all three. They use TCP 8443 from 10.55.4.21. Rule 1 requires a 10.55.13
+      address, rules 2 and 4 require ports 22 and 5432 respectively, and rule 3 requires ICMP.
   earn_rules:
   - id: c-i-rule
-    text: Determines that rule 5 (the final deny) blocked the connections and explains that no earlier rule allows inbound TCP 8443 from 10.55.4.21, naming at least one near miss (rule 1's source range excludes 10.55.4.21, or rule 3 matches the source but allows only ICMP).
+    text: >-
+      Identifies the final deny as the first match and uses concrete field mismatches to rule out
+      all four permits for the specified S6 traffic.
     points: 1
   no_earn_rules:
-  - id: c-i-near-miss
-    text: Names rule 1 or rule 3 as the rule that blocked the connections.
-  - id: c-i-no-reason
-    text: Names rule 5 without explaining why rules 1 to 4 did not match.
+  - id: c-i-wrong-rule
+    text: >-
+      Attributes the block to a permit or to an unlisted action.
+  - id: c-i-incomplete-trace
+    text: >-
+      Names the final deny with no field comparison or leaves any earlier permit unexplained.
   earn_examples:
-  - Rule 5. Rule 1 only lets 10.55.3.0/24 reach 8443 and rule 3 only allows ICMP from the packing subnet, so TCP 8443 from 10.55.4.21 falls through to the deny.
-  - The final Deny ALL rule (rule 5) caught it, because nothing before it allows 10.55.4.21 on TCP port 8443.
+  - >-
+    S5 rule 5 blocks them. The source 10.55.4.21 misses rules 1, 2 and 4. Rule 3 allows ICMP,
+    while these packets use TCP.
+  - >-
+    The final deny applies. Rule 1 needs a 10.55.13 address, rule 3 needs ICMP instead of TCP and
+    neither 22 nor 5432 in rules 2 and 4 matches 8443.
   no_earn_examples:
-  - Rule 3, because it covers 10.55.4.0/24.
-  - Rule 5 blocked it.
-  notes: The verdict for inbound TCP 8443 from 10.55.4.21 is recomputed from the S5 table.
+  - >-
+    Rule 3 blocks the connection because it matches the source network.
+  - >-
+    Rule 5 denied it because no earlier rule allows TCP 8443 from 10.55.4.21.
+  notes: >-
+    Trace the three identical packet descriptions against the original S5. Credit equivalent
+    elimination by shared fields even without listing rule numbers individually. One correct
+    disqualifying comparison per permit suffices. Ignore any proposed repair.
   fingerprint:
     task_shape: trace
     concept: missing-allow-before-default-deny
@@ -498,33 +731,55 @@ parts:
   verb: Describe
   prompt:
   - type: paragraph
-    text: Describe one rule to add to S5 that gives fern-dock the access S1 requires without admitting any device that S1 excludes. Give the rule's action, source, port and protocol, and say where it goes in the rule order.
+    text: >-
+      Describe one incoming rule to add to S5 for the December 15 change in S1. Limit the new
+      permission to the single authorized source address and the required service on tally-bay.
+      Leave every other traffic decision unchanged. Give the action, source address, port, protocol
+      and position.
   points: 1
   skill: 2.D
   lo:
   - 4.3.D
   evidence_rows:
   - {source: S1, row: 6}
+  - {source: S5, row: 1}
+  - {source: S5, row: 2}
+  - {source: S5, row: 3}
+  - {source: S5, row: 4}
   - {source: S5, row: 5}
   model_response:
   - type: paragraph
-    text: 'Add: Allow, source 10.55.4.21, destination 10.55.2.10, Inbound, port 8443, TCP. Place it before rule 5, the final deny, for example as a new rule 5 that moves the deny to rule 6. Using only fern-dock''s address keeps out the label printers at 10.55.4.40 to 10.55.4.49 that S1 row 6 excludes.'
+    text: >-
+      Insert an inbound Allow from 10.55.4.21 to 10.55.2.10 for TCP port 8443 immediately before S5
+      rule 5.
   earn_rules:
   - id: c-ii-exception
-    text: Describes an Allow rule for inbound TCP port 8443 whose source is fern-dock's single address 10.55.4.21 (not 10.55.4.0/24, a range that includes the label printers, or ALL), placed before the final deny in rule 5.
+    text: >-
+      Adds an Allow for inbound TCP port 8443 on tally-bay from 10.55.4.21 alone, anywhere before
+      the final deny.
     points: 1
   no_earn_rules:
   - id: c-ii-broad
-    text: Uses 10.55.4.0/24, ALL or any range that includes 10.55.4.40 to 10.55.4.49 as the source, or allows ALL ports or protocols.
+    text: >-
+      Admits any other source, service or protocol, even if all label printers would still be
+      excluded.
   - id: c-ii-order
-    text: Places the new rule after rule 5, or changes rule 5 to Allow.
+    text: >-
+      Places the permit after the deny, omits placement or replaces an existing rule.
   earn_examples:
-  - Insert Allow 10.55.4.21 to 10.55.2.10 Inbound 8443 TCP as rule 5 and renumber the deny to 6.
-  - Add an allow for TCP 8443 from 10.55.4.21 only, ahead of the deny-all rule.
+  - >-
+    Put an Allow for TCP 8443 from 10.55.4.21 at the top of the list.
+  - >-
+    Between rules 4 and 5, allow inbound TCP from 10.55.4.21 to port 8443 on tally-bay.
   no_earn_examples:
-  - Add Allow 10.55.4.0/24 Inbound 8443 TCP before rule 5.
-  - Add Allow 10.55.4.21 Inbound 8443 TCP as rule 6.
-  notes: The destination may be omitted, because every S5 rule protects 10.55.2.10.
+  - >-
+    Allow TCP 8443 from 10.55.4.21 through 10.55.4.22 before rule 5.
+  - >-
+    Append an inbound permit for TCP 8443 from 10.55.4.21 after rule 5.
+  notes: >-
+    Use S1 and the original S5 even if the trace was incorrect. Inbound direction and tally-bay
+    as destination are implicit unless contradicted. Accept any unambiguous single-address
+    notation and any effective insertion point.
   fingerprint:
     task_shape: choose
     concept: limited-stockroom-exception
@@ -538,7 +793,9 @@ parts:
   verb: Determine
   prompt:
   - type: paragraph
-    text: Determine whether the current permissions on counts.csv in S4 give the access that S1 row 7 requires. If they do not, identify which class of accounts falls short and what it lacks.
+    text: >-
+      Determine whether the current permissions on orders.csv in S4 meet S1 row 7. If a class falls
+      short, identify that class and the permission it lacks.
   points: 1
   skill: 2.C
   lo:
@@ -548,23 +805,34 @@ parts:
   - {source: S4, row: 1}
   model_response:
   - type: paragraph
-    text: They do not. S4 row 1 shows that counts.csv belongs to group stock with rights r--, so reames, dneal and ejin can read the file but not change it. S1 row 7 requires stock group members to read and change it. The group class lacks write. The owner (rw-) and others (r--) already match S1 row 7.
+    text: >-
+      No. S4 row 1 gives stock read access only. The group needs write access to edit the worksheet
+      under S1 row 7.
   earn_rules:
   - id: d-i-gap
-    text: Determines that the permissions fall short and identifies the group class (stock, or its members reames, dneal and ejin) as lacking write permission on counts.csv.
+    text: >-
+      Identifies missing write permission for the group class on orders.csv as the gap.
     points: 1
   no_earn_rules:
   - id: d-i-wrong-class
-    text: Identifies the owner or others class as the one that falls short, or says group members lack read.
-  - id: d-i-wrong-file
-    text: Bases the answer on orders.csv or binmap.txt.
+    text: >-
+      Claims a different class needs access or that the stock group lacks read access.
+  - id: d-i-no-gap
+    text: >-
+      Finds no gap, for example by using the owner's rights for the group.
   earn_examples:
-  - No. The stock group only has r-- on counts.csv, so its members cannot edit it as S1 row 7 requires. They need write.
-  - The group class is missing w. S4 row 1 shows stock with read only.
+  - >-
+    The stock group is missing write.
+  - >-
+    No. The middle triplet is r--, so the group cannot make the required edits.
   no_earn_examples:
-  - Others lack write on counts.csv.
-  - The permissions are fine, because the group already has rw- in S4 row 2.
-  notes: null
+  - >-
+    The others class needs write permission.
+  - >-
+    The worksheet already meets policy because the first three bits include w.
+  notes: >-
+    Judge the original S4 worksheet against S1. A precise statement of the gap implies
+    noncompliance. No proposed command or account list is needed.
   fingerprint:
     task_shape: evaluate
     concept: stock-edit-access-gap
@@ -578,7 +846,10 @@ parts:
   verb: Write
   prompt:
   - type: paragraph
-    text: Write one command that gives counts.csv the access S1 row 7 requires while leaving every other right on the file as it is now.
+    text: >-
+      Write one Linux command for floorlead to run from /srv/stock that brings orders.csv from its
+      S4 permissions into compliance with S1 row 7. Preserve every other permission and leave the
+      other files untouched.
   points: 1
   skill: 2.D
   lo:
@@ -589,25 +860,30 @@ parts:
   model_response:
   - type: code
     variant: terminal
-    text: chmod g+w counts.csv
-  - type: paragraph
-    text: This adds write for the group class only, so the file goes from rw-r--r-- to rw-rw-r--.
+    text: chmod g+w orders.csv
   earn_rules:
   - id: d-ii-command
-    text: Writes a valid command that results in rw-rw-r-- (664) on counts.csv, such as a symbolic group-write addition or the numeric mode 664.
+    text: >-
+      Writes one valid command that changes only orders.csv to rw-rw---- (660) from its listed
+      mode.
     points: 1
   no_earn_rules:
-  - id: d-ii-others
-    text: Writes a command that also changes the others class, such as 666 or a+w, or removes others' read, such as 660.
+  - id: d-ii-extra-rights
+    text: >-
+      Also grants rights to others, adds execute or otherwise changes unrelated permissions.
   - id: d-ii-wrong-target
-    text: Changes the owner's rights, adds execute, or names a different file.
+    text: >-
+      Targets another file, alters multiple files or fails to give stock both read and write.
   earn_examples:
-  - - code: chmod 664 counts.csv
-  - - code: chmod g+w /srv/stock/counts.csv
+  - - code: chmod 660 orders.csv
+  - - code: chmod g+rw /srv/stock/orders.csv
   no_earn_examples:
-  - - code: chmod 666 counts.csv
-  - - code: chmod 660 counts.csv
-  notes: Accept a symbolic form such as g+rw, because read is already present. Ignore a leading sudo.
+  - - code: chmod 664 orders.csv
+  - - code: chmod 620 orders.csv
+  notes: >-
+    Apply the command to the original S4 mode regardless of the diagnosis. Accept equivalent
+    numeric and symbolic forms and paths to the same file. No explanation is needed. In 620 the
+    group loses read access.
   fingerprint:
     task_shape: apply-rule
     concept: add-group-write
@@ -618,15 +894,18 @@ parts:
     hook: frq.chmod-result
     criterion: d-ii-command
     source: S4
-    file: counts.csv
-    command: chmod g+w counts.csv
-    expect: rw-rw-r--
+    file: orders.csv
+    command: chmod g+w orders.csv
+    expect: rw-rw----
 - part: D
   sub: iii
   verb: Explain
   prompt:
   - type: paragraph
-    text: oglen is a counter clerk who is not a member of the stock group. Explain what oglen can do with counts.csv once the file meets S1 row 7, and why that result satisfies S1.
+    text: >-
+      Explain what access stockclerk would have to orders.csv once the file meets S1 row 7 with
+      ownership and group membership unchanged. Use S4 to identify the applicable class and relate
+      its rights to the policy.
   points: 1
   skill: 2.C
   lo:
@@ -636,23 +915,39 @@ parts:
   - {source: S4, row: 1}
   model_response:
   - type: paragraph
-    text: oglen can still read counts.csv but cannot change it. oglen is not the owner (floorlead) and is not in the stock group (S4 row 1), so the others class applies to oglen. Meeting S1 row 7 needs a change to the group class only, so others keep r--. S1 row 7 lets every other staff account read the file but not change it, which is exactly r--.
+    text: >-
+      The account stockclerk is neither floorlead nor a stock member, so the others class applies.
+      Its permissions stay empty, denying access as S1 row 7 requires for staff outside both
+      categories.
   earn_rules:
   - id: d-iii-others
-    text: Explains that oglen falls in the others class (neither owner nor stock group member), which keeps read without write, so oglen can read but not change counts.csv as S1 row 7 requires.
+    text: >-
+      Connects stockclerk to the others class and explains that it keeps no access, as required for
+      a nonowner outside the stock group.
     points: 1
   no_earn_rules:
-  - id: d-iii-gains-write
-    text: Says oglen gains write, for example because the counter clerk profile records sales or because write is added to the file.
+  - id: d-iii-profile
+    text: >-
+      Grants worksheet access based on an application profile or applies the owner's or group's
+      rights.
   - id: d-iii-no-class
-    text: States read-only access without linking it to the others class.
+    text: >-
+      Gives only an outcome without showing which class applies.
   earn_examples:
-  - oglen is in others, which stays r--, so oglen can open counts.csv but not edit it. That is what S1 row 7 allows for staff outside the stock group.
-  - Only the group bits change. oglen isn't floorlead and isn't in stock, so oglen still just reads.
+  - >-
+    S4 places stockclerk in others. Those bits stay empty, meeting the policy's ban on access for
+    that class.
+  - >-
+    The clerk neither owns the file nor belongs to stock. S1 excludes such accounts, so the last
+    triplet stays --- and the clerk cannot use the file.
   no_earn_examples:
-  - oglen can edit it now, since counter clerks record sales.
-  - oglen can read it.
-  notes: Score against the change S1 row 7 requires, not against the command the student wrote in D(ii). A response that keeps others at r-- earns even if D(ii) earned nothing.
+  - >-
+    The clerk can read it because clerks can look up parts.
+  - >-
+    The clerk has no access.
+  notes: >-
+    Use the policy-compliant result, regardless of the command submitted. Accept either the name
+    of the class or a clear explanation excluding owner and group. No octal mode is required.
   fingerprint:
     task_shape: justify
     concept: unchanged-outsider-access
@@ -666,7 +961,9 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: Identify the access control model that S1 rows 4 and 5 apply to the stock application, and state the feature of those rows that shows it.
+    text: >-
+      Identify the access control model used to assign operations in the stock application. Give
+      one feature of the assignments in S1 rows 4 and 5 that supports your identification.
   points: 1
   skill: 2.A
   lo:
@@ -676,23 +973,37 @@ parts:
   - {source: S1, row: 5}
   model_response:
   - type: paragraph
-    text: Role-based access control. S1 row 4 grants operations to job profiles (counter clerk, stock lead, auditor) rather than to individual accounts, and row 5 assigns each account one profile. An account's access therefore comes from its assigned role.
+    text: >-
+      The application uses role-based access control. Each account receives the operations attached
+      to its assigned job profile.
   earn_rules:
   - id: e-i-rbac
-    text: Identifies role-based access control and states that operations are granted to job profiles (roles) and that accounts receive access through their assigned profile.
+    text: >-
+      Identifies role-based access control and links a user's operations to the assigned job
+      profile.
     points: 1
   no_earn_rules:
   - id: e-i-other-model
-    text: Identifies discretionary, mandatory or rule-based access control.
+    text: >-
+      Names another model or gives only a general principle such as least privilege.
   - id: e-i-no-feature
-    text: Names role-based access control with no feature from S1 rows 4 or 5.
+    text: >-
+      Names the model without describing how the profile determines a user's operations.
   earn_examples:
-  - RBAC, because each account gets one job profile and the profile decides what it can do.
-  - Role-based. Row 4 gives permissions to profiles, not people.
+  - >-
+    Role-based access control. A user assigned the stock lead profile gets the right to correct
+    quantities.
+  - >-
+    It is role-based access control because changing a worker's profile changes which operations
+    the worker inherits.
   no_earn_examples:
-  - Discretionary access control, because the stock lead can add parts.
-  - Role-based access control.
-  notes: Least privilege is a principle, not a model, and does not earn on its own.
+  - >-
+    Discretionary access control because a stock lead can change quantities.
+  - >-
+    Role-based access control.
+  notes: >-
+    Use the application assignments alone. Accept unambiguous student shorthand for the model
+    with a supporting feature. File permissions and prior answers play no role.
   fingerprint:
     task_shape: classify
     concept: inventory-role-assignment
@@ -706,7 +1017,10 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: dneal's job profile in the stock application is auditor. Explain why that profile does not decide whether dneal can change counts.csv on tally-bay.
+    text: >-
+      Explain how the application and the host decide two different requests by bayops. Use S1 to
+      explain whether bayops can correct a quantity in the application. Use S4 to identify which
+      permission class governs a direct edit of orders.csv and why that class applies.
   points: 1
   skill: 2.C
   lo:
@@ -717,23 +1031,41 @@ parts:
   - {source: S4, row: 1}
   model_response:
   - type: paragraph
-    text: The auditor profile in S1 rows 4 and 5 governs only operations made through the stock application. counts.csv is a file on tally-bay, and its own permission bits decide who may change it. dneal is a member of the stock group (S4 row 1), so the group class bits apply to dneal. Whether dneal can write the file depends on those bits, whatever the application profile says.
+    text: >-
+      The auditor profile lets bayops view and export stock data but gives no correction right. For
+      a direct edit the host checks the file's group bits because bayops belongs to stock and
+      floorlead owns orders.csv.
   earn_rules:
   - id: e-ii-separate
-    text: Explains that access to counts.csv is decided by the file's permission bits for dneal's class (the stock group, S4 row 1), a separate mechanism from the application's job profiles, which govern only operations through the application.
+    text: >-
+      Explains that the auditor profile excludes application corrections and that the host checks
+      group permissions for a direct file edit because bayops belongs to stock.
     points: 1
   no_earn_rules:
   - id: e-ii-profile-decides
-    text: Says dneal cannot change the file because auditors may only view.
+    text: >-
+      Lets one mechanism decide both requests or permits the auditor to correct a live quantity.
   - id: e-ii-no-class
-    text: Says the systems differ without identifying the group class (or stock group membership) as what applies to dneal.
+    text: >-
+      Distinguishes the mechanisms without identifying the applicable file class and its basis in
+      S4.
   earn_examples:
-  - The profile only limits what dneal does inside the application. For the file itself, tally-bay checks the stock group's rights because dneal is in stock.
-  - The file's group permissions in S4 row 1 apply to dneal as a stock member, and the application's auditor role does not set those bits.
+  - >-
+    Auditors like bayops cannot correct quantities in the application. The host uses the stock
+    group's file rights because bayops is a member and the owner is floorlead.
+  - >-
+    The auditor assignment denies corrections. For the worksheet, bayops is a stock member
+    editing someone else's file, so the middle permission triplet governs.
   no_earn_examples:
-  - dneal is an auditor, so dneal can only view counts.csv.
-  - The application and the file system are different.
-  notes: A response may add that the stock group's rights on counts.csv currently lack write. That point is not required.
+  - >-
+    The auditor profile prevents bayops from correcting quantities or editing the worksheet.
+  - >-
+    The auditor cannot correct quantities. The operating system checks file permissions
+    separately.
+  notes: >-
+    Use the profile and roster independently of the model name, the original write gap or any
+    command. Accept stock membership as the class explanation when the owner distinction is
+    implicit. No current or future write verdict is required.
   fingerprint:
     task_shape: compare
     concept: application-versus-file-authority
