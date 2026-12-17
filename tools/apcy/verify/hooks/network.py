@@ -1,0 +1,210 @@
+"""Network monitoring recipes driven by the counts and times in the printed logs."""
+
+import re
+from collections.abc import Iterator
+from datetime import timedelta
+from itertools import pairwise
+
+from apcy.verify.helpers import logs
+from apcy.verify.items import ParsedItem
+from apcy.verify.registry import hook
+
+_ORG = r"(?:[A-Z][A-Za-z-]* )+"
+_POS = r"[1-9][0-9]*"
+_COUNT = rf"(?:0|{_POS})"
+_PRINTED = rf"(?:{_COUNT}|[1-9][0-9]{{0,2}}(?:,[0-9]{{3}})+)"
+
+
+def _read(pattern: str, text: str, field: str) -> re.Match[str]:
+    match = re.fullmatch(pattern, text)
+    if not match:
+        raise ValueError(f"unrecognized {field}: {text!r}")
+    return match
+
+
+def _question(
+    item: ParsedItem, question: str, caption: str
+) -> tuple[re.Match[str], list[logs.LogRow]]:
+    if len(item.stem) != 1 or item.stem[0]["type"] != "paragraph":
+        raise ValueError("print one question paragraph")
+    stem = _read(question, item.stem_text, "question")
+    if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "log":
+        raise ValueError("print a single network log")
+    (log,) = item.logs()
+    _read(caption, log.caption, "log caption")
+    rows = logs.parse_rows(log.rows, family="system_log")
+    if len({(row.time.date(), row.fields["host"]) for row in rows}) != 1:
+        raise ValueError("use one log host and date")
+    if any(a.time > b.time for a, b in pairwise(rows)):
+        raise ValueError("log times out of order")
+    for n, row in enumerate(rows, 1):
+        if (
+            row.number != n
+            or row.fields["pid"]
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", row.fields["host"])
+            or row.text[0].isdigit()
+            or not row.text.isprintable()
+        ):
+            raise ValueError(f"expected numbered system log row {n} without a PID or prefix")
+    return stem, rows
+
+
+def _choices(item: ParsedItem, pattern: str) -> Iterator[re.Match[str]]:
+    if len(item.options) != 4:
+        raise ValueError("expected four options")
+    seen = set()
+    for option in item.options:
+        if len(option.blocks) != 1 or option.blocks[0]["type"] != "paragraph":
+            raise ValueError(f"option {option.label}: expected one paragraph")
+        match = _read(pattern, option.text, f"option {option.label}")
+        if match.groups() in seen:
+            raise ValueError(f"option {option.label}: duplicate claim")
+        seen.add(match.groups())
+        yield match
+
+
+@hook("logs.case-queue")
+def case_queue(item: ParsedItem) -> list[bool]:
+    """Compare the change in malicious labels with the change in newly opened cases."""
+    _, rows = _question(
+        item,
+        r"The AI labels each pattern once\. Each suspected threat generates one alert\. "
+        r"An alert either opens a case or updates an existing case\. How did the AI "
+        r"results affect the number of new cases in the second batch compared with the first\?",
+        rf"{_ORG}· AI network monitor, one row per batch",
+    )
+    if len(rows) != 2 or rows[0].time == rows[1].time:
+        raise ValueError("print two successive batches")
+    batches = []
+    for row in rows:
+        match = _read(
+            rf"records=({_POS}) normal=({_COUNT}) malicious=({_COUNT}) updates=({_COUNT})",
+            row.fields["message"],
+            f"model counts in row {row.number}",
+        )
+        records, normal, threats, updates = map(int, match.groups())
+        if row.fields["process"] != "model" or normal + threats > records or updates > threats:
+            raise ValueError(f"inconsistent model batch in row {row.number}")
+        batches.append((threats, threats - updates))
+    (before, opened_before), (after, opened_after) = batches
+    change = (after - before, opened_after - opened_before)
+    options = _choices(
+        item,
+        rf"The AI flagged ({_POS}) (more|fewer) patterns, and the team received "
+        rf"({_POS}) (more|fewer) new cases\.",
+    )
+    flags = []
+    for count, direction, cases, trend in (m.groups() for m in options):
+        alerts = int(count) if direction == "more" else -int(count)
+        opened = int(cases) if trend == "more" else -int(cases)
+        flags.append((alerts, opened) == change)
+    return flags
+
+
+@hook("logs.switch-surge")
+def switch_surge(item: ParsedItem) -> list[bool]:
+    """Join consecutive source counts and new address approvals on each port."""
+    _, rows = _question(
+        item,
+        r"Sources are distinct media access control \(MAC\) addresses on Ethernet frames\. "
+        r"In the second minute some devices stopped sending and a test introduced "
+        r"approved addresses on both ports\. "
+        r"The table rows show new addresses learned that minute and how many matched "
+        r"the approved list\. Which observation supports a suspected MAC flood beyond the test\?",
+        r"[A-Z][a-z]+(?: [a-z]+)* switch · one-minute counts by port",
+    )
+    if len(rows) != 6 or [r.fields["process"] for r in rows] != ["frames"] * 4 + ["table"] * 2:
+        raise ValueError("expected two minutes of frame counts followed by two table summaries")
+    start = rows[0].time
+    end = start + timedelta(minutes=1)
+    counts = {}
+    for row in rows[:4]:
+        match = _read(
+            rf"port=({_POS}) total=({_POS}) sources=({_POS})",
+            row.fields["message"],
+            f"frame counts in row {row.number}",
+        )
+        port, frames, sources = map(int, match.groups())
+        if row.time not in (start, end) or (port, row.time) in counts or sources > frames:
+            raise ValueError(f"invalid frame sample in row {row.number}")
+        counts[port, row.time] = sources
+
+    unexplained = {}
+    ports = set()
+    for row in rows[4:]:
+        match = _read(
+            rf"port=({_POS}) new=({_POS}) approved=({_POS})",
+            row.fields["message"],
+            f"table counts in row {row.number}",
+        )
+        port, new, approved = map(int, match.groups())
+        if port in ports or (port, start) not in counts or (port, end) not in counts:
+            raise ValueError(f"expected two samples and one table summary for port {port}")
+        ports.add(port)
+        growth = counts[port, end] - counts[port, start]
+        # Old sources can go quiet. Gross additions can exceed the net gain.
+        if not end <= row.time < end + timedelta(minutes=1) or not (
+            approved <= new <= counts[port, end] and 0 < growth <= new
+        ):
+            raise ValueError(f"inconsistent second-minute table on port {port}")
+        if new > approved:
+            unexplained[port] = (growth, new - approved)
+    if len(unexplained) != 1:
+        raise ValueError("expected one port with growth beyond the approved test")
+
+    options = _choices(
+        item,
+        rf"Port ({_POS}) had a net gain of ({_PRINTED}) sources and ({_PRINTED}) "
+        r"unapproved new entries\.",
+    )
+    flags = []
+    for option in options:
+        port, growth, outside = (int(s.replace(",", "")) for s in option.groups())
+        if port not in ports:
+            raise ValueError(f"unknown port in option {option[0]!r}")
+        flags.append(unexplained.get(port) == (growth, outside))
+    return flags
+
+
+@hook("logs.alert-response")
+def alert_response(item: ParsedItem) -> list[bool]:
+    """Identify the alert by source and elapsed time, then check the enforcement role."""
+    question, rows = _question(
+        item,
+        r"A network intrusion detection system \(NIDS\) and a network intrusion prevention "
+        r"system \(NIPS\) both alert staff\. One of these systems blocked a source exactly "
+        rf"({_POS}) seconds after the alert that triggered the block\. Which alert and response "
+        r"explain why packets from source ([A-Z]) stopped arriving\?",
+        rf"{_ORG}· combined alert and response log",
+    )
+    delay, source = question.groups()
+    alerts = {}
+    blocks = []
+    for row in rows:
+        process = row.fields["process"]
+        message = row.fields["message"]
+        if process == "response":
+            target = _read(r"blocked source=([A-Z])", message, "block")[1]
+            if target == source:
+                blocks.append(row.time)
+        elif process in {"NIDS", "NIPS"}:
+            target = _read(r"alert source=([A-Z])", message, "alert")[1]
+            alerts[str(row.number)] = (process, target, row.time)
+        else:
+            raise ValueError(f"unknown event in row {row.number}")
+    if len(blocks) != 1 or {sensor for sensor, _, _ in alerts.values()} != {"NIDS", "NIPS"}:
+        raise ValueError("expected one block of the named source and alerts from both sensors")
+    trigger = blocks[0] - timedelta(seconds=int(delay))
+    matches = [n for n, (_, src, time) in alerts.items() if src == source and time == trigger]
+    if len(matches) != 1:
+        raise ValueError("expected one triggering alert with matching time and source")
+    options = _choices(
+        item, rf"The (NIDS|NIPS) alert in row ({_POS}) led to a block by the (NIDS|NIPS)\."
+    )
+    flags = []
+    for option in options:
+        sensor, number, blocker = option.groups()
+        if number not in alerts or alerts[number][0] != sensor:
+            raise ValueError(f"option cites the wrong alert or sensor in {option[0]!r}")
+        flags.append(number == matches[0] and blocker == "NIPS")
+    return flags
