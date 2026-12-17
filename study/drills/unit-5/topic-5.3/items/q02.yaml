@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-5-3-q02
+exam: drill-5-3
+number: 2
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.1, 5.3.B.4]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      text: |-
+        openssl enc -aes-128-cbc -e -in index.txt -out lessons.bin
+stem:
+  - type: paragraph
+    text: >-
+      The operator supplied a password when prompted and the command succeeded. Which entry
+      accurately records the operation in the file protection log?
+options:
+  A:
+    - type: paragraph
+      text: "Decrypted index.txt and saved the result in lessons.bin"
+  B:
+    - type: paragraph
+      text: "Encrypted lessons.bin and saved the result in index.txt"
+  C:
+    - type: paragraph
+      text: "Encrypted index.txt and saved the result in lessons.bin"
+  D:
+    - type: paragraph
+      text: "Decrypted lessons.bin and saved the result in index.txt"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The operation flag requests encryption."
+  B: "The input and output names are reversed."
+  C: "The encryption flag and both file arguments match this entry."
+  D: "Both the operation and the file direction are reversed."
+misconception_tags: [operation-reversed, files-reversed, both-reversed]
+explanation:
+  - type: paragraph
+    text: >-
+      Read the three flags separately. The -e flag selects encryption. The name after -in is the
+      source, index.txt, and the name after -out is the destination, lessons.bin. Switching the
+      files or describing decryption would misstate what happened.
+difficulty: medium
+est_seconds: 52
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: file-encryption-record
+  evidence_kind: config-setting
+  direction: forward
+scenario: encrypted-lesson-input
+artifacts: [code]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

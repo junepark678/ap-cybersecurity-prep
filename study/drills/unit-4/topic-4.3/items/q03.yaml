@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-4-3-q03
+exam: drill-4-3
+number: 3
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.C
+ek: [4.3.C.1, 4.3.C.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Editor maintenance notice"
+      body:
+        - type: paragraph
+          text: >-
+            The June edition of the editor contains a security flaw. The July edition corrects it.
+    - type: table
+      caption: "Maintenance records from four workstations"
+      columns: ["Record","Editor in use","Latest action"]
+      rows:
+        - ["1","July edition","Editor update installed"]
+        - ["2","June edition","Editor update downloaded"]
+        - ["3","June edition","Operating system updated"]
+        - ["4","June edition","Malware scan found no matches"]
+stem:
+  - type: paragraph
+    text: >-
+      Which record supports closing the report specifically because the vulnerable software has
+      been patched?
+options:
+  A:
+    - type: paragraph
+      text: "Record 1"
+  B:
+    - type: paragraph
+      text: "Record 2"
+  C:
+    - type: paragraph
+      text: "Record 3"
+  D:
+    - type: paragraph
+      text: "Record 4"
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The installed edition contains the fix for the reported flaw."
+  B: "An available download leaves the affected edition in use."
+  C: "A current operating system does not replace the affected editor."
+  D: "A scan result says nothing about applying the editor fix."
+misconception_tags: [download-as-installation, wrong-software-layer, clean-scan-as-fix]
+explanation:
+  - type: paragraph
+    text: >-
+      Check the installed editor against the maintainer’s notice. Record 1 shows the corrected
+      edition in use. Downloading an update leaves the old code in place until installation. An
+      operating system update and a clean scan also leave this editor flaw unresolved.
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: patch-deployment-evidence
+  evidence_kind: cross-source-match
+  direction: inverse
+scenario: patch-status
+artifacts: [excerpt, table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

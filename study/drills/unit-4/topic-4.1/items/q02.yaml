@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-4-1-q02
+exam: drill-4-1
+number: 2
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.A
+ek: [4.1.A.1, 4.1.A.2, 4.1.A.3, 4.1.A.4]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A fault at Thimblerock Press has stopped the paper feed. Which finding places the fault in
+      an embedded computer?
+options:
+  A:
+    - type: paragraph
+      text: "The laptop used to draw covers has stopped responding."
+  B:
+    - type: paragraph
+      text: "The tablet used to count finished copies has lost power."
+  C:
+    - type: paragraph
+      text: "The computer serving print jobs over the network is down."
+  D:
+    - type: paragraph
+      text: "The built-in chip controlling the rollers has failed."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The laptop is a general-purpose personal computer used for artwork."
+  B: "The tablet is a mobile device used for counting copies."
+  C: "Serving jobs to other computers describes a server role."
+  D: "The chip is built into the press to control a specific mechanism."
+misconception_tags: [personal-device, mobile-device, network-service]
+explanation:
+  - type: paragraph
+    text: >-
+      Look for a computer built into another machine to perform a specialized task. The roller
+      controller fits both conditions. The drawing laptop and counting tablet are separate
+      devices, and the print server provides a network service.
+difficulty: medium
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: embedded-control-failure
+  evidence_kind: incident-finding
+  direction: forward
+scenario: jammed-feed
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

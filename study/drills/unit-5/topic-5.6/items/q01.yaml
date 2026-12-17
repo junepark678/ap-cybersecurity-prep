@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-5-6-q01
+exam: drill-5-6
+number: 1
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.C
+ek: [5.6.C.3]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A team relies on a decoy file to detect possible theft of customer data. Which event can go
+      unnoticed even when the decoy’s alert works as intended?
+options:
+  A:
+    - type: paragraph
+      text: "A visitor opens the decoy and reads its contents."
+  B:
+    - type: paragraph
+      text: "An editor opens the decoy and then closes it."
+  C:
+    - type: paragraph
+      text: "An intruder copies a real customer file."
+  D:
+    - type: paragraph
+      text: "A staff member opens the decoy by mistake."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Reading the decoy involves opening it."
+  B: "Closing the decoy quickly does not undo the open event."
+  C: "The real record can be copied without triggering the decoy."
+  D: "An accidental opening still touches the decoy."
+misconception_tags: [read-without-alert, short-access-exception, intent-based-alert]
+explanation:
+  - type: paragraph
+    text: >-
+      The decoy watches for interaction with a particular file. Reading it, opening it briefly or
+      opening it by mistake can each trigger the alert. A copy of a different file can escape
+      notice, so a quiet decoy does not establish that the real records are safe.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: decoy-blind-spot
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: quiet-decoy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-4-4-q03
+exam: drill-4-4
+number: 3
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.C
+ek: [4.4.C.1, 4.4.C.3]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Pinecross Library pilot notice"
+      body:
+        - type: paragraph
+          text: >-
+            Each detector saw the same two confirmed threats and ten harmless files. Checkout
+            waits for the detector to finish. The library is considering replacing signature
+            matching with a hybrid detector.
+    - type: table
+      caption: "Pilot results on the same device"
+      columns: ["Detector","Threats flagged","Harmless files flagged","Time per checkout"]
+      rows:
+        - ["Signature","1","0","1 second"]
+        - ["Hybrid","2","1","4 seconds"]
+stem:
+  - type: paragraph
+    text: >-
+      Which conclusion about the proposed switch is supported by both the notice and the pilot
+      results?
+options:
+  A:
+    - type: paragraph
+      text: "The hybrid detector cut checkout delays and reduced false alarms."
+  B:
+    - type: paragraph
+      text: "The hybrid detector improved detection at no cost to checkout speed."
+  C:
+    - type: paragraph
+      text: "The hybrid detector caught an extra threat but slowed checkout."
+  D:
+    - type: paragraph
+      text: "The hybrid detector added false alarms without finding another threat."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The proposed detector takes longer and flags a harmless file more often."
+  B: "The increase in processing time contradicts the claim about speed."
+  C: "The proposed monitor identified both threats but used more processing time."
+  D: "The second confirmed threat was missed by the current detector."
+misconception_tags: [reversed-latency, no-performance-cost, false-positive-as-true-positive]
+explanation:
+  - type: paragraph
+    text: >-
+      Use the confirmed files as a check on the alerts. The proposed monitor detected a second
+      threat and flagged one harmless file. It took longer per checkout. That rules out a speed
+      improvement, unchanged performance and the claim that the extra alerts were entirely false.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: detector-pilot-impact
+  evidence_kind: cross-source-match
+  direction: forward
+scenario: slow-checkout
+artifacts: [excerpt, table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

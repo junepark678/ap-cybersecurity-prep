@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-5-6-q02
+exam: drill-5-6
+number: 2
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.D
+ek: [5.6.D.1, 5.6.D.3]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        index.txt - 03596fe94bf2ebeb4b732b73bdd132bf71f38e9b74a88e605c1571185a2014a2
+        boats.txt - 28b0be9df9b439f57d8dc23dc88a36fab876e050402b76638c31a90b8e0c59bd
+        catalog.log - ee5d5d0a3db70a8bf3dbe6b4a77ccdbdd11182c7634fef0f1f9baecf5e77ad47
+        loans.csv - d21e354aa46247c49c38ccd0825060d31955e43a6ea9e3daa8ed6bc85424650c
+        seats.csv - 03596fe94bf2ebeb4b732b73bdd132bf71f38e9b74a88e605c1571185a2014a2
+stem:
+  - type: paragraph
+    text: >-
+      In a training lab, four files began as exact copies of a protected reference, index.txt. A
+      monitor compares the SHA-256 digests shown. Which entry belongs in its report of matching
+      digests?
+options:
+  A:
+    - type: paragraph
+      text: "index.txt matches boats.txt"
+  B:
+    - type: paragraph
+      text: "index.txt matches catalog.log"
+  C:
+    - type: paragraph
+      text: "index.txt matches loans.csv"
+  D:
+    - type: paragraph
+      text: "index.txt matches seats.csv"
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The boats.txt digest starts with 28b0, unlike the reference."
+  B: "The catalog.log digest starts with ee5d, unlike the reference."
+  C: "The loans.csv digest starts with d21e, unlike the reference."
+  D: "The full digest for seats.csv matches the reference digest."
+misconception_tags: [filename-extension-match, different-content-same-length, missed-digest-change]
+explanation:
+  - type: paragraph
+    text: >-
+      Compare the full strings from the same hash algorithm. The digest for seats.csv matches
+      index.txt from beginning to end. The other three already differ in the opening characters,
+      so their contents changed from the reference. A difference alone does not identify a cause.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: matching-reference-copy
+  evidence_kind: crypto-parameter
+  direction: inverse
+scenario: training-file-check
+artifacts: [terminal]
+verification:
+  kind: computed
+  hook: hashes.displayed-equal
+bank: drill
+review_note: application

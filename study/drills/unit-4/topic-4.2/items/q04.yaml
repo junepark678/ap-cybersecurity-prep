@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-4-2-q04
+exam: drill-4-2
+number: 4
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.B
+ek: [4.2.B.1, 4.2.B.3]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "The member uses the same username for both services"
+      columns: ["Service","Current password","Additional check"]
+      rows:
+        - ["Booking","Same as old membership password","No additional check"]
+        - ["Archive","Same as old membership password","Present a physical access card"]
+stem:
+  - type: paragraph
+    text: >-
+      An intruder knows a member’s username and an old membership password. The intruder has no
+      other credentials or devices belonging to the member. Which conclusion follows from the
+      settings shown?
+options:
+  A:
+    - type: paragraph
+      text: "Both accounts can be opened with just the old membership password."
+  B:
+    - type: paragraph
+      text: "Neither account can be opened because the services keep separate records."
+  C:
+    - type: paragraph
+      text: "The booking account is accessible, but the archive still requires the card."
+  D:
+    - type: paragraph
+      text: "The archive is accessible, but the booking service needs a separate password."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The archive also needs evidence the intruder lacks."
+  B: "Separate records do not protect a password reused at the booking service."
+  C: "The disclosed password satisfies booking, while the card requirement remains unmet."
+  D: "The booking password is the disclosed one and the archive requires another factor."
+misconception_tags: [ignore-second-factor, separate-database-assumption, reversed-access]
+explanation:
+  - type: paragraph
+    text: >-
+      The same password works at both services. It is enough to sign in to booking even though the
+      records are separate. The archive also checks the physical card, so the password alone does
+      not open that account. The difference is the extra factor, not a different password.
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: reused-password-impact
+  evidence_kind: table-row
+  direction: consequence
+scenario: two-accounts
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

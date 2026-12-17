@@ -1,0 +1,77 @@
+schema_version: 1
+id: drill-5-3-q04
+exam: drill-5-3
+number: 4
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.1, 5.3.B.2]
+skill_category: 2
+skill: 2.C
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Hardware limits"
+      body:
+        - type: paragraph
+          text: >-
+            The archive unit accepts 16-byte data blocks. An encryption run may take up to 60
+            seconds.
+    - type: table
+      caption: "Same file and hardware in both trials"
+      columns: ["Setting","AES key length","Time"]
+      rows:
+        - ["Current","128 bits","42 seconds"]
+        - ["Proposed","256 bits","54 seconds"]
+stem:
+  - type: paragraph
+    text: >-
+      An AI assistant advises keeping the current key size because the proposed change would
+      require replacing the storage hardware. Which assessment of that advice is supported?
+options:
+  A:
+    - type: paragraph
+      text: "Keep the current setting because a longer key doubles the block size."
+  B:
+    - type: paragraph
+      text: "Replace the hardware because a longer key changes AES to a stream cipher."
+  C:
+    - type: paragraph
+      text: "Keep the hardware because the data blocks still fit and the trial met the deadline."
+  D:
+    - type: paragraph
+      text: "Keep the current setting because a slower run means the new key offers less protection."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "AES keeps a 128-bit block even when the key length doubles."
+  B: "Changing key length does not turn a block cipher into a stream cipher."
+  C: "AES still uses 16-byte blocks, and the new run finished inside the allowed time."
+  D: "The extra processing time does not indicate weaker encryption."
+misconception_tags: [key-length-as-block-length, cipher-family-change, speed-as-strength]
+explanation:
+  - type: paragraph
+    text: >-
+      AES uses 16-byte blocks with either key size and remains a block cipher. The longer key can
+      take more processing time while offering stronger protection. The trial took 54 seconds,
+      which fits the 60-second window. Neither block size nor timing requires replacement.
+difficulty: medium
+est_seconds: 74
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: aes-upgrade-claim
+  evidence_kind: cross-source-match
+  direction: consequence
+scenario: archive-hardware
+artifacts: [excerpt, table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-5-5-q03
+exam: drill-5-5
+number: 3
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.A
+ek: [5.5.A.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Incident report"
+      body:
+        - type: paragraph
+          text: >-
+            The vendor’s security director coordinated engineers who corrected a flaw and tested
+            an update for customers. Affected customers could have reduced their exposure while
+            waiting for the update, but the vendor delayed telling them until its quarterly
+            bulletin.
+stem:
+  - type: paragraph
+    text: >-
+      Which change addresses the gap in the vendor’s secure-by-design practices that the incident
+      report documents?
+options:
+  A:
+    - type: paragraph
+      text: "Appoint a leader to coordinate fixes across teams."
+  B:
+    - type: paragraph
+      text: "Assign engineers to correct the flaw in the product."
+  C:
+    - type: paragraph
+      text: "Take responsibility for preparing a customer update."
+  D:
+    - type: paragraph
+      text: "Tell affected customers promptly about the problem."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "An assigned leader was already coordinating the work."
+  B: "Engineers had already been assigned to repair the flaw."
+  C: "The vendor already prepared and tested a customer update."
+  D: "The vendor withheld information while customers needed it."
+misconception_tags: [leadership-as-disclosure, repair-as-communication, ownership-as-notice]
+explanation:
+  - type: paragraph
+    text: >-
+      The missing practice is timely communication. The vendor already had a leader, assigned
+      engineers and took responsibility for a fix. Keeping customers unaware until the quarterly
+      bulletin left them unable to respond to a known problem in the meantime.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: transparency-gap
+  evidence_kind: incident-finding
+  direction: forward
+scenario: vendor-response
+artifacts: [excerpt]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

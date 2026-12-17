@@ -1,0 +1,61 @@
+schema_version: 1
+id: drill-5-5-q01
+exam: drill-5-5
+number: 1
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.A
+ek: [5.5.A.1, 5.5.A.2, 5.5.A.3]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Which observation demonstrates a secure default in a newly installed application?"
+options:
+  A:
+    - type: paragraph
+      text: "The help page explains how to restrict public access."
+  B:
+    - type: paragraph
+      text: "The application starts with public sharing disabled."
+  C:
+    - type: paragraph
+      text: "The setup guide recommends reviewing sharing settings."
+  D:
+    - type: paragraph
+      text: "The vendor publishes notices about sharing problems."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Instructions can help someone change a setting later."
+  B: "The initial setting already limits exposure."
+  C: "A recommendation does not determine the initial state."
+  D: "Publishing issues demonstrates transparency about problems."
+misconception_tags: [advice-as-default, review-as-default, disclosure-as-default]
+explanation:
+  - type: paragraph
+    text: >-
+      Check what happens before the user changes anything. Public sharing starts disabled, so
+      protection is already in effect. The help page and setup guide offer advice, while a vendor
+      notice communicates problems. None of those three sets the initial protection.
+difficulty: easy
+est_seconds: 32
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: secure-default
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: fresh-install
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

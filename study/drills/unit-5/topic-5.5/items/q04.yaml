@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-5-5-q04
+exam: drill-5-5
+number: 4
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.B
+ek: [5.5.B.1, 5.5.B.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Crocusmere Theater ticket policy"
+      body:
+        - type: paragraph
+          text: >-
+            Reserve between 1 and 30 seats per order. The number of seats held must match the
+            single quantity the buyer has confirmed.
+    - type: table
+      caption: "Pending reservation"
+      columns: ["Requested seats","Order status"]
+      rows:
+        - ["2-4","Awaiting input check"]
+stem:
+  - type: paragraph
+    text: "Which response best preserves the buyer’s intent while enforcing the ticket policy?"
+options:
+  A:
+    - type: paragraph
+      text: "Remove the dash and ask the system to reserve 24 seats."
+  B:
+    - type: paragraph
+      text: "Decline the entry and ask the buyer for a single quantity."
+  C:
+    - type: paragraph
+      text: "Keep the smaller number and reserve two seats for the buyer."
+  D:
+    - type: paragraph
+      text: "Keep the larger number and reserve four seats for the buyer."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    Removing the dash produces an allowed number, but the buyer has not confirmed that the two
+    digits should be joined.
+option_evidence:
+  A: "Joining the digits invents a quantity the buyer did not confirm."
+  B: "Rejection requests one unambiguous value before any seats are held."
+  C: "Choosing the smaller value assumes the buyer meant two."
+  D: "Choosing the larger value assumes the buyer meant four."
+misconception_tags: [sanitized-means-correct, minimum-as-intent, maximum-as-intent]
+explanation:
+  - type: paragraph
+    text: >-
+      Removing the dash gives a valid number, 24, but the buyer may have meant a range. Choosing
+      two or four also guesses at the request. Rejecting the entry lets the buyer state a single
+      quantity before the system acts.
+difficulty: medium
+est_seconds: 67
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: reject-ambiguous-quantity
+  evidence_kind: cross-source-match
+  direction: remedy
+scenario: ambiguous-seat-count
+artifacts: [excerpt, table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

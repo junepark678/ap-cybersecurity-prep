@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-5-1-q04
+exam: drill-5-1
+number: 4
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.B
+ek: [5.1.B.5, 5.1.B.6]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Two explanations are under consideration for a script that ran in a reader’s browser. It may
+      have arrived in a link the reader clicked, or it may have been saved in the site’s comments.
+      Which observation most strongly supports the second explanation?
+options:
+  A:
+    - type: paragraph
+      text: "The reader opened a link that included extra text after the page name."
+  B:
+    - type: paragraph
+      text: "A second reader used an old bookmark and saw the same effect in the discussion."
+  C:
+    - type: paragraph
+      text: "The script ran in a browser with access to information from the reader’s session."
+  D:
+    - type: paragraph
+      text: "The reader saw the unexpected behavior immediately after following a shared link."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: >-
+    The reader could have followed a link to a page containing a stored script, but a script
+    carried by the link itself would fit that timing too.
+option_evidence:
+  A: "Extra material in a link is consistent with the script arriving in that link."
+  B: "A second reader sees the effect without using the link in question."
+  C: "Both forms run in a browser and can affect information held there."
+  D: "The timing is compatible with either delivery route."
+misconception_tags: [reflected-link, browser-effect-as-origin, timing-as-storage]
+explanation:
+  - type: paragraph
+    text: >-
+      Stored cross-site scripting persists on the site and can reach a later visitor through an
+      ordinary page visit. A visit through an old bookmark points to content on the page as the
+      source. Extra text in a link may instead support reflected scripting. Browser access and the
+      timing of the original click cannot distinguish the two.
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: stored-script-delivery
+  evidence_kind: incident-finding
+  direction: inverse
+scenario: shared-comments
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

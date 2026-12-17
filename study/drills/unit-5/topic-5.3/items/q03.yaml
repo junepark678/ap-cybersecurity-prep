@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-5-3-q03
+exam: drill-5-3
+number: 3
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.A
+ek: [5.3.A.4]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Leah Neri protects an archive with symmetric encryption and sends a copy to Asha Flint.
+      Which key decrypts the archive?
+options:
+  A:
+    - type: paragraph
+      text: "Leah Neri's public key"
+  B:
+    - type: paragraph
+      text: "The shared secret key"
+  C:
+    - type: paragraph
+      text: "Asha Flint's private key"
+  D:
+    - type: paragraph
+      text: "Leah Neri's private key"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The archive was protected with a symmetric key that works in both directions."
+  B: "Decryption uses the same secret that encrypted this archive."
+  C: "A private key from Asha’s pair would belong to an asymmetric system."
+  D: "A private key from Leah’s pair is unrelated to the shared secret."
+misconception_tags: [public-key-recovery, recipient-private-key, sender-private-key]
+explanation:
+  - type: paragraph
+    text: >-
+      Symmetric encryption uses the same secret in both directions. Either person can recover the
+      archive with a copy of that secret. The public and private keys listed belong to a different
+      kind of system, one that uses key pairs.
+difficulty: medium
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: same-secret-recovery
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: shared-archive
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: drill
+review_note: application

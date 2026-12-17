@@ -1,0 +1,85 @@
+schema_version: 1
+id: drill-5-6-q04
+exam: drill-5-6
+number: 4
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.E
+ek: [5.6.E.2]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Kitewater College submission rules"
+      columns: ["Field","Expected content"]
+      rows:
+        - ["Title","Plain text"]
+        - ["Comment","Plain text"]
+        - ["Example","Programming examples displayed as text, including script tags"]
+    - type: log
+      caption: "Application events on study-02"
+      rows:
+        - n: 1
+          text: "Apr 14 09:11:03 study-02 forms[81]: Title rejected, script tags detected"
+        - n: 2
+          text: "Apr 14 09:11:40 study-02 forms[81]: Comment rejected, length limit exceeded"
+        - n: 3
+          text: "Apr 14 09:12:02 study-02 forms[81]: Example accepted, script tags detected"
+        - n: 4
+          text: "Apr 14 09:12:19 study-02 forms[81]: Title accepted, plain text"
+stem:
+  - type: paragraph
+    text: >-
+      Which event should the analyst flag as evidence of a possible cross-site scripting attempt
+      in a field reserved for plain text?
+options:
+  A:
+    - type: paragraph
+      text: "Event 1"
+  B:
+    - type: paragraph
+      text: "Event 2"
+  C:
+    - type: paragraph
+      text: "Event 3"
+  D:
+    - type: paragraph
+      text: "Event 4"
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The title field expects plain text and the entry contains unexpected script tags."
+  B: >-
+    The comment field expects plain text, but the log reports a length violation without a script
+    indicator.
+  C: "The example field accepts script tags as text for the programming lesson."
+  D: "The title contains ordinary text, with no reported script markup."
+misconception_tags: [size-versus-script, expected-markup, field-without-indicator]
+explanation:
+  - type: paragraph
+    text: >-
+      Use both the field rules and the event details. Script tags are unexpected in the title,
+      which makes event 1 worth investigating. The comment failed a length check, the lesson
+      example allows such tags, and the last title contains plain text. The log does not show that
+      a script actually ran.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: unexpected-script-markup
+  evidence_kind: cross-source-match
+  direction: inverse
+scenario: unexpected-markup
+artifacts: [table, log]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

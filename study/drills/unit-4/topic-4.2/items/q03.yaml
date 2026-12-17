@@ -1,0 +1,79 @@
+schema_version: 1
+id: drill-4-2-q03
+exam: drill-4-2
+number: 3
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.D
+ek: [4.2.D.1, 4.2.D.2, 4.2.D.4, 4.2.D.5]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "New requirement for the training lab"
+      body:
+        - type: paragraph
+          text: >-
+            At a password change, the device must reject a match with any of the six most recent
+            passwords.
+    - type: table
+      caption: "Current device settings"
+      columns: ["Setting","Value"]
+      rows:
+        - ["Length","12 characters minimum"]
+        - ["Required characters","Uppercase and lowercase letters"]
+        - ["History","Two most recent hashes"]
+        - ["Failed sign-ins before lockout","Five"]
+stem:
+  - type: paragraph
+    text: >-
+      Which setting should Kitewater College change to enforce the new requirement while leaving
+      the other sign-in rules intact?
+options:
+  A:
+    - type: paragraph
+      text: "Increase the minimum password length to fourteen characters."
+  B:
+    - type: paragraph
+      text: "Require a digit and a symbol in each replacement password."
+  C:
+    - type: paragraph
+      text: "Lock the account after four consecutive failed sign-ins."
+  D:
+    - type: paragraph
+      text: "Retain the hashes of the six most recent passwords."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A long password can still be one the user chose before."
+  B: "A password meeting both character rules may have been used recently."
+  C: "A lockout limits failed sign-ins, not password choices during a change."
+  D: "The six saved hashes allow the service to check each prohibited choice."
+misconception_tags: [length-as-history, complexity-as-history, lockout-as-history]
+explanation:
+  - type: paragraph
+    text: >-
+      Password history lets the system check a proposed replacement against recent choices.
+      Keeping six hashes covers the required range. Length and character rules concern what a
+      password looks like, and lockout concerns failed sign-ins.
+difficulty: medium
+est_seconds: 53
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: construct
+  concept: password-reuse-limit
+  evidence_kind: cross-source-match
+  direction: remedy
+scenario: returning-password
+artifacts: [excerpt, table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

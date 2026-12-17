@@ -1,0 +1,83 @@
+schema_version: 1
+id: drill-5-2-q04
+exam: drill-5-2
+number: 4
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.C
+ek: [5.2.C.2, 5.2.C.3, 5.2.C.4]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Duty roster at Crocusmere Theater"
+      body:
+        - type: paragraph
+          text: >-
+            Ushers may read the seating plan. Coordinators may also edit it. Access should follow
+            the duty assigned for a performance.
+    - type: excerpt
+      title: "Ticket reconciliation"
+      body:
+        - type: paragraph
+          text: >-
+            While a hold is active, the application must refuse edits on each request, even for a
+            coordinator. Duty assignments stay in place.
+stem:
+  - type: paragraph
+    text: >-
+      Which pair of controls best meets both requirements without relying on individual file
+      owners to maintain access lists?
+options:
+  A:
+    - type: paragraph
+      text: "Role-based access control for duties and rule-based access control for the hold"
+  B:
+    - type: paragraph
+      text: "Role-based access control for duties and discretionary access control for the hold"
+  C:
+    - type: paragraph
+      text: "Discretionary access control for duties and rule-based access control for the hold"
+  D:
+    - type: paragraph
+      text: "Discretionary access control for duties and role-based access control for the hold"
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    Roles handle the rotation, but asking each owner to apply the hold leaves enforcement up to
+    that owner.
+option_evidence:
+  A: "Roles track duties and a rule can prevent writes while the hold is active."
+  B: "Leaving the hold to file owners does not enforce a common restriction."
+  C: "An owner-maintained list would need updates as workers rotate."
+  D: "Owner decisions do not follow duty changes and the hold applies across duties."
+misconception_tags: [owner-enforced-hold, owner-maintained-roster, role-as-condition]
+explanation:
+  - type: paragraph
+    text: >-
+      Assign access by role so a duty change brings the right permissions. A rule checked at each
+      request can then block edits during the hold without changing anyone’s role. Discretionary
+      access control leaves decisions to individual owners, and a duty alone cannot reflect
+      whether a hold is active.
+difficulty: medium
+est_seconds: 76
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: role-and-rule-combination
+  evidence_kind: cross-source-match
+  direction: remedy
+scenario: reassigned-duties
+artifacts: [excerpt]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

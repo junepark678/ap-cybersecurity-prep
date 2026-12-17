@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-4-2-q01
+exam: drill-4-2
+number: 1
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.A
+ek: [4.2.A.3, 4.2.A.5]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A sign-in service stores a password hash. Which operation checks a submitted password
+      against the saved value?
+options:
+  A:
+    - type: paragraph
+      text: "Decrypt the stored hash and compare the resulting text."
+  B:
+    - type: paragraph
+      text: "Compare the length of the password with the digest length."
+  C:
+    - type: paragraph
+      text: "Hash the submission with the original settings and compare digests."
+  D:
+    - type: paragraph
+      text: "Hash the saved digest again and compare it with the submitted text."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A password hash has no decryption step that recovers the password."
+  B: "Different password lengths can produce the same digest length."
+  C: "Repeating the original calculation gives a comparable value."
+  D: "The new calculation needs the submitted password as its input."
+misconception_tags: [hash-as-encryption, digest-length-as-password-length, rehash-stored-value]
+explanation:
+  - type: paragraph
+    text: >-
+      The service repeats the original hash calculation on what you entered and compares the two
+      digests. A hash has no decryption step. Its fixed length does not identify a password, and
+      hashing the old digest again would test a different input.
+difficulty: easy
+est_seconds: 34
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: password-comparison
+  evidence_kind: config-setting
+  direction: forward
+scenario: password-check
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

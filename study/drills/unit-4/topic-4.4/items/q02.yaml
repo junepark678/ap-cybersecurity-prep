@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-4-4-q02
+exam: drill-4-4
+number: 2
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.B
+ek: [4.4.B.1, 4.4.B.3]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Local monitoring at Alderplait Gardens"
+      columns: ["Device","Importance","Spare memory"]
+      rows:
+        - ["Collection server","Critical","600 MB"]
+        - ["Label controller","Routine","120 MB"]
+    - type: excerpt
+      title: "Memory required per device"
+      body:
+        - type: paragraph
+          text: >-
+            Signature matching needs 90 MB. Anomaly analysis needs 350 MB. Running both together
+            needs 440 MB.
+stem:
+  - type: paragraph
+    text: >-
+      A hybrid monitor is required on the critical device. Each device needs local monitoring, and
+      a monitor cannot exceed the device’s spare memory. Which configuration meets both
+      requirements?
+options:
+  A:
+    - type: paragraph
+      text: "Use signatures on the server and both methods on the controller."
+  B:
+    - type: paragraph
+      text: "Use both methods on the server and signatures on the controller."
+  C:
+    - type: paragraph
+      text: "Use anomaly detection on the server and signatures on the controller."
+  D:
+    - type: paragraph
+      text: "Use both methods on the server and anomaly detection on the controller."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The controller cannot run both methods, and the server would lack anomaly detection."
+  B: "The server supports both methods and the controller can handle signature matching."
+  C: "The server would lack matching against known patterns."
+  D: "Anomaly analysis exceeds the controller’s available resources."
+misconception_tags: [reverse-resource-allocation, single-method-on-critical-device, resource-overcommitment]
+explanation:
+  - type: paragraph
+    text: >-
+      A hybrid detector combines both methods. The server can spare the required 440 MB, so using
+      just one method there would miss the requirement. The controller has 120 MB free. That fits
+      the 90 MB signature monitor but rules out anomaly analysis by itself or in combination.
+difficulty: medium
+est_seconds: 56
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: critical-device-coverage
+  evidence_kind: cross-source-match
+  direction: remedy
+scenario: controller-monitoring
+artifacts: [table, excerpt]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

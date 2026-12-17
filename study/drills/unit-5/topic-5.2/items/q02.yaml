@@ -1,0 +1,70 @@
+schema_version: 1
+id: drill-5-2-q02
+exam: drill-5-2
+number: 2
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.A
+ek: [5.2.A.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Opalstream Club roster workflow"
+      body:
+        - type: paragraph
+          text: >-
+            The office stores a roster on an encrypted drive. A protected connection carries a
+            copy to the boathouse. Staff open it in an editor to update seat assignments. At
+            closing, a backup drive receives an encrypted copy.
+stem:
+  - type: paragraph
+    text: "When would field permissions protect the roster as data in use?"
+options:
+  A:
+    - type: paragraph
+      text: "When the roster is saved on the office drive"
+  B:
+    - type: paragraph
+      text: "When the roster is copied across the network"
+  C:
+    - type: paragraph
+      text: "When the roster is stored on the backup drive"
+  D:
+    - type: paragraph
+      text: "When the roster is open in the editing window"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The saved copy is data at rest."
+  B: "The network transfer carries data in transit."
+  C: "The copy on the backup drive is another stored copy."
+  D: "The editor presents readable data in use and can enforce field permissions."
+misconception_tags: [stored-copy, transfer-as-use, backup-as-use]
+explanation:
+  - type: paragraph
+    text: >-
+      Once the editor presents readable records, the data are in use. Permissions can limit what a
+      staff member may change. The office and backup copies are protected as stored data. The
+      network copy needs protection in transit.
+difficulty: medium
+est_seconds: 54
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: readable-data-exposure
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: active-roster
+artifacts: [excerpt]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-5-6-q03
+exam: drill-5-6
+number: 3
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.B
+ek: [5.6.B.1, 5.6.B.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Pinecross Library monitoring requirements"
+      body:
+        - type: paragraph
+          text: >-
+            Track transfers of sensitive loan records as they happen. Check public posters each
+            day for changes. Funds cover a paid service for one collection. Local tools are
+            available at no charge.
+    - type: table
+      caption: "Available monitoring"
+      columns: ["Tool","Capability"]
+      rows:
+        - ["Paid data loss prevention service","Records transfers of the selected collection immediately"]
+        - ["Local digest check","Compares current and approved contents each night"]
+        - ["Local decoy","Alerts when a planted file is opened"]
+stem:
+  - type: paragraph
+    text: "Which proposal meets both monitoring requirements within the budget?"
+options:
+  A:
+    - type: paragraph
+      text: "Run the local digest check on loans and on posters."
+  B:
+    - type: paragraph
+      text: "Place a local decoy beside the loans and another beside the posters."
+  C:
+    - type: paragraph
+      text: "Use the paid service for loans and check poster digests."
+  D:
+    - type: paragraph
+      text: "Use the paid service for posters and place a decoy beside loans."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Digest checks can miss copies that leave the loan records unchanged."
+  B: "A decoy does not record transfers of the actual loans or changes to posters."
+  C: "The service covers loan transfers and the daily comparison detects changes to posters."
+  D: "The paid service would cover the public posters while actual loans could be copied silently."
+misconception_tags: [digest-as-disclosure-monitor, decoy-as-complete-coverage, reversed-priority]
+explanation:
+  - type: paragraph
+    text: >-
+      The loan records need monitoring of actual transfers, which the paid service provides. A
+      daily digest check is enough to spot a change to a poster. Two digest checks would miss an
+      unchanged copy of a loan record. Decoys can miss activity on either real collection, even if
+      the other collection has paid monitoring.
+difficulty: medium
+est_seconds: 77
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: sensitive-transfer-coverage
+  evidence_kind: cross-source-match
+  direction: remedy
+scenario: monitoring-budget
+artifacts: [excerpt, table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning
