@@ -136,6 +136,41 @@ level of defensive evidence, with no working malicious input.
 
 ### Distinct decisions across sections
 
+- Exam 1 Q08 implements a lockout policy. Match the required duration and
+  account class to a table row, then select its failure threshold from
+  ascending values. Q28 compares two services with equally exposed hashes
+  and different lockout settings. Judge the residual risk given the impact
+  at each service and the fact that offline trials bypass both. Keep the effect
+  of lockout on repeated online guesses out of both keys. B(i) explains that
+  effect from S2. B(ii) combines S1's failure pattern and S2's policy to
+  prescribe throttling together with an independent second factor.
+- Exam 1 Q37 evaluates safeguards for individual access. Every proposal
+  already pairs a knowledge check with a possession check. Give the order
+  of verification and access, how difficult each secret is to guess and
+  remember, and how easily each token can be obtained or copied. Require
+  verification of identity before access (4.2.C.1) and a pair that meets
+  both the recall and copying constraints (4.2.C.2–3). Counting factor
+  kinds cannot settle this choice. Omit explanations of factor independence
+  and leave adding another factor to B(ii).
+- Exam 2 Q30 owns the two-kinds rule (4.2.C.6). Compare pairs drawn from
+  held items and biometric traits, including two different examples of the
+  same kind. Omit passwords and exposure evidence. C(iii) uses the sign-in
+  method recorded in S4 and S5's exposure details to explain why replaying a stolen
+  password would still leave a possession check unsatisfied.
+- Exam 2 Q44 uses a password audit log for one person's services. Supply
+  reuse findings and the consequences of access at each service, without
+  passwords or sign-in events. Predict how far harm from one disclosure
+  could spread. Reserve evidence of actual attempts for C(i), which needs
+  the match between S4 sign-ins and S5's confirmed exposure to distinguish
+  credential stuffing from guessing.
+- Exam 3 Q06 uses the request instructions in a message. State that needed
+  software is unlisted and require the correct submission route and details.
+  A(i) locates the approval boundary in S1. A(ii) uses S1 and S3 to explain
+  the impact of an installation outside it. Q22 starts with a confirmed
+  signature match and selects quarantine and removal as the response.
+  Leave the reason to combine controls to C(iii). Use S1's approval rules
+  and S3's installation history to explain the different gaps covered by
+  authorization and scanning.
 - Exam 1 Q24 requires a location comparison. Supply device totals and
   connection results for the same interval in two zones. Only one zone
   loses every wireless connection. Require both the affected zone and
@@ -188,8 +223,12 @@ level of defensive evidence, with no working malicious input.
   excludes this particular exposure as its cause. Include alternatives that
   each get just one conclusion right. B(ii) concerns the visibility of offline guesses.
 - Exam 4 Q54 uses the digest retirement clause and asks why efficient
-  collisions matter. Q55 uses a separate password rule. Exam 5 B(iii)
-  reserves the effect of distinct salts on equal passwords.
+  collisions matter. Q55 documents a revision replacing written passwords
+  with a secure password manager (4.3.A.2). Supply the notice's custody
+  requirements and permitted users. Exclude length, dictionary-word bans,
+  expiry and salting. Q21 handles expiry. B(iii) uses S4's verifier findings
+  to prioritize salt and length controls. Exam 5 B(iii) reserves the effect
+  of distinct salts on equal passwords.
 - Exam 4 A(ii) asks which repeated observation in S1 warrants investigation
   for impersonation. State in the scenario that the site operates only one
   radio for this network. Require two scan times showing the same network
@@ -201,6 +240,13 @@ level of defensive evidence, with no working malicious input.
   authentication logs and a confirmed hash exposure. Offline guessing can
   remain possible without being established. Reserve the attack variant,
   reset duty and salt effect for B(i)–(iii).
+- Exam 5 Q44 evaluates a scheduled digest review against a reporting
+  deadline in the terminal output. A(iii) chooses live review of query
+  events from the sequence in S2. Q57 applies a field specification to an
+  input check in a configuration. Reserve the reason for pairing that
+  check with a restricted application role for A(iv). Use S1's permitted
+  operations and S2's validation events to explain what the role still
+  limits if validation fails. Keep database attack identification in A(i).
 
 ### Separating related decisions within each form (#23)
 
@@ -210,11 +256,15 @@ positions, keys, difficulty, demand and skill-category totals.
 | Form | Evidence and decision |
 |---|---|
 | 1 | Q12 applies a time limit to the relevant scan timing on a constrained endpoint. Require the relative speed of the scan methods to identify the applicable table row. Q14 weighs per-device licence costs against required coverage. |
+| 2 | Q01 implements an explicit final denial. Use the table's required exceptions to place the fallback so all exceptions remain usable. Q54 fixes the order and predicts which named outbound traffic an added deny fails to stop because an earlier permit already covers it. Keep the fallback out of Q54 and overlapping exceptions out of Q01. Neither asks for a rule trace or a swap. |
 | 2 | Q36 evaluates service loss attributable to a confirmed missed attack amid other logged faults. Q47 only requires recognition of the combined detection methods for a critical service. Q52 weighs processor and memory limits against required headroom on a device capable of local monitoring. |
 | 3 | Q01 concerns slowdown of the host application. Q07 weighs peak network throughput and whether signatures are current. Q21 uses the owners in the staff file listing to assess transfer coverage across groups under a cost limit, independently of Q19–20. Q47 alone prioritizes hybrid protection by asset criticality. |
 | 3 | Q13 locates a screened subnet from the public and private paths in a diagram. Q33 predicts how isolation limits the impact of a breach. |
 | 3 | Q32 compares a file with a known malware digest. Q37 uses the file's own trusted baseline to recognize evidence of change. Q38 recognizes the Zsh option for SHA-256 in terminal output (3.A). This preserves coverage of 5.6.A.3 at Q37 without repeating the digest comparison. Exam 4 Q57 selects a utility for a different shell. Keep Exam 3 Q54 on fixed output length. |
+| 3 | Q43 evaluates the AI memo's proposed sanitization against the characters that must be removed and the valid data that must survive. Q44 follows a separate input path in the memo's policy to find where a type check is skipped. Neither answer should identify the other's field or defect. |
 | 4 | Q06 infers which traffic load would account for a wider detection speed gap with other conditions fixed. Q10 weighs unfamiliar threats against resources. Q22 concerns false alarms only. Q11 compares the cost of centralized endpoint alerting. Q12 allocates closer monitoring by data criticality with costs held equal. |
+| 5 | Q10 identifies the adversary category from organized cross-border activity for profit. Q34 starts with vengeance and locates evidence of that motive alone. Omit financial cues and group identity from Q34. |
+| 5 | Q19 starts with suspected reliance on client checks. Infer which detail in the design review supports that suspicion from where the web application runs and what type of input it accepts. Omit fixes. Q57 supplies a different field's specification and processing order. Set the check before use, accepting the required format and excluding unsafe control characters. Omit role permissions and query events. |
 | 5 | Q51 uses the appliance table to justify why a local detector cannot run. Q14 addresses alert workload. Q54 weighs harm already incurred against loss that endpoint intervention could still prevent after other safeguards failed. |
 
 **Exam 3 Q39 and the calibration exclusion.** Document which host's local
@@ -223,6 +273,39 @@ segment. Use the host assignments and paths in the table to preserve access
 on a second machine. Supply the direction and use disjoint rules so reordering
 them cannot affect the answer. This uses the local ACL aspect of 4.3.D.2.
 Section II E(i) diagnoses a reversed direction from transfer records.
+
+### Separating related decisions across forms (#23)
+
+E1–E5 identify the exams. Each entry names the evidence that must decide
+the key. Check that the decisions still differ after removing names, numbers
+and option order. In a shared exhibit, check each member with its neighbors
+covered and keep their answers out of the other prompts and options.
+
+| LO | Evidence and decision |
+|---|---|
+| 1.2.A | E1 Q30 locates attempts from a device the owner does not recognize, with normal timing and volume. E2 Q23 compares failure bursts over a stated interval on a live service. Keep the success outside normal hours for E2 Q25. |
+| 1.5.A | Require a qualified review of a specific defect in each AI proposal. E1 Q39 evaluates a setting that would remove required access. E2 Q31 predicts which events a proposed detection rule would miss. E5 Q18 compares a proposed code change with an unmet requirement the programmer must check. Use a separate requirement from Q19. Naming a reviewer alone never settles the choice. |
+| 2.1.F | E3 Q18 explains how a detective control reveals activity and how a corrective response differs. E4 Q35 holds the function constant across plausible choices and uses the table's implementation detail to settle the control type. |
+| 2.2.C | E1 Q40 records the severity of direct access to sensitive records when physical access defeats a safeguard. E4 Q51 starts with a high rating and requires evidence that entry controls fail to restrict access to sensitive assets. |
+| 2.2.C | E3 Q55 evaluates what becomes reachable from a low-value device when physical access defeats a control. Mark the onward path and the barriers that still hold on the diagram. E5 Q47 compares two risk records with equal low immediate value and equal likelihood. Only one row gives onward access. Require the difference in potential harm in the recorded ratings. Avoid a bare choice of tier in both. |
+| 2.4.B | E4 Q36 uses overnight staffing and exterior coverage requirements to plan patrols. E5 Q16 locates the vestibule choke point where the diagram shows traffic converging for continuous guard coverage. |
+| 2.4.C | E2 Q06 supplies the camera observation with the motion alert. Use what the camera shows to judge whether entry was unauthorized. E5 Q08 starts with a confirmed event. Use the stated zone and time window to select its corroborating camera record among observations of similar activity. |
+| 3.3.A | E1 Q19 classifies a segment by the public-facing resources shown on it. E3 Q13 uses the paths between public and private networks with service roles hidden. E4 Q04 starts with the public zone identified. Recognize its typically weaker protection relative to a separate internal subnet while retaining the isolation provided by segmentation. |
+| 3.4.C | E2 Q60 chooses a combination of filters covering all stated internet boundaries. E5 Q12 locates the particular outbound route that bypasses the filters shown on a diagram. |
+| 3.4.D | E1 Q34 implements an inbound exception using the required service and destination port in the boundary table. E4 Q38 fixes the service and uses the configuration and supplied address ranges to justify the required source limit. Keep rule order immaterial. |
+| 3.5.A | E2 Q11 explains the intervention an inline NIPS can make. E3 Q40 locates the numbered record showing an alert with explicit reporting-only behavior. Give the sensor mode, since absence of a block alone cannot identify a NIDS. E5 Q46 compares paired records of one event from a known NIDS and NIPS. Attribute the notification and the recorded intervention to their respective sources. |
+| 3.5.B | E1 Q26 compares model scores with independently confirmed events to assess actual misses at a high cutoff. Keep location out of the model assessment. E4 Q52 uses a stated detection target and a limit on false alarms to choose how far to lower a cutoff. Supply true and false alert counts at each proposed setting. |
+| 3.5.B | E3 Q23 works back from a reported classification to the alert detail that supports it. Match the model's label and maliciousness probability for the same event among unrelated percentages. E5 Q58 applies a fully supplied alert rule to one logged score. Check what the alert means given the estimated probability of malicious activity. An alert alone cannot confirm an attack. Leave cutoff selection and its costs out of both. |
+| 3.5.C | E1 Q45 selects a baseline from equally steady periods. Compare capture intervals with independently verified periods of compromise and recovery. Require a representative capture known to be clean throughout. E5 Q28 starts with known-clean intervals in the switch log. Identify the pattern of types and volumes steady enough for the stated tolerance, independently of Q27's scan alert. |
+| 5.1.B | E2 Q09 infers how stored content reaches a later viewer's browser from submission and retrieval logs. E4 Q17 uses the number and privileges of repeat viewers to assess the consequences. Keep attack markers and detection in E4 Q16. |
+| 5.1.C | E1 Q09 holds likelihood high. Evaluate which property of sensitive records is lost and how serious that loss is under the stated impact criteria. E5 Q52 holds the impact of regulated disclosure high. Justify the risk entry from the likelihood of access under the given exposure conditions. Include an equally regulated file that is unlikely to be reached. |
+| 5.4.A | E1 Q36 explains whose public key the sender uses for confidentiality. E5 Q07 starts with successful recovery without a prearranged shared secret. Infer which matching key the recipient needed from the pair. Give the encryption step and omit key custody decisions. |
+| 5.5.B | E1 Q56 explains the general purpose of checking field contents. E3 Q43 evaluates cleaning a value for continued use. E4 Q41 predicts the resubmission consequence of rejection. E5 Q57 implements the check at the required processing boundary. |
+| 5.6.A | E2 Q45 explains why access to a decoy is suspicious in light of normal work duties. E5 Q59 identifies the monitored decoy among genuine files. Predict which operation can trigger the decoy alert amid edits to real files. Keep timing out of both. |
+| 5.6.C | E2 Q58 compares automated and retrospective log reports of the same event. Use event, alert and review times to distinguish live warning from a later report bearing the original event time. E4 Q05 starts with a claim of near-immediate decoy notification. Match the decoy open and notification by file and time within a supplied interval. |
+| 5.6.C | E3 Q45 tests the AI memo's claim about what prompt review can save. Give completed and pending actions at the time of intervention and explain which loss can still be limited. E5 Q44 uses a known change and a scheduled digest run to test whether evidence will arrive by a deadline. Supply a change time for a different file from Q43 so the output leaves Q43's comparison window open. E1 Q53 alone tests an unchanged copy escaping digest detection. |
+| 5.6.D | E1 Q60 compares same-algorithm terminal results across a rename. Supply file identities and a rename known to preserve content. Require both the expected digest agreement for the rename and recognition of a separate mismatch. E2 Q46 locates a changed release file from paired baseline and current values in a table with fixed names. E3 Q37 starts with a suspected change and selects the log evidence comparing that file with its trusted baseline. Keep attribution and intent open. |
+| 5.6.E | E1 Q04 locates a single outlier against the stated limit for one request-length field. E5 Q29 starts with a claim about one component of several large requests. Require the alert detail exceeding that component's own limit. Give separate limits for query, cookie and total request sizes. Size alone cannot establish success. |
 
 ## Verification
 
@@ -447,7 +530,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 4.1.D (2) | **21** document / table-row / forward<br>remote-device-risk | **40** evaluate / config-setting / forward<br>essential-node-likelihood | **03** apply-rule / scenario-fact / forward<br>limited-device-damage | **09** infer / log-line / consequence<br>storage-extortion-severity | **17** compare / scenario-fact / consequence<br>sensitive-endpoint-rating |
 | 4.2.A (2) | **10** compare / crypto-parameter / consequence<br>salted-verification-outcomes | **21** choose / crypto-parameter / remedy<br>retired-hash-replacement | **54** explain / scenario-fact / forward<br>repeatable-digest-length | **54** explain / policy-clause / consequence<br>deprecated-digest-collision-weakness | **31** compare / scenario-fact / inverse<br>collision-risk-conditions |
 | 4.2.B (2) | **28** compare / scenario-fact / consequence<br>service-lockout-limits | **44** predict / log-line / consequence<br>reuse-across-accounts | **09** compare / log-line / forward<br>relative-risk-of-unchanged-factory-logins | **37** evaluate / event-sequence / forward<br>account-risk-across-a-confirmed-password-spray | **37** evaluate / message-body / consequence<br>password-only-rights |
-| 4.2.C (2) | **37** evaluate / scenario-fact / remedy<br>independent-factor-pair | **30** compare / scenario-fact / forward<br>possession-and-biometric-pair | — | — | **15** predict / scenario-fact / consequence<br>changed-location-acceptance |
+| 4.2.C (2) | **37** evaluate / scenario-fact / remedy<br>pre-access-identity-checks-under-recall-and-copying-constraints | **30** compare / scenario-fact / forward<br>possession-and-biometric-pair | — | — | **15** predict / scenario-fact / consequence<br>changed-location-acceptance |
 | 4.2.D (2) | **08** apply-rule / table-row / remedy<br>lockout-threshold | **24** choose / log-line / remedy<br>history-window-setting | **14** evaluate / config-setting / remedy<br>length-and-complexity-policy | **21** predict / config-setting / consequence<br>predictable-replacements-under-mandatory-expiry | **41** document / scenario-fact / forward<br>minimum-length-compliance |
 | 4.3.A (2) | — | **18** classify / policy-clause / forward<br>peripheral-use-policy | **06** apply-rule / message-body / remedy<br>managed-installation-request | **55** document / policy-clause / remedy<br>password-policy-revision | — |
 | 4.3.B (2) | **54** explain / scenario-fact / forward<br>removal-deletes-confirmed-malicious-file | — | **22** choose / scenario-fact / remedy<br>known-malware-containment | **29** infer / scenario-fact / inverse<br>matching-signature-evidence | — |
