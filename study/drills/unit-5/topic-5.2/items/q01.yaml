@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-5-2-q01
+exam: drill-5-2
+number: 1
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.A
+ek:
+- 5.2.A.4
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Kitewater College's compliance officer is listing the records that the Health Insurance Portability
+    and Accountability Act of 1996 covers. Which record belongs on that list?
+options:
+  A:
+  - type: paragraph
+    text: A tuition payment's card number, expiry date and CVV
+  B:
+  - type: paragraph
+    text: A 12-year-old summer student's email address and date of birth
+  C:
+  - type: paragraph
+    text: A student's treatment notes and bill from the campus clinic
+  D:
+  - type: paragraph
+    text: A staff member's signature and home mailing address
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Card number, expiry and CVV are payment card information, governed by PCI DSS.
+  B: Contact details and a birth date for a child under 13 are personal information that the Children's
+    Online Privacy Protection Act protects.
+  C: Treatment notes and a healthcare bill are protected health information, which HIPAA covers.
+  D: A signature and address are personally identifiable information, associated with the Privacy Act
+    of 1974.
+misconception_tags:
+- payment-data-as-health-data
+- child-data-as-health-data
+- identity-data-as-health-data
+explanation:
+- type: paragraph
+  text: Protected health information is data about a person's health, treatment or healthcare payment,
+    such as clinical records and bills, and HIPAA covers it. Clinic treatment notes and a clinic bill
+    are protected health information.
+- type: paragraph
+  text: Card details are payment card information under PCI DSS. A child's contact details and birth date
+    are personal information with added protection for children under 13. A signature and address are
+    personally identifiable information.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: health-record-coverage
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: kitewater-compliance-list
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-5-3-q01
+exam: drill-5-3
+number: 1
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.A
+ek:
+- 5.3.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An encryption tool for the Thimblerock Press archive offers a 64-bit key setting and a 128-bit
+    key setting for the same algorithm. Which term names the set of all possible keys at the chosen key
+    length, which grows when the longer setting is chosen?
+options:
+  A:
+  - type: paragraph
+    text: Block size
+  B:
+  - type: paragraph
+    text: Ciphertext
+  C:
+  - type: paragraph
+    text: Keyspace
+  D:
+  - type: paragraph
+    text: Password salt
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Block size is how much data a block cipher processes at a time, not a count of keys.
+  B: Ciphertext is the unreadable output of encryption, not a set of keys.
+  C: The keyspace counts the possible keys at a key length; a longer key gives a larger keyspace.
+  D: A salt is random data added to a password before hashing; it is not a set of encryption keys.
+misconception_tags:
+- block-size-as-keyspace
+- ciphertext-as-key-set
+- salt-as-key-set
+explanation:
+- type: paragraph
+  text: The keyspace is the set of possible keys for an algorithm at a chosen key length. Moving from
+    64 to 128 bits enlarges it, so a successful guess takes longer on average.
+- type: paragraph
+  text: Block size describes how a block cipher divides data, ciphertext is the encrypted output, and
+    a salt belongs to password hashing.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: keyspace-term
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: thimblerock-archive-tool
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

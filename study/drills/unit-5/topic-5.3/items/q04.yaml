@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-5-3-q04
+exam: drill-5-3
+number: 4
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.A
+ek:
+- 5.3.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A practice cipher in the Kitewater College training lab can use 65,536 different binary keys.
+    How long is its key?
+options:
+  A:
+  - type: paragraph
+    text: 8 bits
+  B:
+  - type: paragraph
+    text: 16 bits
+  C:
+  - type: paragraph
+    text: 256 bits
+  D:
+  - type: paragraph
+    text: 32,768 bits
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: 8 bits give 2^8, which is 256 keys, far fewer than 65,536.
+  B: 2^16 is 65,536, so a 16-bit key gives exactly the stated keyspace.
+  C: 256 is the square root of 65,536, not the number of bits; 256 bits would give 2^256 keys.
+  D: 32,768 is half of 65,536; halving the keyspace does not give a key length.
+misconception_tags:
+- square-root-as-key-length
+- half-keyspace-as-length
+- bits-equal-keys
+explanation:
+- type: paragraph
+  text: A binary key of n bits has 2^n possible values, so the key length is the power of 2 that equals
+    the keyspace. Since 2^16 = 65,536, the key is 16 bits long.
+- type: paragraph
+  text: 256 is the square root of 65,536, and 32,768 is half of it; neither is a key length. An 8-bit
+    key gives 2^8 = 256 keys.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: calculate
+  concept: key-length-from-keyspace
+  evidence_kind: crypto-parameter
+  direction: inverse
+scenario: kitewater-practice-cipher
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

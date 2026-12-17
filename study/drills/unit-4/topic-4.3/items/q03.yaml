@@ -1,0 +1,82 @@
+schema_version: 1
+id: drill-4-3-q03
+exam: drill-4-3
+number: 3
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.B
+ek:
+- 4.3.B.1
+- 4.3.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: The anti-malware software on shelf-srv runs a full scan each night, but its signature database
+    has not been updated for four months. A new ransomware variant appeared last week, and its signature
+    was published three days ago. This afternoon a copy of that variant is saved on shelf-srv.
+- type: paragraph
+  text: What is the most likely result of tonight's scan?
+options:
+  A:
+  - type: paragraph
+    text: The scan misses the new variant, because the local database holds no signature that matches
+      it.
+  B:
+  - type: paragraph
+    text: The scan quarantines the new variant, because a full scan examines each file stored on the server.
+  C:
+  - type: paragraph
+    text: The scan reports the variant as a false positive, because the signature database is four months
+      out of date.
+  D:
+  - type: paragraph
+    text: The scan quarantines the variant at once, because quarantine works without comparing files to
+      signatures.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: A full scan does read each file, but it can recognize the variant only by matching a signature
+    in its local database, and that signature arrived after the last update.
+option_evidence:
+  A: The stem says the database was last updated four months ago and the variant's signature appeared
+    three days ago, so the scan has nothing to match.
+  B: A full scan reads each file, but it recognizes malware by comparing with signatures the database
+    holds, and this one is missing.
+  C: A false positive flags harmless software; an outdated database leads to missed malware, not to harmless
+    files being flagged.
+  D: Quarantine follows a signature match; the stem gives the scanner no match to act on.
+misconception_tags:
+- full-scan-detects-anything
+- stale-database-causes-false-positives
+- quarantine-without-match
+explanation:
+- type: paragraph
+  text: Signature-based scanning compares local files with a database of known signatures, and a match
+    triggers quarantine and removal. This database stopped updating four months ago, before the new variant's
+    signature was published, so tonight's scan has nothing to match the file against.
+- type: paragraph
+  text: Scanning every file does not help without the matching signature. A false positive is a harmless
+    file flagged as malicious, which is not what an outdated database causes here. Quarantine is the action
+    taken after a match, not a substitute for one.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: outdated-signature-database
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: pinecross-shelf-server-scan
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

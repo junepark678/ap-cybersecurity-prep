@@ -1,0 +1,95 @@
+schema_version: 1
+id: drill-5-6-q03
+exam: drill-5-6
+number: 3
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.1
+- 5.6.A.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: 'Mar 18 09:02:11 shelf-srv auditd[811]: user=lneri action=open file=loans.csv device=desk-01'
+    - n: 2
+      text: 'Mar 18 09:40:37 shelf-srv auditd[811]: user=mvale action=open file=index.txt device=desk-01'
+    - n: 3
+      text: 'Mar 18 13:15:02 shelf-srv auditd[811]: user=lneri action=copy file=loans.csv device=desk-01'
+    - n: 4
+      text: 'Mar 19 02:14:48 shelf-srv auditd[811]: user=nbell action=open file=seeds.pdf device=opal-tab'
+    - n: 5
+      text: 'Mar 19 02:15:03 shelf-srv auditd[811]: user=nbell action=copy file=seeds.pdf device=opal-tab'
+    caption: File access audit log, shelf-srv
+  - type: paragraph
+    text: seeds.pdf is a decoy file named to look like donors' payment records; no routine work uses it.
+      Staff, including the nbell account, work from 08:00 to 17:00 on desk-01.
+stem:
+- type: paragraph
+  text: Which conclusion do the records best support?
+options:
+  A:
+  - type: paragraph
+    text: Row 3 is the strongest sign of attack, because copying loans.csv in the afternoon is unusual
+      for a staff account.
+  B:
+  - type: paragraph
+    text: Rows 4 and 5 are routine work, because nbell is an authorized account on shelf-srv and opened
+      a file that exists there.
+  C:
+  - type: paragraph
+    text: 'Rows 4 and 5 are suspicious: nbell touched a decoy at 02:14 from an unfamiliar device outside
+      working hours.'
+  D:
+  - type: paragraph
+    text: No conclusion is possible, because the audit log records which files were opened but not who
+      opened them or when.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: nbell is an authorized account, but routine work has no reason to open the decoy, and the time
+    and device both depart from the account's normal pattern.
+option_evidence:
+  A: Row 3 is lneri copying a working file at 13:15 on desk-01, inside working hours on the usual device.
+  B: Being an authorized account does not explain touching a decoy that routine work never uses, at night,
+    from another device.
+  C: Rows 4 and 5 show a decoy opened and copied at 02:14 to 02:15 from opal-tab, outside 08:00 to 17:00
+    and off desk-01.
+  D: Each row records the user, the time and the device, so the log does show who and when.
+misconception_tags:
+- authorized-means-benign
+- copy-means-theft
+- logs-lack-attribution
+explanation:
+- type: paragraph
+  text: 'Accounting records who accessed data and when. Rows 4 and 5 combine three warning signs: the
+    file is a decoy that routine work never touches, the time falls outside working hours, and the device
+    is not the usual desk-01. Together they point to possible misuse of the nbell account.'
+- type: paragraph
+  text: Row 3 is a copy made during working hours from the usual device. An account being authorized does
+    not make every action routine. The log does record user, time and device.
+difficulty: medium
+est_seconds: 110
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: decoy-access-after-hours
+  evidence_kind: log-line
+  direction: forward
+scenario: pinecross-decoy-audit
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

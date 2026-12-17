@@ -1,0 +1,86 @@
+schema_version: 1
+id: drill-5-5-q03
+exam: drill-5-5
+number: 3
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.B
+ek:
+- 5.5.B.1
+- 5.5.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Rule
+    - Setting
+    rows:
+    - - Maximum length
+      - 400 characters; longer input is rejected
+    - - Sanitizing
+      - Removes the text <script> and </script>; other characters are kept
+    - - Where the value goes
+      - Into an SQL query that saves the review, then onto the public reviews page
+    caption: Input rules for the review comment field, Crocusmere Theater website
+stem:
+- type: paragraph
+  text: Crocusmere Theater's developers set these rules for the review comment field. Which attack does
+    the field remain open to?
+options:
+  A:
+  - type: paragraph
+    text: Buffer overflow, because a comment can still be longer than the space the application reserves
+      for it.
+  B:
+  - type: paragraph
+    text: SQL injection, because quotes and semicolons still pass through to the query that saves the
+      review.
+  C:
+  - type: paragraph
+    text: Directory traversal, because a ../ segment typed in a comment changes which file the page displays.
+  D:
+  - type: paragraph
+    text: Stored cross-site scripting through a <script> tag, because the comment is shown to later visitors.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The length rule rejects input over 400 characters, so oversized input does not get through.
+  B: Sanitizing removes only script tags and keeps other characters, and the value goes into an SQL query,
+    so control characters reach it.
+  C: The comment is stored and displayed, not used as a file path, so ../ in it does not select a file.
+  D: The sanitizing rule removes <script> and </script>, so the tag this option relies on is stripped.
+misconception_tags:
+- one-filter-covers-all-attacks
+- length-ignored
+- comment-as-file-path
+explanation:
+- type: paragraph
+  text: Input checking must confirm that a value carries no control characters able to change how the
+    system behaves. These rules strip script tags but keep quotes and semicolons, and the comment goes
+    into an SQL query, so the field is still open to SQL injection.
+- type: paragraph
+  text: The length limit rejects oversized input, the comment is never used as a file path, and the script
+    tags this cross-site scripting option depends on are removed before the comment is shown.
+difficulty: hard
+est_seconds: 110
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: partial-sanitization-gap
+  evidence_kind: config-setting
+  direction: consequence
+scenario: crocusmere-review-input-rules
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

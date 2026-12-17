@@ -1,0 +1,113 @@
+schema_version: 1
+id: drill-4-3-q02
+exam: drill-4-3
+number: 2
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.D
+ek:
+- 4.3.D.2
+- 4.3.D.4
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Rule
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    rows:
+    - - '1'
+      - Deny
+      - Inbound
+      - TCP
+      - ALL
+      - 10.42.9.0/24
+    - - '2'
+      - Allow
+      - Inbound
+      - TCP
+      - '22'
+      - 10.42.9.40
+    - - '3'
+      - Allow
+      - Inbound
+      - TCP
+      - '443'
+      - 10.42.0.0/16
+    - - '4'
+      - Allow
+      - Outbound
+      - TCP
+      - '443'
+      - ALL
+    - - '5'
+      - Deny
+      - Inbound
+      - ALL
+      - ALL
+      - ALL
+    caption: Host firewall rules on desk-01
+stem:
+- type: paragraph
+  text: desk-01 checks its rules in order and applies the first rule that matches a packet. Which packet
+    does the firewall allow?
+options:
+  A:
+  - type: paragraph
+    text: Inbound TCP port 22 from 10.42.9.40
+  B:
+  - type: paragraph
+    text: Inbound TCP port 443 from 10.42.9.40
+  C:
+  - type: paragraph
+    text: Inbound TCP port 22 from 10.42.3.21
+  D:
+  - type: paragraph
+    text: Inbound TCP port 443 from 10.42.3.21
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 10.42.9.40 is inside 10.42.9.0/24, so rule 1 matches first and denies it; rule 2 is never reached.
+  B: Rule 1 matches every inbound TCP packet from 10.42.9.0/24 and denies it before rule 3.
+  C: Rules 1 to 4 do not match port 22 from 10.42.3.21, so rule 5 denies it.
+  D: 10.42.3.21 is outside 10.42.9.0/24, so rule 1 does not match; rule 3 matches port 443 from 10.42.0.0/16
+    and allows it.
+misconception_tags:
+- specific-rule-wins
+- last-match-wins
+- range-membership-error
+explanation:
+- type: paragraph
+  text: A host firewall follows the first rule that matches. For port 443 from 10.42.3.21, rule 1 does
+    not apply because the address is outside 10.42.9.0/24, and rule 2 is for port 22 from one address.
+    Rule 3 matches, so the packet is allowed.
+- type: paragraph
+  text: Both packets from 10.42.9.40 hit rule 1 first and are denied, which means rule 2 never takes effect
+    for that address. Port 22 from 10.42.3.21 matches none of rules 1 to 4 and falls to the final deny
+    rule.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: first-match-inbound-packet
+  evidence_kind: table-row
+  direction: forward
+scenario: pinecross-desk-host-firewall
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: drill
+review_note: application

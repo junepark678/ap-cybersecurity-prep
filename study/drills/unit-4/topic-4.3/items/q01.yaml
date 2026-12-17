@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-4-3-q01
+exam: drill-4-3
+number: 1
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.A
+ek:
+- 4.3.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Crocusmere Theater is writing a software installation policy for its office computers. Which clause
+    belongs in that policy?
+options:
+  A:
+  - type: paragraph
+    text: Staff may visit work-related websites on theater computers and may not attach personal storage
+      drives.
+  B:
+  - type: paragraph
+    text: Staff pick programs from the approved list and use a request form to add a program that is not
+      listed.
+  C:
+  - type: paragraph
+    text: Staff passwords are at least 12 characters long and may not repeat any of the last five passwords.
+  D:
+  - type: paragraph
+    text: Records holding patrons' card numbers carry a Confidential label and are kept on the finance
+      share.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Limits on site visits and external storage are acceptable-use rules.
+  B: An approved program list and a way to request new software are what an installation policy sets.
+  C: Length and reuse limits on passwords belong in a password policy.
+  D: Labels and storage rules for sensitive records are data classification and handling rules, not installation
+    rules.
+misconception_tags:
+- acceptable-use-as-installation
+- password-rules-as-installation
+- labeling-as-installation
+explanation:
+- type: paragraph
+  text: A software installation policy can restrict what users install, list approved programs and give
+    staff a way to request software they need for work. Option B does all three.
+- type: paragraph
+  text: Option A describes acceptable use, option C describes password rules and option D describes data
+    labeling. Each belongs in a different policy.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: installation-policy-clause
+  evidence_kind: policy-clause
+  direction: inverse
+scenario: crocusmere-office-policies
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

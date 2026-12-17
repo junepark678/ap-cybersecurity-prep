@@ -1,0 +1,94 @@
+schema_version: 1
+id: drill-4-3-q04
+exam: drill-4-3
+number: 4
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.C
+ek:
+- 4.3.C.1
+- 4.3.C.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: paragraph
+    text: 'Maintainer notice: Version 5.2 of the CatalogView reader fixes a flaw that lets a crafted catalog
+      file take control of the computer. Earlier reader versions still have the flaw. The March operating
+      system update fixes a different flaw, in the print service.'
+  - type: table
+    columns:
+    - Computer
+    - Latest operating system update
+    - CatalogView reader version
+    rows:
+    - - desk-01
+      - March
+      - '5.2'
+    - - shelf-srv
+      - January
+      - '5.3'
+    - - study-02
+      - March
+      - '5.1'
+    - - press-node
+      - January
+      - '5.2'
+    caption: Update status of four computers
+stem:
+- type: paragraph
+  text: Which computer is still exposed to the reader flaw described in the notice?
+options:
+  A:
+  - type: paragraph
+    text: desk-01
+  B:
+  - type: paragraph
+    text: shelf-srv
+  C:
+  - type: paragraph
+    text: study-02
+  D:
+  - type: paragraph
+    text: press-node
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: desk-01 runs reader 5.2, the version that contains the fix.
+  B: shelf-srv lacks the March OS update, but that update fixes the print service; its reader 5.3 already
+    includes the 5.2 fix.
+  C: study-02 runs reader 5.1, earlier than 5.2, so it still has the flaw despite its March OS update.
+  D: press-node runs reader 5.2; its January OS level concerns the separate print service flaw.
+misconception_tags:
+- os-update-covers-applications
+- older-os-means-reader-flaw
+- any-update-fixes-all-flaws
+explanation:
+- type: paragraph
+  text: 'An update fixes the flaw it was written for. The reader flaw is fixed in reader version 5.2 and
+    later, so the computer that is still exposed is the one running reader 5.1: study-02.'
+- type: paragraph
+  text: The operating system update fixes a different flaw. shelf-srv and press-node lack it and remain
+    exposed to the print service flaw, but their reader versions already include the reader fix. Being
+    current on one update does not cover a flaw fixed in another program.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: unpatched-application-version
+  evidence_kind: table-row
+  direction: forward
+scenario: pinecross-update-status
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

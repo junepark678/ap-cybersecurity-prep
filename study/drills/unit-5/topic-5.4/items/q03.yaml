@@ -1,0 +1,82 @@
+schema_version: 1
+id: drill-5-4-q03
+exam: drill-5-4
+number: 3
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.B
+ek:
+- 5.4.B.3
+- 5.4.B.5
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'A brochure for a file tool sold to Thimblerock Press claims: "Our RSA-2048 keys are eight times
+    stronger than AES-256 keys, because 2048 is eight times 256."'
+- type: paragraph
+  text: Which response to the claim is best supported by the course?
+options:
+  A:
+  - type: paragraph
+    text: Accept it, because a key with more bits is stronger than a key with fewer bits whichever algorithm
+      uses it.
+  B:
+  - type: paragraph
+    text: Reject it, because a symmetric key such as AES-256 is stronger than an asymmetric key at any
+      key length.
+  C:
+  - type: paragraph
+    text: Accept it, because a 2048-bit key has 2^2048 candidates, which take longer to search than 2^256.
+  D:
+  - type: paragraph
+    text: Reject it, because bit counts compare strength within one algorithm, such as two RSA keys, not
+      AES with RSA.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Counting 2^2048 candidates sounds precise, but it ranks an RSA key against an AES key by bit length,
+    the comparison that bit counts cannot settle.
+option_evidence:
+  A: More bits means a stronger key within one algorithm, but the course says bit counts cannot rank AES
+    against RSA.
+  B: The course gives no rule that symmetric keys beat asymmetric keys at any length; it says the two
+    cannot be ranked by bits.
+  C: Counting candidates by bit length treats RSA and AES keys as alike, which is the cross-algorithm
+    comparison the course rejects.
+  D: Within AES, 256 bits beats 128, and within RSA, 4096 beats 2048, but bit counts do not set the relative
+    strength of AES and RSA.
+misconception_tags:
+- bits-compare-across-algorithms
+- symmetric-beats-asymmetric
+- keyspace-count-across-algorithms
+explanation:
+- type: paragraph
+  text: 'Longer keys can increase security within the same algorithm: AES-256 is stronger than AES-128,
+    and RSA-4096 is stronger than RSA-2048. Bit counts alone cannot establish whether an AES key or an
+    RSA key is stronger, so the brochure''s arithmetic proves nothing.'
+- type: paragraph
+  text: Option C makes the same cross-algorithm comparison in different words. Option A states the within-algorithm
+    rule as if it held across algorithms, and option B replaces the claim with an unsupported rule of
+    its own.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: cross-algorithm-strength-claim
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: thimblerock-vendor-claim
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,82 @@
+schema_version: 1
+id: drill-5-3-q03
+exam: drill-5-3
+number: 3
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.A
+ek:
+- 5.3.A.2
+- 5.3.A.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Kitewater College's archive team must encrypt 2 TB of recorded lectures before storing them on
+    a backup drive. The same team will encrypt the files now and decrypt them years later. Nobody outside
+    the team receives the files or a key.
+- type: paragraph
+  text: Which approach best fits this requirement?
+options:
+  A:
+  - type: paragraph
+    text: Symmetric encryption such as AES, with the team keeping the shared key secret, since one party
+      encrypts and decrypts.
+  B:
+  - type: paragraph
+    text: Asymmetric encryption such as RSA, since a key pair lets two parties communicate without first
+      sharing a secret key.
+  C:
+  - type: paragraph
+    text: A SHA-256 digest of each lecture in place of the file, since the digest hides the recording
+      and can be reversed later.
+  D:
+  - type: paragraph
+    text: Symmetric encryption with the key stored on the backup drive beside the files, so that the team
+      cannot lose the key.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Asymmetric encryption solves the problem of two parties who have not shared a secret, but here
+    one team does both steps, so that benefit does not apply.
+option_evidence:
+  A: The stem says the same team encrypts and decrypts and no one else receives a key, so a single shared
+    key fits and no exchange problem arises.
+  B: Avoiding a prior shared secret matters when two parties exchange data; the stem rules out any second
+    party.
+  C: A digest cannot be turned back into the recording, so the team could not recover its lectures.
+  D: A key stored beside the ciphertext lets anyone who takes the drive decrypt the files.
+misconception_tags:
+- asymmetric-always-stronger
+- hash-as-encryption
+- key-beside-ciphertext
+explanation:
+- type: paragraph
+  text: Symmetric encryption uses one shared key for encryption and decryption. When the same team does
+    both and nobody else needs a key, there is no key exchange to arrange, and AES is widely used to encrypt
+    files stored on disk.
+- type: paragraph
+  text: Asymmetric encryption's advantage is letting two parties communicate without first sharing a secret,
+    which this task does not need. A hash cannot be reversed, so it cannot stand in for encryption. Keeping
+    the key beside the encrypted files defeats the encryption for anyone who takes the drive.
+difficulty: medium
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: single-party-archive-encryption
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: kitewater-lecture-archive
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

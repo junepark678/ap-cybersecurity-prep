@@ -1,0 +1,84 @@
+schema_version: 1
+id: drill-5-2-q03
+exam: drill-5-2
+number: 3
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.C
+ek:
+- 5.2.C.5
+- 5.2.C.6
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Crocusmere Theater''s script archive uses mandatory access control based on Bell-LaPadula. An
+    administrator assigns every subject and file one of three levels: Public, Internal or Restricted.
+    Ren Mori is cleared at Restricted. The system refuses when Ren tries to save notes from a Restricted
+    script into a Public file.'
+- type: paragraph
+  text: Which statement best explains why the model refuses this write?
+options:
+  A:
+  - type: paragraph
+    text: The simple security property bars subjects from reading files above their level, and Ren is
+      working with a Public file.
+  B:
+  - type: paragraph
+    text: The model protects integrity, so it stops a subject from changing any file whose level differs
+      from the subject's level.
+  C:
+  - type: paragraph
+    text: The owner of the Public file has not chosen to give Ren write access, and owners decide who
+      may write to their files.
+  D:
+  - type: paragraph
+    text: The star property blocks writing down, which keeps Restricted details out of a file that Public-level
+      subjects can read.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The simple security property is part of Bell-LaPadula, but it governs reading up; the refused action
+    is a write down, which the star property covers.
+option_evidence:
+  A: The simple security property concerns reading up; Ren's request is a write to a lower level, and
+    reading a Public file would be reading down.
+  B: Bell-LaPadula is a confidentiality model, and it permits writing up, so it does not bar every change
+    across levels.
+  C: Owner choice is discretionary access control; the stem says an administrator assigns levels under
+    mandatory access control.
+  D: Writing from Restricted into Public is writing down, which the star property forbids to protect confidentiality.
+misconception_tags:
+- simple-versus-star-property
+- blp-protects-integrity
+- mac-as-dac
+explanation:
+- type: paragraph
+  text: 'Bell-LaPadula is a confidentiality model: write up, read down. Its star property says a subject
+    may not write to an object below its own level, so a Restricted subject cannot copy notes into a Public
+    file where lower-level subjects could read them.'
+- type: paragraph
+  text: The simple security property limits reading up, not writing down. The model's purpose is confidentiality,
+    and it allows writing up. Under mandatory access control an administrator assigns levels, so the file
+    owner's choice is not what decides.
+difficulty: medium
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: write-down-refusal
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: crocusmere-script-archive
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

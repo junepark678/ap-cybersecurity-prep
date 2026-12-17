@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-4-1-q01
+exam: drill-4-1
+number: 1
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.B
+ek:
+- 4.1.B.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A support check in the Kitewater College evening study hall finds a program on a shared computer
+    that records every key pressed on its keyboard and uploads the record to an outside address each night.
+    Which malware category matches this behavior?
+options:
+  A:
+  - type: paragraph
+    text: Keylogger
+  B:
+  - type: paragraph
+    text: Logic bomb
+  C:
+  - type: paragraph
+    text: Rootkit
+  D:
+  - type: paragraph
+    text: Ransomware
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The behavior the stem describes is capturing each key pressed, which defines a keylogger.
+  B: The stem names no trigger condition, such as a date or an OS version, that the program waits for.
+  C: The stem says nothing about the program taking control of the operating system or hiding itself.
+  D: No files are encrypted and no payment is demanded in the stem.
+misconception_tags:
+- trigger-condition-confusion
+- control-versus-capture
+- malware-means-ransomware
+explanation:
+- type: paragraph
+  text: A keylogger captures keystrokes, which can include passwords and other credentials typed on the
+    computer. Recording every key pressed and sending the record away is that behavior.
+- type: paragraph
+  text: A logic bomb waits for a condition such as a date before it acts, and nothing here is triggered.
+    A rootkit controls much of the operating system while hiding itself, which the situation does not
+    describe. Ransomware encrypts files and demands payment, and no files are locked here.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: keystroke-capture-malware
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: kitewater-study-hall
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

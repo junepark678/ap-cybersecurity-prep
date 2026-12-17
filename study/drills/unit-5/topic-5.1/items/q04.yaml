@@ -1,0 +1,92 @@
+schema_version: 1
+id: drill-5-1-q04
+exam: drill-5-1
+number: 4
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.A
+ek:
+- 5.1.A.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Account group
+    - Manuscript drafts
+    - Customer orders
+    - Print schedule
+    rows:
+    - - Proofreaders
+      - Read and edit
+      - Read and edit
+      - Read
+    - - Press operators
+      - Read
+      - No access
+      - Read and edit
+    - - Sales staff
+      - No access
+      - Read and edit
+      - Read
+    caption: 'Thimblerock Press editing application: access by account group'
+stem:
+- type: paragraph
+  text: Proofreaders need to read and edit manuscript drafts and to read the print schedule. An adversary
+    steals one proofreader's password. Which harm does the overbroad permission in the table make possible?
+options:
+  A:
+  - type: paragraph
+    text: Changing the print schedule so that the press runs the wrong jobs
+  B:
+  - type: paragraph
+    text: Reading manuscript drafts before the press publishes them
+  C:
+  - type: paragraph
+    text: Altering or deleting customer orders, disrupting order handling
+  D:
+  - type: paragraph
+    text: Editing the access table to give proofreaders more rights
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The table gives proofreaders read access to the print schedule, so they cannot change it.
+  B: Proofreaders need to read drafts, so this harm comes from access the job requires, not from the overbroad
+    permission.
+  C: The table gives proofreaders read and edit access to customer orders, which their job does not need.
+  D: Nothing in the table gives any group rights over the access table itself.
+misconception_tags:
+- needed-access-as-overbroad
+- read-means-edit
+- assumes-admin-rights
+explanation:
+- type: paragraph
+  text: Overbroad permissions expose files to reading or editing beyond what a job needs, and abuse can
+    lead to data theft, destruction or an interrupted application. Proofreaders need nothing in customer
+    orders, yet the table lets them edit those records, so a stolen proofreader password lets the adversary
+    alter or delete them.
+- type: paragraph
+  text: Reading drafts is possible but comes from access proofreaders need. The print schedule is read-only
+    for proofreaders, and the table grants no one the right to change the access rules.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: overbroad-group-access-harm
+  evidence_kind: access-matrix
+  direction: consequence
+scenario: thimblerock-editing-access
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-5-1-q01
+exam: drill-5-1
+number: 1
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.6
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A visitor to the Crocusmere Theater website posts a review comment that contains a script. The
+    comment is saved with the page, and the script runs in the browser of each later visitor who opens
+    the reviews. Which attack is this?
+options:
+  A:
+  - type: paragraph
+    text: SQL injection through the comment field
+  B:
+  - type: paragraph
+    text: Directory traversal through the page path
+  C:
+  - type: paragraph
+    text: Reflected cross-site scripting from a link
+  D:
+  - type: paragraph
+    text: Stored cross-site scripting in a comment
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: SQL injection changes database instructions; the stem describes a script running in visitors' browsers.
+  B: Directory traversal alters a path to reach server files; no path is altered in the stem.
+  C: Reflected cross-site scripting needs each victim to click a link carrying the script; here the script
+    is saved with the page.
+  D: The script persists with the saved comment and runs for later visitors, which is stored (Type II)
+    cross-site scripting.
+misconception_tags:
+- reflected-versus-stored
+- any-field-attack-is-sql-injection
+- path-attack-confusion
+explanation:
+- type: paragraph
+  text: Cross-site scripting runs malicious code in a visitor's browser. In the stored type (Type II),
+    content such as a comment or forum post keeps the code on the site, so it affects later visitors without
+    any special link.
+- type: paragraph
+  text: Reflected (Type I) cross-site scripting depends on a victim clicking a link that carries the code.
+    SQL injection targets database queries, and directory traversal targets file paths on the server.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: persistent-comment-script
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: crocusmere-review-comments
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

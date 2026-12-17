@@ -1,0 +1,86 @@
+schema_version: 1
+id: drill-4-2-q03
+exam: drill-4-2
+number: 3
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.2
+- 4.2.B.6
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An adversary copies the unsalted password digests from a Thimblerock Press server and runs an
+    offline dictionary attack with a long list of English words and common passwords.
+- type: paragraph
+  text:
+  - 'Nicolette Grey''s password is the single dictionary word '
+  - code: typesetting
+  - . Kim Soto's password is 11 characters chosen at random from letters and digits. Which prediction
+    about the dictionary attack is best supported?
+options:
+  A:
+  - type: paragraph
+    text: It will likely match Nicolette's digest but not Kim's, because Kim's random string is unlikely
+      to be on the list.
+  B:
+  - type: paragraph
+    text: It will match both digests, because a dictionary attack eventually tries each possible combination
+      of characters.
+  C:
+  - type: paragraph
+    text: It will match neither digest, because the server's lockout setting stops guessing after a few
+      failures.
+  D:
+  - type: paragraph
+    text: It will likely match Kim's digest but not Nicolette's, because random strings are the entries
+      a word list holds.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Option B describes brute force, which covers the whole candidate space; a dictionary attack limits
+    its guesses to the list, so Kim's random password is likely missed.
+option_evidence:
+  A: A dictionary attack tries only candidates from its list; the stem puts a dictionary word on one side
+    and an 11-character random string on the other.
+  B: Trying each possible combination describes brute force, not the word-list attack the stem names.
+  C: The stem says the attack is offline against copied digests, so no sign-in attempts reach the server's
+    lockout.
+  D: The stem describes the list as English words and common passwords, which fits Nicolette's password,
+    not Kim's.
+misconception_tags:
+- dictionary-equals-brute-force
+- lockout-stops-offline-guessing
+- random-strings-on-word-lists
+explanation:
+- type: paragraph
+  text: Offline guessing hashes each candidate and compares it with the stolen digest. A dictionary attack
+    limits the candidates to a word list, so a single English word such as Nicolette's is likely to be
+    found, while an 11-character random string is unlikely to appear on any list.
+- type: paragraph
+  text: Covering every combination describes brute force, not a dictionary attack. Lockout acts on sign-in
+    attempts to the service, and an offline attack sends none. A word list holds words and common passwords,
+    not random strings.
+difficulty: medium
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: wordlist-coverage-of-passwords
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: thimblerock-stolen-digests
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

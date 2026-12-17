@@ -1,0 +1,91 @@
+schema_version: 1
+id: drill-4-2-q04
+exam: drill-4-2
+number: 4
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.D
+ek:
+- 4.2.D.1
+- 4.2.D.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Setting
+    - Value
+    rows:
+    - - Minimum password length
+      - 12 characters
+    - - Complexity
+      - At least one uppercase letter, one lowercase letter, one digit and one symbol
+    - - Password history
+      - Last 5 passwords remembered
+    - - Account lockout
+      - 5 failed attempts, then 15 minutes
+    caption: Local sign-in policy on desk-01
+stem:
+- type: paragraph
+  text: Asha Flint is choosing a new password on desk-01 and has not used any of these candidates before.
+    Which password does the policy accept?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: Returns26!
+  B:
+  - type: paragraph
+    text:
+    - code: bookcart-shelf-42
+  C:
+  - type: paragraph
+    text:
+    - code: Late&Fine-Ledger7
+  D:
+  - type: paragraph
+    text:
+    - code: PINECROSS#RETURN9
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: It has every character class but only 10 characters, short of the 12-character minimum.
+  B: It is 17 characters long but has no uppercase letter, which the complexity rule requires.
+  C: It is 17 characters long with uppercase letters, lowercase letters, the digit 7 and the symbols &
+    and -.
+  D: It is long enough but has no lowercase letter, which the complexity rule requires.
+misconception_tags:
+- classes-without-length
+- length-without-classes
+- symbols-replace-case
+explanation:
+- type: paragraph
+  text: The policy needs at least 12 characters and at least one character from each of four classes.
+    Late&Fine-Ledger7 has 17 characters and includes uppercase letters, lowercase letters, a digit and
+    two symbols, and Asha has not used it before.
+- type: paragraph
+  text: Returns26! fails the length rule. bookcart-shelf-42 has no uppercase letter, and PINECROSS#RETURN9
+    has no lowercase letter, so each fails the complexity rule. History and lockout settings do not decide
+    between new passwords.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: accepted-password-under-policy
+  evidence_kind: config-setting
+  direction: forward
+scenario: pinecross-desk-sign-in-policy
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,103 @@
+schema_version: 1
+id: drill-4-4-q03
+exam: drill-4-4
+number: 3
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.1
+- 4.4.B.2
+- 4.4.B.3
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Endpoint
+    - Hardware
+    - Data and role
+    rows:
+    - - Humidity controller
+      - Embedded board with 64 KB of memory; cannot install added software
+      - Keeps the seed collection room at a set humidity
+    - - Curator's laptop
+      - Laptop with 16 GB of memory
+      - Holds donors' names, addresses and card numbers
+    - - Visitor screen
+      - Small computer with 2 GB of memory
+      - Shows public garden maps in the lobby
+    caption: Alderplait Gardens endpoints
+  - type: paragraph
+    text: The gardens can afford one EDR license this year. Free signature-based anti-malware software
+      runs on any computer that can install software.
+stem:
+- type: paragraph
+  text: Which detection plan best fits the hardware, the budget and each endpoint's importance?
+options:
+  A:
+  - type: paragraph
+    text: Put the EDR license on the humidity controller, because it controls physical conditions, and
+      leave the laptop and screen without a detector.
+  B:
+  - type: paragraph
+    text: Run anomaly-based detection on the visitor screen, because its small hardware suits heavy analysis,
+      and put the EDR license on the controller.
+  C:
+  - type: paragraph
+    text: Put the EDR license on the visitor screen, because the public uses it most, and run signature-based
+      anti-malware on the curator's laptop.
+  D:
+  - type: paragraph
+    text: Put the EDR license on the curator's laptop, run signature-based anti-malware on the visitor
+      screen and add no detector to the controller.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Option C also pairs one EDR license with one signature scanner, but it spends the license on a
+    screen that shows public maps instead of the laptop that holds donors' card numbers.
+option_evidence:
+  A: The table says the controller cannot install added software, so it cannot run an EDR agent, and the
+    sensitive laptop is left unwatched.
+  B: Anomaly analysis uses more resources than signature matching, so weak hardware suits it poorly, and
+    the controller still cannot run an agent.
+  C: The license goes to a screen that shows public maps, while the laptop holding card numbers is the
+    likelier, more sensitive target.
+  D: The laptop holds sensitive data and has the resources for EDR; the screen can run light signature
+    scanning; the controller cannot run a local detector.
+misconception_tags:
+- agent-on-embedded-device
+- anomaly-suits-weak-hardware
+- public-use-means-high-value
+explanation:
+- type: paragraph
+  text: Detection uses memory and processing power, and many embedded devices cannot run a local detector
+    at all, which the table states for the humidity controller. Sensitive endpoints are likelier targets,
+    so the single EDR license belongs on the laptop with donors' card numbers. Signature matching uses
+    fewer resources, which suits the small visitor screen.
+- type: paragraph
+  text: 'Option A wastes the license on a device that cannot install it. Option B reverses the resource
+    rule: anomaly analysis needs more resources, not fewer. Option C protects the least sensitive endpoint
+    most heavily.'
+difficulty: hard
+est_seconds: 150
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: constrained-endpoint-detection-plan
+  evidence_kind: table-row
+  direction: remedy
+scenario: alderplait-endpoint-detection
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

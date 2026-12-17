@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-5-2-q04
+exam: drill-5-2
+number: 4
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.B
+ek:
+- 5.2.B.1
+- 5.2.B.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Opalstream Club is splitting a draft security document into separate policies. Which clause belongs
+    in the club's cryptography policy?
+options:
+  A:
+  - type: paragraph
+    text: The booking site is tested with the club's chosen scanning framework before each new release
+      goes live.
+  B:
+  - type: paragraph
+    text: Member records are encrypted with AES using keys of at least 256 bits, made by an approved tool.
+  C:
+  - type: paragraph
+    text: Flaws rated high in a booking site assessment are fixed within seven days of the assessment.
+  D:
+  - type: paragraph
+    text: Club computers may not connect personal storage drives or visit sites unrelated to club work.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: When and how a web application is assessed, with prescribed tools, is web application security policy.
+  B: An approved algorithm for a use, a minimum key size and how keys are generated are cryptography policy
+    topics.
+  C: Deadlines for fixing flaws at each risk level belong in a web application security policy.
+  D: Limits on external storage and site visits are acceptable-use rules.
+misconception_tags:
+- web-assessment-as-crypto-policy
+- fix-deadline-as-crypto-policy
+- acceptable-use-as-crypto-policy
+explanation:
+- type: paragraph
+  text: A cryptography policy can assign approved algorithms to particular uses, set key sizes and say
+    how keys are generated and stored. The clause naming AES, a minimum key length and an approved key-making
+    tool covers all three.
+- type: paragraph
+  text: Testing schedules, required tools and fix deadlines for a website belong in a web application
+    security policy. Rules about storage drives and websites belong in an acceptable use policy.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: crypto-policy-scope
+  evidence_kind: policy-clause
+  direction: forward
+scenario: opalstream-policy-split
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

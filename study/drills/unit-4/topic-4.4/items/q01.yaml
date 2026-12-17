@@ -1,0 +1,70 @@
+schema_version: 1
+id: drill-4-4-q01
+exam: drill-4-4
+number: 1
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.4
+- 4.4.A.5
+- 4.4.A.6
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A review of seed-lab, a computer in the Alderplait Gardens seed collection room, lists four observations.
+    Which observation is a file-based indicator of compromise?
+options:
+  A:
+  - type: paragraph
+    text: Fourteen rejected sign-ins on a single account within one minute
+  B:
+  - type: paragraph
+    text: A downloaded file whose digest matches a published malware digest
+  C:
+  - type: paragraph
+    text: A new service set to start at boot, added without a change request
+  D:
+  - type: paragraph
+    text: Repeated connections to an address on a list of known malicious hosts
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Repeated failed sign-ins appear in authentication logs and are a behavior-based indicator.
+  B: A known malware hash attached to a file is the standard file-based indicator.
+  C: An unexpected service or unauthorized configuration change is a host-based indicator.
+  D: Contact with known malicious addresses shows up in network traffic, so it is a network-based indicator.
+misconception_tags:
+- login-failures-as-file-indicator
+- new-service-as-file-indicator
+- traffic-as-file-indicator
+explanation:
+- type: paragraph
+  text: 'File-based indicators are often found in executables: a known malware hash, a name tied to malware
+    or a path linked to malicious activity can flag a file for review. A file whose digest matches a published
+    malware digest fits exactly.'
+- type: paragraph
+  text: Repeated failed sign-ins are a behavior-based indicator, an unexpected new service is a host-based
+    indicator, and connections to known malicious addresses are a network-based indicator.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: file-indicator-example
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: alderplait-seed-lab-review
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

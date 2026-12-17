@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-5-1-q02
+exam: drill-5-1
+number: 2
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.9
+- 5.1.B.10
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'The Pinecross Library catalog server answers HTTP GET requests for book-cover images from the directory '
+  - code: /srv/www/pinecross/covers/
+  - '. An adversary alters an image request so that the path after that directory reads '
+  - code: ../../../etc/passwd
+  - .
+- type: paragraph
+  text: If the server does not check the path, which file does the altered request point to?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: /srv/etc/passwd
+  B:
+  - type: paragraph
+    text:
+    - code: /etc/passwd
+  C:
+  - type: paragraph
+    text:
+    - code: /srv/www/etc/passwd
+  D:
+  - type: paragraph
+    text:
+    - code: /srv/www/pinecross/etc/passwd
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Three .. segments climb from covers to pinecross, to www, to srv; etc/passwd is then read inside
+    /srv.
+  B: Reaching the root from covers would take four .. segments; the request has three.
+  C: This location takes two .. segments, one fewer than the request uses.
+  D: This location takes one .. segment, two fewer than the request uses.
+misconception_tags:
+- three-segments-reach-root
+- undercounting-parent-segments
+- dotdot-stays-in-folder
+explanation:
+- type: paragraph
+  text: Each .. segment moves up one directory. Starting in /srv/www/pinecross/covers/, the first goes
+    to /srv/www/pinecross/, the second to /srv/www/ and the third to /srv/. Adding etc/passwd gives /srv/etc/passwd.
+- type: paragraph
+  text: Three .. segments reach the root only when the starting directory is three levels deep, as in
+    /var/www/images/. Here the start is four levels deep, so the request stops one level short of the
+    root. The other two paths come from counting too few segments.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: parent-segment-landing-path
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: pinecross-cover-image-requests
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

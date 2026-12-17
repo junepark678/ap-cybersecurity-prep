@@ -1,0 +1,70 @@
+schema_version: 1
+id: drill-5-5-q01
+exam: drill-5-5
+number: 1
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.A
+ek:
+- 5.5.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A new booking tablet for Opalstream Club arrives from its maker with remote management switched
+    off, and it requires a new administrator password before its first use. Which principle do these factory
+    settings show?
+options:
+  A:
+  - type: paragraph
+    text: Defense in depth
+  B:
+  - type: paragraph
+    text: Least privilege
+  C:
+  - type: paragraph
+    text: Secure by default
+  D:
+  - type: paragraph
+    text: Secure by design
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defense in depth mixes several control types; the stem describes how one product is set up on arrival.
+  B: Least privilege limits each subject to the access its work needs; the stem is about the product's
+    starting settings.
+  C: Protective settings that are active when the product is first used are what secure by default means.
+  D: Secure by design describes building protection in throughout development, not the state of settings
+    on arrival.
+misconception_tags:
+- default-versus-design
+- settings-as-least-privilege
+- settings-as-layering
+explanation:
+- type: paragraph
+  text: Secure by default means protective settings are active from the first use of a product. Shipping
+    with remote management off and forcing a new administrator password are such settings.
+- type: paragraph
+  text: Secure by design is the broader practice of building protection in during development. Least privilege
+    and defense in depth describe how access and controls are arranged, not a product's factory state.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: first-use-protective-settings
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: opalstream-booking-tablet
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

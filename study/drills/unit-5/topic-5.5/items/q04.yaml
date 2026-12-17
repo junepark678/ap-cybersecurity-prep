@@ -1,0 +1,82 @@
+schema_version: 1
+id: drill-5-5-q04
+exam: drill-5-5
+number: 4
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.A
+ek:
+- 5.5.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Notice from the maker of the club's booking software
+    body:
+    - type: list
+      style: ordered
+      items:
+      - We found a flaw in our sign-in page on May 2, fixed it on May 4 and are publishing these details
+        on May 5 so customers can check their own records.
+      - Our new release adds a dark color theme and loads the booking calendar faster than before.
+      - Customers who want stronger sign-in protection can buy our premium security add-on this month.
+      - We suggest that customers write strong passwords on a card kept beside the booking device.
+stem:
+- type: paragraph
+  text: Which statement in the vendor notice reflects the secure-by-design practice of radical transparency
+    and accountability?
+options:
+  A:
+  - type: paragraph
+    text: Statement 1
+  B:
+  - type: paragraph
+    text: Statement 2
+  C:
+  - type: paragraph
+    text: Statement 3
+  D:
+  - type: paragraph
+    text: Statement 4
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Statement 1 shares security news about a flaw promptly after fixing it, which is radical transparency.
+  B: Statement 2 announces convenience features and says nothing about security.
+  C: Statement 3 sells stronger protection separately, the opposite of taking responsibility for customers'
+    security outcomes.
+  D: Statement 4 pushes risk onto customers with weak advice instead of the vendor owning security outcomes.
+misconception_tags:
+- feature-news-as-transparency
+- paid-security-as-accountability
+- customer-burden-as-accountability
+explanation:
+- type: paragraph
+  text: Secure-by-design vendors take responsibility for customer security outcomes and share security
+    news promptly. Statement 1 reports a flaw, its fix and the dates within days so customers can act.
+- type: paragraph
+  text: Statement 2 has no security content. Statement 3 charges extra for protection that a secure-by-design
+    vendor would build in, and statement 4 shifts the burden to customers with advice that weakens their
+    passwords' protection.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: prompt-flaw-disclosure
+  evidence_kind: message-body
+  direction: forward
+scenario: opalstream-vendor-notice
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

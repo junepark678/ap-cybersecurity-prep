@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-5-4-q01
+exam: drill-5-4
+number: 1
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.A
+ek:
+- 5.4.A.2
+- 5.4.A.4
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Olav sends an encrypted race schedule to Asha using public-key encryption. Which key decrypts
+    the schedule?
+options:
+  A:
+  - type: paragraph
+    text: Olav's public key
+  B:
+  - type: paragraph
+    text: Asha's private key
+  C:
+  - type: paragraph
+    text: Asha's public key
+  D:
+  - type: paragraph
+    text: Olav's private key
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Olav's public key does not belong to the recipient and cannot undo encryption made with Asha's public
+    key.
+  B: Olav encrypts with Asha's public key, and only its partner, Asha's private key, decrypts.
+  C: Asha's public key is the one used to encrypt; decryption needs its partner key.
+  D: Olav's private key belongs to the sender; it is not the partner of the key that encrypted the schedule.
+misconception_tags:
+- public-key-decrypts
+- sender-key-decrypts
+- sender-private-key-decrypts
+explanation:
+- type: paragraph
+  text: For confidentiality, the sender encrypts with the recipient's public key, and recovering the message
+    needs the matching private key. Asha is the recipient, so Asha's private key decrypts the schedule.
+- type: paragraph
+  text: Asha's public key is the encrypting key, and decryption needs its partner. Olav's keys belong
+    to the sender and play no part in decrypting a message sent to Asha.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: recipient-private-decryption
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: opalstream-race-schedule
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: drill
+review_note: recognition

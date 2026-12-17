@@ -1,0 +1,85 @@
+schema_version: 1
+id: drill-4-1-q03
+exam: drill-4-1
+number: 3
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.1
+- 4.1.D.2
+- 4.1.D.3
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Pinecross Library's risk record rates the self-checkout station at the library returns desk as
+    moderate risk. Staff sign in to the station with a password and no second factor, and the station
+    stores nothing except counts of the books returned each day.
+- type: paragraph
+  text: Which new finding would most justify raising the station's rating to high under the course's high,
+    moderate and low tiers?
+options:
+  A:
+  - type: paragraph
+    text: A second station with the same single-factor password sign-in and the same daily counts is installed
+      in the children's area.
+  B:
+  - type: paragraph
+    text: A known critical flaw is found in the station's software, and the station still stores nothing
+      beyond the daily return counts.
+  C:
+  - type: paragraph
+    text: The station now also stores patrons' names and card numbers, and its software is missing the
+      patch for a known critical flaw.
+  D:
+  - type: paragraph
+    text: Staff are told to choose longer passwords for the station, which keeps storing the daily return
+      counts as before.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: The critical flaw raises the likelihood of exploitation, but a compromise would still expose only
+    daily return counts, so the potential harm is too small for the high tier.
+option_evidence:
+  A: A copy of the same setup repeats the moderate exposure; it adds no sensitive data and no more likely
+    exploit.
+  B: The flaw makes exploitation likelier, but the stem says the station still holds only daily counts,
+    so the harm stays small.
+  C: Sensitive patron data plus an unpatched known critical flaw means exploitation could expose sensitive
+    information, the high tier's condition.
+  D: Longer passwords strengthen sign-in, which lowers likelihood rather than raising the rating.
+misconception_tags:
+- likelihood-alone-sets-tier
+- more-devices-means-higher-tier
+- any-change-raises-risk
+explanation:
+- type: paragraph
+  text: 'The high tier applies when exploiting a weakness could compromise sensitive data or disrupt critical
+    operations, as with a server missing the patch for a known critical flaw. Option C adds both parts:
+    patrons'' names and card numbers are sensitive, and the missing patch makes exploitation likely.'
+- type: paragraph
+  text: Option B raises likelihood, but the station would still hold only counts, so severity stays low.
+    Option A copies the existing moderate setup without changing what is at stake. Option D strengthens
+    sign-in, which points toward a lower rating, not a higher one.
+difficulty: hard
+est_seconds: 120
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: sensitive-data-tier-escalation
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: pinecross-returns-desk-station
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

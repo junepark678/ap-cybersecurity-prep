@@ -1,0 +1,98 @@
+schema_version: 1
+id: drill-4-1-q02
+exam: drill-4-1
+number: 2
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.A
+ek:
+- 4.1.A.1
+- 4.1.A.2
+- 4.1.A.3
+- 4.1.A.4
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns:
+    - Device
+    - What it does
+    - Physical form
+    rows:
+    - - row-club
+      - Answers booking requests sent from members' laptops and phones over the club network
+      - Rack-mounted unit with large disk storage
+    - - Boat-lift controller
+      - Runs fixed instructions that read the hull sensor and drive the lift motor
+      - Circuit board built into the lift, with a few kilobytes of storage
+    - - opal-tab
+      - Shows the coach's rowing times out on the water
+      - Battery-powered tablet carried in one hand
+    - - Office desktop
+      - Used by the club secretary to write newsletters and browse the web
+      - Tower computer under a desk
+    caption: Opalstream Club device inventory, racing boathouse
+stem:
+- type: paragraph
+  text: Based on the inventory, which classification is correct?
+options:
+  A:
+  - type: paragraph
+    text: row-club is a personal computer, because members use their own laptops and phones to reach its
+      bookings.
+  B:
+  - type: paragraph
+    text: opal-tab is a server, because the coach uses it to share rowing times while out on the water.
+  C:
+  - type: paragraph
+    text: The boat-lift controller is an embedded computer, because it runs fixed instructions inside
+      the lift.
+  D:
+  - type: paragraph
+    text: The office desktop is an embedded computer, because it sits under a desk in the club office.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: row-club answers requests from other devices over the network and has large storage, which marks
+    a server, not a personal computer.
+  B: opal-tab is a battery-powered handheld tablet used by one person; nothing in its row says it supplies
+    services to other devices.
+  C: The controller's row shows fixed instructions that drive the lift's own parts, a board built into
+    the machine and very little storage.
+  D: The desktop supports one person's writing and browsing, which is the personal computer category;
+    sitting under a desk does not make a computer embedded.
+misconception_tags:
+- client-use-means-personal
+- sharing-means-server
+- location-means-embedded
+explanation:
+- type: paragraph
+  text: An embedded computer is built into a machine and uses specialized instructions to work with that
+    machine's components; it usually has very little storage. The boat-lift controller matches each part
+    of that description.
+- type: paragraph
+  text: row-club supplies a booking service to other devices over the network, so it is a server. opal-tab
+    is a battery-powered handheld computer. The office desktop supports one person's work, so it is a
+    personal computer; its location in the office is not what makes a computer embedded.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: device-inventory-classification
+  evidence_kind: table-row
+  direction: forward
+scenario: opalstream-boathouse-inventory
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

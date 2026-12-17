@@ -1,0 +1,90 @@
+schema_version: 1
+id: drill-5-1-q03
+exam: drill-5-1
+number: 3
+set_id: null
+unit: '5'
+topic: '5.1'
+lo: 5.1.C
+ek:
+- 5.1.C.2
+- 5.1.C.3
+- 5.1.C.4
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'Opalstream Club keeps '
+  - code: seats.csv
+  - ', a spreadsheet of members'' names, home addresses and dates of birth. It is encrypted with a key
+    far shorter than the club''s other systems use, and it sits on a share that the club''s 12 coaches
+    can open. No attack on the file has been reported.'
+- type: paragraph
+  text: Which entry should the club's risk record give the file under the course's high, moderate and
+    low tiers?
+options:
+  A:
+  - type: paragraph
+    text: High, because personal information on members makes a protection weakness high risk whatever
+      its likelihood.
+  B:
+  - type: paragraph
+    text: Moderate, because the file holds sensitive personal information protected by encryption that
+      is too weak.
+  C:
+  - type: paragraph
+    text: Low, because the file is encrypted, and an encrypted file counts as low risk whatever the length
+      of its key.
+  D:
+  - type: paragraph
+    text: Low, because personal information about club members is less sensitive than regulated health
+      or payment data.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The data are sensitive, but the high tier also needs a highly likely exploit; weak encryption with
+    no reported attack fits the moderate description.
+option_evidence:
+  A: The high tier needs highly sensitive data exposed to a highly likely exploit; the stem reports weak
+    encryption and no active attack.
+  B: Names, addresses and dates of birth are sensitive personal information, and a far shorter key is
+    encryption that is too weak, the moderate description.
+  C: The stem stresses that the key is far shorter than the club uses elsewhere, so encryption alone does
+    not settle the tier.
+  D: Names, addresses and dates of birth identify people, so the stem's data are sensitive, not the less
+    sensitive data of the low tier.
+misconception_tags:
+- sensitivity-alone-sets-high
+- encrypted-means-low
+- personal-data-not-sensitive
+explanation:
+- type: paragraph
+  text: The moderate tier covers sensitive data protected by encryption that is too weak or by access
+    rules that are too lax. A spreadsheet of members' personal information under a short key matches that
+    description.
+- type: paragraph
+  text: High risk needs highly sensitive or regulated data exposed to a highly likely exploit, which the
+    record does not show. Low risk usually involves less sensitive data. Encryption with a short key does
+    not by itself make the file low risk, and personal information is sensitive even though it is not
+    health or payment data.
+difficulty: medium
+est_seconds: 110
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: weak-key-personal-data-rating
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: opalstream-member-spreadsheet
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

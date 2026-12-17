@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-4-2-q01
+exam: drill-4-2
+number: 1
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.C
+ek:
+- 4.2.C.1
+- 4.2.C.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: To enter the Kitewater College training lab, a staff member taps an ID card that the college issued
+    to that person on the door reader. Which kind of authentication factor does the card provide?
+options:
+  A:
+  - type: paragraph
+    text: Biometric factor
+  B:
+  - type: paragraph
+    text: Knowledge factor
+  C:
+  - type: paragraph
+    text: Location factor
+  D:
+  - type: paragraph
+    text: Possession factor
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: A biometric factor is a physical trait such as a fingerprint; the card is an object, not a trait.
+  B: A knowledge factor is something remembered, such as a PIN; tapping the card requires no remembered
+    secret.
+  C: A location factor uses signals such as GPS or IP address; the stem describes no location check.
+  D: The card is an item issued to and held by one person, which is a possession factor.
+misconception_tags:
+- object-as-biometric
+- card-as-knowledge
+- door-as-location
+explanation:
+- type: paragraph
+  text: A possession factor relies on something an individual holds, such as an access card, a phone or
+    a token. The issued ID card is such an item.
+- type: paragraph
+  text: The card is not a trait of the body (biometric), a remembered secret (knowledge) or a signal about
+    where the person is (location).
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: issued-card-possession
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: kitewater-training-lab-door
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

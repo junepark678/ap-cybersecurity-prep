@@ -1,0 +1,77 @@
+schema_version: 1
+id: drill-5-5-q02
+exam: drill-5-5
+number: 2
+set_id: null
+unit: '5'
+topic: '5.5'
+lo: 5.5.B
+ek:
+- 5.5.B.1
+- 5.5.B.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'The Opalstream Club boat-booking form has a field for boat length that expects a whole number from
+    1 to 30. A user submits '
+  - code: 12';
+  - ' in that field.'
+- type: paragraph
+  text: Which response by the application is an example of sanitizing the input, as opposed to rejecting
+    it?
+options:
+  A:
+  - type: paragraph
+    text: Refuse the value and ask the user to enter a whole number from 1 to 30 instead.
+  B:
+  - type: paragraph
+    text: Store the value exactly as typed, since the field accepts text of up to 30 characters.
+  C:
+  - type: paragraph
+    text: Accept the value because it begins with digits, and pass it to the database unchanged.
+  D:
+  - type: paragraph
+    text: Remove the quote and the semicolon, then use the cleaned value 12 for the booking.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Refusing the value and asking for a new one is rejecting, the other form of input checking.
+  B: Storing the value as typed performs no check, and the stem says the field expects a whole number,
+    not free text.
+  C: Passing control characters to the database unchanged is no check at all and leaves the query open
+    to injection.
+  D: Removing the risky characters and using the cleaned value is what sanitizing means.
+misconception_tags:
+- reject-versus-sanitize
+- no-check-as-sanitize
+- leading-digits-means-valid
+explanation:
+- type: paragraph
+  text: Single quotes, double quotes and semicolons are control characters that can change how an application
+    processes input. Sanitizing cleans the data by removing risky characters and using what remains, so
+    removing the quote and semicolon and using 12 is sanitizing.
+- type: paragraph
+  text: Refusing the value and asking again is rejecting, the other form of input checking. Storing or
+    passing the value unchanged performs no check at all.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: sanitize-versus-reject
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: opalstream-booking-form
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

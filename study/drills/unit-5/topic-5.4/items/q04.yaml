@@ -1,0 +1,97 @@
+schema_version: 1
+id: drill-5-4-q04
+exam: drill-5-4
+number: 4
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.C
+ek:
+- 5.4.C.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: paragraph
+    text: 'Leah Neri ran these commands on her computer:'
+  - type: code
+    text: |-
+      $ openssl genrsa -out rsa.pem 2048
+      $ openssl rsa -pubout -in rsa.pem -outform PEM -out public.pem
+    variant: terminal
+stem:
+- type: paragraph
+  text:
+  - 'Nico Bell wants to send Leah a confidential copy of '
+  - code: loans.csv
+  - . Which file should Leah give Nico, and which command should Nico then run?
+options:
+  A:
+  - type: paragraph
+    text:
+    - 'Give Nico '
+    - code: public.pem
+    - '; Nico runs '
+    - code: openssl pkeyutl -encrypt -pubin -inkey public.pem -in loans.csv -out lessons.bin
+  B:
+  - type: paragraph
+    text:
+    - 'Give Nico '
+    - code: rsa.pem
+    - '; Nico runs '
+    - code: openssl pkeyutl -encrypt -inkey rsa.pem -in loans.csv -out lessons.bin
+  C:
+  - type: paragraph
+    text:
+    - 'Give Nico '
+    - code: public.pem
+    - '; Nico runs '
+    - code: openssl pkeyutl -decrypt -pubin -inkey public.pem -in loans.csv -out lessons.bin
+  D:
+  - type: paragraph
+    text:
+    - 'Give Nico '
+    - code: rsa.pem
+    - '; Nico runs '
+    - code: openssl pkeyutl -decrypt -inkey rsa.pem -in loans.csv -out lessons.bin
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: public.pem is the exported public portion, so Leah can share it, and -encrypt -pubin -inkey public.pem
+    encrypts with it.
+  B: rsa.pem holds Leah's whole key pair, including the private key, which must stay with her.
+  C: The public key file is right, but -decrypt is the recipient's step with the private key; Nico is
+    the sender and needs to encrypt.
+  D: This hands over the private key and runs a decryption on a file that has not been encrypted.
+misconception_tags:
+- share-private-key
+- sender-decrypts
+- pair-file-is-public
+explanation:
+- type: paragraph
+  text: genrsa creates the 2048-bit pair in rsa.pem, and rsa -pubout exports only the public portion to
+    public.pem. The sender encrypts with the recipient's public key, so Leah gives Nico public.pem and
+    Nico runs pkeyutl with -encrypt, -pubin and -inkey public.pem.
+- type: paragraph
+  text: rsa.pem contains Leah's private key; sharing it would require discarding and regenerating the
+    pair. Decryption is Leah's step later, using rsa.pem, not Nico's.
+difficulty: medium
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: construct
+  concept: public-key-handoff-command
+  evidence_kind: command-output
+  direction: remedy
+scenario: pinecross-loan-file-exchange
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

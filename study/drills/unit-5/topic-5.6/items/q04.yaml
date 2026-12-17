@@ -1,0 +1,92 @@
+schema_version: 1
+id: drill-5-6-q04
+exam: drill-5-6
+number: 4
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.1
+- 5.6.E.2
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: '[21/Mar/2026:10:02:14] "GET /search?q=rowing+history HTTP/1.1" 200 4182'
+    - n: 2
+      text: '[21/Mar/2026:10:02:51] "GET /covers/../../../etc/passwd HTTP/1.1" 404 0'
+    - n: 3
+      text: '[21/Mar/2026:10:03:09] "GET /search?q=<script>alert(1)</script> HTTP/1.1" 200 3920'
+    - n: 4
+      text: '[21/Mar/2026:10:03:40] "GET /search?q=oars''+OR+1=1-- HTTP/1.1" 200 9120'
+    - n: 5
+      text: '[21/Mar/2026:10:04:02] "GET /search?q=seed+catalog HTTP/1.1" 200 2210'
+    caption: Catalog search requests, pine-edge
+  - type: paragraph
+    text: 'An AI assistant that reviewed the log reported: "Row 3 shows a SQL injection attempt."'
+stem:
+- type: paragraph
+  text: Which response to the assistant's report is best supported by the log?
+options:
+  A:
+  - type: paragraph
+    text: 'Correct it: row 4''s quote and OR 1=1 signal SQL injection, while row 3''s script tag points
+      to cross-site scripting.'
+  B:
+  - type: paragraph
+    text: 'Accept it: the angle brackets in row 3 are SQL operators, so row 3 is the SQL injection attempt
+      that the log records.'
+  C:
+  - type: paragraph
+    text: 'Correct it: row 2 is the SQL injection attempt, because the ../ segments mark the start of
+      a SQL comment.'
+  D:
+  - type: paragraph
+    text: 'Correct it: row 5 is the SQL injection attempt, because its search words name data stored in
+      the catalog.'
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Row 2 is also an attack sign, but its ../ segments point to directory traversal, not SQL injection.
+option_evidence:
+  A: Row 4's query field holds a single quote followed by OR 1=1 and --, SQL operators and delimiters;
+    row 3 holds <script> tags.
+  B: Row 3 contains script tags, the sign of cross-site scripting, not SQL keywords or quote characters.
+  C: Row 2's ../ segments are a directory traversal sign, not SQL syntax.
+  D: Row 5 is an ordinary search for words, with no quotes, operators or SQL keywords.
+misconception_tags:
+- script-tag-as-sql
+- traversal-as-sql
+- accept-ai-label
+explanation:
+- type: paragraph
+  text: Unexpected SQL operators or delimiters in a field meant for ordinary data, such as a single quote
+    followed by OR 1=1 and a comment marker, suggest SQL injection; row 4 shows them. Script tags in logged
+    input, as in row 3, suggest cross-site scripting, so the assistant's label is wrong.
+- type: paragraph
+  text: Row 2's ../ segments suggest directory traversal, and row 5 is an ordinary search. Checking an
+    assistant's report against the rows themselves catches a mislabeled attack.
+difficulty: medium
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: ai-misattributed-injection-row
+  evidence_kind: log-line
+  direction: inverse
+scenario: pinecross-catalog-search-log
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

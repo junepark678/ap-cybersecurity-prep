@@ -1,0 +1,89 @@
+schema_version: 1
+id: drill-5-6-q02
+exam: drill-5-6
+number: 2
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.D
+ek:
+- 5.6.D.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    text: |-
+      loans.csv - e14a12b026980a43e493120ebb4d927e15df14eeb01c0f30f03f3b49997e66ef
+      seats.csv - 8364e6d702365e79b4a4443f6f3250fc2abd5069e38fe04856ce9408fbf48d5c
+      boats.txt - e14a12b026980a43e493120ebb4d927e15df14eeb01c0f30f03f3b49997e66ef
+      index.txt - e77e19f49487d0e7504e84b414ec3d77a5d0562ef8c93ef10a30f7bb2f2a7328
+stem:
+- type: paragraph
+  text: A volunteer suspects that one file on shelf-srv is a renamed copy of another. The SHA-256 digests
+    of four files are shown. Which two files have identical contents?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: loans.csv
+    - ' and '
+    - code: seats.csv
+  B:
+  - type: paragraph
+    text:
+    - code: seats.csv
+    - ' and '
+    - code: index.txt
+  C:
+  - type: paragraph
+    text:
+    - code: boats.txt
+    - ' and '
+    - code: index.txt
+  D:
+  - type: paragraph
+    text:
+    - code: loans.csv
+    - ' and '
+    - code: boats.txt
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The two digests differ, so the contents differ.
+  B: The two digests differ, so the contents differ.
+  C: The two digests differ, so the contents differ.
+  D: Both rows show the same 64-character digest, so the files have identical contents despite different
+    names.
+misconception_tags:
+- name-part-of-digest
+- partial-digest-comparison
+- similar-names-similar-contents
+explanation:
+- type: paragraph
+  text: Identical file contents produce the same digest when the same hash algorithm is used, and the
+    file name is not part of the contents. loans.csv and boats.txt show the same SHA-256 digest, so boats.txt
+    is a renamed copy of loans.csv.
+- type: paragraph
+  text: Each other pair shows two different digests, which means their contents differ. Compare the whole
+    digest, not only its first few characters.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: renamed-copy-by-digest
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: pinecross-renamed-copy
+artifacts:
+- code
+verification:
+  kind: computed
+  hook: hashes.displayed-equal
+bank: drill
+review_note: application

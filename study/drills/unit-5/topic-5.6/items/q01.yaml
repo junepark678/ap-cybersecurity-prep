@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-5-6-q01
+exam: drill-5-6
+number: 1
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.1
+- 5.6.C.2
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which detection method in the Pinecross Library archive reading room is most likely to alert defenders
+    while an intrusion is still underway?
+options:
+  A:
+  - type: paragraph
+    text: A weekly comparison of the archive's file digests against a recorded baseline
+  B:
+  - type: paragraph
+    text: A decoy file of fake patron card numbers that sends an alert when opened
+  C:
+  - type: paragraph
+    text: A monthly manual review of last month's file access logs for the archive
+  D:
+  - type: paragraph
+    text: A yearly audit that checks the archive's records against the catalog
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Digest comparison does detect changes, but a weekly check reveals them after the event, not while
+    the intrusion is underway.
+option_evidence:
+  A: A weekly digest comparison reveals changes after they happen, up to a week later.
+  B: Routine work has no reason to open a decoy, and an alert on interaction can arrive almost immediately.
+  C: A monthly manual review of last month's logs is retrospective analysis.
+  D: A yearly audit finds problems long after the event.
+misconception_tags:
+- periodic-check-as-real-time
+- manual-review-as-real-time
+- audit-as-detection
+explanation:
+- type: paragraph
+  text: An alert on interaction with a decoy file can arrive almost immediately, while defenders can still
+    intervene to limit harm.
+- type: paragraph
+  text: Digest checks and log reviews reveal evidence after the event, and the longer the interval, the
+    later the discovery. A yearly audit is the slowest of all.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: real-time-decoy-alert
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: pinecross-archive-monitoring
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

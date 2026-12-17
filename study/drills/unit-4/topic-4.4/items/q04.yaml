@@ -1,0 +1,84 @@
+schema_version: 1
+id: drill-4-4-q04
+exam: drill-4-4
+number: 4
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.C
+ek:
+- 4.4.C.3
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Crocusmere Theater's box-office computer runs a signature-based scanner and an anomaly-based monitor
+    that compares activity with the computer's normal baseline. An attacker changes a few bytes in a known
+    malware program so the file no longer matches any published signature, then runs it. At 2 a.m. the
+    program starts copying ticket files to an outside address, which the computer has not done before.
+- type: paragraph
+  text: Which detector is more likely to flag this activity?
+options:
+  A:
+  - type: paragraph
+    text: The signature-based scanner, because the program belongs to a known malware family whose features
+      are already listed.
+  B:
+  - type: paragraph
+    text: The anomaly-based monitor, because copying ticket files overnight departs from the computer's
+      normal baseline.
+  C:
+  - type: paragraph
+    text: The signature-based scanner, because signature-based detection rarely produces false positives
+      on a computer.
+  D:
+  - type: paragraph
+    text: Neither detector, because a file that was changed cannot be detected on the computer by any
+      method.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Signature detection does rarely raise false positives, but that does not help it catch a file altered
+    so that no signature matches.
+option_evidence:
+  A: The stem says the changed file no longer matches any published signature, so the family's listed
+    features do not help.
+  B: Overnight copying to an outside address is new behavior for this computer, which is what a baseline
+    comparison flags.
+  C: Few false positives is a true trait of signature detection, but it says nothing about catching a
+    file built to avoid a match.
+  D: The anomaly monitor watches behavior rather than file contents, so a changed file can still be caught
+    by what it does.
+misconception_tags:
+- family-name-means-signature-match
+- low-false-positives-means-full-coverage
+- evasion-defeats-all-detection
+explanation:
+- type: paragraph
+  text: 'Signature-based detection is easier for attackers to evade: changing a few bytes can break the
+    match. An anomaly-based monitor looks for activity that departs from the normal baseline, and overnight
+    copying of ticket files to an outside address is new for this computer.'
+- type: paragraph
+  text: A known family name does not help once the file no longer matches. Few false positives is a real
+    strength of signature detection, but it is not about missed attacks. Behavior can still be caught
+    after the file itself changes.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: modified-malware-evasion
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: crocusmere-box-office-detectors
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-5-3-q02
+exam: drill-5-3
+number: 2
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.B
+ek:
+- 5.3.B.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'Leah Neri needs to encrypt '
+  - code: seats.csv
+  - ' with AES-128 in CBC mode, using the password '
+  - code: Oarlock-Tide-26
+  - ', and save the result as '
+  - code: lessons.bin
+  - . Which command does this?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: openssl enc -aes-128-cbc -d -in seats.csv -k Oarlock-Tide-26 -out lessons.bin
+  B:
+  - type: paragraph
+    text:
+    - code: openssl enc -aes-128-cbc -e -in lessons.bin -k Oarlock-Tide-26 -out seats.csv
+  C:
+  - type: paragraph
+    text:
+    - code: openssl enc -aes-256-cbc -e -in seats.csv -k Oarlock-Tide-26 -out lessons.bin
+  D:
+  - type: paragraph
+    text:
+    - code: openssl enc -aes-128-cbc -e -in seats.csv -k Oarlock-Tide-26 -out lessons.bin
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: -d selects decryption, but the task is to encrypt seats.csv.
+  B: -in and -out are swapped, so this would read lessons.bin and overwrite seats.csv.
+  C: -aes-256-cbc selects a 256-bit key, not the AES-128 the task names.
+  D: The cipher, -e, -in seats.csv, the password after -k and -out lessons.bin all match the task.
+misconception_tags:
+- encrypt-decrypt-flag-swap
+- input-output-swap
+- key-size-ignored
+explanation:
+- type: paragraph
+  text: In openssl enc, the cipher name selects the algorithm, key size and mode, -e encrypts and -d decrypts,
+    -in names the input file, -out names the output file, and -k supplies the password from which the
+    AES key is derived. Option D sets each of these as the task asks.
+- type: paragraph
+  text: Option A decrypts instead of encrypting. Option B reverses input and output. Option C uses a 256-bit
+    key instead of a 128-bit key. Decryption later uses the same password with -d.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: construct
+  concept: symmetric-file-encryption-command
+  evidence_kind: command-output
+  direction: remedy
+scenario: opalstream-seat-file-encryption
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

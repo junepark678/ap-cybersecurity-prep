@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-4-1-q04
+exam: drill-4-1
+number: 4
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.C
+ek:
+- 4.1.C.7
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: study-02 is a shared computer in the Kitewater College evening study hall. It has no anti-malware
+    software. A student downloads a file that looks like a note-taking tool but is a trojan whose signature
+    has been widely published.
+- type: paragraph
+  text: What does the missing anti-malware software allow in this situation?
+options:
+  A:
+  - type: paragraph
+    text: The trojan spreads to other computers on its own, because missing anti-malware software turns
+      a trojan into a worm.
+  B:
+  - type: paragraph
+    text: Anyone on the network can sign in to study-02 without a password, because anti-malware software
+      handles sign-in checks.
+  C:
+  - type: paragraph
+    text: study-02 stops receiving operating system updates, because updates arrive through the anti-malware
+      software.
+  D:
+  - type: paragraph
+    text: The trojan's file can stay on study-02 without local detection or quarantine, even though its
+      signature is known.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: How malware spreads is a property of its type; the stem gives no sign that the trojan copies itself,
+    and missing protection does not change its type.
+  B: Sign-in checks are authentication; the stem ties nothing about passwords to the anti-malware software.
+  C: Updates fix flaws in the OS and applications; the stem does not connect them to anti-malware software.
+  D: Without anti-malware software nothing on study-02 compares the file with published signatures, so
+    it is neither detected nor quarantined locally.
+misconception_tags:
+- protection-changes-malware-type
+- anti-malware-handles-sign-in
+- anti-malware-delivers-updates
+explanation:
+- type: paragraph
+  text: Anti-malware software compares files with a database of known signatures and can quarantine and
+    remove a match. Without it, suspicious software can escape local detection and containment, even when
+    its signature is widely known.
+- type: paragraph
+  text: The missing protection does not turn a trojan into a worm; a worm is a different kind of malware
+    that spreads on its own. Sign-in and operating system updates are separate safeguards that do not
+    run through anti-malware software.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: missing-local-malware-detection
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: kitewater-study-hall
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,102 @@
+schema_version: 1
+id: drill-4-4-q02
+exam: drill-4-4
+number: 2
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.1
+- 4.4.D.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: 'Mar 12 21:04:01 shelf-srv sshd[2210]: Failed password for mvale from 203.0.113.201 port 50112
+        ssh2'
+    - n: 2
+      text: 'Mar 12 21:04:02 shelf-srv sshd[2211]: Failed password for nbell from 203.0.113.201 port 50114
+        ssh2'
+    - n: 3
+      text: 'Mar 12 21:04:02 shelf-srv sshd[2212]: Failed password for lneri from 203.0.113.201 port 50116
+        ssh2'
+    - n: 4
+      text: 'Mar 12 21:04:03 shelf-srv sshd[2213]: Failed password for ksoto from 203.0.113.201 port 50118
+        ssh2'
+    - n: 5
+      text: 'Mar 12 21:06:10 shelf-srv sshd[2240]: Failed password for orenn from 10.42.5.30 port 41022
+        ssh2'
+    - n: 6
+      text: 'Mar 12 21:06:25 shelf-srv sshd[2241]: Failed password for orenn from 10.42.5.30 port 41030
+        ssh2'
+    - n: 7
+      text: 'Mar 12 21:06:41 shelf-srv sshd[2242]: Failed password for orenn from 10.42.5.30 port 41036
+        ssh2'
+    - n: 8
+      text: 'Mar 12 21:06:58 shelf-srv sshd[2243]: Accepted password for orenn from 10.42.5.30 port 41044
+        ssh2'
+    caption: Authentication log excerpt, shelf-srv
+stem:
+- type: paragraph
+  text:
+  - 'The excerpt shows two different patterns of sign-in attempts. Counting '
+  - code: Failed password
+  - ' rows, which account was the single target of repeated guessing?'
+options:
+  A:
+  - type: paragraph
+    text: orenn
+  B:
+  - type: paragraph
+    text: mvale
+  C:
+  - type: paragraph
+    text: ksoto
+  D:
+  - type: paragraph
+    text: nbell
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Rows 5 to 7 are three failures for orenn from 10.42.5.30 within a minute, followed by a success in
+    row 8.
+  B: mvale has one failure (row 1), part of a burst across four accounts within seconds.
+  C: ksoto has one failure (row 4), part of the same multi-account burst from 203.0.113.201.
+  D: nbell has one failure (row 2), again part of the multi-account burst.
+misconception_tags:
+- first-row-is-target
+- spraying-as-single-account-guessing
+- success-means-no-attack
+explanation:
+- type: paragraph
+  text: Repeated failed sign-ins for one account can indicate online guessing. orenn has three failures
+    in rows 5 to 7 and then a successful sign-in in row 8, so the account's password should be treated
+    as possibly guessed.
+- type: paragraph
+  text: 'Rows 1 to 4 show a different pattern: one attempt each for four accounts within seconds from
+    a single address, which fits password spraying. Each of those accounts appears once, so none of them
+    was the target of repeated single-account guessing.'
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: single-account-guessing-target
+  evidence_kind: log-line
+  direction: forward
+scenario: pinecross-shelf-server-sign-ins
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.top-account
+bank: drill
+review_note: application
