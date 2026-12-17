@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-2-q44
+exam: exam-2
+number: 44
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.3
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Password audit of Owen Tern's work accounts. The audit compares stored entries; no passwords are shown.
+    rows:
+    - n: 1
+      text: 'Apr  9 10:02:11 dew-hub vaultaudit[512]: account=otern service=irrigation-console finding=unique access=edit valve schedules'
+    - n: 2
+      text: 'Apr  9 10:02:12 dew-hub vaultaudit[512]: account=otern service=payroll-portal finding=same as rows 3 and 4 access=change bank details'
+    - n: 3
+      text: 'Apr  9 10:02:13 dew-hub vaultaudit[512]: account=otern service=supplier-orders finding=same as rows 2 and 4 access=approve purchase orders'
+    - n: 4
+      text: 'Apr  9 10:02:14 dew-hub vaultaudit[512]: account=otern service=staff-forum finding=same as rows 2 and 3 access=read and post messages'
+    - n: 5
+      text: 'Apr  9 10:02:15 dew-hub vaultaudit[512]: account=otern service=weather-feed finding=row 2 with one digit changed access=view forecasts'
+stem:
+- type: paragraph
+  text: A list of staff forum passwords, including Owen Tern's, is posted publicly. Based on the audit, how far could harm from this one disclosure most likely spread?
+options:
+  A:
+  - type: paragraph
+    text: To the staff forum alone, since each service checks its own copy of the password.
+  B:
+  - type: paragraph
+    text: To the forum, payroll portal and supplier orders, but not the weather feed, whose password differs.
+  C:
+  - type: paragraph
+    text: To the five services including valve schedules, since one person owns the accounts.
+  D:
+  - type: paragraph
+    text: To the forum, payroll portal, supplier orders and weather feed, but not the irrigation console.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B follows the exact matches in rows 2 to 4 but stops at the weather feed. Row 5 records a password that differs from the others by one digit, and slight variations spread harm too, because an adversary holding the posted password can try small changes to it.
+option_evidence:
+  A: Rows 2 to 4 show the forum password is the same as the payroll and supplier passwords, so the disclosure reaches beyond the forum.
+  B: Row 5 records the weather feed password as a one-digit variation of the shared password, which an adversary can readily try.
+  C: Row 1 records the irrigation console password as unique, so the posted password does not lead to valve schedules.
+  D: Rows 2 to 4 share the forum password, row 5 is a one-digit variation of it, and row 1 is unique, so harm reaches payroll changes, order approvals and forecasts but not valve schedules.
+misconception_tags:
+- assumed-each-password-is-unique
+- ignored-slight-variations
+- assumed-one-owner-means-one-password
+explanation:
+- type: paragraph
+  text: Reusing a password, or a slight variation of it, spreads the harm when that password is disclosed. The audit shows Owen's forum password is the same one used for the payroll portal and supplier orders, and the weather feed uses that password with one digit changed. An adversary holding the posted password could change bank details, approve purchase orders and view forecasts. The irrigation console has a unique password, so valve schedules stay out of reach.
+- type: paragraph
+  text: Limiting the harm to the forum ignores the matches in rows 2 to 4. Leaving out the weather feed ignores that a near-copy can be guessed from the original. Including the irrigation console treats one owner as one password, which row 1 contradicts.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: reuse-across-accounts
+  evidence_kind: log-line
+  direction: consequence
+scenario: dewbasket-forum-password-disclosure
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key rests on 4.2.B.3 (reuse or slight variations spread harm when credentials are posted publicly). The audit log supplies reuse findings and the consequence of access at each service, with no passwords and no sign-in events; evidence of actual attempts is left to Section II C(i). Rows follow the system_log grammar.'

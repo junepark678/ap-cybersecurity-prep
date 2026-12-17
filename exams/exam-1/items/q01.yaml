@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-1-q01
+exam: exam-1
+number: 1
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.B
+ek:
+- 4.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: 'Endpoint process log, Elmloop Transit depot network. Addresses: rail-gate 10.51.2.21, line-ops 10.51.2.30, seam-station 10.51.2.44.'
+    rows:
+    - n: 1
+      text: 'Mar  3 02:14:05 rail-gate filesvc[811]: stored seal.bin received from 10.51.2.17'
+    - n: 2
+      text: 'Mar  3 02:14:06 rail-gate procmon[402]: seal.bin started by filesvc; no user session active'
+    - n: 3
+      text: 'Mar  3 02:14:41 rail-gate procmon[402]: seal.bin connected to 10.51.2.30 and 10.51.2.44 on the file-sharing port'
+    - n: 4
+      text: 'Mar  3 02:14:43 line-ops filesvc[790]: stored seal.bin received from 10.51.2.21'
+    - n: 5
+      text: 'Mar  3 02:14:44 line-ops procmon[388]: seal.bin started by filesvc; no user session active'
+    - n: 6
+      text: 'Mar  3 02:14:45 seam-station filesvc[702]: stored seal.bin received from 10.51.2.21'
+    - n: 7
+      text: 'Mar  3 02:14:46 seam-station procmon[371]: seal.bin started by filesvc; no user session active'
+stem:
+- type: paragraph
+  text: The log records how seal.bin moved through the Elmloop Transit depot network overnight. Which description of how seal.bin reached line-ops does the log support?
+options:
+  A:
+  - type: paragraph
+    text: A staff member signed in to line-ops and opened seal.bin after it arrived in a shared folder.
+  B:
+  - type: paragraph
+    text: An approved scheduling update on line-ops quietly unpacked seal.bin while installing.
+  C:
+  - type: paragraph
+    text: A copy running on rail-gate sent it to line-ops, where it started with no user involved.
+  D:
+  - type: paragraph
+    text: A remote operator at 10.51.2.17 signed in to line-ops and started seal.bin by hand.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 5 says seal.bin started on line-ops with no user session active, so nobody signed in and opened it.
+  B: No row records an installation on line-ops; row 4 shows seal.bin arriving from 10.51.2.21 through the file service.
+  C: Row 3 shows the running copy on rail-gate connecting to 10.51.2.30 (line-ops), row 4 shows line-ops receiving seal.bin from 10.51.2.21 (rail-gate), and row 5 shows it starting with no user session.
+  D: 10.51.2.17 delivered seal.bin to rail-gate in row 1, not to line-ops, and no row records a sign-in or remote control session.
+misconception_tags:
+- worm-confused-with-virus
+- worm-confused-with-trojan
+- worm-confused-with-remote-access-trojan
+- misread-log-source-address
+explanation:
+- type: paragraph
+  text: Rows 2 to 5 trace a self-spreading program. Once seal.bin started on rail-gate, it connected to line-ops and seam-station, both hosts received seal.bin from rail-gate's address, and each copy started itself with no user session active. Spreading from host to host without anyone opening a file is the behavior of a worm.
+- type: paragraph
+  text: A virus needs someone to open or run its host file, but row 5 shows no user session on line-ops. A trojan hides inside software that looks safe, yet no installation is logged. A remote access trojan gives an operator remote control, but 10.51.2.17 appears only as the sender to rail-gate in row 1, and no remote sign-in is recorded.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: self-propagating-malware
+  evidence_kind: log-line
+  direction: forward
+scenario: elmloop-depot-self-spreading-file
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key rests on 4.1.B.2 (worms spread on their own; viruses need a user to open or run the host file; trojans hide in seemingly safe software; RATs give remote control). Log rows follow the system_log grammar with the row number held in n.'

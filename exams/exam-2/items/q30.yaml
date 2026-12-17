@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q30
+exam: exam-2
+number: 30
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.C
+ek:
+- 4.2.C.3
+- 4.2.C.4
+- 4.2.C.6
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Spiralfin Hatchery requires multifactor authentication before staff can open the fish nursery's feeding controller. Which pair of checks satisfies the requirement?
+options:
+  A:
+  - type: paragraph
+    text: A badge card tapped on the reader and the employee's work phone held near the reader
+  B:
+  - type: paragraph
+    text: A fingerprint scan at the door and an iris scan at the controller
+  C:
+  - type: paragraph
+    text: A badge card tapped at the outer door and again at the inner door
+  D:
+  - type: paragraph
+    text: A badge card tapped on the reader and a fingerprint scan at the controller
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A badge card and a work phone are both items the employee holds, so the pair uses one kind of evidence twice.
+  B: A fingerprint and an iris pattern are both physical traits, so the pair uses one kind of evidence twice.
+  C: Tapping the same card twice repeats one possession check.
+  D: The badge card is something held and the fingerprint is a physical trait, so the pair combines two different kinds of evidence.
+misconception_tags:
+- two-items-held-counts-as-mfa
+- two-biometrics-count-as-mfa
+- repeated-check-counts-as-mfa
+explanation:
+- type: paragraph
+  text: Multifactor authentication requires at least two different kinds of evidence. A badge card is a possession factor, something the employee holds, and a fingerprint is a biometric factor, a physical trait that is hard to duplicate. Together they make two kinds, so the card and fingerprint pair meets the requirement.
+- type: paragraph
+  text: A card and a phone are two different items, but both are possession factors. A fingerprint and an iris scan are two different traits, but both are biometric factors. Tapping one card at two doors repeats the same check. Each of those pairs has only one kind of evidence.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: possession-and-biometric-pair
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: spiralfin-feeding-controller-mfa
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Owns the two-kinds rule (4.2.C.6). Distractors A and B each pair two different examples of one kind (two held items; two biometric traits). Passwords and exposure evidence are omitted (Section II C(iii) handles the stolen password case).'

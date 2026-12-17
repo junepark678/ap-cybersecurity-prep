@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-5-q17
+exam: exam-5
+number: 17
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.2
+- 4.1.D.3
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Goldfinch Bay Bakery is recording two endpoints. Laptop P at the bakery loading door handles payroll, holds staff bank details and is missing the update that fixes a known critical flaw. Tablet Q at the packing station shows the day's orders, and misuse of it could alter them. Q's known flaw can be used while its service pairing mode is on, which a technician enables for one hour each month. Which pair of entries is best supported?
+options:
+  A:
+  - type: paragraph
+    text: 'P high: the missing critical fix exposes bank details. Q high: its flaw is known, so it will be exploited.'
+  B:
+  - type: paragraph
+    text: 'P moderate: one clerk signs in to it. Q low: its flaw is usable for one hour a month.'
+  C:
+  - type: paragraph
+    text: 'P high: a laptop by a door is easily carried off. Q moderate: its flaw is usable during servicing.'
+  D:
+  - type: paragraph
+    text: 'P high: the missing critical fix exposes bank details. Q moderate: its flaw is usable during servicing.'
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C records both tiers correctly, but it rests P's high rating on a theft risk that the stem never raises. The stated reason P is high is that a missing critical fix leaves staff bank details exposed.
+option_evidence:
+  A: Q's flaw can be used for one hour a month, so exploitation is less likely and Q does not reach the high tier.
+  B: P is missing a critical fix while holding bank details, which exposes sensitive data and makes P high; Q's misuse could alter orders, so its harm is not little.
+  C: The stem gives no fact about P being carried off; the stated basis for P is the missing critical fix and the bank details.
+  D: P's missing critical fix exposes sensitive bank details, placing it in the high tier, and Q's flaw has lower odds of being used because it is open for one hour a month, placing it in the moderate tier.
+misconception_tags:
+- known-flaw-means-high-risk
+- under-rating-sensitive-data-exposure
+- right-tier-wrong-evidence
+explanation:
+- type: paragraph
+  text: A weakness is high risk when exploiting it could expose sensitive information or disrupt essential operations; a server or laptop missing the fix for a known critical flaw is the typical case. Laptop P holds staff bank details and lacks that fix, so it is high. A vulnerability with lower odds of exploitation can qualify as moderate. Tablet Q's flaw is usable during one hour of servicing a month, so although misuse could alter orders, Q is moderate.
+- type: paragraph
+  text: Rating Q high treats any known flaw as certain to be used. Rating P moderate ignores the exposed bank details, and rating Q low ignores that misuse could alter orders. Basing P's rating on theft from the loading door cites a risk the case does not describe, so the entry would not be supported even though the tiers match.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: sensitive-endpoint-rating
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: goldfinch-bay-two-endpoint-ratings
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key rests on 4.1.D.2 (sensitive data exposure; missing critical patch as the high-tier illustration) and the lower-odds branch of 4.1.D.3. Exam 1 Q21 uses the weak-authentication branch of 4.1.D.3, so the moderate decisions differ. Each option gives tiers with a basis, and C has the right tiers on an unsupported basis.'

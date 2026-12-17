@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-3-q49
+exam: exam-3
+number: 49
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.C
+ek:
+- 4.1.C.4
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: System log, rehearsal wing workstation score-ws, Highreed Conservatory
+    rows:
+    - n: 1
+      text: 'Jul  8 14:02:10 score-ws usbmon[221]: removable drive mounted with label REHEARSAL'
+    - n: 2
+      text: 'Jul  8 14:02:11 score-ws mediapolicy[90]: autorun enabled; starting the start program listed on the drive'
+    - n: 3
+      text: 'Jul  8 14:02:12 score-ws procmon[330]: frames.bin started from removable drive by mediapolicy; no user action recorded'
+    - n: 4
+      text: 'Jul  8 14:02:15 score-ws procmon[330]: frames.bin added itself to startup items'
+    - n: 5
+      text: 'Jul  8 14:02:40 score-ws avscan[118]: frames.bin matches a known malware signature; alert raised'
+    - n: 6
+      text: 'Jul  8 14:05:02 score-ws usbmon[221]: removable drive removed'
+stem:
+- type: paragraph
+  text: A staff member plugged a borrowed drive into score-ws in Highreed Conservatory's rehearsal wing. According to the log, what resulted from the workstation's autorun setting?
+options:
+  A:
+  - type: paragraph
+    text: The staff member opened frames.bin from the drive, and it then copied itself to other drives.
+  B:
+  - type: paragraph
+    text: The malware scanner started frames.bin while it was checking the drive for threats.
+  C:
+  - type: paragraph
+    text: frames.bin ran from the drive but stopped for good once the drive was removed.
+  D:
+  - type: paragraph
+    text: The drive's program ran with no user action and set itself to start at each startup.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 3 records no user action when frames.bin started, and no row shows copying to other drives.
+  B: Row 3 names mediapolicy, the autorun handler, as the starter; the scanner appears only in row 5, after frames.bin was already running.
+  C: Row 4 shows frames.bin adding itself to startup items before the drive was removed in row 6, so its presence outlasts the drive.
+  D: Rows 2 and 3 show autorun starting frames.bin from the drive with no user action, and row 4 shows it adding itself to startup items.
+misconception_tags:
+- autorun-requires-user-action
+- scanner-launched-malware
+- removing-media-removes-malware
+explanation:
+- type: paragraph
+  text: Automatic execution from removable media raises malware exposure because code on a drive can run as soon as the drive is connected. Row 2 shows the autorun setting starting the drive's listed program, row 3 shows frames.bin starting with no user action, and row 4 shows it adding itself to startup items. The setting let the drive's program run unprompted and gain a place that survives the drive's removal.
+- type: paragraph
+  text: No user opened the file, so the route did not depend on a person's action. The scanner only raised an alert after frames.bin was running. Removing the drive in row 6 came after frames.bin had already set itself to start at each startup.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: removable-media-autorun
+  evidence_kind: log-line
+  direction: consequence
+scenario: highreed-borrowed-drive-autorun
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Key rests on 4.1.C.4 (automatic execution from removable media increases malware exposure). Rows follow the system_log grammar. The log records events only and holds no malicious content.'

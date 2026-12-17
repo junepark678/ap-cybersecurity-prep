@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-4-q42
+exam: exam-4
+number: 42
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.C
+ek:
+- 4.1.C.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A field laptop at Cairnpath Survey's summit field camp has no firmware setup password, and its startup settings allow booting from an external drive and entering recovery mode. The laptop's files are protected by the local account sign-in alone. Which route of compromise does this configuration open?
+options:
+  A:
+  - type: paragraph
+    text: Guessing the local account password remotely from another device on the camp network
+  B:
+  - type: paragraph
+    text: Infection through an attachment that a surveyor opens in email
+  C:
+  - type: paragraph
+    text: Starting the laptop from an external drive to get around the account sign-in
+  D:
+  - type: paragraph
+    text: Listening to the laptop's wireless traffic from inside the field camp
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Remote password guessing depends on how the sign-in is protected, not on the firmware startup settings the stem describes.
+  B: An infected attachment depends on a user's action in email, which the firmware settings do not affect.
+  C: Unprotected firmware settings that allow external boot and recovery mode expose privileged startup options that can undermine the local account sign-in protecting the files.
+  D: Wireless eavesdropping concerns network traffic, which the firmware startup settings do not control.
+misconception_tags:
+- firmware-risk-confused-with-remote-guessing
+- firmware-risk-confused-with-email-malware
+- firmware-risk-confused-with-wireless-interception
+explanation:
+- type: paragraph
+  text: Unprotected BIOS or UEFI settings expose privileged startup options such as external boot and recovery mode. With no firmware setup password, someone holding the laptop can start it from an external drive instead of its own system, and the local account sign-in that guards the files no longer stands in the way. That is the route this configuration opens.
+- type: paragraph
+  text: Remote guessing, an infected email attachment and wireless eavesdropping are real threats, but none of them depends on the firmware settings described.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: firmware-configuration-risk
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: cairnpath-field-laptop-firmware
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key rests on 4.1.C.3 (unprotected BIOS or UEFI settings expose recovery mode and external boot and can undermine local account protection). The route is named at a defensive level with no procedure. Secure Boot, TPM and full-disk encryption (not taught) are not mentioned.'

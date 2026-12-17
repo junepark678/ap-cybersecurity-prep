@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-4-q09
+exam: exam-4
+number: 9
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.1
+- 4.1.D.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Storage server log, cairn-base, Cairnpath Survey
+    rows:
+    - n: 1
+      text: 'Aug 12 01:10:04 cairn-base filemon[640]: 412 survey files rewritten as encrypted copies; originals removed'
+    - n: 2
+      text: 'Aug 12 01:10:09 cairn-base filemon[640]: note created in survey share offering a decryption key for payment within 72 hours'
+    - n: 3
+      text: 'Aug 12 01:12:30 cairn-base svcmon[211]: field upload service stopped; contour files unreadable'
+    - n: 4
+      text: 'Aug 12 01:15:00 cairn-base netmon[95]: no outbound transfer of survey files recorded'
+stem:
+- type: paragraph
+  text: The survey share on cairn-base holds the contour data that Cairnpath Survey's field crews need to complete this week's mapping contracts. It holds no personal records. Which risk record entry is best supported by the log and these facts?
+options:
+  A:
+  - type: paragraph
+    text: Low, because no survey files left the server, so no sensitive data was exposed.
+  B:
+  - type: paragraph
+    text: Moderate, because the note offers a key, so the files can be recovered by paying.
+  C:
+  - type: paragraph
+    text: High, because encryption for ransom has halted the crews' essential mapping work.
+  D:
+  - type: paragraph
+    text: High, because personal records on the share were exposed to the adversary.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A reads row 4 correctly, since nothing was copied off the server, but it judges the incident by exposure alone. Rows 1 and 3 show the files encrypted and the upload service stopped, which disrupts essential operations and is enough for a high rating.
+option_evidence:
+  A: Row 4 rules out exfiltration, but rows 1 and 3 show the contour data encrypted and the upload service stopped, so harm is large even without exposure.
+  B: The note in row 2 is a ransom demand; paying is not a recovery the record can rely on, and the work is halted now.
+  C: Rows 1 to 3 show files encrypted for ransom and the crews' upload service stopped, and the stem says the data is needed for this week's contracts, so essential operations are disrupted.
+  D: The stem says the share holds no personal records, and row 4 records no outbound transfer.
+misconception_tags:
+- severity-depends-only-on-exposure
+- ransom-payment-as-recovery
+- cited-fact-not-in-evidence
+explanation:
+- type: paragraph
+  text: Drive encryption for ransom is one way unauthorized access causes harm, and its severity depends on how important the system, its services and its data are. Disruption of essential operations can make a weakness high risk even when no sensitive data leaves. Rows 1 to 3 show the survey files encrypted, a ransom note, and the upload service stopped, and the stem says crews need that data to finish this week's contracts. High, on the basis of halted essential work, is the supported entry.
+- type: paragraph
+  text: Row 4 shows that nothing was copied out, but that addresses exposure, not the disruption. A ransom note's promise of a key is no reason to lower the rating. The share holds no personal records, so a high rating based on exposed personal data rests on a fact the case contradicts.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: storage-extortion-severity
+  evidence_kind: log-line
+  direction: consequence
+scenario: cairnpath-survey-share-encrypted
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key rests on 4.1.D.1 (drive encryption for ransom; severity depends on the importance of the system, services and data) and 4.1.D.2 (disruption of essential operations can make a weakness high). Every option gives a tier with a basis; D has the right tier with a contradicted basis. Rows follow the system_log grammar.'

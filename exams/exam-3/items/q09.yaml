@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-3-q09
+exam: exam-3
+number: 9
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.5
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Factory login audit, Celgrove Studio. reachable=internet means the device accepts sign-ins from outside the studio network; role is the access the login grants.
+    rows:
+    - n: 1
+      text: 'Jun  4 09:00:02 kit-scan credaudit[300]: device=rig-02 credential=factory-default reachable=internal role=full-admin'
+    - n: 2
+      text: 'Jun  4 09:00:03 kit-scan credaudit[300]: device=tone-desk credential=factory-default reachable=internet role=view-only'
+    - n: 3
+      text: 'Jun  4 09:00:04 kit-scan credaudit[300]: device=cutroom-ap credential=factory-default reachable=internet role=full-admin'
+    - n: 4
+      text: 'Jun  4 09:00:05 kit-scan credaudit[300]: device=frame-nas credential=factory-default reachable=internet role=full-admin'
+    - n: 5
+      text: 'Jun  4 09:20:41 kit-scan credaudit[300]: device=cutroom-ap credential=changed-by-owner reachable=internet role=full-admin'
+stem:
+- type: paragraph
+  text: Celgrove Studio's audit tool logged the factory login status of four devices. As of 09:30, which device carries the greatest risk of compromise through an attempt with its factory login?
+options:
+  A:
+  - type: paragraph
+    text: rig-02
+  B:
+  - type: paragraph
+    text: tone-desk
+  C:
+  - type: paragraph
+    text: cutroom-ap
+  D:
+  - type: paragraph
+    text: frame-nas
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: At 09:00 cutroom-ap was tied with frame-nas, but row 5 shows its owner changed the factory login at 09:20, so by 09:30 a factory-login attempt no longer opens it, while frame-nas still accepts one.
+option_evidence:
+  A: Row 1 shows a factory full-admin login, but rig-02 is reachable from inside the studio network alone, which lowers the chance of an attempt.
+  B: Row 2 shows tone-desk reachable from the internet, but its factory login grants view-only access, so the harm is small.
+  C: Row 5 records that cutroom-ap's factory login was changed at 09:20, before the 09:30 assessment.
+  D: Row 4 shows frame-nas still on its factory login, reachable from the internet, with full admin rights, and no later row changes it.
+misconception_tags:
+- ignored-later-credential-change
+- privilege-without-reachability
+- reachability-without-privilege
+explanation:
+- type: paragraph
+  text: Preset factory logins are a target for credential stuffing, because anyone can try the published defaults. The risk from each device depends on whether it still uses the factory login, whether an outsider can reach it, and how much the login allows. At 09:30, frame-nas is the device that combines all three, since it remains on its factory login, is reachable from the internet and grants full admin rights.
+- type: paragraph
+  text: cutroom-ap matched frame-nas at first, but its login was changed at 09:20, so the factory login no longer works. rig-02 grants full admin rights but is reachable only from inside the studio. tone-desk is reachable from the internet, but its login grants view-only access.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: relative-risk-of-unchanged-factory-logins
+  evidence_kind: log-line
+  direction: forward
+scenario: celgrove-factory-login-audit
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key rests on 4.2.B.5 (factory credentials on switches, routers and IoT devices as credential-stuffing targets) weighed with reachability and granted privilege. Row 5 is the credential change that breaks the 09:00 tie. The audit records status only; there are no sign-in attempts, so spraying (Section II B(i)) and a default-login burst (Exam 4 Q14) are not in play.'

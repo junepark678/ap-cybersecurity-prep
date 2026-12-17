@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-2-q55
+exam: exam-2
+number: 55
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.A
+ek:
+- 4.1.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An analyst at Reedmarsh Storage records the computer reed-store as a server in the device inventory. Which observation supports that classification?
+options:
+  A:
+  - type: paragraph
+    text: One clerk uses it each working day to edit stock spreadsheets and read email.
+  B:
+  - type: paragraph
+    text: It runs on a rechargeable battery and fits in a jacket pocket.
+  C:
+  - type: paragraph
+    text: It hands out network addresses and holds shared files for other machines.
+  D:
+  - type: paragraph
+    text: It is built into a freezer and controls the compressor directly.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supporting one person's documents and email describes a personal computer.
+  B: A small, battery-powered device describes a handheld computer.
+  C: Supplying address assignment and shared file storage to other machines over the network is what makes a computer a server.
+  D: A controller built into equipment describes an embedded computer.
+misconception_tags:
+- daily-use-means-server
+- portable-device-means-server
+- embedded-controller-means-server
+explanation:
+- type: paragraph
+  text: Any computer that supplies services to other machines over a network can act as a server. Handing out network addresses (a DHCP service) and holding shared files for other machines (a file service) are both services offered to the network, so this observation supports recording reed-store as a server. A computer in that role also tends to matter to many machines at once, which raises the stakes if it is compromised.
+- type: paragraph
+  text: One person's daily document and email work describes a personal computer. A battery-powered device that fits in a pocket is a handheld computer. A controller built into a freezer is an embedded computer.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: shared-service-role
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: reedmarsh-annex-server-classification
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse direction: the classification is given and the student selects the supporting observation. Key rests on 4.1.A.1 (any computer supplying services over a network can act as a server; DHCP and file services among the terms).'

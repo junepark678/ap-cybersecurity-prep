@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-1-q37
+exam: exam-1
+number: 37
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.C
+ek:
+- 4.2.C.1
+- 4.2.C.2
+- 4.2.C.3
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Barrowmere Archives is choosing how staff will open the deed vault. Each proposal pairs something the employee knows with something the employee holds. Staff visit the vault a few times a year and may not write secrets down, and the item they hold must be hard for a visitor to obtain or copy. Which proposal best meets these conditions?
+options:
+  A:
+  - type: paragraph
+    text: Unlock the door when a card is tapped, then check the employee's chosen passphrase against the access list each evening.
+  B:
+  - type: paragraph
+    text: Before unlocking, check a 16-character random code that changes weekly and an issued chip card that office copiers cannot duplicate.
+  C:
+  - type: paragraph
+    text: Before unlocking, check a long passphrase the employee built from memorable words and an issued chip card that office copiers cannot duplicate.
+  D:
+  - type: paragraph
+    text: Before unlocking, check a long passphrase the employee built from memorable words and a printed barcode slip the front desk hands out on request.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B checks before entry and uses a card that is hard to copy, but a random 16-character code that changes weekly is very hard to remember for staff who visit a few times a year and cannot write it down, so it fails the recall condition.
+option_evidence:
+  A: The door opens on the card tap and the passphrase is checked only in the evening, so identity is not confirmed before access.
+  B: A random code that changes weekly is hard to guess but hard for infrequent visitors to remember without writing it down.
+  C: Both checks happen before unlocking, a passphrase of memorable words is long enough to resist guessing yet easy to recall, and the issued chip card resists copying.
+  D: A barcode slip that the front desk prints on request is easy for a visitor to obtain or photocopy.
+misconception_tags:
+- access-before-identity-check
+- harder-secret-always-better
+- possession-item-easy-to-obtain
+- counting-factor-kinds-settles-choice
+explanation:
+- type: paragraph
+  text: Authentication confirms identity before access is allowed, so both checks must come before the door unlocks. The knowledge check must balance two pulls, since a secret that is harder to guess can also be harder to remember. The held item protects only as well as it resists being obtained or copied. The proposal with a passphrase built from memorable words and an issued chip card, both checked before unlocking, meets all three conditions.
+- type: paragraph
+  text: Each proposal pairs a knowledge check with a possession check, so counting kinds of evidence cannot separate them. The evening review lets the door open before identity is confirmed. The weekly random code resists guessing but fails the recall condition for occasional visitors. The printed barcode slip fails the copying condition, since anyone can ask for one or photocopy it.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: pre-access-identity-checks-under-recall-and-copying-constraints
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: barrowmere-deed-vault-entry-proposals
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Each distractor fails exactly one printed condition: check before access (4.2.C.1), recall versus guessing difficulty (4.2.C.2), resistance to obtaining or copying (4.2.C.3). Every option already pairs knowledge with possession, so factor counting cannot decide. Factor independence and adding a third factor are left out (reserved for Section II B(ii)).'

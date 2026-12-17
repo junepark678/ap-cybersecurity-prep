@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-3-q54
+exam: exam-3
+number: 54
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Highreed Conservatory's booking system stores SHA-256 digests of staff passwords. A 9-character password and a 30-character passphrase both have 64-hexadecimal-character digests, and each password produces the same digest at each sign-in. Which explanation is correct?
+options:
+  A:
+  - type: paragraph
+    text: SHA-256 output is fixed in length and repeatable, so a digest hides the password's length but still matches.
+  B:
+  - type: paragraph
+    text: The system pads each short password out to a set length before hashing, so the digests come out the same length.
+  C:
+  - type: paragraph
+    text: Digest length grows with the input, but the display cuts each digest off at 64 characters.
+  D:
+  - type: paragraph
+    text: Each sign-in adds fresh random data, so the digests change in content but keep a set length.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A hash function's output has a fixed size for the algorithm, so both digests are 64 hex characters, and the same input gives the same digest, so the stored value still matches at sign-in.
+  B: Equal digest lengths come from the hash function itself; the stem gives no padding step, and a 9-character and a 30-character input would differ even if padded.
+  C: Digest length does not grow with input size; SHA-256 output is 256 bits, which is 64 hex characters, so nothing is cut off.
+  D: The stem says each password produces the same digest at each sign-in, which rules out fresh random data per sign-in.
+misconception_tags:
+- digest-length-tracks-input-length
+- padding-explains-equal-length
+- digest-changes-each-time
+explanation:
+- type: paragraph
+  text: A cryptographic hash function always returns the same number of bits for its algorithm, whatever the input size, and returns the same digest whenever it is given the same input. SHA-256 therefore gives 64 hex characters for both passwords, so the stored digest does not reveal how long the password is. Because the result is repeatable, the system can hash the password typed at sign-in and compare it with the stored digest.
+- type: paragraph
+  text: No padding step is needed to explain equal lengths, and the output does not grow with input and get trimmed. If fresh random data were mixed in at each sign-in, the same password would not give the same digest each time, which the stem rules out.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: repeatable-digest-length
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: highreed-booking-password-digests
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Kept on fixed output length and repeatability (4.2.A.3), as the reservation requires; no file baseline or digest comparison, which belong to Exam 3 Q32, Q37 and Q38. Skill 2.A: the student explains why the stored-digest measure works (it hides input length and still allows matching).'

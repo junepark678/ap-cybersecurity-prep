@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-1-q21
+exam: exam-1
+number: 21
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.1
+- 4.1.D.3
+skill_category: 1
+skill: 1.D
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: table
+    caption: Risk register draft written by the analysis assistant for Elmloop Transit remote devices
+    columns:
+    - Row
+    - Device
+    - Facts gathered by staff
+    - Assistant rating
+    - Assistant basis
+    rows:
+    - ['1', hall-radio (ticket hall announcement unit), Plays recorded platform announcements; managed from line-ops with a username and password plus a code from an issued token; firmware current; stores no passenger records, Low, Misuse would at most interrupt recorded announcements.]
+    - ['2', rail-gate (platform barrier controller), Managed remotely from line-ops; remote sign-in needs a username and password with no second factor; no missing updates; opens and closes the barriers on one platform; stores no passenger records, High, Remote management lets an adversary take over critical systems.]
+stem:
+- type: paragraph
+  text: Before the register is filed, an analyst reviews the assistant's draft for row 2. Which entry for row 2 is best supported by the facts gathered by staff?
+options:
+  A:
+  - type: paragraph
+    text: High, as drafted, because remote management by itself places the controller in the highest tier.
+  B:
+  - type: paragraph
+    text: Moderate, because remote sign-in rests on a password alone and misuse would disrupt one platform.
+  C:
+  - type: paragraph
+    text: Low, because with no missing updates the remote sign-in offers an adversary no way in.
+  D:
+  - type: paragraph
+    text: High, because a missing critical update on the controller could expose passenger records.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A keeps the assistant's high rating, but its basis ignores what the controller does. The staff facts limit the harm to one platform's barriers with no passenger records, and the weakness is a password-only remote sign-in, which fits the moderate tier rather than the high one.
+option_evidence:
+  A: The staff facts show no sensitive records and a single platform's barriers at stake, so remote management alone does not support the high tier the assistant drafted.
+  B: Row 2 records a username and password with no second factor for remote sign-in, and misuse would affect the barriers on one platform without passenger records, which supports a moderate rating.
+  C: Row 2 records weak authentication for remote sign-in, so having no missing updates does not remove the route in.
+  D: Row 2 says there are no missing updates and that the controller stores no passenger records.
+misconception_tags:
+- accepted-ai-rating-without-checking-facts
+- remote-management-equals-high-risk
+- patched-means-no-exposure
+- cited-fact-not-in-evidence
+explanation:
+- type: paragraph
+  text: A device risk rating rests on how likely misuse is and how much harm it would do, and the harm depends on what the system, its services and its data are worth. The staff facts for rail-gate show a remote sign-in protected by a password alone, which is a weak authentication requirement of the kind that places a device at moderate risk. The harm is bounded too, since misuse would affect the barriers on one platform and the controller holds no passenger records. Moderate, with that basis, is the entry the facts support.
+- type: paragraph
+  text: The assistant's high rating relies on remote management alone and ignores the limited harm. A low rating overlooks the password-only remote sign-in, since current updates do not strengthen authentication. The high rating citing a missing update and passenger records rests on facts that row 2 contradicts.
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: remote-device-risk
+  evidence_kind: table-row
+  direction: forward
+scenario: elmloop-barrier-controller-risk-register
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Output-review: the student judges the assistant-drafted rating and basis against staff facts. Key uses the weak-authentication branch of 4.1.D.3 and the severity factors of 4.1.D.1. Exam 5 Q17 uses the lower-odds branch of 4.1.D.3 instead, so the two moderate decisions rest on different facts. Every option gives a tier with a basis; D gives the wrong tier on contradicted facts. Row 1 is context only.'

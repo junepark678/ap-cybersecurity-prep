@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q53
+exam: exam-3
+number: 53
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.B
+ek:
+- 4.1.B.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Glassmoth Editions reports two incidents. In the first, a script that a former administrator left in the nightly job deleted chapter drafts the first time the system date reached June 1. In the second, files on the editorial share became unreadable, and a note offered a decryption key for payment within 48 hours. Which statement correctly distinguishes the two?
+options:
+  A:
+  - type: paragraph
+    text: The first is a logic bomb, set off by a date; the second is ransomware, encrypting files for payment.
+  B:
+  - type: paragraph
+    text: The first is ransomware, since files were lost; the second is a logic bomb, set off by a deadline.
+  C:
+  - type: paragraph
+    text: The first is a logic bomb, set off by a date; the second is spyware, reporting activity to its operator.
+  D:
+  - type: paragraph
+    text: The first is a worm, acting without a user; the second is ransomware, encrypting files for payment.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The first incident waited for a date condition before acting, and the second made files unreadable and offered a key for payment before a deadline.
+  B: The first demanded nothing and was triggered by a date; the deadline in the second is a payment deadline, not a trigger condition.
+  C: Nothing in the second incident reports user activity; it encrypted files and demanded payment.
+  D: The first incident stayed in one nightly job and did not spread to other systems.
+misconception_tags:
+- data-loss-means-ransomware
+- payment-deadline-read-as-trigger
+- confused-ransomware-with-spyware
+- unattended-action-means-worm
+explanation:
+- type: paragraph
+  text: A logic bomb waits for a condition, such as a specific date, before it acts. The first script did nothing until the date reached June 1 and then deleted drafts. Ransomware encrypts files and usually offers a decryption key if the victim pays before time runs out, which is what the second incident did.
+- type: paragraph
+  text: Losing files does not make the first incident ransomware, since it made no demand, and the 48-hour deadline in the second is a payment deadline, not a trigger. Spyware reports user activity, which the second incident did not do. A worm spreads itself to other systems, but the first script stayed in one nightly job.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: conditional-trigger-versus-encryption
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: glassmoth-two-incidents
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key rests on 4.1.B.2 (logic bombs trigger on conditions such as a date; ransomware encrypts and offers a key for payment before a deadline). The first incident is a script in a scheduled job, not a program disguised as safe software, so a trojan reading does not arise.'

@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-5-q31
+exam: exam-5
+number: 31
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.2
+- 4.2.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Northspool Fabrication labels its part drawings with a 32-bit digest, while its release records use SHA-256. An analyst concludes that two different drawings are far more likely to share a 32-bit digest than two different release records are to share a SHA-256 digest. Which observation supports the analyst's conclusion?
+options:
+  A:
+  - type: paragraph
+    text: The 32-bit function has 2^32 possible outputs, while SHA-256 has 2^256.
+  B:
+  - type: paragraph
+    text: The 32-bit function finishes faster than SHA-256 on the same drawing.
+  C:
+  - type: paragraph
+    text: The same drawing gives the same 32-bit digest each time it is processed.
+  D:
+  - type: paragraph
+    text: Both functions write their digests as hexadecimal characters.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: An n-bit digest has 2^n possible values, so the 32-bit function has far fewer outputs to share among inputs of any size, which makes collisions far more likely.
+  B: Speed says nothing about how many distinct outputs a function has, so it does not bear on collisions.
+  C: Repeatable output is a property of both functions and concerns one input, not two different inputs sharing a digest.
+  D: Hexadecimal is a way of writing a digest and is the same for both functions.
+misconception_tags:
+- speed-determines-collision-risk
+- repeatability-read-as-collision
+- notation-determines-collision-risk
+explanation:
+- type: paragraph
+  text: A digest of n bits has 2^n possible values, while the inputs can be of any size, so distinct inputs must sometimes share a digest. The fewer the possible values, the more often that happens. A 32-bit function has about four billion outputs, while SHA-256 has 2^256, so two drawings are far more likely to collide than two release records.
+- type: paragraph
+  text: Repeatable output means one input always gives the same digest, which is true of both functions and is not a collision. Speed and hexadecimal notation do not change the number of possible outputs.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: collision-risk-conditions
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: northspool-drawing-digest-collisions
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse direction: the conclusion is given and the student selects the observation supporting it. Key rests on 4.2.A.2 (2^n possible digests force sharing) and 4.2.A.3 (repeatable, fixed-length output, used to rule out C). No digest values are shown and no collision is inferred from digest groups, which keeps it apart from the avoided sample fingerprint. Tagged 1.A, as the blueprint notes direct for the collision-risk decision.'

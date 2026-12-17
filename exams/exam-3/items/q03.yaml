@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q03
+exam: exam-3
+number: 3
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.4
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A display in Celgrove Studio's production screening room runs an outdated media player with a known flaw. The display shows public trailers, holds no accounts or files, and sits on its own network segment with no route to other studio systems. Which risk entry for the display is best supported?
+options:
+  A:
+  - type: paragraph
+    text: Low, because misuse would affect a screen of public trailers with no data or onward access.
+  B:
+  - type: paragraph
+    text: High, because any known flaw on a studio device exposes its systems to takeover.
+  C:
+  - type: paragraph
+    text: Moderate, because the flaw is publicly known, which makes it more likely that someone will exploit it.
+  D:
+  - type: paragraph
+    text: High, because the screen is visible to visitors who enter the screening room.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C considers how likely exploitation is but not what it would cost. Even if the flaw were used, the display holds no data and reaches no other system, so little harm results, and that places it in the low tier.
+option_evidence:
+  A: The stem gives public content, no accounts or files and no route to other studio systems, so exploiting the flaw would cause little harm.
+  B: The stem says the display has no route to other studio systems, so a takeover of this screen does not extend to them.
+  C: Likelihood alone does not set the rating; the stated facts show little harm even if the flaw is exploited.
+  D: Being visible to visitors does not add harm, since the screen shows public trailers.
+misconception_tags:
+- known-flaw-means-high-risk
+- likelihood-alone-sets-rating
+- visibility-equals-impact
+explanation:
+- type: paragraph
+  text: A weakness rates low when little harm would result even if it were exploited. The outdated player does have a known flaw, but the display shows only public trailers, holds no accounts or files, and has no route to other studio systems. A successful attack would at most change what one screen shows, so the entry records low risk on that basis.
+- type: paragraph
+  text: A known flaw does not by itself make a device high risk; the harm depends on what the device holds and reaches. Rating it moderate because exploitation is likely ignores how little harm would follow. Visitors seeing the screen adds nothing, since its content is already public.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: limited-device-damage
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: celgrove-screening-room-display-rating
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key applies the low tier of 4.1.D.4 (little harm even if exploited). Per the 4.1.D.4 open point, the scenario uses an outdated media player rather than an exposed legacy remote-access service. Each option gives a tier with a basis.'

@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-3-q14
+exam: exam-3
+number: 14
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.D
+ek:
+- 4.2.D.1
+- 4.2.D.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Local login policy on score-ws, current settings
+    columns:
+    - Setting
+    - Current value
+    rows:
+    - [Minimum password length, 8 characters]
+    - [Required character classes, 'lowercase letters, digits']
+    - [Maximum password age, 120 days]
+    - [Lockout threshold, 5 failed sign-ins]
+stem:
+- type: paragraph
+  text: A review at Highreed Conservatory asks that passwords on score-ws take longer to crack, by requiring at least 12 characters drawn from each of four classes (A–Z, a–z, 0–9 and symbols). Which settings change best meets the review?
+options:
+  A:
+  - type: paragraph
+    text: Set the minimum length to 12 and keep lowercase letters and digits as the required classes.
+  B:
+  - type: paragraph
+    text: Set the minimum length to 12 and require uppercase, lowercase, digits and symbols.
+  C:
+  - type: paragraph
+    text: Keep the minimum length at 8 and require uppercase, lowercase, digits and symbols.
+  D:
+  - type: paragraph
+    text: Set the minimum length to 12 and require uppercase and symbols in place of the current classes.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A meets the length part of the review but keeps two required classes, so accepted passwords may still lack uppercase letters and symbols that the review requires.
+option_evidence:
+  A: The length reaches 12, but the required classes stay at two of the four the review names.
+  B: The minimum length becomes 12 and all four named classes become required, matching both parts of the review.
+  C: Four classes are required, but the 8-character minimum stays below the 12 characters the review asks for.
+  D: The length reaches 12, but replacing the classes leaves two required classes, dropping lowercase letters and digits.
+misconception_tags:
+- length-alone-sufficient
+- complexity-alone-sufficient
+- swapping-classes-adds-diversity
+explanation:
+- type: paragraph
+  text: Greater length and more character diversity both increase the time needed to crack a password. The minimum length sets the shortest accepted password, and a complexity rule can require at least one character from each selected class. Raising the minimum to 12 and requiring uppercase, lowercase, digits and symbols meets both parts of the review.
+- type: paragraph
+  text: Raising the length while keeping two classes, or replacing the two classes with two others, leaves the class requirement short of four. Requiring four classes while keeping an 8-character minimum leaves the length requirement unmet. The password age and lockout rows do not affect either requirement.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: length-and-complexity-policy
+  evidence_kind: config-setting
+  direction: remedy
+scenario: highreed-score-workstation-login-policy
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key rests on 4.2.D.1 (complexity by required classes) and 4.2.D.2 (minimum length; length and diversity raise cracking time). Each distractor satisfies one part of the review and misses the other. Expiry and lockout rows are context only (expiry belongs to Exam 4 Q21).'

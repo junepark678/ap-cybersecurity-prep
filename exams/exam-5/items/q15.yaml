@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-5-q15
+exam: exam-5
+number: 15
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.C
+ek:
+- 4.2.C.1
+- 4.2.C.5
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Rivermint Dispatch's parcel tracking console asks for a password and accepts a sign-in only when the device's GPS position is inside the courier sorting hub's site and the device is joined to the hub's Wi-Fi network. The hub has moved to a new building across town, and the rule still names the old site and its Wi-Fi network. What will happen when couriers at the new hub enter correct passwords?
+options:
+  A:
+  - type: paragraph
+    text: They are signed in, because a correct password is the factor that grants access.
+  B:
+  - type: paragraph
+    text: They are signed in, because the rule checks the password first and skips location once it matches.
+  C:
+  - type: paragraph
+    text: They are refused, because their location evidence no longer matches what the rule accepts.
+  D:
+  - type: paragraph
+    text: They are refused, because moving to a new building makes their passwords expire.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The stem says the console requires the location conditions as well as the password, so a correct password alone does not grant access.
+  B: The rule requires both the password and the location conditions; nothing in the stem says location is skipped once the password matches.
+  C: At the new building the GPS position falls outside the old site and the devices join a different Wi-Fi network, so the location checks fail and the sign-in is denied.
+  D: The stem describes no password expiry; the refusal comes from the location rule.
+misconception_tags:
+- password-alone-grants-access
+- location-check-optional
+- location-change-confused-with-expiry
+explanation:
+- type: paragraph
+  text: Authentication checks identity before allowing access, and location signals such as GPS position and Wi-Fi network can feed rules that grant or deny access. The console's rule still describes the old site, so couriers at the new building present a GPS position and Wi-Fi network that do not match. Their sign-ins are refused even with correct passwords, until the rule is updated.
+- type: paragraph
+  text: A correct password is one of the required pieces of evidence, not the whole of it, and nothing in the rule lets location be skipped. Password expiry is a separate setting that the move does not trigger.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: changed-location-acceptance
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: rivermint-relocated-hub-sign-in
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key rests on 4.2.C.5 (GPS and Wi-Fi location signals for rules that grant or deny access) and 4.2.C.1 (identity checked before access). The task predicts the outcome of a stale location rule; it does not ask the student to classify the location factor, which keeps it apart from the avoided sample fingerprint.'

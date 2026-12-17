@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q28
+exam: exam-1
+number: 28
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.2
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Elmloop Transit learns that the password hash files of two staff services were copied in the same break-in and are equally exposed. The fare console locks an account for 20 minutes after 5 failed sign-ins, and its accounts can change ticket prices on each line. The shift board has no lockout, and its accounts can view shift rosters. Which comparison of the remaining risk is best supported?
+options:
+  A:
+  - type: paragraph
+    text: The shift board is at greater risk, because it has no lockout to slow down the guesses made against its copied hashes.
+  B:
+  - type: paragraph
+    text: The two are at equal risk, because both hash files were copied in the same break-in.
+  C:
+  - type: paragraph
+    text: The fare console is at less risk, because its lockout ends guessing after five failures.
+  D:
+  - type: paragraph
+    text: The fare console is at greater risk, since guesses at its copied hashes skip its lockout and its accounts set fares.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B correctly treats the two lockout settings as irrelevant to guesses made against copied hashes, but it stops at equal exposure. The stem gives a much larger impact at the fare console, where accounts change ticket prices, so the remaining risk is not equal.
+option_evidence:
+  A: Guesses against copied hash files are made away from the service, so the shift board's missing lockout does not change how fast they proceed.
+  B: Exposure is equal, but the stem states different consequences of access, so the overall risk differs.
+  C: The copied hashes can be tested offline, where no failed sign-in reaches the fare console, so its lockout never takes effect.
+  D: Offline guesses against the copied hashes produce no sign-in attempts for either lockout to count, and a cracked fare console account can change ticket prices, a far larger impact than viewing rosters.
+misconception_tags:
+- lockout-limits-offline-guessing
+- equal-exposure-means-equal-risk
+- ignored-impact-of-access
+explanation:
+- type: paragraph
+  text: Once hash files are copied, an adversary can test candidate passwords against them offline. Those guesses never reach either service as sign-in attempts, so neither the fare console's lockout nor the shift board's lack of one changes how the guessing goes. With exposure equal, the difference lies in impact. A cracked fare console account can change ticket prices on each line, while a cracked shift board account can only view rosters, so the fare console carries the greater remaining risk.
+- type: paragraph
+  text: Treating the shift board as riskier, or the fare console as safer, assumes the lockout limits guesses that never reach the service. Calling the risk equal accounts for exposure but leaves out the very different consequences of access.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: service-lockout-limits
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: elmloop-copied-hash-files-two-services
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key rests on 4.2.B.2 (offline guessing against exposed hashes produces no login attempts to rate-limit) plus the stated impact at each service. The effect of lockout on repeated online guesses is not part of the key (reserved for Section II B(i)); distractors A and C carry that misconception. Exposure is held equal by the stem.'

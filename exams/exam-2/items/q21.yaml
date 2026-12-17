@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-2-q21
+exam: exam-2
+number: 21
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.1
+- 4.2.A.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      $ hashcfg show
+      store            password verifiers on dew-hub
+      function         sha1
+      digest length    160 bits
+      $ hashcfg list
+      md5              128 bits
+      sha1             160 bits
+      sha256           256 bits
+stem:
+- type: paragraph
+  text: Dewbasket Orchards' security notice retires any digest function for which efficient methods of causing collisions are known. The output shows the current setting on dew-hub and the functions the tool supports. Which change carries out the notice?
+options:
+  A:
+  - type: paragraph
+    text: Change the function to md5, which the tool also supports.
+  B:
+  - type: paragraph
+    text: Keep sha1, since its digest is longer than the digest md5 produces.
+  C:
+  - type: paragraph
+    text: Change the function to sha256, which the tool also supports.
+  D:
+  - type: paragraph
+    text: Keep sha1, since it already gives a fixed-length digest.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: MD5 is deprecated for secure use because efficient ways to cause collisions are known, so it falls under the notice too.
+  B: SHA-1 is deprecated because efficient collision methods exist; being longer than MD5 does not take it out of the notice.
+  C: SHA-256 is a supported function with no deprecation for collisions, so moving the verifiers to it carries out the notice.
+  D: Every cryptographic hash gives a fixed-length digest, so that property does not exempt SHA-1 from the notice.
+misconception_tags:
+- older-function-treated-as-replacement
+- longer-digest-means-not-deprecated
+- fixed-length-means-secure
+explanation:
+- type: paragraph
+  text: The output shows dew-hub storing password verifiers with sha1. MD5 and SHA-1 are both deprecated for secure use because efficient methods exist to cause collisions, so the notice retires both. Of the functions the tool lists, SHA-256 is the one that remains acceptable, so changing the setting to sha256 carries out the notice.
+- type: paragraph
+  text: Switching to md5 swaps one retired function for another. SHA-1's 160-bit digest is longer than MD5's, and its output length is fixed, but neither fact removes the known collision methods that led to its retirement.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: retired-hash-replacement
+  evidence_kind: crypto-parameter
+  direction: remedy
+scenario: dewbasket-verifier-hash-retirement
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Key rests on 4.2.A.4 (MD5 and SHA-1 deprecated for efficient collisions) and 4.2.A.1 (named functions, fixed-length output). The supported list holds md5, sha1 and sha256 only, so exactly one acceptable function is offered. The collision explanation is left to Exam 4 Q54.'

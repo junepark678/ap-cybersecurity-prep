@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-2-q57
+exam: exam-2
+number: 57
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.B
+ek:
+- 4.1.B.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      $ proclist --flagged
+      PID   PARENT    NAME       PROGRAM FILE          NOTE
+      4120  mailview  shelltool  built-in system tool  script loaded into memory; no script file on disk
+      $ diskscan --changed-since 08:00
+      0 new or changed files
+      $ inputwatch --pid 4120
+      no keyboard capture by this process
+      $ netwatch --pid 4120
+      no connections to other hosts
+stem:
+- type: paragraph
+  text: An alert flags process 4120 on harvest-ws at Spiralfin Hatchery, and a technician runs the checks shown. Which kind of malware does the output describe?
+options:
+  A:
+  - type: paragraph
+    text: Ransomware
+  B:
+  - type: paragraph
+    text: Fileless malware
+  C:
+  - type: paragraph
+    text: Network worm
+  D:
+  - type: paragraph
+    text: Software keylogger
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The disk scan finds no new or changed files, so nothing has been encrypted.
+  B: The process is a built-in system tool running a script held in memory with no script file on disk, which is how fileless malware operates.
+  C: The process has no connections to other hosts, so it is not spreading across the network.
+  D: The input check shows no keyboard capture by the process.
+misconception_tags:
+- any-malware-is-ransomware
+- suspicious-process-means-worm
+- suspicious-process-means-keylogger
+explanation:
+- type: paragraph
+  text: Fileless malware can run in memory and abuse tools that are already on the host. The flagged process is a built-in system tool, its script lives only in memory, and the disk scan finds no new or changed files. That combination identifies fileless malware, which leaves little on disk for a file-based scan to find.
+- type: paragraph
+  text: Ransomware would leave changed, encrypted files, but none were found. A worm spreads to other hosts, but the process has no connections. A keylogger captures keystrokes, but no keyboard capture was recorded.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: memory-resident-threat
+  evidence_kind: command-output
+  direction: forward
+scenario: spiralfin-in-memory-script-alert
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key rests on 4.1.B.3 (fileless malware operates in memory and abuses tools already on the host). Each distractor is ruled out by one line of the output. The tool names in the output are fictional.'

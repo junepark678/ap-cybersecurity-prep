@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-5-q41
+exam: exam-5
+number: 41
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.D
+ek:
+- 4.2.D.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An administrator at Bricklace Workshops raises the minimum password length on lace-kiosk in the craft classroom from 8 to 12 characters and writes the change record. Which statement belongs in the record?
+options:
+  A:
+  - type: paragraph
+    text: The kiosk now rejects passwords of 12 or more characters, so users pick shorter ones.
+  B:
+  - type: paragraph
+    text: The kiosk now accepts 8-character passwords that contain a symbol, since symbols count as added length.
+  C:
+  - type: paragraph
+    text: The kiosk now rejects passwords under 12 characters, raising the time needed to crack them.
+  D:
+  - type: paragraph
+    text: The kiosk now rejects passwords over 12 characters, so users can still remember them.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A minimum length sets the shortest password accepted, so passwords of 12 or more characters are the ones accepted.
+  B: The new minimum is 12 characters; a symbol adds character diversity but does not count as extra length.
+  C: A minimum of 12 rejects shorter passwords, and greater length increases the time needed to crack a password.
+  D: A minimum length places no upper limit on passwords; it sets the shortest accepted.
+misconception_tags:
+- minimum-read-as-maximum-reversed
+- complexity-substitutes-for-length
+- minimum-confused-with-maximum
+explanation:
+- type: paragraph
+  text: A minimum password length sets the shortest password the system accepts. With the setting at 12, the kiosk rejects anything shorter and accepts 12 characters or more. Greater length increases the time needed to crack a password, which is the reason for the change, so the record states both the effect and its purpose.
+- type: paragraph
+  text: The setting does not reject long passwords, and it sets no upper limit at 12. Symbols add character diversity, but an 8-character password with a symbol is still shorter than the new minimum and is rejected.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: minimum-length-compliance
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: bricklace-kiosk-minimum-length-record
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key rests on 4.2.D.2 (minimum length sets the shortest accepted password; greater length raises cracking time). The student documents the change as implemented (2.D).'

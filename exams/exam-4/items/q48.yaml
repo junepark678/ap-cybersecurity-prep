@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-4-q48
+exam: exam-4
+number: 48
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.A
+ek:
+- 4.1.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q48-trailhead-devices.svg
+    alt: 'Four panels labelled W, X, Y and Z. W shows a small tablet-shaped device and reads: fits in one hand, rechargeable battery, ranger check-ins at campsites. X shows three stacked rack units and reads: rack unit, mains power, answers booking requests from office computers. Y shows a monitor beside a desk tower and reads: desk tower, mains power, one clerk''s documents and email. Z shows a circuit board and reads: board inside the gate barrier, mains power, drives barrier motor.'
+    caption: Devices at the Spindlevale Camping trailhead office
+stem:
+- type: paragraph
+  text: The figure shows four devices at Spindlevale Camping's trailhead office. Which device belongs in the handheld computer class, and why?
+options:
+  A:
+  - type: paragraph
+    text: W, because it is small enough to hold and runs on a battery
+  B:
+  - type: paragraph
+    text: X, because it answers requests from other machines on the network
+  C:
+  - type: paragraph
+    text: Y, because one person uses it for daily office work
+  D:
+  - type: paragraph
+    text: Z, because it is small and built into a piece of equipment
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Panel W shows a device that fits in one hand and runs on a rechargeable battery, the features of a handheld computer.
+  B: Panel X answers booking requests from office computers, which is the role of a server, and it runs on mains power.
+  C: Panel Y supports one clerk's documents and email from a desk tower, which describes a personal computer.
+  D: Panel Z is a board built into the gate barrier that drives its motor, which describes an embedded computer, and it runs on mains power.
+misconception_tags:
+- server-role-read-as-handheld
+- personal-computer-read-as-handheld
+- small-embedded-board-read-as-handheld
+explanation:
+- type: paragraph
+  text: Handheld computers, such as phones, tablets and smartwatches, are smaller than personal computers and run on batteries. Device W fits in one hand, runs on a rechargeable battery and goes out with rangers to campsites, so it belongs in the handheld class. Because it travels with its user, it also faces risks that the office machines do not.
+- type: paragraph
+  text: Device X supplies a booking service to other computers, which makes it a server. Device Y is a desk tower for one clerk's work, a personal computer. Device Z is small, but it is built into the barrier and runs on mains power, which makes it an embedded computer rather than a handheld one.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: handheld-computing-role
+  evidence_kind: diagram-element
+  direction: forward
+scenario: spindlevale-trailhead-device-classes
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Key rests on 4.1.A.3 (phones, tablets and similar devices are smaller than PCs and run on batteries). The figure is an original SVG drawn for this item; its alternative text states every label shown.'

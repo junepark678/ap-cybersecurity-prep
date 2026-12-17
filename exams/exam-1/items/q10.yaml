@@ -1,0 +1,88 @@
+schema_version: 1
+id: exam-1-q10
+exam: exam-1
+number: 10
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.5
+- 4.2.A.6
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      $ authcheck show jmelin
+      account          jmelin
+      saved salt       c41e07a9
+      saved digest     5d90b3e2a7f16c84
+      previous salt    3a7d55f0   (retired at the Mar 2 reset)
+      previous digest  e217c8a40b9d6f53
+      (SHA-256 digests; first 16 hex characters shown)
+
+      $ authcheck replay jmelin --date Mar-03 --both-salts
+      attempt  salt      computed digest
+      1        3a7d55f0  e217c8a40b9d6f53
+      1        c41e07a9  72b5e09d1c3f8a46
+      2        3a7d55f0  a90c4e1f37d2b685
+      2        c41e07a9  5d90b3e2a7f16c84
+      3        3a7d55f0  0b7e4f19c2a6d835
+      3        c41e07a9  5d90f1a6c83e2b07
+      4        3a7d55f0  c6a2d70e94b1f538
+      4        c41e07a9  9e31a8b0d57c6c84
+stem:
+- type: paragraph
+  text: On March 3, four sign-in attempts were made to the jmelin account on line-ops, the day after the account's password was reset. An administrator recomputed each attempt's digest under both the previous salt and the saved salt. Which attempt does the sign-in service accept?
+options:
+  A:
+  - type: paragraph
+    text: Attempt 1
+  B:
+  - type: paragraph
+    text: Attempt 2
+  C:
+  - type: paragraph
+    text: Attempt 3
+  D:
+  - type: paragraph
+    text: Attempt 4
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Attempt 1 matches only the previous digest under the retired salt; under the saved salt c41e07a9 its digest 72b5e09d1c3f8a46 differs from the saved digest.
+  B: Under the saved salt c41e07a9, attempt 2 computes 5d90b3e2a7f16c84, which equals the saved digest character for character.
+  C: Under the saved salt, attempt 3 computes 5d90f1a6c83e2b07, which shares the first four characters with the saved digest and then differs.
+  D: Under the saved salt, attempt 4 computes 9e31a8b0d57c6c84, which shares the last four characters with the saved digest and differs everywhere else.
+misconception_tags:
+- matched-retired-salt-and-digest
+- compared-digest-prefix-only
+- compared-digest-suffix-only
+explanation:
+- type: paragraph
+  text: At sign-in the service hashes the supplied password with the account's saved salt and accepts the attempt when the result equals the saved digest. So only the runs that used jmelin's saved salt, c41e07a9, can decide the outcome. Of those four runs, attempt 2 is the one whose result, 5d90b3e2a7f16c84, equals the saved digest exactly, so attempt 2 is accepted.
+- type: paragraph
+  text: Attempt 1 reproduces the previous digest under the previous salt, but that salt and digest were retired at the March 2 reset, and under the saved salt attempt 1 does not match. Attempt 3 agrees with the saved digest in its first four characters and attempt 4 in its last four, but a digest must match in full; a partial match means a different input.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: salted-verification-outcomes
+  evidence_kind: crypto-parameter
+  direction: consequence
+scenario: elmloop-reset-account-salted-check
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Hard because the student must first select the runs that used the saved salt (4.2.A.6, each password hashed with its own salt) and then compare full digests with the saved verifier (4.2.A.5, accept a match with the stored digest). Distractors: a match under the retired salt and digest, a 4-character prefix match and a 4-character suffix match. One account only; no cross-account password comparison (reserved for Exam 5 B(iii)). No hook compares a verifier with salted runs, so the key was recomputed by hand: the only saved-salt run equal to 5d90b3e2a7f16c84 is attempt 2. Digests are truncated displays of fictional values.'

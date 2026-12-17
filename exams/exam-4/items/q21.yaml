@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q21
+exam: exam-4
+number: 21
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.D
+ek:
+- 4.2.D.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Terminal office login policy and last expiry review, Lowbell Ferry riverside terminal
+    columns:
+    - Setting
+    - Value
+    - Note
+    rows:
+    - [Maximum password age, 30 days, A change is required at each expiry]
+    - [Password history, 1 stored hash, Blocks reuse of the previous password alone]
+    - [Last expiry review, 68 of 80 replacements, Each differed from the old password by one incremented digit]
+stem:
+- type: paragraph
+  text: Lowbell Ferry follows a standard that cautions against time-based expiration because users often choose replacements that are easy to anticipate. An adversary obtained a terminal clerk's password one week before the clerk's next scheduled change. Under that view and the policy above, which outcome after the change is most likely?
+options:
+  A:
+  - type: paragraph
+    text: The clerk's new password locks the adversary out, since the stolen one stops working.
+  B:
+  - type: paragraph
+    text: The adversary can likely work out the new password, since most replacements change one digit.
+  C:
+  - type: paragraph
+    text: The new password resists guessing better, since each expiry adds another required character class.
+  D:
+  - type: paragraph
+    text: The adversary is locked out after failed guesses, since expiry sets a limit on failures.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A describes what replacing an exposed password can achieve, and the stolen password does stop working. The review row shows 68 of 80 replacements differed by one incremented digit, so the adversary can most likely anticipate the new one, which is the outcome the stated view warns about.
+option_evidence:
+  A: The stolen password stops working, but the review row shows replacements are usually one incremented digit away, so access is likely regained.
+  B: The review row records 68 of 80 replacements differing from the old password by one incremented digit, so a holder of the old password can most likely anticipate the new one.
+  C: The table sets no character-class requirement, and expiry does not add classes.
+  D: The table shows no lockout setting; maximum password age controls when a change is required, not how many failures are allowed.
+misconception_tags:
+- expiry-always-cuts-off-access
+- expiry-confused-with-complexity
+- expiry-confused-with-lockout
+explanation:
+- type: paragraph
+  text: A maximum password age forces a change after a set time, which can cut off someone holding an exposed password. The standard Lowbell Ferry follows cautions that users often pick replacements that are easy to anticipate, and the review row confirms it, with 68 of 80 replacements changing one digit. An adversary holding the old password can most likely work out the new one, so the forced change buys little protection here.
+- type: paragraph
+  text: The stolen password does stop working, but that benefit is undone when the replacement is predictable. Expiry adds no character classes, and it sets no failure limit; those are complexity and lockout settings, which this table does not include.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: predictable-replacements-under-mandatory-expiry
+  evidence_kind: config-setting
+  direction: consequence
+scenario: lowbell-terminal-password-expiry
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Key rests on 4.2.D.3. Per the 4.2.D.3 open point, the stem states which view applies (the cautionary view of forced rotation); the decision is the prediction from the review row. Expiry is handled here; the Exam 4 Q55 reservation excludes it.'
