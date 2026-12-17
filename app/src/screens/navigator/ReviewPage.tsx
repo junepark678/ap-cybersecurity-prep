@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { QuestionPackage } from '../../engine';
-import { useEngineState } from '../../shell/hooks';
+import { beneathBreak, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, REVIEW_LEGEND } from './Legend';
 import { navigatorModel, sameNavigator } from './model';
@@ -15,7 +15,7 @@ import './navigator.css';
  * screen is announced.
  */
 export function ReviewPage({ questions, onChoose }: { questions: QuestionPackage; onChoose: (index: number) => void }) {
-  const model = useEngineState(state => navigatorModel(state, questions), sameNavigator);
+  const model = useEngineState(state => navigatorModel(beneathBreak(state), questions), sameNavigator);
   const title = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
   if (!model) return null;
