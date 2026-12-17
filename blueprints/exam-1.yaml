@@ -180,7 +180,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: compare, concept: scanning-delay, evidence_kind: table-row, direction: consequence}
+    fingerprint: {task_shape: apply-rule, concept: endpoint-scan-latency-against-alert-deadline, evidence_kind: table-row, direction: consequence}
     calibration_anchor: none
     cluster: A3.7
   - number: 13  # recognition
@@ -202,7 +202,7 @@ slots:
     unit: "4"
     topic: "4.4"
     lo: 4.4.B
-    ek: [4.4.B.1]
+    ek: [4.4.B.2]
     skill: 3.B
     ai_support: none
     stimulus_type: stem-only
@@ -210,7 +210,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: choose, concept: low-memory-monitor, evidence_kind: scenario-fact, direction: remedy}
+    fingerprint: {task_shape: choose, concept: per-device-licence-coverage, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.7
   # exam-1-s01 — dispatch callback transcript and revised caller verification memo
@@ -867,7 +867,7 @@ slots:
     unit: "5"
     topic: "5.6"
     lo: 5.6.B
-    ek: [5.6.B.2]
+    ek: [5.6.B.3]
     skill: 3.B
     ai_support: none
     stimulus_type: stem-only
@@ -875,7 +875,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: prioritize, concept: high-value-data-monitoring, evidence_kind: scenario-fact, direction: remedy}
+    fingerprint: {task_shape: apply-rule, concept: monitoring-gaps-across-regulated-data-classes, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.9
   - number: 59  # application

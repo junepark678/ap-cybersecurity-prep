@@ -30,9 +30,15 @@ STANDALONE_TOPICS = (
 )
 
 
+def slot_at(form: int, number: int) -> dict:
+    return next(s for s in FORMS[f"exam-{form}"]["slots"] if s["number"] == number)
+
+
 @pytest.mark.parametrize(
     ("sample", "concept"),
     [
+        ("Q04", "host-priority-outcome"),
+        ("Q04", "firewall-rule-priority"),
         ("Q08", "deadline-pressure"),
         ("Q11", "path-escape"),
         ("Q11", "directory-traversal-from-web-log"),
@@ -59,6 +65,87 @@ def test_avoid_list_has_no_mcq_collisions() -> None:
                     where = (exam, slot["number"], avoided["id"])
                     assert slot["lo"] != sample["lo"], where
                     assert not concept_matches(avoided, fp["concept"]), where
+
+
+def test_local_firewall_configuration_avoids_precedence_traces() -> None:
+    # Q04 also applies to a local ACL, even under a new concept label.
+    avoided = next(row for row in CALIBRATION["avoid"]["mcq"] if row["id"] == "Q04")
+    assert not concept_matches(avoided, "alert-priority")
+    for exam, form in FORMS.items():
+        for slot in form["slots"]:
+            if {"3.4.D.3", "4.3.D.2"}.intersection(slot["ek"]):
+                assert slot["fingerprint"]["task_shape"] != "trace", (exam, slot["number"])
+    local = slot_at(3, 39)
+    assert local["skill"] == "2.D"
+    assert local["fingerprint"]["task_shape"] == "document"
+    assert local["fingerprint"]["concept"] == "local-acl-placement-for-internal-traffic"
+
+
+def test_section_i_retains_knowledge_coverage() -> None:
+    covered = {ek for form in FORMS.values() for slot in form["slots"] for ek in slot["ek"]}
+    assert len(covered) >= 298
+    assert "5.6.A.3" in covered
+    recognition = slot_at(3, 38)
+    assert recognition["ek"] == ["5.6.D.2"]
+    assert recognition["skill"] == "3.A"
+    assert recognition["fingerprint"]["task_shape"] == "locate"
+
+
+@pytest.mark.parametrize(
+    "statements",
+    [
+        pytest.param({"4.4.B.1", "4.4.C.1"}, id="endpoint-resources"),
+        pytest.param({"3.5.C.1", "3.5.D.1"}, id="network-speed"),
+        pytest.param({"3.5.C.3", "4.4.B.3", "5.6.B.2"}, id="critical-assets"),
+        pytest.param({"5.6.A.3", "5.6.D.1", "5.6.D.3"}, id="baseline-comparison"),
+        pytest.param({"3.3.A.2", "3.3.B.2"}, id="subnet-isolation"),
+        pytest.param({"3.5.C.4", "3.5.D.4"}, id="novel-attack-misses"),
+        pytest.param({"4.4.B.2", "5.6.B.1"}, id="central-service-cost"),
+        pytest.param({"4.4.D.4", "4.2.B.5"}, id="default-logins"),
+        pytest.param({"3.5.D.3", "4.4.C.3"}, id="false-alarms"),
+    ],
+)
+def test_mirrored_statements_share_at_most_one_slot_per_form(statements: set[str]) -> None:
+    # Count decisions, including set members. One decision may need more than one EK.
+    for exam, form in FORMS.items():
+        numbers = [s["number"] for s in form["slots"] if statements.intersection(s["ek"])]
+        assert len(numbers) <= 1, (exam, numbers)
+
+
+def test_same_form_decisions_use_distinct_facets_of_broad_statements() -> None:
+    # These EKs also cover detector speed and evasion, assessed elsewhere on each form.
+    assert slot_at(3, 1)["fingerprint"]["concept"] == "resource-contention"
+    assert slot_at(4, 22)["fingerprint"]["concept"] == "low-false-alarm-profile"
+
+
+def test_mcq_key_bases_leave_frq_decisions_open() -> None:
+    covered = {exam: {ek for s in form["slots"] for ek in s["ek"]} for exam, form in FORMS.items()}
+    for exam, plan in MATRIX.items():
+        assert plan["password_ek"] not in covered[exam], exam
+    # Other criteria have LOs and concepts but no explicit EK in the matrix.
+    for exam, concept, ek in (
+        ("exam-1", "queue-integrity-monitor", "5.6.B.2"),
+        ("exam-4", "absence-of-login-attempts", "4.4.D.5"),
+        ("exam-4", "salt-and-length-controls", "4.2.A.6"),
+        ("exam-5", "exposed-account-reset-policy", "4.4.D.1"),
+    ):
+        assert any(p["fingerprint"]["concept"] == concept for p in MATRIX[exam]["parts"])
+        assert ek not in covered[exam], (exam, concept)
+
+
+def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
+    # Some statements cover both sides of a distinction. Keep the decisions from #162.
+    for exam, number, concept in (
+        (1, 54, "removal-deletes-confirmed-malicious-file"),
+        (2, 25, "successful-login-outside-stated-hours"),
+        (3, 51, "deceptive-network-name"),
+        (4, 53, "suspicious-origin-predating-reported-exposure"),
+        (4, 54, "deprecated-digest-collision-weakness"),
+    ):
+        assert slot_at(exam, number)["fingerprint"]["concept"] == concept, (exam, number)
+    a_ii = MATRIX["exam-4"]["parts"][1]["fingerprint"]
+    assert a_ii["concept"] == "persistent-impersonation-signal-across-scans"
+    assert a_ii["evidence_kind"] == "event-sequence"
 
 
 def test_named_only_slots_stay_at_recognition() -> None:

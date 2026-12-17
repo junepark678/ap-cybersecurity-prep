@@ -535,7 +535,7 @@ slots:
     unit: "3"
     topic: "3.5"
     lo: 3.5.D
-    ek: [3.5.D.1]
+    ek: [3.5.D.4]
     skill: 3.C
     ai_support: none
     stimulus_type: log
@@ -543,7 +543,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: evaluate, concept: peak-load-detection-lag, evidence_kind: log-line, direction: consequence}
+    fingerprint: {task_shape: evaluate, concept: service-loss-after-a-missed-attack, evidence_kind: log-line, direction: consequence}
     calibration_anchor: none
     cluster: A3.5
   - number: 37  # judgment
@@ -701,7 +701,7 @@ slots:
     unit: "3"
     topic: "3.5"
     lo: 3.5.C
-    ek: [3.5.C.1]
+    ek: [3.5.C.3]
     skill: 3.B
     ai_support: none
     stimulus_type: stem-only
@@ -709,7 +709,7 @@ slots:
     difficulty: easy
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: choose, concept: fast-known-pattern-monitor, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: choose, concept: hybrid-monitoring-for-critical-service, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.5
   # exam-2-s05 — third-party storage terms and sensitivity labels
@@ -777,7 +777,7 @@ slots:
     unit: "4"
     topic: "4.4"
     lo: 4.4.B
-    ek: [4.4.B.2]
+    ek: [4.4.B.1]
     skill: 3.B
     ai_support: none
     stimulus_type: stem-only
@@ -785,7 +785,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: evaluate, concept: fleet-monitoring-cost, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: evaluate, concept: detector-fit-under-cpu-and-memory-limits, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 53  # recognition
