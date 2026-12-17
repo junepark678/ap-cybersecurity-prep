@@ -195,7 +195,8 @@ uses a [test-only entry](../../app/e2e/support/storage-page.ts) with the
 real loader, engine, adapter and built `fx-mini` scripts. It runs in
 Chromium over HTTP and `file://`, and WebKit over HTTP. The trace includes
 blocked storage, visibility loss, reload, two windows taking turns,
-download and reimport through a file input. The catalogue has no sitting UI.
+download and reimport through a file input. Home and Setup (#90) drive the
+same binding through the app; `app/e2e/home.spec.ts` covers them.
 
 ### Linux kill measurements, 2026-12-17
 

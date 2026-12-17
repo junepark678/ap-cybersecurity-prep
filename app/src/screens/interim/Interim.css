@@ -1,0 +1,6 @@
+@layer screens {
+  /* Stand-ins for sitting screens that later issues build (#90). Deliberately plain. */
+  .Interim { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 760px; margin: 0 auto;
+    padding: 56px 40px; font-family: var(--font-ui); }
+  .Interim__text { margin: 0; font-size: var(--type-reading); line-height: var(--line-stem); }
+}
