@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import tempfile
 from collections import defaultdict
 from dataclasses import dataclass
@@ -176,6 +177,14 @@ def _plan(units: list[Unit], study: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _sheet_order(path: Path) -> tuple[bool, Path, str, bool]:
+    # Put topic practice first. Pair each numbered worksheet with its answers.
+    stem = path.stem.removesuffix("-answers")
+    if path.name == SHEETS[1]:
+        stem = Path(SHEETS[0]).stem
+    return "generated" in path.parts, path.parent, stem, path.stem != stem
+
+
 def _entry(study: Path, units: list[Unit]) -> str:
     pages = {
         "plan.md": "Eight-week study plan",
@@ -192,12 +201,14 @@ def _entry(study: Path, units: list[Unit]) -> str:
     for folder, heading in (("reference", "Reference sheets"), ("drills", "Drills and answers")):
         lines.extend(["", f"## {heading}", ""])
         # Keep each worksheet ahead of its answers, and source records below the study aids.
-        for path in sorted(
-            guide_files(study / folder), key=lambda p: (p.parent, p.name == SHEETS[1], p.name)
-        ):
+        for path in sorted(guide_files(study / folder), key=_sheet_order):
             name = path.relative_to(study).as_posix()
             label = path.stem.replace("-", " ").capitalize()
             if folder == "drills":
+                if match := re.fullmatch(r"seed-([0-9]+)-([0-9]+)(-answers)?", path.stem):
+                    seed, count, answers = match.groups()
+                    page = "Answers" if answers else "Worksheet"
+                    label = f"Set {seed} · {page} ({count} problems)"
                 label = f"{path.parent.name.replace('-', ' ').capitalize()} · {label}"
             lines.append(f"- [{label}]({quote(name)})")
             files.remove(name)

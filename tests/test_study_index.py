@@ -115,6 +115,9 @@ def test_inventory_lists_each_file_once_even_before_first_generation(repo: Path)
     for name in (
         "assets/a diagram.svg",
         "drills/generated/topic#1.md",
+        "drills/generated/keyspace/seed-01-12-answers.md",
+        "drills/generated/keyspace/seed-01-12.md",
+        "drills/generated/keyspace/seed-02-12.md",
         "drills/unit-1/topic-1.1/items/q01.yaml",
     ):
         path = study / name
@@ -129,6 +132,13 @@ def test_inventory_lists_each_file_once_even_before_first_generation(repo: Path)
     assert all(line.count("](") == 1 for line in lines)
     assert readme.read_text().index("Topic 1.1 · Worksheet") < readme.read_text().index(
         "Topic 1.1 · Answers"
+    )
+    content = readme.read_text()
+    assert (
+        content.index("Topic 1.1 · Answers")
+        < content.index("Keyspace · Set 01 · Worksheet (12 problems)")
+        < content.index("Keyspace · Set 01 · Answers (12 problems)")
+        < content.index("Keyspace · Set 02 · Worksheet (12 problems)")
     )
     (study / "new.md").touch()
     errors = generate_index(repo, check=True)
