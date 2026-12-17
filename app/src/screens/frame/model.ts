@@ -1,0 +1,48 @@
+import type { EngineState, QuestionPackage, SectionId } from '../../engine';
+import { t, text } from '../../text/catalogue';
+
+/**
+ * What the exam frame (#76) shows, read from the engine state alone. The frame draws this and nothing else; every
+ * change it asks for goes back to the engine as a command.
+ */
+export interface FrameModel {
+  section: SectionId;
+  /** The full section title, "Section I" (UI-HEAD-03, DEC-07). */
+  title: string;
+  /** The engine's remaining seconds for the section, already rounded up (ADR 0001 section 6); null when untimed. */
+  remainingSeconds: number | null;
+  /** The student's name as entered at setup (UI-FOOT-02). */
+  studentName: string;
+  /** "Question N of M" on a working screen; null on the review page, which has no centre pill (DEC-46). */
+  position: { number: number; total: number; label: string } | null;
+  /** Back is drawn only where there is a previous destination (UI-FOOT-06, DEC-13): never on question 1. */
+  back: boolean;
+  /** Next on every question; on the last one the engine opens the review page (UI-FOOT-04, T08). */
+  next: boolean;
+}
+
+const TITLES: Record<SectionId, string> = { I: text.sectionI, II: text.sectionII };
+
+/**
+ * The frame for the current phase, or null when the phase has no frame in this build. Only Section I's working
+ * screens and its review page are framed here; Section II's footer counts parts (DEC-59) and belongs to B3.4.
+ */
+export function frameModel(state: EngineState, questions: QuestionPackage): FrameModel | null {
+  const { phase, attempt } = state;
+  if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review') || phase.section !== 'I') return null;
+  const section = attempt.sections.I;
+  const total = questions.section1.questions.length;
+  const base = { section: 'I' as const, title: TITLES.I, remainingSeconds: section.remainingSeconds, studentName: attempt.studentName };
+  if (phase.kind === 'review') return { ...base, position: null, back: true, next: false };
+  const number = phase.index + 1;
+  return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, back: phase.index > 0, next: true };
+}
+
+/**
+ * DEC-22: total minutes, unpadded, then two digits of seconds ("80:00", "60:00", "59:59", "0:07"). The engine has
+ * already rounded positive time up to a whole second and floored it at zero.
+ */
+export function formatClock(seconds: number): string {
+  const whole = Math.max(0, Math.ceil(seconds));
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+}
