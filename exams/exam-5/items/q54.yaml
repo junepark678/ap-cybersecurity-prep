@@ -67,6 +67,6 @@ fingerprint:
 scenario: remaining-order-loss
 artifacts: []
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: capacity.unsent-orders
 bank: exam
