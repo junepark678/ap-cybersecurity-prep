@@ -302,14 +302,17 @@ def test_reserved_mcq_decisions(
     [
         (1, "B(i)", "temporary-lockout-purpose", ["S2"]),
         (1, "B(ii)", "second-factor-and-throttling", ["S1", "S2"]),
+        (1, "C(iii)", "remove-other-write", ["S2", "S5"]),
         (2, "C(i)", "credential-stuffing", ["S4", "S5"]),
         (2, "C(iii)", "independent-proof-of-possession", ["S4", "S5"]),
         (3, "A(i)", "installation-approval-boundary", ["S1"]),
         (3, "A(ii)", "unapproved-plugin-impact", ["S1", "S3"]),
         (3, "C(iii)", "approval-plus-scanning", ["S1", "S3"]),
+        (3, "D(ii)", "grant-owner-execute", ["S1", "S2"]),
         (4, "B(iii)", "salt-and-length-controls", ["S4"]),
         (5, "A(iii)", "live-query-event-review", ["S2"]),
         (5, "A(iv)", "input-check-and-restricted-role", ["S1", "S2"]),
+        (5, "D(ii)", "add-group-write", ["S1", "S4"]),
     ],
 )
 def test_reserved_frq_decisions(

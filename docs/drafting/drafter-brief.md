@@ -74,8 +74,8 @@ Base revision: `{{BASE_REVISION}}`. You own only: {{OWNED_PATHS}}
 
 {{INDEX_SECTIONS}}
 
-6. `specs/framework/skills.yaml`, for the action each skill letter names, and `specs/scope-boundaries.md`, for depth and classification.
-7. `specs/calibration.yaml`, for the line grammars under `formats`, the stem frames and the vocabularies, and `specs/exam-format.md`. These are targets to hit, not material to copy.
+7. `specs/framework/skills.yaml`, for the action each skill letter names, and `specs/scope-boundaries.md`, for depth and classification.
+8. `specs/calibration.yaml`, for the line grammars under `formats`, the stem frames and the vocabularies, and `specs/exam-format.md`. These are targets to hit, not material to copy.
 
 ## Avoid list
 
