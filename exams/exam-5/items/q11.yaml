@@ -1,0 +1,82 @@
+schema_version: 1
+id: exam-5-q11
+exam: exam-5
+number: 11
+set_id: null
+unit: '4'
+topic: '4.1'
+lo: 4.1.C
+ek:
+- 4.1.C.5
+- 4.1.C.6
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      $ svclist --listening
+      PORT   SERVICE             ACCEPTS CONNECTIONS FROM
+      22     remote management   any network interface
+      80     parts catalog       any network interface
+      3306   stock database      any network interface
+      8080   label printer       this host only
+      $ fwstatus
+      Rule  Action  Direction  Protocol  Port  Source
+      1     Allow   Inbound    TCP       80    ALL
+      2     Allow   Inbound    TCP       22    10.55.4.0/24
+      3     Deny    Inbound    TCP       22    ALL
+      Default inbound action: Allow
+stem:
+- type: paragraph
+  text: Tallyfern Supply's parts counter server tally-bay produced the output shown. Which service can devices elsewhere on the network reach even though no rule in the table covers its port?
+options:
+  A:
+  - type: paragraph
+    text: The stock database on port 3306
+  B:
+  - type: paragraph
+    text: The parts catalog on port 80
+  C:
+  - type: paragraph
+    text: The remote management service on port 22
+  D:
+  - type: paragraph
+    text: The label printer on port 8080
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Port 3306 accepts connections on any network interface, no rule names port 3306, and the default inbound action is Allow, so outside traffic reaches it with no rule deciding.
+  B: Rule 1 covers port 80 and admits it on purpose, so a rule does decide this traffic.
+  C: Rules 2 and 3 cover port 22, admitting the 10.55.4.0/24 range and denying other sources.
+  D: No rule covers port 8080, but the label printer accepts connections from this host only, so other devices cannot reach it.
+misconception_tags:
+- public-service-equals-unfiltered
+- missing-rule-means-reachable-regardless-of-binding
+- ignored-default-action
+explanation:
+- type: paragraph
+  text: Every reachable service adds a point of exposure, and missing firewall rules can let harmful traffic in. The stock database listens on any network interface, and the rule table has no entry for port 3306, so its traffic falls through to the default inbound action, Allow. Any device that can reach tally-bay can connect to the database without a rule ever deciding.
+- type: paragraph
+  text: The parts catalog is reachable, but rule 1 admits it deliberately. The remote management service is covered by rules 2 and 3, which limit it to the 10.55.4.0/24 range. The label printer also has no rule, but it accepts connections from the host itself alone, so other devices cannot reach it.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: unfiltered-service-access
+  evidence_kind: command-output
+  direction: forward
+scenario: tallyfern-parts-server-open-ports
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Hard because three facts combine: the listening scope of each service, whether any rule names its port, and the default inbound action. Key rests on 4.1.C.5 (any reachable service adds exposure) and 4.1.C.6 (missing or misconfigured rules can admit harmful traffic). The rule table follows the firewall_network columns. firewall.packet-allowed would mark both ports 80 and 3306 as allowed, so it cannot separate the key; the key was recomputed by hand. Tool names are fictional; no scanner syntax is used.'

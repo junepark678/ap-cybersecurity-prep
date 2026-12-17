@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-2-q57
+exam: exam-2
+number: 57
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.B
+ek: [4.1.B.3]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: paragraph
+      text: "A diagnostic report from Russetwheel Repair describes a confirmed threat."
+    - type: code
+      variant: terminal
+      text: |-
+        Device                 pedal-04
+        Malicious instructions active in RAM
+        Running program        built-in maintenance utility
+        Malicious file on disk absent
+        Observed effect        repair records changed
+stem:
+  - type: paragraph
+    text: "Which classification accounts for how the threat runs on this device?"
+options:
+  A:
+    - type: paragraph
+      text: "A virus attached to a repair file on disk"
+  B:
+    - type: paragraph
+      text: "Fileless malware using an existing utility"
+  C:
+    - type: paragraph
+      text: "A worm copying itself to nearby computers"
+  D:
+    - type: paragraph
+      text: "A trojan posing as a new maintenance program"
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: "The report finds no malicious file on disk to host the virus."
+  B: "Active instructions in RAM and a built-in utility fit fileless activity."
+  C: "The report shows a local change and no propagation."
+  D: "The utility is already part of the device, with no disguised new program reported."
+misconception_tags:
+  - assumes-infected-file
+  - infers-spread-from-damage
+  - mistakes-builtin-for-impostor
+explanation:
+  - type: paragraph
+    text: "Fileless malware can run in memory through software the device already has. That fits the active instructions in RAM and the built-in utility. The report supplies no infected file, no copying to other hosts and no newly installed impostor program."
+difficulty: medium
+est_seconds: 58
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: memory-resident-threat
+  evidence_kind: command-output
+  direction: forward
+scenario: workshop-memory-report
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

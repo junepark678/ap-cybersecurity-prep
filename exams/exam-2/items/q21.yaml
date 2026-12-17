@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-2-q21
+exam: exam-2
+number: 21
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.A
+ek: [4.2.A.1, 4.2.A.4]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: paragraph
+      text: "Cinderbay Kilns needs a current cryptographic hash for its release records. A configuration report lists the available settings."
+    - type: code
+      variant: terminal
+      text: |-
+        Release digest
+        Current      MD5, hexadecimal
+        Functions    MD5   SHA-1   SHA-256
+        Display      hexadecimal or binary
+stem:
+  - type: paragraph
+    text: "Which change should the technician record to replace the retired function and keep the current display format?"
+options:
+  A:
+    - type: paragraph
+      text: "Keep MD5 and change the display to binary."
+  B:
+    - type: paragraph
+      text: "Select SHA-1 and retain hexadecimal output."
+  C:
+    - type: paragraph
+      text: "Select SHA-256 and keep hexadecimal output."
+  D:
+    - type: paragraph
+      text: "Keep MD5 and store a second copy of its digest."
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: "Changing the display leaves MD5 in place."
+  B: "SHA-1 is also retired for security use."
+  C: "SHA-256 replaces MD5 and retains the required display."
+  D: "A second copy still uses the retired function."
+misconception_tags:
+  - changes-encoding-only
+  - substitutes-retired-hash
+  - duplicates-weak-digest
+explanation:
+  - type: paragraph
+    text: "SHA-256 is the available replacement that meets the security requirement. Both MD5 and SHA-1 have been retired for secure use. Reformatting an MD5 digest or saving it twice leaves the underlying function unchanged."
+difficulty: easy
+est_seconds: 46
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: retired-hash-replacement
+  evidence_kind: crypto-parameter
+  direction: remedy
+scenario: kiln-release-digest
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam
