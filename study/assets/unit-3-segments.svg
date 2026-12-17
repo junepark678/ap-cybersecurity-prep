@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="388" viewBox="0 0 920 388" role="img" aria-labelledby="t d">
+  <title id="t">Four separately filtered networks at Pinecross Library</title>
+  <desc id="d">The internet link passes through an edge firewall to the router. Four branches lead through dedicated firewalls to staff, visitors, the DMZ and loans. A request from a visitor to the catalog crosses both the visitors and DMZ firewalls.</desc>
+  <rect width="920" height="388" rx="14" fill="#f5f8fb"/>
+  <g fill="none" stroke="#52667e" stroke-width="3">
+    <path d="M460 52V186 M124 230V186H796V230 M348 230V186 M572 230V186"/>
+    <path d="M124 252V284 M348 252V284 M572 252V284 M796 252V284"/>
+  </g>
+  <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#182d46">
+    <rect x="362" y="14" width="196" height="38" rx="19" fill="white" stroke="#52667e"/>
+    <text x="460" y="39">Internet</text>
+    <g fill="#ffe5cf" stroke="#ae531e" stroke-width="1.5">
+      <rect x="362" y="72" width="196" height="38" rx="5"/>
+      <rect x="30" y="214" width="188" height="38" rx="5"/>
+      <rect x="254" y="214" width="188" height="38" rx="5"/>
+      <rect x="478" y="214" width="188" height="38" rx="5"/>
+      <rect x="702" y="214" width="188" height="38" rx="5"/>
+    </g>
+    <text x="460" y="97">Edge firewall</text>
+    <text x="124" y="239">Staff firewall</text>
+    <text x="348" y="239">Visitors firewall</text>
+    <text x="572" y="239">DMZ firewall</text>
+    <text x="796" y="239">Loans firewall</text>
+    <rect x="362" y="130" width="196" height="38" rx="5" fill="#254767"/>
+    <text x="460" y="155" font-weight="bold" fill="white">Router</text>
+    <circle cx="460" cy="186" r="5" fill="#52667e"/>
+    <rect x="18" y="280" width="212" height="92" rx="7" fill="#d7f1e8" stroke="#21765e"/>
+    <rect x="242" y="280" width="212" height="92" rx="7" fill="#ece7fa" stroke="#6947a2"/>
+    <rect x="466" y="280" width="212" height="92" rx="7" fill="#fff2cd" stroke="#9f7016"/>
+    <rect x="690" y="280" width="212" height="92" rx="7" fill="#d7f1e8" stroke="#21765e"/>
+    <g font-family="monospace" font-weight="bold">
+      <text x="124" y="306">10.42.20.0/24</text>
+      <text x="348" y="306">10.42.30.0/24</text>
+      <text x="572" y="306">10.42.40.0/24</text>
+      <text x="796" y="306">10.42.50.0/24</text>
+    </g>
+    <g font-size="16">
+      <text x="124" y="333">Staff desk</text>
+      <text x="124" y="355">10.42.20.14</text>
+      <text x="348" y="333">Lobby tablet</text>
+      <text x="348" y="355">10.42.30.8</text>
+      <text x="572" y="333">Catalog 10.42.40.9</text>
+      <text x="572" y="355">Preview 10.42.40.8</text>
+      <text x="796" y="333">Loan records</text>
+      <text x="796" y="355">10.42.50.7</text>
+    </g>
+  </g>
+</svg>
