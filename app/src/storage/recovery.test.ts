@@ -481,6 +481,39 @@ it.each(['I', 'II'] as const)('retries a failed claim across %s expiry without r
   expect(a.saves.exportConflicts('test')).toEqual([]);
 });
 
+for (const action of ['conflict resume', 'takeover']) {
+  it.each(['I', 'II'] as const)(`retains the owner’s section %s lock after a failed ${action} write`, section => {
+    const stale = sitting();
+    stale.start(section);
+    const earlier = stale.saves.exportAttempt('test')!;
+    const owner = sitting(stale.source, stale.clock);
+    expect(owner.saves.resume('test')).toEqual({ ok: true });
+    if (section === 'I') owner.send({ type: 'selectOption', question: 1, option: 'B' });
+    else owner.send({ type: 'setResponse', part: 'A', doc: response('owner final') });
+    owner.end();
+
+    if (action === 'takeover') stale.saves.visibilityLost();
+    else stale.send({ type: 'exitToHome', confirmed: true });
+    stale.source.setItem.mockImplementationOnce(quota);
+    if (action === 'takeover') {
+      expect(stale.saves.continueHere()).toEqual({ ok: false, reason: 'readOnly' });
+    } else {
+      expect(stale.saves.resume('test')).toEqual({ ok: true });
+      expect(stale.report).toHaveBeenLastCalledWith('failed');
+    }
+    expect(stale.engine.snapshot()).toEqual(owner.engine.snapshot());
+
+    const third = sitting(stale.source, stale.clock);
+    expect(third.saves.reset('test')).toEqual({ ok: true });
+    expect(third.saves.importAttempt(earlier)).toMatchObject({ ok: true, status: 'saved' });
+    const restored = stale.source.getItem(key);
+    stale.saves.visibilityLost();
+    expect(stale.saves.continueHere()).toEqual({ ok: false, reason: 'sectionLocked' });
+    expect(stale.source.getItem(key)).toBe(restored);
+    expect(stale.engine.snapshot()).toEqual(owner.engine.snapshot());
+  });
+}
+
 it('keeps the owner’s exact finish one millisecond before a stale warning', () => {
   const a = sitting();
   a.start('II');

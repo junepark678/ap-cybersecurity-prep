@@ -100,9 +100,9 @@ export function createEngine(deps: Dependencies): Engine {
     // claim, to the owner's validated answers before accepting input.
     const observed = owner ? Math.max(now, known?.lastObservedNow ?? 0,
       command === 'continueHere' ? state.attempt!.lastObservedNow : 0) : now;
-    // A first resume can itself cross a deadline and lose its forced save.
-    // Keep the stored progress separate from the reconciled draft.
-    if (saved && source === 'stored') checkpoints.set(saved.id, freeze(saved));
+    // A resume or takeover can observe a durable lock and then fail to
+    // save. Keep the validated record separate from the reconciled draft.
+    if (saved && source) checkpoints.set(saved.id, freeze(saved));
     const attempt = saved && draft({ ...saved, results: null });
     const current = attempt ? reconcile(attempt, phase, observed, events) : phase;
     return publish({ phase: current, attempt, readOnly: false }, events, command);

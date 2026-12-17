@@ -171,7 +171,9 @@ Windows kill testing remains a release prerequisite under B0.8.
 exit, home retains the just-exited attempt for flushing. Opening setup
 releases the current reference. For each id, the most recent writable
 attempt guards ordinary restores, including memory-only progress. A
-validated storage resume also captures the record before reconciliation.
+validated storage resume or takeover captures the record before
+reconciliation, including when resuming after a conflict. This preserves
+locks read from another window even if the next write fails.
 After a successful write the binding calls `recordSaved` with the accepted
 snapshot. This checkpoint protects locks, deadlines and break progress
 on takeover and on resume after a conflict. A start or lock that lost
