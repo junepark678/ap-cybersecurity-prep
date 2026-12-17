@@ -120,3 +120,62 @@ test('the command line produces the inventory and the Rust notices once', { skip
   assert.match(failed.stderr, /native-inventory: native inventory failed \(1 problem\)/);
   await assert.rejects(readFile(output), { code: 'ENOENT' });
 });
+
+test('the notices command runs before bundling and the post-bundle inventory must agree with what was packed', { skip: !cargo }, async t => {
+  const { manifest, dir } = await fixture(t);
+  const policyFile = path.join(dir, 'policy.json');
+  const withReview = crates => JSON.stringify({
+    schema: 1, permissive: ['MIT'], extended: ['MPL-2.0'], copyleft: ['MPL-2.0'], libraries: [], exceptions: {}, registries: [REGISTRY],
+    crates, components: [], osProvided: [], installDifferences: [],
+  });
+  await writeFile(policyFile, withReview([review]));
+  const notices = path.join(dir, 'rust-notices.txt');
+  const crates = path.join(dir, 'crates.json');
+  const command = path.join(path.dirname(cli), 'native-inventory-rust-notices.mjs');
+  const notice = (...args) => spawnSync(process.execPath, [command, '--manifest', manifest, '--target', 'x86_64-unknown-linux-gnu',
+    '--policy', policyFile, ...args], { encoding: 'utf8' });
+
+  // Before bundling: no binary, no bundle.
+  const first = notice('--output', notices, '--crates', crates);
+  assert.equal(first.status, 0, first.stderr);
+  assert.match(first.stderr, /2 runtime crates for x86_64-unknown-linux-gnu; notices sha256 [0-9a-f]{64}/);
+  const written = await readFile(notices, 'utf8');
+  assert.match(written, /fixture-shell 0\.3\.0 links the 2 third-party Rust crates/);
+  assert.match(written, /Mozilla Public License Version 2\.0 \(fixture text\)/);
+  assert.ok(!written.includes('GPL'));
+  const summary = JSON.parse(await readFile(crates, 'utf8'));
+  assert.equal(summary.inputs.notices, hash(written));
+  assert.equal(summary.inputs.cargoLock, hash(await readFile(path.join(dir, 'Cargo.lock'))));
+  assert.deepEqual(summary.crates.buildOnly.map(item => item.name), ['build-helper', 'macro-dep']);
+  // Standard output when no file is named; an existing file is never overwritten.
+  assert.equal(notice().stdout, written);
+  assert.match(notice('--output', notices).stderr, /EEXIST/);
+  // --check compares a packed copy and writes nothing.
+  assert.equal(notice('--check', notices).status, 0);
+  await writeFile(notices, written + 'tampered\n');
+  const stale = notice('--check', notices);
+  assert.equal(stale.status, 1);
+  assert.match(stale.stderr, /differs from the notices derived now/);
+
+  // After bundling: the same notices are demanded of the full inventory.
+  await writeFile(notices, written);
+  const inventory = (...args) => spawnSync(process.execPath, [cli, '--manifest', manifest, '--target', 'x86_64-unknown-linux-gnu',
+    '--native', process.execPath, '--policy', policyFile, ...args], { encoding: 'utf8' });
+  const ok = inventory('--output', path.join(dir, 'inventory.json'), '--expect-notices', notices);
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.equal(JSON.parse(await readFile(path.join(dir, 'inventory.json'), 'utf8')).inputs.notices, hash(written));
+  await writeFile(notices, written + 'tampered\n');
+  const drift = inventory('--output', path.join(dir, 'inventory2.json'), '--expect-notices', notices);
+  assert.equal(drift.status, 1);
+  assert.match(drift.stderr, /Rust notices packed before bundling differ/);
+  await assert.rejects(readFile(path.join(dir, 'inventory2.json')), { code: 'ENOENT' });
+
+  // An unreviewed licence stops the command, names the blocked target and writes nothing.
+  await writeFile(policyFile, withReview([]));
+  const refused = notice('--output', path.join(dir, 'refused.txt'), '--crates', path.join(dir, 'refused.json'));
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /^native-inventory-rust-notices: native inventory failed \(1 problem\)/);
+  assert.match(refused.stderr, /blocked targets: x86_64-unknown-linux-gnu \(1 crate\)/);
+  await assert.rejects(readFile(path.join(dir, 'refused.txt')), { code: 'ENOENT' });
+  await assert.rejects(readFile(path.join(dir, 'refused.json')), { code: 'ENOENT' });
+});
