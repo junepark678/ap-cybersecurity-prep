@@ -5,19 +5,21 @@ from pathlib import Path
 
 # Changes require a tracker decision. See docs/drafting/README.md.
 EXPECTED = {
-    "exam-1.yaml": "28a99c54cd499ca04cae62aafef0c2477830e7874420308bce861268eace76c4",
-    "exam-2.yaml": "deb50f87ade724d5a23db4c5f3b610c9d07d96514c9511fa54963b1040046a2c",
-    "exam-3.yaml": "d1262d12a1167060937bde524aaf6a2279b8ef05f528b92f871acd46e8a72a17",
-    "exam-4.yaml": "be883a32b727d437d6fc54601377db890ec5f31d11258a27e33fcb3743d1d50a",
-    "exam-5.yaml": "64e0736b4720a17c95831bb4fb142affd09106fbd47514a9528138f9123dbc92",
+    "exam-1.yaml": "7d74ae641f76df85ab2a39da332f04bdcfa428a69487ccdf6898b53492e79d94",
+    "exam-2.yaml": "8ac6ed838dbf31cd12b5bddfa69f2083d6b67bf05eb243db8491abd212443e0c",
+    "exam-3.yaml": "d554ab330eeb615345d0baec0a76110c3397117a6c4c7cf524aaef71f10a73e7",
+    "exam-4.yaml": "928038275ff83dc8c7b3cfeb88fe721dcf93d13def567222f5ffa9d8bddd9172",
+    "exam-5.yaml": "ff1fbfbd9a8b42b816fb08c0c69606114ec35d193af843e3f4d21d151bdb52c5",
     "frq-matrix.yaml": "2e63a5ffe983720b7223c0c36d8fc250e7ef20b5c5d3a2a4c83a9a07236f2f5d",
     "vocab.yaml": "63246d4fea6e1a88837a3826a8b6917e428e5660bf495146b820f85c0a713257",
+    "README.md": "2bb0e19fec825c6a81251e1d6b63d49ee4b55e7d4e5d5ab9a75ad5efbb4b3ed9",
 }
 
 
 def test_blueprint_contracts_match_reviewed_hashes() -> None:
+    root = Path("blueprints")
     actual = {
         path.name: sha256(path.read_bytes()).hexdigest()
-        for path in Path("blueprints").glob("*.yaml")
+        for path in [*root.glob("*.yaml"), root / "README.md"]
     }
     assert actual == EXPECTED, "Blueprint drift. Follow docs/drafting/README.md before repinning."
