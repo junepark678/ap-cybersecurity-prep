@@ -1,0 +1,47 @@
+import { useEffect, useState } from 'preact/hooks';
+import type { QuestionPackage } from '../engine';
+import { readCatalogue } from '../content/exam-catalogue';
+import { ExamFrame, frameModel } from '../screens/frame';
+import { text } from '../text/catalogue';
+import { App } from './app';
+import { EngineContext, useDispatch, useEngineState } from './hooks';
+import { openSitting, type Sitting } from './session';
+import { startTicker } from './ticker';
+
+/**
+ * The phase-to-screen switch for an open sitting. Section I's working screens and review page sit in the exam frame
+ * (#76); the content band and the frame's panels are slots that B1.3 to B2.5 fill. Any other phase is not drawn by
+ * this build yet.
+ */
+export function SittingScreen({ questions }: { questions: QuestionPackage }) {
+  const model = useEngineState(state => frameModel(state, questions));
+  const dispatch = useDispatch();
+  const [noticeDismissed, setNoticeDismissed] = useState(false);
+  if (!model) return <main class="Pending"><p>{text.screenPending}</p></main>;
+  return <ExamFrame model={model} onCommand={command => { dispatch(command); }}
+    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)} />;
+}
+
+/**
+ * The page root. It shows the catalogue screen and, if storage holds a sitting this build can draw, reopens it and
+ * runs the ticker for as long as it is open.
+ */
+export function Root({ catalogue }: { catalogue: unknown }) {
+  const [sitting, setSitting] = useState<Sitting | null>(null);
+  useEffect(() => {
+    const reading = readCatalogue(catalogue);
+    if (!reading.ok) return undefined;
+    let live = true;
+    openSitting(reading.exams).then(
+      opened => { if (live) setSitting(opened); else opened?.dispose(); },
+      () => { /* An unreadable package leaves the catalogue screen in place. */ });
+    return () => { live = false; };
+  }, [catalogue]);
+  useEffect(() => {
+    if (!sitting) return undefined;
+    const stop = startTicker(sitting.engine, sitting.storage);
+    return () => { stop(); sitting.dispose(); };
+  }, [sitting]);
+  if (!sitting) return <App catalogue={catalogue} />;
+  return <EngineContext.Provider value={sitting.engine}><SittingScreen questions={sitting.questions} /></EngineContext.Provider>;
+}
