@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-2-q42
+exam: exam-2
+number: 42
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.E
+ek: [2.1.E.4, 2.1.E.5]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Cinderbay Kilns accepts the risk of a cyberattack halting production only if the
+      annual probability is at most 5% and the worst loss per shutdown is at most $2,000.
+      New controls cut the probability from 8% to 4% and the worst loss from $8,000 to
+      $3,000.
+  - type: paragraph
+    text: >-
+      Which assessment best describes the remaining risk?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Mitigation reduced the risk, but the potential loss still exceeds the limit.
+  B:
+    - type: paragraph
+      text: >-
+        The risk now qualifies for acceptance because the chance is below 5%.
+  C:
+    - type: paragraph
+      text: >-
+        The risk remains unchanged because a loss can still exceed $2,000.
+  D:
+    - type: paragraph
+      text: >-
+        The risk now qualifies for acceptance because both measures fell by at least half.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    The new 4% probability meets one condition, but management also requires a maximum loss
+    of $2,000 per shutdown. The remaining $3,000 exceeds it.
+option_evidence:
+  A: "Both measures fell, but the worst loss remains $1,000 above the permitted amount."
+  B: "The annual probability meets the 5% condition. The $3,000 loss fails the second condition."
+  C: "The probability fell by half and the worst loss fell by $5,000."
+  D: "Both measures did fall by at least half, but the acceptance limits concern the resulting values."
+misconception_tags:
+  - probability-as-sole-limit
+  - mitigation-requires-acceptance
+  - relative-improvement-as-tolerance
+explanation:
+  - type: paragraph
+    text: >-
+      The controls mitigate the risk by reducing both the chance and the cost of a shutdown.
+      The remaining 4% probability meets the 5% limit, but a $3,000 loss exceeds the $2,000
+      ceiling. Acceptance requires both conditions. Cutting both measures by half or more
+      shows improvement without establishing that the remaining risk is acceptable.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: retained-exposure
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: cinderbay-shutdown-tolerance
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

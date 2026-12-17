@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-2-q28
+exam: exam-2
+number: 28
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.C
+ek: [2.1.C.2, 2.1.C.3]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: Portal activity traced to one outsider
+      rows:
+        - n: 1
+          text: "Jul 12 13:08:21 oat-cast portal: Public staff directory viewed"
+        - n: 2
+          text: "Jul 12 13:09:44 oat-cast portal: Staff area access denied"
+        - n: 3
+          text: "Jul 12 13:11:20 oat-cast portal: Staff session opened for user=koren"
+        - n: 4
+          text: "Jul 12 13:11:58 oat-cast portal: Broadcast schedule changed by user=koren"
+stem:
+  - type: paragraph
+    text: >-
+      A flaw let the outsider enter a restricted staff area without permission. Which
+      sequence shows reconnaissance followed by initial access?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Viewing the directory, then opening the staff session
+  B:
+    - type: paragraph
+      text: >-
+        Requesting entry unsuccessfully, then changing the schedule
+  C:
+    - type: paragraph
+      text: >-
+        Viewing the directory, then receiving the denial
+  D:
+    - type: paragraph
+      text: >-
+        Opening the staff session, then changing the schedule
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Row 1 shows public research. Row 3 shows the outsider gaining a staff session."
+  B: "The denial in row 2 gives no access, and the edit in row 4 uses access already gained."
+  C: "The directory is public, and the denial in row 2 keeps the outsider out."
+  D: "The session in row 3 gives access before the schedule change in row 4."
+misconception_tags:
+  - denial-as-research
+  - attempt-as-entry
+  - action-as-entry
+explanation:
+  - type: paragraph
+    text: >-
+      Reading a public directory lets the outsider learn about staff during reconnaissance.
+      The refusal in row 2 leaves the restricted area closed. The staff session in row 3
+      gives the outsider initial access. Changing the schedule requires that access, so the
+      edit comes later in the attack.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: initial-foothold-sequence
+  evidence_kind: log-line
+  direction: forward
+scenario: oatspire-staff-portal
+artifacts: [log]
+verification: {kind: none, hook: none}
+bank: exam
