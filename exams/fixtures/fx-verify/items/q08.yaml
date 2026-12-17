@@ -1,0 +1,65 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q08
+exam: fx-verify
+number: 8
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A tool prints this digest.
+- type: code
+  text: 51cff3c1f0bc59f6187e7040cc12a4e9b1eca7aa
+- type: paragraph
+  text: Which hash function could have produced a digest of this length?
+options:
+  A:
+  - type: paragraph
+    text: MD5
+  B:
+  - type: paragraph
+    text: SHA-256
+  C:
+  - type: paragraph
+    text: SHA-512
+  D:
+  - type: paragraph
+    text: SHA-1
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: 40 hexadecimal characters is 160 bits.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 8. Option D is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: placeholder-digest-length
+  evidence_kind: code
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- code
+verification:
+  kind: computed
+  hook: hashes.algorithm-of-digest
+bank: exam

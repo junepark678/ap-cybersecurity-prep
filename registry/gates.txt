@@ -8,3 +8,4 @@ uv run apcy compile exams/fixtures/fx-mini -o build/fx-mini
 uv run apcy registry check
 uv run apcy lint safety
 uv run apcy lint style
+uv run apcy verify exams/fixtures

@@ -101,7 +101,7 @@ An unknown `type` is rejected with `'<type>' is not one of [...]` at the block's
 | `fingerprint` | yes | `task_shape`, `concept`, `evidence_kind`, `direction`, each kebab-case. Vocabularies belong to the blueprint (A0.6). |
 | `scenario` | yes | Kebab-case scenario id (registry: A0.8). |
 | `artifacts` | yes | The artifact kinds the question shows, a subset of `code`, `terminal`, `log`, `table`, `figure`, `message`, `excerpt`. Must equal what the stem, options and resolved stimulus actually contain. |
-| `verification` | no | `{kind, hook}`. `kind` is `none` (then `hook` is `none`) or `computed` (then `hook` names the checker, A0.5). |
+| `verification` | no | `{kind, hook}`. `kind` is `none` (a conceptual question; then `hook` is `none`) or `computed` (then `hook` names a registered verification hook, `<helper>.<recipe>`; `apcy verify` runs it, see `docs/drafting/verify-hooks.md`). |
 | `bank` | no | `exam` or `drill`. |
 | `review_note` | no | Optional free note for reviewers. Never shipped. |
 
@@ -211,6 +211,7 @@ Fields not marked as hash-relevant (`id`, `exam`, `number`, `set_id`, `est_secon
 `exams/fixtures/fx-mini` and `exams/fixtures/fx-full` carry canonical YAML plus a hand-checked `package.json`. Wording is invented placeholder text.
 
 - `fx-mini`: 8 questions (two stem-only, one with a log, one with a table, one with a figure, a three-question set), an FRQ with sources `S1`-`S3` and parts A-B (4 points).
+- `fx-verify`: 18 questions with invented placeholder wording but real, computable content (rule tables, listings, digests, logs, keys): 16 carry a verification hook (one or more per helper) and 2 are conceptual. A set of 2 (q02-03) shares a rule table. `apcy verify exams/fixtures` runs the hooks; the FRQ is a copy of `fx-mini`'s.
 - `fx-full`: 60 questions with sets of 2 (q10-11), 3 (q20-22) and 4 (q30-33); an FRQ with sources `S1`-`S6` and parts A, B(i), B(ii), C, D, E worth 14 points.
 
 Every block kind appears in the fixtures: `fx-mini` question 6-8's shared stimulus holds an excerpt, a message and a terminal block; its other questions hold paragraphs, lists, inline emphasis and code, a code block, a log, a table and a figure.

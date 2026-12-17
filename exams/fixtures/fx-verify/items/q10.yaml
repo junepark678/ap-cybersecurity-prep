@@ -1,0 +1,63 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q10
+exam: fx-verify
+number: 10
+set_id: null
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'What is the SHA-256 digest of the text '
+  - code: abc
+  - '?'
+options:
+  A:
+  - type: paragraph
+    text: a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9
+  B:
+  - type: paragraph
+    text: b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78
+  C:
+  - type: paragraph
+    text: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  D:
+  - type: paragraph
+    text: edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: the digest of exactly those three characters.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 10. Option C is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: placeholder-real-digest
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: computed
+  hook: hashes.real-digest
+bank: exam

@@ -1,0 +1,39 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-s01
+exam: fx-verify
+title: Placeholder host rule table
+kind: table
+blocks:
+- type: table
+  columns:
+  - Rule
+  - Action
+  - Direction
+  - Protocol
+  - Port
+  - Source
+  - Destination
+  rows:
+  - - '1'
+    - Allow
+    - Inbound
+    - TCP
+    - '22'
+    - 198.51.100.0/24
+    - 192.0.2.10
+  - - '2'
+    - Allow
+    - Inbound
+    - TCP
+    - '80'
+    - ALL
+    - 192.0.2.80
+  - - '3'
+    - Deny
+    - ALL
+    - ALL
+    - ALL
+    - ALL
+    - ALL
+  caption: Placeholder host rule table.

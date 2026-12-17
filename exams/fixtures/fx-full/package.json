@@ -806,16 +806,16 @@
       {
         "explanation": [
           {
-            "text": "Placeholder explanation for question 5. Option C is keyed.",
+            "text": "Only row 3 contains the requested text.",
             "type": "paragraph"
           }
         ],
         "number": 5,
         "option_evidence": {
-          "A": "Placeholder: option A is a placeholder distractor.",
-          "B": "Placeholder: option B is a placeholder distractor.",
-          "C": "Placeholder: supported by the placeholder evidence in the stem.",
-          "D": "Placeholder: option D is a placeholder distractor."
+          "A": "Row 1 does not contain the requested text.",
+          "B": "Row 2 does not contain the requested text.",
+          "C": "Row 3 contains the requested text.",
+          "D": "Row 4 does not contain the requested text."
         }
       },
       {
@@ -2239,7 +2239,7 @@
   },
   "break_minutes": 10,
   "exam": "fx-full",
-  "exam_hash": "1950f28725eaaa680641615a30e3c221c6cf1e9568f92d727d59e68281402ddc",
+  "exam_hash": "054ca3856bbc09212e8da3ffa1ca090abe0b5adf4012fcd156c6dae48cc786e9",
   "schema_version": 1,
   "section1": {
     "directions": [
@@ -2417,32 +2417,32 @@
         "options": {
           "A": [
             {
-              "text": "Placeholder option A for question 5.",
+              "text": "1",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "Placeholder option B for question 5.",
+              "text": "2",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "Placeholder option C for question 5.",
+              "text": "3",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "Placeholder option D for question 5.",
+              "text": "4",
               "type": "paragraph"
             }
           ]
         },
         "stem": [
           {
-            "text": "Placeholder stem for question 5.",
+            "text": "Which log row contains the text \"placeholder event 3\"?",
             "type": "paragraph"
           }
         ],

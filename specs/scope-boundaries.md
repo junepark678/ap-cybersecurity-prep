@@ -14,8 +14,6 @@ decide how much depth a question can require.
   context. Supply implementation details if a stimulus needs them.
 - VLANs and subnets: recognize segmentation and explain isolation effects.
   Supply address ranges when an item depends on them.
-- PGP: recognize its role in asymmetric cryptography. Treat any software
-  workflow as supplied evidence.
 
 ## Absent depth to exclude from required prior knowledge
 
@@ -39,6 +37,9 @@ decide how much depth a question can require.
   function (preventative, detective, corrective). In this framework IPS is
   corrective, IDS/SIEM and cameras are detective, and locks and encryption are
   preventative.
+- **2.1.G.4.** The statement names six layers, while the topic's figure
+  groups controls into five different groups. Name the grouping an item uses
+  and never ask for a conversion between the two.
 - **2.2.A.** Piggybacking involves an authorized person being induced to grant
   entry. Tailgating involves slipping in without their awareness.
 - **2.2.C, 3.1.C, 4.1.D, 5.1.C.** Apply high, moderate, and low risk with
@@ -55,9 +56,12 @@ decide how much depth a question can require.
   Account lockout and authentication logs apply to online attempts.
   Distinguish reuse of stolen or default credentials from spraying common
   passwords across accounts.
-- **5.2.C–D.** Keep role-based and rule-based access control distinct.
-  Bell–LaPadula permits read down and write up within its confidentiality
-  rules. Interpret Linux permission triplets as owner, group, and other.
+- **5.2.C–D.** Role-based, rule-based, discretionary, and mandatory access
+  control are four separate models; always use the full name, because MAC
+  here means mandatory access control and is unrelated to the hardware-address
+  MAC of Unit 3. Bell–LaPadula permits read down and write up within its
+  confidentiality rules. Interpret Linux permission triplets as owner, group,
+  and other.
 - **5.3.A, 5.4.A.** AES is symmetric with a 128-bit block size. RSA and ECC
   are asymmetric. Compare key lengths within the same algorithm and use the
   recipient's public key for confidentiality.
