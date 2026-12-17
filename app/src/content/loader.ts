@@ -21,7 +21,7 @@ export type ExamDataErrorCode =
   | 'script-failed' | 'not-registered' | 'duplicate'
   | 'envelope-shape' | 'envelope-format' | 'unsupported-version' | 'envelope-kind' | 'envelope-exam' | 'envelope-hash'
   | 'envelope-disagrees' | 'payload-invalid' | 'catalogue-count'
-  | 'answers-before-questions' | 'answers-other-build';
+  | 'answers-before-questions' | 'answers-other-build' | 'superseded';
 
 export class ExamDataError extends Error {
   readonly code: ExamDataErrorCode;
@@ -210,15 +210,55 @@ export interface ExamDataLoader {
   releaseAnswers(entry: CatalogueEntry): void;
 }
 
-export function createExamDataLoader(source: ExamDataSource = scriptSource()): ExamDataLoader {
-  const questions = new Map<string, Promise<LoadedQuestions>>();
-  const answers = new Map<string, Promise<ExamAnswers>>();
-  const keyOf = (entry: CatalogueEntry, kind: Kind) => `${entry.id}/${kind}`;
+/**
+ * One request for one file. `stale` is set when the request stops being wanted (its answers were
+ * released, or the catalogue moved the exam to another build): whatever the script then delivers is
+ * thrown away, the registration it leaves is forgotten, and the caller is told it was replaced.
+ */
+interface Slot<T> { hash: string; stale: boolean; promise: Promise<T> }
 
-  async function loadQuestions(entry: CatalogueEntry): Promise<LoadedQuestions> {
-    const key = keyOf(entry, 'questions');
+/**
+ * The loader keeps, per exam, at most one questions slot and one answers slot, and these rules:
+ *
+ *  - A slot is only reused for the catalogue hash it was made for. The answers slot is also tied to
+ *    the questions slot it was checked against, so answers never outlive their questions' build.
+ *  - Requests for the same registration key run one after another (`lanes`). A script that is still
+ *    in flight when its slot goes stale therefore finishes, and is forgotten, before the next
+ *    request for that key injects anything; two scripts never race for one key.
+ *  - A failed or refused request is not kept, so asking again loads the file again.
+ */
+export function createExamDataLoader(source: ExamDataSource = scriptSource()): ExamDataLoader {
+  const questionSlots = new Map<string, Slot<LoadedQuestions>>();
+  const answerSlots = new Map<string, Slot<ExamAnswers>>();
+  const lanes = new Map<string, Promise<void>>();
+  const keyOf = (entry: CatalogueEntry, kind: Kind) => `${entry.id}/${kind}`;
+  const superseded = (key: string) => new ExamDataError('superseded', t('dataSuperseded', { key }));
+
+  function inLane<T>(key: string, job: () => Promise<T>): Promise<T> {
+    const run = (lanes.get(key) ?? Promise.resolve()).then(job);
+    const tail = run.then(() => undefined, () => undefined);
+    lanes.set(key, tail);
+    void tail.then(() => { if (lanes.get(key) === tail) lanes.delete(key); });
+    return run;
+  }
+
+  /** Run `read` on what the script registered; whatever goes wrong, the key is left unregistered. */
+  async function fetchChecked<T>(slot: Slot<unknown>, path: string, key: string, read: (raw: unknown) => T): Promise<T> {
+    if (slot.stale) throw superseded(key);
     try {
-      const envelope = readEnvelope(await source.load(entry.questions, key), key, 'questions', entry);
+      const raw = await source.load(path, key);
+      if (slot.stale) throw superseded(key);
+      return read(raw);
+    } catch (error) {
+      source.forget(key); // refused data must not stay registered, or a retry would report a duplicate
+      throw slot.stale ? superseded(key) : error; // a replaced request reports that, not whatever its script did
+    }
+  }
+
+  function loadQuestions(entry: CatalogueEntry, slot: Slot<LoadedQuestions>): Promise<LoadedQuestions> {
+    const key = keyOf(entry, 'questions');
+    return fetchChecked(slot, entry.questions, key, (raw) => {
+      const envelope = readEnvelope(raw, key, 'questions', entry);
       const problems = checkExamQuestions(envelope.payload);
       if (problems.length) refusePayload(key, problems);
       const payload = envelope.payload as ExamQuestions;
@@ -228,66 +268,67 @@ export function createExamDataLoader(source: ExamDataSource = scriptSource()): E
       if (payload.section1.questions.length !== entry.question_count)
         throw new ExamDataError('catalogue-count', t('catalogueCount', { exam: entry.id, expected: entry.question_count, found: payload.section1.questions.length }));
       return { hash: entry.hash, payload };
-    } catch (error) {
-      source.forget(key); // refused data must not stay registered, or a retry would report a duplicate
-      throw error;
-    }
+    });
   }
 
-  async function loadAnswers(entry: CatalogueEntry): Promise<ExamAnswers> {
+  async function loadAnswers(entry: CatalogueEntry, slot: Slot<ExamAnswers>, questionsSlot: Slot<LoadedQuestions>): Promise<ExamAnswers> {
     const key = keyOf(entry, 'answers');
-    const loaded = await questions.get(entry.id)?.catch(() => undefined);
+    const loaded = await questionsSlot.promise.catch(() => undefined);
+    if (slot.stale) throw superseded(key);
     if (!loaded) throw new ExamDataError('answers-before-questions', t('answersBeforeQuestions', { exam: entry.id }));
-    try {
-      const envelope = readEnvelope(await source.load(entry.answers, key), key, 'answers', entry);
-      if (envelope.exam_hash !== loaded.hash) throw new ExamDataError('answers-other-build', t('answersFromOtherBuild', { exam: entry.id }));
+    // `answers()` only starts this for the hash the questions were loaded for, and the envelope check
+    // below holds the file to that same hash, so the answers and questions are one build.
+    return fetchChecked(slot, entry.answers, key, (raw) => {
+      const envelope = readEnvelope(raw, key, 'answers', entry);
       // Answers are checked as part of the whole package they belong to: the cross-references
       // (key and explanation numbers, scoring parts, cited rows) span both files.
       const whole = { ...loaded.payload, answers: envelope.payload } as unknown as ExamPackage;
       const problems = checkExamPackage(whole);
       if (problems.length) refusePayload(key, problems);
       return whole.answers;
-    } catch (error) {
-      source.forget(key);
-      throw error;
-    }
+    });
   }
 
-  function startQuestions(entry: CatalogueEntry): Promise<ExamQuestions> {
-    const fresh = loadQuestions(entry);
-    questions.set(entry.id, fresh);
-    fresh.catch(() => { if (questions.get(entry.id) === fresh) questions.delete(entry.id); });
-    return fresh.then((loaded) => loaded.payload);
+  /** Stop wanting an exam's answers: a request still in flight is marked stale, a loaded registration is forgotten. */
+  function dropAnswers(entry: CatalogueEntry): void {
+    const slot = answerSlots.get(entry.id);
+    if (slot) { slot.stale = true; answerSlots.delete(entry.id); }
+    source.forget(keyOf(entry, 'answers'));
+  }
+
+  function startQuestions(entry: CatalogueEntry): Slot<LoadedQuestions> {
+    // The catalogue now names another build of this exam, or nothing usable is held: start again from nothing.
+    const previous = questionSlots.get(entry.id);
+    if (previous) previous.stale = true;
+    dropAnswers(entry);
+    source.forget(keyOf(entry, 'questions'));
+    const slot = { hash: entry.hash, stale: false } as Slot<LoadedQuestions>;
+    slot.promise = inLane(keyOf(entry, 'questions'), () => loadQuestions(entry, slot));
+    questionSlots.set(entry.id, slot);
+    slot.promise.catch(() => { if (questionSlots.get(entry.id) === slot) questionSlots.delete(entry.id); });
+    return slot;
   }
 
   return {
     questions(entry) {
-      const known = questions.get(entry.id);
-      if (!known) return startQuestions(entry);
-      return known.then(
-        (loaded) => {
-          if (loaded.hash === entry.hash) return loaded.payload;
-          // The catalogue now names a different build of this exam: start again from nothing.
-          questions.delete(entry.id);
-          answers.delete(entry.id);
-          source.forget(keyOf(entry, 'questions'));
-          source.forget(keyOf(entry, 'answers'));
-          return startQuestions(entry);
-        },
-        () => startQuestions(entry)
-      );
+      const known = questionSlots.get(entry.id);
+      const slot = known && known.hash === entry.hash ? known : startQuestions(entry);
+      return slot.promise.then((loaded) => loaded.payload);
     },
     answers(entry) {
-      const known = answers.get(entry.id);
-      if (known) return known;
-      const fresh = loadAnswers(entry);
-      answers.set(entry.id, fresh);
-      fresh.catch(() => { if (answers.get(entry.id) === fresh) answers.delete(entry.id); });
-      return fresh;
+      const questionsSlot = questionSlots.get(entry.id);
+      if (!questionsSlot) return Promise.reject(new ExamDataError('answers-before-questions', t('answersBeforeQuestions', { exam: entry.id })));
+      // Whatever is cached was checked against the questions that are loaded now, so the catalogue's
+      // hash must still be theirs; a changed catalogue starts over with `questions`, never here.
+      if (questionsSlot.hash !== entry.hash) return Promise.reject(new ExamDataError('answers-other-build', t('answersFromOtherBuild', { exam: entry.id })));
+      const known = answerSlots.get(entry.id);
+      if (known) return known.promise;
+      const slot = { hash: entry.hash, stale: false } as Slot<ExamAnswers>;
+      slot.promise = inLane(keyOf(entry, 'answers'), () => loadAnswers(entry, slot, questionsSlot));
+      answerSlots.set(entry.id, slot);
+      slot.promise.catch(() => { if (answerSlots.get(entry.id) === slot) answerSlots.delete(entry.id); });
+      return slot.promise;
     },
-    releaseAnswers(entry) {
-      answers.delete(entry.id);
-      source.forget(keyOf(entry, 'answers'));
-    }
+    releaseAnswers: dropAnswers
   };
 }

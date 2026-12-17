@@ -86,3 +86,46 @@ export function fakeDocument(fire: (src: string) => 'load' | 'error'): { doc: Do
   };
   return { doc: doc as unknown as Document, appended };
 }
+
+/**
+ * A page whose scripts finish only when a test says so, like a slow network. `files` maps a script
+ * path to the envelope it registers (`filesFor`), `keys` a script path to its registration key.
+ * `inject` records the request and then waits; `settle(path)` makes the oldest waiting request for
+ * that path register its file and fire `load`, `fail(path)` makes it fire `error`.
+ */
+export function gatedEnvironment(files: Record<string, unknown>, keys: Record<string, string>): ScriptEnvironment & {
+  injected: string[]; settle(path: string): void; fail(path: string): void; waiting(path: string): number;
+} {
+  const registry: Record<string, unknown> = {};
+  const injected: string[] = [];
+  const waiting = new Map<string, { settle(): void; fail(): void }[]>();
+  const next = (path: string) => {
+    const queue = waiting.get(path);
+    const request = queue?.shift();
+    if (!request) throw new Error(`nothing is waiting for ${path}`);
+    return request;
+  };
+  return {
+    registry, injected,
+    inject: (path) => new Promise<void>((resolve, reject) => {
+      injected.push(path);
+      const queue = waiting.get(path) ?? [];
+      queue.push({
+        settle: () => { registry[keys[path]] = files[path]; resolve(); },
+        fail: () => reject(new Error(path))
+      });
+      waiting.set(path, queue);
+    }),
+    settle: (path) => next(path).settle(),
+    fail: (path) => next(path).fail(),
+    waiting: (path) => waiting.get(path)?.length ?? 0
+  };
+}
+
+/** The registration keys the loader uses for an exam's two scripts, by script path. */
+export function keysFor(entry: CatalogueEntry): Record<string, string> {
+  return { [entry.questions]: `${entry.id}/questions`, [entry.answers]: `${entry.id}/answers` };
+}
+
+/** Let every queued promise reaction run, so a test can look at what the loader did meanwhile. */
+export const flush = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
