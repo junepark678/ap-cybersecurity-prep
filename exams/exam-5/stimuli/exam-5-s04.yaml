@@ -5,9 +5,9 @@ title: Workshop file checks
 kind: mixed
 blocks:
 - type: paragraph
-  text: Bricklace Workshops compared files with trusted starting copies using SHA-256. Each measurement
-    is instantaneous. The output also shows the separate review schedule for steps.pdf and the Linux
-    permissions on a staff file.
+  text: Bricklace Workshops compares SHA-256 digests with trusted starting values. Each check
+    produces an immediate report. The terminal also lists a separate review schedule and the
+    Linux permissions and complete group roster for a staff file. All times are on the same day.
 - type: code
   variant: terminal
   text: |-

@@ -15,15 +15,14 @@ stimulus:
   ref: exam-5-s02
 stem:
 - type: paragraph
-  text: How should the team assess the AI statement about the sorter using the switch record that
-    follows it?
+  text: How should the team assess the AI statement about event 75 in light of the switch record?
 options:
   A:
   - type: paragraph
     text: Accept it because a single port implies a single printer.
   B:
   - type: paragraph
-    text: Reject it because contact with internal addresses shows data theft.
+    text: Reject it because the burst suggests a transfer of stolen files.
   C:
   - type: paragraph
     text: Accept it because a brief burst fits one print job.
@@ -35,7 +34,7 @@ option_order: free
 judgment: false
 option_evidence:
   A: One port can be used on many destinations.
-  B: No data transfer or theft is established.
+  B: The record gives a destination count but no evidence of files leaving the network.
   C: The brief interval includes 38 targets instead of the usual one.
   D: Rapid contact across many addresses departs from normal use and lacks survey approval.
 misconception_tags:
@@ -46,7 +45,7 @@ explanation:
 - type: paragraph
   text: The sorter usually reaches one printer. Contacting 38 internal addresses in six seconds suggests
     a scan, and no survey was authorized. A shared port does not make those addresses one printer.
-    The short duration does not explain the spread or prove a theft.
+    The short duration does not explain the spread. The record does not say what data was sent.
 difficulty: medium
 est_seconds: 63
 calibration_anchor: none

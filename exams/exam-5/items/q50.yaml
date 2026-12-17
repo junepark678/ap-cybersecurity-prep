@@ -15,21 +15,21 @@ stimulus:
   ref: exam-5-s05
 stem:
 - type: paragraph
-  text: Which replacement for the last two fields of rule 1 best preserves temperature readings while
-    removing the packing station’s access to the other services?
+  text: Which edit to rule 1 best preserves the packing station’s access to the temperature
+    reading service while blocking its access to the other listed services?
 options:
   A:
   - type: paragraph
-    text: Set port 8120 and select TCP.
+    text: Set the port to 8120 and the protocol to TCP.
   B:
   - type: paragraph
-    text: Set port 8120 and select UDP.
+    text: Set the port to 8120 and the protocol to UDP.
   C:
   - type: paragraph
-    text: Set port 8121 and select TCP.
+    text: Keep the port setting and set the protocol to TCP.
   D:
   - type: paragraph
-    text: Set port 8120 and keep the protocol field.
+    text: Set the port to 8120 and keep the protocol setting.
 key: A
 option_order: free
 judgment: true
@@ -40,17 +40,18 @@ runner_up:
 option_evidence:
   A: This pair admits readings and leaves the other services to the denial.
   B: UDP on 8120 permits adjustments instead.
-  C: TCP on 8121 selects maintenance.
+  C: Keeping the wildcard port admits both readings and maintenance over TCP.
   D: A wildcard protocol also admits adjustments on 8120.
 misconception_tags:
 - permits-adjustment
-- permits-maintenance
+- transport-without-port
 - port-without-transport
 explanation:
 - type: paragraph
-  text: Keep TCP port 8120 for readings. Choosing UDP instead permits temperature adjustments. A wildcard
-    protocol allows both services on 8120, and TCP port 8121 admits maintenance. Unmatched requests
-    encounter rule 2.
+  text: Readings use TCP port 8120. Leaving the protocol unrestricted also lets the station
+    adjust temperatures over UDP. Choosing UDP alone loses the readings. Allowing TCP on any
+    port leaves maintenance open on 8121. With both fields restricted to the reading service,
+    rule 2 blocks adjustments and maintenance.
 difficulty: hard
 est_seconds: 87
 calibration_anchor: none
@@ -64,6 +65,6 @@ scenario: bakery-equipment
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: firewall.restrict-service
 bank: exam
