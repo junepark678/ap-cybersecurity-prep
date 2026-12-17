@@ -1,7 +1,6 @@
 # Controlled vocabulary for blueprints (schema: schemas/blueprint-vocab.schema.json).
 # `stimulus_type` must list the same values as STIMULUS_MIX in tools/apcy/blueprint_constants.py.
-# The other lists are the starting set for A2.2 and may grow; a value used by a slot or a FRQ part
-# fingerprint has to be listed here.
+# A value used by a slot or a FRQ part fingerprint has to be listed here.
 schema_version: 1
 # What the student reads besides the stem. A type is derived from a drafted item's stimulus blocks:
 # figure, then log, then table, then a terminal block (command-output), then a code block
@@ -28,6 +27,10 @@ task_shape:
   - prioritize
   - evaluate
   - apply-rule
+  - document  # Record a risk assessment or control decision.
+  - justify  # Connect a claim to supporting evidence.
+  - calculate
+  - construct  # Produce a command or configuration from requirements.
 # The kind of evidence the answer rests on.
 evidence_kind:
   - log-line
@@ -42,9 +45,13 @@ evidence_kind:
   - permission-bits
   - alert-detail
   - scenario-fact
+  - event-sequence  # Order or timing across several records.
+  - cross-source-match  # A correspondence between two exhibits.
+  - incident-finding  # Confirmed fact supplied by incident review.
+  - access-matrix  # Subjects, resources and permitted operations.
 # The way the reasoning runs.
 direction:
-  - forward
-  - inverse
-  - consequence
-  - remedy
+  - forward  # Evidence to conclusion.
+  - inverse  # Conclusion to expected evidence.
+  - consequence  # Condition or change to its effect.
+  - remedy  # Identified problem to intervention.
