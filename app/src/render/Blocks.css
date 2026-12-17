@@ -25,8 +25,8 @@
     font-family: var(--font-code);
     font-size: var(--type-code);
     white-space: break-spaces;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    /* Keep padding at the two ends, without adding it at each soft wrap. */
+    box-decoration-break: slice;
   }
 
   /* Lists. */
