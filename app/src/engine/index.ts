@@ -124,6 +124,23 @@ export function createEngine(deps: Dependencies): Engine {
     dispatch, on, getState: () => state,
     subscribe: listener => on('changed', listener),
     restore: value => load(value, 'restore'),
+    // Listing and file validation must not start clocks, publish, or open results.
+    inspectSnapshot(value) {
+      const a = (value as Partial<Snapshot> | null)?.attempt;
+      if (!a || typeof a.examId !== 'string' || typeof a.examHash !== 'string') return { status: 'unreadable' };
+      const pack = getQuestions(a.examId);
+      if (!pack || pack.exam !== a.examId) return { status: 'unknownExam' };
+      if (pack.exam_hash !== a.examHash) return { status: 'examChanged' };
+      if (!validSnapshot(value, getQuestions)) return { status: 'unreadable' };
+      return { status: 'ready', snapshot: { ...value, attempt: a } };
+    },
+    canReplace(previous, next) {
+      const known = latest.get(next.attempt.id);
+      // Portable files have no trusted revision. They may add scores, but
+      // changing or clearing an existing decision belongs to scoreCriterion.
+      return [previous?.attempt, known].every(old => !old || (!regresses(old, next.attempt) &&
+        Object.entries(old.decisions).every(([id, n]) => next.attempt.decisions[id] === n)));
+    },
     snapshot(): Snapshot {
       const { attempt, phase } = state;
       // DEC-29 reopens the last working position after an explicit exit.

@@ -6,6 +6,16 @@ export const text = {
   questionCount: '{count} questions',
   fixtureNote: 'Development fixtures',
 
+  attemptInvalid: 'This file does not contain a readable practice attempt.',
+  attemptVersion: 'This version of the attempt file is unsupported.',
+  attemptUnknownExam: 'Load the exam for this attempt before importing it.',
+  attemptExamChanged: 'This attempt belongs to a different version of the exam.',
+  attemptLocked: 'Import would undo a section lock or other progress.',
+  attemptConflict: 'The saved attempt changed or could not be read. Check it before importing.',
+  attemptInUse: 'Return home before importing an attempt.',
+  attemptConfirm: 'Replace the saved attempt with this file?',
+  attemptBudget: 'Storage is filling up. Export completed attempts for safekeeping.',
+
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
