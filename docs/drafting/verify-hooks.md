@@ -59,6 +59,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
+| `scans.alert-deadline` | two scan trials under light and heavy loads, the requested method and load, and an alert deadline from scan start | the trial for that method and its exact margin after scan and delivery |
 | `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
 | `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
@@ -392,6 +393,42 @@ loss = risk.expected_loss(
 assert risk.plan("Remove the upload feature for $2,400 plus $1,850 in upkeep.").qualifies(loss)
 assert not risk.plan("Disable the upload feature for $800 plus $5,000 in upkeep.").qualifies(loss)
 assert not risk.plan("Screen incoming photos for $150 plus $450 in upkeep.").qualifies(loss)
+```
+
+### scans
+
+For `scans.alert-deadline`, use one stimulus table as in the [scan timing example](../../tests/fixtures/verify/scan-timing.yaml). Omit the caption or use `Two scan methods on the same ticket terminal`. Print the four columns below in any order. Give each of two trials one row per load in any order. Use a single uppercase letter per trial and nonnegative whole seconds like `4 s`, without leading zeros.
+
+Follow this wording in one stem paragraph. Choose `light` or `heavy` load and `a signature` or `an anomaly` alert. Give the deadline in positive whole seconds.
+
+> A terminal with limited processing power uses signature matching and anomaly analysis. The trials follow their usual speed ranking. Under heavy load, a signature alert is due within 15 seconds of scan start. Delivery begins when scanning ends. Which result should the operator record?
+
+Compare scan times alone at each load. Signature matching must scan faster at both loads and anomaly analysis slower at both. A tie or a change in ranking leaves the methods unresolved. For the requested trial and load, add scan and delivery times, then subtract the deadline. Here R scans faster even though M finishes delivery first. R takes 16 seconds under heavy load and misses the deadline by one second.
+
+Give each option one paragraph naming a trial in the table. Use `1 second` or a plural duration like `2 seconds` with `early` or `late`. At equality use `Trial R would be exactly on time.` A correct calculation for the other trial fails the method check.
+
+```python
+from apcy.verify.helpers import scans
+
+trials = scans.read_trials(
+    ["Trial", "Processor load", "Scan time", "Delivery time"],
+    [
+        ["M", "Light", "6 s", "1 s"],
+        ["R", "Light", "4 s", "6 s"],
+        ["R", "Heavy", "9 s", "7 s"],
+        ["M", "Heavy", "12 s", "2 s"],
+    ],
+)
+stem = (
+    "A terminal with limited processing power uses signature matching and anomaly analysis. "
+    "The trials follow their usual speed ranking. Under heavy load, a signature alert is due "
+    "within 15 seconds of scan start. Delivery begins when scanning ends. Which result should "
+    "the operator record?"
+)
+expected = scans.alert_result(stem, trials)
+assert expected == scans.claim("Trial R would be 1 second late.", trials)
+assert expected != scans.claim("Trial M would be 1 second early.", trials)
+assert expected != scans.claim("Trial R would be 6 seconds early.", trials)
 ```
 
 ### figures
