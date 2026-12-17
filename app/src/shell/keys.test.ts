@@ -92,12 +92,18 @@ describe('the shell key dispatcher (ADR 0002 section 5, DEC-64)', () => {
     expect(runs).toEqual([]);
   });
 
-  it('leaves typing fields to native editing unless a shortcut opts in', () => {
+  it('leaves typing fields to native editing unless a shortcut opts in with a chord that cannot type', () => {
     const plain = setup();
     expect(plain.keys.keydown(ctrl('l', 'KeyL', { target: FIELD }))).toBe(false);
     expect(plain.runs).toEqual([]);
+    // Ctrl+L is a letter chord with one modifier: even a shortcut that opts in leaves it to the field.
     const opted = setup({ inEditable: true });
-    expect(opted.keys.keydown(ctrl('l', 'KeyL', { target: FIELD }))).toBe(true);
+    const letter = ctrl('l', 'KeyL', { target: FIELD });
+    expect(opted.keys.keydown(letter)).toBe(false);
+    expect(letter.prevented).toBe(false);
+    // Its fallback is a deliberate sequence, and the second key is consumed, so it may act from the field.
+    opted.keys.keydown(ctrl(',', 'Comma', { target: FIELD }));
+    expect(opted.keys.keydown(press({ key: 'l', code: 'KeyL', target: FIELD }))).toBe(true);
     expect(opted.runs).toEqual(['line reader']);
   });
 

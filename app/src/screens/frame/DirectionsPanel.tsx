@@ -5,7 +5,7 @@ import { Pill, Scrim } from '../../components';
 import { focusables, isKey } from '../../components/focus';
 import { Blocks } from '../../render';
 import { t, text } from '../../text/catalogue';
-import { directionsScope, isDirectionsChord, shortcutPlatform } from './directions';
+import { directionsScope } from './directions';
 import './Directions.css';
 
 const modalOpen = () => Boolean(document.querySelector('[aria-modal="true"]'));
@@ -88,8 +88,8 @@ export function DirectionsScrim({ onPress }: { onPress: () => void }) {
 
 /**
  * The panel's open state for one section of a sitting: closed at the start of each section (DEC-20), toggled by the
- * header control and by its chord (UI-KEY-04), closed by Close, Escape and a scrim press (DEC-21). No chord is
- * handled while a modal dialog is open.
+ * header control and by its chord (UI-KEY-04, which the shell's key dispatcher maps to `toggle`), closed by Close,
+ * Escape and a scrim press (DEC-21). The dispatcher handles no chord while a modal dialog is open.
  */
 export function useDirections(section: SectionId | null, onToggle?: () => void) {
   const [open, setOpen] = useState(false);
@@ -98,17 +98,5 @@ export function useDirections(section: SectionId | null, onToggle?: () => void) 
     setOpen(value => !value);
   }, [onToggle]);
   useEffect(() => { setOpen(false); }, [section]);
-  useEffect(() => {
-    if (!section) return undefined;
-    const platform = shortcutPlatform(navigator.platform);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (!isDirectionsChord(event, platform) || modalOpen()) return;
-      event.preventDefault();
-      event.stopPropagation();
-      toggle();
-    };
-    document.addEventListener('keydown', onKeyDown, true);
-    return () => document.removeEventListener('keydown', onKeyDown, true);
-  }, [section, toggle]);
   return { open: Boolean(section) && open, toggle, close: () => setOpen(false) };
 }

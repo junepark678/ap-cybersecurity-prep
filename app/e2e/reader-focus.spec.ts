@@ -4,7 +4,7 @@ import { checkRequirement, measure, pressCode, type Box } from './harness.ts';
 import { decodePng } from './support/png.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
 import { platformOf } from '../src/shell/keys.ts';
-import { shortcutPlatform } from '../src/screens/frame/directions.ts';
+import { pagePlatform } from './support/keys.ts';
 
 /**
  * Regressions of #88 found by probing the built app in both browsers: the line reader between two panes when focus
@@ -224,7 +224,7 @@ test.describe('the Control + comma prefix (DEC-64)', () => {
       await frames(page);
       expect((await measure(v.band)).y, 'a held Down after the prefix leaves the band').toBe(top);
       // A held Directions chord after the prefix: its repeats do not open the panel.
-      const mac = shortcutPlatform(await page.evaluate(() => navigator.platform)) === 'mac';
+      const mac = await pagePlatform(page) === 'mac';
       const chord = mac ? ['Meta', 'Control', 'Shift'] : ['Control', 'Alt', 'Shift'];
       await prefix(page);
       for (const modifier of chord) await page.keyboard.down(modifier);

@@ -1,6 +1,7 @@
 import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, revealIn, revealWithRing, Separator, TextButton, ToolButton } from '../../components';
+import { region } from '../../components/focus';
 import { text } from '../../text/catalogue';
 import type { FrameModel } from './model';
 import { Timer } from './Timer';
@@ -116,7 +117,8 @@ export interface ExamFrameProps {
  * Header (UI-HEAD-01): the section title over Directions at the left, the timer over Hide on the page axis (#82), and the
  * tools the decisions keep at the right: Annotate and More (DEC-15 omits Reference and Calculator; DEC-01 omits the
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
- * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
+ * Document order is visual order, so Tab visits the controls left to right, header, content, footer. The three bands
+ * carry `data-region`, which F6 and Shift+F6 cycle through (UI-KEY-02, UI-FOCUS-03; the shell's `regions.ts`).
  */
 export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false, sheetOpen = false }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
@@ -137,7 +139,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
     <div class="ExamFrame__body">
-    <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader}>
+    <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader} {...region('header')}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
           <h1 class="ExamFrame__title">{model.title}</h1>
@@ -167,10 +169,10 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
 
     <main {...content} ref={(band: HTMLElement | null) => { content.ref(band); assignRef(contentRef, band); }}
       class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
-      aria-label={text.examContent}>{children}</main>
+      aria-label={text.examContent} {...region('content')}>{children}</main>
     {contentOverlay ? <div class="ExamFrame__contentOverlay">{contentOverlay}</div> : null}
 
-    <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter}>
+    <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter} {...region('footer')}>
       <Separator placement="band" />
       <div class="ExamFrame__foot">
         <div class="ExamFrame__zone ExamFrame__zone--left">

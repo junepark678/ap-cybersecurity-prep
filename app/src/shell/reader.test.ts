@@ -56,8 +56,8 @@ describe('the line reader switch (UI-LNR-01, DEC-53)', () => {
     const h = harness();
     h.start();
     const shortcut = lineReaderShortcut(h.engine);
-    expect([shortcut.id, shortcut.standard, shortcut.mac, shortcut.fallback]).toEqual(['UI-KEY-11',
-      { key: 'l', code: 'KeyL', ctrl: true }, { key: 'l', code: 'KeyL', meta: true }, 'KeyL']);
+    expect([shortcut.id, shortcut.requirement, shortcut.standard, shortcut.mac, shortcut.fallback]).toEqual(['lineReader', 'UI-KEY-11',
+      [{ code: 'KeyL', ctrl: true, alt: false, shift: false, meta: false }], [{ code: 'KeyL', ctrl: false, alt: false, shift: false, meta: true }], 'KeyL']);
     expect(shortcut.available()).toBe(true);
     shortcut.run();
     expect(h.attempt().prefs.lineReader).toBe(true);
