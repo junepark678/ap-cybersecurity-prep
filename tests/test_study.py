@@ -690,3 +690,24 @@ def test_certified_framework_maps_to_guide_tags(tmp_path: Path) -> None:
     assert "LO-1.1.A: uncovered" not in report
     assert "EK-1.1.A.1: uncovered" not in report
     assert "EK-1.1.A.2: uncovered" in report
+
+
+def test_reference_checks_do_not_replace_guide_coverage(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    index = tmp_path / "specs/framework"
+    index.mkdir(parents=True)
+    (index / "unit-1.yaml").write_text("los:\n  - id: LO-1\n    eks:\n      - id: EK-1\n")
+    ref = tmp_path / "study/reference/example.md"
+    ref.parent.mkdir(parents=True)
+    ref.write_text(FRONT + "# Reference [coverage: LO-1, EK-1]\n")
+    assert main(["lint"]) == 0
+    assert main(["coverage", "--require-full"]) == 1
+    assert main(["coverage", "study/reference", "--require-full"]) == 0
+    ref.write_text(
+        FRONT + "# Reference [coverage: LO-999]\n\n"
+        "```sh runnable\nprintf 'test\\n'\n```\n\n```text expected-output\nwrong\n```\n"
+    )
+    assert main(["lint"]) == 1
+    assert main(["run-examples"]) == 1
+    assert main(["lint", "study/guides"]) == 0
+    assert main(["run-examples", "study/guides"]) == 0

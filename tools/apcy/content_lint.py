@@ -53,7 +53,7 @@ from apcy.content_text import (
     visible_length,
 )
 from apcy.schemas import schema_errors
-from apcy.study import guide_artifacts, guide_files
+from apcy.study import STUDY_PATHS, guide_artifacts, guide_files
 from apcy.yamlio import LoadError, load_yaml
 
 REGISTRY = "registry/scenarios.yaml"
@@ -399,14 +399,15 @@ LEAK_NAMES = {
 def scenario_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFile, list[Segment]]]:
     for item, data in load_content(content_files(root), root, errors):
         yield item, content_segments(item.kind, data)
-    guides = root / "study/guides"
-    for path in guide_files(guides):
-        try:
-            segments = list(guide_artifacts(path))
-        except (OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
-            errors.append(f"{posix(path, root)}: {exc}")
-            continue
-        yield ContentFile("study", guides, "guide", path), segments
+    for directory in STUDY_PATHS:
+        guides = root / directory
+        for path in guide_files(guides):
+            try:
+                segments = list(guide_artifacts(path))
+            except (OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
+                errors.append(f"{posix(path, root)}: {exc}")
+                continue
+            yield ContentFile("study", guides, "guide", path), segments
 
 
 def check_registry(root: Path | None = None) -> int:
