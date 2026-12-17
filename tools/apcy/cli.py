@@ -3,6 +3,8 @@
 import argparse
 
 from apcy import __version__
+from apcy.assemble import hash_main
+from apcy.assemble import main as assemble_main
 from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
@@ -16,6 +18,10 @@ def main() -> None:
     subparsers.add_parser("guard", help="check clean-room repository rules")
     study = subparsers.add_parser("study", help="lint and inspect study guides")
     study.add_argument("args", nargs=argparse.REMAINDER)
+    compile_parser = subparsers.add_parser("compile", help="assemble derived exam artifacts")
+    compile_parser.add_argument("args", nargs=argparse.REMAINDER)
+    hash_parser = subparsers.add_parser("hash", help="print exam content hashes")
+    hash_parser.add_argument("args", nargs=argparse.REMAINDER)
     validate = subparsers.add_parser(
         "validate", help="validate exam records, packages and samples against the schemas"
     )
@@ -27,6 +33,10 @@ def main() -> None:
         raise SystemExit(guard_main())
     if arguments.command == "study":
         raise SystemExit(study_main(arguments.args))
+    if arguments.command == "compile":
+        raise SystemExit(assemble_main(arguments.args))
+    if arguments.command == "hash":
+        raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":
         raise SystemExit(validate_main(arguments.paths))
     if arguments.command == "framework":
