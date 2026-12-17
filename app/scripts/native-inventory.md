@@ -124,11 +124,11 @@ Notice files reviewed from upstream. Each file is byte-identical to the upstream
 - `libappindicator-sys` declares no repository. The repository is the one in which that commit exists and in which `sys/Cargo.toml` at it names `libappindicator-sys` 0.10.0 under `Apache-2.0 OR MIT` (`repositoryDeclared: false`).
 - `selectors` 0.41.0 uses a `sibling` notice: its crate and `servo/stylo` at its recorded commit (`34d25f74…`) hold no licence text, so the notice is the MPL-2.0 text `cssparser` 0.38.0 ships (identical SHA-256 `fab3dd6b…3e85`). A person should confirm that this is acceptable before distribution.
 
-### Not resolved: the 12 macOS crates
+### macOS distribution blocked pending verified notices
 
 `block2` 0.6.2, `dispatch2` 0.3.1, `objc2` 0.6.5, `objc2-app-kit`, `objc2-core-foundation`, `objc2-core-graphics`, `objc2-foundation`, `objc2-io-surface`, `objc2-quartz-core`, `objc2-web-kit` (each 0.3.2), `objc2-encode` 4.1.0 and `objc2-exception-helper` 0.1.1 ship no licence file, and `madsmtm/objc2` holds none at any of the five commits they record (`b4167b58…`, `8852b424…`, `d7d2fa23…`, `7b1abfd7…`, `8d214f54…`). Its `LICENSE.md` there only says which crates are MIT and which are Zlib, Apache-2.0 or MIT, and adds that the crates derive from Apple SDKs and that it is unclear whether distributing derived works is allowed. No newer release exists: those are the latest published versions.
 
-The licence texts were added upstream later (commit `ee9a7ada…`, 2026-03-18, "Include license text in the repository": `LICENSE-MIT.txt` SHA-256 `f6a2e783…b070`, `LICENSE-ZLIB.txt` `fced3e7f…d80a`, `LICENSE-APACHE.txt` `0c9a5f6f…4f2a`, with `Copyright 2026 Mads Marquart`). They are not at the pinned commits, so they are not verified for these versions and are not in the policy. Using them, accepting the Apple SDK statement, or moving to a release that ships the texts is a decision for a person; until then every macOS target fails closed.
+The licence texts were added upstream later (commit `ee9a7ada…`, 2026-03-18, "Include license text in the repository": `LICENSE-MIT.txt` SHA-256 `f6a2e783…b070`, `LICENSE-ZLIB.txt` `fced3e7f…d80a`, `LICENSE-APACHE.txt` `0c9a5f6f…4f2a`, with `Copyright 2026 Mads Marquart`). They are not at the pinned commits, so they are not verified for these versions and are not in the policy. Both macOS targets fail the notice check before bundling.
 
 Upstream evidence, rechecked on 2026-12-17 (primary sources only; nothing changed in the policy):
 
@@ -136,12 +136,12 @@ Upstream evidence, rechecked on 2026-12-17 (primary sources only; nothing change
 - What the author said. In madsmtm/objc2#826 (closed by `ee9a7ada…`), the author was asked whether the root texts cover these earlier versions. The reply was "The license of the old crate versions are as stated in the `license` field" ([comment 6103078978](https://github.com/madsmtm/objc2/issues/826#issuecomment-6103078978)). This confirms the declared SPDX expressions the policy already parses. It does not name a licence text for those versions. Asked whether the copyright notice in those files is enough, the author replied: "Dunno how copyright law works, so can't really answer that. Probably not though, there's other contributors than me" ([comment 6107377999](https://github.com/madsmtm/objc2/issues/826#issuecomment-6107377999)). madsmtm/objc2#901 asked for the MIT copyright notices of the exact versions and was closed as a duplicate of that answer. madsmtm/objc2#23 (proposed relicensing, still open) points to #826. So upstream explicitly does **not** say that the 2026 texts are a complete notice for these versions.
 - An earlier text. Until commit `cfb19922…` ("Clarify the licensing", 2025-01-22), the repository root held `LICENSE.txt`: MIT, `Copyright (c) Steven Sheldon`, SHA-256 `e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5` at `757cd841…`. It had been added in 2016 by `9961247c…`. `cfb19922…` replaced it with `LICENSE.md`, so it is in none of the five pinned commits. It names only the author of the original `objc`/`block` code, not the later contributors.
 
-This leaves no notice that the tool can verify, and none that upstream says is complete. A person has to choose one of the following; each needs a recorded review and, apart from (4), a change to the notice provenance rules, which allow only the pinned commit or a sibling crate:
-
-1. Accept `ee9a7ada…`'s `LICENSE-MIT.txt` (for the four MIT-only crates) and one text of the trio (for the other eight) as notices from a *later* commit. This goes against the author's "probably not" on whether its copyright line is complete.
-2. Do the same as (1), and also ship the historical `LICENSE.txt` (`e353f37b…`, from *before* the pinned commits) for `objc2`, `block2`, `objc2-encode` and `objc2-foundation`.
-3. Accept the `LICENSE.md` Apple SDK statement and decide that macOS distribution may go ahead anyway, possibly with a notice written by a reviewer. The policy forbids such notices today.
-4. Keep every macOS target blocked until upstream publishes releases that ship the texts. Adopting such a release changes `Cargo.lock` and needs its own review.
+**Distribution decision, 2026-12-17 (#132).** Keep macOS distribution blocked
+until all 12 crates have verified notices. The later licence files, the historical
+copyright line and the Apple SDK statement do not qualify as substitutes.
+Keep running the notice check for both architectures. Before resuming distribution,
+verify the notices against the locked sources and rerun universal bundle verification.
+If a newer release provides the missing notices, review the lockfile change separately.
 
 ## Limits
 
