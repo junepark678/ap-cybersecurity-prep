@@ -5,8 +5,8 @@ title: Staff files on frame-nas
 kind: mixed
 blocks:
 - type: paragraph
-  text: Celgrove Studio lists the owners of three staff files and the current permissions of its compiled
-    animation player. Staff use ordinary Linux file permissions.
+  text: Celgrove Studio uses standard Linux file permissions. The listing shows the owners of three
+    files and the current permissions of the compiled animation player. Its owner needs to run it.
 - type: code
   variant: terminal
   text: |-
@@ -17,5 +17,5 @@ blocks:
 
     -rwxrw-r-- 1 lroe riglead 8704 Apr 24 09:30 frames.bin
 - type: paragraph
-  text: The studio authorizes lroe alone to edit the player. Of tdel, asorrel and nkern, the first
-    two belong to riglead. The two users signed in during the unauthorized edit were nkern and asorrel.
+  text: Studio policy allows only lroe to edit the player. The members of riglead are tdel and
+    asorrel. Only nkern and asorrel were signed in during the unauthorized edit.

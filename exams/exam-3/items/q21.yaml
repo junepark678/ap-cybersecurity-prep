@@ -15,21 +15,22 @@ stimulus:
   ref: exam-3-s01
 stem:
 - type: paragraph
-  text: The studio can spend $90 to track transfers of the three listed files. A data loss prevention
-    service monitors one owner’s files for $40. Which plan best covers the transfers within budget?
+  text: The studio has $90 to detect transfers of the three listed files, even when the originals
+    stay unchanged. Each $40 data loss prevention (DLP) subscription covers one owner’s files.
+    Which plan covers the most files within budget?
 options:
   A:
   - type: paragraph
-    text: Monitor lroe and check digests on the remaining files for $10.
+    text: Buy DLP for lroe and spend $10 on digest checks for tdel.
   B:
   - type: paragraph
-    text: Monitor tdel and set up a decoy for the other owner for $10.
+    text: Buy DLP for tdel and spend $10 on a decoy for lroe.
   C:
   - type: paragraph
-    text: Monitor lroe and tdel under separate owner subscriptions.
+    text: Buy separate DLP subscriptions for lroe and tdel.
   D:
   - type: paragraph
-    text: Buy a separate service subscription for each listed file.
+    text: Buy a separate DLP subscription for each listed file.
 key: C
 option_order: free
 judgment: true
@@ -37,8 +38,8 @@ runner_up:
   option: A
   why: This covers two files directly but leaves the cue file without transfer monitoring.
 option_evidence:
-  A: The cue file belongs to tdel and can be copied without a digest change.
-  B: The decoy does not track transfers of the two files owned by lroe.
+  A: The $50 plan misses a copy of tdel’s cue file that leaves its digest unchanged.
+  B: The $50 plan monitors one file. The decoy does not track transfers of lroe’s two files.
   C: Two $40 subscriptions cover both owners for $80.
   D: Three subscriptions would cost $120.
 misconception_tags:
@@ -47,9 +48,9 @@ misconception_tags:
 - one-subscription-per-file
 explanation:
 - type: paragraph
-  text: Count owners to determine the cost. Two files belong to lroe and one to tdel, so two subscriptions
-    cover the three files for $80. Three cost $120. Digest checks can miss a transfer without an edit,
-    and a decoy does not track transfers of the actual files.
+  text: DLP can track transfers even when the originals stay unchanged. Two files belong to lroe
+    and one to tdel, so two subscriptions cover the three files for $80. Three cost $120.
+    A copy can leave the original digest unchanged, and a decoy tracks activity on the decoy itself.
 difficulty: medium
 est_seconds: 69
 calibration_anchor: none
@@ -63,6 +64,6 @@ scenario: studio-staff-files
 artifacts:
 - terminal
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: capacity.transfer-coverage
 bank: exam
