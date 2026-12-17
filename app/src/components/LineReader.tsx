@@ -2,6 +2,7 @@ import type { RefObject } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { isKey } from './focus';
 import { ARROW_ROLES, centredTop, clampTop, pointerTop, stepBand, type ReaderMetrics } from './line-reader';
+import { revealShift } from './reveal';
 import './LineReader.css';
 
 /** A length token read from the page's style sheet, so the tokens stay the one source of the band and the step. */
@@ -10,15 +11,20 @@ function tokenPx(element: HTMLElement, name: '--line-reader-band' | '--line-read
   return Number.isFinite(value) && value > 0 ? value : fallback;
 }
 
+/** Dialogs keep every key pressed in them: the band never moves for a key that a dialog, modal or not, receives. */
+const DIALOG = 'dialog, [role="dialog"], [role="alertdialog"]';
+const modalOpen = () => document.querySelector('[aria-modal="true"]') !== null;
+
 /**
  * Whether a key press at `target` belongs to a widget that uses the arrow keys itself (DEC-53: fields, tabs, dividers
- * and other controls keep them): a typing field, an element with one of `ARROW_ROLES`, or a nested box that scrolls
- * vertically, looked for from the target up to the pane.
+ * and other controls keep them): a typing field, an element with one of `ARROW_ROLES`, a dialog, or a nested box that
+ * scrolls vertically, looked for from the target up to the pane.
  */
 function usesArrows(target: EventTarget | null, pane: HTMLElement): boolean {
   for (let node = target instanceof Element ? target : null; node && node !== pane; node = node.parentElement) {
     const role = node.getAttribute('role');
     if (role && ARROW_ROLES.has(role)) return true;
+    if (node.matches(DIALOG)) return true;
     if (!(node instanceof HTMLElement)) continue;
     if (node.isContentEditable || node.matches('input, textarea, select')) return true;
     if (node.scrollHeight > node.clientHeight && /^(auto|scroll)$/.test(getComputedStyle(node).overflowY)) return true;
@@ -27,20 +33,56 @@ function usesArrows(target: EventTarget | null, pane: HTMLElement): boolean {
 }
 
 /**
+ * Brings the band into view in every box outside the pane that scrolls it, as `scrollIntoView` with `block: nearest`
+ * would: below the 960 × 540 floor the whole frame scrolls (DEC-02, ADR 0001 section 13), and a band moved by the
+ * keyboard must not leave the window. Boxes that only clip (`overflow: hidden`) are left alone.
+ */
+function revealBand(pane: HTMLElement, top: number, band: number) {
+  let y = pane.getBoundingClientRect().top + top;
+  for (let node = pane.parentElement; node; node = node.parentElement) {
+    if (node.scrollHeight <= node.clientHeight || !/^(auto|scroll)$/.test(getComputedStyle(node).overflowY)) continue;
+    const viewTop = node.getBoundingClientRect().top + node.clientTop;
+    const shift = revealShift(y, band, viewTop, viewTop + node.clientHeight);
+    if (!shift) continue;
+    const before = node.scrollTop;
+    node.scrollTop += shift;
+    y -= node.scrollTop - before;
+  }
+}
+
+/** Where a pane made active by the pointer starts its band: the pointer's client y. A new object for each activation. */
+export type ReaderStart = { readonly y: number };
+
+export interface LineReaderOptions {
+  /**
+   * The identity of the pane's element. A pane whose scroll element is keyed by what it shows (the split layout's
+   * panes) passes that key, so the reader moves to the new element; the band keeps its place there.
+   */
+  identity?: unknown;
+  /**
+   * Given when the pointer made this pane the active one: the band starts on the pointer rather than centred. Only a
+   * new object counts; one seen before (for instance while the reader was off) leaves the band centred.
+   */
+  start?: ReaderStart | null;
+}
+
+/**
  * The line reader over one reading pane (DEC-53, UI-LNR-04). `pane` is the element that scrolls the reading text and
- * takes focus: the frame's content band for the single column, and each scrolling pane of the split layout (B1.4) or
+ * takes focus: the frame's content band for the single column, and each scrolling pane of the split layout (#79) or
  * of Section II's sources and prompts (B3.x). While `on`, the band starts centred, follows a mouse or pen over the
  * pane, and moves 22 px per Up or Down pressed with focus in the pane, scrolling the pane at its edges; keys that a
- * field, tab, divider or other arrow-key control uses are left to it. Returns the band's top in px from the pane's
- * top edge, or null while off; draw it with `LineReaderMask` in a box laid exactly over the pane. A screen with more
- * than one pane passes `on` only for the active one, so one mask is drawn at a time.
+ * field, tab, divider, dialog or other arrow-key control uses are left to it, and nothing moves while a modal dialog
+ * is open. Returns the band's top in px from the pane's top edge, or null while off; draw it with `LineReaderMask` in
+ * a box laid exactly over the pane. A screen with more than one pane passes `on` only for the active one, so one mask
+ * is drawn at a time.
  *
- * The pane must be the same element for as long as the reader is on. Nothing here is stored: the switch lives in the
- * attempt's preferences, and the band's place is a property of the window that a reload starts again at the centre.
+ * Nothing here is stored: the switch lives in the attempt's preferences, and the band's place is a property of the
+ * window that a reload starts again at the centre.
  */
-export function useLineReader(pane: RefObject<HTMLElement | null>, on: boolean): number | null {
+export function useLineReader(pane: RefObject<HTMLElement | null>, on: boolean, { identity, start = null }: LineReaderOptions = {}): number | null {
   const [top, setTop] = useState<number | null>(null);
   const current = useRef<number | null>(null);
+  const seen = useRef<ReaderStart | null>(null);
   useLayoutEffect(() => {
     const element = pane.current;
     const move = (next: number | null) => {
@@ -48,9 +90,13 @@ export function useLineReader(pane: RefObject<HTMLElement | null>, on: boolean):
       current.current = next;
       setTop(next);
     };
+    const fresh = start !== null && start !== seen.current;
+    seen.current = start;
     if (!on || !element) { move(null); return undefined; }
     const metrics = (): ReaderMetrics => ({ paneHeight: element.getBoundingClientRect().height, band: tokenPx(element, '--line-reader-band', 66) });
-    move(centredTop(metrics()));
+    const size = metrics();
+    move(fresh ? pointerTop(start.y - element.getBoundingClientRect().top, size)
+      : current.current !== null ? clampTop(current.current, size) : centredTop(size));
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return; // touch layouts are not supported (ADR 0001 section 13)
@@ -59,13 +105,14 @@ export function useLineReader(pane: RefObject<HTMLElement | null>, on: boolean):
     const onKeyDown = (event: KeyboardEvent) => {
       const direction = isKey(event, 'ArrowUp') ? -1 : isKey(event, 'ArrowDown') ? 1 : 0;
       if (!direction || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (usesArrows(event.target, element)) return;
+      if (modalOpen() || usesArrows(event.target, element)) return;
       event.preventDefault();
       const size = metrics();
       const step = stepBand(current.current ?? centredTop(size), direction, tokenPx(element, '--line-reader-step', 22), size,
         { scrollTop: element.scrollTop, scrollMax: element.scrollHeight - element.clientHeight });
       if (step.scrollBy) element.scrollTop += step.scrollBy;
       move(step.top);
+      revealBand(element, step.top, size.band);
     };
     const resize = new ResizeObserver(() => { if (current.current !== null) move(clampTop(current.current, metrics())); });
     element.addEventListener('pointermove', onPointerMove);
@@ -76,7 +123,7 @@ export function useLineReader(pane: RefObject<HTMLElement | null>, on: boolean):
       element.removeEventListener('keydown', onKeyDown);
       resize.disconnect();
     };
-  }, [on, pane]);
+  }, [on, pane, identity, start]);
   return on ? top : null;
 }
 
@@ -84,7 +131,7 @@ export function useLineReader(pane: RefObject<HTMLElement | null>, on: boolean):
  * The mask (DEC-53, UI-LNR-03): 30% black over the whole box it is placed in, except a clear band 66 px tall whose
  * top is `top` px down. It fills its positioned container, takes no pointer events, so clicks, selection and hover
  * reach the text under it, and is hidden from assistive technology. The container decides what it covers: a reading
- * pane, never the header, the footer or a panel (DEC-53: below panels).
+ * pane, never the header, the footer, a pane's fixed header, the split divider or a panel (DEC-53: below panels).
  */
 export function LineReaderMask({ top }: { top: number }) {
   return <div class="LineReader" aria-hidden="true" style={{ '--reader-top': `${top}px` }}>

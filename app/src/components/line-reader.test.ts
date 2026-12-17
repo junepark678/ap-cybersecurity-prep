@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TOKENS } from '../styles/tokens';
 import { ARROW_ROLES, centredTop, clampTop, pointerTop, stepBand } from './line-reader';
+import { revealShift } from './reveal';
 
 const token = (name: string) => Number.parseFloat(TOKENS.find(entry => entry.name === name)!.value);
 const BAND = token('--line-reader-band');
@@ -42,6 +43,15 @@ describe('the line reader geometry (DEC-53)', () => {
     expect(stepBand(5, -1, STEP, pane(500), { scrollTop: 100, scrollMax: 1000 })).toEqual({ top: 0, scrollBy: -17 });
     expect(stepBand(0, -1, STEP, pane(500), { scrollTop: 8, scrollMax: 1000 })).toEqual({ top: 0, scrollBy: -8 });
     expect(stepBand(0, -1, STEP, pane(500), { scrollTop: 0, scrollMax: 1000 })).toEqual({ top: 0, scrollBy: 0 });
+  });
+
+  it('scrolls a box outside the pane only as far as it takes to show the band (the frame below its floor)', () => {
+    expect(revealShift(200, BAND, 84, 384), 'already in view').toBe(0);
+    expect(revealShift(84, BAND, 84, 384), 'touching the top edge').toBe(0);
+    expect(revealShift(318, BAND, 84, 384), 'touching the bottom edge').toBe(0);
+    expect(revealShift(350, BAND, 84, 384), 'below: scroll down until its bottom shows').toBe(32);
+    expect(revealShift(40, BAND, 84, 384), 'above: scroll up until its top shows').toBe(-44);
+    expect(revealShift(300, BAND, 260, 300), 'a view shorter than the band shows its top').toBe(40);
   });
 
   it('leaves the arrow keys to radio groups, tabs, dividers, menus and typing roles', () => {

@@ -4,7 +4,8 @@
 
 [Line reader](../../app/src/components/LineReader.tsx) · [geometry](../../app/src/components/line-reader.ts) ·
 [switch](../../app/src/shell/reader.ts) · [key dispatcher](../../app/src/shell/keys.ts) ·
-[browser tests](../../app/e2e/reader.spec.ts)
+[split panes](../../app/src/components/SplitPanes.tsx) ·
+[browser tests](../../app/e2e/reader.spec.ts) · [split browser tests](../../app/e2e/reader-split.spec.ts)
 
 This follows [DEC-02, DEC-03, DEC-53 and DEC-64](../../specs/ui/decisions.md),
 [ADR 0001 §§12–13](../decisions/0001-exam-app-architecture.md) and
@@ -72,6 +73,17 @@ can be scrolled wholly into view. Nothing is clipped at 640×384. The frame
 does not shrink to fit that size, because that would break the floor that
 DEC-02 rules.
 
+Below the floor, focus brings a control wholly into the window. The engines
+stop scrolling once any part of a focused element shows, which left
+Annotate half outside an 853 px window, and a pane outside a 640 px window
+once the frame had scrolled sideways. The frame therefore scrolls itself
+on `focusin`, only when it overflows and only as far as needed (DEC-10).
+A band moved by Up or Down is kept in the window the same way.
+`app/e2e/reader-split.spec.ts` repeats the zoom sizes on a real item set:
+the mask covers the stimulus pane exactly and stays off the header, footer
+and divider. At every size, each Tab stop is in the window, and every stop
+outside a reading pane is clear of the mask.
+
 ## Line reader
 
 - **Switch.** The switch is the attempt's `lineReader` preference, which the
@@ -86,25 +98,53 @@ DEC-02 rules.
   It covers the reading pane, 30% black, except a clear band 66 px tall. The
   band starts centred, follows a mouse or pen, and moves 22 px per Up or Down
   while focus is in the pane. At a pane edge the pane scrolls instead. Arrow
-  keys stay with radio groups, tabs, dividers, menus, typing fields and
-  nested boxes that scroll vertically. The mask takes no pointer events and
-  is hidden from assistive technology. It sits under the header, the footer
-  and their panels.
-- **Keys.** The dispatcher in `shell/keys.ts` listens once in the capture
-  phase and matches exact modifiers. It does nothing during IME composition,
-  with AltGraph held, or behind an `aria-modal` dialog. By default it also
-  does nothing from a typing field. It prevents the default only for keys it
-  handles. B2.6 (#87) adds the rest of the shortcut table to the same list.
+  keys stay with radio groups, tabs, dividers, menus, typing fields, dialogs
+  and nested boxes that scroll vertically. Nothing moves the band while a
+  modal dialog is open. Page Up, Page Down and Space keep scrolling the pane
+  natively, and the band keeps its place in it. The mask takes no pointer
+  events and is hidden from assistive technology. It sits under the header,
+  the footer, the split divider, the directions panel and its dim, the
+  navigator and the timer notice.
+- **Keys.** The dispatcher in `shell/keys.ts` listens once, on the window in
+  the capture phase, before any other key listener. It matches exact
+  modifiers. It does nothing during IME composition, with AltGraph held, or
+  behind an `aria-modal` dialog, and by default it does nothing from a
+  typing field. It prevents the default, and stops the key, only for keys it
+  handles: a shortcut it runs, the prefix, and the key after the prefix. So
+  Escape after the prefix cancels the prefix without also closing Directions
+  or the navigator. The directions and timer chords pressed after the prefix
+  are consumed. Holding the prefix or a chord acts once. B2.6 (#87) adds the
+  rest of the shortcut table, the directions and timer fallbacks among them,
+  to the same list.
 
-### Hooks for later layouts
+### Panes
 
-`useLineReader(paneRef, on)` returns the band's top for one scrolling pane.
-`LineReaderMask` draws it over a box laid on that pane. In the single
-column, the pane is the frame's content band (`ExamFrame`'s `contentRef` and
-`contentOverlay`). The split layout (B1.4) and Section II's sources and
-prompts give each scrolling pane its own hook. Each passes `on` only for the
-active pane, the one last pointed at or focused, so only one mask shows. The
-shell then stops drawing the band-level mask. The gallery's "Line reader"
-section shows this with two panes, and `e2e/gallery.spec.ts` tests it.
+`useLineReader(paneRef, on, { identity, start })` returns the band's top
+for one scrolling pane. `LineReaderMask` draws it over a box laid on that
+pane. In the single column, the pane is the frame's content band
+(`ExamFrame`'s `contentRef` and `contentOverlay`).
+
+In a split question (#79), `SplitPanes` takes the switch as `lineReader`
+and gives each scroll region its own hook. Each region sits in a stage of
+its own size, and the mask is drawn in that stage. So the mask never
+covers the left pane's fixed header (the Section II tab strip), the
+divider, the header or the footer. Only the active pane is on, so only one
+mask shows. The active pane is the one a mouse or pen last moved over, or
+that focus last entered. Until then it is the stimulus pane. The shell
+stops drawing the band-level mask while a split question is open.
+
+- A pane made active by the pointer starts its band on the pointer.
+- A pane made active by focus, or switched on by the shortcut, starts its
+  band centred.
+- A scroll region is keyed by what it shows. `identity` moves the reader to
+  the new element and keeps the band's place.
+- The split stays mounted across a set, so the band stays in the pane, and
+  at the place, the student left it. A single question hands the band back
+  to the content band.
+
+Section II's sources and prompts will use the same `SplitPanes` property.
 Section II response editors are not reading panes and get no mask
-(UI-FRQ-15, DEC-53).
+(UI-FRQ-15, DEC-53). The gallery's "Line reader" section shows two
+stand-alone panes, and `e2e/gallery.spec.ts` tests it.
+`app/e2e/reader-split.spec.ts` tests the real split on fx-full's first item
+set in both engines.

@@ -95,6 +95,40 @@ describe('the split layout (DEC-38 to DEC-40)', () => {
     expect(byClass(nodes(divider.props.children), 'SplitPanes__grip')).toHaveLength(1);
   });
 
+  it('lays each pane\'s line reader mask over its scroll region alone, and only in the pane given a band (#88, DEC-53)', () => {
+    const off = layout({ leftHeader: 'tabs' });
+    expect(byClass(off, 'LineReader')).toEqual([]);
+    const stages = byClass(off, 'SplitPanes__stage');
+    expect(stages).toHaveLength(2);
+    expect(stages.map(stage => nodes(stage.props.children).map(node => node.props.class))).toEqual([
+      ['SplitPanes__scroll SplitPanes__scroll--left'], ['SplitPanes__scroll SplitPanes__scroll--right']]);
+    const left = byClass(off, 'SplitPanes__pane--left')[0];
+    expect((left.props.children as unknown[])[0], 'the fixed header stays outside the stage, so the mask never covers it').toBe('tabs');
+
+    for (const [side, props] of [['left', { leftReader: 120 }], ['right', { rightReader: 120 }]] as const) {
+      const tree = layout({ leftHeader: 'tabs', ...props });
+      const masks = byClass(tree, 'LineReader');
+      expect(masks, `one mask, in the ${side} pane`).toHaveLength(1);
+      const masked = (node: VNode<Json>) => byClass(nodes(node.props.children), 'LineReader').length > 0;
+      const stages = byClass(tree, 'SplitPanes__stage').filter(masked);
+      expect(stages).toHaveLength(1);
+      expect(byClass(nodes(stages[0].props.children), `SplitPanes__scroll--${side}`)).toHaveLength(1);
+      expect(masks[0].props.style['--reader-top']).toBe('120px');
+      expect(masked(byClass(tree, 'SplitPanes__divider')[0]), 'never over the divider').toBe(false);
+    }
+  });
+
+  it('makes a pane active on a mouse or pen move with its client y, or on focus, but not on touch (#88, DEC-53)', () => {
+    const calls: unknown[] = [];
+    const [left, right] = byClass(layout({ onActivate: (side, start) => { calls.push([side, start]); } }), 'SplitPanes__stage');
+    right.props.onPointerMove({ pointerType: 'mouse', clientY: 300 });
+    right.props.onPointerMove({ pointerType: 'touch', clientY: 200 });
+    left.props.onPointerMove({ pointerType: 'pen', clientY: 80 });
+    left.props.onFocusIn({});
+    expect(calls).toEqual([['right', { y: 300 }], ['left', { y: 80 }], ['left', null]]);
+    expect(byClass(layout(), 'SplitPanes__stage')[0].props.onPointerMove, 'nothing listens without a handler').toBeUndefined();
+  });
+
   it('marks a drag in progress', () => {
     expect(layout({ dragging: true })[0].props.class).toBe('SplitPanes SplitPanes--dragging');
   });
