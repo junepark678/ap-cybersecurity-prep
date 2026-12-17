@@ -338,8 +338,8 @@ app/
     ├── annotations/  selection to anchor and back; DOM but no Preact; imports render's DOM contract
     ├── editor/       ProseMirror adapter converting to and from contracts' ResponseDoc; the only importer of ProseMirror
     ├── components/   primitive components; imports text, styles, assets
-    ├── screens/      one folder per screen; imports everything above plus shell/hooks, never another screen
-    ├── shell/        app root, phase-to-screen switch, ticker, keyboard dispatcher, hooks; imports every module above
+    ├── screens/      one folder per screen; imports every module above, shell/hooks, text, styles and assets; never another screen
+    ├── shell/        app root, phase-to-screen switch, ticker, keyboard dispatcher, hooks; imports every other module except screens' internals, including text, styles and assets
     ├── text/         the catalogue of every user-visible string, by id
     ├── styles/       tokens, base and font-face style sheets
     ├── assets/own/   icons and illustrations we drew, as SVG
