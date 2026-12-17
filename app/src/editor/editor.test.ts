@@ -5,7 +5,7 @@ import { h, render } from 'preact';
 import type { ResponseDoc } from '../contracts/session';
 import { harness } from '../testing/session-support';
 import { clipboardParser, parsePlainText, splitLines } from './clipboard';
-import { createResponseEditor, SHORTCUTS, type ResponseEditorHandle } from './controller';
+import { createResponseEditor, EDITOR_SHORTCUT_EVENT, SHORTCUTS, type ResponseEditorHandle } from './controller';
 import { emptyResponse, fromResponseDoc, responseLength, responseText, toResponseDoc } from './convert';
 import { ResponseView } from './ResponseView';
 import { MAX_INDENT, MAX_LENGTH, schema } from './schema';
@@ -284,6 +284,25 @@ describe('the editable box', () => {
     press({ key: 'F10', code: 'F10', keyCode: 121, altKey: true });
     expect(requests).toEqual(['symbols', 'toolbar']);
     expect(Object.keys(SHORTCUTS)).toEqual(['bold', 'italic', 'underline', 'superscript', 'subscript', 'undo', 'redo', 'symbols', 'toolbar']);
+  });
+
+  it('reports the actual key of an editor shortcut while leaving native clipboard defaults and ordinary repeats alone', () => {
+    mount();
+    const held: string[] = [];
+    host.addEventListener(EDITOR_SHORTCUT_EVENT, event => held.push((event as CustomEvent<string>).detail));
+    const press = (init: KeyboardEventInit) => editor.dom.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }));
+    // A layout can put the B character on a different physical key.
+    expect(press({ key: 'b', code: 'KeyP', ctrlKey: true })).toBe(false);
+    expect(editor.status().marks.bold).toBe(true);
+    for (const key of ['c', 'v', 'x']) expect(press({ key, code: 'Key' + key.toUpperCase(), ctrlKey: true })).toBe(true);
+    expect(held).toEqual(['KeyP', 'KeyC', 'KeyV', 'KeyX']);
+    press({ key: 'Enter', code: 'Enter' });
+    press({ key: 'Backspace', code: 'Backspace' });
+    press({ key: 'i', code: 'KeyI', ctrlKey: true, isComposing: true });
+    press({ key: 'i', code: 'KeyI', ctrlKey: true, modifierAltGraph: true });
+    press({ key: 'q', code: 'KeyQ', ctrlKey: true });
+    expect(press({ key: 'b', code: 'KeyB', repeat: true })).toBe(true);
+    expect(held).toHaveLength(4);
   });
 });
 

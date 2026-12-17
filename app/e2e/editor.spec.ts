@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectNoHorizontalOverflow, measure } from './harness.ts';
+import { holdShortcut } from './support/keys.ts';
 import { LAYOUT_VIEWPORTS, REQUIRED_VIEWPORTS } from './viewports.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
@@ -270,16 +271,17 @@ test.describe('response editor', () => {
           await page.keyboard.type('alpha');
           await page.keyboard.press('Shift+Home');
           const before = await clipboardEvents();
-          if (via === 'click') await tool(page, 'copy').click(); else await page.keyboard.press('Control+c');
+          if (via === 'click') await tool(page, 'copy').click(); else await holdShortcut(page, 'KeyC');
           expect((await clipboardEvents()).copy - before.copy, `one copy event by ${via}`).toBe(1);
           await page.keyboard.press('End');
           const pasted = via === 'click' && browserName === 'chromium';
           if (via === 'shortcut' || pasted) {
-            if (via === 'click') await tool(page, 'paste').click(); else await page.keyboard.press('Control+v');
+            if (via === 'click') await tool(page, 'paste').click(); else await holdShortcut(page, 'KeyV');
+            if (via === 'shortcut') expect((await clipboardEvents()).paste - before.paste).toBe(1);
             await expect.poll(async () => plain(await readRuns(stored(page))), `copy and paste by ${via}, exactly once`).toBe('alphaalpha');
             await page.keyboard.press('Shift+Home');
             const beforeCut = await clipboardEvents();
-            if (via === 'click') await tool(page, 'cut').click(); else await page.keyboard.press('Control+x');
+            if (via === 'click') await tool(page, 'cut').click(); else await holdShortcut(page, 'KeyX');
             await expect.poll(async () => plain(await readRuns(stored(page))), `cut by ${via}`).toBe('');
             expect((await clipboardEvents()).cut - beforeCut.cut, `one cut event by ${via}`).toBe(1);
             if (via === 'click') await tool(page, 'paste').click(); else await page.keyboard.press('Control+v');

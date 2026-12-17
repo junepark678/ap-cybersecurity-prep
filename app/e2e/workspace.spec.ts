@@ -4,10 +4,12 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { repoRoot } from './support/paths.ts';
+import { holdShortcut, modifiersOf, pagePlatform, reportPlatform } from './support/keys.ts';
 import { EPOCH, questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { REQUIRED_VIEWPORTS, VIEWPORTS } from './viewports.ts';
 import { t, text } from '../src/text/catalogue.ts';
 import { createEngine, type Command } from '../src/engine/index.ts';
+import { keyAction } from '../src/shell/keys.ts';
 
 /**
  * The Section II working screen (S8) and review page (S9) of #92 in the built app, over HTTP in both browsers (ADR 0002
@@ -682,18 +684,167 @@ test.describe('part identity across editing, reading and review (#92)', () => {
     await settled(v.right);
   }
 
-  test('held fallback keys preserve the answer and the toolbar can toggle the reader', { tag: ['@DEC-64', '@UI-KEY-11'] }, async ({ page, appUrl }) => {
-    const v = await open(page, appUrl, laptop);
+  const answer = 'Keep this answer.';
+  async function selectAnswer(page: Page, appUrl: string, clock: 'fixed' | 'installed' = 'fixed') {
+    const v = await open(page, appUrl, laptop, {}, clock);
     await v.next.click();
-    await page.keyboard.type('Keep this answer.');
-    await page.keyboard.press('ControlOrMeta+a');
+    await expect(v.box('B')).toBeFocused();
+    await page.keyboard.insertText(answer);
+    await page.keyboard.press(await pagePlatform(page) === 'mac' ? 'Meta+a' : 'Control+a');
+    expect(await page.evaluate(() => String(getSelection()).trimEnd())).toBe(answer);
+    return v;
+  }
+
+  async function checkReload(page: Page, v: View, expected = answer) {
+    await expect(v.box('B')).toHaveText(expected);
+    await savedText(page, 'B').toBe(expected);
+    await page.reload();
+    await resumeFromHome(page, ID);
+    await expect(v.pill).toHaveText('Part B of E');
+    await expect(v.box('B')).toHaveText(expected);
+  }
+
+  for (const source of ['Bold', 'part menu', 'More']) {
+    test(`Shortcuts returns to ${source} without moving focus to the selected answer`, { tag: ['@DEC-17', '@DEC-58'] }, async ({ page, appUrl }) => {
+      const v = await selectAnswer(page, appUrl);
+      const bold = tool(v, 'B', 'bold');
+      const more = page.locator('.ExamFrame__tool--more .ToolButton');
+      const target = source === 'Bold' ? bold : source === 'More' ? more : v.pill;
+      if (source === 'More') {
+        await more.press('Enter');
+        await expect(page.getByRole('menu')).toBeVisible();
+      } else {
+        await page.keyboard.press('Control+Comma');
+        await page.keyboard.press(source === 'Bold' ? 'KeyK' : 'KeyG');
+        await expect(source === 'Bold' ? bold : menuCell(v, 'B')).toBeFocused();
+      }
+      await checkRequirement('DEC-17', async () => {
+        await page.keyboard.press('F1');
+        const dialog = page.getByRole('dialog', { name: text.shortcutsTitle });
+        await expect(dialog).toBeVisible();
+        // A reading selection in Shortcuts must not replace the editor's stored selection.
+        if (source === 'Bold') await dialog.locator('.Dialog__body').evaluate(body => getSelection()!.selectAllChildren(body));
+        await page.keyboard.press('Escape');
+        await expect(dialog).toHaveCount(0);
+        await expect(target).toBeFocused();
+        await page.keyboard.press('Space');
+        if (source === 'Bold') {
+          await expect(v.box('B').locator('strong')).toHaveText(answer);
+          await page.keyboard.press('Escape');
+          await expect(v.box('B')).toBeFocused();
+          expect(await page.evaluate(() => String(getSelection()).trimEnd())).toBe(answer);
+        } else {
+          await expect(source === 'More' ? page.getByRole('menu') : v.menu).toBeVisible();
+        }
+      });
+      await checkRequirement('DEC-58', () => checkReload(page, v));
+      if (source === 'Bold') await expect(v.box('B').locator('strong')).toHaveText(answer);
+    });
+  }
+
+  for (const route of ['Back', 'review']) {
+    test(`a fresh prefix immediately after ${route} reaches the destination editor`, { tag: ['@DEC-64', '@DEC-58'] }, async ({ page, appUrl }) => {
+      const v = await selectAnswer(page, appUrl, 'installed');
+      await v.next.click();
+      await expect(v.box('C')).toBeFocused();
+      if (route === 'Back') await v.back.focus();
+      else {
+        await v.pill.click();
+        await v.menu.getByRole('button', { name: text.goToReview }).click();
+        await v.reviewCell('B').focus();
+      }
+      // Let the navigation focus B, but hold the next animation frame until the prefix has arrived.
+      await page.clock.pauseAt(EPOCH + 60_000);
+      await checkRequirement('DEC-64', async () => {
+        await page.keyboard.press('Enter');
+        await expect(v.box('B')).toBeFocused();
+        await page.keyboard.press('Control+Comma');
+        // Back used to cancel the prefix after paint. A remounted editor must also be ready before paint.
+        if (route === 'Back') await page.clock.runFor(150);
+        await page.keyboard.press('KeyK');
+        await expect(tool(v, 'B', 'bold')).toBeFocused();
+      });
+      await page.clock.resume();
+      await checkRequirement('DEC-58', () => checkReload(page, v));
+    });
+  }
+
+  test('a part change without a focus change cancels the previous prefix', { tag: ['@DEC-64'] }, async ({ page, appUrl }) => {
+    const v = await selectAnswer(page, appUrl);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Control+Comma');
+    await readPart(page, v, -100, 'A');
+    await checkRequirement('DEC-64', async () => {
+      await expect(v.box('B')).toBeFocused();
+      await page.keyboard.press('KeyK');
+      await checkReload(page, v, answer + 'k');
+    });
+  });
+
+  for (const platform of ['standard', 'mac'] as const) {
+    test(`${platform} held editor shortcuts format once and never become typing on modifier release`, {
+      tag: ['@UI-KEY-14', '@UI-KEY-15', '@UI-KEY-16', '@DEC-58'],
+    }, async ({ page, appUrl }) => {
+      await reportPlatform(page, platform === 'mac' ? 'MacIntel' : 'Win32');
+      const v = await selectAnswer(page, appUrl);
+      for (const fn of ['bold', 'italic', 'underline', 'superscript', 'subscript', 'undo', 'redo'] as const) {
+        const action = keyAction(fn);
+        const chord = action[platform][0];
+        await checkRequirement(action.requirement, async () => {
+          await holdShortcut(page, chord.code, modifiersOf(chord));
+          const active = fn === 'undo' ? 'superscript' : fn === 'redo' ? 'subscript' : fn;
+          await expect(tool(v, 'B', active)).toHaveAttribute('aria-pressed', 'true');
+          await expect(v.box('B')).toHaveText(answer);
+        });
+      }
+      await expect.poll(async () => (await stored(page)).attempt!.responses.B.paragraphs[0].runs)
+        .toEqual([{ text: answer, marks: ['bold', 'italic', 'underline', 'subscript'] }]);
+      await checkRequirement('DEC-58', () => checkReload(page, v));
+      await expect(v.box('B').locator('sub')).toHaveText(answer);
+    });
+  }
+
+  test('held keys survive window blur and a fresh press recovers from a lost keyup', { tag: ['@DEC-64', '@UI-KEY-14'] }, async ({ page, appUrl }) => {
+    await page.addInitScript(() => {
+      window.addEventListener('keyup', event => {
+        if (event.code === 'KeyB') event.stopImmediatePropagation();
+      }, true);
+    });
+    const v = await selectAnswer(page, appUrl);
+    await page.keyboard.down('Control');
+    await page.keyboard.down('KeyB');
+    await page.keyboard.up('Control');
+    await page.keyboard.press('Control+Comma');
+    await page.keyboard.down('KeyQ');
+    await page.evaluate(() => {
+      window.dispatchEvent(new FocusEvent('blur'));
+      window.dispatchEvent(new FocusEvent('focus'));
+    });
+    await checkRequirement('DEC-64', async () => {
+      await page.keyboard.down('KeyQ');
+      await page.keyboard.up('KeyQ');
+      await page.keyboard.down('KeyB');
+      await page.keyboard.up('KeyB');
+      await expect(v.box('B')).toHaveText(answer);
+    });
+    await checkRequirement('UI-KEY-14', async () => {
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.down('KeyB');
+      await page.keyboard.down('KeyB');
+      await page.keyboard.up('KeyB');
+      await checkReload(page, v, answer + 'bb');
+    });
+  });
+
+  test('held fallback keys preserve the answer and the toolbar can toggle the reader', { tag: ['@DEC-64', '@UI-KEY-11'] }, async ({ page, appUrl }) => {
+    const v = await selectAnswer(page, appUrl);
     await checkRequirement('DEC-64', async () => {
       for (const code of ['KeyR', 'KeyQ']) {
         await page.keyboard.press('Control+Comma');
         await page.keyboard.down(code);
         await page.keyboard.down(code);
         await page.keyboard.up(code);
-        await expect(v.box('B')).toHaveText('Keep this answer.');
+        await expect(v.box('B')).toHaveText(answer);
       }
       await expect(tool(v, 'B', 'bold')).toHaveAttribute('aria-pressed', 'true');
       await page.keyboard.press('Control+Comma');
@@ -707,7 +858,7 @@ test.describe('part identity across editing, reading and review (#92)', () => {
       await page.keyboard.press('ControlOrMeta+l');
       await expect(page.locator('.LineReader')).toHaveCount(0);
     });
-    await savedText(page, 'B').toBe('Keep this answer.');
+    await savedText(page, 'B').toBe(answer);
   });
 
   test('a jump from C reveals the selected end of a long response in B', { tag: ['@DEC-55', '@DEC-60'] }, async ({ page, appUrl }) => {

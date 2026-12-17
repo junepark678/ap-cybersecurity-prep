@@ -1,6 +1,6 @@
 import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { Checkbox, Dialog, Menu, Pill, type MenuItem } from '../../components';
+import { Checkbox, Dialog, EDITOR_SCOPE_ATTRIBUTE, Menu, Pill, type MenuItem } from '../../components';
 import { t, text } from '../../text/catalogue';
 import { useDispatch, useEngineState } from '../../shell/hooks';
 import { SHORTCUTS, TAKEN, platformOf, takenFallback } from './keymap';
@@ -13,6 +13,19 @@ import './More.css';
 export const KEY_SCOPES = { help: 'help', shortcuts: 'shortcuts' } as const;
 
 export type MoreView = 'help' | 'shortcuts' | 'assistive' | 'unscheduledBreak' | 'exit';
+
+// DEC-17: the editor keeps its own selection and restores it on focus. Adding a DOM range
+// inside contenteditable would take focus back from the button that opened the dialog.
+function readingRange(): Range | null {
+  const selection = document.getSelection();
+  if (!selection?.rangeCount || selection.isCollapsed) return null;
+  const range = selection.getRangeAt(0);
+  for (const node of [range.startContainer, range.endContainer]) {
+    // The workspace can already be inert under the parts menu.
+    if ((node instanceof Element ? node : node.parentElement)?.closest(`[${EDITOR_SCOPE_ATTRIBUTE}]`)) return null;
+  }
+  return range.cloneRange();
+}
 
 export interface MoreTools {
   /** Whether the dropdown is open; the frame draws the More button's underline from it (UI-MORE-01, UI-MORE-03). */
@@ -60,9 +73,7 @@ export function useMoreTools({ onOpen }: { onOpen?: () => void } = {}): MoreTool
   useEffect(() => {
     const remember = (event: PointerEvent | KeyboardEvent) => {
       if (!moreRef.current?.contains(event.target as Node)) return;
-      const selection = document.getSelection();
-      savedRange.current = selection?.rangeCount && !selection.isCollapsed
-        ? selection.getRangeAt(0).cloneRange() : null;
+      savedRange.current = readingRange();
     };
     document.addEventListener('pointerdown', remember, true);
     document.addEventListener('keydown', remember, true);
@@ -158,8 +169,7 @@ export function useMoreTools({ onOpen }: { onOpen?: () => void } = {}): MoreTool
       if (menuRoot.current?.contains(document.activeElement)) focusMore();
       onOpen?.();
       // The selection the student had stays theirs (DEC-17), as when More was pressed.
-      const selection = document.getSelection();
-      savedRange.current = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0).cloneRange() : null;
+      savedRange.current = readingRange();
       setOpen(false);
       setView(next);
     },
