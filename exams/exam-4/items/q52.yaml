@@ -1,0 +1,91 @@
+schema_version: 1
+id: exam-4-q52
+exam: exam-4
+number: 52
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.B
+ek: [3.5.B.4]
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: '2026-08-11 07:00:00 tuner: current cutoff=90% attacks_flagged=13/20 false_alerts_per_day=4'
+    - n: 2
+      text: '2026-08-11 07:00:01 tuner: setting=P cutoff=85% attacks_flagged=15/20 false_alerts_per_day=9'
+    - n: 3
+      text: '2026-08-11 07:00:01 tuner: setting=Q cutoff=80% attacks_flagged=17/20 false_alerts_per_day=16'
+    - n: 4
+      text: '2026-08-11 07:00:01 tuner: setting=R cutoff=75% attacks_flagged=18/20 false_alerts_per_day=27'
+    - n: 5
+      text: '2026-08-11 07:00:01 tuner: setting=S cutoff=70% attacks_flagged=19/20 false_alerts_per_day=44'
+    - n: 6
+      text: '2026-08-11 07:00:01 tuner: setting=T cutoff=65% attacks_flagged=20/20 false_alerts_per_day=78'
+    caption: 'AI alert-tuning output for Lowbell Ferry: 20 confirmed test attacks and 7 days of normal
+      traffic'
+stem:
+- type: paragraph
+  text: Lowbell Ferry's AI detection model raises an alert when its estimated probability of malicious
+    activity reaches the cutoff. The current 90% cutoff is missing too many attacks. The security team
+    requires that the model flag at least 19 of the 20 confirmed test attacks, and its two analysts can
+    investigate at most 50 alerts a day.
+- type: paragraph
+  text: Which setting meets both requirements?
+options:
+  A:
+  - type: paragraph
+    text: Setting Q
+  B:
+  - type: paragraph
+    text: Setting T
+  C:
+  - type: paragraph
+    text: Setting R
+  D:
+  - type: paragraph
+    text: Setting S
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: row 3 shows setting Q flagging 17 of 20 attacks, short of the 19 required.'
+  B: 'Defeated: row 6 shows setting T flagging all 20 attacks but producing 78 false alerts a day, above
+    the limit of 50.'
+  C: 'Defeated: row 4 shows setting R flagging 18 of 20 attacks, one short of the 19 required.'
+  D: 'Supported: row 5 shows setting S flagging 19 of 20 attacks with 44 false alerts a day, within the
+    limit of 50.'
+misconception_tags: [lowest-cutoff-is-safest, smallest-change-preferred, false-alert-limit-ignored]
+explanation:
+- type: paragraph
+  text: D is correct. Each organization sets its own alert threshold. Set too high, it lets real attacks
+    go unnoticed; set too low, it buries the team in false alerts. Setting S is the one listed setting
+    that catches at least 19 of the 20 attacks (it catches 19) while keeping false alerts at 44 a day,
+    within the 50 the analysts can handle.
+- type: paragraph
+  text: 'Settings Q and R lower the cutoff too little and still miss more than one attack. Setting T lowers
+    it too far: it catches every test attack but produces 78 false alerts a day.'
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: lowered-alarm-threshold
+  evidence_kind: alert-detail
+  direction: remedy
+scenario: e4-lowbell-cutoff-tuning
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: choose how far to lower a cutoff given a detection target and
+  a false-alert limit, with true and false alert counts supplied for each setting (3.5.B.4). Options name
+  settings rather than bare percentages so the free order hints at nothing; setting S is the unique setting
+  meeting both limits.'

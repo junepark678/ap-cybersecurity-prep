@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-3-q07
+exam: exam-3
+number: 7
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek: [3.5.C.1]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Firline Sports runs its league administration website on one network. On match nights the site
+    carries its highest traffic volume of the year. The attacks seen so far use widely circulated tools,
+    and new versions of those tools appear every few weeks. The league's budget rules out hybrid detection.
+- type: paragraph
+  text: Which monitoring plan should the league put in place first?
+options:
+  A:
+  - type: paragraph
+    text: Anomaly-based detection with a baseline recorded on match nights
+  B:
+  - type: paragraph
+    text: Hybrid detection combining signature-based and anomaly-based methods
+  C:
+  - type: paragraph
+    text: Signature-based detection with the signature set shipped at installation
+  D:
+  - type: paragraph
+    text: Signature-based detection with signatures updated as new attacks appear
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Signature-based detection is the right method for match-night volume, but a signature set frozen
+    at installation would miss the new tool versions that appear every few weeks; the database has to
+    be kept current.
+option_evidence:
+  A: 'Defeated: anomaly-based detection runs slower than signature-based detection, and the deciding fact
+    is the highest-volume traffic on match nights.'
+  B: 'Defeated: the stem states that the budget rules out hybrid detection.'
+  C: 'Defeated: the right method, but the stem says new tool versions appear every few weeks, so an unchanged
+    signature set falls behind.'
+  D: 'Supported: high volume points to signature-based detection, and the frequent new versions of known
+    tools require a signature database kept current.'
+misconception_tags: [anomaly-for-volume, budget-constraint-ignored, static-signatures-suffice]
+explanation:
+- type: paragraph
+  text: D is correct. High traffic volume favors signature-based detection, which runs faster than anomaly-based
+    detection. It works by comparing traffic with stored signatures of known indicators of compromise,
+    so the signature collection must be kept current with the newest attacks; here new versions appear
+    every few weeks.
+- type: paragraph
+  text: C picks the right method but leaves its signatures out of date. A would be slower at match-night
+    volume. B is excluded by the budget the stem states.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: peak-traffic-monitor-with-current-signatures
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: e3-firline-match-night-monitoring
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: weigh peak throughput and signature currency to prioritize a
+  signature-based plan with a current database (3.5.C.1), per the README reservation for E3 Q07.'

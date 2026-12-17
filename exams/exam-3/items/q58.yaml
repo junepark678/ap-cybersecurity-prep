@@ -1,0 +1,89 @@
+schema_version: 1
+id: exam-3-q58
+exam: exam-3
+number: 58
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.C
+ek: [3.4.C.1, 3.4.C.2]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/e3-q58-conservatory-network.svg
+    alt: 'Network diagram. The internet connects to one perimeter firewall, which connects to one internal
+      switch. Three segments hang directly off the switch with no firewall between them: the rehearsal
+      wing with student practice devices, the soundproof mixing room with master recordings, and the administration
+      office with fee and grade records.'
+    caption: Current network at Highreed Conservatory
+stem:
+- type: paragraph
+  text: Highreed Conservatory is choosing one plan to improve its network this term. Students in the rehearsal
+    wing must keep reaching an online sheet-music service. The master recordings in the soundproof mixing
+    room must not be reachable from the other segments, and the fee and grade records need moderate protection.
+- type: paragraph
+  text: Which change should the conservatory make first?
+options:
+  A:
+  - type: paragraph
+    text: Give each segment its own firewall, strictest for the mixing room and open to the music service
+      for the wing
+  B:
+  - type: paragraph
+    text: Add a second perimeter firewall behind the first, configured with the same rules as the first
+  C:
+  - type: paragraph
+    text: Place one firewall between the switch and the three segments, with a single rule set shared
+      by the three segments
+  D:
+  - type: paragraph
+    text: Give each segment its own firewall, each configured with the mixing room's strict rule set
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D also gives each segment a dedicated firewall, but applying the mixing room's strict rules everywhere
+    ignores that each segment's data and services set its own needs, and it would cut the rehearsal wing
+    off from the sheet-music service it must keep.
+option_evidence:
+  A: 'Supported: the diagram shows three segments sharing one switch with no firewalls between them; dedicated
+    firewalls with strictness set per segment isolate the recordings and keep the wing''s music service.'
+  B: 'Defeated: a second perimeter firewall still sits outside the switch, so the segments remain open
+    to one another.'
+  C: 'Defeated: one shared rule set cannot be strict for the mixing room and open to the music service
+    for the wing at the same time.'
+  D: 'Defeated: each segment gets a firewall, but the mixing room''s strict rules would block the wing''s
+    required sheet-music service.'
+misconception_tags: [perimeter-only-defense, one-policy-fits-all-segments, strictest-everywhere]
+explanation:
+- type: paragraph
+  text: A is correct. Every segment deserves a dedicated firewall that governs what enters and leaves
+    it, and because each segment's data and services set its security needs, each firewall can be configured
+    to its own strictness. The mixing room's firewall can refuse traffic from the other segments, while
+    the rehearsal wing's firewall still lets students reach the sheet-music service.
+- type: paragraph
+  text: B adds a second perimeter firewall but leaves the segments open to one another behind it. C shares
+    one rule set among segments with different needs. D gives each segment a firewall but copies the strictest
+    rules everywhere, which breaks the wing's required service.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: independent-zone-filters
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: e3-highreed-segment-firewalls
+artifacts: [figure]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: prioritize dedicated per-segment firewalls with independently
+  set strictness (3.4.C.1, 3.4.C.2) under a printed access constraint. Figure e3-q58-conservatory-network.svg
+  is original. Option C is the longest.'

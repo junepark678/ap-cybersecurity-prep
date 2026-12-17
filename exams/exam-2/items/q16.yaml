@@ -1,0 +1,93 @@
+schema_version: 1
+id: exam-2-q16
+exam: exam-2
+number: 16
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek: [3.5.E.4]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: 'Apr 14 06:02:11 dew-hub swmon[312]: port 7 learned 02:5e:11:0a:3c:41; table 212/8192 entries'
+    - n: 2
+      text: 'Apr 14 06:02:58 dew-hub swmon[312]: port 3 learned 02:5e:11:0a:3c:7d; table 213/8192 entries'
+    - n: 3
+      text: 'Apr 14 06:03:04 dew-hub swmon[312]: port 12 learned 1,950 new addresses in 2 s (9a:04:6e:...,
+        3e:b1:07:..., c6:72:d9:...); table 2163/8192 entries'
+    - n: 4
+      text: 'Apr 14 06:03:09 dew-hub swmon[312]: port 12 learned 6,029 new addresses in 5 s; table 8192/8192
+        entries'
+    - n: 5
+      text: 'Apr 14 06:03:10 dew-hub swmon[312]: address table full; frames for unknown destinations sent
+        out of every port'
+    - n: 6
+      text: 'Apr 14 06:03:41 dew-hub swmon[312]: port 9 ICMP echo request from 10.52.7.14 to 10.52.255.255
+        (1 frame)'
+    caption: Monitoring log of the switch dew-hub in the orchard irrigation shed
+stem:
+- type: paragraph
+  text: In this log, “addresses” are hardware (MAC, media access control) addresses that the switch dew-hub
+    records in its address table. Trace the rows in order. Which attack do they show, and at which row
+    does its evidence begin?
+options:
+  A:
+  - type: paragraph
+    text: ARP poisoning, beginning at row 2
+  B:
+  - type: paragraph
+    text: MAC flooding, beginning at row 3
+  C:
+  - type: paragraph
+    text: MAC flooding, beginning at row 5
+  D:
+  - type: paragraph
+    text: Smurf attack, beginning at row 6
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: row 2 is one new hardware address learned on one port, a routine event; no IP address
+    is shown mapping to a changed or duplicated hardware address.'
+  B: 'Supported: row 3 begins a sudden surge of widely varied hardware addresses on port 12, and row 4
+    shows the address table filling, the two signs of MAC flooding.'
+  C: 'Defeated: row 5 records the effect of the full table; the surge that is the evidence of flooding
+    begins two rows earlier, at row 3.'
+  D: 'Defeated: row 6 is a single ICMP request to the broadcast address, not a sudden surge of them.'
+misconception_tags: [effect-mistaken-for-onset, routine-learning-is-poisoning, single-broadcast-is-smurf]
+explanation:
+- type: paragraph
+  text: 'B is correct. MAC flooding shows up in two places: the switch''s address table and network traffic
+    carrying Ethernet frames whose hardware addresses vary widely and arrive in a sudden surge. Rows 1
+    and 2 are ordinary single addresses. Row 3 is where the surge starts: 1,950 different addresses on
+    one port in 2 seconds. Row 4 shows the table filling, and row 5 records what the full table causes.'
+- type: paragraph
+  text: Row 5 is a consequence of the attack, not where its evidence begins, so C is wrong. ARP poisoning
+    would show an IP address advertised with a hardware address already in use elsewhere, which no row
+    shows. A smurf attack shows a sudden surge of ICMP requests to the broadcast address; row 6 records
+    a single request.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: switch-address-surge
+  evidence_kind: event-sequence
+  direction: forward
+scenario: e2-dewbasket-switch-table-surge
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: application. Decision: trace a switch log to the onset of MAC flooding (3.5.E.4).
+  Not on the avoid list: Q14 classifies ARP poisoning from an arp_log; here the shape is trace over an
+  event sequence and ARP poisoning is a distractor.'

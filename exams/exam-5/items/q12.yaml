@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-5-q12
+exam: exam-5
+number: 12
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.C
+ek: [3.4.C.3]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/e5-q12-northspool-paths.svg
+    alt: Network diagram with labeled links. The internet connects through link L1 to the firewall craft-fw.
+      Link L2 joins craft-fw to the core switch, and link L3 joins a second interface of craft-fw to the
+      guest access point bench-ap. The office workstation slate-ws connects to the core switch. Link L4
+      joins the core switch to the tooling floor switch, which connects the machine controller tool-06.
+      Link L5 joins the tooling floor switch to a cellular router installed for vendor support, and the
+      cellular router connects wirelessly to the internet. No firewall appears on L4, L5 or the cellular
+      router's wireless connection.
+    caption: Network paths at Northspool Fabrication
+stem:
+- type: paragraph
+  text: Northspool Fabrication requires a firewall at every point where data leaves the internal network
+    for the internet. A vendor installed the cellular router on the tooling floor for remote support.
+    The team will add one firewall on one labeled link to meet the requirement.
+- type: paragraph
+  text: On which link should the team add the firewall?
+options:
+  A:
+  - type: paragraph
+    text: Link L1, between the internet and the firewall craft-fw
+  B:
+  - type: paragraph
+    text: Link L4, between the core switch and the tooling floor switch
+  C:
+  - type: paragraph
+    text: Link L3, between the firewall craft-fw and the guest access point bench-ap
+  D:
+  - type: paragraph
+    text: Link L5, between the tooling floor switch and the cellular router
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: traffic on L1 already passes through craft-fw, so a second firewall there leaves the cellular
+    route uncovered.'
+  B: 'Defeated: a firewall on L4 filters office traffic heading to the tooling floor, but tool-06 can
+    still reach the cellular router and the internet without crossing it.'
+  C: 'Defeated: guest traffic on L3 reaches the internet through craft-fw, which already filters it.'
+  D: 'Supported: the diagram shows L5 as the only path from the internal network to the cellular router,
+    whose wireless link reaches the internet with no firewall; filtering L5 covers that exit for every
+    internal device.'
+misconception_tags: [main-link-is-the-only-exit, internal-link-covers-egress, guest-path-unfiltered]
+explanation:
+- type: paragraph
+  text: D is correct. A firewall belongs at every point where data leaves the internal network for the
+    public internet. The cellular router gives the internal network a second exit that bypasses craft-fw.
+    Every internal device, including tool-06 on the tooling floor, reaches that router over L5, so a firewall
+    on L5 filters the route.
+- type: paragraph
+  text: L1 and L3 already pass through craft-fw. A firewall on L4 would separate the office from the tooling
+    floor, but tool-06 would still reach the cellular router directly through the tooling floor switch.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: uncovered-egress-path
+  evidence_kind: diagram-element
+  direction: forward
+scenario: e5-northspool-cellular-egress
+artifacts: [figure]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: application. Decision: locate the outbound route that bypasses the shown firewall
+  and place the missing filter on it (3.4.C.3). Figure e5-q12-northspool-paths.svg is original. Distinct
+  from E2 Q60, which chooses filters for listed boundaries without a diagram.'

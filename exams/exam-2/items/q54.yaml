@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-2-q54
+exam: exam-2
+number: 54
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek: [3.4.B.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns: [Rule, Action, Direction, Protocol, Port, Source]
+    rows:
+    - ['1', Allow, Outbound, TCP, '443', 10.52.0.0/16]
+    - ['2', Allow, Outbound, TCP, '21', 10.52.30.0/24]
+    - ['3', Allow, Outbound, UDP, '123', 10.52.0.0/16]
+    - ['4', Deny, Outbound, TCP, '21', 10.52.0.0/16]
+    caption: Outbound rules on shed-edge after the change (first matching rule applies)
+stem:
+- type: paragraph
+  text: Dewbasket Orchards' irrigation controllers now send readings over HTTPS, so FTP (TCP port 21)
+    is no longer needed anywhere on the orchard network 10.52.0.0/16. The administrator appended rule
+    4 to stop outbound FTP and changed nothing else.
+- type: paragraph
+  text: Which of these outbound connections will the firewall still allow?
+options:
+  A:
+  - type: paragraph
+    text: Outbound TCP port 21 from 10.52.29.250
+  B:
+  - type: paragraph
+    text: Outbound TCP port 21 from 10.52.31.4
+  C:
+  - type: paragraph
+    text: Outbound TCP port 21 from 10.52.30.18
+  D:
+  - type: paragraph
+    text: Outbound TCP port 21 from 10.52.12.40
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: 10.52.29.250 is outside rule 2''s 10.52.30.0/24, so rule 4 is the first match and denies
+    it.'
+  B: 'Defeated: 10.52.31.4 is just past 10.52.30.255, outside rule 2, so rule 4 denies it.'
+  C: 'Supported: 10.52.30.18 lies in 10.52.30.0/24, so rule 2 matches first and allows the FTP connection;
+    rule 4 is never reached.'
+  D: 'Defeated: 10.52.12.40 is outside rule 2''s block, so rule 4 matches and denies it.'
+misconception_tags: [last-rule-wins, deny-overrides-allow, slash-24-boundary-misread]
+explanation:
+- type: paragraph
+  text: C is correct. The firewall applies the first matching rule and looks no further. Outbound FTP
+    from 10.52.30.18 matches rule 2, which allows TCP port 21 from 10.52.30.0/24 (10.52.30.0 to 10.52.30.255).
+    Because rule 2 comes before rule 4, the new denial never applies to that block.
+- type: paragraph
+  text: The other three sources lie outside 10.52.30.0/24 (10.52.29.250 is just below it and 10.52.31.4
+    just above it), so rules 1-3 do not match them and rule 4 denies them.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: shadowed-outbound-deny
+  evidence_kind: config-setting
+  direction: consequence
+scenario: e2-dewbasket-outbound-ftp-deny
+artifacts: [table]
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: exam
+review_note: 'demand: application. Decision: predict which named outbound connection an appended deny
+  fails to stop because an earlier permit covers it (3.4.B.2). Order is fixed and no fallback rule is
+  present, per the README reservation separating Q54 from Q01.'

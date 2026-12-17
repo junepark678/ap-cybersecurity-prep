@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-2-q36
+exam: exam-2
+number: 36
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.D
+ek: [3.5.D.4]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: 'May  3 01:58:02 oat-cast systemd[1]: Stopping stream encoder for scheduled maintenance (02:00-02:10).'
+    - n: 2
+      text: 'May  3 02:06:45 oat-cast systemd[1]: Started stream encoder; stream live.'
+    - n: 3
+      text: 'May  3 03:11:20 oat-cast sigdetect[880]: upload rotation.txt from 172.21.14.9 scanned; no
+        signature match; allowed.'
+    - n: 4
+      text: 'May  3 03:12:02 oat-cast streamd[1201]: encoder process stopped by unknown task; stream off
+        air.'
+    - n: 5
+      text: 'May  3 03:53:40 oat-cast streamd[1201]: encoder reinstalled; stream live.'
+    - n: 6
+      text: 'May  3 04:30:15 oat-cast diskmon[640]: archive volume 88% full.'
+    - n: 7
+      text: 'May  3 05:47:31 oat-cast streamd[1201]: power dip; stream paused 6 s; resumed.'
+    caption: System log of the broadcast host oat-cast at Oatspire Radio
+  - type: paragraph
+    text: 'Confirmed incident finding, 4 May: the upload in row 3 carried an altered copy of known malicious
+      software. The signature-based detector sigdetect held no signature for the altered copy.'
+stem:
+- type: paragraph
+  text: Which loss of service on oat-cast resulted from the detector's false negative?
+options:
+  A:
+  - type: paragraph
+    text: The stream stoppage during the 02:00-02:10 maintenance window (rows 1-2)
+  B:
+  - type: paragraph
+    text: The six-second pause in the stream after the power dip (row 7)
+  C:
+  - type: paragraph
+    text: The off-air period from 03:12 to 03:53 after the upload (rows 4-5)
+  D:
+  - type: paragraph
+    text: The archive volume reaching 88 percent of its capacity (row 6)
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: rows 1-2 record a scheduled maintenance stop that began before the upload and has no link
+    to it.'
+  B: 'Defeated: row 7 attributes the pause to a power dip, a fault unrelated to the upload.'
+  C: 'Supported: row 3 shows the altered upload allowed with no signature match (the false negative),
+    and rows 4-5 show the encoder stopped by an unknown task and off air until reinstalled.'
+  D: 'Defeated: row 6 is a storage warning with no loss of service, and nothing ties it to the upload.'
+misconception_tags: [any-outage-is-attack, unrelated-fault-attributed, warning-is-loss]
+explanation:
+- type: paragraph
+  text: C is correct. A false negative is an attack the detector misses. Row 3 shows sigdetect finding
+    no signature match and allowing the upload that the finding confirms was malicious. Less than a minute
+    later the encoder was stopped by an unknown task and the station stayed off air for about 41 minutes,
+    until row 5. That disruption is the harm the missed attack caused.
+- type: paragraph
+  text: 'The other entries are real events but have other causes: a planned maintenance stop before the
+    upload, a power dip, and a storage warning that interrupted nothing.'
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: service-loss-after-a-missed-attack
+  evidence_kind: log-line
+  direction: consequence
+scenario: e2-oatspire-missed-upload
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: attribute a service loss to a confirmed false negative among
+  other logged faults (3.5.D.4). Disjoint from Q47 (method choice) and Q52 (device resources).'

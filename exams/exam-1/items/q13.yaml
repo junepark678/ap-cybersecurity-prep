@@ -1,0 +1,87 @@
+schema_version: 1
+id: exam-1-q13
+exam: exam-1
+number: 13
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.A
+ek: [3.4.A.3]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: message
+    headers:
+    - name: From
+      value: Network lead
+    - name: To
+      value: Platform ticket hall staff
+    - name: Subject
+      value: Firewall change at loop-edge this weekend
+    body:
+    - type: paragraph
+      text: On Saturday night we replace the packet filter at loop-edge with a stateful firewall. The
+        old filter judged each packet on its own, using only its addresses, ports and protocol. The new
+        firewall keeps track of the connections that ticket hall devices open to outside services.
+    - type: paragraph
+      text: Fare kiosks and staff tablets will keep working as they do now.
+stem:
+- type: paragraph
+  text: Which explanation of how the new firewall lowers risk is consistent with the message?
+options:
+  A:
+  - type: paragraph
+    text: It admits replies to connections that ticket hall devices opened and refuses unrequested traffic
+  B:
+  - type: paragraph
+    text: It identifies the application inside traffic and blocks file-sharing tools whatever port they
+      use
+  C:
+  - type: paragraph
+    text: It encrypts the fare data that kiosks send to outside services across the internet
+  D:
+  - type: paragraph
+    text: It alerts analysts to suspicious traffic while leaving the traffic's path through the network
+      unchanged
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Supported: the message says the new firewall tracks the connections ticket hall devices open, which
+    lets it relate inbound traffic to that connection state.'
+  B: 'Defeated: application identification is a next-generation firewall feature; the message describes
+    connection tracking only.'
+  C: 'Defeated: nothing in the message mentions encryption, and filtering does not encrypt data.'
+  D: 'Defeated: alerting without affecting traffic describes a NIDS; a firewall decides what traffic may
+    cross.'
+misconception_tags: [stateful-means-application-aware, firewall-encrypts, firewall-only-alerts]
+explanation:
+- type: paragraph
+  text: A is correct. A stateful firewall (dynamic packet filtering) monitors the state of connections
+    crossing it. Because it knows which connections ticket hall devices opened, it can let in traffic
+    that belongs to those connections and refuse inbound traffic nobody requested, giving tighter control
+    than the old filter, which looked only at each packet's header.
+- type: paragraph
+  text: B describes application filtering by a next-generation firewall. C confuses filtering with encryption.
+    D describes an intrusion detection system, which reports traffic but does not decide what passes.
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: connection-state-awareness
+  evidence_kind: message-body
+  direction: forward
+scenario: e1-elmloop-stateful-upgrade-notice
+artifacts: [message]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: explain the protective effect of connection-state tracking
+  (3.4.A.3). Distinct from E4 Q19 (compare stateless and stateful verdicts per packet) and E5 Q48 (NGFW
+  capability).'

@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-1-q02
+exam: exam-1
+number: 2
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.D
+ek: [3.5.D.3]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Barrowmere Archives replaced the signature-based detector on its deed vault network with an anomaly-based
+    detector. The new detector raises about 350 alerts a day, and investigations show that nearly all
+    of them are false positives. Three weeks later, the team lead sees analysts closing most new alerts
+    within seconds, marked “probably noise,” without opening the traffic records behind them.
+- type: paragraph
+  text: What risk does this pattern create for the archive?
+options:
+  A:
+  - type: paragraph
+    text: Adversaries will find the new detector easier to evade than the signature-based one it replaced
+  B:
+  - type: paragraph
+    text: The archive's investigation workload will fall because each false alert is closed quickly
+  C:
+  - type: paragraph
+    text: The detector will start blocking legitimate deed vault traffic that it judges unusual
+  D:
+  - type: paragraph
+    text: A genuine intrusion alert could be dismissed as probable noise without being checked
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: signature-based detection is the easiest to evade; the stem describes analyst behavior,
+    not evasion.'
+  B: 'Defeated: every false alert still costs investigation effort, and the stem shows alerts being closed
+    unread, not investigated cheaply.'
+  C: 'Defeated: the stem describes a detector that raises alerts; nothing in it blocks traffic.'
+  D: 'Supported: a flood of false positives has desensitized analysts, who now dismiss alerts unread,
+    so a real alert can be dismissed the same way (alert fatigue).'
+misconception_tags: [evasion-ranking-reversed, false-alerts-cost-nothing, detector-blocks-traffic]
+explanation:
+- type: paragraph
+  text: D is correct. Anomaly-based detection raises noticeably more false positives than signature-based
+    detection. When nearly every alert turns out to be false, analysts become desensitized and start dismissing
+    new alerts as probable false positives without checking them. That is alert fatigue, and its danger
+    is that the next genuine intrusion alert is dismissed in the same way.
+- type: paragraph
+  text: 'A reverses the evasion ranking: signature-based detection is the easiest to bypass. B is wrong
+    because each false alarm costs time and effort; closing alerts unread removes the investigation rather
+    than making it cheaper. C describes a prevention system''s action, not a detector that raises alerts.'
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: investigation-fatigue
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: e1-barrowmere-false-alert-flood
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: predict the consequence of a high false-positive rate on
+  analysts (3.5.D.3 alert fatigue). Distinct from E5 Q14 (prioritize a change to cut workload) and E3
+  Q56 (cost).'

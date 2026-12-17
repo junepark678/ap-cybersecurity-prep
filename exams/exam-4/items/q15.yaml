@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-4-q15
+exam: exam-4
+number: 15
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek: [3.5.A.1]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Fernpocket Refuge's automated detection tool analyzes a log file whose records list, for each
+    numbered port of one device, the hardware (MAC, media access control) addresses of the machines that
+    connected to that port in the aviary intake.
+- type: paragraph
+  text: Which device produced this log file?
+options:
+  A:
+  - type: paragraph
+    text: A staff laptop used at the aviary intake desk
+  B:
+  - type: paragraph
+    text: The router linking the refuge to the internet
+  C:
+  - type: paragraph
+    text: The switch connecting the aviary intake devices
+  D:
+  - type: paragraph
+    text: The web server hosting the refuge's adoption pages
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: a laptop has its own connection, not numbered ports to which other machines connect.'
+  B: 'Defeated: the router links the refuge to the internet; the records describe local machines plugged
+    into a device''s numbered ports.'
+  C: 'Supported: a switch has numbered ports for the local machines and records which hardware address
+    is connected to each port.'
+  D: 'Defeated: a web server logs requests for its pages, not which machines are attached to numbered
+    ports.'
+misconception_tags: [endpoint-logs-port-table, router-for-local-ports, server-logs-network-hardware]
+explanation:
+- type: paragraph
+  text: C is correct. Automated detection tools usually analyze log files that come from network devices
+    such as firewalls, servers, switches and routers, and from user machines. Records of which hardware
+    addresses are attached to each numbered port come from a switch, which keeps that address table for
+    the machines plugged into it.
+- type: paragraph
+  text: A laptop logs its own activity, a router links networks such as the refuge and the internet, and
+    a web server logs requests for its pages.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: network-record-origin
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: e4-fernpocket-log-source
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: infer which network device originates a log that automated
+  detection reads (3.5.A.1). The address-table cue relies on the switch statements in 3.5.E.4 and 3.3.B.4.'

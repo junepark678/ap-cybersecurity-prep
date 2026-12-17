@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-5-q48
+exam: exam-5
+number: 48
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.A
+ek: [3.4.A.4]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Slatebird Design's new firewall blocked a file-sharing application that staff in the color sample
+    library had been running over port 443, a port the old firewall's rules allowed. The vendor calls
+    the device a next-generation firewall (NGFW).
+- type: paragraph
+  text: Which feature of the new firewall accounts for this block?
+options:
+  A:
+  - type: paragraph
+    text: It filters traffic by source and destination address, port and protocol
+  B:
+  - type: paragraph
+    text: It identifies the application in the traffic and filters by application type
+  C:
+  - type: paragraph
+    text: It tracks which connections internal hosts opened and admits their replies
+  D:
+  - type: paragraph
+    text: It sits between the internet router and the design studio's internal network switch
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: header filtering by address, port and protocol is what the old firewall already did, and
+    it allowed port 443.'
+  B: 'Supported: the application was stopped even though its port was allowed, which takes application-type
+    filtering, a feature an NGFW adds.'
+  C: 'Defeated: connection tracking is stateful filtering; the staff opened these connections, so it would
+    admit them.'
+  D: 'Defeated: placement does not explain why one application on an allowed port was blocked.'
+misconception_tags: [port-filter-blocks-apps, stateful-blocks-apps, placement-is-capability]
+explanation:
+- type: paragraph
+  text: B is correct. Beyond stateless and stateful filtering, a next-generation firewall adds application-type
+    filtering, deep packet inspection and intrusion prevention. The file-sharing traffic used port 443,
+    which the rules allowed, so only a feature that recognizes the application itself could have blocked
+    it.
+- type: paragraph
+  text: A describes stateless filtering, which would let port 443 through. C describes stateful filtering,
+    which admits connections staff opened. D is a placement, not a filtering capability.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: application-inspection-capability
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: e5-slatebird-application-block
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: from an observed block of an application on an allowed port,
+  locate the NGFW capability responsible (3.4.A.4, inverse). Deep packet inspection stays at recognition
+  level.'

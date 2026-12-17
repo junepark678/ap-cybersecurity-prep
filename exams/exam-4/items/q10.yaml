@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-4-q10
+exam: exam-4
+number: 10
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek: [3.5.C.4]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Blueheath Observatory expects attacks built specifically against its research instruments in the
+    mountain dome, using tools that have not been seen elsewhere. The observatory's funds cover signature-based
+    or anomaly-based detection but not hybrid detection. The team chose anomaly-based detection.
+- type: paragraph
+  text: Which reasoning best justifies that choice?
+options:
+  A:
+  - type: paragraph
+    text: Anomaly-based detection outpaces signature-based detection on busy networks
+  B:
+  - type: paragraph
+    text: Novel attacks would have no signatures, and hybrid detection is beyond the funds
+  C:
+  - type: paragraph
+    text: Novel attacks would have no signatures, and hybrid detection would miss them too
+  D:
+  - type: paragraph
+    text: Anomaly-based detection raises fewer false alarms than signature-based detection
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C correctly notes that novel attacks lack signatures, but hybrid detection includes anomaly-based
+    detection and would not miss them; hybrid is set aside because of its cost, which C ignores.
+option_evidence:
+  A: 'Defeated: signature-based detection is the faster method, and the stem says nothing about traffic
+    volume.'
+  B: 'Supported: the stem says the expected attacks use tools not seen elsewhere, which signature-based
+    detection cannot flag, and that the funds rule out hybrid.'
+  C: 'Defeated: hybrid detection combines both methods, so it can catch novel attacks; the stem rules
+    it out on funds, not on coverage.'
+  D: 'Defeated: signature-based detection raises the fewest false alarms; anomaly-based detection raises
+    noticeably more.'
+misconception_tags: [anomaly-is-faster, hybrid-misses-novel-attacks, anomaly-fewer-false-alarms]
+explanation:
+- type: paragraph
+  text: 'B is correct. Signature-based detection cannot flag an attack for which no signature exists,
+    so it falls short when novel attacks are likely. Hybrid detection would cover them, but when hybrid
+    costs too much, anomaly-based detection is the better choice. The stem gives both facts: tools not
+    seen elsewhere, and funds that rule out hybrid.'
+- type: paragraph
+  text: 'C gets the first half right but misjudges hybrid detection, which contains an anomaly-based component.
+    A and D reverse the real comparisons: signature-based detection is faster and raises fewer false alarms.'
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: novel-threat-resource-fit
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: e4-blueheath-novel-threat-detection
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: justify anomaly-based detection from likely novel attacks plus
+  an unaffordable hybrid (3.5.C.4); the conclusion is given and the reasoning is asked for (inverse).'

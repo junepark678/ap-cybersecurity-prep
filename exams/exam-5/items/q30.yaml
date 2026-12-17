@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-5-q30
+exam: exam-5
+number: 30
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek: [3.4.B.1, 3.4.B.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns: [Rule, Action, Direction, Protocol, Port, Source]
+    rows:
+    - ['1', Allow, Inbound, TCP, '443', ALL]
+    - ['2', Deny, Inbound, TCP, '22', 172.24.5.0 - 172.24.5.63]
+    - ['3', Allow, Inbound, TCP, '8022', 172.24.5.0/24]
+    - ['4', Allow, Inbound, TCP, '22', 172.24.0.0/16]
+    caption: Inbound ACL protecting tally-bay (10.55.3.8) at Tallyfern Supply
+stem:
+- type: paragraph
+  text: 'A supplier technician at 172.24.5.40 opens an SSH connection to tally-bay: Inbound TCP port 22
+    from 172.24.5.40 to 10.55.3.8. An analyst''s note says the connection is allowed because rule 4 permits
+    the supplier network 172.24.0.0/16.'
+- type: paragraph
+  text: Evaluating the note against the ACL, which rule decides what happens to this connection?
+options:
+  A:
+  - type: paragraph
+    text: Rule 2
+  B:
+  - type: paragraph
+    text: Rule 3
+  C:
+  - type: paragraph
+    text: Rule 4
+  D:
+  - type: paragraph
+    text: Implicit deny
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Supported: 172.24.5.40 lies in 172.24.5.0 - 172.24.5.63 and the packet is inbound TCP port 22, so
+    rule 2 matches before rule 4 and denies it.'
+  B: 'Defeated: rule 3 covers port 8022, not port 22, so it does not match.'
+  C: 'Defeated: rule 4 also matches, but the firewall stops at the first applicable rule, and rule 2 comes
+    earlier.'
+  D: 'Defeated: an implicit deny applies only when no rule matches, and rules 2 and 4 both match.'
+misconception_tags: [broadest-match-wins, last-match-wins, port-mismatch-overlooked]
+explanation:
+- type: paragraph
+  text: A is correct, so the note is wrong. The ACL is the rule set that decides inbound and outbound
+    traffic, and traffic triggers the first applicable rule found when working down the list; the firewall
+    does not look further. The packet is inbound TCP port 22 from 172.24.5.40, which is inside rule 2's
+    range 172.24.5.0 - 172.24.5.63, so rule 2 denies it.
+- type: paragraph
+  text: Rule 4 matches as well, but it is never reached for this packet. Rule 3 is for port 8022, and
+    the implicit deny applies only when no rule matches.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: first-applicable-rule
+  evidence_kind: config-setting
+  direction: forward
+scenario: e5-tallyfern-first-match
+artifacts: [table]
+verification:
+  kind: computed
+  hook: firewall.matching-rule
+bank: exam
+review_note: 'demand: application. Decision: of two existing matching rules, identify the first applicable
+  one without changing the table (3.4.B.1, 3.4.B.2). No final deny or missing exception appears, leaving
+  those to Section II C(i).'

@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-4-q38
+exam: exam-4
+number: 38
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.D
+ek: [3.4.D.1, 3.4.D.2]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    text: |-
+      # cairn-base inbound rules
+      1 Allow inbound TCP port 22 from 10.54.12.0/24;
+      2 Deny inbound TCP ALL from ALL;
+  - type: table
+    columns: [Group, Addresses, SSH to cairn-base]
+    rows:
+    - [Mapping workstations, 10.54.12.0 - 10.54.12.255, Required]
+    - [Summit field camp laptops, 10.54.13.0 - 10.54.13.255, Not permitted]
+    - [Visitor wireless lounge, 10.54.40.0 - 10.54.40.255, Not permitted]
+    - [Remote staff over the internet, 203.0.113.128 - 203.0.113.159, Not permitted]
+    caption: Cairnpath Survey address assignments and SSH requirement
+stem:
+- type: paragraph
+  text: Rule 1 previously read “Allow inbound TCP port 22 from ALL;”. The administrator kept the service
+    and port and changed only its source to 10.54.12.0/24, as shown.
+- type: paragraph
+  text: Which fact best justifies 10.54.12.0/24 as the source in rule 1?
+options:
+  A:
+  - type: paragraph
+    text: Port 22 is the standard port for SSH, the service that rule 1 names
+  B:
+  - type: paragraph
+    text: The field camp laptops, at 10.54.13.0 - 10.54.13.255, are not permitted SSH
+  C:
+  - type: paragraph
+    text: The old source matched the visitor lounge addresses as well as the workstations
+  D:
+  - type: paragraph
+    text: The workstations requiring SSH span the 256 addresses that a /24 block covers
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: 'B explains why a wider block such as 10.54.12.0/23 would be wrong, but not why the source must
+    reach every workstation address; D gives both edges of the requirement: the /24 holds exactly the
+    addresses that require SSH.'
+option_evidence:
+  A: 'Defeated: this justifies the port, which the stem says was kept; it says nothing about the source.'
+  B: 'Defeated: excluding the adjacent 10.54.13.0 block rules out a wider source but does not show that
+    the /24 covers every required client.'
+  C: 'Defeated: this shows that ALL was too broad, but any narrower source would remove the lounge; it
+    does not pick out 10.54.12.0/24.'
+  D: 'Supported: the table gives the mapping workstations 10.54.12.0 - 10.54.12.255, and a /24 source
+    spans exactly those 256 addresses, admitting every required client and no other group.'
+misconception_tags: [port-justifies-source, exclusion-alone-justifies-range, too-broad-implies-exact]
+explanation:
+- type: paragraph
+  text: D is correct. Firewall requirements state which traffic, from which parties, is to be permitted.
+    In the course's rule notation, a /24 source spans the 256 addresses that share the first three octets,
+    here 10.54.12.0 to 10.54.12.255. The table puts every workstation that requires SSH in exactly that
+    range, so the /24 admits each required client and no group that is not permitted.
+- type: paragraph
+  text: C shows why ALL had to go, and B shows why a wider block would be wrong, but neither fixes the
+    source at this particular block. A concerns the port, which did not change.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: required-source-boundary
+  evidence_kind: config-setting
+  direction: inverse
+scenario: e4-cairnpath-ssh-source-limit
+artifacts: [code, table]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: application. Decision: justify the required source limit from the supplied address
+  ranges with the service fixed (3.4.D.1, 3.4.D.2). Rule order does not affect the answer; the code block
+  uses the course notation from 3.4.D.2.'

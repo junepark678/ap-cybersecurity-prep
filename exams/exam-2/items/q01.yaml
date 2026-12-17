@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-2-q01
+exam: exam-2
+number: 1
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.D
+ek: [3.4.D.3]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns: [Rule, Action, Direction, Protocol, Port, Source]
+    rows:
+    - ['1', Allow, Inbound, TCP, '443', ALL]
+    - ['2', Allow, Inbound, TCP, '22', 172.21.40.0/24]
+    - ['3', Allow, Inbound, TCP, '8883', 203.0.113.96/28]
+    - ['4', Allow, Inbound, UDP, '123', 172.21.0.0/16]
+    caption: Inbound rules on shed-edge at Dewbasket Orchards (first matching rule applies)
+stem:
+- type: paragraph
+  text: 'Each of rules 1-4 is a required exception: the public order site (rule 1), the pump vendor''s
+    SSH support (rule 2), the sensor service (rule 3) and time updates (rule 4). The administrator must
+    add the explicit final denial “Deny Inbound ALL ALL ALL” so that any other inbound traffic is refused.'
+- type: paragraph
+  text: Where should the administrator place the new rule?
+options:
+  A:
+  - type: paragraph
+    text: After rule 4, as the last rule in the list
+  B:
+  - type: paragraph
+    text: Before rule 1, as the first rule in the list
+  C:
+  - type: paragraph
+    text: Between rule 2 and rule 3 in the list
+  D:
+  - type: paragraph
+    text: Between rule 3 and rule 4 in the list
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Supported: placed after the four exceptions, the denial is reached by traffic that none of rules
+    1-4 matched, so every exception still applies first.'
+  B: 'Defeated: as the first rule the denial matches all inbound traffic before any exception is checked,
+    so rules 1-4 can no longer apply.'
+  C: 'Defeated: ahead of rules 3 and 4, the denial would match the sensor service and time traffic first
+    and block those required exceptions.'
+  D: 'Defeated: ahead of rule 4, the denial would match the time updates first and block that required
+    exception.'
+misconception_tags: [deny-first-is-safest, placement-order-irrelevant, partial-shadowing-overlooked]
+explanation:
+- type: paragraph
+  text: A is correct. Rules take effect in order, and the first matching rule decides. A broad denial
+    placed ahead of a specific allow overrides it, because the allow is never reached. Placing the denial
+    after rule 4 lets each required exception match first, and the denial then refuses whatever inbound
+    traffic is left.
+- type: paragraph
+  text: Before rule 1 the denial would block the public order site and every other exception. Between
+    rules 2 and 3 it would block the sensor service and time updates, and between rules 3 and 4 it would
+    block the time updates.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: explicit-final-denial
+  evidence_kind: table-row
+  direction: remedy
+scenario: e2-dewbasket-final-denial
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: place an explicit final denial so that every listed non-overlapping
+  exception stays usable (3.4.D.3). No rule trace or swap is asked; exceptions do not overlap, per the
+  README reservation separating Q01 from Q54.'

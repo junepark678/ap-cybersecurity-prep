@@ -1,0 +1,87 @@
+schema_version: 1
+id: exam-4-q19
+exam: exam-4
+number: 19
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.A
+ek: [3.4.A.2, 3.4.A.3]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns: [Packet, Source, Source port, Destination, Destination port, 'Belongs to a connection an
+        internal host opened?']
+    rows:
+    - ['1', 203.0.113.140, '443', 10.54.8.21, '50122', 'Yes, a reply to route-ws']
+    - ['2', 203.0.113.151, '443', 10.54.8.30, '50318', 'No']
+    - ['3', 203.0.113.144, '51004', 10.54.8.21, '22', 'No']
+    caption: Inbound TCP packets arriving at peak-edge, Spindlevale Camping
+stem:
+- type: paragraph
+  text: Spindlevale Camping is choosing between two firewalls for peak-edge.
+- type: list
+  style: unordered
+  items: ['Firewall P (stateless): allows inbound TCP whose source port is 443 and whose destination port
+      is 49152-65535, so that web replies reach staff laptops; denies other inbound traffic.', 'Firewall
+      Q (stateful): allows inbound traffic that belongs to a connection an internal host opened; denies
+      other inbound traffic.']
+- type: paragraph
+  text: Which statement correctly compares how the two firewalls would treat the packets in the table?
+options:
+  A:
+  - type: paragraph
+    text: 'Packet 1: P admits it, but Q blocks it'
+  B:
+  - type: paragraph
+    text: 'Packet 3: P blocks it, but Q admits it'
+  C:
+  - type: paragraph
+    text: 'Packet 2: P admits it, but Q blocks it'
+  D:
+  - type: paragraph
+    text: 'Packet 2: P blocks it, but Q admits it'
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: packet 1 matches P''s header rule and is a reply in a connection route-ws opened, so both
+    admit it.'
+  B: 'Defeated: packet 3 has source port 51004 and destination port 22, so P blocks it; nothing internal
+    opened the connection, so Q blocks it too.'
+  C: 'Supported: packet 2''s headers (source port 443, destination port 50318) satisfy P''s rule, but
+    no internal host opened the connection, so Q denies it.'
+  D: 'Defeated: this reverses the outcome; P judges headers only and admits packet 2, while Q blocks it
+    for lack of a connection.'
+misconception_tags: [stateless-tracks-connections, stateful-ignores-state, verdicts-reversed]
+explanation:
+- type: paragraph
+  text: C is correct. A stateless firewall looks only at header fields such as addresses, ports and protocol.
+    Packet 2 has source port 443 and a destination port in 49152-65535, so firewall P admits it as if
+    it were a web reply. A stateful firewall monitors connection state, and no internal host opened a
+    connection with 203.0.113.151, so firewall Q blocks the unrequested packet.
+- type: paragraph
+  text: Packet 1 is a genuine reply, so both firewalls admit it. Packet 3 fails P's port test and belongs
+    to no internal connection, so both firewalls block it. D states packet 2's outcomes the wrong way
+    round.
+difficulty: hard
+est_seconds: 105
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: return-traffic-treatment
+  evidence_kind: table-row
+  direction: consequence
+scenario: e4-spindlevale-reply-filtering
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: compare the verdicts of a header-only filter and a connection-state
+  filter on the same packets (3.4.A.2, 3.4.A.3). No TCP flags or handshake detail is needed.'

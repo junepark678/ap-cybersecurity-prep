@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-5-q46
+exam: exam-5
+number: 46
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek: [3.5.A.2, 3.5.A.3]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: '14:20:03 parcel-mon nids[302]: ALERT port scan of 10.55.12.0/24 (ports 1-1024) from 203.0.113.170;
+        analysts notified'
+    - n: 2
+      text: '14:20:03 fern-dock nips[77]: port scan of 10.55.12.0/24 from 203.0.113.170 matched; source
+        blocked; 380 packets dropped'
+    - n: 3
+      text: '14:20:40 fern-dock nips[77]: further packets from 203.0.113.170 dropped: 1,120'
+    caption: Records of one event at Bricklace Workshops. parcel-mon is a NIDS watching a copy of craft
+      classroom traffic; fern-dock is a NIPS inline at the internet link.
+stem:
+- type: paragraph
+  text: Which statement correctly compares what the two systems did in response to the scan?
+options:
+  A:
+  - type: paragraph
+    text: parcel-mon blocked the scan's source, and fern-dock notified the analysts
+  B:
+  - type: paragraph
+    text: Both systems blocked the source, which is why the scan appears in two records
+  C:
+  - type: paragraph
+    text: parcel-mon notified the analysts, and fern-dock blocked the scan's source
+  D:
+  - type: paragraph
+    text: Both systems notified the analysts, and neither one intervened against the scan
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: row 1 shows parcel-mon notifying analysts and row 2 shows fern-dock blocking; this swaps
+    them.'
+  B: 'Defeated: parcel-mon is a NIDS and row 1 records a notification only; the two records come from
+    two sensors seeing one event.'
+  C: 'Supported: row 1 is parcel-mon''s alert to analysts, and rows 2-3 record fern-dock blocking 203.0.113.170
+    and dropping its packets.'
+  D: 'Defeated: rows 2-3 record fern-dock blocking the source and dropping 1,500 packets in all, an intervention.'
+misconception_tags: [nids-blocks, duplicate-records-mean-two-blocks, drops-are-not-intervention]
+explanation:
+- type: paragraph
+  text: 'C is correct. A NIDS analyzes traffic and raises an alert but takes no countermeasure: row 1
+    shows parcel-mon notifying the analysts. A NIPS does the same analysis and can also act, for example
+    by blocking an IP address: rows 2 and 3 show fern-dock blocking 203.0.113.170 and dropping its packets.'
+- type: paragraph
+  text: A swaps the two roles. B treats both records as blocks, though parcel-mon only reported. D ignores
+    the drops recorded by fern-dock.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: sensor-and-blocker-events
+  evidence_kind: log-line
+  direction: consequence
+scenario: e5-bricklace-paired-sensor-records
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: attribute the notification to the NIDS and the intervention
+  to the NIPS from paired records of one event (3.5.A.2, 3.5.A.3).'

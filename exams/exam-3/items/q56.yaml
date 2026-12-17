@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-3-q56
+exam: exam-3
+number: 56
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.D
+ek: [3.5.D.2]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Whiteplume Acoustics can spend at most $20,000 on network detection in the first year, counting
+    both the purchase and the first year of running costs. It has these quotes:'
+- type: list
+  style: unordered
+  items: ['Signature-based: $6,000 to buy, $4,000 a year to run', 'Anomaly-based: $11,000 to buy (more
+      powerful hardware), $6,000 a year to run', 'Hybrid: $15,000 to buy, $9,000 a year to run']
+- type: paragraph
+  text: A manager proposes hybrid detection because its $15,000 purchase price is under the limit. Which
+    evaluation of the proposal is accurate?
+options:
+  A:
+  - type: paragraph
+    text: It fits, because the limit applies to the purchase price and hybrid's is $15,000
+  B:
+  - type: paragraph
+    text: It fits, because hybrid detection reuses signature hardware and so costs less to run
+  C:
+  - type: paragraph
+    text: It exceeds the limit, and signature-based detection is the one method that fits
+  D:
+  - type: paragraph
+    text: It exceeds the limit at $24,000; anomaly-based and signature-based detection fit
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: the stem''s limit counts the purchase and the first year of running costs, which bring
+    hybrid to $24,000.'
+  B: 'Defeated: the quotes show hybrid has the highest running cost ($9,000 a year), not a lower one.'
+  C: 'Defeated: anomaly-based costs $11,000 + $6,000 = $17,000 in the first year, within the $20,000 limit.'
+  D: 'Supported: hybrid totals $15,000 + $9,000 = $24,000, over the limit; anomaly-based ($17,000) and
+    signature-based ($10,000) are within it.'
+misconception_tags: [upfront-cost-only, hybrid-cheaper-by-sharing, anomaly-assumed-unaffordable]
+explanation:
+- type: paragraph
+  text: D is correct. Detection has to be affordable both to buy and to keep running. Over the first year,
+    signature-based detection costs $6,000 + $4,000 = $10,000, anomaly-based detection $11,000 + $6,000
+    = $17,000, and hybrid detection $15,000 + $9,000 = $24,000. Only the hybrid total exceeds $20,000,
+    matching the usual ranking in which hybrid costs the most because it combines both methods.
+- type: paragraph
+  text: A ignores running costs. B contradicts the quotes, which show hybrid costing the most to run.
+    C rules out anomaly-based detection even though its first-year total is within the limit.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: detector-budget-tradeoff
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: e3-whiteplume-detection-budget
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: evaluate a proposal against a first-year limit that counts purchase
+  and running costs; the quotes follow the 3.5.D.2 cost ranking. Option B is the longest.'

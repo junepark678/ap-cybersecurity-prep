@@ -1,0 +1,86 @@
+schema_version: 1
+id: exam-1-q11
+exam: exam-1
+number: 11
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek: [3.5.A.4]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: 07:58:12 src=loop-edge type=firewall allow TCP 203.0.113.86 to rail-gate port 443
+    - n: 2
+      text: 07:58:40 src=rail-gate type=app 41 failed sign-ins for user=railtech from 203.0.113.86
+    - n: 3
+      text: 07:59:05 src=rail-gate type=app sign-in succeeded for user=railtech from 203.0.113.86
+    - n: 4
+      text: '08:01:17 src=elm-watch type=nids alert: large outbound transfer from rail-gate to 203.0.113.86'
+    - n: 5
+      text: '08:01:30 src=siem rule=CR-7 ALERT: rows 1-4 share 203.0.113.86 within 4 min; case 2231 opened
+        for analyst'
+    caption: Records gathered by the SIEM at Elmloop Transit on 12 March
+stem:
+- type: paragraph
+  text: Elmloop Transit's SIEM collects records from the firewall loop-edge, the ticketing server rail-gate
+    and the NIDS elm-watch. Which statement explains how the SIEM revealed this possible intrusion?
+options:
+  A:
+  - type: paragraph
+    text: It blocked 203.0.113.86 at loop-edge as soon as the failed sign-ins began
+  B:
+  - type: paragraph
+    text: It confirmed the intrusion and closed case 2231 under the standard procedure
+  C:
+  - type: paragraph
+    text: It relied on the NIDS record in row 4, which by itself triggered rule CR-7
+  D:
+  - type: paragraph
+    text: It linked records from three devices and opened a case for an analyst
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: row 1 shows loop-edge allowing the traffic, and a SIEM raises alerts rather than blocking.'
+  B: 'Defeated: row 5 shows a case opened for an analyst; the analyst, not the SIEM, decides whether to
+    close or escalate.'
+  C: 'Defeated: row 5 says rule CR-7 matched rows 1-4 together, not the NIDS record alone.'
+  D: 'Supported: row 5 ties the firewall, application and NIDS records (rows 1-4) through one outside
+    address and opens a case for an analyst.'
+misconception_tags: [siem-blocks-traffic, siem-decides-outcome, single-source-alert]
+explanation:
+- type: paragraph
+  text: D is correct. A SIEM correlates records from many sources and looks for combinations of events
+    that could signal an intrusion. Row 5 shows rule CR-7 matching the firewall allow, the burst of failed
+    sign-ins, the successful sign-in and the NIDS transfer alert because all four involve 203.0.113.86
+    within four minutes. The SIEM then opens a case; an analyst investigates and decides, following the
+    standard operating procedures, whether to close it or escalate it.
+- type: paragraph
+  text: A is wrong because row 1 shows the traffic allowed and a SIEM does not block. B is wrong because
+    the tool does not decide the outcome; the analyst does. C is wrong because the rule fired on the combination
+    of rows 1-4, not on one device's record.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: multi-device-correlation
+  evidence_kind: log-line
+  direction: forward
+scenario: e1-elmloop-siem-correlation
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: explain how a SIEM reveals an attack by correlating records
+  across devices and handing the case to an analyst (3.5.A.4). Distinct from E2 Q11 (NIPS intervention),
+  E3 Q40 (locate NIDS record) and E5 Q46 (NIDS vs NIPS records).'

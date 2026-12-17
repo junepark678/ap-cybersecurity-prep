@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-4-q06
+exam: exam-4
+number: 6
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.D
+ek: [3.5.D.1]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Lowbell Ferry runs a signature-based detector and an anomaly-based detector side by side on its
+    riverside terminal network. On four days the team replays the same known attack samples, with the
+    same hardware and settings, and times how long each detector takes to raise its alert. On one of the
+    days the anomaly-based detector fell much further behind the signature-based detector than on the
+    other three.
+- type: paragraph
+  text: Which traffic condition on that day most likely explains the wider gap?
+options:
+  A:
+  - type: paragraph
+    text: A quiet overnight period with a handful of ticket bookings
+  B:
+  - type: paragraph
+    text: An ordinary weekday of steady terminal and booking traffic
+  C:
+  - type: paragraph
+    text: A holiday sailing day on which booking traffic tripled
+  D:
+  - type: paragraph
+    text: A maintenance day with the booking servers taken offline
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Ordinary steady traffic is the normal condition the other days already represent; it gives no reason
+    for the anomaly-based detector to fall further behind than usual, whereas tripled volume does.
+option_evidence:
+  A: 'Defeated: low traffic volume narrows rather than widens the speed difference between the methods.'
+  B: 'Defeated: ordinary steady traffic is the baseline condition and does not account for a wider gap
+    on one day.'
+  C: 'Supported: signature-based detection outpaces anomaly-based detection most noticeably on high-volume
+    networks, and tripled traffic is the high-volume case.'
+  D: 'Defeated: taking servers offline lowers traffic volume, which would not widen the gap.'
+misconception_tags: [volume-does-not-matter, low-volume-slows-detection, steady-traffic-is-cause]
+explanation:
+- type: paragraph
+  text: C is correct. Response can only be as fast as detection, and signature-based methods detect faster
+    than anomaly-based methods, most noticeably on high-volume networks. With the samples, hardware and
+    settings held the same, the day whose traffic tripled is the one that would widen the anomaly-based
+    detector's lag.
+- type: paragraph
+  text: A quiet night and a maintenance day both lower the traffic volume, which would not widen the gap.
+    An ordinary weekday is the usual condition, not a reason for a change.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: traffic-volume-behind-network-detection-lag
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: e4-lowbell-detection-lag
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: application. Decision: infer the traffic load that accounts for a wider detection-speed
+  gap with other conditions fixed (3.5.D.1). Distinct from Q10 (unfamiliar threats against resources)
+  and Q22 (false alarms).'

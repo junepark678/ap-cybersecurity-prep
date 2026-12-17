@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q11
+exam: exam-2
+number: 11
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek: [3.5.A.3]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Spiralfin Hatchery installs a network intrusion prevention system (NIPS) inline on the link between
+    its fish nursery network and the internet. The NIPS detects a burst of connection attempts against
+    many ports of the file server pond-fs, all from 203.0.113.100.
+- type: paragraph
+  text: Which response could the NIPS make here that a network intrusion detection system (NIDS) could
+    not?
+options:
+  A:
+  - type: paragraph
+    text: Record the burst and raise an alert for the analysts on duty
+  B:
+  - type: paragraph
+    text: Combine the burst with server and firewall logs to find related events
+  C:
+  - type: paragraph
+    text: Compare the burst against a baseline of normal nursery traffic
+  D:
+  - type: paragraph
+    text: Block further packets from 203.0.113.100 before they reach pond-fs
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: raising an alert is what both a NIDS and a NIPS do; it is not the difference asked for.'
+  B: 'Defeated: correlating records from several sources is the job of a SIEM, not something a NIPS adds
+    over a NIDS.'
+  C: 'Defeated: comparison with a baseline is an anomaly-based detection method that either system could
+    use; it is not an intervention.'
+  D: 'Supported: a NIPS sits inline and can halt an attack by blocking the attacking IP address, which
+    a NIDS, limited to reporting, cannot do.'
+misconception_tags: [alerting-is-prevention, nips-is-siem, detection-method-vs-response]
+explanation:
+- type: paragraph
+  text: D is correct. A NIPS performs the same analysis as a NIDS but can also act against the attack,
+    for example by blocking particular IP addresses, closing ports or rejecting protocols. Blocking 203.0.113.100
+    stops the scan from reaching pond-fs. A NIDS can only raise an alert.
+- type: paragraph
+  text: A is something both systems do. B describes a SIEM's correlation across sources. C is a way of
+    detecting suspicious traffic, not an action taken against it.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: inline-automatic-blocking
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: e2-spiralfin-inline-prevention
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: explain the intervention an inline NIPS can make that a NIDS
+  cannot (3.5.A.3). Distinct from E3 Q40 and E5 Q46, which read sensor records.'

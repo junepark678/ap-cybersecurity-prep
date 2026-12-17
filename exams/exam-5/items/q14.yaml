@@ -1,0 +1,92 @@
+schema_version: 1
+id: exam-5-q14
+exam: exam-5
+number: 14
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.D
+ek: [3.5.D.1, 3.5.D.3]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns: [Segment, Detection method, Traffic volume, Alerts per day, Real attacks per month, Threats
+        seen this year]
+    rows:
+    - [Courier sorting hub, Anomaly-based, Very high; alerts lag several minutes at peak, '310', '1',
+      Known attack tools with published signatures]
+    - [Dispatch office, Anomaly-based, Moderate, '45', '1', Two previously unseen tools]
+    - [Payment processing, Hybrid, Low, '60', '2', Mixed; the company's most critical segment]
+    - [Driver tablets, Signature-based, Low, '3', '1', Known attack tools with published signatures]
+    caption: Detection at Rivermint Dispatch
+stem:
+- type: paragraph
+  text: Rivermint Dispatch's analysts are showing alert fatigue, dismissing alerts without checking them.
+    The company can change the detection method on one segment this quarter. It wants the change that
+    most reduces alert workload without leaving a segment unable to detect the threats it faces.
+- type: paragraph
+  text: Which change should come first?
+options:
+  A:
+  - type: paragraph
+    text: Move the courier sorting hub from anomaly-based to signature-based detection
+  B:
+  - type: paragraph
+    text: Move the dispatch office from anomaly-based to signature-based detection
+  C:
+  - type: paragraph
+    text: Move payment processing from hybrid to anomaly-based detection
+  D:
+  - type: paragraph
+    text: Move the driver tablet segment from signature-based to anomaly-based detection
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Switching the dispatch office would also cut false positives, but it removes far fewer alerts (45
+    a day against 310), and the office has faced previously unseen tools that signature-based detection
+    cannot flag.
+option_evidence:
+  A: 'Supported: the hub produces 310 alerts a day for 1 real attack a month, its threats have published
+    signatures, and signature-based detection both raises almost no false alarms and runs faster at very
+    high volume.'
+  B: 'Defeated: the office''s previously unseen tools would have no signatures, and its 45 alerts a day
+    are a much smaller share of the workload.'
+  C: 'Defeated: payment processing is the most critical segment, and anomaly-based detection would still
+    raise many false alerts.'
+  D: 'Defeated: moving from signature-based to anomaly-based detection raises more false alarms, adding
+    workload.'
+misconception_tags: [smallest-segment-first, drop-hybrid-for-workload, anomaly-reduces-alerts]
+explanation:
+- type: paragraph
+  text: A is correct. Signature-based detection almost never raises a false alarm, while anomaly-based
+    detection raises noticeably more, and each false alarm costs investigation time and feeds alert fatigue.
+    The sorting hub generates 310 alerts a day for about one real attack a month, and its threats have
+    published signatures. Signature-based detection is also faster on high-volume networks, which addresses
+    the hub's lag at peak.
+- type: paragraph
+  text: B removes fewer alerts and would leave the office blind to the previously unseen tools it has
+    faced. C weakens the company's most critical segment. D would add false alerts rather than remove
+    them.
+difficulty: hard
+est_seconds: 105
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: alert-workload-reduction
+  evidence_kind: table-row
+  direction: remedy
+scenario: e5-rivermint-alert-workload
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: prioritize the one method change that most reduces alert workload
+  while keeping detection adequate, weighing false-positive rates and speed at volume (3.5.D.1, 3.5.D.3).
+  Distinct from Q51 (why a local detector cannot run) and Q54 (endpoint intervention).'

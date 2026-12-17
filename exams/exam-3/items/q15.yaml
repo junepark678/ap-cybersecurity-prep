@@ -1,0 +1,83 @@
+schema_version: 1
+id: exam-3-q15
+exam: exam-3
+number: 15
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek: [3.4.B.3]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    columns: [Rule, Action, Direction, Protocol, Port, Source]
+    rows:
+    - ['1', Allow, Inbound, TCP, '443', 172.22.40.0 - 172.22.40.127]
+    - ['2', Deny, Inbound, TCP, '443', 172.22.40.128 - 172.22.40.255]
+    - ['3', Allow, Inbound, TCP, '443', 172.22.41.0/24]
+    - ['4', Deny, Inbound, TCP, '443', 203.0.113.112 - 203.0.113.119]
+    - ['5', Allow, Inbound, TCP, '443', 203.0.113.120 - 203.0.113.127]
+    caption: Inbound rules protecting frame-nas (10.53.6.10) at Glassmoth Editions
+stem:
+- type: paragraph
+  text: Glassmoth Editions' partners upload manuscripts to the file server frame-nas (10.53.6.10) over
+    TCP port 443. Every rule in the table applies only to traffic to that server. The editorial office's
+    daily summary reports one inbound TCP port 443 connection to 10.53.6.10 that was denied, but the summary
+    does not keep source addresses.
+- type: paragraph
+  text: Which connection could have produced the denial?
+options:
+  A:
+  - type: paragraph
+    text: Inbound TCP port 443 from 172.22.40.128 to 10.53.6.10
+  B:
+  - type: paragraph
+    text: Inbound TCP port 443 from 172.22.40.127 to 10.53.6.10
+  C:
+  - type: paragraph
+    text: Inbound TCP port 443 from 203.0.113.120 to 10.53.6.10
+  D:
+  - type: paragraph
+    text: Inbound TCP port 443 from 172.22.41.200 to 10.53.6.10
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Supported: 172.22.40.128 is the first address of rule 2''s range, which denies it.'
+  B: 'Defeated: 172.22.40.127 is the last address of rule 1''s range, which allows it.'
+  C: 'Defeated: 203.0.113.120 is the first address of rule 5''s allowed range, one past the end of rule
+    4''s denied range.'
+  D: 'Defeated: 172.22.41.200 is inside 172.22.41.0/24, which rule 3 allows.'
+misconception_tags: [range-boundary-off-by-one, adjacent-block-misread, slash-24-scope-misread]
+explanation:
+- type: paragraph
+  text: A is correct. Direction, protocol, port and destination are the same in every rule and every candidate,
+    so only the source address decides which rule matches and therefore which action applies. 172.22.40.128
+    is the first address of rule 2's range, and rule 2's action is deny.
+- type: paragraph
+  text: 172.22.40.127 is the last address of rule 1's allowed range. 203.0.113.120 is the first address
+    after rule 4's denied range ends at .119, so rule 5 allows it. 172.22.41.200 falls in 172.22.41.0/24
+    (172.22.41.0 to 172.22.41.255), which rule 3 allows.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: source-address-and-action-match
+  evidence_kind: table-row
+  direction: inverse
+scenario: e3-glassmoth-upload-denial
+artifacts: [table]
+verification:
+  kind: computed
+  hook: firewall.packet-denied
+bank: exam
+review_note: 'demand: application. Decision: work back from a recorded deny verdict to the one candidate
+  source whose rule''s action is deny, using disjoint explicit ranges with boundary cases (3.4.B.3). Direction,
+  service, protocol and destination are held constant, per the README reservation for E3 Q15. The verdict
+  summary sits in the stem so that the exhibit stays a rule table.'

@@ -1,0 +1,91 @@
+schema_version: 1
+id: exam-1-q45
+exam: exam-1
+number: 45
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek: [3.5.C.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: paragraph
+    text: 'Confirmed incident finding: an intruder controlled the file server bindery-nas from 2 May until
+      the server was rebuilt on 13 May. The rebuilt server returned to normal production on 14 May at
+      08:00.'
+  - type: table
+    columns: [Capture, Dates, Average flows per hour, Hour-to-hour variation, Operations]
+    rows:
+    - ['1', 28 Apr - 4 May, '2,140', within 4%, normal production]
+    - ['2', 7 May - 13 May, '2,110', within 4%, normal production]
+    - ['3', 15 May - 21 May, '2,150', within 3%, normal production]
+    - ['4', 22 May - 28 May, '610', within 4%, annual shutdown; foil stamping room idle]
+    caption: Network captures at Cloudspur Bindery
+stem:
+- type: paragraph
+  text: Cloudspur Bindery will run anomaly-based detection on its network during normal production, alerting
+    when traffic falls outside a 5% tolerance of the baseline. Which capture should the bindery use as
+    the baseline?
+options:
+  A:
+  - type: paragraph
+    text: Capture 1, since it was recorded earliest and reflects the network before later changes
+  B:
+  - type: paragraph
+    text: Capture 3, since it reflects normal production after the server's recovery was complete
+  C:
+  - type: paragraph
+    text: Capture 2, since it includes the rebuild and so shows the network in its repaired state
+  D:
+  - type: paragraph
+    text: Capture 4, since it was taken last and lies entirely after the intrusion had ended
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Capture 4 is clean, but it was taken during the annual shutdown at about 610 flows per hour, so
+    normal production at about 2,100 flows per hour would fall far outside the 5% tolerance and the expected
+    volumes would be wrong.
+option_evidence:
+  A: 'Defeated: the finding places the intruder on bindery-nas from 2 May, inside capture 1''s dates (28
+    Apr - 4 May).'
+  B: 'Supported: 15-21 May is after the 14 May return to production, so the capture is clean throughout
+    and shows normal production volumes.'
+  C: 'Defeated: capture 2 (7-13 May) overlaps the period of control that ended with the rebuild on 13
+    May.'
+  D: 'Defeated: capture 4 is clean but records the shutdown (610 flows per hour), not the normal production
+    the detector will watch.'
+misconception_tags: [earliest-is-clean, recovery-period-is-normal, clean-means-representative]
+explanation:
+- type: paragraph
+  text: B is correct. An anomaly-based baseline must record normal activity while the systems are known
+    to be uncompromised, so that the expected types and volumes of data are right. Capture 3 starts after
+    bindery-nas returned to normal production on 14 May, and it shows the production traffic the detector
+    will compare against.
+- type: paragraph
+  text: All four captures are equally steady, so steadiness cannot decide. Capture 1 already contains
+    the intruder's traffic from 2 May, and capture 2 contains it until the rebuild. Capture 4 is clean,
+    but it records the shutdown, so normal production would fall outside the 5% tolerance and trigger
+    constant alerts.
+difficulty: hard
+est_seconds: 110
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: clean-traffic-baseline
+  evidence_kind: table-row
+  direction: remedy
+scenario: e1-cloudspur-baseline-selection
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: select a baseline capture that is clean throughout and representative,
+  comparing capture dates with confirmed compromise and recovery dates (3.5.C.2). Distinct from E5 Q28
+  (steadiness of known-clean intervals for a tolerance).'

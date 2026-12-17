@@ -1,0 +1,88 @@
+schema_version: 1
+id: exam-2-q56
+exam: exam-2
+number: 56
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.B
+ek: [3.5.B.1, 3.5.B.2]
+skill_category: 3
+skill: 3.A
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: '2026-06-02 00:00:00 triage: window opened; sources: 1,840 sensors and user devices'
+    - n: 2
+      text: '2026-06-02 23:59:59 triage: entries reviewed: 16,200,000'
+    - n: 3
+      text: '2026-06-02 23:59:59 triage: entries labeled normal: 16,199,958'
+    - n: 4
+      text: '2026-06-02 23:59:59 triage: entries labeled malicious: 42; queued for analysts'
+    - n: 5
+      text: '2026-06-02 23:59:59 triage: analysts on shift: 3'
+    caption: Daily summary from the AI triage tool at Spiralfin Hatchery
+stem:
+- type: paragraph
+  text: Spiralfin Hatchery's firewalls, intrusion detection sensors and staff devices send their logs
+    to an AI triage tool. Which statement explains why the hatchery depends on this tool?
+options:
+  A:
+  - type: paragraph
+    text: Three analysts could not read 16.2 million entries a day, so the tool labels each and queues
+      the 42 flagged
+  B:
+  - type: paragraph
+    text: The tool blocks the sources of the 42 flagged entries, so the analysts on shift no longer need
+      to respond to them
+  C:
+  - type: paragraph
+    text: The tool's labels are certain, so the 42 flagged entries are confirmed attacks that need no
+      further checking
+  D:
+  - type: paragraph
+    text: The tool collects traffic itself, so the hatchery no longer needs logs from its firewalls and
+      sensors
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Supported: rows 2-5 show 16.2 million entries a day against three analysts, and the tool labels
+    every entry normal or malicious and queues the 42 malicious ones.'
+  B: 'Defeated: row 4 says the flagged entries are queued for analysts; nothing records any blocking.'
+  C: 'Defeated: the tool''s output is a label for analysts to review (row 4), not a confirmation, and
+    detection models work with probabilities.'
+  D: 'Defeated: the stem says the firewalls, sensors and devices send their logs to the tool; it analyzes
+    their records rather than replacing them.'
+misconception_tags: [ai-tool-blocks-attacks, ai-label-is-certain, ai-replaces-sensors]
+explanation:
+- type: paragraph
+  text: 'A is correct. A network records far more log entries than a team of analysts could process: here
+    16.2 million in one day against three analysts. The AI tool reviews that volume and labels each pattern
+    as malicious or normal, so the analysts need to look at only the 42 entries it flags.'
+- type: paragraph
+  text: 'B gives the tool a prevention role it does not have; row 4 sends the flagged entries to analysts.
+    C treats a model''s label as proof. D reverses the data flow: the tool depends on the logs from firewalls,
+    sensors and user devices.'
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: high-volume-event-sorting
+  evidence_kind: alert-detail
+  direction: forward
+scenario: e2-spiralfin-ai-triage-volume
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: explain from the AI tool''s output why automated labeling
+  is needed at this log volume (3.5.B.1, 3.5.B.2). Output-review: the student judges what the summary
+  shows.'

@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-2-q60
+exam: exam-2
+number: 60
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.C
+ek: [3.4.C.3]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Dewbasket Orchards'' internal network reaches the internet in three places: the office''s fiber
+    link, a cellular modem in the ridge pump house that sends pump readings to the pump vendor, and a
+    satellite terminal in the barrel store used for card payments. Inside, the staff network and the guest
+    wireless network are separate segments. Today none of these places has a firewall.'
+- type: paragraph
+  text: The orchard wants a firewall wherever data enters or leaves the internal network on its way to
+    or from the internet. Which placement plan meets that requirement?
+options:
+  A:
+  - type: paragraph
+    text: Firewalls on the office fiber link, the staff network and the guest wireless network
+  B:
+  - type: paragraph
+    text: Firewalls on the office fiber link, the pump house modem and the guest wireless network
+  C:
+  - type: paragraph
+    text: Firewalls on the pump house modem, the satellite terminal and the staff network
+  D:
+  - type: paragraph
+    text: Firewalls on the office fiber link, the pump house modem and the satellite terminal
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: the pump house modem and the satellite terminal are internet connections left without
+    a firewall.'
+  B: 'Defeated: the satellite terminal in the barrel store remains an unfiltered internet connection.'
+  C: 'Defeated: the office fiber link, the main internet connection, remains unfiltered.'
+  D: 'Supported: the stem names exactly three places where the internal network meets the internet, and
+    this plan filters each of them.'
+misconception_tags: [main-link-only, internal-segments-are-boundaries, side-links-overlooked]
+explanation:
+- type: paragraph
+  text: 'D is correct. A firewall belongs at every point where data enters or leaves the internal network
+    on its way to or from the public internet. The orchard has three such points: the fiber link, the
+    pump house modem and the satellite terminal.'
+- type: paragraph
+  text: Firewalls between internal segments can be useful, but they do not filter traffic that leaves
+    through an unprotected connection. Each of the other plans leaves at least one of the three internet
+    connections unfiltered.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: all-internet-boundaries
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: e2-dewbasket-internet-boundaries
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: judgment. Decision: choose a set of firewall placements that covers each stated
+  internet boundary (3.4.C.3). Distinct from E5 Q12, which locates one uncovered outbound route on a diagram.'
