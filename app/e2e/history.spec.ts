@@ -151,7 +151,7 @@ for (const change of ['exam', 'hash']) {
   });
 }
 
-test('a delayed replacement event cannot redirect Results recovery or Return to Home', async ({ page, appUrl }) => {
+async function replaceBeforeNotification(page: Page, appUrl: string) {
   await page.addInitScript(key => {
     window.addEventListener('storage', event => { if (event.key === key) event.stopImmediatePropagation(); }, true);
   }, key);
@@ -171,6 +171,11 @@ test('a delayed replacement event cannot redirect Results recovery or Return to 
   // An unrelated event refreshes history while the original Results remain open.
   await importFile(other, finishedRecord({ id: 'another', name: 'Casey' }));
   await expect(page.locator('.Results__name')).toHaveText('Robin');
+  return replacement;
+}
+
+test('export confirmation survives discovery of a replacement while saving', async ({ page, appUrl }) => {
+  const replacement = await replaceBeforeNotification(page, appUrl);
   // The flush discovers the replacement after the confirmation opens.
   await page.locator('[data-criterion="A.a-r2"] input[value="not"]').evaluate(radio => {
     (radio as HTMLInputElement).click();
@@ -180,6 +185,14 @@ test('a delayed replacement event cannot redirect Results recovery or Return to 
   const file = await confirmDownload(page, 'Robin');
   expect(file.snapshot.attempt.studentName).toBe('Robin');
   expect(file.results).toEqual({ decisions: { 'A.a-r1': 1, 'A.a-r2': 0 } });
+  expect(await saved(page)).toBe(replacement);
+});
+
+test('a delayed replacement event cannot redirect Results recovery or Return to Home', async ({ page, appUrl }) => {
+  const replacement = await replaceBeforeNotification(page, appUrl);
+  const file = await download(page, /^Export,/, 'Robin');
+  expect(file.snapshot.attempt.studentName).toBe('Robin');
+  expect(file.results).toEqual({ decisions: { 'A.a-r1': 1 } });
   await page.evaluate(() => window.dispatchEvent(new Event('allow-writes')));
   await button(page, text.resultsHome).click();
   await expect(page.locator('.Home__title')).toBeFocused();
