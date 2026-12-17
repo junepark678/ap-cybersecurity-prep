@@ -633,6 +633,7 @@ test('the popover is a labelled dialog and the grid is keyboard-navigable', { ta
   await expect(u.reviewCell(22)).toBeFocused();
   await page.keyboard.press('Space');
   await expect(u.pill).toHaveText(`Question 22 of ${TOTAL}`);
+  await expect(u.pill).toBeFocused();
 });
 
 for (const viewport of LAYOUT_VIEWPORTS) {

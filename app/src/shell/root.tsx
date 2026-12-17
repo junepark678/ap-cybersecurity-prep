@@ -92,6 +92,15 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   const directions = useDirections(model?.section ?? null);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   const menu = useNavigatorState(Boolean(model?.position) && !directions.open);
+  // A review cell disappears on activation. Focus the newly mounted position
+  // button so keyboard users hear the destination and can reopen the grid.
+  const returningFromReview = useRef(false);
+  const questionButton = (button: HTMLButtonElement | null) => {
+    if (button && returningFromReview.current) {
+      returningFromReview.current = false;
+      button.focus();
+    }
+  };
   // Mount the live region empty before inserting a newly due warning.
   const [deferWarning, setDeferWarning] = useState(warningOnRestore);
   useEffect(() => { if (deferWarning) setDeferWarning(false); }, [deferWarning]);
@@ -111,12 +120,13 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
     : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
       navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close} /> : null}
-      controls={{ navigatorOpen: menu.open, onNavigator: menu.toggle, directionsOpen: directions.open, onDirections: directions.toggle,
+      controls={{ questionButton, navigatorOpen: menu.open, onNavigator: menu.toggle, directionsOpen: directions.open, onDirections: directions.toggle,
         onEndSection: ending.show }}
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
       modalOpen={ending.open && !directions.open} overlay={overlay}>
-      {visible.position ? <QuestionScreen questions={questions} /> : visible.section === 'I' ? <ReviewPage questions={questions} /> : null}
+      {visible.position ? <QuestionScreen questions={questions} /> : visible.section === 'I' ? <ReviewPage questions={questions}
+        onChoose={index => { returningFromReview.current = true; dispatch({ type: 'goToQuestion', index }); }} /> : null}
       {visible.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}>
         <p class="DirectionsLead__pending">{text.partsPending}</p>
       </DirectionsLead> : null}
