@@ -9,6 +9,7 @@ from apcy.verify.hooks import (  # noqa: F401
     access,
     addresses,
     alerts,
+    capacity,
     figures,
     firewall,
     hashes,
@@ -19,4 +20,5 @@ from apcy.verify.hooks import (  # noqa: F401
     permissions,
     policy,
     risk,
+    scans,
 )
