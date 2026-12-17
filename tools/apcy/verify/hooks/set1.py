@@ -37,7 +37,7 @@ def reviewed_misses(item: ParsedItem) -> list[bool]:
     ):
         raise ValueError("expected one consistent inclusive cutoff")
     cutoff = _percent(cutoffs[0])
-    missed, alerts, benign = set(), [], set()
+    missed, alerts, benign = {}, [], set()
     for event, _, score, raised, review in _rows(
         item, "Event|Controller observation|Model score|Alert raised|Staff review result"
     ):
@@ -48,7 +48,7 @@ def reviewed_misses(item: ParsedItem) -> list[bool]:
         if raised == "Yes":
             alerts.append(review)
         elif review == "Malicious":
-            missed.add(event)
+            missed[event] = _percent(score)
         if review == "Benign":
             benign.add(score)
 
@@ -73,14 +73,18 @@ def reviewed_misses(item: ParsedItem) -> list[bool]:
             r"below the cutoff and raised no alert\.",
             text,
         ):
-            answers.append(missed == {match[1]})
+            answers.append(missed.keys() == {match[1]})
         elif match := re.fullmatch(
             r"Yes\. Two confirmed attacks, (ev-\d+) and (ev-\d+), scored "
             r"below (\d+%) and raised no alert\.",
             text,
         ):
             value = _percent(match[3])
-            answers.append(len(missed) == 2 and missed == {match[1], match[2]} and value == cutoff)
+            answers.append(
+                len(missed) == 2
+                and missed.keys() == {match[1], match[2]}
+                and max(missed.values()) < value
+            )
         else:
             raise ValueError("unsupported assessment")
     return answers
@@ -185,6 +189,8 @@ def outbound_request(item: ParsedItem) -> list[bool]:
     columns = "Rule|Action|Direction|Protocol|Port|Source"
     rules = fw.parse_rule_table(tuple(columns.split("|")), _rows(item, columns))
     packets = [fw.parse_packet(option.text, whole=True) for option in item.options]
+    if any(p.protocol not in {"TCP", "UDP"} or p.port is None for p in packets):
+        raise ValueError("expected a TCP or UDP destination port on every packet")
     return [
         packet.direction == "outbound"
         and packet.source == address
@@ -221,10 +227,13 @@ def image_move(item: ParsedItem) -> list[bool]:
             valid = detail == ""
         if not valid:
             raise ValueError("invalid audit operation details")
-        if filename.lower().endswith((".png", ".jpg", ".jpeg", ".gif")):
-            images.add(filename)
-            if operation == "move":
-                actors.add(user)
+        if filename.lower().endswith(".csv"):
+            continue
+        if not filename.lower().endswith((".png", ".jpg", ".jpeg", ".gif")):
+            raise ValueError("unsupported audit file type")
+        images.add(filename)
+        if operation == "move":
+            actors.add(user)
     if len(images) != 1 or len(actors) != 1:
         raise ValueError("expected one image and one account moving it")
     if any(not re.fullmatch(r"[\w.-]+", option.text) for option in item.options):
