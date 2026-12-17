@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine, type Snapshot } from '../engine';
-import { createMemoryStorage, browserDependencies } from '../storage';
+import { attachStorage, createLocalStorage, createMemoryStorage, browserDependencies } from '../storage';
+import { local } from '../testing/local-storage';
 import { entryFor, readRepoJson } from '../content/test-support';
 import type { ExamDataLoader } from '../content/loader';
 import { FakeClock, practice } from '../testing/session-fixtures';
@@ -99,6 +100,29 @@ describe('reopening a stored sitting', () => {
     expect(opened.engine.getState().phase).toEqual({ kind: 'question', section: 'I', index: 7 });
     expect(store.read('changed')?.phase).toEqual(opened.engine.getState().phase);
     opened.dispose();
+  });
+
+  it.each(['break', 'Section II', 'finished'])('leaves the owner alone if it moves to %s while loading', async phase => {
+    const source = local();
+    const owner = harness();
+    const saves = attachStorage(owner.engine, createLocalStorage(source));
+    owner.start();
+    const store = createLocalStorage(source);
+    const loader = loaderOf();
+    const key = 'apcy:v1:attempt:test';
+    let saved: string | null = null;
+    loader.questions = async () => {
+      owner.end();
+      if (phase !== 'break') owner.send({ type: 'skipBreak' });
+      if (phase === 'finished') owner.end();
+      saved = source.getItem(key);
+      return full.pack;
+    };
+    expect(await openSitting([fullEntry], { store, loader, dependencies: () => owner.deps })).toBeNull();
+    expect(source.getItem(key)).toBe(saved);
+    saves.visibilityLost();
+    expect(owner.engine.getState().readOnly).toBe(false);
+    saves.dispose();
   });
 });
 

@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { local } from '../testing/local-storage';
 import { full, harness, mini } from '../testing/session-support';
-import { FakeClock, response, sessionFixtures } from '../testing/session-fixtures';
+import { FakeClock, practice, response, sessionFixtures } from '../testing/session-fixtures';
 import { attachStorage, createLocalStorage, probeLocalStorage } from './index';
 
 const key = 'apcy:v1:attempt:test';
@@ -27,7 +27,7 @@ it('rejects missing readback and failed cleanup before the first attempt', () =>
   expect(saves.list()).toEqual([]);
 });
 
-it.each(['json', 'newer', 'hash', 'missing exam', 'shape', 'revision'])(
+it.each(['json', 'newer', 'hash', 'missing exam', 'shape', 'revision', 'record id'])(
   'retains and lists a refused record (%s) even with a stale index', kind => {
     const source = local();
     const snapshot = sessionFixtures(full.pack).sectionI;
@@ -43,7 +43,8 @@ it.each(['json', 'newer', 'hash', 'missing exam', 'shape', 'revision'])(
     if (kind === 'newer') Object.assign(snapshot, { version: 2 });
     if (kind === 'shape') Object.assign(snapshot.attempt!.questions[1], { selected: 'X' });
     const raw = kind === 'json' ? '{' : JSON.stringify({
-      revision: kind === 'revision' ? -1 : 3, writerId: 'previous', snapshot
+      revision: kind === 'revision' ? -1 : 3, writerId: 'previous', snapshot,
+      ...(kind === 'record id' && { recordId: null })
     });
     const name = 'apcy:v1:attempt:demo';
     source.raw.set(name, raw);
@@ -121,6 +122,24 @@ it('reads a bare B0.5 record and upgrades only on a successful resume', () => {
   expect(saves.resume('demo')).toEqual({ ok: true });
   expect(JSON.parse(source.getItem(name)!)).toMatchObject({ revision: 1, snapshot: JSON.parse(raw) });
   expect(JSON.parse(saves.exportAttempt('demo')!).revision).toBeNull();
+});
+
+it('assigns an older envelope a stable local identity on its next save', () => {
+  const source = local();
+  const snapshot = sessionFixtures(full.pack).sectionI;
+  const name = 'apcy:v1:attempt:demo';
+  const raw = JSON.stringify({ revision: 3, writerId: 'previous', snapshot });
+  source.raw.set(name, raw);
+  const a = sitting(source);
+  expect(a.saves.read('demo')).toEqual(snapshot);
+  expect(source.getItem(name)).toBe(raw);
+  expect(a.saves.resume('demo')).toEqual({ ok: true });
+  const { recordId } = JSON.parse(source.getItem(name)!);
+  expect(recordId).toMatch(/^[a-f0-9]{32}$/);
+  const b = sitting(source);
+  expect(b.saves.resume('demo')).toEqual({ ok: true });
+  expect(JSON.parse(source.getItem(name)!)).toMatchObject({ recordId, revision: 5 });
+  expect(JSON.parse(b.saves.exportAttempt('demo')!)).not.toHaveProperty('recordId');
 });
 
 it.each(['failed exit', 'superseded edit'])('keeps a %s unordered across profiles, retries and writes', mode => {
@@ -249,6 +268,109 @@ it('leaves the first window read-only when takeover cannot claim a revision', ()
   expect(a.source.getItem(key)).toBe(before);
   expect(a.saves.continueHere().ok).toBe(true);
 });
+
+it('reconciles the owner’s last edit when a first resume crosses expiry and loses its claim', () => {
+  const owner = sitting();
+  owner.start();
+  const late = sitting(owner.source);
+  late.clock.advance(5_400_000);
+  const write = late.store.write;
+  late.store.write = (...args) => {
+    late.store.write = write;
+    owner.send({ type: 'selectOption', question: 1, option: 'C' });
+    owner.saves.flush();
+    return write(...args);
+  };
+  expect(late.saves.resume('test')).toEqual({ ok: false, reason: 'readOnly' });
+  expect(late.saves.exportConflicts('test')).toEqual([]);
+  late.clock.advance(-5_400_000);
+  expect(late.saves.continueHere()).toEqual({ ok: true });
+  expect(late.phase()).toEqual({ kind: 'break', ended: false });
+  expect(late.attempt().questions[1].selected).toBe('C');
+  expect(owner.store.read('test')).toEqual(late.engine.snapshot());
+});
+
+it('protects a retried start against a later deadline from the same intro', () => {
+  const a = sitting();
+  a.setup();
+  const intro = a.saves.exportAttempt('test')!;
+  a.source.setItem.mockImplementationOnce(quota);
+  a.send({ type: 'beginSection' });
+  expect(a.report).toHaveBeenLastCalledWith('failed');
+  a.saves.flush();
+  expect(a.report).toHaveBeenLastCalledWith('saved');
+  const b = sitting(a.source, a.clock);
+  expect(b.saves.reset('test')).toEqual({ ok: true });
+  expect(b.saves.importAttempt(intro).ok).toBe(true);
+  b.clock.advance(1);
+  expect(b.saves.resume('test')).toEqual({ ok: true });
+  b.send({ type: 'beginSection' });
+  const before = a.source.getItem(key);
+  a.saves.visibilityLost();
+  expect(a.saves.continueHere()).toEqual({ ok: false, reason: 'sectionLocked' });
+  expect(a.source.getItem(key)).toBe(before);
+});
+
+it('cannot reclaim more frozen time than the last observation of a saved running clock', () => {
+  const a = sitting();
+  a.start('I', { ...practice, clockOnExit: 'freezes' });
+  const b = sitting(a.source);
+  expect(b.saves.resume('test')).toEqual({ ok: true });
+  b.send({ type: 'exitToHome', confirmed: true });
+  const before = a.source.getItem(key);
+  a.advance(1);
+  a.saves.visibilityLost();
+  expect(a.saves.continueHere()).toEqual({ ok: false, reason: 'sectionLocked' });
+  expect(a.source.getItem(key)).toBe(before);
+});
+
+for (const mode of ['immediate', 'quota'] as const) {
+  it.each(['beginSection', 'skipBreak', 'resumeAfterBreak'] as const)(
+    'takes over the winning %s deadline when a competing start loses ownership (' + mode + ')', type => {
+      const a = sitting();
+      const section = type === 'beginSection' ? 'I' : 'II';
+      if (section === 'I') a.setup();
+      else {
+        a.start();
+        a.end();
+        if (type === 'resumeAfterBreak') a.advance(600_000);
+      }
+      if (mode === 'quota') {
+        a.source.setItem.mockImplementationOnce(quota);
+        a.send({ type });
+        expect(a.report).toHaveBeenLastCalledWith('failed');
+        a.clock.advance(1);
+      }
+      const b = sitting(a.source, a.clock);
+      expect(b.saves.resume('test')).toEqual({ ok: true });
+      b.send({ type });
+      if (section === 'I') b.send({ type: 'selectOption', question: 1, option: 'B' });
+      else b.send({ type: 'setResponse', part: 'B', doc: response('owner work') });
+      b.saves.flush();
+      const owner = a.source.getItem(key)!;
+      if (mode === 'quota') a.saves.flush();
+      else {
+        a.clock.advance(1);
+        a.send({ type });
+      }
+      expect(a.engine.getState().readOnly).toBe(true);
+      expect(a.source.getItem(key)).toBe(owner);
+      const provisional = a.attempt().sections[section].timer;
+      expect(provisional).not.toEqual(b.attempt().sections[section].timer);
+      expect(a.saves.continueHere()).toEqual({ ok: true });
+      expect(a.attempt().sections[section].timer).toEqual(b.attempt().sections[section].timer);
+      expect(a.attempt().lastObservedNow).toBe(a.clock.now());
+      expect(a.attempt().questions).toEqual(b.attempt().questions);
+      expect(a.attempt().responses).toEqual(b.attempt().responses);
+      expect(a.saves.continueHere()).toEqual({ ok: false, reason: 'wrongPhase' });
+      expect(JSON.parse(a.source.getItem(key)!)).toMatchObject({
+        revision: JSON.parse(owner).revision + 1, snapshot: a.engine.snapshot()
+      });
+      const copies = a.saves.exportConflicts('test');
+      expect(copies).toHaveLength(1);
+      expect(JSON.parse(copies[0]).snapshot.attempt.sections[section].timer).toEqual(provisional);
+    });
+}
 
 it('does not replay a failed stale write over a finished and scored sitting', () => {
   const a = sitting();
@@ -474,6 +596,52 @@ it.each(['I', 'II'] as const)('locks the owner’s work when a superseded exit c
   expect(a.attempt().responses).toEqual(b.attempt().responses);
   expect(a.store.read('test')).toEqual(a.engine.snapshot());
 });
+
+for (const mode of ['immediate', 'retry'] as const) {
+  it.each(['I', 'II'] as const)(
+    'keeps the saved %s expiry on exit across a failed import and remote rollback (' + mode + ')', section => {
+      const a = sitting();
+      a.start(section);
+      const earlier = a.saves.exportAttempt('test')!;
+      if (section === 'I') a.send({ type: 'selectOption', question: 1, option: 'D' });
+      else a.send({ type: 'setResponse', part: 'A', doc: response('last timely response') });
+      a.saves.flush();
+      a.clock.advance(a.attempt().sections[section].remainingSeconds! * 1000);
+      if (mode === 'retry') a.source.setItem.mockImplementationOnce(quota);
+      a.send({ type: 'exitToHome', confirmed: true });
+      if (mode === 'retry') {
+        expect(a.report).toHaveBeenLastCalledWith('failed');
+        a.send({ type: 'openSetup', examId: full.pack.exam });
+        a.send({ type: 'cancelSetup' });
+      }
+      expect(a.report).toHaveBeenLastCalledWith('saved');
+      expect(a.store.read('test')!.attempt!.sections[section].status).toBe('ended');
+
+      const newer = sitting();
+      expect(newer.saves.importAttempt(a.saves.exportAttempt('test')!).ok).toBe(true);
+      expect(newer.saves.resume('test')).toEqual({ ok: true });
+      if (section === 'I') newer.send({ type: 'skipBreak' });
+      else {
+        newer.send({ type: 'openResults', answers: full.answers });
+        newer.send({ type: 'scoreCriterion', criterion: 'A.a-r1', value: 1 });
+      }
+      newer.send({ type: 'exitToHome', confirmed: true });
+      const prompt = a.saves.importAttempt(newer.saves.exportAttempt('test')!);
+      if (!('replace' in prompt)) throw new Error('expected confirmation');
+      a.source.setItem.mockImplementationOnce(quota);
+      expect(prompt.replace()).toMatchObject({ ok: true, status: 'failed' });
+
+      const rival = sitting(a.source);
+      expect(rival.saves.reset('test')).toEqual({ ok: true });
+      expect(rival.saves.importAttempt(earlier).ok).toBe(true);
+      const before = a.source.getItem(key);
+      expect(a.saves.resume('test')).toEqual({ ok: false, reason: 'sectionLocked' });
+      expect(a.phase().kind).toBe('home');
+      expect(JSON.parse(a.saves.exportConflicts('test')[0]).snapshot).toEqual(newer.engine.snapshot());
+      a.saves.dispose();
+      expect(a.source.getItem(key)).toBe(before);
+    });
+}
 
 it.each(['prior lock', 'dismissal'])('still guards the %s recorded before a superseded exit at expiry', change => {
   const a = sitting();

@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { local } from '../testing/local-storage';
 import { full, harness } from '../testing/session-support';
 import { practice, response } from '../testing/session-fixtures';
@@ -209,6 +209,36 @@ it('never confirms across reset and reimport with a matching writer and revision
   expect(saves.read('test')).toEqual(incoming.snapshot);
 });
 
+it.each(['before confirmation', 'during write'])('rejects an identical reimport %s before storage events arrive', when => {
+  const h = example();
+  h.end();
+  const source = local();
+  const owner = attachStorage(harness().engine, createLocalStorage(source));
+  const store = createLocalStorage(source);
+  const other = attachStorage(harness().engine, store);
+  const key = 'apcy:v1:attempt:test';
+  expect(owner.importAttempt(h.json).ok).toBe(true);
+  const original = JSON.parse(source.getItem(key)!);
+  const prompt = other.importAttempt(h.saves.exportAttempt('test')!);
+  if (!('replace' in prompt)) throw new Error('expected confirmation');
+
+  function reimport() {
+    expect(owner.reset('test')).toEqual({ ok: true });
+    expect(owner.importAttempt(h.json).ok).toBe(true);
+  }
+  const write = store.write;
+  const writes = vi.spyOn(store, 'write');
+  if (when === 'before confirmation') reimport();
+  else writes.mockImplementationOnce((...args) => { reimport(); return write(...args); });
+  expect(prompt.replace()).toEqual({ ok: false, message: 'attemptConflict' });
+  expect(writes).toHaveBeenCalledTimes(when === 'before confirmation' ? 0 : 1);
+  const current = JSON.parse(source.getItem(key)!);
+  expect(current.recordId).toMatch(/^[a-f0-9]{32}$/);
+  expect(current.recordId).not.toBe(original.recordId);
+  expect(current).toEqual({ ...original, recordId: current.recordId });
+  expect(owner.exportAttempt('test')).toBe(h.json);
+});
+
 it.each(['reset', 'delayed', 'clear', 'unrelated'])('handles a %s storage event during confirmation', event => {
   const h = example();
   h.end();
@@ -216,7 +246,7 @@ it.each(['reset', 'delayed', 'clear', 'unrelated'])('handles a %s storage event 
   const owner = attachStorage(harness().engine, createLocalStorage(source));
   expect(owner.importAttempt(h.json).ok).toBe(true);
   const key = 'apcy:v1:attempt:test';
-  const original = source.getItem(key);
+  const original = source.getItem(key)!;
   const store = createLocalStorage(source);
   let notify: (id: string | null) => void;
   store.watch = listener => { notify = listener; return () => {}; };
@@ -231,8 +261,9 @@ it.each(['reset', 'delayed', 'clear', 'unrelated'])('handles a %s storage event 
   }
   expect(owner.reset('test').ok).toBe(true);
   if (event === 'reset') notify!('test');
-  expect(owner.importAttempt(h.json).ok).toBe(true);
-  expect(source.getItem(key)).toBe(original);
+  // Simulate a literal restoration of the key outside the adapter. Even
+  // when no fresh identity was generated, the event must void consent.
+  source.raw.set(key, original);
   notify!(event === 'clear' ? null : 'test');
   expect(prompt.replace()).toEqual({ ok: false, message: 'attemptConflict' });
   expect(source.getItem(key)).toBe(original);

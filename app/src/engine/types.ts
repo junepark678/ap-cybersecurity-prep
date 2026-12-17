@@ -71,7 +71,9 @@ export interface Engine {
   snapshot(): Snapshot;
   inspectSnapshot(value: unknown, source?: 'import'): SnapshotCheck;
   canReplace(previous: AttemptSnapshot | null, next: AttemptSnapshot): boolean;
-  restore(snapshot: unknown, source?: 'owner'): Result;
+  /** Storage binding only. Acknowledge the exact snapshot accepted by the store. */
+  recordSaved(snapshot: AttemptSnapshot): void;
+  restore(snapshot: unknown, source?: 'stored' | 'owner'): Result;
 }
 
 export interface Dependencies {

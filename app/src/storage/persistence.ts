@@ -21,6 +21,7 @@ interface Pending {
   importedRevision?: number | null;
   edited?: boolean;
 }
+type Eligible = (snapshot: AttemptSnapshot) => boolean;
 
 /** One binding per engine. Idle ticks update the clock without writing. */
 export function attachStorage(engine: Engine, store: AttemptStore, report?: (status: SaveStatus) => void,
@@ -86,12 +87,12 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     try { outcome = store.write(pending.snapshot, pending.base, revision); }
     catch { outcome = { ok: false, error: 'failed' }; }
     if (outcome.ok) {
+      engine.recordSaved(pending.snapshot);
       failed.delete(id);
       unresolvedConflicts.delete(id);
       return 'saved';
     }
-    // Revoke a failed claim inside the restore notification, before the
-    // engine accepts the proposed locks as this window's own progress.
+    // Revoke a failed claim before the restore notification returns.
     if (outcome.error === 'superseded' || (opening?.id === id && opening.takeover)) {
       supersede(id);
       return 'superseded';
@@ -157,8 +158,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
   }
   const visibility = () => document.hidden ? visibilityLost() : observe();
   const unwatch = store.watch?.(id => {
-    // Another window can reset and reimport identical bytes before either
-    // event arrives. Invalidate consent even if the live read still matches.
+    // Invalidate consent for a reported change even on legacy records.
     if (id === null) confirmations.clear();
     else confirmations.delete(id);
     checkOwner(id);
@@ -177,19 +177,23 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     return current.status === 'ready' ? validate(engine, current.snapshot) : { status: 'unreadable' };
   }
 
-  function open(id: string, takeover: boolean): Result {
+  function open(id: string, takeover: boolean, eligible?: Eligible): Result {
     const pending = failed.get(id);
-    if (!takeover && pending && !store.changed(id, pending.base)) return engine.restore(pending.snapshot);
+    if (!takeover && pending && !store.changed(id, pending.base)) {
+      if (eligible && !eligible(pending.snapshot)) return { ok: false, reason: 'wrongPhase' };
+      return engine.restore(pending.snapshot);
+    }
     if (pending) supersede(id);
     const current = store.inspect(id);
     if (current.status !== 'ready') return { ok: false, reason: 'invalidPayload' };
     const checked = validate(engine, current.snapshot);
     if (checked.status !== 'ready') return { ok: false, reason: 'invalidPayload' };
+    if (eligible && !eligible(checked.snapshot)) return { ok: false, reason: 'wrongPhase' };
     // The synchronous restore event forces a write against exactly this read.
     opening = { id, stamp: current.stamp, takeover };
     try {
       const result = takeover ? engine.dispatch({ type: 'continueHere', snapshot: checked.snapshot }) :
-        engine.restore(checked.snapshot, unresolvedConflicts.has(id) ? 'owner' : undefined);
+        engine.restore(checked.snapshot, unresolvedConflicts.has(id) ? 'owner' : 'stored');
       return result.ok && engine.getState().readOnly ? { ok: false, reason: 'readOnly' } : result;
     } finally { opening = undefined; }
   }
@@ -241,7 +245,9 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
       // import by this same writer. Pin the original bytes through write().
       const fresh = store.inspect(id);
       if (confirmations.get(id) !== generation || fresh.status !== current.status ||
-          (fresh.status === 'ready' && fresh.stamp.raw !== base?.raw)) return refused('attemptConflict');
+          (fresh.status === 'ready' && (fresh.stamp.recordId !== base?.recordId || fresh.stamp.raw !== base?.raw))) {
+        return refused('attemptConflict');
+      }
       const rechecked = parseAttempt(engine, json);
       if (!rechecked.ok) return rechecked;
       return check(fresh) ?? commit();
@@ -283,7 +289,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     entries: () => list().map(id => ({
       id, status: inspect(id).status, ...(conflicts.has(id) && { conflicts: conflicts.get(id)!.length })
     })),
-    resume: (id: string) => open(id, false),
+    resume: (id: string, eligible?: Eligible) => open(id, false, eligible),
     continueHere(): Result {
       const id = active();
       if (!id || !engine.getState().readOnly) return { ok: false, reason: 'wrongPhase' };

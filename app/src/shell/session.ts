@@ -60,8 +60,10 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   const questions = await loader.questions(chosen.entry);
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => (id === chosen.entry.id ? questions : undefined)));
   const storage = attachStorage(engine, store);
-  // The record may have changed while the question package was loading.
-  if (!storage.resume(chosen.record.attempt!.id).ok) {
+  // Check the exact revision we are about to claim. The owner may have
+  // left the frame while this window was loading the question package.
+  if (!storage.resume(chosen.record.attempt!.id, ({ phase, attempt }) =>
+    framed(phase) && attempt.examId === chosen.entry.id && attempt.examHash === chosen.entry.hash).ok) {
     storage.dispose();
     return null;
   }

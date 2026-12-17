@@ -1,4 +1,4 @@
-import type { Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, RejectReason, Result, Snapshot } from './types';
+import type { Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, RejectReason, Result, SavedAttempt, Snapshot } from './types';
 import { applyCommand } from './commands';
 import { regresses } from './progress';
 import { changePhase, reconcile, type Events } from './time';
@@ -42,7 +42,11 @@ type Source = Extract<EngineEvent, { type: 'commandRejected' }>['command'];
 export function createEngine(deps: Dependencies): Engine {
   const { clock, getQuestions } = deps;
   let state: EngineState = freeze({ phase: { kind: 'home' }, readOnly: false, attempt: null });
-  const latest = new Map<string, { attempt: Attempt; beforeExit?: Attempt }>();
+  // Local progress guards ordinary restores, including memory-only sittings.
+  // Only a validated storage read or accepted write establishes which locks
+  // and deadlines must also hold when yielding to another owner.
+  const latest = new Map<string, SavedAttempt>();
+  const checkpoints = new Map<string, SavedAttempt>();
   const listeners = new Set<(event: EngineEvent) => void>();
 
   function on<T extends EngineEvent['type']>(type: T, handler: (event: Extract<EngineEvent, { type: T }>) => void) {
@@ -54,14 +58,6 @@ export function createEngine(deps: Dependencies): Engine {
   }
 
   function publish(next: EngineState, events: Events, command: Source, reason?: RejectReason | void): Result {
-    // T18 still observes time. A lock first seen while yielding, or on
-    // a compulsory flush that immediately loses ownership, belongs to a
-    // stale draft. Only the owner's work may become the G17 baseline.
-    const tentative = command === 'continueHere' || (command === 'endSection' && !reason) ||
-      events.some(e => e.type === 'timeUp' || e.type === 'breakEnded');
-    // At home there is no open sitting to mark read-only. If exit itself
-    // locked the section, keep the prior guard for a superseded exit only.
-    const beforeExit = command === 'exitToHome' && !reason && tentative ? state.attempt! : undefined;
     if (events.length || state.readOnly !== next.readOnly || state.attempt?.lastObservedNow !== next.attempt?.lastObservedNow) {
       const flush = events.some(e => e.type === 'phaseChanged' || e.type === 'positionChanged');
       const durable = events.some(e => {
@@ -71,7 +67,7 @@ export function createEngine(deps: Dependencies): Engine {
           before?.fiveMinuteNoticeDismissed !== after?.fiveMinuteNoticeDismissed;
       });
       state = freeze(next);
-      if (state.attempt && !state.readOnly && !tentative) latest.set(state.attempt.id, { attempt: state.attempt });
+      if (state.attempt && !state.readOnly) latest.set(state.attempt.id, state.attempt);
       events.push({ type: 'changed', durable, flush });
     }
     if (reason) events.push({ type: 'commandRejected', command, reason });
@@ -79,32 +75,35 @@ export function createEngine(deps: Dependencies): Engine {
       freeze(event);
       for (const listener of [...listeners]) listener(event);
     }
-    if (tentative && !state.readOnly && state.attempt) latest.set(state.attempt.id, { attempt: state.attempt, beforeExit });
     return reason ? { ok: false, reason } : { ok: true };
   }
 
-  function load(value: unknown, command: 'restore' | 'continueHere', source?: 'owner'): Result {
+  function load(value: unknown, command: 'restore' | 'continueHere', source?: 'stored' | 'owner'): Result {
     const reject = (reason: RejectReason) => publish(state, [], command, reason);
     if (command === 'restore' && state.readOnly) return reject('readOnly');
     if (command === 'restore' ? state.phase.kind !== 'home' : !state.readOnly) return reject('wrongPhase');
     if (!validSnapshot(value, getQuestions)) return reject('invalidPayload');
     const { phase, attempt: saved } = copy(value);
     if (command === 'continueHere' && saved?.id !== state.attempt?.id) return reject('invalidPayload');
-    const known = saved && latest.get(saved.id);
-    const previous = source === 'owner' && command === 'restore' ? known?.beforeExit ?? known?.attempt : known?.attempt;
+    const known = saved ? latest.get(saved.id) : undefined;
+    const owner = source === 'owner';
+    const previous = owner && saved ? checkpoints.get(saved.id) ?? known : known;
     if (previous && saved) {
       if (previous.examId !== saved.examId || previous.examHash !== saved.examHash) return reject('invalidPayload');
-      if (regresses(previous, saved, source)) return reject('sectionLocked');
+      if (regresses(previous, saved, owner ? known : undefined)) return reject('sectionLocked');
     }
-    const attempt = saved && { ...saved, results: null };
     const events: Events = [];
     changePhase(events, state.phase, phase, 'restore');
     const now = clock.now();
     if (!validClock(now)) return reject('invalidPayload');
     // Apply the highest observation, including expiry during a failed
     // claim, to the owner's validated answers before accepting input.
-    const observed = source === 'owner' ? Math.max(now, known?.attempt.lastObservedNow ?? 0,
+    const observed = owner ? Math.max(now, known?.lastObservedNow ?? 0,
       command === 'continueHere' ? state.attempt!.lastObservedNow : 0) : now;
+    // A first resume can itself cross a deadline and lose its forced save.
+    // Keep the stored progress separate from the reconciled draft.
+    if (saved && source === 'stored') checkpoints.set(saved.id, freeze(saved));
+    const attempt = saved && draft({ ...saved, results: null });
     const current = attempt ? reconcile(attempt, phase, observed, events) : phase;
     return publish({ phase: current, attempt, readOnly: false }, events, command);
   }
@@ -137,6 +136,10 @@ export function createEngine(deps: Dependencies): Engine {
     dispatch, on, getState: () => state,
     subscribe: listener => on('changed', listener),
     restore: (value, source) => load(value, 'restore', source),
+    recordSaved({ attempt }) {
+      checkpoints.set(attempt.id, freeze(attempt));
+      latest.set(attempt.id, attempt);
+    },
     // Listing and file validation must not start clocks, publish, or open results.
     inspectSnapshot(value, source) {
       const a = (value as Partial<Snapshot> | null)?.attempt;
@@ -160,7 +163,7 @@ export function createEngine(deps: Dependencies): Engine {
       return { status: 'ready', snapshot: value };
     },
     canReplace(previous, next) {
-      const known = latest.get(next.attempt.id)?.attempt;
+      const known = latest.get(next.attempt.id);
       // Revision order alone cannot authorize changing locked work or
       // clearing a judgment. Those edits belong to scoreCriterion.
       return [previous?.attempt, known].every(old => !old || (!regresses(old, next.attempt) &&

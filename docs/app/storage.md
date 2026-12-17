@@ -29,6 +29,13 @@ snapshot or null. A failed save stays available by id across exit, setup
 and other sittings. `resume(id)` reads again and uses the engine's normal
 restore guards, clock high-water mark and deadline reconciliation. A
 successful restore forces a save. Check the save status separately.
+
+The shell can pass a predicate to `resume(id, eligible)`. It checks the
+validated snapshot that the restore will claim. While questions load,
+the owner can change position or leave the frame. The shell accepts a
+new Section I position and leaves phases it cannot display untouched.
+Expiry during reconciliation still forces a save.
+
 `reset(id)` removes only the chosen record, its pending retry, its local
 conflict copies and its index entry. Exit that attempt before resetting it.
 
@@ -48,11 +55,13 @@ the in-memory fallback. Use the binding for student actions.
 ## Records and recovery
 
 Each write replaces `apcy:v1:attempt:<id>` with one JSON object containing
-`revision` (a positive safe integer), `writerId` (random per window) and
-`snapshot` ([v1 fields](session.md#snapshot-v1)). Records whose order against
-portable files is unknown also carry `unordered: true`. The reader accepts a
-bare B0.5 snapshot at revision zero. Its next successful save writes the
-envelope with that marker.
+`revision` (a positive safe integer), `writerId` (random per window),
+`recordId` (random when the key is created) and `snapshot`
+([v1 fields](session.md#snapshot-v1)). Updates preserve the record id
+across writers. Envelopes without it receive one on their next save.
+Records whose order against portable files is unknown also carry
+`unordered: true`. The reader accepts a bare B0.5 snapshot at revision zero.
+Its next successful save writes the envelope with that marker.
 The [migration table](../../app/src/storage/snapshot.ts) has an identity
 entry for v1, the only supported snapshot version. Unknown versions are refused.
 
@@ -90,10 +99,10 @@ never fire. `dispose()` flushes and removes the listeners.
 
 ## Browser windows
 
-Every write uses the revision and writer of the record the window resumed
-or last saved. A new attempt expects an absent key. Listing, rereading and
-receiving events cannot advance that baseline. Before replacing a record
-the adapter compares the live revision and writer, checks for a finished
+Every write uses the record id, revision and writer that the window
+resumed or last saved. A new attempt expects an absent key. Listing,
+rereading and receiving events cannot advance that baseline. Before
+replacing a record the adapter compares all three fields, checks for a finished
 record, and checks the bytes again after serialization. It reads back its
 replacement. A stale retry cannot turn a finished attempt into an open one.
 A different writer at the same revision also invalidates the previous owner.
@@ -112,8 +121,12 @@ No retry, disposal or takeover merges a conflict copy into the owner's work.
 revision through the synchronous restore flush. An unsuccessful claim
 leaves the window read-only. Time observed while yielding or during a
 failed claim counts toward running deadlines on retry. A stale window
-cannot lock its own copy in place of the owner's last timely edit. This
-includes a confirmed early end whose immediate write lost ownership.
+cannot lock its own copy in place of the owner's last timely edit. The
+binding acknowledges each accepted snapshot, including a successful
+retry after leaving the sitting. The engine checks the owner's work
+against that checkpoint. A competing start or end whose write lost
+ownership cannot impose a different deadline or lock. A saved lock
+survives a later failed import and a reset in another window.
 Resume after a superseded exit uses the same clock comparison as takeover.
 If the stale window alone reached five minutes on a shared deadline, the
 engine reconciles the owner's running work at the highest observed time.
@@ -162,18 +175,20 @@ record keeps the file's revision when known. For an unordered file the
 local counter starts at one and advances on each successful save to
 coordinate windows. The marker survives retries, resume, edits and exit.
 Exports of that record keep a null revision and no duplicate file can
-replace it, regardless of its number. The file carries no writer id.
-Revisions order records under normal use,
-and provide no authentication or proof against deliberate file editing.
+replace it, regardless of its number. Exports omit `writerId` and `recordId`.
+Revisions order records under normal use and provide no authentication
+or proof against deliberate file editing.
 
 At home pass `await file.text()` from a user-selected file to
 `saves.importAttempt(json)`. A refusal supplies a `message` key for the
 text catalogue. On `attemptConfirm` ask the user, then invoke the returned
 `replace()` only on confirmation. Dismissal requires no call. Replacement
 rechecks the exact original record, pending copy, installed package,
-revision order and progress guards. A local reset or a storage event for
-that attempt invalidates outstanding confirmations, even if a reimport
-restores identical bytes before the event arrives. A storage clear
+revision order and progress guards. Reset and reimport generate a fresh
+record id even for the same file in the same window. The synchronous
+checks at confirmation and write detect this before storage events arrive.
+A local reset or a storage event for that attempt also invalidates
+outstanding confirmations. A storage clear
 invalidates all confirmations. A successful import returns
 `{ok: true, id, status}`. Inspect the status for memory-only imports.
 

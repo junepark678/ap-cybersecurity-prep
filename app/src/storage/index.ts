@@ -7,9 +7,9 @@ export { downloadAttempt } from './files';
 export type WriteOutcome = { ok: true } |
   { ok: false; error: 'quota' | 'unavailable' | 'failed' | 'superseded' };
 
-// A read that authorizes replacement also pins the exact bytes. A reset
-// followed by a fresh import in this window can reuse both stamp fields.
-export interface Stamp { revision: number; writerId: string; unordered?: true; raw?: string }
+// A reset followed by an identical import can reuse the writer and revision.
+// recordId identifies one lifetime of the key, independent of storage events.
+export interface Stamp { revision: number; writerId: string; recordId?: string; unordered?: true; raw?: string }
 type RecordRead = { status: 'ready'; stamp: Stamp; snapshot: Snapshot } |
   { status: 'missing' | 'unreadable' | 'unavailable' };
 
@@ -73,8 +73,12 @@ function decode(id: string, raw: string | null): RecordRead {
     const stamp: Stamp = legacy ? { revision: 0, writerId: '', unordered: true } :
       { revision: record.revision, writerId: record.writerId };
     if (record.unordered === true) stamp.unordered = true;
+    if (!legacy && 'recordId' in record) {
+      if (typeof record.recordId !== 'string' || !/^[a-f0-9]{32}$/.test(record.recordId)) return { status: 'unreadable' };
+      stamp.recordId = record.recordId;
+    }
     const snapshot = migrate(legacy ? record : record.snapshot);
-    if (snapshot?.attempt?.id === id && (legacy || (Object.keys(record).length === (stamp.unordered ? 4 : 3) &&
+    if (snapshot?.attempt?.id === id && (legacy || (Object.keys(record).length === Object.keys(stamp).length + 1 &&
         Number.isSafeInteger(stamp.revision) && stamp.revision > 0 &&
         typeof stamp.writerId === 'string' && stamp.writerId.length > 0))) {
       return { status: 'ready', stamp: { ...stamp, raw }, snapshot };
@@ -86,7 +90,7 @@ function decode(id: string, raw: string | null): RecordRead {
 function matches(current: RecordRead, expected: Stamp | null) {
   return expected === null ? current.status === 'missing' : current.status === 'ready' &&
     current.stamp.revision === expected.revision && current.stamp.writerId === expected.writerId &&
-    current.stamp.unordered === expected.unordered &&
+    current.stamp.recordId === expected.recordId && current.stamp.unordered === expected.unordered &&
     (expected.raw === undefined || current.stamp.raw === expected.raw);
 }
 
@@ -148,7 +152,7 @@ function records(storage: Local | null): AttemptStore {
       if (!Number.isSafeInteger(revision) || revision <= previousRevision) return { ok: false, error: 'failed' };
       // A local write counter cannot establish portable order for a
       // revisionless import or a legacy snapshot.
-      const stamp: Stamp = { revision, writerId };
+      const stamp: Stamp = { revision, writerId, recordId: base?.recordId ?? randomId() };
       if (importedRevision === null || base?.unordered) stamp.unordered = true;
       try {
         const raw = JSON.stringify({ ...stamp, snapshot });
