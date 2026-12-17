@@ -299,15 +299,42 @@ test('inspect only the app browser, relevant sockets and policy indicators witho
   });
 });
 
+// The native launcher performs its own handshake. Its preload runs without
+// the ready() callback provided by the simulated launcher.
+const nativePreload = `
+    if (process.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS !==
+        '--remote-debugging-address=127.0.0.1 --remote-debugging-port=0') process.exit(7);
+  ` + publishPort + servePage('publish(server.address().port);');
+
+test('the native preload serves a page without a simulated launcher', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'native preload '));
+  const marker = join(root, 'DevToolsActivePort');
+  const preload = join(root, 'fake.cjs');
+  writeFileSync(preload, nativePreload);
+  const child = spawn(process.execPath, ['--require', preload, '-e', ''], {
+    env: { ...process.env, MARKER: marker,
+      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-address=127.0.0.1 --remote-debugging-port=0' },
+  });
+  t.after(async () => {
+    if (child.exitCode === null && child.signalCode === null) {
+      const closed = once(child, 'close');
+      child.kill();
+      await closed;
+    }
+    rmSync(root, { recursive: true, force: true });
+  });
+  await t.waitFor(() => assert.match(readFileSync(marker, 'utf8'), /^\d+\r\n\/devtools\//), { timeout: 10_000 });
+  const port = Number(readFileSync(marker, 'utf8').split('\n')[0]);
+  const response = await fetch('http://127.0.0.1:' + port + '/json/list');
+  assert.deepEqual(await response.json(), [{ type: 'page', url: 'https://tauri.localhost/' }]);
+});
+
 test('Windows launches a real standard integrity child, rejects its Node listener and stops the tree', {
   skip: process.platform !== 'win32',
 }, async t => {
   const { launch, options, events, root, report } = fixture(t);
   const preload = join(root, 'fake.cjs');
-  writeFileSync(preload, `
-    if (process.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS !==
-        '--remote-debugging-address=127.0.0.1 --remote-debugging-port=0') process.exit(7);
-  ` + publishPort + webview);
+  writeFileSync(preload, nativePreload);
   options.env = { ...process.env, ...options.env, NODE_OPTIONS: '--require="' + preload.replaceAll('\\', '/') + '"' };
   options.startupMs = 15_000;
   delete options.spawnApp;
