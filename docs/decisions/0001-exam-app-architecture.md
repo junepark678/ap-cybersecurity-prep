@@ -77,7 +77,8 @@ File template, exactly:
 
 - The capability probe wraps the property access itself. `localStorage` can be `null`, can throw on access, or can throw on write.
 - Chromium gives all local files one shared storage area (spike). The app therefore touches only keys with its own prefix, never calls `clear()`, and treats two copies of the app in different folders as one app; the exam-hash check covers a mismatch.
-- Budget, in UTF-16 code units as stored: at most 400,000 per attempt record; at most 2,500,000 for all app records, about half the measured quota of 5.24 million. Above the total, the home screen advises exporting and deleting old attempts. Never truncate a response or silently delete an attempt to enforce a budget.
+- Budgets are warning thresholds, not limits, in UTF-16 code units as stored: 400,000 per attempt record and 2,500,000 for all app records, about half the measured quota of 5.24 million. Crossing either shows a notice advising export of completed attempts. Never truncate a response or silently delete an attempt to enforce a budget.
+- An oversized or failing write never loses an edit: the latest state stays in memory, the save indicator shows `failed`, export remains available, and the write is retried. A formatted-response stress case (20,000 characters alternating marks, the worst case for `ResponseDoc` size) is part of the B0.6 tests.
 - Caps that make the record budget hold: 20,000 characters per response part, 400 annotations per attempt, 250 characters per note. A1.9 may set a lower response limit.
 - Durable changes are coalesced to at most one ordinary write per 250 ms. Section transitions, exit, `pagehide` and visibility loss force a flush; current editor input is committed before a response locks or the screen changes.
 - Records carry monotonically increasing revisions and a per-window writer id; a superseded window becomes read-only (B0.6 owns the rule and documents any residual race).
@@ -94,6 +95,7 @@ File template, exactly:
 **Reason.** A deadline survives reload, sleep and timer throttling; a count of ticks survives none of them.
 
 - The shell owns the ticker (about every 250 ms) and calls the engine's `tick` command. The engine has no timers of its own.
+- `dispatch` reconciles elapsed time before applying any command: if a deadline has passed, the automatic transition is applied first and a later time-sensitive command (a response edit, selection, navigation or early-end confirmation) is rejected with `timeExpired`. Input that reached the engine before the deadline is kept; the editor flushes pending input on every keystroke batch so nothing typed before expiry is lost.
 - Nothing may count ticks. Playwright's `fastForward` fires a repeating timer once for the whole jump (spike).
 - `remainingSeconds = ceil(remainingMs / 1000)`, never below zero. Time is up when `remainingMs <= 0`. The five-minute state begins when `remainingSeconds <= 300`; it forces the timer visible and is emitted once per section.
 - The engine keeps the largest clock value it has observed, in the snapshot. Effective time is the larger of that and the clock, so a clock moved backwards never adds time.
@@ -161,11 +163,13 @@ Versions and licences are as the npm registry reported them on 2026-12-17.
 - Three roles as tokens: `--font-ui`, `--font-reading`, `--font-code`. Until the spec names families they resolve to system stacks, and nothing is vendored.
 - If the spec's source for a role is not open-licensed, that is a gap for A1 to close by naming an open family.
 - `font-display: block`. Tests wait for `document.fonts.ready`.
-- Faces are referenced by relative URL from `app.css`. If the Firefox or WebKit smoke job shows a face failing to load from `file://`, the faces move into the stylesheet as data URIs (both forms load in Chromium, spike).
+- Faces are referenced by relative URL from `app.css`. If the Firefox or WebKit smoke job shows a face failing to load from `file://`, the faces move into the stylesheet as data URIs (both forms load in Chromium, spike); that change also adds `data:` to `font-src` in the policy tag and is tested under the shipped policy.
 
 ## 9. Tests
 
 **Ruling.** Vitest for units; Playwright for browsers. R13 is fixed: Chromium is the required browser in CI; Firefox and WebKit run as non-blocking smoke jobs.
+
+**Reason.** One fast runner for logic, one real-browser runner for layout and offline proof.
 
 - Unit tests sit beside their source as `*.test.ts(x)`. Engine tests run in the `node` environment, which proves the engine touches no DOM. Component, render and annotation tests run in jsdom.
 - End-to-end tests live in `app/e2e/` and run against built output both over a local static server and directly from `file://` (path with spaces and non-ASCII characters), with any network request failing the test.
@@ -177,9 +181,13 @@ Versions and licences are as the npm registry reported them on 2026-12-17.
 
 **Ruling.** Answer data ships in plain text in `dist/exams/<exam-id>.answers.js`. The app loads it only when results open, and no exam screen reads it. Nothing in the app or its documents claims the answers are hidden from someone who opens the files. `app/README.md` says so in one sentence. No obfuscation or encryption.
 
+**Reason.** A static offline app cannot keep a secret from its own user, and pretending otherwise would be a false claim.
+
 ## 11. Engine interface sketch
 
 **Ruling.** The engine is a plain TypeScript store. Commands are plain data passed to one `dispatch`. State is immutable and replaced on change. B0.5 may refine payloads but keeps these names, or amends this section.
+
+**Reason.** Data commands can be logged, replayed and table-tested, and set-style commands are idempotent by construction.
 
 ```ts
 type SectionId = 'I' | 'II';
@@ -217,7 +225,7 @@ interface PracticeOptions { // defaults set by B3.1
   allowEarlyEnd: boolean;
   breakMinutes: number;
   clockOnExit: 'runs' | 'freezes';
-}
+} // untimed sections always permit a confirmed end, whatever allowEarlyEnd says
 
 interface EngineState {
   phase: Phase;
@@ -262,7 +270,9 @@ type Command =
   | { type: 'exitToHome' }
   | { type: 'openResults'; answers: AnswersData }
   | { type: 'scoreCriterion'; criterion: string; value: 0 | 1 | null }
-  | { type: 'tick' };
+  | { type: 'tick' }
+  | { type: 'setReadOnly'; readOnly: boolean }       // storage adapter: another window took over
+  | { type: 'continueHere'; snapshot: Snapshot };     // take over after the adapter reloaded the newest record
 
 type RejectReason =
   | 'wrongPhase' | 'outOfRange' | 'sectionLocked' | 'notAllowedByOptions'
@@ -305,11 +315,13 @@ declare function createEngine(deps: {
 
 - Guard refusals return a result and emit `commandRejected`; they do not throw.
 - The engine is synchronous. Loading answers is the shell's job; it passes them in `openResults`. Unscored, zero and one are distinct criterion states, and the full-exam composite is withheld until all 14 criteria have decisions.
-- Storage statuses (`saved`, `pending`, `failed`, `unavailable`, `superseded`) are the adapter's events, not the engine's.
+- Storage statuses (`saved`, `pending`, `failed`, `unavailable`, `superseded`) are the adapter's events, not the engine's. On `superseded` the adapter dispatches `setReadOnly`; the shell's "continue here" action has the adapter reload the newest record and dispatch `continueHere` with it, which restores it and clears read-only. Every other command is rejected with `readOnly` while read-only.
 
 ## 12. Directory layout and module boundaries
 
 **Ruling.** The tree below. A module imports only from the directories its line names; lint enforces it.
+
+**Reason.** Parallel issues need to know where their files go and what they may depend on.
 
 ```text
 app/
@@ -318,15 +330,16 @@ app/
 ├── e2e/              Playwright specs and helpers
 ├── dist/             build output; git-ignored
 └── src/
-    ├── engine/       the sitting model: no DOM, no Preact; imports content types only
-    ├── content/      package types, generated validator, script-tag loader; imports nothing of ours
+    ├── contracts/    DOM-free shared types: ResponseDoc, Snapshot, Results; imports nothing of ours
+    ├── engine/       the sitting model: no DOM, no Preact; imports contracts and content types
+    ├── content/      package types, generated validator, script-tag loader; imports contracts
     ├── storage/      storage adapters and attempt files; imports engine types
     ├── render/       content blocks to Preact, text offsets, annotation painting; imports content, text
     ├── annotations/  selection to anchor and back; DOM but no Preact; imports render's DOM contract
-    ├── editor/       ProseMirror adapter and ResponseDoc; the only importer of ProseMirror
+    ├── editor/       ProseMirror adapter converting to and from contracts' ResponseDoc; the only importer of ProseMirror
     ├── components/   primitive components; imports text, styles, assets
-    ├── screens/      one folder per screen; imports everything above, never another screen
-    ├── shell/        app root, phase-to-screen switch, ticker, keyboard dispatcher, hooks
+    ├── screens/      one folder per screen; imports everything above plus shell/hooks, never another screen
+    ├── shell/        app root, phase-to-screen switch, ticker, keyboard dispatcher, hooks; imports every module above
     ├── text/         the catalogue of every user-visible string, by id
     ├── styles/       tokens, base and font-face style sheets
     ├── assets/own/   icons and illustrations we drew, as SVG
@@ -342,6 +355,8 @@ app/
 ## 13. Minimum supported viewport
 
 **Ruling.** Supported: 1280×768 CSS pixels and larger. Floor: 960×540. The app never blocks a sitting and never pauses a clock because of window size.
+
+**Reason.** 1280 and 768 are the smallest width and height among the required test viewports, and 960×540 is the reference viewport at 200% zoom, which B2.7 requires to stay usable.
 
 - At 1280×768 and above, spec-conformance assertions apply at the three test viewports.
 - Between the floor and 1280×768, the layout is compact: bands stay fixed, content scrolls, no control is clipped or overlapped.
@@ -385,4 +400,8 @@ Differences and how they were resolved:
 2. **Fonts.** Astra preferred embedding fonts as data URIs; Fable preferred relative URLs with data URIs as the fallback. Both load in Chromium; relative URLs stand, with the fallback if a smoke job fails.
 3. **Viewport floor.** Astra gave no hard floor; Fable added 960×540 to match 200% zoom. Fable's floor stands.
 4. **Additions taken from Astra:** explicit Section II intro/start separation and exactly-once Skip/Resume (section 6); 250 ms write coalescing, revisions, writer ids and forced flushes (section 5); storage-status-accurate completion messages (section 5); dual serving modes and the robustness case list in tests (section 9); the question-only schema rejecting answer fields (section 4); distinct unscored/zero/one criterion states (section 11).
-5. **File name.** `docs/decisions/0001-exam-app-architecture.md` replaces the `app-architecture.md` name in #70.
+5. **Storage budgets.** Astra proposed 512 KiB per attempt and 2 MiB total as warning thresholds; Fable proposed hard caps of 400,000 and 2,500,000 code units. Fable's numbers stand (measured against the 5.24 million quota), but as warning thresholds per Astra, with no lost edits (section 5).
+6. **Catalogue delivery.** Astra embedded the catalogue in the app bundle; Fable ships `exams/catalog.js` as a separate static script. Fable's stands: the release build can swap exams without rebuilding the app, and the spike exercised it.
+7. **Registration.** Astra used `registerQuestions`/`registerAnswers` functions on a scoped namespace; Fable assigns keyed entries on `APCY_DATA` parsed from a string literal. Fable's stands: the spike showed it immune to `__proto__` keys and markup in data.
+8. **Engine vocabulary.** Fable's command and event names stand (section 11). Astra's `setReadOnly` and `continueHere` were added for storage takeover, and Astra's reconcile-before-dispatch rule was added to section 6.
+9. **File name.** `docs/decisions/0001-exam-app-architecture.md` replaces the `app-architecture.md` name in #70.
