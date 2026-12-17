@@ -104,6 +104,10 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
       if (environment.modalOpen()) { armed = false; return false; }
       if (armed) {
         if (MODIFIER_KEYS.has(event.key)) return false;
+        if (event.repeat && isPrefix(event)) {
+          consume(event);
+          return true;
+        }
         armed = false;
         consume(event);
         const plain = !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;

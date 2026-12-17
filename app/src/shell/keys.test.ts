@@ -116,6 +116,9 @@ describe('the shell key dispatcher (ADR 0002 section 5, DEC-64)', () => {
       const prefix = ctrl(',', 'Comma');
       expect(keys.keydown(prefix)).toBe(true);
       expect([prefix.prevented, keys.armed]).toEqual([true, true]);
+      const held = ctrl(',', 'Comma', { repeat: true });
+      expect(keys.keydown(held)).toBe(true);
+      expect([held.prevented, keys.armed, runs]).toEqual([true, true, []]);
       expect(keys.keydown(press({ key: 'Control', code: 'ControlLeft', ctrlKey: true })), 'modifier keys keep it armed').toBe(false);
       const second = press({ key: 'ä', code: 'KeyL' });
       expect(keys.keydown(second)).toBe(true);
