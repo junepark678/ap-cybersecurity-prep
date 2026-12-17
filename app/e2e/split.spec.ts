@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, measure, type Box } from './harness.ts';
-import { questionPackage, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
@@ -59,6 +59,8 @@ async function openSplit(page: Page, appUrl: string, viewport: Viewport = SHELL,
   await page.setViewportSize(viewport);
   await seedSitting(page, sittingRecord({ id: 'e2e-split', index: SET_FIRST, ...sitting }));
   await page.goto(appUrl);
+  // Home lists the stored sitting; only Resume reopens it (#90, DEC-29).
+  await resumeFromHome(page, 'e2e-split');
   await expect(page.locator('.QuestionPane')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   return view(page);
@@ -359,6 +361,7 @@ test('the divider drags live within 30–70%, answers the keyboard and keeps its
     await savedRatio(page).toBe(0.35);
     // Kept across a reload, the set's next question, and a single question in between.
     await page.reload();
+    await resumeFromHome(page, 'e2e-split');
     await expect(v.number).toHaveText('10');
     await expectShare(v, 35);
     await v.next.click();
