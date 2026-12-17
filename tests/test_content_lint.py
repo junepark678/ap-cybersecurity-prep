@@ -33,6 +33,16 @@ class Repo:
         self.monkeypatch = monkeypatch
         self.capsys = capsys
         shutil.copytree(REPO / "registry", root / "registry")
+        # Only fx-mini and fx-full are copied here. Leave the other address blocks
+        # available to synthetic exams. The repository test covers the full registry.
+        self.registry(
+            fixtures={
+                "usernames": ["a", "b", "fixture", "fixture-sender", "fixture-team"],
+                "hostnames": ["host-a", "host-b"],
+                "address_blocks": ["10.0.0.0/24", "10.0.1.0/24"],
+                "file_names": ["a.txt", "b.txt", "c.txt"],
+            }
+        )
         self.add_fixture("fx-mini")
 
     def add_fixture(self, name: str) -> None:
@@ -1944,6 +1954,7 @@ def test_every_gate_and_command_is_registered_after_the_merge() -> None:
         "validate exams/fixtures schemas/samples",
         "framework check",
         "compile exams/fixtures/fx-mini -o build/fx-mini",
+        "verify exams/fixtures",
         "registry check",
         "lint safety",
         "lint style",

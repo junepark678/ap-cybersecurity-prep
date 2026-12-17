@@ -378,6 +378,11 @@ def _file_cue(text: str, start: int, end: int, lexicon: Lexicon) -> bool:
     if start and text[start - 1] in "/\\":
         return True
     line_start = text.rfind("\n", 0, start) + 1
+    if re.search(
+        r"\bchmod\s+(?:[0-7]{3,4}|[ugoa]*[+=-][rwxXstugo]*(?:,[ugoa]*[+=-][rwxXstugo]*)*)\s+$",
+        text[line_start:start],
+    ):
+        return True
     if LS_LINE.match(text, line_start):
         return True
     if FILE_NOUNS_AFTER.match(text, end):

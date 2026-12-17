@@ -288,13 +288,12 @@ class Registry:
         return self.by_category.get(category, {}).get(key)
 
     def organization_owner(self, key: str) -> str | None:
-        """An organization may be written with leading words from the sentence ("Ask Acme Inc")."""
-        words = key.split()
-        for start in range(len(words) - 1):
-            owner = self.owner("organizations", " ".join(words[start:]))
-            if owner is not None:
-                return owner
-        return None
+        """Only strip known sentence openers, never arbitrary parts of a business name."""
+        owner = self.owner("organizations", key)
+        first, _, rest = key.partition(" ")
+        if owner is None and first in {"ask", "the", "a", "an", "contact", "visit", "notify"}:
+            return self.owner("organizations", rest)
+        return owner
 
 
 def parse_block(raw: str) -> ipaddress.IPv4Network | ipaddress.IPv6Network | None:

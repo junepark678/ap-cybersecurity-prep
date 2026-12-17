@@ -423,3 +423,17 @@ def test_prose_that_starts_a_line_with_host_is_not_a_host_header(repo: Repo) -> 
     repo.registry(exam_1=READER)
     write_item(repo, stem="Host: router\nstays prose here.")
     passing(repo.registry_check())
+
+
+@pytest.mark.parametrize("prefix", ["Harbor", "Harbor and"])
+def test_registered_suffix_does_not_own_a_longer_name(repo: Repo, prefix: str) -> None:
+    repo.registry(exam_1=LAKEVIEW)
+    write_item(repo, stem=f"{prefix} Lakeview Inc met.")
+    failing(repo.registry_check(), "organization is not registered in exam-1")
+
+
+@pytest.mark.parametrize("mode", ["755", "g-x,o=x"])
+def test_chmod_file_operand_is_not_a_domain(repo: Repo, mode: str) -> None:
+    repo.registry(exam_1={"file_names": ["run.sh"]})
+    write_item(repo, stem=f"chmod {mode} run.sh")
+    both_pass(repo)
