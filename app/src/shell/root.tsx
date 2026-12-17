@@ -278,7 +278,7 @@ function Home({ session }: { session: WindowSession }) {
     // The exit flush can discover a replacement before its storage event arrives.
     const row = byId.get(target.id);
     return row?.status === 'ready' && (row.memoryOnly || session.saves.ownsSavedRecord(target.id))
-      ? { ...target, record: row.identity } : { kind: 'heading' };
+      ? { ...target, record: row.identity, examId: row.snapshot?.attempt.examId, examHash: row.snapshot?.attempt.examHash } : { kind: 'heading' };
   });
   const [returnRecord] = useState(() => focus?.kind === 'attempt' ? byId.get(focus.id) : undefined);
   const [notice, setNotice] = useState<HomeNotice | null>(() => focus?.kind === 'heading' && session.saves.hasConflictCopies()
@@ -308,7 +308,7 @@ function Home({ session }: { session: WindowSession }) {
     if (result.ok) return;
     const reason = text[resumeReasons[result.reason] ?? 'openInvalid'];
     setNotice({ tone: 'error', text: t('openFailed', { reason }), retry: () => resume(id) });
-    setFocus(expected ? { kind: 'attempt', id, record: expected.record } : { kind: 'heading' });
+    setFocus(expected ? { kind: 'attempt', id, ...expected } : { kind: 'heading' });
   }
   function results(id: string) {
     setNotice(null);
@@ -318,7 +318,7 @@ function Home({ session }: { session: WindowSession }) {
       setBusy(false);
       if (outcome.ok) return;
       setNotice({ tone: 'error', text: t('resultsFailed', { detail: outcome.detail }), retry: () => results(id) });
-      setFocus(expected ? { kind: 'attempt', id, record: expected.record } : { kind: 'heading' });
+      setFocus(expected ? { kind: 'attempt', id, ...expected } : { kind: 'heading' });
     });
   }
   function retrySave() {

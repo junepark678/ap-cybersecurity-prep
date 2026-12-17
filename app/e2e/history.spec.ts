@@ -43,6 +43,10 @@ async function importFile(page: Page, snapshot: ReturnType<typeof sittingRecord>
 
 async function download(page: Page, action: RegExp, student: string) {
   await page.getByRole('button', { name: action }).click();
+  return confirmDownload(page, student);
+}
+
+async function confirmDownload(page: Page, student: string) {
   const dialog = page.getByRole('dialog', { name: text.exportTitle });
   await expect(dialog).toContainText(student);
   await expect(dialog).toContainText(text.exportPrivacy);
@@ -124,6 +128,29 @@ test('replacing the attempt while answers load keeps focus and retry away from t
   expect(await saved(page)).toBe(replacement);
 });
 
+for (const change of ['exam', 'hash']) {
+  test(`a retained record ID cannot redirect Results focus after a changed ${change}`, async ({ page, appUrl }) => {
+    const wrap = (snapshot: ReturnType<typeof finishedRecord>) =>
+      JSON.stringify({ recordId: 'a'.repeat(32), writerId: 'other', revision: 3, snapshot });
+    await seedRecords(page, { [id]: wrap(finishedRecord({ id })) });
+    let release!: () => void;
+    const blocked = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/*.answers.js', async route => { await blocked; await route.continue(); });
+    await page.goto(appUrl);
+    const requested = page.waitForRequest('**/*.answers.js');
+    await attemptRow(page, id).getByRole('button', { name: /^Results,/ }).press('Enter');
+    await requested;
+    const other = await otherHome(page, appUrl);
+    const next = finishedRecord({ id, name: 'Morgan', pack: questionPackage(change === 'exam' ? 'fx-mini' : 'fx-full') });
+    if (change === 'hash') next.attempt!.examHash = 'f'.repeat(64);
+    await other.evaluate(({ key, value }) => localStorage.setItem(key, value), { key, value: wrap(next) });
+    release();
+    await expect(page.locator('.Home__live')).toContainText(text.openInvalid);
+    await expect(page.locator('.Home__title')).toBeFocused();
+    expect(await saved(page)).toBe(wrap(next));
+  });
+}
+
 test('a delayed replacement event cannot redirect Results recovery or Return to Home', async ({ page, appUrl }) => {
   await page.addInitScript(key => {
     window.addEventListener('storage', event => { if (event.key === key) event.stopImmediatePropagation(); }, true);
@@ -144,9 +171,15 @@ test('a delayed replacement event cannot redirect Results recovery or Return to 
   // An unrelated event refreshes history while the original Results remain open.
   await importFile(other, finishedRecord({ id: 'another', name: 'Casey' }));
   await expect(page.locator('.Results__name')).toHaveText('Robin');
-  const file = await download(page, /^Export,/, 'Robin');
+  // The flush discovers the replacement after the confirmation opens.
+  await page.locator('[data-criterion="A.a-r2"] input[value="not"]').evaluate(radio => {
+    (radio as HTMLInputElement).click();
+    document.querySelector<HTMLButtonElement>('.ResultsNotice--warning .TextButton')!.click();
+  });
+  await expect(page.locator('.ReadOnlyNotice')).toBeVisible();
+  const file = await confirmDownload(page, 'Robin');
   expect(file.snapshot.attempt.studentName).toBe('Robin');
-  expect(file.results).toEqual({ decisions: { 'A.a-r1': 1 } });
+  expect(file.results).toEqual({ decisions: { 'A.a-r1': 1, 'A.a-r2': 0 } });
   await page.evaluate(() => window.dispatchEvent(new Event('allow-writes')));
   await button(page, text.resultsHome).click();
   await expect(page.locator('.Home__title')).toBeFocused();

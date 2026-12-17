@@ -500,8 +500,10 @@ test.describe('saving, windows and the way home', () => {
     expect(file.results).toEqual({ decisions: { 'A.a-r1': 1, 'A.a-r2': 0 } });
     expect(file.snapshot.phase.kind).toBe('finished');
     expect(file.snapshot.attempt.results).toBeUndefined();
-    await allowSave(page);
-    await notice.getByRole('button', { name: text.saveRetry }).click();
+    await notice.getByRole('button', { name: text.saveRetry }).evaluate(button => {
+      window.dispatchEvent(new Event('allow-writes'));
+      (button as HTMLButtonElement).click();
+    });
     await checkRequirement('DEC-30', async () => {
       await expect(page.locator('.ResultsNotice')).toHaveText(text.resultsSaved);
       expect((await storedRecord(page, ID))?.attempt?.decisions).toEqual(file.results.decisions);
