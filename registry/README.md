@@ -7,3 +7,5 @@ Store project registries and registered check gates here.
 - `gates.txt` lists the commands `make check` runs, one per line.
 
 Run `uv run apcy registry check` for the schema and ownership checks and `uv run apcy lint safety` / `uv run apcy lint style` for the content gates. What each gate checks is described in `docs/contracts.md`, section Scenario registry and content lint.
+
+Also here: `dupe-waivers.yaml`, the reviewed exceptions for the near-duplicate gate (A0.7, see `docs/dupes.md`).

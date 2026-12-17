@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from apcy import __version__
+from apcy import __version__, dupes
 from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
 from apcy.content_lint import check_registry, lint_main
@@ -37,6 +37,9 @@ def main() -> None:
     registry.add_argument("action", choices=["check"])
     lint = subparsers.add_parser("lint", help="lint content safety and style")
     lint.add_argument("args", nargs=argparse.REMAINDER)
+    dupes.configure(
+        subparsers.add_parser("dupes", help="near-duplicate and fingerprint collisions")
+    )
     verify = subparsers.add_parser(
         "verify", help="prove computable answer keys with verification hooks"
     )
@@ -65,6 +68,8 @@ def main() -> None:
         raise SystemExit(check_registry())
     if arguments.command == "lint":
         raise SystemExit(lint_main(arguments.args))
+    if arguments.command == "dupes":
+        raise SystemExit(dupes.main(arguments))
 
 
 if __name__ == "__main__":
