@@ -2,6 +2,7 @@ import type { Ref } from 'preact';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { NOTE_LIMIT, type HighlightStyle } from '../../annotations';
 import { Icon, Pill, TextButton } from '../../components';
+import { region } from '../../components/focus';
 import { t, text } from '../../text/catalogue';
 import './AnnotationSheet.css';
 
@@ -98,7 +99,7 @@ export function AnnotationSheet({ mode, quote, style, note, onStyle, onNote, onS
   const titleId = useId();
   const notes = useRef<HTMLTextAreaElement>(null);
   useLayoutEffect(() => { notes.current?.focus(); }, []);
-  return <section ref={sheetRef} class="AnnotationSheet" role="dialog" aria-labelledby={titleId} data-mode={mode}
+  return <section ref={sheetRef} class="AnnotationSheet" role="dialog" aria-labelledby={titleId} data-mode={mode} {...region('sheet')}
     onKeyDown={(event: KeyboardEvent) => { if (!event.defaultPrevented && keyIs(event, 'Escape')) { event.preventDefault(); onCancel(); } }}>
     <div class="AnnotationSheet__title">
       <h2 class="AnnotationSheet__heading" id={titleId}>
