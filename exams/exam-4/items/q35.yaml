@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q35
+exam: exam-4
+number: 35
+set_id: exam-4-s03
+unit: '2'
+topic: '2.1'
+lo: 2.1.F
+ek:
+- 2.1.F.2
+- 2.1.F.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: How should the written entry requirement itself be classified by type and function?
+options:
+  A:
+  - type: paragraph
+    text: Managerial and preventative
+  B:
+  - type: paragraph
+    text: Physical and preventative
+  C:
+  - type: paragraph
+    text: Technical and preventative
+  D:
+  - type: paragraph
+    text: Managerial and detective
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The rule sets a condition before entry.
+  B: The requirement is a policy about access, not a physical barrier.
+  C: No software enforces the written rule in the table.
+  D: Approval precedes entry and is intended to prevent it when unauthorized.
+misconception_tags:
+- space-as-policy-type
+- assumes-software-enforcement
+- approval-as-detection
+explanation:
+- type: paragraph
+  text: A written approval requirement is managerial. Its function is preventative because it applies
+    before entry. A physical barrier or a technical enforcement system would be a different control.
+    A detective measure would reveal activity as it occurs.
+difficulty: medium
+est_seconds: 51
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: control-type-and-function
+  evidence_kind: config-setting
+  direction: forward
+scenario: observatory-night-duty
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

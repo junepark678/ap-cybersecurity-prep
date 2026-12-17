@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-2-q39
+exam: exam-2
+number: 39
+set_id: exam-2-s04
+unit: '4'
+topic: '4.1'
+lo: 4.1.C
+ek:
+- 4.1.C.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-2-s04
+stem:
+- type: paragraph
+  text: The records station stopped while opening a damaged report. Which path to the failure is consistent
+    with the rollout table?
+options:
+  A:
+  - type: paragraph
+    text: Its network service was still running the affected OS version.
+  B:
+  - type: paragraph
+    text: Its network service was exposed through a public connection.
+  C:
+  - type: paragraph
+    text: The network crash affected the viewer after the OS update.
+  D:
+  - type: paragraph
+    text: Its report viewer still contained the flaw corrected in App 4.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The records station runs OS 6, which contains the network fix.
+  B: Network access at that station is restricted to staff.
+  C: OS 6 already includes the network fix, which is separate from the viewer problem.
+  D: The affected viewer in App 3 handles the report at this station.
+misconception_tags:
+- service-on-means-unpatched
+- staff-as-public
+- wrong-patch-layer
+explanation:
+- type: paragraph
+  text: The records station still has App 3, so opening a report can expose it to the viewer flaw.
+    OS 6 already fixes the network crash, and the service is limited to staff. The OS fix does not
+    update the viewer.
+difficulty: medium
+est_seconds: 69
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: unpatched-system-route
+  evidence_kind: table-row
+  direction: consequence
+scenario: hatchery-update-round
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

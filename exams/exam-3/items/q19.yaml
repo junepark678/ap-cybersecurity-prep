@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-3-q19
+exam: exam-3
+number: 19
+set_id: exam-3-s01
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.2
+- 5.2.D.3
+- 5.2.D.6
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-3-s01
+stem:
+- type: paragraph
+  text:
+  - 'The administrator proposes '
+  - code: chmod 754 frames.bin
+  - . Which permission string should the administrator record for the player after that change?
+options:
+  A:
+  - type: paragraph
+    text: rwxr--r-x
+  B:
+  - type: paragraph
+    text: rwxrw-r--
+  C:
+  - type: paragraph
+    text: rwxr-xr--
+  D:
+  - type: paragraph
+    text: rwxr-xrw-
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The group and other digits are reversed.
+  B: Group read and write total 6, not 5.
+  C: The digits map to rwx, r-x and r-- respectively.
+  D: The last triplet totals 6 rather than 4.
+misconception_tags:
+- swapped-lower-digits
+- confuses-five-and-six
+- adds-other-write
+explanation:
+- type: paragraph
+  text: The owner keeps read, write and execute for 7. Group read and execute add up to 5. Others
+    get read for 4. Swapping the last two classes gives the wrong users execute access, and a write
+    bit in either lower triplet would change its total.
+difficulty: medium
+est_seconds: 73
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: proposed-mode-outcome
+  evidence_kind: permission-bits
+  direction: consequence
+scenario: studio-staff-files
+artifacts:
+- terminal
+verification:
+  kind: computed
+  hook: permissions.chmod-result
+bank: exam

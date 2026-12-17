@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-1-q26
+exam: exam-1
+number: 26
+set_id: exam-1-s02
+unit: '3'
+topic: '3.5'
+lo: 3.5.B
+ek:
+- 3.5.B.3
+- 3.5.B.4
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  ref: exam-1-s02
+stem:
+- type: paragraph
+  text: The AI system issues an alert at scores of 85% or higher. Which assessment best describes
+    the attacks the team would miss if it investigated just those alerts?
+options:
+  A:
+  - type: paragraph
+    text: It would miss incidents 32, 33 and 34.
+  B:
+  - type: paragraph
+    text: It would miss incidents 32, 34 and 35.
+  C:
+  - type: paragraph
+    text: It would miss incidents 31 and 35.
+  D:
+  - type: paragraph
+    text: It would miss incidents 32 and 34.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Incident 33 is a confirmed attack, but its score of exactly 85% qualifies for an alert.
+option_evidence:
+  A: Incident 33 reaches the inclusive threshold.
+  B: Incident 35 is benign despite its low score.
+  C: Both listed incidents are benign, and 31 triggers an alert.
+  D: The confirmed attacks at 84% and 57% both fall short of 85%.
+misconception_tags:
+- excludes-cutoff
+- counts-benign-low-score
+- reverses-ground-truth
+explanation:
+- type: paragraph
+  text: Start with the independent findings. Incidents 32, 33 and 34 were attacks. Incident 33 scores
+    exactly 85%, so it triggers an alert. The other two attacks fall below the cutoff. Incidents 31
+    and 35 were benign, even though 31 would raise a false alarm.
+difficulty: hard
+est_seconds: 92
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: model-cutoff-misses
+  evidence_kind: alert-detail
+  direction: consequence
+scenario: elmloop-radio-checks
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-5-q26
+exam: exam-5
+number: 26
+set_id: exam-5-s02
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-5-s02
+stem:
+- type: paragraph
+  text: Just before isolation, which device did the switch records place within direct reach of the
+    compromised tablet, making it a possible next target?
+options:
+  A:
+  - type: paragraph
+    text: The scale that joined the tablet earlier
+  B:
+  - type: paragraph
+    text: The clock on the second local network
+  C:
+  - type: paragraph
+    text: The printer connected at 09:02
+  D:
+  - type: paragraph
+    text: The sorter that contacted internal addresses
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The scale left at 09:01.
+  B: The clock has no path to the first network.
+  C: The printer joined LAN 1 before isolation and did not leave.
+  D: The later sorter record establishes no shared LAN with the tablet.
+misconception_tags:
+- ignores-departure
+- crosses-disconnected-networks
+- uses-later-activity
+explanation:
+- type: paragraph
+  text: Track LAN membership through 09:03. The printer had joined the tablet on LAN 1, so it was
+    a reachable peer. The scale had left, the clock was on a disconnected network and the later sorter
+    traffic does not place that device on LAN 1.
+difficulty: medium
+est_seconds: 67
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: peer-device-reach
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: sorting-switch-traffic
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

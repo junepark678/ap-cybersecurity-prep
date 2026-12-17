@@ -1,0 +1,50 @@
+schema_version: 1
+id: exam-4-s03
+exam: exam-4
+title: Overnight arrangements at the mountain dome
+kind: table
+blocks:
+- type: paragraph
+  text: Blueheath Observatory is comparing outages with equal likelihood. The observatory also needs
+    standby power for a separate instrument test and guard coverage from 22:00 to midnight.
+- type: table
+  caption: Outages under consideration
+  columns:
+  - Event
+  - Service lost
+  - Time offline
+  - Work affected
+  rows:
+  - - Storm damage to feed
+    - Catalog
+    - 4 hours
+    - Searches can wait until morning
+  - - Breaker tampering
+    - Dome drive
+    - 20 minutes
+    - Misses a unique observation
+  - - Flooded switch room
+    - Archive
+    - 2 hours
+    - Copies resume after the outage
+  - - Disconnected cable
+    - Office lighting
+    - 1 hour
+    - Work moves to another room
+- type: table
+  caption: Current arrangements
+  columns:
+  - Area
+  - Details
+  rows:
+  - - Instrument test
+    - Three devices need uninterrupted power for 30 minutes
+  - - Power offers
+    - Each $90 UPS powers one device. A $240 generator powers three. Both start immediately and last
+      30 minutes.
+  - - Entry
+    - Written rule requires staff approval before entry
+  - - Guards
+    - Two on duty. One stays at the door.
+  - - Exterior
+    - Visit each fence (east and west) once per half hour. Visits take 15 minutes each including travel.

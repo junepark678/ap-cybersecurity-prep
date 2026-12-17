@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-4-q34
+exam: exam-4
+number: 34
+set_id: exam-4-s03
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.7
+- 2.3.B.8
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: The test budget is $250. Which standby arrangement best meets the test’s power needs during
+    an outage that begins as the test starts?
+options:
+  A:
+  - type: paragraph
+    text: Connect the three devices to the generator.
+  B:
+  - type: paragraph
+    text: Buy one UPS for each of the three devices.
+  C:
+  - type: paragraph
+    text: Buy two units and share one UPS across two devices.
+  D:
+  - type: paragraph
+    text: Use a generator and add a UPS for one device.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Separate batteries would meet the coverage requirement but cost $20 more than permitted.
+option_evidence:
+  A: The generator covers three devices for 30 minutes at $240.
+  B: Three units cost $270.
+  C: A UPS in the offer supports one device.
+  D: The combined cost is $330.
+misconception_tags:
+- ignores-budget
+- shares-single-device-ups
+- unfunded-redundancy
+explanation:
+- type: paragraph
+  text: The $240 generator covers the three devices for the full test. Each UPS supports one device,
+    so two leave a gap and three cost $270. Adding even one UPS to the generator brings the total
+    to $330, above budget.
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: standby-power-coverage
+  evidence_kind: table-row
+  direction: remedy
+scenario: observatory-night-duty
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

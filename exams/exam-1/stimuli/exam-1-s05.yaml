@@ -1,0 +1,33 @@
+schema_version: 1
+id: exam-1-s05
+exam: exam-1
+title: Dye loft file activity
+kind: log
+blocks:
+- type: paragraph
+  text: At Brightquay Textiles, only the shift lead may change weave.csv, but the shared folder lets
+    any worker edit it. The dye controller reads the file before each batch. The remote file service
+    logs staff actions. A separate monitor alerts when the digest of an original file differs from
+    its approved value.
+- type: log
+  rows:
+  - n: 1
+    text: 'Jun 18 07:55:00 seam-station batch: weave.csv revision=6 started'
+  - n: 2
+    text: 'Jun 18 08:01:00 seam-station sshd[388]: file audit user=alind open swatch.png'
+  - n: 3
+    text: 'Jun 18 08:02:00 seam-station sshd[389]: file audit user=ipike edit weave.csv revision=7
+      role=worker'
+  - n: 4
+    text: 'Jun 18 08:03:00 seam-station sshd[390]: file audit user=dtoma open weave.csv'
+  - n: 5
+    text: 'Jun 18 08:04:00 seam-station batch: revision=7 missing dye quantity, two batches held'
+  - n: 6
+    text: 'Jun 18 08:06:00 seam-station sshd[391]: file audit user=zrist move swatch.png to archive'
+  - n: 7
+    text: 'Jun 18 08:07:00 seam-station sshd[388]: file audit user=alind restore weave.csv revision=6
+      role=lead'
+  - n: 8
+    text: 'Jun 18 08:08:00 seam-station batch: revision=6 two held batches started'
+  - n: 9
+    text: 'Jun 18 08:09:00 seam-station sshd[390]: file audit user=dtoma copy swatch.png to workstation'

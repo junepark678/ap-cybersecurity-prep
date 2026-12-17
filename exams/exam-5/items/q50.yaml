@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q50
+exam: exam-5
+number: 50
+set_id: exam-5-s05
+unit: '4'
+topic: '4.3'
+lo: 4.3.D
+ek:
+- 4.3.D.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: Which replacement for the last two fields of rule 1 best preserves temperature readings while
+    removing the packing station’s access to the other services?
+options:
+  A:
+  - type: paragraph
+    text: Set port 8120 and select TCP.
+  B:
+  - type: paragraph
+    text: Set port 8120 and select UDP.
+  C:
+  - type: paragraph
+    text: Set port 8121 and select TCP.
+  D:
+  - type: paragraph
+    text: Set port 8120 and keep the protocol field.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Keeping the reading port preserves access, but the wildcard still permits adjustment traffic
+    on that port.
+option_evidence:
+  A: This pair admits readings and leaves the other services to the denial.
+  B: UDP on 8120 permits adjustments instead.
+  C: TCP on 8121 selects maintenance.
+  D: A wildcard protocol also admits adjustments on 8120.
+misconception_tags:
+- permits-adjustment
+- permits-maintenance
+- port-without-transport
+explanation:
+- type: paragraph
+  text: Keep TCP port 8120 for readings. Choosing UDP instead permits temperature adjustments. A wildcard
+    protocol allows both services on 8120, and TCP port 8121 admits maintenance. Unmatched requests
+    encounter rule 2.
+difficulty: hard
+est_seconds: 87
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: service-specific-source-filter
+  evidence_kind: table-row
+  direction: remedy
+scenario: bakery-equipment
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

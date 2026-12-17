@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-2-q40
+exam: exam-2
+number: 40
+set_id: exam-2-s04
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-2-s04
+stem:
+- type: paragraph
+  text: Which entry best documents the risk of the known network crash at the nursery, weighing both
+    the likelihood of disruption and the harm it could cause?
+options:
+  A:
+  - type: paragraph
+    text: Moderate risk. The public service is a likely target, but the alarm has a fallback.
+  B:
+  - type: paragraph
+    text: High risk. The public viewer is vulnerable and a crash could cost the stock.
+  C:
+  - type: paragraph
+    text: High risk. Hostile traffic reaches OS 5, and a crash stops the sole alarm.
+  D:
+  - type: paragraph
+    text: Moderate risk. A crash could cost the stock, but the service is restricted to staff.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Loss of stock is a real consequence, but the nursery service is public and already receives
+    hostile traffic.
+option_evidence:
+  A: The tank alarm has no fallback.
+  B: The viewer has been fixed, and the exposed component is the network service.
+  C: Public access and repeated hostile traffic expose OS 5, and the tank alarm is essential.
+  D: The staff restriction belongs to records, not the nursery.
+misconception_tags:
+- assumes-backup
+- wrong-component-as-vulnerable
+- imports-other-access-limit
+explanation:
+- type: paragraph
+  text: The nursery still runs the affected OS on a public service already receiving hostile traffic.
+    A crash there stops the only alarm, putting the stock at risk. App 4 protects a different component.
+    The nursery has neither the staff restriction nor a backup alarm.
+difficulty: hard
+est_seconds: 91
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: essential-node-likelihood
+  evidence_kind: config-setting
+  direction: forward
+scenario: hatchery-update-round
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-1-q24
+exam: exam-1
+number: 24
+set_id: exam-1-s02
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-1-s02
+stem:
+- type: paragraph
+  text: Which report identifies the zone or zones showing the characteristic pattern of wireless jamming
+    at 08:10 and states how strong the evidence is?
+options:
+  A:
+  - type: paragraph
+    text: Interference is confirmed in both zones.
+  B:
+  - type: paragraph
+    text: Interference is suspected in both zones.
+  C:
+  - type: paragraph
+    text: Interference is confirmed in the hall alone.
+  D:
+  - type: paragraph
+    text: Interference is suspected in the hall alone.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Equal failure counts do not establish a cause in either zone.
+  B: Eight devices still connect in the lounge, so the area-wide failure pattern is absent there.
+  C: The scan needed to confirm interference is missing.
+  D: The hall loses 12 of 12 connections and lacks a confirming scan.
+misconception_tags:
+- equal-count-confirms-jamming
+- ignores-connected-devices
+- outage-as-confirmation
+explanation:
+- type: paragraph
+  text: Compare the failures with the total in each zone. The hall lost 12 of 12 connections, while
+    eight devices still connected in the lounge. The hall alone shows the area-wide failure associated
+    with jamming. Without a frequency scan showing interference, neither zone has a confirmed cause.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: geographic-limits-of-radio-interference-evidence
+  evidence_kind: log-line
+  direction: forward
+scenario: elmloop-radio-checks
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

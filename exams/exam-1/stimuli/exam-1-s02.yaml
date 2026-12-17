@@ -1,0 +1,32 @@
+schema_version: 1
+id: exam-1-s02
+exam: exam-1
+title: Wireless service checks
+kind: log
+blocks:
+- type: paragraph
+  text: Elmloop Transit recorded results for two zones during the same minute. Staff ran a separate
+    test later. For five earlier incidents, an AI model scored the chance of malicious activity. Investigators
+    classified each incident independently.
+- type: log
+  rows:
+  - n: 1
+    text: 'Mar 12 08:10:00 elm-watch radio: hall devices=12 connected=0 failed=12'
+  - n: 2
+    text: 'Mar 12 08:10:00 elm-watch radio: lounge devices=20 connected=8 failed=12'
+  - n: 3
+    text: 'Mar 12 08:10:01 elm-watch radio: frequency scan unavailable'
+  - n: 4
+    text: 'Mar 12 11:00:00 elm-watch test: isolated wireless link, jamming trial started'
+  - n: 5
+    text: 'Mar 12 11:03:00 elm-watch test: trial ended'
+  - n: 6
+    text: 'Mar 12 13:00:00 elm-watch review: incident=31 AI=91% finding=benign'
+  - n: 7
+    text: 'Mar 12 13:00:01 elm-watch review: incident=32 AI=84% finding=attack'
+  - n: 8
+    text: 'Mar 12 13:00:02 elm-watch review: incident=33 AI=85% finding=attack'
+  - n: 9
+    text: 'Mar 12 13:00:03 elm-watch review: incident=34 AI=57% finding=attack'
+  - n: 10
+    text: 'Mar 12 13:00:04 elm-watch review: incident=35 AI=79% finding=benign'

@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-4-q33
+exam: exam-4
+number: 33
+set_id: exam-4-s03
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.1
+- 2.2.B.3
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: Management gives priority to losses that cannot be made up later. Which outage deserves the
+    highest priority under that rule?
+options:
+  A:
+  - type: paragraph
+    text: Catalog loss because it lasts through several hours of the shift
+  B:
+  - type: paragraph
+    text: Archive loss because it interrupts copying for two hours
+  C:
+  - type: paragraph
+    text: Lighting loss because it forces staff to change rooms
+  D:
+  - type: paragraph
+    text: Drive loss because it costs an observation opportunity
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The longest outage looks costly, but the affected searches can wait until morning.
+option_evidence:
+  A: Catalog searches can wait.
+  B: Copying resumes without a permanent loss.
+  C: Staff can continue the work in a different room.
+  D: The drive failure spans an opportunity that will not recur.
+misconception_tags:
+- duration-over-recoverability
+- interrupted-as-permanent
+- relocation-as-loss
+explanation:
+- type: paragraph
+  text: With equal likelihood, compare what remains lost after service returns. A short outage caused
+    by breaker tampering can cost a unique observation. The longer storm and flood outages delay work
+    that can resume, and the lighting loss allows relocation.
+difficulty: hard
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: outage-severity
+  evidence_kind: table-row
+  direction: forward
+scenario: observatory-night-duty
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

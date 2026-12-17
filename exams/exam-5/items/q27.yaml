@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-5-q27
+exam: exam-5
+number: 27
+set_id: exam-5-s02
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.7
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  ref: exam-5-s02
+stem:
+- type: paragraph
+  text: How should the team assess the AI statement about the sorter using the switch record that
+    follows it?
+options:
+  A:
+  - type: paragraph
+    text: Accept it because a single port implies a single printer.
+  B:
+  - type: paragraph
+    text: Reject it because contact with internal addresses shows data theft.
+  C:
+  - type: paragraph
+    text: Accept it because a brief burst fits one print job.
+  D:
+  - type: paragraph
+    text: Reject it because the pattern suggests an unapproved scan.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: One port can be used on many destinations.
+  B: No data transfer or theft is established.
+  C: The brief interval includes 38 targets instead of the usual one.
+  D: Rapid contact across many addresses departs from normal use and lacks survey approval.
+misconception_tags:
+- port-as-device
+- contact-as-theft
+- ignores-destination-breadth
+explanation:
+- type: paragraph
+  text: The sorter usually reaches one printer. Contacting 38 internal addresses in six seconds suggests
+    a scan, and no survey was authorized. A shared port does not make those addresses one printer.
+    The short duration does not explain the spread or prove a theft.
+difficulty: medium
+est_seconds: 63
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: unusual-internal-scan
+  evidence_kind: alert-detail
+  direction: forward
+scenario: sorting-switch-traffic
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
