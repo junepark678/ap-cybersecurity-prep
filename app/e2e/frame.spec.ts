@@ -418,7 +418,9 @@ test('below the 960×540 floor the frame keeps its size and the page scrolls', {
 
 test('every control is reachable by Tab in visual order and shows the focus ring', { tag: ['@UI-FOCUS-01', '@DEC-10'] }, async ({ page, appUrl, shot }) => {
   const f = await openFrame(page, appUrl, SHELL, { index: 1 });
-  const expected = [f.directions, f.hide, f.annotate, f.more, f.content, f.position, f.back, f.next];
+  // The question view (#78) puts Mark for Review, the eliminator toggle and the one stop of the choice group in the band.
+  const expected = [f.directions, f.hide, f.annotate, f.more, f.content, page.locator('.QuestionBar__mark .TextButton'),
+    page.locator('.QuestionBar__eliminator .IconButton'), page.getByRole('radio').first(), f.position, f.back, f.next];
   const visited: Box[] = [];
   await page.locator('body').focus();
   for (const [step, control] of expected.entries()) {
@@ -431,13 +433,14 @@ test('every control is reachable by Tab in visual order and shows the focus ring
     });
     await expectStyle(control, 'outline-color', 'UI-FOCUS-01');
     visited.push(await measure(control));
-    if ([0, 3, 5].includes(step)) await shot(`focus-ring-stop-${step + 1}`, 'viewport');
+    if ([0, 3, 8].includes(step)) await shot(`focus-ring-stop-${step + 1}`, 'viewport');
   }
   await checkRequirement('DEC-10', () => {
     const band = (box: Box) => (box.y + box.height <= 86 ? 0 : box.y >= SHELL.height - 75 ? 2 : 1);
     for (let index = 1; index < visited.length; index += 1) {
       const [a, b] = [visited[index - 1], visited[index]];
-      expect(band(b) > band(a) || (band(b) === band(a) && b.x > a.x), `stop ${index + 1} follows stop ${index} in visual order`).toBe(true);
+      // Within a band a later stop is to the right, or (the choices under the question bar) on a lower line.
+      expect(band(b) > band(a) || (band(b) === band(a) && (b.x > a.x || b.y >= a.y + a.height)), `stop ${index + 1} follows stop ${index} in visual order`).toBe(true);
     }
   });
   // Shift+Tab walks back the same way.
