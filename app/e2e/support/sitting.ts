@@ -60,5 +60,6 @@ export async function seedSitting(page: Page, record: Snapshot, at = EPOCH, cloc
 
 /** The record the app has saved for `id`, as JSON. */
 export async function storedRecord(page: Page, id = 'e2e-frame'): Promise<Snapshot | null> {
-  return JSON.parse(await page.evaluate(key => localStorage.getItem(key), recordKey(id)) ?? 'null');
+  const record = JSON.parse(await page.evaluate(key => localStorage.getItem(key), recordKey(id)) ?? 'null');
+  return record?.snapshot ?? record;
 }

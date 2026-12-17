@@ -31,7 +31,7 @@ function framed(phase: unknown): boolean {
  * it is restored; this only chooses. Until B3.2 builds home and its Resume button (DEC-29), this is how a reload, and
  * a test that seeds storage before load (ADR 0001 section 1), comes back to the question it left.
  */
-export function chooseRecord(store: Pick<AttemptStore, 'list' | 'read'>, exams: readonly CatalogueEntry[]): { record: Snapshot; entry: CatalogueEntry } | null {
+export function chooseRecord(store: { list(): string[]; read(id: string): unknown }, exams: readonly CatalogueEntry[]): { record: Snapshot; entry: CatalogueEntry } | null {
   let best: Candidate | null = null;
   for (const id of store.list()) {
     const record = store.read(id);
@@ -67,7 +67,11 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   // Only a new crossing emits an event. A previously open notice stays silent.
   let warningOnRestore = false;
   const off = engine.on('fiveMinuteReached', () => { warningOnRestore = true; });
-  const restored = engine.restore(chosen.record);
+  // A different section may now be active in the owner's window.
+  const initial = chosen.record.phase;
+  const restored = storage.resume(chosen.record.attempt!.id, ({ phase, attempt }) =>
+    framed(phase) && 'section' in phase && 'section' in initial && phase.section === initial.section &&
+    attempt.examId === chosen.entry.id && attempt.examHash === chosen.entry.hash);
   off();
   if (!restored.ok) {
     storage.dispose();
