@@ -815,7 +815,7 @@ slots:
     difficulty: easy
     option_order: free
     planned_key: B
-    fingerprint: {task_shape: explain, concept: quarantine-isolation, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: explain, concept: removal-deletes-confirmed-malicious-file, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 55  # application

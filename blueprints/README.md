@@ -134,6 +134,24 @@ Compare the observed and authorized broadcasts on Exam 4. Compare the service
 rules with the recorded denial on Exam 5. Keep incident descriptions at the
 level of defensive evidence, with no working malicious input.
 
+### Distinct decisions across sections
+
+- Exam 1 Q54 asks what happens to a confirmed malicious file after removal.
+  E(iv) asks how quarantine isolates a file that remains on the device.
+- Exam 2 Q25 uses a normal sign-in window and a success timestamp. All
+  origins are routine. C(ii) uses an unfamiliar origin during normal hours.
+- Exam 4 Q53 supplies a confirmed exposure time and a successful sign-in
+  from an unusual network that predates it. Explain why the timing rules
+  out this particular exposure as the cause even though the sign-in merits
+  investigation. B(ii) concerns the visibility of offline guesses.
+- Exam 4 Q54 uses the digest retirement clause and asks why efficient
+  collisions matter. Q55 uses a separate password rule. Exam 5 B(iii)
+  reserves the effect of distinct salts on equal passwords.
+- Exam 4 A(ii) uses timestamps for repeated observations of a specified
+  radio identifier in S1. Identify when it reappeared after the first scan.
+  A(i) still needs S2 to compare authorization. Exam 3 Q51 uses the spelling
+  of a network name in a single observation.
+
 ## Verification
 
 The generated tables below summarize key distances and same-LO pairs. Wording,
@@ -355,18 +373,18 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 4.1.B (2) | **01** trace / log-line / forward<br>self-propagating-malware | **57** classify / command-output / forward<br>memory-resident-threat | **53** compare / scenario-fact / forward<br>conditional-trigger-versus-encryption | — | **05** locate / log-line / inverse<br>disguised-software-indicator |
 | 4.1.C (2) | — | **39** infer / table-row / consequence<br>unpatched-system-route | **49** trace / log-line / consequence<br>removable-media-autorun | **42** infer / scenario-fact / forward<br>firmware-configuration-risk | **11** compare / command-output / forward<br>unfiltered-service-access |
 | 4.1.D (2) | **21** document / table-row / forward<br>remote-device-risk | **40** evaluate / config-setting / forward<br>essential-node-likelihood | **03** apply-rule / scenario-fact / forward<br>limited-device-damage | **09** infer / log-line / consequence<br>storage-extortion-severity | **17** compare / scenario-fact / consequence<br>sensitive-endpoint-rating |
-| 4.2.A (2) | **10** compare / crypto-parameter / consequence<br>salted-verification-outcomes | **21** choose / crypto-parameter / remedy<br>retired-hash-replacement | **54** explain / scenario-fact / forward<br>repeatable-digest-length | **54** explain / policy-clause / consequence<br>cross-account-hash-separation | **31** compare / scenario-fact / inverse<br>collision-risk-conditions |
+| 4.2.A (2) | **10** compare / crypto-parameter / consequence<br>salted-verification-outcomes | **21** choose / crypto-parameter / remedy<br>retired-hash-replacement | **54** explain / scenario-fact / forward<br>repeatable-digest-length | **54** explain / policy-clause / consequence<br>deprecated-digest-collision-weakness | **31** compare / scenario-fact / inverse<br>collision-risk-conditions |
 | 4.2.B (2) | **28** compare / scenario-fact / consequence<br>service-lockout-limits | **44** predict / log-line / consequence<br>reuse-across-accounts | **09** compare / log-line / forward<br>broad-guess-exposure | **37** evaluate / event-sequence / forward<br>default-account-exposure | **37** evaluate / message-body / consequence<br>password-only-rights |
 | 4.2.C (2) | **37** evaluate / scenario-fact / remedy<br>independent-factor-pair | **30** compare / scenario-fact / forward<br>possession-and-biometric-pair | — | — | **15** predict / scenario-fact / consequence<br>changed-location-acceptance |
 | 4.2.D (2) | **08** apply-rule / table-row / remedy<br>lockout-threshold | **24** choose / log-line / remedy<br>history-window-setting | **14** evaluate / config-setting / remedy<br>length-and-complexity-policy | **21** predict / config-setting / consequence<br>predictable-replacements-under-mandatory-expiry | **41** document / scenario-fact / forward<br>minimum-length-compliance |
 | 4.3.A (2) | — | **18** classify / policy-clause / forward<br>peripheral-use-policy | **06** apply-rule / message-body / remedy<br>managed-installation-request | **55** document / policy-clause / remedy<br>password-policy-revision | — |
-| 4.3.B (2) | **54** explain / scenario-fact / forward<br>quarantine-isolation | — | **22** choose / scenario-fact / remedy<br>known-malware-containment | **29** infer / scenario-fact / inverse<br>matching-signature-evidence | — |
+| 4.3.B (2) | **54** explain / scenario-fact / forward<br>removal-deletes-confirmed-malicious-file | — | **22** choose / scenario-fact / remedy<br>known-malware-containment | **29** infer / scenario-fact / inverse<br>matching-signature-evidence | — |
 | 4.3.C (2) | — | **41** choose / config-setting / remedy<br>os-and-application-updates | — | **40** document / command-output / remedy<br>security-update-status | **13** evaluate / log-line / consequence<br>update-coverage-gap |
 | 4.3.D (2) | **50** apply-rule / config-setting / remedy<br>unauthorized-transfer-filter | — | **39** trace / table-row / forward<br>host-priority-outcome | — | **50** choose / table-row / remedy<br>service-specific-source-filter |
 | 4.4.A (2) | **03** trace / event-sequence / inverse<br>prior-process-events<br><br>**48** locate / command-output / inverse<br>unexpected-service-entry | **26** infer / event-sequence / forward<br>elevated-access-trail | **32** compare / crypto-parameter / forward<br>known-malware-digest | **03** apply-rule / log-line / forward<br>system-event-indicator | **40** infer / log-line / inverse<br>expected-behavior-indicator |
 | 4.4.B (2) | **14** choose / scenario-fact / remedy<br>low-memory-monitor | **52** evaluate / scenario-fact / forward<br>fleet-monitoring-cost | **47** prioritize / table-row / remedy<br>sensitive-endpoint-pair | **11** compare / table-row / forward<br>central-alerting-budget | **51** justify / table-row / inverse<br>limited-local-capacity |
 | 4.4.C (2) | **12** compare / table-row / consequence<br>scanning-delay | **12** explain / scenario-fact / consequence<br>late-interception-value | **01** evaluate / scenario-fact / forward<br>resource-contention<br><br>**12** predict / log-line / consequence<br>signature-evasion-gap | **22** infer / scenario-fact / inverse<br>low-false-alarm-profile | **54** prioritize / scenario-fact / remedy<br>low-overhead-scan-tradeoff |
-| 4.4.D (2) | **59** infer / log-line / forward<br>rapid-multi-account-attempts | **25** locate / log-line / inverse<br>unusual-origin-success | **25** evaluate / event-sequence / forward<br>single-account-failure-burst | **14** compare / event-sequence / inverse<br>default-login-burst<br><br>**53** explain / message-body / consequence<br>offline-evidence-limit | **32** justify / alert-detail / forward<br>offline-guessing-risk-after-confirmed-hash-exposure |
+| 4.4.D (2) | **59** infer / log-line / forward<br>rapid-multi-account-attempts | **25** locate / log-line / inverse<br>successful-login-outside-stated-hours | **25** evaluate / event-sequence / forward<br>single-account-failure-burst | **14** compare / event-sequence / inverse<br>default-login-burst<br><br>**53** explain / message-body / consequence<br>sign-in-predating-exposure-cannot-result-from-it | **32** justify / alert-detail / forward<br>offline-guessing-risk-after-confirmed-hash-exposure |
 | 5.1.A (2) | **51** evaluate / log-line / consequence<br>shared-edit-disruption | **22** predict / scenario-fact / consequence<br>unencrypted-media-theft | **20** trace / permission-bits / consequence<br>unauthorized-edit-path | **13** explain / scenario-fact / forward<br>excessive-administrator-reach | **06** infer / log-line / forward<br>illicit-read-severity |
 | 5.1.B (2) | **46** trace / scenario-fact / consequence<br>excess-input-damage | **09** infer / log-line / forward<br>persistent-script-effect | **44** trace / policy-clause / forward<br>unchecked-input-boundary | **17** evaluate / event-sequence / consequence<br>repeated-viewer-exposure | **19** infer / message-body / inverse<br>input-trust-assumption |
 | 5.1.C (2) | **09** evaluate / scenario-fact / forward<br>sensitive-record-loss | **49** document / message-body / forward<br>restricted-data-risk | **05** apply-rule / scenario-fact / inverse<br>low-sensitivity-file-rating | **23** translate / table-row / forward<br>data-integrity-risk-record | **52** justify / scenario-fact / consequence<br>regulated-file-loss |

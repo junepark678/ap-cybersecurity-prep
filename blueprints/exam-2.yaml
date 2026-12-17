@@ -377,7 +377,7 @@ slots:
     difficulty: easy
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: locate, concept: unusual-origin-success, evidence_kind: log-line, direction: inverse}
+    fingerprint: {task_shape: locate, concept: successful-login-outside-stated-hours, evidence_kind: log-line, direction: inverse}
     calibration_anchor: none
     cluster: A3.11
   - number: 26  # application
