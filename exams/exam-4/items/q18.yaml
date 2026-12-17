@@ -15,8 +15,8 @@ stimulus:
   ref: exam-4-s01
 stem:
 - type: paragraph
-  text: An investigator starts with the publication at 09:05. Which earlier save identifies the account
-    and submission responsible for the published content?
+  text: A passenger reported an unauthorized notice published at 09:05:00. Which earlier save
+    identifies the account and submission that supplied its content?
 options:
   A:
   - type: paragraph
@@ -60,6 +60,6 @@ scenario: ferry-notice-board
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.notice-origin
 bank: exam
