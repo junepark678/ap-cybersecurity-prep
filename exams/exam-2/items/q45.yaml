@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q45
+exam: exam-2
+number: 45
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.A
+ek: [5.6.A.2]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A repair shop places a decoy billing file beside its working invoices. Refunds require
+      staff to consult the real invoices. The decoy holds invented entries. Why is an alert
+      about someone opening the decoy worth investigating?
+options:
+  A:
+    - type: paragraph
+      text: "The opener has changed a balance on a working invoice."
+  B:
+    - type: paragraph
+      text: "The action falls outside the ordinary refund process."
+  C:
+    - type: paragraph
+      text: "The opener has transferred billing information off site."
+  D:
+    - type: paragraph
+      text: "The action shows that the billing account was stolen."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Opening the decoy gives no evidence of an edit to a real invoice."
+  B: "Refund processing needs the working invoices and leaves the decoy untouched."
+  C: "An open does not show a transfer outside the shop."
+  D: "The event does not establish how the opener obtained access."
+misconception_tags:
+  - access-as-edit
+  - access-as-transfer
+  - unusual-access-as-theft
+explanation:
+  - type: paragraph
+    text: >-
+      Routine refunds use the working invoices. An open of the decoy therefore stands out
+      and gives staff a reason to investigate. The event alone cannot establish that someone
+      changed a real balance, sent data outside the shop or used a stolen account.
+difficulty: easy
+est_seconds: 43
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: why-decoy-access-is-unusual
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: unused-invoice-decoy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

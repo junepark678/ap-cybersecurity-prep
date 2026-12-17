@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q07
+exam: exam-4
+number: 7
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.C
+ek: [5.4.C.3]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        RSA archive report
+        Folder  Export arguments
+        North   -pubout -in stars.txt   -out arrival.txt
+        South   -pubout -in arrival.txt -out stars.txt
+        Encryption record
+        Input   North/arrival.txt used as public key
+        Output  contours.bin
+stem:
+  - type: paragraph
+    text: >-
+      Blueheath Observatory keeps two independent key pairs in separate folders. The export
+      rows show how it made each public key. Which file should the technician enter as the
+      decryption key for contours.bin?
+options:
+  A:
+    - type: paragraph
+      text: "The arrival.txt file in North"
+  B:
+    - type: paragraph
+      text: "The stars.txt file in South"
+  C:
+    - type: paragraph
+      text: "The stars.txt file in North"
+  D:
+    - type: paragraph
+      text: "The arrival.txt file in South"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "North’s arrival.txt is the exported public key used for encryption."
+  B: "South’s stars.txt is a public export for the other pair."
+  C: "North’s stars.txt supplied the private key for the recorded public export."
+  D: "South’s arrival.txt contains the private key for the other pair."
+misconception_tags:
+  - public-file-for-decryption
+  - wrong-folder-public-export
+  - wrong-pair-private-file
+explanation:
+  - type: paragraph
+    text: >-
+      The encryption record points to arrival.txt in North. Follow that folder’s export from
+      the output back to the input. The matching private key is in stars.txt in North. Its
+      public export cannot serve as the decryption key. South has a different pair, with its
+      private key in arrival.txt and its public key in stars.txt.
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: decryption-key-selection
+  evidence_kind: command-output
+  direction: remedy
+scenario: observatory-archive-recovery
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

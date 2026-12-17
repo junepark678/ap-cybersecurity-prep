@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q56
+exam: exam-1
+number: 56
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.B
+ek: [5.5.B.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Cloudspur Bindery checks the contents of the quantity field on its order form before
+      using the entry. What security purpose does this check serve?
+options:
+  A:
+    - type: paragraph
+      text: "It confirms that the person ordering has purchasing authority."
+  B:
+    - type: paragraph
+      text: "It conceals the quantity from people watching the connection."
+  C:
+    - type: paragraph
+      text: "It keeps unexpected input from changing how the order is processed."
+  D:
+    - type: paragraph
+      text: "It records which employee later changed the quantity on the order."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The field check does not establish purchasing rights."
+  B: "The check examines the received value and provides no secrecy in transit."
+  C: "An unexpected value can interfere with the way the order is handled."
+  D: "The form checks the entry before use and does not trace later edits."
+misconception_tags:
+  - validation-as-authorization
+  - validation-as-encryption
+  - validation-as-audit
+explanation:
+  - type: paragraph
+    text: >-
+      The form can check that a quantity looks like a number and keep control characters
+      from affecting the order. A value that passes this test tells you little about who may
+      place the order. Protecting the connection and tracking later edits require separate
+      safeguards.
+difficulty: easy
+est_seconds: 41
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: data-entry-checks
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: bindery-order-field
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

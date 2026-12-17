@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-1-q04
+exam: exam-1
+number: 4
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.E
+ek: [5.6.E.3]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Booking service lengths in bytes"
+      rows:
+        - n: 1
+          text: "Jun 12 14:08:17 tour-ap web: id=K7 url=384 reply=4860"
+        - n: 2
+          text: "Jun 12 14:08:19 tour-ap web: id=R2 url=512 reply=1024"
+        - n: 3
+          text: "Jun 12 14:08:22 tour-ap web: id=M4 url=528 reply=190"
+        - n: 4
+          text: "Jun 12 14:08:23 tour-ap web: id=P5 url=506 reply=630"
+stem:
+  - type: paragraph
+    text: >-
+      Settlefin Tours accepts URLs up to and including 512 bytes. The log gives the URL
+      length and the size of the reply. Which request should an analyst flag as a possible
+      buffer overflow attempt based on the length of the incoming data?
+options:
+  A:
+    - type: paragraph
+      text: "The request labeled K7"
+  B:
+    - type: paragraph
+      text: "The request labeled R2"
+  C:
+    - type: paragraph
+      text: "The request labeled M4"
+  D:
+    - type: paragraph
+      text: "The request labeled P5"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "K7 has the largest reply, but its URL is 384 bytes."
+  B: "R2 reaches the permitted 512 bytes."
+  C: "M4 exceeds the URL limit by 16 bytes."
+  D: "P5 is near the limit but remains 6 bytes below it."
+misconception_tags:
+  - reply-as-request
+  - inclusive-limit-error
+  - near-limit-as-excess
+explanation:
+  - type: paragraph
+    text: >-
+      Compare the URL sizes with 512. At 528 bytes, M4 is large enough to warrant an
+      investigation, though its size cannot show that an overflow occurred. R2 is exactly at
+      the allowed maximum. P5 and K7 fall below it. The large reply to K7 travels in the
+      opposite direction.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: excessive-request-length
+  evidence_kind: log-line
+  direction: forward
+scenario: tour-booking-requests
+artifacts: [log]
+verification:
+  kind: computed
+  hook: logs.url-limit
+bank: exam
