@@ -1,0 +1,1560 @@
+{
+  "status": "pending",
+  "launcher": {
+    "name": "AppImage type 2 runtime",
+    "source": "https://github.com/AppImage/type2-runtime/tree/fedfad51acc2860b2916a1eef32ba4a500ff31ef",
+    "licences": "MIT plus static dependencies below",
+    "prefixBytes": 944632,
+    "runtimeAsset": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64",
+    "sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+    "review": "The unbundled runtime asset has zeroes in .digest_md5 (16 bytes at offset 932096). Each observed image changed only those bytes in the prefix. Always verify the whole installer separately.",
+    "dependencies": [
+      {
+        "name": "libfuse 3.15.0",
+        "licences": "LGPL-2.1 for library, patched and statically linked",
+        "source": "https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz",
+        "sha256": "70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0",
+        "patch": "https://github.com/AppImage/type2-runtime/blob/fedfad51acc2860b2916a1eef32ba4a500ff31ef/patches/libfuse/mount.c.diff"
+      },
+      {
+        "name": "squashfuse 0.5.2",
+        "licences": "BSD-2-Clause",
+        "source": "https://github.com/vasi/squashfuse/archive/0.5.2.tar.gz",
+        "sha256": "db0238c5981dabbd80ee09ae15387f390091668ca060a7bc38047912491443d3"
+      },
+      {
+        "name": "musl",
+        "licences": "MIT and additional terms",
+        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/main/musl/APKBUILD",
+        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+      },
+      {
+        "name": "libzstd",
+        "licences": "BSD or GPL terms",
+        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/main/zstd/APKBUILD",
+        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+      },
+      {
+        "name": "zlib",
+        "licences": "Zlib",
+        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/main/zlib/APKBUILD",
+        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+      },
+      {
+        "name": "mimalloc",
+        "licences": "MIT",
+        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/community/mimalloc2/APKBUILD",
+        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+      }
+    ]
+  },
+  "gtk": {
+    "name": "linuxdeploy GTK hook and generated caches",
+    "licences": "tauri-bundler declares Apache-2.0 OR MIT. Confirm third-party hook and cache inputs.",
+    "source": "https://github.com/tauri-apps/tauri/blob/e8a798648533627cda58889c09ec970a47e56dc8/crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy-plugin-gtk.sh",
+    "files": {
+      "apprun-hooks/linuxdeploy-plugin-gtk.sh": "b817312524dc34aff9faa0f2cf1f91f8a17cede909816cde85f11e7fcf8882a5",
+      "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache": "d9f6088ce3a03d544616a268050cb52c3d9ef3040cfb484051103e73103a4fd1",
+      "usr/lib/gio/modules/giomodule.cache": "0832e2c192a18cbb74251501ae09cd953885ffc6e264da4560ff4c3b0bf71499",
+      "usr/lib/gtk-3.0/3.0.0/immodules.cache": "0c65a016eb215a643915c24528806dd69ae0bbab99f42bbe4a8499e7d3569d50",
+      "usr/share/glib-2.0/schemas/gschemas.compiled": "0681c221db5357f13deb99687f4091a2ebcff056b6d878b944846a85ecd7e935"
+    }
+  },
+  "commonLicences": {
+    "usr/share/common-licenses/GPL-2": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "usr/share/common-licenses/GPL-3": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "usr/share/common-licenses/LGPL-2": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+    "usr/share/common-licenses/LGPL-2.1": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+    "usr/share/common-licenses/LGPL-3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+    "usr/share/common-licenses/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "ubuntu": [
+    {
+      "name": "at-spi2-atk",
+      "version": "2.38.0-3",
+      "packages": [
+        "libatk-bridge2.0-0"
+      ],
+      "licences": "LGPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-atk/at-spi2-atk_2.38.0-3.dsc",
+      "sha256": "10decc2dc684dd907314f79e231c796408c91910c6b63f8accd516cb09a79b9b",
+      "files": {
+        "usr/lib/libatk-bridge-2.0.so.0": "13670b19f87dbf32b697104cb5019c91ad886d8122e8d645c27162c97e41e877",
+        "usr/share/doc/libatk-bridge2.0-0/copyright": "87368802a069bed7640702c5932e4b2424b41f896fc4fdeea75ac5c212a5709b"
+      }
+    },
+    {
+      "name": "at-spi2-core",
+      "version": "2.44.0-3",
+      "packages": [
+        "gir1.2-atspi-2.0",
+        "libatspi2.0-0"
+      ],
+      "licences": "LGPL-2+, AFL-2.1 or GPL-2+ and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-core/at-spi2-core_2.44.0-3.dsc",
+      "sha256": "a1fc91ef1d34305678f7a2223810c8631ab65b87b77b767d1a1352f48a9df02b",
+      "files": {
+        "usr/lib/girepository-1.0/Atspi-2.0.typelib": "210580f698add0a1607ee01e177d93d3b6bdb0fdcfc908e8c1b5c7ebbb503b62",
+        "usr/lib/libatspi.so.0": "e1df48522f75baa048beb637c749708536bb6459d7dc8e9df12736f003fb2a88",
+        "usr/share/doc/libatspi2.0-0/copyright": "4c9fe678a08f789b1f48edac3865d307459dd2cc103ce7cce3bc1cad99692713"
+      }
+    },
+    {
+      "name": "atk1.0",
+      "version": "2.36.0-3build1",
+      "packages": [
+        "gir1.2-atk-1.0",
+        "libatk1.0-0"
+      ],
+      "licences": "LGPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/a/atk1.0/atk1.0_2.36.0-3build1.dsc",
+      "sha256": "8ccdb950635739c256f7f986845a44fb839a70120fbc5f267d9ea785b348b73a",
+      "files": {
+        "usr/lib/girepository-1.0/Atk-1.0.typelib": "ca21060e357f6da16604c05b08bcdfd418d1453465820e643c5f9176b7f581f2",
+        "usr/lib/libatk-1.0.so.0": "65831ad344b15dae860a3c73dbe97512b05e54d3566948f5bc633f67216ffd97",
+        "usr/share/doc/libatk1.0-0/copyright": "4ef60081ff6152f4c638c196a79bfe7510b4ef9f1056ff72e8a4e1a9301b2b39"
+      }
+    },
+    {
+      "name": "avahi",
+      "version": "0.8-5ubuntu5.6",
+      "packages": [
+        "libavahi-client3",
+        "libavahi-common3"
+      ],
+      "licences": "LGPL and separate GPL and BSD terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-5ubuntu5.6.dsc",
+      "sha256": "b7aee6ce8ec9be3a6d8e0cffdc4c0541a2c58a6d8f8efd5507b6045d748450e9",
+      "files": {
+        "usr/lib/libavahi-client.so.3": "f9a4c32564ebdace422a7a2485190a2b202a7dc871c536478abf3d22f8a9d6d7",
+        "usr/lib/libavahi-common.so.3": "689aede94f750df7c8c506dafab02339eb916358c829efaf15a1ae4a3780209d",
+        "usr/share/doc/libavahi-client3/copyright": "d604305bf515c09da9bb985e08fa872d8e5e15e26c08dddb9367cb31a0c1c6bd",
+        "usr/share/doc/libavahi-common3/copyright": "d604305bf515c09da9bb985e08fa872d8e5e15e26c08dddb9367cb31a0c1c6bd"
+      }
+    },
+    {
+      "name": "ayatana-ido",
+      "version": "0.9.1-1",
+      "packages": [
+        "gir1.2-ayatanaido3-0.4"
+      ],
+      "licences": "GPL-3, LGPL-2.1 or LGPL-3 and BSD terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/a/ayatana-ido/ayatana-ido_0.9.1-1.dsc",
+      "sha256": "98d1fd616bee26161b1045e49972c707ebacd02a4d2d58f091d311f41f5d6345",
+      "files": {
+        "usr/lib/girepository-1.0/AyatanaIdo3-0.4.typelib": "5cdc7908f3200dad62c964137a398b3fa3a91d20bd02de9e27913570327c5316"
+      }
+    },
+    {
+      "name": "brotli",
+      "version": "1.0.9-2ubuntu0.1",
+      "packages": [
+        "libbrotli1"
+      ],
+      "licences": "MIT",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/b/brotli/brotli_1.0.9-2ubuntu0.1.dsc",
+      "sha256": "2c57d187ac44d7b42862138fb3dac4426236edea2fcd17ab96407d4209acdeae",
+      "files": {
+        "usr/lib/libbrotlicommon.so.1": "617035f98d836e37ccaefdd5fe56b45ef4f5e10460c5b4f68c2d488e5a62766f",
+        "usr/lib/libbrotlidec.so.1": "b877956d7814d95fb37473002f46a43fe7f09bebb48a41312c329c65631622b5",
+        "usr/share/doc/libbrotli1/copyright": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+      }
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8-5ubuntu0.1",
+      "packages": [
+        "libbz2-1.0"
+      ],
+      "licences": "BSD-variant",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-5ubuntu0.1.dsc",
+      "sha256": "1ad3043d238291a40eee40785a7575012986daa2ec957fceaac66ad3be8e3691",
+      "files": {
+        "usr/lib/libbz2.so.1.0": "54d16979912ab62282350dd2dc5dceb5b73b13e27bb02792087aff752d16f6e9"
+      }
+    },
+    {
+      "name": "cairo",
+      "version": "1.16.0-5ubuntu2.1",
+      "packages": [
+        "libcairo-gobject2",
+        "libcairo2"
+      ],
+      "licences": "LGPL-2.1 or MPL-1.1 and separate permissive terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/c/cairo/cairo_1.16.0-5ubuntu2.1.dsc",
+      "sha256": "695111fafc7dd5f2a8012efb628ed71c4aeae6b112ba4e7995aeafe7e4a609f8",
+      "files": {
+        "usr/lib/libcairo-gobject.so.2": "edecf402c8e98ed8d8eb3a7e4b9df27671678b7f7b786bdf243a4c84c003b9b1",
+        "usr/lib/libcairo.so.2": "62328c06e62439ce52ee03a7e7fa44ebe33a39a56d22b8c96ffc7c7e1eaf0d19",
+        "usr/share/doc/libcairo-gobject2/copyright": "e4dfd72c31eeb9054ea6fcbf7838cc3eb8058ffbc1b297811540cf60be070196",
+        "usr/share/doc/libcairo2/copyright": "e4dfd72c31eeb9054ea6fcbf7838cc3eb8058ffbc1b297811540cf60be070196"
+      }
+    },
+    {
+      "name": "colord",
+      "version": "1.4.6-1",
+      "packages": [
+        "libcolord2"
+      ],
+      "licences": "GPL-2+, LGPL-2.1+, GFDL-NIV and CC0",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/c/colord/colord_1.4.6-1.dsc",
+      "sha256": "769c9f34e7d8d4887559e683d61c3fd89ec6c09658e375d0a9e4231071173bc6",
+      "files": {
+        "usr/lib/libcolord.so.2": "dc799eebf18dd9df6ba389f60f7bd08d1429161e78b585f9942bd2c2f902c659",
+        "usr/share/doc/libcolord2/copyright": "b8160249dce3ff5e43e3f5b6739fdee1feecc06c5ff41ddd3289532f97844de4"
+      }
+    },
+    {
+      "name": "cups",
+      "version": "2.4.1op1-1ubuntu4.24",
+      "packages": [
+        "libcups2"
+      ],
+      "licences": "Apache-2.0-with-GPL2-LGPL2-Exception and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24.dsc",
+      "sha256": "ee648e0be578878bb8a909b82164ff6064f4df8c958aff5e87a5c65c380fa888",
+      "files": {
+        "usr/lib/libcups.so.2": "e395c4f038e83f05eb47e5cea86634a8ad85e0f0042d37f706f03d398a28c724",
+        "usr/share/doc/libcups2/copyright": "9813b915f19c2e0a87fefcbd5a88cdef15be9c4382294f94a6ff3a5ebf873a6e"
+      }
+    },
+    {
+      "name": "dbus",
+      "version": "1.12.20-2ubuntu4.3",
+      "packages": [
+        "libdbus-1-3"
+      ],
+      "licences": "GPL-2+ or AFL-2.1 and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.12.20-2ubuntu4.3.dsc",
+      "sha256": "6aec9b0c6895ddbb5b0b2ee775049e363b58afe37f93b5b11e63d993619255d5",
+      "files": {
+        "usr/lib/libdbus-1.so.3": "89bf888b54d086905d9e829d784046d3a3444520156fe9d3e33a81821f76480c"
+      }
+    },
+    {
+      "name": "dconf",
+      "version": "0.40.0-3ubuntu0.1",
+      "packages": [
+        "dconf-gsettings-backend"
+      ],
+      "licences": "LGPL-2+ and GPL-3",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/d/dconf/dconf_0.40.0-3ubuntu0.1.dsc",
+      "sha256": "196dd73182ed593e11bdc84a903db57c0a53cbf43272cc762b4124b856ac087a",
+      "files": {
+        "usr/lib/gio/modules/libdconfsettings.so": "e64bb6e0a8f0772bac6684bf2844302fd69a408179f562449ff79cabe950245c"
+      }
+    },
+    {
+      "name": "elfutils",
+      "version": "0.186-1ubuntu0.2",
+      "packages": [
+        "libdw1",
+        "libelf1"
+      ],
+      "licences": "LGPL-3+ or GPL-2+ for most libraries",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/elfutils_0.186-1ubuntu0.2.dsc",
+      "sha256": "95f5584739da340863ab6c971a8360aa8acb32ab123d17af6f179c8347369014",
+      "files": {
+        "usr/lib/libdw.so.1": "6273407a569d9df128d632c7fd2a1308b74d5da762e104be332becd3eb57c787",
+        "usr/lib/libelf.so.1": "5f3e97757ff258c6c66fe3037604503aa9169811bd8e973bc45922f6b3d7ee30",
+        "usr/share/doc/libdw1/copyright": "3094413c0f7d7db1bfd7aab16a086a209eb3c9c0e4b785218f58dc16e025cbd0",
+        "usr/share/doc/libelf1/copyright": "3094413c0f7d7db1bfd7aab16a086a209eb3c9c0e4b785218f58dc16e025cbd0"
+      }
+    },
+    {
+      "name": "enchant-2",
+      "version": "2.3.2-1ubuntu2",
+      "packages": [
+        "libenchant-2-2"
+      ],
+      "licences": "LGPL-2.1+, Expat and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/e/enchant-2/enchant-2_2.3.2-1ubuntu2.dsc",
+      "sha256": "f8f3551eba7809da052861743cc99f3184554f527e794b619cc2ff2752f5412a",
+      "files": {
+        "usr/lib/libenchant-2.so.2": "47261f4bfe24b52d56e4e3973d66b42c8df3c48429362e5c7e3f90a7d9aab770",
+        "usr/share/doc/libenchant-2-2/copyright": "7de713cdca530246b438f28bb2606a25fbbcb94edd701380809ec553ccb7100b"
+      }
+    },
+    {
+      "name": "gcc-12",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "packages": [
+        "gcc-12-base",
+        "libatomic1"
+      ],
+      "licences": "GPL-3+ with GCC Runtime Library Exception 3.1 for libatomic",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+      "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3",
+      "files": {
+        "usr/lib/libatomic.so.1": "5e81ca63d2ffa0f964899513c281e65ba1c65283c1a4dc72f768c5e73ebb4c86",
+        "usr/share/doc/libatomic1/copyright": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+      }
+    },
+    {
+      "name": "gdk-pixbuf",
+      "version": "2.42.8+dfsg-1ubuntu0.6",
+      "packages": [
+        "gir1.2-gdkpixbuf-2.0",
+        "libgdk-pixbuf-2.0-0"
+      ],
+      "licences": "LGPL-2+, LGPL-2.1+ and CC0-1.0",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.42.8+dfsg-1ubuntu0.6.dsc",
+      "sha256": "c04e664a4f70c4ba64f750e9772705e3e81ca65c8bec021af81bb03accb4622c",
+      "files": {
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-ani.so": "4f603b840cbd74c51b841ecf3dd332711e4f3cfc9e10f21d345be225b73aa8e1",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-bmp.so": "4fcf3113ba417d83e0a660b9f22d31c7ec224dfa3a2b960ed5f1dc3697e8f311",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-gif.so": "15a12fee20e696513b9857cdab50a2ed38a74278818190da49e1cd321e09226c",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-icns.so": "c6c24a4316b64ef85e92198177ba0360d7f36a803d5e740cdd1aaa34195f8c01",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-ico.so": "9c87e52cb43d54bf8680c970538dc05a787dc20c3931e78587c7b68bd5f29f8e",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-pnm.so": "773f14456df961eb773cd63b6e75bfbb439d693120528a460609b13f5979d5d5",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-qtif.so": "358373a25884807a8b943b7d4816853e892ac2cb3904e21046da9af15eecd25b",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tga.so": "8518beccfe294706f8860c3a476d6c9f2209d190fe37ce1947b33026a366672e",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-xbm.so": "c0646bb82770730db5f89c1bef9fbc7e18181b7c95605f129bcff505ca2fdfc4",
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-xpm.so": "6a544df6bdd87168d30977403c1752bb2a892afb0a16faee60fd1a3f39fd9a28",
+        "usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib": "9cbe3f57419c30ed8608f71f41a4ac9ffdcab74f1075418505ea46b56aa30a0f",
+        "usr/lib/girepository-1.0/GdkPixdata-2.0.typelib": "fd90a5ff14cc75b71ba1f29a0799b8194d571e28d8bb3f19edbf853596590373",
+        "usr/lib/libgdk_pixbuf-2.0.so": "f25d125bb0e88a1d6081a08d5ecf097888750f442b6c973bfd1472b543eda053",
+        "usr/lib/libgdk_pixbuf-2.0.so.0": "f25d125bb0e88a1d6081a08d5ecf097888750f442b6c973bfd1472b543eda053",
+        "usr/lib/libgdk_pixbuf-2.0.so.0.4200.8": "f25d125bb0e88a1d6081a08d5ecf097888750f442b6c973bfd1472b543eda053",
+        "usr/share/doc/libgdk-pixbuf-2.0-0/copyright": "4509ce25586e99da55525a8e27f1410bb7c3cb4647b9e1f586545110adc23a3c"
+      }
+    },
+    {
+      "name": "glib-networking",
+      "version": "2.72.0-1",
+      "packages": [
+        "glib-networking"
+      ],
+      "licences": "LGPL-2+ and LGPL-2.1+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/glib-networking/glib-networking_2.72.0-1.dsc",
+      "sha256": "a63d5475a85e8c9508eeeeda13af23ba603324a80f4b100c3e8291b6674a1afc",
+      "files": {
+        "usr/lib/gio/modules/libgioenvironmentproxy.so": "990854b1668eae9522972552cb631c6aed601142509f7359fe4de74c3754ff33",
+        "usr/lib/gio/modules/libgiognomeproxy.so": "cb7329a259197b46daa5ff512c89a8678ae8eda5ce64b18ed78e492dd22b98bc",
+        "usr/lib/gio/modules/libgiognutls.so": "38bb3406cd1251e98e1d3e0d969eb029bc0fa40ac3606986e1d0e89424406026",
+        "usr/lib/gio/modules/libgiolibproxy.so": "3b16b517fc853e9d26fb2eb8c5a64197b84eef0b8fa7ec2be133c571a4f82a0b"
+      }
+    },
+    {
+      "name": "glib2.0",
+      "version": "2.72.4-0ubuntu2.11",
+      "packages": [
+        "libglib2.0-0",
+        "libglib2.0-dev"
+      ],
+      "licences": "LGPL-2+, Expat and separate GPL-2+ terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.72.4-0ubuntu2.11.dsc",
+      "sha256": "73396ff4b4833347ce80aab880eff2e58502e256530c6e8163fdbaeb8b0d8002",
+      "files": {
+        "usr/lib/libgio-2.0.so": "efb5da3c5c7ee298d814cfe1aa36187a8d7517cf3a579b9bdc1c3b3e1b56712b",
+        "usr/lib/libgio-2.0.so.0": "efb5da3c5c7ee298d814cfe1aa36187a8d7517cf3a579b9bdc1c3b3e1b56712b",
+        "usr/lib/libgio-2.0.so.0.7200.4": "efb5da3c5c7ee298d814cfe1aa36187a8d7517cf3a579b9bdc1c3b3e1b56712b",
+        "usr/lib/libglib-2.0.so.0": "4ae79290c905fb0f3642ba3dd624551b9418136f2dcdfbd190827d02907d4a51",
+        "usr/lib/libgmodule-2.0.so.0": "c282fc583f4c4dddbc68ee0116627d8dba04c606bfd977be0f5eab72fe34af6b",
+        "usr/lib/libgobject-2.0.so": "241941cf96b4e813f63a2fc8a75cdd39c89a9a98e47708a058043811f10d5e3a",
+        "usr/lib/libgobject-2.0.so.0": "241941cf96b4e813f63a2fc8a75cdd39c89a9a98e47708a058043811f10d5e3a",
+        "usr/lib/libgobject-2.0.so.0.7200.4": "241941cf96b4e813f63a2fc8a75cdd39c89a9a98e47708a058043811f10d5e3a",
+        "usr/share/doc/libglib2.0-0/copyright": "607a2dbcf41b82733bc93345da5470995a7f80515774fbabc4689158fae956c2",
+        "usr/share/glib-2.0/schemas/gschema.dtd": "1a6f092697940a50adbd88891cc04f9aa506e35d11734906e779beeda713452e"
+      }
+    },
+    {
+      "name": "gnutls28",
+      "version": "3.7.3-4ubuntu1.9",
+      "packages": [
+        "libgnutls30"
+      ],
+      "licences": "LGPL-2.1+ for main library, see dependent library terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/gnutls28_3.7.3-4ubuntu1.9.dsc",
+      "sha256": "dcf44b5f38fb5044aaea929fc0a89744f3e86ceee8733f6781f86fd0c35e56c8",
+      "files": {
+        "usr/lib/libgnutls.so.30": "dcadda7f0f82c54ca157b6ca0a5fdc8e1128db4d778109c8e197e2f84c2ac9ba",
+        "usr/share/doc/libgnutls30/copyright": "c2a08ee31ea9f0a4fc0f4d590c5481f5b7fc2d325b04ae74c719fa7894dcbdd7"
+      }
+    },
+    {
+      "name": "gobject-introspection",
+      "version": "1.72.0-1",
+      "packages": [
+        "gir1.2-freedesktop",
+        "gir1.2-glib-2.0"
+      ],
+      "licences": "GPL-2+, LGPL-2+, BSD-2-clause and MIT",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gobject-introspection/gobject-introspection_1.72.0-1.dsc",
+      "sha256": "a8667574d4aa19da6eae5eb35578e2ca6ad75a0d2baae922467ab71c5309bc00",
+      "files": {
+        "usr/lib/girepository-1.0/DBus-1.0.typelib": "0843f4d6a549703df7c07f8e96d3c47752123ecf910c7571d786f5347fa02234",
+        "usr/lib/girepository-1.0/DBusGLib-1.0.typelib": "2aa3277d88103f0c475700cd56fcadbcd7ddb2a588cff93696efd4922e151807",
+        "usr/lib/girepository-1.0/GIRepository-2.0.typelib": "bbad99955d8b9d2a5913f04075e55a7fdf8263160ed4cbeaffe97f7e98e24748",
+        "usr/lib/girepository-1.0/GL-1.0.typelib": "e6677facd41cc99b3e3e1a9007d9762b00a446b42206d78dd28ea2653478bc80",
+        "usr/lib/girepository-1.0/GLib-2.0.typelib": "5ed8ea0e9b8fdc4ed505f10e06db02cc35b4ea74c8b42e0a609aa05a86233ed3",
+        "usr/lib/girepository-1.0/GModule-2.0.typelib": "9e05df5d7038cdb6c89c6da218838fb0ac2c45e5186ef4a0917d55434ee198c5",
+        "usr/lib/girepository-1.0/GObject-2.0.typelib": "1e2bd920f6542726d61da526e2302a6010ac82ad615e6c61489c621e01853d28",
+        "usr/lib/girepository-1.0/Gio-2.0.typelib": "ad37422d23d12f075b511d91a5d7049e542eb7578a22d405f29956cda6d0c695",
+        "usr/lib/girepository-1.0/Vulkan-1.0.typelib": "c90a6028c5b4903ca95569cce7068138396c68d86a7d029755efc97c8b7b4640",
+        "usr/lib/girepository-1.0/cairo-1.0.typelib": "73a442091999a33cb0927163aaa2052bb2c62dd5a2921e616168ed2e73edf582",
+        "usr/lib/girepository-1.0/fontconfig-2.0.typelib": "17dd220833e93884c4b261336c9bcd1bd546ed2c10920d578de04138182debec",
+        "usr/lib/girepository-1.0/freetype2-2.0.typelib": "03a385fb9e769b084d5df54aae60bbcfa7ca06b14d5a514f5251a175ddb77b3d",
+        "usr/lib/girepository-1.0/libxml2-2.0.typelib": "428ea3f8b393c44b7682acdcad718d5f6dc87ca6adc6417af06e3f22d8f2aa1b",
+        "usr/lib/girepository-1.0/xfixes-4.0.typelib": "e55b4e0489c9aac5c7f055f4a1b40e0f92417e0db7c02d1611d342a3396c0890",
+        "usr/lib/girepository-1.0/xft-2.0.typelib": "aa4e253474c1084af97eeec58108590488d2b4e82cf9d37c57160c01e6480a6e",
+        "usr/lib/girepository-1.0/xlib-2.0.typelib": "4450fa0426b410db5a219f64b4e0d7f9b0be17ae81b9a6947045aeaacf417f91",
+        "usr/lib/girepository-1.0/xrandr-1.3.typelib": "860b43fd4ff40bae47b48111ff49d432acf96c0211a95b26df5ae8c32179591e"
+      }
+    },
+    {
+      "name": "graphite2",
+      "version": "1.3.14-1ubuntu0.1",
+      "packages": [
+        "libgraphite2-3"
+      ],
+      "licences": "LGPL-2.1+ or MPL-1.1 or GPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/graphite2/graphite2_1.3.14-1ubuntu0.1.dsc",
+      "sha256": "fa3ded8974494bcfcec90b83cf581de1341100b83f20217f30a819e522f7c199",
+      "files": {
+        "usr/lib/libgraphite2.so.3": "1d9215d0099e87da7ed9e1a9c2064fdb1da270253b869721ea0580a00657b723",
+        "usr/share/doc/libgraphite2-3/copyright": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+      }
+    },
+    {
+      "name": "gsettings-desktop-schemas",
+      "version": "42.0-1ubuntu1",
+      "packages": [
+        "gsettings-desktop-schemas"
+      ],
+      "licences": "LGPL-2.1+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gsettings-desktop-schemas/gsettings-desktop-schemas_42.0-1ubuntu1.dsc",
+      "sha256": "3656517fb32d3605624f5ea9127ccf63688c803661f699dd4d67cd30ac56bd53",
+      "files": {
+        "usr/share/glib-2.0/schemas/10_gsettings-desktop-schemas.gschema.override": "7aec3161e0146744b3bfd09b5f78180aa90002703935b5b3e938b2f9ac3c2dbb",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.a11y.applications.gschema.xml": "6e67c6d900b0e698681454948dc6a11904edc1059af69d83ae8ff1c69abfe4ca",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.a11y.gschema.xml": "f471028deedc07708638c7ea056ed1c6eb6632b987905321085288e836f337a8",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.a11y.interface.gschema.xml": "500f8f2deda68673d0148e96c670a5073fcdd9653af9bd68eafd483a2d042d51",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.a11y.keyboard.gschema.xml": "429b25000a947e1b03724546e88b0f3dd6d3bac42addaec36d6cf81062c89cbb",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.a11y.magnifier.gschema.xml": "0316beb1020bf0e1594c1578d4ee17044d8d4f04a58e788631b054503f07e0a0",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.a11y.mouse.gschema.xml": "2409903ede1c85e899ff6576bc9711b9016704ee0434c22287d34d7e8c888c36",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.app-folders.gschema.xml": "f6a6be999af5d5ed29079432182af7708adefc0a2c7beeb7418254487ee4b772",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.background.gschema.xml": "13f2de7840224b1c165bbdaa199dfe711f87de1d2bc8df9b1d73c64f96999ed1",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.calendar.gschema.xml": "d153ebb1fbf3b72396be332c3402366420819c94248a4b96c4df77bb1a49ec3e",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.datetime.gschema.xml": "db8f91d8966e24570844f4f0e52b6d5e4d0212cb398c71509f5f3cab6b39d292",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.default-applications.gschema.xml": "ba0b55abfbf2a6d300d3a222e4005fd4e965629ed7787ab8e08f1b7f65c4083d",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.enums.xml": "c33bef4f89b67716e5137a5d386008cb26ba347fe9a2f8a361c9f982ed37be3c",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.input-sources.gschema.xml": "b280a6620302845fec19a590fb8526dc5cc153d4f418dc363b9fad74a51316c0",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.interface.gschema.xml": "3504b4e2f01a374ce17aef6cfcecc08f8ed2228783dc432dad3b0cf5b5470291",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.lockdown.gschema.xml": "7d977d0932a4062ce5ddfce7cb8548092cc52fc7cb1d3b2825ae4599ca69e07c",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.media-handling.gschema.xml": "f4e22d9e928314d423702444e2393e0243dd54f52eed3c3f59dbe0c0db50c1d5",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.notifications.gschema.xml": "b7e983b5fa4cedccba7e6494c89de0997274986cdc69377a51589d97ac07acb4",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.peripherals.gschema.xml": "a75b066c4c77c097e4225db277b3aac28aeb8ce639b29d4edd96bbef1ae8da69",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.privacy.gschema.xml": "304f26f2030d538f0e7ab1a8bae486e2b5e5879bc55c618e8931dc822284abd5",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.screensaver.gschema.xml": "d6b5f96c421da95378d3424a379fa9d507f98e6daca18eac4dfc8b16fb59bcdf",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.search-providers.gschema.xml": "9efd368948d891c550bef426430a4c60cda5632a2859fd7da5c4595edd89c81d",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.session.gschema.xml": "462b3b4fe456aecd72a584e533566a0beccfeb9e7b6184f8bc410c4147a3ef7a",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.sound.gschema.xml": "ff7dcae2b2b3d6109bf4d75511f0ce1538e39b0593bfcd33f35f12653c62be92",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.thumbnail-cache.gschema.xml": "20246fc5002a989287eb7e5e351cfd79245df63d0978b879882ff3d534b8f9fb",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.thumbnailers.gschema.xml": "899bfc15c310051674714addc541824556a1e6d65b32cb715cba18662dc6ea02",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.wm.keybindings.gschema.xml": "58036d83de3758f5080c80c8f4b4c13faf8d011da6d21bb7d5766d70a7d515ed",
+        "usr/share/glib-2.0/schemas/org.gnome.desktop.wm.preferences.gschema.xml": "197e14e54d24a7d407ef8376e4267a40aaa3e83c1411ba956b6e27756eeb100e",
+        "usr/share/glib-2.0/schemas/org.gnome.system.locale.gschema.xml": "5b1e65629a77dcd201f4d86932ad62c0c41ec61fb117f151966d13e69411e2dc",
+        "usr/share/glib-2.0/schemas/org.gnome.system.location.gschema.xml": "3fe90ebe8c851340249a1febe741b777c65b49a823201ead02f341be861060ed",
+        "usr/share/glib-2.0/schemas/org.gnome.system.proxy.gschema.xml": "ccf9767c5a47f23743c0a2c5e61622e5a06d1dfbcdc2642c10c6021e4d34997b"
+      }
+    },
+    {
+      "name": "gst-plugins-base1.0",
+      "version": "1.20.1-1ubuntu0.11",
+      "packages": [
+        "libgstreamer-gl1.0-0",
+        "libgstreamer-plugins-base1.0-0"
+      ],
+      "licences": "LGPL-2+, BSD and MIT/X11 variants, GPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.20.1-1ubuntu0.11.dsc",
+      "sha256": "dc2a74d806679fa7042ae738a223270394eca32226a2346f6c11ae32f72d109e",
+      "files": {
+        "usr/lib/libgstallocators-1.0.so.0": "f4fac33e840e91cda68c8c0d4cd02654ded6d194a5adc5a2dd1434de4334a656",
+        "usr/lib/libgstapp-1.0.so.0": "d2fa8fa53cd74b162996d425f8154ae3e1d42d23da908120ccb42d2abd7bd518",
+        "usr/lib/libgstaudio-1.0.so.0": "82e7064cb939a887f6d43b3009c16b5feb1e1c4a5d9221ec51f2a5377d6e6c93",
+        "usr/lib/libgstfft-1.0.so.0": "c18795bc62afd437b33635091d2b1a66774595a3fb73ae2ba9b6cf1c22a79143",
+        "usr/lib/libgstgl-1.0.so.0": "5f5cee51fda37007c2206f1bb54822f5cdd5061d861ac6b530ae3d925ba94c41",
+        "usr/lib/libgstpbutils-1.0.so.0": "a7e88c270636d2ddbbd7386bcc8d73418712b64648c7e281311229cd1d801310",
+        "usr/lib/libgsttag-1.0.so.0": "99b19ddd4ef1fb25d7815fd63501832e97122a742a6f89b929df43ecc17d6f3f",
+        "usr/lib/libgstvideo-1.0.so.0": "4d67605650a0d96c5ae8a8bbc2c06131e14804aaa91ce4c14fd5065e39611061",
+        "usr/share/doc/libgstreamer-gl1.0-0/copyright": "ee50f70b6b4c6595895e60ab2b72a5f5bbdb5a0561e12aa538fb6e26927374e0",
+        "usr/share/doc/libgstreamer-plugins-base1.0-0/copyright": "ee50f70b6b4c6595895e60ab2b72a5f5bbdb5a0561e12aa538fb6e26927374e0"
+      }
+    },
+    {
+      "name": "gstreamer1.0",
+      "version": "1.20.3-0ubuntu1.3",
+      "packages": [
+        "libgstreamer1.0-0"
+      ],
+      "licences": "LGPL-2+, LGPL-2.1+, GPL-2+ and GPL-3+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.20.3-0ubuntu1.3.dsc",
+      "sha256": "a79581b32edae30393bc056c6c2e4459294ea1076f07e587e514e54df8aec409",
+      "files": {
+        "usr/lib/libgstbase-1.0.so.0": "549bbfe46172ce2c98e48f50e5cecfbd0c3e13792468813ecbc26c215fdb63ff",
+        "usr/lib/libgstreamer-1.0.so.0": "4ed7084b79d1d276ac5661a0da9aaf9cc419735bce970b18262bfaf8178e8402",
+        "usr/share/doc/libgstreamer1.0-0/copyright": "de00f8e299a9ed1bd23e7a0c2fe31051c8f99546359be75f33b98e3f0328d68a"
+      }
+    },
+    {
+      "name": "gtk+3.0",
+      "version": "3.24.33-1ubuntu2.2",
+      "packages": [
+        "gir1.2-gtk-3.0",
+        "libgtk-3-0",
+        "libgtk-3-common"
+      ],
+      "licences": "LGPL-2+, LGPL-2.1+, Expat, SWL, X11, ZPL-2.1 and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/g/gtk+3.0/gtk+3.0_3.24.33-1ubuntu2.2.dsc",
+      "sha256": "0abcce1e1db4494ff9e07ec8dcda39503ad8d31ebfded46ee09b13ec2e147ada",
+      "files": {
+        "usr/lib/girepository-1.0/Gdk-3.0.typelib": "8c58feb6c6a4d819eb5b5694c9341f3fc06f3e69d3259a31a15cb63bdcaca1ea",
+        "usr/lib/girepository-1.0/GdkX11-3.0.typelib": "6d3abb42a75b4c224c5fcb8cc2b68cfbf81c7b5ae5d33c1eebc38e4b3a5f4912",
+        "usr/lib/girepository-1.0/Gtk-3.0.typelib": "0cec03ef70974bdc54ddd84f6a4cd4659bcb7d6749db22522ee82b7615cb51f6",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-am-et.so": "16696ae5dc4f2d3354a273ebffa2332e4aa120fcb79fa0d6c80b9d6b53397f7e",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-broadway.so": "6629d607db85a2c821dac0c1fbf88731c2228bac1002365651e4245639e4c411",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-cedilla.so": "89c2044bc143d0d5a8035366936378d4caa8308fa40af87ca2fd5a7c8983913b",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-cyrillic-translit.so": "98358509f410a229d9358fbc5963c4c06faa23619de9c46a534eaf7fa9bc1ec9",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-inuktitut.so": "68d8358ffa2f325c274986f4eb0b7a68247bc4ca6c9447c86f0949661ae8eec4",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-ipa.so": "605e3cf92063645d99b09de44ad5f315d23faa05e63a332e18e34f0edf448932",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-multipress.so": "1aebe390db693b352d43d46da63b4f71204ed603b919e767afa17e53a090bfcd",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-thai.so": "f400678c2007eb0e14275920c9957d5f9d8075e0a63345efe584dc9929df4bda",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-ti-er.so": "e8c75542bbd796f8465618bc91274db245991ab08e2e20d88fda56ead4a0800b",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-ti-et.so": "7e544f97bb206445317eec2abfb7bde78d1f86786ffefebf9baabd9d460254ab",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-viqr.so": "f9a22a111d61e9845e398503025411414cffa4fa39bf5483a005db15c35dad30",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-wayland.so": "08f5a53b4284ff8b7edfa877e5e5e286737e875a50a9506ff7fbb12d2d86f21d",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-waylandgtk.so": "f8369d2f624fbdd562ddbf402b78a65419ad2ec73bbc58ccf80034bf9fdcd068",
+        "usr/lib/gtk-3.0/3.0.0/immodules/im-xim.so": "4eba4a20ddfcaed3580841d170c69b0a2da0deac997073cc86a4b9efb935bfab",
+        "usr/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-cups.so": "922ca0ec3bc34f42171b6cdde37adcf033aed1639eb14e69829b0b9244abcc7f",
+        "usr/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-file.so": "860ebe0abf66b88de7be2305003910b609f894278bd083db8425ae9493d00f19",
+        "usr/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-lpr.so": "3600fe2095e973a9e880d0077303d28dbe32d4083f83cf90fb00bcd054077306",
+        "usr/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-test.so": "e1e780952e804b31f4bba8e696b9f1d9c29acc2eb103da332c80a9f6e6081dbe",
+        "usr/lib/libgdk-3.so.0": "65444438dce4b145a61cdf9ccee7dd3feb2ae249c939056eff89c04d8766e5a7",
+        "usr/lib/libgtk-3.so.0": "7d48175fd1550f8b77119e77775073f10b5fd736e62efea25f6484fb97b15c57",
+        "usr/share/doc/libgtk-3-0/copyright": "b1fb413d22da493a7e4a2bf256905399cf1401e271c5da9eb9022a4313656bbd",
+        "usr/share/glib-2.0/schemas/org.gtk.Settings.ColorChooser.gschema.xml": "e476913ef61e6719ff56c2e4c5b8b276af3020bfb0d007263c2a241835730882",
+        "usr/share/glib-2.0/schemas/org.gtk.Settings.Debug.gschema.xml": "de0685fdc2f6e890e32445a79aa938e5566b8dd406dd71d6c6a66c69e3f941e3",
+        "usr/share/glib-2.0/schemas/org.gtk.Settings.EmojiChooser.gschema.xml": "22aba28a5a78745d87eeded88f1b86f7ddea24b1b90771151ef494c660a1b591",
+        "usr/share/glib-2.0/schemas/org.gtk.Settings.FileChooser.gschema.xml": "c7089f41d22b3854c05fe4996ff271949b40148a40b9c6f0ae0349792dc94b77"
+      }
+    },
+    {
+      "name": "harfbuzz",
+      "version": "2.7.4-1ubuntu3.2",
+      "packages": [
+        "gir1.2-harfbuzz-0.0",
+        "libharfbuzz-icu0"
+      ],
+      "licences": "MIT",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_2.7.4-1ubuntu3.2.dsc",
+      "sha256": "6c75d24d8abd1fd901b9ffe8d4943c0837d96badd67c7c7672d5e619fc758d79",
+      "files": {
+        "usr/lib/girepository-1.0/HarfBuzz-0.0.typelib": "5f85cc46a0d2b827bf27431429afd0901958e55f904cf3a13abf013c2321b439",
+        "usr/lib/libharfbuzz-icu.so.0": "6c8e56ce7f61fc3bad823616c8584f3e98ce5cb994a25ddc6f7a08855b9cc882",
+        "usr/share/doc/libharfbuzz-icu0/copyright": "f04e7be76a1d2660b23bd0fbe9570fbf3e5beb2b657840410c08f08170b57172"
+      }
+    },
+    {
+      "name": "hyphen",
+      "version": "2.8.8-7build2",
+      "packages": [
+        "libhyphen0"
+      ],
+      "licences": "GPL-2+ or LGPL-2.1+ or MPL-1.1+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/h/hyphen/hyphen_2.8.8-7build2.dsc",
+      "sha256": "c040943f214f2b0ba00b7459d18389b84a57dd65886895fe1579fe4eae4275b5",
+      "files": {
+        "usr/lib/libhyphen.so.0": "857574eb017908187f18024bce2395c5948720beb4e783d8d222d9700a8ab67a",
+        "usr/share/doc/libhyphen0/copyright": "3419e19f01880c9b319a6e80d89b5975185706a2b568aa634eb0efd6bde0856e"
+      }
+    },
+    {
+      "name": "icu",
+      "version": "70.1-2ubuntu1.2",
+      "packages": [
+        "libicu70"
+      ],
+      "licences": "MIT/ICU terms and separate GPL-3 terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_70.1-2ubuntu1.2.dsc",
+      "sha256": "650efab1fd4a3edce172e205e3309a97a7f3d7ef4864e79d30625baedab7f43a",
+      "files": {
+        "usr/lib/libicudata.so.70": "eaa4e0ce0ff86a483353b28697f3eaa16b138f1c0b9d7588bebb662489932683",
+        "usr/lib/libicui18n.so.70": "0f4daf38872f26c3d3c7333f3a316cefc6371d60faad890bb682dd4226311c72",
+        "usr/lib/libicuuc.so.70": "17c315b3d7bfde0b52ca109164eb5371924dba54bce98873ba887c6bffeb18b8",
+        "usr/share/doc/libicu70/copyright": "170fd65a4a836530290d4b3f7572cafcf1c4d66e7357ae42d76861bbbecd4767"
+      }
+    },
+    {
+      "name": "json-glib",
+      "version": "1.6.6-1build1",
+      "packages": [
+        "gir1.2-json-1.0"
+      ],
+      "licences": "LGPL-2.1+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/j/json-glib/json-glib_1.6.6-1build1.dsc",
+      "sha256": "ab13255d873b65f14ee97a45ac9cccb15f496035a8029cfb92c6c6fa797d9bca",
+      "files": {
+        "usr/lib/girepository-1.0/Json-1.0.typelib": "1728391dfe860f5c1ee9846b552949f61a68b4e51fd22d7bcde2870a299abfd7"
+      }
+    },
+    {
+      "name": "keyutils",
+      "version": "1.6.1-2ubuntu3",
+      "packages": [
+        "libkeyutils1"
+      ],
+      "licences": "GPL-2+ and LGPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.1-2ubuntu3.dsc",
+      "sha256": "6ce03824add78e1dc385723ce354a5513eb1ab4b83643e91e9b2c64f81112f9d",
+      "files": {
+        "usr/lib/libkeyutils.so.1": "ad20d5fb89df5297073b46373c65bfbb01f33a00b4949894055d29a7fcf00900"
+      }
+    },
+    {
+      "name": "krb5",
+      "version": "1.19.2-2ubuntu0.12",
+      "packages": [
+        "libgssapi-krb5-2",
+        "libk5crypto3",
+        "libkrb5-3",
+        "libkrb5support0"
+      ],
+      "licences": "MIT Kerberos, BSD and other file-specific terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.12.dsc",
+      "sha256": "0e6f0417897f8c136a344ad0faa18f67dfaab8d706718e6550991b2a2e2e2818",
+      "files": {
+        "usr/lib/libgssapi_krb5.so.2": "efcb3c762cc554983fbf03000b0bf4d5979da1cdfbcb3105440ebc1ade1bb772",
+        "usr/lib/libk5crypto.so.3": "f13611fb232c85f67c953525390c07a694b6d7021ebf5467d0438b65e2172f20",
+        "usr/lib/libkrb5.so.3": "838b17a0d20dedec8ab022a76be759387b09ef2ced5aa9e7f1c34512f905db83",
+        "usr/lib/libkrb5support.so.0": "f3a66b15f2764ddf3cd5e41bb1a00635fe82f5e2b1c0435fbc917abdeb67e50e",
+        "usr/share/doc/libgssapi-krb5-2/copyright": "4a2d321ab57260e8de4b67bde8cff76c07d28be69c2d8b22dfc2bfa42f5c41b9",
+        "usr/share/doc/libk5crypto3/copyright": "4a2d321ab57260e8de4b67bde8cff76c07d28be69c2d8b22dfc2bfa42f5c41b9",
+        "usr/share/doc/libkrb5-3/copyright": "4a2d321ab57260e8de4b67bde8cff76c07d28be69c2d8b22dfc2bfa42f5c41b9",
+        "usr/share/doc/libkrb5support0/copyright": "4a2d321ab57260e8de4b67bde8cff76c07d28be69c2d8b22dfc2bfa42f5c41b9"
+      }
+    },
+    {
+      "name": "lcms2",
+      "version": "2.12~rc1-2ubuntu0.1",
+      "packages": [
+        "liblcms2-2"
+      ],
+      "licences": "MIT and GPL-3 for fast_float plugin, separate GPL-2+ terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/l/lcms2/lcms2_2.12~rc1-2ubuntu0.1.dsc",
+      "sha256": "7076698c17bfa4b03aa76b35032d69130d54c83edb86d1f02f5391417c2dad31",
+      "files": {
+        "usr/lib/liblcms2.so.2": "ebd9d2736f4b45a9b1a6b8e196eb766b724b400c4d6883f5890597abb9dbaad4",
+        "usr/share/doc/liblcms2-2/copyright": "2770aa1078b7089a4ea61b6cc5417f7f08740944b23d4374af46d6f899c9da77"
+      }
+    },
+    {
+      "name": "libayatana-appindicator",
+      "version": "0.5.90-7ubuntu2",
+      "packages": [
+        "gir1.2-ayatanaappindicator3-0.1"
+      ],
+      "licences": "LGPL-2.1 or LGPL-3 or GPL-3 and BSD terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/liba/libayatana-appindicator/libayatana-appindicator_0.5.90-7ubuntu2.dsc",
+      "sha256": "a323f09305f395b0c927131b5efb7e3a52bcc6270ca7b682810afe7990e209c2",
+      "files": {
+        "usr/lib/girepository-1.0/AyatanaAppIndicator3-0.1.typelib": "d4e0ae719331eea9b7ad07c6c54779d2d89a77f425211e4e8a32a16dabf765ce"
+      }
+    },
+    {
+      "name": "libbsd",
+      "version": "0.11.5-1",
+      "packages": [
+        "libbsd0"
+      ],
+      "licences": "BSD-3-clause, BSD-4-clause and other variants",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libb/libbsd/libbsd_0.11.5-1.dsc",
+      "sha256": "51479863a91fc2293da337d926862465e460bf4afdc3c0b362939749bfee6c53",
+      "files": {
+        "usr/lib/libbsd.so.0": "e4ad21c203d8e8b9b7f49071311339af6b438026e1ad236403e3b379b022f23d",
+        "usr/share/doc/libbsd0/copyright": "3761714adb9c45fa588b77b372d6e75dcc9e6822cc2d6baa712007241aec714e"
+      }
+    },
+    {
+      "name": "libcap2",
+      "version": "1:2.44-1ubuntu0.22.04.3",
+      "packages": [
+        "libcap2"
+      ],
+      "licences": "BSD-3-clause or GPL-2 and separate GPL terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libc/libcap2/libcap2_2.44-1ubuntu0.22.04.3.dsc",
+      "sha256": "67523116f07081f3a8066f737b9c84f92f5e854f13f38487c1ce485a43d85bd7",
+      "files": {
+        "usr/lib/libcap.so.2": "00e8d9ef4e9c081a3c8d8164cfd06165937c9bcb6d4f9b47c6dcfa53d9e52046"
+      }
+    },
+    {
+      "name": "libdatrie",
+      "version": "0.2.13-2",
+      "packages": [
+        "libdatrie1"
+      ],
+      "licences": "LGPL-2.1+ and GPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdatrie/libdatrie_0.2.13-2.dsc",
+      "sha256": "d359689deccfa654ab844d6e955fff5e826d9a5dc9a74408d1b6a095f78ab0e5",
+      "files": {
+        "usr/lib/libdatrie.so.1": "bb12f6deede55959973954640ed050ec758de674a73c19715adcd6202abb8dcd",
+        "usr/share/doc/libdatrie1/copyright": "1169f159b101610f58bdc54949c153de129ef8363294f532f45912de9f94b69c"
+      }
+    },
+    {
+      "name": "libdazzle",
+      "version": "3.44.0-1",
+      "packages": [
+        "gir1.2-dazzle-1.0"
+      ],
+      "licences": "GPL-3+, LGPL-3+, LGPL-2.1+ and GPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdazzle/libdazzle_3.44.0-1.dsc",
+      "sha256": "80bd308bf374dbd7e937b5ceb66491bb041e83f7bafb10478baf9da6956a0d7b",
+      "files": {
+        "usr/lib/girepository-1.0/Dazzle-1.0.typelib": "30a54c448731a7e2953025ab5c9556299b04aa72142951c3609e93bba24e69a6"
+      }
+    },
+    {
+      "name": "libdbusmenu",
+      "version": "16.04.1+18.10.20180917-0ubuntu8",
+      "packages": [
+        "gir1.2-dbusmenu-glib-0.4"
+      ],
+      "licences": "GPL-3 and LGPL-2.1 or LGPL-3",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdbusmenu/libdbusmenu_16.04.1+18.10.20180917-0ubuntu8.dsc",
+      "sha256": "981615113aad67cacccc9ad261236377754142e8a628a236fc7d578216eecad5",
+      "files": {
+        "usr/lib/girepository-1.0/Dbusmenu-0.4.typelib": "25c0261ec42a4991ea1852314e933a1704501c5b245bfcb05b9ecefce24b1c16"
+      }
+    },
+    {
+      "name": "libepoxy",
+      "version": "1.5.10-1",
+      "packages": [
+        "libepoxy0"
+      ],
+      "licences": "Expat",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libe/libepoxy/libepoxy_1.5.10-1.dsc",
+      "sha256": "4cb85aae6a878860f181bb1e657dc1cd6f5147c2638de532bae0a3c62d2d9971",
+      "files": {
+        "usr/lib/libepoxy.so.0": "bc592509279dab19668583d47e2edc2b1c6ae9b93ed7ed1a2cef9810b0ad263d",
+        "usr/share/doc/libepoxy0/copyright": "a8be83fe8a66a6ecc1a9fbcec9cf1b43aacca69d38220a94fb37632f090b611e"
+      }
+    },
+    {
+      "name": "libevdev",
+      "version": "1.12.1+dfsg-1",
+      "packages": [
+        "libevdev2"
+      ],
+      "licences": "MIT, Apache-2.0, BSD and GPL terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libe/libevdev/libevdev_1.12.1+dfsg-1.dsc",
+      "sha256": "a1a4d9d9894da151d69fec38806ec5196c37b79396d394517d7117e6845a33c9",
+      "files": {
+        "usr/lib/libevdev.so.2": "9699894e6afae47dc72717448456c9fff8c42747911aa5ce73eaede9bbbbb0ee",
+        "usr/share/doc/libevdev2/copyright": "2efcd8283febf97b193e2429992ce06d5ff77e49f5a374ca34d57c145de582fe"
+      }
+    },
+    {
+      "name": "libffi",
+      "version": "3.4.2-4",
+      "packages": [
+        "libffi8"
+      ],
+      "licences": "MIT-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi_3.4.2-4.dsc",
+      "sha256": "c7c4890a434795e41a77bddbca949fb904b022a70d8446c5a005ec0f9ed4c554",
+      "files": {
+        "usr/lib/libffi.so.8": "247da4d5d34a91cadcdd6282be4c4644fcb8af001334d2b8a82ecda435418cbf",
+        "usr/share/doc/libffi8/copyright": "7258c8acc378030d8dbe1fcdf394e915769fa31dcbaf3d2991d9a79891f3bcdc"
+      }
+    },
+    {
+      "name": "libgcrypt20",
+      "version": "1.9.4-3ubuntu3.3",
+      "packages": [
+        "libgcrypt20"
+      ],
+      "licences": "LGPL-2.1+ for library",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libgcrypt20/libgcrypt20_1.9.4-3ubuntu3.3.dsc",
+      "sha256": "d5f3d4082c4c6ab97d500dd299d0b45644dde808709a030502158831eacd76c2",
+      "files": {
+        "usr/lib/libgcrypt.so.20": "82f7902f4cffbb89540c09cdb3045d8026548ae4c811d003f25e7b74a6de9d9c",
+        "usr/share/doc/libgcrypt20/copyright": "8bf0ea526b7b497bf7b31842e799c37caa69090cc53fd080c76403cc8b79f659"
+      }
+    },
+    {
+      "name": "libgudev",
+      "version": "237-2build1",
+      "packages": [
+        "libgudev-1.0-0"
+      ],
+      "licences": "LGPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libgudev/libgudev_237-2build1.dsc",
+      "sha256": "4cedbff36a27a0fba0c4817b331cae830af9de5794e896361ec4d5552d9c2b35",
+      "files": {
+        "usr/lib/libgudev-1.0.so.0": "87e1ea9da3129a0baf391a08f014e70e803c22a21017f3499fc3549855583686",
+        "usr/share/doc/libgudev-1.0-0/copyright": "e8208610819fd05fca6ea4776156858bb934e29c408ae9bdac4a8266a53178e3"
+      }
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.2-2build1",
+      "packages": [
+        "libidn2-0"
+      ],
+      "licences": "GPL-3+, LGPL-3+ or GPL-2+ and Unicode terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2_2.3.2-2build1.dsc",
+      "sha256": "b163760eee669b374571286b920e90a9647b436af745192b7d7ac9c87f9c3f47",
+      "files": {
+        "usr/lib/libidn2.so.0": "1420c60a18189fb2e7bb4b8da1409564b0c1c46c59df5bbb0c23339bb961403a",
+        "usr/share/doc/libidn2-0/copyright": "41702469f28e8ff406345e3d1dd0c741f11bdfca319264f67036efd6aaa79e4b"
+      }
+    },
+    {
+      "name": "libjpeg-turbo",
+      "version": "2.1.2-0ubuntu1",
+      "packages": [
+        "libjpeg-turbo8"
+      ],
+      "licences": "JPEG, permissive terms and LGPL-2.1",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libj/libjpeg-turbo/libjpeg-turbo_2.1.2-0ubuntu1.dsc",
+      "sha256": "c351c2dbc18346c95ad473d58452cd73ae1e8401c5e8f627e0ab3611bd89bf3c",
+      "files": {
+        "usr/lib/libjpeg.so.8": "2cfbcf67051b3efd1bf634af7d0b65a47dda98ff61ba793a87415ed554731344",
+        "usr/share/doc/libjpeg-turbo8/copyright": "193468d9eb043a180f6f9e3386f7205104908dcb8525ad39c8236990dfd452ef"
+      }
+    },
+    {
+      "name": "libmanette",
+      "version": "0.2.6-3build1",
+      "packages": [
+        "libmanette-0.2-0"
+      ],
+      "licences": "LGPL-2.1+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libm/libmanette/libmanette_0.2.6-3build1.dsc",
+      "sha256": "ff7ffde0f5a2109978042eb1800ae475c8b44461084d068f38b60aaa52f859b8",
+      "files": {
+        "usr/lib/libmanette-0.2.so.0": "84f43706a847105efee03cc92f16a46e9041ec2d4519684a32ceffa0e072e940",
+        "usr/share/doc/libmanette-0.2-0/copyright": "2744df3cd7ebe5e80c3afc659fad3725d01fe09d2918cddfbd22f717593a12b6"
+      }
+    },
+    {
+      "name": "libmd",
+      "version": "1.0.4-1build1",
+      "packages": [
+        "libmd0"
+      ],
+      "licences": "BSD-3-clause, BSD-2-clause, ISC, Beerware and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libm/libmd/libmd_1.0.4-1build1.dsc",
+      "sha256": "0f282b79cd8eac2910677fd1f38a5baa5740df50b4e1da0922d35a6726e88e74",
+      "files": {
+        "usr/lib/libmd.so.0": "bb376813876bb214535bbbdac70f2c0c4b00baecb81557dab78a79518248df06",
+        "usr/share/doc/libmd0/copyright": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6"
+      }
+    },
+    {
+      "name": "libpng1.6",
+      "version": "1.6.37-3ubuntu0.7",
+      "packages": [
+        "libpng16-16"
+      ],
+      "licences": "libpng, Expat and other file-specific terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpng1.6/libpng1.6_1.6.37-3ubuntu0.7.dsc",
+      "sha256": "99d52ac4ad74f8b5f61964bc2d50e287db814862727da2b396654e7197201368",
+      "files": {
+        "usr/lib/libpng16.so.16": "0c55d5776d3382cb7859ff48fcf813e0c3b27f33c46f9364633748830246c723",
+        "usr/share/doc/libpng16-16/copyright": "b2d88c45221e2016a5a0bb98406b45faf911f1aff87242eec12af05abae1de0a"
+      }
+    },
+    {
+      "name": "libproxy",
+      "version": "0.4.17-2",
+      "packages": [
+        "libproxy1v5"
+      ],
+      "licences": "LGPL-2.1+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libproxy/libproxy_0.4.17-2.dsc",
+      "sha256": "44f8a24182340f157e266702984604331f0643c38d16e632e218fb6f38af157a",
+      "files": {
+        "usr/lib/libproxy.so.1": "cfef5a25cdc7fdd3b8f10b28213c8d9986a26011708f5e618ad0fa3c97ffc893",
+        "usr/share/doc/libproxy1v5/copyright": "50c01af505a18e097602d19c4c46d6f0776e6dac4c352e5e2467851e4b3a1792"
+      }
+    },
+    {
+      "name": "libpsl",
+      "version": "0.21.0-1.2build2",
+      "packages": [
+        "libpsl5"
+      ],
+      "licences": "MIT and Chromium",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpsl/libpsl_0.21.0-1.2build2.dsc",
+      "sha256": "0de922e6df3590f35b00512eb5cce0205bc5e2993897955cd8cff6c1a4252103",
+      "files": {
+        "usr/lib/libpsl.so.5": "95ca960ec3417da3d9505c8d2c6f0e9b7caf79ab900f6099a6bd938cf91069c5",
+        "usr/share/doc/libpsl5/copyright": "a530da63c89b707cb51a9c84667aecd0f2a138b0503734cbc8e73ea7cc6fbae0"
+      }
+    },
+    {
+      "name": "librsvg",
+      "version": "2.52.5+dfsg-3ubuntu0.2",
+      "packages": [
+        "gir1.2-rsvg-2.0",
+        "librsvg2-2",
+        "librsvg2-common"
+      ],
+      "licences": "LGPL-2+, FSFAP, BSD, Expat, Apache-2.0 and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg_2.52.5+dfsg-3ubuntu0.2.dsc",
+      "sha256": "dca942d1851a69f4df53f9e43bd60bed8ba8af189eeb71543a25218881aabd6f",
+      "files": {
+        "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-svg.so": "135034eca82c773f8b2e36d1baa606794162e93bf256ccae77957d0a9169b071",
+        "usr/lib/girepository-1.0/Rsvg-2.0.typelib": "2ccdc76f2920d965bc9ca554d4e8ab52a8e5405f28018b24ac46e5daa0d84eac",
+        "usr/lib/librsvg-2.so": "de487005050dc31281932e2de24d8307167b4c1cd9c042521b34602fc93c866f",
+        "usr/lib/librsvg-2.so.2": "de487005050dc31281932e2de24d8307167b4c1cd9c042521b34602fc93c866f",
+        "usr/lib/librsvg-2.so.2.48.0": "de487005050dc31281932e2de24d8307167b4c1cd9c042521b34602fc93c866f",
+        "usr/share/doc/librsvg2-2/copyright": "1d46e8e95ca3cbc91ed729b342e8ea80981e2ae649ccd1bd880b8d2877f4a293"
+      }
+    },
+    {
+      "name": "libseccomp",
+      "version": "2.5.3-2ubuntu3~22.04.1",
+      "packages": [
+        "libseccomp2"
+      ],
+      "licences": "LGPL-2.1",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.5.3-2ubuntu3~22.04.1.dsc",
+      "sha256": "e7f514056a28794c6a7067cd0881b5bf03e918578df3418eea6752cbfa83fd13",
+      "files": {
+        "usr/lib/libseccomp.so.2": "0a10b36f83b58889352ef9de563fddeb80ba649d6a7108f32f31cfb08693e2a3",
+        "usr/share/doc/libseccomp2/copyright": "6da0653a365b80ab31478dbfe9e7c358e80d58b6d2b52b4e16b4dbb42d7d9f5c"
+      }
+    },
+    {
+      "name": "libsecret",
+      "version": "0.20.5-2",
+      "packages": [
+        "libsecret-1-0"
+      ],
+      "licences": "LGPL-2.1+, BSD-3-clause, GPL-2+ and Apache-2.0",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libsecret/libsecret_0.20.5-2.dsc",
+      "sha256": "96564b5c71f235e41ec4e6ef655159a271e1b4a1cfd3dc28cecff72728ea1671",
+      "files": {
+        "usr/lib/libsecret-1.so.0": "596a51073e24172166c26ee459b2794c6506c20f4b5a0fbd806adb228dd3f2ae",
+        "usr/share/doc/libsecret-1-0/copyright": "56631836af8a67c9531d462b78023f12b04a75cb50d900ad14f482b51d75f1cd"
+      }
+    },
+    {
+      "name": "libselinux",
+      "version": "3.3-1build2",
+      "packages": [
+        "libselinux1"
+      ],
+      "licences": "Public domain for library, see GPL and LGPL sections",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux_3.3-1build2.dsc",
+      "sha256": "a96392937f548874b80115e444e857f72257dedc6b6d66aa16657d301e9a621a",
+      "files": {
+        "usr/lib/libselinux.so.1": "624eb1e6a7510e0983e9caa1bbf3e1966acb64fd6d3ad4db94528addbe1e7224"
+      }
+    },
+    {
+      "name": "libsoup3",
+      "version": "3.0.7-0ubuntu1",
+      "packages": [
+        "gir1.2-soup-3.0",
+        "libsoup-3.0-0"
+      ],
+      "licences": "LGPL-2.1+, LGPL-2+, MPL-2.0 or RSA-Other, Expat",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/universe/libs/libsoup3/libsoup3_3.0.7-0ubuntu1.dsc",
+      "sha256": "a8b0f88971724fcb3f186605d9d0eb77af284596dda07bad3152cf28e44df9bf",
+      "files": {
+        "usr/lib/girepository-1.0/Soup-3.0.typelib": "c8b58417d6d884459495b2fcddcb501c8c5eabbbe7aa3ab5e0484152b21929c1",
+        "usr/lib/libsoup-3.0.so.0": "aa02ab998740d5d52fa205c95a4f33ad2ac82908f26e1ef17b0d705375f8374b",
+        "usr/share/doc/libsoup-3.0-0/copyright": "d567c723cb0876e3f78a034df36a218b458430a89de287d0974efd1032900bc4"
+      }
+    },
+    {
+      "name": "libtasn1-6",
+      "version": "4.18.0-4ubuntu0.2",
+      "packages": [
+        "libtasn1-6"
+      ],
+      "licences": "LGPL-2.1+ for library",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0-4ubuntu0.2.dsc",
+      "sha256": "959cc5799f608a5ddc7aba7fcc765588b5dc82c7d987bd17a4274222a5171d41",
+      "files": {
+        "usr/lib/libtasn1.so.6": "f198a1272ca6a071b313646ae65fc1942628df8caebe07e4c377b15b68903358",
+        "usr/share/doc/libtasn1-6/copyright": "88a94e40a34bb28145805747cad4018e7eb976b5fd0bf2329dedf90088ebc6e4"
+      }
+    },
+    {
+      "name": "libthai",
+      "version": "0.1.29-1build1",
+      "packages": [
+        "libthai0"
+      ],
+      "licences": "LGPL-2.1+ and GPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libthai/libthai_0.1.29-1build1.dsc",
+      "sha256": "1f021fa685c211d68aa2dc8b568d045480ebb40b5ca5b52181ab50000c01cfe3",
+      "files": {
+        "usr/lib/libthai.so.0": "f8459dcadb747e81e21cad576f8143d7e794671689e2aac0edb1b319f548293a",
+        "usr/share/doc/libthai0/copyright": "016c3098ec29a08639005f6b9cd7519764e7627392eac3d87f2ea7488ce290e5"
+      }
+    },
+    {
+      "name": "libunistring",
+      "version": "1.0-1",
+      "packages": [
+        "libunistring2"
+      ],
+      "licences": "LGPL-3+ or GPL-2+ and separate documentation and build terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libu/libunistring/libunistring_1.0-1.dsc",
+      "sha256": "d93859cde749a30f55404ea1ef0ed4f02e58d2475a7c7e088b264d4df0626061",
+      "files": {
+        "usr/lib/libunistring.so.2": "9c28d59500f186fc28bf7e77e9b1a71129f66731c52ac1e974b9acd1a760911a",
+        "usr/share/doc/libunistring2/copyright": "0035f89e5317f3cec389383e8727788521b0fde3e75cea881fa0e92e1d48cb57"
+      }
+    },
+    {
+      "name": "libunwind",
+      "version": "1.3.2-2build2.1",
+      "packages": [
+        "libunwind8"
+      ],
+      "licences": "Expat and GPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libu/libunwind/libunwind_1.3.2-2build2.1.dsc",
+      "sha256": "8da13052cdf57f1c4d4efb4b4acad7019066273f99849910db2af3cd3c75d290",
+      "files": {
+        "usr/lib/libunwind.so.8": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+        "usr/share/doc/libunwind8/copyright": "977d981f5677652884b09cccef6b62f992aa9c74b7a748bfe9863a703f5aed58"
+      }
+    },
+    {
+      "name": "libwebp",
+      "version": "1.2.2-2ubuntu0.22.04.2",
+      "packages": [
+        "libwebp7",
+        "libwebpdemux2",
+        "libwebpmux3"
+      ],
+      "licences": "BSD-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwebp/libwebp_1.2.2-2ubuntu0.22.04.2.dsc",
+      "sha256": "4870b586cae8beb49c8ec15fa090ce37e2ad73a599de55b05dac4476e201b99b",
+      "files": {
+        "usr/lib/libwebp.so.7": "2cff2529eb932c3b81ef6a344b99a5412c893d3f672a7d28f986a8d08c8b2ccb",
+        "usr/lib/libwebpdemux.so.2": "2f45e064033dea262cb8708c845cd0d4d32a19bd05e72b33cf5ec36ee3294b0c",
+        "usr/lib/libwebpmux.so.3": "28f3105333cf1a45fa80629665667dbdfcac5cb9a51694a2ce33dea858a3e5fa",
+        "usr/share/doc/libwebp7/copyright": "01eb328708a9454061dd13931b19135e1c2c6251a7e6a6d0efc4b9bc436109c7",
+        "usr/share/doc/libwebpdemux2/copyright": "01eb328708a9454061dd13931b19135e1c2c6251a7e6a6d0efc4b9bc436109c7",
+        "usr/share/doc/libwebpmux3/copyright": "01eb328708a9454061dd13931b19135e1c2c6251a7e6a6d0efc4b9bc436109c7"
+      }
+    },
+    {
+      "name": "libxau",
+      "version": "1:1.0.9-1build5",
+      "packages": [
+        "libxau6"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxau/libxau_1.0.9-1build5.dsc",
+      "sha256": "1e6f3b420f37e6ed492c009741f784c35ef1c19f11f8c83b4777b2590382b721",
+      "files": {
+        "usr/lib/libXau.so.6": "98343a8324ea62ed75a13c923ed5dea96b7a8ad41aeba9f18126c4cbf7178064",
+        "usr/share/doc/libxau6/copyright": "118dd263a7b91c8f21c489f949bf13281dff9e766deea92b829dac4dce66601a"
+      }
+    },
+    {
+      "name": "libxcb",
+      "version": "1.14-3ubuntu3",
+      "packages": [
+        "libxcb-randr0",
+        "libxcb-render0",
+        "libxcb-shm0"
+      ],
+      "licences": "MIT/X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb_1.14-3ubuntu3.dsc",
+      "sha256": "538fe3e3534dd129de3c980a675eb25ae3b7575d6e2a3606ef3944f73fa477ba",
+      "files": {
+        "usr/lib/libxcb-randr.so.0": "942a242b33c80ab4a5ce6d3db62d12f8856589860fa1986248b046850e58a80e",
+        "usr/lib/libxcb-render.so.0": "116b70d1eef6cbad17bec65091b19fce427dc009a6213cee796935fa6a9ce520",
+        "usr/lib/libxcb-shm.so.0": "722e13a0a26551dd9f11b930c4632c9e51d2e9f743315d45c1b665356950d42d",
+        "usr/share/doc/libxcb-randr0/copyright": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80",
+        "usr/share/doc/libxcb-render0/copyright": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80",
+        "usr/share/doc/libxcb-shm0/copyright": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+      }
+    },
+    {
+      "name": "libxcomposite",
+      "version": "1:0.4.5-1build2",
+      "packages": [
+        "libxcomposite1"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcomposite/libxcomposite_0.4.5-1build2.dsc",
+      "sha256": "3aa647834419c277fd6ed4f147bd7d45dd27d5792cc873d7e3e24e001c6bc454",
+      "files": {
+        "usr/lib/libXcomposite.so.1": "4eea309674b05930c58bb4c8d2588c049ebae4fc0ce27fd06abe3a5fed9e6f91",
+        "usr/share/doc/libxcomposite1/copyright": "e37c7a7e4026343c3e5c13990a6d9a8879194ae3ab26bfe420b34f6f206bf35f"
+      }
+    },
+    {
+      "name": "libxcursor",
+      "version": "1:1.2.0-2build4",
+      "packages": [
+        "libxcursor1"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcursor/libxcursor_1.2.0-2build4.dsc",
+      "sha256": "7b6034e80109880f1b9e4cd8f2500b896362ef9e7dfc42a4bd79888e5a73628a",
+      "files": {
+        "usr/lib/libXcursor.so.1": "a66dc7552a800690b9ff1e7e5026b2ec3f0c359603fe0267f82cc4a6f984f5ac",
+        "usr/share/doc/libxcursor1/copyright": "817abc0ccc9e2591057be256b0f6d80edb134221ced29dd545a9eafaf40b423c"
+      }
+    },
+    {
+      "name": "libxdamage",
+      "version": "1:1.1.5-2build2",
+      "packages": [
+        "libxdamage1"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdamage/libxdamage_1.1.5-2build2.dsc",
+      "sha256": "ad5237d02bbec58be007d1a9b4f771bec5694ccbdf8801941299c05d9ab9d2f5",
+      "files": {
+        "usr/lib/libXdamage.so.1": "2e059ebfa3ed4d37e85c7924529d4c2cf7f3890786acd806b308c2b56571bc20",
+        "usr/share/doc/libxdamage1/copyright": "09182bc7805ff77a41251e450cebd0d33c48a74ba8ec4b734855a22c86f50417"
+      }
+    },
+    {
+      "name": "libxdmcp",
+      "version": "1:1.1.3-0ubuntu5",
+      "packages": [
+        "libxdmcp6"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdmcp/libxdmcp_1.1.3-0ubuntu5.dsc",
+      "sha256": "205a1610391cf9e2985e5e2080dab36a5471e585eb91970ec1d8c09008e1e5e5",
+      "files": {
+        "usr/lib/libXdmcp.so.6": "1dc3ff1269a5ede69ef9a8ec2436d73fccbcd10531055b359292e0bde4e29b46",
+        "usr/share/doc/libxdmcp6/copyright": "1bcbb50f8603fe8b86d330bfa460b772ea04fbd3c70e4499f0768b5340b9fd6e"
+      }
+    },
+    {
+      "name": "libxext",
+      "version": "2:1.3.4-1build1",
+      "packages": [
+        "libxext6"
+      ],
+      "licences": "X11 and MIT variants",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxext/libxext_1.3.4-1build1.dsc",
+      "sha256": "0b0d4395cbcbbdb5aa60677524b9dea7fbcbb9b32d03a892095a1c666fd65f4a",
+      "files": {
+        "usr/lib/libXext.so.6": "d61399986f565c00c090a1f222019db7b40f42eaf2d93834136d6234c16ec465",
+        "usr/share/doc/libxext6/copyright": "bc57e445ca1d9fe082c8d54189dd411ff26caa8552c9c63d44ea06a982f32124"
+      }
+    },
+    {
+      "name": "libxfixes",
+      "version": "1:6.0.0-1",
+      "packages": [
+        "libxfixes3"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes_6.0.0-1.dsc",
+      "sha256": "b202607cf98f13ed33c7c5e23f9b82aa010527114a70488e283710b875741edf",
+      "files": {
+        "usr/lib/libXfixes.so.3": "3e03576f262820fe27a8cfbcf4d8a2f3bbb5f1df55290e91643794a8147dffb7",
+        "usr/share/doc/libxfixes3/copyright": "051ffe073ab38244c504bb379903b4ecda6081fb3d97d0d3dce44bc11712eef2"
+      }
+    },
+    {
+      "name": "libxi",
+      "version": "2:1.8-1ubuntu0.2",
+      "packages": [
+        "libxi6"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8-1ubuntu0.2.dsc",
+      "sha256": "34127d0c174d8872e8f230c9be6e1c06a6cf73c4165b170223228ac7ae574439",
+      "files": {
+        "usr/lib/libXi.so.6": "ec4e07af83884f106cca4b5e8fe2efd4eb5eca1b315ed0b990d2b140890d35ec",
+        "usr/share/doc/libxi6/copyright": "c812f9c54513ae593aab9580b54a4b18219648df7068d49ca1daa47f522ba3fa"
+      }
+    },
+    {
+      "name": "libxinerama",
+      "version": "2:1.1.4-3",
+      "packages": [
+        "libxinerama1"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxinerama/libxinerama_1.1.4-3.dsc",
+      "sha256": "5fe68b94d4cbc4be1ba37bbf676fbece3920b2c59a33cc94c4e4c7a140958edd",
+      "files": {
+        "usr/lib/libXinerama.so.1": "2db9101cec47fe2f00fe27dedf3325ad47e9e8d8f4a552c8ca5f04d6271bd172",
+        "usr/share/doc/libxinerama1/copyright": "e49d9732f261b3ffcb50c40914bd9d144de5557dad9b2ae20dbe8e3c5b3d17fb"
+      }
+    },
+    {
+      "name": "libxkbcommon",
+      "version": "1.4.0-1",
+      "packages": [
+        "libxkbcommon0"
+      ],
+      "licences": "MIT and X11 variants",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon_1.4.0-1.dsc",
+      "sha256": "d3bf81d0ca57558675733bb6f0388592ef61705de204c91a6c0056fe673523b2",
+      "files": {
+        "usr/lib/libxkbcommon.so.0": "26773f54626af26f5f26f0279a9748ea2445c1adcfef50a7d572c9b54575bd86",
+        "usr/share/doc/libxkbcommon0/copyright": "5eeaeb1b6e029a0274e1573765bb0bae2926ef96a3679203faa4fd00fdaeaa88"
+      }
+    },
+    {
+      "name": "libxml2",
+      "version": "2.9.13+dfsg-1ubuntu0.14",
+      "packages": [
+        "libxml2"
+      ],
+      "licences": "MIT-1 and ISC",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg-1ubuntu0.14.dsc",
+      "sha256": "0c43450d95fb5a935610d86e06aa52d56a58d3a7e6348fd4d993b7054e71cf53",
+      "files": {
+        "usr/lib/libxml2.so.2": "8c2a993fe42a16e94f9054f1b9cbeccea50b6ed377359e9d3da04cbb2470f225",
+        "usr/share/doc/libxml2/copyright": "ee746b96cfa5be73c3ea3e4cfb1285e9b315d4c9267f99b2ee9c5d911d9fe3f4"
+      }
+    },
+    {
+      "name": "libxrandr",
+      "version": "2:1.5.2-1build1",
+      "packages": [
+        "libxrandr2"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr_1.5.2-1build1.dsc",
+      "sha256": "835d990e0f8adbdcf4ec8850133fb6c863e5123c91f90b9bcb1e266c8f0ed1a0",
+      "files": {
+        "usr/lib/libXrandr.so.2": "237b8560e61e4c2d244ea21b4d2e0cd9614de26ce284f7258646897940d8e796",
+        "usr/share/doc/libxrandr2/copyright": "6d8e6239cfe9dd25bbeef06dcf0610d802ebbdc8968db87cf5adf00ff98927d4"
+      }
+    },
+    {
+      "name": "libxrender",
+      "version": "1:0.9.10-1ubuntu0.22.04.1",
+      "packages": [
+        "libxrender1"
+      ],
+      "licences": "X11-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrender/libxrender_0.9.10-1ubuntu0.22.04.1.dsc",
+      "sha256": "7113049265f2a07ed860806df6ed6aba416cebb88a509d3bcae49a52f81c7044",
+      "files": {
+        "usr/lib/libXrender.so.1": "feb6486802619a8e8535b51640785de431367329ba125526ab580daf2276de8f",
+        "usr/share/doc/libxrender1/copyright": "ed2a78123a5076b4f11da38cb1ffb85b5cb9fdc26b5746c517b1d7e7a9029704"
+      }
+    },
+    {
+      "name": "libxslt",
+      "version": "1.1.34-4ubuntu0.22.04.5",
+      "packages": [
+        "libxslt1.1"
+      ],
+      "licences": "MIT-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt_1.1.34-4ubuntu0.22.04.5.dsc",
+      "sha256": "03d304f3e4a3ea6c651054f96df1de69f7b8c77cb5f45d8b1e9204f77a80b675",
+      "files": {
+        "usr/lib/libxslt.so.1": "926ce009a8640b6d3c30d97667ce2eb226d77f030887223208d868f963938ddd",
+        "usr/share/doc/libxslt1.1/copyright": "4b82c8dd6e55001a5921bea1d6db20be5c51e5976d892e870324026c23f37b6f"
+      }
+    },
+    {
+      "name": "libzstd",
+      "version": "1.4.8+dfsg-3build1",
+      "packages": [
+        "libzstd1"
+      ],
+      "licences": "BSD-3-clause and GPL-2, Zlib and Expat",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.4.8+dfsg-3build1.dsc",
+      "sha256": "d4f80bb9278967f55a38c50c7e2bb8102328c7d2955bdcd9b7dedc70cd4a8c9e",
+      "files": {
+        "usr/lib/libzstd.so.1": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+        "usr/share/doc/libzstd1/copyright": "8cf66791fbe72801cb1d701c832b7e395dad0000bb9699dc42df94b49d699e91"
+      }
+    },
+    {
+      "name": "lz4",
+      "version": "1.9.3-2build2",
+      "packages": [
+        "liblz4-1"
+      ],
+      "licences": "BSD-2-clause and GPL-2+",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/l/lz4/lz4_1.9.3-2build2.dsc",
+      "sha256": "24f317883fddecd5488241a836a951e83dbd7070b667e34eed4319d2090244a9",
+      "files": {
+        "usr/lib/liblz4.so.1": "65f47a3dc2cec5f938379b7b625f0621657bf1254551895d22462c6a204cbad8",
+        "usr/share/doc/liblz4-1/copyright": "a82c5d50439c6d9f32b874dbc75ae5292ba5a3e50318bed80e82a8f5254689ca"
+      }
+    },
+    {
+      "name": "nettle",
+      "version": "3.7.3-1build2",
+      "packages": [
+        "libhogweed6",
+        "libnettle8"
+      ],
+      "licences": "LGPL-3+ or GPL-2+, LGPL-2+, Expat and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3-1build2.dsc",
+      "sha256": "46de1c6d01561bcf67922a8398f2aba038ce89be182644eec4227d7e14d998ee",
+      "files": {
+        "usr/lib/libhogweed.so.6": "47d56894948545036bd49aed718393bf6edb93fce222874dad30b59f085ad9ee",
+        "usr/lib/libnettle.so.8": "2d3bda6cfa2d477cd91b8178843d19e081b911a124f04b4be06b6e32c9fabc73",
+        "usr/share/doc/libhogweed6/copyright": "d8b51ce04d337e49df2f6258a5c8558f3080ff2cf629deb9f07c0361d1757e7b",
+        "usr/share/doc/libnettle8/copyright": "d8b51ce04d337e49df2f6258a5c8558f3080ff2cf629deb9f07c0361d1757e7b"
+      }
+    },
+    {
+      "name": "nghttp2",
+      "version": "1.43.0-1ubuntu0.5",
+      "packages": [
+        "libnghttp2-14"
+      ],
+      "licences": "Expat, MIT, BSD, GPL with exception and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.43.0-1ubuntu0.5.dsc",
+      "sha256": "1b804859972d54d5f3a4f861e2ba32f49928380be5a2bc1e88a2a01a4194ceb4",
+      "files": {
+        "usr/lib/libnghttp2.so.14": "145528c316aed0a5ecdcfd228ce2e193c56c049639a4e72a48ec5f4e76e48fa3",
+        "usr/share/doc/libnghttp2-14/copyright": "2310a85e31051d9d60e22be1b35e20ee447ad1de8b80a88bb46711154374318e"
+      }
+    },
+    {
+      "name": "orc",
+      "version": "1:0.4.32-2ubuntu0.1",
+      "packages": [
+        "liborc-0.4-0"
+      ],
+      "licences": "BSD-2-clause and separate example terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/o/orc/orc_0.4.32-2ubuntu0.1.dsc",
+      "sha256": "845617b5fb6b57f40b9ba28d76cb9aa2948e1b201bd424fe7151f41709ca14ce",
+      "files": {
+        "usr/lib/liborc-0.4.so.0": "78021ddd71ece000879a92b854ae2c060898eafe606ad5f38d2889882d42d731",
+        "usr/share/doc/liborc-0.4-0/copyright": "3601f6d868864e700ffd87005f75c813a8652db0563f32dc3891f8c3e77ac4ca"
+      }
+    },
+    {
+      "name": "p11-kit",
+      "version": "0.24.0-6ubuntu0.1",
+      "packages": [
+        "libp11-kit0"
+      ],
+      "licences": "BSD-3-Clause, ISC, LGPL-2.1+, Apache-2.0 and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/p11-kit_0.24.0-6ubuntu0.1.dsc",
+      "sha256": "768512830457908290e7e22a638f967ef2ae405f665b835700c0b4b4817fc72c",
+      "files": {
+        "usr/lib/libp11-kit.so.0": "883ecfef9c8d3a2f17a1b8a3116e9e32d272f1c43e2088bf7837b98d2c50f5e2",
+        "usr/share/doc/libp11-kit0/copyright": "b19d4f3a62c6257c770607ba0e872ac21ba22806710ede0384c622882f84d61b"
+      }
+    },
+    {
+      "name": "pango1.0",
+      "version": "1.50.6+ds-2ubuntu1.1",
+      "packages": [
+        "gir1.2-pango-1.0",
+        "libpango-1.0-0",
+        "libpangocairo-1.0-0",
+        "libpangoft2-1.0-0"
+      ],
+      "licences": "LGPL-2+, LGPL-2.1+, Tcl, Unicode, ICU, BSD and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.50.6+ds-2ubuntu1.1.dsc",
+      "sha256": "09a3561a2c0ef1b5c853f7092616669a6dd7eadd61c18ad4bf30912f071b7568",
+      "files": {
+        "usr/lib/girepository-1.0/Pango-1.0.typelib": "3af0356886f75a9199b0c0aa6f9e5295a1f04ff7762967a0d4ba5ed0dbb6050a",
+        "usr/lib/girepository-1.0/PangoCairo-1.0.typelib": "85d7c36d3a1899b47e3261f8cfe43da7a3386073a6815c41b2a27320ca3a0e6a",
+        "usr/lib/girepository-1.0/PangoFT2-1.0.typelib": "f3f192661fffb6b6f3b1ae89de4fb57e7c13b286c6cd4f1977009f07ad68f9f9",
+        "usr/lib/girepository-1.0/PangoFc-1.0.typelib": "033dbce567151707e5aa4937c5f6b6cb8bd809c9e946e88c3fe8dae402b4c6fc",
+        "usr/lib/girepository-1.0/PangoOT-1.0.typelib": "206b17d316c26b0616ac4c5f3a47f2d0753e99d63db9cc21bbc1d8f6f2d55121",
+        "usr/lib/girepository-1.0/PangoXft-1.0.typelib": "eda5a6c785b00fce4f5ce6941f2f5b444acec1718b1f32eb9b23df8474d2682b",
+        "usr/lib/libpango-1.0.so": "21c45954a2160e5332957adc2ab47f7c09277148d84e95cd60138fd2637bc94d",
+        "usr/lib/libpango-1.0.so.0": "21c45954a2160e5332957adc2ab47f7c09277148d84e95cd60138fd2637bc94d",
+        "usr/lib/libpango-1.0.so.0.5000.6": "21c45954a2160e5332957adc2ab47f7c09277148d84e95cd60138fd2637bc94d",
+        "usr/lib/libpangocairo-1.0.so": "94cd55adcf985a051aa559ce2eec4938a4b51328b5fc49a641af5add05c5e833",
+        "usr/lib/libpangocairo-1.0.so.0": "94cd55adcf985a051aa559ce2eec4938a4b51328b5fc49a641af5add05c5e833",
+        "usr/lib/libpangocairo-1.0.so.0.5000.6": "94cd55adcf985a051aa559ce2eec4938a4b51328b5fc49a641af5add05c5e833",
+        "usr/lib/libpangoft2-1.0.so": "1d62f74b99eae258b527e76a8e1c7e3c80da6fd0c3b3eae8debe1d6e5486d178",
+        "usr/lib/libpangoft2-1.0.so.0": "1d62f74b99eae258b527e76a8e1c7e3c80da6fd0c3b3eae8debe1d6e5486d178",
+        "usr/lib/libpangoft2-1.0.so.0.5000.6": "1d62f74b99eae258b527e76a8e1c7e3c80da6fd0c3b3eae8debe1d6e5486d178",
+        "usr/share/doc/libpango-1.0-0/copyright": "c0aef71da2cfce299d16c584cdde7c862c10996ee97f919dc91631bd9e7d0bc5",
+        "usr/share/doc/libpangocairo-1.0-0/copyright": "c0aef71da2cfce299d16c584cdde7c862c10996ee97f919dc91631bd9e7d0bc5",
+        "usr/share/doc/libpangoft2-1.0-0/copyright": "c0aef71da2cfce299d16c584cdde7c862c10996ee97f919dc91631bd9e7d0bc5"
+      }
+    },
+    {
+      "name": "pcre2",
+      "version": "10.39-3ubuntu0.2",
+      "packages": [
+        "libpcre2-8-0"
+      ],
+      "licences": "BSD-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.39-3ubuntu0.2.dsc",
+      "sha256": "ebecfb7ee6db007f769bdc1cba38bc432adf6441be9cbf999b1f3179d64b81ee",
+      "files": {
+        "usr/lib/libpcre2-8.so.0": "28626d3b1bfcc7305496b30e621068f67d8707d88d0193cc536983c748c8cbbc",
+        "usr/share/doc/libpcre2-8-0/copyright": "f65dae37239e4d61a1bdeaf2ded76b8569d012a054aa042233b78615e7a83210"
+      }
+    },
+    {
+      "name": "pcre3",
+      "version": "2:8.39-13ubuntu0.22.04.1",
+      "packages": [
+        "libpcre3"
+      ],
+      "licences": "BSD-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/p/pcre3/pcre3_8.39-13ubuntu0.22.04.1.dsc",
+      "sha256": "f9c1a08a5856eee3644a4f5bbffe62ff04d21940ebd7798e7b15f48463571867",
+      "files": {
+        "usr/lib/libpcre.so.3": "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93"
+      }
+    },
+    {
+      "name": "pixman",
+      "version": "0.40.0-1ubuntu0.22.04.1",
+      "packages": [
+        "libpixman-1-0"
+      ],
+      "licences": "MIT-style",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/p/pixman/pixman_0.40.0-1ubuntu0.22.04.1.dsc",
+      "sha256": "83b2ae547a01139e41a50a104a16186defaa2a627c632e247d45637177f1a90e",
+      "files": {
+        "usr/lib/libpixman-1.so.0": "f6b5d0cabb6fd4b1007edbfdff4a0601f6631aa66595a89aa4f0128958661dd0",
+        "usr/share/doc/libpixman-1-0/copyright": "1b3fb5690861e15ca4fd6640fd4def4b2576617942eec04b6fcb7d8bc6c4c9da"
+      }
+    },
+    {
+      "name": "policykit-1",
+      "version": "0.105-33ubuntu0.2",
+      "packages": [
+        "gir1.2-polkit-1.0"
+      ],
+      "licences": "LGPL-2.0+ and Apache-2.0",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/p/policykit-1/policykit-1_0.105-33ubuntu0.2.dsc",
+      "sha256": "783e40d2cc49ebd5f9408b3d5e56ca43151d186fc25f73d40a1c5a900177b081",
+      "files": {
+        "usr/lib/girepository-1.0/Polkit-1.0.typelib": "5b7d7e7fc3b4b8852aba1f4ca08323946d0613b1467fa6fc383424efe95e9742",
+        "usr/lib/girepository-1.0/PolkitAgent-1.0.typelib": "b32f4f21fa5647eecdb6debaf8b0b128f19ad8148d2bf143f483b33d8c0f2c6c"
+      }
+    },
+    {
+      "name": "sqlite3",
+      "version": "3.37.2-2ubuntu0.10",
+      "packages": [
+        "libsqlite3-0"
+      ],
+      "licences": "Public domain and separate GPL-2+ terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2-2ubuntu0.10.dsc",
+      "sha256": "7d636353770a2dd75be19e4b9a3084275fac5e100ce49b21013c3fc7e36bd329",
+      "files": {
+        "usr/lib/libsqlite3.so.0": "80f2dcdb46bca270633ca0438ba5d6a18fea3baa67246c3d7a1cedafd95f6d96",
+        "usr/share/doc/libsqlite3-0/copyright": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873"
+      }
+    },
+    {
+      "name": "systemd",
+      "version": "249.11-0ubuntu3.23",
+      "packages": [
+        "libsystemd0",
+        "libudev1"
+      ],
+      "licences": "LGPL-2.1+, CC0-1.0, GPL-2, Expat and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/s/systemd/systemd_249.11-0ubuntu3.23.dsc",
+      "sha256": "96d06c4f802aa2a7b4d52dbcbbb04648994f7e8ba2eaef8fe3039075050f1a6d",
+      "files": {
+        "usr/lib/libsystemd.so.0": "40c7e0a11f089d712f0462df20e75e968c734a5813c4546f149c11a2f837d88c",
+        "usr/lib/libudev.so.1": "08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda",
+        "usr/share/doc/libsystemd0/copyright": "8541750aba2193c885f0c77df20870ef454c2ae8f905077105922bf3130108ad",
+        "usr/share/doc/libudev1/copyright": "8541750aba2193c885f0c77df20870ef454c2ae8f905077105922bf3130108ad"
+      }
+    },
+    {
+      "name": "util-linux",
+      "version": "2.37.2-4ubuntu3.6",
+      "packages": [
+        "libblkid1",
+        "libmount1"
+      ],
+      "licences": "GPL, LGPL, public domain, BSD, MIT and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.37.2-4ubuntu3.6.dsc",
+      "sha256": "e2b458d2005c328b0187ded5acac81c530cca8bf164f7c20b8370d02c4ffaebc",
+      "files": {
+        "usr/lib/libblkid.so.1": "0aa92efdef9d9419f49b784c9377e3fa09c6e4247162ff8b581934b891fcfa0f",
+        "usr/lib/libmount.so.1": "b6e4a8ddc851b58e7f8c93945f875439d2a14a8809efde17b028c4e2db6af328",
+        "usr/share/doc/libblkid1/copyright": "2c447817698777e3b2365a5afe2a58ececb85367dfdf0ea2c0df49add90e93eb",
+        "usr/share/doc/libmount1/copyright": "2c447817698777e3b2365a5afe2a58ececb85367dfdf0ea2c0df49add90e93eb"
+      }
+    },
+    {
+      "name": "wayland",
+      "version": "1.20.0-1ubuntu0.1",
+      "packages": [
+        "libwayland-cursor0",
+        "libwayland-egl1",
+        "libwayland-server0"
+      ],
+      "licences": "X11",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/w/wayland/wayland_1.20.0-1ubuntu0.1.dsc",
+      "sha256": "bb90c23eea89d2ff74c623f633416be96918e98346c2ec25a31a80440fa7505e",
+      "files": {
+        "usr/lib/libwayland-cursor.so.0": "1bf8bf6af96711611300c6a9be353af93ee89e208a2431eb6a894222d314c7b2",
+        "usr/lib/libwayland-egl.so.1": "c776f338f3dfbbb7056253dde27e08ff851cd3eb269fb57ea9b04b81f56d6ec3",
+        "usr/lib/libwayland-server.so.0": "ce73bdce7d0953f4f045a232f5351ba386be24d3a4aa5f00149f346e4d639003",
+        "usr/share/doc/libwayland-cursor0/copyright": "736bf54141fa9808939ffff2691b817888ea53197484c2099e8d03b954b83e3b",
+        "usr/share/doc/libwayland-egl1/copyright": "736bf54141fa9808939ffff2691b817888ea53197484c2099e8d03b954b83e3b",
+        "usr/share/doc/libwayland-server0/copyright": "736bf54141fa9808939ffff2691b817888ea53197484c2099e8d03b954b83e3b"
+      }
+    },
+    {
+      "name": "webkit2gtk",
+      "version": "2.50.4-0ubuntu0.22.04.1",
+      "packages": [
+        "libjavascriptcoregtk-4.1-0",
+        "libwebkit2gtk-4.1-0"
+      ],
+      "licences": "BSD variants, LGPL variants, AFL, GPL, MPL, Apache-2.0, Expat and other terms",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/w/webkit2gtk/webkit2gtk_2.50.4-0ubuntu0.22.04.1.dsc",
+      "sha256": "67abd53e3adab100283453524c9232f52cb3619667165faf115e640c14785560",
+      "files": {
+        "usr/lib/libjavascriptcoregtk-4.1.so.0": "ce30e117a86cad0225515b58c6b845ce28d56793197a469bb33ac4f82e2c4464",
+        "usr/lib/libwebkit2gtk-4.1.so.0": "f11fd878a05c1e43a80b986702949bc0bd36f848f926c14dabc32dee40cbb9f3",
+        "usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/WebKitNetworkProcess": "5f9bf5136fbb4615df1ccd7ef37a4944bb1820870e9c101e3cf891c886a57e49",
+        "usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/WebKitWebProcess": "5375925828be8acc2c0e905cae0d4654da0519ce1b83f2f724a43eae346bd78e",
+        "usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/injected-bundle/libwebkit2gtkinjectedbundle.so": "5612d9a4ccf2ec87d4e9c7934fdd7769f4d7e8e8af396fb0bb24923b839f3a23",
+        "usr/share/doc/libjavascriptcoregtk-4.1-0/copyright": "1f0568073d22552e2ef947912b9ed1169e5b7132a50d54d520f227e9408c3890",
+        "usr/share/doc/libwebkit2gtk-4.1-0/copyright": "1f0568073d22552e2ef947912b9ed1169e5b7132a50d54d520f227e9408c3890"
+      }
+    },
+    {
+      "name": "woff2",
+      "version": "1.0.2-1build4",
+      "packages": [
+        "libwoff1"
+      ],
+      "licences": "Expat",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/w/woff2/woff2_1.0.2-1build4.dsc",
+      "sha256": "aaaf2b4198cbef21677bd9625aac26f5d04d1ff4b259179977ad7cb17b0f19d6",
+      "files": {
+        "usr/lib/libwoff2common.so.1.0.2": "024cbebf1b88326826b4541e510829f685604caa337d224e7cfb1261b5f42784",
+        "usr/lib/libwoff2dec.so.1.0.2": "0815ab1155260dc0a0de93d483eb4ff095d5b9a62c3e5682a87d87d26b36776c",
+        "usr/share/doc/libwoff1/copyright": "97985b11bb2fcf51bda83fb7002a28bdd47e6e8fd65099680ed06cf3c1fc1962"
+      }
+    },
+    {
+      "name": "xz-utils",
+      "version": "5.2.5-2ubuntu1.2",
+      "packages": [
+        "liblzma5"
+      ],
+      "licences": "Public domain for liblzma, separate terms for other files",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.2.5-2ubuntu1.2.dsc",
+      "sha256": "3c61a0ac421477b976f2b31e5f62d90438c6bf15846f45a850bec4cc1919c6a2",
+      "files": {
+        "usr/lib/liblzma.so.5": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037"
+      }
+    }
+  ]
+}

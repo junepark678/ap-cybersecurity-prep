@@ -1,0 +1,172 @@
+//! Webviews need a writable path, and may overwrite it. Give each download an
+//! empty directory on the destination filesystem. Only the shell ever tries
+//! to create a public export name, after the engine reports success.
+
+use std::collections::HashMap;
+use std::fs;
+use std::hash::{BuildHasher, RandomState};
+use std::io;
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::time::SystemTime;
+
+use tauri::{webview::DownloadEvent, Url};
+
+use crate::guard::{is_attempt_export, utc_stamp};
+
+#[derive(Default)]
+pub struct Exports {
+    pending: Mutex<HashMap<Url, Pending>>,
+}
+
+impl Exports {
+    pub fn handle(&self, event: DownloadEvent<'_>, entry: &Url, dir: Option<PathBuf>) -> bool {
+        match event {
+            DownloadEvent::Requested { url, destination } if is_attempt_export(&url, entry) => {
+                let Some(dir) = dir else { return false };
+                let Ok(stage) = Stage::create(&dir, utc_stamp(SystemTime::now())) else {
+                    return false;
+                };
+                let Ok(mut pending) = self.pending.lock() else {
+                    return false;
+                };
+                *destination = stage.path();
+                pending.entry(url).or_default().stages.push(stage);
+                true
+            }
+            DownloadEvent::Finished { url, path, success } => {
+                let Ok(mut pending) = self.pending.lock() else {
+                    return false;
+                };
+                let Some(group) = pending.get_mut(&url) else {
+                    return false;
+                };
+                let ready = group.finish(path.as_deref(), success);
+                if group.stages.is_empty() {
+                    pending.remove(&url);
+                }
+                drop(pending);
+                for stage in ready {
+                    if let Err(error) = stage.publish() {
+                        eprintln!("Could not save attempt export: {error}");
+                    }
+                }
+                true
+            }
+            _ => false,
+        }
+    }
+}
+
+// Multiple clicks can reuse one blob URL. WebKitGTK and WebView2 omit paths
+// on failure, WKWebView even on success. Never guess which download ended.
+#[derive(Default)]
+struct Pending {
+    stages: Vec<Stage>,
+    pathless: usize,
+    failed: bool,
+}
+
+impl Pending {
+    fn finish(&mut self, path: Option<&Path>, success: bool) -> Vec<Stage> {
+        let mut ready = Vec::new();
+        if let Some(index) = path.and_then(|p| self.stages.iter().position(|s| s.path() == p)) {
+            let stage = self.stages.swap_remove(index);
+            if success {
+                ready.push(stage);
+            }
+        } else {
+            // An unexpected path is a failed transfer. Never publish or
+            // clean up a path supplied by the completion callback.
+            self.pathless += 1;
+            self.failed |= !success || path.is_some();
+        }
+        // Wait until every ambiguous transfer has stopped before publishing
+        // or cleaning it up. Any failure makes that whole subset unsafe.
+        if self.pathless == self.stages.len() {
+            if self.failed {
+                self.stages.clear();
+            } else {
+                ready.append(&mut self.stages);
+            }
+        }
+        ready
+    }
+}
+
+struct Stage {
+    directory: PathBuf,
+    stamp: String,
+}
+
+impl Stage {
+    fn create(downloads: &Path, stamp: String) -> io::Result<Self> {
+        // Wry passes the destination to the engine as a string.
+        if !downloads.is_absolute() || downloads.to_str().is_none() {
+            return Err(io::ErrorKind::InvalidInput.into());
+        }
+        fs::create_dir_all(downloads)?;
+        if !fs::symlink_metadata(downloads)?.is_dir() {
+            return Err(io::ErrorKind::NotADirectory.into());
+        }
+        // Exclusive mkdir reserves the destination even across processes.
+        // The random suffix only reduces collisions with leftovers.
+        let nonce = RandomState::new().hash_one(&stamp);
+        let directory = downloads.join(format!(".practice-export-{nonce:016x}"));
+        let mut builder = fs::DirBuilder::new();
+        #[cfg(unix)]
+        std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
+        builder.recursive(false).create(&directory)?;
+        Ok(Self { directory, stamp })
+    }
+
+    fn path(&self) -> PathBuf {
+        self.directory.join("attempt.json")
+    }
+
+    fn downloads(&self) -> io::Result<&Path> {
+        let downloads = self.directory.parent().expect("stage inside Downloads");
+        if !fs::symlink_metadata(downloads)?.is_dir()
+            || !fs::symlink_metadata(&self.directory)?.is_dir()
+        {
+            return Err(io::ErrorKind::NotADirectory.into());
+        }
+        Ok(downloads)
+    }
+
+    fn publish(&self) -> io::Result<()> {
+        let downloads = self.downloads()?;
+        let source = self.path();
+        if !fs::symlink_metadata(&source)?.is_file() {
+            return Err(io::ErrorKind::InvalidData.into());
+        }
+        let stem = format!("practice-attempt-{}", self.stamp);
+        for number in 1..=u32::MAX {
+            let name = if number == 1 {
+                format!("{stem}.json")
+            } else {
+                format!("{stem}-{number}.json")
+            };
+            // link creates a name atomically or fails, even for a dangling
+            // destination symlink. Never fall back to a replacing rename.
+            match fs::hard_link(&source, downloads.join(name)) {
+                Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
+                result => return result,
+            }
+        }
+        Err(io::ErrorKind::AlreadyExists.into())
+    }
+}
+
+impl Drop for Stage {
+    fn drop(&mut self) {
+        // Also covers cancellation and errors. Only remove our own names.
+        if self.downloads().is_ok() {
+            let _ = fs::remove_file(self.path());
+            let _ = fs::remove_dir(&self.directory);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;
