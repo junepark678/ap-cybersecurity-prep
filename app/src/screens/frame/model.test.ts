@@ -15,18 +15,33 @@ describe('the frame model (#76)', () => {
     expect(frameModel(h.engine.getState(), full.pack)).toBeNull();
   });
 
-  it('frames Section II with its own title and timer, and no centre pill until B3.4 (#82, DEC-59)', () => {
+  it('frames Section II with its own title and timer and a "Part A of E" pill (#82, #92, DEC-59)', () => {
     const two = harness();
     two.start('II');
     const model = frameModel(two.engine.getState(), full.pack)!;
     expect(model).toEqual({
-      section: 'II', title: 'Section II', studentName: 'Robin', position: null, review: false, back: false, next: true,
+      section: 'II', title: 'Section II', studentName: 'Robin', review: false, back: false, next: true,
+      position: { number: 1, total: 5, label: 'Part A of E' },
       timer: { remainingSeconds: full.pack.section2.minutes * 60, hidden: false, warning: false, noticeOpen: false },
     });
     two.send({ type: 'next' });
-    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ back: true, next: true });
+    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ back: true, next: true, position: { label: 'Part B of E' } });
+    two.send({ type: 'goToQuestion', index: 4 });
+    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ back: true, next: true, position: { number: 5, label: 'Part E of E' } });
+    // DEC-60, DEC-25: S9 has no centre pill, keeps Back and offers Next (the early end) in Practice mode.
     two.send({ type: 'openReview' });
-    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ section: 'II', position: null, review: true, back: true, next: false });
+    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ section: 'II', position: null, review: true, back: true, next: true });
+  });
+
+  it('omits S9 Next under strict timing and keeps it untimed (DEC-25, DEC-60)', () => {
+    const strict = harness();
+    strict.start('II', { timing: 'standard', allowEarlyEnd: false, breakMinutes: 10, clockOnExit: 'runs' });
+    strict.send({ type: 'openReview' });
+    expect(frameModel(strict.engine.getState(), full.pack)).toMatchObject({ review: true, back: true, next: false });
+    const untimed = harness();
+    untimed.start('II', { timing: 'untimed', allowEarlyEnd: true, breakMinutes: 10, clockOnExit: 'runs' });
+    untimed.send({ type: 'openReview' });
+    expect(frameModel(untimed.engine.getState(), full.pack)).toMatchObject({ review: true, next: true, timer: null });
   });
 
   it('shows question 1 without Back, with the title, name and the engine time', () => {

@@ -209,8 +209,29 @@ describe('the early-end confirmation model (#91, S5)', () => {
     expect(earlyEndModel(review(practice).engine.getState())).toEqual({
       title: t('earlyEndTitle', { section: text.sectionI }),
       body: t('earlyEndBodyTimed', { section: text.sectionI }),
+      lock: text.earlyEndLock,
       acknowledgment: t('earlyEndCheckbox', { section: text.sectionI }),
     });
+  });
+
+  it('is offered on the Section II review page (S9) and ends the exam (#92, DEC-25, DEC-60)', () => {
+    const two = (options: PracticeOptions) => { const h = harness(); h.start('II', options); h.send({ type: 'openReview' }); return h; };
+    const h = two(practice);
+    expect(earlyEndModel(h.engine.getState())).toEqual({
+      title: t('earlyEndTitle', { section: text.sectionII }),
+      body: t('earlyEndBodyTimedII', { section: text.sectionII }),
+      lock: text.earlyEndLockII,
+      acknowledgment: t('earlyEndCheckbox', { section: text.sectionII }),
+    });
+    expect(earlyEndModel(two(untimed).engine.getState())?.body).toBe(t('earlyEndBodyUntimedII', { section: text.sectionII }));
+    expect(earlyEndModel(two(strict).engine.getState())).toBeNull();
+    // Not on S8: with S9 present, early end is only on review (DEC-59, UI-DEV-02).
+    const working = harness();
+    working.start('II', practice);
+    expect(earlyEndModel(working.engine.getState())).toBeNull();
+    expect(h.engine.dispatch({ type: 'endSection', confirmed: true })).toEqual({ ok: true });
+    expect(h.phase()).toEqual({ kind: 'finished' });
+    expect(earlyEndModel(h.engine.getState())).toBeNull();
   });
 
   it('leaves out the warning about lost time when untimed', () => {

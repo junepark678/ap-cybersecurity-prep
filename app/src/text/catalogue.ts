@@ -104,6 +104,20 @@ export const text = {
   cellUnanswered: 'no answer',
   cellMarked: 'marked for review',
   cellCurrent: 'open now',
+  // Section II's parts menu and review page (#92): DEC-59 to DEC-61. The S9 guidance is DEC-44's.
+  sectionParts: '{section} Parts',
+  partsLegendLabel: 'Key to the part buttons',
+  reviewGuidanceParts: 'Check for any parts you left blank. Choose a letter to return to that part.',
+  cellPart: 'Part {part}',
+
+  // The Section II workspace (#92, S8): DEC-54 to DEC-56, DEC-59. Tab and heading words are our own.
+  partPosition: 'Part {part} of {last}',
+  allSources: 'All Sources',
+  sourceTabs: 'Sources',
+  sourceName: 'Source {number}: {title}',
+  partHeading: 'Part {part}',
+  subpartLabel: '({sub})',
+  partsArea: 'Question and responses',
 
   // Directions (#81): the panel under the header toggle, the Section I intro (S2, DEC-20) and the Section II lead.
   directionsPanel: '{section} directions',
@@ -113,7 +127,6 @@ export const text = {
   introClockNote: 'The clock for this section starts when you select Start.',
   introStart: 'Start',
   leadHint: 'The full directions stay under Directions at the top left while you work.',
-  partsPending: 'The parts of this section are not part of this build yet.',
 
   // The early-end confirmation (#91, S5): R10, DEC-25, UI-DLG-09, UI-DLG-12, UI-DLG-14. Our own words. The untimed
   // body leaves out the warning about lost time (practice-and-results, Start and end).
@@ -121,6 +134,10 @@ export const text = {
   earlyEndBodyTimed: 'If you end {section} now, any time still on its clock is given up. The break starts right away.',
   earlyEndBodyUntimed: 'If you end {section} now, the break starts right away.',
   earlyEndLock: 'Once it ends you cannot go back to its questions or change any answer in it.',
+  // Section II's review page (S9) ends the exam rather than starting the break (DEC-25, DEC-60).
+  earlyEndBodyTimedII: 'If you end {section} now, any time still on its clock is given up and the exam is over.',
+  earlyEndBodyUntimedII: 'If you end {section} now, the exam is over.',
+  earlyEndLockII: 'Once it ends you cannot go back to its parts or change any response in it.',
   earlyEndCheckbox: 'I understand that I cannot return to {section} after it ends.',
   returnToSection: 'Return to section',
   endSection: 'End Section',

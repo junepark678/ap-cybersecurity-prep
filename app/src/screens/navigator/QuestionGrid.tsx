@@ -18,7 +18,7 @@ export interface QuestionGridProps {
 
 /**
  * The numbered question cells in rows of ten (UI-NAV-07, DEC-42, DEC-43), shared by the navigator and the review card
- * (DEC-45). Each cell is a button whose look encodes its states without relying on colour: a dashed border when
+ * (DEC-45), and Section II's five lettered part buttons in the parts menu and on S9 (DEC-60, #92). Each cell is a button whose look encodes its states without relying on colour: a dashed border when
  * unanswered and a solid fill and border when answered, a corner triangle when marked, and a marker above with an
  * underlined number when it is the open question. The focus ring is separate from all of them (DEC-10).
  *
@@ -65,14 +65,15 @@ export function QuestionGrid({ cells, label, showCurrent, autoFocusCurrent = fal
         return <div class="QuestionGrid__slot" role="gridcell" key={cell.number}>
           {here ? <Icon icon="location" class="QuestionGrid__here" /> : null}
           <button type="button" data-index={cell.index}
-            class={['QuestionCell', cell.answered ? 'QuestionCell--answered' : 'QuestionCell--blank', cell.marked && 'QuestionCell--marked', here && 'QuestionCell--current'].filter(Boolean).join(' ')}
+            class={['QuestionCell', cell.answered ? 'QuestionCell--answered' : 'QuestionCell--blank', cell.marked && 'QuestionCell--marked', here && 'QuestionCell--current', cell.letter && 'QuestionCell--part'].filter(Boolean).join(' ')}
+            data-part={cell.letter}
             tabIndex={cell.index === focusable ? 0 : -1}
             data-autofocus={autoFocusCurrent && here ? '' : undefined}
             aria-current={here ? 'location' : undefined}
             aria-label={cellLabel(cell, showCurrent)}
             onFocus={() => setActive(cell.index)}
             onClick={() => onChoose(cell)}>
-            <span class="QuestionCell__number" aria-hidden="true">{cell.number}</span>
+            <span class="QuestionCell__number" aria-hidden="true">{cell.letter ?? cell.number}</span>
             {cell.marked ? <Icon icon="corner-mark" width={8} height={8} class="QuestionCell__mark" /> : null}
           </button>
         </div>;

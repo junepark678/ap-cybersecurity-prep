@@ -2,6 +2,7 @@ import { createEngine, type Engine, type QuestionPackage, type Snapshot } from '
 import { createExamDataLoader, type ExamDataLoader } from '../content/loader';
 import type { CatalogueEntry } from '../content/types';
 import { attachStorage, browserDependencies, createLocalStorage, type AttemptStore } from '../storage';
+import { commitResponseInput, createSaveStatusStore, type SaveStatusStore } from './hooks/response-editor';
 
 /** A sitting the shell has opened: its engine, its question package and the storage binding that saves it. */
 export interface Sitting {
@@ -10,7 +11,24 @@ export interface Sitting {
   entry: CatalogueEntry;
   questions: QuestionPackage;
   storage: ReturnType<typeof attachStorage>;
+  /** The storage binding's last reported status, for the response boxes' autosave caption (DEC-58). */
+  saveStatus: SaveStatusStore;
   dispose(): void;
+}
+
+/**
+ * Page lifecycle events on which the storage binding saves. A listener that reads unfinished response input into the
+ * engine is registered on each before the binding attaches its own, so it runs first (docs/app/editor.md, Time-up).
+ */
+const LIFECYCLE: [target: 'document' | 'window', type: string][] = [
+  ['document', 'visibilitychange'], ['window', 'pagehide'], ['window', 'pageshow'], ['window', 'blur'],
+];
+function commitOnLifecycle(): () => void {
+  // A host without a page (the unit tests in Node) has no lifecycle to follow.
+  if (typeof document === 'undefined' || typeof window === 'undefined') return () => undefined;
+  const targets = { document, window };
+  for (const [target, type] of LIFECYCLE) targets[target].addEventListener(type, commitResponseInput);
+  return () => { for (const [target, type] of LIFECYCLE) targets[target].removeEventListener(type, commitResponseInput); };
 }
 
 type Candidate = { record: Snapshot; entry: CatalogueEntry; seen: number };
@@ -64,7 +82,9 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   const loader = host.loader ?? createExamDataLoader();
   const questions = await loader.questions(chosen.entry);
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => (id === chosen.entry.id ? questions : undefined)));
-  const storage = attachStorage(engine, store);
+  const saveStatus = createSaveStatusStore();
+  const stopCommitting = commitOnLifecycle();
+  const storage = attachStorage(engine, store, saveStatus.report);
   // Only a new crossing emits an event. A previously open notice stays silent.
   let warningOnRestore = false;
   const off = engine.on('fiveMinuteReached', () => { warningOnRestore = true; });
@@ -77,7 +97,11 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   off();
   if (!restored.ok) {
     storage.dispose();
+    stopCommitting();
     return null;
   }
-  return { engine, entry: chosen.entry, questions, storage, warningOnRestore, dispose: () => storage.dispose() };
+  return {
+    engine, entry: chosen.entry, questions, storage, saveStatus, warningOnRestore,
+    dispose: () => { commitResponseInput(); storage.dispose(); stopCommitting(); },
+  };
 }

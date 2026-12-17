@@ -2,33 +2,34 @@ import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { QuestionPackage } from '../../engine';
 import { useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
-import { Legend, REVIEW_LEGEND } from './Legend';
-import { navigatorModel, sameNavigator } from './model';
+import { Legend, PARTS_REVIEW_LEGEND, REVIEW_LEGEND } from './Legend';
+import { navigatorModel, sameNavigator, type GridCell } from './model';
 import { QuestionGrid } from './QuestionGrid';
 import './navigator.css';
 
 /**
- * The Section I review page (S4; UI-REVIEW-01 to UI-REVIEW-05, DEC-44, DEC-45), drawn in the frame's content band:
+ * The review pages, drawn in the frame's content band. Section I (S4; UI-REVIEW-01 to UI-REVIEW-05, DEC-44, DEC-45):
  * the centred title and our guidance, then a card with the section heading, the no-answer and marked legend and
- * the full grid. Each cell opens its question through the engine. The footer (Back, and Next as the practice
- * options allow) is the frame's (DEC-46, DEC-25). The title takes focus when the page opens so the change of
- * screen is announced.
+ * the full grid. Section II (S9; DEC-60, DEC-61): the same title, DEC-44's part guidance and a card titled "Section II
+ * Parts" with "No answer" as its only legend entry and the five letter buttons. Each cell opens its question or part
+ * through the shell's `onChoose`. The footer (Back, and Next as the practice options allow) is the frame's (DEC-46,
+ * DEC-25). The title takes focus when the page opens so the change of screen is announced.
  */
-export function ReviewPage({ questions, onChoose }: { questions: QuestionPackage; onChoose: (index: number) => void }) {
+export function ReviewPage({ questions, onChoose }: { questions: QuestionPackage; onChoose: (index: number, cell: GridCell) => void }) {
   const model = useEngineState(state => navigatorModel(state, questions), sameNavigator);
   const title = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
   if (!model) return null;
-  return <div class="ReviewPage">
+  return <div class={model.parts ? 'ReviewPage ReviewPage--parts' : 'ReviewPage'}>
     <h2 class="ReviewPage__title" ref={title} tabIndex={-1}>{text.reviewTitle}</h2>
-    <p class="ReviewPage__guidance">{text.reviewGuidance}</p>
+    <p class="ReviewPage__guidance">{model.parts ? text.reviewGuidanceParts : text.reviewGuidance}</p>
     <section class="ReviewCard" aria-labelledby="review-card-title">
       <div class="ReviewCard__head">
         <h3 class="ReviewCard__title" id="review-card-title">{model.title}</h3>
-        <Legend entries={REVIEW_LEGEND} />
+        <Legend entries={model.parts ? PARTS_REVIEW_LEGEND : REVIEW_LEGEND} parts={model.parts} />
       </div>
       <QuestionGrid cells={model.cells} label={model.title} showCurrent={false}
-        onChoose={cell => onChoose(cell.index)} />
+        onChoose={cell => onChoose(cell.index, cell)} />
     </section>
   </div>;
 }

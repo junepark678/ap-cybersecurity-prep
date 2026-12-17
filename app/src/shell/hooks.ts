@@ -1,6 +1,7 @@
 import { createContext } from 'preact';
 import { useContext, useLayoutEffect, useReducer, useRef } from 'preact/hooks';
 import type { Command, Engine, EngineState, Result } from '../engine';
+import { commitResponseInput } from './hooks/response-editor';
 
 /** The sitting's engine, provided by the shell to every screen under it (ADR 0001 section 2). */
 export const EngineContext = createContext<Engine | null>(null);
@@ -46,8 +47,15 @@ export function useEngineState<T>(selector: (state: Readonly<EngineState>) => T,
   return latest.current.value;
 }
 
-/** Sends a command to the sitting's engine. Refusals come back as results and as `commandRejected` events. */
+/**
+ * Sends a command to the sitting's engine. Refusals come back as results and as `commandRejected` events. Any input a
+ * response box has not yet reported is read into the engine first (`commitResponseInput`), so a move, a jump or a
+ * lock never leaves the last keystrokes behind (DEC-58).
+ */
 export function useDispatch(): (command: Command) => Result {
   const engine = useEngine();
-  return command => engine.dispatch(command);
+  return command => {
+    commitResponseInput();
+    return engine.dispatch(command);
+  };
 }
