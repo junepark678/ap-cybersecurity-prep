@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { checkRequirement, expectNoHorizontalOverflow, expectStyle, measure } from './harness.ts';
+import { checkRequirement, expectInside, expectNoHorizontalOverflow, expectStyle, measure } from './harness.ts';
 import {
   EPOCH, answersPackage, attemptRow, finishedRecord, questionPackage, recordKey, resumeFromHome, seedRecords, sittingRecord, storedRecord
 } from './support/sitting.ts';
@@ -282,6 +282,14 @@ test.describe('self-scoring', () => {
       expect(new Set(await page.locator('.ReviewNotes').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-labelledby')))).size).toBe(2);
     });
     await shot('source-notes', source);
+    // Wide evidence tables must scroll inside the source without widening the notes into the rubric.
+    const work = page.locator('.PartScoring__work');
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 960, height: 540 }]) {
+      await page.setViewportSize(viewport);
+      for (const item of await page.locator('.ScoringSources__source').all()) await expectInside(item, work);
+      await expectInside(source.locator('.ReviewNotes'), source);
+      await expectNoHorizontalOverflow(page);
+    }
     expect((await storedRecord(page, ID))?.attempt?.annotations).toEqual(record.attempt!.annotations);
   });
 
