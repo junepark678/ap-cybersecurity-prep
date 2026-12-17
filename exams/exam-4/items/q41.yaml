@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-4-q41
+exam: exam-4
+number: 41
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.B
+ek: [5.5.B.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A camper enters a cabin code that includes a character the reservation form treats as
+      unsafe. The form is configured to reject invalid codes. The cabin code is required.
+      What happens to the reservation when the check fails?
+options:
+  A:
+    - type: paragraph
+      text: "The form removes the character and books the cabin using the shorter code."
+  B:
+    - type: paragraph
+      text: "The form waits for the camper to submit a valid replacement code."
+  C:
+    - type: paragraph
+      text: "The form books the cabin and marks the code for correction at check-in."
+  D:
+    - type: paragraph
+      text: "The form keeps the original code and asks the camper to confirm it."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Removing characters and continuing would be sanitization."
+  B: "The required field needs a new valid submission before booking can proceed."
+  C: "Deferred correction would allow a booking with a rejected required value."
+  D: "Confirmation would still leave the same invalid code."
+misconception_tags:
+  - rejection-as-cleaning
+  - deferred-correction
+  - confirmation-as-validation
+explanation:
+  - type: paragraph
+    text: >-
+      The rejected code cannot complete a required field, so the camper needs to submit a
+      valid replacement. Removing a character and continuing would clean the input instead.
+      Booking now and fixing it later would bypass the check, and confirming the same code
+      would leave the unsafe character in place.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: rejected-untrusted-data
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: camp-reservation-rejection
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

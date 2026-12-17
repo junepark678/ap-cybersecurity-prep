@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q59
+exam: exam-5
+number: 59
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.A
+ek: [5.6.A.2]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Slatebird Design uses colors.png and steps.pdf for real projects. The same folder
+      contains binmap.txt, a fictitious price list that no routine job uses. A monitor
+      alerts when someone opens a decoy file. Which event triggers the alert?
+options:
+  A:
+    - type: paragraph
+      text: "A designer replaces colors.png with a revised image."
+  B:
+    - type: paragraph
+      text: "A designer opens steps.pdf to review the project."
+  C:
+    - type: paragraph
+      text: "A designer opens binmap.txt to look up a price."
+  D:
+    - type: paragraph
+      text: "A designer lists binmap.txt in a directory view."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The image replacement affects a working file."
+  B: "The document open concerns a real project."
+  C: "The price lookup opens the monitored decoy."
+  D: "The directory view lists the price file without opening its contents."
+misconception_tags:
+  - working-file-replacement
+  - generic-open-as-decoy
+  - directory-listing-as-open
+explanation:
+  - type: paragraph
+    text: >-
+      The fictitious price list serves as the decoy. Looking up a price opens the file,
+      while listing its name does not. The image replacement and document review both
+      involve real project files.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: which-file-event-triggers-decoy-alert
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: sample-library-honeypot
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

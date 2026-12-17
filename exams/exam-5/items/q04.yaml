@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q04
+exam: exam-5
+number: 4
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.B
+ek: [5.4.B.4]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Northspool Fabrication reviews its recommended key sizes for long-lived records. New
+      computers can test more candidate keys per second for both symmetric and asymmetric
+      systems. The company wants to preserve the time it would take to guess a key. Which
+      prediction best supports that goal?
+options:
+  A:
+    - type: paragraph
+      text: "Keep both recommendations because the number of possible keys is unchanged."
+  B:
+    - type: paragraph
+      text: "Expect both recommendations to move toward longer keys as testing speeds rise."
+  C:
+    - type: paragraph
+      text: "Raise the symmetric recommendation and keep the public-key recommendation fixed."
+  D:
+    - type: paragraph
+      text: "Shorten both recommendations because legitimate users finish encryption sooner."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    Increasing symmetric key sizes addresses one change, but the faster computers can also
+    test asymmetric keys more quickly.
+option_evidence:
+  A: "A fixed count takes less time at a faster testing rate."
+  B: "Longer keys raise the search effort in each system."
+  C: "The scenario says testing also speeds up for asymmetric keys."
+  D: "Faster encryption for staff is separate from the desired guessing time."
+misconception_tags:
+  - fixed-space-as-fixed-time
+  - speed-affects-one-family
+  - encryption-speed-as-security
+explanation:
+  - type: paragraph
+    text: >-
+      Faster testing shortens the time needed to cover the same number of choices. Longer
+      keys can offset that change, so recommendations for both kinds of systems tend to
+      rise. Keeping either size fixed leaves that system affected. Shortening keys to speed
+      up routine use would work against the stated goal.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: hardware-speed-and-key-choice
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: key-size-policy-review
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
