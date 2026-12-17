@@ -41,6 +41,8 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `firewall.revoke-ftp` | three outbound Allow actions and the FTP and web ports | the edit that removes FTP to the web server and preserves every other connection |
 | `firewall.local-acl` | a host inventory with paths, a local ACL and two clients with different requirements | the device and added rule that stop one client while preserving access for the other |
 | `permissions.chmod-result` | one start mode and `chmod <mode> <file>`; options are a nine-letter string, a listing, or octal | the mode after the command |
+| `permissions.group-access` | two regular files in one group and a member who owns neither file, using the [sample wording](../../tests/test_verify_group_access.py) | both files must be group-readable, and exactly the files named as editable must be group-writable |
+| `permissions.owner-execute` | one script listed by `ls -l` and four single-clause symbolic commands, using the [sample wording](../../tests/test_verify_group_access.py) | the resulting mode grants execute to the owner alone and preserves every other bit |
 | `hashes.algorithm-of-digest` | one hex digest; options name algorithms | an algorithm whose digest has that many hex characters |
 | `hashes.length-matches` | the stem names one algorithm; options are hex strings | the string of exactly that digest length |
 | `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
