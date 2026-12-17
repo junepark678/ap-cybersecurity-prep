@@ -1,0 +1,262 @@
+# Fixture framework index for the blueprint fixtures: ids only, invented for tests.
+# Same nesting as specs/framework/unit-N.yaml, gathered under `units`.
+schema_version: 1
+units:
+- id: '1'
+  topics:
+  - id: '1.1'
+    learning_objectives:
+    - id: 1.1.A
+      essential_knowledge:
+      - {id: 1.1.A.1}
+      - {id: 1.1.A.2}
+      - {id: 1.1.A.3}
+  - id: '1.2'
+    learning_objectives:
+    - id: 1.2.A
+      essential_knowledge:
+      - {id: 1.2.A.1}
+      - {id: 1.2.A.2}
+      - {id: 1.2.A.3}
+  - id: '1.3'
+    learning_objectives:
+    - id: 1.3.A
+      essential_knowledge:
+      - {id: 1.3.A.1}
+      - {id: 1.3.A.2}
+      - {id: 1.3.A.3}
+  - id: '1.4'
+    learning_objectives:
+    - id: 1.4.A
+      essential_knowledge:
+      - {id: 1.4.A.1}
+      - {id: 1.4.A.2}
+      - {id: 1.4.A.3}
+  - id: '1.5'
+    learning_objectives:
+    - id: 1.5.A
+      essential_knowledge:
+      - {id: 1.5.A.1}
+      - {id: 1.5.A.2}
+      - {id: 1.5.A.3}
+- id: '2'
+  topics:
+  - id: '2.1'
+    learning_objectives:
+    - id: 2.1.A
+      essential_knowledge:
+      - {id: 2.1.A.1}
+      - {id: 2.1.A.2}
+      - {id: 2.1.A.3}
+    - id: 2.1.B
+      essential_knowledge:
+      - {id: 2.1.B.1}
+      - {id: 2.1.B.2}
+      - {id: 2.1.B.3}
+  - id: '2.2'
+    learning_objectives:
+    - id: 2.2.A
+      essential_knowledge:
+      - {id: 2.2.A.1}
+      - {id: 2.2.A.2}
+      - {id: 2.2.A.3}
+    - id: 2.2.B
+      essential_knowledge:
+      - {id: 2.2.B.1}
+      - {id: 2.2.B.2}
+      - {id: 2.2.B.3}
+  - id: '2.3'
+    learning_objectives:
+    - id: 2.3.A
+      essential_knowledge:
+      - {id: 2.3.A.1}
+      - {id: 2.3.A.2}
+      - {id: 2.3.A.3}
+    - id: 2.3.B
+      essential_knowledge:
+      - {id: 2.3.B.1}
+      - {id: 2.3.B.2}
+      - {id: 2.3.B.3}
+  - id: '2.4'
+    learning_objectives:
+    - id: 2.4.A
+      essential_knowledge:
+      - {id: 2.4.A.1}
+      - {id: 2.4.A.2}
+      - {id: 2.4.A.3}
+- id: '3'
+  topics:
+  - id: '3.1'
+    learning_objectives:
+    - id: 3.1.A
+      essential_knowledge:
+      - {id: 3.1.A.1}
+      - {id: 3.1.A.2}
+      - {id: 3.1.A.3}
+    - id: 3.1.B
+      essential_knowledge:
+      - {id: 3.1.B.1}
+      - {id: 3.1.B.2}
+      - {id: 3.1.B.3}
+  - id: '3.2'
+    learning_objectives:
+    - id: 3.2.A
+      essential_knowledge:
+      - {id: 3.2.A.1}
+      - {id: 3.2.A.2}
+      - {id: 3.2.A.3}
+    - id: 3.2.B
+      essential_knowledge:
+      - {id: 3.2.B.1}
+      - {id: 3.2.B.2}
+      - {id: 3.2.B.3}
+  - id: '3.3'
+    learning_objectives:
+    - id: 3.3.A
+      essential_knowledge:
+      - {id: 3.3.A.1}
+      - {id: 3.3.A.2}
+      - {id: 3.3.A.3}
+  - id: '3.4'
+    learning_objectives:
+    - id: 3.4.A
+      essential_knowledge:
+      - {id: 3.4.A.1}
+      - {id: 3.4.A.2}
+      - {id: 3.4.A.3}
+    - id: 3.4.B
+      essential_knowledge:
+      - {id: 3.4.B.1}
+      - {id: 3.4.B.2}
+      - {id: 3.4.B.3}
+  - id: '3.5'
+    learning_objectives:
+    - id: 3.5.A
+      essential_knowledge:
+      - {id: 3.5.A.1}
+      - {id: 3.5.A.2}
+      - {id: 3.5.A.3}
+    - id: 3.5.B
+      essential_knowledge:
+      - {id: 3.5.B.1}
+      - {id: 3.5.B.2}
+      - {id: 3.5.B.3}
+- id: '4'
+  topics:
+  - id: '4.1'
+    learning_objectives:
+    - id: 4.1.A
+      essential_knowledge:
+      - {id: 4.1.A.1}
+      - {id: 4.1.A.2}
+      - {id: 4.1.A.3}
+    - id: 4.1.B
+      essential_knowledge:
+      - {id: 4.1.B.1}
+      - {id: 4.1.B.2}
+      - {id: 4.1.B.3}
+  - id: '4.2'
+    learning_objectives:
+    - id: 4.2.A
+      essential_knowledge:
+      - {id: 4.2.A.1}
+      - {id: 4.2.A.2}
+      - {id: 4.2.A.3}
+    - id: 4.2.B
+      essential_knowledge:
+      - {id: 4.2.B.1}
+      - {id: 4.2.B.2}
+      - {id: 4.2.B.3}
+  - id: '4.3'
+    learning_objectives:
+    - id: 4.3.A
+      essential_knowledge:
+      - {id: 4.3.A.1}
+      - {id: 4.3.A.2}
+      - {id: 4.3.A.3}
+    - id: 4.3.B
+      essential_knowledge:
+      - {id: 4.3.B.1}
+      - {id: 4.3.B.2}
+      - {id: 4.3.B.3}
+  - id: '4.4'
+    learning_objectives:
+    - id: 4.4.A
+      essential_knowledge:
+      - {id: 4.4.A.1}
+      - {id: 4.4.A.2}
+      - {id: 4.4.A.3}
+    - id: 4.4.B
+      essential_knowledge:
+      - {id: 4.4.B.1}
+      - {id: 4.4.B.2}
+      - {id: 4.4.B.3}
+- id: '5'
+  topics:
+  - id: '5.1'
+    learning_objectives:
+    - id: 5.1.A
+      essential_knowledge:
+      - {id: 5.1.A.1}
+      - {id: 5.1.A.2}
+      - {id: 5.1.A.3}
+    - id: 5.1.B
+      essential_knowledge:
+      - {id: 5.1.B.1}
+      - {id: 5.1.B.2}
+      - {id: 5.1.B.3}
+  - id: '5.2'
+    learning_objectives:
+    - id: 5.2.A
+      essential_knowledge:
+      - {id: 5.2.A.1}
+      - {id: 5.2.A.2}
+      - {id: 5.2.A.3}
+    - id: 5.2.B
+      essential_knowledge:
+      - {id: 5.2.B.1}
+      - {id: 5.2.B.2}
+      - {id: 5.2.B.3}
+  - id: '5.3'
+    learning_objectives:
+    - id: 5.3.A
+      essential_knowledge:
+      - {id: 5.3.A.1}
+      - {id: 5.3.A.2}
+      - {id: 5.3.A.3}
+    - id: 5.3.B
+      essential_knowledge:
+      - {id: 5.3.B.1}
+      - {id: 5.3.B.2}
+      - {id: 5.3.B.3}
+  - id: '5.4'
+    learning_objectives:
+    - id: 5.4.A
+      essential_knowledge:
+      - {id: 5.4.A.1}
+      - {id: 5.4.A.2}
+      - {id: 5.4.A.3}
+    - id: 5.4.B
+      essential_knowledge:
+      - {id: 5.4.B.1}
+      - {id: 5.4.B.2}
+      - {id: 5.4.B.3}
+  - id: '5.5'
+    learning_objectives:
+    - id: 5.5.A
+      essential_knowledge:
+      - {id: 5.5.A.1}
+      - {id: 5.5.A.2}
+      - {id: 5.5.A.3}
+    - id: 5.5.B
+      essential_knowledge:
+      - {id: 5.5.B.1}
+      - {id: 5.5.B.2}
+      - {id: 5.5.B.3}
+  - id: '5.6'
+    learning_objectives:
+    - id: 5.6.A
+      essential_knowledge:
+      - {id: 5.6.A.1}
+      - {id: 5.6.A.2}
+      - {id: 5.6.A.3}

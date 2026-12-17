@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/blueprint.schema.json",
+  "title": "Exam blueprint",
+  "description": "The plan for one exam (blueprints/exam-N.yaml): 60 Section I slots and the Section II plan. Shape only; the rule values live in tools/apcy/blueprint_constants.py.",
+  "type": "object",
+  "required": ["schema_version", "exam", "skill_split", "slots", "frq"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "exam": { "$ref": "common.schema.json#/$defs/exam_id" },
+    "skill_split": {
+      "description": "Questions in skill categories 1, 2 and 3, in that order; the form-specific split this exam uses.",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "integer", "minimum": 0, "maximum": 200 }
+    },
+    "slots": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slot" } },
+    "frq": { "$ref": "#/$defs/frq" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "required": [
+        "number", "unit", "topic", "lo", "ek", "skill", "ai_support", "stimulus_type", "set_id",
+        "difficulty", "option_order", "planned_key", "fingerprint", "calibration_anchor", "cluster"
+      ],
+      "properties": {
+        "number": { "$ref": "common.schema.json#/$defs/question_number" },
+        "unit": { "$ref": "common.schema.json#/$defs/unit" },
+        "topic": { "$ref": "common.schema.json#/$defs/topic" },
+        "lo": { "$ref": "common.schema.json#/$defs/lo" },
+        "ek": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/ek" }
+        },
+        "skill": { "$ref": "common.schema.json#/$defs/skill" },
+        "ai_support": { "enum": ["none", "output-review", "prompt-design"] },
+        "stimulus_type": { "$ref": "common.schema.json#/$defs/kebab" },
+        "set_id": { "anyOf": [{ "type": "null" }, { "$ref": "common.schema.json#/$defs/set_id" }] },
+        "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" },
+        "option_order": { "enum": ["free", "fixed", "natural-numeric", "alpha"] },
+        "planned_key": { "$ref": "common.schema.json#/$defs/option_letter" },
+        "fingerprint": { "$ref": "common.schema.json#/$defs/fingerprint" },
+        "calibration_anchor": {
+          "type": "string",
+          "pattern": "^(none|[A-Za-z0-9][A-Za-z0-9._-]{0,63})$"
+        },
+        "cluster": { "type": "string", "pattern": "^A3\\.[1-9][0-9]?$" }
+      },
+      "additionalProperties": false
+    },
+    "frq": {
+      "type": "object",
+      "required": ["device", "sources", "parts", "points_split"],
+      "properties": {
+        "device": { "$ref": "common.schema.json#/$defs/kebab" },
+        "sources": {
+          "description": "The sources in order; the first is S1, the second S2, and so on.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": { "kind": { "$ref": "common.schema.json#/$defs/source_kind" } },
+            "additionalProperties": false
+          }
+        },
+        "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/frq_part" } },
+        "points_split": {
+          "description": "Points for parts A, B, C, D and E in order.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0, "maximum": 14 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "frq_part": {
+      "type": "object",
+      "required": ["part", "sub", "verb", "skill", "lo", "source_refs", "fingerprint"],
+      "properties": {
+        "part": { "$ref": "common.schema.json#/$defs/part_letter" },
+        "sub": { "$ref": "common.schema.json#/$defs/part_sub" },
+        "verb": { "type": "string", "pattern": "^[A-Z][a-z]+$" },
+        "skill": { "$ref": "common.schema.json#/$defs/skill" },
+        "lo": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/lo" }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/source_id" }
+        },
+        "fingerprint": { "$ref": "common.schema.json#/$defs/fingerprint" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

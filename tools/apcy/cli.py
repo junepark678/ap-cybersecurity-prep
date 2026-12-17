@@ -6,6 +6,7 @@ from pathlib import Path
 from apcy import __version__
 from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
+from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
@@ -31,6 +32,10 @@ def main() -> None:
     validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
+    blueprint = subparsers.add_parser("blueprint", help="blueprint rules and conformance")
+    blueprint.add_argument("rest", nargs=argparse.REMAINDER)
+    keys = subparsers.add_parser("keys", help="answer-key rules on drafted exams")
+    keys.add_argument("rest", nargs=argparse.REMAINDER)
     arguments = parser.parse_args()
     if arguments.command == "guard":
         raise SystemExit(guard_main())
@@ -49,6 +54,10 @@ def main() -> None:
         raise SystemExit(validate_main(arguments.paths))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
+    if arguments.command == "blueprint":
+        raise SystemExit(blueprint_main(arguments.rest))
+    if arguments.command == "keys":
+        raise SystemExit(keys_command(arguments.rest))
 
 
 if __name__ == "__main__":

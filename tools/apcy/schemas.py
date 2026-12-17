@@ -14,6 +14,8 @@ from referencing.jsonschema import DRAFT202012
 
 SCHEMA_VERSION = 1
 SCHEMA_NAMES = (
+    "blueprint",
+    "blueprint-vocab",
     "blocks",
     "common",
     "item",
