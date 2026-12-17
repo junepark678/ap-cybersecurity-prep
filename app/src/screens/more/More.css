@@ -1,0 +1,46 @@
+@layer screens {
+  /* The More menu (#86) sits in the frame's slot; the wrapper only groups it for outside presses and focus leaving. */
+  .MoreMenu { display: contents; }
+
+  /* DEC-17: Help, Shortcuts and Assistive Technology are scrollable modals. The title row stays put and only the body
+     scrolls; the view opens higher than a confirmation so a long guide has room. */
+  .Dialog.MoreView { --dialog-top: max(16px, 8vh); }
+  .MoreView .Dialog__panel { max-height: calc(100vh - 2 * var(--dialog-top)); overflow: hidden; }
+  .MoreView .Dialog__body { min-height: 0; overflow: auto; margin-left: -8px; padding: 0 8px; }
+  .MoreView h3 { margin: 18px 0 6px; font-size: var(--type-reading); font-weight: var(--weight-bold); line-height: 22px; }
+  .MoreView .Dialog__body p { margin: 0 0 10px; }
+  .MoreHelp__licences ul { margin: 0; padding-left: 20px; }
+  .MoreHelp__licences li { line-height: 22px; }
+
+  .MoreShortcuts table { width: 100%; border-collapse: collapse; }
+  .MoreShortcuts th, .MoreShortcuts td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--colour-divider); text-align: left; vertical-align: top; }
+  .MoreShortcuts thead th { font-weight: var(--weight-bold); }
+  .MoreShortcuts tbody th { font-weight: var(--weight-regular); }
+  .MoreShortcuts kbd { white-space: nowrap; font-size: 13px; }
+
+  .MoreAssistive .Checkbox { margin: 6px 0 4px; font-weight: var(--weight-bold); }
+  .MoreAssistive__hint { padding-left: calc(var(--checkbox-size) + 12px); }
+
+  /* The confirmation body: the checkbox and the lines around it (UI-DLG-01, UI-UBK-02). */
+  .MoreConfirm .Dialog__body > .Checkbox { margin: 2px 0 12px; }
+
+  /* Step two of the unscheduled break (UI-UBK-03 to UI-UBK-08). It covers the whole window, frame included. */
+  .UnscheduledBreak {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; gap: 6vw;
+    padding: 32px 32px 32px var(--break-box-left); overflow: auto;
+    background: var(--colour-unscheduled-break); color: var(--colour-page); font-family: var(--font-ui);
+  }
+  /* UI-UBK-05, UI-UBK-06: 274 x 143 px with a 1 px white outline, its left edge 18% across the window. */
+  .UnscheduledBreak__box {
+    display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    width: var(--break-box-width); height: var(--break-box-height); border: 1px solid var(--colour-page);
+  }
+  .UnscheduledBreak__caption { margin: 0; font-size: var(--type-reading); line-height: 20px; }
+  .UnscheduledBreak__clock { margin: 0; font-size: 64px; line-height: 72px; font-variant-numeric: tabular-nums; }
+  .UnscheduledBreak__clock--untimed { font-size: 40px; }
+  .UnscheduledBreak__group { flex: 0 1 520px; min-width: 0; }
+  .UnscheduledBreak__heading { margin: 0 0 16px; font-size: var(--type-review-title); font-weight: var(--weight-regular); line-height: 36px; }
+  /* UI-UBK-07: two lines of guidance, then the yellow resume pill (UI-UBK-08, UI-UBK-12). */
+  .UnscheduledBreak__list { margin: 0 0 28px; padding-left: 20px; font-size: var(--type-reading); line-height: 24px; }
+  .UnscheduledBreak__list li + li { margin-top: 8px; }
+}

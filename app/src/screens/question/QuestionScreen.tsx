@@ -3,7 +3,7 @@ import { annotationsFor, type AnnotationStore } from '../../annotations';
 import { SplitPanes } from '../../components';
 import { choiceCommand, type OptionId, type QuestionPackage } from '../../engine';
 import { Blocks } from '../../render';
-import { useAnnotationView, useDispatch, useEngine, useEngineState } from '../../shell/hooks';
+import { beneathBreak, useAnnotationView, useDispatch, useEngine, useEngineState } from '../../shell/hooks';
 import { t, text } from '../../text/catalogue';
 import { questionModel, stimulusKey, type QuestionModel, type StimulusView } from './model';
 import { QuestionPane } from './QuestionPane';
@@ -46,7 +46,7 @@ export function StimulusColumn({ stimulus, exam, annotations }: { stimulus: Stim
  * at the top. The question pane is keyed by the question, so each new question opens at the top.
  */
 export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
-  const model = useEngineState(state => questionModel(state, questions));
+  const model = useEngineState(state => questionModel(beneathBreak(state), questions));
   // An open annotation sheet's draft and editing fill (#85); otherwise the attempt's saved highlights.
   const view = useAnnotationView(model?.annotations ?? NO_ANNOTATIONS);
   const engine = useEngine();

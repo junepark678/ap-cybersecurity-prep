@@ -7,7 +7,8 @@ import { questionModel, QuestionScreen } from '../screens/question';
 import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
 import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } from '../screens/frame';
-import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
+import { UnscheduledBreak, beneathBreak, useMoreTools } from '../screens/more';
+import { ExamFrame, formatClock, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
 import { SetupScreen } from '../screens/setup';
@@ -92,12 +93,13 @@ type SittingSession = Pick<WindowSession, 'takeRestoreWarning' | 'recoveryFiles'
 export function SittingScreen({ questions, session }: { questions: QuestionPackage; session: SittingSession }) {
   const engine = useEngine();
   const phase = useEngineState(state => state.phase);
-  const model = useEngineState(state => frameModel(state, questions));
-  const split = useEngineState(state => questionModel(state, questions)?.layout === 'split');
+  const onBreak = phase.kind === 'unscheduledBreak';
+  const model = useEngineState(state => frameModel(beneathBreak(state), questions));
+  const split = useEngineState(state => questionModel(beneathBreak(state), questions)?.layout === 'split');
   const place = useEngineState(state => screenKey(state.phase), Object.is);
   const readOnly = useEngineState(state => state.readOnly);
   const dispatch = useDispatch();
-  const ended = useTimeUp(engine, model);
+  const ended = useTimeUp(engine, onBreak ? null : model);
   const intro = useEngineState(state => introModel(state, questions));
   const rest = useEngineState(breakModel);
   const earlyEnd = useEngineState(earlyEndModel);
@@ -105,8 +107,9 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   // DEC-14: Directions (button or chord) discards an open draft. The covered footer cannot host a navigator.
   const annotate = useAnnotateTool({ resetKey: readOnly ? null : place });
-  const directions = useDirections(readOnly ? null : model?.section ?? null, annotate.close);
+  const directions = useDirections(readOnly || onBreak ? null : model?.section ?? null, () => { annotate.close(); more.close(); });
   const menu = useNavigatorState(Boolean(model?.position) && !readOnly && !directions.open && !annotate.open);
+  const more = useMoreTools({ onOpen: () => { directions.close(); menu.close(); annotate.close(); } });
   // A review cell disappears on activation. Focus the newly mounted position
   // button so keyboard users hear the destination and can reopen the grid.
   const returningFromReview = useRef(false);
@@ -121,29 +124,31 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   useEffect(() => { if (deferWarning) setDeferWarning(false); }, [deferWarning]);
   const visible = deferWarning && model?.timer?.noticeOpen
     ? { ...model, timer: { ...model.timer, noticeOpen: false } } : model;
-  useTimerShortcut(engine, questions, !!model && !ended && !readOnly);
+  useTimerShortcut(engine, questions, !!model && !ended && !readOnly && !onBreak);
   const onCommand = (command: Command) => { dispatch(command); };
   const notice = <ReadOnlyNotice readOnly={readOnly} transitioning={!!ended}
     copies={readOnly ? session.recoveryFiles() : []}
     onContinue={() => session.continueHere().ok} />;
   const blocks = model ? sectionDirections(questions, model.section) : [];
-  const overlay = directions.open ? <DirectionsScrim onPress={directions.close} />
+  const overlay = more.overlay ?? (directions.open ? <DirectionsScrim onPress={directions.close} />
     : ending.open && earlyEnd ? <EarlyEndDialog model={earlyEnd} onCancel={ending.close}
       onConfirm={() => { ending.close(); dispatch({ type: 'endSection', confirmed: true }); }} />
-    : null;
+    : null);
   const screen = ended ? <TimeUp model={ended} />
     // R17, DEC-26: one activation opens Section II directly; the engine ignores any repeat once it has begun.
     : intro ? <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />
     : rest ? <BreakScreen model={rest} onContinue={() => { dispatch(breakCommand(rest)); }} />
-    : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
+    : visible ? <div class="SittingFrame" inert={onBreak}><ExamFrame model={visible} panes={split} onCommand={onCommand}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
+      moreMenu={more.menu}
       navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close} /> : null}
       sheetOpen={annotate.open}
-      controls={{ questionButton, navigatorOpen: menu.open, onNavigator: menu.toggle, directionsOpen: directions.open, onDirections: directions.toggle,
-        onEndSection: ending.show, annotateMuted: annotate.open, onAnnotate: () => { if (annotate.activate()) directions.close(); } }}
+      controls={{ questionButton, navigatorOpen: menu.open, onNavigator: () => { more.close(); menu.toggle(); }, directionsOpen: directions.open, onDirections: directions.toggle,
+        moreOpen: more.open, onMore: more.toggle, moreRef: more.moreRef,
+        onEndSection: ending.show, annotateMuted: annotate.open, onAnnotate: () => { more.close(); if (annotate.activate()) directions.close(); } }}
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
-      modalOpen={ending.open && !directions.open} overlay={<>{overlay}{annotate.overlay}</>}>
+      modalOpen={!!more.view || (ending.open && !directions.open)} overlay={<>{overlay}{annotate.overlay}</>}>
       <AnnotationViewContext.Provider value={annotate.view}>
         {visible.position ? <QuestionScreen questions={questions} /> : visible.section === 'I' ? <ReviewPage questions={questions}
           onChoose={index => { returningFromReview.current = true; dispatch({ type: 'goToQuestion', index }); }} /> : null}
@@ -151,11 +156,12 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
           <p class="DirectionsLead__pending">{text.partsPending}</p>
         </DirectionsLead> : null}
       </AnnotationViewContext.Provider>
-    </ExamFrame>
+    </ExamFrame></div>
     : <InterimScreen phase={phase} onCommand={onCommand} />;
   return <>
     <div class="SittingScreen__announcer" role="status">{ended ? timeUpMessage(ended) : null}</div>
     {screen}
+    {onBreak ? <UnscheduledBreak formatClock={formatClock} /> : null}
     {notice}
   </>;
 }

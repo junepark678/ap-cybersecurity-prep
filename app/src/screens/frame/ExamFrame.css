@@ -43,6 +43,14 @@
   .ExamFrame__tool > * { flex: none; }
   .ExamFrame__tool--annotate { right: var(--tool-annotate-axis); }
   .ExamFrame__tool--more { right: var(--tool-more-axis); }
+  /* UI-MORE-03: the More dropdown's right edge sits 30 px inside the window's right edge, measured from the tool's
+     axis column rather than from the button, whose width follows its label. */
+  .ExamFrame__tool--more > .PopoverAnchor { position: static; }
+  .ExamFrame__tool--more .Menu--end { right: calc(var(--menu-inset) - var(--tool-more-axis)); }
+  .ExamFrame__tool--more .ToolButton--open .ToolButton__label::after {
+    left: calc(50% - var(--tool-more-axis) + var(--menu-inset));
+    right: calc(50% - var(--tool-more-axis) + var(--menu-inset));
+  }
 
   /* ----------------------------------------------------------------------------------------------- content */
   /* The scrollbar's room is kept on both sides, so content centred in the band stays on the page axis whether or not
