@@ -1,0 +1,854 @@
+schema_version: 1
+exam: exam-1
+title: Ticket release at Elmloop Transit
+device: station-print-server
+sources:
+  - id: S1
+    title: Sign-ins to the release service
+    kind: log
+    blocks:
+      - type: paragraph
+        text: >-
+          At Elmloop Transit, the station print server press-elm (10.51.6.10)
+          holds ticket jobs in a queue until staff release them for printing.
+          All records use local time on May 14.
+      - type: log
+        rows:
+          - {n: 1, text: 'May 14 06:31:15 press-elm release[821]: Accepted password for printlead from 10.51.6.52'}
+          - {n: 2, text: 'May 14 06:40:01 press-elm release[864]: Failed password for ipike from 10.51.6.52'}
+          - {n: 3, text: 'May 14 06:40:03 press-elm release[864]: Failed password for ipike from 10.51.6.52'}
+          - {n: 4, text: 'May 14 06:40:05 press-elm release[864]: Failed password for ipike from 10.51.6.52'}
+          - {n: 5, text: 'May 14 06:40:07 press-elm release[864]: Failed password for ipike from 10.51.6.52'}
+          - {n: 6, text: 'May 14 06:40:09 press-elm release[864]: Failed password for ipike from 10.51.6.52'}
+
+  - id: S2
+    title: Release policy and incident findings
+    kind: table
+    blocks:
+      - type: table
+        row_numbers: true
+        columns: [Entry, Details]
+        rows:
+          - - Confirmed finding
+            - One list of guesses contained common words. A second used family names and anniversaries specific to Inez Pike.
+          - - Confirmed finding
+            - The second list was used against ipike, the account held by Inez Pike.
+          - - Current sign-in
+            - A password alone grants access. The service accepts retries immediately.
+          - - Proposed lockout
+            - Four failures on one account within a minute would lock that account for five minutes.
+          - - Queue file
+            - release.csv sets the print order. Everyone must be able to read it. Editing is reserved for the owner and group.
+          - - Service access
+            - Only the printer (10.51.6.17) and the dispatch desk (10.51.6.52) may connect to TCP port 631. Both need access.
+          - - Restart priority
+            - Altered ticket jobs invalidate a whole run. Fare notices are replaceable. After restart, staff can monitor just one of these two file sets.
+
+  - id: S3
+    title: Inbound firewall rules on press-elm
+    kind: table
+    blocks:
+      - type: table
+        caption: The first matching rule decides each connection. ALL matches any value in its column.
+        row_numbers: true
+        columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
+        rows:
+          - ['10', Allow, 10.51.6.17, 10.51.6.10, Inbound, '631', TCP]
+          - ['20', Allow, ALL, 10.51.6.10, Inbound, '631', TCP]
+          - ['30', Deny, 10.51.6.49, 10.51.6.10, Inbound, '631', TCP]
+          - ['40', Deny, ALL, 10.51.6.10, Inbound, ALL, ALL]
+
+  - id: S4
+    title: Connection decisions on press-elm
+    kind: log
+    blocks:
+      - type: log
+        caption: Each entry is an inbound connection. PORT is the destination port.
+        rows:
+          - {n: 1, text: 'May 14 06:39:02 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.6.49 DST=10.51.6.10 PROTO=TCP PORT=631'}
+          - {n: 2, text: 'May 14 06:39:31 press-elm kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.51.6.49 DST=10.51.6.10 PROTO=TCP PORT=443'}
+          - {n: 3, text: 'May 14 06:40:00 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.6.52 DST=10.51.6.10 PROTO=TCP PORT=631'}
+          - {n: 4, text: 'May 14 06:41:12 press-elm kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.51.6.17 DST=10.51.6.10 PROTO=TCP PORT=631'}
+
+  - id: S5
+    title: Spool files on press-elm
+    kind: table
+    blocks:
+      - type: table
+        caption: Selected files in the print queue directory at 06:42. The listed permissions govern access to each file.
+        row_numbers: true
+        columns: [File, Role, Mode]
+        rows:
+          - [fares.txt, Fare notices, '-rw-rw-r--']
+          - [release.csv, Queue order, '-rw-rw-rw-']
+          - [shifts.log, Shift history, '-rw-r-----']
+      - type: paragraph
+        text: Full listings in table order show the owner and group.
+      - type: code
+        variant: terminal
+        text: |-
+          -rw-rw-r-- 1 spoolsrv elmops 1520 May 14 06:20 fares.txt
+          -rw-rw-rw- 1 spoolsrv elmops 3180 May 14 06:41 release.csv
+          -rw-r----- 1 spoolsrv elmops 8216 May 14 06:15 shifts.log
+
+  - id: S6
+    title: File activity and security alerts on press-elm
+    kind: log
+    blocks:
+      - type: log
+        rows:
+          - {n: 1, text: 'May 14 06:43:00 press-elm spool[702]: 60 ticket jobs waiting, one file per job. No releases scheduled.'}
+          - {n: 2, text: 'May 14 06:43:10 press-elm watch[318]: 24 ticket job files encrypted unexpectedly.'}
+          - {n: 3, text: 'May 14 06:43:18 press-elm watch[318]: 36 more ticket job files encrypted. All 60 unreadable.'}
+          - {n: 4, text: 'May 14 06:43:21 press-elm watch[318]: New notice demands payment for the key to unlock the jobs.'}
+          - {n: 5, text: 'May 14 06:43:26 press-elm scan[953]: File seal.bin matches a malware signature. Quarantine pending.'}
+
+parts:
+  - part: A
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine the specific type of password attack indicated by the failures in S1 and
+          the findings in S2. Include where the guesses were tested.
+    points: 1
+    skill: 3.D
+    lo: [1.2.B, 4.4.D]
+    evidence_rows:
+      - {source: S1, row: 2}
+      - {source: S1, row: 3}
+      - {source: S1, row: 4}
+      - {source: S1, row: 5}
+      - {source: S1, row: 6}
+      - {source: S2, row: 1}
+      - {source: S2, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          This was a tailored dictionary attack. The failures for ipike show that
+          someone tested guesses online at the release service (S1 rows 2–6) using a
+          list built around the account holder (S2 rows 1–2).
+    earn_rules:
+      - id: online-tailored-list
+        points: 1
+        text: >-
+          Classifies the attempts as online guessing at the release service with a
+          dictionary tailored to the account holder. A description of that method earns the
+          point without a formal name.
+    no_earn_rules:
+      - id: incomplete-online-tailored-list
+        text: >-
+          A general label such as brute force, a generic list, or an offline comparison
+          misses part of the classification.
+    earn_examples:
+      - "Someone tried a list based on the user’s personal details at sign-in."
+      - "An online, personalized dictionary attack targeted ipike."
+    no_earn_examples:
+      - "Someone tested a common word list at sign-in."
+      - "A personalized list was checked against stolen hashes."
+    notes: >-
+      Score the classification here. The specific personal details and the link to the
+      account are scored separately in A(ii).
+    fingerprint:
+      task_shape: classify
+      concept: tailored-dictionary-guessing
+      evidence_kind: event-sequence
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: A
+    sub: ii
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the evidence in S2 that establishes how the guesses for the account with
+          repeated failures in S1 were selected. Link the finding to that account.
+    points: 1
+    skill: 3.D
+    lo: [1.2.B, 4.4.D]
+    evidence_rows:
+      - {source: S1, row: 2}
+      - {source: S1, row: 3}
+      - {source: S1, row: 4}
+      - {source: S1, row: 5}
+      - {source: S1, row: 6}
+      - {source: S2, row: 1}
+      - {source: S2, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          The repeated failures are for ipike (S1 rows 2–6). Investigators tied that account
+          to the second list, which drew on its owner's family names and anniversaries (S2
+          rows 1–2).
+    earn_rules:
+      - id: linked-finding
+        points: 1
+        text: >-
+          Links ipike, the account with repeated failures, to the confirmed use of the
+          second list and identifies at least one kind of personal detail used to select its
+          entries.
+    no_earn_rules:
+      - id: incomplete-linked-finding
+        text: >-
+          Timing or source address alone cannot establish how guesses were chosen. Naming
+          personal details without linking them to the attempts also falls short.
+    earn_examples:
+      - >-
+        The ipike failures concern Inez Pike’s account. The list used there came from her
+        family names.
+      - "S2 ties the failed account ipike to the list based on its holder’s anniversaries."
+    no_earn_examples:
+      - "The attempts came two seconds apart from the same address."
+      - "Investigators found one list containing family names."
+    notes: >-
+      Accept an unambiguous reference to the repeatedly failing account in place of its
+      username. Score this evidence even if the attack was misnamed.
+    fingerprint:
+      task_shape: justify
+      concept: target-specific-list-corroboration
+      evidence_kind: incident-finding
+      direction: inverse
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: i
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how the proposed lockout in S2 would limit repeated password guessing at
+          the release service.
+    points: 1
+    skill: 2.A
+    lo: [4.2.D]
+    evidence_rows:
+      - {source: S2, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          After four failures in a minute, the service would stop testing passwords for that
+          account for five minutes (S2 row 4). Each pause cuts the number of guesses someone
+          can test in a given time.
+    earn_rules:
+      - id: limited-trials
+        points: 1
+        text: >-
+          Explains that the service temporarily refuses further sign-in attempts on the
+          affected account after repeated failures, reducing how many guesses it will test
+          over time.
+    no_earn_rules:
+      - id: incomplete-limited-trials
+        text: >-
+          Restating only the trigger or duration, or claiming the password itself changes,
+          does not explain the reduction in online trials.
+    earn_examples:
+      - >-
+        While the account is locked, more guesses cannot be checked, so fewer can be tried
+        per hour.
+      - >-
+        Each set of failures forces a wait before the next password can be tested, slowing
+        the guessing.
+    no_earn_examples:
+      - "The policy is four failures in one minute and five minutes locked."
+      - "The lockout makes the password longer."
+    notes: >-
+      The causal link earns credit without repeating the numbers.
+    fingerprint:
+      task_shape: explain
+      concept: temporary-lockout-purpose
+      evidence_kind: policy-clause
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: ii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe two safeguards to add to the sign-in policy in S2. Prevent retries at
+          the pace in S1 before the proposed lockout threshold. Keep the password and
+          specify an independent check that does not rely on another memorized secret.
+    points: 1
+    skill: 2.B
+    lo: [4.2.C, 4.2.D]
+    evidence_rows:
+      - {source: S1, row: 2}
+      - {source: S1, row: 3}
+      - {source: S1, row: 4}
+      - {source: S1, row: 5}
+      - {source: S1, row: 6}
+      - {source: S2, row: 3}
+      - {source: S2, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          Require a ten-second wait after each failure on an account. That breaks the
+          two-second rhythm in S1 rows 2–6 before the fourth failure. Keep the password and
+          also require approval from the account holder's registered phone (S2 rows 3–4).
+    earn_rules:
+      - id: paired-safeguards
+        points: 1
+        text: >-
+          Pairs a limit that interrupts the two-second retries before the fourth failure
+          with an independent factor required in addition to the password. Specify a
+          distinct kind of proof or an example of it.
+    no_earn_rules:
+      - id: incomplete-paired-safeguards
+        text: >-
+          A limit that permits the observed pace until lockout, a second knowledge check, or
+          just one safeguard leaves a stated gap.
+    earn_examples:
+      - >-
+        Pause that account for five seconds after a miss, then require both a password and a
+        fingerprint for access.
+      - >-
+        Allow one attempt per account per minute and require the staff member’s physical
+        token as well as the password.
+    no_earn_examples:
+      - >-
+        Require a fingerprint with the password and leave immediate retries in place until
+        the fourth failure.
+      - "Wait ten seconds after each failure and ask for a password and PIN."
+    notes: >-
+      Accept equivalent limits, including a pause after two failures that stops the third
+      rapid try. A generic call for stronger authentication without specifying a different
+      kind of proof is insufficient.
+    fingerprint:
+      task_shape: choose
+      concept: second-factor-and-throttling
+      evidence_kind: policy-clause
+      direction: remedy
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: i
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the file in S5 that someone who is neither its owner nor in its group can
+          edit. Point to the permission in that listing that allows the edit.
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S5, row: 1}
+      - {source: S5, row: 2}
+      - {source: S5, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          On release.csv, the w in the last rw- triplet grants write access to others (S5
+          row 2).
+    earn_rules:
+      - id: edit-bit
+        points: 1
+        text: >-
+          Identifies release.csv and locates the w in its others triplet, such as by
+          pointing to the middle character of the final three permission positions.
+    no_earn_rules:
+      - id: incomplete-edit-bit
+        text: >-
+          A file alone or a write permission belonging to the owner or group does not locate
+          the exposure.
+    earn_examples:
+      - "Row 2 has a w in the last group of three on release.csv."
+      - "The second-to-last mode character on release.csv is w."
+    no_earn_examples:
+      - "The file is release.csv."
+      - "The w in the middle triplet on fares.txt lets outsiders edit."
+    notes: >-
+      An unambiguous row number can stand for the file. Accept a correctly marked permission
+      string.
+    fingerprint:
+      task_shape: locate
+      concept: public-edit-exposure
+      evidence_kind: permission-bits
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: ii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how enforcing the S2 queue file policy on the current S5 permissions would
+          protect the print order. Give an example of an edit it would prevent.
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S2, row: 5}
+      - {source: S5, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          S5 row 2 lets people outside the owner and group edit release.csv. Under the
+          policy in S2 row 5 they could still read the order, but could no longer edit the
+          file to move their own jobs to the front.
+    earn_rules:
+      - id: protect-order
+        points: 1
+        text: >-
+          Connects loss of write access for users outside the owner and group to a specific
+          unauthorized change to the print order that those users could no longer make
+          through the file.
+    no_earn_rules:
+      - id: incomplete-protect-order
+        text: >-
+          A general security claim or an effect on reading alone fails to explain how a
+          particular change to the order is prevented.
+    earn_examples:
+      - >-
+        A user outside the owner and group could still read the list but could no longer
+        edit it to push another job to the back.
+      - >-
+        Restricting writes to the approved editors prevents outsiders from swapping the
+        first two jobs in the queue file.
+    no_earn_examples:
+      - "The queue will be more secure."
+      - "Other users will no longer see the print order."
+    notes: >-
+      Score the effect of the stated policy even if the file or mode was misidentified
+      elsewhere. The control need not prevent misuse by an authorized editor.
+    fingerprint:
+      task_shape: predict
+      concept: queue-integrity-after-restriction
+      evidence_kind: policy-clause
+      direction: consequence
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: iii
+    verb: Write
+    prompt:
+      - type: paragraph
+        text: >-
+          Write one command the owner can run from the directory in S5 to enforce the S2
+          queue file policy. Preserve all other permissions and leave the other files
+          unchanged.
+    points: 1
+    skill: 2.D
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S2, row: 5}
+      - {source: S5, row: 2}
+    model_response:
+      - type: code
+        text: chmod o-w release.csv
+    earn_rules:
+      - id: restrict-queue
+        points: 1
+        text: >-
+          Gives one valid command that leaves release.csv at rw-rw-r-- and changes no other
+          file. Accept equivalent symbolic and numeric forms.
+    no_earn_rules:
+      - id: incomplete-restrict-queue
+        text: >-
+          A bare mode, a change to a different file, or a command that also removes a
+          required read or edit right fails the task.
+    earn_examples:
+      - "chmod 664 release.csv"
+      - "chmod o-w release.csv"
+    no_earn_examples:
+      - "664"
+      - "chmod 644 release.csv"
+    notes: >-
+      The starting mode is 666. Removing only the others write value of 2 leaves 664. Score
+      the command independently of the preceding answers.
+    fingerprint:
+      task_shape: construct
+      concept: remove-other-write
+      evidence_kind: permission-bits
+      direction: remedy
+    verification:
+      kind: computed
+      hook: frq.chmod-result
+      criterion: restrict-queue
+      source: S5
+      file: release.csv
+      command: chmod o-w release.csv
+      expect: '664'
+
+  - part: D
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine whether S3 predicts the decision in S4 row 1. Give the first matching
+          rule and its verdict, and account for the rule that names this source address.
+    points: 1
+    skill: 2.C
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+      - {source: S3, row: 3}
+      - {source: S4, row: 1}
+    model_response:
+      - type: paragraph
+        text: >-
+          Yes. The source in S4 row 1 misses Rule 10. Rule 20 accepts inbound TCP port 631
+          from any source, matching the logged ALLOW. Processing stops there, so Rule 30
+          never denies this connection from 10.51.6.49 (S3 rows 1–3).
+    earn_rules:
+      - id: first-match
+        points: 1
+        text: >-
+          Determines that Rule 20 is the first match and its Allow verdict agrees with the
+          log. Explains that this match stops evaluation before the source-specific deny in
+          Rule 30.
+    no_earn_rules:
+      - id: incomplete-first-match
+        text: >-
+          Reading the logged outcome alone or giving a later, more specific match priority
+          does not establish the actual decision.
+    earn_examples:
+      - >-
+        The logged allow is expected. Rule 20 matches first on TCP 631, so the deny for
+        10.51.6.49 never runs.
+      - >-
+        S3 row 2 accepts this connection before row 3 can block it, just as S4 row 1
+        records.
+    no_earn_examples:
+      - "The log says ALLOW, so the rules must be right."
+      - "Rule 30 wins because it names the exact address, so the log is wrong."
+    notes: >-
+      Accept rule identifiers or unambiguous references to the matching rows. The observed
+      decision says nothing about whether access was authorized.
+    fingerprint:
+      task_shape: apply-rule
+      concept: shadowed-deny
+      evidence_kind: config-setting
+      direction: forward
+    verification:
+      kind: computed
+      hook: frq.firewall-verdict
+      criterion: first-match
+      source: S3
+      packet: Inbound TCP port 631 from 10.51.6.49 to 10.51.6.10
+      expect: allow
+
+  - part: D
+    sub: ii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe a change to one cell in S3 that meets the service access policy in S2.
+          Give the rule number, the column and the single address to enter.
+    points: 1
+    skill: 2.D
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S2, row: 6}
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+      - {source: S3, row: 3}
+      - {source: S3, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          In Rule 20, replace ALL in the Source column with 10.51.6.52, the dispatch desk.
+          Rule 10 already covers the printer, and Rules 30 and 40 deny the remaining sources
+          (S2 row 6, S3 rows 1–4).
+    earn_rules:
+      - id: limit-source
+        points: 1
+        text: >-
+          Specifies 10.51.6.52 as the replacement Source in Rule 20. The printer already has
+          its own permission, so this single edit limits the service to the two authorized
+          addresses.
+    no_earn_rules:
+      - id: incomplete-limit-source
+        text: >-
+          A change that loses either authorized client or still admits an unauthorized
+          source fails the policy.
+    earn_examples:
+      - "Set the source address in Rule 20 to 10.51.6.52."
+      - "In S3 row 2, change Source from ALL to 10.51.6.52."
+    no_earn_examples:
+      - "Set the source of Rule 20 to 10.51.6.17."
+      - "Change the source of Rule 30 to 10.51.6.52."
+    notes: >-
+      A row reference that uniquely names the rule suffices. Moving a deny for one address
+      ahead of the general allow would leave other unauthorized sources able to connect.
+    fingerprint:
+      task_shape: document
+      concept: bound-the-general-allow
+      evidence_kind: table-row
+      direction: remedy
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: iii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain which rule in S3 permits the printer’s connection in S4 and whether it
+          would still be allowed if a new first rule denied traffic from the dispatch desk
+          alone. Use S2 to distinguish the devices.
+    points: 1
+    skill: 2.C
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S2, row: 6}
+      - {source: S3, row: 1}
+      - {source: S4, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          Rule 10 permits the inbound TCP connection to port 631 from 10.51.6.17 (S3 row 1,
+          S4 row 4). That is the printer. The new rule would match only the desk at
+          10.51.6.52 (S2 row 6), so the printer would still reach Rule 10 and be allowed.
+    earn_rules:
+      - id: printer-retained
+        points: 1
+        text: >-
+          Explains that the printer at 10.51.6.17 misses the new desk-only deny and still
+          matches Rule 10, which allows its recorded TCP connection on port 631.
+    no_earn_rules:
+      - id: incomplete-printer-retained
+        text: >-
+          A prediction without the match reasoning, or one that treats the desk-only rule as
+          a block on the entire service, is insufficient.
+    earn_examples:
+      - >-
+        Yes. The new deny is for 10.51.6.52. The printer in S4 row 4 has a different address
+        and still matches the permit in S3 row 1.
+      - >-
+        The printer can connect. Its address, 10.51.6.17, falls outside the block on
+        10.51.6.52, and Rule 10 allows its TCP 631 traffic.
+    no_earn_examples:
+      - "Yes, the printer connected earlier."
+      - "The new deny stops every client on port 631."
+    notes: >-
+      Evaluate the printed rules with just the new desk restriction. No change proposed in
+      D(ii) is assumed.
+    fingerprint:
+      task_shape: predict
+      concept: retained-printer-access
+      evidence_kind: log-line
+      direction: consequence
+    verification:
+      kind: computed
+      hook: frq.firewall-verdict
+      criterion: printer-retained
+      source: S3
+      packet: Inbound TCP port 631 from 10.51.6.17 to 10.51.6.10
+      expect: allow
+
+  - part: E
+    sub: i
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the type of malware indicated by the notice in S6 and the detail in the
+          notice that supports your answer.
+    points: 1
+    skill: 3.D
+    lo: [4.4.A]
+    evidence_rows:
+      - {source: S6, row: 3}
+      - {source: S6, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          This is ransomware. The notice demands payment in exchange for the key to unlock
+          the encrypted jobs (S6 rows 3–4).
+    earn_rules:
+      - id: payment-demand
+        points: 1
+        text: >-
+          Identifies ransomware and links the demand for payment to unlocking the affected
+          files. Accept an equivalent description of the malware type.
+    no_earn_rules:
+      - id: incomplete-payment-demand
+        text: >-
+          Naming malware without the distinguishing demand, or citing encryption alone, does
+          not classify the incident from the notice.
+    earn_examples:
+      - "Ransomware, because the sender wants money for the decryption key."
+      - >-
+        The malware is holding files for ransom. The notice offers a key to the locked
+        jobs for a price.
+    no_earn_examples:
+      - "Ransomware because several files changed."
+      - "The scanner found a malicious file."
+    notes: >-
+      No association between the flagged file and the encryption has to be proved.
+    fingerprint:
+      task_shape: classify
+      concept: ransomware
+      evidence_kind: alert-detail
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: ii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe the two waves of file changes in S6 and when the notice appeared. Give
+          the time and number of newly affected jobs for each wave.
+    points: 1
+    skill: 3.D
+    lo: [4.4.A]
+    evidence_rows:
+      - {source: S6, row: 1}
+      - {source: S6, row: 2}
+      - {source: S6, row: 3}
+      - {source: S6, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          At 06:43:10, 24 job files were encrypted. At 06:43:18, another 36 were encrypted,
+          leaving all 60 unreadable. The notice appeared at 06:43:21 (S6 rows 1–4).
+    earn_rules:
+      - id: change-sequence
+        points: 1
+        text: >-
+          Reconstructs the encryption of 24 jobs at 06:43:10 and 36 more at 06:43:18,
+          followed by the notice at 06:43:21. Equivalent elapsed times with a clear
+          reference point earn credit.
+    no_earn_rules:
+      - id: incomplete-change-sequence
+        text: >-
+          The final total alone, a cumulative count reported as a new count, or a missing or
+          misplaced notice fails to reconstruct the sequence.
+    earn_examples:
+      - >-
+        At 06:43:10, 24 files were encrypted. Eight seconds later another 36 were encrypted.
+        Three seconds after that the notice appeared.
+      - >-
+        Within 06:43, encryption affected 24 jobs at second 10 and 36 more at second 18. The
+        notice followed at second 21.
+    no_earn_examples:
+      - "Sixty jobs were encrypted and then a notice appeared."
+      - >-
+        At 06:43:10, 24 jobs were encrypted. At 06:43:18, 60 more were encrypted. The notice
+        came at 06:43:21.
+    notes: >-
+      Do not require the attack name or a theory about the source of the changes.
+    fingerprint:
+      task_shape: trace
+      concept: mass-file-change-timeline
+      evidence_kind: event-sequence
+      direction: forward
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: iii
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine which files in S2 to monitor first after restart and what change should
+          trigger an alert. Support that choice with the consequences in S2 and the events
+          in S6.
+    points: 1
+    skill: 3.B
+    lo: [5.6.B]
+    evidence_rows:
+      - {source: S2, row: 7}
+      - {source: S6, row: 1}
+      - {source: S6, row: 2}
+      - {source: S6, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          Monitor the queued ticket files for unexpected content changes. All 60 became
+          unreadable after rapid encryption (S6 rows 1–3), and a change can invalidate the
+          whole run. The fare notices are replaceable (S2 row 7).
+    earn_rules:
+      - id: monitor-job-integrity
+        points: 1
+        text: >-
+          Prioritizes queued ticket files for alerts on unexpected changes to their
+          contents. Grounds that choice in the observed encryption and the risk of
+          invalidating a ticket run.
+    no_earn_rules:
+      - id: incomplete-monitor-job-integrity
+        text: >-
+          Choosing the less consequential files, watching only access or sign-ins, or
+          omitting the incident or the operational reason fails to justify the monitoring
+          priority.
+    earn_examples:
+      - >-
+        Watch the tickets for unapproved rewrites. Encryption just made the queue
+        unreadable, and a changed job could void a run.
+      - >-
+        Compare waiting jobs with their approved contents and flag differences. The files
+        were encrypted in seconds and a damaged run is costlier than replacing a fare
+        notice.
+    no_earn_examples:
+      - "Track all changes to the fare notices because staff can replace them quickly."
+      - "Monitor sign-ins because someone might guess a password."
+    notes: >-
+      Accept alerts on unexpected encryption, bulk modifications or changes from a trusted
+      baseline. No specific product, algorithm or numerical threshold is required.
+    fingerprint:
+      task_shape: prioritize
+      concept: queue-integrity-monitor
+      evidence_kind: policy-clause
+      direction: remedy
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: iv
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how quarantining the file flagged in the last S6 entry could prevent
+          further harm while keeping the file on press-elm.
+    points: 1
+    skill: 2.A
+    lo: [4.3.B]
+    evidence_rows:
+      - {source: S6, row: 5}
+    model_response:
+      - type: paragraph
+        text: >-
+          Quarantine would isolate seal.bin, the file that matched a malware signature (S6
+          row 5). Ordinary programs could no longer open or run that copy, keeping it from
+          causing further damage.
+    earn_rules:
+      - id: isolate-copy
+        points: 1
+        text: >-
+          Explains that quarantine restricts access to the flagged file so it cannot run or
+          be used normally to cause harm while it remains on the device.
+    no_earn_rules:
+      - id: incomplete-isolate-copy
+        text: >-
+          Merely flagging the file, claiming it is deleted, or crediting quarantine with
+          reversing existing damage does not explain containment.
+    earn_examples:
+      - "The scanner keeps the suspect file isolated so regular programs cannot launch it."
+      - >-
+        Quarantine puts the retained copy out of normal use, stopping it from running and
+        making more changes.
+    no_earn_examples:
+      - "The scanner adds a warning to the file name."
+      - "Quarantine unlocks the encrypted jobs."
+    notes: >-
+      Score isolation of this copy. No claim about the origin of the incident or the state
+      of any running process is needed.
+    fingerprint:
+      task_shape: explain
+      concept: containment-by-quarantine
+      evidence_kind: alert-detail
+      direction: remedy
+    verification: {kind: none, hook: none}
+
+assessed_lo: [1.2.B, 4.2.C, 4.2.D, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D, 5.6.B]
+assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
