@@ -21,7 +21,7 @@ stimulus:
       -rwxr-xr-x 1 pumptech pondshift 412 Apr 14 06:20 pump.sh
 stem:
 - type: paragraph
-  text: After an audit, the owner alone should retain execute permission on pump.sh. The group and others
+  text: After an audit, the owner alone should retain execute permission on the file pump.sh. The group and others
     must keep read access. Which symbolic command does this without changing any other permissions?
 options:
   A:
