@@ -322,6 +322,8 @@ test('export, delete and import bring back a finished attempt and its results', 
   let deleteDialog = page.getByRole('dialog', { name: text.deleteTitle });
   await expect(deleteDialog).toContainText(`${MINI.title}, Robin, attempt ID kept.`);
   await expect(deleteDialog.getByRole('button', { name: text.deleteConfirm })).toHaveAttribute('aria-disabled', 'true');
+  // The dialog's key and focus handling start in an effect, after the next frame: it has run once focus is inside.
+  await expect.poll(() => deleteDialog.evaluate(element => element.contains(document.activeElement))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(deleteDialog).toHaveCount(0);
   await expect(row.getByRole('button', { name: text.deleteAttempt })).toBeFocused();
