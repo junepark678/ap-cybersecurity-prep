@@ -23,7 +23,8 @@
   .Segmented__option--checked.Segmented__option--positive { background: var(--segmented-positive); }
   .Segmented__option--checked.Segmented__option--negative { background: var(--segmented-negative); }
   .Segmented__option--checked.Segmented__option--neutral { background: var(--segmented-neutral); }
-  .Segmented__option:has(.Segmented__input:focus-visible) { z-index: 1; outline: var(--focus-width) solid var(--colour-focus); outline-offset: 1px; }
+  .Segmented__option:has(.Segmented__input:focus-visible),
+  .Segmented[data-radio-arrows] .Segmented__option:focus-within { z-index: 1; outline: var(--focus-width) solid var(--colour-focus); outline-offset: 1px; }
 
   .Segmented--disabled .Segmented__option { color: var(--colour-disabled-ink); cursor: default; }
   .Segmented--disabled .Segmented__option--checked { background: var(--colour-disabled-fill); color: var(--colour-ink); }

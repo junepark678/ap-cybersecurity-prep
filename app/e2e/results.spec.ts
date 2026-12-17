@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectInside, expectNoHorizontalOverflow, expectStyle, measure } from './harness.ts';
 import {
@@ -61,6 +61,14 @@ const criterion = (page: Page, id: string) => page.locator(`[data-criterion="${i
 const choice = (page: Page, id: string, label: string) => criterion(page, id).getByRole('radio', { name: label, exact: true });
 const judge = (page: Page, id: string, label: string) => choice(page, id, label).click();
 
+async function expectSegmentFocus(input: Locator) {
+  await expect(input).toBeFocused();
+  await expect(input).toBeChecked();
+  const segment = input.locator('..');
+  await expectStyle(segment, 'outline-color', 'UI-FOCUS-01');
+  await checkRequirement('DEC-10', () => expect(segment).toHaveCSS('outline-width', '3px'));
+}
+
 /** Home's Results button for the attempt, then the Results heading (B3.1: the one route in). */
 async function openResults(page: Page, appUrl: string, id = ID) {
   await page.goto(appUrl);
@@ -87,6 +95,25 @@ async function reviewQuestion(page: Page, number: number) {
 }
 
 test.describe('the summary', () => {
+  test('the numeric header, values and totals align on the right in both expanded tables', async ({ page, appUrl }) => {
+    await seedAndOpen(page, appUrl);
+    for (const button of await page.getByRole('button', { name: /^Skills in / }).all()) await button.click();
+    for (const heading of [text.summaryTime, text.summaryByUnit, text.summaryBySkill])
+      await expect(page.getByRole('heading', { level: 2, name: heading })).toBeVisible();
+    await expect(page.locator('.Tally__category th').first()).toHaveCSS('display', 'table-cell');
+    for (const table of await page.locator('.Tally').all()) {
+      const edges = await table.locator('tr > :last-child').evaluateAll(cells => cells.map(cell => {
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        return { align: getComputedStyle(cell).textAlign, right: range.getBoundingClientRect().right };
+      }));
+      for (const edge of edges) {
+        expect(edge.align).toBe('right');
+        expect(Math.abs(edge.right - edges[0].right)).toBeLessThan(1);
+      }
+    }
+  });
+
   test('every number equals the engine\'s scoring of the scripted fx-full attempt', async ({ page, appUrl, shot }) => {
     const record = scripted();
     const results = engineResults(record);
@@ -149,9 +176,9 @@ test.describe('the summary', () => {
     await shot('summary-complete');
   });
 
-  test('the no-official-scale statement is on the summary and in print, which shows the summary alone', async ({ page, appUrl, shot }) => {
+  test('the no-official-scale statement is on the summary and in print, which shows the summary alone', async ({ page, appUrl, shot, browserName }, info) => {
     await page.addInitScript(() => { (window as unknown as { printed: number }).printed = 0; window.print = () => { (window as unknown as { printed: number }).printed++; }; });
-    await seedAndOpen(page, appUrl);
+    await seedAndOpen(page, appUrl, scripted([...Array(9).fill(1), ...Array(5).fill(0)]));
     await page.getByRole('button', { name: text.resultsPrint }).click();
     expect(await page.evaluate(() => (window as unknown as { printed: number }).printed)).toBe(1);
     // Print from another view: the summary still prints, and nothing else does.
@@ -160,13 +187,25 @@ test.describe('the summary', () => {
     await expect(page.getByText(text.resultsNoScale)).toBeVisible();
     await expect(figure(page, 'mcq-correct')).toBeVisible();
     await expect(page.locator('.Tally__skill').first()).toBeVisible();
+    await expect(page.locator('.Summary__table').first()).toHaveCSS('break-inside', 'avoid');
     for (const hidden of ['.Results__actions', '.Results__tabs', '.Results__panel--review', '.Results__panel--scoring', '.ResultsNotice'])
       await expect(page.locator(hidden)).toBeHidden();
     await shot('print-summary');
-    await page.emulateMedia({ media: 'screen' });
+    await page.emulateMedia({ media: null });
     await expect(page.getByText(text.resultsNoScale)).toBeHidden();
     await tab(page, text.resultsTabSummary).click();
     await expect(page.getByText(text.resultsNoScale)).toBeVisible();
+    // Print media emulation cannot check pagination. Chromium's PDF output has one /Page dictionary per sheet.
+    if (browserName === 'chromium') {
+      await expect(figure(page, 'composite')).toHaveText('65.95%');
+      await tab(page, text.resultsTabScoring).click();
+      const margin = { top: '0.4in', bottom: '0.4in', left: '0.4in', right: '0.4in' };
+      for (const format of ['Letter', 'A4'] as const) {
+        const pdf = await page.pdf({ format, margin });
+        await info.attach(`summary-${format}.pdf`, { body: pdf, contentType: 'application/pdf' });
+        expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g), format).toHaveLength(1);
+      }
+    }
   });
 });
 
@@ -199,6 +238,44 @@ test.describe('answer data', () => {
 });
 
 test.describe('self-scoring', () => {
+  test('late criteria keep progress and the shared response in view, including long keyboard-scrolled work',
+    { tag: ['@DEC-02', '@DEC-10', '@UI-FOCUS-01'] }, async ({ page, appUrl, shot }) => {
+      const record = finishedRecord({ id: ID, section2: [
+        { type: 'setResponse', part: 'B', doc: doc(['The source shows repeated failures. '.repeat(300), []]) },
+      ] });
+      await seedAndOpen(page, appUrl, record);
+      await scoringTab(page, 'B');
+      const work = page.getByRole('region', { name: t('scoringWork', { part: 'B' }) });
+      const guide = page.locator('[data-subpart="B-ii"]');
+      const last = guide.getByRole('radio', { name: text.scoringUnscored }).last();
+      await expect(page.getByRole('heading', { level: 2, name: 'Part B', exact: true })).toBeVisible();
+      for (const name of [text.scoringPrompt, text.scoringResponse, text.scoringGuidelines])
+        await expect(page.getByRole('heading', { level: 3, name, exact: true })).toBeVisible();
+      for (const viewport of [{ width: 1280, height: 800 }, { width: 960, height: 540 }]) {
+        await page.setViewportSize(viewport);
+        await last.evaluate(element => element.scrollIntoView({ block: 'center' }));
+        await checkRequirement('DEC-02', async () => {
+          await expectNoHorizontalOverflow(page);
+          const progress = await measure(page.locator('.Scoring__progress'));
+          const pane = await measure(work);
+          expect(progress.y).toBeCloseTo(0);
+          expect(pane.y).toBeGreaterThanOrEqual(progress.height);
+          expect(pane.x + pane.width).toBeLessThan((await measure(guide)).x);
+          await expect(work.locator('.PartScoring__prompt').last()).toBeInViewport();
+          await expect(work.locator('.ResponseView')).toBeInViewport();
+          await expect(last).toBeInViewport({ ratio: 1 });
+        });
+        await shot(`self-scoring-late-${viewport.width}`, 'viewport');
+      }
+      await page.getByRole('tab', { name: /^Part B,/ }).press('Tab');
+      await expect(work).toBeFocused();
+      await expectStyle(work, 'outline-color', 'UI-FOCUS-01');
+      await checkRequirement('DEC-10', () => expect(work).toHaveCSS('outline-width', '3px'));
+      await page.keyboard.press('End');
+      await expect.poll(() => work.evaluate(el => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeLessThan(2);
+      await expect(work.getByRole('button', { name: text.scoringSourcesShow })).toBeInViewport();
+    });
+
   test('judging 9 of 14 as earned shows 9 and the composite, saved with the attempt', async ({ page, appUrl, shot }) => {
     await seedAndOpen(page, appUrl);
     const ids = Object.keys(engineResults(scripted()).criteria);
@@ -219,7 +296,12 @@ test.describe('self-scoring', () => {
     }
     await expect(progress).toContainText(text.scoringDone);
     await shot('self-scoring-complete');
-    await tab(page, text.resultsTabSummary).click();
+    const back = page.getByRole('link', { name: text.scoringSummary });
+    await expect(back).toBeInViewport();
+    await page.getByRole('tab', { name: /^Part E,/ }).press('Shift+Tab');
+    await expect(back).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(tab(page, text.resultsTabSummary)).toBeFocused();
     await expect(figure(page, 'frq-points')).toHaveText(t('summaryPoints', { points: 9, total: 14 }));
     // 70 × 40/60 + 30 × 9/14 = 1385/21 percent, rounded half up.
     await expect(figure(page, 'composite')).toHaveText(t('summaryCompositeValue', { value: '65.95' }));
@@ -242,6 +324,7 @@ test.describe('self-scoring', () => {
     await expect(choice(page, last, text.scoringUnscored)).toBeChecked();
     await expect(criterion(page, last)).toHaveClass(/Criterion--unscored/);
     await expect(figure(page, 'scoring-progress')).toHaveText(t('scoringProgress', { scored: 13, total: 14 }));
+    await expect(page.getByRole('link', { name: text.scoringSummary })).toHaveCount(0);
     await shot('self-scoring-unscored');
     await tab(page, text.resultsTabSummary).click();
     await expect(figure(page, 'frq-scored')).toHaveText(t('summaryScored', { scored: 13, total: 14 }));
@@ -293,7 +376,7 @@ test.describe('self-scoring', () => {
     expect((await storedRecord(page, ID))?.attempt?.annotations).toEqual(record.attempt!.annotations);
   });
 
-  test('each part shows its prompt and locked response beside the guidelines, with a model response to reveal', { tag: ['@DEC-04', '@DEC-05', '@DEC-06', '@UI-FOCUS-01'] }, async ({ page, appUrl, shot }) => {
+  test('each part shows its prompt and locked response beside the guidelines, with a model response to reveal', { tag: ['@DEC-04', '@DEC-05', '@DEC-06', '@DEC-10', '@UI-FOCUS-01'] }, async ({ page, appUrl, shot }) => {
     await seedAndOpen(page, appUrl);
     await scoringTab(page, 'A');
     const panel = page.locator('.PartScoring[data-part="A"]');
@@ -334,13 +417,48 @@ test.describe('self-scoring', () => {
     await expect(choice(page, 'B.i.bi-r1', text.scoringUnscored)).toBeFocused();
     await expectStyle(page.locator('.Segmented__option:has(:focus-visible)'), 'outline-color', 'UI-FOCUS-01');
     await page.keyboard.press('ArrowUp');
-    await expect(choice(page, 'B.i.bi-r1', text.scoringNotEarned)).toBeFocused();
-    await expect(choice(page, 'B.i.bi-r1', text.scoringNotEarned)).toBeChecked();
+    await expectSegmentFocus(choice(page, 'B.i.bi-r1', text.scoringNotEarned));
+    await expect(page.getByRole('tab', { name: /^Part B, 1 of 4 criteria judged/ })).toContainText('1/4 judged');
     await expect(figure(page, 'scoring-progress')).toHaveText(t('scoringProgress', { scored: 1, total: 14 }));
+    await page.keyboard.press('ArrowLeft');
+    await expectSegmentFocus(choice(page, 'B.i.bi-r1', text.scoringEarned));
+    await judge(page, 'B.i.bi-r1', text.scoringUnscored);
+    await expect(choice(page, 'B.i.bi-r1', text.scoringUnscored).locator('..')).toHaveCSS('outline-style', 'none');
   });
 });
 
 test.describe('the question review', () => {
+  test('filter arrows retain keyboard focus and one Tab stop covers all 60 matches', { tag: ['@DEC-10', '@UI-FOCUS-01'] }, async ({ page, appUrl, shot }) => {
+    await seedAndOpen(page, appUrl);
+    await tab(page, text.resultsTabSummary).press('ArrowRight');
+    await page.keyboard.press('Tab');
+    await expectSegmentFocus(page.getByRole('radio', { name: text.reviewAll, exact: true }));
+    await page.keyboard.press('ArrowRight');
+    await expectSegmentFocus(page.getByRole('radio', { name: text.reviewWrong, exact: true }));
+    await expect(page.locator('.ReviewList__item')).toHaveCount(20);
+    await shot('review-filter-arrow', 'viewport');
+    const all = page.getByRole('radio', { name: text.reviewAll, exact: true });
+    await all.click();
+    await expect(all.locator('..')).toHaveCSS('outline-style', 'none');
+    const list = page.locator('.ReviewList__item');
+    await expect(list).toHaveCount(60);
+    await page.getByRole('button', { name: text.reviewClear }).press('Tab');
+    await expect(list.first()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: text.reviewNext, exact: true })).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('ArrowDown');
+    await expect(list.nth(3)).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(list.last()).toBeFocused();
+    await expect(page.locator('.ReviewQuestion')).toHaveAttribute('data-question', '1');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.ReviewQuestion')).toHaveAttribute('data-question', '60');
+    await expect(page.locator('.Review__detail')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(list.last()).toBeFocused();
+  });
+
   test('filters combine and the count shown matches the list', async ({ page, appUrl, shot }) => {
     const record = scripted();
     const items = reviewItems({ ...record.attempt!, results: null }, FULL, ANSWERS);
@@ -480,6 +598,37 @@ async function blockSave(page: Page) {
 const allowSave = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('allow-writes')));
 
 test.describe('saving, windows and the way home', () => {
+  test('a read-only notice leaves all three Results views operable at the viewport floor and on scroll',
+    { tag: '@DEC-02' }, async ({ page, appUrl, shot }) => {
+      await seedAndOpen(page, appUrl);
+      const other = await page.context().newPage();
+      await openResults(other, appUrl);
+      await scoringTab(other);
+      await judge(other, 'A.a-r1', text.scoringEarned);
+      const notice = page.locator('.ReadOnlyNotice');
+      await expect(notice.getByRole('button', { name: text.continueHere })).toBeFocused();
+      for (const viewport of [{ width: 960, height: 540 }, { width: 1280, height: 800 }]) {
+        await page.setViewportSize(viewport);
+        for (const name of [text.resultsTabSummary, text.resultsTabReview, text.resultsTabScoring]) {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await tab(page, name).click();
+          await expect(tab(page, name)).toHaveAttribute('aria-selected', 'true');
+          await checkRequirement('DEC-02', async () => {
+            const box = await measure(notice);
+            expect(box.y + box.height).toBeLessThanOrEqual((await measure(page.locator('.Results__header'))).y);
+            await expectNoHorizontalOverflow(page);
+            await page.evaluate(() => window.scrollTo(0, 300));
+            const scrolled = await measure(notice);
+            expect(scrolled.y + scrolled.height).toBeLessThanOrEqual(0);
+          });
+        }
+      }
+      await page.setViewportSize({ width: 960, height: 540 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await shot('read-only-960x540', 'viewport');
+      await other.close();
+    });
+
   test('a failed save keeps the judgment in memory with a warning, retry and export', { tag: '@DEC-30' }, async ({ page, appUrl, shot }) => {
     await seedAndOpen(page, appUrl);
     await expect(page.locator('.ResultsNotice')).toHaveText(text.resultsSaved);
