@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-4-q22
+exam: exam-4
+number: 22
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.C
+ek:
+- 4.4.C.3
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Over three months, the intrusion detector on dome-fw at Blueheath Observatory raised four alerts,
+    and each one matched a real attack. Analysts conclude that the detector produces very few false alarms.
+    Which detection method most likely accounts for this record?
+options:
+  A:
+  - type: paragraph
+    text: Anomaly detection that flags departures from a learned baseline
+  B:
+  - type: paragraph
+    text: Signature detection that matches traffic to known attacks
+  C:
+  - type: paragraph
+    text: Hybrid detection that adds anomaly scoring to signature matching
+  D:
+  - type: paragraph
+    text: Threshold detection that flags any rise in traffic above normal
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: A hybrid still uses signatures, but its anomaly scoring adds alerts on unusual but harmless activity,
+    so it does not best explain a record with almost no false alarms.
+option_evidence:
+  A: Departures from a baseline include harmless changes, so anomaly detection tends to raise more false
+    alarms.
+  B: Signature-based detection rarely generates false positives, which matches four alerts that were each
+    real.
+  C: The anomaly part of a hybrid brings back the false alarms that signatures avoid.
+  D: Any rise in traffic includes busy but harmless periods, which would trigger false alarms.
+misconception_tags:
+- more-methods-fewer-false-alarms
+- baseline-detection-is-precise
+- volume-rise-means-attack
+explanation:
+- type: paragraph
+  text: Signature-based detection rarely produces false positives, because it alerts only when traffic
+    matches a known attack pattern. Four alerts that were each real fit that profile, so B most likely
+    explains the record.
+- type: paragraph
+  text: A and D flag unusual activity, which includes harmless changes, so they tend to raise more false
+    alarms. C adds anomaly scoring to signatures, bringing back that same source of false alarms.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: low-false-alarm-profile
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: blueheath-dome-fw-false-alarms
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. EK basis 4.4.C.3 (signature detection rarely generates false positives).
+  False alarms only; evasion and missed alerts are not used, so the avoid-list detector/missed-alert tradeoff
+  is not touched.'

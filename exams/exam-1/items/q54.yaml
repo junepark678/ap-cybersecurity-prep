@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-1-q54
+exam: exam-1
+number: 54
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.B
+ek:
+- 4.3.B.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: The anti-malware software on vault-scan, a deed vault workstation at Barrowmere Archives, confirms
+    that seal.bin is malicious. The archivist chooses to remove the file. What happens to seal.bin when
+    it is removed?
+options:
+  A:
+  - type: paragraph
+    text: It stays in its folder, and the next scheduled scan checks it again.
+  B:
+  - type: paragraph
+    text: It is deleted from vault-scan, so it is no longer there to run.
+  C:
+  - type: paragraph
+    text: It stays in its folder, and its features are added to the signatures.
+  D:
+  - type: paragraph
+    text: It stays on vault-scan, and its network connections are blocked.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Removal acts on the file now; leaving it in place for a later scan is not removal.
+  B: Removal takes the confirmed malicious file off the device, so it can no longer be run there.
+  C: Updating signatures is how matches are found; it does not take the file off the device.
+  D: Blocking connections is a traffic control, and the file would still be present on vault-scan.
+misconception_tags:
+- removal-means-rescan
+- confuses-removal-with-signature-update
+- confuses-removal-with-traffic-blocking
+explanation:
+- type: paragraph
+  text: Anti-malware software can quarantine or remove a malicious file. Removing it deletes the file
+    from the device, so seal.bin is no longer on vault-scan to be opened or run. B is correct.
+- type: paragraph
+  text: A and C leave the file where it is, so it could still be run. Signatures help find malware but
+    do not take a file away. D limits network traffic but leaves the file on the workstation.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: removal-deletes-confirmed-malicious-file
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: barrowmere-vault-scan-removal
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. EK basis 4.3.B.1 (anti-malware can quarantine and remove malicious
+  files). No option describes how quarantine isolates a file that stays on the device; E(iv) owns that.'

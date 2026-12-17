@@ -1,0 +1,95 @@
+schema_version: 1
+id: exam-1-q03
+exam: exam-1
+number: 3
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: System log from line-ops, Elmloop Transit commuter dispatch office
+    rows:
+    - n: 1
+      text: 'Mar 3 08:01:40 line-ops cron[402]: (elmops) started job rotate-logs as pid 2110'
+    - n: 2
+      text: 'Mar 3 08:03:05 line-ops sshd[815]: session opened for user railtech (uid=1004) from 10.51.6.22,
+        shell pid 2231'
+    - n: 3
+      text: 'Mar 3 08:03:52 line-ops bash[2231]: download saved /tmp/stamp.sh from 203.0.113.85'
+    - n: 4
+      text: 'Mar 3 08:04:10 line-ops kernel: process started pid=2290 ppid=2231 cmd=/tmp/stamp.sh'
+    - n: 5
+      text: 'Mar 3 08:04:30 line-ops cron[402]: (elmops) job rotate-logs finished, pid 2110 exited'
+    - n: 6
+      text: 'Mar 3 08:06:02 line-ops kernel: pid 2290 (/tmp/stamp.sh) opened outbound connection to 203.0.113.85
+        port 8443'
+stem:
+- type: paragraph
+  text: Row 6 shows process 2290 on line-ops connecting to an outside address. An analyst follows the
+    process and session numbers back through the log. Which logged event began the chain that led to row
+    6?
+options:
+  A:
+  - type: paragraph
+    text: The rotate-logs job that elmops started in row 1
+  B:
+  - type: paragraph
+    text: The railtech session with shell pid 2231 in row 2
+  C:
+  - type: paragraph
+    text: The download that saved /tmp/stamp.sh in row 3
+  D:
+  - type: paragraph
+    text: The start of process 2290 from /tmp/stamp.sh in row 4
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Row 1's job runs as pid 2110, which never appears as a parent of 2290 or 2231; being earliest in
+    the log does not place it in the chain.
+  B: Row 4 gives 2290 the parent 2231, row 3 shows 2231 saving the file /tmp/stamp.sh, and row 2 shows
+    2231 is the shell of railtech's session, the earliest linked event.
+  C: Row 3 is in the chain, but its pid 2231 was created by the session in row 2, so it is not where the
+    chain began.
+  D: Row 4 is the immediate parent step of row 6, but its ppid 2231 points further back to rows 3 and
+    2.
+misconception_tags:
+- earliest-row-is-the-cause
+- stops-at-immediate-parent
+- stops-at-download-step
+explanation:
+- type: paragraph
+  text: Row 4 shows that process 2290 was started from /tmp/stamp.sh by parent pid 2231. Row 3 shows pid
+    2231, a bash shell, saving that file from the same outside address that row 6 contacts. Row 2 shows
+    that pid 2231 is the shell of the railtech session opened at 08:03:05. Following the parent numbers
+    back, the session in row 2 is where the chain begins, so B is correct.
+- type: paragraph
+  text: A is wrong because the rotate-logs job runs as pid 2110, which is not linked to 2290 or 2231;
+    the first row of a log is not automatically part of an incident. C and D are links in the chain, but
+    each points to an earlier event through pid 2231, so neither is where it began.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: prior-process-events
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: elmloop-line-ops-process-chain
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.4.A.1 (system logs reconstruct events leading up to an incident:
+  logins, downloads, processes). Reservation: no file-change volume or ransom alert (E(ii)); host is not
+  the FRQ device.'

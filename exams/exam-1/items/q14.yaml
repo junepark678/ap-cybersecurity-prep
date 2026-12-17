@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-1-q14
+exam: exam-1
+number: 14
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.2
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Cloudspur Bindery must run endpoint detection on each of its 24 workstations and 4 file servers,
+    and its yearly detection budget is $2,000. A basic signature scanner costs $60 per device per year.
+    A third-party EDR service, which centralizes alerts across devices, costs $95 per device per year.
+    Which purchase best meets the coverage requirement within the budget?
+options:
+  A:
+  - type: paragraph
+    text: EDR service licences for the 28 devices
+  B:
+  - type: paragraph
+    text: EDR service licences for 21 of the devices
+  C:
+  - type: paragraph
+    text: Basic scanner licences for the 24 workstations
+  D:
+  - type: paragraph
+    text: Basic scanner licences for the 28 devices
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: 21 EDR licences cost $1,995 and fit the budget with central alerting, but 7 of the 28 required
+    devices would have no detection.
+option_evidence:
+  A: 28 EDR licences cost 28 x $95 = $2,660, over the $2,000 budget.
+  B: 21 x $95 = $1,995 fits the budget, but 7 required devices stay unmonitored.
+  C: 24 x $60 = $1,440 fits the budget, but the 4 file servers stay unmonitored.
+  D: 28 x $60 = $1,680 fits the $2,000 budget and covers each of the 28 required devices.
+misconception_tags:
+- prefers-richer-features-over-coverage
+- ignores-per-device-cost
+- omits-servers-from-coverage
+explanation:
+- type: paragraph
+  text: Licence cost is charged per monitored device, so multiply by the 28 devices that need coverage.
+    Basic scanner licences for the 28 devices cost $1,680, inside the $2,000 budget, and leave no required
+    device uncovered, so D is the best purchase.
+- type: paragraph
+  text: A gives central alerting but costs $2,660, over budget. B stays within budget at $1,995 but leaves
+    7 devices without detection, and C leaves the 4 file servers unmonitored. Central alerting is useful,
+    but the stated requirement is coverage of each device within the budget.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: per-device-licence-coverage
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: cloudspur-detection-licences
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.4.B.2 (budget depends on per-device licence cost; EDR costs
+  more and centralizes alerting). Coverage, not centralization, decides; Exam 4 Q11 owns the central-alerting
+  cost comparison.'

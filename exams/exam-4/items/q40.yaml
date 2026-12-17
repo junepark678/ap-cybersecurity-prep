@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-4-q40
+exam: exam-4
+number: 40
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.C
+ek:
+- 4.3.C.1
+- 4.3.C.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: '$ update-status --pending
+
+      package       installed  available  kind      note
+
+      atlas-viewer  4.2.0      4.3.0      feature   adds map layer styles
+
+      gps-bridge    2.1.4      2.1.5      security  fixes a flaw reported to its maintainer
+
+      print-queue   1.8.0      1.8.0      -         current
+
+      wifi-driver   7.0.2      7.0.2      -         current'
+stem:
+- type: paragraph
+  text: Marblebrook Maps keeps an update record for atlas-pc. Its policy says the record lists each pending
+    security fix so that it can be installed. Which entry should the record list?
+options:
+  A:
+  - type: paragraph
+    text: atlas-viewer 4.3.0, to fix a known flaw
+  B:
+  - type: paragraph
+    text: print-queue 1.8.0, to fix a known flaw
+  C:
+  - type: paragraph
+    text: gps-bridge 2.1.5, to fix a known flaw
+  D:
+  - type: paragraph
+    text: No entry, since no security fix is pending
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: atlas-viewer 4.3.0 is marked feature; it adds styles and fixes no flaw.
+  B: print-queue shows the same installed and available version, so it is current.
+  C: gps-bridge has 2.1.5 available, marked security, fixing a flaw reported to its maintainer.
+  D: The gps-bridge row shows a pending security update, so the record cannot be empty.
+misconception_tags:
+- newest-version-is-security-fix
+- current-package-listed
+- overlooks-pending-patch
+explanation:
+- type: paragraph
+  text: A maintainer can fix a known flaw and distribute the fix as an update, and keeping software current
+    reduces exposure to flaws already fixed. The output marks gps-bridge 2.1.5 as a security update not
+    yet installed, so the record should list it. C is correct.
+- type: paragraph
+  text: atlas-viewer 4.3.0 is a feature update. print-queue is already current. D overlooks the pending
+    gps-bridge patch.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: security-update-status
+  evidence_kind: command-output
+  direction: remedy
+scenario: marblebrook-atlas-pc-update-record
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.3.C.1 (fixes distributed as updates; a patch is a small
+  update) and 4.3.C.2 (keeping software current reduces exposure). The command is read as evidence only.'

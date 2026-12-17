@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-3-q22
+exam: exam-3
+number: 22
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.B
+ek:
+- 4.3.B.1
+- 4.3.B.2
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A recurring scan on prop-bay, a fitting room computer at Thorncap Costume Hire, finds that jacket.pdf
+    matches an entry in the anti-malware signature database. Which response fits a confirmed signature
+    match?
+options:
+  A:
+  - type: paragraph
+    text: Quarantine jacket.pdf, then remove it from prop-bay.
+  B:
+  - type: paragraph
+    text: Rename jacket.pdf and leave it in its current folder.
+  C:
+  - type: paragraph
+    text: Pause the recurring scans until jacket.pdf is opened.
+  D:
+  - type: paragraph
+    text: Copy jacket.pdf to a shared folder for staff to inspect.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: A signature match can trigger quarantine and removal, which contain the matched file and then take
+    it off the device.
+  B: Renaming leaves the matched file's contents on prop-bay where it can still be opened.
+  C: Pausing scans removes a protection while the matched file stays available.
+  D: Copying spreads the matched file to a shared location instead of containing it.
+misconception_tags:
+- renaming-contains-malware
+- pauses-protection
+- spreads-file-for-inspection
+explanation:
+- type: paragraph
+  text: Recurring scans compare local files with a signature database, and a match can trigger quarantine
+    and removal. Quarantining jacket.pdf contains it right away, and removing it finishes the response.
+    A is correct.
+- type: paragraph
+  text: B leaves the same file in place under a new name. C turns off a protection while the threat remains.
+    D copies the file to more places, widening the exposure.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: known-malware-containment
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: thorncap-prop-bay-signature-match
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. EK basis 4.3.B.1 and 4.3.B.2 (quarantine and remove after a signature
+  match). No option defines removal; the reason to combine controls is left to C(iii).'

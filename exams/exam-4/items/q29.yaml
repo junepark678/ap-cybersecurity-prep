@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-4-q29
+exam: exam-4
+number: 29
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.B
+ek:
+- 4.3.B.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: During last night's recurring scan at Lowbell Ferry, the anti-malware software on ferry-07 quarantined
+    passage.pdf. Which observation most likely explains why the scan quarantined this file?
+options:
+  A:
+  - type: paragraph
+    text: passage.pdf was larger than the other files in its folder.
+  B:
+  - type: paragraph
+    text: passage.pdf matched an entry in the signature database.
+  C:
+  - type: paragraph
+    text: passage.pdf had been opened by several crew members that day.
+  D:
+  - type: paragraph
+    text: passage.pdf had not been changed since it was first saved.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Heavy use can seem suspicious, but a recurring scan compares file contents with signatures, not
+    how often a file was opened.
+option_evidence:
+  A: Size is not what a recurring signature scan compares.
+  B: Recurring scans compare local files with a signature database, and a match can trigger quarantine.
+  C: How often staff opened the file is not part of a signature comparison.
+  D: An unchanged file gives no reason for quarantine.
+misconception_tags:
+- size-triggers-quarantine
+- usage-triggers-quarantine
+- unchanged-file-is-suspicious
+explanation:
+- type: paragraph
+  text: Recurring scans compare local files with a signature database of telltale features of malware.
+    A match can trigger quarantine, so B most likely explains why passage.pdf was quarantined.
+- type: paragraph
+  text: File size, how many people opened the file and whether it changed are not what a signature scan
+    compares, so A, C and D do not explain the quarantine.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: matching-signature-evidence
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: lowbell-ferry-07-quarantine
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. EK basis 4.3.B.2 (a signature match can trigger quarantine). Inverse:
+  the quarantine is given and the supporting observation is selected.'

@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-3-q01
+exam: exam-3
+number: 1
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.C
+ek:
+- 4.4.C.1
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Highreed Conservatory installed an anomaly-analysis detector on score-ws, the rehearsal wing computer
+    that runs its music notation program. Since then the program lags whenever the detector is analyzing
+    activity and runs normally at other times. The detector has raised no alerts and blocked no files.
+    Which explanation best fits these facts?
+options:
+  A:
+  - type: paragraph
+    text: The detector is blocking the notation program as a false positive.
+  B:
+  - type: paragraph
+    text: The detector's signatures are out of date and miss new threats.
+  C:
+  - type: paragraph
+    text: The notation program was infected before the detector was installed.
+  D:
+  - type: paragraph
+    text: The detector is competing with the program for processing power.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A false-positive block would also affect the program, but the detector has raised no alerts and
+    blocked no files.
+option_evidence:
+  A: The stem says the detector has raised no alerts and blocked no files, so it is not blocking the program.
+  B: Out-of-date signatures would affect what is caught, not how fast the program runs; the lag follows
+    the detector's analysis.
+  C: An earlier infection would not explain why the lag appears only while the detector is analyzing.
+  D: The lag starts with the detector and appears whenever it analyzes; a resource-intensive detector
+    can slow down its host.
+misconception_tags:
+- blames-false-positive-without-alerts
+- confuses-accuracy-with-performance
+- assumes-prior-infection
+explanation:
+- type: paragraph
+  text: A resource-intensive detector can slow down the device it runs on, and anomaly analysis is the
+    heavier method. The lag began when the detector was installed and appears whenever it is analyzing,
+    so the two are competing for processing power. D fits the facts best.
+- type: paragraph
+  text: A would require a block or alert, and there were none. B concerns which threats are caught, not
+    speed. C does not explain why the lag tracks the detector's activity.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: resource-contention
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: highreed-score-ws-slowdown
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.4.C.1 (a resource-intensive detector can slow its host). Concerns
+  slowdown of the host application only; Q07 owns throughput and signature currency.'

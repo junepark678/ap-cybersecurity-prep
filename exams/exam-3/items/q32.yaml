@@ -1,0 +1,98 @@
+schema_version: 1
+id: exam-3-q32
+exam: exam-3
+number: 32
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.5
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: '$ sha256sum ./cue.txt ./render.sh ./dialog.csv ./frames.bin
+
+      34c26b6822894fe34810d4fc8d7c0e5c8e51d95ab5493a0d985f90166e02ce91  ./cue.txt
+
+      34c26b6822e0fb49835989cc7e45c8f5aa7752024f50952a36650c222373cb4b  ./render.sh
+
+      70bd6ff665b954641a037b0ed335334e9739d8f11c028dabecc272222373cb4b  ./dialog.csv
+
+      34c26b6822e0fb49835989cc7e45c8f50a7752024f50952a36650c222373cb4b  ./frames.bin'
+stem:
+- type: paragraph
+  text:
+  - 'A threat notice received by Celgrove Studio lists this SHA-256 digest for a known malicious program:'
+- type: code
+  text: 34c26b6822e0fb49835989cc7e45c8f5aa7752024f50952a36650c222373cb4b
+- type: paragraph
+  text: An analyst computes digests for four files from a downloaded plug-in folder on an animator's workstation.
+    Which file should be flagged for review?
+options:
+  A:
+  - type: paragraph
+    text:
+    - 'The file '
+    - code: cue.txt
+  B:
+  - type: paragraph
+    text:
+    - 'The file '
+    - code: render.sh
+  C:
+  - type: paragraph
+    text:
+    - 'The file '
+    - code: dialog.csv
+  D:
+  - type: paragraph
+    text:
+    - 'The file '
+    - code: frames.bin
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: cue.txt's digest shares only its first 10 characters with the notice; the rest differs.
+  B: The file render.sh has a digest that equals the notice's digest in each of its 64 characters.
+  C: dialog.csv's digest shares only its last 10 characters with the notice.
+  D: frames.bin's digest differs from the notice in one character in the middle, so it is a different
+    digest.
+misconception_tags:
+- matches-on-prefix-only
+- matches-on-suffix-only
+- overlooks-single-character-difference
+explanation:
+- type: paragraph
+  text: 'A known malware hash is a file-based indicator: a file whose digest equals it should be flagged
+    for review. The file render.sh has a digest that matches the notice character for character, so B
+    is correct.'
+- type: paragraph
+  text: cue.txt matches only at the start and dialog.csv only at the end. frames.bin differs in one character
+    in the middle; any difference means a different digest, so it does not match the known file.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: known-malware-digest
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: celgrove-rig-02-known-digest
+artifacts:
+- code
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.4.A.5 (a known malware hash flags a file). Conceptual: options
+  name single files, and no recipe compares one notice digest with listed files (hashes.displayed-equal
+  needs pair options). Uses sha256sum, not the Zsh option Q38 recognizes; no trusted-baseline comparison
+  (Q37).'

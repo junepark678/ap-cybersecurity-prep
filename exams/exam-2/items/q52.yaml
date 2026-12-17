@@ -1,0 +1,82 @@
+schema_version: 1
+id: exam-2-q52
+exam: exam-2
+number: 52
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.1
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'A controller in Spiralfin Hatchery''s fish nursery runs the water pumps. It normally uses 55%
+    of its processor and 300 MB of its 512 MB of memory, and the pump software needs at least 30% of the
+    processor and 128 MB of memory kept free. Three detectors could run on it: signature matching (6%
+    processor, 48 MB), anomaly analysis (14% processor, 150 MB) and a hybrid of both (20% processor, 198
+    MB). Which detection choice best fits the controller?'
+options:
+  A:
+  - type: paragraph
+    text: Anomaly analysis, since it fits within the processor headroom
+  B:
+  - type: paragraph
+    text: The hybrid, since combining methods gives the widest coverage
+  C:
+  - type: paragraph
+    text: Signature matching, since it fits within both limits
+  D:
+  - type: paragraph
+    text: No local detector, since embedded controllers cannot run one
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Anomaly analysis fits the 15% of processor left after headroom, but its 150 MB exceeds the 84 MB
+    of memory that can be spared.
+option_evidence:
+  A: 'Processor: 100 - 55 - 30 = 15% spare, and 14% fits; memory: 512 - 300 - 128 = 84 MB spare, and 150
+    MB does not fit.'
+  B: The hybrid needs 20% of the processor and 198 MB, exceeding both the 15% and the 84 MB that can be
+    spared.
+  C: 6% of the processor is within the 15% spare and 48 MB is within the 84 MB spare, so signature matching
+    fits both limits.
+  D: Many embedded devices cannot run a detector, but this controller has spare capacity for signature
+    matching.
+misconception_tags:
+- checks-processor-but-not-memory
+- prefers-coverage-over-resources
+- overgeneralizes-embedded-limits
+explanation:
+- type: paragraph
+  text: Detection uses memory and processing power, and the pumps' needs come first. The controller can
+    spare 100 - 55 - 30 = 15% of its processor and 512 - 300 - 128 = 84 MB of memory. Signature matching
+    needs 6% and 48 MB, so it fits both limits. This matches the general rule that signature matching
+    uses fewer resources and suits weaker hardware. C is the best choice.
+- type: paragraph
+  text: 'A fits the processor limit but needs 150 MB of memory. B exceeds both limits. D is wrong for
+    this device: some embedded devices cannot run a local detector, but this one has room for signature
+    matching.'
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: detector-fit-under-cpu-and-memory-limits
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: spiralfin-nursery-controller-detector
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.4.B.1 (detection consumes memory and processing; signature
+  suits weak hardware; some embedded devices cannot run a detector). Anomaly fails on memory only, for
+  finer discrimination.'

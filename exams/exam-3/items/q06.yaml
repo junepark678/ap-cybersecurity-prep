@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-3-q06
+exam: exam-3
+number: 6
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.A
+ek:
+- 4.3.A.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: message
+    headers:
+    - name: From
+      value: IT service desk
+    - name: To
+      value: Editorial office staff
+    - name: Subject
+      value: Installing software on editorial computers
+    body:
+    - type: paragraph
+      text: Staff accounts on editorial computers cannot install programs. The approved programs are the
+        page layout suite, the spelling checker, the PDF reader and the shared calendar.
+    - type: paragraph
+      text: If your work needs a program that is not on this list, open a request in the service desk
+        portal at https://desk.glassmoth.test/software. Give the program's name and version, the work
+        it is needed for, and your manager's approval. Programs installed any other way will be removed.
+stem:
+- type: paragraph
+  text: Nora Kern in Glassmoth Editions' editorial office needs a font-checking program that is not on
+    the approved list. Which action follows the instructions in the message?
+options:
+  A:
+  - type: paragraph
+    text: Install a trial copy now and report it to the service desk afterward.
+  B:
+  - type: paragraph
+    text: Ask a colleague with installation rights to install it for Nora.
+  C:
+  - type: paragraph
+    text: Email the service desk the program's name and ask for it to be added to the list.
+  D:
+  - type: paragraph
+    text: Request it in the portal with its name, version, purpose and manager approval.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Staff accounts cannot install programs, and programs installed any other way than the portal request
+    will be removed.
+  B: Installation by someone else bypasses the request route; the message says programs installed any
+    other way will be removed.
+  C: Email is not the stated route, and the name alone omits the version, the work need and the manager's
+    approval.
+  D: The message sends unlisted software requests to the portal with the name, version, work need and
+    manager approval.
+misconception_tags:
+- install-first-report-later
+- borrows-another-users-rights
+- incomplete-request-on-wrong-channel
+explanation:
+- type: paragraph
+  text: 'An installation policy can stop users from installing programs, list approved programs and give
+    a way to request software needed for work. The message names that way: a portal request that includes
+    the program''s name and version, the work it is for and the manager''s approval. D follows it.'
+- type: paragraph
+  text: A and B install the program outside the request process, and the message says such programs will
+    be removed. C uses email instead of the portal and leaves out the version, the work need and the approval.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: managed-installation-request
+  evidence_kind: message-body
+  direction: remedy
+scenario: glassmoth-software-request
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.3.A.3 (installation policy restricts installs, lists approved
+  programs, provides a request route). Separate scenario from the FRQ''s S1 approval boundary.'

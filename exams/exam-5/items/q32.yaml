@@ -1,0 +1,99 @@
+schema_version: 1
+id: exam-5-q32
+exam: exam-5
+number: 32
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.5
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Assistant summary for slate-ws, Nov 3
+    body:
+    - type: paragraph
+      text: 'Reviewed: authentication log, 07:00 to 18:00. Result: 0 failed sign-ins and no unusual origins.
+        Conclusion: no password attack has taken place, and staff passwords remain safe.'
+  - type: excerpt
+    title: Incident note
+    body:
+    - type: paragraph
+      text: 'Confirmed: a copy of the password hash file on slate-ws was taken at 07:40 on Nov 3.'
+  - type: log
+    caption: Authentication log from slate-ws, Nov 3, 07:00 to 18:00 (no failed sign-ins were recorded)
+    rows:
+    - n: 1
+      text: 'Nov 3 07:12:44 slate-ws sshd[2101]: Accepted password for lperri from 10.55.4.21 port 50122
+        ssh2'
+    - n: 2
+      text: 'Nov 3 09:03:10 slate-ws sshd[2290]: Accepted password for oglen from 10.55.4.25 port 50340
+        ssh2'
+    - n: 3
+      text: 'Nov 3 13:47:52 slate-ws sshd[2577]: Accepted password for lperri from 10.55.4.21 port 50981
+        ssh2'
+    - n: 4
+      text: 'Nov 3 17:58:06 slate-ws sshd[2804]: Accepted password for sirie from 10.55.4.30 port 51207
+        ssh2'
+stem:
+- type: paragraph
+  text: Which statement justifies rejecting the assistant's conclusion?
+options:
+  A:
+  - type: paragraph
+    text: The log shows failed sign-ins after 07:40, so an online attack is under way.
+  B:
+  - type: paragraph
+    text: The log ends before the hash file was taken, so later activity is unreviewed.
+  C:
+  - type: paragraph
+    text: Guesses at the copied hashes are made away from slate-ws and are not logged.
+  D:
+  - type: paragraph
+    text: The copied hash file proves that offline guessing has already recovered passwords.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The assistant and the log both record 0 failed sign-ins; rows 1-4 are successes from internal addresses.
+  B: The log covers 07:00 to 18:00, which includes the 07:40 exposure and the hours after it.
+  C: Authentication logs cannot show guesses made against stolen hashes away from the service, so a clean
+    log cannot support 'no attack' after the 07:40 exposure.
+  D: The exposure makes offline guessing possible, but nothing printed shows any password was recovered.
+misconception_tags:
+- invents-failed-sign-ins
+- misreads-log-period
+- possible-treated-as-established
+explanation:
+- type: paragraph
+  text: The hash file was copied at 07:40, so someone can now guess passwords against those hashes on
+    their own equipment. Authentication logs cannot show such offline guesses, because they never reach
+    slate-ws. The clean log is therefore not evidence that no attack is under way. C is correct.
+- type: paragraph
+  text: 'A contradicts the record of 0 failed sign-ins. B misreads the period: the log runs from 07:00
+    to 18:00, past the exposure. D goes too far: offline guessing is possible, but nothing shows it has
+    succeeded.'
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: limits-of-ai-all-clear-after-hash-exposure
+  evidence_kind: alert-detail
+  direction: forward
+scenario: rivermint-slate-ws-ai-all-clear
+artifacts:
+- excerpt
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. AI output review of an all-clear. EK basis 4.4.D.5 (authentication
+  logs cannot show offline guesses against stolen hashes). The attack variant, reset duty and salt effect
+  are left to B(i)-(iii).'

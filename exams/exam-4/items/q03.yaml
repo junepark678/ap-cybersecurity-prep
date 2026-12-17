@@ -1,0 +1,88 @@
+schema_version: 1
+id: exam-4-q03
+exam: exam-4
+number: 3
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.1
+- 4.4.A.2
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: System log from route-ws, Cairnpath Survey trailhead office
+    rows:
+    - n: 1
+      text: 'Jun 3 07:58:12 route-ws updater[611]: installed map-tiles 3.4.1 under change ticket CT-208'
+    - n: 2
+      text: 'Jun 3 08:14:40 route-ws sshd[702]: Accepted password for tbain from 10.54.6.18 port 50412
+        ssh2'
+    - n: 3
+      text: 'Jun 3 08:21:05 route-ws auditd[455]: audit logging disabled by tbain, change ticket none'
+    - n: 4
+      text: 'Jun 3 08:30:00 route-ws backup[880]: scheduled survey backup started'
+    - n: 5
+      text: 'Jun 3 08:44:19 route-ws kernel: disk /data at 91% capacity'
+stem:
+- type: paragraph
+  text: Cairnpath Survey's monitoring guide treats a system event as an indicator of compromise when it
+    changes a security setting or installs software without a matching change ticket. Which row of the
+    route-ws log meets that rule?
+options:
+  A:
+  - type: paragraph
+    text: Row 1, the map-tiles update installed under ticket CT-208
+  B:
+  - type: paragraph
+    text: Row 3, audit logging turned off by tbain without a ticket
+  C:
+  - type: paragraph
+    text: Row 4, the survey backup that started on its schedule
+  D:
+  - type: paragraph
+    text: Row 5, the warning that the /data disk is 91% full
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Row 1 installs software, but it has matching ticket CT-208, so the rule is not met.
+  B: Row 3 turns off audit logging, a security setting, and records no change ticket, which meets both
+    parts of the rule.
+  C: Row 4 is a scheduled backup; it neither changes a security setting nor installs software.
+  D: Row 5 reports disk use; it is not a setting change or an installation.
+misconception_tags:
+- any-install-is-suspicious
+- routine-job-flagged
+- resource-warning-as-indicator
+explanation:
+- type: paragraph
+  text: System logs record settings, processes and installations, and an indicator of compromise is an
+    observation that suggests an intrusion. The guide's rule flags a security-setting change or an installation
+    that lacks a change ticket. Row 3 disables audit logging with no ticket, so it meets the rule. B is
+    correct.
+- type: paragraph
+  text: Row 1 is an installation with a ticket. Row 4 is a routine scheduled job. Row 5 is a capacity
+    warning, which is not a setting change or installation.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: system-event-indicator
+  evidence_kind: log-line
+  direction: forward
+scenario: cairnpath-route-ws-indicator-rule
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.4.A.1 (system logs record settings and processes) and 4.4.A.2
+  (indicator of compromise). The rule is supplied in the stem so the key is decidable.'

@@ -1,0 +1,105 @@
+schema_version: 1
+id: exam-4-q14
+exam: exam-4
+number: 14
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.4
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Sign-in log from heath-gw, Blueheath Observatory's network gateway
+    rows:
+    - n: 1
+      text: 'Jun 12 21:40:01 heath-gw authd[502]: login failed, built-in login with factory default password
+        1, src=203.0.113.141'
+    - n: 2
+      text: 'Jun 12 21:40:02 heath-gw authd[502]: login failed, built-in login with factory default password
+        2, src=203.0.113.141'
+    - n: 3
+      text: 'Jun 12 21:40:03 heath-gw authd[502]: login failed, built-in login with factory default password
+        3, src=203.0.113.141'
+    - n: 4
+      text: 'Jun 12 21:40:04 heath-gw authd[502]: login failed, built-in login with factory default password
+        4, src=203.0.113.141'
+    - n: 5
+      text: 'Jun 12 21:52:10 heath-gw authd[502]: login failed user=kfoss src=203.0.113.150'
+    - n: 6
+      text: 'Jun 12 21:52:11 heath-gw authd[502]: login failed user=ealto src=203.0.113.150'
+    - n: 7
+      text: 'Jun 12 21:52:12 heath-gw authd[502]: login failed user=phan src=203.0.113.150'
+    - n: 8
+      text: 'Jun 12 21:52:13 heath-gw authd[502]: login failed user=lreed src=203.0.113.150'
+    - n: 9
+      text: 'Jun 12 22:05:33 heath-gw authd[502]: login failed user=ldemir src=10.54.9.12'
+    - n: 10
+      text: 'Jun 12 22:19:47 heath-gw authd[502]: login failed user=ldemir src=10.54.9.12'
+    - n: 11
+      text: 'Jun 12 22:31:02 heath-gw authd[502]: login failed user=ldemir src=10.54.9.12'
+    - n: 12
+      text: 'Jun 12 23:02:18 heath-gw authd[502]: login succeeded user=asorel src=203.0.113.155'
+stem:
+- type: paragraph
+  text: An analyst concludes that heath-gw faced a burst of attempts using default credentials, which
+    this course classifies as credential stuffing. Which rows support that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: Rows 5-8, four staff accounts tried from 203.0.113.150
+  B:
+  - type: paragraph
+    text: Rows 1-4, factory default passwords from 203.0.113.141
+  C:
+  - type: paragraph
+    text: Rows 9-11, three ldemir failures from an inside address
+  D:
+  - type: paragraph
+    text: Row 12, a late asorel success from an outside address
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Rows 5-8 try four different staff accounts within seconds; nothing marks the credentials as defaults.
+  B: Rows 1-4 are a four-second burst of factory default passwords against the built-in login from one
+    address, 203.0.113.141.
+  C: Rows 9-11 are spaced failures on one account from an inside address, with no default credentials.
+  D: Row 12 is one success from an unexpected address, a sign of a possibly stolen password, not a default-credential
+    burst.
+misconception_tags:
+- many-accounts-means-stuffing
+- slow-failures-as-burst
+- odd-success-as-stuffing
+explanation:
+- type: paragraph
+  text: 'In this course, a burst of attempts with default credentials, often from one address, is classified
+    as credential stuffing. Rows 1 to 4 show exactly that: four factory default passwords tried against
+    the built-in login within four seconds, all from 203.0.113.141. B is correct.'
+- type: paragraph
+  text: Rows 5 to 8 spread quick attempts across four staff accounts, a different pattern with no default
+    credentials. Rows 9 to 11 are slow failures for one user from inside the network. Row 12 is a single
+    success from an unexpected address, which raises a different concern.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: default-login-burst
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: blueheath-heath-gw-default-burst
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.4.D.4 (default-credential burst, often from one address,
+  classified as credential stuffing). Inverse: conclusion given, supporting rows located. Q37 owns the
+  confirmed campaign; no default account name is printed, so no unregistered username appears.'

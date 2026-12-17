@@ -1,0 +1,92 @@
+schema_version: 1
+id: exam-3-q12
+exam: exam-3
+number: 12
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.C
+ek:
+- 4.4.C.3
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Test notes recorded on kit-scan, Thorncap Costume Hire
+    rows:
+    - n: 1
+      text: 'Apr 7 10:01:30 kit-scan sigdb[118]: signature entry Q-loader identifies the Q-loader telltale
+        byte pattern'
+    - n: 2
+      text: 'Apr 7 10:02:11 kit-scan labnote[311]: sample=S1 family=Q-loader telltale=present behavior=sends-files-out'
+    - n: 3
+      text: 'Apr 7 10:05:40 kit-scan labnote[311]: sample=S2 family=Q-loader telltale=present behavior=sends-files-out
+        note=file-renamed'
+    - n: 4
+      text: 'Apr 7 10:09:02 kit-scan labnote[311]: sample=S3 family=none telltale=absent behavior=edits-own-documents'
+    - n: 5
+      text: 'Apr 7 10:12:27 kit-scan labnote[311]: sample=S4 family=Q-loader telltale=rewritten behavior=sends-files-out'
+stem:
+- type: paragraph
+  text: Thorncap Costume Hire's devices are protected by a scanner that relies on signature matching against
+    the database entry in row 1. Which harmful sample is most likely to run on those devices without the
+    scanner raising an alert?
+options:
+  A:
+  - type: paragraph
+    text: S1, a Q-loader copy with its telltale pattern present
+  B:
+  - type: paragraph
+    text: S2, a renamed Q-loader copy with its telltale pattern present
+  C:
+  - type: paragraph
+    text: S3, a program without the pattern that edits its own documents
+  D:
+  - type: paragraph
+    text: S4, a Q-loader rebuild with its telltale pattern rewritten
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: S2 has a new name, but its contents still carry the telltale pattern that the row 1 entry identifies,
+    so it would still match.
+option_evidence:
+  A: Row 2 shows the telltale pattern present, which the row 1 entry identifies, so S1 would match.
+  B: Row 3 changes only the file name; the telltale pattern is present, so the signature still matches.
+  C: Row 4 shows S3 behaving normally, so it is not a harmful sample.
+  D: Row 5 shows the same harmful behavior with the telltale pattern rewritten, so the row 1 signature
+    no longer matches it.
+misconception_tags:
+- renaming-evades-signatures
+- counts-benign-file-as-missed-threat
+- signatures-detect-behavior
+explanation:
+- type: paragraph
+  text: Signature-based detection looks for telltale features of known malware, which makes it easier
+    for an attacker to evade by changing those features. S4 still sends files out like Q-loader, but its
+    telltale pattern has been rewritten, so the entry in row 1 has nothing to match. D is the most likely
+    to get through.
+- type: paragraph
+  text: A and B still carry the pattern, so they would match; renaming S2 changes its name, not its contents.
+    C is not harmful, since row 4 shows ordinary behavior, so it is not a threat the scanner misses.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: signature-evasion-gap
+  evidence_kind: log-line
+  direction: consequence
+scenario: thorncap-kit-scan-signature-gap
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.4.C.3 (signature detection is easier to evade). No approval
+  controls appear (C(iii) owns approval plus scanning). Samples are inert lab descriptions.'

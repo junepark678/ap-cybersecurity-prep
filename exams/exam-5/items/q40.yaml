@@ -1,0 +1,88 @@
+schema_version: 1
+id: exam-5-q40
+exam: exam-5
+number: 40
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.6
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Authentication log from mint-sort, Rivermint Dispatch courier sorting hub
+    rows:
+    - n: 1
+      text: 'Nov 8 06:02:14 mint-sort sshd[1901]: Accepted password for sirie from 10.55.2.14 port 50110
+        ssh2'
+    - n: 2
+      text: 'Nov 8 06:40:03 mint-sort sudo[1990]: shifttech : command allowed ; COMMAND=/usr/bin/systemctl
+        restart label-print'
+    - n: 3
+      text: 'Nov 8 07:15:42 mint-sort sudo[2214]: tnovik : not permitted to run commands as administrator
+        ; COMMAND=/usr/bin/systemctl stop parcel-scan'
+    - n: 4
+      text: 'Nov 8 13:55:20 mint-sort sshd[2630]: Accepted password for byu from 10.55.2.19 port 51022
+        ssh2'
+stem:
+- type: paragraph
+  text: At the hub, sorters sign in between 06:00 and 14:00 from 10.55.2.0/24, and shifttech is the one
+    account approved to run commands as administrator. A supervisor suspects an attempt to gain elevated
+    privileges. Which row is a behavior-based indicator that supports this suspicion?
+options:
+  A:
+  - type: paragraph
+    text: Row 3, tnovik's refused request to run a command as administrator
+  B:
+  - type: paragraph
+    text: Row 2, shifttech's allowed request to run a command as administrator
+  C:
+  - type: paragraph
+    text: Row 1, sirie's sign-in at 06:02 from 10.55.2.14
+  D:
+  - type: paragraph
+    text: Row 4, byu's sign-in at 13:55 from 10.55.2.19
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: tnovik is not the approved administrator account, and row 3 records an attempt to run a command as
+    administrator that was refused.
+  B: shifttech is the approved administrator account, so row 2 is expected behavior.
+  C: 06:02 is within 06:00-14:00 and 10.55.2.14 is inside 10.55.2.0/24, so row 1 is expected.
+  D: 13:55 is within 06:00-14:00 and 10.55.2.19 is inside 10.55.2.0/24, so row 4 is expected.
+misconception_tags:
+- approved-admin-use-as-indicator
+- edge-of-window-as-unusual
+- refusal-means-no-concern
+explanation:
+- type: paragraph
+  text: 'Access logs can reveal efforts to gain elevated privileges. Measured against the stated normal
+    behavior, row 3 stands out: tnovik, who is not approved for administrator commands, tried to run one
+    and was refused. A is correct.'
+- type: paragraph
+  text: Row 2 is the approved account doing approved work. Rows 1 and 4 are sign-ins inside the stated
+    hours and address range, even though row 4 is near the end of the shift.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: expected-behavior-indicator
+  evidence_kind: log-line
+  direction: inverse
+scenario: rivermint-mint-sort-privilege-attempt
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.4.A.6 (logs reveal efforts to gain elevated privileges;
+  behavior-based indicator, category named in the stem per the open point). Inverse: suspicion given,
+  supporting row chosen.'

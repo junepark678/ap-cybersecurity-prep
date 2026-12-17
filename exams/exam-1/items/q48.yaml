@@ -1,0 +1,94 @@
+schema_version: 1
+id: exam-1-q48
+exam: exam-1
+number: 48
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.4
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: "$ service --status-all\n [ + ]  cron\n [ + ]  fare-sync\n [ + ]  gate-display\n [ + ]  relay-helper\n\
+      \ [ + ]  ssh"
+stem:
+- type: paragraph
+  text:
+  - 'The gate controller rail-gate at Elmloop Transit should run four approved services: '
+  - code: cron
+  - ', '
+  - code: fare-sync
+  - ', '
+  - code: gate-display
+  - ' and '
+  - code: ssh
+  - . An analyst suspects that an unexpected service has been added. Which entry in the output supports
+    that suspicion?
+options:
+  A:
+  - type: paragraph
+    text:
+    - 'The '
+    - code: fare-sync
+    - ' entry'
+  B:
+  - type: paragraph
+    text:
+    - 'The '
+    - code: gate-display
+    - ' entry'
+  C:
+  - type: paragraph
+    text:
+    - 'The '
+    - code: ssh
+    - ' entry'
+  D:
+  - type: paragraph
+    text:
+    - 'The '
+    - code: relay-helper
+    - ' entry'
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: fare-sync is on the stated list of approved services.
+  B: gate-display is on the stated list of approved services.
+  C: ssh is on the stated list of approved services, even though it offers remote login.
+  D: relay-helper is running but is not one of the four approved services, so it is an unexpected service.
+misconception_tags:
+- remote-access-service-looks-suspicious
+- unfamiliar-name-treated-as-approved
+explanation:
+- type: paragraph
+  text: 'An unexpected service is a host-based indicator: something running that the system''s approved
+    setup does not include. The output lists five running services, and relay-helper is the one that is
+    not among the four approved services, so D is correct.'
+- type: paragraph
+  text: fare-sync, gate-display and ssh are each on the approved list. A remote-login service can look
+    risky, but here ssh is expected, so its presence is not evidence of an unexpected service.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: unexpected-service-entry
+  evidence_kind: command-output
+  direction: inverse
+scenario: elmloop-rail-gate-services
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.4.A.4 (unexpected services are host-based indicators). Inverse:
+  the suspicion is given and the student locates the supporting entry.'

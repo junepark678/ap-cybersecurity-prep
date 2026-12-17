@@ -1,0 +1,99 @@
+schema_version: 1
+id: exam-4-q11
+exam: exam-4
+number: 11
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.2
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Detection plans quoted to Marblebrook Maps (yearly cost per device)
+    columns:
+    - Plan
+    - Detection
+    - Where alerts appear
+    - Cost per device
+    rows:
+    - - P1
+      - signature scanner
+      - on the device's own screen
+      - $40
+    - - P2
+      - third-party EDR service
+      - one console for the fleet
+      - $110
+    - - P3
+      - third-party EDR service with staffed console
+      - one console watched around the clock
+      - $150
+    - - P4
+      - anomaly scanner
+      - on the device's own screen
+      - $70
+stem:
+- type: paragraph
+  text: Marblebrook Maps has 24 delivery tablets and 1 atlas warehouse laptop. Drivers cannot watch device
+    screens for alerts, so alerts from each device must reach one central console. The yearly detection
+    budget is $2,800. Which plan best meets both needs?
+options:
+  A:
+  - type: paragraph
+    text: P1, the signature scanner
+  B:
+  - type: paragraph
+    text: P2, the EDR service
+  C:
+  - type: paragraph
+    text: P3, the staffed EDR service
+  D:
+  - type: paragraph
+    text: P4, the anomaly scanner
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: P3 also sends alerts to one console, but 25 x $150 = $3,750 exceeds the $2,800 budget.
+option_evidence:
+  A: 25 x $40 = $1,000 fits the budget, but alerts appear only on each device's screen, not on a central
+    console.
+  B: 25 x $110 = $2,750 fits the $2,800 budget, and alerts go to one console for the fleet.
+  C: One console, but 25 x $150 = $3,750 is over budget.
+  D: 25 x $70 = $1,750 fits the budget, but alerts stay on each device's screen.
+misconception_tags:
+- cheapest-plan-wins
+- ignores-budget-for-premium-service
+- detection-method-over-alert-routing
+explanation:
+- type: paragraph
+  text: Licence cost is per device, and a third-party EDR service costs more but can centralize alerts
+    across the fleet. With 25 devices, P2 costs $2,750, within the $2,800 budget, and sends alerts to
+    one console. B is the best plan.
+- type: paragraph
+  text: P3 also centralizes alerts but costs $3,750. P1 and P4 fit the budget, but their alerts appear
+    on each device's own screen, which the drivers cannot watch.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: central-alerting-budget
+  evidence_kind: table-row
+  direction: forward
+scenario: marblebrook-central-alerting-plans
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.4.B.2 (per-device licence cost; EDR costs more and centralizes
+  alerting). Compares the cost of central alerting; Q12 owns criticality-based allocation.'

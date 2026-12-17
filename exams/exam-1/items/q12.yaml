@@ -1,0 +1,92 @@
+schema_version: 1
+id: exam-1-q12
+exam: exam-1
+number: 12
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.C
+ek:
+- 4.4.C.1
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: 'Bench test: median seconds from a test sample starting to the detector''s alert'
+    columns:
+    - Detector
+    - Office desktop (4-core)
+    - Ticket kiosk (1-core)
+    rows:
+    - - K
+      - '4'
+      - '9'
+    - - M
+      - '11'
+      - '52'
+stem:
+- type: paragraph
+  text: Elmloop Transit requires an alert within 30 seconds of a harmful program starting on a platform
+    ticket-hall kiosk. The bench sheet labels its two detectors only K and M. One uses signature matching
+    and the other uses anomaly analysis.
+- type: paragraph
+  text: Elmloop plans to run the anomaly-analysis detector on the kiosks. What result should Elmloop expect
+    on a kiosk?
+options:
+  A:
+  - type: paragraph
+    text: Alerts arrive about 52 seconds after a start, missing the limit.
+  B:
+  - type: paragraph
+    text: Alerts arrive about 9 seconds after a start, meeting the limit.
+  C:
+  - type: paragraph
+    text: Alerts arrive about 11 seconds after a start, meeting the limit.
+  D:
+  - type: paragraph
+    text: Alerts arrive about 4 seconds after a start, meeting the limit.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: Signature matching responds faster, especially on a limited processor, so the slower detector M is
+    the anomaly detector; its kiosk time is 52 s, over the 30 s limit.
+  B: 9 s is K's kiosk time; K is faster on both machines, so it is the signature detector, not the anomaly
+    detector.
+  C: 11 s is M's desktop time, but the kiosks have the 1-core processor, so the kiosk column applies.
+  D: 4 s is K's desktop time, which is the wrong detector and the wrong machine.
+misconception_tags:
+- assumes-anomaly-analysis-is-faster
+- reads-desktop-column-for-kiosk
+- ignores-limited-processor
+explanation:
+- type: paragraph
+  text: The sheet does not name the methods, so use their relative speed. Signature matching generally
+    responds faster than anomaly analysis, and the gap widens on devices with limited processing power.
+    Detector K is faster on both machines, while M slows from 11 to 52 seconds on the 1-core kiosk, so
+    M is the anomaly detector. On a kiosk it alerts after about 52 seconds, which misses the 30-second
+    requirement. A is correct.
+- type: paragraph
+  text: B treats K as the anomaly detector. C uses M's desktop time even though the kiosks have the 1-core
+    processor. D uses K's desktop time, which is wrong on both counts.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: endpoint-scan-latency-against-alert-deadline
+  evidence_kind: table-row
+  direction: consequence
+scenario: elmloop-kiosk-detector-bench
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.4.C.1 (signature faster than anomaly, especially on limited
+  processors). The method labels are withheld on purpose so relative speed selects the row, as the reservation
+  requires.'

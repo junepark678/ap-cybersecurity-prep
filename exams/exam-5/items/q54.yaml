@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-5-q54
+exam: exam-5
+number: 54
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.C
+ek:
+- 4.4.C.2
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'At Rivermint Dispatch, an intruder got past the courier sorting hub''s badge reader and the network
+    firewall without an alert. The endpoint detector on fern-dock now reports a program copying customer
+    delivery records: 300 of the 2,000 records have already been copied, and copying continues. Which
+    response should the team prioritize?'
+options:
+  A:
+  - type: paragraph
+    text: Stop the copying program on fern-dock to protect the 1,700 uncopied records.
+  B:
+  - type: paragraph
+    text: Recover the 300 copied records before taking any action on fern-dock.
+  C:
+  - type: paragraph
+    text: Replace the bypassed badge reader and firewall rules before acting on fern-dock.
+  D:
+  - type: paragraph
+    text: Let the copy finish so that the full size of the loss can be measured.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: The bypassed controls do need repair, but fixing them first lets the program keep copying the 1,700
+    records that can still be saved.
+option_evidence:
+  A: Stopping the program at the device can still protect the 1,700 records not yet copied.
+  B: The 300 records are already copied; delaying action on fern-dock lets more be taken.
+  C: The outer controls were already bypassed, and repairing them now does not stop the copying on fern-dock.
+  D: Letting the copy finish turns 300 lost records into 2,000.
+misconception_tags:
+- focuses-on-harm-already-done
+- repairs-outer-controls-first
+- waits-to-measure-loss
+explanation:
+- type: paragraph
+  text: Evidence on a device often appears after the outer controls have been bypassed, but stopping the
+    attack there can still protect sensitive information. The 300 copied records are already lost, while
+    1,700 can still be saved if the program is stopped now. A should come first.
+- type: paragraph
+  text: B and C put work that cannot save the remaining records ahead of stopping the copy, and D allows
+    the loss to grow to all 2,000 records.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: preventable-loss-after-perimeter-bypass
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: rivermint-fern-dock-copy-interception
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.4.C.2 (stopping the attack at the device can still protect
+  information after outer controls are bypassed). Quantities weigh loss already incurred against what
+  is still preventable.'

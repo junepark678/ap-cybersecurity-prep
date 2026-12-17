@@ -1,0 +1,107 @@
+schema_version: 1
+id: exam-3-q47
+exam: exam-3
+number: 47
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.3
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Whiteplume Acoustics endpoints under review
+    columns:
+    - Endpoint
+    - Role
+    - What it holds or runs
+    - Spare capacity for hybrid detection
+    rows:
+    - - frame-nas
+      - file server
+      - client contracts and finished masters
+      - 'Yes'
+    - - tone-desk
+      - session engineer's desk
+      - rough session notes
+      - 'Yes'
+    - - cutroom-ap
+      - wireless access point
+      - guest wireless network
+      - 'No'
+    - - reed-cache
+      - staff records server
+      - payroll and staff contact records
+      - 'Yes'
+    - - court-pad
+      - lobby tablet
+      - visitor sign-in screen
+      - 'Yes'
+    - - plume-mix
+      - mixing computer
+      - client audio for a release due this week
+      - 'No'
+stem:
+- type: paragraph
+  text: Whiteplume Acoustics can fund hybrid signature and anomaly detection on two endpoints, and an
+    endpoint can run it only if it has spare capacity. Which pair is the best choice for hybrid detection?
+options:
+  A:
+  - type: paragraph
+    text: frame-nas and plume-mix
+  B:
+  - type: paragraph
+    text: frame-nas and reed-cache
+  C:
+  - type: paragraph
+    text: tone-desk and court-pad
+  D:
+  - type: paragraph
+    text: cutroom-ap and reed-cache
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: plume-mix is operationally critical, but the table shows it has no spare capacity, so it cannot
+    run hybrid detection.
+option_evidence:
+  A: plume-mix is critical this week but has No spare capacity, so it cannot run the hybrid.
+  B: frame-nas (client contracts) and reed-cache (payroll records) hold the most sensitive data and both
+    have spare capacity.
+  C: Both have capacity, but rough session notes and a visitor screen are low-value targets.
+  D: cutroom-ap has No spare capacity and serves only the guest network.
+misconception_tags:
+- ignores-resource-limit
+- spreads-protection-to-low-value-assets
+- criticality-without-capacity
+explanation:
+- type: paragraph
+  text: Sensitive or operationally critical endpoints are likelier targets and benefit from hybrid detection
+    when resources permit. frame-nas holds client contracts and reed-cache holds payroll records, and
+    both have spare capacity, so B is the best pair.
+- type: paragraph
+  text: A includes plume-mix, which is critical but cannot run the hybrid. C spends the budget on low-value
+    devices. D includes cutroom-ap, which lacks capacity and carries only guest traffic.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: sensitive-endpoint-pair
+  evidence_kind: table-row
+  direction: remedy
+scenario: whiteplume-hybrid-detection-priority
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.4.B.3 (sensitive or critical endpoints benefit from hybrid
+  detection when resources permit). The single prioritization of hybrid protection on this form.'

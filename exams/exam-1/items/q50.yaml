@@ -1,0 +1,121 @@
+schema_version: 1
+id: exam-1-q50
+exam: exam-1
+number: 50
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.D
+ek:
+- 4.3.D.3
+- 4.3.D.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Host firewall rules on fiber-03 (10.51.20.7), Needlethorn Labs fiber lab
+    columns:
+    - Rule
+    - Action
+    - Source
+    - Destination
+    - Direction
+    - Port
+    - Protocol
+    rows:
+    - - '1'
+      - Allow
+      - 10.51.20.7
+      - 10.51.2.10
+      - Outbound
+      - '443'
+      - HTTPS
+    - - '2'
+      - Allow
+      - 10.51.20.7
+      - ANY
+      - Outbound
+      - '53'
+      - DNS
+    - - '3'
+      - Deny
+      - ANY
+      - 10.51.20.7
+      - Inbound
+      - '23'
+      - TELNET
+stem:
+- type: paragraph
+  text: On fiber-03, traffic that matches no rule is allowed. Fiber-03 must keep sending test results
+    by FTP (port 21) to the lab's archive server at 10.51.2.15. Yesterday it sent weave.csv by FTP to
+    203.0.113.88, an outside address that is not approved.
+- type: paragraph
+  text: Each proposed rule matches traffic that no existing rule matches, so its position in the table
+    does not change the outcome. Which rule, added to the table, best stops this transfer while keeping
+    the approved traffic?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: Deny 10.51.20.7 ANY Outbound 21 FTP
+  B:
+  - type: paragraph
+    text:
+    - code: Deny 10.51.20.7 203.0.113.88 Outbound 21 FTP
+  C:
+  - type: paragraph
+    text:
+    - code: Deny 10.51.20.7 203.0.113.88 Outbound 443 HTTPS
+  D:
+  - type: paragraph
+    text:
+    - code: Deny 203.0.113.88 10.51.20.7 Inbound 21 FTP
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A also stops the FTP upload to 203.0.113.88, but it matches FTP to the archive server 10.51.2.15
+    too, breaking the approved transfer.
+option_evidence:
+  A: Outbound port 21 to ANY destination also covers 10.51.2.15, so the required archive transfers would
+    be denied.
+  B: Matches outbound FTP from fiber-03 to 203.0.113.88, the unapproved transfer, and nothing bound for
+    10.51.2.15 or the existing rules' traffic.
+  C: The transfer used FTP on port 21, so a deny for port 443 to that address does not match it.
+  D: This matches traffic arriving at fiber-03 from 203.0.113.88; the upload leaves fiber-03, so it is
+    outbound and unmatched.
+misconception_tags:
+- overbroad-outbound-deny
+- wrong-port-or-service
+- reversed-traffic-direction
+explanation:
+- type: paragraph
+  text: An outbound rule can limit data loss by blocking an unauthorized transfer. The upload left fiber-03
+    (10.51.20.7) for 203.0.113.88 using FTP on port 21. Rule B matches exactly that traffic and leaves
+    FTP to the archive at 10.51.2.15 and the existing rules untouched, so it is the best choice.
+- type: paragraph
+  text: A stops the upload but also denies FTP to the archive server, which must keep working. C names
+    port 443 HTTPS, which is not the service the transfer used. D describes traffic coming in to fiber-03,
+    but the transfer was going out, so it would not match.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: unauthorized-transfer-filter
+  evidence_kind: config-setting
+  direction: remedy
+scenario: needlethorn-fiber-03-ftp-filter
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.3.D.3 (outbound filtering of unauthorized FTP) and 4.3.D.4
+  (filter by destination address, port, protocol). Options are disjoint from rules 1-3, so rule order
+  is immaterial; D(i)/D(ii) keep the rule-order effect.'

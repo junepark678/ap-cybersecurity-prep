@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-2-q12
+exam: exam-2
+number: 12
+set_id: null
+unit: '4'
+topic: '4.4'
+lo: 4.4.C
+ek:
+- 4.4.C.2
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At Spiralfin Hatchery, an intruder slipped past the fish nursery's badge door and the network
+    firewall without setting off an alert. Later, the endpoint detector on pond-fs stopped the intruder's
+    program before it could open the hatchery's breeding records. What value did this late interception
+    have?
+options:
+  A:
+  - type: paragraph
+    text: It kept the breeding records safe after the outer controls had been bypassed.
+  B:
+  - type: paragraph
+    text: It showed that the badge door and firewall had stopped the intrusion as designed.
+  C:
+  - type: paragraph
+    text: It added little, because the intruder had already reached the network.
+  D:
+  - type: paragraph
+    text: It reversed the intruder's entry into the building and the network.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The detector stopped the program before it opened the records, so the records stayed protected even
+    though the door and firewall were already bypassed.
+  B: The stem says the intruder got past the badge door and firewall without an alert, so they did not
+    stop the intrusion.
+  C: Stopping the program before the records were opened prevented the loss, so reaching the network did
+    not make the interception worthless.
+  D: The detector acted on pond-fs; it did not undo the earlier entry to the building or the network.
+misconception_tags:
+- late-detection-has-no-value
+- credits-bypassed-controls
+- detection-undoes-earlier-phases
+explanation:
+- type: paragraph
+  text: 'Evidence on a device often appears only after physical and network controls have been bypassed.
+    Stopping the attack at the device can still protect sensitive information, as it did here: the breeding
+    records were never opened. A is correct.'
+- type: paragraph
+  text: B credits the door and firewall, which the intruder had already passed. C assumes that a late
+    stop is worth little, yet it prevented the loss of the records. D claims the detector undid the earlier
+    entry, but it acted only on pond-fs.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: late-interception-value
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: spiralfin-pond-fs-late-interception
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. EK basis 4.4.C.2 (host evidence after outer controls are bypassed;
+  stopping at the device still protects information). No quantities, per the reservation; Exam 5 Q54 weighs
+  amounts.'
