@@ -69,5 +69,5 @@ fingerprint:
   direction: forward
 scenario: terminal-camera-retention
 artifacts: [figure]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: figures.live-replay}
 bank: exam

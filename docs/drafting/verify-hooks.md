@@ -58,6 +58,9 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
+| `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
+| `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
+| `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -370,6 +373,43 @@ assert risk.plan("Remove the upload feature for $2,400 plus $1,850 in upkeep.").
 assert not risk.plan("Disable the upload feature for $800 plus $5,000 in upkeep.").qualifies(loss)
 assert not risk.plan("Screen incoming photos for $150 plus $450 in upkeep.").qualifies(loss)
 ```
+
+### figures
+
+Use one figure as the entire stimulus. Its caption sets the scope and its `alt` supplies the facts. Write the stem in paragraphs and each option in one paragraph. The linked synthetic records show the wording each recipe accepts. Keep the questions and captions in those forms, substituting capitalized names. Extra conditions, unknown options, duplicate choices and incomplete diagrams are findings.
+
+The hooks read text only. **Compare the rendered SVG with the description by hand** whenever either changes. Check every label, dot, shaded boundary, height, connecting line and storage period. A passing hook cannot detect a line that moved in the drawing alone.
+
+#### Camera placement
+
+Follow the [camera placement example](../../tests/fixtures/verify/camera-placement.yaml). Ask for both lab doors and give the reach above the surface directly beneath the camera. After `Four views show two doorway dots each.`, describe each location in any order. Name each wall or beam with one word and give it one option such as `On the north wall`.
+
+> At the north wall, both dots are inside the shaded view, the mount is 3.6 m high and a 1.5 m platform is beneath it.
+
+You can shorten the coverage to `both are inside`, or describe both outside or the left or right dot outside. Give positive heights in metres. A clear floor adds zero. Here the clearance is 2.1 m. A reach of 2.1 m makes the camera reachable. At 2.0 m both this wall and the clear-floor front beam in the example qualify, so verification fails.
+
+#### Outlet strip
+
+Follow the [strip outage example](../../tests/fixtures/verify/strip-outage.yaml). State that the strip is disconnected from its panel and every device has a sole power source. Each panel feeds two loads, including the strip on one panel. The strip in turn supplies two devices. Describe each source once, in any order. Each of the five devices must have exactly one supply. Give two distinct services per option in either order.
+
+```python
+from apcy.verify.helpers import figures
+
+lost = figures.strip_devices(
+    "The south panel feeds the clock and the route display. "
+    "The north panel feeds a shared outlet strip and the lamp. "
+    "The strip supplies both the ticket terminal and the radio."
+)
+assert lost == figures.service_pair("Sending radio calls and issuing tickets")
+assert lost != figures.service_pair("Showing the time and displaying routes")
+assert lost != figures.service_pair("Lighting the office and sending radio calls")
+```
+
+#### Live viewing and replay
+
+Follow the [terminal video example](../../tests/fixtures/verify/live-replay.yaml). The caption specifies yesterday's feeds and one area per camera. State that the supervisor watched throughout yesterday's shift and ask for an incident available for replay that they could also have seen live. Give each area one sentence like `The pier camera feeds a recorder and a live monitor.` Either destination may appear alone or first. Only the intersection qualifies.
+
+Use the printed options for the boarding ramp, waiting area, ticket counter and end of the pier. The description can shorten `boarding ramp` to `ramp` and calls the last area `pier`. Give one retention statement like `The recorder keeps video for three days.` Use whole days in digits or spell out two through twelve. The recipe requires at least two days to cover all of yesterday without assuming a shift or replay time.
 
 ## Writing a hook of your own
 

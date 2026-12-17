@@ -1,0 +1,35 @@
+id: synthetic-q02
+number: 2
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/example.svg
+      caption: >-
+        Views at face height. Dots mark doorways. Each panel gives the mounting height
+        above the floor and the surface below the camera.
+      alt: >-
+        Four views show two doorway dots each. At the rear beam, the right dot is outside,
+        the mount is 4.2 m high and the floor is clear. At the north wall, both are inside,
+        the mount is 3.6 m high and a 1.5 m platform is beneath it. At the south wall, the
+        left dot is outside, the mount is 3.8 m high and a 0.4 m platform is beneath it.
+        At the front beam, both dots are inside the shaded view, the mount is 2.8 m high
+        and the floor is clear.
+stem:
+  - type: paragraph
+    text: >-
+      Birch Works needs one camera to capture faces at both paint lab doors. Each shaded
+      area shows what a fixed camera can see. A person can reach 2.3 m above the surface
+      directly beneath the camera.
+  - type: paragraph
+    text: Which location best meets the coverage requirement while keeping the camera out of reach?
+options:
+  A:
+    - {type: paragraph, text: On the north wall}
+  B:
+    - {type: paragraph, text: On the rear beam}
+  C:
+    - {type: paragraph, text: On the front beam}
+  D:
+    - {type: paragraph, text: On the south wall}
+key: C
+verification: {kind: computed, hook: figures.camera-placement}

@@ -1,0 +1,30 @@
+id: synthetic-q04
+number: 4
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/example.svg
+      caption: >-
+        Oak Bay terminal video feeds yesterday. Each camera covers one area.
+        Lines show where it sends video.
+      alt: >-
+        The pier camera feeds a recorder and a live monitor. The ramp camera feeds a recorder.
+        The ticket counter camera feeds a live monitor. The waiting area camera feeds a recorder.
+        The recorder keeps video for three days.
+stem:
+  - type: paragraph
+    text: >-
+      A Cape Shuttle supervisor watched the live monitor throughout yesterday’s shift.
+      Security needs to replay an incident that the supervisor could also have seen live.
+      Where could that incident have taken place?
+options:
+  A:
+    - {type: paragraph, text: At the ticket counter}
+  B:
+    - {type: paragraph, text: At the end of the pier}
+  C:
+    - {type: paragraph, text: In the waiting area}
+  D:
+    - {type: paragraph, text: On the boarding ramp}
+key: B
+verification: {kind: computed, hook: figures.live-replay}
