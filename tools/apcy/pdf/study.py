@@ -159,6 +159,10 @@ class StudyDocument(Document):
                 self.block(paragraph)
             self.line(r"\endgroup")
         elif node.type in {"bullet_list", "ordered_list"}:
+            # A checkbox or term and its guide links belong on the same sheet.
+            keep_entries = self.name in {"checklist", "glossary"}
+            if keep_entries:
+                self.line(r"\begingroup\interlinepenalty=10000")
             for i, item in enumerate(node.children, int(node.attrs.get("start", 1))):
                 label = "•" if node.type == "bullet_list" else f"{i}."
                 inline = item.children[0].children[0]
@@ -168,6 +172,8 @@ class StudyDocument(Document):
                 self.line(rf"\choice{{{label}}}", self.inlines_for(inline), r"\par")
                 for extra in item.children[1:]:
                     self.block(extra)
+            if keep_entries:
+                self.line(r"\endgroup")
         elif node.type == "table":
             self.table(
                 [

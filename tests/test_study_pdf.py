@@ -154,3 +154,16 @@ def test_topic_questions_and_keys_in_print_order(proofs):
         assert re.findall(r"Question \d+ • [A-D]", answers) == re.findall(
             r"Question \d+ • [A-D]", key
         )
+
+
+@pytest.mark.parametrize("book", ["checklist", "glossary"])
+def test_lookup_entries_stay_with_their_links(proofs, book):
+    pdf = proofs / f"{book}.pdf"
+    output = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+    headings = {
+        s[3:] for s in (ROOT / f"{book}.md").read_text().splitlines() if s.startswith("## ")
+    }
+    for page in output.removesuffix("\f").split("\f")[1:]:
+        # The first line after the running head starts a section or a new entry.
+        first = page.strip().split("\n", 1)[1].strip().splitlines()[0].strip()
+        assert first in headings or first.startswith(("LO-", "•"))
