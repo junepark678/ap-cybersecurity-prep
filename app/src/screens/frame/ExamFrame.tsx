@@ -55,6 +55,15 @@ export interface ExamFrameProps {
  */
 export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
+  // Inert removes the dimmed bands from focus and accessibility navigation.
+  // Also intercept direct activation from clients holding a previous button reference.
+  const dimmed = {
+    ref: (band: HTMLElement | null) => { band?.toggleAttribute('inert', directionsOpen); },
+    onClickCapture: directionsOpen ? (event: MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+    } : undefined,
+  };
   return <div class="ExamFrame" data-section={model.section}>
     {onDismissWindowNotice && <div class="ExamFrame__notice">
       {text.smallWindow}
@@ -66,7 +75,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
         <div class="ExamFrame__zone ExamFrame__zone--left">
           <h1 class="ExamFrame__title">{model.title}</h1>
           <PopoverAnchor>
-            <TextButton iconAfter={directionsOpen ? 'chevron-up' : 'chevron-down'} aria-expanded={directionsOpen} onClick={controls.onDirections}>{text.directions}</TextButton>
+            <TextButton iconAfter={directionsOpen ? 'chevron-up' : 'chevron-down'} aria-haspopup="dialog" aria-expanded={directionsOpen} onClick={controls.onDirections}>{text.directions}</TextButton>
             {directionsPanel}
           </PopoverAnchor>
         </div>
@@ -88,9 +97,9 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main class="ExamFrame__content" tabIndex={0} aria-label={text.examContent}>{children}</main>
+    <main {...dimmed} class="ExamFrame__content" tabIndex={0} aria-label={text.examContent}>{children}</main>
 
-    <footer class="ExamFrame__footer" aria-label={text.examFooter}>
+    <footer {...dimmed} class="ExamFrame__footer" aria-label={text.examFooter}>
       <Separator placement="band" />
       <div class="ExamFrame__foot">
         <div class="ExamFrame__zone ExamFrame__zone--left">

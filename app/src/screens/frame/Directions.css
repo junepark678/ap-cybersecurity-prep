@@ -17,7 +17,7 @@
     position: absolute; z-index: 5;
     left: var(--directions-inset); top: calc(100% + var(--sep-thickness) + var(--directions-drop));
     width: min(var(--directions-width), calc(100% - var(--directions-inset) - var(--column-gutter)));
-    height: min(var(--directions-height), calc(max(100vh, var(--viewport-min-height)) - var(--header-height) - var(--sep-thickness) - var(--directions-drop) - var(--column-gutter)));
+    height: min(var(--directions-height), calc(max(100vh, var(--viewport-min-height)) - var(--header-height) - var(--sep-thickness) - var(--directions-drop) - var(--footer-height)));
     border-radius: var(--radius-popup); background: var(--colour-page); box-shadow: var(--shadow-popup); color: var(--colour-ink);
     font-family: var(--font-reading); text-align: left; white-space: normal;
   }

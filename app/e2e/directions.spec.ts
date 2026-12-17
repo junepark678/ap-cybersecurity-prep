@@ -231,11 +231,16 @@ test('the panel opens and closes by click, its shortcut, Close, Escape and the s
   await checkRequirement('DEC-21', async () => {
     // A scrim press closes the panel and is consumed: Next under it does not move the sitting.
     await expect(d.position).toHaveText(`Question 2 of ${PACK.section1.questions.length}`);
+    const next = await measure(d.next);
     await d.toggle.click();
     await expectOpen(page);
-    const next = await measure(d.next);
+    for (const band of [d.content, d.footer]) await expect(band).toHaveAttribute('inert', '');
+    await expect(d.next).toHaveCount(0);
+    await d.footer.locator('button').filter({ hasText: text.next }).evaluate(button => (button as HTMLElement).click());
+    await expect(d.position).toHaveText(`Question 2 of ${PACK.section1.questions.length}`);
     await page.mouse.click(next.x + next.width / 2, next.y + next.height / 2);
     await expectClosed(page);
+    await expect(d.next).toBeVisible();
     await expect(d.position).toHaveText(`Question 2 of ${PACK.section1.questions.length}`);
     expect((await storedRecord(page, ID))?.phase).toEqual({ kind: 'question', section: 'I', index: 1 });
     // The header stays operable: the timer toggle leaves the panel open.
@@ -266,8 +271,13 @@ test('Directions yields focus and Escape to an active modal', async ({ page, app
   await expect(modal).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(d.text).toBeVisible();
-  await modal.evaluate(node => node.remove());
-  await d.content.evaluate(node => (node as HTMLElement).focus());
+  await modal.evaluate(node => {
+    node.removeAttribute('aria-modal');
+    const button = document.createElement('button');
+    node.append(button);
+    button.focus();
+    node.remove();
+  });
   await expect(d.text).toBeFocused();
 });
 
@@ -300,9 +310,10 @@ test('focus is held in the header while the panel is open', { tag: ['@DEC-21', '
       await page.keyboard.press('Shift+Tab');
       await expect(control).toBeFocused();
     }
-    // Focus sent outside the header comes back to the directions text.
+    // An inert region cannot take focus from a header control.
     await d.content.evaluate(element => (element as HTMLElement).focus());
-    await expect(d.text).toBeFocused();
+    await expect(d.more).toBeFocused();
+    await d.text.focus();
   });
   await checkRequirement('DEC-10', async () => expect(await d.text.evaluate(element => getComputedStyle(element).outlineWidth)).toBe('3px'));
   await page.keyboard.press('Escape');
@@ -401,7 +412,7 @@ for (const viewport of VIEWPORTS) {
       const [panel, close] = [await measure(d.panel), await measure(d.close)];
       near('UI-DIR-01', panel.x, 38, 'the left edge');
       expect(panel.x + panel.width).toBeLessThanOrEqual(viewport.width);
-      expect(panel.y + panel.height).toBeLessThanOrEqual(Math.max(viewport.height, 540));
+      expect(panel.y + panel.height).toBeLessThanOrEqual((await measure(d.footer)).y);
       expect(close.y + close.height, 'Close stays inside the panel').toBeLessThanOrEqual(panel.y + panel.height);
     });
     await expectBox(d.close, 'UI-DIR-04');
