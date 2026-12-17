@@ -1,54 +1,97 @@
 import type { Dependencies, Snapshot } from '../engine';
+import { migrate } from './snapshot';
 
 export { attachStorage, type SaveStatus, type Timers } from './persistence';
+export { downloadAttempt } from './files';
 
-export type WriteOutcome = { ok: true } | { ok: false; error: 'quota' | 'unavailable' | 'failed' };
+export type WriteOutcome = { ok: true } |
+  { ok: false; error: 'quota' | 'unavailable' | 'failed' | 'superseded' };
+
+// A read that authorizes replacement also pins the exact bytes. A reset
+// followed by a fresh import in this window can reuse both stamp fields.
+export interface Stamp { revision: number; writerId: string; raw?: string }
+type RecordRead = { status: 'ready'; stamp: Stamp; snapshot: Snapshot } |
+  { status: 'missing' | 'unreadable' | 'unavailable' };
 
 export interface AttemptStore {
+  available: boolean;
   list(): string[];
-  read(id: string): unknown;
-  write(snapshot: Snapshot): WriteOutcome;
+  read(id: string): Snapshot | null;
+  inspect(id: string): RecordRead;
+  revision(id: string): number | null;
+  changed(id: string, expected?: Stamp | null): boolean;
+  write(snapshot: Snapshot, expected?: Stamp | null, revision?: number): WriteOutcome;
+  reset(id: string): WriteOutcome;
+  usage(): { largeAttempts: string[]; total: number; overBudget: boolean } | null;
+  watch?(listener: (id: string | null) => void): () => void;
+}
+
+function randomId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 }
 
 /** The browser host supplies these to createEngine. The model itself has no globals. */
 export function browserDependencies(getQuestions: Dependencies['getQuestions']): Dependencies {
-  return {
-    clock: Date, getQuestions,
-    newId: () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('')
-  };
-}
-
-export function createMemoryStorage(): AttemptStore {
-  const records = new Map<string, string>();
-  return {
-    list: () => [...records.keys()].sort(),
-    read: id => JSON.parse(records.get(id) ?? 'null'),
-    write(snapshot) {
-      if (!snapshot.attempt) return { ok: false, error: 'failed' };
-      records.set(snapshot.attempt.id, JSON.stringify(snapshot));
-      return { ok: true };
-    }
-  };
+  return { clock: Date, getQuestions, newId: randomId };
 }
 
 const indexKey = 'apcy:v1:index';
 const prefix = 'apcy:v1:attempt:';
-type Local = Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem'>;
+type Local = Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;
 
-export function probeLocalStorage(read: () => Storage | null | undefined = () => globalThis.localStorage): Storage | null {
+export function probeLocalStorage(): Storage | null;
+export function probeLocalStorage<T extends Local>(read: () => T | null | undefined): T | null;
+export function probeLocalStorage(read: () => Local | null | undefined = () => globalThis.localStorage) {
   try {
     const storage = read();
     if (!storage) return null;
-    const key = 'apcy:v1:probe';
-    storage.setItem(key, '1');
-    storage.removeItem(key);
-    return storage;
+    const key = 'apcy:v1:probe:' + randomId();
+    try {
+      storage.setItem(key, '1');
+      if (storage.getItem(key) !== '1') return null;
+    } finally {
+      storage.removeItem(key);
+    }
+    return storage.getItem(key) === null ? storage : null;
   } catch {
     return null;
   }
 }
 
-export function createLocalStorage(storage: Local | null = probeLocalStorage()): AttemptStore {
+function failure(error: unknown): WriteOutcome {
+  const name = (error as { name?: string } | null)?.name;
+  return { ok: false, error: name === 'QuotaExceededError' ? 'quota' :
+    name === 'SecurityError' ? 'unavailable' : 'failed' };
+}
+
+function decode(id: string, raw: string | null): RecordRead {
+  if (raw === null) return { status: 'missing' };
+  try {
+    const record = JSON.parse(raw);
+    // B0.5 stored bare v1 snapshots. Only an actual save upgrades one.
+    const legacy = record?.version === 1 && !('snapshot' in record);
+    const stamp = legacy ? { revision: 0, writerId: '' } :
+      { revision: record.revision, writerId: record.writerId };
+    const snapshot = migrate(legacy ? record : record.snapshot);
+    if (snapshot?.attempt?.id === id && (legacy || (Object.keys(record).length === 3 &&
+        Number.isSafeInteger(stamp.revision) && stamp.revision > 0 &&
+        typeof stamp.writerId === 'string' && stamp.writerId.length > 0))) {
+      return { status: 'ready', stamp: { ...stamp, raw }, snapshot };
+    }
+  } catch { /* Keep the original bytes, including unparseable JSON. */ }
+  return { status: 'unreadable' };
+}
+
+function matches(current: RecordRead, expected: Stamp | null) {
+  return expected === null ? current.status === 'missing' : current.status === 'ready' &&
+    current.stamp.revision === expected.revision && current.stamp.writerId === expected.writerId &&
+    (expected.raw === undefined || current.stamp.raw === expected.raw);
+}
+
+function records(storage: Local | null): AttemptStore {
+  const writerId = randomId();
+  // A listing or another read must never rebase a pending write.
+  const bases = new Map<string, Stamp | null>();
   function scan() {
     const ids: string[] = [];
     if (storage) {
@@ -68,32 +111,109 @@ export function createLocalStorage(storage: Local | null = probeLocalStorage()):
       // The record remains authoritative if the derived index cannot be written.
     }
   }
-  // Even a well-formed index can be stale after a crash between the two writes.
+  function inspect(id: string): RecordRead {
+    try { if (storage) return decode(id, storage.getItem(prefix + id)); }
+    catch { /* A read error cannot authorize overwriting a record. */ }
+    return { status: 'unavailable' };
+  }
   rebuild();
   return {
+    available: !!storage,
     list() {
       try { return scan(); } catch { return []; }
     },
+    inspect,
+    revision(id) { return bases.get(id)?.revision || null; },
     read(id) {
-      try {
-        const record = JSON.parse(storage?.getItem(prefix + id) ?? 'null');
-        return record?.attempt?.id === id ? record : null;
-      } catch {
-        return null;
-      }
+      const entry = inspect(id);
+      if (entry.status !== 'ready') return null;
+      if (!bases.has(id)) bases.set(id, entry.stamp);
+      return entry.snapshot;
     },
-    write(snapshot) {
+    changed(id, expected = bases.get(id) ?? null) {
+      const entry = inspect(id);
+      return entry.status !== 'unavailable' && !matches(entry, expected);
+    },
+    write(snapshot, expected, importedRevision) {
       if (!storage) return { ok: false, error: 'unavailable' };
       if (!snapshot.attempt) return { ok: false, error: 'failed' };
+      const id = snapshot.attempt.id;
+      const key = prefix + id;
+      const base = expected === undefined ? bases.get(id) ?? null : expected;
+      if (!bases.has(id)) bases.set(id, base);
+      const previousRevision = base?.revision ?? 0;
+      const revision = importedRevision ?? previousRevision + 1;
+      if (!Number.isSafeInteger(revision) || revision <= previousRevision) return { ok: false, error: 'failed' };
       try {
-        storage.setItem(prefix + snapshot.attempt.id, JSON.stringify(snapshot));
-      } catch (error) {
-        const name = (error as { name?: string } | null)?.name;
-        return { ok: false, error: name === 'QuotaExceededError' ? 'quota' :
-          name === 'SecurityError' ? 'unavailable' : 'failed' };
-      }
+        const raw = JSON.stringify({ revision, writerId, snapshot });
+        const previous = storage.getItem(key);
+        const current = decode(id, previous);
+        if (!matches(current, base) || (current.status === 'ready' &&
+            current.snapshot.phase.kind === 'finished' && snapshot.phase.kind !== 'finished') ||
+            storage.getItem(key) !== previous) return { ok: false, error: 'superseded' };
+        storage.setItem(key, raw);
+        // A read can become unavailable after storage accepted the write.
+        // Keep its stamp so recovery cannot mistake our own write for a rival.
+        let stored: string | null;
+        try { stored = storage.getItem(key); } catch { stored = raw; }
+        if (stored !== raw) {
+          if (stored !== previous) return { ok: false, error: 'superseded' };
+          return { ok: false, error: 'failed' };
+        }
+        bases.set(id, { revision, writerId });
+      } catch (error) { return failure(error); }
       rebuild();
       return { ok: true };
+    },
+    reset(id) {
+      if (!storage) return { ok: false, error: 'unavailable' };
+      try {
+        storage.removeItem(prefix + id);
+        bases.delete(id);
+      } catch (error) { return failure(error); }
+      rebuild();
+      return { ok: true };
+    },
+    usage() {
+      if (!storage) return null;
+      try {
+        let total = indexKey.length + (storage.getItem(indexKey)?.length ?? 0);
+        const largeAttempts = scan().filter(id => {
+          const key = prefix + id;
+          const size = key.length + (storage.getItem(key)?.length ?? 0);
+          total += size;
+          return size > 400_000;
+        });
+        return { largeAttempts, total, overBudget: total > 2_500_000 };
+      } catch { return null; }
     }
   };
+}
+
+export function createLocalStorage(source?: Local | null): AttemptStore {
+  const storage = source === undefined ? probeLocalStorage() : probeLocalStorage(() => source);
+  const store = records(storage);
+  if (storage && typeof window !== 'undefined') {
+    store.watch = listener => {
+      const changed = (event: StorageEvent) => {
+        if (event.storageArea !== storage) return;
+        if (event.key === null) listener(null);
+        else if (event.key.startsWith(prefix)) listener(event.key.slice(prefix.length));
+      };
+      window.addEventListener('storage', changed);
+      return () => window.removeEventListener('storage', changed);
+    };
+  }
+  return store;
+}
+
+export function createMemoryStorage(): AttemptStore {
+  const data = new Map<string, string>();
+  return records({
+    get length() { return data.size; },
+    key: i => Array.from(data.keys())[i] ?? null,
+    getItem: key => data.get(key) ?? null,
+    setItem: (key, value) => { data.set(key, value); },
+    removeItem: key => { data.delete(key); }
+  });
 }

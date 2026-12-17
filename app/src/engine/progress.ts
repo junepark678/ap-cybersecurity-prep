@@ -1,5 +1,5 @@
 import { remainingMs } from './time';
-import type { Attempt, SavedAttempt, SectionId, Timer } from './types';
+import type { SavedAttempt, SectionId, Timer } from './types';
 
 // Compare validated JSON independently of object key order. Only used on
 // restore, never on ticks or edits.
@@ -21,7 +21,8 @@ function left(timer: Timer, now: number) {
 
 /** Preserve facts already known in this engine. The adapter owns revision
  * ordering between windows, including conflicting edits to unlocked work. */
-export function regresses(previous: Attempt, next: SavedAttempt): boolean {
+export function regresses(previous: SavedAttempt, next: SavedAttempt): boolean {
+  if (previous.id !== next.id || previous.examId !== next.examId || previous.examHash !== next.examHash) return true;
   if (!same(previous.options, next.options) || previous.studentName !== next.studentName ||
       previous.lastObservedNow > next.lastObservedNow) return true;
   if (previous.break.deadline !== null && previous.break.deadline !== next.break.deadline) return true;
