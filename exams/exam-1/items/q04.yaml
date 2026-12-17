@@ -13,22 +13,30 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Booking service lengths in bytes"
+      caption: "Booking service URL parts in bytes"
       rows:
         - n: 1
-          text: "Jun 12 14:08:17 tour-ap web: id=K7 url=384 reply=4860"
+          text: "Jun 12 14:08:17 tour-ap web: id=K7 part=1 bytes=380"
         - n: 2
-          text: "Jun 12 14:08:19 tour-ap web: id=R2 url=512 reply=1024"
+          text: "Jun 12 14:08:18 tour-ap web: id=R2 part=1 bytes=120"
         - n: 3
-          text: "Jun 12 14:08:22 tour-ap web: id=M4 url=528 reply=190"
+          text: "Jun 12 14:08:19 tour-ap web: id=K7 part=2 bytes=100"
         - n: 4
-          text: "Jun 12 14:08:23 tour-ap web: id=P5 url=506 reply=630"
+          text: "Jun 12 14:08:20 tour-ap web: id=M4 part=1 bytes=210"
+        - n: 5
+          text: "Jun 12 14:08:21 tour-ap web: id=P5 part=1 bytes=300"
+        - n: 6
+          text: "Jun 12 14:08:22 tour-ap web: id=R2 part=2 bytes=370"
+        - n: 7
+          text: "Jun 12 14:08:23 tour-ap web: id=P5 part=2 bytes=200"
+        - n: 8
+          text: "Jun 12 14:08:24 tour-ap web: id=M4 part=2 bytes=320"
 stem:
   - type: paragraph
     text: >-
-      Settlefin Tours accepts URLs up to and including 512 bytes. The log gives the URL
-      length and the size of the reply. Which request should an analyst flag as a possible
-      buffer overflow attempt based on the length of the incoming data?
+      Settlefin Tours accepts URLs up to and including 512 bytes. The service logs each
+      incoming URL in two parts under the same request ID. Which request should an analyst
+      flag as a possible buffer overflow attempt based on the complete URL length?
 options:
   A:
     - type: paragraph
@@ -47,23 +55,23 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "K7 has the largest reply, but its URL is 384 bytes."
-  B: "R2 reaches the permitted 512 bytes."
-  C: "M4 exceeds the URL limit by 16 bytes."
-  D: "P5 is near the limit but remains 6 bytes below it."
+  A: "K7 has the largest single part, but its two parts total 480 bytes."
+  B: "R2 has the largest second part, but rows 2 and 6 total 490 bytes."
+  C: "M4 combines rows 4 and 8 for 530 bytes, 18 over the limit."
+  D: "P5 totals 500 bytes. The adjacent 370-byte part belongs to R2."
 misconception_tags:
-  - reply-as-request
-  - inclusive-limit-error
-  - near-limit-as-excess
+  - largest-part-as-largest-url
+  - largest-final-part-as-largest-url
+  - combine-adjacent-requests
 explanation:
   - type: paragraph
     text: >-
-      Compare the URL sizes with 512. At 528 bytes, M4 is large enough to warrant an
-      investigation, though its size cannot show that an overflow occurred. R2 is exactly at
-      the allowed maximum. P5 and K7 fall below it. The large reply to K7 travels in the
-      opposite direction.
+      Match the two parts by request ID. Rows 4 and 8 give M4 a URL of 210 + 320 = 530
+      bytes, above the 512-byte limit. That warrants investigation but does not establish
+      that an overflow occurred. K7 has the largest single part yet totals 480 bytes.
+      Row 6 completes R2 at 490 bytes, and row 7 completes P5 at 500 bytes.
 difficulty: medium
-est_seconds: 62
+est_seconds: 74
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -75,5 +83,5 @@ scenario: tour-booking-requests
 artifacts: [log]
 verification:
   kind: computed
-  hook: logs.url-limit
+  hook: logs.url-parts
 bank: exam

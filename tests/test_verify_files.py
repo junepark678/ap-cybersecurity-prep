@@ -9,6 +9,7 @@ from apcy.verify.items import OPTION_LABELS, parse_item
 from apcy.yamlio import load_yaml
 
 DIGEST = "changed-file"
+RELEASE = "required-revision"
 ALERT = "decoy-alert"
 
 
@@ -31,7 +32,7 @@ def selects(item, key):
     assert runner.check_item(dict(item, key=key), {}) == (runner.VERIFIED, "")
 
 
-@pytest.mark.parametrize("recipe", [DIGEST, ALERT])
+@pytest.mark.parametrize("recipe", [DIGEST, RELEASE, ALERT])
 def test_every_option_order_and_unreadable_choice(recipe):
     item = record(recipe)
     options = item["options"]
@@ -47,7 +48,7 @@ def test_every_option_order_and_unreadable_choice(recipe):
     fails(item, "option D")
 
 
-@pytest.mark.parametrize("recipe", [DIGEST, ALERT])
+@pytest.mark.parametrize("recipe", [DIGEST, RELEASE, ALERT])
 def test_reject_extra_scope_and_missing_evidence(recipe):
     item = record(recipe)
     block = item["stimulus"]["blocks"][0]
@@ -67,6 +68,8 @@ def test_reject_extra_scope_and_missing_evidence(recipe):
         (DIGEST, "eight", "seven"),
         (DIGEST, "characters match", "characters may differ from"),
         (DIGEST, "a change", "no change"),
+        (RELEASE, "confirmed", "did not confirm"),
+        (RELEASE, "required revision?", "latest revision?"),
         (ALERT, "two seconds", "two minutes"),
         (ALERT, "two seconds", "one seconds"),
         (ALERT, "within", "more than"),
@@ -90,6 +93,33 @@ def test_digest_comparison_follows_column_and_file_labels():
         table["columns"] = [columns[i] for i in indices]
         table["rows"] = [[row[i] for i in indices] for row in reversed(rows)]
         selects(item, "D")
+
+
+def test_required_revision_follows_column_names_and_per_file_selection():
+    item = record(RELEASE)
+    table = item["stimulus"]["blocks"][0]
+    columns, rows = table["columns"], table["rows"]
+    for indices in permutations(range(5)):
+        table["columns"] = [columns[i] for i in indices]
+        table["rows"] = [[row[i] for i in indices] for row in reversed(rows)]
+        selects(item, "A")
+
+    table.update(columns=columns, rows=rows)
+    rows[2][1] = "R2"
+    fails(item, "no option satisfies")
+    rows[0][1] = "R2"
+    selects(item, "B")
+    rows[3][4] = "00000000"  # A file can differ from both approved versions.
+    fails(item, "not unique: options B, D")
+    rows[0][3] = rows[0][4]
+    selects(item, "D")
+
+
+@pytest.mark.parametrize("column, value", [(0, "tile.svg"), (1, "R3"), (2, "0x123456")])
+def test_reject_unknown_revision_and_malformed_unused_values(column, value):
+    item = record(RELEASE)
+    item["stimulus"]["blocks"][0]["rows"][1][column] = value
+    fails(item, "row 2")
 
 
 def test_changed_digest_can_add_remove_or_move_the_answer():

@@ -1,4 +1,4 @@
-"""Synthetic request logs for the two byte-limit recipes."""
+"""Synthetic request logs for the byte-limit recipes."""
 
 from dataclasses import replace
 from itertools import permutations
@@ -9,12 +9,18 @@ from apcy.verify.helpers.logs import LogError
 from apcy.verify.items import parse_item
 
 URL = "logs.url-limit"
+PARTS = "logs.url-parts"
 COOKIE = "logs.cookie-only"
 STEMS = {
     URL: (
         "Maple Gallery accepts URLs up to and including 1,200 bytes. The log gives the URL "
         "length and the size of the reply. Which request should an analyst flag as a possible "
         "buffer overflow attempt based on the length of the incoming data?"
+    ),
+    PARTS: (
+        "Maple Gallery accepts URLs up to and including 1,200 bytes. The service logs each "
+        "incoming URL in two parts under the same request ID. Which request should an analyst "
+        "flag as a possible buffer overflow attempt based on the complete URL length?"
     ),
     COOKIE: (
         "An analyst flags a possible buffer overflow attempt because the cookie exceeded its "
@@ -25,6 +31,7 @@ STEMS = {
 }
 CAPTIONS = {
     URL: "Exhibit service lengths in bytes",
+    PARTS: "Exhibit service URL parts in bytes",
     COOKIE: "Large request alerts with sizes in bytes",
 }
 ROWS = {
@@ -33,6 +40,16 @@ ROWS = {
         "May 10 08:31:01 gallery web: id=F7 url=1201 reply=5",
         "May 10 08:31:02 gallery web: id=Z2 url=1199 reply=1201",
         "May 10 08:31:03 gallery web: id=L3 url=0 reply=13000",
+    ),
+    PARTS: (
+        "May 10 08:31:00 gallery web: id=R4 part=1 bytes=1100",
+        "May 10 08:31:01 gallery web: id=F7 part=1 bytes=300",
+        "May 10 08:31:02 gallery web: id=Z2 part=1 bytes=900",
+        "May 10 08:31:03 gallery web: id=L3 part=1 bytes=100",
+        "May 10 08:31:04 gallery web: id=L3 part=2 bytes=20",
+        "May 10 08:31:05 gallery web: id=Z2 part=2 bytes=301",
+        "May 10 08:31:06 gallery web: id=R4 part=2 bytes=100",
+        "May 10 08:31:07 gallery web: id=F7 part=2 bytes=899",
     ),
     COOKIE: (
         "May 10 08:31:00 gallery web: id=N6 query=600 cookie=1501 total=3000",
@@ -43,6 +60,7 @@ ROWS = {
 }
 OPTIONS = {
     URL: tuple(f"The request labeled {label}" for label in ("Z2", "L3", "R4", "F7")),
+    PARTS: tuple(f"The request labeled {label}" for label in ("L3", "Z2", "F7", "R4")),
     COOKIE: (
         "C4 with a 1,600-byte cookie and a 3,001-byte total",
         "N6 with a 1,501-byte cookie and a 3,000-byte total",
@@ -92,11 +110,25 @@ def test_only_url_matters_even_for_large_replies_and_exact_limit():
     assert runner.check_hook(make(URL, rows=rows), URL, "C") is None
 
 
+def test_url_parts_follow_ids_and_not_individual_sizes_or_print_order():
+    for options in permutations(OPTIONS[PARTS]):
+        correct = "ABCD"[options.index("The request labeled Z2")]
+        assert runner.check_hook(make(PARTS, options=options), PARTS, correct) is None
+    rows = list(ROWS[PARTS])
+    rows[5] = rows[5].replace("Z2", "R4")
+    rows[6] = rows[6].replace("R4", "Z2")
+    changed = make(PARTS, rows=rows)
+    assert "selects D" in runner.check_hook(changed, PARTS, "B")
+    assert runner.check_hook(changed, PARTS, "D") is None
+
+
 @pytest.mark.parametrize(
     "hook, old, new, finding",
     [
         (URL, "1,200", "1201", "no option satisfies"),
         (URL, "1,200", "1,199", "not unique: options C, D"),
+        (PARTS, "1,200", "1201", "no option satisfies"),
+        (PARTS, "1,200", "1199", "not unique: options B, D"),
         (COOKIE, "600", "599", "no option satisfies"),
         (COOKIE, "600", "601", "not unique: options B, D"),
         (COOKIE, "1,500", "1,501", "no option satisfies"),
@@ -140,6 +172,8 @@ def test_stale_values_fail_even_on_distractors(index, field, word):
         (URL, "up to and including", "less than"),
         (URL, "incoming", "outgoing"),
         (URL, "1,200", "1,20"),
+        (PARTS, "two parts", "three parts"),
+        (PARTS, "complete URL", "first part"),
         (COOKIE, "cookie exceeded", "query exceeded"),
         (COOKIE, "query and total", "query or total"),
         (COOKIE, "stayed within", "exceeded"),
@@ -164,6 +198,10 @@ def test_reject_changed_scope_and_unreadable_limits(hook, old, new):
         (URL, "May 10", "May 32"),
         (URL, "gallery", "gallery2"),
         (URL, "web:", "web[9]:"),
+        (PARTS, "part=1", "part=2"),
+        (PARTS, "part=1", "part=3"),
+        (PARTS, "bytes=1100", "bytes=-12"),
+        (PARTS, "R4", "R5"),
         (COOKIE, "N6", "P8"),
         (COOKIE, "May 10", "May 11"),
         (COOKIE, "May 10", "9 - May 10"),
@@ -180,7 +218,7 @@ def test_reject_ambiguous_or_inconsistent_log_rows(hook, old, new):
         registry.lookup(hook)(make(hook, rows=rows))
 
 
-@pytest.mark.parametrize("hook", [URL, COOKIE])
+@pytest.mark.parametrize("hook", [URL, PARTS, COOKIE])
 def test_require_one_log_and_one_complete_option_per_request(hook):
     check = registry.lookup(hook)
     item = make(hook)
@@ -210,6 +248,8 @@ def test_require_one_log_and_one_complete_option_per_request(hook):
         (URL, "The request labeled X9"),
         (URL, OPTIONS[URL][0] + " or another request"),
         (URL, OPTIONS[URL][2]),
+        (PARTS, "The request labeled L4"),
+        (PARTS, OPTIONS[PARTS][2]),
         (COOKIE, OPTIONS[COOKIE][0].replace("1,600", "16,00")),
         (COOKIE, OPTIONS[COOKIE][0].replace("C4", "X9")),
         (COOKIE, OPTIONS[COOKIE][0] + " or another request"),
