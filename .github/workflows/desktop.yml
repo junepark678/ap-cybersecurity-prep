@@ -210,6 +210,12 @@ jobs:
       - *store
       - *rust
       - *linux
+      - name: Install the Jammy libatomic and copyright owner used by the AppImage
+        if: runner.os == 'Linux'
+        run: |
+          # The runner may retain an older GCC build that has left the signed indexes.
+          sudo apt-get install -y --no-install-recommends --no-remove \
+            libatomic1:amd64=12.3.0-1ubuntu1~22.04.5 gcc-12-base:amd64=12.3.0-1ubuntu1~22.04.5
       - *install
       - *tests
       - name: Type-check the macOS launch probe

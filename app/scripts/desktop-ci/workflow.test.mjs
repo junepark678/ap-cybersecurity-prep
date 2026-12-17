@@ -12,6 +12,23 @@ const workflow = parse(readFileSync(new URL('../../../.github/workflows/desktop.
 const { changes, 'desktop-smoke': linux, 'desktop-smoke-windows': windows, 'desktop-bundle': bundle } = workflow.jobs;
 const commands = job => job.steps.map(step => step.run).filter(Boolean).join('\n');
 
+test('only the Jammy bundle installs both GCC owners at the AppImage manifest version before packaging', () => {
+  const review = JSON.parse(readFileSync(new URL('../native-inventory-linux/appimage-review.json', import.meta.url), 'utf8'));
+  const gcc = review.ubuntu.find(entry => entry.name === 'gcc-12');
+  const step = bundle.steps.find(step => step.run?.includes('libatomic1:amd64='));
+  assert.equal(step.if, "runner.os == 'Linux'");
+  assert.ok(step.run.includes('sudo apt-get install'));
+  assert.ok(step.run.includes('--no-remove'));
+  for (const pkg of gcc.packages) {
+    const pin = pkg + ':amd64=' + gcc.version;
+    assert.ok(step.run.split(/\s+/).includes(pin), pin);
+    assert.ok(!commands(linux).includes(pin));
+  }
+  const build = commands(bundle);
+  assert.ok(build.indexOf('apt-get update') < build.indexOf(step.run));
+  assert.ok(build.indexOf(step.run) < build.indexOf('pnpm desktop:build'));
+});
+
 test('ADR 0002 triggers, required jobs and matrix', () => {
   assert.deepEqual(workflow.on, {
     pull_request: { paths: ['app/**', '.github/workflows/desktop.yml'] },

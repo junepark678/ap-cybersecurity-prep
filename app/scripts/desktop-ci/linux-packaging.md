@@ -361,7 +361,11 @@ C compiler on Linux or without `gpg` and `gpgv`.
   126 packages through `apt-get download` after `apt-get update` (about
   69 MB; cache them with `--debs`). It also needs `gpgv` and the Ubuntu
   keyring, `cc`, `patchelf` and `squashfs-tools`, all already on the runner.
-  Cached files are always checked again.
+  Cached files are always checked again. Before building, the Jammy bundle
+  job explicitly installs the reviewed versions of `libatomic1` and
+  `gcc-12-base`. A runner can retain an older version after its archive
+  leaves the signed indexes. Update both workflow pins together with the
+  GCC review record. The workflow test checks that they agree.
 - **Review record and policy.** The shipped record lists `gcc-12-base` under
   `gcc-12` and pins the revised loader cache. The Linux inventory checks
   the project redirect and its notice separately. The launcher and system
