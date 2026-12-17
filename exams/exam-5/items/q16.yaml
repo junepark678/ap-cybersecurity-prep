@@ -15,51 +15,53 @@ stimulus:
     - type: figure
       src: figures/q16.svg
       alt: >-
-        The footpath and inbound loading lane meet outside a two-door access control vestibule.
-        A locked outer door leads to a locked inner door at the restricted boundary. Beyond the
-        inner door the route splits toward sorting desks and dispatch.
-      caption: "Courier sorting hub. Arrows show the routes into the restricted area. Both vestibule doors lock."
+        The lane window faces the loading lane. The footpath and loading lane join before
+        the lobby. From there both routes pass the lobby window, the locked outer door,
+        the parcel window, the locked inner door and the sorting window in order.
+      caption: >-
+        Courier sorting hub. Arrows show the way in. The vestibule lies between the
+        locked doors. Each window looks into the section beside it.
 stem:
   - type: paragraph
     text: >-
-      Rivermint Dispatch needs one stationary guard to watch for people entering its restricted
-      area together on a single authorization. Which post gives the guard continuous coverage of
-      traffic from both approaches as it crosses the secure boundary?
+      Rivermint Dispatch needs a stationary guard to spot anyone who followed an employee
+      into the access control vestibule. Both doors are opaque. From which post can the
+      guard see inside the vestibule while both doors are closed?
 options:
   A:
     - type: paragraph
-      text: "At the inner vestibule door"
+      text: "At the parcel window"
   B:
     - type: paragraph
-      text: "Along the inbound loading lane"
+      text: "At the sorting window"
   C:
     - type: paragraph
-      text: "Beside the sorting desks"
+      text: "At the lobby window"
   D:
     - type: paragraph
-      text: "At the entrance to the footpath"
+      text: "At the lane window"
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Both approaches pass through the inner vestibule door before splitting."
-  B: "People on the footpath do not use the loading lane."
-  C: "The route to dispatch branches off before the sorting desks."
-  D: "The loading lane joins beyond the footpath entrance."
+  A: "The parcel window faces the space between the locked doors."
+  B: "The closed inner door blocks the view from sorting."
+  C: "Both routes pass the lobby, but the closed outer door blocks the view from there."
+  D: "The lane window faces one approach before it reaches the lobby."
 misconception_tags:
-  - one-approach-as-shared-route
-  - downstream-post
-  - single-path-watch
+  - observation-after-exit
+  - convergence-as-visibility
+  - watches-one-approach
 explanation:
   - type: paragraph
     text: >-
-      A stationary guard can watch each passage at the locked inner door, where both routes go
-      through the vestibule. A post on the loading lane misses the footpath, and a post at the
-      footpath entrance misses the lane. By the sorting desks, people headed to dispatch have
-      already turned away.
+      The guard needs a continuous view of the space between the two doors. The parcel
+      window opens onto that space. The lobby and sorting windows face the common route
+      on opposite sides of the vestibule, where the closed doors block the view. The
+      lane window overlooks a single approach.
 difficulty: easy
-est_seconds: 44
+est_seconds: 46
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -69,5 +71,5 @@ fingerprint:
   direction: forward
 scenario: hub-guard-post
 artifacts: [figure]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: figures.vestibule-post}
 bank: exam
