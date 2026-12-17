@@ -1,0 +1,794 @@
+schema_version: 1
+exam: exam-3
+title: A morning in the render suite
+device: animation-render-workstation
+sources:
+  - id: S1
+    title: Celgrove Studio render workflow
+    kind: table
+    blocks:
+      - type: paragraph
+        text: >-
+          Artists use the Linux workstation cel-forge (10.53.8.14) to preview
+          drawings and submit animation jobs. The studio is investigating
+          changes to the drawings, sign-in failures and a stalled job.
+          All six sources concern this workstation on September 16.
+      - type: table
+        row_numbers: true
+        columns: [Activity, Studio requirement]
+        rows:
+          - [Installation, "Artists may install a plug-in only if its name and build number appear together on the studio list for this workstation."]
+          - [Studio list, "The sole entry is frame preview, build 6. It overlays adjacent drawings on screen and leaves the originals intact."]
+          - [Job launch, "The batch launcher must run the shell script ./render.sh directly as celops. All existing file permissions must be preserved."]
+          - [Legacy export, "Prevent this workstation from sending unreleased drawings through the old export service on TCP port 4700."]
+          - [Job status, "Keep status updates to 10.53.8.61 on UDP port 4700 available."]
+          - [Render queue, "Keep render submissions to 10.53.8.61 on TCP port 4740 available. These carry job numbers only."]
+
+  - id: S2
+    title: Batch directory at the failed launch
+    kind: table
+    blocks:
+      - type: paragraph
+        text: >-
+          At 08:15 the launcher reported a file permission error. For a direct
+          launch it checks this script the same way it checks an executable
+          binary. The script is valid and all other launch requirements are met.
+          The file listing follows the same order as the numbered checks.
+      - type: table
+        row_numbers: true
+        columns: [File, Owner, Group, Mode, Batch check]
+        rows:
+          - [render.sh, celops, riglead, "-rw-r-----", Direct launch failed]
+          - [timings.txt, celops, riglead, "-rw-rw----", Read succeeded]
+      - type: code
+        variant: terminal
+        text: |-
+          -rw-r----- 1 celops riglead 948 Sep 15 17:05 render.sh
+          -rw-rw---- 1 celops riglead 216 Sep 16 08:12 timings.txt
+
+  - id: S3
+    title: Installation and process history
+    kind: log
+    blocks:
+      - type: log
+        rows:
+          - {n: 1, text: 'Sep 16 09:00:00 cel-forge scanner: Scheduled signature scan of installed files finished'}
+          - {n: 2, text: 'Sep 16 09:12:04 cel-forge installer: user=lroe opened package labeled "Studio approved frame preview, build 7"'}
+          - {n: 3, text: 'Sep 16 09:12:17 cel-forge installer: Installed frame preview build 7'}
+          - {n: 4, text: 'Sep 16 09:12:26 cel-forge preview[513]: Build 7 displayed an overlay of adjacent drawings'}
+          - {n: 5, text: 'Sep 16 09:12:29 cel-forge monitor: preview[513] started background tasks thumbs[516] and spool[518]'}
+          - {n: 6, text: 'Sep 16 09:12:35 cel-forge monitor: spool[518] replaced 14 originals with low-resolution copies'}
+          - {n: 7, text: 'Sep 16 09:12:38 cel-forge monitor: thumbs[516] finished saving thumbnails and exited'}
+          - {n: 8, text: 'Sep 16 09:12:41 cel-forge monitor: preview[513] exited'}
+          - {n: 9, text: 'Sep 16 09:13:03 cel-forge monitor: spool[518] copied private drawings to a public folder without user consent'}
+
+  - id: S4
+    title: Sign-in results and an independent audit finding
+    kind: log
+    blocks:
+      - type: log
+        rows:
+          - {n: 1, text: 'Sep 16 09:24:00 cel-forge login: Failed password for mnoll from 10.53.8.51'}
+          - {n: 2, text: 'Sep 16 09:24:02 cel-forge login: Failed password for mnoll from 10.53.8.51'}
+          - {n: 3, text: 'Sep 16 09:24:05 cel-forge login: Accepted password for mnoll from 10.53.8.51'}
+          - {n: 4, text: 'Sep 16 09:24:11 cel-forge login: Failed password for lroe from 10.53.8.42'}
+          - {n: 5, text: 'Sep 16 09:24:13 cel-forge login: Failed password for tdel from 10.53.8.42'}
+          - {n: 6, text: 'Sep 16 09:24:15 cel-forge login: Failed password for asorrel from 10.53.8.42'}
+          - {n: 7, text: 'Sep 16 09:24:17 cel-forge login: Failed password for nkern from 10.53.8.42'}
+          - {n: 8, text: 'Sep 16 09:24:19 cel-forge login: Failed password for rpal from 10.53.8.42'}
+          - {n: 9, text: 'Sep 16 09:24:21 cel-forge login: Failed password for mcole from 10.53.8.42'}
+          - {n: 10, text: 'Sep 16 09:32:00 cel-forge audit: Independent check confirmed the same commonly used password was tried in every attempt from 10.53.8.42'}
+
+  - id: S5
+    title: Host firewall on cel-forge
+    kind: table
+    blocks:
+      - type: paragraph
+        text: >-
+          The studio added rule 1 to stop legacy exports. These rules cover
+          the services in S1. The first matching rule decides. Port means
+          destination port and ALL matches any value in that column.
+      - type: table
+        row_numbers: true
+        columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
+        rows:
+          - ["1", Deny, ALL, ALL, Inbound, "4700", TCP]
+          - ["2", Allow, 10.53.8.14, 10.53.8.61, Outbound, "4700", UDP]
+          - ["3", Allow, 10.53.8.14, 10.53.8.61, Outbound, "4740", TCP]
+          - ["4", Allow, 10.53.8.14, 10.53.8.61, Outbound, "4700", TCP]
+
+  - id: S6
+    title: Transfer decisions on cel-forge
+    kind: log
+    blocks:
+      - type: log
+        caption: >-
+          A filled IN or OUT field shows the direction at the workstation.
+          PORT is the destination port. Each entry records a connection
+          decision only.
+        rows:
+          - {n: 1, text: 'Sep 16 09:41:08 cel-forge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.53.8.61 DST=10.53.8.14 PROTO=TCP PORT=4700'}
+          - {n: 2, text: 'Sep 16 09:41:21 cel-forge kernel: [UFW ALLOW] IN= OUT=eth0 SRC=10.53.8.14 DST=10.53.8.61 PROTO=TCP PORT=4700'}
+          - {n: 3, text: 'Sep 16 09:42:03 cel-forge kernel: [UFW ALLOW] IN= OUT=eth0 SRC=10.53.8.14 DST=10.53.8.61 PROTO=UDP PORT=4700'}
+          - {n: 4, text: 'Sep 16 09:42:04 cel-forge kernel: [UFW ALLOW] IN= OUT=eth0 SRC=10.53.8.14 DST=10.53.8.61 PROTO=TCP PORT=4740'}
+
+parts:
+  - part: A
+    sub: i
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify what must match the studio list in S1 before an artist may install a
+          plug-in.
+    points: 1
+    skill: 2.A
+    lo: [4.3.A]
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          An artist needs a single approved entry matching the plug-in name and its exact
+          build number (S1 row 1).
+    earn_rules:
+      - id: match-entry
+        points: 1
+        text: >-
+          Identifies the requirement that the plug-in name and build number match the same
+          approved entry for this workstation.
+    no_earn_rules:
+      - id: match-entry-miss
+        text: >-
+          Names only the plug-in or treats an approval claim on the package as sufficient.
+    earn_examples:
+      - >-
+        The particular build of the named plug-in must be on this machine’s list.
+    no_earn_examples:
+      - >-
+        Any build of frame preview qualifies because the studio uses that plug-in.
+    notes: >-
+      Accept the exact listed name and build if the response makes clear that only this
+      combination qualifies.
+    fingerprint: {task_shape: locate, concept: installation-approval-boundary, evidence_kind: policy-clause, direction: inverse}
+    verification: {kind: none, hook: none}
+
+  - part: A
+    sub: ii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how enforcing the installation rule would have protected the original
+          drawings. Compare the listed build in S1 with the installation and its effect in
+          S3.
+    points: 1
+    skill: 2.C
+    lo: [4.3.A]
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 2}
+      - {source: S3, row: 3}
+      - {source: S3, row: 4}
+      - {source: S3, row: 5}
+      - {source: S3, row: 6}
+    model_response:
+      - type: paragraph
+        text: >-
+          S1 rows 1 and 2 permit only frame preview build 6, which leaves originals intact.
+          Enforcing that list would have stopped build 7 at installation (S3 row 3), before
+          its background task could replace 14 originals with lower-resolution copies (S3
+          rows 4–6).
+    earn_rules:
+      - id: protect-originals
+        points: 1
+        text: >-
+          Connects limiting installations to listed build 6 with preventing build 7 from
+          replacing the originals with lower-quality copies.
+    no_earn_rules:
+      - id: protect-originals-miss
+        text: >-
+          Mentions the policy breach without showing how enforcing the policy would have
+          prevented the recorded change to the artwork.
+    earn_examples:
+      - >-
+        Only build 6 belongs on this workstation. Refusing build 7 would have kept its
+        helper from overwriting the full-quality drawings.
+    no_earn_examples:
+      - >-
+        Build 7 broke the installation rule, so the studio should review its list.
+    notes: >-
+      Accept loss of detail or loss of original files. Neither the count nor the name of the
+      process is required.
+    fingerprint: {task_shape: compare, concept: unapproved-plugin-impact, evidence_kind: event-sequence, direction: consequence}
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine the specific password attack indicated by the attempts from 10.53.8.42.
+          Support your answer with both the sign-in pattern and the separate audit finding
+          in S4.
+    points: 1
+    skill: 3.D
+    lo: [4.4.D, 4.2.B]
+    evidence_rows:
+      - {source: S4, row: 4}
+      - {source: S4, row: 5}
+      - {source: S4, row: 6}
+      - {source: S4, row: 7}
+      - {source: S4, row: 8}
+      - {source: S4, row: 9}
+      - {source: S4, row: 10}
+    model_response:
+      - type: paragraph
+        text: >-
+          This is password spraying. S4 rows 4–9 show one failure for each of six different
+          accounts from 10.53.8.42 in ten seconds. S4 row 10 independently confirms the same
+          common password on all six attempts.
+    earn_rules:
+      - id: identify-attack
+        points: 1
+        text: >-
+          Determines password spraying from rapid failures across different accounts at one
+          address and the audit confirmation that one common password was tried across those
+          accounts.
+    no_earn_rules:
+      - id: identify-attack-miss
+        text: >-
+          Names an attack without both lines of support, or assumes the sign-in entries
+          alone show the passwords were identical.
+    earn_examples:
+      - >-
+        Password spraying fits the quick failures for six users from one source and the
+        separate finding that all six guesses used the same common password.
+    no_earn_examples:
+      - >-
+        The attempts were close together, so the login times prove it was password spraying.
+    notes: >-
+      Equivalent descriptions of this attack earn credit. Exact counts and times are
+      optional. The finding concerns guesses and says nothing about the users’ actual
+      passwords.
+    fingerprint: {task_shape: infer, concept: password-spraying, evidence_kind: event-sequence, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: ii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe an alert using only the sign-in entries in S4. It must flag a recurrence
+          of the pattern from 10.53.8.42 and ignore retries by one user like those from
+          10.53.8.51, even if those retries continue. Specify how to group events and when
+          to alert for any source address.
+    points: 1
+    skill: 3.B
+    lo: [4.4.A]
+    evidence_rows:
+      - {source: S4, row: 1}
+      - {source: S4, row: 2}
+      - {source: S4, row: 3}
+      - {source: S4, row: 4}
+      - {source: S4, row: 5}
+      - {source: S4, row: 6}
+      - {source: S4, row: 7}
+      - {source: S4, row: 8}
+      - {source: S4, row: 9}
+    model_response:
+      - type: paragraph
+        text: >-
+          Group failed sign-ins by source address. Alert if one address has failures for at
+          least four distinct usernames in 15 seconds. S4 rows 4–9 cross that threshold,
+          while the retries in S4 rows 1–3 involve just mnoll.
+    earn_rules:
+      - id: select-alert
+        points: 1
+        text: >-
+          Groups failed sign-ins by source over a short interval and alerts on enough
+          distinct accounts to catch the recorded burst while excluding repeated failures
+          for just one user.
+    no_earn_rules:
+      - id: select-alert-miss
+        text: >-
+          Counts attempts without distinguishing accounts, fixes the alert to a particular
+          address or relies on a later password comparison.
+    earn_examples:
+      - >-
+        Within each ten-second window, flag a source as soon as it has failures for three
+        different accounts.
+    no_earn_examples:
+      - >-
+        Alert after three password failures in ten seconds from any one address, even if all
+        three are for the same user.
+    notes: >-
+      Accept other workable windows and thresholds, including a clear qualitative rule for
+      several distinct users in quick succession. No exact threshold is prescribed.
+    fingerprint: {task_shape: choose, concept: multi-account-activity-monitor, evidence_kind: log-line, direction: remedy}
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine the malware category that describes how the package gained the artist’s
+          trust. Use S1 and S3 to connect its apparent purpose to a harmful action it
+          concealed.
+    points: 1
+    skill: 3.D
+    lo: [4.4.A]
+    evidence_rows:
+      - {source: S1, row: 2}
+      - {source: S3, row: 2}
+      - {source: S3, row: 3}
+      - {source: S3, row: 4}
+      - {source: S3, row: 5}
+      - {source: S3, row: 6}
+      - {source: S3, row: 9}
+    model_response:
+      - type: paragraph
+        text: >-
+          It is a Trojan. The package claimed studio approval and displayed the expected
+          overlay (S3 rows 2–4), although S1 row 2 lists only build 6. Under that cover it
+          started a task that copied private drawings into a public folder without consent
+          (S3 rows 5 and 9).
+    earn_rules:
+      - id: classify-package
+        points: 1
+        text: >-
+          Classifies the package as a Trojan by matching its disguise to the studio’s
+          legitimate preview tool and linking that disguise to concealed harmful behavior in
+          the log.
+    no_earn_rules:
+      - id: classify-package-miss
+        text: >-
+          Relies only on an unlisted build or an unusual process without connecting the
+          apparent legitimate function to a harmful action.
+    earn_examples:
+      - >-
+        A Trojan imitated the listed preview tool. It really did show an overlay, but it
+        also started a task that damaged the original art.
+    no_earn_examples:
+      - >-
+        Build 7 is a Trojan because the studio list stops at build 6.
+    notes: >-
+      Accept Trojan horse. Either the unauthorized copy or the replacement of originals
+      supports the harmful behavior. No process identifier is required.
+    fingerprint: {task_shape: classify, concept: trojan, evidence_kind: cross-source-match, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: ii
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the background process that continued to handle drawings after the
+          preview closed. Give its name or process number and the S3 row showing that later
+          activity.
+    points: 1
+    skill: 3.D
+    lo: [4.4.A]
+    evidence_rows:
+      - {source: S3, row: 5}
+      - {source: S3, row: 7}
+      - {source: S3, row: 8}
+      - {source: S3, row: 9}
+    model_response:
+      - type: paragraph
+        text: >-
+          The process was spool, number 518. It copied drawings in S3 row 9 after the
+          preview exited in S3 row 8.
+    earn_rules:
+      - id: locate-process
+        points: 1
+        text: >-
+          Identifies spool or process 518 and cites S3 row 9 for its activity after the
+          preview exited.
+    no_earn_rules:
+      - id: locate-process-miss
+        text: >-
+          Identifies the preview, the thumbnail task or a row that shows activity only
+          before the preview exited.
+    earn_examples:
+      - >-
+        S3 row 9 shows process 518 copying drawings.
+    no_earn_examples:
+      - >-
+        S3 row 6 shows spool replacing drawings after the preview closed.
+    notes: >-
+      Row 6 precedes the exit in row 8. Accept a clear reference to the later entry by its
+      unique time and action.
+    fingerprint: {task_shape: locate, concept: unexpected-background-process, evidence_kind: log-line, direction: inverse}
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: iii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain which installation safeguard from S1 and which recurring check from S3 the
+          studio should use together. Use the timing of the installation to explain the
+          different protection each provides.
+    points: 1
+    skill: 2.B
+    lo: [4.3.A, 4.3.B]
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 2}
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+      - {source: S3, row: 3}
+    model_response:
+      - type: paragraph
+        text: >-
+          Check each proposed install against the approved list in S1 rows 1–2. That would
+          reject build 7 even if it had no known malware signature. The scan in S3 row 1
+          ended before the installation in S3 row 3. Repeating the scan can flag a known
+          signature in files that got past the approval check.
+    earn_rules:
+      - id: pair-controls
+        points: 1
+        text: >-
+          Explains how checking the approved list can prevent an unlisted installation
+          regardless of signatures and how repeating signature scans can detect known
+          malware installed after the previous scan despite that policy.
+    no_earn_rules:
+      - id: pair-controls-miss
+        text: >-
+          Lists two controls without explaining their separate roles in this sequence, or
+          treats the earlier scan as covering the later installation.
+    earn_examples:
+      - >-
+        Checking the list would stop unlisted build 7 before installation. Since it arrived
+        after the scheduled scan, a later scan could still find a known malware pattern if
+        the installer bypassed approval.
+    no_earn_examples:
+      - >-
+        The morning scan cleared the build before the artist installed it, so checking the
+        studio list would add nothing.
+    notes: >-
+      Allow equivalent reasoning about the gap between scans. The log gives no result for a
+      scan of build 7. A later match is possible.
+    fingerprint: {task_shape: explain, concept: approval-plus-scanning, evidence_kind: policy-clause, direction: remedy}
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine which missing file permission caused the launch failure. Support your
+          conclusion with the launch account in S1 and the relevant permission bits in S2.
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 3}
+      - {source: S2, row: 1}
+    model_response:
+      - type: paragraph
+        text: >-
+          Direct launch requires execute permission for celops (S1 row 3). That account owns
+          the script, and the first triplet rw- in S2 row 1 gives it read and write but
+          lacks x.
+    earn_rules:
+      - id: diagnose-launch
+        points: 1
+        text: >-
+          Uses celops as the launch account and file owner to show that the owner triplet
+          rw- lacks the execute permission needed for direct launch.
+    no_earn_rules:
+      - id: diagnose-launch-miss
+        text: >-
+          Names a missing bit without linking it to the launch account and owner triplet, or
+          uses the group or others bits for celops.
+    earn_examples:
+      - >-
+        The job runs as celops, the owner. The dash after rw in the owner field means that
+        account cannot execute the script directly.
+    no_earn_examples:
+      - >-
+        The group needs execute access because the middle triplet is r--.
+    notes: >-
+      A correct reading of the owner bits in words is sufficient. No command is required.
+    fingerprint: {task_shape: justify, concept: missing-script-right, evidence_kind: permission-bits, direction: inverse}
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: ii
+    verb: Write
+    prompt:
+      - type: paragraph
+        text: >-
+          Write one chmod command to meet the launch requirement in S1 from the directory in
+          S2. Change only the permission needed for the launch.
+    points: 1
+    skill: 2.D
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 3}
+      - {source: S2, row: 1}
+    model_response:
+      - type: code
+        text: "chmod u+x render.sh"
+    earn_rules:
+      - id: enable-launch
+        points: 1
+        text: >-
+          Writes one valid chmod command for ./render.sh that grants execute to the owner
+          alone and leaves all other permissions unchanged.
+    no_earn_rules:
+      - id: enable-launch-miss
+        text: >-
+          Changes another file, omits the needed right or changes any other permission.
+    earn_examples:
+      - "chmod 740 render.sh"
+    no_earn_examples:
+      - "chmod 750 render.sh"
+    notes: >-
+      Accept symbolic or numeric equivalents that yield 740 on the listed file, including a
+      target written as ./render.sh. Mode 750 would also grant group execute.
+    fingerprint: {task_shape: construct, concept: grant-owner-execute, evidence_kind: cross-source-match, direction: remedy}
+    verification:
+      kind: computed
+      hook: frq.chmod-result
+      criterion: enable-launch
+      source: S2
+      file: render.sh
+      command: chmod u+x render.sh
+      expect: "740"
+
+  - part: D
+    sub: iii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe what a member of riglead who does not own the script can do with it in
+          S2. Compare that access with the access after any change confined to the first
+          permission triplet.
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S2, row: 1}
+    model_response:
+      - type: paragraph
+        text: >-
+          The middle triplet in S2 row 1 is r--. A nonowner in riglead can read the script
+          but cannot edit or directly execute it. Changing just the first triplet leaves
+          those group rights unchanged.
+    earn_rules:
+      - id: compare-group
+        points: 1
+        text: >-
+          Describes the nonowner group member’s read-only access both before and after a
+          change confined to the owner triplet.
+    no_earn_rules:
+      - id: compare-group-miss
+        text: >-
+          Reports only that access stays the same without describing it, or transfers the
+          owner’s change to the group.
+    earn_examples:
+      - >-
+        The group keeps r--, so its members still have read access only.
+    no_earn_examples:
+      - >-
+        The group can edit the script because there is a w in the first triplet.
+    notes: >-
+      Score the comparison for the stated change to the first triplet regardless of the
+      command the student wrote elsewhere.
+    fingerprint: {task_shape: compare, concept: unchanged-group-rights, evidence_kind: permission-bits, direction: consequence}
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: i
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: >-
+          Identify the setting in rule 1 of S5 that made it miss the legacy export attempt.
+          Cite the S6 entry that shows the mismatch and identify the rule that decided that
+          attempt.
+    points: 1
+    skill: 2.C
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S5, row: 1}
+      - {source: S5, row: 2}
+      - {source: S5, row: 3}
+      - {source: S5, row: 4}
+      - {source: S6, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          S5 rule 1 is inbound. S6 row 2 shows an outbound TCP request on port 4700. It
+          skips the inbound denial and is allowed by S5 rule 4.
+    earn_rules:
+      - id: trace-miss
+        points: 1
+        text: >-
+          Identifies the inbound setting on rule 1 as the mismatch with the outbound request
+          in S6 row 2 and traces that request to rule 4.
+    no_earn_rules:
+      - id: wrong-rule-or-field
+        text: >-
+          Names an allow rule alone, attributes the miss to the port or protocol, or cites
+          only the blocked connection.
+    earn_examples:
+      - >-
+        S6 row 2 has OUT filled. Rule 1 checks the opposite direction, so rule 4 handles
+        this TCP request on port 4700.
+    no_earn_examples:
+      - >-
+        The firewall missed the export because rule 4 is ahead of rule 1.
+    notes: >-
+      Accept a unique reference to the log entry by time. Identifying the mismatch and
+      deciding rule is enough without a proposed fix.
+    fingerprint: {task_shape: trace, concept: reversed-filter-direction, evidence_kind: log-line, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: ii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: >-
+          Explain how enforcing the legacy export restriction in S1 would reduce the risk to
+          the drawings. Use the relevant decision in S6 and state what that decision
+          establishes about possible data loss.
+    points: 1
+    skill: 2.A
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S1, row: 4}
+      - {source: S6, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          The firewall allowed a connection to the old export service on TCP port 4700 (S6
+          row 2). Blocking that route as required by S1 row 4 would stop unreleased drawings
+          from leaving through it. The decision alone cannot show whether any drawing was
+          sent.
+    earn_rules:
+      - id: limit-export
+        points: 1
+        text: >-
+          Connects the allowed legacy connection to a possible path for losing drawings,
+          explains how blocking that path reduces exposure and distinguishes permission to
+          connect from proof of a transfer.
+    no_earn_rules:
+      - id: limit-export-miss
+        text: >-
+          Treats a firewall allowance as proof that artwork left, or gives no reason why
+          blocking this service would protect the drawings.
+    earn_examples:
+      - >-
+        S6 row 2 leaves the old export route open. Denying those requests would keep
+        drawings from leaving through that service. Whether anyone actually sent a drawing
+        remains unknown.
+    no_earn_examples:
+      - >-
+        The allow entry proves someone sent the originals to the destination.
+    notes: >-
+      Accept any clear statement of what the log can establish. No claim about other routes
+      or who initiated the request is needed.
+    fingerprint: {task_shape: explain, concept: export-limiting-effect, evidence_kind: event-sequence, direction: consequence}
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: iii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: >-
+          Describe the Protocol setting for a new rule at the top of S5 to block legacy
+          exports. A technician proposes ALL. Account for both services that share the
+          same port in S1 when you select the setting.
+    points: 1
+    skill: 2.D
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S1, row: 4}
+      - {source: S1, row: 5}
+      - {source: S5, row: 1}
+      - {source: S5, row: 2}
+    model_response:
+      - type: paragraph
+        text: >-
+          Enter TCP alone in the new deny rule. The legacy service uses TCP (S1 row 4).
+          ALL would also block the UDP status updates required by S1 row 5 before they
+          could reach the allow rule in S5 row 2.
+    earn_rules:
+      - id: record-protocol
+        points: 1
+        text: >-
+          Specifies TCP alone for the deny rule on port 4700 to restrict legacy exports
+          while keeping the required UDP status traffic available.
+    no_earn_rules:
+      - id: record-protocol-miss
+        text: >-
+          Chooses ALL or UDP for the restriction, or fails to account for one of the two
+          services.
+    earn_examples:
+      - >-
+        Use TCP for the export block. Extending it to UDP would also cut off required
+        status messages on port 4700.
+    no_earn_examples:
+      - >-
+        Use ALL because both services use the same port.
+    notes: >-
+      Score only the protocol choice and its scope. No direction diagnosis or firewall
+      command is required.
+    fingerprint: {task_shape: document, concept: outbound-protocol-constraint, evidence_kind: config-setting, direction: remedy}
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: iv
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: >-
+          Determine whether the firewall allows the render queue connection in S1 and
+          whether enforcing just the legacy export restriction would change that result.
+          Cite the deciding rule in S5 and matching entry in S6, and give the field that
+          distinguishes the two services.
+    points: 1
+    skill: 2.C
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S1, row: 4}
+      - {source: S1, row: 6}
+      - {source: S5, row: 1}
+      - {source: S5, row: 2}
+      - {source: S5, row: 3}
+      - {source: S6, row: 4}
+    model_response:
+      - type: paragraph
+        text: >-
+          S1 row 6 specifies TCP port 4740. S5 rule 3 allows that connection, as S6 row 4
+          confirms. It will still pass because the export restriction in S1 row 4 applies to
+          destination port 4700.
+    earn_rules:
+      - id: preserve-render
+        points: 1
+        text: >-
+          Determines that S5 rule 3 allows the render connection in S6 row 4 and that it
+          remains allowed because its destination port is 4740 while the export restriction
+          covers 4700.
+    no_earn_rules:
+      - id: preserve-render-miss
+        text: >-
+          Omits the matching rule or log entry, or predicts that both services will be
+          blocked because they share a protocol.
+    earn_examples:
+      - >-
+        Rule 3 permits the submission in S6 row 4. It still passes because the export block
+        covers port 4700 and the queue uses 4740.
+    no_earn_examples:
+      - >-
+        Rule 3 allows the submission in S6 row 4 now, but blocking the legacy service will
+        block it too because both use TCP.
+    notes: >-
+      Accept references by unique rule fields and log time. Evaluate this case under the
+      stated policy even if the student proposed a broader change elsewhere.
+    fingerprint: {task_shape: apply-rule, concept: unaffected-render-traffic, evidence_kind: table-row, direction: consequence}
+    verification:
+      kind: computed
+      hook: frq.firewall-verdict
+      criterion: preserve-render
+      source: S5
+      packet: Outbound TCP port 4740 from 10.53.8.14 to 10.53.8.61
+      expect: allow
+
+assessed_lo: [4.2.B, 4.3.A, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D]
+assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
