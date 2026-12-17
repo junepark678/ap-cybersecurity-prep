@@ -12,6 +12,7 @@ from apcy.verify.hooks import (  # noqa: F401
     figures,
     firewall,
     hashes,
+    host_policy,
     keys,
     logs,
     outages,

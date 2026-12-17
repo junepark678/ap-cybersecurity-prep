@@ -1,0 +1,25 @@
+id: example-q02
+number: 2
+verification: {kind: computed, hook: firewall.revoke-ftp}
+stimulus:
+  blocks:
+    - type: table
+      caption: Allowed traffic from bench-2
+      columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
+      rows:
+        - ["1", Allow, 192.0.2.19, 192.0.2.20, Outbound, "8443", TCP]
+        - ["2", Allow, 192.0.2.19, 192.0.2.21, Outbound, "2121", TCP]
+        - ["3", Allow, 192.0.2.19, 192.0.2.20, Outbound, "2121", TCP]
+stem:
+  - type: paragraph
+    text: >-
+      The workshop revokes FTP access to the server that also provides web access.
+      FTP requires TCP port 2121 and the web service uses TCP port 8443. Keep the other
+      connections working. Unlisted traffic is denied. Which change to the host firewall's
+      Allow actions best implements this policy?
+options:
+  A: [{type: paragraph, text: Deny outbound TCP port 2121 to 192.0.2.21.}]
+  B: [{type: paragraph, text: Deny outbound TCP on both ports to 192.0.2.20.}]
+  C: [{type: paragraph, text: Deny outbound TCP port 2121 to both destinations.}]
+  D: [{type: paragraph, text: Deny outbound TCP port 2121 to 192.0.2.20.}]
+key: D
