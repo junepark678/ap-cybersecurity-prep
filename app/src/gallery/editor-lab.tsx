@@ -6,7 +6,7 @@ import { ResponseEditor } from '../components';
 import { readCatalogue } from '../content/exam-catalogue';
 import { createExamDataLoader } from '../content/loader';
 import { ResponseView } from '../editor';
-import { createEngine, type Engine, type EngineState, type Snapshot } from '../engine';
+import { createEngine, type Engine, type EngineState } from '../engine';
 import { attachStorage, browserDependencies, createLocalStorage } from '../storage';
 import { commitResponseInput, createSaveStatusStore, useResponseEditor, useSaveStatus, type SaveStatusStore } from '../shell/hooks/response-editor';
 import { t } from '../text/catalogue';
@@ -76,11 +76,18 @@ async function start(root: HTMLElement) {
   const pack = await createExamDataLoader().questions(entry);
   const engine = createEngine(browserDependencies(id => (id === pack.exam ? pack : undefined)));
   const status = createSaveStatusStore();
+  // Read pending DOM edits before the storage binding observes a deadline or flushes.
+  document.addEventListener('visibilitychange', commitResponseInput);
+  window.addEventListener('pagehide', commitResponseInput);
+  window.addEventListener('pageshow', commitResponseInput);
+  window.addEventListener('blur', commitResponseInput);
   const storage = attachStorage(engine, createLocalStorage(), status.report);
 
-  const resumable = storage.list().map(id => storage.read(id) as Snapshot | null)
-    .find(snapshot => snapshot?.attempt?.examId === pack.exam && snapshot.phase.kind !== 'finished');
-  if (!resumable || !engine.restore(resumable).ok) {
+  const resumable = storage.list().find(id => {
+    const saved = storage.read(id);
+    return saved?.attempt.examId === pack.exam && saved.phase.kind !== 'finished';
+  });
+  if (!resumable || !storage.resume(resumable).ok) {
     for (const command of [
       { type: 'openSetup', examId: pack.exam },
       { type: 'startAttempt', studentName: 'Lab', options: { timing: 'standard', allowEarlyEnd: true, breakMinutes: 10, clockOnExit: 'runs' } },
@@ -92,13 +99,12 @@ async function start(root: HTMLElement) {
   }
 
   // The shell's ticker and lifecycle flushes (ADR 0001 sections 5 and 6), with editor input committed first.
-  const tick = () => { commitResponseInput(); engine.dispatch({ type: 'tick' }); };
+  const tick = () => {
+    if (engine.getState().readOnly) return;
+    commitResponseInput();
+    engine.dispatch({ type: 'tick' });
+  };
   setInterval(tick, 250);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { commitResponseInput(); storage.visibilityLost(); } else tick();
-  });
-  addEventListener('pagehide', () => { commitResponseInput(); storage.flush(); });
-  addEventListener('pageshow', tick);
   render(<Lab engine={engine} storage={storage} status={status} />, root);
 }
 

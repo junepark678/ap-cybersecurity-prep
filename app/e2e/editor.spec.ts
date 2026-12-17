@@ -57,7 +57,7 @@ function storedRecord(page: Page): Promise<{ phase: { kind: string }; attempt: {
   return page.evaluate(() => {
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)!;
-      if (key.startsWith('apcy:v1:attempt:')) return JSON.parse(localStorage.getItem(key)!);
+      if (key.startsWith('apcy:v1:attempt:')) return JSON.parse(localStorage.getItem(key)!).snapshot;
     }
     throw new Error('no attempt record');
   });
