@@ -46,6 +46,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
+| `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
@@ -140,6 +141,12 @@ assert addr.AddressSpec.parse("198.51.100.0 - 63").contains("198.51.100.63")
 ```
 
 ### logs
+
+For `logs.unrecognized-device-pair`, caption one log `Failed sign-ins for Sam Chen` and use this stem format, substituting the person's name and device IDs. “She recognizes” and “He recognizes” also work.
+
+> The times and number of failures are typical for Sam Chen. They recognize desk and lab-2 but no other devices. Which two attempts warrant investigation for possible password guessing?
+
+Print four uniquely numbered rows like `Mar 01 09:15:00 south login: Failed password for sam device=desk` for one host and account. Use lowercase IDs and show each recognized device once. The two remaining attempts must fall on different dates and can use the same unfamiliar ID or two different ones. Print one morning (06:00–11:59) and one afternoon (12:00–17:59) on each of two dates. Give each combination once, for example `The afternoon of February 29 and the morning of March 1`. Use full or three-letter month names. The order of the dates, rows and options does not matter. Extra conditions are unsupported.
 
 The families of the calibration profile (`arp_log`, `web_log_compact`, `web_log_combined`, `system_log`, `auth_log`, `firewall_log`) parse into rows; `count_matching` takes a pattern and an inclusive time window; `group_by` counts rows per source address or account. A block's own row number `n` is kept; a printed `7 - ` prefix is accepted too. Web timestamps keep their `+hhmm` offset (a time-of-day window compares the printed clock; a datetime window must carry an offset too), a combined row's quoted request may be anything quoted including `"-"`, addresses are normalised (a malformed one or one with leading zeros is an error) and a firewall port above 65535 is an error. Syslog rows print no year: parse them with `year=2026` before using a datetime window, or the comparison is refused. An account is read from an auth row in a known message shape (`Failed password for [invalid user] x`, `Invalid user x`, `session opened for user x`, `user=x`, sudo's `x : ... COMMAND=`), never from just any word after `for`.
 
