@@ -50,6 +50,11 @@ export interface ExamFrameProps {
   /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
   modalOpen?: boolean;
+  /**
+   * The annotation sheet is open (B2.4): it covers the whole footer (UI-ANN-17), so the footer leaves the Tab order
+   * and the pointer path while it is. The content band ends at the top of the sheet.
+   */
+  sheetOpen?: boolean;
 }
 
 /**
@@ -62,9 +67,9 @@ export interface ExamFrameProps {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false, sheetOpen = false }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
-  // Inert removes the dimmed bands from focus and accessibility navigation.
+  // Inert removes the dimmed or covered bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
   const blocked = (inactive: boolean) => ({
     'aria-hidden': inactive || undefined,
@@ -74,8 +79,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       event.stopPropagation();
     } : undefined,
   });
-  const dimmed = blocked(directionsOpen || modalOpen);
-  return <div class="ExamFrame" data-section={model.section}>
+  return <div class={sheetOpen ? 'ExamFrame ExamFrame--sheet' : 'ExamFrame'} data-section={model.section}>
     {onDismissWindowNotice && <div {...blocked(modalOpen)} class="ExamFrame__notice">
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
@@ -94,8 +98,9 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
-          <span class="ExamFrame__tool ExamFrame__tool--annotate">
-            <ToolButton icon="pencil" muted={annotateMuted} onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
+          {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
+          <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
+            <ToolButton icon="pencil" muted={annotateMuted} expanded={sheetOpen} aria-haspopup="dialog" onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
           </span>
           <span class="ExamFrame__tool ExamFrame__tool--more">
             <PopoverAnchor>
@@ -108,10 +113,10 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main {...dimmed} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
+    <main {...blocked(directionsOpen || modalOpen)} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent}>{children}</main>
 
-    <footer {...dimmed} class="ExamFrame__footer" aria-label={text.examFooter}>
+    <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter}>
       <Separator placement="band" />
       <div class="ExamFrame__foot">
         <div class="ExamFrame__zone ExamFrame__zone--left">

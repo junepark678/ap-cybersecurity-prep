@@ -14,6 +14,8 @@
   .ToolButton__label::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: var(--tool-underline); background: transparent; }
   .ToolButton--open .ToolButton__label::after { background: var(--colour-ink); }
   .ToolButton--muted { color: var(--colour-tool-muted); }
+  .ToolButton--muted:is(:hover, .is-hover) { color: var(--colour-tool-muted-hover); }
+  .ToolButton--muted:is(:active, .is-pressed) { color: var(--colour-tool-muted-pressed); }
 
   /* UI-FOCUS-05 and DEC-11 "plain icon button": #eeeeee on hover, #e0e0e0 pressed. */
   .ToolButton:not([aria-disabled]):hover, .ToolButton.is-hover { background: var(--colour-hover); }

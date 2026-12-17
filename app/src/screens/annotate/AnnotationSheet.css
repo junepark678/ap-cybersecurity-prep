@@ -1,0 +1,102 @@
+@layer screens {
+  /*
+   * The annotation sheet (#85). UI-ANN-02: 300 px, full width, anchored to the bottom of the frame; UI-ANN-17: over the
+   * footer, with no scrim. Inside the frame it sits at the bottom of the frame body, which is the window bottom down
+   * to the 960 x 540 floor; below the floor the whole frame scrolls (ADR 0001 section 13) and the sheet with it.
+   */
+  .AnnotationSheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: flex; flex-direction: column; height: var(--sheet-height);
+    background: var(--colour-sheet-body); color: var(--colour-ink); font-family: var(--font-ui);
+  }
+
+  /* UI-ANN-03, UI-ANN-04, UI-ANN-06, UI-ANN-21: a 44 px dark bar; lead-in and quote at the left, CLOSE at the right. */
+  .AnnotationSheet__title {
+    flex: none; display: flex; align-items: center; gap: 24px; height: var(--sheet-title);
+    padding: 0 16px 0 var(--sheet-inset); background: var(--colour-sheet-title); color: var(--colour-page);
+  }
+  .AnnotationSheet__heading {
+    flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font-size: var(--type-reading); font-weight: var(--weight-regular); line-height: 20px;
+  }
+  .AnnotationSheet__lead { font-weight: var(--weight-bold); }
+  .AnnotationSheet__close {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; border-radius: var(--focus-radius);
+    color: var(--colour-page); font-size: var(--type-control); font-weight: var(--weight-bold); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .AnnotationSheet__closeIcon { width: 12px; height: 12px; }
+  .AnnotationSheet__close:hover { background: var(--tint-light-hover); }
+  .AnnotationSheet__close:active { background: var(--tint-light-pressed); }
+  .AnnotationSheet__close:focus-visible { outline-color: var(--colour-page); outline-offset: -2px; }
+
+  /* UI-ANN-05, UI-ANN-07, UI-ANN-11: the light body; swatch row, notes box and actions share one left edge. */
+  .AnnotationSheet__body {
+    flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+    padding: 14px 16px 16px var(--sheet-inset); background: var(--colour-sheet-body);
+  }
+  .AnnotationSheet__styles { display: flex; align-items: center; gap: 28px; height: var(--swatch-size); }
+  .AnnotationSheet__control { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+  .AnnotationSheet__caption { font-size: var(--type-control); line-height: 20px; }
+
+  /* UI-ANN-25, DEC-48: a round swatch about 24 px across, the current colour in a thin dark ring. */
+  .AnnotationSheet__swatch {
+    flex: none; width: var(--swatch-size); height: var(--swatch-size); border: 1px solid var(--colour-ink); border-radius: 50%;
+    background: var(--colour-highlight-yellow);
+  }
+  .AnnotationSheet__swatch--yellow { background: var(--colour-highlight-yellow); }
+  .AnnotationSheet__swatch--blue { background: var(--colour-highlight-blue); }
+  .AnnotationSheet__swatch--pink { background: var(--colour-highlight-pink); }
+
+  /* DEC-48: the palette, a small white menu above the swatch (our own design). */
+  .AnnotationSheet__palette {
+    position: absolute; left: -8px; bottom: calc(100% + 8px); z-index: 1; display: flex; flex-direction: column; gap: 2px;
+    width: max-content; padding: 6px; border-radius: var(--radius-popup); background: var(--colour-page); box-shadow: var(--shadow-popup);
+  }
+  .AnnotationSheet__option {
+    display: flex; align-items: center; gap: 10px; min-width: 132px; height: 36px; padding: 0 10px; border-radius: var(--focus-radius);
+    font-size: var(--type-control);
+  }
+  .AnnotationSheet__option:hover { background: var(--colour-hover); }
+  .AnnotationSheet__option:active { background: var(--colour-pressed); }
+  .AnnotationSheet__option[aria-checked="true"] { font-weight: var(--weight-bold); }
+  .AnnotationSheet__chip { flex: none; width: 20px; height: 20px; border: 1px solid var(--colour-ink); border-radius: 50%; }
+
+  /* UI-ANN-26, DEC-49: a 24 px white square, thin dark border, our underline glyph; on: #006abd with a white glyph. */
+  .AnnotationSheet__underline {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: var(--swatch-size); height: var(--swatch-size); border: 1px solid var(--colour-ink); border-radius: 2px;
+    background: var(--colour-page); color: var(--colour-ink);
+  }
+  .AnnotationSheet__underline:hover { background: var(--colour-outline-hover); }
+  .AnnotationSheet__underline--on, .AnnotationSheet__underline--on:hover { border-color: var(--colour-accent); background: var(--colour-accent); color: var(--colour-page); }
+  .AnnotationSheet__glyph { width: 16px; height: 16px; }
+
+  /* UI-ANN-08: the notes box, 747 x 138 px border box with a 1 px border and no resize handle. */
+  .AnnotationSheet__notes {
+    flex: none; width: min(var(--notes-width), 100%); height: var(--notes-height); margin: 0; padding: 8px 10px;
+    border: 1px solid var(--colour-choice-border); border-radius: 0; resize: none;
+    background: var(--colour-page); font-family: var(--font-ui); font-size: var(--type-reading); line-height: 22px;
+  }
+
+  /* UI-ANN-09, UI-ANN-22, DEC-50: Save (left-aligned under the notes box), then bold Cancel, then the red Delete. */
+  .AnnotationSheet__actions { display: flex; align-items: center; gap: 16px; }
+  .AnnotationSheet__cancel .TextButton { font-weight: var(--weight-bold); }
+
+  /* End the scrollports at the sheet so native Tab and arrow-key focus scrolling sees the same area as the reader.
+     The footer stays in its grid row, covered and inert (UI-ANN-17). */
+  .ExamFrame--sheet .ExamFrame__content { margin-bottom: calc(var(--sheet-height) - var(--footer-height)); }
+  .ExamFrame--sheet :is(.ExamFrame__content, .SplitPanes__scroll) { scroll-padding-block: var(--focus-width); }
+
+  /*
+   * DEC-47: the hint under the header tools (our own design), 8 px below the header rule, its right edge level with
+   * the More tool's.
+   */
+  .AnnotateHint {
+    position: absolute; top: calc(var(--header-height) + var(--sep-thickness) + 8px); right: 30px; z-index: 11;
+    max-width: 320px; font-size: var(--type-control); line-height: 20px;
+  }
+  .AnnotateHint--shown {
+    padding: 8px 12px; border: 1px solid var(--colour-ink); border-radius: var(--radius-popup);
+    background: var(--colour-page); box-shadow: var(--shadow-popup);
+  }
+}
