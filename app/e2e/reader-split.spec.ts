@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, measure, pressCode, type Box, type Modifier } from './harness.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { platformOf } from '../src/shell/keys.ts';
-import { shortcutPlatform } from '../src/screens/frame/directions.ts';
+import { pagePlatform } from './support/keys.ts';
 import { text } from '../src/text/catalogue.ts';
 
 /**
@@ -389,7 +389,7 @@ test.describe('line reader over the split panes (DEC-53, #79)', () => {
       await prefix(page);
       await pressCode(page, 'KeyL', [modifier]);
       await expect(v.masks, 'a chord as the second key is consumed, not run').toHaveCount(1);
-      const mac = shortcutPlatform(await page.evaluate(() => navigator.platform)) === 'mac';
+      const mac = await pagePlatform(page) === 'mac';
       const directionsChord: Modifier[] = mac ? ['Meta', 'Control', 'Shift'] : ['Control', 'Alt', 'Shift'];
       await prefix(page);
       await pressCode(page, 'KeyD', directionsChord);

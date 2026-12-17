@@ -9,7 +9,7 @@ import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
 import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } from '../screens/frame';
 import { UnscheduledBreak, beneathBreak, useMoreTools } from '../screens/more';
-import { ExamFrame, formatClock, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
+import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
 import { SetupScreen } from '../screens/setup';
@@ -18,42 +18,13 @@ import { t, text } from '../text/catalogue';
 import { App } from './app';
 import { AnnotationViewContext, EngineContext, useDispatch, useEngine, useEngineState } from './hooks';
 import { useShortcuts } from './keys';
-import { lineReaderShortcut, lineReaderShown } from './reader';
+import { lineReaderShown } from './reader';
+import { sittingShortcuts } from './sitting-keys';
 import { createWindowSession, type AttemptIdentity, type WindowSession } from './session';
 import { startTicker } from './ticker';
 
 /** Home's countdowns move once a second; the engine's own 250 ms ticker drives the sitting. */
 const HOME_TICK_MS = 1000;
-
-/**
- * The timer shortcut (UI-KEY-05, UI-TIMER-22) while a framed screen is drawn: the engine decides what it does from
- * the current timer, read at the moment of the press. It never acts behind a modal dialog (DEC-64) and works with
- * focus anywhere on the page, a typing field included, which keeps its focus (DEC-24). The dispatcher of B2.6 may
- * take this over together with the Control+comma fallback.
- */
-function useTimerShortcut(engine: Engine, questions: QuestionPackage, active: boolean) {
-  useEffect(() => {
-    if (!active) return undefined;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || !isTimerShortcut(event)) return;
-      if (document.querySelector('[aria-modal="true"]')) return;
-      const timer = frameModel(engine.getState(), questions)?.timer;
-      if (!timer) return;
-      event.preventDefault();
-      const command = shortcutCommand(timer);
-      // Use the same focus hand-off as keyboard activation of Close.
-      const focused = document.activeElement;
-      if (command?.type === 'dismissFiveMinuteNotice' && focused instanceof HTMLButtonElement &&
-          focused.closest('.Timer__notice')) {
-        focused.click();
-        return;
-      }
-      if (command) engine.dispatch(command);
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [engine, questions, active]);
-}
 
 /**
  * The time-up hand-off (UI-TIMER-20): when the engine ends a framed section by its clock, the frame that was showing
@@ -93,8 +64,10 @@ function useEarlyEnd(available: boolean) {
  * (#91). Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
  *
  * The line reader (#88) dims the content band, which is the single column's one reading pane; a split question's
- * panes are dimmed by the split layout instead, so the band's own mask is off there. Its shortcut is registered with
- * the shell's key dispatcher.
+ * panes are dimmed by the split layout instead, so the band's own mask is off there.
+ *
+ * Every shell action of the keymap (#87) is registered with the shell's key dispatcher here, each reaching the same
+ * callback or command as its control on screen (`sitting-keys.ts`).
  */
 type SittingSession = Pick<WindowSession, 'takeRestoreWarning' | 'recoveryFiles' | 'continueHere'>;
 export function SittingScreen({ questions, session }: { questions: QuestionPackage; session: SittingSession }) {
@@ -115,12 +88,15 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   // DEC-14: Directions (button or chord) discards an open draft. The covered footer cannot host a navigator.
   const annotate = useAnnotateTool({ resetKey: readOnly ? null : place });
   const directions = useDirections(readOnly || onBreak ? null : model?.section ?? null, () => { annotate.close(); more.close(); });
-  const menu = useNavigatorState(Boolean(model?.position) && !readOnly && !directions.open && !annotate.open);
+  const menuAvailable = Boolean(model?.position) && !readOnly && !directions.open && !annotate.open;
+  const menu = useNavigatorState(menuAvailable);
   const more = useMoreTools({ onOpen: () => { directions.close(); menu.close(); annotate.close(); } });
   // A review cell disappears on activation. Focus the newly mounted position
   // button so keyboard users hear the destination and can reopen the grid.
   const returningFromReview = useRef(false);
+  const pill = useRef<HTMLButtonElement | null>(null);
   const questionButton = (button: HTMLButtonElement | null) => {
+    pill.current = button;
     if (button && returningFromReview.current) {
       returningFromReview.current = false;
       button.focus();
@@ -129,14 +105,34 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
   const content = useRef<HTMLElement>(null);
   const lineReader = useEngineState(state => lineReaderShown(beneathBreak(state)));
   const reader = useLineReader(content, lineReader && !split);
-  const shortcuts = useMemo(() => [lineReaderShortcut(engine)], [engine]);
+  const onAnnotate = () => { more.close(); if (annotate.activate()) directions.close(); };
+  const live = useRef({ framed: false, directions, menuAvailable, menu, annotate, ending, more, onAnnotate });
+  live.current = { framed: !!model && !ended && !onBreak, directions, menuAvailable, menu, annotate, ending, more, onAnnotate };
+  const shortcuts = useMemo(() => sittingShortcuts({
+    engine, questions,
+    framed: () => live.current.framed,
+    directionsOpen: () => live.current.directions.open,
+    sheetOpen: () => live.current.annotate.open,
+    toggleDirections: () => live.current.directions.toggle(),
+    menuAvailable: () => live.current.menuAvailable,
+    toggleMenu: () => {
+      const { menu: current, more: tools } = live.current;
+      // Closing with focus inside the popup hands focus back to the pill, as Close and Escape do (DEC-43).
+      const inside = !!document.activeElement?.closest('.Navigator__popover');
+      if (!current.open) tools.close();
+      current.toggle();
+      if (current.open && inside) pill.current?.focus({ preventScroll: true });
+    },
+    annotate: () => live.current.onAnnotate(),
+    endSection: () => live.current.ending.show(),
+    showMore: view => live.current.more.show(view),
+  }), [engine, questions]);
   useShortcuts(shortcuts, place);
   // Mount the live region empty before inserting a warning the resume itself made due (DEC-24).
   const [deferWarning, setDeferWarning] = useState(() => session.takeRestoreWarning());
   useEffect(() => { if (deferWarning) setDeferWarning(false); }, [deferWarning]);
   const visible = deferWarning && model?.timer?.noticeOpen
     ? { ...model, timer: { ...model.timer, noticeOpen: false } } : model;
-  useTimerShortcut(engine, questions, !!model && !ended && !readOnly && !onBreak);
   const onCommand = (command: Command) => { dispatch(command); };
   const notice = <ReadOnlyNotice readOnly={readOnly} transitioning={!!ended}
     copies={readOnly ? session.recoveryFiles() : []}
@@ -158,7 +154,7 @@ export function SittingScreen({ questions, session }: { questions: QuestionPacka
       sheetOpen={annotate.open}
       controls={{ questionButton, navigatorOpen: menu.open, onNavigator: () => { more.close(); menu.toggle(); }, directionsOpen: directions.open, onDirections: directions.toggle,
         moreOpen: more.open, onMore: more.toggle, moreRef: more.moreRef,
-        onEndSection: ending.show, annotateMuted: annotate.open, onAnnotate: () => { more.close(); if (annotate.activate()) directions.close(); } }}
+        onEndSection: ending.show, annotateMuted: annotate.open, onAnnotate }}
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
       modalOpen={!!more.view || (ending.open && !directions.open)} overlay={<>{overlay}{annotate.overlay}</>}>

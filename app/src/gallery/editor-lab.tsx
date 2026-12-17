@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../styles/index.css';
 import './editor-lab.css';
 import { ResponseEditor } from '../components';
@@ -9,6 +9,9 @@ import { ResponseView } from '../editor';
 import { createEngine, type Engine, type EngineState } from '../engine';
 import { attachStorage, browserDependencies, createLocalStorage } from '../storage';
 import { commitResponseInput, createSaveStatusStore, useResponseEditor, useSaveStatus, type SaveStatusStore } from '../shell/hooks/response-editor';
+import { KEY_ACTIONS } from '../shell/hooks/keymap.generated';
+import { bindAction, useShortcuts } from '../shell/keys';
+import { actsFromFields } from '../shell/sitting-keys';
 import { t } from '../text/catalogue';
 import { labText } from '../text/editor-lab';
 
@@ -36,9 +39,23 @@ function Part({ engine, part, storage, status }: { engine: Engine; part: string;
 const clock = (seconds: number | null) => seconds === null ? labText.untimed :
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
+/**
+ * The shell's key dispatcher, as the sitting installs it (#87): the response boxes' Control + comma functions reach the
+ * focused box through it, and each app action, with the same rules for typing fields as on the sitting screen, only
+ * names itself in the status line, so the tests can see which keys a box keeps and which reach the app.
+ */
+function useLabShortcuts(onAction: (id: string) => void) {
+  const shortcuts = useMemo(() => KEY_ACTIONS.filter(action => action.owner === 'shell').map(action => bindAction(action.id, {
+    inEditable: actsFromFields(action.id), available: () => true, run: () => onAction(action.id),
+  })), [onAction]);
+  useShortcuts(shortcuts, 'lab');
+}
+
 function Lab({ engine, storage, status }: { engine: Engine; storage: Storage; status: SaveStatusStore }) {
   const state = useEngine(engine);
   const saveStatus = useSaveStatus(status);
+  const [lastShortcut, setLastShortcut] = useState<string | null>(null);
+  useLabShortcuts(setLastShortcut);
   const parts = Object.keys(state.attempt?.responses ?? {}).sort();
   return <main class="Lab">
     <header class="Lab__masthead">
@@ -49,6 +66,7 @@ function Lab({ engine, storage, status }: { engine: Engine; storage: Storage; st
         <div><dt>{labText.phase}</dt><dd id="lab-phase">{state.phase.kind}</dd></div>
         <div><dt>{labText.timeLeft}</dt><dd id="lab-time-left">{clock(state.attempt?.sections.II.remainingSeconds ?? null)}</dd></div>
         <div><dt>{labText.saveStatus}</dt><dd id="lab-save-status">{saveStatus ?? labText.none}</dd></div>
+        <div><dt>{labText.lastShortcut}</dt><dd id="lab-shortcut">{lastShortcut ?? labText.none}</dd></div>
       </dl>
     </header>
     <div class="Lab__body">

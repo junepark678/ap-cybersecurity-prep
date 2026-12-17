@@ -67,12 +67,16 @@ function chords(platform: Platform) {
   return { display, keys };
 }
 
-/** DEC-64: Control+comma, then one unmodified key, by physical code. */
-const FALLBACK: Record<string, EditorFunction | 'toolbar'> = {
-  KeyR: 'bold', KeyI: 'italic', KeyU: 'underline', KeyP: 'superscript', KeyS: 'subscript', KeyZ: 'undo', KeyY: 'redo',
-  KeyJ: 'symbols', KeyK: 'toolbar', KeyA: 'cut', KeyC: 'copy', KeyW: 'paste'
-};
-const MODIFIER_CODES = /^(Shift|Control|Alt|Meta|OS|CapsLock|Fn)/;
+/**
+ * DEC-64: the shell's key dispatcher reads Control + comma and its second key (#87). When the second key names an
+ * editor function, it sends this event, with the function's name as `detail`, to the editor that holds focus: the
+ * nearest element carrying `EDITOR_SCOPE_ATTRIBUTE`. The editor never reads the prefix itself, so one sequence has
+ * one reader wherever focus is.
+ */
+export const EDITOR_COMMAND_EVENT = 'apcy-editor-command';
+export const EDITOR_SCOPE_ATTRIBUTE = 'data-editor-scope';
+/** The functions a command event may name: every toolbar function the fallbacks reach, and moving to the toolbar. */
+const COMMANDS = new Set<string>([...EDITOR_FUNCTIONS, 'toolbar']);
 
 type Notice = { kind: 'limit' } | { kind: 'clipboard'; fn: ClipboardFunction } | null;
 
@@ -92,7 +96,6 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
   const toolbar = useRef<HTMLDivElement>(null);
   const symbolsButton = useRef<HTMLButtonElement>(null);
   const handle = useRef<EditorHandle | null>(null);
-  const armed = useRef(false);
   const [status, setStatus] = useState<ReturnType<EditorHandle['status']> | null>(null);
   const [picker, setPicker] = useState<{ left: number; top: number } | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -160,24 +163,18 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     editor.run(fn);
   }
 
-  const onKeyDownCapture = (event: KeyboardEvent) => {
-    if (event.isComposing || event.getModifierState?.('AltGraph')) return;
-    if (armed.current) {
-      if (MODIFIER_CODES.test(event.code)) return;
-      armed.current = false;
-      event.preventDefault();
-      event.stopPropagation();
-      const fn = FALLBACK[event.code];
-      const plain = !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey;
-      if (fn && plain) void perform(fn);
-      return;
-    }
-    if (event.code === 'Comma' && event.ctrlKey && !event.shiftKey && !event.altKey && !event.metaKey) {
-      armed.current = true;
-      event.preventDefault();
-      event.stopPropagation();
-    }
-  };
+  const latestPerform = useRef(perform);
+  latestPerform.current = perform;
+  useEffect(() => {
+    const element = root.current;
+    if (!element) return undefined;
+    const onCommand = (event: Event) => {
+      const fn = (event as CustomEvent<unknown>).detail;
+      if (typeof fn === 'string' && COMMANDS.has(fn)) void latestPerform.current(fn as EditorFunction | 'toolbar');
+    };
+    element.addEventListener(EDITOR_COMMAND_EVENT, onCommand);
+    return () => element.removeEventListener(EDITOR_COMMAND_EVENT, onCommand);
+  }, []);
 
   const editable = status?.editable ?? false;
   const states: Partial<Record<EditorFunction, ToolState>> = {};
@@ -201,8 +198,7 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     notice?.kind === 'clipboard' ? t('clipboardBlocked', { name: NAMES[notice.fn], chord: keys.display[notice.fn]! }) : '';
 
   return <div ref={root} class={classes('ResponseEditor', !editable && status && 'ResponseEditor--locked')} id={id}
-    onKeyDownCapture={onKeyDownCapture}
-    onFocusOut={event => { if (!root.current?.contains(event.relatedTarget as Node | null)) armed.current = false; }}>
+    {...{ [EDITOR_SCOPE_ATTRIBUTE]: '' }}>
     <div class="ResponseEditor__head">
       <span class="ResponseEditor__label" id={ids.label}>{label}</span>
       <p class="ResponseEditor__caption" id={ids.caption} data-state={captionState} aria-live="polite">

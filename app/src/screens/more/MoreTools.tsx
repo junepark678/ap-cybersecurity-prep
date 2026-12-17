@@ -1,14 +1,17 @@
 import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Checkbox, Dialog, Menu, Pill, type MenuItem } from '../../components';
-import { text } from '../../text/catalogue';
+import { t, text } from '../../text/catalogue';
 import { useDispatch, useEngineState } from '../../shell/hooks';
-import { SHORTCUTS, platformOf } from './keymap';
+import { SHORTCUTS, TAKEN, platformOf, takenFallback } from './keymap';
 import { FONT_NOTICES, PACKAGE_NOTICES } from './licences';
 import { screenOf } from './phase';
 import './More.css';
 
 /** The views the More rows open (UI-MORE-02): Help, Shortcuts and Assistive Technology, then two confirmations. */
+/** The dialogs' names for the shell's key dispatcher: their own shortcut closes them (DEC-17). */
+export const KEY_SCOPES = { help: 'help', shortcuts: 'shortcuts' } as const;
+
 export type MoreView = 'help' | 'shortcuts' | 'assistive' | 'unscheduledBreak' | 'exit';
 
 export interface MoreTools {
@@ -19,6 +22,11 @@ export interface MoreTools {
   toggle(): void;
   /** Closes the menu and any view without acting, for the shell to call when another panel opens (DEC-14). */
   close(): void;
+  /**
+   * Help or Shortcuts by their shortcut (UI-KEY-13, DEC-17): opens the view over whatever is showing, or closes it when
+   * that same view is open. The view returns focus to the control that had it, and the selection is kept.
+   */
+  show(view: 'help' | 'shortcuts'): void;
   /** The More button, which every dismissal returns focus to (DEC-16, DEC-17, DEC-27, DEC-28). */
   moreRef: RefObject<HTMLButtonElement | null>;
   /** The frame's More menu slot. */
@@ -127,8 +135,8 @@ export function useMoreTools({ onOpen }: { onOpen?: () => void } = {}): MoreTool
   </div> : null;
 
   let overlay: ComponentChildren = null;
-  if (view === 'help') overlay = <Dialog scrollable class="MoreView" title={text.helpTitle} closeLabel={text.close} onClose={closeView}><HelpBody /></Dialog>;
-  else if (view === 'shortcuts') overlay = <Dialog scrollable class="MoreView" title={text.shortcutsTitle} closeLabel={text.close} onClose={closeView}><ShortcutsBody /></Dialog>;
+  if (view === 'help') overlay = <Dialog scrollable class="MoreView" keyScope={KEY_SCOPES.help} title={text.helpTitle} closeLabel={text.close} onClose={closeView}><HelpBody /></Dialog>;
+  else if (view === 'shortcuts') overlay = <Dialog scrollable class="MoreView" keyScope={KEY_SCOPES.shortcuts} title={text.shortcutsTitle} closeLabel={text.close} onClose={closeView}><ShortcutsBody /></Dialog>;
   else if (view === 'assistive') overlay = <Dialog class="MoreView" title={text.assistiveTitle} closeLabel={text.close} onClose={closeView}>
     <AssistiveBody lineReader={lineReader} onLineReader={value => { dispatch({ type: 'setPref', key: 'lineReader', value }); }} />
   </Dialog>;
@@ -145,6 +153,15 @@ export function useMoreTools({ onOpen }: { onOpen?: () => void } = {}): MoreTool
     open, view, moreRef, menu, overlay,
     toggle: () => { if (!open) { onOpen?.(); setView(null); } setOpen(!open); },
     close: () => { setOpen(false); setView(null); },
+    show: (next) => {
+      if (view === next) { closeView(); return; }
+      onOpen?.();
+      // The selection the student had stays theirs (DEC-17), as when More was pressed.
+      const selection = document.getSelection();
+      savedRange.current = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0).cloneRange() : null;
+      setOpen(false);
+      setView(next);
+    },
   };
 }
 
@@ -192,19 +209,37 @@ function HelpBody() {
   </div>;
 }
 
-/** The keymap for the system in use, each action with its primary chord and its Control + comma fallback (DEC-64). */
+/** The column the page's platform reads: the user agent's own report first, as the key dispatcher reads it. */
+function shortcutColumn(): 'mac' | 'windows' {
+  if (typeof navigator === 'undefined') return 'windows';
+  const reported = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
+  return platformOf(reported || navigator.platform || navigator.userAgent);
+}
+
+/**
+ * The keymap for the system in use, each action with its primary chord and its Control + comma fallback (DEC-64),
+ * then the chords a system may keep from every app with the way round each (ADR 0002 section 5). Both lists are the
+ * generated keymap's, so they match what the dispatcher binds.
+ */
 function ShortcutsBody() {
-  const column = platformOf(typeof navigator === 'undefined' ? '' : navigator.platform || navigator.userAgent);
+  const column = shortcutColumn();
   return <div class="MoreShortcuts">
     <p>{text.shortcutsIntro}</p>
     <table>
       <thead><tr><th>{text.shortcutsAction}</th><th>{text.shortcutsKeys}</th><th>{text.shortcutsFallback}</th></tr></thead>
-      <tbody>{SHORTCUTS.map(row => <tr key={row.id} data-requirement={row.id}>
-        <th>{text[row.action]}</th>
+      <tbody>{SHORTCUTS.map(row => <tr key={row.requirement} data-requirement={row.requirement}>
+        <th>{text[row.label]}</th>
         <td><kbd>{row[column]}</kbd></td>
         <td>{row.fallback === null ? text.shortcutsNoFallback : <kbd>{row.fallback}</kbd>}</td>
       </tr>)}</tbody>
     </table>
+    <section class="MoreShortcuts__taken" aria-labelledby="more-shortcuts-taken">
+      <h3 id="more-shortcuts-taken">{text.shortcutsTakenHeading}</h3>
+      <p>{text.shortcutsTakenIntro}</p>
+      <ul>{TAKEN.map(item => <li key={`${item.system}-${item.chord}`} data-system={item.system} data-chord={item.chord}>
+        {t(item.note, { chord: item.chord, fallback: takenFallback(item, text.shortcutsOr) })}
+      </li>)}</ul>
+    </section>
   </div>;
 }
 

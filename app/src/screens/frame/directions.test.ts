@@ -7,7 +7,7 @@ const planText = (blocks: readonly ContentBlock[]) => joinText(planBlocks(blocks
 import { full, harness, mini } from '../../testing/session-support';
 import { FakeClock, practice } from '../../testing/session-fixtures';
 import { text } from '../../text/catalogue';
-import { defaultDirections, directionsScope, introModel, isDirectionsChord, sectionDirections, shortcutPlatform } from './directions';
+import { defaultDirections, directionsScope, introModel, sectionDirections } from './directions';
 import { DirectionsLead, SectionIntro } from './SectionIntro';
 
 type Json = Record<string, any>;
@@ -136,26 +136,6 @@ describe('Section II has no intro (R17, DEC-20, DEC-26)', () => {
     const lead = words(DirectionsLead({ exam: full.pack.exam, blocks: sectionDirections(full.pack, 'II') }));
     expect(lead).toContain('Placeholder directions for Section II. Read each source before you respond.');
     expect(lead).toContain(text.leadHint);
-  });
-});
-
-describe('the directions chord (UI-KEY-04, UI-HEAD-04)', () => {
-  const key = (init: Partial<KeyboardEvent> & { altGraph?: boolean }) => ({
-    code: 'KeyD', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false, isComposing: false,
-    getModifierState: (name: string) => name === 'AltGraph' && Boolean(init.altGraph), ...init,
-  });
-  it('is Ctrl+Alt+Shift+D on Windows and Linux and Cmd+Ctrl+Shift+D on macOS, with exact modifiers', () => {
-    expect(shortcutPlatform('Win32')).toBe('other');
-    expect(shortcutPlatform('Linux x86_64')).toBe('other');
-    expect(shortcutPlatform('MacIntel')).toBe('mac');
-    expect(isDirectionsChord(key({ ctrlKey: true, altKey: true, shiftKey: true }), 'other')).toBe(true);
-    expect(isDirectionsChord(key({ ctrlKey: true, metaKey: true, shiftKey: true }), 'mac')).toBe(true);
-    expect(isDirectionsChord(key({ ctrlKey: true, altKey: true, shiftKey: true }), 'mac')).toBe(false);
-    expect(isDirectionsChord(key({ ctrlKey: true, altKey: true }), 'other')).toBe(false);
-    expect(isDirectionsChord(key({ ctrlKey: true, altKey: true, shiftKey: true, metaKey: true }), 'other')).toBe(false);
-    expect(isDirectionsChord(key({ code: 'KeyF', ctrlKey: true, altKey: true, shiftKey: true }), 'other')).toBe(false);
-    expect(isDirectionsChord(key({ ctrlKey: true, altKey: true, shiftKey: true, isComposing: true }), 'other')).toBe(false);
-    expect(isDirectionsChord(key({ ctrlKey: true, altKey: true, shiftKey: true, altGraph: true }), 'other')).toBe(false);
   });
 });
 

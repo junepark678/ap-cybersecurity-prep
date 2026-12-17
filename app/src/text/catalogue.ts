@@ -335,8 +335,16 @@ export const text = {
   licenceRobotoMono: 'Roboto Mono typeface, SIL Open Font License 1.1',
   licenceNotoSansMath: 'Noto Sans Math typeface, SIL Open Font License 1.1',
 
-  // Shortcuts (UI-MORE-07, DEC-64): a static copy of the keymap until B2.6 supplies it.
+  // Shortcuts (UI-MORE-07, DEC-64): rendered from the generated keymap (#87), then the keys a system may keep
+  // (ADR 0002 section 5). {chord} is the chord as listed; {fallback} the key or keys pressed after Control + comma.
   shortcutsTitle: 'Keyboard shortcuts',
+  shortcutsTakenHeading: 'Keys your computer may keep',
+  shortcutsOr: 'or',
+  shortcutsTakenIntro: 'Some systems use these keys themselves, so this window never receives them. Every action also has a control on screen.',
+  osTakenLinuxTerminal: 'On many Linux desktops {chord} opens a terminal. Use the Hide or Show button under the timer, or press Control + comma, then {fallback}.',
+  osTakenLinuxClipboard: 'Some Linux desktops keep {chord} for their clipboard tool. Use the Next button, or press Control + comma, then {fallback}.',
+  osTakenWindowsAltGr: 'On many Windows keyboard layouts {chord} works as AltGr and may type a character instead. Use the control on screen, or press Control + comma, then the key in the last column.',
+  osTakenMacF6: 'On some Mac keyboards {chord} works only with Fn held down. Press Tab or Shift+Tab to move between controls, or press Control + comma, then {fallback}.',
   shortcutsIntro: 'Press the keys together. If a combination does nothing on your keyboard, press Control and comma together, let go, then press the key in the last column.',
   shortcutsAction: 'Action',
   shortcutsKeys: 'Keys',
