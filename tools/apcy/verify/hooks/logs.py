@@ -376,3 +376,102 @@ def unrecognized_device_pair(item: ParsedItem) -> list[bool]:
             raise lg.LogError(f"option {option.label} duplicates another pair of attempts")
         pairs.append(pair)
     return [pair == unknown for pair in pairs]
+
+
+_ALERT_STEM = re.compile(
+    r"(?:An analyst|The team) wants faster intervention "
+    r"(?:without losing|while keeping) staff notifications\. "
+    r"If the monitor flags the transfer at the same time, "
+    r"which assessment best describes the effect of the AI proposal\?"
+)
+_TRANSFER_EVENTS = {
+    ("export", "Transfer started"): "start",
+    ("monitor", "AI flagged transfer and alerted staff"): "detection",
+    ("export", "Analyst paused transfer"): "pause",
+}
+_PROPOSAL_PREFIX = "AI proposes "
+
+
+def _transfer_effect(log: LogBlock) -> tuple[dict[str, bool], bool]:
+    """Evaluate the timing claims and staff notification independently."""
+    numbers = {n for n, _ in log.rows if type(n) is int and n > 0}
+    if len(log.rows) != 4 or len(numbers) != 4:
+        raise lg.LogError("print four uniquely numbered transfer events")
+    rows = lg.parse_rows(log.rows)
+    times = {}
+    proposal = ""
+    for row in rows:
+        if row.family != "system_log" or row.text[0].isdigit() or not row.text.isprintable():
+            raise lg.LogError(f"row {row.number} must be one system log line starting with a month")
+        process, message = row.fields["process"], row.fields["message"]
+        event = _TRANSFER_EVENTS.get((process, message))
+        if process == "monitor" and message.startswith(_PROPOSAL_PREFIX):
+            event = "proposal"
+            proposal = message.removeprefix(_PROPOSAL_PREFIX)
+        if event is None:
+            raise lg.LogError(
+                f"row {row.number} must show the start, flag and alert, analyst pause or proposal"
+            )
+        if event in times:
+            raise lg.LogError(f"row {row.number} repeats the {event} event")
+        times[event] = row.time
+
+    if len({(row.fields["host"], row.time.date()) for row in rows}) != 1:
+        raise lg.LogError("print one transfer on one host and date")
+    start, detection, pause = times["start"], times["detection"], times["pause"]
+    if not start < detection < pause < times["proposal"]:
+        raise lg.LogError("show distinct times in order: start, detection, analyst pause, proposal")
+
+    # The proposal's own timestamp is when it was recorded, not when it would intervene.
+    trigger, _, alert = proposal.partition(", ")
+    stop = {
+        "automatic pause at transfer start": start,
+        "automatic pause at detection": detection,
+        "manual pause by staff": pause,
+    }.get(trigger)
+    if stop is None or alert not in ("no alert", "retain the alert"):
+        raise lg.LogError(
+            "specify one pause action followed by ', no alert' or ', retain the alert'"
+        )
+    return {
+        "The transfer stops at its start": stop == start,
+        "The wait after detection ends": stop == detection,
+        "The wait for staff action remains": stop == pause,
+    }, alert == "retain the alert"
+
+
+@hook("logs.alert-timing")
+def alert_timing(item: ParsedItem) -> list[bool]:
+    """Which assessment describes both the proposed intervention and the fate of the alert?"""
+    if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "log" or len(item.stem) != 1:
+        raise lg.LogError("print one transfer log and one paragraph asking about the proposal")
+    if item.stem[0]["type"] != "paragraph" or not _ALERT_STEM.fullmatch(item.stem_text):
+        raise lg.LogError(
+            "ask about the proposal with faster intervention, required staff notifications "
+            "and unchanged detection time"
+        )
+    log = item.logs()[0]
+    if log.caption not in ("", "Export monitor in alert mode", "Transfer monitor in alert mode"):
+        raise lg.LogError("use an alert-mode transfer log caption or omit it")
+    timing, retains_alert = _transfer_effect(log)
+    if len(item.options) != 4:
+        raise lg.LogError("print exactly four assessments")
+    seen = set()
+    flags = []
+    for option in item.options:
+        claim, _, alert = option.text.removesuffix(".").partition(" and staff ")
+        if (
+            len(option.blocks) != 1
+            or option.blocks[0]["type"] != "paragraph"
+            or claim not in timing
+            or alert not in ("keep the alert", "lose the alert")
+        ):
+            raise lg.LogError(
+                f"option {option.label} must state one pause timing and whether staff "
+                "keep or lose the alert"
+            )
+        if (claim, alert) in seen:
+            raise lg.LogError(f"option {option.label} duplicates another assessment")
+        seen.add((claim, alert))
+        flags.append(timing[claim] and (alert == "keep the alert") == retains_alert)
+    return flags

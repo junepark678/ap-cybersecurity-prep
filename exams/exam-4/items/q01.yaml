@@ -77,5 +77,5 @@ fingerprint:
   direction: consequence
 scenario: atlas-export-alert
 artifacts: [log]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: logs.alert-timing}
 bank: exam
