@@ -1,0 +1,563 @@
+schema_version: 1
+unit:
+  id: "3"
+  title: "Securing Networks"
+  description: "Network-level security: classic LAN, DNS and wireless attacks, the policies and settings that harden networks, segmentation, firewall rules, and the tools and logs used to spot network attacks."
+  suggested_periods: 26
+topics:
+  - id: "3.1"
+    title: "Network Vulnerabilities and Attacks"
+    suggested_skills: [1]
+    summary: "Four named network attacks and what each one leads to, the ways adversaries exploit weak network setups, and how to rate network risk."
+    learning_objectives:
+      - id: "3.1.A"
+        source_page: 76
+        paraphrase: "Identify common network attacks."
+        essential_knowledge:
+          - id: "3.1.A.1"
+            source_page: 76
+            paraphrase: "A default gateway uses the address resolution protocol (ARP) to maintain a table that pairs IP addresses with MAC addresses. In ARP poisoning the adversary sends forged ARP packets to the gateway to rewrite that table, so the target's IP address becomes tied to the adversary's own MAC address so that the adversary's own device ends up receiving traffic meant for the target. Pretending to own someone else's MAC address goes by the name MAC spoofing. The result is an on-path (man-in-the-middle) attack: the adversary sits in the data stream between two parties, captures what they send, and may copy or alter it before passing it on, while each party believes it is talking directly to the other."
+            terms: ["address resolution protocol (ARP)", "ARP poisoning", "default gateway", "IP address", "MAC address", "MAC spoofing", "on-path attack", "man-in-the-middle"]
+            commands: []
+            depth: taught
+            classification: "ARP poisoning is the named example of an on-path (man-in-the-middle) attack. Faking a MAC address is MAC spoofing."
+          - id: "3.1.A.2"
+            source_page: 76
+            paraphrase: "In MAC flooding the adversary bombards a switch with Ethernet frames that each claim a different source MAC address, which can push the switch into broadcast mode. With every frame now broadcast, the adversary can collect everything on the network and may reach sensitive information. This is eavesdropping (sniffing): capturing data in transit and recording or copying it."
+            terms: ["MAC flooding", "switch", "Ethernet frame", "broadcast mode", "eavesdropping", "sniffing"]
+            commands: []
+            depth: taught
+            classification: "MAC flooding is the named example of eavesdropping (sniffing)."
+          - id: "3.1.A.3"
+            source_page: 77
+            paraphrase: "In DNS poisoning the adversary poses as an authoritative name server (NS) and inserts a false record into a DNS server, redirecting browsers to a malicious site built to steal credentials. This is credential harvesting: a counterfeit login site that mimics a real one, so users type their genuine credentials and the adversary captures and uses them."
+            terms: ["domain name system (DNS)", "DNS poisoning", "authoritative name server (NS)", "DNS record", "credential harvesting"]
+            commands: []
+            depth: taught
+            classification: "DNS poisoning is the named example of credential harvesting."
+          - id: "3.1.A.4"
+            source_page: 77
+            paraphrase: "A smurf attack tries to flood a network with ICMP (Internet Control Message Protocol) requests and is a form of denial of service (DoS), making a resource unavailable to authorized users. The adversary sends numerous ICMP requests that carry the victim's address as their source to the network's broadcast address. The gateway relays them to every device, and every device answers the victim, producing traffic that can crowd out legitimate messages. If many devices simultaneously go after one victim, the attack is called distributed denial of service (DDoS)."
+            terms: ["smurf attack", "Internet Control Message Protocol (ICMP)", "broadcast address", "denial of service (DoS)", "distributed denial of service (DDoS)"]
+            commands: []
+            depth: taught
+            classification: "A smurf attack is a denial of service attack; it becomes DDoS when many devices hit one target together."
+      - id: "3.1.B"
+        source_page: 77
+        paraphrase: "Explain the ways adversaries take advantage of weak network setups to steal, interrupt or wreck communications."
+        essential_knowledge:
+          - id: "3.1.B.1"
+            source_page: 77
+            paraphrase: "Adversaries can send harmful traffic into a network to flood it (a DoS), to map its internal layout, or to impersonate a legitimate device. Networks lacking a firewall, or with a badly configured one, are exposed to these attacks."
+            terms: ["malicious traffic", "DoS", "network mapping", "spoofing", "firewall"]
+            commands: []
+            depth: taught
+          - id: "3.1.B.2"
+            source_page: 77
+            paraphrase: "An adversary holding one compromised device frequently tries to use it as a stepping stone to other machines on the same local area network (LAN)."
+            terms: ["compromised device", "local area network (LAN)", "lateral movement"]
+            commands: []
+            depth: taught
+          - id: "3.1.B.3"
+            source_page: 77
+            paraphrase: "An adversary who connects a cable to a wall data port gets onto the LAN via the corresponding switch port, unless port security has been enabled. From there DoS attacks, MAC flooding and MAC spoofing become possible."
+            terms: ["data port", "switch port", "port security", "MAC flooding", "MAC spoofing"]
+            commands: []
+            depth: taught
+          - id: "3.1.B.4"
+            source_page: 78
+            paraphrase: "Adversaries outside a secured space can pick up signals and beacon frames from an access point whose coverage extends beyond the space. They learn about the wireless network and can attempt eavesdropping and cryptographic attacks against it."
+            terms: ["beacon frame", "wireless access point", "eavesdropping", "cryptographic attack"]
+            commands: []
+            depth: taught
+          - id: "3.1.B.5"
+            source_page: 78
+            paraphrase: "Adversaries may try to become members of a network so that they can attack from inside it. A network that never checks the identity of devices and people is simpler to join."
+            terms: ["authentication", "join network"]
+            commands: []
+            depth: taught
+          - id: "3.1.B.6"
+            source_page: 78
+            paraphrase: "An open network port lets an adversary connect a wireless access point of their own, creating a rogue access point. It can give wireless access to the internal network, even from outside the building, reaching the LAN directly and bypassing firewalls."
+            terms: ["rogue access point", "open network port", "LAN", "firewall bypass"]
+            commands: []
+            depth: taught
+          - id: "3.1.B.7"
+            source_page: 78
+            paraphrase: "Adversaries may attempt to break wireless encryption in order to intercept, steal or tamper with network data."
+            terms: ["wireless encryption", "intercept"]
+            commands: []
+            depth: taught
+      - id: "3.1.C"
+        source_page: 78
+        paraphrase: "Assess and document risks arising from network vulnerabilities."
+        essential_knowledge:
+          - id: "3.1.C.1"
+            source_page: 78
+            paraphrase: "Weaknesses in a network can let an adversary intercept and alter traffic while it travels, mount DoS attacks, or work sideways toward systems that are more critical or hold more sensitive material. They therefore put confidentiality, integrity and availability at risk."
+            terms: ["confidentiality", "integrity", "availability", "data in transit", "lateral movement"]
+            commands: []
+            depth: taught
+          - id: "3.1.C.2"
+            source_page: 78
+            paraphrase: "Automated vulnerability scanners probe networks, devices and applications for already-known flaws. Their reports commonly name each flaw found, rate how severe it is, and recommend a fix."
+            terms: ["vulnerability scanner", "known vulnerability", "severity", "mitigation recommendation"]
+            commands: []
+            depth: taught
+            hands_on: "Read a scanner report entry and decide what it implies for risk."
+          - id: "3.1.C.3"
+            source_page: 78
+            paraphrase: "Exploiting a network vulnerability often demands advanced technical skill and knowledge, which affects how likely exploitation is."
+            terms: ["exploit", "technical ability", "likelihood"]
+            commands: []
+            depth: taught
+          - id: "3.1.C.4"
+            source_page: 79
+            paraphrase: "Network risk is high when an adversary could without much difficulty do major damage: sniffing the traffic, passing as a legitimate device, or launching a DoS attack."
+            terms: ["high risk", "capture traffic", "spoofing", "DoS"]
+            commands: []
+            depth: taught
+            classification: "High: easy exploitation with significant impact. The source's worked example is deliberately not retold here."
+            hands_on: "Rate a described network weakness high, moderate or low and justify the rating."
+          - id: "3.1.C.5"
+            source_page: 79
+            paraphrase: "Network risk is moderate when the weakness would mainly let an adversary learn about systems or devices on the network."
+            terms: ["moderate risk", "information gathering"]
+            commands: []
+            depth: taught
+            classification: "Moderate: reconnaissance-style exposure of information about systems. The source's worked example is deliberately not retold here."
+          - id: "3.1.C.6"
+            source_page: 79
+            paraphrase: "Network risk is low when the weakness is hard to exploit and would likely cause only minimal harm."
+            terms: ["low risk", "difficult to exploit", "minimal impact"]
+            commands: []
+            depth: taught
+            classification: "Low: hard to exploit and little impact. The source's worked example is deliberately not retold here."
+  - id: "3.2"
+    title: "Protecting Networks: Managerial Controls and Wireless Security"
+    suggested_skills: [2]
+    summary: "What router, switch, VPN and wireless security policies may require, and the wireless settings an organization can apply."
+    learning_objectives:
+      - id: "3.2.A"
+        source_page: 80
+        paraphrase: "Identify managerial controls related to network security."
+        essential_knowledge:
+          - id: "3.2.A.1"
+            source_page: 80
+            paraphrase: "A router security policy fixes the baseline configuration every router must meet. Possible clauses: no local user accounts (every login goes through an approved authentication server), shutting off services that are not needed, and a firewall requirement, which the organization may satisfy with a device apart from the router."
+            terms: ["router security policy", "local user account", "authentication server", "Telnet", "firewall"]
+            commands: []
+            depth: taught
+            classification: "Telnet is the named example of an unnecessary service to disable."
+          - id: "3.2.A.2"
+            source_page: 80
+            paraphrase: "A switch security policy fixes the baseline configuration every switch must meet. Possible clauses: no local user accounts (every login goes through an approved authentication server), port security switched on, and MAC filtering."
+            terms: ["switch security policy", "local user account", "port security", "MAC filtering", "authentication server"]
+            commands: []
+            depth: taught
+          - id: "3.2.A.3"
+            source_page: 80
+            paraphrase: "A virtual private network (VPN) policy sets the minimum security requirements for staff who reach the internal network through a VPN. Candidate clauses: which organizational roles may use it; how users must authenticate (a public/private key scheme or MFA, for example); and a prohibition on split tunneling, also known as dual tunneling."
+            terms: ["VPN policy", "authentication requirement", "public/private key", "multifactor authentication (MFA)", "split tunneling", "dual tunneling"]
+            commands: []
+            depth: taught
+            classification: "Split tunneling is only named, as something a VPN policy forbids; it is not explained, so a question should stay at recognition level."
+          - id: "3.2.A.4"
+            source_page: 81
+            paraphrase: "A wireless security policy sets the baseline for the organization's Wi-Fi networks. Possible clauses: users sign in using an extensible authentication protocol (EAP) backed by an approved authentication server; all wireless traffic is protected with AES, using at least a stated key length; and access points do not send beacon frames."
+            terms: ["wireless security policy", "extensible authentication protocol (EAP)", "authentication server", "AES", "key length", "beacon frame"]
+            commands: []
+            depth: taught
+            classification: "EAP is only named, not explained; keep questions about it at recognition level."
+      - id: "3.2.B"
+        source_page: 81
+        paraphrase: "Configure wireless network security features."
+        essential_knowledge:
+          - id: "3.2.B.1"
+            source_page: 81
+            paraphrase: "Turning off beacon frame broadcasts on wireless access points (WAPs) makes the network harder to find and its basic properties harder to learn."
+            terms: ["beacon frame", "wireless access point (WAP)"]
+            commands: []
+            depth: taught
+          - id: "3.2.B.2"
+            source_page: 81
+            paraphrase: "A WAP's broadcast direction and signal strength can be tuned so its coverage does not reach beyond the physical space it is meant to serve."
+            terms: ["signal strength", "broadcast direction", "WAP"]
+            commands: []
+            depth: taught
+          - id: "3.2.B.3"
+            source_page: 81
+            paraphrase: "Strong wireless encryption should be enabled so that intercepted frames cannot be read. WEP, WPS and the original WPA have known flaws and are insecure, while WPA3 is currently the strongest."
+            terms: ["WEP", "WPS", "WPA", "WPA3", "wireless encryption protocol"]
+            commands: []
+            depth: taught
+            classification: "Insecure: WEP, WPS and the original WPA. Strongest: WPA3. The framework lists all four under wireless encryption protocols."
+          - id: "3.2.B.4"
+            source_page: 81
+            paraphrase: "MAC filtering can keep unauthorized devices off the network, and users can additionally be required to authenticate when joining."
+            terms: ["MAC filtering", "authentication"]
+            commands: []
+            depth: taught
+  - id: "3.3"
+    title: "Protecting Networks: Segmentation"
+    suggested_skills: [2]
+    summary: "Three ways to split a network and four reasons splitting it improves security."
+    learning_objectives:
+      - id: "3.3.A"
+        source_page: 82
+        paraphrase: "Identify techniques for segmenting a network."
+        essential_knowledge:
+          - id: "3.3.A.1"
+            source_page: 82
+            paraphrase: "Using firewall zones and rules, an organization can build a screened subnet (also called a demilitarized zone, DMZ): a segment between public external networks such as the internet and the private internal network. Its protection level is normally lower than that of the internal network, and it is where the organization usually puts the resources the public must reach, which separates them from internal systems."
+            terms: ["screened subnet", "demilitarized zone (DMZ)", "firewall zone", "public-facing resource", "internal network"]
+            commands: []
+            depth: taught
+            classification: "Screened subnet and DMZ are two names for the same thing, and the zone ranks below the internal network in protection."
+          - id: "3.3.A.2"
+            source_page: 82
+            paraphrase: "Subnetting carves the address space into separate subnets. When one device is compromised, the subnet boundary holds the breach in, so fewer devices are exposed."
+            terms: ["subnetting", "subnet", "IP addressing", "breach containment"]
+            commands: []
+            depth: taught
+          - id: "3.3.A.3"
+            source_page: 82
+            paraphrase: "Switches can create VLANs, which separate devices logically even though they are physically attached to shared central switches."
+            terms: ["VLAN", "switch"]
+            commands: []
+            depth: named-only
+      - id: "3.3.B"
+        source_page: 82
+        paraphrase: "Explain why network segmentation can improve network security."
+        essential_knowledge:
+          - id: "3.3.B.1"
+            source_page: 82
+            paraphrase: "Network segmentation means splitting a network into smaller isolated segments, also called subnets."
+            terms: ["network segmentation", "segment", "subnet"]
+            commands: []
+            depth: taught
+          - id: "3.3.B.2"
+            source_page: 82
+            paraphrase: "Smaller subnets isolate traffic, so an attack on one subnet does not reach devices in others."
+            terms: ["isolation", "subnet", "network traffic"]
+            commands: []
+            depth: taught
+          - id: "3.3.B.3"
+            source_page: 83
+            paraphrase: "Because each segment can follow its own policies and controls, a segmented network contains stricter zones and looser ones."
+            terms: ["security policy", "higher security zone", "lower security zone"]
+            commands: []
+            depth: taught
+          - id: "3.3.B.4"
+            source_page: 83
+            paraphrase: "Switch port security limits how many addresses can be assigned to one port, which prevents MAC flooding."
+            terms: ["port security", "switch port", "MAC flooding"]
+            commands: []
+            depth: taught
+  - id: "3.4"
+    title: "Protecting Networks: Firewalls"
+    suggested_skills: [2]
+    summary: "Firewall types, how an ordered rule list decides traffic, where firewalls belong, and how to write and order rules."
+    learning_objectives:
+      - id: "3.4.A"
+        source_page: 85
+        paraphrase: "Identify the types of network-based firewall."
+        essential_knowledge:
+          - id: "3.4.A.1"
+            source_page: 85
+            paraphrase: "A firewall permits or blocks network traffic entering or leaving a network. It is software that may run on a dedicated device or be built into another device such as a router."
+            terms: ["firewall", "allow", "deny", "router"]
+            commands: []
+            depth: taught
+          - id: "3.4.A.2"
+            source_page: 85
+            paraphrase: "A stateless firewall judges each packet only by what its header says, namely addresses, ports and protocol."
+            terms: ["stateless firewall", "packet header", "IP address", "port", "protocol"]
+            commands: []
+            depth: taught
+          - id: "3.4.A.3"
+            source_page: 85
+            paraphrase: "A stateful firewall (also called dynamic packet filtering) additionally follows the state of the connections passing through it, so it can apply connection-based rules on top of stateless filtering. That gives finer control over what traffic is allowed."
+            terms: ["stateful firewall", "dynamic packet filtering", "connection state"]
+            commands: []
+            depth: taught
+          - id: "3.4.A.4"
+            source_page: 85
+            paraphrase: "An NGFW (next-generation firewall) merges stateless and stateful filtering and adds further capabilities: intrusion prevention, deep packet inspection, and the ability to filter by the kind of application involved."
+            terms: ["next-generation firewall (NGFW)", "intrusion prevention", "deep packet inspection", "application filtering"]
+            commands: []
+            depth: taught
+            classification: "Deep packet inspection is only named as an NGFW feature, not explained; keep questions about it at recognition level."
+      - id: "3.4.B"
+        source_page: 85
+        paraphrase: "Describe how an access control list lets a firewall decide what traffic crosses a network boundary in either direction."
+        essential_knowledge:
+          - id: "3.4.B.1"
+            source_page: 85
+            paraphrase: "Administrators write the firewall's rule list, an access control list (ACL), which the firewall consults to permit or deny traffic coming in or going out."
+            terms: ["access control list (ACL)", "rule", "inbound", "outbound", "permit", "deny"]
+            commands: []
+            depth: taught
+          - id: "3.4.B.2"
+            source_page: 86
+            paraphrase: "The firewall checks ACL rules one after another, in list order, and applies the first rule whose criteria match the traffic."
+            terms: ["rule order", "first match", "ACL"]
+            commands: []
+            depth: taught
+            classification: "First matching rule wins; later rules are not consulted for that traffic."
+            hands_on: "Trace a given packet through an ordered rule table and state which rule applies."
+          - id: "3.4.B.3"
+            source_page: 86
+            paraphrase: "An ordinary ACL rule carries three pieces of information: which way the traffic travels (inbound or outbound), what it is matched on (an IP address, a logical port, a service or an application), and what to do with a match (permit or deny)."
+            terms: ["direction", "inbound", "outbound", "criterion", "logical port", "service", "application", "action", "permit", "deny"]
+            commands: []
+            depth: taught
+            hands_on: "Read a rule table whose columns are direction, criterion and action."
+      - id: "3.4.C"
+        source_page: 86
+        paraphrase: "Decide where firewalls should sit within a network for the best effect."
+        essential_knowledge:
+          - id: "3.4.C.1"
+            source_page: 86
+            paraphrase: "Each network segment should have its own firewall controlling data in and out of that segment."
+            terms: ["segment", "firewall placement"]
+            commands: []
+            depth: taught
+          - id: "3.4.C.2"
+            source_page: 86
+            paraphrase: "Segments can differ in needs depending on their data and services, so the strictness of each firewall can be set independently."
+            terms: ["security needs", "independent configuration"]
+            commands: []
+            depth: taught
+          - id: "3.4.C.3"
+            source_page: 86
+            paraphrase: "Wherever traffic crosses between the organization's own network and the open internet, in either direction, a firewall should stand at that crossing."
+            terms: ["ingress", "egress", "public internet", "internal network"]
+            commands: []
+            depth: taught
+      - id: "3.4.D"
+        source_page: 86
+        paraphrase: "Set up a firewall so that it controls which network traffic passes."
+        essential_knowledge:
+          - id: "3.4.D.1"
+            source_page: 86
+            paraphrase: "Firewall requirements say what kinds of traffic are to be permitted or blocked, and for which senders or receivers."
+            terms: ["firewall requirements", "source", "destination"]
+            commands: []
+            depth: taught
+            hands_on: "Turn a plain-language requirement into one or more rules."
+          - id: "3.4.D.2"
+            source_page: 86
+            paraphrase: "A rule can permit or block incoming or outgoing traffic by matching the sending or receiving address, the sending or receiving port, a service, a protocol, or an application. The notation names the action, direction, protocol and port, then a source. The word ALL stands for any source. A source written with the suffix /24 covers 256 consecutive addresses, here 192.168.1.0 through 192.168.1.255. Port 22 is the designated port for SSH."
+            terms: ["rule notation", "ALL", "CIDR", "/24", "source address range", "TCP", "port 22", "port 80", "SSH"]
+            commands:
+              - "Allow inbound TCP port 22 from ALL;"
+              - "Deny inbound TCP port 80 from 192.168.1.0/24;"
+            depth: taught
+            hands_on: "Read and write rules in this notation; interpret a /24 source as a range."
+          - id: "3.4.D.3"
+            source_page: 87
+            paraphrase: "Rules take effect top to bottom, so shuffling a rule set can flip the verdict for some traffic, and the order has to reflect which filtering priority should win. A narrow allow placed before a broad deny lets the allowed traffic through; reversing the pair makes the broad deny catch everything, including the traffic that was meant to be allowed."
+            terms: ["rule order", "precedence", "filtering priority", "deny all"]
+            commands:
+              - "Rule 1: ALLOW inbound TCP port 22 from ALL;"
+              - "Rule 2: DENY inbound TCP ALL from ALL;"
+            depth: taught
+            classification: "Order matters: an allow-SSH rule before a deny-all-TCP rule permits SSH only; the reverse order blocks SSH too."
+            hands_on: "Reorder rules to produce a required outcome and predict the effect of a swap."
+  - id: "3.5"
+    title: "Detecting Network Attacks"
+    suggested_skills: [3]
+    summary: "Automated detection tools, how AI sharpens detection, how to choose and evaluate signature, anomaly and hybrid methods, and the log and traffic evidence of each named network attack."
+    learning_objectives:
+      - id: "3.5.A"
+        source_page: 89
+        paraphrase: "Identify the types of automated security tool used to detect network attacks."
+        essential_knowledge:
+          - id: "3.5.A.1"
+            source_page: 89
+            paraphrase: "Automated detection tools analyze data gathered from network and device sources such as switches, routers, servers, firewalls and user computers. That data is commonly stored in log files."
+            terms: ["automated detection tool", "log file", "switch", "router", "server", "firewall"]
+            commands: []
+            depth: taught
+          - id: "3.5.A.2"
+            source_page: 89
+            paraphrase: "A network intrusion detection system (NIDS) analyzes data to decide whether malicious activity is happening on a network, and raises an alert when it finds some."
+            terms: ["network intrusion detection system (NIDS)", "alert"]
+            commands: []
+            depth: taught
+            classification: "A NIDS only alerts; it does not itself stop an attack."
+          - id: "3.5.A.3"
+            source_page: 89
+            paraphrase: "A network intrusion prevention system (NIPS) analyzes data like an IDS but can also respond to stop or limit an attack: closing ports, blocking particular IP or MAC addresses, or refusing certain protocols."
+            terms: ["network intrusion prevention system (NIPS)", "close port", "block IP address", "block MAC address", "reject protocol"]
+            commands: []
+            depth: taught
+            classification: "NIPS differs from NIDS by being able to act against the attack, not only report it."
+          - id: "3.5.A.4"
+            source_page: 89
+            paraphrase: "A SIEM (security information and event management) system pools and analyzes data from many sources (firewalls, NIDS and NIPS, device logs, application logs), looks for patterns that suggest a cyberattack, and alerts when one is found. Analysts examine each alert to judge whether it is a real threat, then either resolve it or pass it up the chain as the organization's standard operating procedures direct."
+            terms: ["security information and event management (SIEM)", "alert", "security analyst", "standard operating procedure", "escalate"]
+            commands: []
+            depth: taught
+      - id: "3.5.B"
+        source_page: 90
+        paraphrase: "Explain how organizations can use artificial intelligence (AI) to improve threat detection and response."
+        essential_knowledge:
+          - id: "3.5.B.1"
+            source_page: 90
+            paraphrase: "Computers log user actions, and firewalls, IDS, IPS and other network sensors log the traffic passing various points. A medium-sized organization may log anywhere from millions to tens of millions of entries a day, far more than any human team could examine."
+            terms: ["log", "network sensor", "data point", "volume of data"]
+            commands: []
+            depth: taught
+          - id: "3.5.B.2"
+            source_page: 90
+            paraphrase: "Defenders are developing AI algorithms that sift huge data sets and label each pattern either hostile or ordinary."
+            terms: ["AI algorithm", "classification", "malicious", "normal"]
+            commands: []
+            depth: taught
+          - id: "3.5.B.3"
+            source_page: 90
+            paraphrase: "AI detection models rest on probability: they report a percentage expressing how likely it is that something is malicious."
+            terms: ["probabilistic", "likelihood percentage", "AI model"]
+            commands: []
+            depth: taught
+          - id: "3.5.B.4"
+            source_page: 90
+            paraphrase: "Each organization sets its own threshold for how high that percentage must be before an alert is raised. A threshold set too high lets real attacks go unnoticed; one set too low floods the security team with false alerts."
+            terms: ["alert threshold", "false alert", "undetected attack"]
+            commands: []
+            depth: taught
+            classification: "Threshold too high: missed attacks. Threshold too low: alert overload."
+      - id: "3.5.C"
+        source_page: 90
+        paraphrase: "Determine a detection method for a network."
+        essential_knowledge:
+          - id: "3.5.C.1"
+            source_page: 90
+            paraphrase: "How much traffic a network carries is one criterion for choosing a method, and signature-based detection suits busy networks. It matches observed data against a stored set of known indicators of compromise (IoCs), each of which is a signature. The set must be refreshed as new attacks appear, and the matching is quicker than anomaly-based detection."
+            terms: ["traffic volume", "signature-based detection", "indicator of compromise (IoC)", "signature database"]
+            commands: []
+            depth: taught
+            classification: "High traffic volume points to signature-based detection."
+          - id: "3.5.C.2"
+            source_page: 90
+            paraphrase: "How steady the traffic patterns are is another criterion, and anomaly-based detection does best where they are steady. It measures observed data against a recorded baseline of normal kinds and amounts of data; that baseline must be captured while the systems are known to be clean. An alert or action fires when readings drift outside a chosen tolerance, so the method leans on consistent traffic."
+            terms: ["traffic consistency", "anomaly-based detection", "baseline", "tolerance range", "uncompromised system"]
+            commands: []
+            depth: taught
+            classification: "Consistent traffic points to anomaly-based detection; the baseline must come from a clean system."
+          - id: "3.5.C.3"
+            source_page: 91
+            paraphrase: "A third criterion is how sensitive or critical the network is: where the data or services matter most, a hybrid scheme, which merges signature-based and anomaly-based detection, is the probable choice. Hybrid costs more than using either method by itself and generates more alerts."
+            terms: ["sensitivity", "criticality", "hybrid detection", "alert volume"]
+            commands: []
+            depth: taught
+            classification: "High sensitivity or criticality points to hybrid detection."
+          - id: "3.5.C.4"
+            source_page: 91
+            paraphrase: "The fourth criterion is how probable it is that something never seen before will hit the network. A signature scheme cannot flag an attack it has no signature for. If such novel attacks are expected but hybrid is unaffordable, anomaly-based detection is the better pick."
+            terms: ["novel attack", "signature-based detection", "anomaly-based detection", "hybrid detection", "cost"]
+            commands: []
+            depth: taught
+            classification: "Likely novel attacks plus unaffordable hybrid points to anomaly-based detection."
+      - id: "3.5.D"
+        source_page: 91
+        paraphrase: "Weigh the consequences of using a given detection method on a network."
+        essential_knowledge:
+          - id: "3.5.D.1"
+            source_page: 91
+            paraphrase: "Detection speed is one factor: faster detection allows faster response. Signature-based methods are quicker than anomaly-based ones, particularly on high-volume networks."
+            terms: ["detection speed", "response time", "signature-based detection", "anomaly-based detection"]
+            commands: []
+            depth: taught
+          - id: "3.5.D.2"
+            source_page: 91
+            paraphrase: "Cost is another factor: tools and their ongoing costs must fit the budget. Anomaly-based systems need pricier hardware than signature-based ones, and hybrid costs the most, since it pays for both approaches."
+            terms: ["cost", "budget", "hardware", "hybrid detection"]
+            commands: []
+            depth: taught
+            classification: "Cost ranking: signature-based cheapest, anomaly-based more, hybrid most."
+          - id: "3.5.D.3"
+            source_page: 91
+            paraphrase: "Another factor is the false positive rate. Signature-based detection raises almost no false alarms; anomaly-based and hybrid methods raise noticeably more. The cost shows up as staff time spent chasing harmless activity and as alert fatigue, in which responders grow used to false alarms and begin presuming each new alert is false before they look."
+            terms: ["false positive", "alert fatigue", "investigation time"]
+            commands: []
+            depth: taught
+            classification: "False positives: signature-based lowest; anomaly-based and hybrid higher."
+          - id: "3.5.D.4"
+            source_page: 92
+            paraphrase: "Another factor is the false negative rate: a false negative means an adversary slips past the detection system unnoticed. Signature systems are the simplest to evade, while anomaly and hybrid ones are harder. Missed attacks can end in lost, damaged, disrupted or destroyed data and systems."
+            terms: ["false negative", "evasion", "bypass"]
+            commands: []
+            depth: taught
+            classification: "False negatives: signature-based easiest to bypass."
+      - id: "3.5.E"
+        source_page: 92
+        paraphrase: "Apply detection techniques to find indicators of network attacks, including by analyzing log files."
+        essential_knowledge:
+          - id: "3.5.E.1"
+            source_page: 92
+            paraphrase: "Evil twin attacks can be found by regularly scanning for SSIDs that look suspicious or resemble the organization's legitimate ones. Signal triangulation can locate the access point broadcasting the evil twin so it can be disabled."
+            terms: ["evil twin", "SSID", "signal triangulation", "access point"]
+            commands: []
+            depth: taught
+          - id: "3.5.E.2"
+            source_page: 92
+            paraphrase: "Two signs point to jamming: every wireless device in one physical area fails to connect, and a scan of the wireless frequency band finds electromagnetic noise."
+            terms: ["jamming", "electromagnetic (EM) noise", "wireless range"]
+            commands: []
+            depth: taught
+          - id: "3.5.E.3"
+            source_page: 92
+            paraphrase: "Two checks reveal ARP poisoning: watch network traffic for odd ARP messages, above all ones that reuse a MAC address already claimed elsewhere, and inspect the gateway's own ARP table."
+            terms: ["ARP poisoning", "ARP message", "duplicate MAC address", "ARP table", "default gateway"]
+            commands: []
+            depth: taught
+            hands_on: "Read ARP log lines and notice an IP address that now maps to a different or duplicated MAC address."
+          - id: "3.5.E.4"
+            source_page: 92
+            paraphrase: "Two checks reveal MAC flooding: watch for a sudden burst of Ethernet frames carrying many distinct MAC addresses, and look at the address table kept by the switch."
+            terms: ["MAC flooding", "Ethernet frame", "MAC address table", "switch"]
+            commands: []
+            depth: taught
+          - id: "3.5.E.5"
+            source_page: 92
+            paraphrase: "DNS poisoning is hard to detect. A sudden unexplained fall in visits to an organization's website is the cue to inspect the DNS records as a possible cause."
+            terms: ["DNS poisoning", "DNS record", "traffic drop"]
+            commands: []
+            depth: taught
+          - id: "3.5.E.6"
+            source_page: 92
+            paraphrase: "The telltale sign of a smurf attack is a sudden jump in ICMP requests aimed at the broadcast address of the network."
+            terms: ["smurf attack", "ICMP request", "broadcast address"]
+            commands: []
+            depth: taught
+          - id: "3.5.E.7"
+            source_page: 93
+            paraphrase: "Network-based indicators of compromise come to light when traffic is analyzed, frequently in packet capture files. The evidence can sit in the addresses at either end of a connection, the ports used and the protocol. Examples: contact with known malicious addresses, scans nobody authorized, sudden surges or slowdowns in traffic, and traffic whose port does not fit the application using it."
+            terms: ["indicator of compromise (IoC)", "packet capture", "malicious IP address", "network scan", "traffic spike", "port-application mismatch"]
+            commands: []
+            depth: taught
+            hands_on: "Read packet or connection log lines and pick out the four kinds of indicator."
+open_points:
+  - ids: ["3.2.B.3"]
+    note: "WPS is listed together with WEP and the original WPA as an insecure wireless encryption protocol, but WPS is a device-setup feature, not an encryption protocol. Questions should follow the framework's grouping and avoid asking what kind of thing WPS is."
+  - ids: ["3.5.E"]
+    note: "The objective says detection is done by analyzing log files, but several of its statements rely on scanning for SSIDs, locating signals or looking for radio noise rather than reading logs. Treat the objective's wording as broader than log reading."
+  - ids: ["3.1.C.3", "2.1.D.4"]
+    note: "Network exploitation is said to usually need advanced skill, while the general likelihood statement in Unit 2 says well-documented exploits need less skill. Both are consistent only if the level of skill is judged per vulnerability, not per network."
+  - ids: ["3.4.D.2", "3.4.D.3"]
+    note: "Rule notation is shown inconsistently: the action word is capitalized differently across examples, rules end in a semicolon, ALL is used for both source and port, and the second example set numbers its rules. Treat these as one loose notation, not a strict grammar."
+  - ids: ["3.3.A.1"]
+    note: "The text ranks the screened subnet below the internal network in protection, while the accompanying figure caption has it sitting behind one firewall with a stricter second firewall beyond it. Two firewalls are implied but never stated in a numbered statement."
+  - ids: ["3.1.A.1"]
+    note: "ARP poisoning is described as aimed at the default gateway's table, which is the framework's own simplification of how ARP caches are normally attacked. Questions should keep to the framework's description."
+  - ids: ["3.3.B.4"]
+    note: "The statement says port security limits the number of addresses 'assignable' to a port; the usual idea is limiting how many MAC addresses may be learned on a port. The meaning is clear but the wording is loose."
+  - ids: ["3.5.C.4"]
+    note: "Anomaly-based detection is preferred for novel attacks only when hybrid is too expensive; the statement does not say what is preferred when cost is not a limit, although the preceding statement implies hybrid."
+  - ids: ["3.5.D.4"]
+    note: "Signature-based systems are called the easiest to evade, with the other two methods grouped together and no ranking between them."
+  - ids: ["3.5.A.3", "2.1.F.3"]
+    note: "A NIPS can halt attacks, yet Unit 2 files intrusion prevention systems under corrective controls. Questions must follow the corrective filing."

@@ -1,0 +1,340 @@
+schema_version: 1
+unit:
+  id: "1"
+  title: "Introduction to Security"
+  description: "Personal-level security: how people get manipulated, how weak logins and shared Wi-Fi get abused, and how AI helps attackers and defenders alike."
+  suggested_periods: 10
+topics:
+  - id: "1.1"
+    title: "Understanding Social Engineering"
+    suggested_skills: [1]
+    summary: "Everyday manipulation of people: what the warning signs look like, why fear and time pressure make victims comply, and what a victim can lose."
+    learning_objectives:
+      - id: "1.1.A"
+        source_page: 40
+        paraphrase: "Spot the usual warning signs that someone is attempting social engineering."
+        essential_knowledge:
+          - id: "1.1.A.1"
+            source_page: 40
+            paraphrase: "The aim of a social engineering attack is to get a person to hand over private details (this is called elicitation), run a harmful download, or follow a harmful link, by exploiting how people think instead of exploiting a technical flaw. Contact can be face to face, but electronic messages (email, text, social media) are the common route."
+            terms: ["social engineering", "elicitation", "malicious file", "malicious link", "email", "text message", "social media message"]
+            commands: []
+            depth: taught
+          - id: "1.1.A.2"
+            source_page: 40
+            paraphrase: "Two pressure tactics turn up again and again. Intimidation warns the target of bad outcomes if they refuse. Urgency supplies a reason the target must act right now."
+            terms: ["intimidation", "urgency"]
+            commands: []
+            depth: taught
+            classification: "Only intimidation and urgency are named as tactics in this unit; the fuller tactic list belongs to Unit 2."
+            hands_on: "Read a short suspicious message and pick out the pressure language."
+      - id: "1.1.B"
+        source_page: 40
+        paraphrase: "Explain why social engineering tactics get a victim to do what the adversary wants."
+        essential_knowledge:
+          - id: "1.1.B.1"
+            source_page: 40
+            paraphrase: "These tactics work because they exploit well-known tendencies in how people decide and behave."
+            terms: ["psychological principles"]
+            commands: []
+            depth: taught
+          - id: "1.1.B.2"
+            source_page: 40
+            paraphrase: "Intimidation works because people instinctively want to avoid bad outcomes. By pointing at what might go wrong, the adversary uses fear to provoke action."
+            terms: ["intimidation", "fear"]
+            commands: []
+            depth: taught
+          - id: "1.1.B.3"
+            source_page: 40
+            paraphrase: "Urgency works because people instinctively hurry when something looks time-critical. The feeling of a ticking clock pushes the victim to respond immediately, leaving little room to stop and judge whether the request is reasonable or safe."
+            terms: ["urgency", "time-sensitive"]
+            commands: []
+            depth: taught
+      - id: "1.1.C"
+        source_page: 41
+        paraphrase: "Describe what a victim of social engineering can lose."
+        essential_knowledge:
+          - id: "1.1.C.1"
+            source_page: 41
+            paraphrase: "A victim may disclose identifying details such as a birth date, home address, employer, phone number or a pet's name, which let the adversary pose as them. Websites often use that same kind of detail as challenge questions when confirming a user's identity, so the leaked facts can help answer them."
+            terms: ["impersonation", "personal information", "challenge question"]
+            commands: []
+            depth: taught
+          - id: "1.1.C.2"
+            source_page: 41
+            paraphrase: "A victim may reveal a one-time password (OTP) or a login confirmation code, which gives the adversary a way to sign in to a service as that person."
+            terms: ["one-time password (OTP)", "authentication login code"]
+            commands: []
+            depth: taught
+          - id: "1.1.C.3"
+            source_page: 41
+            paraphrase: "A victim may open a download or follow a link that installs malware, pulls saved data out of the browser, or sends them to a counterfeit page where the adversary captures whatever credentials they type."
+            terms: ["malware", "credential capture"]
+            commands: []
+            depth: taught
+  - id: "1.2"
+    title: "Suspicious Website Logins"
+    suggested_skills: [1, 2]
+    summary: "Guessing attacks against logins: how to notice them, why predictable passwords fall to them, and the habits that make authentication harder to beat."
+    learning_objectives:
+      - id: "1.2.A"
+        source_page: 42
+        paraphrase: "Recognize indications that someone is guessing passwords against a login."
+        essential_knowledge:
+          - id: "1.2.A.1"
+            source_page: 42
+            paraphrase: "An online password attack is aimed at a live login for a device or service. The adversary submits passwords that are popular, that follow common patterns, or that were stolen elsewhere."
+            terms: ["online password attack", "common password", "stolen password"]
+            commands: []
+            depth: taught
+          - id: "1.2.A.2"
+            source_page: 42
+            paraphrase: "Typical signs: a burst of failed logins in a short window, attempts at odd hours, and attempts from devices the account owner does not recognize."
+            terms: ["failed login attempts", "unusual time", "unknown device"]
+            commands: []
+            depth: taught
+            hands_on: "Read a login history listing times, devices and sources, and pick out the rows that fit these signs."
+      - id: "1.2.B"
+        source_page: 42
+        paraphrase: "Explain how weak authentication is exploited."
+        essential_knowledge:
+          - id: "1.2.B.1"
+            source_page: 42
+            paraphrase: "People tend to build passwords from predictable pieces: a word or two followed by a two-digit number (often a year) and a closing symbol; the names of relatives or pets; or dates that matter to them."
+            terms: ["password pattern", "special character", "personally significant date"]
+            commands: []
+            depth: taught
+          - id: "1.2.B.2"
+            source_page: 42
+            paraphrase: "An adversary may research a target, compile a custom list of candidate passwords from details such as birthdays, anniversaries and family or pet names, and feed that list to an automated tool that tries each candidate."
+            terms: ["password dictionary", "automated tool", "personal information"]
+            commands: []
+            depth: taught
+      - id: "1.2.C"
+        source_page: 43
+        paraphrase: "Explain how to strengthen authentication."
+        essential_knowledge:
+          - id: "1.2.C.1"
+            source_page: 43
+            paraphrase: "Passwords should be long, random and different for every account. A password manager can generate and hold such passwords, or the user can choose long unique passphrases."
+            terms: ["password manager", "passphrase", "long", "random", "unique"]
+            commands: []
+            depth: taught
+          - id: "1.2.C.2"
+            source_page: 43
+            paraphrase: "Do not build a password out of names, dates or other words and numbers that carry personal meaning."
+            terms: ["personal information"]
+            commands: []
+            depth: taught
+          - id: "1.2.C.3"
+            source_page: 43
+            paraphrase: "Turn on multifactor authentication (MFA) wherever it is offered: besides the password, the user must supply some other evidence of who they are, for instance a single-use code."
+            terms: ["multifactor authentication (MFA)", "one-time code"]
+            commands: []
+            depth: taught
+  - id: "1.3"
+    title: "Best Practices for Public Networks"
+    suggested_skills: [1, 2]
+    summary: "Who attacks and why, the three wireless attacks the course names, and what an ordinary user can do on public or shared networks."
+    learning_objectives:
+      - id: "1.3.A"
+        source_page: 44
+        paraphrase: "Classify an adversary by skill level and motive."
+        essential_knowledge:
+          - id: "1.3.A.1"
+            source_page: 44
+            paraphrase: "Skill level is one way to sort adversaries. Low-skilled ones depend on ready-made malicious tools bought from others, and those tools go after weaknesses that are already known. High-skilled ones can build new tools or alter existing ones to get around changing defenses, and can find undisclosed flaws, called zero days."
+            terms: ["low-skilled adversary", "high-skilled adversary", "known vulnerability", "zero day", "undocumented vulnerability"]
+            commands: []
+            depth: taught
+          - id: "1.3.A.2"
+            source_page: 44
+            paraphrase: "Motives vary: money, wanting notice, loyalty to a cause, payback, political aims, or personal convictions."
+            terms: ["greed", "recognition", "dedication to a cause", "revenge", "politics", "beliefs"]
+            commands: []
+            depth: named-only
+      - id: "1.3.B"
+        source_page: 44
+        paraphrase: "Identify the kinds of wireless attack."
+        essential_knowledge:
+          - id: "1.3.B.1"
+            source_page: 44
+            paraphrase: "In an evil twin attack the adversary runs their own wireless access point (WAP) advertising an SSID that matches or closely resembles a legitimate network; this rogue network is the evil twin. Victims who join it without realizing let the adversary capture their traffic, although traffic protected by an encrypted protocol such as HTTPS stays unreadable to the adversary."
+            terms: ["evil twin", "wireless access point (WAP)", "service set identifier (SSID)", "HTTPS", "encrypted protocol"]
+            commands: []
+            depth: taught
+          - id: "1.3.B.2"
+            source_page: 45
+            paraphrase: "Jamming means saturating an area with a strong electromagnetic signal on the frequencies the wireless network uses, so that no genuine traffic can pass between users and the access point (AP). Because it stops people reaching resources, it counts as a denial of service (DoS) attack."
+            terms: ["jamming", "electromagnetic (EM) signal", "access point (AP)", "denial of service (DoS)"]
+            commands: []
+            depth: taught
+            classification: "Jamming is filed as a denial of service attack."
+          - id: "1.3.B.3"
+            source_page: 45
+            paraphrase: "War driving is scouting for wireless beacons on foot or by vehicle around a target. A detected signal tells the adversary what kind of wireless network is present and where its coverage leaks beyond the building."
+            terms: ["war driving", "beacon", "wireless signal"]
+            commands: []
+            depth: taught
+      - id: "1.3.C"
+        source_page: 45
+        paraphrase: "Describe steps an individual can take to better protect sensitive data online and on Wi-Fi."
+        essential_knowledge:
+          - id: "1.3.C.1"
+            source_page: 45
+            paraphrase: "Before joining a wireless network, check that its name is exactly the one you meant to use."
+            terms: ["network name", "SSID"]
+            commands: []
+            depth: taught
+          - id: "1.3.C.2"
+            source_page: 45
+            paraphrase: "Most internet protocols already encrypt their traffic, but an unencrypted Wi-Fi network still exposes certain data such as DNS queries. A person can therefore weigh how sensitive their activity is before deciding whether to use such a network."
+            terms: ["unencrypted Wi-Fi", "DNS query", "data sensitivity"]
+            commands: []
+            depth: taught
+          - id: "1.3.C.3"
+            source_page: 45
+            paraphrase: "A VPN encrypts all of a user's traffic as far as the VPN operator's system. That keeps the local network or service provider from seeing the traffic, but the VPN provider itself can see it."
+            terms: ["virtual private network (VPN)", "VPN provider", "service provider"]
+            commands: []
+            depth: taught
+  - id: "1.4"
+    title: "AI-Based Cybersecurity Attacks"
+    suggested_skills: [1, 2]
+    summary: "Six ways adversaries use AI-powered tools, and four personal habits that blunt them."
+    learning_objectives:
+      - id: "1.4.A"
+        source_page: 46
+        paraphrase: "Explain how adversaries use AI-powered tools to strengthen their attacks."
+        essential_knowledge:
+          - id: "1.4.A.1"
+            source_page: 46
+            paraphrase: "AI tools can take recordings and images of a real person and generate a digital stand-in. That lets an adversary pose as the person on a phone call or even a video call, which can cost victims money or draw out private information. Wider use of voice-based authentication makes voice impersonation more dangerous."
+            terms: ["voice cloning", "digital avatar", "impersonation", "voice-based authentication"]
+            commands: []
+            depth: taught
+          - id: "1.4.A.2"
+            source_page: 46
+            paraphrase: "Generative AI such as large language models (LLMs) can write persuasive phishing messages in any language. Phishing used to be recognizable partly because writers who were not native speakers produced awkward wording; AI lets an adversary produce text that reads as if a native speaker wrote it, so awkward language is no longer a dependable giveaway."
+            terms: ["generative AI", "large language model (LLM)", "phishing", "unnatural language"]
+            commands: []
+            depth: taught
+          - id: "1.4.A.3"
+            source_page: 46
+            paraphrase: "An adversary can design prompts that coax confidential information out of an LLM. That information may come from what users typed in or from the data the model was trained on."
+            terms: ["prompt", "LLM", "training data", "user input"]
+            commands: []
+            depth: taught
+          - id: "1.4.A.4"
+            source_page: 47
+            paraphrase: "An adversary can publish new web pages, or alter existing ones, to carry false claims so that the claims are swept into LLM training data and the models later repeat them."
+            terms: ["training set", "false information", "data poisoning"]
+            commands: []
+            depth: taught
+          - id: "1.4.A.5"
+            source_page: 47
+            paraphrase: "Reconnaissance can be automated: AI tools comb social media and public web pages for whatever has been posted about a target."
+            terms: ["reconnaissance", "social media", "public website"]
+            commands: []
+            depth: taught
+          - id: "1.4.A.6"
+            source_page: 47
+            paraphrase: "AI-assisted coding tools can help an adversary write malware, alter existing code so it behaves maliciously, or search large codebases for vulnerabilities."
+            terms: ["AI-enhanced coding tool", "malware", "vulnerability", "code base"]
+            commands: []
+            depth: taught
+      - id: "1.4.B"
+        source_page: 47
+        paraphrase: "Explain how to defend against some AI-enhanced attacks."
+        essential_knowledge:
+          - id: "1.4.B.1"
+            source_page: 47
+            paraphrase: "Agree on a shared secret with close friends and family, such as a word or phrase only the two parties know, so you can confirm each other's identity in high-stakes situations."
+            terms: ["shared secret", "secret word", "authenticate identity"]
+            commands: []
+            depth: taught
+          - id: "1.4.B.2"
+            source_page: 47
+            paraphrase: "Enable MFA. If an adversary clones a voice to get past voice authentication, a required second factor can still block the entry."
+            terms: ["multifactor authentication (MFA)", "voice authentication", "second authentication factor"]
+            commands: []
+            depth: taught
+          - id: "1.4.B.3"
+            source_page: 47
+            paraphrase: "Keep personal or sensitive details out of AI tools, whether chatbots or virtual assistants. Some of these tools recycle what users type into further training of the model, so an adversary may later pull the entered data back out."
+            terms: ["chatbot", "virtual assistant", "continuous training", "prompt"]
+            commands: []
+            depth: taught
+          - id: "1.4.B.4"
+            source_page: 47
+            paraphrase: "Treat AI output skeptically and check its claims against reputable, stable sources that do not themselves rely on AI."
+            terms: ["AI output", "reputable source", "non-AI-based source"]
+            commands: []
+            depth: taught
+  - id: "1.5"
+    title: "Leveraging AI in Cyber Defense"
+    suggested_skills: [2, 3]
+    summary: "How defenders use AI tools to review configurations, code and detection rules, and to sort and respond to events faster, always with a human check."
+    learning_objectives:
+      - id: "1.5.A"
+        source_page: 48
+        paraphrase: "Explain the ways defenders can bring AI-based tooling to bear on protecting networks, applications and data."
+        essential_knowledge:
+          - id: "1.5.A.1"
+            source_page: 48
+            paraphrase: "AI tools can inspect existing settings such as firewall rules and access controls and propose safer alternatives. A knowledgeable security technician should vet those proposals before they go live."
+            terms: ["security configuration", "firewall rules", "access controls", "security technician"]
+            commands: []
+            depth: taught
+            classification: "Human review is a stated condition: the reviewer for configuration advice is a security technician."
+          - id: "1.5.A.2"
+            source_page: 48
+            paraphrase: "AI tools can scan application code for flaws and suggest fixes. A knowledgeable programmer should review the suggestions before anything is applied."
+            terms: ["application code", "vulnerability", "mitigation", "programmer"]
+            commands: []
+            depth: taught
+            classification: "Human review is a stated condition: the reviewer for code advice is a programmer."
+          - id: "1.5.A.3"
+            source_page: 48
+            paraphrase: "Automated detection systems can get rule suggestions from AI; an experienced detection engineer ought to vet every suggested rule prior to installing it."
+            terms: ["detection rule", "automated detection system", "detection engineer"]
+            commands: []
+            depth: taught
+            classification: "Human review is a stated condition: the reviewer for detection rules is a detection engineer."
+      - id: "1.5.B"
+        source_page: 48
+        paraphrase: "Explain why AI-based tooling lets detection and response happen sooner and with fewer mistakes."
+        essential_knowledge:
+          - id: "1.5.B.1"
+            source_page: 48
+            paraphrase: "Networks generate millions of events every day. Some share of them is probably adversary activity, but people cannot inspect that many events closely enough to find it."
+            terms: ["digital event", "malicious activity", "network"]
+            commands: []
+            depth: taught
+          - id: "1.5.B.2"
+            source_page: 48
+            paraphrase: "A trained AI system can rapidly sort events into a likely-hostile pile and a benign pile."
+            terms: ["trained model", "malicious", "harmless"]
+            commands: []
+            depth: taught
+          - id: "1.5.B.3"
+            source_page: 49
+            paraphrase: "AI tools can be set up to notify human security staff when likely malicious activity appears, or to carry out particular corrective actions chosen according to the kind of activity detected."
+            terms: ["alert", "corrective action", "cybersecurity personnel"]
+            commands: []
+            depth: taught
+          - id: "1.5.B.4"
+            source_page: 49
+            paraphrase: "With these tools, detection and response teams catch malicious activity sooner and can step in to limit loss, harm, damage or destruction of infrastructure and data."
+            terms: ["threat detection", "response", "digital infrastructure"]
+            commands: []
+            depth: taught
+open_points:
+  - ids: ["1.3", "1.3.A"]
+    note: "The topic title speaks of best practices for public networks, yet its first objective is about classifying adversaries by skill and motive. The objective has no obvious tie to the title; treat it as its own sub-theme."
+  - ids: ["1.3.C.2"]
+    note: "The statement about unencrypted Wi-Fi is loosely worded: it mentions weighing data sensitivity when choosing to join such a network and gives DNS queries as an example of vulnerable data, but does not say what the person should decide. A question should not demand a single prescribed choice."
+  - ids: ["1.1.C.3"]
+    note: "The source sentence contains a small typographical duplication; the intended meaning (a link or file that installs malware, steals browser data, or leads to a credential-capture page) is clear."
+  - ids: ["1.1.A.2", "1.3.A.1"]
+    note: "Intimidation and urgency are introduced here with short definitions and are restated more fully in Unit 2; low-skilled adversaries are also described again there (script kiddies). The wording across units is consistent, but a question should say which unit's vocabulary it uses."
