@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { QuestionPackage } from '../../engine';
-import { useDispatch, useEngineState } from '../../shell/hooks';
+import { useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, REVIEW_LEGEND } from './Legend';
 import { navigatorModel, sameNavigator } from './model';
@@ -14,9 +14,8 @@ import './navigator.css';
  * options allow) is the frame's (DEC-46, DEC-25). The title takes focus when the page opens so the change of
  * screen is announced.
  */
-export function ReviewPage({ questions }: { questions: QuestionPackage }) {
+export function ReviewPage({ questions, onChoose }: { questions: QuestionPackage; onChoose: (index: number) => void }) {
   const model = useEngineState(state => navigatorModel(state, questions), sameNavigator);
-  const dispatch = useDispatch();
   const title = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
   if (!model) return null;
@@ -29,7 +28,7 @@ export function ReviewPage({ questions }: { questions: QuestionPackage }) {
         <Legend entries={REVIEW_LEGEND} />
       </div>
       <QuestionGrid cells={model.cells} label={model.title} showCurrent={false}
-        onChoose={cell => { dispatch({ type: 'goToQuestion', index: cell.index }); }} />
+        onChoose={cell => onChoose(cell.index)} />
     </section>
   </div>;
 }

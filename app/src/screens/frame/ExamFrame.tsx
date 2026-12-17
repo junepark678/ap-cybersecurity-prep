@@ -22,6 +22,7 @@ export interface FrameControls {
   onMore: () => void;
   /** B1.5: the question navigator (UI-FOOT-03). */
   navigatorOpen: boolean;
+  questionButton: (button: HTMLButtonElement | null) => void;
   onNavigator: () => void;
 }
 
@@ -114,7 +115,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--centre">
           {model.position ? <PopoverAnchor>
-            <Pill variant="dark" size="question" iconAfter={navigatorOpen ? 'chevron-down' : 'chevron-up'} aria-expanded={navigatorOpen} aria-haspopup="dialog" onClick={controls.onNavigator}>{model.position.label}</Pill>
+            <Pill variant="dark" size="question" buttonRef={controls.questionButton} iconAfter={navigatorOpen ? 'chevron-down' : 'chevron-up'} aria-expanded={navigatorOpen} aria-haspopup="dialog" onClick={controls.onNavigator}>{model.position.label}</Pill>
             {navigatorPopover}
           </PopoverAnchor> : null}
         </div>
