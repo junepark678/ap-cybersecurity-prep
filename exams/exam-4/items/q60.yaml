@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-4-q60
+exam: exam-4
+number: 60
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.E
+ek: [2.1.E.2, 2.1.E.6]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Spindlevale Camping must keep online reservations. It expects to lose $6,000 next year
+      from attacks through its site's optional guest photo uploads. The quoted costs cover
+      next year.
+  - type: paragraph
+    text: >-
+      Which plan best meets the requirement and provides cost-effective risk avoidance?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Remove the upload feature for $3,000 plus $2,000 in upkeep.
+  B:
+    - type: paragraph
+      text: >-
+        Screen incoming photos for $1,500 plus $2,000 in upkeep.
+  C:
+    - type: paragraph
+      text: >-
+        Replace the site with one lacking uploads for $1,000 plus $5,500 in upkeep.
+  D:
+    - type: paragraph
+      text: >-
+        Replace the site with phone reservations for $2,000 plus $1,000 in upkeep.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    A replacement booking site ends uploads and preserves online reservations. Its $6,500
+    total exceeds the expected $6,000 loss once upkeep is included.
+option_evidence:
+  A: "Removing uploads ends the risky activity while keeping reservations online for a total of $5,000."
+  B: "Screening costs $3,500, but the site would continue accepting uploads."
+  C: "The replacement preserves bookings and ends uploads, but it costs $6,500 with upkeep."
+  D: "The $3,000 phone plan ends uploads at the cost of ending online reservations too."
+misconception_tags:
+  - screening-as-avoidance
+  - upkeep-omitted
+  - mission-requirement-ignored
+explanation:
+  - type: paragraph
+    text: >-
+      Avoiding this risk requires ending guest photo uploads. Removing that feature
+      preserves online reservations and costs $3,000 plus $2,000, or $5,000. That is less
+      than the expected $6,000 loss. Screening leaves uploads in place. Replacing the site
+      ends uploads but costs $6,500 with upkeep. Switching to phone bookings sacrifices a
+      required service.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: activity-retirement-cost
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: spindlevale-photo-uploads
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

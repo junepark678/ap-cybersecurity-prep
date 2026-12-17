@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-5-q56
+exam: exam-5
+number: 56
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.C
+ek: [2.1.C.6, 2.1.C.7]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: Independent event recorder for slate-ws
+      rows:
+        - n: 1
+          text: "May 21 08:32:10 slate-ws export: colors.png sent to external recipient"
+        - n: 2
+          text: "May 21 08:32:12 slate-ws export: Recipient confirmed file receipt"
+        - n: 3
+          text: "May 21 08:34:30 slate-ws audit: Local transfer history edited"
+        - n: 4
+          text: "May 21 08:34:32 slate-ws audit: Entry for colors.png missing from local history"
+stem:
+  - type: paragraph
+    text: >-
+      An intruder wanted a copy of the design in colors.png and already controlled the
+      receiving computer. Investigators traced both the transfer and the history edit to
+      that intruder. What does the sequence indicate?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        The intruder gathered information but failed to obtain the file.
+  B:
+    - type: paragraph
+      text: >-
+        The intruder got the file and hid the local transfer record.
+  C:
+    - type: paragraph
+      text: >-
+        The intruder destroyed the design by deleting the local entry.
+  D:
+    - type: paragraph
+      text: >-
+        The intruder gained control of the recipient by sending the file.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The receiving computer confirmed receipt in row 2, so the goal went beyond gathering information."
+  B: "Receipt was confirmed before the intruder edited local history and the transfer entry went missing."
+  C: "The missing entry records a transfer. Its absence says nothing about deletion of the design itself."
+  D: "The intruder already controlled the receiving computer before the transfer."
+misconception_tags:
+  - missing-entry-as-failed-transfer
+  - record-deletion-as-data-destruction
+  - transfer-as-recipient-compromise
+explanation:
+  - type: paragraph
+    text: >-
+      The receiving computer was already under the intruder’s control and confirmed receipt
+      in row 2. Getting the design accomplished the intruder’s goal. The later edit removed
+      local evidence of the transfer, which fits evading detection. A missing history entry
+      neither reverses a delivery nor shows that the design was destroyed.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: missing-activity-records
+  evidence_kind: log-line
+  direction: consequence
+scenario: slatebird-missing-history
+artifacts: [log]
+verification: {kind: none, hook: none}
+bank: exam

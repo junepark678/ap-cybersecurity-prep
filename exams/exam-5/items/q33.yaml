@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-5-q33
+exam: exam-5
+number: 33
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek: [2.1.D.5, 2.1.D.6]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: Rivermint Dispatch estimates for attacks that halt sorting
+      columns: ["Measure", "Estimate"]
+      rows:
+        - ["Expected outages per year", "3"]
+        - ["Extra wages per outage", "$600"]
+        - ["Late delivery refunds per outage", "$200"]
+        - ["Sorter replacement value", "$9,000"]
+stem:
+  - type: paragraph
+    text: >-
+      Which entry records both the expected frequency and the total annual cost of sorting
+      delays to Rivermint Dispatch?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Three outages a year with $800 in combined annual losses
+  B:
+    - type: paragraph
+      text: >-
+        Three outages a year with $2,400 in combined annual losses
+  C:
+    - type: paragraph
+      text: >-
+        Three outages a year with $9,000 in equipment replacement costs
+  D:
+    - type: paragraph
+      text: >-
+        One outage a year with $2,400 in combined annual losses
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Wages and refunds total $800 for one outage. The estimate calls for three outages."
+  B: "Three outages at $600 plus $200 each give $2,400 in annual operating losses."
+  C: "The $9,000 figure values the sorter. The table gives no reason to expect its replacement."
+  D: "The dollar total covers three expected outages, but the entry records one."
+misconception_tags:
+  - incident-cost-as-annual-loss
+  - asset-value-as-operating-loss
+  - annual-total-as-single-event
+explanation:
+  - type: paragraph
+    text: >-
+      Each delay costs $600 in wages and $200 in refunds, or $800 per outage. Three expected
+      outages bring the annual loss to $2,400. Recording one outage would misstate the
+      frequency. The $9,000 replacement value describes the equipment, and a delay gives no
+      reason to count the cost of replacing it.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: translate
+  concept: annual-operational-loss-record
+  evidence_kind: table-row
+  direction: consequence
+scenario: rivermint-sorting-delays
+artifacts: [table]
+verification: {kind: none, hook: none}
+bank: exam
