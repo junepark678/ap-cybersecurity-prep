@@ -134,6 +134,27 @@ function validSection(a: SavedAttempt, pack: QuestionPackage, id: SectionId, exp
   return seconds(remainingMs(t.deadline, a.lastObservedNow)) === s.remainingSeconds;
 }
 
+// A snapshot stores the displayed break second, not the precise skip instant.
+// Replay the two monotone clock calculations to find a possible instant.
+// Inverting rounded deadlines by subtraction can lose the last tick of a break.
+function possibleSkip(end: number, displayed: number, now: number, duration: number,
+    deadline: number, canPause: boolean): boolean {
+  let low = 0;
+  let high = Math.min(end, now);
+  for (;;) {
+    const at = low + (high - low) / 2;
+    const remaining = seconds(remainingMs(end, at));
+    const finish = at + duration;
+    if (remaining === displayed && (canPause ? finish <= deadline : finish === deadline)) return true;
+    if (at === low || at === high) {
+      return [low, high].some(t => seconds(remainingMs(end, t)) === displayed &&
+        (canPause ? t + duration <= deadline : t + duration === deadline));
+    }
+    if (remaining > displayed || (!canPause && finish < deadline)) low = at;
+    else high = at;
+  }
+}
+
 function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): boolean {
   const active = phase.kind === 'question' || phase.kind === 'review' || phase.kind === 'unscheduledBreak';
   const done = phase.kind === 'finished';
@@ -179,17 +200,9 @@ function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): bo
     // A pause can only move the effective start later. The rounded break
     // display bounds the earliest possible skip, even after multiple pauses.
     const deadline = two.mode === 'deadline' ? two.deadline : a.lastObservedNow + two.remainingMs;
-    const earliest = b.deadline - b.remainingSeconds * 1000;
-    // Only a skipped break reconstructs the start by subtracting time
-    // from an already rounded deadline. An elapsed break (including zero
-    // minutes) records the exact lower bound, so never discount a clock tick.
-    const rounding = b.skipped ? Number.EPSILON * b.deadline : 0;
-    if (deadline < (earliest - rounding) + minutes * minute) return false;
-    // Without pauses the recorded second also bounds the latest skip.
-    // Compare in deadline coordinates so subtracting two independently
-    // rounded deadlines cannot turn 60 displayed seconds into 61.
-    if (b.skipped && a.options.clockOnExit === 'runs' &&
-        deadline >= earliest + 1000 + minutes * minute) return false;
+    if (!b.skipped) return deadline >= b.deadline + minutes * minute;
+    return possibleSkip(b.deadline, b.remainingSeconds, a.lastObservedNow, minutes * minute,
+      deadline, a.options.clockOnExit === 'freezes');
   }
   return true;
 }

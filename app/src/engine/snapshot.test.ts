@@ -204,3 +204,29 @@ for (const clockOnExit of ['runs', 'freezes'] as const) {
     }
   });
 }
+
+it('G18 accepts the last fractional instant of a break even when adding Section II rounds up', () => {
+  const h = harness(full.pack, new FakeClock(0.013));
+  h.start();
+  h.advance(240_000);
+  h.end();
+  h.clock.time = 840000.0129999999;
+  h.send({ type: 'skipBreak' });
+  expect(h.attempt().break.remainingSeconds).toBe(1);
+  expect(createEngine(h.deps).restore(h.engine.snapshot())).toEqual({ ok: true });
+  h.advance(3_600_001);
+  expect(createEngine(h.deps).restore(h.engine.snapshot())).toEqual({ ok: true });
+});
+
+it.each([1, 10])('G18 rejects a skipped second that starts after the true skip (%d min)', breakMinutes => {
+  const h = harness(full.pack, new FakeClock(2 ** 52));
+  h.start('I', { timing: 'standard', clockOnExit: 'runs', allowEarlyEnd: true, breakMinutes });
+  h.end();
+  h.advance(4999);
+  h.send({ type: 'skipBreak' });
+  h.advance(3_600_000);
+  const s = h.engine.snapshot();
+  expect(createEngine(h.deps).restore(s)).toEqual({ ok: true });
+  s.attempt!.break.remainingSeconds!--;
+  expect(createEngine(h.deps).restore(s)).toEqual({ ok: false, reason: 'invalidPayload' });
+});
