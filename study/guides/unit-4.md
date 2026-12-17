@@ -205,16 +205,16 @@ Suppose failures occur at 09:00, 09:01, 09:02 and 09:04. The lock starts at **09
 **Key terms**
 
 - A **message digest function** computes a **hash output**, also called a **message digest**. A **checksum** is a value for detecting changes, sometimes computed with a noncryptographic method.
-- **Secure Hash Algorithm (SHA)** names a family. **SHA-256** yields a fixed 256-bit digest. **SHA-512** gives a 512-bit result. **SHA-1** is an older 160-bit member. **MD5** is a separate 128-bit function. Both SHA-1 and MD5 are **deprecated**, meaning unsuitable for new security use here.
+- **Secure Hash Algorithm (SHA)** names a family of hash functions. **SHA-256** yields a fixed 256-bit digest. **SHA-512** gives a 512-bit result. **SHA-1** is an older 160-bit member of the SHA family. **MD5** is a 128-bit hash function outside the SHA family. Both SHA-1 and MD5 are **deprecated**, meaning unsuitable for new security use.
 - **NTHash** is a legacy password digest. **RIPEMD-160** is another 160-bit digest algorithm.
 - A function is **repeatable** if identical input gives identical output. A digest of **fixed length** keeps the same size for every input. A **collision** occurs when distinct inputs have equal digests.
 - A function is **collision resistant** if finding a colliding pair is impractical. With **pre-image resistance**, finding an input for a specified result is impractical.
 - A **password hash** is the saved comparison value for a secret. A **salt** is a random input chosen separately for each stored password.
-- An **online password attack** tests possible secrets against a functioning login. An **offline password attack** tests against copied data.
+- An **online password attack** tests possible secrets against a functioning login. An **offline password attack** tests guesses against copied password data.
 - With **credential reuse**, a secret carries across accounts. In **password spraying**, one common guess spans many users. In **credential stuffing**, attempts involve stolen or preset credentials. **Default credentials** are the manufacturer's preset sign-in values.
-- A **dictionary attack** draws from a list. **Brute force** tries candidate values exhaustively. A **rainbow table** uses precomputed hash relationships to speed lookup.
+- A **dictionary attack** draws guesses from a list of likely passwords. **Brute force** tries candidate values exhaustively. A **rainbow table** uses precomputed hash relationships to speed lookup.
 - **Authentication** checks a claimed identity. **Multifactor authentication (MFA)** checks identity using at least two different kinds of evidence. A **knowledge factor** relies on memory, such as a **PIN**, a secret number. A **possession factor** checks control of an object. A **biometric factor** checks a personal trait.
-- A **location factor** checks where access originates. A **Wi-Fi** connection uses a local wireless network. **GPS** estimates position using satellites. An **IP address** identifies an interface on a network. A **time zone** defines a region's local time.
+- A **location factor** checks where access originates. A **Wi-Fi** connection uses a local wireless network. **GPS** estimates position using satellites. An **Internet Protocol (IP) address**, or **IP address**, identifies an interface on a network. A **time zone** defines a region's local time.
 - A **password complexity** rule sets character requirements. The **minimum password length** specifies the shortest allowed entry. The **maximum password age** sets an expiration interval, sometimes **90 or 120 days**.
 - Keeping a **password history** blocks recent repeats, often with **5–10 stored hashes**. An **account lockout** suspends sign-in, commonly after **3–5 invalid login attempts**.
 
@@ -327,8 +327,8 @@ Firewalls can also filter by source port, transport protocol or application. Blo
 - An **acceptable use policy** describes permitted activities on equipment. A **password policy** sets rules for selecting, keeping and changing secrets. A **software installation policy** controls which programs may be added and by whom.
 - An **antivirus** program detects and can remove malware. A **signature** is a known identifying pattern. Placing an item in **quarantine** isolates it from ordinary use.
 - A **software update** revises an installed program or OS. A **patch** is a targeted update for a specific problem.
-- A **host-based firewall** filters traffic for one computer. An **access control list (ACL)** specifies which actions are permitted or denied for a resource or network connection. The firewall's ACL is an ordered list of decisions. The **first match** is the earliest row satisfying every condition. That row wins. The firewall uses **outbound filtering** to control traffic leaving the device.
-- An **IP address** identifies an interface on a network. A **port** can be a physical connector on a device or a numbered logical endpoint for network traffic. Here it is a numbered endpoint for traffic. A **service** is a function offered over the network. A **protocol** specifies rules for communication.
+- A **host-based firewall** filters traffic for one computer. An **access control list (ACL)** specifies which actions are permitted or denied for a resource or network connection. The firewall's ACL is an ordered list of decisions. The **first match** is the earliest row satisfying every condition. That row wins. A host-based firewall uses **outbound filtering** to control traffic leaving its device.
+- An **Internet Protocol (IP) address**, or **IP address**, identifies an interface on a network. A **port** can be a physical connector on a device or a numbered logical endpoint for network traffic. Here it is a numbered endpoint for traffic. A **service** is a function offered over the network. A **protocol** specifies rules for communication.
 
 **Check yourself**
 
@@ -438,8 +438,8 @@ There is no universal count or time cutoff for the first two patterns. Speed alo
 - An **indicator of compromise (IoC)** is a clue to intrusion. A **host-based IoC** comes from device state or records. A **file-based IoC** concerns a file's identity or location. A **behavior-based IoC** concerns an activity pattern.
 - **Signature-based detection** looks for known patterns. Use **anomaly detection** to spot departures from a baseline. **Hybrid detection** combines signature matching with anomaly detection. **EDR** collects endpoint evidence to support detection and response.
 - Detector **performance** includes response speed and effects on normal work. An **attack phase** describes what an intruder is doing at that stage. A **false positive** flags a benign event. **Evasion** means escaping detection.
-- An **IP address** identifies an interface on a network. In **password spraying**, one common guess spans many users. In **credential stuffing**, attempts involve stolen or preset credentials.
-- An **offline password attack** tests against copied data. A **password reset** replaces the old secret so it no longer works for future password checks.
+- An **Internet Protocol (IP) address**, or **IP address**, identifies an interface on a network. In **password spraying**, one common guess spans many users. In **credential stuffing**, attempts involve stolen or preset credentials.
+- An **offline password attack** tests guesses against copied password data. A **password reset** replaces the old secret so it no longer works for future password checks.
 
 **Check yourself**
 

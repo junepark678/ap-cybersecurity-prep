@@ -41,12 +41,12 @@ A switch can also lose track of where to send frames. In **MAC flooding**, a sur
 
 **Key terms for local delivery**
 
-- An **IP address** identifies an interface on a network. A **media access control (MAC) address**, or **MAC address**, identifies an interface on a local link.
+- An **Internet Protocol (IP) address**, or **IP address**, identifies an interface on a network. A **media access control (MAC) address**, or **MAC address**, identifies an interface on a local link.
 - **Address resolution protocol (ARP)** finds the local address for an IPv4 destination. A **default gateway** is the router used when no more specific route applies.
 - A **switch** connects devices for local communication. An **Ethernet frame** carries a local transmission.
 - **ARP poisoning** introduces a false address pairing. **MAC spoofing** impersonates an interface by using its address.
 - An **on-path attack**, also called **man-in-the-middle**, puts an intruder between communicating parties. **Eavesdropping** or **sniffing** means listening to and copying traffic.
-- **MAC flooding** overwhelms a switch's address memory. **Broadcast mode** describes the simplified case where the switch sends frames widely.
+- **MAC flooding** overwhelms a switch's address memory. **Broadcast mode** describes the simplified case where a switch sends frames widely.
 
 ### A wrong destination or too many replies? [coverage: LO-3.1.A, EK-3.1.A.3, EK-3.1.A.4]
 
@@ -75,12 +75,12 @@ Walk from the street to the desk and look for a missing check at each step.
 - A **firewall** filters traffic. **Malicious traffic** serves a harmful purpose such as DoS, the disruption of service.
 - **Network mapping** discovers machines and links. **Spoofing** fakes a claimed identity.
 - A **local area network (LAN)** connects nearby devices. The library's LAN is the network serving its building.
-- **Lateral movement** reaches other accounts or machines. It spreads access from a **compromised device**, one under unauthorized control, to other systems.
+- **Lateral movement** reaches other accounts or machines. Lateral movement spreads access from a **compromised device**, one under unauthorized control, to other systems.
 - A wall **data port** connects to a switch port. A **switch port** is a point of attachment. **Port security** limits attachments at a switch port. It restricts which or how many device addresses the switch accepts there.
 - A **wireless access point (WAP)** links wireless devices to a network. A **beacon frame** periodically announces network information.
-- **Authentication** checks a claimed identity. On a device, **Join network** means to gain access to that network. The device joins only if the request succeeds.
+- **Authentication** checks a claimed identity. On a device, **Join network** means to gain access to a chosen network. The device joins only if the request succeeds.
 - A **rogue access point** is an unauthorized radio connection to a network. An **open network port** here means a usable, unrestricted jack. **Firewall bypass** means reaching a resource along an unchecked route around the firewall.
-- **Wireless encryption** scrambles radio traffic for privacy. A **cryptographic attack** attempts to defeat such protection. To **intercept** a message is to obtain it en route.
+- **Wireless encryption** scrambles radio traffic for privacy. A **cryptographic attack** attempts to defeat encryption. To **intercept** a message is to obtain it en route.
 
 ### Worked example · Write a risk finding [coverage: LO-3.1.C, EK-3.1.C.1, EK-3.1.C.2, EK-3.1.C.3, EK-3.1.C.4, EK-3.1.C.5, EK-3.1.C.6]
 
@@ -108,8 +108,8 @@ Here are three excerpts from a fictional report, followed by Mira's site notes.
 - **Data in transit** travel between endpoints. To **capture traffic** is to save a copy of messages in motion.
 - A **vulnerability scanner** checks for a known vulnerability. A **known vulnerability** is an already identified weakness. **Severity** measures how bad the harm would be. A **mitigation recommendation** suggests how to reduce exposure or harm.
 - To **exploit** a flaw is to take advantage of it. **Technical ability** is the skill required or available. **Likelihood** estimates the chance of a compromise.
-- Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it pairs easy exploitation with serious harm. Use **moderate risk** for meaningful but constrained exposure or harm. Here it involves mainly **information gathering**, learning details of systems.
-- Use **low risk** where little harm is likely. Here it combines **difficult to exploit**, requiring unusual skill or access, with **minimal impact**, meaning little damage.
+- Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it pairs easy exploitation with serious harm. Use **moderate risk** for meaningful but constrained exposure or harm. In this unit, moderate risk involves mainly **information gathering**, learning details of systems.
+- Use **low risk** where little harm is likely. In this unit, low risk combines **difficult to exploit**, requiring unusual skill or access, with **minimal impact**, meaning little damage.
 
 ### Check yourself [coverage: LO-3.1.A, EK-3.1.A.1, EK-3.1.A.3, EK-3.1.A.4, LO-3.1.B, EK-3.1.B.6, LO-3.1.C, EK-3.1.C.1, EK-3.1.C.5]
 
@@ -148,7 +148,7 @@ For remote work, separate **permission** from **proof of identity**. A library e
 
 **Key terms for policies**
 
-- A **router security policy** sets minimum protections for routing equipment. A **switch security policy** sets them for equipment connecting local devices.
+- A **router security policy** sets minimum protections for routing equipment. A **switch security policy** sets minimum protections for equipment connecting local devices.
 - A **local user account** exists on one device. An **authentication server** checks identities centrally. **Telnet** provides remote terminal access without built-in encryption. A **firewall** filters traffic.
 - **Port security** limits attachments at a switch port. **MAC filtering** checks a device's media access control address against a list.
 - A **VPN policy** governs remote network access. An **authentication requirement** specifies what evidence a user must present.
@@ -185,7 +185,7 @@ Finally check message privacy. Strong wireless encryption protects the contents 
 - A **wireless access point (WAP)** links wireless devices to a network. A **beacon frame** periodically announces network information.
 - **Signal strength** measures how strong a radio signal is at a location. **Broadcast direction** describes where the antenna directs its energy.
 - **Authentication** checks a claimed identity. A **wireless encryption protocol** specifies how data is protected over radio.
-- **WEP** is an obsolete wireless protection scheme. **WPA** here means the weak original version of Wi-Fi Protected Access. **WPA3** is the strongest of the listed choices.
+- **WEP** is an obsolete wireless protection scheme. In this unit, **WPA** means the weak original version of Wi-Fi Protected Access. **WPA3** is the strongest of this unit's wireless encryption choices.
 - **WPS** is Wi-Fi Protected Setup, a device enrollment feature classified as weak in this unit.
 
 ### Check yourself [coverage: LO-3.2.A, EK-3.2.A.1, EK-3.2.A.3, LO-3.2.B, EK-3.2.B.2, EK-3.2.B.3, EK-3.2.B.4]
@@ -314,9 +314,9 @@ A **stateless firewall** evaluates each packet independently. A packet can carry
 
 **Key terms for packet decisions**
 
-- A **router** forwards packets between networks. A **firewall** filters traffic. **Allow** lets traffic pass, and **deny** stops it at that point.
-- A **packet header** carries control and addressing details. An **IP address** identifies an interface on a network. A **protocol** specifies rules for communication.
-- A **port** can be a physical connector on a device or a numbered logical endpoint for network traffic. Here a **logical port** is a number used to direct traffic to a program. A **service** is a function offered over the network. An **application** is executable software for a task.
+- A **router** forwards packets between networks. A **firewall** filters traffic. **Allow** lets traffic pass, and **deny** stops it at the filtering point.
+- A **packet header** carries control and addressing details. An **Internet Protocol (IP) address**, or **IP address**, identifies an interface on a network. A **protocol** specifies rules for communication.
+- A **port** can be a physical connector on a device or a numbered logical endpoint for network traffic. In firewall rules, a **logical port** is a number used to direct traffic to a program. A **service** is a function offered over the network. An **application** is executable software for a task.
 - A **stateless firewall** checks the current header alone. A **stateful firewall** uses **dynamic packet filtering**, checking **connection state**, its record of ongoing exchanges.
 - A **next-generation firewall (NGFW)** adds capabilities such as **application filtering**, selecting traffic by program, **deep packet inspection**, examining more than basic headers, and **intrusion prevention**, intervening against detected attacks.
 
@@ -457,7 +457,7 @@ A security analyst checks the evidence against known changes and the organizatio
 - A **log file** stores a history of events. An **automated detection tool** examines evidence for signs of trouble. An **alert** calls attention to a possible problem.
 - A **switch** connects devices for local communication. A **router** forwards packets between networks. A **server** supplies a network resource. A **firewall** filters traffic. All four can produce records.
 - A **network intrusion detection system (NIDS)** watches traffic and reports threats. A **network intrusion prevention system (NIPS)** monitors network traffic and can block suspected threats.
-- **Close port** means stop traffic through that port. **Block IP address** and **block MAC address** exclude traffic by network or local interface address, respectively. **Reject protocol** refuses a kind of communication.
+- **Close port** means stop traffic through a specified port. **Block IP address** and **block MAC address** exclude traffic by network or local interface address, respectively. **Reject protocol** refuses a kind of communication.
 - **Security information and event management (SIEM)** brings records together to find related events.
 - A **security analyst** investigates alerts. A **standard operating procedure** sets the response steps. To **escalate** is to refer the case for further action.
 
@@ -486,7 +486,7 @@ At 80% the team investigates one alert and misses B. At 60% it investigates four
 - An **AI algorithm** is a procedure for processing patterns. An **AI model** uses learned patterns to produce estimates.
 - **Classification** assigns a category such as malicious (harmful) or **normal** (expected). **Malicious** describes harmful intent.
 - A **probabilistic** result expresses uncertainty. A **likelihood percentage** states the estimated chance out of a hundred.
-- An **alert threshold** is the score cutoff. A **false alert** flags harmless activity. An **undetected attack** causes no warning.
+- An **alert threshold** is the score cutoff for raising an alert. A **false alert** flags harmless activity. An **undetected attack** causes no warning.
 
 ### Worked example · Choose a detector for each network [coverage: LO-3.5.C, EK-3.5.C.1, EK-3.5.C.2, EK-3.5.C.3, EK-3.5.C.4, LO-3.5.D, EK-3.5.D.1, EK-3.5.D.2, EK-3.5.D.3, EK-3.5.D.4]
 
@@ -518,11 +518,11 @@ Speed matters because the team cannot respond to a warning until it arrives. So 
 
 **Key terms for selection**
 
-- **Traffic volume** measures how much traffic passes. **Traffic consistency** describes how predictable it is. **Sensitivity** concerns harm from exposure. **Criticality** measures dependence on an asset.
+- **Traffic volume** measures how much traffic passes. **Traffic consistency** describes how predictable network traffic is. **Sensitivity** concerns harm from exposure. **Criticality** measures dependence on an asset.
 - **Signature-based detection** looks for known patterns. An **indicator of compromise (IoC)** is a clue to intrusion. A **signature database** stores known indicators for matching.
 - **Anomaly-based detection** flags departures from a **baseline**, the normal pattern recorded on an **uncompromised system**, one free from unauthorized control. A **tolerance range** defines acceptable variation.
 - **Hybrid detection** combines signature matching with anomaly detection. A **novel attack** uses a previously unfamiliar approach.
-- **Cost** includes purchase and operation. A **budget** limits available spending. **Hardware** is the physical equipment needed.
+- **Cost** includes purchase and operation. A **budget** limits available spending. **Hardware** is the physical equipment a detector needs.
 - **Detection speed** describes how quickly activity is recognized. **Response time** measures the delay until action. **Investigation time** is the effort spent checking a case.
 - **Alert volume** counts warnings. A **false positive** flags a benign event. **Alert fatigue** reduces attention after too many warnings.
 - A **false negative** misses an actual threat. **Evasion** means escaping detection. To **bypass** a safeguard is to get past it.
@@ -586,7 +586,7 @@ Read the destination against the watchlist first. Even one attempted contact in 
 
 **Key terms for traffic evidence**
 
-- An **ARP message** requests or supplies a local address pairing. An **ARP table** stores pairings, including on the default gateway. A **default gateway** is the router used when no more specific route applies.
+- An **ARP message** requests or supplies a local address pairing. An **ARP table** stores pairings of IP addresses with local addresses, including on the default gateway. A **default gateway** is the router used when no more specific route applies.
 - **ARP poisoning** introduces a false address pairing. A **duplicate MAC address** is the same local address appearing where distinct addresses are expected.
 - A switch's **MAC address table** links addresses to ports. An **Ethernet frame** carries a local transmission. **MAC flooding** overwhelms a switch's address memory.
 - **DNS poisoning** plants false name information. A **DNS record** is a stored fact about a name. A **traffic drop** is an unusual decrease in activity. A **traffic spike** is an unusual increase.

@@ -136,6 +136,48 @@ def test_every_key_terms_section_is_linked() -> None:
             assert (occurrence.location.guide, occurrence.location.slug) in linked
 
 
+@pytest.mark.parametrize(
+    ("abbreviation", "meanings"),
+    [
+        ("MAC", ["**Mandatory access control (MAC)**", "**media access control (MAC) address**"]),
+        ("IP", ["**intellectual property (IP)**", "**Internet Protocol (IP) address**"]),
+    ],
+)
+def test_shared_abbreviations_link_directly_to_every_meaning(
+    abbreviation: str, meanings: list[str]
+) -> None:
+    found = entries(GLOSSARY.read_text(encoding="utf-8"))
+    row = found[f"**{abbreviation}**"]
+    assert row.startswith(f"- **{abbreviation}**: stands for more than one term. See ")
+    for meaning in meanings:
+        full = found[meaning]
+        links = "; ".join(
+            f"[{label}]({target})" for label, target in re.findall(r"\[([^]]+)\]\(([^)]+)\)", full)
+        )
+        assert links
+        assert f"{meaning} ({links})" in row
+        others = [other for other in meanings if other != meaning]
+        assert f"**{abbreviation}** can also mean {', '.join(others)}." in full
+
+
+# Words that make a definition lean on the sentence before it in the guide.
+DANGLING = re.compile(r"^(?:It|Its|They|Their|This|These|That|Those|Such|Here|Then)\b")
+
+
+def test_every_definition_opens_without_leaning_on_the_previous_sentence() -> None:
+    leaning = sorted(
+        {
+            occurrence.definition
+            for unit in range(1, 6)
+            for occurrence in guide_occurrences(
+                ROOT / f"study/guides/unit-{unit}.md", str(unit)
+            )
+            if DANGLING.match(occurrence.definition)
+        }
+    )
+    assert leaning == []
+
+
 def test_seeded_conflict_in_a_copy_of_the_repository_fails(tmp_path: Path) -> None:
     shutil.copytree(ROOT / "study/guides", tmp_path / "study/guides")
     shutil.copytree(ROOT / "specs/framework", tmp_path / "specs/framework")
@@ -207,6 +249,64 @@ def test_conflicting_abbreviation_cannot_hide_behind_an_alias(tmp_path: Path) ->
     root = make_repo(tmp_path, {1: body}, {1: ["WAP", "wireless access point (WAP)"]})
     with pytest.raises(ValueError, match="conflicting definitions for 'wap'"):
         render_glossary(root)
+
+
+TWO_MACS = (
+    "- **Mandatory access control (MAC)** enforces assigned security levels.\n"
+    "- A **media access control (MAC) address** identifies an interface on a local link.\n"
+)
+
+
+def test_an_abbreviation_with_two_spelled_out_meanings_lists_both(tmp_path: Path) -> None:
+    root = make_repo(tmp_path, {1: guide(1, TWO_MACS)}, {1: ["MAC", "MAC address"]})
+    found = entries(render_glossary(root))
+    mandatory = "**Mandatory access control (MAC)**"
+    media = "**media access control (MAC) address**"
+    link = LINK.findall(found[mandatory])
+    assert link == LINK.findall(found[media]) != []
+    target = f"[Unit 1, 1.1 · Where it starts](guides/unit-1.md#{link[0][1]})"
+    assert found["**MAC**"] == (
+        f"- **MAC**: stands for more than one term. See {mandatory} ({target}); {media} ({target})."
+    )
+    assert found[mandatory].endswith(f"**MAC** can also mean {media}.")
+    assert found[media].endswith(f"**MAC** can also mean {mandatory}.")
+    assert found["**MAC address**"].startswith(f"- **MAC address**: see {media}. (")
+
+
+def test_a_shared_abbreviation_defined_on_its_own_still_conflicts(tmp_path: Path) -> None:
+    body = guide(1, TWO_MACS + "- A **MAC** is a message authentication code.\n")
+    root = make_repo(tmp_path, {1: body}, {1: ["MAC"]})
+    with pytest.raises(ValueError, match="conflicting definitions for 'mac'") as error:
+        render_glossary(root)
+    for sentence in ["enforces assigned", "identifies an interface", "message authentication"]:
+        assert sentence in str(error.value)
+
+
+def test_a_shared_spelled_out_name_still_conflicts(tmp_path: Path) -> None:
+    body = guide(
+        1,
+        "- A **one-time password (OTP)** is a secret valid for one use.\n"
+        "- A **one-time password (OTPW)** is a list of numbered secrets.\n",
+    )
+    root = make_repo(tmp_path, {1: body}, {1: ["OTP"]})
+    with pytest.raises(ValueError, match="conflicting definitions for 'one-time password'"):
+        render_glossary(root)
+
+
+def test_one_expansion_shared_by_several_terms_is_a_plain_cross_reference(
+    tmp_path: Path,
+) -> None:
+    body = guide(
+        1,
+        "- An **electromagnetic (EM) signal** carries energy.\n"
+        "- **Electromagnetic (EM) noise** obscures a signal.\n",
+    )
+    root = make_repo(tmp_path, {1: body}, {1: ["EM signal", "EM noise"]})
+    found = entries(render_glossary(root))
+    assert found["**EM**"].startswith(
+        "- **EM**: see **Electromagnetic (EM) noise**, **electromagnetic (EM) signal**. ("
+    )
+    assert "can also mean" not in found["**electromagnetic (EM) signal**"]
 
 
 def test_tables_row_labels_and_run_in_labels(tmp_path: Path) -> None:

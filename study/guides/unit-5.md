@@ -171,7 +171,8 @@ listing protected witnesses could change the rating dramatically.
 - **Hypertext transfer protocol (HTTP)** sets rules for web requests and
   responses. **HTTP GET** requests a resource.
 - **Directory traversal** lets a file request escape its permitted area.
-  `/var/www/images/` is the permitted image folder in the trace.
+  `/var/www/images/` is the image folder a web application may serve files
+  from in the Unit 5 traversal example.
   `../../../etc/passwd` is the recorded relative path that climbed three
   levels to the **root directory**, the top of the tree, before naming an
   account file.
@@ -446,27 +447,30 @@ subtracts one from each of the first two digits.
   **Key management** covers generating and looking after keys. A **web application security policy**
   sets assessment and repair requirements.
 - A **subject** requests an **operation**, an action on an **object**, the
-  resource involved. **Authorization** decides whether the action is allowed.
+  resource involved. **Authorization** decides whether a requested action is
+  allowed.
 - A **role** collects job rights. **Role-based access control (RBAC)** grants
-  rights by assignment. **Rule-based access control (RuBAC)** checks conditions
+  rights by assigning roles. **Rule-based access control (RuBAC)** checks conditions
   on a request.
 - **Discretionary access control (DAC)** lets the owner choose grants. An
   **administrator** can manage the system. An administrator with overriding
   authority is a **super user**.
-- **Mandatory access control (MAC)** enforces assigned levels. **Subject level**
+- **Mandatory access control (MAC)** enforces assigned security levels. **Subject level**
   ranks the requester and **object level** ranks the resource.
-- **Bell-LaPadula** limits information flow for confidentiality. Its **simple security property**
-  bars reading up. Its **star property**, also called the `* (Star) Security Property`,
-  bars writing down. **WURD** recalls the permitted directions, **write up, read down**.
+- **Bell-LaPadula** limits information flow for confidentiality. The Bell-LaPadula
+  **simple security property** bars reading up. The Bell-LaPadula **star property**,
+  also called the `* (Star) Security Property`, bars writing down. **WURD** recalls
+  the directions Bell-LaPadula permits, **write up, read down**.
 - **Least privilege** limits authority to what the work requires.
-- The **owner** is the account holding the file. The **group** is the set
+- A file's **owner** is the account holding the file. The **group** is the set
   of users associated with a file for permission checks. **Others** are
   users who neither own the file nor belong to its group.
-- **rwx** gives the position order. **r = read** contents, **w = write**
+- **rwx** gives the order of the read, write and execute positions in a
+  permission string. **r = read** contents, **w = write**
   changes, **x = execute** a program. An **access control list (ACL)** specifies which actions are permitted or denied for a resource or network connection. It
   can record additional grants.
-- **chmod** changes permissions. The **numeric method** sets bit totals per
-  class. **Symbolic mode** adds or removes specified rights.
+- **chmod** changes permissions. The chmod **numeric method** sets bit totals
+  per class. **Symbolic mode** adds or removes specified rights.
 
 **Check yourself**
 
@@ -650,8 +654,8 @@ question of unauthorized modification to a separate integrity check.
 **Key terms**
 
 - **Plaintext** is the original usable data. **Ciphertext** is the protected
-  result. **Encryption** turns plaintext into ciphertext and **decryption** restores the plaintext.
-- An **encryption algorithm** gives the procedure. A **key** is a value that controls how a cryptographic algorithm transforms data. The **keyspace** contains the possible keys at the
+  result of encryption. **Encryption** turns plaintext into ciphertext and **decryption** restores the plaintext.
+- An **encryption algorithm** gives the procedure for turning plaintext into ciphertext. A **key** is a value that controls how a cryptographic algorithm transforms data. The **keyspace** contains the possible keys at the
   chosen size.
 - **Symmetric encryption** uses the same secret key to encrypt and decrypt.
   **Asymmetric encryption** uses a related key pair.
@@ -846,7 +850,8 @@ the private key across the line, revisit who needs to open the message.
 
 - **Asymmetric encryption** uses a related **key pair**. In **public-key encryption**
   for confidentiality, a sender uses the recipient's shareable **public key**.
-  The recipient recovers the data with the secret **private key**.
+  In public-key encryption, the recipient recovers the data with the secret
+  **private key**.
 - **Key length** counts the bits in the key. The **keyspace** contains the
   possible keys at the chosen size. **Brute force** tries candidate values
   exhaustively. `2^(n-1) expected guesses` is the course estimate for reaching
@@ -1222,7 +1227,7 @@ clue, possible mechanism, observed result and next evidence needed.
 **Key terms**
 
 - **Accounting** traces activity to accounts and times. An **audit log**
-  is the recorded history. A **honeypot** is a monitored decoy.
+  is the recorded history of activity that accounting traces. A **honeypot** is a monitored decoy.
 - A **hash** is a content digest. **Integrity** keeps information accurate and
   trustworthy. **File integrity** concerns whether a file remains as intended.
 - **Data loss prevention (DLP)** monitors and can restrict sensitive data use
