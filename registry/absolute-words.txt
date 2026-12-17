@@ -1,0 +1,10 @@
+# Absolute words that give away a distractor when they appear in an answer option.
+# One word per line, case-insensitive, matched as whole words in the rendered option text.
+always
+never
+must
+only
+all
+none
+every
+impossible

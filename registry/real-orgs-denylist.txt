@@ -1,0 +1,266 @@
+# Real companies, agencies and products that must not appear in exam content.
+# One name per line, case-insensitive, matched on word boundaries inside any text; a space matches
+# a space or a hyphen. Extend freely. Names that are also everyday security terms (target, shell,
+# slack, intel, cia as in the CIA triad, windows, linux) are listed in a longer form or left out
+# so that ordinary course vocabulary stays legal.
+
+# Technology and cloud companies
+google
+alphabet inc
+youtube
+gmail
+amazon
+amazon web services
+aws
+microsoft
+azure
+linkedin
+github
+gitlab
+bitbucket
+atlassian
+apple
+iphone
+icloud
+meta
+facebook
+instagram
+whatsapp
+openai
+anthropic
+chatgpt
+cloudflare
+akamai
+fastly
+digitalocean
+rackspace
+heroku
+vercel
+netlify
+ibm
+oracle
+salesforce
+servicenow
+workday
+sap se
+vmware
+dell
+hewlett-packard
+hp inc
+lenovo
+asus
+acer
+intel corporation
+nvidia
+amd
+qualcomm
+broadcom
+arm holdings
+samsung
+sony
+huawei
+xiaomi
+zte
+dropbox
+box inc
+adobe
+autodesk
+intuit
+shopify
+twilio
+zendesk
+slack technologies
+mozilla
+yahoo
+aol
+bing
+duckduckgo
+baidu
+tencent
+alibaba
+bytedance
+tiktok
+wechat
+snapchat
+pinterest
+reddit
+twitch
+discord
+telegram messenger
+spotify
+netflix
+uber
+lyft
+airbnb
+doordash
+paypal
+venmo
+ebay
+etsy
+tesla
+spacex
+red hat
+canonical ltd
+suse
+citrix
+juniper networks
+arista networks
+cisco
+netgear
+tp-link
+ubiquiti
+
+# Security vendors
+crowdstrike
+sentinelone
+palo alto networks
+fortinet
+check point
+proofpoint
+mandiant
+fireeye
+rapid7
+tenable
+qualys
+trend micro
+sophos
+symantec
+norton
+mcafee
+avast
+malwarebytes
+kaspersky
+eset
+splunk
+okta
+auth0
+duo security
+lastpass
+1password
+dashlane
+zscaler
+darktrace
+cybereason
+carbon black
+bitdefender
+
+# Telecom and media
+verizon
+at&t
+t-mobile
+comcast
+xfinity
+vodafone
+telefonica
+deutsche telekom
+cnn
+bbc
+fox news
+new york times
+washington post
+reuters
+
+# Banks, payments and credit
+jpmorgan
+chase bank
+bank of america
+wells fargo
+citibank
+goldman sachs
+morgan stanley
+capital one
+american express
+mastercard
+visa inc
+hsbc
+barclays
+santander
+deutsche bank
+credit suisse
+ubs
+equifax
+experian
+transunion
+fidelity investments
+charles schwab
+vanguard group
+blackrock
+coinbase
+binance
+robinhood
+western union
+
+# Retail, health and industry
+walmart
+costco
+home depot
+best buy
+kroger
+walgreens
+cvs health
+starbucks
+mcdonald
+nike
+target corporation
+ikea
+unitedhealth
+kaiser permanente
+pfizer
+moderna
+johnson & johnson
+boeing
+lockheed martin
+raytheon
+northrop grumman
+general electric
+siemens
+honeywell
+ford motor
+general motors
+toyota
+volkswagen
+exxonmobil
+chevron
+shell plc
+fedex
+dhl
+marriott
+hilton
+delta air lines
+united airlines
+american airlines
+
+# Government and public bodies
+fbi
+federal bureau of investigation
+central intelligence agency
+nsa
+national security agency
+department of defense
+department of homeland security
+cisa
+us-cert
+irs
+internal revenue service
+nasa
+secret service
+cyber command
+department of justice
+department of energy
+department of state
+department of the treasury
+social security administration
+federal reserve
+federal trade commission
+federal communications commission
+securities and exchange commission
+department of veterans affairs
+interpol
+europol
+nato
+united nations
+world health organization
+gchq
+mi5
+mi6
+bundesnachrichtendienst

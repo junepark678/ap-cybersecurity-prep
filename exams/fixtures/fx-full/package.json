@@ -2239,7 +2239,7 @@
   },
   "break_minutes": 10,
   "exam": "fx-full",
-  "exam_hash": "9ace810e8c6e71bc78f45104d7d0562a660713f571d39da84f1efb4b09e808eb",
+  "exam_hash": "3504c5c19cf0edb769573d75699eab4996a9b8857d95826fd7963c9b397d4b3b",
   "schema_version": 1,
   "section1": {
     "directions": [
@@ -3689,25 +3689,25 @@
         "options": {
           "A": [
             {
-              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option A)",
+              "text": "This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option A)",
               "type": "paragraph"
             }
           ],
           "B": [
             {
-              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option B)",
+              "text": "This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option B)",
               "type": "paragraph"
             }
           ],
           "C": [
             {
-              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option C)",
+              "text": "This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option C)",
               "type": "paragraph"
             }
           ],
           "D": [
             {
-              "text": "This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option D)",
+              "text": "This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option D)",
               "type": "paragraph"
             }
           ]

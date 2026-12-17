@@ -1,0 +1,26 @@
+# Course vocabulary that contains a word from the real-organization denylist. Each phrase is blanked
+# out of the text before the denylist is applied, so `padding oracle` passes while `Oracle` on its
+# own, or `Oracle` next to a padding oracle, still fails. One phrase per line, case-insensitive,
+# matched on word boundaries; a space also matches a hyphen or a line break.
+meta tag
+meta tags
+meta element
+meta elements
+meta charset
+meta refresh
+meta viewport
+meta data
+meta analysis
+meta analyses
+meta character
+meta characters
+padding oracle
+padding oracles
+padding oracle attack
+padding oracle attacks
+decryption oracle
+encryption oracle
+signing oracle
+random oracle
+oracle attack
+oracle attacks

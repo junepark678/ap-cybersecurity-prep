@@ -13,5 +13,6 @@ Owned by milestone A0.3 (content and exam-package contracts). Store data schemas
 | `exam-package.schema.json` | the package the app loads, with its `answers` object |
 | `exam-package-questions.schema.json` | the same package without `answers`; what question screens may read |
 | `samples/` | valid and invalid package samples with their expected verdicts (`verdicts.json`) |
+| `registry.schema.json` | the scenario registry `registry/scenarios.yaml`: fictional artifacts per namespace |
 
 Field meanings and the rules `apcy validate` adds are in `docs/contracts.md`. Run `uv run apcy validate exams/fixtures schemas/samples` to check the fixtures and samples.

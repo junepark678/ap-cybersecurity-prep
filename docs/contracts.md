@@ -341,3 +341,74 @@ The unit files under `specs/framework/` are written in the dirty room and valida
 | `not_taught` | file | Related terms outside the framework's coverage for the unit; a question must not test them. |
 | `open_points` | file | Ambiguities or terminology conflicts in the source, each with `ids` (the ids concerned) and a `note` in our own words. |
 
+## Scenario registry and content lint
+
+Three gates read the exam content under `exams/`: `apcy registry check`, `apcy lint safety` and `apcy lint style`. All three are listed in `registry/gates.txt`, so `make check` runs them.
+
+### What they read
+
+Items, stimuli, FRQs and manifests, every fixture exam included. Only the text a reader sees is read, following the block contract above: a paragraph is one text with its inline runs concatenated (`["None of the ", {"em": "above"}]` reads `None of the above`), a list entry is one text, a `code` block is literal text, a `log` shows its rows but not their numbers, a `table` shows its cells, a `figure` shows its caption (its alt text is read aloud, so it is scanned but not counted as visible), and a `message` or `excerpt` shows its headers or title and then its body. Block types, field names, ids and tags are metadata and are never scanned. Text is compared after Unicode compatibility normalization (full-width letters fold to ASCII) with invisible format characters removed.
+
+### Registry
+
+`schemas/registry.schema.json` defines `namespaces`: one entry for each of `exam-1`, `exam-2`, `exam-3`, `exam-4`, `exam-5`, `study` and `fixtures`, and no others. Every namespace lists all of `organizations`, `sectors`, `settings`, `people`, `usernames`, `hostnames`, `domains`, `address_blocks` and `file_names`; a list may be empty, a namespace may not be missing a category or have a misspelled one. Entries are non-empty strings without leading or trailing space, unique within a list. `apcy registry check` validates the file against the schema first and stops there if it fails. Then:
+
+- `address_blocks` are networks (`192.0.2.0/24`, `2001:db8:1::/48`) with no host bits set; `hostnames` and `domains` are DNS names, compared in lowercase without a trailing dot; every other entry is compared ignoring case and repeated spaces. Duplicates after that normalization fail, also inside one namespace.
+- An entry may belong to one namespace only. Address blocks of different namespaces may not overlap, and a dotted DNS name may not equal, or lie under, a name registered in another namespace (`corp.example.test` in one namespace excludes `mail.corp.example.test` in another).
+- Registered names may not be on the real-organization denylist.
+
+Each artifact in a content file is harvested by category and must belong to that file's namespace (`exams/exam-N` is `exam-N`, everything under `exams/fixtures` is `fixtures`; fixtures get no exemption):
+
+| Category | Harvested from | Owned when |
+|---|---|---|
+| address | IPv4 and IPv6 literals, including bracketed URL hosts, `Host:` values, `host=` values, labelled fields (`src:2001:db8::5`) and packet-style port suffixes (`8.8.8.8.53`, `2001:db8::5.443`) | a registered block of the namespace contains it |
+| network | an address with a prefix length or netmask (`192.0.2.0/24`, `2001:db8:1::/48`, `192.0.2.0/255.255.255.0`) | the whole network lies inside one registered block of the namespace |
+| domain | URL authorities, the domain of an email address, bare dotted names (`unreserved.co`) | it equals or lies under a registered `domains` entry, or equals a registered `hostnames` entry |
+| hostname | a single-label URL host, the host of `user@host`, the host of a syslog-style log row, `host=`, `hostname=` and `Host:` values, and the bare word `localhost` | it is a registered `hostnames` entry (a registered domain, username or person of the same spelling does not count) |
+| username | the part before `@`, URL userinfo, `user=`, `login=`, `account=`, and the sshd shapes `Failed\|Accepted <method> for NAME from <peer>`, `invalid user NAME from <peer>` and `session opened for user NAME (uid=…)` | it is a registered `usernames` entry |
+| organization | a run of capitalized words (with `of`, `and`, `for`, `the`, `&` between them) followed by `Inc`, `Corp`, `Corporation`, `LLC`, `LLP`, `Ltd`, `GmbH` or `Plc`, read whole and without its legal-form punctuation (`Lakeview, Inc.` is `lakeview inc`) | it is a registered `organizations` entry |
+| file name | bare dotted names in file context | it is not registered in another namespace |
+
+The harvest reads each piece of text in context and masks what it has read, so nothing is read twice:
+
+- **URLs.** The authority runs to the next `/`, `?`, `#`, backslash, quote or space. Userinfo ends at the last `@` whatever it contains (`https://inside.test;@outside.co/` has the host `outside.co`); the host is the longest host (name, IPv4, bracketed or bare IPv6) with an optional port, so sentence punctuation after it (`https://local.test:8443.`) is not part of it, and any text after the host is read on its own.
+- **Addresses.** An IPv4 literal may carry a packet-style `.port` suffix; an IPv6 literal may carry one too, and may follow a field label that cannot itself be an IPv6 group (`src:`, `dst:`). A label made only of hex digits (`cafe:`) is read as part of the address. A prefix length or netmask makes the literal a network.
+- **Host fields.** Decode percent escapes in URL hosts and host fields before lookup. Check the full network when a host field contains a prefix. A message header named `Host` follows the same rules as a host in a log. An explicit port identifies a host even after a file verb.
+- **Values.** `host=`, `hostname=`, `Host:` and syslog hosts are parsed as hosts, so an address there is an address and not a hostname. A log level (`INFO`, `[WARN]`) between the timestamp and the program is not a host. `user=` takes its value whole (`user=alice.smith` is a username, not a domain).
+- **Dotted names.** A name whose last label cannot be a top-level domain (`802.1X`, `802.11ax`, `sha256`) is not a host. A dotted name that is code is not a host: a field name before `=` or a comparison (`src.ip=…`, `ip.addr == …`), a module path after `import` or between `from` and `import`, and, in code blocks and logs, a call (`os.path.join(…)`).
+- **File context.** A bare dotted name is a file name when its last label is listed in `registry/file-extensions.txt` and not in `registry/tld-extensions.txt` (`report.csv`, `Node.js`), or when its extension is a top-level domain too (`backup.sh`, `news.zip`) or unknown but registered in `file_names` (`capture.bundle`) and the text puts a file there: a path before it (`/etc/app.key`, `./run.sh`), a file verb, file noun or file command just before it (`open`, `run`, `download`, `file`, `cat`, `bash`, `>`, with list words, flags and earlier files in between), a file noun after it, a permission listing, or a table column named file, path, attachment, document or script. A name whose first label is `www` and which has two more labels (`www.bank.sh`) is always a host. A registered file name does not make a bare domain a file: `outside.co` registered in `file_names` is still a domain in `Visit outside.co`.
+- **Names in a URL authority or an email address** are always domains, so `https://badsite.txt/` is a domain and `report.csv` in a path is a file name.
+- **Usernames and organizations need their own syntax.** `invalid user input` is prose; `invalid user NAME from 192.0.2.5` is a login. `The PLC controls a pump` names no company: `PLC` in capitals is an acronym, and only `Plc` and `plc` are a legal form.
+
+Because a name a writer never typed as an identifier cannot be harvested, every registered organization, person, hostname and username is also searched for inside the text of every other namespace. Organizations and people are matched anywhere; a hostname or username made only of letters (`backup`) is also an everyday word, so it is matched in code blocks and logs only, while one with a digit, hyphen, dot or underscore is matched anywhere. Names shorter than three characters are not searched.
+
+`registry/scenarios.yaml` is deliberately minimal: the exam and study namespaces are empty and `fixtures` lists what the fixture exams use (`host-a`, `host-b`, `example.invalid`, the fixture usernames, `10.0.0.0/24` and `10.0.1.0/24`).
+
+### Safety
+
+`apcy lint safety` accepts addresses only in `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `127.0.0.0/8` and the IPv6 documentation prefix `2001:db8::/32`. A dotted-quad that does not parse (`999.1.1.1`, `010.0.0.1`) fails, with or without a port suffix. A network (`192.0.2.0/23`, `0.0.0.0/0`, `192.0.2.0/255.255.254.0`) must lie wholly inside one of those ranges, not merely start inside one. Domains and URL hosts (including a single-label host such as `https://unregistered/`) must equal or lie under `example`, `test`, `invalid`, `localhost`, `example.com`, `example.net` or `example.org`; case and a trailing dot do not matter. Organization names on `registry/real-orgs-denylist.txt` fail wherever they appear in the text, case-insensitively and on word boundaries (a space in a name also matches a hyphen or a line break). The denylist holds at least 200 well-known company, agency and product names; names that are also ordinary course vocabulary (the CIA triad, slack space, threat intel, a target shell) are listed in a longer form or left out. Add names freely. A name that is a common word in course vocabulary (`meta`, `oracle`) stays on the list; the phrases in `registry/course-phrases.txt` (`HTML meta tag`, `padding oracle`) are blanked out of the text before the list is applied, so those phrases pass while `Oracle` on its own, or next to a padding oracle, still fails.
+
+### Style
+
+`apcy lint style` fails on:
+
+- `all of the above` or `none of the above` in an option, however the runs are split;
+- a word from `registry/absolute-words.txt` in an option's rendered text (whole words, hyphens separate words; fixtures are included);
+- a key that is the unique longest option in more than 30% of one exam's items (counted per exam directory, never pooled across exams);
+- a production word from `registry/production-words.txt` in an explanation's rendered text;
+- in any string of an item, stimulus, FRQ or manifest: U+FFFD, private-use characters (including planes 15 and 16), C0 and C1 control characters other than newline, carriage return and tab, noncharacters, and mojibake (UTF-8 text decoded as Windows-1252 or Latin-1, such as `Ã©` or `â€™`). Mojibake is also read on the rendered text, so a sequence split across inline runs (`["Ã", {"em": "©"}]`) fails.
+
+It warns, without failing, when an item's longest option has more than 1.8 times the visible characters of its shortest. Visible length is the rendered text with whitespace collapsed and nothing inserted between inline runs or blocks.
+
+### Config files
+
+| File | Holds |
+|---|---|
+| `registry/real-orgs-denylist.txt` | real organization, agency and product names for the safety gate |
+| `registry/absolute-words.txt` | absolute words for the style gate |
+| `registry/production-words.txt` | production words for the style gate |
+| `registry/file-extensions.txt` | extensions that make a bare dotted word a file name |
+| `registry/tld-extensions.txt` | the extensions above that are also real top-level domains; such a word is a file name only in file context |
+| `registry/course-phrases.txt` | course vocabulary containing a denylisted word, blanked out before the denylist is applied |
+
+One entry per line; blank lines and `#` comments are ignored; a missing file fails the gate.
