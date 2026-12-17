@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { EPOCH, questionPackage, recordKey, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { EPOCH, questionPackage, recordKey, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { LAYOUT_VIEWPORTS, REQUIRED_VIEWPORTS, VIEWPORTS } from './viewports.ts';
 import { SEPARATOR } from '../src/styles/tokens.ts';
 import { text } from '../src/text/catalogue.ts';
@@ -49,6 +49,8 @@ async function openFrame(page: Page, appUrl: string, viewport: Viewport, sitting
   await page.setViewportSize(viewport);
   await seedSitting(page, sittingRecord(sitting));
   await page.goto(appUrl);
+  // The window opens on home; the stored sitting reopens only through its Resume control (#90, DEC-29).
+  await resumeFromHome(page, sitting.id);
   await expect(page.locator('.ExamFrame')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => [window.innerWidth, window.innerHeight, window.devicePixelRatio])).toEqual([viewport.width, viewport.height, 1]);
@@ -331,10 +333,12 @@ test('Back is absent on question 1; Next and Back call the engine and the positi
     await expect(f.back).toHaveCount(0);
     expect((await storedRecord(page))?.phase).toEqual({ kind: 'question', section: 'I', index: 0 });
   });
-  // The position survives a reload: the shell reopens the stored sitting where it was.
+  // The position survives a reload: home lists the sitting and Resume reopens it where it was.
   await f.next.click();
   await expect(f.position).toHaveText(`Question 2 of ${TOTAL}`);
   await page.reload();
+  await expect(f.root).toHaveCount(0);
+  await resumeFromHome(page);
   await expect(f.position).toHaveText(`Question 2 of ${TOTAL}`);
   await expect(f.back).toHaveCount(1);
   await shot('navigated-question-2', 'viewport');
