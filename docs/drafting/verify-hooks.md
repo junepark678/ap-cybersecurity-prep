@@ -82,8 +82,8 @@ Use `digest_length` for questions asking about bit lengths.
 
 The [fixture](../../exams/fixtures/fx-full/items/q04.yaml) asks which address
 belongs to `198.51.100.32/28`. The hook calls `address_matches` once per option.
-The printed choices end in `100.31`, `100.38`, `100.48` and `101.38` within
-`198.51.0.0/16`. Only the second belongs to the given prefix. Membership
+The choices are `198.51.100.31`, `198.51.100.38`, `198.51.100.48` and
+`198.51.101.38`. Only the second belongs to the given prefix. Membership
 includes all addresses between the endpoints. Usable host address questions
 need an extra predicate.
 
@@ -114,4 +114,3 @@ shared/shared, public/private, and public/public. Only the third matches.
 Symmetric flows use the shared key in both roles. Use `keyspace_size` for
 questions about the number of possible fixed-length keys with all bit
 patterns allowed.
-
