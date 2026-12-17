@@ -17,7 +17,7 @@ since the overall workflow can pass when that job fails.
 ## What the artifacts prove
 
 The smoke jobs record the executable hash, results, gaps, screenshot and logs.
-Linux fails on any skipped check or gap beyond the four documented in the
+Linux fails on any skipped check or gap beyond the two documented in the
 [smoke harness](../../desktop-smoke/README.md). Windows uses a fresh hosted
 runner and the development identifier's own data folder.
 
@@ -67,6 +67,10 @@ launched, showed the expected empty-catalogue state and carried matching notices
 The extracted and installed trees matched for the deb and AppImage. The inventory
 blocked promotion on unreviewed components including the GStreamer plugin,
 deb dependencies and AppImage libraries. No approved installer resulted.
+
+The integrated Linux run at smoke revision `23b1fad` passed 44 checks, including
+external GTK drops for the sentinel and all twelve blob variants. CI now requires
+both drop checks. Only fonts and application export/import remain allowed gaps.
 
 Pending evidence includes the hosted Ubuntu PR and main runs, inventory approvals
 for the actual shipped components and macOS crate notices, successful Windows

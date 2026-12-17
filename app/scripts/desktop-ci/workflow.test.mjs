@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+import { checks } from '../../desktop-smoke/checks.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -110,4 +112,21 @@ test('run real smoke and gate upload on successful package verification', () => 
   assert.equal(upload.if, undefined);
   assert.equal(upload.with['if-no-files-found'], 'error');
   assert.match(upload.with.name, /github.sha.*runner.os.*matrix.arch/);
+});
+
+test('Linux requires the external drop probes and their GTK build dependencies', context => {
+  for (const pkg of ['libgtk-3-dev', 'libx11-dev', 'libxtst-dev']) assert.ok(commands(linux).includes(pkg));
+  const dir = mkdtempSync(join(tmpdir(), 'desktop-report-'));
+  context.after(() => rmSync(dir, { recursive: true, force: true }));
+  const report = join(dir, 'report.json');
+  const checker = fileURLToPath(new URL('./check-smoke.mjs', import.meta.url));
+  const check = gap => {
+    const results = checks.map(({ id }) => ({
+      id, status: ['fonts.loaded', 'app.export-import', gap].includes(id) ? 'gap' : 'pass',
+    }));
+    writeFileSync(report, JSON.stringify({ platform: 'linux', options: { only: null }, results }));
+    execFileSync(process.execPath, [checker, report], { stdio: 'pipe' });
+  };
+  check();
+  for (const probe of ['nav.drop', 'blob.drop']) assert.throws(() => check(probe), new RegExp(probe));
 });

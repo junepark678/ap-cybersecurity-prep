@@ -4,7 +4,7 @@ import { checks } from '../../desktop-smoke/checks.mjs';
 
 // The harness also has a reporting mode for platforms without OS-level probes.
 // The required Linux run can only have the gaps documented in its README.
-const gaps = new Set(['nav.drop', 'blob.drop', 'fonts.loaded', 'app.export-import']);
+const gaps = new Set(['fonts.loaded', 'app.export-import']);
 const report = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 assert.equal(report.platform, 'linux');
 assert.equal(report.options.only, null);

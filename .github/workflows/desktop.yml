@@ -106,7 +106,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            build-essential pkg-config libgtk-3-dev libx11-dev libxtst-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
             librsvg2-dev libssl-dev patchelf file wget curl squashfs-tools \
             libarchive-tools binutils webkit2gtk-driver xvfb xauth dbus-x11 xdotool fonts-dejavu-core
       - &install
