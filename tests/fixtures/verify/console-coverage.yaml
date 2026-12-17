@@ -1,0 +1,25 @@
+id: sample-coverage-q01
+number: 1
+stimulus:
+  blocks:
+    - type: table
+      caption: Annual monitoring prices per computer
+      columns: [Group, Computers, Local alerts, Console alerts]
+      rows:
+        - ["Booths", "3", "$10", "$14"]
+        - ["Desks", "5", "$5", "$9"]
+        - ["Offices", "4", "$6", "$8"]
+stem:
+  - type: paragraph
+    text: >-
+      Highland Rail has $111 to monitor every computer for a year. Choose one plan per
+      group. The desks need console alerts. Groups left off the console use local
+      alerts. Which choice best meets these requirements while sending alerts from the
+      most computers to one console?
+options:
+  A: [{type: paragraph, text: "Use console alerts for the desks and booths."}]
+  B: [{type: paragraph, text: "Use console alerts for the desks alone."}]
+  C: [{type: paragraph, text: "Use console alerts for the booths and offices."}]
+  D: [{type: paragraph, text: "Use console alerts for the offices and desks."}]
+key: D
+verification: {kind: computed, hook: capacity.console-coverage}

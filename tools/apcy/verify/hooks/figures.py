@@ -51,6 +51,55 @@ def _locations(item: ParsedItem, choices: dict[str, bool]) -> list[bool]:
     return flags
 
 
+@hook("figures.motion-change")
+def motion_change(item: ParsedItem) -> list[bool]:
+    """Check both parts of each assessment against the two fields."""
+    if not re.fullmatch(
+        rf"At {_NAME}, the guard wants to detect entry through either studio door "
+        r"while limiting nuisance alarms\. Each pass through the field triggers an alert\. "
+        r"Hall traffic bypasses the doors\. Which assessment best describes the effect of "
+        r"moving the detector as shown\?",
+        _stem(item),
+    ):
+        raise ValueError("specify one alert per pass, separate hall traffic and two doors")
+    alt = _description(
+        item,
+        r"[A-Z][a-z]+ studio\. Dots mark doorways\. Shading shows the motion detector[’']s "
+        r"field\. Arrows show routine hall traffic\.",
+    )
+    result = figures.motion_change(alt)
+    flags = []
+    seen = {}
+    for label, text in _options(item):
+        try:
+            claim = figures.motion_claim(text)
+        except ValueError as error:
+            raise ValueError(f"option {label}: {error}") from error
+        if claim in seen:
+            raise ValueError(f"option {label} repeats the assessment from option {seen[claim]}")
+        seen[claim] = label
+        flags.append(claim == result)
+    return flags
+
+
+@hook("figures.vestibule-post")
+def vestibule_post(item: ParsedItem) -> list[bool]:
+    """Require a view inside the vestibule with both doors closed."""
+    if not re.fullmatch(
+        rf"{_NAME} needs a stationary guard to spot anyone who followed an employee into "
+        r"the access control vestibule\. Both doors are opaque\. From which post can the "
+        r"guard see inside the vestibule while both doors are closed\?",
+        _stem(item),
+    ):
+        raise ValueError("ask about a stationary guard's view while both opaque doors are shut")
+    alt = _description(
+        item,
+        r"Courier sorting hub\. Arrows show the way in\. The vestibule lies between the "
+        r"locked doors\. Each window looks into the section beside it\.",
+    )
+    return _locations(item, figures.vestibule_posts(alt))
+
+
 @hook("figures.camera-placement")
 def camera_placement(item: ParsedItem) -> list[bool]:
     """Find fixed cameras that see both doors and remain out of reach."""

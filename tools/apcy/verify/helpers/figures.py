@@ -11,6 +11,80 @@ def _sentences(alt: str) -> list[str]:
     return " ".join(alt.lower().split()).removesuffix(".").split(". ")
 
 
+def motion_change(alt: str) -> tuple[str, str]:
+    """Compare routine pass rates and identify any door lost by the move."""
+    rates = {}
+    fields = {}
+    for sentence in _sentences(alt):
+        path = re.fullmatch(r"the ([a-z]+) path carries ([1-9][0-9]*) passes per hour", sentence)
+        if path:
+            if path[1] in rates:
+                raise ValueError("duplicate path rate")
+            rates[path[1]] = int(path[2])
+            continue
+        field = re.fullmatch(
+            r"the (current|proposed) field covers (both doors|the (east|west) door) "
+            r"and the ([a-z]+) path",
+            sentence,
+        )
+        if not field or field[1] in fields:
+            raise ValueError(f"expected a distinct detector field or path rate in {sentence!r}")
+        fields[field[1]] = (field[3], field[4])
+    if len(rates) != 2 or len(fields) != 2 or {p for _, p in fields.values()} != rates.keys():
+        raise ValueError("show two paths with rates and one path per field")
+    original, before = fields["current"]
+    retained, after = fields["proposed"]
+    if original is not None or rates[before] == rates[after]:
+        raise ValueError("start with both doors covered and use distinct traffic rates")
+    lost = {None: "neither", "east": "west", "west": "east"}[retained]
+    return ("decrease" if rates[after] < rates[before] else "increase"), lost
+
+
+def motion_claim(text: str) -> tuple[str, str]:
+    claim = re.fullmatch(
+        r"routine alerts (increase|decrease), (?:but|and) entries through "
+        r"(?:the (east|west) door can go undetected|both doors still trigger alerts)",
+        text,
+    )
+    if not claim:
+        raise ValueError("give the change in routine alerts and the remaining door coverage")
+    return claim[1], claim[2] or "neither"
+
+
+def vestibule_posts(alt: str) -> dict[str, bool]:
+    """Only windows between the opaque doors see the occupied vestibule."""
+    lane = None
+    route = None
+    joined = False
+    for sentence in _sentences(alt):
+        approach = re.fullmatch(r"the ([a-z]+ window) faces the loading lane", sentence)
+        sequence = re.fullmatch(r"from there both routes pass the (.+) in order", sentence)
+        if approach and lane is None:
+            lane = approach[1]
+        elif sentence == "the footpath and loading lane join before the lobby" and not joined:
+            joined = True
+        elif sequence and route is None:
+            route = re.split(r", the | and the ", sequence[1])
+        else:
+            raise ValueError(f"unexpected route description {sentence!r}")
+    if not joined or not lane or not route:
+        raise ValueError("describe the lane window, junction and shared route")
+    outer, inner = "locked outer door", "locked inner door"
+    if len(set(route)) != 5 or len(route) != 5 or outer not in route or inner not in route:
+        raise ValueError("the shared route needs three distinct windows and both locked doors")
+    start, end = route.index(outer), route.index(inner)
+    if start >= end:
+        raise ValueError("the outer door must precede the inner door")
+    posts = {f"at the {lane}": False}
+    for index, name in enumerate(route):
+        if name in {outer, inner}:
+            continue
+        if name == lane or not re.fullmatch(r"[a-z]+ window", name):
+            raise ValueError(f"expected a distinct window, got {name!r}")
+        posts[f"at the {name}"] = start < index < end
+    return posts
+
+
 _VIEW = re.compile(
     r"at the ([a-z]+ (?:wall|beam)), "
     r"(?:(both(?: dots)? are inside)|both(?: dots)? are outside|the (?:left|right) dot is outside)"

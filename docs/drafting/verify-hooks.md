@@ -97,11 +97,14 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `capacity.licence-cost` | tablet and computer counts, an annual per-device rate and a pack quote | the least expensive purchase covering all devices |
 | `capacity.detector-reserves` | free processor capacity and memory, audio reserves and two detectors' requirements | an accurate recommendation that preserves both reserves |
 | `capacity.console-budget` | a computer count, an annual limit and four monitoring quotes | the affordable central offer leaving the most money and its correct balance |
+| `capacity.console-coverage` | three group sizes, two annual rates per group, one required console group and a budget | the most computers reporting centrally while paying for local alerts elsewhere |
 | `capacity.unsent-orders` | one possible intervention and four transfers of equally valuable, disjoint orders | the computer with the most orders still unsent |
 | `capacity.backup-power` | an outage duration, device loads, interruption limits, quotes and budget | the affordable plan that powers both critical devices in time and for long enough |
 | `capacity.transfer-coverage` | ownership of three files, a budget, a subscription price per owner and four plans | the affordable plan that monitors transfers of the most files |
 | `scans.alert-deadline` | two scan trials under light and heavy loads, the requested method and load, and an alert deadline from scan start | the trial for that method and its exact margin after scan and delivery |
 | `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
+| `figures.motion-change` | two detector fields, studio doorways and hourly traffic on two hall paths | the direction of the change in routine alerts and any doorway that loses coverage |
+| `figures.vestibule-post` | a lane window and three windows along a shared route through two opaque doors | the window between the closed doors |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
 | `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
 
@@ -701,6 +704,20 @@ For [`capacity.console-budget`](../../tests/fixtures/verify/console-budget.yaml)
 
 Multiply the per-device rate by the computer count and add the fixed fee once. Only central offers at or below the annual limit qualify. The verifier ranks these offers before checking the claimed balances. A wrong balance on a distractor is allowed. A wrong balance on the best offer leaves no answer, and a tie for best fails even if only one balance is correct.
 
+#### Console coverage by group
+
+Follow the [console coverage example](../../tests/fixtures/verify/console-coverage.yaml).
+Give three groups distinct one- or two-word names, positive computer counts
+and annual prices in whole dollars per computer for each plan. Keep the caption
+and column names as shown. Rows and columns can appear in any order. Name the
+group that requires console alerts in the stem. Each option names one group
+alone or a pair in either order. All remaining groups use local alerts.
+
+The verifier prices every assignment, including those absent from the options.
+It counts computers reporting to the console among assignments that cover the
+required group and fit the budget. Equal maximum counts fail even if the costs
+differ. If the best assignment is absent, no option qualifies.
+
 #### Unsent orders
 
 For [`capacity.unsent-orders`](../../tests/fixtures/verify/unsent-orders.yaml), state that staff can stop one of four transfers and that orders have equal value and do not overlap. Give a distinct computer name in each option, starting with a lowercase letter and using lowercase letters, digits and hyphenated segments. The total must be positive and the sent count must be between zero and the total. In `Stop store-2 with 30 of 110 orders sent.` the intervention protects 80 orders. A tie for the greatest number protected fails verification.
@@ -754,6 +771,27 @@ Follow the [camera placement example](../../tests/fixtures/verify/camera-placeme
 > At the north wall, both dots are inside the shaded view, the mount is 3.6 m high and a 1.5 m platform is beneath it.
 
 You can shorten the coverage to `both are inside`, or describe both outside or the left or right dot outside. Give positive heights in metres. A clear floor adds zero. Here the clearance is 2.1 m. A reach of 2.1 m makes the camera reachable. At 2.0 m both this wall and the clear-floor front beam in the example qualify, so verification fails.
+
+#### Motion detector coverage
+
+Follow the [motion example](../../tests/fixtures/verify/motion-change.yaml).
+In the description give hourly pass counts for two named paths and one
+sentence per field. Use distinct positive counts and a different path in each
+field. The current field covers both doors. The proposed field covers both,
+the east door or the west door. Each pass creates one routine alert. Each
+choice states whether alerts increase or decrease and identifies the lost
+door or says both doors still trigger alerts. Check the dots and path arrows
+against the shading in both panels.
+
+#### Guard at an access control vestibule
+
+Follow the [guard post example](../../tests/fixtures/verify/vestibule-post.yaml).
+Describe the window on the separate approach and the junction. List the three
+remaining windows and both doors in the order a person encounters them. Use
+one word to name each window, with one option per window. A post can see the
+occupied vestibule with the doors shut if its window comes after the outer
+door and before the inner door. Confirm that the rendered route, doors and
+windows follow that order.
 
 #### Outlet strip
 

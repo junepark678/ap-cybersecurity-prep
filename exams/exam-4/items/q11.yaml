@@ -13,56 +13,59 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "Annual endpoint monitoring quotes"
-      columns: ["Offer", "Per device", "Fixed fee", "Alert location"]
+      caption: "Annual monitoring prices per computer"
+      columns: ["Group", "Computers", "Local alerts", "Console alerts"]
       rows:
-        - ["J", "$9", "$0", "Individual devices"]
-        - ["K", "$13", "$20", "Central console"]
-        - ["L", "$11", "$80", "Central console"]
-        - ["M", "$15", "$0", "Central console"]
+        - ["Ticket desks", "4", "$8", "$20"]
+        - ["Kiosks", "6", "$9", "$12"]
+        - ["Offices", "8", "$8", "$14"]
 stem:
   - type: paragraph
     text: >-
-      Lowbell Ferry needs alerts from 20 computers in one console. The annual limit is $300.
-      Each fixed fee applies once. Which offer best meets the requirement while leaving the
-      most money for other expenses?
+      Lowbell Ferry has $220 to monitor every computer for a year. Choose one plan per
+      group. The ticket desks need console alerts. Groups left off the console use local
+      alerts. Which choice best meets these requirements while sending alerts from the
+      most computers to one console?
 options:
   A:
     - type: paragraph
-      text: "Offer J, leaving $120 unspent"
+      text: "Use console alerts for the ticket desks and offices."
   B:
     - type: paragraph
-      text: "Offer K, leaving $20 unspent"
+      text: "Use console alerts for the ticket desks and kiosks."
   C:
     - type: paragraph
-      text: "Offer L, leaving $80 unspent"
+      text: "Use console alerts for the kiosks and offices."
   D:
     - type: paragraph
-      text: "Offer M, leaving $0 unspent"
+      text: "Use console alerts for the ticket desks alone."
 key: B
 option_order: free
 judgment: true
 runner_up:
-  option: D
+  option: A
   why: >-
-    M provides the required console within budget, but K frees up another $20.
+    The ticket desks and offices would send alerts from 12 computers for $192. Local
+    monitoring for the six kiosks brings the total to $246, over budget.
 option_evidence:
-  A: "J costs $180 but keeps alerts on separate computers."
-  B: "K costs 20 × $13 + $20 = $280 and sends alerts to one console."
-  C: "L uses the remaining $80 for its fixed fee, leaving $0."
-  D: "M costs $300, leaving less than K."
+  A: "The console plans cost $80 and $112. Adding $54 for local kiosk alerts exceeds $220."
+  B: "The console plans cost $80 and $72. Local office alerts cost $64, so $216 covers 10 computers centrally."
+  C: "The $216 total fits, but the ticket desks would have local alerts."
+  D: "The $198 total covers four computers centrally. Another $18 adds six more."
 misconception_tags:
-  - local-alerts-as-central
-  - ignore-fixed-fee
-  - zero-fee-as-cheapest
+  - omits-local-monitoring-cost
+  - overlooks-required-console-group
+  - minimizes-cost-instead-of-maximizing-coverage
 explanation:
   - type: paragraph
     text: >-
-      Offer J leaves $120 but fails the central alerting requirement. K costs $260 for the
-      devices plus $20, leaving $20. L costs $220 plus an $80 fee, using the full budget. M
-      also costs $300 even though there is no fixed fee.
+      Start with the ticket desks on the console and the other groups on local alerts.
+      That costs 4 × $20 + 6 × $9 + 8 × $8 = $198. The $22 left can move six kiosks to
+      the console for $3 more each, but moving eight office computers costs $6 more
+      each. Putting the kiosks and offices on the console instead would leave the
+      ticket desks off it.
 difficulty: hard
-est_seconds: 95
+est_seconds: 100
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -74,5 +77,5 @@ scenario: fleet-alerting-quotes
 artifacts: [table]
 verification:
   kind: computed
-  hook: capacity.console-budget
+  hook: capacity.console-coverage
 bank: exam
