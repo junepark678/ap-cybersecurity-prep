@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Online and offline password guessing</title>
+  <desc id="d">Top lane, online: each guess travels to the sign-in service, which can count failures, lock the account and write a line in the authentication log. Bottom lane, offline: the attacker already holds a copy of the stored digests and compares guesses on their own computer, so the service sees nothing, applies no lockout and logs nothing.</desc>
+  <style>
+    .lane { fill: #f7f8fa; stroke: #c3cad1; stroke-width: 1; }
+    .box { fill: #ffffff; stroke: #44515e; stroke-width: 1.5; }
+    .svc { fill: #e3eefb; stroke: #2f5f98; stroke-width: 1.5; }
+    .warn { fill: #fdecea; stroke: #b3261e; stroke-width: 1.5; }
+    .head { font: bold 16px sans-serif; fill: #1d252c; }
+    .label { font: 14px sans-serif; fill: #1d252c; }
+    .small { font: 13px sans-serif; fill: #3a4550; }
+    .arrow { stroke: #44515e; stroke-width: 1.5; fill: none; marker-end: url(#tip); }
+    .cut { stroke: #b3261e; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44515e"/>
+    </marker>
+  </defs>
+  <rect class="lane" x="10" y="10" width="740" height="140" rx="10"/>
+  <text class="head" x="26" y="36">Online: guesses go to the service</text>
+  <rect class="box" x="30" y="56" width="150" height="60" rx="8"/>
+  <text class="label" x="48" y="82">Attacker's</text>
+  <text class="label" x="48" y="102">guess list</text>
+  <path class="arrow" d="M180,86 L300,86"/>
+  <text class="small" x="192" y="76">one sign-in</text>
+  <text class="small" x="192" y="108">per guess</text>
+  <rect class="svc" x="302" y="52" width="190" height="68" rx="8"/>
+  <text class="label" x="320" y="80">Sign-in service</text>
+  <text class="small" x="320" y="102">counts failures</text>
+  <path class="arrow" d="M492,72 L560,60"/>
+  <path class="arrow" d="M492,100 L560,112"/>
+  <rect class="box" x="562" y="40" width="170" height="38" rx="6"/>
+  <text class="label" x="576" y="64">Lockout can stop it</text>
+  <rect class="box" x="562" y="94" width="170" height="38" rx="6"/>
+  <text class="label" x="576" y="118">Auth log records it</text>
+
+  <rect class="lane" x="10" y="166" width="740" height="140" rx="10"/>
+  <text class="head" x="26" y="192">Offline: guesses never leave the attacker</text>
+  <rect class="warn" x="30" y="212" width="150" height="60" rx="8"/>
+  <text class="label" x="44" y="238">Stolen copy of</text>
+  <text class="label" x="44" y="258">stored digests</text>
+  <path class="arrow" d="M180,242 L300,242"/>
+  <rect class="box" x="302" y="208" width="190" height="68" rx="8"/>
+  <text class="label" x="320" y="236">Attacker's computer</text>
+  <text class="small" x="320" y="258">hash guess, compare</text>
+  <path class="cut" d="M500,242 L600,242"/>
+  <text class="small" x="510" y="232">no traffic</text>
+  <rect class="svc" x="604" y="214" width="128" height="56" rx="8"/>
+  <text class="small" x="616" y="238">Service sees</text>
+  <text class="small" x="616" y="256">nothing</text>
+</svg>

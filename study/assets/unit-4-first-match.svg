@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">First match in an ordered host rule list</title>
+  <desc id="d">An outbound FTP connection from desk-01 is checked against rules 1, 2, 3 and 4 in order. Rule 1 is about inbound remote login and does not match. Rule 2 allows outbound web traffic on port 443 and does not match. Rule 3 denies outbound port 21 and matches, so the connection is blocked and rule 4 is never read.</desc>
+  <style>
+    .rule { fill: #f4f6f8; stroke: #8a96a3; stroke-width: 1.2; }
+    .hit { fill: #fdecea; stroke: #b3261e; stroke-width: 2; }
+    .skip { fill: #f4f6f8; stroke: #c3cad1; stroke-width: 1; stroke-dasharray: 5 4; }
+    .pkt { fill: #e3eefb; stroke: #2f5f98; stroke-width: 1.5; }
+    .label { font: 14px sans-serif; fill: #1d252c; }
+    .mono { font: 13px monospace; fill: #1d252c; }
+    .dim { font: 13px monospace; fill: #7b8792; }
+    .verdict { font: bold 14px sans-serif; fill: #b3261e; }
+    .note { font: 13px sans-serif; fill: #3a4550; }
+    .arrow { stroke: #44515e; stroke-width: 1.5; fill: none; marker-end: url(#tip); }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44515e"/>
+    </marker>
+  </defs>
+  <rect class="pkt" x="20" y="20" width="200" height="74" rx="8"/>
+  <text class="label" x="34" y="44">Connection to check</text>
+  <text class="mono" x="34" y="66">Outbound, TCP</text>
+  <text class="mono" x="34" y="84">port 21 (FTP)</text>
+  <path class="arrow" d="M220,57 L268,57"/>
+
+  <rect class="rule" x="270" y="20" width="330" height="44" rx="6"/>
+  <text class="mono" x="284" y="47">1 Allow Inbound 22 (remote login)</text>
+  <text class="note" x="612" y="47">no match, keep going</text>
+
+  <rect class="rule" x="270" y="80" width="330" height="44" rx="6"/>
+  <text class="mono" x="284" y="107">2 Allow Outbound 443 (web)</text>
+  <text class="note" x="612" y="107">no match, keep going</text>
+
+  <rect class="hit" x="270" y="140" width="330" height="44" rx="6"/>
+  <text class="mono" x="284" y="167">3 Deny Outbound 21 (FTP)</text>
+  <text class="verdict" x="612" y="167">match: blocked</text>
+
+  <rect class="skip" x="270" y="200" width="330" height="44" rx="6"/>
+  <text class="dim" x="284" y="227">4 Allow Outbound ALL</text>
+  <text class="note" x="612" y="227">never read</text>
+
+  <path class="arrow" d="M435,64 L435,78"/>
+  <path class="arrow" d="M435,124 L435,138"/>
+  <text class="note" x="20" y="280">Order decides: if rule 4 sat above rule 3, the same connection would be allowed.</text>
+</svg>
