@@ -49,7 +49,7 @@ export interface ExamFrameProps {
   overlay?: ComponentChildren;
   /**
    * The annotation sheet is open (B2.4): it covers the whole footer (UI-ANN-17), so the footer leaves the Tab order
-   * and the pointer path while it is, and each scroll region gains room to bring text above the sheet.
+   * and the pointer path while it is. The content band ends at the top of the sheet.
    */
   sheetOpen?: boolean;
 }

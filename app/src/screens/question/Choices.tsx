@@ -1,7 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import { annotationScope, annotationsFor, type AnnotationStore } from '../../annotations';
 import type { OptionId } from '../../engine';
-import { Blocks } from '../../render';
+import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
 import { t } from '../../text/catalogue';
 import { blocksOf, isChooseKey, moveFocus, OPTION_IDS, scopeId, type Question } from './model';
 
@@ -57,32 +57,38 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
   };
   return <div class="Choices" role="radiogroup" aria-label={t('answerChoices')}
     onFocusOut={(event: FocusEvent) => {
-      // Leaving the group: the next Tab into it lands on the selected choice again.
-      if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) onLeave();
+      // Moving to a highlight button also leaves the radios. Re-enter on the selected choice again.
+      const next = event.relatedTarget;
+      if (!(next instanceof Element && next.matches('[role="radio"]') && (event.currentTarget as HTMLElement).contains(next))) onLeave();
     }}>
     {OPTION_IDS.map((option, index) => {
       const checked = option === selected;
       const scope = scopeId(question.number, `option-${option}`);
-      return <div key={option} ref={choiceRef ? (element: HTMLDivElement | null) => choiceRef(index, element) : undefined}
-        class={`Choice${checked ? ' Choice--selected' : ''}`} role="radio" aria-checked={checked}
-        aria-labelledby={`${scope}--letter ${scope}--text`} tabIndex={index === stop ? 0 : -1} data-option={option}
-        onFocus={() => onFocusChoice(index)}
-        onKeyDown={onKeyDown(index, option)}
-        onPointerDown={(event: PointerEvent) => { press.current = { x: event.clientX, y: event.clientY }; }}
-        onPointerCancel={() => { press.current = null; }}
-        onClick={(event: MouseEvent) => {
-          const start = press.current;
-          press.current = null;
-          // Browsers can retain highlighted text through the next click.
-          const dragged = start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
-          if ((dragged || event.detail > 1) && selectingTextIn(event.currentTarget as HTMLElement)) return;
-          onChoose(option);
-        }}>
-        <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
-        <div class="Choice__text" id={`${scope}--text`}>
-          <Blocks blocks={blocksOf(question.options[option])} scope={scope} exam={exam}
-            annotations={annotationsFor(annotations, annotationScope.choice(question.number, option), editing)} />
+      const { content, stops } = blocksWithSeparateStops({
+        blocks: blocksOf(question.options[option]), scope, exam,
+        annotations: annotationsFor(annotations, annotationScope.choice(question.number, option), editing),
+      });
+      return <div key={option} class="Choices__item" {...{ [CONTROLS_ATTRIBUTE]: '' }}>
+        <div ref={choiceRef ? (element: HTMLDivElement | null) => choiceRef(index, element) : undefined}
+          class={`Choice${checked ? ' Choice--selected' : ''}`} role="radio" aria-checked={checked}
+          aria-labelledby={`${scope}--letter ${scope}--text`} tabIndex={index === stop ? 0 : -1} data-option={option}
+          onFocus={() => onFocusChoice(index)}
+          onKeyDown={onKeyDown(index, option)}
+          onPointerDown={(event: PointerEvent) => { press.current = { x: event.clientX, y: event.clientY }; }}
+          onPointerCancel={() => { press.current = null; }}
+          onClick={(event: MouseEvent) => {
+            const start = press.current;
+            press.current = null;
+            // Browsers can retain highlighted text through the next click.
+            const dragged = start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
+            if ((dragged || event.detail > 1) && selectingTextIn(event.currentTarget as HTMLElement)) return;
+            onChoose(option);
+          }}>
+          <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
+          <div class="Choice__text" id={`${scope}--text`}>{content}</div>
         </div>
+        {stops.map(({ order, label }) => <button key={order} type="button" class="Choices__highlight"
+          aria-haspopup="dialog" aria-label={label} {...{ [START_ATTRIBUTE]: order }} />)}
       </div>;
     })}
   </div>;

@@ -37,6 +37,18 @@ const MEASURED: [string, string, number?][] = [
 const hex = (value: string) => [1, 3, 5].map(index => Number.parseInt(value.slice(index, index + 2), 16));
 
 describe('design tokens', () => {
+  it('keeps muted Annotate legible against each button fill while the sheet is open', () => {
+    const luminance = (name: string) => {
+      const [r, g, b] = hex(token('--colour-' + name).value).map(value => {
+        const s = value / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    for (const [ink, fill] of [['tool-muted', 'page'], ['tool-muted-hover', 'hover'], ['tool-muted-pressed', 'pressed']])
+      expect((luminance(fill) + 0.05) / (luminance(ink) + 0.05), ink).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('cite only requirement, decision and ruling ids that exist in specs/ui', () => {
     const ids = citableIds(specs);
     for (const entry of TOKENS) {

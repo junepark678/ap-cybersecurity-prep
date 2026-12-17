@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { ANNOTATION_LIMIT, annotationScope, annotationsFor, captureSelection, defaultStyle, type AnnotationStore } from '../../annotations';
-import { rangeFor } from '../../render';
+import type { ContentBlock } from '../../content/types';
+import { rangeFor, scopeText } from '../../render';
 import { draw, unmount } from '../../testing/annotation-view';
 import { full } from '../../testing/session-support';
 import { deleteDraft, draftView, openSaved, openSelection, saveDraft, type Draft } from './model';
@@ -33,6 +34,29 @@ describe('opening a sheet (DEC-47, DEC-50)', () => {
     expect(draft).toMatchObject({ mode: 'new', scope: key, order: 1, style: defaultStyle, note: '' });
     expect(draft.quote).toBe(draft.quote.replace(/\s+/g, ' ').trim());
     expect(draft.quote.length).toBeGreaterThan(0);
+  });
+
+  it('separates structural units without splitting inline words, punctuation or painted runs', () => {
+    const blocks: ContentBlock[] = [
+      { type: 'paragraph', text: ['A pre', { em: 'fix' }, '(', { code: 'user' }, ')'] },
+      { type: 'list', style: 'unordered', items: ['first', 'second'] },
+      { type: 'message', headers: [{ name: 'From', value: 'Robin' }], body: [{ type: 'paragraph', text: 'Hello!' }] },
+    ];
+    const root = draw(host, blocks, annotationsFor({}, key));
+    const raw = 'A prefix(user)firstsecondFromRobinHello!';
+    expect(scopeText(root)).toBe(raw);
+    const selection = document.getSelection()!;
+    selection.addRange(rangeFor(root, 2, raw.length - 1)!);
+    const draft = opened(openSelection({}, captureSelection(selection)));
+    expect(draft.quote).toBe('prefix(user) first second From Robin Hello');
+    const record = { order: 1, anchor: draft.anchor, style: defaultStyle, note: '' };
+    const inside = { ...record, order: 2, anchor: { ...record.anchor, start: 3, end: 6, endBlock: '0' } };
+    const store = { [key]: { v: 1, items: [record, inside] } };
+    const marked = draw(host, blocks, annotationsFor(store, key));
+    expect(scopeText(marked)).toBe(raw);
+    expect(openSaved(store, marked, 1)?.quote).toBe(draft.quote);
+    expect(openSaved(store, marked, 2)?.quote).toBe('ref');
+    expect(marked.querySelector('[data-apcy-start="1"]')?.getAttribute('aria-label')).toContain(draft.quote);
   });
 
   it('edits the earliest saved highlight a new selection overlaps, keeping its endpoints and note', () => {

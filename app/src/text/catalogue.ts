@@ -43,6 +43,7 @@ export const text = {
   sheetNew: 'New highlight:',
   sheetEdit: 'Edit highlight:',
   sheetQuote: '“{quote}”',
+  editHighlight: 'Edit highlight {order} “{quote}”',
   highlightColour: 'Highlight colour',
   highlightColourIs: 'Highlight colour: {colour}',
   highlightColours: 'Highlight colours',

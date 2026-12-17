@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { annotationScope } from '../src/annotations/index.ts';
+import { annotationScope, defaultStyle } from '../src/annotations/index.ts';
 import { t, text } from '../src/text/catalogue.ts';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectPixel, expectStyle, measure } from './harness.ts';
@@ -194,10 +194,18 @@ test('the sheet matches its measured and decided geometry and colours, and Save,
     expect(await css(v.underline, 'background-color')).toBe('rgb(255, 255, 255)');
   });
   await expectStyle(marks(page, 1).first(), 'background-color', 'UI-ANN-13');
+  await page.mouse.move(5, 300);
   await expectStyle(v.annotate, 'color', 'UI-ANN-18');
   await checkRequirement('UI-ANN-18', async () => {
+    expect(await css(v.annotate, 'color')).toBe('rgb(118, 118, 118)');
     expect(await css(v.annotateLabel, 'background-color', '::after')).toBe('rgba(0, 0, 0, 0)');
     await expect(v.annotate).toHaveAttribute('aria-expanded', 'true');
+    await v.annotate.hover();
+    expect(await css(v.annotate, 'color')).toBe('rgb(108, 108, 108)');
+    await page.mouse.down();
+    expect(await css(v.annotate, 'color')).toBe('rgb(99, 99, 99)');
+    await page.mouse.move(5, 300);
+    await page.mouse.up();
   });
   await checkRequirement('UI-ANN-22', async () => {
     const [save, cancel] = [await measure(v.save), await measure(v.cancel)];
@@ -268,7 +276,7 @@ test('the sheet matches its measured and decided geometry and colours, and Save,
 });
 
 test('the sheet is a keyboard-operable dialog; highlights reopen with Enter and Space; every dismissal discards', {
-  tag: ['@DEC-47', '@DEC-48', '@DEC-49', '@DEC-50', '@DEC-52', '@DEC-14', '@UI-ANN-16', '@UI-ANN-24', '@UI-KEY-07'],
+  tag: ['@DEC-47', '@DEC-48', '@DEC-49', '@DEC-50', '@DEC-52', '@DEC-14', '@UI-ANN-16', '@UI-ANN-24'],
 }, async ({ page, appUrl, shot }) => {
   const v = await open(page, appUrl);
   const stemKey = annotationScope.stem(1);
@@ -284,7 +292,7 @@ test('the sheet is a keyboard-operable dialog; highlights reopen with Enter and 
   await select(page, STEM.scope, STEM.start, STEM.end);
   await v.annotate.focus();
   await page.keyboard.press('Enter');
-  await checkRequirement('UI-KEY-07', async () => {
+  await checkRequirement('DEC-47', async () => {
     await expect(page.getByRole('dialog')).toHaveAccessibleName(`${text.sheetNew} ${t('sheetQuote', { quote: STEM.words })}`);
     await expect(v.notes).toBeFocused();
   });
@@ -473,4 +481,158 @@ test('at 200% zoom the new, edit and saved states keep their sizes, anchored to 
   await shot('sheet-edit-200', 'viewport');
   await v.remove.click();
   await expect(page.locator('.QuestionPane mark')).toHaveCount(0);
+});
+
+for (const [number, width, height] of [[50, 1280, 768], [35, 1366, 768], [10, 960, 540]]) {
+  test(`Q${number} keeps keyboard focus and the full choice ring above the sheet at ${width}×${height}`, {
+    tag: ['@DEC-10', '@DEC-33', '@UI-ANN-17'],
+  }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, { width, height }, number - 1);
+    const choices = page.getByRole('radio');
+    await choices.last().click();
+    await expect(choices.last()).toHaveAttribute('aria-checked', 'true');
+    await select(page, `q${number}-stem`, 0, 11);
+    await v.annotate.click();
+    await expect(v.notes).toBeFocused();
+    for (let step = 0; step < 4; step++) await page.keyboard.press('Shift+Tab');
+    const visibleChoice = async (radio: Locator) => {
+      await expect(radio).toBeFocused();
+      const ring = Number.parseFloat(await css(radio, 'outline-width'));
+      expect(ring).toBe(3);
+      const { y, height } = await measure(radio);
+      const band = await measure(page.locator('.ExamFrame__content'));
+      expect(y - ring).toBeGreaterThanOrEqual(band.y);
+      expect(y + height + ring).toBeLessThanOrEqual((await measure(v.sheet)).y);
+    };
+    await visibleChoice(choices.last());
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
+    await page.keyboard.press('Home');
+    await visibleChoice(choices.first());
+    await page.keyboard.press('ArrowDown');
+    await visibleChoice(choices.nth(1));
+    await page.keyboard.press('Escape');
+    await expect(v.sheet).toHaveCount(0);
+  });
+}
+
+test('Q20 quotes table headings as separate words when adding and editing', {
+  tag: ['@UI-ANN-06', '@DEC-50'],
+}, async ({ page, appUrl }) => {
+  const v = await open(page, appUrl, REFERENCE, 19);
+  const table = page.locator('.Table__head [data-apcy-o]');
+  const start = Number(await table.first().getAttribute('data-apcy-o'));
+  const end = Number(await table.last().getAttribute('data-apcy-o')) + (await table.last().textContent())!.length;
+  const id = await table.first().evaluate(el => el.closest('[data-apcy-scope]')!.getAttribute('data-apcy-scope')!);
+  await select(page, id, start, end);
+  await v.annotate.click();
+  const quote = t('sheetQuote', { quote: 'name mode owner' });
+  await expect(v.heading).toHaveText(`${text.sheetNew} ${quote}`);
+  await v.save.click();
+  expect(await painted(page, 1)).toBe('namemodeowner');
+  await marks(page, 1).last().click();
+  await expect(v.heading).toHaveText(`${text.sheetEdit} ${quote}`);
+});
+
+test('Q10 reveals every fitting log fragment on new and edit, and returns from a later fragment to its keyboard stop', {
+  tag: ['@UI-ANN-06', '@UI-ANN-17', '@DEC-50', '@DEC-52'],
+}, async ({ page, appUrl }) => {
+  const v = await open(page, appUrl, { width: 960, height: 540 }, SET_FIRST);
+  const id = `stimulus-${SET_ID}`;
+  const rows = await scope(page, id).locator('.Log__text').allTextContents();
+  const passage = [rows[3].slice(-7), rows[4], rows[5]];
+  const end = (await scope(page, id).textContent())!.length;
+  await select(page, id, end - passage.join('').length, end);
+  await v.annotate.click();
+  const checkPassage = async (lead: string) => {
+    await expect(v.notes).toBeFocused();
+    const pane = await measure(page.locator('.SplitPanes__scroll--left'));
+    const sheet = await measure(v.sheet);
+    const fragments = marks(page, 1);
+    await expect(fragments).toHaveCount(3);
+    for (const fragment of await fragments.all()) {
+      const { y, height } = await measure(fragment);
+      expect(y).toBeGreaterThanOrEqual(pane.y);
+      expect(y + height).toBeLessThanOrEqual(sheet.y);
+    }
+    await expect(v.heading).toHaveText(`${lead} ${t('sheetQuote', { quote: passage.join(' ') })}`);
+  };
+  await checkPassage(text.sheetNew);
+  await v.save.click();
+  await marks(page, 1).last().click();
+  await checkPassage(text.sheetEdit);
+  await v.cancel.click();
+  const stop = page.locator('[data-apcy-start="1"]');
+  await expect(stop).toBeFocused();
+  await expect(stop).toHaveAccessibleName(/Edit highlight.*event 4.*event 5.*event 6/);
+  await page.keyboard.press('Space');
+  await expect(v.notes).toBeFocused();
+});
+
+test('coincident and overlapping saved highlights each have a named, independent keyboard stop', {
+  tag: ['@DEC-50', '@DEC-51', '@DEC-52'],
+}, async ({ page, appUrl }) => {
+  const record = sittingRecord({ id: RECORD });
+  const key = annotationScope.stem(1);
+  const items = [11, 20, 20].map((end, i) => ({
+    order: i + 1, style: defaultStyle, note: `Note ${i + 1}`, anchor: { scope: key, startBlock: '0', endBlock: '0', start: 0, end },
+  }));
+  record.attempt!.annotations = { [key]: { v: 1, items } };
+  await seedSitting(page, record);
+  await page.goto(appUrl);
+  const v = view(page);
+  const stem = scope(page, STEM.scope);
+  await expect(stem.locator('[data-apcy-start]')).toHaveCount(3);
+  await expect(stem.locator('mark mark, [role="button"] [role="button"]')).toHaveCount(0);
+  const original = 'Placeholder stem for question 1.';
+  expect(await stem.textContent()).toBe(original);
+  await page.locator('.QuestionBar__eliminator button').focus();
+  for (const { order, note, anchor } of items) {
+    await page.keyboard.press('Tab');
+    const stop = stem.locator(`[data-apcy-start="${order}"]`);
+    await expect(stop).toBeFocused();
+    await expect(stop).toHaveAccessibleName(new RegExp(`Edit highlight ${order}.*${original.slice(0, anchor.end)}`));
+    await page.keyboard.press(order === 2 ? 'Space' : 'Enter');
+    await expect(v.notes).toHaveValue(note);
+    if (order === 2) {
+      await v.notes.fill('Only the second');
+      await v.save.click();
+    } else await page.keyboard.press('Escape');
+    await expect(stop).toBeFocused();
+  }
+  await savedItems(page, key).toEqual([items[0], { ...items[1], note: 'Only the second' }, items[2]]);
+  await select(page, STEM.scope, 0, 5);
+  await v.annotate.click();
+  await expect(v.notes).toHaveValue('Note 1');
+});
+
+test('a saved choice highlight has its own button outside the radio and preserves the answer and radio name', {
+  tag: ['@DEC-33', '@DEC-50'],
+}, async ({ page, appUrl }) => {
+  const v = await open(page, appUrl);
+  const radios = page.getByRole('radio');
+  await radios.first().click();
+  await drag(page, 'q1-option-B', 0, 11);
+  await v.annotate.click();
+  await v.notes.fill('On choice B');
+  await v.save.click();
+  await expect(page.locator('[role="radio"] :is(button, [role="button"], [data-apcy-start])')).toHaveCount(0);
+  await expect(radios.nth(1)).toHaveAccessibleName('B Placeholder option B for question 1.');
+  const stop = page.locator('[data-apcy-start="1"]');
+  await expect(stop).toHaveAccessibleName(/Edit highlight.*Placeholder/);
+  await radios.first().focus();
+  await page.keyboard.press('Tab');
+  await expect(stop).toBeFocused();
+  await expect(page.locator('[role="radio"][tabindex="0"]')).toHaveCount(1);
+  await page.keyboard.press('Space');
+  await expect(v.notes).toHaveValue('On choice B');
+  await v.cancel.click();
+  await expect(stop).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(radios.first()).toBeFocused();
+  await marks(page, 1).first().click();
+  await expect(v.notes).toHaveValue('On choice B');
+  await v.cancel.click();
+  await expect(stop).toBeFocused();
+  await expect(radios.first()).toHaveAttribute('aria-checked', 'true');
 });

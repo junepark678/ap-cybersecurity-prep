@@ -2,7 +2,7 @@ import {
   annotationsFor, canAddAnnotation, defaultStyle, firstOverlap, removeAnnotation, restoreAnchor, saveAnnotation,
   updateAnnotation, type Anchor, type Annotation, type AnnotationStore, type AnnotationTarget, type HighlightStyle,
 } from '../../annotations';
-import { ANNOTATIONS_ATTRIBUTE } from '../../render';
+import { ANNOTATIONS_ATTRIBUTE, BREAK_ATTRIBUTE, passageText, runsOf } from '../../render';
 
 /**
  * One open annotation sheet (#85): what it edits and the settings shown in it. Only Save turns a draft into a command
@@ -28,7 +28,10 @@ export type Opening = { draft: Draft } | { refused: 'selection' | 'limit' };
 
 /** The text of an anchor as one line: runs of whitespace (log rows, table cells, paragraphs) become one space. */
 export function quoteOf(element: Element, anchor: Anchor): string {
-  return (restoreAnchor(element, anchor)?.toString() ?? '').replace(/\s+/g, ' ').trim();
+  if (!restoreAnchor(element, anchor)) return '';
+  return passageText(runsOf(element).map(run => ({
+    start: run.start, text: run.text.data, breakBefore: run.element.hasAttribute(BREAK_ATTRIBUTE),
+  })), anchor);
 }
 
 function editDraft(element: Element, record: Annotation): Draft {

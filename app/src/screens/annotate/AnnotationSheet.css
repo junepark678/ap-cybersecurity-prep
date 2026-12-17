@@ -82,12 +82,10 @@
   .AnnotationSheet__actions { display: flex; align-items: center; gap: 16px; }
   .AnnotationSheet__cancel .TextButton { font-weight: var(--weight-bold); }
 
-  /*
-   * While the sheet is open each scroll region gains room at its end, so a passage near the bottom can be brought
-   * above the sheet. The sheet covers the footer and this much of the content band.
-   */
-  .ExamFrame--sheet .ExamFrame__content:not(.ExamFrame__content--panes)::after,
-  .ExamFrame--sheet .SplitPanes__scroll::after { content: ""; display: block; height: calc(var(--sheet-height) - var(--footer-height)); }
+  /* End the scrollports at the sheet so native Tab and arrow-key focus scrolling sees the same area as the reader.
+     The footer stays in its grid row, covered and inert (UI-ANN-17). */
+  .ExamFrame--sheet .ExamFrame__content { margin-bottom: calc(var(--sheet-height) - var(--footer-height)); }
+  .ExamFrame--sheet :is(.ExamFrame__content, .SplitPanes__scroll) { scroll-padding-block: var(--focus-width); }
 
   /*
    * DEC-47: the hint under the header tools (our own design), 8 px below the header rule, its right edge level with

@@ -30,7 +30,9 @@
     --colour-outline-pressed: #eeeeee;                         /* DEC-11, DEC-34 */
     --colour-disabled-fill: #e6e6e6;                           /* DEC-11, UI-DLG-06 */
     --colour-disabled-ink: #767676;                            /* DEC-11, UI-DLG-06 */
-    --colour-tool-muted: #777777;                              /* UI-ANN-18 */
+    --colour-tool-muted: #767676;                              /* UI-ANN-18 */
+    --colour-tool-muted-hover: #6c6c6c;                        /* DEC-11, UI-ANN-18 (own design) */
+    --colour-tool-muted-pressed: #636363;                      /* DEC-11, UI-ANN-18 (own design) */
     --colour-break: #111111;                                   /* UI-BRK-02 */
     --colour-unscheduled-break: #1c1c1c;                       /* UI-UBK-03 */
     --colour-completion: #1b2264;                              /* UI-END-02 */

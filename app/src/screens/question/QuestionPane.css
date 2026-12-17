@@ -52,6 +52,15 @@
 
   /* UI-QCOL-04: 21 px from the last stem line to the first choice; UI-CHOICE-04: 15 px between choices. */
   .Choices { display: flex; flex-direction: column; gap: var(--choice-gap); margin-top: var(--stem-to-choices); }
+  .Choices__item { position: relative; }
+  /* A separate button for each highlight. On focus, show its action and quote over the choice it belongs to. */
+  .Choices__highlight {
+    position: absolute; top: 8px; left: var(--choice-text-inset); max-width: calc(100% - var(--choice-text-inset) - 8px);
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 6px 10px; border-radius: var(--focus-radius);
+    background: var(--colour-ink); color: var(--colour-page); font: var(--type-control)/20px var(--font-ui);
+  }
+  .Choices__highlight::before { content: attr(aria-label); }
+  .Choices__highlight:not(:focus) { opacity: 0; pointer-events: none; }
 
   /*
    * UI-CHOICE-01 to UI-CHOICE-03: 664 x 49 px (border box), 1 px #464646 border, white, 8 px corners. DEC-32: long

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { ANNOTATION_LIMIT, captureSelection, type AnnotationStore } from '../../annotations';
-import { ANNOTATIONS_ATTRIBUTE, MARK_ATTRIBUTE, START_ATTRIBUTE } from '../../render';
+import { ANNOTATIONS_ATTRIBUTE, CONTROLS_ATTRIBUTE, MARK_ATTRIBUTE, START_ATTRIBUTE } from '../../render';
 import { useDispatch, useEngineState, type AnnotationView } from '../../shell/hooks';
 import { t, text } from '../../text/catalogue';
 import { AnnotateHint, AnnotationSheet } from './AnnotationSheet';
@@ -27,6 +27,16 @@ export interface AnnotateTool {
 const isActivateKey = (event: KeyboardEvent) =>
   event.key === 'Enter' || event.key === ' ' || event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space';
 
+function scopeFor(control: Element) {
+  return control.closest(`[${ANNOTATIONS_ATTRIBUTE}]`) ??
+    control.closest(`[${CONTROLS_ATTRIBUTE}]`)?.querySelector(`[${ANNOTATIONS_ATTRIBUTE}]`);
+}
+
+function stopFor(scope: Element, order: number) {
+  const root = scope.closest(`[${CONTROLS_ATTRIBUTE}]`) ?? scope;
+  return root.querySelector<HTMLElement>(`[${START_ATTRIBUTE}="${order}"]`);
+}
+
 /** The nearest ancestor that scrolls vertically: a pane of the split layout or the frame's content band. */
 function scrollParent(element: Element): HTMLElement | null {
   for (let node = element.parentElement; node; node = node.parentElement) {
@@ -36,14 +46,23 @@ function scrollParent(element: Element): HTMLElement | null {
   return null;
 }
 
-/** Scrolls the passage's first mark into view above the sheet, without moving its top out of its scroll region. */
-function revealAbove(mark: Element, sheet: Element) {
-  const scroller = scrollParent(mark);
+/** Fit all the painted lines, including later runs and rows. For a passage taller than the pane show its start. */
+function revealPassage({ element, order }: Draft) {
+  const marks = element.querySelectorAll(`[${MARK_ATTRIBUTE}~="${order}"]`);
+  if (!marks.length) return;
+  const scroller = scrollParent(marks[0]);
   if (!scroller) return;
-  const box = mark.getBoundingClientRect();
-  const limit = Math.min(sheet.getBoundingClientRect().top, scroller.getBoundingClientRect().bottom) - 16;
-  if (box.bottom <= limit) return;
-  scroller.scrollTop += Math.max(0, Math.min(box.bottom - limit, box.top - scroller.getBoundingClientRect().top - 16));
+  const pane = scroller.getBoundingClientRect();
+  let top = Infinity, bottom = -Infinity;
+  for (const mark of marks) {
+    const box = mark.getBoundingClientRect();
+    top = Math.min(top, box.top);
+    bottom = Math.max(bottom, box.bottom);
+  }
+  const spare = pane.height - (bottom - top);
+  const margin = Math.max(0, Math.min(16, spare / 2));
+  if (spare < 0 || top < pane.top + margin) scroller.scrollTop += top - pane.top - margin;
+  else if (bottom > pane.bottom - margin) scroller.scrollTop += bottom - pane.bottom + margin;
 }
 
 /**
@@ -52,7 +71,7 @@ function revealAbove(mark: Element, sheet: Element) {
  *
  * - Annotate with usable selected text opens a provisional highlight and the sheet; a selection over a saved
  *   highlight opens the earliest one it touches instead (DEC-47, DEC-50). Without one it shows the hint (DEC-47).
- * - A click on a saved highlight, or Enter or Space on the mark where one starts, reopens it (DEC-50). Hover and focus
+ * - A click on a saved highlight, or Enter or Space on its keyboard stop, reopens it (DEC-50). Hover and focus
  *   alone do nothing (UI-ANN-16). Ending a drag that selects text on a highlight is not a click on it.
  * - Only Save writes to the engine. Cancel, CLOSE, Escape, Annotate again, another highlight and moving to another
  *   screen discard the draft: a new highlight disappears and a saved one keeps its saved settings (DEC-52, DEC-14).
@@ -69,8 +88,8 @@ export function useAnnotateTool({ resetKey }: { resetKey: unknown }): AnnotateTo
   const latest = useRef({ store, draft });
   latest.current = { store, draft };
 
-  const begin = (next: Draft, from: Element | null) => {
-    opener.current = { element: from instanceof HTMLElement && from !== from.ownerDocument.body ? from : null, order: next.order, scope: next.element };
+  const begin = (next: Draft, from: HTMLElement | null) => {
+    opener.current = { element: from, order: next.order, scope: next.element };
     setHint(null);
     setDraft(next);
   };
@@ -88,34 +107,38 @@ export function useAnnotateTool({ resetKey }: { resetKey: unknown }): AnnotateTo
     }
     // The provisional highlight replaces the browser's selection colour (DEC-48).
     document.getSelection()?.removeAllRanges();
-    begin(result.draft, document.activeElement);
+    const active = document.activeElement;
+    begin(result.draft, active instanceof HTMLElement && active !== document.body ? active : result.draft.element.closest<HTMLElement>('[tabindex]'));
   };
-  const reopen = (element: Element, order: number, from: Element) => {
+  const reopen = (element: Element, order: number) => {
     if (latest.current.draft?.order === order) return;
     const next = openSaved(latest.current.store, element, order);
-    if (next) begin(next, from);
+    // Even a click on a later fragment should return to this record's keyboard stop.
+    if (next) begin(next, null);
   };
 
   // Saved highlights: click, Enter and Space (DEC-50). Capture runs first, so a click on a highlight inside an answer
   // choice opens the highlight and does not also choose the answer.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      const mark = (event.target as Element | null)?.closest?.(`mark[${MARK_ATTRIBUTE}]`);
-      const element = mark?.closest(`[${ANNOTATIONS_ATTRIBUTE}]`);
-      if (!mark || !element) return;
-      if (document.getSelection()?.isCollapsed === false) return;
+      const target = (event.target as Element | null)?.closest?.(`mark[${MARK_ATTRIBUTE}], [${START_ATTRIBUTE}]`);
+      if (!target) return;
+      const element = scopeFor(target);
+      if (!element) return;
+      const painted = target.getAttribute(MARK_ATTRIBUTE);
+      if (painted && document.getSelection()?.isCollapsed === false) return;
       event.preventDefault();
       event.stopPropagation();
-      reopen(element, Number(mark.getAttribute(MARK_ATTRIBUTE)!.split(' ')[0]), mark);
+      reopen(element, Number(painted?.split(' ')[0] ?? target.getAttribute(START_ATTRIBUTE)));
     };
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as Element | null;
       const order = Number(target?.getAttribute?.(START_ATTRIBUTE));
-      const element = order ? target!.closest(`[${ANNOTATIONS_ATTRIBUTE}]`) : null;
+      const element = order ? scopeFor(target!) : null;
       if (!element || !isActivateKey(event) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       event.stopPropagation();
-      if (!event.repeat) reopen(element, order, target!);
+      if (!event.repeat) reopen(element, order);
     };
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', onKeyDown, true);
@@ -155,21 +178,18 @@ export function useAnnotateTool({ resetKey }: { resetKey: unknown }): AnnotateTo
     setHint(null);
   }, [resetKey]);
 
-  // After the sheet opens: bring the passage above it. After it closes: focus what opened it, or the mark where the
-  // record starts if that element was redrawn.
+  // Resolve a saved highlight's stop after repainting. A deleted record falls back to its reading region or choice.
   const order = draft?.order;
   useLayoutEffect(() => {
     if (draft && sheet.current) {
-      const mark = draft.element.querySelector(`[${MARK_ATTRIBUTE}~="${draft.order}"]`);
-      if (mark) revealAbove(mark, sheet.current);
+      revealPassage(draft);
       return;
     }
     const back = restore.current;
     restore.current = null;
-    if (!back) return;
+    if (!back?.scope.isConnected) return;
     const target = back.element?.isConnected ? back.element
-      : back.element?.hasAttribute(START_ATTRIBUTE) && back.scope.isConnected
-        ? back.scope.querySelector<HTMLElement>(`[${START_ATTRIBUTE}="${back.order}"]`) : null;
+      : stopFor(back.scope, back.order) ?? back.scope.closest<HTMLElement>('[tabindex]');
     target?.focus();
   }, [order]);
 
