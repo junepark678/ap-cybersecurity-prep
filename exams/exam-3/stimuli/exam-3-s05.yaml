@@ -5,9 +5,9 @@ title: Wireless inventory for the rehearsal wing
 kind: table
 blocks:
 - type: paragraph
-  text: Highreed Conservatory uses the network name “Rehearsal 26” for staff. The inventory includes
-    a single survey of nearby broadcasts and a separate set of proposed settings for a replacement
-    access point.
+  text: Highreed Conservatory uses the network name “Rehearsal 26” for staff. Technicians confirmed
+    that radio 3 in the survey is the staff access point. The proposed replacement profiles have
+    not been put into service.
 - type: table
   caption: Broadcasts observed at 10:40
   columns:
@@ -21,7 +21,7 @@ blocks:
   - - '3'
     - Rehearsal 26
   - - '4'
-    - Visitor 62
+    - Lobby 62
 - type: table
   caption: Replacement profiles
   columns:
@@ -45,9 +45,12 @@ blocks:
   caption: Network scanner report
   columns:
   - Finding
+  - Scanner severity
   - Exposure test
   - Recommended action
   rows:
   - - Device directory visible to visitors
-    - Repeated queries returned equipment models, with no files, settings changes or interruptions
+    - Low
+    - Each visitor who opened the directory saw model numbers without signing in. Visitors could
+      not open files, change settings or interrupt service.
     - Limit directory access to staff

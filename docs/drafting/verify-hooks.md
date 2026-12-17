@@ -43,6 +43,8 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `permissions.chmod-result` | one start mode and `chmod <mode> <file>`; options are a nine-letter string, a listing, or octal | the mode after the command |
 | `permissions.group-access` | two regular files in one group and a member who owns neither file, using the [sample wording](../../tests/test_verify_group_access.py) | both files must be group-readable, and exactly the files named as editable must be group-writable |
 | `permissions.owner-execute` | one script listed by `ls -l` and four single-clause symbolic commands, using the [sample wording](../../tests/test_verify_group_access.py) | the resulting mode grants execute to the owner alone and preserves every other bit |
+| `permissions.group-transition` | a player listing and a numeric `chmod` command on that file | the group triplets before and after the change |
+| `permissions.edit-path` | the current listing, authorized editor, file group members and signed-in accounts | the signed-in account with unauthorized write access and the class that grants it |
 | `hashes.algorithm-of-digest` | one hex digest; options name algorithms | an algorithm whose digest has that many hex characters |
 | `hashes.length-matches` | the stem names one algorithm; options are hex strings | the string of exactly that digest length |
 | `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
@@ -65,12 +67,15 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
 | `logs.badge-travel` | two synchronized card scans and the travel time between sites | an attack that can account for both grants |
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
+| `logs.visitor-route` | a named coat and a timeline of badge scans, camera sightings and interviews | the entry, two rooms in order and exit seen for that coat |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
 | `keys.midpoint-length` | a [classroom midpoint estimate](../../tests/test_verify_midpoint.py) gives half a binary keyspace as a positive power of two, with distinct lengths in bits as options | the bit length whose keyspace is twice the printed count |
 | `policy.lockout-threshold` | a lockout profiles table, an account class and a duration | the failed sign-in count for that class and duration |
 | `policy.password-configuration` | current settings and a change to the minimum and required character types | the exact new minimum and required types, with no extra requirements |
 | `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
+| `policy.wireless-profile` | replacement settings listing beacon broadcasts and protection by profile | the profile with broadcasts off and WPA3 protection |
+| `policy.network-lookalike` | the confirmed staff radio and name, plus a single survey of broadcasts | the radio advertising a near copy of that name under the restricted convention below |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
@@ -78,6 +83,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `capacity.detector-reserves` | free processor capacity and memory, audio reserves and two detectors' requirements | an accurate recommendation that preserves both reserves |
 | `capacity.console-budget` | a computer count, an annual limit and four monitoring quotes | the affordable central offer leaving the most money and its correct balance |
 | `capacity.unsent-orders` | one possible intervention and four transfers of equally valuable, disjoint orders | the computer with the most orders still unsent |
+| `capacity.transfer-coverage` | ownership of three files, a budget, a subscription price per owner and four plans | the affordable plan that monitors transfers of the most files |
 | `scans.alert-deadline` | two scan trials under light and heavy loads, the requested method and load, and an alert deadline from scan start | the trial for that method and its exact margin after scan and delivery |
 | `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
@@ -91,6 +97,23 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 - **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+### Shared file, camera and wireless exhibits
+
+Use the [synthetic questions and exhibits](../../tests/test_verify_set3.py) as wording templates. Each recipe expects one paragraph per stem and per choice. The examples vary the names, prices, numbers, order and correct responses independently of the exam records.
+
+**Staff files.** Print an `Owner  File` heading, three distinct filenames with their owners, a blank line and one regular file listing in a terminal block. The listed player must have the same owner in both places. Give the edit policy, two members of the file group and the two accounts signed in at the time.
+
+- For `permissions.group-transition`, keep owner execute set. Options such as `rw- to r-x` report the middle triplet twice. The helper applies the three octal digits to the listed file without executing the command.
+- For `permissions.edit-path`, use the original listing. Assign each signed-in account its first applicable class in owner, group, other order. Exactly one account outside the edit policy must have write permission, even if a second writer is absent from the choices.
+- For `capacity.transfer-coverage`, quote positive whole dollar amounts. Charge for each subscription purchased, including redundant subscriptions in a per-file plan. Count each file covered by a subscribed owner once. Digest checks and decoys add their stated cost but cannot track copies of the unchanged originals. A tie for greatest affordable coverage fails.
+
+**Camera records.** For `logs.visitor-route`, use one host and date with consecutively numbered rows in strictly increasing time order. Each of two distinct coats enters through a scanned door, appears in both rooms and leaves through a recorded door. The recipe reads the coat from the question and follows its camera events. The interviews identify badge holders by door. Judging their awareness and explaining a physical safeguard remain separate tasks.
+
+**Wireless inventory.** Separate observed radios, proposed profiles and the scanner report into three tables. Use distinct positive numbers within each of the first two tables. Offer each relevant number once.
+
+- For `policy.wireless-profile`, repeat each profile’s actual beacon setting in its option. Use `Yes` or `No` in the table and choose among `WPA3`, `WEP` and `Original WPA`. Exactly one profile must meet both goals.
+- For `policy.network-lookalike`, use a capitalized word and two digits separated by a space. Confirm the genuine transmitter independently in the exhibit. This recipe supports a single adjacent swap in a second name. Distinct unrelated words must share no two-letter sequence with the staff word, ignoring case. Repeated names, multiple swaps on different radios and other potentially similar spellings require review. This narrow convention checks the spelling evidence. It cannot establish malicious intent.
 
 ### Host policies and sign-in history
 

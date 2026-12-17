@@ -16,8 +16,8 @@ stimulus:
   ref: exam-3-s05
 stem:
 - type: paragraph
-  text: Which profile best reduces discovery through beacon broadcasts while giving intercepted traffic
-    the strongest protection listed?
+  text: Which replacement profile best meets both goals of making the network harder to discover
+    and giving intercepted traffic the strongest protection listed?
 options:
   A:
   - type: paragraph
@@ -64,6 +64,6 @@ scenario: highreed-wireless
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: policy.wireless-profile
 bank: exam
