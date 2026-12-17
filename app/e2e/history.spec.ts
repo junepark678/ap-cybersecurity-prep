@@ -93,10 +93,67 @@ for (const action of ['Resume', 'Results']) {
         (button as HTMLButtonElement).click();
       }, { key, replacement });
     await expect(page.locator('.Home__live')).toContainText(action === 'Resume' ? text.openChanged : text.openInvalid);
+    await expect(page.locator('.Home__title')).toBeFocused();
     expect(await saved(page)).toBe(replacement);
     expect(requests).toEqual([]);
   });
 }
+
+test('replacing the attempt while answers load keeps focus and retry away from the new record', async ({ page, appUrl }) => {
+  await seedRecords(page, { [id]: finishedRecord({ id }) });
+  let release!: () => void;
+  const blocked = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/*.answers.js', async route => { await blocked; await route.continue(); });
+  await page.goto(appUrl);
+  const requested = page.waitForRequest('**/*.answers.js');
+  await attemptRow(page, id).getByRole('button', { name: /^Results,/ }).press('Enter');
+  await requested;
+  const other = await otherHome(page, appUrl);
+  await askDelete(other);
+  await button(other, text.deleteConfirm).click();
+  await importFile(other, finishedRecord({ id, name: 'Morgan' }));
+  await expect(attemptRow(page, id).locator('.Attempt__name')).toHaveText('Morgan');
+  const replacement = await saved(other);
+  release();
+  await expect(page.locator('.Home__live')).toContainText(text.openInvalid);
+  await expect(page.locator('.Home__title')).toBeFocused();
+  await button(page, text.retry).press('Enter');
+  await expect(page.locator('.Home__title')).toBeFocused();
+  await expect(page.locator('.Results')).toHaveCount(0);
+  expect(await page.evaluate(() => Object.keys((window as unknown as { APCY_DATA: object }).APCY_DATA))).not.toContain('fx-full/answers');
+  expect(await saved(page)).toBe(replacement);
+});
+
+test('a delayed replacement event cannot redirect Results recovery or Return to Home', async ({ page, appUrl }) => {
+  await page.addInitScript(key => {
+    window.addEventListener('storage', event => { if (event.key === key) event.stopImmediatePropagation(); }, true);
+  }, key);
+  await seedRecords(page, { [id]: finishedRecord({ id }) });
+  await page.goto(appUrl);
+  await attemptRow(page, id).getByRole('button', { name: /^Results,/ }).click();
+  await page.getByRole('tab', { name: text.resultsTabScoring }).click();
+  await failWrites(page);
+  await page.locator('[data-criterion="A.a-r1"] input[value="earned"]').click();
+  await expect(page.locator('.ResultsNotice')).toContainText(text.resultsSaveFailed);
+
+  const other = await otherHome(page, appUrl);
+  await askDelete(other);
+  await button(other, text.deleteConfirm).click();
+  await importFile(other, finishedRecord({ id, name: 'Morgan', decisions: [0, 1] }));
+  const replacement = await saved(other);
+  // An unrelated event refreshes history while the original Results remain open.
+  await importFile(other, finishedRecord({ id: 'another', name: 'Casey' }));
+  await expect(page.locator('.Results__name')).toHaveText('Robin');
+  const file = await download(page, /^Export,/, 'Robin');
+  expect(file.snapshot.attempt.studentName).toBe('Robin');
+  expect(file.results).toEqual({ decisions: { 'A.a-r1': 1 } });
+  await page.evaluate(() => window.dispatchEvent(new Event('allow-writes')));
+  await button(page, text.resultsHome).click();
+  await expect(page.locator('.Home__title')).toBeFocused();
+  await expect(page.locator('.Home__live')).toHaveText(text.homeSaveConflicts);
+  expect((await download(page, /^Export unsaved copy 1, Robin,/, 'Robin')).snapshot).toEqual(file.snapshot);
+  expect(await saved(page)).toBe(replacement);
+});
 
 test('a failed import keeps its warning across another save and clears it on deletion', async ({ page, appUrl }) => {
   await page.clock.setFixedTime(EPOCH);

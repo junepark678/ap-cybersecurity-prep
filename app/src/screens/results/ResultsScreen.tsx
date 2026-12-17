@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { ExportButton, Pill, Tabs, tabPanel, type AttemptFile, type SaveState } from '../../components';
+import { ExportButton, Pill, Tabs, tabIds, tabPanel, type ExportSource, type SaveState } from '../../components';
 import type { ExamAnswers } from '../../content/types';
 import type { Attempt, Decision, QuestionPackage, Results } from '../../engine';
 import { useDispatch, useEngineState } from '../../shell/hooks';
@@ -23,7 +23,7 @@ export interface ResultsScreenProps {
   /** The storage binding's status for this attempt (DEC-30): saved only once storage accepted the write. */
   saveStatus: SaveState;
   /** The attempt's export, offered with a save warning. */
-  file?: AttemptFile;
+  file?: ExportSource;
   onRetrySave: () => void;
   /** Return to Home: a save is requested and Home focuses this attempt's Results (DEC-31, B3.1). */
   onHome: () => void;
@@ -32,7 +32,7 @@ export interface ResultsScreenProps {
   notice?: ComponentChildren;
 }
 
-function SaveNotice({ status, file, onRetry }: { status: SaveState; file?: AttemptFile; onRetry: () => void }) {
+function SaveNotice({ status, file, onRetry }: { status: SaveState; file?: ExportSource; onRetry: () => void }) {
   if (status === 'failed' || status === 'unavailable') {
     return <div class="ResultsNotice ResultsNotice--warning" role="alert" data-save={status}>
       <p>{status === 'failed' ? text.resultsSaveFailed : text.resultsSaveUnavailable}</p>
@@ -94,7 +94,10 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
     <div class="Results__body">
       <SaveNotice status={saveStatus} file={file} onRetry={onRetrySave} />
       <section {...tabPanel(VIEWS, 'summary', view)} class="Results__panel Results__panel--summary">
-        <Summary model={summary} onScoring={() => setView('scoring')} />
+        <Summary model={summary} onScoring={() => {
+          setView('scoring');
+          document.getElementById(tabIds(VIEWS, 'scoring').tab)?.focus();
+        }} />
       </section>
       <section {...tabPanel(VIEWS, 'review', view)} class="Results__panel Results__panel--review">
         {view === 'review' ? <Review items={items} store={attempt.annotations} filters={filters} onFilters={next => { setFilters(next); }}

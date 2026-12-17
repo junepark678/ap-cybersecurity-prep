@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectNoHorizontalOverflow, expectStyle, measure } from './harness.ts';
@@ -250,12 +251,38 @@ test.describe('self-scoring', () => {
     await shot('summary-13-of-14');
     await expect.poll(async () => Object.keys((await storedRecord(page, ID))?.attempt?.decisions ?? {})).toHaveLength(13);
     // Judging it zero brings back the total: 9/14 and 65.95%; changing it to one gives 10/14 and 68.10%.
-    await page.getByRole('button', { name: text.summaryOpenScoring }).click();
+    await page.getByRole('button', { name: text.summaryOpenScoring }).press('Enter');
+    await expect(tab(page, text.resultsTabScoring)).toBeFocused();
     await page.getByRole('tab', { name: /^Part E,/ }).click();
     await judge(page, last, text.scoringEarned);
     await tab(page, text.resultsTabSummary).click();
     await expect(figure(page, 'frq-points')).toHaveText(t('summaryPoints', { points: 10, total: 14 }));
     await expect(figure(page, 'composite')).toHaveText('68.10%');
+  });
+
+  test('locked Section II notes accompany their own source and prompt', { tag: '@DEC-51' }, async ({ page, appUrl, shot }) => {
+    const note = (scope: string, order: number, note: string): Command => ({
+      type: 'setAnnotations', scope, payload: { v: 1, items: [{ order, note,
+        anchor: { scope, start: 0, end: 3, startBlock: '0', endBlock: '0' }, style: { colour: 'blue', underline: false } }] },
+    });
+    const record = finishedRecord({ id: ID, section2: [
+      note('II:source:S1', 1, 'Check this source.'), note('II:prompt:A', 2, 'Look for evidence.'),
+    ] });
+    await seedAndOpen(page, appUrl, record);
+    await scoringTab(page);
+    await expect(page.getByText('Look for evidence.')).toBeVisible();
+    await expect(page.getByText('Check this source.')).toBeHidden();
+    await page.getByRole('button', { name: text.scoringSourcesShow }).click();
+    const source = page.locator('.ScoringSources__source').first();
+    await checkRequirement('DEC-51', async () => {
+      await expect(source.locator('.ReviewNote__text')).toHaveText('Check this source.');
+      await expect(source.locator('.ReviewNote__quote')).toHaveText(await source.locator('mark').first().innerText());
+      await expect(source.locator('button, textarea, [contenteditable], mark[tabindex]')).toHaveCount(0);
+      await expect(page.locator('.ReviewNotes')).toHaveCount(2);
+      expect(new Set(await page.locator('.ReviewNotes').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-labelledby')))).size).toBe(2);
+    });
+    await shot('source-notes', source);
+    expect((await storedRecord(page, ID))?.attempt?.annotations).toEqual(record.attempt!.annotations);
   });
 
   test('each part shows its prompt and locked response beside the guidelines, with a model response to reveal', { tag: ['@DEC-04', '@DEC-05', '@DEC-06', '@UI-FOCUS-01'] }, async ({ page, appUrl, shot }) => {
@@ -432,18 +459,23 @@ test.describe('the question review', () => {
   });
 });
 
+async function blockSave(page: Page) {
+  await page.evaluate(key => {
+    const write = Storage.prototype.setItem;
+    window.addEventListener('allow-writes', () => { Storage.prototype.setItem = write; }, { once: true });
+    Storage.prototype.setItem = function (name, value) {
+      if (name === key) throw new DOMException('full', 'QuotaExceededError');
+      write.call(this, name, value);
+    };
+  }, recordKey(ID));
+}
+const allowSave = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('allow-writes')));
+
 test.describe('saving, windows and the way home', () => {
   test('a failed save keeps the judgment in memory with a warning, retry and export', { tag: '@DEC-30' }, async ({ page, appUrl, shot }) => {
     await seedAndOpen(page, appUrl);
     await expect(page.locator('.ResultsNotice')).toHaveText(text.resultsSaved);
-    await page.evaluate(key => {
-      const write = Storage.prototype.setItem;
-      (window as unknown as { restore: () => void }).restore = () => { Storage.prototype.setItem = write; };
-      Storage.prototype.setItem = function (name, value) {
-        if (name === key) throw new DOMException('full', 'QuotaExceededError');
-        write.call(this, name, value);
-      };
-    }, recordKey(ID));
+    await blockSave(page);
     await scoringTab(page, 'A');
     await judge(page, 'A.a-r1', text.scoringEarned);
     const notice = page.locator('.ResultsNotice--warning');
@@ -455,11 +487,24 @@ test.describe('saving, windows and the way home', () => {
     });
     await expect(choice(page, 'A.a-r1', text.scoringEarned)).toBeChecked();
     await shot('save-failed', 'viewport');
-    await page.evaluate(() => (window as unknown as { restore: () => void }).restore());
+    // Both actions in the same task: the export cannot rely on a new render or a debounced write.
+    await choice(page, 'A.a-r2', text.scoringNotEarned).evaluate(radio => {
+      (radio as HTMLInputElement).click();
+      document.querySelector<HTMLButtonElement>('.ResultsNotice--warning .TextButton')!.click();
+    });
+    const dialog = page.getByRole('dialog', { name: text.exportTitle });
+    await expect(dialog).toContainText('Robin');
+    const download = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: text.exportAttempt, exact: true }).click();
+    const file = JSON.parse(readFileSync(await (await download).path(), 'utf8'));
+    expect(file.results).toEqual({ decisions: { 'A.a-r1': 1, 'A.a-r2': 0 } });
+    expect(file.snapshot.phase.kind).toBe('finished');
+    expect(file.snapshot.attempt.results).toBeUndefined();
+    await allowSave(page);
     await notice.getByRole('button', { name: text.saveRetry }).click();
     await checkRequirement('DEC-30', async () => {
       await expect(page.locator('.ResultsNotice')).toHaveText(text.resultsSaved);
-      expect((await storedRecord(page, ID))?.attempt?.decisions).toEqual({ 'A.a-r1': 1 });
+      expect((await storedRecord(page, ID))?.attempt?.decisions).toEqual(file.results.decisions);
     });
   });
 
@@ -485,6 +530,8 @@ test.describe('saving, windows and the way home', () => {
 
   test('a superseded window shows the judgments read-only until Continue here takes the attempt back', async ({ page, appUrl, shot }) => {
     await seedAndOpen(page, appUrl);
+    await scoringTab(page);
+    await choice(page, 'A.a-r2', text.scoringUnscored).focus();
     const other = await page.context().newPage();
     await openResults(other, appUrl);
     await scoringTab(other, 'A');
@@ -492,14 +539,23 @@ test.describe('saving, windows and the way home', () => {
     await expect.poll(async () => (await storedRecord(other, ID))?.attempt?.decisions).toEqual({ 'A.a-r1': 1 });
     const notice = page.locator('.ReadOnlyNotice');
     await expect(notice).toContainText(text.readOnlyNotice);
-    await scoringTab(page, 'A');
     await expect(page.getByText(text.resultsReadOnly)).toBeVisible();
     for (const label of [text.scoringEarned, text.scoringNotEarned, text.scoringUnscored]) await expect(choice(page, 'A.a-r2', label)).toBeDisabled();
     await shot('read-only', 'viewport');
-    await notice.getByRole('button', { name: text.continueHere }).click();
+    const claim = notice.getByRole('button', { name: text.continueHere });
+    await expect(claim).toBeFocused();
+    await blockSave(page);
+    await claim.press('Enter');
+    await expect(notice).toContainText(text.continueFailed);
+    await expect(tab(page, text.resultsTabScoring)).toHaveAttribute('aria-selected', 'true');
+    await expect(choice(page, 'A.a-r2', text.scoringUnscored)).toBeDisabled();
+    expect(await page.evaluate(() => Object.keys((window as unknown as { APCY_DATA: object }).APCY_DATA))).toContain('fx-full/answers');
+    await shot('takeover-failed', 'viewport');
+    await allowSave(page);
+    await claim.press('Enter');
     await expect(notice).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1, name: text.resultsTitle })).toBeVisible();
-    await scoringTab(page, 'A');
+    await expect(page.locator('.Results :focus')).toHaveCount(1);
     await expect(choice(page, 'A.a-r1', text.scoringEarned), 'the newest judgments').toBeChecked();
     await judge(page, 'A.a-r2', text.scoringNotEarned);
     await expect.poll(async () => (await storedRecord(page, ID))?.attempt?.decisions).toEqual({ 'A.a-r1': 1, 'A.a-r2': 0 });

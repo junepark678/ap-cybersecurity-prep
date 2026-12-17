@@ -90,11 +90,16 @@ function Sources({ questions, store }: { questions: QuestionPackage; store: Anno
   return <section class="ScoringSources">
     <Disclosure open={open} onToggle={() => setOpen(!open)} controls={SOURCES}>{open ? text.scoringSourcesHide : text.scoringSourcesShow}</Disclosure>
     <div id={SOURCES} hidden={!open} class="ScoringSources__body" aria-label={text.scoringSources}>
-      {open ? questions.section2.sources.map((source, index) => <section key={source.id} class="ScoringSources__source" aria-labelledby={`scoring-source-${source.id}`}>
-        <h4 class="ScoringSources__title" id={`scoring-source-${source.id}`}>{t('sourceName', { number: index + 1, title: source.title })}</h4>
-        <Blocks blocks={blocksOf(source.blocks)} scope={domId('scoring-source', source.id, 'blocks')} exam={questions.exam}
-          annotations={layer(store, annotationScope.source(source.id))} />
-      </section>) : null}
+      {open ? questions.section2.sources.map((source, index) => {
+        const scope = annotationScope.source(source.id);
+        const blocks = blocksOf(source.blocks);
+        return <section key={source.id} class="ScoringSources__source" aria-labelledby={`scoring-source-${source.id}`}>
+          <h4 class="ScoringSources__title" id={`scoring-source-${source.id}`}>{t('sourceName', { number: index + 1, title: source.title })}</h4>
+          <Blocks blocks={blocks} scope={domId('scoring-source', source.id, 'blocks')} exam={questions.exam}
+            annotations={layer(store, scope)} />
+          <Notes notes={notesIn(store, [[scope, blocks]])} />
+        </section>;
+      }) : null}
     </div>
   </section>;
 }

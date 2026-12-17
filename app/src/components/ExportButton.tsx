@@ -14,13 +14,21 @@ export interface AttemptFile {
   download(): void;
 }
 
+/** Results can still be changing. Capture its latest judgment when Export opens the dialog. */
+export type ExportSource = AttemptFile | { id: string; prepare(): AttemptFile | undefined };
+
 /** Keep the selected file fixed while a different window updates the list. */
-export function ExportButton({ file, label, onOpen }: { file: AttemptFile; label?: string; onOpen?: () => void }) {
+export function ExportButton({ file, label, onOpen }: { file: ExportSource; label?: string; onOpen?: () => void }) {
   const [selected, select] = useState<AttemptFile | null>(null);
-  const action = file.copy ? t('exportCopy', { number: file.copy, name: file.name, form: file.form }) : text.exportAttempt;
+  const action = 'copy' in file && file.copy ? t('exportCopy', { number: file.copy, name: file.name, form: file.form }) : text.exportAttempt;
   return <>
     <TextButton variant="link" aria-label={label ?? t('copyAction', { action, id: file.id })}
-      onClick={() => { onOpen?.(); select(file); }}>{action}</TextButton>
+      onClick={() => {
+        const snapshot = 'prepare' in file ? file.prepare() : file;
+        if (!snapshot) return;
+        onOpen?.();
+        select(snapshot);
+      }}>{action}</TextButton>
     {selected ? <Dialog title={text.exportTitle} closeLabel={text.close} onClose={() => select(null)} actions={<>
       <Pill variant="secondary" size="nav" onClick={() => select(null)}>{text.cancel}</Pill>
       <Pill variant="primary" size="nav" onClick={() => { selected.download(); select(null); }}>{text.exportAttempt}</Pill>

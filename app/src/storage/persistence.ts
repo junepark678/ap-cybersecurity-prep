@@ -1,4 +1,4 @@
-import type { AttemptSnapshot, Engine, Result, SnapshotCheck } from '../engine';
+import type { AnswersData, AttemptSnapshot, Engine, Result, SnapshotCheck } from '../engine';
 import type { AttemptStore, Stamp, WriteOutcome } from './index';
 import { parseAttempt, refused, serializeAttempt } from './files';
 import { portableRevision, validate } from './snapshot';
@@ -220,7 +220,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     return { identity, checked, stamp, memory: !!memory, file };
   }
 
-  function open(id: string, takeover: boolean, eligible?: Eligible): Result {
+  function open(id: string, takeover: boolean, eligible?: Eligible, answers?: AnswersData): Result {
     const pending = failed.get(id);
     if (pending && (takeover || store.changed(id, pending.base))) supersede(id);
     const { checked, identity, memory, stamp } = record(id);
@@ -234,7 +234,7 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
     // The synchronous restore event forces a write against exactly this read.
     opening = { id, stamp, takeover };
     try {
-      const result = takeover ? engine.dispatch({ type: 'continueHere', snapshot: checked.snapshot }) :
+      const result = takeover ? engine.dispatch({ type: 'continueHere', snapshot: checked.snapshot, answers }) :
         engine.restore(checked.snapshot, unresolvedConflicts.has(id) ? 'owner' : 'stored');
       return result.ok && engine.getState().readOnly ? { ok: false, reason: 'readOnly' } : result;
     } finally { opening = undefined; }
@@ -341,10 +341,10 @@ export function attachStorage(engine: Engine, store: AttemptStore, report?: (sta
       id, status: record(id).checked.status, ...(conflicts.has(id) && { conflicts: conflicts.get(id)!.length })
     })),
     resume: (id: string, eligible?: Eligible) => open(id, false, eligible),
-    continueHere(): Result {
+    continueHere(answers?: AnswersData): Result {
       const id = active();
       if (!id || !engine.getState().readOnly) return { ok: false, reason: 'wrongPhase' };
-      return open(id, true);
+      return open(id, true, undefined, answers);
     },
     exportAttempt,
     exportConflicts: (id: string) => [...(conflicts.get(id) ?? [])],

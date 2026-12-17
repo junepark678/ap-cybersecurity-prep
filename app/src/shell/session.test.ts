@@ -441,7 +441,41 @@ describe('the window session', () => {
     session.dispose();
   });
 
-  it('turns scoring off in a superseded window and reopens Results over the newest judgments on Continue here (#95)', async () => {
+  it('exports the open Results with pending judgments even if the same ID now lists a different student (#95)', async () => {
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    const source = local();
+    const key = 'apcy:v1:attempt:test';
+    expect(createLocalStorage(source).write(record).ok).toBe(true);
+    const { session, downloads } = open(createLocalStorage(source), clock);
+    await session.prepare();
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    source.setItem.mockImplementationOnce(() => { throw new DOMException('full', 'QuotaExceededError'); });
+    session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[2], value: 1 });
+    session.saves.flush();
+    expect(session.saveStatus('test')).toBe('failed');
+
+    const replacement = finished(clock).record;
+    replacement.attempt!.studentName = 'Morgan';
+    source.raw.set(key, JSON.stringify(replacement));
+    expect(session.attempts()[0].file?.name).toBe('Morgan');
+    session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[1], value: null });
+    const file = session.completionFile()!;
+    const locked = session.engine.snapshot();
+    expect(file.name).toBe('Robin');
+    expect(locked.attempt?.decisions).toEqual({ [criteria[0]]: 1, [criteria[2]]: 1 });
+    session.saves.checkOwnership();
+    expect(session.engine.getState().readOnly).toBe(true);
+    file.download();
+    const exported = JSON.parse(downloads[0]);
+    expect(exported.snapshot).toEqual(locked);
+    expect(exported.results).toEqual({ decisions: locked.attempt!.decisions });
+    expect(exported.revision).toBeNull();
+    expect(source.getItem(key)).toBe(JSON.stringify(replacement));
+    session.dispose();
+  });
+
+  it('keeps the checked answers and read-only Results through a refused claim and a successful retry (#95)', async () => {
     const source = local();
     const clock = new FakeClock();
     const { record, criteria } = finished(clock);
@@ -456,11 +490,22 @@ describe('the window session', () => {
     first.session.saves.visibilityLost();
     expect(first.session.engine.getState().readOnly).toBe(true);
     expect(first.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[6], value: 1 })).toEqual({ ok: false, reason: 'readOnly' });
+    const stored = source.getItem('apcy:v1:attempt:test');
+    source.setItem.mockImplementationOnce(() => { throw new DOMException('full', 'QuotaExceededError'); });
+    expect(first.session.continueHere()).toEqual({ ok: false, reason: 'readOnly' });
+    expect(first.session.engine.getState()).toMatchObject({ phase: { kind: 'results' }, readOnly: true });
+    expect(first.session.resultsAnswers()).toBe(full.answers);
+    expect(first.released).toEqual([]);
+    expect(source.getItem('apcy:v1:attempt:test')).toBe(stored);
+    expect(second.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[1], value: null }).ok).toBe(true);
+    second.session.saves.flush();
     expect(first.session.continueHere()).toEqual({ ok: true });
     const state = first.session.engine.getState();
     expect(state.phase.kind).toBe('results');
     expect(state.readOnly).toBe(false);
     expect(state.attempt!.results!.criteria[criteria[5]]).toBe(1);
+    expect(state.attempt!.results!.criteria[criteria[1]]).toBeNull();
+    expect(state.attempt!.results).toEqual(second.session.engine.getState().attempt!.results);
     expect(first.session.resultsAnswers()).toBe(full.answers);
     expect(first.released).toEqual([]);
     expect(first.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[6], value: 0 }).ok).toBe(true);
