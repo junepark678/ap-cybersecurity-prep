@@ -413,3 +413,44 @@ def test_exam_packaging_rejects_drill_bank_even_with_exam_ids(bank):
     edit_yaml(exam / "items/q01.yaml", lambda d: d.update(bank="drill"))
     for cmd in ("validate", "verify", "compile"):
         assert run(cmd, exam) == 1
+
+
+def test_isolation_detects_renamed_svg_by_content(bank):
+    figures = TOPIC / "figures"
+    figures.mkdir()
+    source = figures / "drawing.svg"
+    source.write_text('<svg xmlns="http://www.w3.org/2000/svg"><circle r="12"/></svg>')
+    edit_yaml(
+        FIRST,
+        lambda d: d.update(
+            stem=[dict(type="figure", src="figures/drawing.svg", alt="Circular outline")],
+            artifacts=["figure"],
+        ),
+    )
+    exam = Path("exams/exam-1/figures/renamed.svg")
+    exam.parent.mkdir(parents=True)
+    shutil.copyfile(source, exam)
+    errors = []
+    check_isolation(validated(), errors)
+    assert any(str(exam) in error and str(source) in error for error in errors)
+    exam.write_text('<svg xmlns="http://www.w3.org/2000/svg"><circle r="15"/></svg>')
+    errors.clear()
+    check_isolation(validated(), errors)
+    assert not errors
+
+
+@pytest.mark.parametrize("run_type", ["em", "code"])
+def test_isolation_detects_formatted_markers_in_exam_and_compiled_package(bank, run_type):
+    import json
+
+    blocks = paragraph(["See drill-1-", {run_type: "1-q02"}, "."])
+    item = Path("exams/exam-1/items/q01.yaml")
+    package = Path("build/exam-1/package.json")
+    item.parent.mkdir(parents=True)
+    package.parent.mkdir(parents=True)
+    item.write_text(yaml.safe_dump({"stem": blocks}))
+    package.write_text(json.dumps({"section1": {"questions": [{"stem": blocks}]}}))
+    errors = []
+    check_isolation(validated(), errors)
+    for path in [item, package]:
+        assert any(str(path) in error and "drill-1-1-q02" in error for error in errors)

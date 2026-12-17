@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from collections.abc import Iterator
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +14,7 @@ from apcy.blueprint_constants import EXAMS
 from apcy.calibration import concept_matches
 from apcy.content_artifacts import harvest
 from apcy.content_lint import load_lexicon, load_registry
-from apcy.content_text import all_strings, item_segments, scan_text
+from apcy.content_text import all_strings, inline, item_segments, scan_text
 from apcy.drill_bank import Topics
 from apcy.dupes.bank import FINGERPRINT_PARTS
 from apcy.dupes.checks import FINGERPRINT_FAIL_AT
@@ -77,6 +78,22 @@ def _artifacts(value: Any) -> Iterator[bytes]:
             yield from _artifacts(child)
 
 
+def _inline_texts(value: Any) -> Iterator[str]:
+    """Find inline arrays even inside a compiled question, rubric or table cell."""
+    if isinstance(value, dict):
+        for child in value.values():
+            yield from _inline_texts(child)
+    elif isinstance(value, list):
+        if len(value) > 1 and all(
+            isinstance(run, str) or (isinstance(run, dict) and run.keys() in ({"em"}, {"code"}))
+            for run in value
+        ):
+            yield inline(value)
+        else:
+            for child in value:
+                yield from _inline_texts(child)
+
+
 def check_isolation(topics: Topics, errors: list[str]) -> None:
     """Check names and actual drill artifacts even in packages or non-record files."""
     registry = load_registry(Path("."), errors)
@@ -85,8 +102,11 @@ def check_isolation(topics: Topics, errors: list[str]) -> None:
     lexicon = load_lexicon(Path("."), registry)
     markers = set()
     exhibits = {}
+    figures = {}
     for topic, items in topics.items():
-        markers.update(path.name for path in (topic / "figures").glob("*.svg"))
+        for figure in (topic / "figures").glob("*.svg"):
+            markers.add(figure.name)
+            figures[sha256(figure.read_bytes()).digest()] = figure
         for source, item in items.items():
             exhibits.update((artifact, source) for artifact in _artifacts(item))
             markers.update((item["id"], item["scenario"]))
@@ -104,6 +124,9 @@ def check_isolation(topics: Topics, errors: list[str]) -> None:
     for path in paths:
         if not path.is_file():
             continue
+        if figures and path.suffix.lower() == ".svg":
+            if source := figures.get(sha256(path.read_bytes()).digest()):
+                errors.append(f"{path}: repeats a drill figure from {source}")
         text = f"{path}\n" + path.read_text(encoding="utf-8", errors="replace")
         if path.suffix in (".yaml", ".json"):
             record = load_any(path)
@@ -113,5 +136,6 @@ def check_isolation(topics: Topics, errors: list[str]) -> None:
                 if artifact in exhibits:
                     errors.append(f"{path}: repeats an artifact from {exhibits[artifact]}")
             text += "\n" + "\n".join(value for _, value in all_strings(record))
+            text += "\n" + "\n".join(_inline_texts(record))
         if hit := pattern.search(scan_text(text)):
             errors.append(f"{path}: drill identifier or study artifact in exam: {hit[0]!r}")

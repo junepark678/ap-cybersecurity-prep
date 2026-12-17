@@ -42,6 +42,10 @@ Commit both generated files beside each topic's `items/` directory.
 The Markdown uses HTML blocks to preserve table cells and inline formatting.
 `--check` compares bytes without writing. Edit only the YAML and regenerate.
 
+Exam records and packages are checked for drill identifiers even when inline
+formatting splits them across runs. Exam SVGs are compared by filename and
+SHA-256 digest so a renamed copy still fails.
+
 Generation also checks framework membership, exam isolation and the five
 blueprints, including free-response parts. On a shared LO, matching any three
 fingerprint fields fails. Follow the [plan exclusions](../../blueprints/README.md)
