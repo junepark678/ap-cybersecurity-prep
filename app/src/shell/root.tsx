@@ -198,7 +198,7 @@ export function SittingScreen({ questions, session, flush, saveStatus, recovery,
           checkOwnership?.();
           dispatch({ type: 'exitToHome' });
         }} />
-      {completionHelp && !readOnly ? <HelpDialog onClose={() => setCompletionHelp(false)} /> : null}
+      {completionHelp && !readOnly ? <HelpDialog finished onClose={() => setCompletionHelp(false)} /> : null}
     </>
     // R17, DEC-26: one activation opens Section II directly; the engine ignores any repeat once it has begun.
     : intro ? <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />

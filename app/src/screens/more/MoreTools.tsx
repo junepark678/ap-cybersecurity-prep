@@ -205,15 +205,15 @@ const HELP_SECTIONS = [
 ] as const;
 
 /** The same guide and licences open from More and the completion strip (DEC-17, DEC-31). */
-export function HelpDialog({ onClose }: { onClose: () => void }) {
+export function HelpDialog({ onClose, finished = false }: { onClose: () => void; finished?: boolean }) {
   return <Dialog scrollable class="MoreView" keyScope={KEY_SCOPES.help} title={text.helpTitle} closeLabel={text.close} onClose={onClose}>
-    <HelpBody />
+    <HelpBody finished={finished} />
   </Dialog>;
 }
 
-function HelpBody() {
+function HelpBody({ finished }: { finished: boolean }) {
   return <div class="MoreHelp">
-    <p>{text.helpIntro}</p>
+    <p>{finished ? text.helpFinished : text.helpIntro}</p>
     {HELP_SECTIONS.map(([heading, body]) => <section key={heading}>
       <h3>{text[heading]}</h3>
       <p>{text[body]}</p>
