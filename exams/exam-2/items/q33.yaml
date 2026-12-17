@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-2-q33
+exam: exam-2
+number: 33
+set_id: exam-2-s03
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.3
+skill_category: 1
+skill: 1.C
+ai_support: output-review
+stimulus:
+  ref: exam-2-s03
+stem:
+- type: paragraph
+  text: Which assessment best addresses the AI's claim about the likelihood and possible impact
+    of unauthorized network access in the workshop?
+options:
+  A:
+  - type: paragraph
+    text: Access is unlikely because the switch is locked away, though an outage could halt
+      checkouts.
+  B:
+  - type: paragraph
+    text: Access is plausible through the jack, which confirms an outage disrupted repair bookings.
+  C:
+  - type: paragraph
+    text: Access is plausible through the jack, but disruption would be confined to that seat.
+  D:
+  - type: paragraph
+    text: Access is plausible through the live jack, and a network disruption could halt checkouts.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A locked cabinet leaves a live path into the network through the wall, despite the correctly
+    identified harm.
+option_evidence:
+  A: A locked cabinet leaves a live path into the network through the wall, despite the correctly
+    identified harm.
+  B: The exposed jack makes entry plausible but supplies no evidence that an outage occurred.
+  C: The connection leads to a network used for repair bookings beyond that seat.
+  D: Frequent proximity to an unrestricted connection creates an opportunity for access and
+    service disruption.
+misconception_tags:
+- cabinet-as-network-boundary
+- reach-proves-disruption
+- local-jack-local-impact
+explanation:
+- type: paragraph
+  text: Visitors can reach a live connection to the switch even while the switch itself is locked
+    away. Without port security, that connection can give access to the local network. Disruption
+    could extend beyond the seat to checkouts. The review describes a possible outage without
+    establishing that one occurred.
+difficulty: hard
+est_seconds: 86
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: exposed-switch-risk
+  evidence_kind: message-body
+  direction: consequence
+scenario: russetwheel-switch
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

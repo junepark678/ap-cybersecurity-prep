@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q44
+exam: exam-4
+number: 44
+set_id: exam-4-s04
+unit: '1'
+topic: '1.3'
+lo: 1.3.B
+ek:
+- 1.3.B.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-4-s04
+stem:
+- type: paragraph
+  text: Which activity does the terminal observation describe?
+options:
+  A:
+  - type: paragraph
+    text: War driving to map where wireless signals reach
+  B:
+  - type: paragraph
+    text: Jamming to disrupt service around the terminal
+  C:
+  - type: paragraph
+    text: Impersonating a network to attract new connections
+  D:
+  - type: paragraph
+    text: Intercepting the contents of passenger messages
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A walking survey of beacon reception maps wireless coverage.
+  B: There was no observed loss of service or interfering transmission.
+  C: The observer's equipment was not seen advertising a network.
+  D: The observation describes signal reach without any collection of message contents.
+misconception_tags:
+- jamming-without-disruption
+- impersonation-without-broadcast
+- interception-without-content
+explanation:
+- type: paragraph
+  text: War driving can take place on foot. The person recorded where beacons reached beyond
+    the terminal. Nothing indicates interference with service, a new network broadcast to draw
+    connections or collection of passenger messages.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: beacon-survey-activity
+  evidence_kind: message-body
+  direction: forward
+scenario: lowbell-travel
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

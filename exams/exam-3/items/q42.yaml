@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q42
+exam: exam-3
+number: 42
+set_id: exam-3-s04
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.2
+- 1.5.B.4
+skill_category: 3
+skill: 3.A
+ai_support: output-review
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: How do the AI results at the event desk help analysts spot attacks sooner?
+options:
+  A:
+  - type: paragraph
+    text: The labels stop suspicious exports while analysts examine routine saves.
+  B:
+  - type: paragraph
+    text: The labels confirm which employees intended to disclose private material.
+  C:
+  - type: paragraph
+    text: The system removes routine saves from the records before analysts arrive.
+  D:
+  - type: paragraph
+    text: The system quickly sorts events by likely threat for earlier investigation.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The event desk reports classifications without an automatic stop.
+  B: A likelihood label establishes neither intent nor the identity of a culprit.
+  C: The memo describes labeling routine activity without deleting records.
+  D: Fast classification puts suspicious events near the front of the analysts' work.
+misconception_tags:
+- detection-as-blocking
+- probability-as-proof
+- screening-as-erasure
+explanation:
+- type: paragraph
+  text: The trained system quickly separates likely threats from activity that looks harmless.
+    Analysts can examine suspicious exports sooner. A label neither stops an export nor proves
+    intent, and sorting does not require deleting routine events.
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: rapid-event-labeling
+  evidence_kind: message-body
+  direction: forward
+scenario: glassmoth-triage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

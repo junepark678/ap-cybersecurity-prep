@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-2-q32
+exam: exam-2
+number: 32
+set_id: exam-2-s03
+unit: '3'
+topic: '3.2'
+lo: 3.2.A
+ek:
+- 3.2.A.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-2-s03
+stem:
+- type: paragraph
+  text: Which installation entry documents both required settings on a replacement switch?
+options:
+  A:
+  - type: paragraph
+    text: Enabled port security on the active east port and disabled the west port.
+  B:
+  - type: paragraph
+    text: Enabled port security on both ports and kept both connections active.
+  C:
+  - type: paragraph
+    text: Enabled port security on the west port and disabled the east port.
+  D:
+  - type: paragraph
+    text: Enabled connection logging on the east port and disabled the west port.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The east bench needs port security and the spare west connection needs shutdown.
+  B: Protecting the west port leaves it active despite its spare designation.
+  C: This reverses the assignments after the move, taking the working bench offline.
+  D: Recording connections does not implement the required security setting at the east bench.
+misconception_tags:
+- spare-still-active
+- old-port-assignment
+- logging-as-enforcement
+explanation:
+- type: paragraph
+  text: The active east bench needs port security and the spare west port needs to be off. Leaving
+    the west connection active misses the shutdown requirement. Reversing the settings disables
+    the working bench. Connection logs alone do not enforce the port restriction.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: port-security-record
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: russetwheel-switch
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

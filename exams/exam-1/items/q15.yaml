@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q15
+exam: exam-1
+number: 15
+set_id: exam-1-s01
+unit: '1'
+topic: '1.1'
+lo: 1.1.B
+ek:
+- 1.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-1-s01
+stem:
+- type: paragraph
+  text: How could the warning about paid shifts lead a worker to release the roster without
+    checking?
+options:
+  A:
+  - type: paragraph
+    text: The worker wants to match what coworkers have done.
+  B:
+  - type: paragraph
+    text: The worker acts quickly out of fear of lost income.
+  C:
+  - type: paragraph
+    text: The worker expects a reward for taking extra shifts.
+  D:
+  - type: paragraph
+    text: The worker recalls having helped the caller before.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The caller reports no action by coworkers.
+  B: A threatened loss of paid work gives the worker a reason to act out of fear.
+  C: Keeping existing shifts differs from earning extra pay for new ones.
+  D: The warning mentions no previous contact with this worker.
+misconception_tags:
+- peer-pressure-as-fear
+- reward-for-compliance
+- prior-trust-assumed
+explanation:
+- type: paragraph
+  text: Fear of losing pay can push a worker to hand over private information before checking
+    the request. The warning says nothing about coworkers complying, a chance for extra pay
+    or a history with the caller.
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: fear-driven-compliance
+  evidence_kind: message-body
+  direction: forward
+scenario: elmloop-callback
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

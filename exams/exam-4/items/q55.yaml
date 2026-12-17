@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-4-q55
+exam: exam-4
+number: 55
+set_id: exam-4-s05
+unit: '4'
+topic: '4.3'
+lo: 4.3.A
+ek:
+- 4.3.A.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-4-s05
+stem:
+- type: paragraph
+  text: Which revision of the password policy best meets the second policy change?
+options:
+  A:
+  - type: paragraph
+    text: Dome control passwords are kept in a secure password manager that records each retrieval, shared
+      with the four night observers.
+  B:
+  - type: paragraph
+    text: Dome control passwords stay on the card, now kept in a locked drawer in the night observation
+      post, with the key held by the duty observer.
+  C:
+  - type: paragraph
+    text: Dome control passwords are kept in a secure password manager shared with the whole observatory
+      staff, so that anyone can cover a night shift.
+  D:
+  - type: paragraph
+    text: Dome control passwords are typed into a plain spreadsheet on the shared drive, which the four
+      night observers can open; the card is destroyed.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D limits access to the four night observers, but a plain spreadsheet is not encrypted storage and
+    keeps no record of each retrieval.
+option_evidence:
+  A: A secure password manager holds passwords encrypted, can be limited to the four night observers and
+    records retrievals, replacing the written card.
+  B: The passwords remain written down and unencrypted, and nothing records each retrieval.
+  C: Sharing with the whole staff breaks the rule that the four night observers alone may retrieve the
+    passwords.
+  D: A plain spreadsheet is not encrypted storage and does not record retrievals.
+misconception_tags:
+- locked-paper-as-encrypted-storage
+- permitted-users-widened
+- file-access-as-encryption
+explanation:
+- type: paragraph
+  text: A is correct. A password policy can recommend a secure password manager in place of written passwords.
+    The manager stores the passwords encrypted, can be shared with just the four night observers and records
+    each retrieval, which meets all three requirements in the notice.
+- type: paragraph
+  text: B is wrong because the passwords stay written on paper. C is wrong because it widens access beyond
+    the four night observers. D is wrong because a plain spreadsheet is neither encrypted storage nor
+    a record of retrievals.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: password-policy-revision
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: blueheath-password-incident
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand judgment. Custody and permitted users only; length, dictionary words, expiry and salting
+  are excluded.

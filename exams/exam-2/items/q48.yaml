@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-2-q48
+exam: exam-2
+number: 48
+set_id: exam-2-s05
+unit: '5'
+topic: '5.2'
+lo: 5.2.A
+ek:
+- 5.2.A.3
+- 5.2.A.5
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-2-s05
+stem:
+- type: paragraph
+  text: How does the filing standard help staff protect regulated collections?
+options:
+  A:
+  - type: paragraph
+    text: It links each collection to handling rules suited to its sensitivity.
+  B:
+  - type: paragraph
+    text: It encrypts the collection when a worker applies the sensitivity mark.
+  C:
+  - type: paragraph
+    text: It records which safeguards staff used during each earlier transfer.
+  D:
+  - type: paragraph
+    text: It grants access to staff who know the collection's sensitivity level.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The guide uses the mark to select stronger safeguards for more sensitive records.
+  B: Applying a label guides protection but does not itself encode the records.
+  C: The guide lists requirements rather than a history of completed actions.
+  D: Knowing a classification conveys no authorization to open a collection.
+misconception_tags:
+- label-as-encryption
+- label-as-history
+- label-as-permission
+explanation:
+- type: paragraph
+  text: A classification mark tells staff which storage and transfer safeguards apply. More
+    sensitive collections receive stronger protection. The mark itself neither encrypts data
+    nor grants access, and a list of required practices cannot show which ones staff followed
+    in the past.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: handling-label-purpose
+  evidence_kind: policy-clause
+  direction: forward
+scenario: reedmarsh-storage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-2-q50
+exam: exam-2
+number: 50
+set_id: exam-2-s05
+unit: '5'
+topic: '5.6'
+lo: 5.6.B
+ek:
+- 5.6.B.3
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-2-s05
+stem:
+- type: paragraph
+  text: Which plan best meets the monitoring clause for restricted collections?
+options:
+  A:
+  - type: paragraph
+    text: Log and immediately flag each person's reads and each external transfer.
+  B:
+  - type: paragraph
+    text: Log reads by person and immediately flag external transfers lacking approval.
+  C:
+  - type: paragraph
+    text: Log reads by person and flag external transfers during the end-of-shift review.
+  D:
+  - type: paragraph
+    text: Log reads by person and immediately flag each transfer to an outside recipient.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Exempting approved transfers misses a required category even though the timing is right.
+option_evidence:
+  A: Flagging routine internal reads would fill the queue with excluded activity.
+  B: Exempting approved transfers misses a required category even though the timing is right.
+  C: A shift-end review leaves external transfers unreported until later.
+  D: This plan keeps a read history and promptly alerts on external transfers regardless of
+    approval.
+misconception_tags:
+- alert-instead-of-record
+- authorized-transfer-exception
+- delayed-review
+explanation:
+- type: paragraph
+  text: The restricted classification calls for a record of reads and a prompt alert whenever
+    data leaves the organization. An approved transfer still needs that alert. Waiting for shift
+    end delays it, while alerting on ordinary reads creates the traffic the clause excludes.
+difficulty: hard
+est_seconds: 82
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: classification-led-monitoring
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: reedmarsh-storage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam
