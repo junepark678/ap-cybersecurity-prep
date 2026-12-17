@@ -68,7 +68,7 @@ sources:
     - - Remote shell
       - Remote shell sign-ins to dew-hub (TCP 22) come only from the maintenance segment.
     - - Staff Wi-Fi today
-      - grove-ap uses original WPA with one shared passphrase, which is posted on the barrel store counter. Beacon frames announce the network name. The signal reaches the public car park.
+      - grove-ap uses original WPA with one shared passphrase, which is posted on the barrel store counter where customers can read it. Any device with the passphrase can join. Beacon frames announce the network name.
     - - Planned change
       - Give the north block and the south block separate sensor segments. Each segment keeps its radio link to dew-hub, and dew-hub passes no traffic between the two segments.
     - - calibration.csv
@@ -525,19 +525,19 @@ parts:
   - {source: S1, row: 10}
   model_response:
   - type: paragraph
-    text: 'First, replace original WPA with WPA3, which encrypts traffic with AES. Original WPA is a weak protocol, so traffic on the current network is easier to read. Second, lower grove-ap''s signal strength and aim it into the barrel store, so that coverage no longer reaches the public car park, where outsiders can reach the network without coming onto the property (S1 row 10). Turning off beacon frames, or replacing the posted passphrase with individual sign-ins through an authentication server, would also cover a weakness other than the encryption.'
+    text: 'First, replace original WPA with WPA3, which encrypts traffic with AES. Original WPA is a weak protocol, so traffic on the current network is easier to read. Second, replace the shared passphrase with individual sign-ins checked by an approved authentication server (EAP), so that reading the passphrase on the counter no longer lets any device join (S1 row 10). Turning off beacon frames, so the network name is not announced, or MAC filtering that admits only the staff tablets would also cover a weakness other than the encryption.'
   earn_rules:
   - id: di-two-settings
-    text: Describes requiring WPA3 (or AES encryption at a stated minimum key length) in place of original WPA, and a second setting that addresses a different weakness in S1 row 10, such as limited signal strength or direction, beacon frames turned off, or joining limited by MAC filtering or individual sign-in instead of the posted passphrase.
+    text: Describes requiring WPA3 (or AES encryption at a stated minimum key length) in place of original WPA, and a second setting that addresses a different weakness in S1 row 10, such as beacon frames turned off, or joining limited by MAC filtering or by individual sign-in instead of the posted passphrase.
     points: 1
   no_earn_rules:
   - id: di-weak-protocol
     text: Chooses WEP or WPS as the encryption setting, or keeps original WPA.
   - id: di-same-weakness
-    text: Gives a second setting that addresses the same weakness as the first, or a change that is not a wireless setting, such as an S3 firewall rule.
+    text: Gives a second setting that addresses the same weakness as the first or no weakness recorded in S1 row 10, or a change that is not a wireless setting, such as an S3 firewall rule.
   earn_examples:
   - 'Use WPA3 instead of the old WPA, and stop broadcasting beacon frames so the network name is not announced to passers-by.'
-  - 'Require AES encryption with a long minimum key length through WPA3, and turn down grove-ap''s power so the car park is out of range.'
+  - 'Require AES encryption with a long minimum key length through WPA3, and give each staff member a separate sign-in instead of the passphrase on the counter.'
   no_earn_examples:
   - 'Switch to WPS and change the passphrase every month.'
   - 'Use WPA3 and also make the encryption key longer.'
