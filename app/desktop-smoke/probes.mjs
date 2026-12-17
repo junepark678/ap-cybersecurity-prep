@@ -524,7 +524,7 @@ export function stopKillWriter() {
 }
 
 /**
- * Add a visible link the harness can click or drag. `href` is used as given.
+ * Add a visible link the harness can click. `href` is used as given.
  * Returns the id. The element is placed with CSSOM only (inline style
  * attributes are refused by the policy).
  */
@@ -544,7 +544,6 @@ export function addLink({ id, href, text, download, target, left, top }) {
   link.style.background = '#fff';
   link.style.color = '#000';
   link.style.border = '1px solid #000';
-  link.draggable = true;
   document.body.appendChild(link);
   return { id, href: link.href, rect: JSON.parse(JSON.stringify(link.getBoundingClientRect())) };
 }
@@ -562,27 +561,38 @@ export function makeBlobUrl({ text, type }) {
   return url;
 }
 
-/** Record drag events (the drop vector needs to prove a drag really happened). */
-export function installDragRecorder() {
+/** Accept dragover so WebKit dispatches drop. Leave drop's navigation action alone. */
+export function installDropRecorder() {
   const slot = Symbol.for('apcy.smoke.drag');
-  if (!window[slot]) {
-    const log = [];
-    for (const type of ['dragstart', 'dragenter', 'dragover', 'drop', 'dragend']) {
-      document.addEventListener(
-        type,
-        (event) => log.push({ type, trusted: event.isTrusted, prevented: event.defaultPrevented, target: event.target && event.target.id }),
-        true,
-      );
-    }
-    window[slot] = log;
-  }
-  window[slot].length = 0;
-  return true;
+  const controller = new AbortController();
+  const options = { capture: true, signal: controller.signal };
+  const log = { controller, startedHere: false, over: false, drops: [] };
+  window[slot] = log;
+  window.addEventListener('dragstart', () => { log.startedHere = true; }, options);
+  window.addEventListener('dragover', (event) => {
+    if (event.isTrusted) log.over = true;
+    event.preventDefault();
+  }, options);
+  window.addEventListener('drop', (event) => {
+    // DataTransfer is readable only during dispatch. Retain the event to
+    // inspect defaultPrevented after all page listeners have run.
+    const uri = event.dataTransfer.getData('text/uri-list');
+    log.drops.push({ event, uri, ticks: window[Symbol.for('apcy.smoke')]?.ticks });
+  }, options);
 }
 
-export function takeDragEvents() {
-  const log = window[Symbol.for('apcy.smoke.drag')] ?? [];
-  return log.splice(0, log.length);
+export function takeDrop() {
+  const slot = Symbol.for('apcy.smoke.drag');
+  const log = window[slot];
+  if (!log) return null;
+  log.controller.abort();
+  delete window[slot];
+  return {
+    startedHere: log.startedHere,
+    over: log.over,
+    drops: log.drops.map(({ event, uri, ticks }) => ({ trusted: event.isTrusted, prevented: event.defaultPrevented, uri, ticks })),
+    ticks: window[Symbol.for('apcy.smoke')]?.ticks,
+  };
 }
 
 /** Navigate by script. Returns at once; the harness then inspects the page. */

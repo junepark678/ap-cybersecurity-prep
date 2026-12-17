@@ -281,6 +281,26 @@ test('a check that starts after the deadline fails instead of running', async ()
 
 // -- probes -----------------------------------------------------------------------------------------
 
+test('the drop recorder reads the payload during dispatch and leaves the default action alone', () => {
+  const page = new EventTarget();
+  const clock = { ticks: 10 };
+  page[Symbol.for('apcy.smoke')] = clock;
+  const execute = (probe) => new Function('window', `return (${probe})()`)(page);
+  execute(probes.installDropRecorder);
+  assert.equal(page.dispatchEvent(new Event('dragover', { cancelable: true })), false);
+  const drop = new Event('drop', { cancelable: true });
+  drop.dataTransfer = { getData: (type) => type === 'text/uri-list' ? 'blob:example#fragment' : '' };
+  assert.equal(page.dispatchEvent(drop), true);
+  drop.dataTransfer = null;
+  clock.ticks += 1;
+  assert.deepEqual(execute(probes.takeDrop), {
+    startedHere: false, over: false, ticks: 11,
+    drops: [{ trusted: false, prevented: false, uri: 'blob:example#fragment', ticks: 10 }],
+  });
+  assert.equal(page.dispatchEvent(new Event('dragover', { cancelable: true })), true, 'recorder detached');
+  assert.equal(execute(probes.takeDrop), null, 'no stale evidence for another URL');
+});
+
 test('every probe is self-contained: it names no other probe and no module binding', () => {
   const names = Object.keys(probes);
   assert.ok(names.length > 20);
