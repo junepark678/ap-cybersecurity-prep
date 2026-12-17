@@ -8,10 +8,15 @@ sources:
   kind: mixed
   blocks:
   - type: paragraph
-    text: 'Dewbasket Orchards runs dew-hub, a sensor gateway in the orchard irrigation shed. dew-hub collects soil-moisture readings by radio from sensors in the north and south blocks and sends watering commands to the ridge pump house. The map below is not to scale.'
+    text: >-
+      Dewbasket Orchards runs dew-hub in the orchard irrigation shed. Each soil
+      sensor sends the gateway a moisture reading every ten minutes. The gateway
+      applies a correction for that sensor before it sends watering instructions
+      to the ridge pump house. A missing reading leaves a gap in the daily log.
+      The crew checks for gaps before changing the watering schedule.
   - type: code
     text: |2-
-                    public road and visitor car park
+                         Public road
       +-------------------------------+------------------------------+
       | NORTH BLOCK                   | BARREL STORE                 |
       | soil sensors NB-01 to NB-14   | grove-ap (staff Wi-Fi)       |
@@ -20,63 +25,61 @@ sources:
       | soil sensors SB-01 to SB-12   | dew-hub, harvest-ws,         |
       |                               | shed-edge (internet router)  |
       +-------------------------------+------------------------------+
-      | RIDGE PUMP HOUSE: pump controller, tank-probe                |
+      | RIDGE PUMP HOUSE     pump controller, tank-probe             |
       +--------------------------------------------------------------+
   - type: table
-    caption: Network segments
-    columns:
-    - Segment
-    - Addresses
-    - Devices
-    - How it connects
+    caption: Network inventory on 9 September. Address ranges include both endpoints.
+    columns: [Segment, Addresses, Devices, Connection]
     rows:
     - - Sensor radio network
-      - 10.52.40.0/24
-      - sensors NB-01 to NB-14 and SB-01 to SB-12
-      - Radio links to dew-hub. Both blocks share this one network.
+      - 10.52.40.0/24 (10.52.40.0 to 10.52.40.255)
+      - Zone 41 covers NB-01 to NB-14 in the north block. Zone 42 covers SB-01 to SB-12 in the south block.
+      - Both zones use the same network. Each sensor can send traffic to every other sensor and to dew-hub.
     - - Gateway
       - 10.52.1.10
       - dew-hub
-      - Shed switch. A second cable runs to the pump control segment.
+      - One cable to the shed switch and one to the pump house
     - - Maintenance
-      - 10.52.8.0/28
+      - 10.52.8.0/28 (10.52.8.0 to 10.52.8.15)
       - harvest-ws (10.52.8.4) and two technician laptops (10.52.8.5 and 10.52.8.6)
-      - Shed switch
+      - Shed switch. Spare addresses are reserved for visiting technicians.
     - - Staff wireless
-      - 10.52.60.0/24
+      - 10.52.60.0/24 (10.52.60.0 to 10.52.60.255)
       - grove-ap and staff tablets
       - Shed switch
     - - Pump control
-      - 10.52.30.0/24
+      - 10.52.30.0/24 (10.52.30.0 to 10.52.30.255)
       - pump controller and tank-probe
-      - Its own switch in the ridge pump house, joined to the rest of the network only by dew-hub's second cable
+      - Dedicated switch in the ridge pump house with a cable to dew-hub
     - - Weather page
-      - 203.0.113.96/28
+      - 203.0.113.96/28 (203.0.113.96 to 203.0.113.111)
       - rainpost, which serves a public weather page
       - Between shed-edge and the shed switch, with filtering on both sides. Reachable from the internet.
     row_numbers: true
   - type: table
-    caption: Requirements and current settings
-    columns:
-    - Subject
-    - Requirement or current setting
+    caption: Service requirements, field observations and work orders
+    columns: [Subject, Record]
     rows:
     - - Sensor readings
-      - dew-hub accepts sensor readings (UDP 5683) only from the sensor radio network.
-    - - Maintenance console
-      - The console on dew-hub (TCP 8443) accepts connections only from the maintenance segment, 10.52.8.0/28.
-    - - Remote shell
-      - Remote shell sign-ins to dew-hub (TCP 22) come only from the maintenance segment.
-    - - Staff Wi-Fi today
-      - grove-ap uses original WPA with one shared passphrase, which is posted on the barrel store counter where customers can read it. Any device with the passphrase can join. Beacon frames announce the network name.
-    - - Planned change
-      - Give the north block and the south block separate sensor segments. Each segment keeps its radio link to dew-hub, and dew-hub passes no traffic between the two segments.
+      - Only the sensor radio network may send readings to dew-hub on UDP port 5683.
+    - - Console policy
+      - All addresses in the maintenance range must be allowed to connect to the console on dew-hub (TCP port 8443). All other sources must be denied.
+    - - Remote shell policy
+      - Only the maintenance range may reach the remote shell on dew-hub (TCP port 22).
+    - - Staff Wi-Fi inspection
+      - grove-ap uses original WPA. A card on the barrel store counter displays the shared passphrase where customers can read it. Any device with that passphrase can join.
+    - - Proposed sensor change
+      - Give each block its own network segment. Sensors can still exchange traffic within their block and send readings to dew-hub. The gateway will forward no traffic between blocks.
     - - calibration.csv
-      - The calibration lead, who owns the file, reads and edits the sensor offsets in it. It is a data file; no one runs it.
+      - The calibration lead owns the file and must read and edit the offsets. This data file must have no execute permissions.
     - - calibration.csv
-      - Members of group fieldcal (the intake service and the field technicians) read the offsets but never change them.
+      - All other members of fieldcal (the intake service and field technicians) must be able to read the offsets but may never change them.
     - - calibration.csv
-      - No account outside the duties in the two rows above may read or change the file.
+      - Accounts outside these duties must have no access to the file.
+    - - Shift handover
+      - A relief worker checks the time of the last delivery at the pump house. The status panel offers separate rights to view delivery times, change schedules and start pumps. The worker reports delays to the scheduler by phone.
+    - - Address register
+      - The internal allocation 10.52.0.0/16 covers 10.52.0.0 through 10.52.255.255 inclusive. It includes spare space for future equipment.
     row_numbers: true
     first_row: 7
 - id: S2
@@ -84,34 +87,51 @@ sources:
   kind: log
   blocks:
   - type: log
-    caption: Messages from the gateway's sensor radio service on 9 September. A cycle report every ten minutes gives each zone's linked sensors and the lowest battery level reported in that zone.
+    caption: >-
+      On 9 September the gateway recorded link changes and ten-minute summaries
+      for two separate areas served by the sensor radio. Each summary counts
+      current links against the number of installed sensors. Rejoin counts
+      cover the preceding ten minutes.
     rows:
     - n: 1
-      text: 'Sep  9 08:55:02 dew-hub sensorlink[412]: cycle report zone=north linked=14 of 14 lowest battery=71%'
+      text: 'Sep  9 08:55:02 dew-hub sensorlink[412]: cycle report zone=41 linked=14 of 14 lowest battery=71%'
     - n: 2
-      text: 'Sep  9 08:55:02 dew-hub sensorlink[412]: cycle report zone=south linked=12 of 12 lowest battery=64%'
+      text: 'Sep  9 08:55:02 dew-hub sensorlink[412]: cycle report zone=42 linked=12 of 12 lowest battery=64%'
     - n: 3
-      text: 'Sep  9 09:02:11 dew-hub sensorlink[412]: zone=north sensor=NB-03 link lost, no acknowledgement after 3 retries'
+      text: 'Sep  9 09:02:11 dew-hub sensorlink[412]: zone=41 link lost at station 03 after 3 retries'
     - n: 4
-      text: 'Sep  9 09:02:12 dew-hub sensorlink[412]: zone=north sensor=NB-09 link lost, no acknowledgement after 3 retries'
+      text: 'Sep  9 09:02:12 dew-hub sensorlink[412]: zone=41 link lost at station 09 after 3 retries'
     - n: 5
-      text: 'Sep  9 09:02:14 dew-hub sensorlink[412]: zone=north 12 more sensors link lost, no acknowledgement after 3 retries'
+      text: 'Sep  9 09:02:14 dew-hub sensorlink[412]: zone=41 links lost at 12 more stations after 3 retries'
     - n: 6
-      text: 'Sep  9 09:05:02 dew-hub sensorlink[412]: cycle report zone=north linked=0 of 14 lowest battery=none reported'
+      text: 'Sep  9 09:05:02 dew-hub sensorlink[412]: cycle report zone=41 linked=0 of 14 lowest battery=none reported'
     - n: 7
-      text: 'Sep  9 09:05:02 dew-hub sensorlink[412]: cycle report zone=south linked=12 of 12 lowest battery=64%'
+      text: 'Sep  9 09:05:02 dew-hub sensorlink[412]: cycle report zone=42 linked=12 of 12 lowest battery=64%'
     - n: 8
       text: 'Sep  9 09:06:30 dew-hub sensorlink[412]: radio self-test passed, transmit ok, receive ok'
     - n: 9
-      text: 'Sep  9 09:15:02 dew-hub sensorlink[412]: cycle report zone=north linked=0 of 14 rejoin attempts=56 succeeded=0'
+      text: 'Sep  9 09:15:02 dew-hub sensorlink[412]: cycle report zone=41 linked=0 of 14 rejoin attempts=56 succeeded=0'
     - n: 10
-      text: 'Sep  9 09:15:02 dew-hub sensorlink[412]: cycle report zone=south linked=12 of 12 lowest battery=63%'
+      text: 'Sep  9 09:15:02 dew-hub sensorlink[412]: cycle report zone=42 linked=12 of 12 lowest battery=63%'
+    - n: 11
+      text: 'Sep  9 09:15:07 dew-hub sensorlink[412]: zone=42 queued reading from station 04 delivered on second try'
+    - n: 12
+      text: 'Sep  9 09:18:45 dew-hub sensorlink[412]: zone=41 recovery report, 14 stations rejoined, queued readings arriving'
+    - n: 13
+      text: 'Sep  9 09:25:02 dew-hub sensorlink[412]: cycle report zone=41 linked=14 of 14 lowest battery=70%'
+    - n: 14
+      text: 'Sep  9 09:25:02 dew-hub sensorlink[412]: cycle report zone=42 linked=12 of 12 lowest battery=63%'
 - id: S3
   title: dew-hub local firewall rules
   kind: table
   blocks:
   - type: paragraph
-    text: 'dew-hub (10.52.1.10) checks each inbound connection against these rules in order, and the first rule that matches decides. Rule 1 carries sensor readings, rule 2 remote shell sign-ins and rule 3 the maintenance console.'
+    text: >-
+      The gateway tests inbound traffic against the rules below in order.
+      The first rule matching all fields decides the result. ALL matches any
+      value in that column. The destination is the address contacted on the
+      gateway. The port is the service port at that destination. These rules
+      were in effect throughout the shift on 9 September.
   - type: table
     columns:
     - Rule
@@ -132,14 +152,20 @@ sources:
   kind: log
   blocks:
   - type: log
-    caption: Maintenance console sign-ins on 9 September. The method field shows what each sign-in required, either a password alone or a password plus the hardware token issued to the account holder.
+    caption: >-
+      Maintenance console activity on 9 September. Normal hours are 07:00 to
+      17:00. During the previous month all successful sign-ins came from
+      10.52.8.4, 10.52.8.5 or 10.52.8.6. The src field records the address
+      of the connecting device. The method field lists the checks required
+      for the account. Each token is a physical device issued to one person.
+      Only an accepted sign-in opens a session.
     rows:
     - n: 1
       text: 'Sep  9 07:41:05 dew-hub console-auth[733]: sign-in accepted user=otern src=10.52.8.4 method=password'
     - n: 2
       text: 'Sep  9 07:52:30 dew-hub console-auth[733]: sign-in accepted user=koren src=10.52.8.5 method=password'
     - n: 3
-      text: 'Sep  9 08:03:12 dew-hub console-auth[733]: sign-in accepted user=mivo src=10.52.8.6 method=password+token'
+      text: 'Sep  9 08:03:12 dew-hub console-auth[733]: sign-in accepted user=icorso src=10.52.8.6 method=password+token'
     - n: 4
       text: 'Sep  9 08:47:55 dew-hub console-auth[733]: sign-in accepted user=rweiss src=10.52.8.4 method=password'
     - n: 5
@@ -149,27 +175,40 @@ sources:
     - n: 7
       text: 'Sep  9 09:11:15 dew-hub console-auth[733]: sign-in failed user=rweiss src=10.52.60.37 method=password reason=wrong password'
     - n: 8
-      text: 'Sep  9 09:11:22 dew-hub console-auth[733]: sign-in failed user=mivo src=10.52.60.37 method=password+token reason=password correct, token not presented'
+      text: 'Sep  9 09:11:22 dew-hub console-auth[733]: sign-in failed user=icorso src=10.52.60.37 method=password+token reason=password correct, token not presented'
     - n: 9
       text: 'Sep  9 09:11:30 dew-hub console-auth[733]: sign-in accepted user=koren src=10.52.60.37 method=password'
     - n: 10
       text: 'Sep  9 09:24:41 dew-hub console-auth[733]: sign-in accepted user=nleto src=10.52.8.6 method=password'
+    - n: 11
+      text: 'Sep  9 09:32:10 dew-hub console-auth[733]: sign-in failed user=otern src=10.52.8.4 method=password reason=wrong password'
+    - n: 12
+      text: 'Sep  9 09:32:26 dew-hub console-auth[733]: sign-in accepted user=otern src=10.52.8.4 method=password'
+    - n: 13
+      text: 'Sep  9 09:46:51 dew-hub console-auth[733]: sign-in accepted user=icorso src=10.52.8.6 method=password+token'
 - id: S5
   title: Confirmed credential exposure report
   kind: table
   blocks:
   - type: paragraph
-    text: 'On 8 September a fertilizer supplier confirmed that sign-in names and passwords copied from its online ordering site in August were being offered for sale. Dewbasket Orchards matched the exposed names to dew-hub accounts and asked each owner whether the same password was in use on dew-hub.'
+    text: >-
+      On 8 September a fertilizer supplier confirmed that someone had copied
+      customer sign-in names and passwords from its ordering site in August.
+      The five stolen passwords were all different. The part of each email
+      address before the @ sign is the employee's usual username. Some
+      employees order supplies without having a gateway account.
+  - type: paragraph
+    text: >-
+      After the shift on 9 September, each account holder privately checked
+      whether the password stolen from the supplier was also the password
+      on dew-hub that morning. The following report records the results of
+      those checks. It contains no password values.
   - type: table
-    columns:
-    - Exposed sign-in name
-    - Data exposed
-    - dew-hub account
-    - Same password on dew-hub (owner's answer)
+    columns: [Exposed sign-in name, Data exposed, dew-hub account, Same password on dew-hub that morning]
     rows:
     - [jbenet@dewbasket.test, sign-in name and password, none, not applicable]
     - [koren@dewbasket.test, sign-in name and password, koren, 'yes']
-    - [mivo@dewbasket.test, sign-in name and password, mivo, 'yes']
+    - [icorso@dewbasket.test, sign-in name and password, icorso, 'yes']
     - [nleto@dewbasket.test, sign-in name and password, nleto, 'no, changed in July']
     - [rweiss@dewbasket.test, sign-in name and password, rweiss, 'no, changed in July']
     row_numbers: true
@@ -177,39 +216,55 @@ sources:
   title: Calibration file ownership and group membership
   kind: table
   blocks:
+  - type: paragraph
+    text: >-
+      A technician recorded the following snapshot at 10:00 on 9 September
+      before any changes. Only standard Linux file permissions apply. The
+      account table lists all group memberships for the staff and service
+      accounts in this review.
   - type: code
     variant: terminal
     text: |-
       $ ls -l /srv/dew
       -rw-rw-r-- 1 otern  fieldcal  2310 Sep  8 16:05 calibration.csv
-      -rw-r----- 1 dewops fieldcal 88412 Sep  9 09:15 moisture.log
+      -rw-r----- 1 dewops fieldcal 88412 Sep  9 09:25 moisture.log
+      -rw------- 1 icorso pumpcrew  1024 Sep  9 07:12 rotation.txt
   - type: table
     caption: Accounts on dew-hub
-    columns:
-    - Account
-    - Person and duty
-    - Groups
+    columns: [Account, Person and duty, Groups]
     rows:
     - [otern, 'Owen Tern, calibration lead', 'fieldcal, staff']
     - [dewops, intake service on dew-hub, fieldcal]
     - [nleto, 'Nia Leto, field technician', 'fieldcal, staff']
     - [rweiss, 'Rina Weiss, field technician', 'fieldcal, staff']
     - [koren, 'Kai Oren, irrigation technician', 'pumpcrew, staff']
-    - [mivo, 'Maris Ivo, irrigation scheduler', 'pumpcrew, staff']
+    - [icorso, 'Ina Corso, irrigation scheduler', 'pumpcrew, staff']
     row_numbers: true
+  - type: table
+    caption: File register in listing order
+    columns: [File, Owner, Group, Mode, Use]
+    rows:
+    - [calibration.csv, otern, fieldcal, '-rw-rw-r--', Correction applied to each moisture reading]
+    - [moisture.log, dewops, fieldcal, '-rw-r-----', Readings received from both blocks]
+    - [rotation.txt, icorso, pumpcrew, '-rw-------', Draft schedule for the next watering cycle]
+    row_numbers: true
+    first_row: 7
 parts:
 - part: A
   sub: i
   verb: Identify
   prompt:
   - type: paragraph
-    text: Using only S2, identify the attack that the gateway diagnostics most likely show, and cite the S2 evidence that indicates it.
+    text: >-
+      Identify the attack suggested by S2. Support your answer with evidence of the
+      extent of the link failures.
   points: 1
   skill: 3.D
   lo:
   - 3.5.E
   evidence_rows:
   - {source: S2, row: 1}
+  - {source: S2, row: 2}
   - {source: S2, row: 3}
   - {source: S2, row: 4}
   - {source: S2, row: 5}
@@ -220,23 +275,35 @@ parts:
   - {source: S2, row: 10}
   model_response:
   - type: paragraph
-    text: 'Jamming of the sensor radio. S2 rows 3 to 6 show every north-zone sensor losing its link within about three seconds, until 0 of 14 remain linked, and S2 row 9 shows 56 rejoin attempts with none succeeding. In the same cycles the south zone, served by the same gateway radio, kept all 12 links (S2 rows 7 and 10), and the radio passed its self-test (S2 row 8). Every wireless device in one area failing at once while the radio itself still works indicates jamming in that area. The north sensors had reported healthy batteries just before (S2 row 1), so a power fault is unlikely.'
+    text: >-
+      Wireless jamming is likely. All 14 sensors in zone 41 lost their links within three seconds
+      (S2 rows 3 to 6). At 09:15 none had rejoined, while zone 42 still had all 12 links (S2 rows
+      9 and 10).
   earn_rules:
   - id: ai-jamming
-    text: Identifies jamming (wireless or radio jamming) and supports it with S2 evidence that every sensor in the north zone lost its link at about the same time while the south zone stayed linked.
+    text: >-
+      Identifies jamming or deliberate radio interference and uses S2 to show a loss of
+      connectivity across an entire area, such as all 14 links dropping or zero sensors connected
+      in zone 41.
     points: 1
   no_earn_rules:
-  - id: ai-other-attack
-    text: Names an evil twin, a general denial of service or an equipment fault instead of jamming.
-  - id: ai-no-evidence
-    text: Names jamming but gives no S2 evidence, or cites only one sensor's lost link, which does not show that a whole area failed.
+  - id: ai-other
+    text: >-
+      Names only a general denial of service, a fault or a different attack.
+  - id: ai-isolated
+    text: >-
+      Gives no evidence of area-wide loss. One missed reading or one dropped link is
+      insufficient.
   earn_examples:
-  - 'Jamming. In S2 rows 3 to 6 all 14 north sensors drop within seconds, but the south zone keeps 12 of 12 in S2 row 7.'
-  - 'Radio jamming over the north block: the whole north zone is at 0 of 14 (S2 row 6) while the same radio still links the whole south zone (S2 row 10).'
+  - "Jamming. S2 rows 3 to 5 show two stations and then the other twelve dropping out within seconds."
+  - "Radio jamming. Zone 41 has zero of fourteen linked and all 56 attempts to rejoin failed (S2 row 9)."
   no_earn_examples:
-  - 'An evil twin, because the north sensors were pulled off the network (S2 row 6).'
-  - 'Jamming, because sensor NB-03 lost its link (S2 row 3).'
-  notes: 'Accept deliberate radio interference as a name for jamming when the response presents it as an attack. A general denial of service without the radio mechanism does not earn.'
+  - "An evil twin disconnected the whole zone."
+  - "Jamming because station 03 lost its link."
+  notes: >-
+    Score independently of A(ii). A report showing the entire zone offline suffices.
+    Timing, the other zone and the self-test are optional support. The pattern suggests
+    an attack without establishing intent.
   fingerprint:
     task_shape: classify
     concept: wireless-jamming
@@ -250,34 +317,52 @@ parts:
   verb: Describe
   prompt:
   - type: paragraph
-    text: S2 records what dew-hub's radio received, not the radio conditions out in the orchard. Describe where, using S1, and how a technician should check on site to confirm the cause of the link failures in S2.
+    text: >-
+      Describe an on-site test of conditions on the sensors' radio channel during the
+      disruption in S2. Use the map in S1 to name the orchard block where you would test.
+      State what to measure and what finding could account for the loss of communication.
   points: 1
   skill: 3.B
   lo:
   - 3.5.E
   evidence_rows:
   - {source: S1, row: 1}
+  - {source: S2, row: 3}
+  - {source: S2, row: 4}
+  - {source: S2, row: 5}
   - {source: S2, row: 6}
+  - {source: S2, row: 7}
+  - {source: S2, row: 9}
   - {source: S2, row: 10}
   model_response:
   - type: paragraph
-    text: 'Go to the north block, where the S1 map and S1 row 1 place sensors NB-01 to NB-14, beside the public road, because S2 row 6 shows only that zone losing its links. There, scan the wireless frequencies that the sensors use for electromagnetic noise. Strong noise on those frequencies in the north block, but not in the south block where links held (S2 row 10), would confirm jamming.'
+    text: >-
+      S2 row 6 shows the outage in zone 41. S1 row 1 places those sensors in the north block.
+      Scan their radio frequencies there during the outage for unusually high electromagnetic
+      noise that could drown out transmissions.
   earn_rules:
   - id: aii-scan-north
-    text: Describes scanning the wireless frequencies for electromagnetic noise in the north block, the area where S1 places sensors NB-01 to NB-14 (including its edge along the public road).
+    text: >-
+      Locates the test in the north block and describes checking the sensors' wireless
+      frequencies for excess radio noise or interference capable of disrupting links.
     points: 1
   no_earn_rules:
-  - id: aii-wrong-place
-    text: Places the check only at dew-hub or in the irrigation shed. The gateway's radio is not where the failures occur.
-  - id: aii-wrong-check
-    text: Checks sensor batteries, looks for unfamiliar network names, or restarts equipment. None of these confirms the cause.
+  - id: aii-place
+    text: >-
+      Checks only at the gateway or in the south block.
+  - id: aii-test
+    text: >-
+      Checks power, reads the same log again or searches for network names without measuring
+      interference on the sensor frequencies.
   earn_examples:
-  - 'Walk the north block with a scanner and look for electromagnetic noise on the sensors'' radio frequencies; compare with the south block.'
-  - 'Scan the radio band along the road edge of the north block (S1 map) for noise that would drown out the sensors.'
+  - "In the north block, scan the channel the sensors use. Look for noise strong enough to mask their signals."
+  - "Measure interference in the sensor band in both blocks. I would look for much higher noise in the north block during the failures."
   no_earn_examples:
-  - 'Scan for electromagnetic noise next to dew-hub in the irrigation shed.'
-  - 'Go to the north block and check whether NB-01 to NB-14 still have charged batteries.'
-  notes: 'Score this part on its own. A response earns it by describing the noise scan in the north block even if A(i) was answered differently or left blank. The shared dependence is on reading S2, which the prompt names.'
+  - "Look for excess radio noise beside the gateway in the shed."
+  - "Check the north block for unexpected Wi-Fi names."
+  notes: >-
+    Score the site, measurement and finding on their own even if A(i) is blank or wrong. No tool
+    name, numerical threshold or comparison site is required.
   fingerprint:
     task_shape: choose
     concept: interference-confirmation
@@ -291,35 +376,52 @@ parts:
   verb: Determine
   prompt:
   - type: paragraph
-    text: A staff tablet on the staff wireless network, at 10.52.60.25, opens a connection to the maintenance console on dew-hub (10.52.1.10, TCP port 8443). Determine whether the S3 rules allow or deny this connection and which rule decides it. Then determine whether that result meets the requirement in S1, and give the reason.
+    text: >-
+      A staff tablet at 10.52.60.25 requests a connection to the console at 10.52.1.10 on TCP
+      port 8443. Determine the S3 verdict and the rule that decides it. Does this result meet S1?
+      Give a reason.
   points: 1
   skill: 2.C
   lo:
   - 4.3.D
   evidence_rows:
+  - {source: S1, row: 2}
+  - {source: S1, row: 3}
+  - {source: S1, row: 4}
   - {source: S1, row: 8}
+  - {source: S1, row: 16}
   - {source: S3, row: 1}
   - {source: S3, row: 2}
   - {source: S3, row: 3}
+  - {source: S3, row: 4}
   model_response:
   - type: paragraph
-    text: 'S3 allows it. Rule 1 does not match (UDP 5683) and rule 2 does not match (TCP 22), so rule 3 (S3 row 3) is the first match: it allows TCP 8443 from 10.52.0.0/16, a range that contains 10.52.60.25. S1 row 8 allows console connections only from the maintenance segment, 10.52.8.0/28, so this result breaks the requirement. The source range of rule 3 is far broader than S1 permits.'
+    text: >-
+      Rule 3 allows the request. The first two ports differ, and the range in S1 row 16 includes
+      the tablet. This violates S1 row 8 because the tablet is outside the maintenance range in
+      S1 row 3.
   earn_rules:
   - id: bi-allowed
-    text: Determines that S3 rule 3 allows the connection and that this fails S1 row 8, because the rule's source range 10.52.0.0/16 includes addresses outside 10.52.8.0/28.
+    text: >-
+      Determines that rule 3 allows the connection and that this violates the maintenance-only
+      policy because the rule admits the staff tablet from outside that range.
     points: 1
   no_earn_rules:
-  - id: bi-denied
-    text: Says the connection is denied, by rule 2 or by the final deny in rule 4.
-  - id: bi-no-compare
-    text: Says the connection is allowed but calls the result acceptable, or does not relate rule 3's source range to S1 row 8.
+  - id: bi-deny
+    text: >-
+      Gives a denial or the wrong deciding rule.
+  - id: bi-policy
+    text: >-
+      Omits the policy comparison or fails to relate the verdict to the source restriction.
   earn_examples:
-  - 'Allowed by rule 3, since 10.52.60.25 is inside 10.52.0.0/16. S1 row 8 only permits 10.52.8.0/28, so the rule is too broad.'
-  - 'Rule 3 lets it through. That violates S1 row 8: the console should only be reachable from the maintenance segment, not the staff wireless network.'
+  - "Allowed by rule 3. Its source range includes 10.52.60.25 even though S1 permits only 10.52.8.0/28. That breaks policy."
+  - "Rule 3 lets the tablet through. Staff Wi-Fi is outside maintenance, so this violates the console policy."
   no_earn_examples:
-  - 'Denied by rule 4, the final deny, because the tablet is not in the maintenance segment.'
-  - 'Allowed by rule 3, which is what the console needs for staff.'
-  notes: null
+  - "Rule 4 denies it because staff tablets are barred."
+  - "Rule 3 allows it, which is fine for an employee."
+  notes: >-
+    Use the original rules regardless of B(ii). Naming the two network roles is enough to show
+    the range conflict. No address calculation is required.
   fingerprint:
     task_shape: compare
     concept: overbroad-source-range
@@ -337,7 +439,10 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: Explain one edit to the S3 rules that would make console access follow S1 while still letting the maintenance segment use the console. Your explanation should say how the edited rules treat a console connection from inside and from outside the maintenance segment.
+    text: >-
+      Explain how to change one existing S3 rule to enforce the S1 console policy. Specify the
+      rule and exact edit. Explain what happens to requests from both permitted and prohibited
+      sources after the change.
   points: 1
   skill: 2.D
   lo:
@@ -345,28 +450,43 @@ parts:
   evidence_rows:
   - {source: S1, row: 3}
   - {source: S1, row: 8}
+  - {source: S1, row: 16}
+  - {source: S3, row: 1}
   - {source: S3, row: 2}
   - {source: S3, row: 3}
   - {source: S3, row: 4}
   model_response:
   - type: paragraph
-    text: 'Change the source of rule 3 (S3 row 3) from 10.52.0.0/16 to 10.52.8.0/28. A console connection from harvest-ws or a technician laptop (10.52.8.4 to 10.52.8.6, S1 row 3) still matches rule 3 and is allowed. A console connection from any other address, such as the staff wireless or sensor radio network, no longer matches rules 1 to 3 and reaches the deny in rule 4 (S3 row 4). The console then follows S1 row 8, in the same way that rule 2 already limits the remote shell.'
+    text: >-
+      In rule 3, replace the source 10.52.0.0/16 with 10.52.8.0/28. The entire maintenance range
+      still matches this allow rule on TCP 8443. Console requests from outside that range miss
+      all three allows and reach the denial in rule 4.
   earn_rules:
   - id: bii-limit-source
-    text: Describes an edit after which only sources in 10.52.8.0/28 match an allow rule for TCP 8443 (most directly, changing rule 3's source to 10.52.8.0/28) and explains that other sources then fall to a deny while the maintenance segment still matches the allow.
+    text: >-
+      Gives a single rule change that limits console access to the full maintenance range and
+      explains that maintenance requests still match an allow while other requests reach a
+      denial.
     points: 1
   no_earn_rules:
-  - id: bii-partial
-    text: Adds a deny for 10.52.60.0/24 alone before rule 3. The sensor radio network and other internal addresses could still reach the console.
-  - id: bii-blocks-all
-    text: Deletes rule 3, or moves the deny in rule 4 above it. The maintenance segment would lose the console.
+  - id: bii-scope
+    text: >-
+      Blocks just one client or network, admits only the currently listed machines, or denies the
+      console to maintenance too.
+  - id: bii-incomplete
+    text: >-
+      Requires multiple edits, leaves the new rule unspecified or omits the effect on either
+      class of requests.
   earn_examples:
-  - 'Edit rule 3 so its source is 10.52.8.0/28. Maintenance machines still match it; anything else skips to rule 4 and is denied.'
-  - 'Insert before rule 3 an allow for 10.52.8.0/28 on TCP 8443 and change rule 3 to Deny. Only the maintenance range is allowed, and everyone else hits the deny.'
+  - "Set the source in rule 3 to 10.52.8.0/28. Maintenance clients still pass rule 3. All other console clients fall through to rule 4 and are blocked."
+  - "Replace rule 3 with an inbound allow to 10.52.1.10 on TCP 8443 from 10.52.8.0 through 10.52.8.15. This admits all of maintenance and leaves everyone else to the final deny."
   no_earn_examples:
-  - 'Add a deny rule for 10.52.60.0/24 on port 8443 above rule 3 so the staff tablets are blocked.'
-  - 'Change rule 3 to source 10.52.8.0/28.'
-  notes: 'The second no-earn example gives the edit without the explanation the prompt asks for.'
+  - "Change rule 3 to admit only 10.52.8.4 through 10.52.8.6. The three current machines get through and everyone else is denied."
+  - "Set the source in rule 3 to 10.52.8.0/28."
+  notes: >-
+    Score the proposed change against the printed policy even after a wrong B(i) verdict. Accept
+    an unambiguous reference to the entire maintenance range. An edit alone lacks the requested
+    explanation.
   fingerprint:
     task_shape: justify
     concept: restrict-to-maintenance-range
@@ -380,14 +500,17 @@ parts:
   verb: Determine
   prompt:
   - type: paragraph
-    text: Using S4 and S5, determine whether the failed sign-ins in S4 show credential stuffing or attempts to guess passwords. Support your answer with the relationship between the two sources.
+    text: >-
+      Determine which password attack best explains the burst of sign-in attempts in S4.
+      Compare the password checks for two different accounts in the burst with the findings
+      in S5. Include a case where you can tell whether the password submitted matched the
+      one in the exposure.
   points: 1
   skill: 3.D
   lo:
   - 4.4.D
   - 4.2.B
   evidence_rows:
-  - {source: S4, row: 1}
   - {source: S4, row: 5}
   - {source: S4, row: 6}
   - {source: S4, row: 7}
@@ -400,23 +523,39 @@ parts:
   - {source: S5, row: 5}
   model_response:
   - type: paragraph
-    text: 'Credential stuffing. The sign-in names tried from 10.52.60.37 (S4 rows 5 to 9) are exactly the five names in the exposure report (S5 rows 1 to 5), including jbenet, which has no dew-hub account and appears only in the stolen list. Each name was tried once, and otern, an active account that was not exposed (S4 row 1), was never tried. The results also follow the owners'' answers in S5: koren and mivo, whose stolen passwords were still in use, passed the password step (S4 rows 8 and 9), while nleto and rweiss, who had changed theirs, failed (S4 rows 6 and 7). Guessing would show repeated tries against accounts, or names chosen without regard to the stolen list.'
+    text: >-
+      Credential stuffing fits. In S4 rows 8 and 9 the passwords worked for icorso and koren. S5
+      rows 3 and 2 confirm that both still used their different stolen passwords. The two failed
+      password checks in S4 rows 6 and 7 also fit the changes reported in S5 rows 4 and 5.
   earn_rules:
   - id: ci-stuffing
-    text: Determines credential stuffing and supports it with the match between S4 and S5, such as the names tried being the exposed names in S5 or the password step passing only where S5 reports the same password in use.
+    text: >-
+      Identifies credential stuffing or describes attempts to reuse stolen sign-in pairs. Links
+      password outcomes for two distinct accounts in the burst to their S5 findings, including
+      evidence of at least one matching exposed password.
     points: 1
   no_earn_rules:
-  - id: ci-guessing
-    text: Calls the activity password spraying, brute force or dictionary guessing because several accounts were tried quickly from one address.
-  - id: ci-no-match
-    text: Says credential stuffing but supports it only with the speed or the single source address, without relating S4 to S5.
+  - id: ci-guess
+    text: >-
+      Calls it spraying or guessing solely from the pace or number of accounts.
+  - id: ci-names
+    text: >-
+      Relies only on names, timing, the source address or failures. None of these shows that a
+      stolen password worked.
+  - id: ci-one
+    text: >-
+      Matches only one account or treats a missing account as a password check.
   earn_examples:
-  - 'Credential stuffing: every account tried in S4 rows 5 to 9 is on the S5 exposure list, even jbenet, which does not exist on dew-hub.'
-  - 'Stuffing. Only koren and mivo got past the password, and S5 says those two still used their exposed passwords on dew-hub.'
+  - "Credential stuffing. The two accounts still using their leaked passwords both passed the password step, while the two with different passwords failed it."
+  - "Someone appears to be trying stolen pairs. S5 says koren kept the exposed password and nleto changed it. In the burst koren got in and nleto failed the password check."
   no_earn_examples:
-  - 'Password spraying, because five different accounts were tried from 10.52.60.37 in under a minute (S4 rows 5 to 9).'
-  - 'Credential stuffing, because the attempts came from one address within seconds.'
-  notes: null
+  - "Credential stuffing because all five usernames match the exposed list."
+  - "It was spraying because five names were tried in less than a minute."
+  - "Stuffing because koren got in and still used the exposed password."
+  notes: >-
+    Grade this comparison independently of the origin and safeguard answers. Accept a clear group
+    comparison without account names. A passed password check counts even if another check fails.
+    The log does not reveal the values submitted on failures.
   fingerprint:
     task_shape: compare
     concept: credential-stuffing
@@ -430,7 +569,9 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: The orchard manager concludes that, on 9 September, someone other than its owner signed in to one dew-hub account. Every S4 entry falls within normal working hours (07:00 to 17:00). Identify the S4 row that most directly supports the manager's conclusion, and the detail in that row that makes it suspicious.
+    text: >-
+      Identify the row in S4 that most strongly suggests someone other than the account holder
+      gained access. Give the suspicious detail from that row.
   points: 1
   skill: 3.D
   lo:
@@ -440,27 +581,44 @@ parts:
   - {source: S4, row: 2}
   - {source: S4, row: 3}
   - {source: S4, row: 4}
+  - {source: S4, row: 5}
+  - {source: S4, row: 6}
+  - {source: S4, row: 7}
+  - {source: S4, row: 8}
   - {source: S4, row: 9}
   - {source: S4, row: 10}
+  - {source: S4, row: 11}
+  - {source: S4, row: 12}
+  - {source: S4, row: 13}
   model_response:
   - type: paragraph
-    text: 'S4 row 9, the accepted sign-in for koren from 10.52.60.37. Every other accepted sign-in (S4 rows 1 to 4 and 10), including koren''s own earlier one in S4 row 2, came from 10.52.8.4, 10.52.8.5 or 10.52.8.6. The origin 10.52.60.37 appears nowhere else in S4 except in the failed attempts just before row 9. An accepted sign-in from an origin the account had not used before suggests a stolen password; the time alone gives no warning, since it is within normal hours.'
+    text: >-
+      S4 row 9 accepts koren from 10.52.60.37. This address is outside the usual three and is the
+      source of the preceding failures in S4 rows 5 to 8. The log alone cannot identify the
+      person.
   earn_rules:
   - id: cii-origin
-    text: Identifies S4 row 9 and names its unfamiliar origin, 10.52.60.37, as the suspicious detail, in contrast with the origins of the other accepted sign-ins.
+    text: >-
+      Identifies S4 row 9 and picks out its unusual source. Give credit for the address itself, a
+      unique contrast with usual successes or a link to the source of the preceding failures.
     points: 1
   no_earn_rules:
-  - id: cii-failed-row
-    text: Chooses a failed sign-in, such as S4 row 8. A failed sign-in did not give anyone access.
-  - id: cii-time
-    text: Chooses S4 row 9 but gives its time, or the method, as the suspicious detail.
+  - id: cii-failure
+    text: >-
+      Selects a failed sign-in or a routine success.
+  - id: cii-detail
+    text: >-
+      Omits the origin or points only to the time, method or number of sessions.
   earn_examples:
-  - 'Row 9 of S4: koren is accepted from 10.52.60.37, but koren signed in from 10.52.8.5 earlier that morning (S4 row 2).'
-  - 'S4 row 9, because the accepted sign-in comes from an address outside the 10.52.8.x addresses that every other accepted sign-in uses.'
+  - "S4 row 9, from 10.52.60.37."
+  - "Row 9. The sign-in came from the same device address as the four failed attempts just before it."
+  - "Row 9 is the one accepted sign-in outside the usual address list."
   no_earn_examples:
-  - 'S4 row 8, because mivo''s password was correct.'
-  - 'S4 row 9, because koren signed in twice in one morning.'
-  notes: null
+  - "Row 8. The password worked."
+  - "Row 9 because koren had already signed in that day."
+  notes: >-
+    Score from S4 alone, even if C(i) is wrong. No second address or separate explanation is
+    required. The unusual address is evidence for investigation. It cannot prove identity.
   fingerprint:
     task_shape: locate
     concept: anomalous-session-origin
@@ -474,7 +632,9 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: An S4 entry for mivo's account shows that the correct password was supplied but the sign-in still failed. Explain, using the sign-in method recorded in S4 and the data listed as exposed in S5, why knowing mivo's password was not enough to sign in, and why that method keeps protecting an account after its password is exposed.
+    text: >-
+      Explain whether someone with only the information listed for icorso in S5 could complete a
+      sign-in to that account. Relate the exposure to the sign-in method recorded in S4.
   points: 1
   skill: 2.A
   lo:
@@ -482,26 +642,38 @@ parts:
   evidence_rows:
   - {source: S4, row: 3}
   - {source: S4, row: 8}
+  - {source: S4, row: 13}
   - {source: S5, row: 3}
   model_response:
   - type: paragraph
-    text: 'S4 rows 3 and 8 show that mivo''s account requires a password plus a hardware token; in S4 row 8 the password step passed but no token was presented. The token is a possession factor, an item that the account holder physically keeps. S5 row 3 lists only the sign-in name and password as exposed: a breach of a website can copy stored data but not a device in someone''s pocket. Anyone replaying the password therefore supplies only the knowledge factor and still fails the possession check. An account set up this way stays closed after its password leaks, as long as its token stays with its owner.'
+    text: >-
+      No. The exposed name and password in S5 row 3 supply the login details, but S4 requires
+      icorso's physical token too. The exposed information cannot provide that device. S4 row 8
+      shows the password passing and access failing without the token.
   earn_rules:
   - id: ciii-possession
-    text: Explains that the token required in S4 is a possession factor (an item the account holder holds) that the exposure in S5 did not include, so supplying the password alone leaves the possession check unmet.
+    text: >-
+      Explains that the exposed name and password alone are insufficient because S4 also requires
+      a token the person must possess and S5 did not provide it.
     points: 1
   no_earn_rules:
-  - id: ciii-wrong-reason
-    text: Says the password was wrong, had been changed, or was blocked by the firewall. S4 row 8 shows the password step passed and S5 row 3 shows the password was still in use.
+  - id: ciii-wrong
+    text: >-
+      Says the password had changed or the name and password alone suffice.
   - id: ciii-generic
-    text: States that two factors are needed without saying what the token is or why the exposed data did not provide it.
+    text: >-
+      Mentions multiple checks without connecting the physical token requirement to what the
+      exposure lacks.
   earn_examples:
-  - 'The token is something mivo has, not something mivo knows. S5 only leaked the name and password, so the attacker had the password but not the physical token (S4 row 8).'
-  - 'mivo signs in with password+token (S4 row 3). A stolen password cannot produce the token device, which the breach in S5 row 3 never touched.'
+  - "No. The stolen password works, but the supplier's data does not include the hardware token icorso needs to present."
+  - "The report supplies the login and password. Without the separate device issued to icorso, the holder of that information cannot finish signing in."
   no_earn_examples:
-  - 'mivo had changed the password after the breach, so the stolen one failed.'
-  - 'MFA is stronger than a password, so the sign-in failed.'
-  notes: null
+  - "No. The leaked password was out of date."
+  - "No, because multifactor authentication is harder to defeat."
+  notes: >-
+    Score independently of attack classification and row selection. Describing the missing
+    physical item suffices without the term possession factor or a citation to a particular
+    attempt.
   fingerprint:
     task_shape: explain
     concept: independent-proof-of-possession
@@ -515,7 +687,10 @@ parts:
   verb: Describe
   prompt:
   - type: paragraph
-    text: S1 row 10 records the current settings of the staff wireless network. Describe the encryption setting and one other setting that a wireless security policy for grove-ap should require, so that together they address two different weaknesses in S1 row 10. State the weakness each setting addresses.
+    text: >-
+      Describe two changes a wireless security policy should require for grove-ap, one for
+      encryption and one for who can join. For each change, state the weakness in S1 that it
+      addresses.
   points: 1
   skill: 2.B
   lo:
@@ -525,23 +700,36 @@ parts:
   - {source: S1, row: 10}
   model_response:
   - type: paragraph
-    text: 'First, replace original WPA with WPA3, which encrypts traffic with AES. Original WPA is a weak protocol, so traffic on the current network is easier to read. Second, replace the shared passphrase with individual sign-ins checked by an approved authentication server (EAP), so that reading the passphrase on the counter no longer lets any device join (S1 row 10). Turning off beacon frames, so the network name is not announced, or MAC filtering that admits only the staff tablets would also cover a weakness other than the encryption.'
+    text: >-
+      Replace weak original WPA with WPA3. The shared passphrase is on public display, so require
+      individual staff sign-ins through an approved authentication server. Reading the counter
+      card would no longer be enough to join.
   earn_rules:
   - id: di-two-settings
-    text: Describes requiring WPA3 (or AES encryption at a stated minimum key length) in place of original WPA, and a second setting that addresses a different weakness in S1 row 10, such as beacon frames turned off, or joining limited by MAC filtering or by individual sign-in instead of the posted passphrase.
+    text: >-
+      Links stronger encryption such as WPA3 to weak original WPA and a separate admission
+      control to the publicly disclosed passphrase or unrestricted device admission. Both links
+      must be clear.
     points: 1
   no_earn_rules:
-  - id: di-weak-protocol
-    text: Chooses WEP or WPS as the encryption setting, or keeps original WPA.
-  - id: di-same-weakness
-    text: Gives a second setting that addresses the same weakness as the first or no weakness recorded in S1 row 10, or a change that is not a wireless setting, such as an S3 firewall rule.
+  - id: di-weak
+    text: >-
+      Retains the weak encryption or fails to connect stronger encryption to the current setting.
+  - id: di-access
+    text: >-
+      Omits a separate control over joining or its link to the observed weakness. Hiding
+      the network name or changing the passphrase while continuing to post it leaves the
+      admission problem unresolved.
   earn_examples:
-  - 'Use WPA3 instead of the old WPA, and stop broadcasting beacon frames so the network name is not announced to passers-by.'
-  - 'Require AES encryption with a long minimum key length through WPA3, and give each staff member a separate sign-in instead of the passphrase on the counter.'
+  - "Replace the old WPA with WPA3. Replace the posted passphrase with a new one shared privately only with staff."
+  - "Original WPA is weak, so require WPA3. Anyone with the passphrase can connect a device today, so restrict access to the hardware addresses of approved tablets."
   no_earn_examples:
-  - 'Switch to WPS and change the passphrase every month.'
-  - 'Use WPA3 and also make the encryption key longer.'
-  notes: 'The second no-earn example names two encryption changes, which address the same weakness.'
+  - "Keep WPA but give each staff member an individual login because the shared password is public."
+  - "Replace weak WPA with WPA3 and put a new passphrase on the counter every month."
+  notes: >-
+    Judge the pair separately from the radio incident and other network questions. Credit
+    equivalent strong encryption and access controls. A newly issued private secret addresses
+    disclosure. No particular key size or authentication protocol is required.
   fingerprint:
     task_shape: choose
     concept: wireless-policy-and-encryption
@@ -555,7 +743,10 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: S1 row 11 plans separate sensor segments for the north block and the south block. Suppose the software of south-block sensor SB-07 is altered so that it floods every device it can reach on its network with traffic. Explain how the planned change would alter which sensors the flood can affect, compared with the network described in S1 row 1.
+    text: >-
+      Suppose sensor SB-07 sends a flood of messages to every other sensor it can reach. Explain
+      which sensors could receive those messages before and after the proposed change in S1 and
+      why the result would change.
   points: 1
   skill: 2.C
   lo:
@@ -565,23 +756,33 @@ parts:
   - {source: S1, row: 11}
   model_response:
   - type: paragraph
-    text: 'Today all 26 sensors share the sensor radio network (S1 row 1), so the flood from SB-07 can reach the 14 north-block sensors as well as the other south-block sensors. After the change (S1 row 11), each block is its own segment and dew-hub passes no traffic between them, so the flood stays inside the south-block segment. It could still disrupt the other 11 south-block sensors, but the north-block sensors would be unaffected.'
+    text: >-
+      Today SB-07 can reach 25 other sensors on the shared network. After the split only the 11
+      other south-block sensors can receive its messages. The gateway will not forward them to
+      the 14 north-block sensors.
   earn_rules:
   - id: dii-confined
-    text: Predicts that the flood would be confined to the south-block segment, so the north-block sensors would no longer be affected, and explains this by each segment's traffic staying inside it (or dew-hub passing no traffic between segments).
+    text: >-
+      Explains that both blocks are reachable now but only other south-block sensors remain
+      reachable because the new boundary stops traffic between blocks.
     points: 1
   no_earn_rules:
   - id: dii-overclaim
-    text: Says the change would stop the flood altogether or protect every sensor, including those in the south block.
-  - id: dii-no-change
-    text: Says the change makes no difference because both segments still link to dew-hub, ignoring that S1 row 11 has dew-hub pass no traffic between them.
+    text: >-
+      Claims the change prevents the sensor from sending or protects even its peers in the south
+      block.
+  - id: dii-boundary
+    text: >-
+      Says both blocks remain reachable or leaves out the change in reach or its cause.
   earn_examples:
-  - 'Now SB-07 can hit all 26 sensors. Once the blocks are separate segments, its traffic stays in the south segment, so NB-01 to NB-14 are safe.'
-  - 'Splitting the network keeps the flood within the south block''s segment; only the other south sensors could be disrupted, not the north block.'
+  - "Today the sender can reach all 25 peers. With no forwarding between blocks it can reach only the 11 others in the south."
+  - "Both blocks share a network now, so both receive the flood. The new segments keep messages within the sender's block, leaving only its southern neighbors exposed."
   no_earn_examples:
-  - 'The flood would be stopped, because segmentation blocks altered sensors.'
-  - 'Nothing changes, since every sensor still talks to dew-hub.'
-  notes: null
+  - "After the split no sensor can receive the flood."
+  - "Both blocks still receive it because they use the same gateway."
+  notes: >-
+    Score independently of A and the other D answers. Counts are optional. Judge delivery of
+    network messages only. The records cannot settle indirect effects on shared equipment.
   fingerprint:
     task_shape: predict
     concept: sensor-zone-isolation
@@ -595,33 +796,55 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: One S1 segment holds the devices that run the irrigation pumps. Identify that segment's address range, and name the method of dividing a network that separates it from the other segments.
+    text: >-
+      Identify the IP address range that includes the pump controller in S1. Name or describe the
+      method of dividing IP address space that separates the control devices from the sensors.
   points: 1
   skill: 2.A
   lo:
   - 3.3.A
   evidence_rows:
+  - {source: S1, row: 1}
   - {source: S1, row: 5}
   - {source: S1, row: 6}
   model_response:
   - type: paragraph
-    text: 'The pump control segment, 10.52.30.0/24 (S1 row 5). It is a separate subnet: subnetting gives the pump controller and tank-probe their own address range on their own switch, reached only through dew-hub. It is not a screened subnet (DMZ), which holds public-facing systems between the internet and the internal network, as S1 row 6 does for rainpost. It is not a VLAN either, because it has its own switch instead of sharing central switches with other segments.'
+    text: >-
+      The pump controller is in 10.52.30.0/24 (S1 row 5). Subnetting gives the control devices an
+      address range of their own, distinct from the sensors' range in S1 row 1.
   earn_rules:
   - id: diii-subnet
-    text: Identifies 10.52.30.0/24 (S1 row 5) and names subnetting, or a separate subnet, as the method.
+    text: >-
+      Identifies 10.52.30.0/24 or its equivalent endpoints and names or describes subnetting.
+      Accept network segmentation paired with this range as recognition of the IP division
+      specified in the question.
     points: 1
   no_earn_rules:
+  - id: diii-range
+    text: >-
+      Gives the wrong range or omits it.
+  - id: diii-method
+    text: >-
+      Gives only the range or describes only cabling, a switch or a VLAN. None states how IP
+      addresses are divided.
   - id: diii-screened
-    text: Names a screened subnet or DMZ. That describes the public weather page segment in S1 row 6.
-  - id: diii-wrong-range
-    text: Gives another segment's range, such as 10.52.40.0/24 or 203.0.113.96/28.
+    text: >-
+      Calls the control network the public screened subnet. S1 row 6 locates the public service
+      elsewhere.
   earn_examples:
-  - '10.52.30.0/24, kept apart by subnetting.'
-  - 'The pump control segment in S1 row 5 (10.52.30.0/24) is its own subnet.'
+  - "10.52.30.0/24, a separate subnet."
+  - "10.52.30.0/24, network segmentation."
+  - "10.52.30.0 through 10.52.30.255. Network segmentation gives the pumps a different block of IP addresses from the sensors."
+  - "10.52.30.0/24. They have their own switch and form a separate IP network."
   no_earn_examples:
-  - '10.52.30.0/24, which is a DMZ.'
-  - 'A VLAN, 10.52.30.0/24, on the shed switch.'
-  notes: 'A VLAN does not fit because S1 row 5 gives the segment its own switch, not a shared central switch.'
+  - "10.52.30.0/24, physically separated by a dedicated switch and cable."
+  - "The pump controller uses the screened subnet at 203.0.113.96/28."
+  - "10.52.30.0/24, a VLAN."
+  notes: >-
+    Score independently of D(ii). Accept an explanation in terms of a separate IP network
+    even without the technical term. A physical explanation alone does not answer the IP
+    question. Additional correct hardware details are fine. A dedicated switch alone neither
+    establishes nor rules out a VLAN.
   fingerprint:
     task_shape: locate
     concept: separated-control-segment
@@ -635,7 +858,9 @@ parts:
   verb: Determine
   prompt:
   - type: paragraph
-    text: Determine what access Nia Leto's account, nleto, currently has to calibration.csv and which permission class gives that access. Then determine whether that access meets S1.
+    text: >-
+      Determine Nia Leto's current read and write access to calibration.csv. Which permission
+      class gives nleto that access, and does it meet the requirements in S1?
   points: 1
   skill: 2.C
   lo:
@@ -643,25 +868,35 @@ parts:
   evidence_rows:
   - {source: S1, row: 13}
   - {source: S6, row: 3}
+  - {source: S6, row: 7}
   model_response:
   - type: paragraph
-    text: 'The S6 listing shows calibration.csv as -rw-rw-r-- with owner otern and group fieldcal. nleto is not the owner but is a member of fieldcal (S6 row 3), so the group permissions rw- apply: nleto can read and change the file. S1 row 13 lets fieldcal members read the offsets but never change them, so nleto''s write permission exceeds what S1 allows.'
+    text: >-
+      S6 row 3 places nleto in fieldcal, the file group in S6 row 7. The group bits rw- allow
+      reading and writing. Write access violates S1 row 13, which limits field technicians to
+      reading.
   earn_rules:
   - id: ei-group-write
-    text: Determines that nleto can read and write (change) calibration.csv because the group permissions rw- of fieldcal apply, and that the write permission exceeds S1 row 13, which allows reading only.
+    text: >-
+      Determines that the group class gives nleto both read and write and that this exceeds the
+      technician's authorized access.
     points: 1
   no_earn_rules:
-  - id: ei-wrong-class
-    text: Applies the others permissions (read only) or the owner permissions to nleto.
-  - id: ei-meets
-    text: Says nleto can read and write but that this meets S1.
+  - id: ei-class
+    text: >-
+      Uses the owner or others class, omits the class or misreads the group permissions.
+  - id: ei-policy
+    text: >-
+      Calls the current access compliant or omits the comparison.
   earn_examples:
-  - 'nleto is in fieldcal, so the group bits rw- apply: read and write. S1 row 13 says technicians only read, so write is too much.'
-  - 'Read and modify through the group class; that breaks S1 row 13.'
+  - "Through fieldcal, nleto gets group read and write. That is too much for a technician."
+  - "The middle triplet allows both reading and changing the offsets, violating the read-only limit."
   no_earn_examples:
-  - 'nleto is not the owner, so the last triplet r-- applies and nleto can only read, which meets S1.'
-  - 'Read and write, which matches the technicians'' job.'
-  notes: null
+  - "As a non-owner nleto gets the last triplet and can only read."
+  - "Group read and write are exactly what a technician needs."
+  notes: >-
+    Score the current access independently. Neither a proposed command nor the final owner
+    permissions change the snapshot in S6.
   fingerprint:
     task_shape: apply-rule
     concept: technician-group-membership
@@ -675,34 +910,44 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: Identify the S1 row that applies the principle of least privilege to accounts with no calibration duty, and state the permissions that the others class of calibration.csv must therefore have.
+    text: >-
+      Identify the security principle for deciding how much access to grant the relief
+      worker for the shift handover in S1. Which status panel rights should the worker
+      receive under that principle?
   points: 1
   skill: 2.A
   lo:
   - 5.2.C
   evidence_rows:
-  - {source: S1, row: 12}
-  - {source: S1, row: 13}
-  - {source: S1, row: 14}
+  - {source: S1, row: 15}
   model_response:
   - type: paragraph
-    text: 'S1 row 14: no account outside the calibration duties may read or change the file. The duties in S1 rows 12 and 13 belong to the owner and to members of fieldcal, so every other account falls in the others class, which must have no permissions at all (---).'
+    text: >-
+      Least privilege. The worker only needs to view delivery times to check the last delivery
+      and report delays (S1 row 15).
   earn_rules:
-  - id: eii-row-14
-    text: Identifies S1 row 14 and states that the others class gets no read, write or execute permission (--- or 0).
+  - id: eii-handover
+    text: >-
+      Names or describes least privilege and selects only the right to view delivery times for
+      the relief worker.
     points: 1
   no_earn_rules:
-  - id: eii-wrong-row
-    text: Identifies S1 row 12 or row 13, which set what the owner and fieldcal need.
-  - id: eii-wrong-permission
-    text: Identifies S1 row 14 but gives the others class any permission, such as read.
+  - id: eii-excess
+    text: >-
+      Includes schedule changes or pump operation, or withholds the needed view.
+  - id: eii-principle
+    text: >-
+      Gives a selection without identifying the principle, or names an access control model
+      without the minimum-access idea.
   earn_examples:
-  - 'S1 row 14; others get ---.'
-  - 'Row 14 of S1. Others should have 0: no read, no write, no execute.'
+  - "Least privilege, with access just to view delivery times."
+  - "Give only what the task requires. The relief worker should see delivery times and have no controls."
   no_earn_examples:
-  - 'S1 row 13, so others can read but not write.'
-  - 'S1 row 14, so others keep r-- to view the offsets.'
-  notes: null
+  - "Least privilege means viewing the times and starting a pump if a delivery is late."
+  - "Allow the worker to view times only."
+  notes: >-
+    Score from the handover duty alone. This point does not depend on a Linux class, a mode digit
+    or any other E response.
   fingerprint:
     task_shape: locate
     concept: least-privilege-bound
@@ -716,7 +961,10 @@ parts:
   verb: Write
   prompt:
   - type: paragraph
-    text: Write one chmod command, using the numeric method, that gives calibration.csv exactly the permissions that S1 requires. The command is run in the directory listed in S6.
+    text: >-
+      Write one Linux command using numeric mode to give calibration.csv exactly the access
+      required in S1. Assume you are in the directory shown in S6 and leave every other
+      file unchanged.
   points: 1
   skill: 2.D
   lo:
@@ -729,28 +977,39 @@ parts:
   - {source: S6, row: 2}
   - {source: S6, row: 3}
   - {source: S6, row: 4}
+  - {source: S6, row: 7}
   model_response:
   - type: code
     variant: terminal
     text: chmod 640 calibration.csv
   - type: paragraph
-    text: 'The 6 gives the owner, otern, read and write to edit the offsets (S1 row 12). The 4 gives group fieldcal, which includes the intake service and the technicians (S6 rows 2 to 4), read only (S1 row 13). The 0 gives everyone else nothing (S1 row 14). No class gets execute, because the file is never run.'
+    text: >-
+      S6 row 7 lists otern and fieldcal as owner and group. The lead needs read and write (6),
+      the other group members need read only (4), and everyone else gets no access (0).
   earn_rules:
   - id: eiii-640
-    text: Writes a valid numeric command that sets calibration.csv to owner rw-, group r-- and others --- (chmod 640 calibration.csv).
+    text: >-
+      Writes one valid numeric chmod command setting only calibration.csv to owner rw-, group r--
+      and others ---.
     points: 1
   no_earn_rules:
-  - id: eiii-wrong-mode
-    text: Gives another mode, such as 644, 660, 600 or 750.
-  - id: eiii-not-numeric
-    text: Gives a symbolic command. The prompt asks for the numeric method.
+  - id: eiii-mode
+    text: >-
+      Gives an incorrect mode or target, changes other files, or supplies a number without a
+      valid command.
+  - id: eiii-symbolic
+    text: >-
+      Uses a symbolic mode, even if the resulting permissions would be correct.
   earn_examples:
-  - [code: chmod 640 calibration.csv]
-  - [code: chmod 640 /srv/dew/calibration.csv]
+  - [{code: "chmod 640 calibration.csv"}]
+  - [{code: "chmod 0640 /srv/dew/calibration.csv"}]
   no_earn_examples:
-  - [code: chmod 644 calibration.csv]
-  - [code: chmod g-w,o-r calibration.csv]
-  notes: 'The full path /srv/dew/calibration.csv is equivalent. A symbolic command does not earn here even if it gives the same result, because the prompt names the numeric method.'
+  - [{code: "chmod 644 calibration.csv"}]
+  - [{code: "chmod g-w,o-r calibration.csv"}]
+  notes: >-
+    Grade the command against S1 and S6 directly, regardless of earlier answers. Accept
+    equivalent numeric forms and paths. No explanation is required. The symbolic example yields
+    the same mode but fails the numeric requirement.
   fingerprint:
     task_shape: construct
     concept: numeric-calibration-mode
@@ -769,33 +1028,47 @@ parts:
   verb: Describe
   prompt:
   - type: paragraph
-    text: Owen Tern's account, otern, is also a member of fieldcal. Once calibration.csv has exactly the permissions that S1 requires, describe what Owen Tern can still do with the file, and identify the S6 detail that decides which permission class applies to otern.
+    text: >-
+      Assume calibration.csv now has exactly the permissions required in S1. Describe Owen Tern's
+      read and write access. Which fact in S6 determines the permission class that applies to
+      otern?
   points: 1
   skill: 2.C
   lo:
   - 5.2.D
   evidence_rows:
   - {source: S1, row: 12}
+  - {source: S1, row: 13}
   - {source: S6, row: 1}
+  - {source: S6, row: 7}
   model_response:
   - type: paragraph
-    text: 'Owen Tern can still read and edit the offsets, as S1 row 12 requires. The S6 listing names otern as the owner of calibration.csv, so the owner permissions, which stay rw-, apply to that account. The group permissions, which no longer include write, apply only to fieldcal members who are not the owner, so the fieldcal membership in S6 row 1 does not reduce what otern can do.'
+    text: >-
+      Owen can still read and edit. S6 row 7 names otern as the file owner, so the owner rights
+      from S1 row 12 apply even though S6 row 1 also lists fieldcal membership.
   earn_rules:
   - id: eiv-owner
-    text: Describes that Owen Tern can still read and change calibration.csv, and attributes this to otern being the file's owner in S6, so the owner permissions apply rather than the group permissions.
+    text: >-
+      Describes retained reading and editing because S6 shows otern owns the file and therefore
+      qualifies for owner rights.
     points: 1
   no_earn_rules:
-  - id: eiv-loses-edit
-    text: Says Owen Tern can no longer edit because fieldcal loses write.
-  - id: eiv-group-reason
-    text: Says Owen Tern can still edit because of fieldcal membership, or gives no reason tied to ownership.
+  - id: eiv-loss
+    text: >-
+      Uses fieldcal's reduced rights to deny Owen write access.
+  - id: eiv-basis
+    text: >-
+      Omits reading or editing, or attributes the rights only to the job title or group instead
+      of ownership.
   earn_examples:
-  - 'Still read and write. The listing shows otern as owner, and the owner triplet keeps rw-, whatever the group gets.'
-  - 'Owen Tern can keep editing the offsets because otern owns the file, so owner permissions apply instead of fieldcal''s read-only group permissions.'
+  - "Owen still has read and write as the listed owner of calibration.csv."
+  - "The file belongs to otern. That gives Owen the owner's rights to view and change the offsets despite belonging to fieldcal."
   no_earn_examples:
-  - 'Owen Tern can only read now, because fieldcal no longer has write.'
-  - 'Owen Tern can still edit because fieldcal members are allowed to edit.'
-  notes: null
+  - "Owen can only read because fieldcal loses write."
+  - "Owen can read and edit because the entire group has write access."
+  notes: >-
+    Assume the required permissions even if E(iii) is blank or incorrect. Do not carry forward a
+    mode or class error from another response. No numeric mode is needed.
   fingerprint:
     task_shape: infer
     concept: retained-owner-editing
