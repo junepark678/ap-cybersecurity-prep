@@ -22,3 +22,5 @@ if ($LASTEXITCODE -ne 0 -or $reported -notmatch '\b(\d+\.\d+\.\d+\.\d+)\b' -or
     throw 'msedgedriver must match the first three parts of the WebView2 version'
 }
 $folder | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+# Give the installed-app probe the exact binary checked above, independent of PATH order.
+"APCY_EDGE_DRIVER=$driver" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
