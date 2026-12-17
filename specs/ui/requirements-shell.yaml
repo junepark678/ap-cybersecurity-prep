@@ -22,6 +22,7 @@ sources:
   CAP-NAVIGATOR: Official capture of the same screen with the question navigator open (1913 by 951).
   CAP-DIRECTIONS: Official capture of the same screen with the directions panel open (1914 by 953).
   CAP-MOREMENU: Official capture of the same screen with the more menu open (1902 by 945).
+  CAP-REFERENCE: Official capture of the same screen with the reference panel open (1908 by 953).
   CAP-ANNOTATE: Official capture of the same screen with the annotation sheet open (1920 by 1080, includes desktop surround).
   CAP-ELIMINATOR: Official quick-start-guide capture, low resolution (691 by 268), showing eliminator mode, a marked question and a red clock.
   CAP-REVIEW: Official proctor-guide capture of the review page, low resolution, tablet scale; used for qualitative facts only.
@@ -396,9 +397,10 @@ requirements:
   kind: control
   label: Reference
   statement: >-
-    Tool button whose icon is an italic bold letter with a small superscript.
-    It opens a movable reference panel (specified with the tools). Whether
-    this exam has any reference material is not known (UI-HEAD-13).
+    Tool button for the reference panel; the icon is our own design and stands
+    for reference material (function only). It opens a movable reference panel
+    (specified with the tools). Whether this exam has any reference material
+    is not known (UI-HEAD-13).
   states:
     - name: idle
       appearance: Icon and label in the primary near-black.
@@ -414,18 +416,20 @@ requirements:
     windows: Ctrl+Alt+R
     mac: Cmd+Opt+R
   basis: measured
-  source: CAP-QUESTION
+  source: CAP-REFERENCE
   viewport: reference_viewport
   value: 54
   unit: px
   tolerance: 3
+  own_design: true
 - id: UI-HEAD-09
   area: HEAD
   kind: control
   label: Annotate
   statement: >-
-    Tool button whose icon is a pencil over a short line. It highlights or
-    notes the selected text; panels and flow are specified with the tools.
+    Tool button for annotating; the icon is our own design and stands for
+    highlighting or noting text (function only). It highlights or notes the
+    selected text; panels and flow are specified with the tools.
   states:
     - name: idle
       appearance: Near-black icon and label.
@@ -443,13 +447,16 @@ requirements:
   value: 47
   unit: px
   tolerance: 3
+  own_design: true
+  note: Measured on CAP-ANNOTATE (1920 by 1080), not on the 1909 by 951 reference frame.
 - id: UI-HEAD-10
   area: HEAD
   kind: control
   label: More
   statement: >-
-    Right-most tool button; its icon is three dots stacked vertically. It opens
-    a dropdown under the button, right-aligned to the window edge.
+    Right-most tool button; the icon is our own design and stands for more
+    options (function only). It opens a dropdown under the button,
+    right-aligned to the window edge.
   states:
     - name: idle
       appearance: Icon and label in near-black.
@@ -458,18 +465,18 @@ requirements:
       appearance: 2 px dark underline under the label; dropdown showing.
       basis: measured
     - name: keyboard-focus
-      appearance: Focus ring per UI-FOCUS-01; ring box is 34 by 51 px.
+      appearance: Focus ring per UI-FOCUS-01; ring box is 34 by 51 px (measured on CAP-QUESTION, where the ring is visible; the open-menu capture shows none).
       basis: measured
   activation: >-
-    Opens the dropdown listing, in order: Help, Shortcuts, Assistive
-    Technology, Unscheduled Break, Exit the Exam. Row behaviour belongs to the
-    tools and flow specification.
+    Opens the dropdown under the button. The rows and their behaviour are
+    specified in A1.6 (tools and flow specification).
   basis: measured
-  source: CAP-MOREMENU
+  source: CAP-QUESTION
   viewport: reference_viewport
   value: [34, 51]
   unit: px-wh
   tolerance: 3
+  own_design: true
 - id: UI-HEAD-11
   area: HEAD
   kind: behaviour
@@ -717,16 +724,17 @@ requirements:
   kind: control
   label: Mark for Review
   statement: >-
-    Outline bookmark icon (about 17 px wide, 21 px tall, notched bottom edge),
-    starting 16 px right of the number box, then the label in 14 px regular
-    text starting 10 px after the icon. Icon and label together are the
+    Own-design icon for marking a question (function only), about 17 px wide
+    and 21 px tall, drawn as an outline when unmarked, starting 16 px right
+    of the number box, then the label in 14 px regular text starting 10 px
+    after the icon. Icon and label together are the
     control.
   states:
     - name: unmarked
-      appearance: Outline bookmark in near-black; label regular weight.
+      appearance: Outline icon in near-black; label regular weight.
       basis: measured
     - name: marked
-      appearance: Bookmark filled red (about #ab2335); label turns bold.
+      appearance: Icon filled red (about #ab2335); label turns bold.
       basis: measured
     - name: keyboard-focus
       appearance: Focus ring per UI-FOCUS-01.
@@ -736,7 +744,7 @@ requirements:
       basis: unknown
   activation: >-
     Toggles the marked state of the current question. A marked question shows
-    a red flag in the navigator (UI-NAV-08) and on the review page.
+    a red mark in the navigator (UI-NAV-08) and on the review page.
   shortcut:
     windows: Ctrl+Alt+V
     mac: Cmd+Shift+V
@@ -746,24 +754,26 @@ requirements:
   value: [17, 21]
   unit: px-wh
   tolerance: 2
+  own_design: true
 - id: UI-QBAR-05
   area: QBAR
   kind: style
-  statement: Marked-state flag red, sampled from a low-resolution capture.
+  statement: Marked-state red, sampled from a low-resolution capture.
   basis: measured
   source: CAP-ELIMINATOR
   viewport: reference_viewport
   value: "#ab2335"
   unit: hex-rgb
   tolerance: 16
+  note: Sampled on CAP-ELIMINATOR (691 by 268), not on the 1909 by 951 reference frame.
 - id: UI-QBAR-06
   area: QBAR
   kind: control
   label: Option Eliminator
   statement: >-
     Square icon button at the right end of the bar, 28 wide by 26 tall, inset
-    9 px from the bar's right edge. Icon: the letters A B C crossed by a
-    diagonal slash.
+    9 px from the bar's right edge. The icon is our own design and stands for
+    eliminating answer choices (function only).
   states:
     - name: "off"
       appearance: Thin dark-grey border, small corner radius, icon in near-black on the bar grey.
@@ -786,6 +796,7 @@ requirements:
   value: [28, 26]
   unit: px-wh
   tolerance: 2
+  own_design: true
 - id: UI-QBAR-07
   area: QBAR
   kind: behaviour
@@ -883,8 +894,8 @@ requirements:
   area: CHOICE
   kind: layout
   statement: >-
-    Vertical gap between consecutive choice boxes is 16 px (box tops at
-    313, 377, 441, 505 in the reference frame).
+    Vertical gap between consecutive choice boxes is 15 px clear (box tops at
+    313, 377, 441, 505 in the reference frame, a 64 px pitch).
   basis: measured
   source: CAP-QUESTION
   viewport: reference_viewport
@@ -942,14 +953,14 @@ requirements:
   label: Undo
   statement: >-
     While elimination mode is on, each choice row gets a control outside the
-    box on its right. Not eliminated: a small circled letter crossed by a
-    horizontal stroke (about 20 px). Eliminated: the box border, badge and
+    box on its right. Not eliminated: an own-design icon button (function
+    only: eliminate this choice), about 20 px. Eliminated: the box border, badge and
     text turn light grey (about #bfbcbc), a 2 px near-black horizontal line
     runs across the middle of the row from just left of the box to just right
     of it, and the right-hand control becomes the bold underlined text Undo.
   states:
     - name: not-eliminated
-      appearance: Circled letter with a strike to the right of the box.
+      appearance: Own-design eliminate icon button to the right of the box.
       basis: measured
     - name: eliminated
       appearance: Greyed box, 2 px strike line, bold underlined Undo.
@@ -958,7 +969,7 @@ requirements:
       appearance: Focus ring per UI-FOCUS-01.
       basis: unknown
   activation: >-
-    Eliminates the choice (circled letter) or restores it (Undo). Elimination
+    Eliminates the choice (icon button) or restores it (Undo). Elimination
     never selects or clears other choices.
   basis: measured
   source: CAP-ELIMINATOR
@@ -966,6 +977,8 @@ requirements:
   value: 2
   unit: px
   tolerance: 1
+  own_design: true
+  note: Measured on CAP-ELIMINATOR (691 by 268), not on the 1909 by 951 reference frame.
 - id: UI-CHOICE-10
   area: CHOICE
   kind: behaviour
@@ -1037,8 +1050,8 @@ requirements:
     colour and cursor, are not known.
   basis: unknown
   options:
-    - Fixed 4 px grey divider (#cccccc), not draggable.
-    - Draggable divider with a visible grip, pane minimum 30 percent.
+    - Fixed thin neutral divider, not draggable (unverified, third-party).
+    - Draggable divider with a visible grip (unverified, third-party).
 - id: UI-SPLIT-05
   area: SPLIT
   kind: behaviour
@@ -1123,7 +1136,7 @@ requirements:
   kind: control
   label: "Question N of M"
   statement: >-
-    Black pill, 154 by 31 px, centred on the page axis, bold white label of
+    Black pill, 154 by 37 px, centred on the page axis, bold white label of
     about 15 px followed by a chevron. N is the current question number and M
     the number of questions in the section. The corner radius is about 6 px.
   states:
@@ -1146,7 +1159,7 @@ requirements:
   basis: measured
   source: CAP-QUESTION
   viewport: reference_viewport
-  value: [154, 31]
+  value: [154, 37]
   unit: px-wh
   tolerance: 2
 - id: UI-FOOT-04
@@ -1268,7 +1281,7 @@ requirements:
   kind: text
   statement: >-
     Title row: the text "Section I Questions" (section name plus the word
-    Questions) in bold, about 18 px, centred; a close icon about 10 px wide at
+    Questions) in bold, about 18 px, centred; a close control (own-design icon) about 10 px wide at
     the right end.
   basis: measured
   source: CAP-NAVIGATOR
@@ -1276,15 +1289,16 @@ requirements:
   value: 18
   unit: px
   tolerance: 2
+  own_design: true
   label: "Section I Questions"
 - id: UI-NAV-04
   area: NAV
   kind: control
   label: Close
-  statement: An icon-only cross at the right end of the title row.
+  statement: An icon-only close control (own-design icon) at the right end of the title row.
   states:
     - name: idle
-      appearance: Dark cross glyph, no border.
+      appearance: Dark close icon, no border.
       basis: measured
     - name: keyboard-focus
       appearance: Focus ring per UI-FOCUS-01.
@@ -1296,6 +1310,7 @@ requirements:
   value: 10
   unit: px
   tolerance: 2
+  own_design: true
 - id: UI-NAV-05
   area: NAV
   kind: style
@@ -1310,15 +1325,17 @@ requirements:
   area: NAV
   kind: text
   statement: >-
-    A centred legend row of three entries, each an icon plus a label of about
-    14 px: Current (a map-pin outline), Unanswered (a small dashed square) and
-    For Review (a filled red flag).
+    A centred legend row of three entries, each an own-design icon (function
+    only) plus a label of about 14 px: Current (marks the open question),
+    Unanswered (marks a question with no answer) and For Review (marks a
+    question marked for review, in red).
   basis: measured
   source: CAP-NAVIGATOR
   viewport: reference_viewport
   value: 3
   unit: count
   tolerance: 0
+  own_design: true
   label: "Current, Unanswered, For Review"
 - id: UI-NAV-07
   area: NAV
@@ -1334,7 +1351,7 @@ requirements:
       appearance: Dashed border, blue number, white fill.
       basis: measured
     - name: current
-      appearance: Blue number underlined and a map-pin glyph about 17 px tall just above the cell.
+      appearance: Blue number underlined and an own-design current-question marker about 17 px tall just above the cell.
       basis: measured
     - name: answered
       appearance: See UI-NAV-09.
@@ -1356,14 +1373,14 @@ requirements:
   area: NAV
   kind: style
   statement: >-
-    A marked question shows a small solid red flag (about #bf2b3f) attached to
-    the cell's top-right corner. The red is measured on the legend icon; the
+    A marked question shows a small solid red marker (about #bf2b3f) attached
+    to the cell's top-right corner. The red is measured on the legend icon; the
     in-cell placement is not seen in an official capture.
   basis: unverified
   source: THIRD-PARTY
   options:
-    - Flag overlapping the top-right corner, about 16 px.
-    - Flag replacing the pin position above the cell.
+    - Marker overlapping the top-right corner, about 16 px.
+    - Marker replacing the current-question marker position above the cell.
 - id: UI-NAV-09
   area: NAV
   kind: style
@@ -1482,7 +1499,7 @@ requirements:
       appearance: See UI-NAV-09.
       basis: unknown
     - name: marked-for-review
-      appearance: Red flag, see UI-NAV-08.
+      appearance: Red marker, see UI-NAV-08.
       basis: unverified
   activation: Jumps to that question and leaves the review page.
   basis: unverified
@@ -1596,11 +1613,11 @@ requirements:
   statement: >-
     The text area of the panel is a scrollable region that carries the focus
     ring (UI-FOCUS-01) while it is the focused element; the Close row sits
-    beneath it, outside the ring.
+    beneath it, outside the ring. The ring is 3 px thick (measured).
   basis: measured
   source: CAP-DIRECTIONS
   viewport: reference_viewport
-  value: 2
+  value: 3
   unit: px
   tolerance: 1
 - id: UI-DIR-06
@@ -1630,8 +1647,8 @@ requirements:
   area: FOCUS
   kind: style
   statement: >-
-    Keyboard focus is shown as a 2 px purple-blue outline with a small corner
-    radius around the focused control or region.
+    Keyboard focus is shown as a 3 px (measured) purple-blue outline with a
+    small corner radius around the focused control or region.
   basis: measured
   source: CAP-DIRECTIONS
   viewport: reference_viewport

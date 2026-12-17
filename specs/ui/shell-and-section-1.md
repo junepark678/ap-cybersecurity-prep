@@ -34,8 +34,8 @@ rows, line reader) and Section II. Those belong to the flow and tools specs.
   as the label to use. Any longer on-screen text (directions, guidance
   paragraphs, alert messages) is described by purpose and length only and is
   marked "write our own".
-- **Artwork.** Icons are described by function and rough shape only. Our own
-  drawings are required. No logos, wordmarks or illustrations of the reference
+- **Artwork.** Icons are described by function only. Our own drawings are
+  required. No logos, wordmarks or illustrations of the reference
   may be used.
 - **Colours** are single values, each given with the element it applies to.
 
@@ -93,7 +93,7 @@ Controls and what they do:
 | Hide pill | Hide (reads Show while hidden, unverified) | Hides or shows the timer digits; never affects the clock (UI-HEAD-06) |
 | Reference | Reference | Opens or closes the reference panel (UI-HEAD-08) |
 | Annotate | Annotate | Highlights the selection and opens the annotation sheet (UI-HEAD-09) |
-| More | More | Opens a dropdown whose rows are Help, Shortcuts, Assistive Technology, Unscheduled Break, Exit the Exam (UI-HEAD-10) |
+| More | More | Opens a dropdown under the button; its rows are specified in A1.6 (UI-HEAD-10) |
 
 Shortcuts for these controls are recorded in the YAML.
 
@@ -120,17 +120,17 @@ UI-QCOL-04). The stem sits at the line pitch and size above (UI-QCOL-05).
 UI-QBAR-02).
 
 - Number box: 26 by 30 px, near-black, bold white numeral (UI-QBAR-03).
-- Mark for Review: bookmark outline plus label. Marked shows a red filled
-  bookmark (about #ab2335) and a bold label; the question then appears flagged
+- Mark for Review: own-design icon plus label. Marked shows the icon filled
+  red (about #ab2335) and a bold label; the question then appears marked
   in the navigator and on the review page (UI-QBAR-04, UI-QBAR-05).
 - Option Eliminator toggle: a 28 by 26 px square icon button at the right end,
-  9 px inset, icon of the letters A B C with a slash. Off: thin dark-grey
+  9 px inset, own-design icon (function: eliminate choices). Off: thin dark-grey
   border. On: solid blue-violet (about #4356a6) with a white icon
   (UI-QBAR-06). Elimination is remembered per question (UI-QBAR-07).
 - Answer and marked state are saved at once (UI-QBAR-08).
 
 **Answer choices** (UI-CHOICE-01): full-width boxes, 664 by 49 px, 1 px border
-(#464646), white fill, 8 px radius (UI-CHOICE-02, UI-CHOICE-03), 16 px apart
+(#464646), white fill, 8 px radius (UI-CHOICE-02, UI-CHOICE-03), 15 px apart
 (UI-CHOICE-04). Each has a 24 px circular letter badge 13 px from the left edge
 and the answer text 58 px from the left edge (UI-CHOICE-05). Choice text uses
 the reading face, or the code face on a chip for code (UI-CHOICE-12).
@@ -140,7 +140,7 @@ eliminated choices are unknown (UI-CHOICE-06 to UI-CHOICE-08,
 UI-CHOICE-10, UI-CHOICE-11).
 
 **Elimination mode** (UI-CHOICE-09): while on, each row has a control outside
-the box on the right. Not eliminated: a small circled letter with a strike.
+the box on the right. Not eliminated: an own-design eliminate icon button.
 Eliminated: border, badge and text turn light grey (about #bfbcbc), a 2 px
 near-black line crosses the row and the right control becomes the underlined
 text Undo, which restores the choice. Elimination never changes the selected
@@ -167,7 +167,7 @@ Three zones whose centre line is 38 px below the footer separator (UI-FOOT-01).
 | Right | Next | Next | Next question; from the last question goes to the review page (UI-FOOT-04, UI-FOOT-05) |
 | Right, left of Next | Back | Back | Previous question; absent on question 1 (UI-FOOT-06) |
 
-The question pill is black, 154 by 31 px, and centred on the page axis
+The question pill is black, 154 by 37 px, and centred on the page axis
 (UI-FOOT-03, UI-FOOT-07); its chevron points up when the navigator is closed
 and down when open. Next is a solid blue (#006abd) 74 by 38 px pill with its
 right edge 44 px from the window edge. Movement between questions inside the
@@ -184,8 +184,8 @@ radius about 8 px, soft shadow (UI-NAV-02). Rows from top to bottom:
 2. A legend of Current, Unanswered, For Review, each with its icon
    (UI-NAV-06); hairline dividers frame it (UI-NAV-05).
 3. A grid of numbered cells, ten per row (UI-NAV-07): 29 by 29 px, dashed 1 px
-   border, bold blue number. Current is marked by a map-pin glyph above the
-   cell and an underlined number. Marked-for-review shows a red flag
+   border, bold blue number. Current is marked by an own-design marker above the
+   cell and an underlined number. Marked-for-review shows a red marker
    (UI-NAV-08, about #bf2b3f). The answered look is unknown (UI-NAV-09).
 4. A pill labelled Go to Review Page (UI-NAV-10).
 
@@ -265,13 +265,13 @@ inside otherwise measured controls.
 | UI-CHOICE-11 | unknown | Two-answer questions and their look | Single-select only; or same boxes with a count prompt |
 | UI-SPLIT-02 | unverified | Stimulus left, question right | As stated; or stacked on narrow windows |
 | UI-SPLIT-03 | unknown | Pane proportions | Equal halves; or about 48 to 52 |
-| UI-SPLIT-04 | unknown | Split-pane divider look and draggability | Fixed 4 px grey rule; or draggable with grip |
+| UI-SPLIT-04 | unknown | Split-pane divider look and draggability | Fixed thin neutral rule; or draggable with grip (unverified, third-party) |
 | UI-SPLIT-05 | unverified | Independent pane scrolling | Independent; or whole band |
 | UI-SPLIT-06 | unknown | Whether the question bar spans both panes | Question pane only; or both |
 | UI-SPLIT-07 | unverified | Stimulus stays across a set | Same, scroll kept; or reset |
 | UI-SPLIT-08 | unknown | Rendering of tables and logs in the stimulus | Bordered tables; logs in code face with line numbers |
 | UI-SPLIT-09 | unverified | Annotation works on the stimulus | Both panes; or question only |
-| UI-NAV-08 | unverified | In-cell flag placement | Top-right corner overlap; or replacing the pin position |
+| UI-NAV-08 | unverified | In-cell marker placement | Top-right corner overlap; or replacing the current-question marker position |
 | UI-NAV-09 | unknown | Navigator answered-cell colour | Solid #006abd; or indigo about #3a4fa8 |
 | UI-NAV-11 | unverified | Outside press closes the popup | Both; or close control and pill only |
 | UI-NAV-12 | unknown | Popup growth for 60 questions; set grouping | Grow per row; or scroll; or label sets |
