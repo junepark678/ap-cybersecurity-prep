@@ -9,4 +9,6 @@ export { Separator } from './Separator';
 export { Popover, PopoverAnchor } from './Popover';
 export { Menu, type MenuItem } from './Menu';
 export { Dialog, Scrim, type DialogProps } from './Dialog';
+export { SplitPanes, SplitLayout, type SplitPanesProps, type SplitLayoutProps, type SplitContent } from './SplitPanes';
+export { SPLIT_RATIO, clampRatio, keyRatio, percentOf, pointerRatio, ratioOf } from './split';
 export type { ForcedState } from './state';

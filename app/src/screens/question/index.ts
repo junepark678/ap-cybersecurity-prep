@@ -2,4 +2,4 @@
 export { QuestionScreen } from './QuestionScreen';
 export { QuestionPane, type QuestionPaneProps } from './QuestionPane';
 export { Choices, ChoiceGroup, type ChoicesProps, type ChoiceGroupProps } from './Choices';
-export { questionModel, stackedStimulus, moveFocus, OPTION_IDS, type Question, type QuestionModel, type StackedStimulus } from './model';
+export { questionModel, resolveStimulus, setSpan, moveFocus, OPTION_IDS, type Question, type QuestionModel, type SetSpan, type StimulusView } from './model';

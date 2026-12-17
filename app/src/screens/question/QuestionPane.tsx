@@ -3,7 +3,7 @@ import { IconButton, Separator, TextButton } from '../../components';
 import { Blocks } from '../../render';
 import { t, text } from '../../text/catalogue';
 import { Choices } from './Choices';
-import { blocksOf, scopeId, type Question, type StackedStimulus } from './model';
+import { blocksOf, scopeId, type Question, type StimulusView } from './model';
 import './QuestionPane.css';
 
 export interface QuestionPaneProps {
@@ -13,7 +13,7 @@ export interface QuestionPaneProps {
   marked: boolean;
   eliminatorMode: boolean;
   /** Drawn above the stem; the split layout (B1.4) draws its stimulus in the other pane and passes none. */
-  stimulus?: StackedStimulus | null;
+  stimulus?: Pick<StimulusView, 'scope' | 'blocks'> | null;
   onChoose: (option: OptionId) => void;
   onMark: (marked: boolean) => void;
   /** B2.2: the Option Eliminator. Without it the toggle is drawn in its state but does nothing. */
