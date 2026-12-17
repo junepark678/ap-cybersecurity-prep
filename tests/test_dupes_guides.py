@@ -181,3 +181,26 @@ def test_overlapping_inputs_and_registry_normalization(capsys: pytest.CaptureFix
     output = capsys.readouterr()
     assert output.err.count("similarity 1.000") == 1
     assert "guide questions=1," in output.out
+
+
+@pytest.mark.parametrize(
+    "marker",
+    [
+        "**Check yourself**",
+        "Use the table.  \n**Check yourself**",
+        "Use the table.\\\n**Check yourself**",
+    ],
+)
+@pytest.mark.parametrize(
+    "choices",
+    [
+        "",
+        "\n   - System activity\n   - Sign-in history",
+        "\n   1. First answer\n   2. Another answer",
+    ],
+)
+def test_standalone_marker_and_nested_choices(marker, choices, capsys):
+    guide(f"**Check yourself**\n\n1. What is a firewall?\n\n{marker}\n\n1. {QUESTION}{choices}")
+    write_pack(Path("exams"), "exam-1", [item("exam-1", 1, QUESTION, OPTIONS)])
+    assert dupes_main(["--cross-bank"]) == 1
+    assert "similarity 1.000" in capsys.readouterr().err

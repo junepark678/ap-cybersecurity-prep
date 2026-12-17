@@ -16,11 +16,31 @@ PATTERN = "unit-*.md"
 
 
 def _text(block: SyntaxTreeNode) -> str:
+    if block.type == "inline" and block.token is not None:
+        return _plain_text(block.token)
     return " ".join(
-        _plain_text(node.token)
-        for node in block.walk()
-        if node.type == "inline" and node.token is not None
+        _text(child)
+        for child in block.children
+        if child.type not in {"bullet_list", "ordered_list"}
     )
+
+
+def _marker(block: SyntaxTreeNode) -> bool:
+    # Markdown may group a marker with preceding prose in a single paragraph.
+    for node in block.children:
+        if node.type != "inline" or node.token is None:
+            continue
+        lines = [""]
+        for token in node.token.children or []:
+            if token.type in {"softbreak", "hardbreak"}:
+                lines.append("")
+            elif token.type in {"text", "image"}:
+                lines[-1] += token.content
+            elif token.type == "code_inline":
+                lines[-1] += "`" + token.content + "`"
+        if TAG.sub("", lines[-1]).strip().removesuffix(":").casefold() == "check yourself":
+            return True
+    return False
 
 
 def _read(path: Path, bank: Bank, masks: RegistryMasks | None) -> None:
@@ -29,8 +49,7 @@ def _read(path: Path, bank: Bank, masks: RegistryMasks | None) -> None:
     for i, block in enumerate(blocks):
         if block.type not in {"paragraph", "heading"}:
             continue
-        label = TAG.sub("", _text(block)).strip().removesuffix(":").casefold()
-        if label != "check yourself":
+        if not _marker(block):
             continue
         found = True
         if i + 1 == len(blocks) or blocks[i + 1].type != "ordered_list":
