@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/framework-skills.schema.json",
+  "title": "Clean skills index",
+  "description": "The course's 16 skills. Holds codes, the official skill category titles (identifiers only) and our own paraphrases. Nothing here may be copied source prose.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "skills"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "skills": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/skill" }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "category_title", "paraphrase", "assessed", "source_page"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[1-4]\\.[A-D]$" },
+        "category": {
+          "description": "Skill category number; equals the number before the dot in id.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "category_title": {
+          "description": "The category's title, kept as the course writes it (an identifier, like unit and topic titles).",
+          "enum": ["Analyze Risk", "Mitigate Risk", "Detect Attacks", "Collaborate"]
+        },
+        "paraphrase": {
+          "description": "Our paraphrase of what a student does when exercising the skill.",
+          "$ref": "#/$defs/text"
+        },
+        "assessed": {
+          "description": "True when the exam assesses the skill's category.",
+          "type": "boolean"
+        },
+        "source_page": {
+          "description": "Page number counted from the first page of the source PDF (not the printed folio). Used only by the wall gate and later audits; clean-room agents must not use it.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

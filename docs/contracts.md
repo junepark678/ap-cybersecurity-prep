@@ -257,13 +257,17 @@ The unit files under `specs/framework/` are written in the dirty room and valida
 | `suggested_periods` | unit | Suggested class periods for the unit, as published. |
 | `suggested_skills` | topic | Skill category numbers the topic suggests (1 Analyze Risk, 2 Mitigate Risk, 3 Detect Attacks, 4 Collaborate). |
 | `summary` | topic | A summary of the topic, in our own words. |
-| `source_page` | LO, EK | Reserved for the wall gate and audits; clean-room writers do not use it. The page where the id appears, counted from the start of the course-description PDF (the printed folio plus 7). |
-| `paraphrase` | LO, EK | What the student must be able to do or know, in our own words. |
+| `source_page` | LO, EK, skill | Reserved for the wall gate and audits; clean-room writers do not use it. The page where the id appears, counted from the start of the course-description PDF (the printed folio plus 7). |
+| `paraphrase` | LO, EK, skill | What the student must be able to do or know, in our own words. |
 | `terms` | EK | Technical terms a question may use. |
 | `commands` | EK | Exact command or rule syntax where the framework teaches one; empty when none. |
 | `depth` | EK | `taught` when a question may test meaning or consequence; `named-only` when it may test only recognition or classification. |
 | `classification` | EK | A category the framework files the item under, which a question must respect. |
 | `hands_on` | EK | What a student reads or writes in relation to the item. |
+| `skills` | skills file | The 16 skills in `specs/framework/skills.yaml`, validated against `schemas/framework-skills.schema.json`. |
+| `category` | skill | The skill category number, 1 to 4; equal to the number before the dot in the skill `id`. |
+| `category_title` | skill | The category's title as the course writes it: Analyze Risk, Mitigate Risk, Detect Attacks or Collaborate. An identifier, like unit and topic titles. |
+| `assessed` | skill | `true` when the exam assesses the skill's category (categories 1 to 3), `false` otherwise (category 4). |
 | `not_taught` | file | Related terms outside the framework's coverage for the unit; a question must not test them. |
 | `open_points` | file | Ambiguities or terminology conflicts in the source, each with `ids` (the ids concerned) and a `note` in our own words. |
 

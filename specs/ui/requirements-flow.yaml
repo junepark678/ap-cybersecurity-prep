@@ -1,0 +1,2123 @@
+schema_version: 1
+spec: exam-flow-tools-and-section-2
+
+# Requirements for the exam flow, the tools and Section II (issue A1.6).
+# Companion prose: specs/ui/flow-tools-section-2.md. Schema: requirements-shell.schema.json,
+# shared with the shell and Section I spec (A1.5).
+# Written by a dirty-room sanitizer: facts, labels of operable controls, measurements and own
+# wording only. Icons are described by function, size, placement, colour and state, never by
+# what they look like; every icon is our own design.
+# Project requirements cite a ruling as their source. A note starting "Own requirement" marks
+# them; "Decision in A1.9" marks an open choice that issue A1.9 settles.
+
+# Reference viewport, stated once. Every requirement with basis "measured" carries
+# viewport: reference_viewport. Colour tolerance is per channel.
+reference_viewport:
+  width_px: 1920
+  height_px: 1080
+  device_scale: 1
+  note: >-
+    Stated once for this file. The captures used are between 1902 and 1920 px wide and each
+    capture pixel is read as one CSS px; the capture scale is not documented, so every measured
+    length carries a tolerance of at least 2 px. Small reproductions (691 px wide or less) are
+    sampled for colour and structure only, never for lengths.
+
+sources:
+  CAP-ANN: Official capture of the question screen with the annotation sheet open (1920 by 1080, includes desktop surround).
+  CAP-NAVIGATOR: Official capture of the question screen with the question navigator open (1913 by 951); a resting highlight shows in the question text.
+  CAP-MORE: Official capture of the question screen with the more menu open and one row hovered (1902 by 945).
+  CAP-UBM: Official capture of the unscheduled-break confirmation dialog over a dimmed question screen (1903 by 948).
+  CAP-UBS: Official capture of the unscheduled-break screen (1904 by 947).
+  CAP-BRK: Official reproduction of the scheduled break screen in a published guide, low resolution (477 by 358); colour and structure only.
+  CAP-MOV: Official reproduction of the move-on confirmation over the review page in a published guide, low resolution (582 by 436); colour and structure only.
+  CAP-TMR: Official reproduction of the timer with its pause and hide pills in a published guide, small crop (376 by 159).
+  CAP-RED: Official quick-start-guide capture, low resolution (691 by 268), showing a red timer, a marked question and eliminator mode.
+  CAP-END: Official reproduction of the completion screen in a published guide, low resolution (426 by 320); colour and structure only.
+  CAP-EDITOR: Official capture of the typed-response editor in the published response guide of another subject that uses the same editor; structure and order only, no lengths.
+  DOC-TIMING: Official published statements about timing, navigation, breaks, the in-app clock and what happens when time ends.
+  DOC-PROCTOR: Official published exam-day guide for proctors; check-in, break, completion and submission behaviour.
+  DOC-TOOLS: Official published description of the in-exam tools.
+  DOC-SHORTCUTS: Official published keyboard shortcut table, including the response-editor shortcuts.
+  DOC-EXAM: Official published exam overview (sections, durations, typed responses, Section II sources).
+  DOC-EDITOR: Official published response guide of another subject that uses the same typed-response editor; it describes the editor, not this subject's screen.
+  RULING-R10: Project ruling R10 on early section end and the confirmation dialog pattern in practice mode.
+  RULING-R11: Project ruling R11 on our own home and setup screens.
+  RULING-R17: Project ruling R17 on skipping the break (user constraint 8).
+  THIRD-PARTY: Seen only in third-party work, remembered or inferred; never an authority for a value.
+
+requirements:
+
+# ------------------------------------------------------------------ FLOW
+- id: UI-FLOW-01
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    The reference exam runs these screens in order: check-in steps, Section I questions,
+    Section I review page, scheduled break, Section II questions, completion screen.
+  basis: documented
+  source: DOC-PROCTOR
+  note: >-
+    Section start screens and a Section II review page are not part of this confirmed order;
+    see UI-FLOW-30 and UI-FLOW-31.
+- id: UI-FLOW-02
+  area: FLOW
+  kind: behaviour
+  statement: Section I lasts 80 minutes and Section II lasts 50 minutes; each section has its own clock.
+  basis: documented
+  source: DOC-EXAM
+  value: 4800
+  unit: s
+  tolerance: 0
+  note: >-
+    The value is Section I. Section II is 3000 s with the same tolerance. Durations are
+    configuration values of the exam package, not constants.
+- id: UI-FLOW-03
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    Movement between sections is one way: after a section ends its questions cannot be
+    revisited. Inside a section the student may move freely between questions until time runs out.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-FLOW-04
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    Standard timing in the reference exam allows no early section end: the clock must reach
+    zero. Students approved for extended time get a forward control on the review page once
+    standard time has run out, guarded by a confirmation dialog (UI-DLG-07).
+  basis: documented
+  source: DOC-PROCTOR
+  note: What a standard-timing student sees in place of that control is unverified; see UI-FLOW-32.
+- id: UI-FLOW-05
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    When the Section I clock reaches zero the reference app ends the section at once and shows
+    the break screen, whatever screen the student was on.
+  basis: documented
+  source: DOC-PROCTOR
+- id: UI-FLOW-06
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    The reference break lasts 10 minutes at standard timing. The student can neither start it
+    early nor end it early.
+  basis: documented
+  source: DOC-PROCTOR
+  value: 600
+  unit: s
+  tolerance: 0
+- id: UI-FLOW-07
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    When the reference break countdown reaches zero a resume control appears (UI-BRK-05).
+    Section II does not start by itself; the student activates the control.
+  basis: documented
+  source: DOC-PROCTOR
+- id: UI-FLOW-08
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    When the Section II clock reaches zero the reference app ends the exam and submits the
+    answers if the device is online, then shows the completion screen. Offline, answers stay on
+    the device and the home screen offers a submit control.
+  basis: documented
+  source: DOC-PROCTOR
+- id: UI-FLOW-09
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    The reference app has no manual pause for standard-timing students; the pause control is
+    reserved for approved accommodations.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-FLOW-10
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    The reference check-in precedes the exam: sign in, open the exam card, enter a five-letter
+    room code, confirm accommodations, type a pledge, follow desk-clearing steps, see a device
+    lock notice, then enter a six-digit start code. Our app builds none of these steps.
+  basis: documented
+  source: DOC-PROCTOR
+  note: One paragraph of facts only, per the issue. See UI-DEV-03.
+- id: UI-FLOW-11
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    Our app state S0 is its own home screen from which a practice exam is chosen; the next
+    state is S1.
+  basis: documented
+  source: RULING-R11
+  own_design: true
+  note: Own requirement under ruling R11.
+- id: UI-FLOW-12
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    Our app state S1 is its own setup screen where practice options are confirmed; a begin
+    control moves to S2 when a Section I intro is used (UI-FLOW-30), otherwise to S3.
+  basis: documented
+  source: RULING-R11
+  label: Begin
+  own_design: true
+  note: Own requirement under ruling R11. The label is ours and is not recorded from the reference.
+- id: UI-FLOW-13
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    State S3 is the Section I question view with the Section I clock running. Next, Back, the
+    question menu and number jumps move among questions. Next on the last question leads to S4.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-FLOW-14
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    State S4 is the Section I review page. Back returns to S3, a numbered cell jumps to that
+    question in S3, and the clock reaching zero leads to S6.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-FLOW-15
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    State S5 is the early-end confirmation dialog, available in practice mode only, and only
+    from S4, from S9 when a Section II review page exists, or from S8 when it does not. Return
+    closes it and goes back to the screen beneath; confirming ends the section at once.
+  basis: documented
+  source: RULING-R10
+  own_design: true
+  note: Own requirement under ruling R10. UI-DEV-02 states the same places.
+- id: UI-FLOW-16
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    State S6 is the scheduled break. A 10:00 countdown runs, and a skip control that starts
+    Section II immediately is available from the first moment of the break.
+  basis: documented
+  source: RULING-R17
+  own_design: true
+  note: Own requirement under ruling R17 and user constraint 8.
+- id: UI-FLOW-17
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    State S8 is the Section II working view with the Section II clock running. It opens the
+    moment the skip control or the resume control of S6 is activated, and the Section II clock
+    starts at that moment. No screen lies between S6 and S8; state S7, once an optional
+    Section II intro, is retired and unused.
+  basis: documented
+  source: RULING-R17
+  own_design: true
+  note: >-
+    Own requirement under ruling R17: Skip Break starts Section II immediately, with no
+    untimed screen that needs activation.
+- id: UI-FLOW-18
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    State S9 is the Section II review page, present only if UI-FLOW-31 is settled in its favour.
+    Leaving S8 forward in practice mode uses the S5 confirmation; clock zero in S8 or S9 leads
+    to S10.
+  basis: unknown
+  options:
+    - A review page after the last part, mirroring S4 and sharing the S5 confirmation; the early-end control sits on S9 only.
+    - No review page; S8 ends only at clock zero or by the S5 confirmation, reached from an early-end control on S8.
+  note: Decision in A1.9.
+- id: UI-FLOW-19
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    State S10 is the completion screen. It carries one control that returns to our home screen
+    S0 (UI-END-04).
+  basis: documented
+  source: DOC-PROCTOR
+  label: Return to Homepage
+- id: UI-FLOW-20
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    An unscheduled break can be started from the More menu in any question or review state; it
+    suspends interaction but never the section clock. See the UBK requirements.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-FLOW-21
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    If the section clock reaches zero while the unscheduled-break screen is up, the student is
+    taken on to the next stage: the scheduled break after Section I, the completion screen
+    after Section II.
+  basis: documented
+  source: CAP-UBS
+- id: UI-FLOW-30
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    A directions or start screen probably precedes the first question of a section; none is
+    documented, so any such screen is unverified.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - No intro screen; the directions panel is available from the header only.
+    - A full intro screen before Section I only, with our own directions text and one start control (state S2).
+  note: >-
+    Decision in A1.9. No intro screen may follow the break: Skip Break and the resume control
+    lead straight to S8 (UI-FLOW-17).
+- id: UI-FLOW-31
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    A Section II review page shaped like Section I's is probable but not documented, so it is
+    unverified.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - A review page after the last part, shaped like Section I's but listing parts.
+    - No review page; the last part has no forward control until time runs out.
+  note: Decision in A1.9; UI-FLOW-18 carries the resulting state.
+- id: UI-FLOW-32
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    For a standard-timing student the forward control on the review page is probably absent or
+    disabled until the clock ends the section; this is inferred, not documented.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - The forward control is absent for standard timing.
+    - The forward control is shown but disabled.
+  note: Our practice-mode end control is separate (UI-FLOW-15, UI-DEV-02).
+- id: UI-FLOW-33
+  area: FLOW
+  kind: behaviour
+  statement: >-
+    In the reference the Section II clock probably starts when the student activates the
+    resume control after the break; this is inferred from the resume wording, and no capture
+    shows it.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - The Section II clock starts when the resume control is activated.
+    - The Section II clock starts at the end of a start screen after the resume control.
+  note: Our own app starts the clock when S8 opens (UI-FLOW-17).
+
+# ------------------------------------------------------------------ TIMER
+# Ids UI-TIMER-01 to UI-TIMER-09 belong to the shell spec; this file continues from 10.
+- id: UI-TIMER-10
+  area: TIMER
+  kind: layout
+  statement: >-
+    Each section shows one countdown in the header centre, in minutes and seconds with no
+    leading zero on the minutes, for example 31:55 and 0:00.
+  basis: documented
+  source: CAP-TMR
+- id: UI-TIMER-11
+  area: TIMER
+  kind: control
+  label: Hide
+  statement: >-
+    A pill under the digits toggles the digits off and on. Its label is Hide while the digits
+    show and Show while they are hidden. Geometry belongs to the shell spec (UI-HEAD-06).
+  states:
+    - name: digits-shown
+      appearance: Pill reads Hide.
+      basis: documented
+    - name: digits-hidden
+      appearance: Pill reads Show; see UI-TIMER-12.
+      basis: unverified
+  activation: Toggles whether the timer digits are shown. Hiding never pauses or alters the clock.
+  shortcut:
+    windows: Ctrl+Alt+T
+    mac: Cmd+Opt+T
+  basis: documented
+  source: CAP-TMR
+- id: UI-TIMER-12
+  area: TIMER
+  kind: graphic
+  statement: >-
+    While the digits are hidden, a small icon of our own design, standing for the timer, takes
+    their place and the pill reads Show.
+  basis: unverified
+  source: THIRD-PARTY
+  own_design: true
+  options:
+    - Own timer icon in the digit position; the pill reads Show.
+    - A blank space in the digit position; the pill reads Show.
+  note: The hidden state is not shown in any official capture.
+- id: UI-TIMER-13
+  area: TIMER
+  kind: behaviour
+  statement: Hiding the timer never pauses or alters the section clock.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Hide is cosmetic only.
+  note: Same fact as UI-TIMER-08 in requirements-shell.yaml, which carries the same basis.
+- id: UI-TIMER-14
+  area: TIMER
+  kind: control
+  label: Pause
+  statement: >-
+    A pause pill sits beside the hide pill only for approved accommodations; our app builds no
+    pause.
+  states:
+    - name: absent
+      appearance: Not shown in our app.
+      basis: documented
+  activation: In the reference, pauses the clock for an approved accommodation; not built here.
+  basis: documented
+  source: CAP-TMR
+- id: UI-TIMER-15
+  area: TIMER
+  kind: style
+  statement: When 5:00 or less remains, the digits turn red.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-TIMER-16
+  area: TIMER
+  kind: style
+  statement: Approximate red of the timer digits at 5:00 or less, sampled on the practice-guide capture.
+  basis: measured
+  source: CAP-RED
+  viewport: reference_viewport
+  value: "#c0213e"
+  unit: hex-rgb
+  tolerance: 20
+  note: >-
+    Re-sampled for this revision: the darkest red pixel of the anti-aliased digits. The digits
+    carry colour fringes, so the value is approximate and the tolerance is per channel. The
+    true value is probably slightly darker. Sampled on CAP-RED (691 by 268), not on the
+    1920 by 1080 frame.
+- id: UI-TIMER-17
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    From 5:00 the timer can no longer be hidden, and an alert appears. The timer shortcut
+    closes the alert.
+  basis: documented
+  source: DOC-TOOLS
+- id: UI-TIMER-18
+  area: TIMER
+  kind: text
+  statement: >-
+    Form of the five-minute alert (wording, position, shape, whether the hide control is
+    removed or disabled) is not documented.
+  basis: unknown
+  own_design: true
+  options:
+    - A dismissible message directly under the timer; hide control disabled.
+    - A centred dialog that blocks input until dismissed.
+    - A toast at the top that fades after a fixed number of seconds.
+  note: Decision in A1.9.
+- id: UI-TIMER-19
+  area: TIMER
+  kind: text
+  statement: >-
+    Timer format at 60 minutes or more is not documented. The captured format is m:ss with
+    values under 36 minutes.
+  basis: unknown
+  options:
+    - Minutes only, for example 80:00.
+    - Hours, minutes and seconds, for example 1:20:00.
+  note: Decision in A1.9.
+- id: UI-TIMER-20
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    At zero the section ends without any student action: Section I goes to the break, Section
+    II goes to the completion screen. Responses already entered are kept.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-TIMER-21
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    The clock is absolute: it counts down to a fixed end time and keeps running through
+    hiding, the unscheduled break and an exit from the app.
+  basis: documented
+  source: DOC-TIMING
+  note: >-
+    Exit is documented only for the clock continuing; recovery steps are proctor-led in the
+    reference. Our resume rule is UI-EXT-04.
+- id: UI-TIMER-22
+  area: TIMER
+  kind: behaviour
+  statement: >-
+    When the five-minute alert is open, a press of the timer shortcut closes the alert and does
+    nothing else; the show-or-hide toggle is reached only when no alert is open.
+  basis: documented
+  source: DOC-SHORTCUTS
+  own_design: true
+  note: >-
+    The shortcut is documented as serving both purposes; the order in which they apply is our
+    rule.
+
+# ------------------------------------------------------------------ BRK
+- id: UI-BRK-01
+  area: BRK
+  kind: layout
+  statement: >-
+    The scheduled break is a full-bleed dark screen with no header or footer band. It shows
+    the student's name at the bottom left and a small battery indicator at the top right.
+  basis: documented
+  source: CAP-BRK
+  note: Our app has no battery indicator requirement; name display is covered by the shell spec.
+- id: UI-BRK-02
+  area: BRK
+  kind: style
+  statement: Background colour of the scheduled break screen.
+  basis: measured
+  source: CAP-BRK
+  viewport: reference_viewport
+  value: "#111111"
+  unit: hex-rgb
+  tolerance: 4
+  note: Sampled on CAP-BRK (477 by 358), not on the 1920 by 1080 frame.
+- id: UI-BRK-03
+  area: BRK
+  kind: layout
+  statement: >-
+    Left group at the left-centre of the screen: a thin white-outlined box holding a short
+    caption, in our own words, that names the remaining break time, above a very large
+    countdown that starts at 10:00.
+  basis: documented
+  source: CAP-BRK
+  own_design: true
+  note: The caption is not an operable control and its wording is written fresh.
+- id: UI-BRK-04
+  area: BRK
+  kind: text
+  statement: >-
+    Right group, top to bottom: a two-line heading, one sentence saying a resume control will
+    appear, a lead-in line, and a numbered list of five conduct rules. Write our own heading,
+    sentence and rules, or omit the list.
+  basis: documented
+  source: CAP-BRK
+  value: 5
+  unit: count
+  tolerance: 0
+  own_design: true
+  note: Described by purpose and count only. Never reproduce the reference rules.
+- id: UI-BRK-05
+  area: BRK
+  kind: control
+  label: Resume Testing Now
+  statement: >-
+    After 0:00 a yellow pill appears below the list. Colour is yellow; size is not measured on
+    the small capture.
+  states:
+    - name: hidden
+      appearance: Not shown while the countdown runs.
+      basis: documented
+    - name: visible
+      appearance: Yellow pill with a dark bold label, below the conduct list.
+      basis: documented
+  activation: Starts Section II (opens S8 and starts the Section II clock).
+  basis: documented
+  source: CAP-BRK
+- id: UI-BRK-06
+  area: BRK
+  kind: behaviour
+  statement: >-
+    The break screen requires no proctor action to resume. The reference has a separate proctor
+    permission dialog for re-entry after an interruption; our app does not build it.
+  basis: documented
+  source: DOC-PROCTOR
+- id: UI-BRK-07
+  area: BRK
+  kind: control
+  label: Skip Break
+  statement: >-
+    Our break screen adds a skip control, visible from the start of the break and replaced by
+    the resume control when the countdown reaches zero.
+  states:
+    - name: visible
+      appearance: Shown from the first moment of the break until 0:00; styling chosen in A1.9.
+      basis: unknown
+    - name: replaced
+      appearance: Replaced by the resume control (UI-BRK-05) at 0:00.
+      basis: documented
+  activation: >-
+    Ends the break and starts Section II at once: one activation, no confirmation; S8 opens and
+    the Section II clock starts immediately.
+  basis: documented
+  source: RULING-R17
+  own_design: true
+  note: >-
+    Own requirement under ruling R17 and user constraint 8. The label is ours and the
+    reference has no such control. See UI-DEV-01.
+- id: UI-BRK-08
+  area: BRK
+  kind: behaviour
+  statement: >-
+    Skipping, or activating resume, moves straight to S8. No intro or other screen that needs
+    activation lies between the break and the Section II questions.
+  basis: documented
+  source: RULING-R17
+  own_design: true
+  note: Own requirement under ruling R17.
+- id: UI-BRK-09
+  area: BRK
+  kind: behaviour
+  statement: Whether the countdown stays visible after 0:00 is not documented; the clock may stay at 0:00.
+  basis: unknown
+  options:
+    - Stay at 0:00 until resume is activated.
+    - Disappear when the resume control appears.
+  note: Decision in A1.9.
+
+# ------------------------------------------------------------------ END
+- id: UI-END-01
+  area: END
+  kind: layout
+  statement: >-
+    The completion screen is a full-bleed dark navy screen with decoration of our own choosing.
+    Header links: help at top left, return-home at top right. A white card is centred.
+  basis: documented
+  source: CAP-END
+  own_design: true
+  note: Decoration and illustration are expression; we draw our own or omit them.
+- id: UI-END-02
+  area: END
+  kind: style
+  statement: Background colour of the completion screen.
+  basis: measured
+  source: CAP-END
+  viewport: reference_viewport
+  value: "#1b2264"
+  unit: hex-rgb
+  tolerance: 4
+  note: Sampled on CAP-END (426 by 320), not on the 1920 by 1080 frame.
+- id: UI-END-03
+  area: END
+  kind: text
+  statement: >-
+    Card content: a heading announcing completion, one line saying the answers were submitted,
+    an illustration, and three short guidance lines for after the exam, then one yellow pill.
+    Write our own heading and lines; our guidance concerns saved results, not proctors.
+  basis: documented
+  source: CAP-END
+  value: 3
+  unit: count
+  tolerance: 0
+  own_design: true
+  note: The value counts the guidance lines.
+- id: UI-END-04
+  area: END
+  kind: control
+  label: Return to Homepage
+  statement: >-
+    The pill on the completion card returns to the home screen. In our app it saves the
+    finished attempt first and then opens S0.
+  states:
+    - name: default
+      appearance: Yellow pill with a dark bold label, below the guidance lines.
+      basis: documented
+  activation: Saves the finished attempt, then opens the home screen S0.
+  basis: documented
+  source: RULING-R11
+  own_design: true
+  note: Own requirement under ruling R11.
+- id: UI-END-05
+  area: END
+  kind: text
+  statement: >-
+    The review-page guidance text and the legend wording are described by purpose only: one
+    short paragraph inviting a final check of skipped and marked questions. Write our own.
+  basis: documented
+  source: CAP-MOV
+  own_design: true
+
+# ------------------------------------------------------------------ DLG
+- id: UI-DLG-01
+  area: DLG
+  kind: layout
+  statement: >-
+    A confirmation dialog is a white panel centred on the screen over a dimmed page. It holds
+    a title row with a close control at the right, body lines, an optional acknowledgment
+    checkbox, and a button row aligned right.
+  basis: documented
+  source: CAP-UBM
+- id: UI-DLG-02
+  area: DLG
+  kind: layout
+  statement: Width of the unscheduled-break confirmation dialog.
+  basis: measured
+  source: CAP-UBM
+  viewport: reference_viewport
+  value: 900
+  unit: px
+  tolerance: 3
+- id: UI-DLG-03
+  area: DLG
+  kind: layout
+  statement: Height of the unscheduled-break confirmation dialog.
+  basis: measured
+  source: CAP-UBM
+  viewport: reference_viewport
+  value: 251
+  unit: px
+  tolerance: 3
+- id: UI-DLG-04
+  area: DLG
+  kind: layout
+  statement: Distance of the dialog's top edge from the top of the viewport, as a share of the viewport height.
+  basis: measured
+  source: CAP-UBM
+  viewport: reference_viewport
+  value: 38
+  unit: percent
+  tolerance: 3
+- id: UI-DLG-05
+  area: DLG
+  kind: style
+  statement: Colour a white page shows once the scrim is applied behind a confirmation dialog.
+  basis: measured
+  source: CAP-UBM
+  viewport: reference_viewport
+  value: "#323232"
+  unit: hex-rgb
+  tolerance: 3
+  note: Equal to white at about 80 percent black. The page behind the scrim stays visible.
+- id: UI-DLG-06
+  area: DLG
+  kind: layout
+  statement: >-
+    Button row: a secondary pill (white, thin dark outline) on the left and a primary pill on
+    the right. When an acknowledgment checkbox is present the primary pill is disabled (light
+    grey fill, grey text) until the box is checked.
+  basis: documented
+  source: CAP-UBM
+  note: The unscheduled-break buttons are UI-UBK-13 and UI-UBK-14.
+- id: UI-DLG-07
+  area: DLG
+  kind: layout
+  statement: >-
+    The move-on dialog variant has a status icon, in red and of our own design, beside the
+    title; two body paragraphs; an acknowledgment checkbox; and, in place of a secondary pill,
+    a blue text link that returns to the section, then a disabled-until-checked primary pill.
+  basis: documented
+  source: CAP-MOV
+  own_design: true
+  note: The two controls are UI-DLG-12 and UI-DLG-13.
+- id: UI-DLG-08
+  area: DLG
+  kind: behaviour
+  statement: >-
+    Our dialogs use the same pattern: title, one or two own-written body lines, a checkbox
+    whose label is one own-written sentence, a return control and a disabled-until-checked
+    confirm pill. Focus moves into the dialog on open, Escape and the close control behave as
+    the return control, and focus returns to the opener on close.
+  basis: documented
+  source: RULING-R10
+  own_design: true
+  note: Own requirement under ruling R10. Focus behaviour is our design; the captures do not show it.
+- id: UI-DLG-09
+  area: DLG
+  kind: text
+  statement: >-
+    The early-end dialog (S5) states that unused time is forfeited and that the section
+    cannot be reopened. Write our own body text.
+  basis: documented
+  source: RULING-R10
+  own_design: true
+  note: Own requirement under ruling R10. Its controls are UI-DLG-12 and UI-DLG-14.
+- id: UI-DLG-10
+  area: DLG
+  kind: style
+  statement: Hover, focus and pressed appearance of dialog buttons is not recorded.
+  basis: unknown
+  options:
+    - Reuse the shell button states chosen for the footer pills.
+  note: Decision in A1.9.
+- id: UI-DLG-11
+  area: DLG
+  kind: layout
+  statement: >-
+    The unscheduled-break dialog is horizontally centred: its left and right margins differ by
+    at most 10 px.
+  basis: measured
+  source: CAP-UBM
+  viewport: reference_viewport
+  value: 10
+  unit: px
+  tolerance: 0
+  note: The value is the largest allowed difference between the two margins.
+- id: UI-DLG-12
+  area: DLG
+  kind: control
+  label: Return to section
+  statement: >-
+    In the move-on dialog and our early-end dialog this blue text link stands in place of a
+    secondary pill.
+  states:
+    - name: default
+      appearance: Blue text link without a border.
+      basis: documented
+  activation: Closes the dialog and returns to the screen beneath it.
+  basis: documented
+  source: CAP-MOV
+- id: UI-DLG-13
+  area: DLG
+  kind: control
+  label: Next
+  statement: >-
+    Primary pill of the reference move-on dialog, to the right of the return link.
+  states:
+    - name: disabled
+      appearance: Light grey fill, grey text, until the acknowledgment box is checked.
+      basis: documented
+    - name: enabled
+      appearance: Active primary pill once the box is checked.
+      basis: documented
+  activation: Leaves the section for good (extended-time students only in the reference).
+  basis: documented
+  source: CAP-MOV
+- id: UI-DLG-14
+  area: DLG
+  kind: control
+  label: End Section
+  statement: Primary pill of our early-end dialog (S5).
+  states:
+    - name: disabled
+      appearance: Disabled until the acknowledgment box is checked.
+      basis: documented
+    - name: enabled
+      appearance: Active primary pill once the box is checked.
+      basis: documented
+  activation: Ends the section at once; see UI-FLOW-15.
+  basis: documented
+  source: RULING-R10
+  own_design: true
+  note: Own requirement under ruling R10. The label is ours.
+
+# ------------------------------------------------------------------ ANN
+- id: UI-ANN-01
+  area: ANN
+  kind: control
+  label: Annotate
+  statement: >-
+    Header tool button for annotating; the icon is our own design and stands for highlighting
+    and note-taking. Geometry and placement belong to the shell spec (UI-HEAD-09).
+  states:
+    - name: no-selection
+      appearance: Inactive; greyed label and icon.
+      basis: documented
+    - name: selection
+      appearance: Active; ready to apply a highlight to the selected text.
+      basis: documented
+    - name: sheet-open
+      appearance: A 2 px dark underline bar sits under the label (UI-ANN-18).
+      basis: documented
+    - name: highlight-saved
+      appearance: Sheet closed; the highlight stays in the text.
+      basis: documented
+  activation: >-
+    With a text selection in a question or stimulus, adds a highlight to it and opens the
+    bottom sheet.
+  shortcut:
+    windows: Ctrl+H
+    mac: Ctrl+H
+  basis: documented
+  source: DOC-TOOLS
+  own_design: true
+  note: >-
+    The shortcut list is inconsistent about this tool; see UI-KEY-07. Persistence of highlights
+    is UI-ANN-20.
+- id: UI-ANN-02
+  area: ANN
+  kind: layout
+  statement: Total height of the annotation sheet, anchored to the bottom of the window and full width.
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: 300
+  unit: px
+  tolerance: 3
+- id: UI-ANN-03
+  area: ANN
+  kind: layout
+  statement: Sheet title bar height.
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: 44
+  unit: px
+  tolerance: 2
+- id: UI-ANN-04
+  area: ANN
+  kind: style
+  statement: Sheet title bar colour.
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: "#201b20"
+  unit: hex-rgb
+  tolerance: 3
+- id: UI-ANN-05
+  area: ANN
+  kind: style
+  statement: Sheet body colour.
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: "#f5f5f5"
+  unit: hex-rgb
+  tolerance: 3
+- id: UI-ANN-06
+  area: ANN
+  kind: layout
+  statement: >-
+    Title bar content: at left a bold lead-in that names the action (creating a highlight, or
+    viewing and editing a saved one) followed by the selected text in quotes; at right the
+    close control (UI-ANN-21). Write our own lead-in wording.
+  basis: documented
+  source: CAP-ANN
+  own_design: true
+- id: UI-ANN-07
+  area: ANN
+  kind: layout
+  statement: >-
+    Body, top to bottom: a row with the highlight-colour swatch and the underline-style
+    button, then a multiline notes box, then a row with the save and cancel controls.
+  basis: documented
+  source: CAP-ANN
+  note: The controls are UI-ANN-09 (save) and UI-ANN-22 (cancel).
+- id: UI-ANN-08
+  area: ANN
+  kind: layout
+  statement: Notes box outer size (border box, one pixel border, no resize handle).
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: [747, 138]
+  unit: px-wh
+  tolerance: 3
+- id: UI-ANN-09
+  area: ANN
+  kind: control
+  label: Save
+  statement: Save pill size, left-aligned with the notes box above it.
+  states:
+    - name: default
+      appearance: White bold label on the fill of UI-ANN-10.
+      basis: measured
+  activation: Stores the highlight settings and the note, then closes the sheet.
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: [80, 40]
+  unit: px-wh
+  tolerance: 3
+- id: UI-ANN-10
+  area: ANN
+  kind: style
+  statement: Save pill fill colour (white bold label).
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: "#006abd"
+  unit: hex-rgb
+  tolerance: 3
+- id: UI-ANN-11
+  area: ANN
+  kind: layout
+  statement: Left inset of the sheet content (swatch row, notes box and Save pill share one left edge).
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: 168
+  unit: px
+  tolerance: 3
+- id: UI-ANN-12
+  area: ANN
+  kind: style
+  statement: Fill of the highlight-colour swatch in the sheet body.
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: "#fae698"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-ANN-13
+  area: ANN
+  kind: style
+  statement: Highlight fill of the highlight being edited while the sheet is open.
+  basis: measured
+  source: CAP-ANN
+  viewport: reference_viewport
+  value: "#fbcb38"
+  unit: hex-rgb
+  tolerance: 4
+- id: UI-ANN-14
+  area: ANN
+  kind: behaviour
+  statement: >-
+    A saved highlight offers these functions: change its colour, add or remove an underline,
+    write or edit a note, and delete the highlight.
+  basis: documented
+  source: DOC-TOOLS
+- id: UI-ANN-15
+  area: ANN
+  kind: style
+  statement: Colour palette beyond the single swatch shown, and the underline style choices, are not recorded.
+  basis: unknown
+  options:
+    - One colour (yellow) and one underline style.
+    - Four colours and a plain or dotted underline choice.
+  note: Decision in A1.9.
+- id: UI-ANN-16
+  area: ANN
+  kind: behaviour
+  statement: Hovering or focusing a saved highlight reopens its sheet in edit mode.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Activating the saved highlight reopens its sheet in edit mode; hover does nothing.
+    - Hovering or focusing the saved highlight reopens its sheet in edit mode.
+- id: UI-ANN-17
+  area: ANN
+  kind: layout
+  statement: The page behind the sheet stays visible and is not dimmed; the sheet overlays the lower part of the content area.
+  basis: documented
+  source: CAP-ANN
+- id: UI-ANN-18
+  area: ANN
+  kind: style
+  statement: The header button shows an active underline bar while the sheet is open, as other header tools do.
+  basis: documented
+  source: CAP-MORE
+- id: UI-ANN-19
+  area: ANN
+  kind: control
+  label: Delete
+  statement: >-
+    A delete control for a saved highlight, shown while its sheet is open in edit mode; it is
+    expected from the documented delete function (UI-ANN-14).
+  states:
+    - name: available
+      appearance: Shown only for a saved highlight.
+      basis: unverified
+  activation: Removes the highlight and its note, then closes the sheet.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - A text control labelled Delete beside Save and Cancel, shown only for a saved highlight.
+    - A control with an icon of our own design instead of a text label.
+  note: The label and the placement come from third-party work; the function is documented.
+- id: UI-ANN-20
+  area: ANN
+  kind: behaviour
+  statement: >-
+    Highlights and notes belong to the question on which they were made and are not shown on
+    other questions; they stay in place when the student leaves and returns within the section.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Per question, kept for the rest of the section.
+    - Per question, kept for the whole attempt.
+  note: Third-party reporting plus our expectation.
+- id: UI-ANN-21
+  area: ANN
+  kind: control
+  label: CLOSE
+  statement: Close control at the right end of the sheet title bar.
+  states:
+    - name: default
+      appearance: White bold uppercase label, with a small close icon of our own design, on the dark title bar.
+      basis: documented
+  activation: Closes the sheet. What happens to unsaved text is UI-ANN-24.
+  basis: documented
+  source: CAP-ANN
+  own_design: true
+- id: UI-ANN-24
+  area: ANN
+  kind: behaviour
+  statement: >-
+    Whether closing the sheet with CLOSE keeps or discards note text typed but not saved.
+  basis: unverified
+  source: CAP-ANN
+  options:
+    - Discard unsaved text, as Cancel does.
+    - Keep the draft and restore it when the sheet reopens on the same highlight.
+  note: >-
+    The capture shows the control only, not its effect. Practice decision in A1.9; the default is
+    to discard, matching Cancel.
+- id: UI-ANN-22
+  area: ANN
+  kind: control
+  label: Cancel
+  statement: Plain bold text control to the right of Save in the sheet body.
+  states:
+    - name: default
+      appearance: Bold text on the sheet body colour, without fill or border.
+      basis: documented
+  activation: Closes the sheet without saving the note or the highlight settings.
+  basis: documented
+  source: CAP-ANN
+- id: UI-ANN-23
+  area: ANN
+  kind: style
+  statement: >-
+    Fill of a resting highlight in the page text, inferred from the swatch value of UI-ANN-12.
+    The resting state is not itself recorded as a measured value.
+  basis: unverified
+  source: CAP-NAVIGATOR
+  value: "#fae698"
+  unit: hex-rgb
+  tolerance: 4
+  options:
+    - Use the swatch value for the resting highlight fill.
+    - Use a slightly paler fill than the swatch and keep the edited state at UI-ANN-13.
+  note: >-
+    A sample of the resting highlight on CAP-NAVIGATOR agrees with the swatch. A thin line runs
+    along its lower edge; draw our own line style.
+
+# ------------------------------------------------------------------ ELM
+- id: UI-ELM-01
+  area: ELM
+  kind: control
+  label: Option eliminator
+  statement: >-
+    A toggle at the right end of the question bar that turns eliminator mode on and off; its
+    icon is our own design and stands for crossing out answers. Geometry belongs to the shell
+    spec.
+  states:
+    - name: mode-off
+      appearance: Inactive; no per-choice controls shown.
+      basis: documented
+    - name: mode-on
+      appearance: Active; each choice shows its per-choice control (UI-ELM-02).
+      basis: documented
+  activation: Switches eliminator mode on or off.
+  shortcut:
+    windows: Ctrl+Alt+O
+    mac: Cmd+Ctrl+O
+  basis: documented
+  source: DOC-TOOLS
+  own_design: true
+  note: >-
+    The shortcuts for eliminating choices are UI-KEY-09. Persistence of the mode is UI-ELM-06;
+    persistence of eliminations is UI-ELM-07.
+- id: UI-ELM-02
+  area: ELM
+  kind: behaviour
+  statement: >-
+    With the mode on, each choice shows a small control of our own design outside the right
+    edge of its box. Activating it eliminates that choice.
+  basis: documented
+  source: CAP-RED
+  own_design: true
+- id: UI-ELM-03
+  area: ELM
+  kind: control
+  label: Undo
+  statement: >-
+    An eliminated choice shows its box border, letter badge and text in light grey and a thin
+    dark line through the middle of the row, and its right-hand control becomes a text button.
+  states:
+    - name: eliminated
+      appearance: Light grey border, badge and text; thin dark line across the row; control reads Undo.
+      basis: documented
+    - name: restored
+      appearance: Normal colours; the per-choice control returns.
+      basis: documented
+  activation: Restores the eliminated choice.
+  basis: documented
+  source: CAP-RED
+- id: UI-ELM-04
+  area: ELM
+  kind: behaviour
+  statement: Eliminating or restoring a choice does not select or deselect any answer by itself.
+  basis: unverified
+  source: CAP-RED
+  options:
+    - Eliminating or restoring never changes the selected answer.
+    - Eliminating the selected choice clears the selection (see UI-ELM-05).
+  note: >-
+    The capture shows the eliminated appearance but not the transition, so the effect on the
+    selection is not confirmed.
+- id: UI-ELM-05
+  area: ELM
+  kind: behaviour
+  statement: >-
+    Behaviour when the student chooses an eliminated option, or eliminates the option that is
+    currently selected, is not documented.
+  basis: unknown
+  options:
+    - Choosing an eliminated option restores it and selects it; eliminating the selected option clears the answer.
+    - Eliminated options cannot be chosen until restored.
+  note: Decision in A1.9.
+- id: UI-ELM-06
+  area: ELM
+  kind: behaviour
+  statement: >-
+    Whether eliminator mode itself survives moving to another question is not recorded; it is
+    unknown.
+  basis: unknown
+  options:
+    - The mode is a global toggle that persists across questions.
+    - The mode resets to off on each question.
+  note: Decision in A1.9.
+- id: UI-ELM-07
+  area: ELM
+  kind: behaviour
+  statement: >-
+    Eliminations are probably kept per question and survive navigating away and back within the
+    section; they are cleared when the section ends.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Kept per question until the section ends.
+    - Kept per question for the whole attempt.
+  note: Estimated, not documented.
+
+# ------------------------------------------------------------------ MRK
+- id: UI-MRK-01
+  area: MRK
+  kind: control
+  label: Mark for Review
+  statement: >-
+    A toggle with a text label at the left of the question bar. Its icon is our own design and
+    stands for marking a question to come back to. Geometry belongs to the shell spec.
+  states:
+    - name: unmarked
+      appearance: Icon in neutral dark ink; label in regular weight.
+      basis: documented
+    - name: marked
+      appearance: Icon in red (UI-MRK-02); label in bold.
+      basis: documented
+  activation: Toggles the mark on the current question; no confirmation.
+  shortcut:
+    windows: Ctrl+Alt+V
+    mac: Cmd+Shift+V
+  basis: documented
+  source: DOC-TOOLS
+  own_design: true
+  note: >-
+    Windows also accepts Alt+P (UI-KEY-06). The mark is shown in the question menu and on the
+    review page. Persistence across sections is UI-MRK-05.
+- id: UI-MRK-02
+  area: MRK
+  kind: style
+  statement: Colour of the marker icon in its marked state, most frequent red pixel on the practice-guide capture.
+  basis: measured
+  source: CAP-RED
+  viewport: reference_viewport
+  value: "#ab2335"
+  unit: hex-rgb
+  tolerance: 6
+  note: >-
+    Sampled on CAP-RED (691 by 268), not on the 1920 by 1080 frame. Other captures of the same
+    state sample slightly lighter reds because of anti-aliasing.
+- id: UI-MRK-03
+  area: MRK
+  kind: behaviour
+  statement: Marking is a pure toggle with no confirmation, and it is independent of whether the question is answered.
+  basis: documented
+  source: DOC-TOOLS
+- id: UI-MRK-04
+  area: MRK
+  kind: behaviour
+  statement: Section II marking of the single question or its parts is not recorded.
+  basis: unknown
+  options:
+    - No mark control in Section II.
+    - One mark control for the whole Section II question.
+  note: Decision in A1.9.
+- id: UI-MRK-05
+  area: MRK
+  kind: behaviour
+  statement: >-
+    A mark persists for its question across navigation within its section and does not carry
+    into the next section.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Marks last for the section and are cleared when the next section opens.
+    - Marks last for the whole attempt.
+  note: The rule for the next section is third-party reporting.
+
+# ------------------------------------------------------------------ LNR
+- id: UI-LNR-01
+  area: LNR
+  kind: control
+  label: Line Reader
+  statement: >-
+    An on/off aid for focusing while reading. The captured header shows no button for it; it
+    is reached from the keyboard, and its menu placement is not captured.
+  states:
+    - name: 'off'
+      appearance: No focus aid shown.
+      basis: documented
+    - name: 'on'
+      appearance: Focus aid shown over the content; appearance not recorded (UI-LNR-03).
+      basis: unknown
+  activation: Turns the focus aid on or off.
+  shortcut:
+    windows: Ctrl+L
+    mac: Cmd+L
+  basis: documented
+  source: DOC-SHORTCUTS
+  note: It is a view aid with no stored data.
+- id: UI-LNR-02
+  area: LNR
+  kind: behaviour
+  statement: The tool's purpose is to help the student keep focus while reading test content.
+  basis: documented
+  source: DOC-TOOLS
+- id: UI-LNR-03
+  area: LNR
+  kind: style
+  statement: >-
+    Mask appearance, mask height, and whether it applies to Section II sources are not
+    documented.
+  basis: unknown
+  options:
+    - A translucent dark mask with a clear slot about one text line tall.
+    - A mask that dims all lines except three.
+  note: Decision in A1.9.
+- id: UI-LNR-04
+  area: LNR
+  kind: behaviour
+  statement: >-
+    The focus aid probably emphasises the content line near the pointer and can be moved with
+    the arrow keys.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - The aid follows the pointer and the arrow keys also move it.
+    - The aid follows the pointer only.
+    - The aid moves with the arrow keys only.
+  note: Pointer tracking is not documented.
+
+# ------------------------------------------------------------------ ZM
+- id: UI-ZM-01
+  area: ZM
+  kind: behaviour
+  statement: >-
+    Zoom is by keyboard on laptops and by pinch on tablets. Functions: zoom in, zoom out, reset
+    to 100 percent.
+  shortcut:
+    windows: Ctrl+Plus / Ctrl+Minus / Ctrl+0
+    mac: Cmd+Plus / Cmd+Minus / Cmd+0
+  basis: documented
+  source: DOC-TOOLS
+- id: UI-ZM-02
+  area: ZM
+  kind: behaviour
+  statement: Zoom limits, step size, and whether the header and footer scale with the content are not documented.
+  basis: unknown
+  options:
+    - The whole window scales like browser zoom, steps of 10 percent, range 50 to 200 percent.
+    - Only the content area scales.
+  note: Decision in A1.9.
+- id: UI-ZM-03
+  area: ZM
+  kind: behaviour
+  statement: >-
+    Whether the zoom level survives question changes and section changes is a practice
+    decision, not a recorded reference fact.
+  basis: unknown
+  own_design: true
+  options:
+    - The zoom level is a window setting that persists across questions and sections of the attempt.
+    - The zoom level resets to 100 percent when a section starts.
+  note: Own decision, to be made in A1.9; the reference does not state it.
+
+# ------------------------------------------------------------------ MORE
+- id: UI-MORE-01
+  area: MORE
+  kind: control
+  label: More
+  statement: >-
+    Header tool button at the right end of the header, with an icon of our own design above its
+    label. Geometry belongs to the shell spec (UI-HEAD-10).
+  states:
+    - name: closed
+      appearance: Icon and label in the primary near-black.
+      basis: documented
+    - name: open
+      appearance: A 2 px dark underline bar sits under the label while the panel is open.
+      basis: documented
+  activation: >-
+    Opens the dropdown panel under the button; the panel closes after an entry is chosen or
+    when focus leaves it.
+  basis: documented
+  source: CAP-MORE
+  own_design: true
+  note: Shortcuts that reach its entries are in UI-KEY-13.
+- id: UI-MORE-02
+  area: MORE
+  kind: layout
+  statement: >-
+    Entries from top to bottom: Help, Shortcuts, Assistive Technology, Unscheduled Break, Exit
+    the Exam. Each row has an icon of our own design at the left, standing for its function,
+    and a label.
+  basis: measured
+  source: CAP-MORE
+  viewport: reference_viewport
+  value: 5
+  unit: count
+  tolerance: 0
+  own_design: true
+  note: The value counts the reference rows. Our own set of rows is settled by UI-MORE-08.
+- id: UI-MORE-03
+  area: MORE
+  kind: layout
+  statement: >-
+    The panel opens directly below the More control, aligned to the right edge of the window,
+    with a soft shadow and no visible border. The More control gets an active underline bar.
+  basis: documented
+  source: CAP-MORE
+- id: UI-MORE-04
+  area: MORE
+  kind: layout
+  statement: Row height of the More menu.
+  basis: measured
+  source: CAP-MORE
+  viewport: reference_viewport
+  value: 56
+  unit: px
+  tolerance: 2
+- id: UI-MORE-05
+  area: MORE
+  kind: style
+  statement: Hovered row fill; the hovered label is also underlined.
+  basis: measured
+  source: CAP-MORE
+  viewport: reference_viewport
+  value: "#eeeeee"
+  unit: hex-rgb
+  tolerance: 3
+- id: UI-MORE-06
+  area: MORE
+  kind: behaviour
+  statement: Help opens an in-app help view with our own text; layout is our design.
+  basis: documented
+  source: DOC-TOOLS
+  own_design: true
+  note: The reference help layout is not recorded.
+- id: UI-MORE-07
+  area: MORE
+  kind: behaviour
+  statement: >-
+    Shortcuts opens a list of the shortcuts for the operating system in use, including the
+    response-editor shortcuts at the end. Our list is the table in the spec file.
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-MORE-08
+  area: MORE
+  kind: control
+  label: Assistive Technology
+  statement: >-
+    The reference lists an Assistive Technology entry for accommodations. Whether our app
+    keeps the row is not decided: it builds no accommodation features.
+  states:
+    - name: present
+      appearance: Row in the reference menu between Shortcuts and Unscheduled Break.
+      basis: documented
+    - name: in-our-app
+      appearance: Omitted, shown as a stub or shown disabled; not decided.
+      basis: unknown
+  activation: Reference opens the accommodation tools; ours is not decided.
+  basis: unknown
+  source: CAP-MORE
+  options:
+    - Omit the row; the menu then has four rows.
+    - Keep the row as a stub that opens a short own-text notice saying no accommodation features are built.
+    - Keep the row disabled.
+  note: Decision in A1.9, which may reinstate the row.
+- id: UI-MORE-09
+  area: MORE
+  kind: behaviour
+  statement: >-
+    The reference shows a Reference or Calculator control beside More only on subjects that
+    need one; none is known for this subject.
+  basis: unknown
+  options:
+    - Show neither.
+  note: Decision in A1.9.
+
+# ------------------------------------------------------------------ UBK
+- id: UI-UBK-01
+  area: UBK
+  kind: control
+  label: Unscheduled Break
+  statement: >-
+    Fourth row of the More menu. It is available in the question and review states and never
+    from the scheduled break.
+  states:
+    - name: available
+      appearance: Menu row like the others; label underlined while hovered.
+      basis: documented
+  activation: Opens the confirmation dialog of step one (UI-UBK-02).
+  basis: documented
+  source: CAP-MORE
+  own_design: true
+  note: No keyboard shortcut is documented for it.
+- id: UI-UBK-02
+  area: UBK
+  kind: text
+  statement: >-
+    Step one is a confirmation dialog (UI-DLG pattern). Its title warns that testing time will
+    be lost; one checkbox sentence carries the student's acknowledgment; a short line tells
+    laptop users not to close the device.
+  basis: documented
+  source: CAP-UBM
+  own_design: true
+  note: Write our own title, checkbox sentence and device line. Its buttons are UI-UBK-13 and UI-UBK-14.
+- id: UI-UBK-03
+  area: UBK
+  kind: style
+  statement: Step two is a full-bleed screen with a dark background.
+  basis: measured
+  source: CAP-UBS
+  viewport: reference_viewport
+  value: "#1c1c1c"
+  unit: hex-rgb
+  tolerance: 3
+- id: UI-UBK-04
+  area: UBK
+  kind: layout
+  statement: >-
+    Left group: a one-pixel white-outlined box holding a short caption, in our own words, that
+    names the time remaining in the section, above a very large live countdown of the section
+    clock.
+  basis: documented
+  source: CAP-UBS
+  own_design: true
+  note: >-
+    The caption is not an operable control. The reference caption names the wrong unit, a
+    carry-over from another exam; ours names the section.
+- id: UI-UBK-05
+  area: UBK
+  kind: layout
+  statement: Outer size of the countdown box.
+  basis: measured
+  source: CAP-UBS
+  viewport: reference_viewport
+  value: [274, 143]
+  unit: px-wh
+  tolerance: 3
+- id: UI-UBK-06
+  area: UBK
+  kind: layout
+  statement: Left edge of the countdown box as a share of viewport width.
+  basis: measured
+  source: CAP-UBS
+  viewport: reference_viewport
+  value: 18
+  unit: percent
+  tolerance: 1
+- id: UI-UBK-07
+  area: UBK
+  kind: text
+  statement: >-
+    Right group: a heading, two bullet points (do not close a laptop; the next stage follows
+    if time ends during the break), then a yellow pill that resumes testing (UI-UBK-08).
+  basis: documented
+  source: CAP-UBS
+  value: 2
+  unit: count
+  tolerance: 0
+  own_design: true
+  note: Write our own heading and bullets. The value counts the bullets.
+- id: UI-UBK-08
+  area: UBK
+  kind: control
+  label: Resume Testing
+  statement: Size of the resume pill on the unscheduled-break screen; its fill is UI-UBK-12.
+  states:
+    - name: default
+      appearance: Yellow pill with a dark bold label, below the bullets.
+      basis: measured
+  activation: Returns to the same question and the same position; the section clock has run throughout.
+  basis: measured
+  source: CAP-UBS
+  viewport: reference_viewport
+  value: [146, 44]
+  unit: px-wh
+  tolerance: 3
+- id: UI-UBK-09
+  area: UBK
+  kind: behaviour
+  statement: The section clock keeps running throughout; the break gives no extra time.
+  basis: documented
+  source: DOC-TIMING
+- id: UI-UBK-10
+  area: UBK
+  kind: behaviour
+  statement: See UI-FLOW-21 for what happens when the section clock reaches zero on this screen.
+  basis: documented
+  source: CAP-UBS
+- id: UI-UBK-11
+  area: UBK
+  kind: behaviour
+  statement: >-
+    Availability of the tool in Section II, and whether the same screen is used there, is not
+    documented.
+  basis: unknown
+  options:
+    - Available in both sections with the same screen.
+    - Section I only.
+  note: Decision in A1.9.
+- id: UI-UBK-12
+  area: UBK
+  kind: style
+  statement: Fill of the resume pill on the unscheduled-break screen.
+  basis: measured
+  source: CAP-UBS
+  viewport: reference_viewport
+  value: "#ffd832"
+  unit: hex-rgb
+  tolerance: 3
+- id: UI-UBK-13
+  area: UBK
+  kind: control
+  label: Cancel
+  statement: Secondary pill on the left of the button row of the step-one dialog.
+  states:
+    - name: default
+      appearance: White fill, thin dark outline, bold label.
+      basis: documented
+  activation: Closes the dialog and returns to the same question.
+  basis: documented
+  source: CAP-UBM
+- id: UI-UBK-14
+  area: UBK
+  kind: control
+  label: Take Unscheduled Break
+  statement: Primary pill on the right of the button row of the step-one dialog.
+  states:
+    - name: disabled
+      appearance: Light grey fill, grey text, until the acknowledgment box is checked.
+      basis: documented
+    - name: enabled
+      appearance: Active primary pill once the box is checked.
+      basis: documented
+  activation: Opens the unscheduled-break screen of step two.
+  basis: documented
+  source: CAP-UBM
+
+# ------------------------------------------------------------------ EXT
+- id: UI-EXT-01
+  area: EXT
+  kind: control
+  label: Exit the Exam
+  statement: Last row of the More menu.
+  states:
+    - name: available
+      appearance: Menu row like the others, with an icon of our own design standing for leaving.
+      basis: documented
+  activation: >-
+    Starts the exit; a confirmation follows in our design (UI-EXT-02). The section clock keeps
+    running.
+  basis: documented
+  source: CAP-MORE
+  own_design: true
+  note: >-
+    Available at all times in S3, S4, S8 and S9. No keyboard shortcut is documented for it.
+- id: UI-EXT-02
+  area: EXT
+  kind: behaviour
+  statement: Whether a confirmation dialog follows, and what the student sees after exiting, are not documented.
+  basis: unknown
+  options:
+    - Confirmation dialog, then our home screen; the attempt can be resumed and its clock continues.
+    - Confirmation dialog, then the attempt is abandoned and recorded as incomplete.
+  note: Decision in A1.9. UI-EXT-04 applies if the first option is chosen.
+- id: UI-EXT-03
+  area: EXT
+  kind: behaviour
+  statement: >-
+    Answers entered are saved on the device as the student works. Our app also keeps marks,
+    eliminations and annotations with the attempt.
+  basis: documented
+  source: DOC-PROCTOR
+  own_design: true
+  note: The saving of answers is documented; keeping the other items is our requirement.
+- id: UI-EXT-04
+  area: EXT
+  kind: behaviour
+  statement: >-
+    Resuming an attempt after an exit works from stored times, in this order. First, the
+    stored deadline of the section that was running is compared with the current time; if it
+    has passed, its time-out applies at once (Section I to the break stage, Section II to the
+    completion screen). Second, the break is computed from the stored Section I end time plus
+    10 minutes: if the break is still running the break screen shows the time left; if the
+    break has already passed the break screen shows 0:00 with the resume control, and Section
+    II still starts only when the student activates a control.
+  basis: documented
+  source: DOC-TIMING
+  own_design: true
+  note: >-
+    Own requirement derived from the documented fixed end time (UI-TIMER-21). The Section I
+    end time is its deadline, or the moment the early-end dialog was confirmed. Recovery steps
+    are proctor-led in the reference.
+
+# ------------------------------------------------------------------ KEY
+- id: UI-KEY-01
+  area: KEY
+  kind: behaviour
+  statement: Back and next question.
+  shortcut:
+    windows: Ctrl+Alt+B / Ctrl+Alt+X
+    mac: Cmd+Ctrl+B / Cmd+Ctrl+X
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-02
+  area: KEY
+  kind: behaviour
+  statement: Move focus between page regions (header, content, footer) forward and back.
+  shortcut:
+    windows: F6 / Shift+F6
+    mac: F6 / Shift+F6
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-03
+  area: KEY
+  kind: behaviour
+  statement: Open or close the question menu.
+  shortcut:
+    windows: Ctrl+Alt+G
+    mac: Cmd+Ctrl+G
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-04
+  area: KEY
+  kind: behaviour
+  statement: Open or close the directions panel.
+  shortcut:
+    windows: Ctrl+Alt+Shift+D
+    mac: Cmd+Ctrl+Shift+D
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-05
+  area: KEY
+  kind: behaviour
+  statement: >-
+    Hide or show the timer, or close the five-minute alert; an open alert is closed first
+    (UI-TIMER-22).
+  shortcut:
+    windows: Ctrl+Alt+T
+    mac: Cmd+Opt+T
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-06
+  area: KEY
+  kind: behaviour
+  statement: Toggle mark for review.
+  shortcut:
+    windows: Ctrl+Alt+V (also Alt+P)
+    mac: Cmd+Shift+V
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-07
+  area: KEY
+  kind: behaviour
+  statement: Annotate (open the annotation sheet for the current selection).
+  shortcut:
+    windows: Ctrl+H
+    mac: Ctrl+H
+  basis: documented
+  source: DOC-SHORTCUTS
+  note: The published list is inconsistent about this tool; confirm against the shortcut list in a real capture.
+- id: UI-KEY-08
+  area: KEY
+  kind: behaviour
+  statement: Toggle option eliminator mode.
+  shortcut:
+    windows: Ctrl+Alt+O
+    mac: Cmd+Ctrl+O
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-09
+  area: KEY
+  kind: behaviour
+  statement: Eliminate or restore choices A to E, one key per choice (digits 1 to 5).
+  shortcut:
+    windows: Ctrl+Alt+1 to 5
+    mac: Cmd+Opt+1 to 5
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-10
+  area: KEY
+  kind: behaviour
+  statement: Select or deselect choices A to E, one key per choice (digits 1 to 5).
+  shortcut:
+    windows: Ctrl+Shift+1 to 5
+    mac: Cmd+Ctrl+1 to 5
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-11
+  area: KEY
+  kind: behaviour
+  statement: Toggle the line reader.
+  shortcut:
+    windows: Ctrl+L
+    mac: Cmd+L
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-12
+  area: KEY
+  kind: behaviour
+  statement: Zoom in, zoom out, reset zoom.
+  shortcut:
+    windows: Ctrl+Plus / Ctrl+Minus / Ctrl+0
+    mac: Cmd+Plus / Cmd+Minus / Cmd+0
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-13
+  area: KEY
+  kind: behaviour
+  statement: Open the shortcut list; open help.
+  shortcut:
+    windows: F1 / Ctrl+Alt+H
+    mac: F1 / Cmd+Ctrl+H
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-14
+  area: KEY
+  kind: behaviour
+  statement: Response editor text style (bold, italic, underline).
+  shortcut:
+    windows: Ctrl+B / Ctrl+I / Ctrl+U
+    mac: Cmd+B / Cmd+I / Cmd+U
+  basis: documented
+  source: DOC-SHORTCUTS
+  note: The Mac forms are the Command equivalents.
+- id: UI-KEY-15
+  area: KEY
+  kind: behaviour
+  statement: Response editor superscript and subscript.
+  shortcut:
+    windows: Ctrl+Shift+Plus / Ctrl+Shift+Minus
+    mac: Cmd+Shift+Plus / Cmd+Shift+Minus
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-16
+  area: KEY
+  kind: behaviour
+  statement: Response editor undo and redo.
+  shortcut:
+    windows: Ctrl+Z / Ctrl+Y
+    mac: Cmd+Z / Cmd+Shift+Z
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-17
+  area: KEY
+  kind: behaviour
+  statement: Response editor insert symbols (opens the special-character picker).
+  shortcut:
+    windows: Ctrl+Shift+Slash
+    mac: Cmd+Shift+Slash
+  basis: unverified
+  source: DOC-SHORTCUTS
+  options:
+    - Windows Ctrl+Shift+Slash and Mac Cmd+Shift+Slash, as listed here.
+    - Windows as listed here and a Mac form chosen in A1.9.
+  note: >-
+    The published list gives the Windows form; the Mac form is assumed to be the Command
+    equivalent and is not confirmed.
+- id: UI-KEY-18
+  area: KEY
+  kind: behaviour
+  statement: Move focus to the response editor toolbar.
+  shortcut:
+    windows: Alt+F10
+    mac: Opt+F10
+  basis: documented
+  source: DOC-SHORTCUTS
+- id: UI-KEY-19
+  area: KEY
+  kind: behaviour
+  statement: >-
+    Shortcuts that a browser or operating system reserves cannot be assumed to reach the
+    app; our app needs a documented fallback binding for each of them.
+  basis: unknown
+  own_design: true
+  options:
+    - Keep the table keys and add a second, browser-safe binding for each reserved one.
+    - Rebind only the reserved ones.
+  note: >-
+    Own requirement for a browser-hosted app; the reference is a native shell and does not
+    face this. Decision in A1.9.
+- id: UI-KEY-20
+  area: KEY
+  kind: behaviour
+  statement: Pause timer is listed in the reference for accommodations only; our app builds no binding.
+  shortcut:
+    windows: Ctrl+Alt+P
+    mac: Cmd+Opt+P
+  basis: documented
+  source: DOC-SHORTCUTS
+
+# ------------------------------------------------------------------ FRQ
+- id: UI-FRQ-01
+  area: FRQ
+  kind: behaviour
+  statement: >-
+    Section II is one multi-part constructed-response question answered by typing in the app.
+    There is no paper booklet. Scratch paper is outside the app.
+  basis: documented
+  source: DOC-EXAM
+- id: UI-FRQ-02
+  area: FRQ
+  kind: text
+  statement: >-
+    The question draws on several sources about one device: firewall rules, logs, a list of
+    files with permissions, and a device policy.
+  basis: documented
+  source: DOC-EXAM
+- id: UI-FRQ-03
+  area: FRQ
+  kind: behaviour
+  statement: >-
+    The response box starts empty, keeps what the student types without any save action, and
+    applies no automatic correction.
+  basis: documented
+  source: DOC-EDITOR
+  note: >-
+    Editor facts in UI-FRQ-03 to UI-FRQ-09 come from another subject's published guide for the
+    shared typed-response editor, not from a capture of this subject's screen.
+- id: UI-FRQ-04
+  area: FRQ
+  kind: layout
+  statement: >-
+    One row of formatting controls sits immediately above the response box. It offers twelve
+    functions: bold, italic, underline, special characters, cut, copy, paste, undo, redo,
+    superscript, subscript and indent.
+  basis: documented
+  source: DOC-EDITOR
+  value: 12
+  unit: count
+  tolerance: 0
+  own_design: true
+  note: >-
+    Editor facts come from another subject's guide for the shared editor. Icons are our own
+    design and stand for the function only.
+- id: UI-FRQ-05
+  area: FRQ
+  kind: layout
+  statement: >-
+    Left to right the row is in the order listed in UI-FRQ-04: bold, italic, underline,
+    special characters, cut, copy, paste, undo, redo, superscript, subscript, indent.
+  basis: documented
+  source: CAP-EDITOR
+  own_design: true
+  note: >-
+    Order read from the editor capture in another subject's published guide for the shared
+    editor.
+- id: UI-FRQ-06
+  area: FRQ
+  kind: text
+  statement: >-
+    A small grey caption, right-aligned above the row of controls, tells the student that the
+    response saves automatically. Write our own sentence; its function is to reassure the
+    student.
+  basis: documented
+  source: CAP-EDITOR
+  own_design: true
+  note: Editor facts come from another subject's guide for the shared editor.
+- id: UI-FRQ-07
+  area: FRQ
+  kind: layout
+  statement: The response area is a plain white box with a thin border, below the row of controls.
+  basis: documented
+  source: CAP-EDITOR
+  note: Editor facts come from another subject's guide for the shared editor.
+- id: UI-FRQ-08
+  area: FRQ
+  kind: behaviour
+  statement: >-
+    The special-characters function opens a popover with a category dropdown (all, common,
+    currency, Greek, Latin, mathematical, text, and possibly more), a grid of glyphs, and a
+    footer naming the pointed-at glyph with its code point. Choosing a glyph inserts it at the
+    caret.
+  basis: documented
+  source: CAP-EDITOR
+  note: >-
+    Editor facts come from another subject's guide for the shared editor. The close method and
+    size of the popover are not recorded; they are our design.
+- id: UI-FRQ-09
+  area: FRQ
+  kind: style
+  statement: The special-characters control is highlighted while its popover is open.
+  basis: documented
+  source: CAP-EDITOR
+  note: Editor facts come from another subject's guide for the shared editor.
+- id: UI-FRQ-10
+  area: FRQ
+  kind: behaviour
+  statement: There is no documented word or character count; our app shows none.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Show no count.
+    - Show a plain word count below the response box.
+- id: UI-FRQ-11
+  area: FRQ
+  kind: behaviour
+  statement: Spell-check in the reference editor is not documented; our app turns browser spell-check off.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Turn browser spell-check off in the response box.
+    - Leave the browser default.
+- id: UI-FRQ-12
+  area: FRQ
+  kind: layout
+  statement: >-
+    Arrangement of the sources and the response box or boxes on screen is not documented
+    anywhere.
+  basis: unknown
+  options:
+    - Split view with the sources on the left and the prompt and response box or boxes on the right.
+    - A single scrolling column with sources first, then prompt and response boxes.
+    - Top-level tabs, one for the sources and one for the prompt and responses.
+  note: Decision in A1.9.
+- id: UI-FRQ-13
+  area: FRQ
+  kind: behaviour
+  statement: How the sources are navigated is not documented.
+  basis: unknown
+  options:
+    - One tab per source plus an all-sources scroll view.
+    - One scrolling list of all sources.
+    - An accordion with one open source.
+  note: Decision in A1.9.
+- id: UI-FRQ-14
+  area: FRQ
+  kind: layout
+  statement: Whether each lettered part has its own response box or the whole question has one is not documented.
+  basis: unknown
+  options:
+    - One box per lettered part, labelled with its part letter.
+    - One box for the whole question.
+    - One box per part plus a free scratch area.
+  note: Decision in A1.9.
+- id: UI-FRQ-15
+  area: FRQ
+  kind: behaviour
+  statement: >-
+    Whether annotate and the line reader work on Section II sources and prompts is not
+    documented.
+  basis: unknown
+  options:
+    - Both work on sources and prompt text, not in response boxes.
+    - Only annotate works.
+    - Neither works in Section II.
+  note: Decision in A1.9.
+- id: UI-FRQ-16
+  area: FRQ
+  kind: layout
+  statement: >-
+    Divider behaviour between sources and responses (fixed or draggable, ratio, range,
+    independent scrolling) is not documented.
+  basis: unknown
+  options:
+    - Draggable, equal start, 30 to 70 percent, each pane scrolls on its own.
+    - Fixed equal split.
+  note: Decision in A1.9.
+- id: UI-FRQ-17
+  area: FRQ
+  kind: style
+  statement: >-
+    How table sources and log text render (plain tables, monospace blocks, visible line
+    numbers) is not documented.
+  basis: unknown
+  options:
+    - Real tables, logs in monospace with row numbers always visible.
+    - Preformatted text for everything.
+  note: Decision in A1.9.
+- id: UI-FRQ-18
+  area: FRQ
+  kind: behaviour
+  statement: Whether a reference sheet or calculator exists for this subject is not documented; none is shown.
+  basis: unknown
+  options:
+    - Show neither.
+  note: Decision in A1.9.
+- id: UI-FRQ-19
+  area: FRQ
+  kind: behaviour
+  statement: Autosave timing (per keystroke or interval) and any save indicator beyond the caption are not documented.
+  basis: unknown
+  options:
+    - Save after a pause of about one second in typing and on blur.
+    - Save on every change.
+  note: Decision in A1.9.
+- id: UI-FRQ-20
+  area: FRQ
+  kind: behaviour
+  statement: >-
+    Section II editor must support the question's code-like answers, so a monospace option in
+    the editor is undecided.
+  basis: unknown
+  options:
+    - Single proportional face; students type commands inline.
+    - A code-style toggle in the toolbar (an extra function beyond the twelve).
+  note: Decision in A1.9.
+
+# ------------------------------------------------------------------ DEV
+- id: UI-DEV-01
+  area: DEV
+  kind: behaviour
+  statement: >-
+    Deviation: our break screen offers a skip control that starts Section II immediately. The
+    reference app has no such control for standard-timing students.
+  basis: documented
+  source: RULING-R17
+  label: Skip Break
+  own_design: true
+  note: Own requirement under ruling R17 and user constraint 8. Behaviour is UI-BRK-07 and UI-BRK-08.
+- id: UI-DEV-02
+  area: DEV
+  kind: behaviour
+  statement: >-
+    Deviation: in practice mode a section can be ended early, only through the confirmation
+    dialog of UI-DLG-09 and only from these places: the Section I review page (S4), the
+    Section II review page (S9) when one exists, or the Section II working view (S8) when it
+    does not. Standard timing in the reference never allows this.
+  basis: documented
+  source: RULING-R10
+  own_design: true
+  note: Own requirement under ruling R10. UI-FLOW-15 and states S5, S8 and S9 state the same places.
+- id: UI-DEV-03
+  area: DEV
+  kind: behaviour
+  statement: >-
+    Deviation: our app has no check-in, room-code or start-code step. Only our own home (S0)
+    and setup (S1) screens exist.
+  basis: documented
+  source: RULING-R11
+  own_design: true
+  note: Own requirement under ruling R11.
+
+# ------------------------------------------------------------------ UNK
+- id: UI-UNK-01
+  area: UNK
+  kind: text
+  statement: >-
+    Exact section title strings in the header (Section I, Section I part, or longer) are not
+    documented for this subject. The captures show only Section I.
+  basis: unknown
+  options:
+    - Section I and Section II.
+    - Section I, Multiple Choice and Section II, Free Response.
+  note: Decision in A1.9.
+- id: UI-UNK-02
+  area: UNK
+  kind: text
+  statement: >-
+    Whether the preview or practice build of the reference differs from the live exam in
+    labels (for example the exit entry) is not recorded.
+  basis: unknown
+  options:
+    - Use the live-exam label Exit the Exam.
+  note: Decision in A1.9.
