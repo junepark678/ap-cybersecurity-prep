@@ -1,6 +1,12 @@
 name: App browser tests
 
 on:
+  workflow_dispatch:
+    inputs:
+      seed_failure:
+        description: 'Project name (chromium-http, chromium-file or webkit-http) in which to seed a failing test, to show the run fails'
+        required: false
+        default: ''
   pull_request:
   push:
     branches:
@@ -34,7 +40,9 @@ jobs:
       - name: Read Playwright version
         id: playwright
         working-directory: app
-        run: echo "version=$(node -p \"require('@playwright/test/package.json').version\")" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(node -p "require('@playwright/test/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/ms-playwright
@@ -42,38 +50,33 @@ jobs:
       - name: Install Chromium and WebKit
         working-directory: app
         run: pnpm exec playwright install --with-deps chromium webkit
-      - name: Run Chromium browser suite
+      # One invocation runs the three required projects of ADR 0002 section 7 (R20): chromium-http, chromium-file and
+      # webkit-http. Any failing test, in any project, fails the step and so the workflow. There is no Firefox project.
+      - name: Run browser tests
         working-directory: app
         env:
           CI: true
           APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
-        run: pnpm exec playwright test --project=chromium-1920 --project=chromium-1366 --project=chromium-1280 --project=chromium-file-1920 --project=chromium-file-1366 --project=chromium-file-1280
-      - name: Run required WebKit browser suite
-        id: webkit
-        working-directory: app
-        env:
-          CI: true
-          APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
-        run: pnpm exec playwright test --project=webkit-1920 --project=webkit-1366 --project=webkit-1280
+          APCY_E2E_SEED_FAILURE: ${{ inputs.seed_failure }}
+        run: pnpm exec playwright test
       - name: Build requirement coverage report
         if: always()
         working-directory: app
         env:
           APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
         run: node e2e/write-coverage.mjs
-      - name: Summarize browser job results
+      - name: Summarize browser results
         if: always()
+        working-directory: app
         env:
-          WEBKIT_OUTCOME: ${{ steps.webkit.outcome }}
-        run: |
-          echo "## App browser tests" >> "$GITHUB_STEP_SUMMARY"
-          echo "Chromium suite: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "WebKit browser suite: ${WEBKIT_OUTCOME:-not run} (required by R20)" >> "$GITHUB_STEP_SUMMARY"
+          APCY_E2E_OUT: ${{ runner.temp }}/apcy-e2e
+        run: node e2e/summarize.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: app-e2e-${{ github.sha }}
           path: |
             ${{ runner.temp }}/apcy-e2e/
+            !${{ runner.temp }}/apcy-e2e/file root/**
           if-no-files-found: warn
           retention-days: 14
