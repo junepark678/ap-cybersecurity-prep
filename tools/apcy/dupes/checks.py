@@ -12,6 +12,7 @@ from apcy.dupes.normalize import tokens
 
 REPORT_AT = 0.5
 FAIL_AT = 0.7
+GUIDE_FAIL_AT = 0.5
 FINGERPRINT_FAIL_AT = 3  # equal parts, out of four, within one LO
 LEAK_WINDOW = 6
 LEAK_MIN_CONTENT = 4
@@ -34,11 +35,18 @@ class Finding:
     options_equal: bool = False
     fingerprint_lo: str | None = None
     fingerprint_equal: list[str] = field(default_factory=list)
-    similar_by: str = "full"  # "full" or "body" (a shared stimulus is left out of the score)
+    similar_by: str = "full"  # full, body (shared context excluded), or prompt (no options)
+
+    @property
+    def is_guide_pair(self) -> bool:
+        return self.a.bank == "guide" or self.b.bank == "guide"
+
+    def threshold(self, fail_at: float) -> float:
+        return GUIDE_FAIL_AT if self.is_guide_pair else fail_at
 
     def failing(self, fail_at: float) -> list[str]:
         reasons = []
-        if self.score >= fail_at:
+        if self.score >= self.threshold(fail_at):
             reasons.append("similarity")
         if self.options_equal:
             reasons.append("options")
@@ -82,6 +90,27 @@ def _candidates(
     return pairs
 
 
+def _guide_matches(
+    questions: list[Unit], units: list[Unit], sets: dict[tuple[str, str], frozenset[str]]
+) -> list[Finding]:
+    """Score every question against both the full exam unit and its stem or prompt.
+
+    Options and shared context can dilute a copied question below the threshold.
+    """
+    matches = []
+    prompts = [(q, shingles(q.body_words())) for q in questions]
+    for exam in units:
+        if exam.bank != "exam":
+            continue
+        body = shingles([word for line in exam.body for word in tokens(line)])
+        full = sets[(exam.id, "full")]
+        for question, words in prompts:
+            score, mode = max((jaccard(words, body), "prompt"), (jaccard(words, full), "full"))
+            if score >= GUIDE_FAIL_AT:
+                matches.append(Finding(question, exam, score, similar_by=mode))
+    return matches
+
+
 def compare(
     units: list[Unit],
     report_at: float = REPORT_AT,
@@ -92,8 +121,10 @@ def compare(
 
     Sorted by score, highest first. A pair in one group (items of one set, parts of one FRQ) is
     scored without the stimulus or sources they share by construction. With `cross_bank`, only
-    pairs of one drill unit and one exam unit are compared.
+    drill/exam and guide/exam pairs are compared. Guide questions have a fixed threshold.
     """
+    questions = [u for u in units if u.bank == "guide"]
+    units = [u for u in units if u.bank != "guide"]
     sets: dict[tuple[str, str], frozenset[str]] = {}
     for unit in units:
         body_words = unit.body_words()
@@ -149,7 +180,10 @@ def compare(
     for (i, j), finding in found.items():
         if finding.score == 0.0:
             finding.score, finding.similar_by = _score(units[i], units[j], sets)
-    return sorted(found.values(), key=lambda f: (-f.score, f.a.id, f.b.id))
+    findings = list(found.values())
+    if questions and cross_bank:
+        findings.extend(_guide_matches(questions, units, sets))
+    return sorted(findings, key=lambda f: (-f.score, f.a.id, f.b.id))
 
 
 # -- leak candidates ----------------------------------------------------------------------------

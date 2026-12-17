@@ -5,7 +5,8 @@ Owned by milestone A0.7. `apcy dupes` catches the same task reappearing with new
 ```sh
 uv run apcy dupes                 # exams/ (fixtures skipped) and study/drills/; registered in make check
 uv run apcy dupes exams/exam-1 exams/exam-2 --drills study/drills
-uv run apcy dupes --cross-bank    # drill units against exam units only
+uv run apcy dupes --cross-bank    # drills and guide questions against exams
+uv run apcy dupes --cross-bank --guides study/guides/unit-1.md exams/exam-1
 uv run apcy dupes --help
 ```
 
@@ -13,9 +14,36 @@ Exit status is 1 when a pair fails, a waiver is invalid or a record cannot be re
 
 ## What is compared
 
-A *unit* is a Section I item, or one FRQ part, named `<exam>-frq-<label>` with the label the exam itself uses (`apcy.validate.part_label`): `exam-1-frq-A`, `exam-1-frq-B.ii`. Records are found by shape (a mapping with `stem` and `options` is an item, one with `parts` and `sources` is an FRQ, one with `id`, `kind`, `title` and `blocks` is a stimulus), so exam packs and drill packs may be laid out differently. Without paths the tool reads `exams/`, skipping `exams/fixtures` (the fixtures are placeholder text that repeats on purpose), and `study/drills/`. Paths given on the command line replace `exams/`, are read in full (fixtures included) and drop the default drills directory; `--drills DIR` (repeatable) names drill banks. An item's own `bank` field overrides where it was found. Drill units are compared with exam units and with each other at the same thresholds; `--cross-bank` limits the comparison to drill-against-exam pairs.
+A *unit* is a Section I item, or one FRQ part, named `<exam>-frq-<label>` with the label the exam itself uses (`apcy.validate.part_label`): `exam-1-frq-A`, `exam-1-frq-B.ii`. Records are found by shape (a mapping with `stem` and `options` is an item, one with `parts` and `sources` is an FRQ, one with `id`, `kind`, `title` and `blocks` is a stimulus), so exam packs and drill packs may be laid out differently. Without paths the tool reads `exams/`, skipping `exams/fixtures` (the fixtures are placeholder text that repeats on purpose), and `study/drills/`. Paths given on the command line replace `exams/`, are read in full (fixtures included) and drop the default drills directory; `--drills DIR` (repeatable) names drill banks. An item's own `bank` field overrides where it was found. Drill units are compared with exam units and with each other at the same thresholds. With `--cross-bank`, each pair must have one exam unit and either a drill unit or a guide question.
 
 The text of an item is its stimulus resolved the way the package compiler does (`apcy.package.resolve_stimulus`: title and blocks, whether inline or referenced), its stem and its four options; the text of an FRQ part is the sources its `evidence_rows` cite plus its verb and prompt. Block text is read for every block type: paragraphs, list entries, code, log rows, table cells, figure alt text, message headers and bodies, excerpts.
+
+## Guide questions
+
+Run `uv run apcy dupes --cross-bank` for the guide check. This scans `study/guides/unit-*.md` even when you supply an exam path. To select guides, repeat `--guides PATH` for each file or directory. These paths replace the default. Each must exist and name a `unit-*.md` file or a directory with at least one such file directly inside it. Using `--guides` without `--cross-bank` exits 2. Plain `apcy dupes` and its existing `make check` invocation skip guides.
+
+For each topic, put **Check yourself** on its own line, followed by a blank line and a numbered Markdown list. Give each question its own list item. Keep the answers in a separate block after the list.
+
+```md
+**Check yourself**
+
+1. Which entries in the activity log show a failed attempt?
+2. Can you tell who made the attempt
+   from these entries alone?
+3. What other evidence would help?
+
+**Answers and feedback**
+
+1. Look for the entries marked “denied.”
+2. No. The log names the account.
+3. Compare the times with the device records.
+```
+
+The marker can also be a top-level Markdown heading such as `### Check yourself [coverage: LO-1.2.A]`. Matching ignores emphasis, case and a final colon. Only the immediately following ordered list supplies questions. Wrapped lines and inline code count as question text. Examples inside fences, other lists and the answer section are excluded. A guide with no marker, a marker missing its list or an empty question fails the check. This check does not enforce the number of questions per topic or assess the answers.
+
+For every question, the gate computes exact normalized word 5-gram Jaccard similarity against every exam unit twice, once with its full text and once with just the stem or FRQ verb and prompt. The higher score counts, so options and sources cannot hide a copied prompt. **A score of 0.50 or higher fails**, regardless of drill threshold flags or waivers. The command and report show the question count, exam unit count and number of pairs. Failures identify the guide file and line, exam unit ID and score. The report includes the exam file and a normalized diff for the scoring mode.
+
+A missing or empty default guide directory leaves drill checks unchanged. If questions exist and no exam items or FRQ parts load, the command exits 1. Supply a populated exam directory and check the comparison count. Explicit fixture runs can test the tooling but cannot establish coverage of the real exams.
 
 ## Normalization
 

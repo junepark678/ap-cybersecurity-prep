@@ -6,7 +6,7 @@ import difflib
 from dataclasses import dataclass, field
 
 from apcy.dupes.bank import Bank
-from apcy.dupes.checks import FINGERPRINT_FAIL_AT, Finding, Leak
+from apcy.dupes.checks import FINGERPRINT_FAIL_AT, GUIDE_FAIL_AT, Finding, Leak
 from apcy.dupes.waivers import Waiver
 
 DIFF_LIMIT = 40
@@ -33,7 +33,7 @@ def classify(findings: list[Finding], waivers: list[Waiver], fail_at: float) -> 
         pair = frozenset((finding.a.id, finding.b.id))
         if not reasons:
             outcome.reported.append(finding)
-        elif pair in by_pair:
+        elif pair in by_pair and not finding.is_guide_pair:
             outcome.waived.append((finding, reasons, by_pair[pair]))
             used.add(pair)
         else:
@@ -45,7 +45,8 @@ def classify(findings: list[Finding], waivers: list[Waiver], fail_at: float) -> 
 def describe(finding: Finding, reasons: list[str], fail_at: float) -> list[str]:
     lines = []
     if "similarity" in reasons:
-        lines.append(f"similarity {finding.score:.3f} (fails at {fail_at:.2f})")
+        threshold = finding.threshold(fail_at)
+        lines.append(f"similarity {finding.score:.3f} (fails at {threshold:.2f})")
     if "options" in reasons:
         lines.append("same option set after normalization and sorting")
     if "fingerprint" in reasons:
@@ -64,7 +65,10 @@ def summary_line(finding: Finding, reasons: list[str], fail_at: float) -> str:
 def _diff(finding: Finding) -> list[str]:
     a, b = finding.a, finding.b
     left, right = a.sections(), b.sections()
-    if finding.similar_by == "body":
+    if finding.similar_by == "prompt":
+        left = [f"prompt: {line}" for line in a.body]
+        right = [f"prompt: {line}" for line in b.body]
+    elif finding.similar_by == "body":
         left = [line for line in left if not line.startswith("stimulus: ")]
         right = [line for line in right if not line.startswith("stimulus: ")]
     lines = list(difflib.unified_diff(left, right, a.id, b.id, lineterm="", n=0))
@@ -101,6 +105,14 @@ def _more(count: int, what: str) -> list[str]:
     return [f"... and {count} more {what} not detailed here.", ""]
 
 
+def guide_summary(bank: Bank) -> str:
+    questions, exams = bank.guide_count, bank.exam_count
+    return (
+        f"Check yourself: guide questions={questions}, exam units={exams}, "
+        f"comparisons={questions * exams} (fails at {GUIDE_FAIL_AT:.2f})"
+    )
+
+
 def render_dupes(
     bank: Bank,
     outcome: Outcome,
@@ -109,7 +121,7 @@ def render_dupes(
     errors: list[str],
 ) -> str:
     items = sum(1 for u in bank.units if u.kind == "item")
-    parts = len(bank.units) - items
+    parts = sum(u.kind == "frq-part" for u in bank.units)
     drills = sum(1 for u in bank.units if u.bank == "drill")
     out = [
         "# Near-duplicate report",
@@ -128,6 +140,11 @@ def render_dupes(
         f"| reported pairs ({report_at:.2f} up to {fail_at:.2f}) | {len(outcome.reported)} |",
         "",
     ]
+    if bank.guide_count:
+        out += [
+            f"{guide_summary(bank)}. The higher of prompt-only and full-text similarity counts.",
+            "",
+        ]
     if errors:
         out += ["## Problems", ""] + [f"- {error}" for error in errors] + [""]
     out += ["## Failing pairs", ""]
