@@ -31,14 +31,23 @@ export function QuestionGrid({ cells, label, showCurrent, autoFocusCurrent = fal
   const [active, setActive] = useState(Math.max(0, current));
   const focusable = Math.min(active, cells.length - 1);
 
-  // When the grid scrolls (DEC-43: a capped popup), open it with the current question's row, marker included, in view.
+  // Keep the whole active row in view, including the marker and the outline outside the button.
   useLayoutEffect(() => {
     const box = grid.current;
-    const row = current < 0 ? null : box?.querySelector(`[data-index="${current}"]`)?.closest('[role="row"]');
-    if (!box || !row || box.scrollHeight <= box.clientHeight) return;
-    const [view, line] = [box.getBoundingClientRect(), row.getBoundingClientRect()];
-    if (line.bottom > view.bottom) box.scrollTop += line.bottom - view.bottom + Number.parseFloat(getComputedStyle(box).paddingBottom);
-  }, []);
+    const row = box?.querySelector(`[data-index="${focusable}"]`)?.closest('[role="row"]');
+    if (!box || !row) return undefined;
+    const reveal = () => {
+      if (box.scrollHeight <= box.clientHeight) return;
+      const [view, line] = [box.getBoundingClientRect(), row.getBoundingClientRect()];
+      const edge = view.bottom - Number.parseFloat(getComputedStyle(box).paddingBottom);
+      if (line.top < view.top) box.scrollTop -= Math.ceil(view.top - line.top);
+      else if (line.bottom > edge) box.scrollTop += Math.ceil(line.bottom - edge);
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [focusable]);
 
   function onKeyDown(event: KeyboardEvent) {
     const key = KEYS.find(name => isKey(event, name));

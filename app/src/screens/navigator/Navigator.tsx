@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { QuestionPackage } from '../../engine';
 import { IconButton, Pill, Popover } from '../../components';
+import { isKey } from '../../components/focus';
 import { useDispatch, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, NAVIGATOR_LEGEND } from './Legend';
@@ -25,7 +26,12 @@ export function useNavigatorState(available: boolean) {
 
 /** Swallows the click that ends a press already used to dismiss the popup, so it reaches nothing underneath (DEC-43). */
 function consumeNextClick() {
-  const swallow = (event: Event) => { event.preventDefault(); event.stopPropagation(); done(); };
+  const swallow = (event: MouseEvent) => {
+    done();
+    if (event.detail === 0) return; // keyboard or assistive activation
+    event.preventDefault();
+    event.stopPropagation();
+  };
   // A press that never becomes a click (a drag off the page) must not swallow the next real click.
   const done = () => { window.removeEventListener('click', swallow, true); window.removeEventListener('pointerdown', done, true); };
   window.addEventListener('click', swallow, true);
@@ -63,11 +69,20 @@ export function Navigator({ questions, onClose }: { questions: QuestionPackage; 
       if (!popup || popup.contains(event.target as Node)) return;
       event.preventDefault();
       event.stopPropagation();
-      consumeNextClick();
+      if (event.button === 0) consumeNextClick();
+      leave(true);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || !isKey(event, 'Escape') || document.querySelector('[aria-modal="true"]')) return;
+      event.preventDefault();
       leave(true);
     };
     window.addEventListener('pointerdown', press, true);
-    return () => window.removeEventListener('pointerdown', press, true);
+    window.addEventListener('keydown', escape);
+    return () => {
+      window.removeEventListener('pointerdown', press, true);
+      window.removeEventListener('keydown', escape);
+    };
   }, [leave]);
 
   if (!model) return null;

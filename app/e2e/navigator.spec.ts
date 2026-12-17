@@ -329,6 +329,34 @@ test('cell hover and press follow the state table', { tag: ['@DEC-11'] }, async 
   });
 });
 
+test('Escape still closes after Tab leaves the grid and middle dismissal preserves keyboard activation', async ({ page, appUrl }) => {
+  const u = await openSitting(page, appUrl, { index: 5 });
+  await openNavigator(page);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(u.back).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(u.dialog).toHaveCount(0);
+  await expect(u.pill).toBeFocused();
+  await openNavigator(page);
+  await page.mouse.click(5, 200, { button: 'middle' });
+  await expect(u.pill).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(u.dialog).toBeVisible();
+});
+
+test('resizing and arrow navigation keep the focused row and marker in view', async ({ page, appUrl }) => {
+  const u = await openSitting(page, appUrl, { index: 29 }, { width: 1280, height: 768 });
+  await openNavigator(page);
+  await page.keyboard.press('Control+End');
+  await expect(u.cell(60)).toBeFocused();
+  await page.setViewportSize({ width: 960, height: 540 });
+  await expect(u.cell(60)).toBeInViewport({ ratio: 1 });
+  for (let i = 0; i < 3; ++i) await page.keyboard.press('ArrowUp');
+  await expect(u.cell(30)).toBeFocused();
+  await expect(u.grid.locator('.QuestionGrid__here')).toBeInViewport({ ratio: 1 });
+});
+
 test('clicking cell 37 shows question 37 and closes; Close, Escape, the pill and an outside press close it', {
   tag: ['@UI-NAV-04', '@UI-NAV-07', '@UI-NAV-11', '@DEC-43', '@UI-FOOT-03'],
 }, async ({ page, appUrl, shot }) => {
