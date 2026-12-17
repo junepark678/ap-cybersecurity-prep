@@ -11,8 +11,9 @@ from apcy.yamlio import load_yaml
 LICENCES = "licence-cost"
 RESERVES = "detector-reserves"
 QUOTES = "console-budget"
+COVERAGE = "console-coverage"
 ORDERS = "unsent-orders"
-RECIPES = (LICENCES, RESERVES, QUOTES, ORDERS)
+RECIPES = (LICENCES, RESERVES, QUOTES, COVERAGE, ORDERS)
 
 
 def record(recipe):
@@ -77,6 +78,11 @@ def test_reject_extra_evidence_and_unreadable_distractors(recipe):
         (QUOTES, "$1,000", "$1,00"),
         (QUOTES, "once", "per computer"),
         (QUOTES, "one console", "separate consoles"),
+        (COVERAGE, "desks", "servers"),
+        (COVERAGE, "most computers", "fewest computers"),
+        (COVERAGE, "one plan per group", "two plans per group"),
+        (COVERAGE, "local alerts", "no alerts"),
+        (COVERAGE, "$111", "$11.10"),
         (ORDERS, "four computers", "three computers"),
         (ORDERS, "one transfer", "two transfers"),
         (ORDERS, "equal value", "unequal value"),
@@ -146,8 +152,9 @@ def test_neither_requires_a_memory_threshold_that_excludes_both():
     fails(item, "no option satisfies")
 
 
-def test_quotes_follow_labels_and_fields_in_any_order():
-    item = record(QUOTES)
+@pytest.mark.parametrize("recipe", [QUOTES, COVERAGE])
+def test_quotes_follow_labels_and_fields_in_any_order(recipe):
+    item = record(recipe)
     table = item["stimulus"]["blocks"][0]
     for rows in permutations(table["rows"]):
         table["rows"] = rows
@@ -210,6 +217,79 @@ def test_malformed_quotes_and_missing_offers():
         bad = record(QUOTES)
         change(bad, "A", "Offer W", f"Offer {name}")
         fails(bad, f"option {label}: unknown or repeated offer")
+
+
+def test_console_coverage_includes_local_costs_and_budget_endpoints():
+    item = record(COVERAGE)
+    # $99 for desks plus local coverage, $107 with offices, $111 with booths,
+    # $119 to centralize all three. Offices add more computers than booths.
+    for budget, expected in [
+        (98, None),
+        (99, "B"),
+        (106, "B"),
+        (107, "D"),
+        (111, "D"),
+        (118, "D"),
+        (119, None),
+    ]:
+        changed = record(COVERAGE)
+        change(changed, "stem", "$111", f"${budget}")
+        if expected:
+            selects(changed, expected)
+        else:
+            fails(changed, "no option satisfies")
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    rows[2][3] = "$10"
+    selects(item, "A")  # The $111 assignment is now the largest that fits.
+    rows[2][2] = "$7"
+    selects(item, "B")  # Local office monitoring pushed A over budget too.
+
+
+def test_console_coverage_rechecks_required_group_and_hidden_ties():
+    item = record(COVERAGE)
+    change(item, "stem", "desks need", "booths need")
+    selects(item, "A")
+    change(item, "stem", "$111", "$110")
+    selects(item, "C")
+    item = record(COVERAGE)
+    change(item, "stem", "$111", "$110")
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    rows[2][1] = "3"  # Equal coverage, different costs. Neither wins on savings.
+    fails(item, "not unique")
+    change(item, "A", "desks and booths", "offices alone")
+    fails(item, "not unique")
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        ["Desks", "3", "$10", "$14"],
+        ["Booths", "0", "$10", "$14"],
+        ["Booths", "2.5", "$10", "$14"],
+        ["Booths", "3", "$10", "$-14"],
+        ["Booths", "3", "$10"],
+    ],
+)
+def test_console_coverage_checks_the_entire_table(row):
+    item = record(COVERAGE)
+    item["stimulus"]["blocks"][0]["rows"][0] = row
+    fails(item, "could not evaluate")
+
+
+def test_console_coverage_rejects_changed_units_and_unknown_or_duplicate_choices():
+    item = record(COVERAGE)
+    item["stimulus"]["blocks"][0]["caption"] = "Price per group"
+    fails(item, "caption")
+    for replacement in ("desks and offices", "desks and servers", "desks and desks"):
+        item = record(COVERAGE)
+        change(item, "D", "offices and desks", replacement)
+        if replacement == "desks and offices":
+            selects(item, "D")
+        else:
+            fails(item, "option D")
+    item = record(COVERAGE)
+    change(item, "D", "offices and desks", "booths and desks")
+    fails(item, "option D")
 
 
 def test_transfer_priority_can_change_on_either_count():

@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
+from itertools import combinations
 
 _NAME = r"[A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)*"
 _POSITIVE = r"[1-9][0-9]*"
@@ -176,6 +177,69 @@ def offer_claim(text: str) -> tuple[str, int]:
     if not match:
         raise ValueError("expected an offer letter and the amount left unspent")
     return match[1], _dollars(match[2])
+
+
+def console_coverage(
+    stem: str, columns: Sequence[str], rows: Sequence[Sequence[str]]
+) -> tuple[set[str], frozenset[str] | None]:
+    """Price every assignment, including local monitoring outside the console."""
+    question = re.fullmatch(
+        rf"{_NAME} has (\S+) to monitor every computer for a year\. Choose one plan per "
+        r"group\. The ([a-z ]+) need console alerts\. Groups left off the console use local "
+        r"alerts\. Which choice best meets these requirements while sending alerts from the "
+        r"most computers to one console\?",
+        stem,
+    )
+    if not question:
+        raise ValueError("give a yearly budget, required console group and local fallback")
+    budget, required = _dollars(question[1]), question[2]
+    fields = ("Group", "Computers", "Local alerts", "Console alerts")
+    if sorted(columns) != sorted(fields) or len(rows) != 3:
+        raise ValueError(f"print three groups with columns {', '.join(fields)}")
+    indices = [columns.index(field) for field in fields]
+    counts = {}
+    upgrade = {}
+    base = 0
+    for row in rows:
+        if len(row) != len(fields):
+            raise ValueError("each group needs a count and both prices")
+        name, count, local, central = (row[i].strip() for i in indices)
+        name = name.lower()
+        if not re.fullmatch(r"[a-z]+(?: [a-z]+)?", name) or name in counts:
+            raise ValueError(f"expected a distinct group name, got {name!r}")
+        if not re.fullmatch(_POSITIVE, count):
+            raise ValueError(f"expected a positive computer count for {name}")
+        counts[name] = int(count)
+        local_rate = _dollars(local)
+        base += counts[name] * local_rate
+        upgrade[name] = counts[name] * (_dollars(central) - local_rate)
+    if required not in counts:
+        raise ValueError(f"missing required group {required!r}")
+    coverage = {}
+    for size in range(1, len(counts) + 1):
+        for groups in combinations(counts, size):
+            if required in groups and base + sum(upgrade[g] for g in groups) <= budget:
+                coverage[frozenset(groups)] = sum(counts[g] for g in groups)
+    if not coverage:
+        return set(counts), None
+    most = max(coverage.values())
+    winners = [groups for groups, total in coverage.items() if total == most]
+    if len(winners) != 1:
+        raise ValueError("maximum console coverage is not unique")
+    return set(counts), winners[0]
+
+
+def console_groups(text: str) -> frozenset[str]:
+    match = re.fullmatch(r"Use console alerts for the (.+?)( alone| and .+)", text)
+    if not match:
+        raise ValueError("name a single console group alone or two joined by 'and'")
+    first, rest = match.groups()
+    if rest == " alone":
+        return frozenset({first})
+    second = rest.removeprefix(" and ")
+    if first == second:
+        raise ValueError("expected distinct console groups")
+    return frozenset({first, second})
 
 
 def check_disclosure(stem: str) -> None:

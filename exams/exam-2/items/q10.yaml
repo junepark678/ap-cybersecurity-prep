@@ -13,70 +13,60 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "Cinderbay Kilns network review"
+      caption: "Cinderbay Kilns network tests"
       row_numbers: true
-      columns: ["Traffic", "Status", "Test result", "Use on arrival"]
+      columns: ["Message", "Test result in transit", "Use on arrival"]
       rows:
-        - - "Firing instructions"
-          - "In use"
-          - "A novice can change a message in transit"
-          - "Kiln runs the received settings"
-        - - "Firing instructions"
-          - Proposed
-          - "Changes are rejected"
-          - "Kiln waits for a valid message"
-        - ["Batch summaries", "In use", "A novice can read a copy", "Staff post totals publicly"]
+        - ["Display copy", "Easy to change", "Shows the requested temperature to staff"]
+        - ["Firing order", "Easy to read, difficult to change", "Sets the kiln temperature"]
+        - ["Firing report", "Easy to change", "Records the temperature after firing"]
 stem:
   - type: paragraph
     text: >-
-      A wrong firing temperature ruins a full batch, a major loss. An analyst is documenting
-      the current risk to the integrity of firing instructions.
+      A wrong firing temperature ruins a full batch, a major loss. The kiln runs
+      automatically. Staff cannot adjust it from the display.
   - type: paragraph
-    text: "Which risk register entry best reflects the test results?"
+    text: >-
+      The risk register lists a high risk of someone altering the kiln temperature
+      over the network. Which assessment best evaluates the evidence for this entry?
 options:
   A:
     - type: paragraph
-      text: >-
-        High risk. Little skill is needed to alter settings that can ruin a full kiln batch.
+      text: "Challenge it. Serious damage is possible, but the controlling message is hard to alter."
   B:
     - type: paragraph
-      text: >-
-        Low risk. A novice can make changes, but the kiln waits for valid instructions.
+      text: "Keep it. An easy change to the display copy can set the wrong temperature for a full batch."
   C:
     - type: paragraph
-      text: >-
-        High risk. A novice can read batch summaries and learn confidential production totals.
+      text: "Challenge it. The firing order is easy to change but arrives after the batch is complete."
   D:
     - type: paragraph
-      text: >-
-        Low risk. A novice can read the settings, but changing them takes expert skill.
+      text: "Keep it. Easy access to read the firing order makes a damaging edit likely."
 key: A
 option_order: free
 judgment: true
 runner_up:
-  option: B
+  option: D
   why: >-
-    B gets the skill level right but credits the current kiln with the proposed safeguard in
-    row 2.
+    This identifies the message that controls the kiln but treats reading that message
+    as evidence that an outsider can readily alter it.
 option_evidence:
-  A: >-
-    Row 1 combines easy alteration with use of the altered settings and a major loss.
-  B: "Rejection applies to row 2, which is proposed."
-  C: >-
-    Row 3 concerns reading public totals, a different operation on a different message.
-  D: >-
-    Row 1 shows a novice changing the message. The reading test in row 3 covers summaries.
+  A: "Row 2 ties the full batch loss to an alteration that tests found difficult."
+  B: "Row 1 changes what staff see. The display cannot set the temperature."
+  C: "The report in row 3 comes after firing. The order in row 2 sets the temperature."
+  D: "Row 2 distinguishes reading the order from changing it."
 misconception_tags:
-  - future-control-as-active
-  - confidentiality-for-integrity
-  - complexity-as-protection
+  - display-copy-as-control
+  - report-as-instruction
+  - read-access-as-write-access
 explanation:
   - type: paragraph
     text: >-
-      Use the first row. A novice can change the message in transit, and the kiln acts on what
-      it receives. That makes serious damage easy to cause, so the integrity risk is high.
-      Rejection is still a proposal. Reading public totals concerns a different message and
-      would not change the temperature. The test also rules out a need for expert skill.
+      A high rating needs evidence that someone can readily cause serious damage.
+      The firing order sets the temperature. Changing it could ruin a batch, but the
+      test found that reading it was easy and altering it was difficult. The easy
+      edits affect a display that cannot control the kiln and a report produced
+      after firing. Neither edit changes the temperature.
 difficulty: hard
 est_seconds: 98
 calibration_anchor: none
