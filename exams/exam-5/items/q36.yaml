@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-5-q36
+exam: exam-5
+number: 36
+set_id: exam-5-s03
+unit: '1'
+topic: '1.2'
+lo: 1.2.C
+ek:
+- 1.2.C.2
+- 1.2.C.3
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-5-s03
+stem:
+- type: paragraph
+  text: Which enrollment choice best addresses both goals for new drivers?
+options:
+  A:
+  - type: paragraph
+    text: Use the driver's team name as a password and require approval on a registered phone.
+  B:
+  - type: paragraph
+    text: Use an unrelated password and ask for the driver's birth month as a second check.
+  C:
+  - type: paragraph
+    text: Use a password unrelated to the profile and require approval on a registered phone.
+  D:
+  - type: paragraph
+    text: Use the driver's team name as the password and require a second private password.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The phone adds another proof but the team name remains predictable.
+option_evidence:
+  A: The phone adds another proof but the team name remains predictable.
+  B: The birth month is public and supplies no independent possession check.
+  C: The password avoids profile clues and the registered phone provides another factor.
+  D: The team name is visible and the second password still relies on knowledge.
+misconception_tags:
+- profile-based-password
+- published-knowledge-as-factor
+- repeated-knowledge
+explanation:
+- type: paragraph
+  text: A password unrelated to the driver's profile avoids public clues. Phone approval adds
+    proof of possession. A public team name invites guesses even with a phone check, a listed
+    birth month is public, and a second password repeats the same kind of proof.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: personal-hints-and-second-factor
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: rivermint-sign-in
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,27 @@
+schema_version: 1
+id: exam-2-s05
+exam: exam-2
+title: Reedmarsh Storage terms
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Filing standard
+  body:
+  - type: paragraph
+    text: Staff mark each regulated collection with its sensitivity level. Higher levels require
+      stronger safeguards. The handling guide lists storage and transfer rules under each mark.
+- type: excerpt
+  title: Access review
+  body:
+  - type: paragraph
+    text: A restricted collection holds private addresses. Six relief clerks can read it without
+      a business need. They occasionally use the folder. Outsiders cannot connect. The assessment
+      rates occasional internal exposure as moderately likely and unwanted customer contact
+      as moderate harm. There is no evidence of actual disclosure.
+- type: excerpt
+  title: Monitoring clause
+  body:
+  - type: paragraph
+    text: For restricted collections, keep a history of who reads each record. Notify staff
+      as soon as data leaves the organization, including approved transfers. Keep routine internal
+      activity out of the alert queue.

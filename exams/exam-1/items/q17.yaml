@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q17
+exam: exam-1
+number: 17
+set_id: exam-1-s01
+unit: '1'
+topic: '1.4'
+lo: 1.4.B
+ek:
+- 1.4.B.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-1-s01
+stem:
+- type: paragraph
+  text: After calling the number on file, which check meets the rule even if someone can imitate
+    the supervisor's voice?
+options:
+  A:
+  - type: paragraph
+    text: Ask for a reading of the published shift notice in the usual voice.
+  B:
+  - type: paragraph
+    text: Say the agreed phrase and ask whether it sounds familiar.
+  C:
+  - type: paragraph
+    text: Ask for the supervisor's name as printed in the staff directory.
+  D:
+  - type: paragraph
+    text: Ask the speaker to supply the agreed phrase without a hint.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The notice is public and the memo warns that voices can be copied.
+  B: Saying the phrase first lets someone agree without having known it.
+  C: The directory supplies the name to people outside the pair.
+  D: Producing the privately arranged phrase independently demonstrates the required knowledge.
+misconception_tags:
+- voice-as-proof
+- secret-supplied-by-checker
+- public-detail-as-secret
+explanation:
+- type: paragraph
+  text: The speaker needs to supply something the pair arranged in private. Reading a public
+    notice or naming someone in a directory requires no secret, and a voice can be copied. Saying
+    the phrase yourself gives away the proof you meant to check.
+difficulty: medium
+est_seconds: 56
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: shared-secret-check
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: elmloop-callback
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

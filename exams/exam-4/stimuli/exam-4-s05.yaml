@@ -1,0 +1,25 @@
+schema_version: 1
+id: exam-4-s05
+exam: exam-4
+title: Marblebrook Maps password incident notice
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Sign-in review
+  body:
+  - type: paragraph
+    text: At 09:10 the atlas warehouse recorded a successful password login for Ana Sorel from
+      203.0.113.130 during her usual hours. She has never used that network. Investigators confirmed
+      a misplaced notebook first exposed her password at 11:30 that day. Both times are local.
+- type: excerpt
+  title: Digest retirement
+  body:
+  - type: paragraph
+    text: Retire MD5 and SHA-1 from security checks on file contents.
+- type: excerpt
+  title: Custody revision
+  body:
+  - type: paragraph
+    text: Replace the paper list of dispatch passwords. The two current dispatch leads need
+      individual access to their shared collection. A departing lead must lose access independently.
+      Keep no paper copies and grant no other staff access.

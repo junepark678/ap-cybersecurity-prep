@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q54
+exam: exam-4
+number: 54
+set_id: exam-4-s05
+unit: '4'
+topic: '4.2'
+lo: 4.2.A
+ek:
+- 4.2.A.4
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-4-s05
+stem:
+- type: paragraph
+  text: Which weakness explains why the retirement clause matters for detecting changes to files?
+options:
+  A:
+  - type: paragraph
+    text: Unchanged files often produce different digests on successive checks.
+  B:
+  - type: paragraph
+    text: Different contents can be made to yield matching digests efficiently.
+  C:
+  - type: paragraph
+    text: Large files produce shorter digests than small files with the same format.
+  D:
+  - type: paragraph
+    text: Matching digests let a reader recover the original contents directly.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Repeated hashing of unchanged data with the same algorithm is consistent.
+  B: Efficient collisions undermine reliance on these algorithms to distinguish different contents.
+  C: Each algorithm has a fixed output size independent of the file size.
+  D: A collision concerns different inputs with equal results and does not recover the input.
+misconception_tags:
+- random-digest
+- length-as-authenticity
+- reverse-hash-assumed
+explanation:
+- type: paragraph
+  text: MD5 and SHA-1 have known collision weaknesses. Different contents can yield the same
+    digest efficiently, undermining a check for changes. Each algorithm still gives a repeatable
+    result of fixed length. Equal digests do not reveal the original file.
+difficulty: medium
+est_seconds: 52
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: deprecated-digest-collision-weakness
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: marblebrook-notice
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

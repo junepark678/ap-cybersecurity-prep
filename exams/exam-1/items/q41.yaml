@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-1-q41
+exam: exam-1
+number: 41
+set_id: exam-1-s04
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.3
+- 2.3.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-1-s04
+stem:
+- type: paragraph
+  text: Which combination best meets the equipment proposal during normal work and deliveries?
+options:
+  A:
+  - type: paragraph
+    text: Use a door reader that logs and rejects badges as specified, and lock the scanner
+      cabinet.
+  B:
+  - type: paragraph
+    text: Use a door reader that logs and rejects badges as specified, and fit a cabinet opening
+      alarm.
+  C:
+  - type: paragraph
+    text: Use a reader that logs badge use but admits each holder, and lock the scanner cabinet.
+  D:
+  - type: paragraph
+    text: Use a shared door code with a record of entry times, and lock the scanner cabinet.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: An opening alarm gives notice but leaves the scanner removable while the door is open.
+option_evidence:
+  A: The reader enforces and records badge access while the locked cabinet restrains removal
+    during deliveries.
+  B: An opening alarm gives notice but leaves the scanner removable while the door is open.
+  C: A record of use does not prevent entry on an unauthorized badge.
+  D: A shared code and time cannot identify which badge was used.
+misconception_tags:
+- alarm-as-restraint
+- log-without-denial
+- shared-combination-as-record
+explanation:
+- type: paragraph
+  text: A reader can record the badge, door and time and deny unauthorized entry. A locked cabinet
+    keeps the scanner secured when the door stands open. An alarm signals opening without physically
+    restraining the scanner. A reader that admits each holder skips the denial, and a shared
+    code loses the badge record.
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: badge-and-cabinet-layers
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: barrowmere-facilities
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

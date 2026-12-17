@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q44
+exam: exam-3
+number: 44
+set_id: exam-3-s04
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: Which path lets an unexpected string reach a calculation without the type check required
+    by the order policy?
+options:
+  A:
+  - type: paragraph
+    text: A new order passes from the numeric check into pricing.
+  B:
+  - type: paragraph
+    text: A repeat order passes from pricing into the invoice total check.
+  C:
+  - type: paragraph
+    text: A repeat order passes from the editable quantity into pricing.
+  D:
+  - type: paragraph
+    text: A new order passes from the quantity field into the numeric check.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: New orders reach pricing after their quantities are checked.
+  B: The invoice check happens after pricing and examines a different value.
+  C: The repeat path uses editable text for pricing without checking for a number.
+  D: This path delivers the value to the check before any calculation.
+misconception_tags:
+- checked-path-as-bypass
+- invoice-as-input-check
+- check-as-exposure
+explanation:
+- type: paragraph
+  text: Repeat orders send text straight into the cost calculation. A later check of the invoice
+    total comes after that exposure and tests a different value. New orders send the quantity
+    to a numeric check and reach pricing after that step.
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: unchecked-input-boundary
+  evidence_kind: policy-clause
+  direction: forward
+scenario: glassmoth-triage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

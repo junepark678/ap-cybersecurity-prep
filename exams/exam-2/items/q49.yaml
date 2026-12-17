@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-2-q49
+exam: exam-2
+number: 49
+set_id: exam-2-s05
+unit: '5'
+topic: '5.1'
+lo: 5.1.C
+ek:
+- 5.1.C.3
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-2-s05
+stem:
+- type: paragraph
+  text: Which risk entry correctly documents the likelihood, impact and overall risk of exposing
+    the addresses under the current permissions?
+options:
+  A:
+  - type: paragraph
+    text: Low likelihood and moderate impact give low risk because outsiders cannot connect.
+  B:
+  - type: paragraph
+    text: Moderate likelihood and severe impact give high risk because the file is restricted.
+  C:
+  - type: paragraph
+    text: Moderate likelihood and moderate impact give moderate risk from a confirmed leak.
+  D:
+  - type: paragraph
+    text: Moderate likelihood and moderate impact give moderate risk from excess read rights.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The assessment counts occasional access by the six clerks despite the external restriction.
+  B: The label does not override the moderate harm assigned to unwanted contact.
+  C: The ratings fit, but access without a need is a possibility for disclosure, not a confirmed
+    leak.
+  D: Unnecessary internal access exposes private data with the stated moderate likelihood and
+    harm.
+misconception_tags:
+- outsider-only-risk
+- classification-as-rating
+- exposure-as-certain
+explanation:
+- type: paragraph
+  text: The clerks occasionally work in the folder and can see private addresses they do not
+    need. With moderate likelihood and harm, that excess access supports moderate risk. Excluding
+    outsiders leaves the internal exposure in place. The label alone does not set the rating,
+    and no leak to outsiders has been established.
+difficulty: hard
+est_seconds: 77
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: restricted-data-risk
+  evidence_kind: message-body
+  direction: forward
+scenario: reedmarsh-storage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

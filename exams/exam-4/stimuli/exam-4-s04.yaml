@@ -1,0 +1,27 @@
+schema_version: 1
+id: exam-4-s04
+exam: exam-4
+title: Lowbell Ferry travel brief
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Terminal observation
+  body:
+  - type: paragraph
+    text: A person walking around the riverside terminal marked places outside where wireless
+      beacons could be heard. No transmissions from the person's equipment or loss of service
+      were observed.
+- type: excerpt
+  title: Travel policy
+  body:
+  - type: paragraph
+    text: The terminal posts the exact name of its unencrypted visitor network. A stronger signal
+      has a different name. Use the terminal's service for public information if needed. Keep
+      passenger details private even from others within radio range.
+- type: excerpt
+  title: Separate radio incident
+  body:
+  - type: paragraph
+    text: On the crew network, a failure left radio traffic without its usual wireless encryption.
+      The schedule update had its own encryption, but the passenger count relied on the wireless
+      protection alone. Both traveled from the terminal to the same access point.

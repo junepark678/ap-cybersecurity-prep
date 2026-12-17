@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q29
+exam: exam-3
+number: 29
+set_id: exam-3-s02
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: Which explanation identifies the caller's tactic in the call review?
+options:
+  A:
+  - type: paragraph
+    text: The caller used pretexting by inventing a need for assistance.
+  B:
+  - type: paragraph
+    text: The caller used authority by issuing an order as a superior.
+  C:
+  - type: paragraph
+    text: The caller used familiarity by recalling a personal friendship.
+  D:
+  - type: paragraph
+    text: The caller used urgency by setting a cutoff for receiving help.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The fabricated ticket gives the approach a plausible justification.
+  B: The caller claimed no position of command.
+  C: An offer of assistance does not establish a prior personal relationship.
+  D: The caller set no deadline for the offer.
+misconception_tags:
+- authority-assumed
+- familiarity-assumed
+- urgency-assumed
+explanation:
+- type: paragraph
+  text: The invented ticket makes an unsolicited offer sound like a response to a real problem.
+    That is pretexting. No superior gave an order, no personal bond was claimed and no deadline
+    created pressure to act.
+difficulty: easy
+est_seconds: 39
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: fabricated-support-role
+  evidence_kind: message-body
+  direction: inverse
+scenario: highreed-approval
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

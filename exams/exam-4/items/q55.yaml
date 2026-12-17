@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-4-q55
+exam: exam-4
+number: 55
+set_id: exam-4-s05
+unit: '4'
+topic: '4.3'
+lo: 4.3.A
+ek:
+- 4.3.A.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-4-s05
+stem:
+- type: paragraph
+  text: Which password policy entry best implements the custody revision and permits individual
+    removal of access?
+options:
+  A:
+  - type: paragraph
+    text: Give both leads individual secure password manager accounts and destroy the paper
+      list.
+  B:
+  - type: paragraph
+    text: Give each lead a sealed paper copy in individual custody and destroy the original
+      list.
+  C:
+  - type: paragraph
+    text: Give dispatch staff individual secure password manager accounts and destroy the paper
+      list.
+  D:
+  - type: paragraph
+    text: Give the two leads a shared secure password manager account and destroy the paper
+      list.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: A shared login restricts the initial group but gives no separate account to remove when
+    one lead leaves.
+option_evidence:
+  A: Separate accounts for the two leads allow independent removal without retaining a written
+    copy.
+  B: Separating custody on paper still retains written passwords instead of replacing them.
+  C: The dispatch staff group extends access beyond the two leads.
+  D: A shared login restricts the initial group but gives no separate account to remove when
+    one lead leaves.
+misconception_tags:
+- paper-fallback
+- staff-access-too-wide
+- shared-login
+explanation:
+- type: paragraph
+  text: A secure password manager can share the collection through two separate lead accounts.
+    Staff can then remove one lead's access independently. A shared login loses that separation,
+    extending access to dispatch staff is too broad, and sealing a written list still leaves
+    a paper copy.
+difficulty: hard
+est_seconds: 84
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: password-policy-revision
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: marblebrook-notice
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

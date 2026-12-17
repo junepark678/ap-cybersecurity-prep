@@ -1,0 +1,25 @@
+schema_version: 1
+id: exam-2-s01
+exam: exam-2
+title: Oatspire Radio media bulletin
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Recording access
+  body:
+  - type: paragraph
+    text: An editor with permission to retrieve interviews used that access to sell an unreleased
+      recording without consent.
+- type: excerpt
+  title: Booth rules
+  body:
+  - type: paragraph
+    text: Station headphones may connect to the editing computer. Personal storage devices may
+      not.
+- type: excerpt
+  title: Open house finding
+  body:
+  - type: paragraph
+    text: Guests were left alone in the local broadcast booth. Printed guest contacts lay beside
+      a computer with exposed keyboard ports. The sheets were still there afterward. Staff later
+      found an unfamiliar device that records keystrokes attached to the keyboard cable.

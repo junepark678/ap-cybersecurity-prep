@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-2-q31
+exam: exam-2
+number: 31
+set_id: exam-2-s03
+unit: '1'
+topic: '1.5'
+lo: 1.5.A
+ek:
+- 1.5.A.3
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  ref: exam-2-s03
+stem:
+- type: paragraph
+  text: Which review before deployment best tests the proposed AI rule for both kinds of alerts
+    it would miss?
+options:
+  A:
+  - type: paragraph
+    text: Have an experienced detection engineer test a fault between classes and a class outage
+      caused by a fault.
+  B:
+  - type: paragraph
+    text: Have an instructor without detection training check a fault between classes and a
+      class outage unrelated to equipment.
+  C:
+  - type: paragraph
+    text: Have an experienced detection engineer test a fault between classes and a class outage
+      unrelated to equipment.
+  D:
+  - type: paragraph
+    text: Have an experienced detection engineer test a class outage unrelated to equipment
+      and a fault during class.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A fault between classes would be missed, but the in-class fault that causes the outage
+    would trigger the rule.
+option_evidence:
+  A: A fault between classes would be missed, but the in-class fault that causes the outage
+    would trigger the rule.
+  B: The two events reveal both gaps, but an instructor without detection experience cannot
+    provide the required technical review.
+  C: A qualified engineer would find both missed cases because the rule requires a fault and
+    a class in progress at the same time.
+  D: The unrelated class outage would be missed, but a fault during class meets the rule.
+misconception_tags:
+- class-fault-missed
+- subject-expert-as-engineer
+- fault-requires-outage
+explanation:
+- type: paragraph
+  text: An experienced detection engineer should check an AI rule before it goes live. The proposal
+    misses faults between classes and class outages with other causes. A fault during class
+    triggers the rule whether or not it stops service. An instructor could identify useful test
+    cases but lacks the detection experience to approve the rule.
+difficulty: medium
+est_seconds: 79
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: unreviewed-detection-rule
+  evidence_kind: message-body
+  direction: consequence
+scenario: russetwheel-switch
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

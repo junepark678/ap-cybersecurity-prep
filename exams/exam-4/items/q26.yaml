@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q26
+exam: exam-4
+number: 26
+set_id: exam-4-s02
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.4
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-4-s02
+stem:
+- type: paragraph
+  text: Which weakness accounts for the model repeating the altered hours while disconnected?
+options:
+  A:
+  - type: paragraph
+    text: The model fetches the latest version of each altered page when answering.
+  B:
+  - type: paragraph
+    text: The model treats a correction in the current question as a new schedule.
+  C:
+  - type: paragraph
+    text: The model loses the time of day when it cannot reach the live website.
+  D:
+  - type: paragraph
+    text: The model learned false claims from pages included in its training data.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The model repeats the hours without access to current pages.
+  B: The advisory describes no correction in the current question.
+  C: Losing live access does not explain the specific match to planted times.
+  D: The altered pages entered training before the model began repeating the claim.
+misconception_tags:
+- live-lookup-assumed
+- new-prompt-assumed
+- clock-as-source
+explanation:
+- type: paragraph
+  text: False information in training material can reappear in later responses without a live
+    lookup. The model gives the particular hours planted in those pages. Losing track of time
+    would not explain that match, and no correction in the current question is described.
+difficulty: medium
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: polluted-training-sources
+  evidence_kind: message-body
+  direction: forward
+scenario: fernpocket-advisory
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

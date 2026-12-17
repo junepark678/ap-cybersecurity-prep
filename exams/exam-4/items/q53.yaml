@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-4-q53
+exam: exam-4
+number: 53
+set_id: exam-4-s05
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-4-s05
+stem:
+- type: paragraph
+  text: Which conclusion accounts for both the source of the successful login and its timing
+    relative to the notebook incident?
+options:
+  A:
+  - type: paragraph
+    text: The unfamiliar source suggests password theft, and the notebook exposure explains
+      this login.
+  B:
+  - type: paragraph
+    text: The usual hour makes the login routine, and the notebook exposure explains its source.
+  C:
+  - type: paragraph
+    text: The usual hour rules out password theft, although the notebook exposure came later.
+  D:
+  - type: paragraph
+    text: The source suggests possible password theft, but this notebook exposure came too late.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The origin warrants suspicion, but 11:30 follows the login at 09:10.
+  B: Usual hours cannot settle origin and the later event cannot cause the earlier one.
+  C: The time order is right, but an unfamiliar source still matters during usual hours.
+  D: An unexpected source raises concern independently of the later confirmed exposure.
+misconception_tags:
+- cause-follows-event
+- normal-hours-dismissal
+- normal-time-as-proof
+explanation:
+- type: paragraph
+  text: The unfamiliar source at 09:10 can signal a stolen password even during usual hours.
+    The login succeeded before the notebook exposed the password at 11:30. That sequence rules
+    out this particular explanation without ruling out earlier theft or proving who signed in.
+difficulty: hard
+est_seconds: 81
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: suspicious-origin-predating-reported-exposure
+  evidence_kind: message-body
+  direction: consequence
+scenario: marblebrook-notice
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

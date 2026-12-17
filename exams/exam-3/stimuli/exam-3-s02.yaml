@@ -1,0 +1,26 @@
+schema_version: 1
+id: exam-3-s02
+exam: exam-3
+title: Highreed Conservatory approval-code bulletin
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Rehearsal account
+  body:
+  - type: paragraph
+    text: An outsider already knew a teacher's password. The teacher gave the outsider the current
+      sign-in code for a pending request the teacher had not made.
+- type: excerpt
+  title: Policy trial
+  body:
+  - type: paragraph
+    text: A password used to be enough. Now each new login also requires a fresh code from a
+      staff phone. The change leaves existing sessions open. In a test, an outsider knows the
+      password and has an open session from before the change. A previously shared code has
+      expired.
+- type: excerpt
+  title: Call review
+  body:
+  - type: paragraph
+    text: A caller offered to help with a repair ticket. Staff found that the caller had invented
+      the ticket. The caller claimed no rank and set no deadline.
