@@ -4,7 +4,9 @@
   "type": "module",
   "version": "0.1.0",
   "packageManager": "pnpm@12.29.0",
-  "engines": { "node": ">=26.15.0" },
+  "engines": {
+    "node": ">=26.15.0"
+  },
   "scripts": {
     "gen": "node scripts/gen.mjs",
     "lint": "eslint src scripts eslint-rules",
@@ -14,13 +16,24 @@
     "build:release": "pnpm gen && node scripts/build.mjs --release",
     "check": "pnpm gen && pnpm lint && pnpm type-check && pnpm test && node scripts/build.mjs"
   },
-  "dependencies": { "ajv": "^8.20.0", "preact": "^11.3.0" },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "preact": "^11.3.0",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.13.0",
+    "prosemirror-view": "^1.44.4"
+  },
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "@types/node": "^26.6.12",
     "@typescript-eslint/parser": "^8.76.0",
     "esbuild": "~0.28.2",
     "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
     "json-schema-to-typescript": "^16.0.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
