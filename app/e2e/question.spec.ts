@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { questionPackage, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import { SEPARATOR } from '../src/styles/tokens.ts';
 import { t, text } from '../src/text/catalogue.ts';
@@ -52,6 +52,8 @@ async function openQuestion(page: Page, appUrl: string, viewport: Viewport = SHE
   await page.setViewportSize(viewport);
   await seedSitting(page, sittingRecord({ id: 'e2e-question', ...sitting }));
   await page.goto(appUrl);
+  // Home lists the stored sitting; only Resume reopens it (#90, DEC-29).
+  await resumeFromHome(page, 'e2e-question');
   await expect(page.locator('.QuestionPane')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   return view(page);
@@ -291,6 +293,7 @@ test('selecting B then C leaves only C; it survives Next then Back and a reload;
     expect(await checked()).toEqual(['C']);
   });
   await page.reload();
+  await resumeFromHome(page, 'e2e-question');
   await expect(v.pane).toBeVisible();
   await checkRequirement('UI-QBAR-08', async () => expect(await checked(), 'restored after a reload').toEqual(['C']));
   await shot('selected-after-reload', 'viewport');
@@ -300,6 +303,7 @@ test('selecting B then C leaves only C; it survives Next then Back and a reload;
     expect(await checked()).toEqual([]);
     await saved(page, 1).toMatchObject({ selected: null });
     await page.reload();
+    await resumeFromHome(page, 'e2e-question');
     await expect(v.pane).toBeVisible();
     expect(await checked()).toEqual([]);
   });
@@ -397,6 +401,7 @@ test('Mark for Review toggles through the engine, shows the marked state and sur
   });
   await shot('marked', v.bar);
   await page.reload();
+  await resumeFromHome(page, 'e2e-question');
   await expect(v.pane).toBeVisible();
   await checkRequirement('UI-QBAR-10', async () => {
     await expect(v.mark).toHaveAttribute('aria-pressed', 'true');

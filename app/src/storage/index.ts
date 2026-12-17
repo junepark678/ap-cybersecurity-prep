@@ -1,7 +1,7 @@
 import type { Dependencies, Snapshot } from '../engine';
 import { migrate, portableRevision } from './snapshot';
 
-export { attachStorage, type SaveStatus, type Timers } from './persistence';
+export { attachStorage, sameRecord, type RecordIdentity, type SaveStatus, type Timers } from './persistence';
 export { downloadAttempt } from './files';
 
 export type WriteOutcome = { ok: true } |
@@ -11,17 +11,18 @@ export type WriteOutcome = { ok: true } |
 // recordId identifies one lifetime of the key, independent of storage events.
 export interface Stamp { revision: number; writerId: string; recordId?: string; unordered?: true; raw?: string }
 type RecordRead = { status: 'ready'; stamp: Stamp; snapshot: Snapshot } |
-  { status: 'missing' | 'unreadable' | 'unavailable' };
+  { status: 'unreadable'; raw: string } | { status: 'missing' | 'unavailable' };
 
 export interface AttemptStore {
   available: boolean;
   list(): string[];
   read(id: string): Snapshot | null;
   inspect(id: string): RecordRead;
+  base(id: string): Stamp | null;
   revision(id: string): number | null;
-  changed(id: string, expected?: Stamp | null): boolean;
+  changed(id: string, expected?: Stamp | null, observed?: RecordRead): boolean;
   write(snapshot: Snapshot, expected?: Stamp | null, importedRevision?: number | null): WriteOutcome;
-  reset(id: string): WriteOutcome;
+  reset(id: string, expectedRaw: string | null): WriteOutcome;
   usage(): { largeAttempts: string[]; total: number; overBudget: boolean } | null;
   watch?(listener: (id: string | null) => void): () => void;
 }
@@ -74,7 +75,7 @@ function decode(id: string, raw: string | null): RecordRead {
       { revision: record.revision, writerId: record.writerId };
     if (record.unordered === true) stamp.unordered = true;
     if (!legacy && 'recordId' in record) {
-      if (typeof record.recordId !== 'string' || !/^[a-f0-9]{32}$/.test(record.recordId)) return { status: 'unreadable' };
+      if (typeof record.recordId !== 'string' || !/^[a-f0-9]{32}$/.test(record.recordId)) return { status: 'unreadable', raw };
       stamp.recordId = record.recordId;
     }
     const snapshot = migrate(legacy ? record : record.snapshot);
@@ -84,7 +85,7 @@ function decode(id: string, raw: string | null): RecordRead {
       return { status: 'ready', stamp: { ...stamp, raw }, snapshot };
     }
   } catch { /* Keep the original bytes, including unparseable JSON. */ }
-  return { status: 'unreadable' };
+  return { status: 'unreadable', raw };
 }
 
 function matches(current: RecordRead, expected: Stamp | null) {
@@ -129,6 +130,7 @@ function records(storage: Local | null): AttemptStore {
       try { return scan(); } catch { return []; }
     },
     inspect,
+    base: id => bases.get(id) ?? null,
     revision(id) { return portableRevision(bases.get(id)); },
     read(id) {
       const entry = inspect(id);
@@ -136,8 +138,7 @@ function records(storage: Local | null): AttemptStore {
       if (!bases.has(id)) bases.set(id, entry.stamp);
       return entry.snapshot;
     },
-    changed(id, expected = bases.get(id) ?? null) {
-      const entry = inspect(id);
+    changed(id, expected = bases.get(id) ?? null, entry = inspect(id)) {
       return entry.status !== 'unavailable' && !matches(entry, expected);
     },
     write(snapshot, expected, importedRevision) {
@@ -175,10 +176,14 @@ function records(storage: Local | null): AttemptStore {
       rebuild();
       return { ok: true };
     },
-    reset(id) {
+    reset(id, expectedRaw) {
       if (!storage) return { ok: false, error: 'unavailable' };
       try {
-        storage.removeItem(prefix + id);
+        // Consent is for these exact bytes, including unreadable records.
+        // A memory-only attempt must never remove a new occupant of its key.
+        const key = prefix + id;
+        if (storage.getItem(key) !== expectedRaw) return { ok: false, error: 'superseded' };
+        if (expectedRaw !== null) storage.removeItem(key);
         bases.delete(id);
       } catch (error) { return failure(error); }
       rebuild();

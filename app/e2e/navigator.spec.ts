@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { questionPackage, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { LAYOUT_VIEWPORTS } from './viewports.ts';
 import type { Command } from '../src/engine/index.ts';
 import { t, text } from '../src/text/catalogue.ts';
@@ -53,6 +53,7 @@ async function openSitting(page: Page, appUrl: string, sitting: SittingOptions =
   await page.setViewportSize(viewport);
   await seedSitting(page, sittingRecord(sitting));
   await page.goto(appUrl);
+  await resumeFromHome(page, sitting.id);
   await expect(page.locator('.ExamFrame')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   return ui(page);

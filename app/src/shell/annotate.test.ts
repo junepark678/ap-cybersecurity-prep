@@ -20,7 +20,8 @@ beforeEach(() => {
   h0 = harness();
   h0.start('I');
   host = document.body.appendChild(document.createElement('div'));
-  act(() => { render(h(EngineContext.Provider, { value: h0.engine }, h(SittingScreen, { questions: full.pack })), host); });
+  const session = { takeRestoreWarning: () => false, recoveryFiles: () => [], continueHere: () => { throw new Error('Unexpected takeover'); } };
+  act(() => { render(h(EngineContext.Provider, { value: h0.engine }, h(SittingScreen, { questions: full.pack, session })), host); });
 });
 afterEach(() => {
   act(() => render(null, host));
