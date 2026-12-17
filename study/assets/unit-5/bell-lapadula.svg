@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Bell-LaPadula decisions for a subject cleared at the middle level</title>
+  <desc id="desc">Three object levels are stacked: Restricted above, Internal in the middle, Public below. A subject cleared Internal may read Internal and Public objects but not Restricted ones, because of the simple security property. It may write to Internal and Restricted objects but not to Public ones, because of the star property. Summary: write up, read down.</desc>
+  <style>
+    .lvl { stroke: #33415c; stroke-width: 2; }
+    .hi { fill: #ffe3e0; }
+    .mid { fill: #e6f0ff; }
+    .lo { fill: #e5f6ea; }
+    .label { font: 16px sans-serif; fill: #1b2333; }
+    .small { font: 13px sans-serif; fill: #33415c; }
+    .ok { font: bold 15px sans-serif; fill: #1d6b35; }
+    .no { font: bold 15px sans-serif; fill: #a8322a; }
+  </style>
+  <rect width="640" height="300" fill="#fbfcfe"/>
+  <rect class="lvl hi" x="40" y="30" width="260" height="60" rx="6"/>
+  <text class="label" x="170" y="57" text-anchor="middle">Restricted object (above)</text>
+  <text class="small" x="170" y="78" text-anchor="middle">higher level than the subject</text>
+  <rect class="lvl mid" x="40" y="120" width="260" height="60" rx="6"/>
+  <text class="label" x="170" y="147" text-anchor="middle">Internal object (equal)</text>
+  <text class="small" x="170" y="168" text-anchor="middle">subject is cleared Internal</text>
+  <rect class="lvl lo" x="40" y="210" width="260" height="60" rx="6"/>
+  <text class="label" x="170" y="237" text-anchor="middle">Public object (below)</text>
+  <text class="small" x="170" y="258" text-anchor="middle">lower level than the subject</text>
+  <text class="label" x="340" y="20">Read</text>
+  <text class="label" x="480" y="20">Write</text>
+  <text class="no" x="340" y="57">No: simple security</text>
+  <text class="ok" x="480" y="57">Yes: write up</text>
+  <text class="ok" x="340" y="152">Yes</text>
+  <text class="ok" x="480" y="152">Yes</text>
+  <text class="ok" x="340" y="242">Yes: read down</text>
+  <text class="no" x="480" y="242">No: star property</text>
+  <text class="small" x="340" y="290">Levels are set by an outside administrator, not by users.</text>
+</svg>

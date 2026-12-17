@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Which key each side uses in public-key encryption</title>
+  <desc id="desc">The recipient generates a key pair, keeps the private key and publishes the public key. The sender takes the recipient's public key and encrypts the plaintext into ciphertext. The ciphertext travels to the recipient, who decrypts it with the matching private key. Nobody else can decrypt it with the public key.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #33415c; stroke-width: 2; }
+    .pub { fill: #e5f6ea; }
+    .priv { fill: #ffe3e0; }
+    .msg { fill: #e6f0ff; }
+    .label { font: 15px sans-serif; fill: #1b2333; }
+    .small { font: 13px sans-serif; fill: #33415c; }
+    .head { font: bold 16px sans-serif; fill: #1b2333; }
+    .flow { stroke: #33415c; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#33415c"/>
+    </marker>
+  </defs>
+  <rect width="680" height="280" fill="#fbfcfe"/>
+  <text class="head" x="110" y="28" text-anchor="middle">Sender</text>
+  <text class="head" x="570" y="28" text-anchor="middle">Recipient</text>
+  <rect class="box pub" x="470" y="45" width="200" height="44" rx="6"/>
+  <text class="label" x="570" y="72" text-anchor="middle">Public key (shared openly)</text>
+  <rect class="box priv" x="470" y="200" width="200" height="44" rx="6"/>
+  <text class="label" x="570" y="227" text-anchor="middle">Private key (kept secret)</text>
+  <text class="small" x="570" y="160" text-anchor="middle">generated together as a pair</text>
+  <path class="flow" d="M470,67 L220,90"/>
+  <text class="small" x="300" y="66">1. sender obtains it</text>
+  <rect class="box msg" x="20" y="95" width="180" height="44" rx="6"/>
+  <text class="label" x="110" y="122" text-anchor="middle">Plaintext</text>
+  <path class="flow" d="M110,139 L110,175"/>
+  <text class="small" x="120" y="162">2. encrypt with recipient's public key</text>
+  <rect class="box msg" x="20" y="180" width="180" height="44" rx="6"/>
+  <text class="label" x="110" y="207" text-anchor="middle">Ciphertext</text>
+  <path class="flow" d="M200,210 L330,230 L462,225"/>
+  <text class="small" x="230" y="258">3. recipient decrypts with private key</text>
+</svg>
