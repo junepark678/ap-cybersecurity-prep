@@ -12,7 +12,7 @@
   .Pill__label { display: block; }
 
   .Pill--nav { height: var(--pill-nav-height); min-width: var(--pill-nav-width); }
-  .Pill--question { height: var(--pill-question-height); min-width: var(--pill-question-width); padding: 0 10px; border-radius: var(--radius-question-pill); }
+  .Pill--question { height: var(--pill-question-height); min-width: var(--pill-question-width); padding: 0 6px; border-radius: var(--radius-question-pill); }
   .Pill--hide { height: var(--pill-hide-height); min-width: var(--pill-hide-width); padding: 0 10px; font-size: var(--type-pill-small); }
   .Pill--hide .Icon { width: 11px; height: 11px; }
   .Pill--review { height: var(--pill-review-height); min-width: var(--pill-review-width); font-size: var(--type-pill-medium); }
