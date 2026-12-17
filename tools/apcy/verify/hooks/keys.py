@@ -182,6 +182,32 @@ def which_key(item: ParsedItem) -> list[bool]:
     return [ref == expected for ref in _option_refs(item)]
 
 
+@hook("keys.midpoint-length")
+def midpoint_length(item: ParsedItem) -> list[bool]:
+    """The classroom estimate for n bits is 2**(n-1), whose bit length is n."""
+    match = re.fullmatch(
+        r"A classroom model estimates that finding a uniformly chosen binary key takes "
+        r"about ([1-9][0-9]{0,2}(?:,[0-9]{3})*|[1-9][0-9]*) distinct guesses on average\. "
+        r"Using the usual midpoint estimate for the number of guesses, "
+        r"what key length fits this result\?",
+        item.stem_text,
+    )
+    if not match or item.stimulus:
+        raise ky.KeyFlowError("expected one midpoint count in a standalone question")
+    count = int(match[1].replace(",", ""))
+    if count & (count - 1):
+        raise ky.KeyFlowError("the printed midpoint must be a power of two")
+    lengths = []
+    for option in item.options:
+        bits = re.fullmatch(r"([1-9][0-9]*) bits?", option.text)
+        if not bits:
+            raise ky.KeyFlowError("expected one positive bit length per option")
+        lengths.append(int(bits[1]))
+    if len(set(lengths)) != len(lengths):
+        raise ky.KeyFlowError("repeated length in midpoint options")
+    return [length == count.bit_length() for length in lengths]
+
+
 @hook("keys.keyspace-size")
 def keyspace_size(item: ParsedItem) -> list[bool]:
     """The stem states one key length (`a 12-bit key`); each option holds one count of possible
