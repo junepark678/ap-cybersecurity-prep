@@ -331,9 +331,10 @@ Topic 1.1. Use a code only for a sign-in you initiated on the intended service.
 
 ### Separate what a person can do from why they do it [coverage: LO-1.3.A, EK-1.3.A.1, EK-1.3.A.2]
 
-This topic includes a separate question about adversaries that applies beyond
-public networks. Unit 2 gives names to different groups of adversaries. Here,
-describe skill and motive separately before you try to name a group.
+The distinction between skill and motive applies beyond public networks.
+Unit 2 calls a low-skilled adversary who relies on tools they don’t understand
+a **script kiddie**. That label alone won’t tell you whether the person wants
+money, attention or something else.
 
 Imagine hearing that someone disrupted a wireless network for an entire
 afternoon. You know the effect lasted a long time. How much technical skill
