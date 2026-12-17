@@ -111,3 +111,17 @@ def test_references_use_study_namespace_and_reject_external_hosts(tmp_path, guid
     for gate in (check_registry, safety):
         assert gate(tmp_path) == 1
         assert "study/reference/logs.md" in capsys.readouterr().err
+
+
+def test_arp_reply_has_no_syslog_host_but_still_checks_address(tmp_path, guide, capsys):
+    def write(address):
+        guide.write_text(
+            f"Read `2026-05-06 11:07:10 ARP Reply: {address} is-at 02:4e:27:13:6a:33`."
+        )
+
+    write("10.42.5.31")
+    assert check_registry(tmp_path) == safety(tmp_path) == 0
+    write("8.8.8.8")
+    for gate in (check_registry, safety):
+        assert gate(tmp_path) == 1
+        assert "8.8.8.8" in capsys.readouterr().err
