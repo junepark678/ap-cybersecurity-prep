@@ -1,0 +1,5 @@
+requirements:
+  - id: FIXTURE-BOX
+    property: width
+    value: 100
+    tolerance: 1
