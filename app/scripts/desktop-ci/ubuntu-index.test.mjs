@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { gzipSync } from 'node:zlib';
 import {
-  addBinaries, addSources, bindDeb, bindPackage, loadIndexes, paragraphs, parseRelease, provenanceManifest, readCacheEntry,
+  addBinaries, addSources, bindDeb, bindPackage, loadIndexes, omissionChanges, paragraphs, parseRelease, provenanceManifest, readCacheEntry,
   reconcileManifest, writeCacheEntry,
 } from './ubuntu-index.mjs';
 
@@ -264,25 +264,23 @@ test('cache entries are read without following links and written through exclusi
 
 const gdk = 'https://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.dsc';
 const gcc = 'https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.dsc';
+const loader = 'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so';
+const tiff = 'usr/lib/libtiff.so.5';
 
-// A manifest shaped like the AppImage record: gdk-pixbuf with the TIFF loader
-// and a typelib package, the TIFF stack, and gcc-12 whose copyright file comes
+// A manifest shaped like the AppImage record: gdk-pixbuf without the TIFF
+// loader, a typelib package, and gcc-12 whose copyright file comes
 // from gcc-12-base through Ubuntu's /usr/share/doc/libatomic1 link.
 function manifest() {
   return {
     commonLicences: { 'usr/share/common-licenses/GPL-2': hash('gpl') },
     ubuntu: [{
       name: 'foo', version: '1.0-1', packages: ['libfoo1'], sha256: hash('dsc'), source: 'https://archive.ubuntu.com/ubuntu/' + dsc,
-      files: { 'usr/lib/libfoo.so.1': hash('bundled'), 'usr/share/doc/libfoo1/copyright': hash('doc') },
+      files: { 'usr/lib/libfoo.so.1': hash('original'), 'usr/share/doc/libfoo1/copyright': hash('doc') },
     }, {
       name: 'gdk-pixbuf', version: '2', packages: ['gir1.2-gdkpixbuf-2.0', 'libgdk-pixbuf-2.0-0'], sha256: hash('gdk'), source: gdk,
       files: {
         'usr/lib/libgdk_pixbuf-2.0.so.0': hash('gdk.so'), 'usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib': hash('typelib'),
-        'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so': hash('loader'),
       },
-    }, {
-      name: 'tiff', version: '4', packages: ['libtiff5'], sha256: hash('tiff'), source: 'https://archive.ubuntu.com/ubuntu/pool/t.dsc',
-      files: { 'usr/lib/libtiff.so.5': hash('t'), 'usr/share/doc/libtiff5/copyright': hash('tc') },
     }, {
       name: 'gcc-12', version: '12', packages: ['gcc-12-base', 'libatomic1'], sha256: hash('gcc'), source: gcc,
       files: { 'usr/lib/libatomic.so.1': hash('atomic'), 'usr/share/doc/libatomic1/copyright': hash('gcc doc') },
@@ -290,12 +288,12 @@ function manifest() {
   };
 }
 const record = (pkg, source, version, url, dscHash, bundled, extra = {}) => ({
-  package: pkg + ':amd64', source, sourceVersion: version, sha256: hash('member ' + bundled), bundled: hash(bundled),
+  package: pkg + ':amd64', source, sourceVersion: version, sha256: hash(bundled), bundled: hash(bundled),
   dsc: { sha256: hash(dscHash), url }, ...extra,
 });
 const foo = (bundled, extra) => record('libfoo1', 'foo', '1.0-1', 'https://archive.ubuntu.com/ubuntu/' + dsc, 'dsc', bundled, extra);
 const reportFiles = () => ({
-  'usr/lib/libfoo.so.1': foo('bundled'),
+  'usr/lib/libfoo.so.1': foo('bundled', { sha256: hash('original') }),
   'usr/share/doc/libfoo1/copyright': foo('doc'),
   'usr/lib/libgdk_pixbuf-2.0.so.0': record('libgdk-pixbuf-2.0-0', 'gdk-pixbuf', '2', gdk, 'gdk', 'gdk.so'),
   'usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib': record('gir1.2-gdkpixbuf-2.0', 'gdk-pixbuf', '2', gdk, 'gdk', 'typelib'),
@@ -303,68 +301,129 @@ const reportFiles = () => ({
   'usr/share/doc/libatomic1/copyright': record('gcc-12-base', 'gcc-12', '12', gcc, 'gcc', 'gcc doc'),
   'usr/share/common-licenses/GPL-2': { package: 'base-files:amd64', sha256: hash('gpl'), bundled: hash('gpl') },
 });
-const reportOmitted = () => ({
-  'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so': record('libgdk-pixbuf-2.0-0', 'gdk-pixbuf', '2', gdk, 'gdk', 'loader'),
-  'usr/lib/libtiff.so.5': record('libtiff5', 'tiff', '4', 'https://archive.ubuntu.com/ubuntu/pool/t.dsc', 'tiff', 't'),
-  'usr/share/doc/libtiff5/copyright': record('libtiff5', 'tiff', '4', 'https://archive.ubuntu.com/ubuntu/pool/t.dsc', 'tiff', 'tc'),
-});
+function omissionPins() {
+  const lib = '/usr/lib/x86_64-linux-gnu/';
+  const tiffOwner = {
+    package: 'libtiff5:amd64', version: '4', architecture: 'amd64', source: 'tiff', sourceVersion: '4',
+    dsc: { sha256: hash('tiff'), url: 'https://archive.ubuntu.com/ubuntu/pool/t.dsc' },
+  };
+  return {
+    [loader]: {
+      package: 'libgdk-pixbuf-2.0-0:amd64', version: '2', architecture: 'amd64', source: 'gdk-pixbuf', sourceVersion: '2',
+      member: lib + loader.slice('usr/lib/'.length), bundled: hash('loader'), dsc: { sha256: hash('gdk'), url: gdk },
+    },
+    [tiff]: { ...tiffOwner, member: lib + 'libtiff.so.5.7.0', bundled: hash('t') },
+    'usr/share/doc/libtiff5/copyright': { ...tiffOwner, member: '/usr/share/doc/libtiff5/copyright', bundled: hash('tc') },
+  };
+}
+
+function reportOmitted() {
+  const origin = { suite: 'jammy-updates', component: 'main' };
+  return Object.fromEntries(Object.entries(omissionPins()).map(([name, pin]) => [
+    name, { ...pin, ...origin, pool: 'pool/main/' + pin.source, dsc: { ...pin.dsc, ...origin } },
+  ]));
+}
 
 test('the package report must agree exactly with the packaged source manifest', async t => {
-  assert.deepEqual(reconcileManifest(manifest(), reportFiles(), reportOmitted()), []);
+  assert.deepEqual(reconcileManifest(manifest(), reportFiles(), reportOmitted(), omissionPins()), []);
 
   const cases = {
     'which the manifest does not list': (m, f) => { f['usr/lib/libbar.so'] = foo('x', { source: 'bar' }); },
     'manifest does not list usr/lib/libfoo.so.2 under foo': (m, f) => { f['usr/lib/libfoo.so.2'] = foo('x'); },
     'does not list binary package libfoo-extra': (m, f) => { f['usr/lib/libfoo.so.1'].package = 'libfoo-extra:amd64'; },
     'differs from the signed Sources index': m => { m.ubuntu[0].sha256 = hash('other'); },
-    'usr/lib/libfoo.so.1 bundler bytes differ from the manifest pin': (m, f) => { f['usr/lib/libfoo.so.1'].bundled = hash('changed'); },
-    'manifest file usr/share/doc/libfoo1/copyright is neither in the image nor omitted by its owner': (m, f) => {
+    'usr/lib/libfoo.so.1 package bytes differ from the manifest pin': (m, f) => { f['usr/lib/libfoo.so.1'].sha256 = hash('changed'); },
+    'manifest file usr/share/doc/libfoo1/copyright is not shipped by its owner': (m, f) => {
       delete f['usr/share/doc/libfoo1/copyright'];
     },
     'common licence usr/share/common-licenses/GPL-2 differs': (m, f) => { f['usr/share/common-licenses/GPL-2'].sha256 = hash('edited'); },
     'common licence usr/share/common-licenses/GPL-3 missing': m => { m.commonLicences['usr/share/common-licenses/GPL-3'] = hash('3'); },
-    'manifest package libfoo-doc owns no file shipped or omitted under foo': m => { m.ubuntu[0].packages.push('libfoo-doc'); },
+    'manifest package libfoo-doc owns no shipped file under foo': m => { m.ubuntu[0].packages.push('libfoo-doc'); },
     'manifest foo lists a binary package twice': m => { m.ubuntu[0].packages.push('libfoo1'); },
     // Regressions for the independent review of 0ed2a0f: an omission in a
     // source no longer excuses its other packages or a bogus one.
-    'manifest package gir1.2-gdkpixbuf-2.0 owns no file shipped or omitted under gdk-pixbuf': (m, f) => {
+    'manifest package gir1.2-gdkpixbuf-2.0 owns no shipped file under gdk-pixbuf': (m, f) => {
       delete f['usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib'];
       delete m.ubuntu[1].files['usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib'];
     },
-    'manifest package bogus-package owns no file shipped or omitted under gdk-pixbuf': m => { m.ubuntu[1].packages.push('bogus-package'); },
-    'manifest package bogus-tiff owns no file shipped or omitted under tiff': m => { m.ubuntu[2].packages.push('bogus-tiff'); },
-    // The omitted files themselves are bound to their real owner.
-    'manifest file usr/lib/libtiff.so.5 is neither in the image nor omitted by its owner': (m, f, o) => { delete o['usr/lib/libtiff.so.5']; },
-    'manifest tiff does not list binary package libtiff-tools, which owns omitted usr/lib/libtiff.so.5': (m, f, o) => {
-      o['usr/lib/libtiff.so.5'].package = 'libtiff-tools:amd64';
+    'manifest package bogus-package owns no shipped file under gdk-pixbuf': m => { m.ubuntu[1].packages.push('bogus-package'); },
+    'manifest package libgdk-pixbuf-2.0-0 owns no shipped file under gdk-pixbuf': (m, f) => {
+      delete f['usr/lib/libgdk_pixbuf-2.0.so.0'];
+      delete m.ubuntu[1].files['usr/lib/libgdk_pixbuf-2.0.so.0'];
     },
-    'omitted usr/lib/libtiff.so.5 comes from source jbigkit 2.1, which the manifest does not list': (m, f, o) => {
-      Object.assign(o['usr/lib/libtiff.so.5'], { source: 'jbigkit', sourceVersion: '2.1' });
+    'manifest package libtiff5 owns no shipped file under tiff': m => {
+      m.ubuntu.push({
+        name: 'tiff', version: '4', packages: ['libtiff5'], sha256: hash('tiff'), source: 'https://archive.ubuntu.com/ubuntu/pool/t.dsc',
+        files: { [tiff]: hash('t') },
+      });
     },
-    'manifest does not list usr/lib/libtiff.so.5 under gdk-pixbuf': (m, f, o) => {
-      o['usr/lib/libtiff.so.5'] = record('libgdk-pixbuf-2.0-0', 'gdk-pixbuf', '2', gdk, 'gdk', 't');
+    'manifest tiff lists no shipped files': m => {
+      m.ubuntu.push({ name: 'tiff', version: '4', packages: [], files: {} });
     },
-    'usr/lib/libtiff.so.5 bundler bytes differ from the manifest pin': (m, f, o) => { o['usr/lib/libtiff.so.5'].bundled = hash('x'); },
-    'usr/lib/libtiff.so.5 is both shipped and omitted': (m, f, o) => { f['usr/lib/libtiff.so.5'] = o['usr/lib/libtiff.so.5']; },
+    ['omitted file ' + loader + ' is listed in the shipped manifest']: m => { m.ubuntu[1].files[loader] = hash('loader'); },
+    'expected omission usr/lib/libtiff.so.5 is missing from the report': (m, f, o) => { delete o[tiff]; },
+    'unexpected omission usr/lib/libtiff.so.6': (m, f, o) => { o['usr/lib/libtiff.so.6'] = o[tiff]; },
+    'usr/lib/libtiff.so.5 is both shipped and omitted': (m, f, o) => { f[tiff] = o[tiff]; },
+    'common licence usr/share/common-licenses/GPL-2 was omitted': (m, f, o) => {
+      o['usr/share/common-licenses/GPL-2'] = o[tiff];
+    },
     // gcc-12-base owns the libatomic1 copyright file on Ubuntu.
     'manifest gcc-12 does not list binary package gcc-12-base, which owns shipped usr/share/doc/libatomic1/copyright': m => {
-      m.ubuntu[3].packages = ['libatomic1'];
+      m.ubuntu[2].packages = ['libatomic1'];
     },
   };
   for (const [message, mutate] of Object.entries(cases)) {
     await t.test(message, () => {
       const m = manifest(), f = reportFiles(), o = reportOmitted();
       mutate(m, f, o);
-      const problems = reconcileManifest(m, f, o);
+      const problems = reconcileManifest(m, f, o, omissionPins());
       assert.ok(problems.some(problem => problem.includes(message)), problems.join('\n'));
     });
   }
 });
 
+test('only package bytes can satisfy or correct a shipped file pin', () => {
+  const m = manifest(), files = reportFiles(), omitted = reportOmitted(), pins = omissionPins();
+  const name = 'usr/lib/libfoo.so.1';
+  files[name].bundled = hash('different linuxdeploy output');
+  assert.deepEqual(reconcileManifest(m, files, omitted, pins), []);
+  assert.deepEqual(provenanceManifest(m, files, omitted), []);
+  m.ubuntu[0].files[name] = files[name].bundled;
+  assert.deepEqual(reconcileManifest(m, files, omitted, pins), [name + ' package bytes differ from the manifest pin']);
+  assert.deepEqual(provenanceManifest(m, files, omitted).map(change => change.changedPins), [[name]]);
+  delete files[name].sha256;
+  assert.deepEqual(reconcileManifest(m, files, omitted, pins), [name + ' package bytes differ from the manifest pin']);
+});
+
+test('every omitted file needs its pinned binary owner, member, signed source and bundled bytes', async t => {
+  const pins = omissionPins();
+  assert.deepEqual(omissionChanges(reportOmitted(), pins), {});
+  for (const [field, value] of Object.entries({
+    package: 'libtiff-tools:amd64', version: '4.1', architecture: 'i386', member: '/other', bundled: hash('different'),
+    source: 'jbigkit', sourceVersion: '2.1', dsc: undefined, 'dsc.sha256': hash('other'), 'dsc.url': gdk,
+  })) {
+    await t.test(field, () => {
+      const omitted = reportOmitted();
+      const [key, subkey] = field.split('.');
+      if (subkey) omitted[tiff][key][subkey] = value;
+      else omitted[tiff][key] = value;
+      const problems = reconcileManifest(manifest(), reportFiles(), omitted, pins);
+      assert.equal(problems.length, 1);
+      assert.match(problems[0], /omitted file usr\/lib\/libtiff\.so\.5 differs/);
+      assert.deepEqual(Object.keys(omissionChanges(omitted, pins)), [tiff]);
+      assert.deepEqual(provenanceManifest(manifest(), reportFiles(), omitted), []);
+    });
+  }
+  const omitted = reportOmitted();
+  delete omitted[tiff];
+  delete pins[loader];
+  assert.deepEqual(omissionChanges(omitted, pins), { [tiff]: null, [loader]: omissionPins()[loader] });
+});
+
 test('the provenance manifest names exactly what a record update would change', () => {
   assert.deepEqual(provenanceManifest(manifest(), reportFiles(), reportOmitted()), []);
   const m = manifest();
-  m.ubuntu[3].packages = ['libatomic1'];
+  m.ubuntu[2].packages = ['libatomic1'];
   m.ubuntu[1].packages.push('bogus-package');
   const changes = provenanceManifest(m, reportFiles(), reportOmitted());
   assert.deepEqual(changes.map(change => [change.name, change.addPackages, change.removePackages]), [
@@ -372,5 +431,29 @@ test('the provenance manifest names exactly what a record update would change', 
     ['gdk-pixbuf', [], ['bogus-package']],
   ]);
   assert.deepEqual(changes[0].owners['gcc-12-base'], { shipped: ['usr/share/doc/libatomic1/copyright'], omitted: [] });
-  assert.deepEqual(changes[1].owners['libgdk-pixbuf-2.0-0'].omitted, ['usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so']);
+  assert.deepEqual(changes[1].owners['libgdk-pixbuf-2.0-0'].omitted, [loader]);
+});
+
+test('the Jammy record pins the restored libatomic and keeps all seven TIFF omissions out of SOURCES.json', () => {
+  const read = name => JSON.parse(readFileSync(new URL('../native-inventory-linux/' + name, import.meta.url)));
+  const review = read('appimage-review.json'), omitted = read('appimage-omitted.json');
+  const atomic = review.ubuntu.find(item => item.name === 'gcc-12');
+  assert.deepEqual(atomic.packages, ['gcc-12-base', 'libatomic1']);
+  assert.deepEqual(atomic.files, {
+    'usr/lib/libatomic.so.1': '5e81ca63d2ffa0f964899513c281e65ba1c65283c1a4dc72f768c5e73ebb4c86',
+    'usr/share/doc/libatomic1/copyright': 'da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3',
+  });
+  const shipped = Object.assign({}, ...review.ubuntu.map(item => item.files));
+  const packages = new Set(review.ubuntu.flatMap(item => item.packages));
+  assert.deepEqual(Object.keys(omitted).sort(), [
+    loader, 'usr/lib/libdeflate.so.0', 'usr/lib/libjbig.so.0', tiff,
+    'usr/share/doc/libdeflate0/copyright', 'usr/share/doc/libjbig0/copyright', 'usr/share/doc/libtiff5/copyright',
+  ]);
+  for (const [name, pin] of Object.entries(omitted)) {
+    assert.ok(!Object.hasOwn(shipped, name), name);
+    assert.equal(packages.has(pin.package.split(':')[0]), name === loader, name);
+  }
+  const pixbuf = review.ubuntu.find(item => item.name === 'gdk-pixbuf');
+  assert.equal(omitted[loader].package, 'libgdk-pixbuf-2.0-0:amd64');
+  assert.deepEqual(omitted[loader].dsc, { sha256: pixbuf.sha256, url: pixbuf.source });
 });

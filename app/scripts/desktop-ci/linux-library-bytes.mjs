@@ -21,7 +21,7 @@ import {
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { bindDeb, bindPackage, loadIndexes, provenanceManifest, reconcileManifest } from './ubuntu-index.mjs';
+import { bindDeb, bindPackage, loadIndexes, omissionChanges, provenanceManifest, reconcileManifest } from './ubuntu-index.mjs';
 
 const posix = path.posix;
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -803,6 +803,8 @@ export async function main(argv) {
   checkDigest(input); // Proves the digest port against the bundler's own image.
   const reviewBytes = readFileSync(new URL('../native-inventory-linux/appimage-review.json', import.meta.url));
   const review = JSON.parse(reviewBytes);
+  const omissionBytes = readFileSync(new URL('../native-inventory-linux/appimage-omitted.json', import.meta.url));
+  const omissionPins = JSON.parse(omissionBytes);
   const prefix = runtimePrefix(input, review.launcher);
 
   const root = path.join(work, 'AppDir');
@@ -816,16 +818,17 @@ export async function main(argv) {
   const distinct = [...new Set(problems)];
   if (distinct.length) throw new Error(distinct.length + ' problems:\n' + distinct.join('\n'));
   const omitted = report.omission?.files ?? {};
-  const mismatches = reconcileManifest(review, report.files, omitted);
+  const mismatches = reconcileManifest(review, report.files, omitted, omissionPins);
   if (mismatches.length) {
     // Machine-readable: what the record would list if it followed the
     // provenance found here. The record itself is not changed.
     const corrections = path.join(work, 'manifest-corrections.json');
     writeFileSync(corrections, JSON.stringify({
-      manifest: sha256(reviewBytes), problems: mismatches, changes: provenanceManifest(review, report.files, omitted),
+      manifest: sha256(reviewBytes), omissionManifest: sha256(omissionBytes), problems: mismatches,
+      changes: provenanceManifest(review, report.files, omitted), omittedChanges: omissionChanges(omitted, omissionPins),
       files: report.files, omitted,
     }, null, 2) + '\n', { flag: 'wx' });
-    throw new Error('package report and ' + MANIFEST + ' disagree (see ' + corrections + '):\n' + mismatches.join('\n'));
+    throw new Error('package report disagrees with shipped or omitted pins (see ' + corrections + '):\n' + mismatches.join('\n'));
   }
   report.indexes = index.releases;
   report.shim = installShim(root, { work });
