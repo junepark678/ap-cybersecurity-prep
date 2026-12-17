@@ -1,0 +1,62 @@
+schema_version: 1
+id: drill-3-1-q01
+exam: drill-3-1
+number: 1
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.A
+ek:
+- 3.1.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which finding in a network investigation illustrates MAC spoofing?
+options:
+  A:
+  - type: paragraph
+    text: A gateway stored a false pairing of network and hardware addresses.
+  B:
+  - type: paragraph
+    text: A switch received a flood of frames with many different addresses.
+  C:
+  - type: paragraph
+    text: A device presented another device’s hardware address as its own.
+  D:
+  - type: paragraph
+    text: A wireless signal was drowned out by strong radio interference.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The gateway’s incorrect pairing indicates a problem with address resolution.
+  B: The surge of addresses points to MAC flooding.
+  C: The device is impersonating another device’s hardware identity.
+  D: Interference with radio signals describes jamming.
+misconception_tags:
+- spoofing-vs-flooding
+- impersonation-vs-redirection
+explanation:
+- type: paragraph
+  text: The distinguishing feature is the borrowed identity. A device claims another device’s MAC
+    address as its own. A false pairing of network and hardware addresses points to ARP poisoning.
+    A surge of addresses suggests MAC flooding, while radio interference describes jamming.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: hardware-address-imitation
+  evidence_kind: incident-finding
+  direction: inverse
+scenario: borrowed-device-identity
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

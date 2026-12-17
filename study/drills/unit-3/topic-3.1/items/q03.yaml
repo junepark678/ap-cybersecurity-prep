@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-3-1-q03
+exam: drill-3-1
+number: 3
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.1
+- 3.1.C.4
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Crocusmere Theater network test
+    body:
+    - type: paragraph
+      text: During an authorized trial, testers with little training could alter ticket reservations
+        in transit. Staff expect attempts to be frequent. Widespread changes could invalidate a
+        sold-out performance even if the booking service stays online.
+stem:
+- type: paragraph
+  text: Which risk entry accounts for both the likelihood of exploitation and the potential damage?
+options:
+  A:
+  - type: paragraph
+    text: High, since an easy attack could corrupt many reservations.
+  B:
+  - type: paragraph
+    text: Moderate, since the exposure reveals which devices are in use.
+  C:
+  - type: paragraph
+    text: Low, since changing reservations needs advanced skills.
+  D:
+  - type: paragraph
+    text: Low, since the service stays online during a change.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The test found a simple way to cause major damage to the accuracy of bookings.
+  B: The test goes beyond identifying systems and demonstrates alteration.
+  C: The test required little skill.
+  D: Continued service does not reduce the serious cost of corrupted reservations.
+misconception_tags:
+- availability-over-integrity
+- discovery-vs-change
+explanation:
+- type: paragraph
+  text: Easy exploitation and serious damage together support a high rating. Altered bookings harm
+    integrity even while the service remains available. Merely discovering devices would be a smaller
+    exposure. A low rating would require difficult exploitation and little harm, both contradicted
+    by the test.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: high-integrity-loss
+  evidence_kind: incident-finding
+  direction: forward
+scenario: exposed-reservation-changes
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

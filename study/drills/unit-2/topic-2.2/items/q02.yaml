@@ -1,0 +1,72 @@
+schema_version: 1
+id: drill-2-2-q02
+exam: drill-2-2
+number: 2
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.1
+- 2.2.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Opalstream Club repair report
+    body:
+    - type: paragraph
+      text: Floodwater damaged the check-in terminal at the racing boathouse. Members had to sign
+        in on paper until a replacement arrived. Staff then found the stored membership records
+        intact and unchanged.
+stem:
+- type: paragraph
+  text: Which effect on the club’s information service is established by the report?
+options:
+  A:
+  - type: paragraph
+    text: An unauthorized person viewed the membership records.
+  B:
+  - type: paragraph
+    text: Someone changed the contents of the membership records.
+  C:
+  - type: paragraph
+    text: Members lost access to the electronic check-in service.
+  D:
+  - type: paragraph
+    text: The club permanently lost its stored membership records.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The report contains no evidence that a person read the records.
+  B: The recovered records matched their previous contents.
+  C: Damage left the service unavailable until the equipment was replaced.
+  D: The records remained intact and were usable again.
+misconception_tags:
+- outage-vs-destruction
+- damage-vs-disclosure
+explanation:
+- type: paragraph
+  text: Floodwater damaged the equipment that provided check-in. Members could not use the service
+    during repairs, an availability loss. The records survived unchanged, so permanent loss and
+    alteration are unsupported. Nothing indicates that an outsider read them.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: physical-damage-outage
+  evidence_kind: incident-finding
+  direction: forward
+scenario: flooded-boathouse
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

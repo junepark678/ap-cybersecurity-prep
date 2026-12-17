@@ -1,0 +1,62 @@
+schema_version: 1
+id: drill-3-4-q01
+exam: drill-3-4
+number: 1
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.A
+ek:
+- 3.4.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which decision can a stateless packet filter make from a packet’s header alone?
+options:
+  A:
+  - type: paragraph
+    text: Whether the packet continues an established session
+  B:
+  - type: paragraph
+    text: Whether the destination port is permitted by a rule
+  C:
+  - type: paragraph
+    text: Whether earlier packets completed a conversation
+  D:
+  - type: paragraph
+    text: Whether the application content includes a private note
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Recognizing an established session requires connection history.
+  B: The destination port is a field available to the filter.
+  C: A summary of earlier packets requires information beyond this header.
+  D: A private note would be part of the content being carried.
+misconception_tags:
+- header-vs-state
+- header-vs-content
+explanation:
+- type: paragraph
+  text: A stateless filter can check the current packet’s ports, addresses and protocol. It lacks
+    the history needed to recognize an established session or a completed conversation. Reading
+    a private note would require inspecting content beyond the header.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: stateless-filter-inputs
+  evidence_kind: config-setting
+  direction: forward
+scenario: stateless-filter-summary
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

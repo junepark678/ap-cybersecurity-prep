@@ -1,0 +1,74 @@
+schema_version: 1
+id: drill-3-4-q03
+exam: drill-3-4
+number: 3
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.D
+ek:
+- 3.4.D.1
+- 3.4.D.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Pinecross Library access policy
+    body:
+    - type: paragraph
+      text: Permit the four approved sources below. Retain access for the current block. Deny other
+        sources by default.
+stem:
+- type: paragraph
+  text:
+  - 'The catalog firewall already permits the entire source block '
+  - code: 172.25.12.90 - 172.25.12.130
+  - ', including both endpoints. Which approved source needs a separate allow rule?'
+options:
+  A:
+  - type: paragraph
+    text: 172.25.12.89
+  B:
+  - type: paragraph
+    text: 172.25.12.90
+  C:
+  - type: paragraph
+    text: 172.25.12.121
+  D:
+  - type: paragraph
+    text: 172.25.12.130
+key: A
+option_order: fixed
+judgment: false
+option_evidence:
+  A: This address is just below the permitted range.
+  B: The lower endpoint is included in the existing rule.
+  C: This address lies between the two limits.
+  D: The upper endpoint is included in the existing rule.
+misconception_tags:
+- exclude-endpoints
+- range-vs-subnet
+explanation:
+- type: paragraph
+  text: The permitted range starts at 172.25.12.90 and ends at 172.25.12.130. Both endpoints and
+    the address ending in 121 are covered. A separate rule for 172.25.12.89 adds the missing approved
+    source while preserving the existing range.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: construct
+  concept: source-list-exception
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: catalog-source-exception
+artifacts:
+- excerpt
+verification:
+  kind: computed
+  hook: addresses.outside-network
+bank: drill
+review_note: application

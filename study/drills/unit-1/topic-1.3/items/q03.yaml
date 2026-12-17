@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-1-3-q03
+exam: drill-1-3
+number: 3
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.B
+ek:
+- 1.3.B.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Kitewater College wireless review
+    body:
+    - type: paragraph
+      text: A tablet joined an unauthorized access point that copied the college network name. The
+        tablet completed a visit to an encrypted site. The access point recorded the exchange, but
+        its operator lacked the keys and could not read the page.
+stem:
+- type: paragraph
+  text: How can both findings in the report be true?
+options:
+  A:
+  - type: paragraph
+    text: The imitation network blocked radio traffic before it reached the site.
+  B:
+  - type: paragraph
+    text: A survey of wireless signals revealed the contents of the session.
+  C:
+  - type: paragraph
+    text: The shared network name gave both access points the site’s keys.
+  D:
+  - type: paragraph
+    text: The rogue access point collected traffic that remained encrypted.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Blocking the exchange would conflict with the completed visit.
+  B: A signal survey establishes coverage and does not uncover page contents.
+  C: A matching network name supplies no site encryption keys.
+  D: The connection crossed the imitation access point with the page data still protected.
+misconception_tags:
+- capture-equals-reading
+- ssid-grants-keys
+- jamming-vs-interception
+explanation:
+- type: paragraph
+  text: A copied network name can draw a device onto an evil twin. Its operator can record passing
+    traffic even when the page contents stay unreadable. A matching name does not grant the site’s
+    keys. Radio interference would disrupt access, and surveying signals alone would not reveal
+    the page.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: captured-ciphertext
+  evidence_kind: incident-finding
+  direction: forward
+scenario: duplicate-wireless-name
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,62 @@
+schema_version: 1
+id: drill-2-2-q01
+exam: drill-2-2
+number: 1
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.A
+ek:
+- 2.2.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which report describes tailgating at the stage entrance?
+options:
+  A:
+  - type: paragraph
+    text: A visitor was waved in after claiming to have left a badge at home.
+  B:
+  - type: paragraph
+    text: A visitor recorded an employee entering a code at the door.
+  C:
+  - type: paragraph
+    text: A visitor entered using a duplicate of an employee’s access card.
+  D:
+  - type: paragraph
+    text: A visitor slipped in behind an employee who did not see them.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The employee knowingly let the visitor in after hearing a story.
+  B: Recording the code is shoulder surfing.
+  C: A duplicate credential points to card cloning.
+  D: The visitor followed an authorized person without being noticed.
+misconception_tags:
+- tailgating-vs-piggybacking
+- observation-vs-entry
+explanation:
+- type: paragraph
+  text: Look for entry without the employee’s awareness. Slipping in unseen is tailgating. A deliberate
+    invitation obtained by deception is piggybacking. Filming a code is shoulder surfing, and copying
+    an access card is card cloning.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: unnoticed-following
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: entry-without-notice
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-1-2-q01
+exam: drill-1-2
+number: 1
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.B
+ek:
+- 1.2.B.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A security team reviewed password habits after a guessing incident. Which finding shows
+    a familiar structure a stranger could anticipate without knowing anything about the owner?
+options:
+  A:
+  - type: paragraph
+    text: Generating a fresh string of random characters for each account
+  B:
+  - type: paragraph
+    text: Drawing unrelated words at random for a long passphrase
+  C:
+  - type: paragraph
+    text: Putting two digits and a final symbol after a common word
+  D:
+  - type: paragraph
+    text: Letting a password manager generate separate random passwords
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: A newly generated random string has no fixed word and suffix.
+  B: Random word selection leaves many possible combinations for a long phrase.
+  C: The predictable order of word, digits and symbol narrows the likely choices.
+  D: Separate random passwords avoid a repeated personal formula.
+misconception_tags:
+- symbol-equals-strength
+- pattern-vs-randomness
+explanation:
+- type: paragraph
+  text: A symbol adds little surprise when its position follows a familiar recipe. A common word
+    followed by two digits and a symbol has just such a structure. Randomly chosen characters, a
+    long sequence of random words and independently generated passwords avoid that predictable ending.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: predictable-word-structure
+  evidence_kind: incident-finding
+  direction: forward
+scenario: password-habit
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

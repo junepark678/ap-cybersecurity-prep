@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-2-3-q01
+exam: drill-2-3
+number: 1
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.A
+ek:
+- 2.3.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which requirement belongs in a workstation security policy for staff handling private records
+    in view of visitors?
+options:
+  A:
+  - type: paragraph
+    text: Review the list of people authorized to enter the building.
+  B:
+  - type: paragraph
+    text: Fit privacy filters to displays used for private records.
+  C:
+  - type: paragraph
+    text: Require escorts for visits to the seed collection room.
+  D:
+  - type: paragraph
+    text: Test the alarm on each entrance to the building.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Building access reviews address who can enter the space.
+  B: A display filter directly limits what nearby visitors can see at a workstation.
+  C: Escorts address movement through the room rather than visibility at the workstation.
+  D: An entrance alarm detects activity at the door.
+misconception_tags:
+- room-policy-vs-workstation
+- visitor-access-vs-visibility
+explanation:
+- type: paragraph
+  text: A workstation policy can require a screen filter so that people passing a desk cannot easily
+    read the display. Access reviews, escort rules and door alarms concern entry or movement around
+    the building. They do not shield a screen from visitors already inside.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: sensitive-workstation-policy
+  evidence_kind: policy-clause
+  direction: inverse
+scenario: workstation-policy-tier
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

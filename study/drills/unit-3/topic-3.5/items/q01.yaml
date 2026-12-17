@@ -1,0 +1,64 @@
+schema_version: 1
+id: drill-3-5-q01
+exam: drill-3-5
+number: 1
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek:
+- 3.5.A.4
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A security information and event management system (SIEM) has correlated events from several
+    devices and issued an alert. What is the analyst’s role at this point?
+options:
+  A:
+  - type: paragraph
+    text: Close the case because the system has completed its search.
+  B:
+  - type: paragraph
+    text: Treat the alert as confirmation of a successful intrusion.
+  C:
+  - type: paragraph
+    text: Discard the alert unless a single device confirms the attack.
+  D:
+  - type: paragraph
+    text: Investigate the evidence and follow the response procedures.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Finishing a search does not establish that activity is harmless.
+  B: A suspicious correlation warrants investigation before a verdict.
+  C: The combination may matter even when no one device confirms an attack.
+  D: The analyst assesses the alert and decides how to proceed under policy.
+misconception_tags:
+- alert-equals-verdict
+- correlation-needs-single-source
+explanation:
+- type: paragraph
+  text: A SIEM can find a suspicious pattern across devices. An analyst investigates it and follows
+    the organization’s rules for closing or escalating the case. The alert alone establishes neither
+    a successful intrusion nor a harmless event. Demanding proof from one device loses the benefit
+    of combining sources.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: analyst-follow-up
+  evidence_kind: alert-detail
+  direction: consequence
+scenario: combined-event-alert
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-3-3-q02
+exam: drill-3-3
+number: 2
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.B
+ek:
+- 3.3.B.1
+- 3.3.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'A practice device can exchange traffic with peers in its segment. Traffic cannot cross into
+    another segment. The practice segment uses the inclusive address range '
+  - code: 10.42.8.40 - 10.42.8.79
+  - . Which peer is within reach?
+options:
+  A:
+  - type: paragraph
+    text: 10.42.7.60
+  B:
+  - type: paragraph
+    text: 10.42.8.39
+  C:
+  - type: paragraph
+    text: 10.42.8.79
+  D:
+  - type: paragraph
+    text: 10.42.8.80
+key: C
+option_order: fixed
+judgment: false
+option_evidence:
+  A: The third number places this address outside the stated range.
+  B: The address is one below the lower endpoint.
+  C: The last address in the inclusive range belongs to the segment.
+  D: The address is one above the upper endpoint.
+misconception_tags:
+- exclude-upper-endpoint
+- ignore-earlier-octets
+- off-by-one
+explanation:
+- type: paragraph
+  text: The segment contains addresses from 10.42.8.40 through 10.42.8.79, including the endpoints.
+    The address ending in 79 qualifies. The ones ending in 39 and 80 fall just outside, and 10.42.7.60
+    differs earlier in the address. Isolation keeps the device from reaching those peers.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: confined-traffic-range
+  evidence_kind: config-setting
+  direction: forward
+scenario: isolated-practice-segment
+artifacts: []
+verification:
+  kind: computed
+  hook: addresses.in-network
+bank: drill
+review_note: application

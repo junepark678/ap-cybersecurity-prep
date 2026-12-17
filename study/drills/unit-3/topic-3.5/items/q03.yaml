@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-3-5-q03
+exam: drill-3-5
+number: 3
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.B
+ek:
+- 3.5.B.3
+- 3.5.B.4
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: table
+    caption: AI detection review at a 70 percent threshold
+    columns:
+    - Case
+    - Model estimate
+    - Investigation result
+    rows:
+    - - I
+      - 84 percent
+      - Harmless activity
+    - - II
+      - 58 percent
+      - Confirmed attack
+stem:
+- type: paragraph
+  text: The assistant estimates how likely an event is to be malicious. It alerts when that estimate
+    reaches the local threshold. Which interpretation of the confirmed cases is correct?
+options:
+  A:
+  - type: paragraph
+    text: Case I was a false alarm and case II was a missed attack.
+  B:
+  - type: paragraph
+    text: Case I was a missed attack and case II was a false alarm.
+  C:
+  - type: paragraph
+    text: Both cases were false alarms because the estimates were uncertain.
+  D:
+  - type: paragraph
+    text: Both cases were missed attacks because the estimates were wrong.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: An alert on harmless activity is a false alarm, and silence on an attack is a miss.
+  B: The first case generated an alert and the second did not.
+  C: Case II involved a real attack without an alert.
+  D: Case I was harmless and did generate an alert.
+misconception_tags:
+- score-equals-proof
+- false-positive-vs-false-negative
+explanation:
+- type: paragraph
+  text: The 84 percent score exceeds the 70 percent threshold, so a harmless event triggered a false
+    alarm. The 58 percent score fell below the threshold, so the attack went unreported. Swapping
+    or combining those labels ignores which event was real and whether the team heard about it.
+    A probability describes uncertainty. The investigation tells us what happened.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: model-error-types
+  evidence_kind: table-row
+  direction: forward
+scenario: model-score-audit
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,89 @@
+schema_version: 1
+id: drill-2-3-q03
+exam: drill-2-3
+number: 3
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.1
+- 2.3.B.8
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Approved budget of 600 dollars
+    columns:
+    - Proposal
+    - Risk severity
+    - Cost in dollars
+    rows:
+    - - Upgrade equipment locks
+      - High
+      - '580'
+    - - Protect lobby displays
+      - Moderate
+      - '230'
+    - - Anchor laptops to desks
+      - High
+      - '440'
+    - - Replace exterior safety gates
+      - High
+      - '900'
+stem:
+- type: paragraph
+  text: Kitewater College can fund one proposal this term. It wants to address the most severe risk
+    it can afford, breaking ties in favor of lower cost. Which proposal should it select?
+options:
+  A:
+  - type: paragraph
+    text: Anchor the laptops to desks
+  B:
+  - type: paragraph
+    text: Replace the exterior safety gates
+  C:
+  - type: paragraph
+    text: Protect the lobby displays
+  D:
+  - type: paragraph
+    text: Upgrade the equipment locks
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The locks address a high risk but cost more than the anchors.
+option_evidence:
+  A: Anchors cover a high risk within budget and cost less than upgraded locks.
+  B: The gate proposal exceeds the approved budget.
+  C: Display protection costs less but covers a lower risk.
+  D: The locks address a high risk but cost more than the anchors.
+misconception_tags:
+- cheapest-first
+- ignore-budget
+- ignore-tie-break
+explanation:
+- type: paragraph
+  text: Set aside the gates because they exceed the budget. The displays cost less to protect, but
+    the college ranks severity ahead of cost. Both remaining proposals address high risks. Anchoring
+    the computers costs less than upgrading the locks, so it wins the tie.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: affordable-protection
+  evidence_kind: table-row
+  direction: forward
+scenario: funded-physical-fix
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,72 @@
+schema_version: 1
+id: drill-2-1-q04
+exam: drill-2-1
+number: 4
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.G
+ek:
+- 2.1.G.1
+- 2.1.G.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Archive reading room incident
+    body:
+    - type: paragraph
+      text: The door lock failed and a tablet went missing. A staff member noticed the empty stand.
+        The tablet’s records were encrypted, and the person who took it had no way to read them.
+stem:
+- type: paragraph
+  text: Which conclusion about the two safeguards follows from the incident?
+options:
+  A:
+  - type: paragraph
+    text: Both were physical safeguards because both protected a portable device.
+  B:
+  - type: paragraph
+    text: Both were detective safeguards because staff learned of the incident.
+  C:
+  - type: paragraph
+    text: A technical safeguard still protected data after a physical one failed.
+  D:
+  - type: paragraph
+    text: The technical safeguard failed when the device left the room.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: Encryption protects information digitally even when the device is portable.
+  B: Locks and encryption are intended to prevent access, and neither reported the loss.
+  C: The failed door lock exposed the device, but encryption still protected its contents.
+  D: Loss of the hardware did not make the encrypted records readable.
+misconception_tags:
+- type-vs-function
+- hardware-loss-vs-disclosure
+explanation:
+- type: paragraph
+  text: A door lock is a physical control. Encryption is a technical control that can protect data
+    even after someone takes the device. Both serve a preventative purpose here. Learning of the
+    theft later does not turn them into detectors, and losing the device does not establish that
+    its data was read.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: mixed-control-layers
+  evidence_kind: incident-finding
+  direction: forward
+scenario: locked-room-and-encryption
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

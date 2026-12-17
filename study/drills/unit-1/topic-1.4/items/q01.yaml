@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-1-4-q01
+exam: drill-1-4
+number: 1
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.5
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An incident report says a tool gathered scattered public biographies and event notices into
+    profiles of staff members. Which use of AI does this describe?
+options:
+  A:
+  - type: paragraph
+    text: Altering model training data
+  B:
+  - type: paragraph
+    text: Automating reconnaissance
+  C:
+  - type: paragraph
+    text: Building a voice imitation
+  D:
+  - type: paragraph
+    text: Extracting private chat data
+key: B
+option_order: fixed
+judgment: false
+option_evidence:
+  A: The report describes reading existing pages rather than changing them.
+  B: The tool collects public facts about potential targets.
+  C: There is no audio or generated speech.
+  D: The sources are public pages rather than private conversations.
+misconception_tags:
+- public-vs-private-source
+- collection-vs-fabrication
+explanation:
+- type: paragraph
+  text: Reconnaissance gathers information about potential targets. A tool can automate that work
+    by combining public sources. Changing training material would involve planting content, a voice
+    imitation would involve speech, and extracting private chats would require a different source.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: automated-public-research
+  evidence_kind: incident-finding
+  direction: forward
+scenario: public-research-summary
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

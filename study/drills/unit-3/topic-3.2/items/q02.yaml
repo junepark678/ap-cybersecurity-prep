@@ -1,0 +1,79 @@
+schema_version: 1
+id: drill-3-2-q02
+exam: drill-3-2
+number: 2
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Current wireless settings
+    columns:
+    - Control
+    - Value
+    rows:
+    - - MAC filtering
+      - 'Off'
+    - - User login
+      - 'Off'
+    - - Beacon broadcasts
+      - 'On'
+    - - Signal strength
+      - High
+stem:
+- type: paragraph
+  text: Opalstream Club wants to check each tablet against its list of approved hardware addresses
+    and authenticate the person using it. Which changes meet both goals?
+options:
+  A:
+  - type: paragraph
+    text: Turn on MAC filtering and require a login.
+  B:
+  - type: paragraph
+    text: Require a login and lower the signal strength.
+  C:
+  - type: paragraph
+    text: Turn on MAC filtering and turn off beacons.
+  D:
+  - type: paragraph
+    text: Turn off beacons and require a user login.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The address filter checks the device list, and the login checks the person.
+  B: A weaker signal cannot distinguish approved tablets from other nearby devices.
+  C: Suppressing announcements does not authenticate a person.
+  D: A hidden announcement does not enforce the device list.
+misconception_tags:
+- coverage-vs-authorization
+- visibility-vs-identity
+explanation:
+- type: paragraph
+  text: Check the device and its user separately. MAC address filtering restricts the devices admitted,
+    and a login checks the user. Lowering signal strength limits reach. Turning off beacons reduces
+    advertising. Neither step replaces a missing identity check.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: construct
+  concept: wireless-admission-pair
+  evidence_kind: config-setting
+  direction: remedy
+scenario: rowing-tablet-access
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

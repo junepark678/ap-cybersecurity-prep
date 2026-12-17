@@ -1,0 +1,62 @@
+schema_version: 1
+id: drill-1-1-q01
+exam: drill-1-1
+number: 1
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.A
+ek:
+- 1.1.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Which incident at the library returns desk illustrates elicitation in a face-to-face conversation?
+options:
+  A:
+  - type: paragraph
+    text: A visitor asks a clerk to open a file on a tablet borrowed from the library.
+  B:
+  - type: paragraph
+    text: A visitor draws a patron’s address out of a clerk during small talk.
+  C:
+  - type: paragraph
+    text: A visitor persuades a clerk to follow a link to a survey.
+  D:
+  - type: paragraph
+    text: A visitor watches a clerk enter a private code on a keypad.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Opening a file is the requested act, with no information requested.
+  B: The clerk is drawn into disclosing a private detail about a patron.
+  C: The request directs the clerk to a site instead of drawing out a detail.
+  D: The visitor observes the code without getting the clerk to disclose it in conversation.
+misconception_tags:
+- elicitation-vs-observation
+- disclosure-vs-click
+explanation:
+- type: paragraph
+  text: Elicitation means drawing information out of someone. The clerk gives away a patron’s address
+    while talking. The file and survey requests aim to get the clerk to take an action on a device.
+    Watching a keypad involves observation without conversation.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: in-person-elicitation
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: returns-desk-conversation
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

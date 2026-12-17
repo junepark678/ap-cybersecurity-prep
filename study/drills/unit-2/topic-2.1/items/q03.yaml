@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-2-1-q03
+exam: drill-2-1
+number: 3
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.D
+ek:
+- 2.1.D.1
+- 2.1.D.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Printing workshop risk notes
+    body:
+    - type: paragraph
+      text: A current employee with a valid staff account has offered to alter valuable designs
+        for a private payment. The employee’s job requires viewing the designs, yet the account
+        also allows changes.
+stem:
+- type: paragraph
+  text: Which entry correctly identifies the threat and the vulnerability in this risk assessment?
+options:
+  A:
+  - type: paragraph
+    text: Threat — an insider. Weakness — the value of the designs.
+  B:
+  - type: paragraph
+    text: Threat — an insider. Weakness — unnecessary edit rights.
+  C:
+  - type: paragraph
+    text: Threat — a hacktivist. Weakness — unnecessary edit rights.
+  D:
+  - type: paragraph
+    text: Threat — a hacktivist. Weakness — the value of the designs.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The employee is an insider, but the designs’ value explains the stakes.
+  B: An authorized employee could misuse edit rights that the job does not require.
+  C: The excess rights are a weakness, but the employee is pursuing a personal payout rather than
+    a cause.
+  D: The report describes neither a cause-driven attack nor a flaw in the designs’ value.
+misconception_tags:
+- asset-vs-vulnerability
+- insider-vs-hacktivist
+explanation:
+- type: paragraph
+  text: Start with who can act and what makes that possible. The employee already has legitimate
+    access, making this an insider threat. The extra edit rights are the weakness. The valuable
+    designs are the asset at stake, and the stated aim is money rather than a cause.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: insider-and-overprivilege
+  evidence_kind: incident-finding
+  direction: forward
+scenario: unrestricted-print-edits
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

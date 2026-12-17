@@ -1,0 +1,84 @@
+schema_version: 1
+id: drill-1-2-q02
+exam: drill-1-2
+number: 2
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.A
+ek:
+- 1.2.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Pinecross Library sign-in history
+    rows:
+    - n: 1
+      text: 'Apr 12 02:13:10 kiteloan login[318]: Failed password for mvale from 10.42.5.7'
+    - n: 2
+      text: 'Apr 12 02:14:00 kiteloan login[321]: Failed password for mvale from 10.42.5.7'
+    - n: 3
+      text: 'Apr 12 02:14:08 kiteloan login[322]: Failed password for mvale from 10.42.5.7'
+    - n: 4
+      text: 'Apr 12 02:14:10 kiteloan login[323]: Accepted password for mvale from 10.42.1.8'
+    - n: 5
+      text: 'Apr 12 02:14:20 kiteloan login[324]: Failed password for mvale from 10.42.5.7'
+    - n: 6
+      text: 'Apr 12 02:14:55 kiteloan login[327]: Failed password for mvale from 10.42.5.7'
+stem:
+- type: paragraph
+  text:
+  - 'A clerk reports a possible burst of guessing against a library account. How many '
+  - code: Failed password
+  - ' entries appear between 02:14:00 and 02:14:20, inclusive?'
+options:
+  A:
+  - type: paragraph
+    text: '2'
+  B:
+  - type: paragraph
+    text: '3'
+  C:
+  - type: paragraph
+    text: '4'
+  D:
+  - type: paragraph
+    text: '5'
+key: B
+option_order: fixed
+judgment: false
+option_evidence:
+  A: Both endpoints count along with the failure inside the interval.
+  B: Rows 2, 3 and 5 record failures in the stated window.
+  C: Row 4 is a success even though its time is inside the window.
+  D: The five failures across the full log include two outside the window.
+misconception_tags:
+- exclude-endpoints
+- count-success
+- ignore-window
+explanation:
+- type: paragraph
+  text: Keep the entries from 02:14:00 through 02:14:20, including both endpoints. Rows 2, 3 and
+    5 show three failures. Dropping either endpoint loses one. Counting row 4 adds a success, and
+    counting failures across the whole log adds rows 1 and 6. A burst warrants investigation. It
+    does not identify who tried to sign in.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: calculate
+  concept: failed-sign-in-burst
+  evidence_kind: event-sequence
+  direction: forward
+scenario: overnight-loan-access
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.count-matching
+bank: drill
+review_note: application

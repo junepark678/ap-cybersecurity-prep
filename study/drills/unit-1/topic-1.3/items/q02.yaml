@@ -1,0 +1,64 @@
+schema_version: 1
+id: drill-1-3-q02
+exam: drill-1-3
+number: 2
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.C
+ek:
+- 1.3.C.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A reader uses an unencrypted guest network. The reading site encrypts page contents, but
+    the reader’s device sends site name lookups in plain text. What could someone monitoring the
+    network learn from those lookups?
+options:
+  A:
+  - type: paragraph
+    text: Which passages the reader highlighted on the site
+  B:
+  - type: paragraph
+    text: Which words the reader entered in a private note
+  C:
+  - type: paragraph
+    text: Which site the reader’s device asked to locate
+  D:
+  - type: paragraph
+    text: Which password the reader entered on the page
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: Highlights are part of the protected page interaction.
+  B: A private note sent in the page is protected.
+  C: The lookup carries the requested site name in readable form.
+  D: The password is submitted within the encrypted site.
+misconception_tags:
+- encrypted-page-hides-destination
+- lookup-vs-page-content
+explanation:
+- type: paragraph
+  text: Looking up the site reveals its name before the reader interacts with the page. That can
+    expose a sensitive interest. The lookup does not include highlights, private notes or a password
+    submitted through the encrypted page.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: exposed-queries
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: open-network-choice
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

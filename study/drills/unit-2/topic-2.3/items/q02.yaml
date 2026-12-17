@@ -1,0 +1,72 @@
+schema_version: 1
+id: drill-2-3-q02
+exam: drill-2-3
+number: 2
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.3
+- 2.3.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Evening study hall inspection
+    body:
+    - type: paragraph
+      text: The stand-alone turnstile has no reader to reject badges missing from the approved list.
+        A laptop at the desk is easy to carry away while students use it. Staff need to enforce
+        the badge list and physically secure the laptop.
+stem:
+- type: paragraph
+  text: Which proposal addresses both weaknesses documented by the inspection?
+options:
+  A:
+  - type: paragraph
+    text: Add a card reader and install a camera over the laptop.
+  B:
+  - type: paragraph
+    text: Keep the turnstile as it is and lock the laptop to the desk.
+  C:
+  - type: paragraph
+    text: Add a card reader and lock the laptop to the desk.
+  D:
+  - type: paragraph
+    text: Keep the turnstile as it is and install a camera over the laptop.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The reader can reject a badge, but recording a theft cannot anchor a laptop.
+  B: A turnstile limits passage without checking which badges are authorized on its own.
+  C: A reader can enforce the list and a device lock can restrain the laptop.
+  D: Neither the unconnected turnstile nor the camera checks credentials or restrains the device.
+misconception_tags:
+- recording-vs-restraint
+- passage-vs-authorization
+explanation:
+- type: paragraph
+  text: A card reader checks authorization at the door. A lock securing the laptop to the desk makes
+    it harder to carry away. A camera can record a theft but cannot hold the laptop in place. The
+    stand-alone turnstile controls passage without checking the badge list.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: door-and-device-security
+  evidence_kind: incident-finding
+  direction: forward
+scenario: badge-and-device-loss
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

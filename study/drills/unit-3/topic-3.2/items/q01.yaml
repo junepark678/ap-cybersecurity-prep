@@ -1,0 +1,75 @@
+schema_version: 1
+id: drill-3-2-q01
+exam: drill-3-2
+number: 1
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.A
+ek:
+- 3.2.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Kitewater College configuration review
+    columns:
+    - Setting
+    - Value
+    rows:
+    - - Port security
+      - Enabled
+    - - Hardware addresses per workstation port
+      - One
+stem:
+- type: paragraph
+  text: Which written policy governs these settings on the central device connecting the lab’s wired
+    workstations?
+options:
+  A:
+  - type: paragraph
+    text: Remote access VPN policy
+  B:
+  - type: paragraph
+    text: Router security policy
+  C:
+  - type: paragraph
+    text: Switch security policy
+  D:
+  - type: paragraph
+    text: Wireless security policy
+key: C
+option_order: fixed
+judgment: false
+option_evidence:
+  A: The settings govern wired equipment ports. A VPN policy governs remote access.
+  B: The device connects workstations within the lab instead of routing between networks.
+  C: Switch port security can limit the number of device addresses on a port.
+  D: The settings govern wired connections to the central device.
+misconception_tags:
+- switch-vs-router
+- port-vs-remote-access
+explanation:
+- type: paragraph
+  text: The standard governs the ports where wired workstations join a local network. That is a
+    switch security issue. A router policy governs equipment linking networks, a wireless policy
+    governs radio access, and a VPN policy governs remote connections through a tunnel.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: switch-port-policy
+  evidence_kind: config-setting
+  direction: forward
+scenario: switch-policy-ownership
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

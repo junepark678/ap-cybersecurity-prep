@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-1-5-q01
+exam: drill-1-5
+number: 1
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.3
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An AI system flags an active connection as a likely threat. Which addition to the alert
+    record would show that the system took corrective action?
+options:
+  A:
+  - type: paragraph
+    text: Event added to an analyst’s reading list
+  B:
+  - type: paragraph
+    text: Likelihood of hostile activity calculated
+  C:
+  - type: paragraph
+    text: Warning sent to the person on duty
+  D:
+  - type: paragraph
+    text: Flagged connection suspended
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Adding an event to a list prepares it for human review.
+  B: Scoring the event assesses the threat.
+  C: A warning leaves intervention to the person on duty.
+  D: Suspension acts on the connection itself.
+misconception_tags:
+- alert-vs-intervention
+- score-vs-response
+explanation:
+- type: paragraph
+  text: A corrective response changes what is happening. Suspending the connection interrupts the
+    suspected activity. A list or warning directs human attention to the event, while a score describes
+    the risk without intervening.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: automatic-intervention
+  evidence_kind: alert-detail
+  direction: inverse
+scenario: automated-incident-response
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

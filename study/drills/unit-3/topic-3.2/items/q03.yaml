@@ -1,0 +1,79 @@
+schema_version: 1
+id: drill-3-2-q03
+exam: drill-3-2
+number: 3
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.1
+- 3.2.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Training lab trials
+    columns:
+    - Trial
+    - Beacon broadcasts
+    - Wireless encryption
+    rows:
+    - - I
+      - 'Off'
+      - WEP
+    - - II
+      - 'On'
+      - WPA3
+stem:
+- type: paragraph
+  text: Staff want to protect the contents of intercepted wireless traffic. Which assessment of
+    the two trials is supported?
+options:
+  A:
+  - type: paragraph
+    text: Trial I protects the contents because the network is harder to find.
+  B:
+  - type: paragraph
+    text: Trial I protects the contents because fewer people know the name.
+  C:
+  - type: paragraph
+    text: Trial II exposes the contents by announcing the network name.
+  D:
+  - type: paragraph
+    text: Trial II protects the contents with stronger wireless encryption.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Making a network harder to discover does not repair weak encryption.
+  B: Knowledge of the network name is separate from the protection of captured frames.
+  C: An announcement can reveal a network without revealing protected contents.
+  D: WPA3 provides stronger protection for the captured data than WEP.
+misconception_tags:
+- hidden-name-equals-encryption
+- beacon-exposes-payload
+explanation:
+- type: paragraph
+  text: The goal concerns what someone can read after capturing traffic. WPA3 offers stronger protection
+    than WEP. Switching off beacons can make discovery harder, but neither hiding the name nor limiting
+    who knows it strengthens the cipher. Announcing the name does not cancel encryption.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: discovery-vs-confidentiality
+  evidence_kind: table-row
+  direction: consequence
+scenario: wireless-privacy-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

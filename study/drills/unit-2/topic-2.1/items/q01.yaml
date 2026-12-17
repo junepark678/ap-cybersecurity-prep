@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-2-1-q01
+exam: drill-2-1
+number: 1
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.E
+ek:
+- 2.1.E.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Alderplait Gardens coverage agreement
+    body:
+    - type: paragraph
+      text: The collection will remain on display under the current security arrangements. An insurer
+        will reimburse the gardens for the full replacement cost of any display equipment stolen
+        during visits.
+stem:
+- type: paragraph
+  text: Which risk response describes the financial arrangement in this policy?
+options:
+  A:
+  - type: paragraph
+    text: Accepting the loss
+  B:
+  - type: paragraph
+    text: Avoiding the activity
+  C:
+  - type: paragraph
+    text: Mitigating the hazard
+  D:
+  - type: paragraph
+    text: Transferring the risk
+key: D
+option_order: fixed
+judgment: false
+option_evidence:
+  A: The organization has arranged for another party to bear the covered cost.
+  B: The collection remains open to visitors.
+  C: The clause changes who pays without changing the likelihood of theft.
+  D: The insurer agrees to pay the covered replacement cost.
+misconception_tags:
+- insurance-vs-acceptance
+- coverage-vs-control
+explanation:
+- type: paragraph
+  text: The insured cost shifts to another party. Acceptance would leave the expense with the gardens.
+    Avoidance would end the activity that creates the exposure. Mitigation would use safeguards
+    to reduce the likelihood or impact of theft.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: insured-loss
+  evidence_kind: policy-clause
+  direction: forward
+scenario: insured-collection
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

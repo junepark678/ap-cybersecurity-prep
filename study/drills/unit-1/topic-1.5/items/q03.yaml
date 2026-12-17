@@ -1,0 +1,85 @@
+schema_version: 1
+id: drill-1-5-q03
+exam: drill-1-5
+number: 3
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.1
+- 1.5.B.2
+- 1.5.B.4
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Replay of one busy hour containing harmless and suspicious events
+    columns:
+    - Method
+    - Event occurred
+    - Staff saw warning
+    - Investigation finished
+    - Action chosen by
+    rows:
+    - - Manual sorting
+      - 09:00
+      - 09:42
+      - 09:47
+      - Staff
+    - - Trained AI sorting
+      - 09:00
+      - 09:01
+      - 09:06
+      - Staff
+stem:
+- type: paragraph
+  text: Which conclusion about the trial is supported by the timing records?
+options:
+  A:
+  - type: paragraph
+    text: The tool shortened the time staff spent investigating each alert.
+  B:
+  - type: paragraph
+    text: The tool brought possible threats to staff attention sooner.
+  C:
+  - type: paragraph
+    text: The tool prevented the network from producing harmless events.
+  D:
+  - type: paragraph
+    text: The tool stopped suspicious connections without staff action.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Investigation took the same amount of time in both trials.
+  B: Automated sorting moved a suspicious event to the front much earlier.
+  C: Both trials used the same events, including harmless ones.
+  D: Staff decided what action to take in both trials.
+misconception_tags:
+- detection-vs-investigation
+- triage-vs-prevention
+explanation:
+- type: paragraph
+  text: Both teams reviewed the same events and spent five minutes investigating. The difference
+    was how soon someone saw the warning. The trained tool sorted a large volume of events quickly.
+    It neither changed which events occurred nor took over the decision to intervene.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: faster-discovery
+  evidence_kind: event-sequence
+  direction: forward
+scenario: triage-timing
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

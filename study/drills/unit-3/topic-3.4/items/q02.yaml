@@ -1,0 +1,107 @@
+schema_version: 1
+id: drill-3-4-q02
+exam: drill-3-4
+number: 2
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.2
+- 3.4.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Inbound test rules
+    columns:
+    - Rule
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    rows:
+    - - '1'
+      - Allow
+      - Inbound
+      - TCP
+      - '443'
+      - 10.42.6.0 - 10.42.6.255
+    - - '2'
+      - Deny
+      - Inbound
+      - TCP
+      - '443'
+      - ALL
+    - - '3'
+      - Allow
+      - Inbound
+      - UDP
+      - '443'
+      - ALL
+    - - '4'
+      - Allow
+      - Inbound
+      - TCP
+      - '8443'
+      - ALL
+    - - '5'
+      - Deny
+      - Inbound
+      - ALL
+      - ALL
+      - ALL
+stem:
+- type: paragraph
+  text: The firewall checks rules in order and stops at the first match. Which test packet does
+    it block?
+options:
+  A:
+  - type: paragraph
+    text: Inbound TCP port 443 from 10.42.6.18
+  B:
+  - type: paragraph
+    text: Inbound UDP port 443 from 10.42.7.18
+  C:
+  - type: paragraph
+    text: Inbound TCP port 443 from 10.42.7.18
+  D:
+  - type: paragraph
+    text: Inbound TCP port 8443 from 10.42.7.18
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The source is in the range allowed by rule 1.
+  B: Rule 3 permits UDP on port 443.
+  C: The source misses rule 1, so rule 2 denies the packet.
+  D: Rule 4 permits TCP on port 8443.
+misconception_tags:
+- ignore-protocol
+- ignore-source-range
+- port-substring
+explanation:
+- type: paragraph
+  text: Check the source, protocol and port together. Rule 1 permits the TCP packet from 10.42.6.18.
+    The TCP packet from 10.42.7.18 on port 443 reaches the denial in rule 2. The UDP packet passes
+    under rule 3, and the other TCP port passes under rule 4.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: inbound-service-block
+  evidence_kind: table-row
+  direction: consequence
+scenario: inbound-policy-trial
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.packet-denied
+bank: drill
+review_note: application

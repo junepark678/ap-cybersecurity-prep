@@ -1,0 +1,77 @@
+schema_version: 1
+id: drill-1-5-q02
+exam: drill-1-5
+number: 2
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.A
+ek:
+- 1.5.A.1
+- 1.5.A.3
+skill_category: 2
+skill: 2.B
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: table
+    caption: AI assistant proposals
+    columns:
+    - Proposal
+    - Suggested change
+    rows:
+    - - I
+      - Restrict edits to the lending records to desk staff.
+    - - II
+      - Add an alert rule for a burst of failed sign-ins.
+stem:
+- type: paragraph
+  text: Two proposed changes await approval. Which assignment gives each proposal the relevant expert
+    check before either takes effect?
+options:
+  A:
+  - type: paragraph
+    text: A security technician checks I and a detection engineer checks II.
+  B:
+  - type: paragraph
+    text: A detection engineer checks I and a security technician checks II.
+  C:
+  - type: paragraph
+    text: An application programmer checks I and a security technician checks II.
+  D:
+  - type: paragraph
+    text: A security technician checks I and an application programmer checks II.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: Access settings need a security technician and new alert rules need a detection engineer.
+  B: The assignments reverse the two specialties.
+  C: Neither proposal asks for an application code change, and II needs detection expertise.
+  D: A programmer would check application fixes, while II concerns a detection rule.
+misconception_tags:
+- interchangeable-experts
+- detection-vs-application
+explanation:
+- type: paragraph
+  text: Proposal I changes access settings, so a security technician should assess it. Proposal
+    II changes what triggers an alert, a job for an experienced detection engineer. Swapping them
+    misses the relevant checks. A programmer would be the right specialist for an application code
+    fix, which neither proposal contains.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: specialist-checks
+  evidence_kind: table-row
+  direction: remedy
+scenario: paired-ai-suggestions
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

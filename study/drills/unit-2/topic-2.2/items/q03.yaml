@@ -1,0 +1,75 @@
+schema_version: 1
+id: drill-2-2-q03
+exam: drill-2-2
+number: 3
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.2
+- 2.2.C.4
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Pinecross Library inspection
+    body:
+    - type: paragraph
+      text: Visitors could reach private borrower records in an unstaffed display area. Staff judged
+        theft likely and the potential harm severe. The records moved into secured storage. The
+        open area now holds small, worthless paper samples with no link to other assets. Staff judge
+        theft of these samples unlikely.
+stem:
+- type: paragraph
+  text: Which update records the risk of theft from the display area itself before and after the
+    move?
+options:
+  A:
+  - type: paragraph
+    text: Before low, after low, because visitors were permitted in the area.
+  B:
+  - type: paragraph
+    text: Before high, after low, because the sensitive material left the area.
+  C:
+  - type: paragraph
+    text: Before high, after high, because the area remained open to visitors.
+  D:
+  - type: paragraph
+    text: Before low, after high, because the samples were easier to carry away.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Permission to visit did not protect exposed personal information.
+  B: The change removes a likely serious loss and leaves an unlikely loss of little value.
+  C: The area is still open but no longer contains sensitive or valuable material.
+  D: Portability does not outweigh the documented change in value and likelihood.
+misconception_tags:
+- exposure-alone-determines-risk
+- ignore-asset-value
+explanation:
+- type: paragraph
+  text: Start with what a visitor could actually take. Private records within easy reach faced a
+    high risk of theft. After the move, theft is unlikely and the samples have little value. An
+    open area alone cannot settle the rating, and permission to enter does not authorize taking
+    records. The samples’ size does not reverse the change.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: changed-physical-exposure
+  evidence_kind: incident-finding
+  direction: consequence
+scenario: relocated-records
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

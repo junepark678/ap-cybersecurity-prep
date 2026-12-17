@@ -1,0 +1,70 @@
+schema_version: 1
+id: drill-2-4-q01
+exam: drill-2-4
+number: 1
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.A
+ek:
+- 2.4.A.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Crocusmere Theater observation policy
+    body:
+    - type: paragraph
+      text: Staff need to see events at the stage entrance as they happen and replay the scene if
+        a dispute arises.
+stem:
+- type: paragraph
+  text: Which monitoring arrangement meets both requirements in the theater’s policy?
+options:
+  A:
+  - type: paragraph
+    text: Have a guard watch a camera feed that is also recorded.
+  B:
+  - type: paragraph
+    text: Have a guard save a written summary of each patrol.
+  C:
+  - type: paragraph
+    text: Keep a recording for staff to view at the end of a shift.
+  D:
+  - type: paragraph
+    text: Send live motion alerts and keep a list of alert times.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The guard sees activity as it happens and the recording can be replayed.
+  B: Written notes cannot show the original scene again.
+  C: A later viewing alone does not provide live observation.
+  D: Alert times cannot show what the moving person did.
+misconception_tags:
+- alert-vs-footage
+- recording-vs-monitoring
+explanation:
+- type: paragraph
+  text: A monitored camera gives someone a live view, and a recording preserves the scene for later
+    review. Patrol notes and alert times cannot replay actions. A recording checked at the end of
+    a shift meets the replay requirement but leaves the entrance unwatched in real time.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: recorded-visual-evidence
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: live-and-saved-view
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

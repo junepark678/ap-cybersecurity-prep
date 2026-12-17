@@ -1,0 +1,85 @@
+schema_version: 1
+id: drill-1-1-q03
+exam: drill-1-1
+number: 3
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.B
+ek:
+- 1.1.B.2
+- 1.1.B.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Pinecross Library practice exercise
+    columns:
+    - Group
+    - Penalty described
+    - Time to respond
+    - Sender shown
+    - Readers who checked the source
+    rows:
+    - - '1'
+      - Loss of borrowing rights
+      - Two days
+      - Unconfirmed staff name
+      - Most
+    - - '2'
+      - Loss of borrowing rights
+      - Two minutes
+      - Unconfirmed staff name
+      - Few
+stem:
+- type: paragraph
+  text: Both groups received a false request for personal information. Which explanation accounts
+    for the difference in behavior even though both groups feared the same penalty?
+options:
+  A:
+  - type: paragraph
+    text: A short deadline left less time to question the request.
+  B:
+  - type: paragraph
+    text: The second group faced a more serious penalty for refusal.
+  C:
+  - type: paragraph
+    text: The second group had stronger evidence of who sent it.
+  D:
+  - type: paragraph
+    text: A longer delay gave the second group more time to worry.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: Group 2 had little time to think and fewer readers checked the source.
+  B: The same penalty appeared in both versions.
+  C: Both groups saw the same unconfirmed sender name.
+  D: Group 2 had the shorter response period.
+misconception_tags:
+- fear-vs-haste
+- sender-vs-pressure
+explanation:
+- type: paragraph
+  text: The threatened loss could frighten readers in either group. The change was the time available.
+    A brief deadline encourages a quick decision before checking the source. Neither the penalty
+    nor the sender changed, and the group that checked less often had the shorter deadline.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: pressure-and-deliberation
+  evidence_kind: table-row
+  direction: forward
+scenario: two-reading-groups
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

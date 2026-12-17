@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-3-3-q01
+exam: drill-3-3
+number: 1
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Thimblerock Press placement policy
+    body:
+    - type: paragraph
+      text: Host the public catalog in a screened subnet. Keep staff systems and private records
+        on the internal network.
+stem:
+- type: paragraph
+  text: Which statement correctly describes the screened subnet named in this placement policy?
+options:
+  A:
+  - type: paragraph
+    text: It belongs inside the most restricted private data segment.
+  B:
+  - type: paragraph
+    text: It separates public services from the private network.
+  C:
+  - type: paragraph
+    text: It replaces the internal network with a public network.
+  D:
+  - type: paragraph
+    text: It gives outside users direct access to staff systems.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The policy keeps the service apart from private data.
+  B: The screened subnet provides a separate zone for a public service.
+  C: Staff systems retain a private network under the policy.
+  D: The placement is designed to keep outside users away from internal systems.
+misconception_tags:
+- dmz-equals-internal
+- dmz-exposes-staff
+explanation:
+- type: paragraph
+  text: A screened subnet, also called a DMZ, is a separate zone for public services. It lies between
+    the public and private networks. It is neither the restricted data segment nor a replacement
+    for the private network, and publishing a service there does not grant direct access to staff
+    systems.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: screened-subnet-protection
+  evidence_kind: policy-clause
+  direction: forward
+scenario: public-hosting-zone
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

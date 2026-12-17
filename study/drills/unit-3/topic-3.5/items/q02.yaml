@@ -1,0 +1,94 @@
+schema_version: 1
+id: drill-3-5-q02
+exam: drill-3-5
+number: 2
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.7
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Firewall observations from pine-edge
+    rows:
+    - n: 1
+      text: 'May 6 16:04:10 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.20 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 2
+      text: 'May 6 16:04:12 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.32 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 3
+      text: 'May 6 16:04:13 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.56 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 4
+      text: 'May 6 16:04:15 pine-edge kernel: [UFW ALLOW] IN=eth1 OUT= SRC=10.42.3.20 DST=10.42.4.8
+        PROTO=TCP PORT=8443'
+    - n: 5
+      text: 'May 6 16:04:19 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.32 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 6
+      text: 'May 6 16:04:20 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.44 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 7
+      text: 'May 6 16:04:23 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.32 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 8
+      text: 'May 6 16:04:25 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.56 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+stem:
+- type: paragraph
+  text:
+  - 'An alert identifies the source with the most blocked attempts in a burst. Using entries with '
+  - code: verdict=BLOCK
+  - ', which source address belongs on the alert?'
+options:
+  A:
+  - type: paragraph
+    text: 10.42.3.20
+  B:
+  - type: paragraph
+    text: 10.42.3.32
+  C:
+  - type: paragraph
+    text: 10.42.3.44
+  D:
+  - type: paragraph
+    text: 10.42.3.56
+key: B
+option_order: fixed
+judgment: false
+option_evidence:
+  A: Two entries list this source, but one was allowed.
+  B: Rows 2, 5 and 7 show blocks from this source.
+  C: This source appears in one blocked row.
+  D: The two packets from this source were blocked, fewer than three.
+misconception_tags:
+- count-allowed-as-blocked
+- confuse-source-with-destination
+explanation:
+- type: paragraph
+  text: Read the verdict before tallying the source. Rows 2, 5 and 7 put 10.42.3.32 in the lead.
+    The source ending in 56 has two blocks. The sources ending in 20 and 44 have one each because
+    row 4 was allowed. Repetition warrants a closer look without proving malicious intent.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: calculate
+  concept: repeated-blocked-source
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: blocked-source-review
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.top-source
+bank: drill
+review_note: application

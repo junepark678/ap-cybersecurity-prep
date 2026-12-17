@@ -1,0 +1,74 @@
+schema_version: 1
+id: drill-3-3-q03
+exam: drill-3-3
+number: 3
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.B
+ek:
+- 3.3.B.2
+- 3.3.B.3
+skill_category: 2
+skill: 2.C
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Connection test and AI assessment
+    body:
+    - type: paragraph
+      text: Each segment has a policy, so the assistant reported identical limits on incoming connections.
+        A connection test showed that the staff segment blocked incoming connections from displays.
+        The display segment accepted incoming connections from staff. Both segments share equipment
+        and were named by the same team. The display segment has fewer devices.
+stem:
+- type: paragraph
+  text: Which test finding undermines the assistant’s claim that both segments impose the same restrictions
+    on incoming connections?
+options:
+  A:
+  - type: paragraph
+    text: Both segments use shared equipment to carry their traffic.
+  B:
+  - type: paragraph
+    text: Both segments have names assigned by the same team.
+  C:
+  - type: paragraph
+    text: The two segments contain different numbers of devices.
+  D:
+  - type: paragraph
+    text: Staff can initiate connections that displays cannot.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Shared equipment does not require identical access rules.
+  B: Who named the segments says nothing about the protection applied.
+  C: Device count alone cannot establish which connections are permitted.
+  D: The test shows asymmetric reach between segments despite both having policies.
+misconception_tags:
+- policy-exists-equals-isolated
+- shared-equipment-equals-shared-access
+explanation:
+- type: paragraph
+  text: Compare what the policies allow. The test shows a connection can begin from one side but
+    not the other. Segments can enforce different restrictions even on shared equipment. The team
+    choosing names and the number of devices do not determine those restrictions.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: partial-isolation
+  evidence_kind: incident-finding
+  direction: forward
+scenario: two-segment-claim
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

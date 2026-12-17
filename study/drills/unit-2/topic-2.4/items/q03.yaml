@@ -1,0 +1,87 @@
+schema_version: 1
+id: drill-2-4-q03
+exam: drill-2-4
+number: 3
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.1
+- 2.4.C.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Door sensor summary for the stage entrance
+    columns:
+    - Measure
+    - Typical entry
+    - Entry under review
+    rows:
+    - - Badge uses
+      - One
+      - One
+    - - Time open
+      - Four seconds
+      - Fourteen seconds
+  - type: excerpt
+    title: Video review of the same opening
+    body:
+    - type: paragraph
+      text: A worker carrying a bulky case faces ahead throughout the crossing. A visitor follows
+        unseen before the door closes.
+stem:
+- type: paragraph
+  text: The theater requires one person per badge use. Which conclusion accounts for both the unusual
+    door time and the video evidence?
+options:
+  A:
+  - type: paragraph
+    text: The longer opening establishes that the visitor used a copied badge.
+  B:
+  - type: paragraph
+    text: The carrier deliberately admitted a visitor with the same badge.
+  C:
+  - type: paragraph
+    text: The extra person entered unnoticed during the extended opening.
+  D:
+  - type: paragraph
+    text: The extra time came from the bulky case with nobody else entering.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The record shows one use and no evidence of a copied credential.
+  B: The carrier did not notice the second person.
+  C: The two people on video share one opening, and the carrier is unaware.
+  D: The case could slow the carrier, but the video also shows a second entrant.
+misconception_tags:
+- duration-proves-attack
+- piggybacking-vs-tailgating
+explanation:
+- type: paragraph
+  text: An unusually long opening calls for a closer look. The recording shows a second person slipping
+    through during one badge use, with no sign that the carrier knew. That supports tailgating.
+    The case alone cannot account for the extra entrant, and there is no evidence of a copied badge
+    or a deliberate invitation.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: entry-review
+  evidence_kind: cross-source-match
+  direction: forward
+scenario: long-opening-reconstruction
+artifacts:
+- excerpt
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

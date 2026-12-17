@@ -1,0 +1,75 @@
+schema_version: 1
+id: drill-3-5-q04
+exam: drill-3-5
+number: 4
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek:
+- 3.5.C.1
+- 3.5.C.2
+- 3.5.C.3
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Kitewater College monitoring requirements
+    body:
+    - type: paragraph
+      text: Lab traffic follows a steady daily pattern. Flag unusual changes in volume even when
+        no known attack pattern appears. Of the three approaches, the budget covers the two less
+        expensive ones. The costliest option exceeds the equipment limit.
+stem:
+- type: paragraph
+  text: Which plan meets the monitoring requirements and stays within the equipment limit?
+options:
+  A:
+  - type: paragraph
+    text: Use signature detection and keep a list of known indicators current.
+  B:
+  - type: paragraph
+    text: Use hybrid detection and assign an analyst to review extra alerts.
+  C:
+  - type: paragraph
+    text: Use anomaly detection and record normal activity on a clean system.
+  D:
+  - type: paragraph
+    text: Use anomaly detection and record activity during a confirmed breach.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: Known signatures do not measure departures from ordinary traffic volume.
+  B: Combining both methods requires equipment beyond the stated limit.
+  C: Anomaly detection uses the stable normal pattern and fits the available equipment.
+  D: A baseline captured during a breach could treat hostile activity as ordinary.
+misconception_tags:
+- compromised-baseline
+- signature-equals-volume-check
+- ignore-hybrid-cost
+explanation:
+- type: paragraph
+  text: The team wants to spot a change from normal volume. Anomaly detection does that by comparing
+    traffic with a clean baseline. A breach would distort that reference. Signature matching checks
+    known indicators instead, and hybrid detection costs the most because it combines both methods.
+    That puts it over budget.
+difficulty: hard
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: detection-fit-and-cost
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: steady-traffic-monitor
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning
