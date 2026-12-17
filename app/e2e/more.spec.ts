@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectPixel, expectStyle, measure } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { EPOCH, questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { EPOCH, questionPackage, recordKey, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import { text, t } from '../src/text/catalogue.ts';
 
@@ -494,6 +494,36 @@ test.describe('exit (#86)', () => {
       const saved = await storedRecord(page);
       expect(saved?.attempt?.questions[5].selected).toBe('C');
       expect(saved?.attempt?.questions[2].selected).toBe('A');
+    });
+  });
+
+  test('exit and resume keep unsaved progress and preferences in this window', {
+    tag: ['@UI-EXT-04', '@DEC-29'],
+  }, async ({ page, appUrl }) => {
+    const u = await openSitting(page, appUrl, { index: 4 });
+    await page.evaluate(key => {
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name, value) {
+        if (name === key) throw new DOMException('full', 'QuotaExceededError');
+        write.call(this, name, value);
+      };
+    }, recordKey('e2e-frame'));
+    await page.getByRole('button', { name: text.next, exact: true }).click();
+    await chooseFromMenu(page, text.moreAssistive);
+    await u.dialog.getByRole('checkbox', { name: text.assistiveLineReader }).check();
+    await u.dialog.getByRole('button', { name: text.close }).click();
+    await chooseFromMenu(page, text.moreExit);
+    await u.dialog.getByRole('checkbox', { name: text.exitAcknowledge }).check();
+    await u.dialog.getByRole('button', { name: text.moreExit }).click();
+    await expect(page.locator('.Notice--save')).toBeVisible();
+    expect((await storedRecord(page))?.attempt?.prefs.lineReader).toBe(false);
+    await resumeFromHome(page);
+    await checkRequirement('DEC-29', async () => {
+      await expect(u.position).toHaveText(`Question 6 of ${questionPackage().section1.questions.length}`);
+    });
+    await chooseFromMenu(page, text.moreAssistive);
+    await checkRequirement('UI-EXT-04', async () => {
+      await expect(u.dialog.getByRole('checkbox', { name: text.assistiveLineReader })).toBeChecked();
     });
   });
 
