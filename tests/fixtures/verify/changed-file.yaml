@@ -1,0 +1,25 @@
+id: sample-digests-q01
+number: 1
+stimulus:
+  blocks:
+    - type: table
+      caption: SHA-256 comparison for a release package
+      columns: [File, Approved digest start, Current digest start]
+      rows:
+        - ["slate.dat", "00ad5120", "00AD5120"]
+        - ["tiles.v2.txt", "00ad5120", "00ad5121"]
+        - ["icon-2.svg", "00ad5121", "00ad5121"]
+        - ["slate-old.dat", "12340000", "12340000"]
+stem:
+  - type: paragraph
+    text: >-
+      The table shows the first eight characters of each digest. For each file, the
+      remaining characters match its approved digest. Which file shows evidence of
+      a change since approval?
+options:
+  A: [{type: paragraph, text: "icon-2.svg"}]
+  B: [{type: paragraph, text: "slate.dat"}]
+  C: [{type: paragraph, text: "slate-old.dat"}]
+  D: [{type: paragraph, text: "tiles.v2.txt"}]
+key: D
+verification: {kind: computed, hook: hashes.changed-file}
