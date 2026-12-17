@@ -1,0 +1,82 @@
+schema_version: 1
+id: exam-2-q28
+exam: exam-2
+number: 28
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.C
+ek:
+- 2.1.C.2
+- 2.1.C.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Spiralfin Hatchery system log, collected from two hosts
+    rows:
+    - n: 1
+      text: "1 - Apr  9 01:12:40 shed-edge httpd[812]: 203.0.113.101 GET /about/staff.html status=200 (public page)"
+    - n: 2
+      text: "2 - Apr  9 01:14:05 shed-edge httpd[812]: 203.0.113.101 GET /news/pump-team.html status=200 (public page)"
+    - n: 3
+      text: "3 - Apr  9 01:31:22 shed-edge sshd[2290]: Failed password for nleto from 203.0.113.101 port 51122"
+    - n: 4
+      text: "4 - Apr  9 01:31:29 shed-edge sshd[2290]: Accepted password for nleto from 203.0.113.101 port 51122"
+    - n: 5
+      text: "5 - Apr  9 01:36:10 shed-edge cron[2311]: job added by nleto: run /home/nleto/pump.sh every 10 minutes"
+    - n: 6
+      text: "6 - Apr  9 01:52:47 pond-fs sshd[3104]: Accepted password for pumptech from 10.52.4.20 port 40218"
+stem:
+- type: paragraph
+  text: "Spiralfin Hatchery investigated activity from 203.0.113.101. The address 10.52.4.20 belongs to shed-edge. Nia Leto (nleto) was asleep and not using any device at the time. Which statement traces how the adversary first gained a foothold on a hatchery machine?"
+options:
+  A:
+  - type: paragraph
+    text: Public pages were read, then nleto's password was accepted after one failure
+  B:
+  - type: paragraph
+    text: A scheduled job planted on shed-edge gave the adversary its first way in
+  C:
+  - type: paragraph
+    text: A sign-in to pond-fs from an inside address gave the adversary its first way in
+  D:
+  - type: paragraph
+    text: Reading the public staff page gave the adversary its first way into shed-edge
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Rows 1-2 are public page reads (information collection), and rows 3-4 show the outside address getting nleto's password accepted after one failure: the first sign-in on a hatchery machine."
+  B: "Row 5 records a job added by nleto at 01:36, after the 01:31 sign-in in row 4, so the adversary was already inside when it was planted."
+  C: "Row 6 comes from 10.52.4.20, which the stem says is shed-edge, at 01:52; the adversary was already on shed-edge, so this is not the first foothold."
+  D: "Rows 1-2 read pages anyone can see; collecting public information gives no session on shed-edge, which first appears in row 4."
+misconception_tags:
+- persistence-mistaken-for-initial-access
+- lateral-movement-mistaken-for-initial-access
+- reconnaissance-mistaken-for-access
+explanation:
+- type: paragraph
+  text: "Rows 1 and 2 show the outside address reading public pages, which is reconnaissance: collecting freely available information about the target. Rows 3 and 4 show the same address failing once and then signing in as nleto, whose owner was asleep. That sign-in with a weak or already-compromised password is the initial access, the first foothold on a hatchery machine (A)."
+- type: paragraph
+  text: "B describes row 5, which happens after the row 4 sign-in; a job added by an account already in use keeps access rather than gaining it. C describes row 6, a sign-in to pond-fs from shed-edge's own address after the adversary was already on shed-edge, so it is a move to another machine. D treats reading public pages as entry, but reconnaissance gathers information without giving any access."
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: initial-foothold-sequence
+  evidence_kind: log-line
+  direction: forward
+scenario: spiralfin-staff-account-foothold
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "Rows follow formats.system_log grammar (one-based prefix; host; process[pid]: message). Recon rows 1-2 (2.1.C.2), initial access rows 3-4 (2.1.C.3). Rows 5 and 6 exist only as later-phase distractor targets; options are statements, so option_order stays free."

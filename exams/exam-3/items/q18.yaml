@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-3-q18
+exam: exam-3
+number: 18
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.F
+ek:
+- 2.1.F.3
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: "At Celgrove Studio, an intrusion detection system (IDS) watching the render suite network raised an alert while an outside address was sending unexpected traffic to rig-02. Afterward, a technician installed the missing patch for the flaw that traffic had targeted. Which statement explains the function of each control?"
+options:
+  A:
+  - type: paragraph
+    text: The IDS stopped the traffic before it began, and the patch reveals later attempts as they occur
+  B:
+  - type: paragraph
+    text: The IDS and the patch both revealed the traffic, the first during the activity and the second after it
+  C:
+  - type: paragraph
+    text: The IDS revealed the traffic while it happened, and the patch corrected the flaw afterward
+  D:
+  - type: paragraph
+    text: The IDS corrected the flaw afterward, and the patch revealed the traffic while it happened
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The stem says the IDS raised an alert while traffic was arriving, so it did not stop the traffic beforehand; a patch fixes a flaw and does not watch for attempts."
+  B: "The patch was installed after the activity to fix the targeted flaw; fixing a problem afterward is a corrective function, not one that reveals activity."
+  C: "The alert was raised during the activity, which is detection, and the patch fixed the flaw after the event, which is correction."
+  D: "This swaps the two: the stem has the IDS alerting during the activity and the technician patching afterward."
+misconception_tags:
+- detective-confused-with-preventative
+- corrective-confused-with-detective
+- detective-corrective-swapped
+explanation:
+- type: paragraph
+  text: "Controls are classified by function as preventative (stop an attack before it happens), detective (reveal it while it occurs) or corrective (fix problems and restore normal operation afterward). The IDS watched the network and raised an alert while the unexpected traffic was arriving, so it revealed the activity as it happened: a detective function. Installing the missing patch fixed the targeted flaw after the event: a corrective function. C states both."
+- type: paragraph
+  text: "A gives the IDS a preventative role, but an alert raised during the traffic shows it noticed the activity rather than stopping it beforehand. B gives the patch a detective role, but a patch repairs a flaw rather than watching for activity. D reverses the two functions."
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: corrective-versus-detective
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: celgrove-ids-alert-and-patch
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "Per alignment note: 3.A on how the monitor reveals activity, keeping the detective/corrective split from 2.1.F.3 (IDS detective, patching corrective). IDS chosen instead of a camera to stay clear of the s03 door and camera log (Q34-36). No IPS in the item, so the corrective filing of IPS is not tested."

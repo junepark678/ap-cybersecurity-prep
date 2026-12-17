@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-5-q56
+exam: exam-5
+number: 56
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.C
+ek:
+- 2.1.C.6
+- 2.1.C.7
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Copy of tally-bay events held on Tallyfern Supply's central log collector
+    rows:
+    - n: 1
+      text: "1 - Nov  3 01:02:14 tally-bay sshd[3310]: Accepted password for stockclerk from 203.0.113.174 port 49920"
+    - n: 2
+      text: "2 - Nov  3 01:04:38 tally-bay sftp-server[3322]: stockclerk wrote /home/stockclerk/racks.bin"
+    - n: 3
+      text: "3 - Nov  3 01:09:51 tally-bay sftp-server[3322]: stockclerk read /srv/sales/orders.csv bytes_sent=2418330 bytes_written=0"
+    - n: 4
+      text: "4 - Nov  3 01:14:02 tally-bay audit[3341]: user=stockclerk action=truncate file=/var/log/auth.log size_after=0"
+    - n: 5
+      text: "5 - Nov  3 01:14:30 tally-bay audit[3345]: user=stockclerk action=delete file=/home/stockclerk/racks.bin"
+stem:
+- type: paragraph
+  text: "Tallyfern Supply copies events from tally-bay to a central collector as they happen. The address 203.0.113.174 is outside Tallyfern. The next morning an administrator opened only the local /var/log/auth.log on tally-bay and found no entries for the night. Which inference about rows 4 and 5 does the log support?"
+options:
+  A:
+  - type: paragraph
+    text: They gave the adversary first entry by preparing the stockclerk account
+  B:
+  - type: paragraph
+    text: They hid the session and its download by emptying the log and erasing the tool
+  C:
+  - type: paragraph
+    text: They kept the adversary connected by planting a program that would reopen access
+  D:
+  - type: paragraph
+    text: They disrupted the business by wiping Tallyfern's sales records from tally-bay
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Row 1 shows stockclerk already signed in at 01:02, twelve minutes before rows 4 and 5, so these rows do not create the first entry."
+  B: "Row 3 shows orders.csv sent out; row 4 empties the local auth log that would record the row 1 sign-in, and row 5 deletes racks.bin, the file written in row 2."
+  C: "Row 5 removes racks.bin rather than installing anything, so nothing is left behind to reopen access."
+  D: "Row 4 empties a log and row 5 deletes the uploaded file; row 3 reads orders.csv with bytes_written=0, so the sales records were copied, not wiped."
+misconception_tags:
+- cover-up-mistaken-for-initial-access
+- file-deletion-mistaken-for-persistence
+- log-deletion-mistaken-for-data-destruction
+explanation:
+- type: paragraph
+  text: "In the taking-action phase an adversary achieves its goal; row 3 shows orders.csv being sent out of tally-bay, which is exfiltration. Evading detection follows: records of the activity are deleted from log files, and files the adversary planted are erased. Row 4 empties the local authentication log that would have recorded the row 1 sign-in, and row 5 deletes racks.bin, the file uploaded in row 2. Together they hid the session and its download, which is why the local log was empty while the collector's copy still holds the rows (B)."
+- type: paragraph
+  text: "A describes initial access, but the sign-in in row 1 came twelve minutes before rows 4 and 5. C describes persistence, but row 5 removes a file instead of planting one. D describes destroying business data, but the sales file was read with nothing written back; what was emptied was the log of the intrusion itself."
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: missing-activity-records
+  evidence_kind: log-line
+  direction: consequence
+scenario: tallyfern-collector-log-cover-up
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "Rows follow formats.system_log grammar. 2.1.C.6 exfiltration (row 3); 2.1.C.7 log truncation and planted-file deletion (rows 4-5). Audit rows describe the action as inert evidence with no command syntax. stockclerk is a registered exam-5 service username; 203.0.113.174 is inside the exam-5 block 203.0.113.160/27."

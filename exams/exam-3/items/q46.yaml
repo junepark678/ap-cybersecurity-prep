@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-3-q46
+exam: exam-3
+number: 46
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.C
+ek:
+- 2.1.C.4
+- 2.1.C.5
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Celgrove Studio system log, collected from two hosts
+    rows:
+    - n: 1
+      text: "1 - Oct 14 22:03:11 rig-02 sshd[4410]: Accepted password for tdel from 203.0.113.120 port 50114"
+    - n: 2
+      text: "2 - Oct 14 22:05:47 rig-02 systemd[1]: New service rigsync enabled to start at boot; it contacts 203.0.113.120 every 5 minutes"
+    - n: 3
+      text: "3 - Oct 14 22:41:09 frame-nas sshd[1187]: Accepted password for celops from 10.53.2.14 port 38802"
+    - n: 4
+      text: "4 - Oct 14 23:02:55 rig-02 rigsync[2290]: Connected to 203.0.113.120; waiting for instructions"
+stem:
+- type: paragraph
+  text: "Tomas Del (tdel) is a render artist whose account can use rig-02 alone. The account celops is the studio's administrator account and can manage every host. The address 10.53.2.14 belongs to rig-02, and 203.0.113.120 is outside the studio. Which statement correctly compares rows 2 and 3?"
+options:
+  A:
+  - type: paragraph
+    text: Row 2 is lateral movement, and row 3 is persistence on frame-nas
+  B:
+  - type: paragraph
+    text: Rows 2 and 3 are both persistence, since each keeps the adversary connected
+  C:
+  - type: paragraph
+    text: Row 2 is persistence, and row 3 is lateral movement to a more powerful account
+  D:
+  - type: paragraph
+    text: Row 2 is taking action, and row 3 is the adversary's first access to the studio
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Row 2 stays on rig-02 and sets up a program that survives restarts; row 3 is a sign-in from rig-02 to a different host, so the labels are swapped."
+  B: "Row 3 is a single sign-in to frame-nas with a different account; it reaches new systems rather than keeping an existing connection alive, which rows 2 and 4 do."
+  C: "Row 2 installs a boot-time service that reports to an outside address (a command and control channel, confirmed in row 4); row 3 pivots from rig-02 to frame-nas as celops, an account with wider permissions."
+  D: "Row 2 neither takes, disrupts nor destroys data; the studio's first sign-in by the outside address is row 1, so row 3 is not the first access."
+misconception_tags:
+- persistence-lateral-swapped
+- any-connection-is-persistence
+- setup-mistaken-for-taking-action
+explanation:
+- type: paragraph
+  text: "Persistence lets an adversary avoid breaking in again, often with malware that opens a command and control channel. Row 2 enables a service on rig-02 that starts at boot and contacts an outside address every five minutes, and row 4 shows it waiting for instructions from that address. That is persistence. Lateral movement pivots to other computers and accounts with wider permissions. Row 3 signs in to frame-nas from rig-02's own address as celops, the administrator account that can manage every host, while tdel could use rig-02 alone. That is lateral movement (C)."
+- type: paragraph
+  text: "A swaps the two phases. B treats a single sign-in to another host as keeping access, but row 3 extends reach to a new host and account. D calls row 2 taking action, though nothing is collected, disrupted or destroyed there, and calls row 3 the first access, though the outside address had already signed in at row 1."
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: persistence-versus-movement
+  evidence_kind: event-sequence
+  direction: forward
+scenario: celgrove-render-host-pivot
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "Rows follow formats.system_log grammar. 2.1.C.4 boot-time service with C2 channel (rows 2, 4); 2.1.C.5 pivot to wider-permission account (row 3). People and usernames by registry position (Tomas Del / tdel)."

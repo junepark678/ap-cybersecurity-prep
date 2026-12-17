@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-4-q24
+exam: exam-4
+number: 24
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek:
+- 2.1.D.1
+- 2.1.D.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: "Fernpocket Refuge's threat report lists four possible effects of an attack, and its risk record files each effect under the asset it directly harms. One effect is filed under the refuge's reputation. Which effect belongs under reputation?"
+options:
+  A:
+  - type: paragraph
+    text: Aviary door locks could be forced open at night
+  B:
+  - type: paragraph
+    text: Donation account could be drained
+  C:
+  - type: paragraph
+    text: Intake records could be erased
+  D:
+  - type: paragraph
+    text: Supporters could get false cruelty claims
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Forcing open aviary door locks directly damages fixtures of the building, which is physical property."
+  B: "Draining the donation account directly harms the refuge's money, which is financial resources."
+  C: "Erasing intake records directly harms stored information, which is data."
+  D: "False cruelty claims sent to supporters directly harm how the public regards the refuge, which is its reputation."
+misconception_tags:
+- any-attack-effect-is-reputational
+- only-tangible-items-are-assets
+explanation:
+- type: paragraph
+  text: "A risk combines a threat, a vulnerability it can exploit, and an asset whose compromise would result. An asset is anything of value to the organization, including reputation, physical property, digital infrastructure, data, intellectual property and financial resources. False cruelty claims sent to supporters damage the trust people place in the refuge without touching any device, account or file, so that effect is filed under reputation (D)."
+- type: paragraph
+  text: "Forcing open aviary door locks (A) directly harms physical property. Draining the donation account (B) directly harms financial resources. Erasing intake records (C) directly harms data. Any of these could later embarrass the refuge, but the record files each effect under the asset it harms directly."
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: threatened-intangible-asset
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: fernpocket-asset-filing
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "Inverse: conclusion (one effect is filed under reputation) given; student selects the supporting effect. Options sorted alphabetically (Aviary, Donation, Intake, Supporters) with the key last. 'Directly harms' closes the reading that any effect could also hurt reputation."

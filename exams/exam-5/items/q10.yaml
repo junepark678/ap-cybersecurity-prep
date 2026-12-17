@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-5-q10
+exam: exam-5
+number: 10
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.B
+ek:
+- 2.1.B.5
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: "Investigators traced the theft of Northspool Fabrication's machine part designs to a group with members in several countries. The group had no Northspool accounts and made no public statement. It offered the stolen designs for sale on an illegal online market, and it had earlier locked other manufacturers' files with ransomware until they paid. Which adversary category fits these findings?"
+options:
+  A:
+  - type: paragraph
+    text: Hacktivist, because the group attacked a company to advance a cause
+  B:
+  - type: paragraph
+    text: Insider, because the group used access that Northspool had granted
+  C:
+  - type: paragraph
+    text: Transnational criminal organization, because it sells stolen designs for profit
+  D:
+  - type: paragraph
+    text: Cyberterrorist, because it is an organized group that works across national borders
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The group made no public statement and sought payment, so nothing in the stem shows a social or political cause."
+  B: "The stem says the group had no Northspool accounts, so it did not start with authorized access."
+  C: "Members in several countries, sale of stolen intellectual property on an illegal market and earlier ransomware for payment all point to profit pursued across borders."
+  D: "Working across borders does not settle the category; the target is a manufacturer rather than civil infrastructure, and the motive shown is payment rather than politics or large-scale disruption."
+misconception_tags:
+- any-company-attack-is-a-cause
+- organized-group-means-cyberterrorist
+- data-theft-implies-insider
+explanation:
+- type: paragraph
+  text: "Transnational criminal organizations aim at profit, chiefly through ransomware and by taking intellectual property from companies and selling it on illegal markets. The group has members in several countries, offered Northspool's designs for sale on an illegal market and had used ransomware for payment, so it fits that category (C)."
+- type: paragraph
+  text: "A hacktivist acts for a social or political cause, but the group made no statement and wanted money. An insider starts with authorized access, but the group had no Northspool accounts. A cyberterrorist seeks large-scale disruption of civil infrastructure for political or ideological reasons; being organized and international does not make a profit-seeking group fit that description."
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: organized-financial-motive
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: northspool-design-theft-attribution
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "2.1.B.5. Per reservation, Q10 carries the organized cross-border profit cues; no revenge cue appears, leaving Q34's vengeance decision untouched. D is decided by motive and target type (2.1.B.4), not by the open point on cyberterrorists acting for criminal groups."

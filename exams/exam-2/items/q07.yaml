@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q07
+exam: exam-2
+number: 7
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek:
+- 2.1.D.4
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: "Dewbasket Orchards found two weaknesses. Exploiting either one takes advanced skill, and neither has published instructions. The irrigation controller on grove-ap draws interest from local vandals who can run ready-made tools but cannot write their own. The harvest schedule on harvest-ws draws interest from a well-resourced group that writes its own attack code. Both groups want their target equally, and each target is worth the same to its group. Which comparison of likelihood is best supported?"
+options:
+  A:
+  - type: paragraph
+    text: grove-ap is more likely, because there are many more vandals than skilled attackers
+  B:
+  - type: paragraph
+    text: harvest-ws is more likely, because its group has the skill its exploit requires
+  C:
+  - type: paragraph
+    text: The two are equally likely, because both exploits require the same advanced skill
+  D:
+  - type: paragraph
+    text: The two are equally likely, because both groups value their targets the same
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "C correctly reads the skill each exploit requires, but it stops there. The stem gives the two groups different capabilities, and a group able to write its own code can attempt an exploit that ready-made-tool users cannot, so the likelihoods are not equal."
+option_evidence:
+  A: "The stem says neither exploit has published instructions and the vandals cannot write their own tools, so their number does not let them carry out the grove-ap exploit."
+  B: "Equal motivation and target value leave capability as the difference; the harvest-ws group can write the advanced exploit, which raises that likelihood."
+  C: "Equal skill required is true, but likelihood also rises with the probable adversary's capability, which the stem makes unequal."
+  D: "Target value is held equal in the stem, so it cannot separate the two; it does not make them equal once capability differs."
+misconception_tags:
+- adversary-count-over-capability
+- exploit-difficulty-alone-sets-likelihood
+- target-value-alone-sets-likelihood
+explanation:
+- type: paragraph
+  text: "Likelihood of exploitation rises with the value of the target to the adversary, falls as the skill an exploit demands grows, and rises with the motivation and capability of the probable adversaries. Here value, motivation and the skill each exploit demands are the same for both weaknesses. The one difference is capability: the harvest-ws group writes its own attack code and can attempt a complex, undocumented exploit, while the grove-ap vandals cannot. So the harvest-ws weakness is more likely to be exploited (B)."
+- type: paragraph
+  text: "A fails because a larger number of attackers does not help when none of them has the skill the exploit needs and no published instructions exist. C fails because equal exploit difficulty leaves out the adversaries' unequal capability. D fails because equal target value only removes one factor; it does not cancel the difference in capability."
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: adversary-capability-weight
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: dewbasket-two-weakness-likelihood
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "2.1.D.4: value, skill required and motivation held equal; capability alone differs. Decisive constraint printed in stem."

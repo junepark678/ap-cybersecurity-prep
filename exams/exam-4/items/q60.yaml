@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-4-q60
+exam: exam-4
+number: 60
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.E
+ek:
+- 2.1.E.2
+- 2.1.E.6
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: "Lowbell Ferry has two risks. (1) A trivia kiosk in the riverside terminal runs outdated software; the kiosk is a convenience that ferry operations do not need. An attack through it is expected to cost $12,000 a year, and updating and maintaining its software would cost $15,000 a year. (2) Online ticket sales, which the ferry cannot run without, face an expected loss of $50,000 a year; a control that is easy to maintain would cost $8,000 a year. Lowbell favors cost-effective solutions. Which plan best handles both risks?"
+options:
+  A:
+  - type: paragraph
+    text: Retire the kiosk, and add the $8,000 control to online ticket sales
+  B:
+  - type: paragraph
+    text: Retire both the kiosk and online ticket sales to remove both risks
+  C:
+  - type: paragraph
+    text: Keep the kiosk with its $15,000 update, and add the $8,000 control to ticket sales
+  D:
+  - type: paragraph
+    text: Retire the kiosk, and accept the ticket-sales risk to save the $8,000
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "C mitigates the ticket risk correctly, but it pays $15,000 a year to protect against a $12,000 expected loss from a kiosk the ferry does not need, while retiring the kiosk removes that risk at no ongoing cost."
+option_evidence:
+  A: "The kiosk is not needed, so stopping it removes its risk; the $8,000 control costs less than the $50,000 expected loss on an activity the ferry cannot drop."
+  B: "Ticket sales are something the ferry cannot run without, so that risk cannot be removed by stopping the activity."
+  C: "The kiosk update costs $15,000 against a $12,000 expected loss, so it is not cost-effective, and the kiosk can simply be retired."
+  D: "Skipping an $8,000 control leaves a $50,000 expected loss in place, so the control is cost-effective and declining it does not fit Lowbell's stated preference."
+misconception_tags:
+- avoid-mission-critical-activity
+- mitigate-regardless-of-cost
+- accept-to-save-cost
+explanation:
+- type: paragraph
+  text: "Avoiding a risk means stopping the activity that creates it, which is possible for the kiosk because ferry operations do not need it. A solution is cost-effective when what it costs to put in and keep up is less than the loss an attack would be expected to cause. For ticket sales, $8,000 a year against a $50,000 expected loss is cost-effective, and the control is easy to maintain. Plan A retires the kiosk and mitigates ticket sales."
+- type: paragraph
+  text: "B fails because ticket sales are central to the ferry's work, and a risk whose source activity is central cannot be avoided. C fails because keeping the kiosk costs $15,000 a year to guard against a $12,000 expected loss. D fails because declining an $8,000 control leaves a $50,000 expected loss in place, which is not the cost-effective choice."
+difficulty: hard
+est_seconds: 110
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: activity-retirement-cost
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: lowbell-kiosk-and-ticketing-plan
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "Hard: two decisions (avoid the non-mission kiosk per 2.1.E.2; mitigate tickets where cost < expected loss per 2.1.E.6) plus one cost comparison per risk. Riverside terminal is a registered exam-4 setting."

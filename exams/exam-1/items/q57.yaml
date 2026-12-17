@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-1-q57
+exam: exam-1
+number: 57
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek:
+- 2.1.D.3
+- 2.1.D.7
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: "Elmloop Transit risk record: fare database (draft)"
+    columns:
+    - Field
+    - Entry
+    row_numbers: true
+    rows:
+    - - Asset and value
+      - "Fare and pass database on rail-gate; rebuilding it would cost about $40,000"
+    - - Threat
+      - An outside adversary who wants to sell or alter stored passes
+    - - Weakness and how it could be exploited
+      - "The rail-gate administrator sign-in allows unlimited password attempts, so an adversary could keep guessing until one works"
+    - - Severity
+      - "About $40,000 to rebuild the records, plus two days without online fare sales"
+    - - Final rating
+      - High
+stem:
+- type: paragraph
+  text: "Inez Pike drafted the risk record shown for one weakness at Elmloop Transit. Which entry must still be added before the record is complete enough to support its final rating?"
+options:
+  A:
+  - type: paragraph
+    text: The probability that the row 3 weakness will be attacked
+  B:
+  - type: paragraph
+    text: The strategy Elmloop will use to handle the row 3 weakness
+  C:
+  - type: paragraph
+    text: A separate figure for the reputational damage to Elmloop
+  D:
+  - type: paragraph
+    text: A list of the controls that rail-gate runs today
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Rows 1 to 5 give asset and value, threat, weakness, severity and rating, but no row states likelihood; a rating pairs severity with likelihood, so this field is missing."
+  B: "Choosing avoid, transfer, mitigate or accept happens after the risk is rated; the record's questions do not include the handling choice, so its absence leaves no gap."
+  C: "Row 4 already states severity as a cost, and severity may fold reputational effects into that one figure; a second severity figure is not a required field."
+  D: "Row 3 already says where the weakness is and how it could be exploited; an inventory of existing controls is not one of the record's required answers."
+misconception_tags:
+- treatment-choice-as-assessment-field
+- severity-needs-separate-reputation-figure
+- control-inventory-as-required-field
+explanation:
+- type: paragraph
+  text: "A complete risk record answers what is at stake and its value (row 1), what threatens it (row 2), where the weakness is and how it could be exploited (row 3), and how damaging and how probable a compromise would be, then gives a final rating. Row 4 covers damage, but nothing states how probable an attack on the row 3 weakness is. Because each weakness is rated by pairing likelihood with severity, the High rating in row 5 rests on a missing input, so the likelihood estimate (A) must be added."
+- type: paragraph
+  text: "B is wrong because deciding how to handle the risk comes after the risk is assessed and rated. C is wrong because severity can be a single cost that already includes reputational effects, and row 4 gives that cost. D is wrong because the record already describes the weakness and how it could be exploited; listing current controls is not one of the required answers."
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: risk-register-completeness
+  evidence_kind: table-row
+  direction: forward
+scenario: elmloop-fare-database-risk-record
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "2.1.D.7 four questions plus rating; 2.1.D.3 likelihood paired with severity per weakness. Likelihood row deliberately absent. Option D avoids the word 'only' (absolute-word list)."

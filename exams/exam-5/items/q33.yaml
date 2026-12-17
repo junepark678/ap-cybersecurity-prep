@@ -1,0 +1,82 @@
+schema_version: 1
+id: exam-5-q33
+exam: exam-5
+number: 33
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek:
+- 2.1.D.5
+- 2.1.D.6
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: "Rivermint Dispatch: outage facts for the mint-sort weakness"
+    columns:
+    - Fact
+    - Value
+    row_numbers: true
+    rows:
+    - - Delivery revenue lost for each hour mint-sort is down
+      - "$900"
+    - - Overtime paid to clear the parcel backlog after each outage
+      - "$300"
+    - - Outages expected each year from this weakness
+      - "4"
+    - - Length of each outage
+      - 2 hours
+stem:
+- type: paragraph
+  text: "When the parcel sorting server mint-sort is down, the courier sorting hub cannot route parcels. Rivermint's risk record states severity as a quantitative annual loss that includes operational costs. Based on the table, which entry belongs in the severity field for this weakness?"
+options:
+  A:
+  - type: paragraph
+    text: "$2,100 per outage"
+  B:
+  - type: paragraph
+    text: "$8,400 per year"
+  C:
+  - type: paragraph
+    text: "$9,600 per year"
+  D:
+  - type: paragraph
+    text: High on a three-level scale
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Rows 1, 2 and 4 give $1,800 + $300 = $2,100 for one outage, but the field asks for an annual figure and row 3 gives four outages a year."
+  B: "Each outage costs 2 × $900 + $300 = $2,100 (rows 1, 2, 4); four a year (row 3) gives $8,400, a money figure per year that includes the overtime."
+  C: "This charges the $300 overtime for every hour, 4 × 2 × ($900 + $300); row 2 says overtime is paid once after each outage."
+  D: "A ranked label is a qualitative rating; the record calls for a quantitative annual loss."
+misconception_tags:
+- per-event-instead-of-annual
+- per-outage-cost-applied-hourly
+- qualitative-label-in-quantitative-field
+explanation:
+- type: paragraph
+  text: "Severity is usually stated as a financial cost that can include operational effects, and a quantitative result attaches a number, such as the money lost each year. One outage loses 2 hours × $900 = $1,800 in revenue (rows 1 and 4) and adds $300 of overtime (row 2), for $2,100. With four outages a year (row 3), the annual loss is 4 × $2,100 = $8,400 (B)."
+- type: paragraph
+  text: "A is the cost of a single outage, not a yearly figure. C adds the $300 overtime for every hour of downtime instead of once per outage. D is a ranked label, a qualitative result, but the record calls for a number."
+difficulty: medium
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: translate
+  concept: annual-operational-loss-record
+  evidence_kind: table-row
+  direction: consequence
+scenario: rivermint-sorting-outage-loss
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "Arithmetic recomputed by hand: per outage 2 x 900 + 300 = 2,100; annual 4 x 2,100 = 8,400; hourly-overtime error 4 x 2 x 1,200 = 9,600. No registered hook computes cost arithmetic, so kind none. Numeric options already run ascending (A < B < C) with the qualitative label last; slot order is free."

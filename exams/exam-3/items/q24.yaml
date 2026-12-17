@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q24
+exam: exam-3
+number: 24
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.G
+ek:
+- 2.1.G.2
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: "Thorncap Costume Hire faces three threats to the booking laptop in its fitting room. (1) Visitors left alone in the room could carry the laptop away. (2) Staff receive messages, posing as suppliers, that ask for their account passwords. (3) The laptop's disk holds customer addresses and measurements that anyone holding the laptop could read. Thorncap can fund three controls and wants each threat handled by a different control suited to it. Which set of controls best meets that goal?"
+options:
+  A:
+  - type: paragraph
+    text: Anti-malware on the laptop, disk encryption, and staff training on fake requests
+  B:
+  - type: paragraph
+    text: A cable lock for the laptop, disk encryption, and a network firewall
+  C:
+  - type: paragraph
+    text: A cable lock for the laptop, staff training on fake requests, and a camera over the desk
+  D:
+  - type: paragraph
+    text: A cable lock for the laptop, staff training on fake requests, and disk encryption
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "C covers threats 1 and 2, but its camera is a second control aimed at theft of the laptop. Threat 3, customer data readable by whoever holds the laptop, is left without a control, while D's encryption protects that data."
+option_evidence:
+  A: "Encryption covers threat 3 and training covers threat 2, but anti-malware does nothing to keep a visitor from carrying the laptop away (threat 1)."
+  B: "The cable lock covers threat 1 and encryption covers threat 3, but a network firewall does not stop staff from answering fake supplier messages (threat 2)."
+  C: "The cable lock and the camera both address theft (threat 1) and training covers threat 2, so threat 3 has no control."
+  D: "The cable lock addresses threat 1, training addresses threat 2 and disk encryption addresses threat 3: one suited control per threat."
+misconception_tags:
+- technical-control-for-every-threat
+- network-control-for-social-engineering
+- doubling-up-on-one-threat
+explanation:
+- type: paragraph
+  text: "Layering controls lets an organization pair each different threat with the control that handles it best. Here the three threats are different in kind. A visitor walking off with the laptop calls for a physical control such as a cable lock. Fake supplier messages target people, so staff training on spotting such requests fits. Customer data readable by whoever holds the laptop is protected by encrypting the disk. D gives one suited control to each threat."
+- type: paragraph
+  text: "A leaves the theft threat uncovered, since anti-malware does not keep the laptop in the room. B leaves the fake messages uncovered, since a firewall filters network traffic and does not change what staff do with a request. C spends two controls on theft and none on the readable customer data."
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: complementary-controls
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: thorncap-fitting-room-laptop-threats
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: "2.1.G.2 pairing of each threat with the control that handles it best. Each distractor leaves a different threat uncovered. No layer names used, so 2.1.G.4 groupings are not touched. Fitting room is a registered exam-3 setting."
