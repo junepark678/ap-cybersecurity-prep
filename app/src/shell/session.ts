@@ -2,7 +2,7 @@ import { createEngine, type AttemptSnapshot, type Engine, type QuestionPackage, 
 import { createExamDataLoader, type ExamDataLoader } from '../content/loader';
 import { formTitle } from '../content/exam-catalogue';
 import type { AttemptFile } from '../components';
-import type { CatalogueEntry } from '../content/types';
+import type { CatalogueEntry, ExamAnswers } from '../content/types';
 import {
   attachStorage, browserDependencies, createLocalStorage, downloadAttempt, sameRecord,
   type AttemptStore, type RecordIdentity, type SaveStatus
@@ -94,6 +94,11 @@ export interface WindowSession {
   openResults(id: string, expected?: AttemptIdentity): Promise<{ ok: true } | { ok: false; detail: string }>;
   /** Pin the unsaved completion to this window's locked work, even if storage is replaced during export. */
   completionFile(): AttemptFile | undefined;
+  /**
+   * The validated answers of the attempt Results shows, for its keys, explanations, alignment and scoring guidelines;
+   * null in every other phase. They are released when Results is left (ADR 0001 section 4).
+   */
+  resultsAnswers(): ExamAnswers | null;
   recoveryFiles(): AttemptFile[];
   deleteAttempt(identity: RecordIdentity): boolean;
   importAttempt(json: string): Promise<ImportResult>;
@@ -114,8 +119,11 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   const notify = () => { for (const listener of [...listeners]) listener(); };
   let status: SaveStatus | null = store.available ? null : 'unavailable';
   let focus: ReturnFocus = null;
-  /** The exam whose answers Results holds, released when Results is left (ADR 0001 section 4). */
+  /** The exam whose answers Results holds, and the answers, released when Results is left (ADR 0001 section 4). */
   let answersFor: CatalogueEntry | null = null;
+  let held: ExamAnswers | null = null;
+  /** Set while a takeover reopens Results, so the brief pass through `finished` keeps the answers. */
+  let reopening = false;
   let restoreWarning = false;
 
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => packages.get(id)));
@@ -124,7 +132,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   const entry = (examId: string) => exams.find(exam => exam.id === examId);
 
   const offPhase = engine.on('phaseChanged', ({ from, to }) => {
-    if (from.kind === 'results' && to.kind !== 'results') release();
+    if (from.kind === 'results' && to.kind !== 'results' && !reopening) release();
     if (to.kind !== 'home') return;
     const attempt = engine.getState().attempt;
     focus = from.kind === 'setup' ? { kind: 'choose', id: from.examId } : attempt ? { kind: 'attempt', id: attempt.id } : null;
@@ -139,6 +147,25 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   function release() {
     if (answersFor) loader.releaseAnswers(answersFor);
     answersFor = null;
+    held = null;
+  }
+
+  /**
+   * Continue here (T19). The claimed record of a finished sitting restores as `finished`, because Results is never
+   * stored; a window that was showing Results opens it again over the newest judgments with the answers it already
+   * checked, so the student stays where they were. A refused claim changes nothing.
+   */
+  function continueHere(): Result {
+    const answers = engine.getState().phase.kind === 'results' ? held : null;
+    reopening = answers !== null;
+    let result: Result;
+    try { result = saves.continueHere(); } finally { reopening = false; }
+    if (!answers) return result;
+    const phase = engine.getState().phase.kind;
+    if (phase === 'finished' && !engine.dispatch({ type: 'openResults', answers }).ok) engine.dispatch({ type: 'exitToHome' });
+    if (engine.getState().phase.kind !== 'results') release();
+    notify();
+    return result;
   }
 
   const loading = new Map<string, Promise<QuestionPackage>>();
@@ -262,6 +289,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
         return invalid();
       }
       answersFor = exam;
+      held = answers;
       const opened = engine.dispatch({ type: 'openResults', answers });
       if (!opened.ok) {
         // Keep the locked work and go back home, where the student can try again.
@@ -277,6 +305,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       const json = saves.exportAttempt(attempt.id);
       return json ? attemptFile(attempt, () => json) : undefined;
     },
+    resultsAnswers: () => engine.getState().phase.kind === 'results' ? held : null,
     recoveryFiles: () => saves.exportUnsaved().map(({ json, copy }) => recoveryFile(json, copy)),
     deleteAttempt(identity) {
       const result = saves.reset(identity.id, identity);
@@ -293,7 +322,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       notify();
       return result;
     },
-    continueHere: () => saves.continueHere(),
+    continueHere,
     dispose() {
       commitResponseInput();
       stopCommitting();

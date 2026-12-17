@@ -398,6 +398,78 @@ describe('the window session', () => {
     session.dispose();
   });
 
+  it('hands Results the checked answers only while it is open, and saves each judgment with the attempt (#95)', async () => {
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    const { session, store } = open(storeWith(record), clock);
+    await session.prepare();
+    expect(session.resultsAnswers()).toBeNull();
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    expect(session.resultsAnswers()).toBe(full.answers);
+    expect(session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[2], value: 1 })).toEqual({ ok: true });
+    session.saves.flush();
+    expect(store.read('test')?.attempt?.decisions).toEqual({ [criteria[0]]: 1, [criteria[1]]: 0, [criteria[2]]: 1 });
+    expect(store.read('test')?.phase).toEqual({ kind: 'finished' });
+    expect(session.saveStatus('test')).toBe('saved');
+    session.engine.dispatch({ type: 'exitToHome' });
+    expect(session.resultsAnswers()).toBeNull();
+    session.dispose();
+  });
+
+  it('keeps a judgment in memory when its save fails, and saves it on retry (#95, DEC-30)', async () => {
+    const source = local();
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    expect(createLocalStorage(source).write(record).ok).toBe(true);
+    const { session } = open(createLocalStorage(source), clock);
+    await session.prepare();
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    const write = source.setItem.getMockImplementation()!;
+    source.setItem.mockImplementation(() => { throw new DOMException('full', 'QuotaExceededError'); });
+    session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[3], value: 0 });
+    session.saves.flush();
+    expect(session.saveStatus('test')).toBe('failed');
+    expect(session.engine.getState().attempt!.decisions[criteria[3]]).toBe(0);
+    const stored = () => JSON.parse(source.getItem('apcy:v1:attempt:test')!).snapshot.attempt.decisions;
+    expect(stored()[criteria[3]]).toBeUndefined();
+    const file = session.attempts()[0].file!;
+    expect(file.id).toBe('test');
+    source.setItem.mockImplementation(write);
+    session.saves.flush();
+    expect(session.saveStatus('test')).toBe('saved');
+    expect(stored()[criteria[3]]).toBe(0);
+    session.dispose();
+  });
+
+  it('turns scoring off in a superseded window and reopens Results over the newest judgments on Continue here (#95)', async () => {
+    const source = local();
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    expect(createLocalStorage(source).write(record).ok).toBe(true);
+    const first = open(createLocalStorage(source), clock);
+    const second = open(createLocalStorage(source), clock);
+    await Promise.all([first.session.prepare(), second.session.prepare()]);
+    expect(await first.session.openResults('test')).toEqual({ ok: true });
+    expect(await second.session.openResults('test')).toEqual({ ok: true });
+    expect(second.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[5], value: 1 }).ok).toBe(true);
+    second.session.saves.flush();
+    first.session.saves.visibilityLost();
+    expect(first.session.engine.getState().readOnly).toBe(true);
+    expect(first.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[6], value: 1 })).toEqual({ ok: false, reason: 'readOnly' });
+    expect(first.session.continueHere()).toEqual({ ok: true });
+    const state = first.session.engine.getState();
+    expect(state.phase.kind).toBe('results');
+    expect(state.readOnly).toBe(false);
+    expect(state.attempt!.results!.criteria[criteria[5]]).toBe(1);
+    expect(first.session.resultsAnswers()).toBe(full.answers);
+    expect(first.released).toEqual([]);
+    expect(first.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[6], value: 0 }).ok).toBe(true);
+    first.session.engine.dispatch({ type: 'exitToHome' });
+    expect(first.released).toEqual(['fx-full']);
+    first.session.dispose();
+    second.session.dispose();
+  });
+
   it('keeps the locked work and stays home when the answers cannot be used', async () => {
     const clock = new FakeClock();
     const { record } = finished(clock);

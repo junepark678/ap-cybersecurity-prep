@@ -16,6 +16,7 @@ import { Completion, type CompletionProps } from '../screens/completion';
 import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
+import { ResultsScreen } from '../screens/results';
 import { SetupScreen } from '../screens/setup';
 import { ReadOnlyNotice } from '../screens/window';
 import { t, text } from '../text/catalogue';
@@ -353,8 +354,31 @@ function Setup({ session, examId }: { session: WindowSession; examId: string }) 
 }
 
 /**
- * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; every phase of an open attempt is the
- * sitting's, which draws the frame or a stand-in for it.
+ * Results (B3.7) for the finished attempt Home opened, over the answers the session checked for this visit. Return to
+ * Home leaves through `exitToHome`, which requests a save and makes Home focus this attempt's Results (DEC-31, B3.1);
+ * the session releases the answers as the phase changes. A superseded window keeps the screen, read-only, under the
+ * notice whose Continue here reopens Results over the newest judgments.
+ */
+function Results({ session, questions }: { session: WindowSession; questions: QuestionPackage }) {
+  const attemptId = useEngineState(state => state.attempt?.id ?? null);
+  const examId = useEngineState(state => state.attempt?.examId ?? null);
+  const readOnly = useEngineState(state => state.readOnly);
+  const dispatch = useDispatch();
+  const answers = session.resultsAnswers();
+  const exam = examId === null ? undefined : session.entry(examId);
+  if (!answers || attemptId === null) return null;
+  const file = session.attempts().find(row => row.id === attemptId)?.file;
+  const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId);
+  return <ResultsScreen questions={questions} answers={answers} form={exam ? formTitle(exam) : questions.title}
+    saveStatus={saveStatus} file={file}
+    onRetrySave={() => session.saves.flush()} onHome={() => { dispatch({ type: 'exitToHome' }); }}
+    notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}
+      onContinue={() => session.continueHere().ok} />} />;
+}
+
+/**
+ * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; Results is #95's; every other phase of an
+ * open attempt is the sitting's, which draws the frame or a stand-in for it.
  */
 function Screens({ session }: { session: WindowSession }) {
   useSessionVersion(session);
@@ -366,6 +390,7 @@ function Screens({ session }: { session: WindowSession }) {
   const questions = examId === null ? undefined : session.questions(examId);
   if (phase.kind === 'home') return <Home session={session} />;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
+  if (phase.kind === 'results' && questions && session.resultsAnswers()) return <Results session={session} questions={questions} />;
   if (questions) {
     const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId ?? undefined);
     return <SittingScreen key={attemptId} questions={questions} session={session}
