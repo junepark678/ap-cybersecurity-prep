@@ -16,8 +16,8 @@ topics:
         essential_knowledge:
           - id: "3.1.A.1"
             source_page: 76
-            paraphrase: "On-path (man-in-the-middle) attacks put an adversary inside the data stream between two parties, who each assume they are talking directly to the other while the adversary captures, copies or alters what passes. ARP poisoning is the named example: a default gateway keeps an address resolution protocol (ARP) table pairing IP addresses with MAC addresses, and forged ARP packets alter that table so that the adversary's MAC address becomes the one listed for the target's IP address, which sends traffic meant for the target to the adversary's device. Pretending to hold someone else's MAC address is MAC spoofing."
-            terms: ["address resolution protocol (ARP)", "ARP poisoning", "default gateway", "IP address", "MAC address", "MAC spoofing", "on-path attack", "man-in-the-middle"]
+            paraphrase: "On-path (man-in-the-middle) attacks put an adversary inside the data stream between two parties, who each assume they are talking directly to the other while the adversary captures, copies or alters what passes. ARP poisoning is the named example: a default gateway keeps an address resolution protocol (ARP) table pairing IP addresses with MAC (media access control) addresses, and forged ARP packets alter that table so that the adversary's MAC address becomes the one listed for the target's IP address, which sends traffic meant for the target to the adversary's device. Pretending to hold someone else's MAC address is MAC spoofing."
+            terms: ["address resolution protocol (ARP)", "ARP poisoning", "default gateway", "IP address", "media access control (MAC) address", "MAC address", "MAC spoofing", "on-path attack", "man-in-the-middle"]
             commands: []
             depth: taught
             classification: "ARP poisoning is the named example of an on-path (man-in-the-middle) attack; faking a MAC address is MAC spoofing."
@@ -37,7 +37,7 @@ topics:
             classification: "DNS poisoning is the named example of credential harvesting."
           - id: "3.1.A.4"
             source_page: 77
-            paraphrase: "A smurf attack floods a network with ICMP (Internet Control Message Protocol) requests, which makes it a DoS attack (denial of service), one that leaves a resource unavailable to authorized users. The adversary stamps the victim's address on many requests and directs them at the network's broadcast address; the gateway relays them to every device, each device replies to the victim, and the resulting traffic flood can crowd out legitimate messages. If many devices hit the same target at once, it is a DDoS, a distributed denial of service."
+            paraphrase: "A smurf attack is one kind of denial of service (DoS), built from ICMP (Internet Control Message Protocol) traffic. The adversary stamps the victim's address on many requests aimed at the network's broadcast address; the gateway passes them to every device, each device answers the victim, and the flood of replies can crowd out legitimate messages. A DoS leaves a resource unavailable to authorized users, and when many devices hit one target at once the attack is a DDoS, a distributed denial of service."
             terms: ["smurf attack", "Internet Control Message Protocol (ICMP)", "broadcast address", "denial of service (DoS)", "distributed denial of service (DDoS)"]
             commands: []
             depth: taught
@@ -78,7 +78,7 @@ topics:
             depth: taught
           - id: "3.1.B.6"
             source_page: 78
-            paraphrase: "Leaving a network port open invites an adversary to plug in a wireless access point of their own, creating a rogue access point. That gives wireless entry straight to the internal LAN, possibly even from beyond the building's walls, with firewalls bypassed."
+            paraphrase: "Firewalls are bypassed when an adversary attaches their own wireless access point (a rogue access point) to a network port that was left open: the radio link lands directly on the internal LAN, and the adversary may not even need to be inside the building."
             terms: ["rogue access point", "open network port", "LAN", "firewall bypass"]
             commands: []
             depth: taught
@@ -232,7 +232,7 @@ topics:
         essential_knowledge:
           - id: "3.3.B.1"
             source_page: 82
-            paraphrase: "Segmentation is the practice of breaking one network into several small, mutually isolated pieces (segments, or subnets)."
+            paraphrase: "A segment, also called a subnet, is a small isolated portion of a larger network. Network segmentation is the act of producing such segments by splitting the whole."
             terms: ["network segmentation", "segment", "subnet"]
             commands: []
             depth: taught
@@ -283,7 +283,7 @@ topics:
             depth: taught
           - id: "3.4.A.4"
             source_page: 85
-            paraphrase: "A next-generation firewall (NGFW) combines everything stateless and stateful firewalls do with extras: it can block intrusions, examine packet contents in depth, and filter by type of application."
+            paraphrase: "Beyond the baseline abilities of stateless and stateful filtering, a next-generation firewall (NGFW) adds application-type filtering, deep packet inspection and intrusion prevention."
             terms: ["next-generation firewall (NGFW)", "intrusion prevention", "deep packet inspection", "application filtering"]
             commands: []
             depth: taught
@@ -308,7 +308,7 @@ topics:
             hands_on: "Trace a given packet through an ordered rule table and state which rule applies."
           - id: "3.4.B.3"
             source_page: 86
-            paraphrase: "Each typical ACL rule has a direction (inbound or outbound), a filter criterion (an IP address, a logical port, a service or an application) and an action (permit or deny)."
+            paraphrase: "A rule's verdict is its action, permit or deny, applied to traffic going in or out (its direction) that matches a criterion. The criterion can be an IP address, a logical port, a service or an application."
             terms: ["direction", "inbound", "outbound", "criterion", "logical port", "service", "application", "action", "permit", "deny"]
             commands: []
             depth: taught
@@ -348,8 +348,8 @@ topics:
             hands_on: "Turn a plain-language requirement into one or more rules."
           - id: "3.4.D.2"
             source_page: 86
-            paraphrase: "A rule can permit or block incoming or outgoing traffic, matching on address, port, service, protocol or application at either end. In the course's notation a rule names the action, the direction, the protocol and the port, and then a source; ALL means any source, and a slash suffix on an address denotes a block of consecutive addresses (CIDR). Port 22 is the standard port for SSH; a /24 source spans the 256 addresses that share the first three octets (x.x.x.0 to x.x.x.255); and the port in such a rule is matched as the destination port."
-            terms: ["rule notation", "ALL", "CIDR", "/24", "source address range", "TCP", "port 22", "port 80", "SSH"]
+            paraphrase: "A rule can permit or block incoming or outgoing traffic, matching on address, port, service, protocol or application at either end. In the course's notation a rule names the action, the direction, the protocol and the port, and then a source; ALL means any source, and a slash suffix on an address denotes a block of consecutive addresses. Port 22 is the standard port for SSH; a /24 source spans the 256 addresses that share the first three octets (x.x.x.0 to x.x.x.255); and the port in such a rule is matched as the destination port."
+            terms: ["rule notation", "ALL", "/24", "source address range", "TCP", "port 22", "port 80", "SSH"]
             commands:
               - "Allow inbound TCP port 22 from ALL;"
               - "Deny inbound TCP port 80 from 192.168.1.0/24;"
@@ -382,7 +382,7 @@ topics:
             depth: taught
           - id: "3.5.A.2"
             source_page: 89
-            paraphrase: "A NIDS (network intrusion detection system) is an automated analyzer that watches for hostile activity on a network and generates an alert upon finding it, and nothing more."
+            paraphrase: "A NIDS (network intrusion detection system) works by analyzing network data automatically. Reporting is its entire job: when it concludes that malicious activity is underway, it raises an alert and takes no countermeasure."
             terms: ["network intrusion detection system (NIDS)", "alert"]
             commands: []
             depth: taught
@@ -396,7 +396,7 @@ topics:
             classification: "A NIPS differs from a NIDS in being able to act against the attack, not just report it."
           - id: "3.5.A.4"
             source_page: 89
-            paraphrase: "SIEM systems aggregate data from varied sources (firewalls, NIDS and NIPS, device logs, application logs) and search it for patterns suggesting an attack, raising an alert on a hit. Security analysts then investigate each alert to decide whether it reflects a genuine threat, resolving it or escalating it in line with standard operating procedures."
+            paraphrase: "A SIEM pools events from many feeds (firewalls, NIDS/NIPS, device logs, application logs) and flags patterns that may indicate an attack. Flagged cases go to a human security analyst, who judges whether the threat is real and either settles the alert or escalates it as the standard operating procedures direct."
             terms: ["security information and event management (SIEM)", "alert", "security analyst", "standard operating procedure", "escalate"]
             commands: []
             depth: taught
@@ -412,7 +412,7 @@ topics:
             depth: taught
           - id: "3.5.B.2"
             source_page: 90
-            paraphrase: "Teams focused on threat detection are building AI algorithms that sort through large volumes of data and label each pattern hostile or ordinary."
+            paraphrase: "Labeling is what the AI does here: an algorithm built for detection reviews a very large amount of data and tags every pattern as either malicious or normal. Threat-detection teams are the ones developing these algorithms."
             terms: ["AI algorithm", "classification", "malicious", "normal"]
             commands: []
             depth: taught
@@ -480,7 +480,7 @@ topics:
             classification: "Cost ranking: signature-based cheapest, anomaly-based more, hybrid most."
           - id: "3.5.D.3"
             source_page: 91
-            paraphrase: "Signature-based detection produces almost no false positives, whereas anomaly-based and hybrid methods produce markedly more. The consequences are staff time and effort spent on harmless activity, and alert fatigue: responders used to false alarms take alerts less seriously and assume they are false before checking."
+            paraphrase: "Alert accuracy differs by method. Signature-based detection almost never raises a false alarm; anomaly-based and hybrid detection raise noticeably more. Each false alarm costs investigators time and effort, and a steady diet of them breeds alert fatigue, in which desensitized responders dismiss new alerts as probable false positives without checking."
             terms: ["false positive", "alert fatigue", "investigation time"]
             commands: []
             depth: taught
@@ -498,7 +498,7 @@ topics:
         essential_knowledge:
           - id: "3.5.E.1"
             source_page: 92
-            paraphrase: "Regularly scanning for SSIDs that look suspicious or resemble the organization's legitimate ones can reveal an evil twin, and signal triangulation can pinpoint the access point broadcasting it so that it can be disabled."
+            paraphrase: "To find an evil twin, look at which network names are being broadcast around the premises: a name that resembles one of the organization's own, or just seems off, is the tell, and the check should be repeated on a schedule. Once one turns up, triangulating its signal locates the rogue access point so it can be switched off."
             terms: ["evil twin", "SSID", "signal triangulation", "access point"]
             commands: []
             depth: taught
@@ -510,14 +510,14 @@ topics:
             depth: taught
           - id: "3.5.E.3"
             source_page: 92
-            paraphrase: "To catch ARP poisoning, monitor traffic for unusual ARP messages, especially ones that duplicate an existing MAC address, and inspect the default gateway's own ARP table."
+            paraphrase: "Two places show ARP poisoning: live traffic, where an ARP message advertising a MAC address already present elsewhere is suspect, and the ARP table kept on the default gateway, which can be inspected for tampered entries."
             terms: ["ARP poisoning", "ARP message", "duplicate MAC address", "ARP table", "default gateway"]
             commands: []
             depth: taught
             hands_on: "Read ARP log lines and notice an IP address that now maps to a different or duplicated MAC address."
           - id: "3.5.E.4"
             source_page: 92
-            paraphrase: "Spotting MAC flooding means watching for an abrupt surge of Ethernet frames bearing many different MAC addresses and examining the switch's MAC address table."
+            paraphrase: "Two checks reveal MAC flooding: look at the switch's MAC address table, and watch network traffic for Ethernet frames whose MAC addresses vary widely and arrive in a sudden surge."
             terms: ["MAC flooding", "Ethernet frame", "MAC address table", "switch"]
             commands: []
             depth: taught
@@ -561,3 +561,7 @@ open_points:
     note: "Signature-based systems are called the easiest to evade, with the other two methods grouped together and no ranking between them."
   - ids: ["3.5.A.3", "2.1.F.3"]
     note: "A NIPS can halt attacks, yet Unit 2 files intrusion prevention systems under corrective controls. Questions must follow the corrective filing."
+  - ids: ["3"]
+    note: "Entries under terms are working labels for question writers. Some are our own descriptive labels, not wording the framework uses (for example firewall bypass, port-application mismatch, alert volume). A question must not present a label of that kind as vocabulary the framework teaches; use the framework's own name for the idea or describe it."
+  - ids: ["3.1.A.1", "5.2.C.5"]
+    note: "In this unit MAC means media access control, the hardware address. In Unit 5 the same three letters also abbreviate mandatory access control, an access model. Questions must spell out whichever meaning is intended."
