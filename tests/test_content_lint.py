@@ -1950,6 +1950,7 @@ def test_every_gate_and_command_is_registered_after_the_merge() -> None:
         "guard",
         "study lint",
         "study coverage --require-full",
+        "study index --check",
         "study run-examples",
         "validate exams/fixtures schemas/samples",
         "framework check",

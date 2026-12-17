@@ -153,8 +153,8 @@ explaining why this message deserves attention.
 
 **Key terms**
 
-- **Social engineering** uses persuasion or pressure to get a person to help
-  an attacker. **Elicitation** draws information out of a person.
+- **Social engineering** manipulates someone into making a decision that helps
+  an adversary. **Elicitation** draws information out of a person.
 - An **email** goes to an electronic mailbox. A **text message** is a short
   message sent to a phone number. A **social media message** reaches a person
   through a social platform.
@@ -166,13 +166,13 @@ explaining why this message deserves attention.
 - **Urgency** pushes someone to hurry. A **time-sensitive** decision is one
   whose outcome depends on when it’s made.
 - **Personal information** describes or identifies a person. **Impersonation**
-  means passing yourself off as someone else. A **challenge question** checks
-  identity by asking for an answer the owner is expected to know.
+  means posing as someone else. A **challenge question** checks identity by
+  asking for an answer the owner is expected to know.
 - A **one-time password (OTP)** is a secret valid for one use. An
   **authentication login code** is a value used to confirm a sign-in.
-- **Malware** is software meant to cause harm or misuse a device.
-  **Credential capture** is the collection of someone’s sign-in details by
-  an unauthorized party.
+- The term **malware** covers software intended to cause harm or unauthorized
+  access. **Credential capture** is the collection of someone’s sign-in
+  details by an unauthorized party.
 
 ## 1.2 Suspicious Website Logins [coverage: LO-1.2.A, LO-1.2.B, LO-1.2.C]
 
@@ -316,9 +316,9 @@ Topic 1.1. Use a code only for a sign-in you initiated on the intended service.
 - A **password pattern** is a repeated way of constructing a password. A
   **special character** is a symbol such as punctuation. A
   **personally significant date** marks an event important to the user.
-- **Personal information** consists of facts about a person. A
-  **password dictionary** collects likely password choices. An **automated tool**
-  is software that carries out tasks with little repeated human input.
+- **Personal information** describes or identifies a person. A **password
+  dictionary** collects likely password choices. An **automated tool** is
+  software that carries out tasks with little repeated human input.
 - **Long** describes a secret with many characters. **Random** describes a
   choice made by chance. **Unique** means used for just one account here.
 - A **password manager** stores login secrets and can generate them.
@@ -483,18 +483,16 @@ whether to trust that provider with the information it can observe.
   **Revenge** aims to repay a perceived wrong.
 - **Politics** involves pursuing political goals. **Beliefs** are personal
   convictions. **Dedication to a cause** means commitment to advancing a goal.
-- A **wireless access point (WAP)** connects devices by radio. **Access point (AP)**
-  is the shorter name for that device here. An **evil twin** is an unauthorized
-  imitation that draws users onto the wrong network.
-- A **network name** is the label users see. **Service set identifier (SSID)**
-  is the technical name for the Wi-Fi label. **SSID** refers to its exact
-  sequence of characters.
+- A **wireless access point (WAP)** links wireless devices to a network.
+  An **access point (AP)** connects wireless devices to a network. An **evil
+  twin** imitates a trusted network to attract users.
+- A **network name** is the label users see. A **service set identifier (SSID)** is the exact sequence of characters that names a Wi-Fi network.
 - An **encrypted protocol** uses agreed rules to protect the contents of
   messages. **HTTPS** is the encrypted protocol used for secure web connections.
 - An **electromagnetic (EM) signal** carries energy through electric and
   magnetic fields. A **wireless signal** here is a radio transmission.
-  **Jamming** deliberately interferes with such signals. **Denial of service (DoS)**
-  prevents intended users from getting a service.
+  **Jamming** disrupts radio communication with interference. **Denial of
+  service (DoS)** deprives authorized users of service.
 - A **beacon** announces a wireless network. **War driving** surveys wireless
   networks by listening for their announcements while moving around.
 - **Unencrypted Wi-Fi** lacks encryption on the wireless link. A **DNS query**
@@ -648,30 +646,32 @@ different words.
 
 **Key terms**
 
-- **Impersonation** presents someone as another person. **Voice impersonation**
+- **Impersonation** means posing as someone else. **Voice impersonation**
   imitates how that person sounds. A **digital avatar** is a computer-made
   representation of someone.
 - **Voice-based authentication**, also called **voice authentication**, checks
   identity using vocal characteristics.
 - **Generative AI** makes new content from learned patterns. A
   **large language model (LLM)** learns patterns in language to process and
-  produce text. **LLM** is its abbreviation.
+  produce text.
 - **Phishing** uses misleading messages to induce risky actions.
   **Unnatural language** is wording that sounds awkward or out of place.
 - A **prompt** is a request given to an AI tool. **User input** includes
   anything the user supplies. **Training data** consists of examples a model
   learns from. A **training set** is the collection used for that learning.
 - **False information** is an inaccurate claim. **Reconnaissance** gathers
-  facts about a target. **Social media** lets people share posts and messages.
-  A **public website** offers information anyone can read.
-- An **AI-enhanced coding tool** assists with writing or reviewing programs.
-  A **code base** is a project’s collection of code. A **vulnerability** is a
-  weakness someone could exploit. **Malware** is software designed to do harm.
+  information about the target. **Social media** lets people share posts and
+  messages. A **public website** offers information anyone can read.
+- An **AI-enhanced coding tool** assists with writing or reviewing programs. A
+  **code base** is a project’s collection of code. A **vulnerability** is a
+  weakness that could be exploited. The term **malware** covers software
+  intended to cause harm or unauthorized access.
 - A **shared secret** is private information agreed on by the people using it.
   A **secret word** is one such private check. To **authenticate identity**
   means to verify who someone claims to be.
-- **Multifactor authentication (MFA)** combines different kinds of identity
-  checks. A **second authentication factor** adds a distinct kind of proof.
+- **Multifactor authentication (MFA)** checks identity using at least two
+  different kinds of evidence. A **second authentication factor** adds a
+  distinct kind of proof.
 - A **chatbot** exchanges conversational messages. A **virtual assistant**
   helps carry out tasks in response to requests. **Continuous training** uses
   additional data to keep updating a model.
@@ -853,9 +853,9 @@ the right evidence.
 - A **trained model** has learned patterns from examples. **Malicious**
   describes harmful intent. **Harmless** describes activity that poses no
   danger in the situation.
-- An **alert** is a warning. A **corrective action** changes conditions to
-  reduce or stop a problem. **Cybersecurity personnel** are people responsible
-  for protecting systems and information.
+- An **alert** calls attention to a possible problem. A **corrective action**
+  changes conditions to reduce or stop a problem. **Cybersecurity personnel**
+  are people responsible for protecting systems and information.
 - **Threat detection** identifies signs of possible harm. A **response**
   is what people or systems do about them. **Digital infrastructure**
   includes the devices, networks and services that keep digital work running.

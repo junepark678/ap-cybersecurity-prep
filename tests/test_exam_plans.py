@@ -136,6 +136,8 @@ def test_mcq_key_bases_leave_frq_decisions_open() -> None:
 def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
     # Some statements cover both sides of a distinction. Keep the decisions from #162.
     for exam, number, concept in (
+        (1, 24, "geographic-limits-of-radio-interference-evidence"),
+        (1, 59, "account-group-scope-of-rapid-attempt-alert"),
         (1, 54, "removal-deletes-confirmed-malicious-file"),
         (2, 25, "successful-login-outside-stated-hours"),
         (3, 51, "deceptive-network-name"),
