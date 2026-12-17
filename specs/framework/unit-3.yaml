@@ -396,7 +396,7 @@ topics:
             classification: "A NIPS differs from a NIDS in being able to act against the attack, not just report it."
           - id: "3.5.A.4"
             source_page: 89
-            paraphrase: "A SIEM pools events from many feeds (firewalls, NIDS/NIPS, device logs, application logs) and flags patterns that may indicate an attack. Flagged cases go to a human security analyst, who judges whether the threat is real and either settles the alert or escalates it as the standard operating procedures direct."
+            paraphrase: "A SIEM correlates records from device logs, application logs, firewalls and NIDS/NIPS output, searching across all of them for combinations of events that could signal an intrusion. Each time it finds one, it raises an alert. The tool does not decide the outcome: a security analyst looks into the alert, settles whether a genuine threat is behind it, and, guided by the standard operating procedures, either closes the case or escalates it."
             terms: ["security information and event management (SIEM)", "alert", "security analyst", "standard operating procedure", "escalate"]
             commands: []
             depth: taught

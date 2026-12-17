@@ -96,7 +96,7 @@ topics:
             hands_on: "Read a login history listing times, devices and sources, and pick out the rows that fit these signs."
       - id: "1.2.B"
         source_page: 42
-        paraphrase: "Explain what an adversary gains from authentication that is weak."
+        paraphrase: "Describe the method an adversary uses to turn predictable password habits into guesses it can submit."
         essential_knowledge:
           - id: "1.2.B.1"
             source_page: 42

@@ -104,11 +104,11 @@ topics:
         essential_knowledge:
           - id: "2.1.C.1"
             source_page: 56
-            paraphrase: "An attack moves through up to six phases, always in one order: reconnaissance, initial access, persistence, lateral movement, taking action, evading detection. Any given attack may skip some. The attacker's goal throughout is to take, wreck, interrupt or otherwise damage devices, networks or data."
+            paraphrase: "An attack is described as up to six numbered phases: reconnaissance, initial access, persistence, lateral movement, taking action, evading detection. Any given attack may skip some. The attacker's goal throughout is to take, wreck, interrupt or otherwise damage devices, networks or data."
             terms: ["reconnaissance", "initial access", "persistence", "lateral movement", "taking action", "evading detection"]
             commands: []
             depth: taught
-            classification: "Six phases in this fixed order: reconnaissance, initial access, persistence, lateral movement, taking action, evading detection. Use the phase names as given; an attack need not use every phase."
+            classification: "Phase names are fixed labels; refer to them as given. The numbering gives the listed order, and an attack need not pass through every phase."
           - id: "2.1.C.2"
             source_page: 56
             paraphrase: "Reconnaissance is information collection: the adversary learns all they can about the target, frequently from OSINT (open source intelligence), meaning anything freely available to the public."
@@ -248,7 +248,7 @@ topics:
           - id: "2.1.F.2"
             source_page: 60
             paraphrase: "Classified by type, controls are physical (protecting the physical space), technical (protecting the digital space) or managerial (the rules, policies and procedures that dictate what protection must exist)."
-            terms: ["physical control", "technical control", "managerial control", "incident response plan", "access review", "password policy"]
+            terms: ["physical control", "technical control", "managerial control", "incident response plan (IRP)", "access review", "password policy"]
             commands: []
             depth: taught
             classification: "Physical examples: locks, fences, cameras, bollards, guards. Technical: encryption, anti-malware tools, firewalls. Managerial: password policies, incident response plans, scheduled access reviews."
@@ -309,7 +309,7 @@ topics:
             terms: ["piggybacking", "authorized individual", "restricted area", "access token"]
             commands: []
             depth: taught
-            classification: "The test that separates piggybacking from tailgating is who opens the way. In piggybacking an authorized person is tricked into letting the adversary in; in tailgating the adversary follows through without being noticed."
+            classification: "Sort by awareness, not by who opens the door: an authorized person who knowingly lets the adversary through, having been deceived, makes it piggybacking; an adversary who enters behind someone who never notices makes it tailgating."
           - id: "2.2.A.3"
             source_page: 63
             paraphrase: "Tailgating gets an adversary into a restricted area by following closely behind an authorized person who does not notice."

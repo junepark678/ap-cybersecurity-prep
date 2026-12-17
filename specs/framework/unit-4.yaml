@@ -390,7 +390,7 @@ topics:
             depth: taught
       - id: 4.2.D
         source_page: 110
-        paraphrase: "Configure the sign-in policy options of a device that harden it against password guessing."
+        paraphrase: "Set the sign-in policy options of a device so that its accounts are harder to compromise."
         essential_knowledge:
           - id: 4.2.D.1
             source_page: 110

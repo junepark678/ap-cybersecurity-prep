@@ -166,7 +166,7 @@ topics:
               - low risk
             commands: []
             depth: taught
-            classification: "Low: less sensitive data, with shorter keys or looser access controls. Sensitivity of the data is the deciding factor; the framework's example is an executive's private memos on an unencrypted share with no access controls."
+            classification: "Low: usually less sensitive data, with shorter keys or looser access controls. Sensitivity is one factor alongside key length and access controls, not a deciding one; the framework's example is an executive's private memos on an unencrypted share with no access controls."
   - id: '5.2'
     title: 'Protecting Applications and Data: Managerial Controls and Access Controls'
     suggested_skills:
@@ -278,7 +278,7 @@ topics:
             terms: ["MAC", "mandatory access control", "subject level", "object level"]
             commands: []
             depth: taught
-            classification: "In Unit 5 the letters MAC stand for mandatory access control. In Unit 3 the same letters abbreviate media access control, a hardware address. Write the full name unless the context makes the meaning unmistakable."
+            classification: "In Unit 5 the letters MAC stand for mandatory access control. In Unit 3 the same letters abbreviate media access control, a hardware address. Always write out the full name of whichever meaning is intended."
           - id: 5.2.C.6
             source_page: 134
             paraphrase: "Bell-LaPadula is a confidentiality-oriented mandatory access control model, popular with governments and the military. It rests on two properties: under the simple security property a subject may not read an object above its own level, and under the star property a subject may not write to an object below its level. The mnemonic is WURD, “write up, read down.”"
