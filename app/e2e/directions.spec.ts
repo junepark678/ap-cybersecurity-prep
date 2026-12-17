@@ -67,7 +67,7 @@ const ui = (page: Page) => ({
   rule: page.locator('.ExamFrame__header > .Separator'),
   content: page.locator('.ExamFrame__content'),
   footer: page.locator('.ExamFrame__footer'),
-  hide: page.locator('.ExamFrame__zone--centre > .Pill'),
+  hide: page.getByRole('button', { name: text.hideTimer, exact: true }),
   more: page.locator('.ExamFrame__tool--more .ToolButton'),
   position: page.locator('.ExamFrame__foot .Pill--question'),
   next: page.getByRole('button', { name: text.next, exact: true }),
@@ -242,6 +242,7 @@ test('the panel opens and closes by click, its shortcut, Close, Escape and the s
     await d.toggle.click();
     await expectOpen(page);
     await d.hide.click();
+    await expect(page.getByRole('button', { name: text.showTimer, exact: true })).toBeVisible();
     await expect(d.panel).toBeVisible();
     await page.keyboard.press('Escape');
     await expectClosed(page);
