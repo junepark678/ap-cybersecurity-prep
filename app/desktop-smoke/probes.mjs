@@ -410,14 +410,9 @@ export async function fontsReport() {
     };
     visit(rules);
   }
-  const families = [...new Set(declared.map((face) => face.family))];
-  for (const family of families) {
-    try {
-      await document.fonts.load(`16px "${family}"`, 'Abc 123');
-    } catch (error) {
-      // reported through the face status below
-    }
-  }
+  // A text sample only requests matching weights and Unicode ranges.
+  // Exercise each face, including italic, bold and symbol-only subsets.
+  await Promise.allSettled([...document.fonts].map(face => face.load()));
   await document.fonts.ready;
   return {
     status: document.fonts.status,

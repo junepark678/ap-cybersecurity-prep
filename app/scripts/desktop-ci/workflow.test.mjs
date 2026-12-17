@@ -122,13 +122,13 @@ test('Linux requires the external drop probes and their GTK build dependencies',
   const checker = fileURLToPath(new URL('./check-smoke.mjs', import.meta.url));
   const check = gap => {
     const results = checks.map(({ id }) => ({
-      id, status: ['fonts.loaded', 'app.export-import', gap].includes(id) ? 'gap' : 'pass',
+      id, status: ['app.export-import', gap].includes(id) ? 'gap' : 'pass',
     }));
     writeFileSync(report, JSON.stringify({ platform: 'linux', options: { only: null }, results }));
     execFileSync(process.execPath, [checker, report], { stdio: 'pipe' });
   };
   check();
-  for (const probe of ['nav.drop', 'blob.drop']) assert.throws(() => check(probe), new RegExp(probe));
+  for (const probe of ['nav.drop', 'blob.drop', 'fonts.loaded']) assert.throws(() => check(probe), new RegExp(probe));
 });
 
 test('Linux omits the static loader archive only during packaging', { skip: process.platform !== 'linux' }, context => {

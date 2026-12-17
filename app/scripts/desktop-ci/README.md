@@ -90,7 +90,7 @@ deb dependencies and AppImage libraries. No approved installer resulted.
 
 The integrated Linux run at smoke revision `23b1fad` passed 44 checks, including
 external GTK drops for the sentinel and all twelve blob variants. CI now requires
-both drop checks. Only fonts and application export/import remain allowed gaps.
+both drop checks. Every declared font face must load. Only application export/import may report a gap.
 
 The [Ubuntu 22.04 Linux inventory review](../native-inventory-linux/README.md)
 records the deb plugin, packaged notices and OS dependencies. The local deb

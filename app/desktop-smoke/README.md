@@ -190,8 +190,6 @@ and two were gaps in about 102 s. The cached development binary's SHA-256 was
 
 ## Gaps (what this build cannot yet show)
 
-- **Fonts.** The development build declares no `@font-face`, so `fonts.loaded` is a
-  gap until vendored faces land (B0.4, #73); the check is written and tested.
 - **The app's own export and import.** The app has no export or import control yet
   (B0.6, #75). The shell path is covered with a page-built blob and a file input.
   Pass `--app-export-selector` and `--app-import-selector` to click the app's controls

@@ -10,7 +10,7 @@ import { checks } from './checks.mjs';
 import { makeFake, SENTINEL } from './fake-app.mjs';
 import { runChecks } from './kit.mjs';
 
-const GOLDEN_GAPS = ['fonts.loaded', 'app.export-import'];
+const GOLDEN_GAPS = ['app.export-import'];
 const DROPS = ['nav.drop', 'blob.drop'];
 
 async function run(mutation) {
@@ -228,6 +228,7 @@ const MUTANTS = [
   ['no frame-src violation', { skipViolations: ['frame-src'] }, ['csp.violations']],
   ['no script-src violation', { skipViolations: ['script-src'] }, ['csp.violations']],
   ['policy delivered once', { singleDelivery: true }, ['csp.violations']],
+  ['no vendored fonts', withFace({ declared: [], faces: [] }), ['fonts.loaded']],
   ['font face fails', withFace({ faces: [{ family: 'Body', status: 'error', weight: '400', style: 'normal' }] }), ['fonts.loaded']],
   ['font face from a data URI', withFace({ declared: [{ family: 'Body', src: 'url(data:font/woff2;base64,AAAA)', weight: '400', style: 'normal' }] }), ['fonts.loaded']],
   ['font face from a local() source', withFace({ declared: [{ family: 'Body', src: 'local(Arial)', weight: '400', style: 'normal' }] }), ['fonts.loaded']],

@@ -340,9 +340,7 @@ add('csp.violations', 'every refusal is reported under the right directive', asy
 
 add('fonts.loaded', 'every declared font face loads, by relative URL', async (ctx, a) => {
   const fonts = await ctx.page.fontsReport();
-  if (fonts.declared.length === 0) {
-    throw new Gap(`no @font-face rule in this build (body font: ${fonts.bodyFamily}); vendored faces arrive with B0.4 (#73)`);
-  }
+  a.ok(fonts.declared.length > 0, 'the build declares vendored fonts');
   a.equal(fonts.status, 'loaded', 'document.fonts.status');
   for (const face of fonts.declared) {
     a.ok(!/data:/i.test(face.src), `${face.family}: no data: source`);

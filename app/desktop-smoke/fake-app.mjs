@@ -233,7 +233,8 @@ export function makeFake(mutation = {}) {
     },
     async fontsReport() {
       if (m.fonts) return m.fonts;
-      return { status: 'loaded', declared: [], faces: [], sources: [], bodyFamily: 'system-ui, sans-serif' };
+      return { status: 'loaded', declared: [{ family: 'Body', src: 'url(fonts/body.woff2)', weight: '400', style: 'normal' }],
+        faces: [{ family: 'Body', status: 'loaded', weight: '400', style: 'normal' }], sources: [], bodyFamily: 'Body' };
     },
     async installKeyRecorder() {
       s.keys = [];
