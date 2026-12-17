@@ -3,15 +3,25 @@ import { full, harness, mini } from '../../testing/session-support';
 import { formatClock, frameModel } from './model';
 
 describe('the frame model (#76)', () => {
-  it('has no frame before or outside Section I', () => {
+  it('has no frame before the first question or on the break', () => {
     const h = harness();
     expect(frameModel(h.engine.getState(), full.pack)).toBeNull();
     h.setup();
     expect(h.phase().kind).toBe('sectionIntro');
     expect(frameModel(h.engine.getState(), full.pack)).toBeNull();
+    h.send({ type: 'beginSection' });
+    h.end();
+    expect(h.phase().kind).toBe('break');
+    expect(frameModel(h.engine.getState(), full.pack)).toBeNull();
+  });
+
+  it('frames Section II with its title, clock and name; its footer controls belong to B3.4 (#81, DEC-59)', () => {
     const two = harness();
     two.start('II');
-    expect(frameModel(two.engine.getState(), full.pack)).toBeNull();
+    expect(frameModel(two.engine.getState(), full.pack)).toEqual({
+      section: 'II', title: 'Section II', remainingSeconds: full.pack.section2.minutes * 60, studentName: 'Robin',
+      position: null, back: false, next: false,
+    });
   });
 
   it('shows question 1 without Back, with the title, name and the engine time', () => {

@@ -16,9 +16,12 @@ type Candidate = { record: Snapshot; entry: CatalogueEntry; seen: number };
 
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 
-/** The phases this build draws a frame for: Section I's working screens and its review page (#76). */
+/**
+ * The phases this build draws: Section I's working screens and its review page (#76), the Section I intro and the
+ * Section II working screen with its directions (#81).
+ */
 function framed(phase: unknown): boolean {
-  return isObject(phase) && (phase.kind === 'question' || phase.kind === 'review') && phase.section === 'I';
+  return isObject(phase) && (phase.kind === 'sectionIntro' || ((phase.kind === 'question' || phase.kind === 'review') && (phase.section === 'I' || phase.section === 'II')));
 }
 
 /**

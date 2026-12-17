@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
-import { ExamFrame, frameModel } from '../screens/frame';
+import { DirectionsLead, DirectionsPanel, DirectionsScrim, ExamFrame, frameModel, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { text } from '../text/catalogue';
 import { App } from './app';
 import { EngineContext, useDispatch, useEngineState } from './hooks';
@@ -10,16 +10,26 @@ import { startTicker } from './ticker';
 
 /**
  * The phase-to-screen switch for an open sitting. Section I's working screens and review page sit in the exam frame
- * (#76); the content band and the frame's panels are slots that B1.3 to B2.5 fill. Any other phase is not drawn by
- * this build yet.
+ * (#76); the content band and the frame's panels are slots that B1.3 to B2.5 fill. #81 draws the Section I intro, the
+ * directions panel and Section II's frame with its directions lead. Any other phase is not drawn by this build yet.
  */
 export function SittingScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => frameModel(state, questions));
+  const intro = useEngineState(state => introModel(state, questions));
   const dispatch = useDispatch();
   const [noticeDismissed, setNoticeDismissed] = useState(false);
+  // #81: the directions panel of the section on screen, and the untimed Section I intro (S2, DEC-20).
+  const directions = useDirections(model?.section ?? null);
+  if (intro) return <SectionIntro model={intro} onStart={() => { dispatch({ type: 'beginSection' }); }} />;
   if (!model) return <main class="Pending"><p>{text.screenPending}</p></main>;
+  const blocks = sectionDirections(questions, model.section);
   return <ExamFrame model={model} onCommand={command => { dispatch(command); }}
-    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)} />;
+    onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
+    controls={{ directionsOpen: directions.open, onDirections: directions.toggle }}
+    directionsPanel={directions.open ? <DirectionsPanel section={model.section} title={model.title} exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
+    overlay={directions.open ? <DirectionsScrim onPress={directions.close} /> : null}>
+    {model.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}><p class="DirectionsLead__pending">{text.partsPending}</p></DirectionsLead> : null}
+  </ExamFrame>;
 }
 
 /**

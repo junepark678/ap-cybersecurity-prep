@@ -24,12 +24,17 @@ export interface FrameModel {
 const TITLES: Record<SectionId, string> = { I: text.sectionI, II: text.sectionII };
 
 /**
- * The frame for the current phase, or null when the phase has no frame in this build. Only Section I's working
- * screens and its review page are framed here; Section II's footer counts parts (DEC-59) and belongs to B3.4.
+ * The frame for the current phase, or null when the phase has no frame in this build. Section I's working screens and
+ * review page are framed in full. Section II's working screen (S8) is framed with its title, clock, name and the
+ * directions (#81, DEC-20); its footer counts parts (DEC-59) and belongs to B3.4, so it has no pill, Back or Next yet.
  */
 export function frameModel(state: EngineState, questions: QuestionPackage): FrameModel | null {
   const { phase, attempt } = state;
-  if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review') || phase.section !== 'I') return null;
+  if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review')) return null;
+  if (phase.section === 'II') {
+    return { section: 'II', title: TITLES.II, remainingSeconds: attempt.sections.II.remainingSeconds, studentName: attempt.studentName,
+      position: null, back: false, next: false };
+  }
   const section = attempt.sections.I;
   const total = questions.section1.questions.length;
   const base = { section: 'I' as const, title: TITLES.I, remainingSeconds: section.remainingSeconds, studentName: attempt.studentName };
