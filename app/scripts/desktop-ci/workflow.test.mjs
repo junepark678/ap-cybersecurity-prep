@@ -9,7 +9,8 @@ import test from 'node:test';
 import { parse } from 'yaml';
 
 const workflow = parse(readFileSync(new URL('../../../.github/workflows/desktop.yml', import.meta.url), 'utf8'));
-const { changes, 'desktop-smoke': linux, 'desktop-smoke-windows': windows, 'desktop-bundle': bundle } = workflow.jobs;
+const { changes, 'desktop-smoke': linux, 'desktop-smoke-windows': windows,
+  'release-inputs': inputs, 'desktop-bundle': bundle } = workflow.jobs;
 const commands = job => job.steps.map(step => step.run).filter(Boolean).join('\n');
 
 test('only the Jammy bundle installs both GCC owners at the AppImage manifest version before packaging', () => {
@@ -31,18 +32,21 @@ test('only the Jammy bundle installs both GCC owners at the AppImage manifest ve
 
 test('ADR 0002 triggers, required jobs and matrix', () => {
   assert.deepEqual(workflow.on, {
-    pull_request: { paths: ['app/**', '.github/workflows/desktop.yml'] },
+    pull_request: { paths: ['app/**', '.github/workflows/desktop.yml', '.github/render-release.sh'] },
     push: { branches: ['main', 'cand/**'] }, workflow_dispatch: null,
   });
   assert.equal(changes.if, "github.event_name == 'pull_request'");
   assert.equal(windows.if, "github.event_name == 'push'");
-  for (const job of [linux, bundle]) {
+  for (const job of [linux, inputs]) {
     assert.equal(job.needs, 'changes');
     assert.match(job.if, /!cancelled\(\)/); // Push and dispatch skip the PR-only changes job.
     assert.ok(!job['continue-on-error']);
   }
   assert.match(linux.if, /github.event_name == 'push' \|\| needs.changes.outputs.smoke == 'true'/);
-  assert.match(bundle.if, /github.event_name != 'pull_request' \|\| needs.changes.outputs.bundle == 'true'/);
+  assert.match(inputs.if, /github.event_name != 'pull_request' \|\| needs.changes.outputs.bundle == 'true'/);
+  assert.equal(bundle.needs, 'release-inputs');
+  assert.match(bundle.if, /!cancelled\(\) && needs.release-inputs.result == 'success'/);
+  assert.ok(!bundle['continue-on-error']);
   assert.equal(linux['runs-on'], 'ubuntu-24.04');
   assert.equal(windows['runs-on'], 'windows-latest');
   assert.equal(windows['continue-on-error'], true);
@@ -78,7 +82,8 @@ test('the actual PR diff handles changes, deletions, renames and a bad compariso
   let base = commit();
   for (const [file, smoke, packageIt] of [
     ['docs/note', false, false], ['app/src/page with spaces.ts', true, false],
-    ['.github/workflows/desktop.yml', false, true], ['app/src-tauri/src/main.rs', true, true],
+    ['.github/workflows/desktop.yml', false, true], ['.github/render-release.sh', false, true],
+    ['app/src-tauri/src/main.rs', true, true],
   ]) {
     mkdirSync(dirname(join(cwd, file)), { recursive: true });
     writeFileSync(join(cwd, file), file);
@@ -100,7 +105,7 @@ test('actions are pinned, credentials read-only, installs frozen, and caches sco
       if (step.uses?.startsWith('actions/checkout@')) assert.equal(step.with['persist-credentials'], false);
       assert.ok(!step['continue-on-error']);
     }
-    if (job === changes) continue;
+    if (job === changes || job === inputs) continue;
     const caches = job.steps.filter(step => step.uses?.startsWith('actions/cache@')).map(step => step.with);
     const cache = name => caches.find(({ key }) => key.startsWith(name));
     assert.match(cache('pnpm-').key, /outputs.node.*outputs.pnpm.*app\/pnpm-lock.yaml/);
@@ -111,6 +116,72 @@ test('actions are pinned, credentials read-only, installs frozen, and caches sco
     assert.match(commands(job), /pnpm install --frozen-lockfile/);
     for (const cargo of commands(job).match(/^cargo .*/gm)) assert.match(cargo, /--locked/);
   }
+});
+
+test('each native build gets the locked compiler and only the render inputs needed for clearance', () => {
+  assert.equal(inputs['runs-on'], 'ubuntu-24.04');
+  for (const job of [inputs, bundle]) {
+    const setup = job.steps.findIndex(step => step.uses?.startsWith('astral-sh/setup-uv@'));
+    const sync = job.steps.findIndex(step => step.run === 'uv sync --locked');
+    const consumer = job.steps.findIndex(step => step.id === (job === inputs ? 'render' : 'package'));
+    assert.ok(setup >= 0 && setup < sync && sync < consumer);
+    assert.equal(job.steps[setup].if, undefined);
+    assert.equal(job.steps[sync].if, undefined);
+    assert.equal(job.steps[sync]['working-directory'], '.');
+  }
+  const app = parse(readFileSync(new URL('../../../.github/workflows/app.yml', import.meta.url), 'utf8'));
+  const shared = 'bash .github/render-release.sh';
+  assert.ok(commands(app.jobs.app).includes(shared));
+  assert.ok(commands(inputs).includes('pnpm install --frozen-lockfile'));
+  assert.ok(commands(inputs).includes(shared));
+  const upload = inputs.steps.at(-1);
+  assert.equal(upload.if, "steps.render.outputs.artifact != ''");
+  assert.equal(upload.with.name, inputs.outputs.artifact);
+  assert.equal(upload.with['if-no-files-found'], 'error');
+  assert.deepEqual(upload.with.path.trim().split('\n'), ['build/exam-*/pdf/pages.json', 'build/exam-*/pdf/key.csv']);
+  const restore = bundle.steps.find(step => step.uses?.startsWith('actions/download-artifact@'));
+  assert.equal(restore.if, "needs.release-inputs.outputs.artifact != ''");
+  assert.deepEqual(restore.with, { name: '${{ needs.release-inputs.outputs.artifact }}', path: 'build' });
+  assert.ok(bundle.steps.indexOf(restore) < bundle.steps.findIndex(step => step.id === 'package'));
+});
+
+test('render prep skips Docker for an empty list and requires both outputs for every requested form', {
+  skip: process.platform !== 'linux',
+}, context => {
+  const root = mkdtempSync(join(tmpdir(), 'release inputs '));
+  context.after(() => rmSync(root, { recursive: true, force: true }));
+  const script = readFileSync(new URL('../../../.github/render-release.sh', import.meta.url), 'utf8');
+  const step = inputs.steps.find(step => step.id === 'render').run;
+  const run = (forms, omit = '') => {
+    const cwd = mkdtempSync(join(root, 'run '));
+    const output = join(cwd, 'output');
+    mkdirSync(join(cwd, '.github'));
+    writeFileSync(join(cwd, '.github/render-release.sh'), script);
+    writeFileSync(output, '');
+    execFileSync('bash', ['-eo', 'pipefail', '-c', `
+      node() {
+        [[ "$*" == 'app/scripts/released.ts --renders' ]] || exit 1
+        echo "$FORMS"
+      }
+      docker() {
+        [[ -n "$FORMS" ]] || exit 1
+        if [[ "$1" == build ]]; then return; fi
+        local out="\${!#}"
+        local dir="build/\${out#/out/}"
+        mkdir -p "$dir"
+        for file in pages.json key.csv; do
+          if [[ "$file" != "$OMIT" || "$dir" != build/exam-1/pdf ]]; then echo data > "$dir/$file"; fi
+        done
+      }
+      export -f node docker
+      ${step}
+    `], { cwd, env: { ...process.env, FORMS: forms, OMIT: omit,
+      GITHUB_SHA: 'abc', GITHUB_RUN_ATTEMPT: '2', GITHUB_OUTPUT: output } });
+    return readFileSync(output, 'utf8');
+  };
+  assert.equal(run(''), '');
+  assert.equal(run('exam-3 exam-1'), 'artifact=desktop-renders-abc-2\n');
+  for (const file of ['pages.json', 'key.csv']) assert.throws(() => run('exam-3 exam-1', file));
 });
 
 test('run real smoke and gate upload on successful package verification', () => {

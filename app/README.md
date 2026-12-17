@@ -193,7 +193,7 @@ The development build embeds both fixtures in `src-tauri/target/release/practice
 
 ### Packaging and verification
 
-`pnpm build:release` cleans `dist/` and writes an empty catalogue until #96 supplies real exams. The current UI reports that the empty catalogue is invalid. Run `pnpm build` to restore the development catalogue.
+`pnpm build:release` cleans `dist/` and uses the [release manifest and compiler checks](#release-exam-packaging-96). The current empty list displays a catalogue error. Run `pnpm build` to restore the development catalogue.
 
 `pnpm desktop:build` rebuilds release content, rejects fixtures, gallery files and source maps, checks the desktop config and web assets, then invokes the pinned Tauri CLI. It produces Linux deb and AppImage bundles, an ad-hoc signed universal macOS DMG, or a per-user Windows NSIS installer under the release target's `bundle/` folder. The release profile is `dev.apcyprep.practice`.
 

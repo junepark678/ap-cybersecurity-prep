@@ -44,8 +44,23 @@ func normalized(_ text: String) -> String {
 }
 
 func matches(_ text: String) -> Bool {
-    let visible = normalized(text)
-    return !required.isEmpty && required.allSatisfy { visible.contains(normalized($0)) }
+    // Vision may read a right-aligned Choose before or after the count.
+    // Consume one card at a time so a repeated count or action cannot
+    // compensate for a missing one elsewhere, even across line wraps.
+    var remaining = normalized(text)
+    var index = 0
+    while index < required.count {
+        var next = normalized(required[index])
+        index += 1
+        if index < required.count && required[index] == "Choose" {
+            let action = normalized(required[index])
+            next = remaining.hasPrefix(action) ? action + next : next + action
+            index += 1
+        }
+        guard !next.isEmpty, remaining.hasPrefix(next) else { return false }
+        remaining.removeFirst(next.count)
+    }
+    return !required.isEmpty && remaining.isEmpty
 }
 
 func capture(_ id: Int, _ size: CGSize, _ name: String) throws -> String {
@@ -66,7 +81,8 @@ func capture(_ id: Int, _ size: CGSize, _ name: String) throws -> String {
     request.recognitionLevel = .accurate
     request.recognitionLanguages = ["en-US"]
     try VNImageRequestHandler(cgImage: body, options: [:]).perform([request])
-    let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
+    let text = (request.results ?? []).sorted { $0.boundingBox.midY > $1.boundingBox.midY }
+        .compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     try text.write(toFile: file + ".txt", atomically: true, encoding: .utf8)
     return text
 }
@@ -90,11 +106,21 @@ func attribute(_ element: AXUIElement, _ key: String) -> CFTypeRef? {
     return value
 }
 
-func accessibleText(_ node: AXUIElement, depth: Int = 0) -> String {
-    if depth > 16 { return "" }
-    let value = attribute(node, kAXValueAttribute) as? String ?? ""
+func accessibleText(_ node: AXUIElement, inPage: Bool = false, depth: Int = 0) -> [String] {
+    if depth > 32 { return [] }
+    let role = attribute(node, kAXRoleAttribute) as? String
+    if inPage && role == "AXStaticText" {
+        return [attribute(node, kAXValueAttribute) as? String ?? ""]
+    }
+    if inPage && role == "AXButton" {
+        let label = [kAXDescriptionAttribute, kAXTitleAttribute]
+            .compactMap { attribute(node, $0) as? String }.first { !$0.isEmpty } ?? ""
+        // WebKit exposes the accessible name, which repeats the form title.
+        if required.contains(where: { label == "Choose " + $0 }) { return ["Choose"] }
+        return [label]
+    }
     let children = attribute(node, kAXChildrenAttribute) as? [AXUIElement] ?? []
-    return ([value] + children.map { accessibleText($0, depth: depth + 1) }).joined(separator: " ")
+    return children.flatMap { accessibleText($0, inPage: inPage || role == "AXWebArea", depth: depth + 1) }
 }
 
 func checkLaunch(_ name: String) throws -> CGSize {
@@ -116,17 +142,33 @@ func checkLaunch(_ name: String) throws -> CGSize {
 
     let pid = app.processIdentifier
     let (id, size) = try window(pid)
-    let imageText = try capture(id, size, name)
+    var imageText = try capture(id, size, name)
+    guard !normalized(imageText).isEmpty else { throw Failure("blank release window") }
     let ax = AXUIElementCreateApplication(pid)
     let windows = attribute(ax, kAXWindowsAttribute) as? [AXUIElement]
+    let page = windows?.first.map { accessibleText($0).joined(separator: "\n") } ?? ""
+    try page.write(toFile: prefix + "-" + name + "-ax.txt", atomically: true, encoding: .utf8)
     let route: String
     if let main = windows?.first, attribute(main, kAXTitleAttribute) as? String == title,
-       matches(accessibleText(main)) {
+       matches(page) {
         route = "Accessibility"
     } else {
-        let script = "tell application \"System Events\" to get name of front window of (first application process whose unix id is \(pid))"
-        let actual = try command("/usr/bin/osascript", ["-e", script])
-        guard actual == title, matches(imageText) else { throw Failure("wrong title or missing release content") }
+        let process = "first application process whose unix id is \(pid)"
+        let script = "tell application \"System Events\" to get name of front window of (\(process))"
+        guard try command("/usr/bin/osascript", ["-e", script]) == title else { throw Failure("wrong title") }
+        // Five cards extend below the initial viewport. Keep the original
+        // capture, then require the complete page in a single zoomed capture.
+        if required.contains("Choose") {
+            for step in 1...3 {
+                if matches(imageText) { break }
+                guard app.isActive else { throw Failure("release window lost focus") }
+                let zoom = "tell application \"System Events\" to tell (\(process)) to keystroke \"-\" using command down"
+                try command("/usr/bin/osascript", ["-e", zoom])
+                RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+                imageText = try capture(id, size, name + "-zoom-\(step)")
+            }
+        }
+        guard matches(imageText) else { throw Failure("wrong or missing release content") }
         route = "System Events and screenshot text"
     }
     let result = "\(name) \(title), pid \(pid), \(size), \(route), \(data)"
@@ -156,6 +198,11 @@ func checkBlank(_ size: CGSize) throws {
     blank.orderOut(nil)
 }
 
+#if TEST_MATCHER
+// Exercise the same comparison on the Mac runner even before any forms ship.
+let samples = try JSONDecoder().decode([String].self, from: FileHandle.standardInput.readDataToEndOfFile())
+for sample in samples { print(matches(sample)) }
+#else
 do {
     NSApplication.shared.setActivationPolicy(.regular)
     NSApplication.shared.finishLaunching()
@@ -173,3 +220,4 @@ do {
     print("macOS launch verification failed: \(error)")
     exit(1)
 }
+#endif
