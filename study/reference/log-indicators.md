@@ -95,7 +95,7 @@ Now compare the guestbook application's records.
 ```
 
 - Access row 2 contains 240 copies of `A` in the title, compared with 11 characters in “river atlas.” The zero after `500` measures the empty response.
-- The worker crashed in the same second as the long request. The restart appears one second later.
+- Assume both clocks are synchronized and both logs use UTC on March 4, 2026. The system log omits the year and time zone. Under those assumptions, the worker crashed in the same second as the long request. The restart appears one second later.
 
 **Often confused with.** A legitimate search with many filters, a long tracking link or an unrelated application bug.
 
