@@ -18,6 +18,10 @@ def _yaml(path: Path) -> Any:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
+def _positive_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
 @pytest.mark.parametrize("filename", ["requirements-shell.yaml", "requirements-flow.yaml"])
 def test_ui_requirements_schema_and_sources(filename: str) -> None:
     path = ROOT / "specs/ui" / filename
@@ -74,9 +78,13 @@ def test_framework_ids_are_gap_free_and_source_pages_present() -> None:
         data = _yaml(path)
         for topic in data.get("topics", []):
             for lo in topic.get("learning_objectives", topic.get("los", [])):
-                assert "source_page" in lo, f"{path.name}: LO {lo.get('id')} has no source_page"
+                page = lo.get("source_page")
+                assert _positive_int(page), f"{path.name}: LO {lo.get('id')} source_page {page!r}"
                 for ek in lo.get("essential_knowledge", lo.get("eks", [])):
-                    assert "source_page" in ek, f"{path.name}: EK {ek.get('id')} has no source_page"
+                    page = ek.get("source_page")
+                    assert _positive_int(page), (
+                        f"{path.name}: EK {ek.get('id')} source_page {page!r}"
+                    )
 
 
 def test_calibration_schema_count_and_short_fields() -> None:
@@ -89,7 +97,21 @@ def test_calibration_schema_count_and_short_fields() -> None:
     assert not errors, [error.message for error in errors]
     assert len(data["sample_mcq"]) == 22
 
+    def resolve(node: Any) -> Any:
+        seen: set[str] = set()
+        while isinstance(node, dict) and isinstance(node.get("$ref"), str):
+            ref = node["$ref"]
+            if ref == "#/$defs/short" or not ref.startswith("#/") or ref in seen:
+                return node
+            seen.add(ref)
+            target: Any = schema
+            for part in ref[2:].split("/"):
+                target = target[part]
+            node = target
+        return node
+
     def check_short(value: Any, schema_node: Any, where: str = "") -> None:
+        schema_node = resolve(schema_node)
         if isinstance(schema_node, dict):
             if schema_node.get("$ref") == "#/$defs/short":
                 if isinstance(value, str):
@@ -103,4 +125,5 @@ def test_calibration_schema_count_and_short_fields() -> None:
             elif isinstance(value, list) and "items" in schema_node:
                 for index, child in enumerate(value):
                     check_short(child, schema_node["items"], f"{where}[{index}]")
+
     check_short(data, schema)
