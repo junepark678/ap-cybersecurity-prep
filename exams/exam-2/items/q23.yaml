@@ -16,9 +16,11 @@ stimulus:
   ref: exam-2-s02
 stem:
 - type: paragraph
-  text: Between 13:00:00 and 13:06:00 the log records failed sign-ins for four accounts. Whose failures
-    in that interval best support the conclusion that someone was guessing passwords against the live
-    sign-in service?
+  text:
+  - 'Between 13:00:00 and 13:06:00 the log records '
+  - code: Failed password
+  - ' rows for four accounts. Whose failures in that interval best support the conclusion that someone
+    was guessing passwords against the live sign-in service?'
 options:
   A:
   - type: paragraph
@@ -72,6 +74,6 @@ scenario: cinderbay-studio-signins
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.top-account
 bank: exam
