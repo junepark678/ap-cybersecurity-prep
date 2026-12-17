@@ -1,10 +1,16 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
 import type { FrameModel } from './model';
 import { Timer } from './Timer';
 import './ExamFrame.css';
+
+/** Hands an element to a ref given as a callback or an object. */
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) ref.current = value;
+}
 
 /**
  * The header and footer controls whose behaviour later issues own. The frame draws each control in its place and
@@ -38,6 +44,13 @@ export interface ExamFrameProps {
    * Tab stop, and its content fills it edge to edge.
    */
   panes?: boolean;
+  /** The content band's element: the pane the single column scrolls and the line reader follows (#88). */
+  contentRef?: Ref<HTMLElement>;
+  /**
+   * Laid exactly over the content band, above its content and below the header, the footer and their panels: the
+   * line reader mask of the single column (DEC-53). It takes no pointer events.
+   */
+  contentOverlay?: ComponentChildren;
   /** Drops from the Directions toggle (B1.6, UI-DIR-01). */
   directionsPanel?: ComponentChildren;
   /** Opens above the question pill (B1.5, UI-NAV-01). */
@@ -58,7 +71,7 @@ export interface ExamFrameProps {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
   // Inert removes the dimmed bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
@@ -103,8 +116,10 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main {...dimmed} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
+    <main {...dimmed} ref={(band: HTMLElement | null) => { dimmed.ref(band); assignRef(contentRef, band); }}
+      class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent}>{children}</main>
+    {contentOverlay ? <div class="ExamFrame__contentOverlay">{contentOverlay}</div> : null}
 
     <footer {...dimmed} class="ExamFrame__footer" aria-label={text.examFooter}>
       <Separator placement="band" />

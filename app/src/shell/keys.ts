@@ -1,0 +1,162 @@
+import { useEffect, useRef } from 'preact/hooks';
+
+/**
+ * The shell's keyboard dispatcher (ADR 0001 section 12; ADR 0002 section 5). It listens once, in the capture phase,
+ * and runs the shortcut whose chord matches exactly. #88 registers the line reader (UI-KEY-11); B2.6 (#87) adds the
+ * rest of the table of the flow spec, section 8, to the same list and builds the shortcut help from it.
+ *
+ * Rules, from ADR 0002 section 5 and DEC-64:
+ * - Exact modifiers. Linux and Windows use the Windows column (Ctrl); Mac uses its own (Cmd).
+ * - A letter matches by `key`; where the layout gives no ASCII character for it, by physical `code`.
+ * - Nothing runs during IME composition, with AltGraph held, behind a modal dialog, or (unless the shortcut says
+ *   so) from a typing field, where native editing wins. A key that runs nothing is left alone: its default is
+ *   prevented only when a shortcut handles it. Zoom keys are never handled, so the host zooms (DEC-02).
+ * - The fallback for every shortcut: Control + comma on any platform, released, then one unmodified key matched by
+ *   physical code. The prefix keeps selection, caret and focus. Escape, focus leaving the window or a change of
+ *   screen cancels it; a second key that names no available shortcut is consumed and does nothing.
+ */
+export type Platform = 'mac' | 'standard';
+
+type NavigatorLike = { platform?: string; userAgentData?: { platform?: string } };
+
+/** Mac gets the Mac column of the shortcut table; every other platform, Linux included, the Windows column. */
+export function platformOf(navigator: NavigatorLike): Platform {
+  const name = navigator.userAgentData?.platform || navigator.platform || '';
+  return /^(mac|iphone|ipad|ipod)/i.test(name) ? 'mac' : 'standard';
+}
+
+export type Chord = {
+  /** The character, lower case, as `event.key` reports it on a layout that has it. */
+  key: string;
+  /** The physical key, as `event.code` reports it. */
+  code: string;
+  ctrl?: boolean;
+  alt?: boolean;
+  shift?: boolean;
+  meta?: boolean;
+};
+
+export interface Shortcut {
+  /** The requirement that defines it, for the help list and the tests: `UI-KEY-11`. */
+  id: string;
+  standard: Chord;
+  mac: Chord;
+  /** The physical key that follows the Control + comma prefix (DEC-64 fallbacks). */
+  fallback: string;
+  /** Run from a typing field too. Off by default: native editing wins there (DEC-64). */
+  inEditable?: boolean;
+  /** Whether the shortcut means anything on the current screen; when not, its keys pass through untouched. */
+  available(): boolean;
+  run(): void;
+}
+
+/** What the dispatcher reads from a keydown; a real `KeyboardEvent` satisfies it. */
+export interface KeyEventLike {
+  key: string;
+  code: string;
+  ctrlKey: boolean;
+  altKey: boolean;
+  shiftKey: boolean;
+  metaKey: boolean;
+  repeat?: boolean;
+  isComposing?: boolean;
+  keyCode?: number;
+  target: EventTarget | null;
+  getModifierState?(key: string): boolean;
+  preventDefault(): void;
+  stopPropagation(): void;
+}
+
+export interface KeyEnvironment {
+  platform: Platform;
+  /** A modal dialog is open (`aria-modal="true"`): nothing behind it may act. */
+  modalOpen(): boolean;
+  /** The key went to a typing field. */
+  editable(target: EventTarget | null): boolean;
+}
+
+/** The prefix of every fallback sequence: Control + comma on every platform, by physical key (DEC-64). */
+export const PREFIX_CODE = 'Comma';
+const isPrefix = (event: KeyEventLike) => event.code === PREFIX_CODE && event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
+const MODIFIER_KEYS = new Set(['Control', 'Shift', 'Alt', 'Meta', 'AltGraph', 'CapsLock', 'Fn', 'OS', 'Hyper', 'Super']);
+const printable = (key: string) => key.length === 1 && key >= ' ' && key <= '~';
+
+export function matches(event: KeyEventLike, chord: Chord): boolean {
+  if (event.ctrlKey !== !!chord.ctrl || event.altKey !== !!chord.alt || event.shiftKey !== !!chord.shift || event.metaKey !== !!chord.meta) return false;
+  return printable(event.key) ? event.key.toLowerCase() === chord.key : event.code === chord.code;
+}
+
+const consume = (event: KeyEventLike) => { event.preventDefault(); event.stopPropagation(); };
+
+/**
+ * A dispatcher over a live list of shortcuts. `keydown` returns whether it handled the event (and then has prevented
+ * its default and stopped it); `cancel` drops an armed prefix.
+ */
+export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], environment: KeyEnvironment) {
+  let armed = false;
+  const runnable = (shortcut: Shortcut, target: EventTarget | null) =>
+    (shortcut.inEditable || !environment.editable(target)) && shortcut.available();
+  return {
+    get armed() { return armed; },
+    cancel() { armed = false; },
+    keydown(event: KeyEventLike): boolean {
+      if (event.isComposing || event.keyCode === 229 || event.getModifierState?.('AltGraph')) return false;
+      if (environment.modalOpen()) { armed = false; return false; }
+      if (armed) {
+        if (MODIFIER_KEYS.has(event.key)) return false;
+        armed = false;
+        consume(event);
+        const plain = !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
+        const shortcut = plain ? shortcuts().find(item => item.fallback === event.code) : undefined;
+        if (shortcut && !event.repeat && runnable(shortcut, event.target)) shortcut.run();
+        return true;
+      }
+      if (isPrefix(event)) {
+        consume(event);
+        if (!event.repeat) armed = true;
+        return true;
+      }
+      const shortcut = shortcuts().find(item => matches(event, item[environment.platform]));
+      if (!shortcut || !runnable(shortcut, event.target)) return false;
+      consume(event);
+      if (!event.repeat) shortcut.run();
+      return true;
+    },
+  };
+}
+
+/** Typing fields: text inputs, text areas, selects and editable content. Buttons, radios and checkboxes are not. */
+export function isEditable(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return true;
+  return target instanceof HTMLInputElement && !['button', 'checkbox', 'radio', 'range', 'color', 'file', 'image', 'reset', 'submit'].includes(target.type);
+}
+
+/**
+ * Installs the dispatcher on the document for as long as the calling component is mounted. `shortcuts` is read at
+ * each key press, so it may close over fresh state; `screen` names the current screen, and a change of it cancels an
+ * armed prefix (DEC-64).
+ */
+export function useShortcuts(shortcuts: readonly Shortcut[], screen: string): void {
+  const latest = useRef(shortcuts);
+  latest.current = shortcuts;
+  const dispatcher = useRef<ReturnType<typeof createKeyDispatcher> | null>(null);
+  useEffect(() => {
+    const keys = createKeyDispatcher(() => latest.current, {
+      platform: platformOf(navigator as NavigatorLike),
+      modalOpen: () => document.querySelector('[aria-modal="true"]') !== null,
+      editable: isEditable,
+    });
+    dispatcher.current = keys;
+    const onKeyDown = (event: KeyboardEvent) => { keys.keydown(event); };
+    const onBlur = () => keys.cancel();
+    document.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('blur', onBlur);
+      dispatcher.current = null;
+    };
+  }, []);
+  useEffect(() => { dispatcher.current?.cancel(); }, [screen]);
+}
