@@ -2,7 +2,9 @@
 
 Owned by milestone A0.5. This guide is for question drafters. It explains how to prove, by computation, that exactly one printed option of a computable question is correct and that it is the key.
 
-Run it with `uv run apcy verify exams/<exam>` (or a folder of exams). It is also a gate in `make check`, over `exams/fixtures`. Nothing here is shipped in the app: the verifier is build-time tooling in `tools/apcy/verify/`.
+While drafting, run `uv run apcy verify --partial exams/<exam>` on each exam directory with items. The verifier resolves shared stimuli from that directory and runs the same hooks as for a complete exam. A draft may have gaps in its numbering and may lack a manifest. A manifest that exists must be readable, and each question number must be in its range.
+
+For whole exams, run `uv run apcy verify exams/<exam>` or pass a folder of exams. `make check` verifies the complete fixtures and runs `uv run apcy draft gate` on production drafts. The verifier lives in `tools/apcy/verify/` and runs only at build time.
 
 ## What a hook is
 
@@ -234,7 +236,7 @@ apcy verify: ok (18 script-verified, 68 conceptual)
 conceptual in fx-verify (not script-verified): q17, q18
 ```
 
-A failure prints `<file>: verification: <item id>: <message>` and exits 1; the conceptual lines are printed then too. The run also fails when the exam is not whole: no items, a `question_count` that differs from the number of item records, item numbers that are not 1 to N, an unreadable manifest, or an item that refers to a stimulus the exam does not hold. Messages:
+A failure prints `<file>: verification: <item id>: <message>` and exits 1. The conceptual lines are printed then too. Both modes reject empty item banks and missing shared stimuli. The default mode requires a manifest and exactly the questions numbered 1 through `question_count`.
 
 | Message | Meaning |
 |---|---|

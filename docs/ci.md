@@ -15,6 +15,10 @@ The repository is private. As of 2026-12-17 the repository rulesets API (`gh api
 
 Pushes to `main` never cancel or queue behind each other (each `main` run gets its own concurrency group via `github.run_id`); other refs cancel superseded runs. The `content` job runs `make -k check`, so a lint failure still lets the tests run and write their JUnit report, and the job keeps its failing status.
 
+## Production drafts
+
+The `content` job runs `uv run apcy draft gate` through `registry/gates.txt`. It checks the existing records under each `exams/exam-N`, including drafts without a manifest. It reports empty directories separately. For a single exam, use the [drafter commands](drafting/drafter-brief.md#check-commands). Complete-exam validation and the `--complete` blueprint and key checks still apply at assembly.
+
 ## Dupes gate
 
 The `Dupes gate` workflow (`.github/workflows/dupes.yml`) runs for pull requests, pushes to `main`, and pushes to `cand/**`. Its single `dupes` job installs the locked environment with `uv sync --locked`, runs the 400-item scale test (`uv run pytest tests/test_dupes.py -k synthetic_bank -s --durations=3`, which must finish in under 60 seconds), then runs the gate itself (`uv run apcy dupes`). `make check` also runs the gate, through `registry/gates.txt`.
