@@ -137,6 +137,7 @@ def _figure_sources(value: Any) -> set[str]:
 def _write(root: Path, output: Path, check: bool, require_all: bool = False) -> int:
     try:
         artifacts = _artifacts(root)
+        figures = sorted(_figure_sources(json.loads(artifacts["package.json"])))
         if check:
             mismatches = [
                 name
@@ -145,6 +146,13 @@ def _write(root: Path, output: Path, check: bool, require_all: bool = False) -> 
             ]
             if not require_all:
                 mismatches = [name for name in mismatches if (output / name).exists()]
+            elif output.resolve() != root.resolve():
+                mismatches += [
+                    source
+                    for source in figures
+                    if not (output / source).is_file()
+                    or (output / source).read_bytes() != (root / source).read_bytes()
+                ]
             if mismatches:
                 print(
                     "apcy compile: generated files differ: " + ", ".join(mismatches),
@@ -155,9 +163,10 @@ def _write(root: Path, output: Path, check: bool, require_all: bool = False) -> 
             output.mkdir(parents=True, exist_ok=True)
             for name, content in artifacts.items():
                 (output / name).write_bytes(content)
-            package_data = json.loads(artifacts["package.json"])
-            for source in _figure_sources(package_data):
+            for source in figures:
                 destination = output / source
+                if destination.resolve() == (root / source).resolve():
+                    continue
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(root / source, destination)
             _check_question_fields(output / "package.json")

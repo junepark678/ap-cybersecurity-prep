@@ -166,3 +166,22 @@ def test_cli_compile_check_flag_positions(tmp_path: Path, monkeypatch, flag_firs
     with pytest.raises(SystemExit) as result:
         cli_main()
     assert result.value.code == 1
+
+
+@pytest.mark.parametrize("exam", ["fx-mini", "fx-full"])
+def test_check_rejects_missing_or_stale_figures(tmp_path: Path, exam: str) -> None:
+    output = tmp_path / "out"
+    assert compile_main([str(FIXTURES / exam), "-o", str(output)]) == 0
+    figures = sorted(output.rglob("*.svg"))
+    assert figures
+    figures[0].write_bytes(figures[0].read_bytes() + b"\n")
+    assert compile_main([str(FIXTURES / exam), "-o", str(output), "--check"]) == 1
+    figures[0].unlink()
+    assert compile_main([str(FIXTURES / exam), "-o", str(output), "--check"]) == 1
+
+
+@pytest.mark.parametrize("exam", ["fx-mini", "fx-full"])
+def test_compile_in_place_succeeds(tmp_path: Path, exam: str) -> None:
+    root = copy_fixture(tmp_path, exam)
+    assert compile_main([str(root), "-o", str(root)]) == 0
+    assert compile_main([str(root), "-o", str(root), "--check"]) == 0
