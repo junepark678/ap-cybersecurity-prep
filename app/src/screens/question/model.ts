@@ -38,10 +38,12 @@ export interface QuestionModel {
   question: Question;
   /** The stored answer, or null for a blank (DEC-33). */
   selected: OptionId | null;
-  /** Mark for Review (UI-QBAR-04); its navigator and review states belong to B2.2 and B1.5. */
+  /** Mark for Review (UI-QBAR-04, DEC-37); the navigator and the review page draw the same mark (#80). */
   marked: boolean;
-  /** Option Eliminator mode (UI-QBAR-06, DEC-36); drawn here, operated from B2.2. */
+  /** Option Eliminator mode (UI-QBAR-06, DEC-36): one switch for Section I, kept across questions. */
   eliminatorMode: boolean;
+  /** This question's struck choices (UI-QBAR-07, UI-CHOICE-09, DEC-35), in the order A to D. */
+  eliminated: readonly OptionId[];
   /**
    * How the question is drawn: `split` puts the stimulus in a pane beside the question (UI-SPLIT-01, DEC-38), `single`
    * stacks any stimulus above the stem (docs/contracts.md). A split question whose stimulus cannot be resolved is
@@ -85,6 +87,7 @@ export function questionModel(state: Readonly<EngineState>, questions: QuestionP
     selected: answer?.selected ?? null,
     marked: answer?.marked ?? false,
     eliminatorMode: attempt.prefs.eliminatorMode,
+    eliminated: OPTION_IDS.filter(option => answer?.eliminated.includes(option)),
     layout: question.layout === 'split' && stimulus ? 'split' : 'single',
     stimulus,
     dividerRatio: ratioOf(attempt.prefs.dividerRatio),

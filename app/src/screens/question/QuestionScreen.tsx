@@ -18,8 +18,8 @@ function scroller(element: HTMLElement): HTMLElement | null {
 
 /**
  * The stimulus pane's column (#79): for a shared stimulus, the set label saying which questions it serves and the
- * stimulus title, then its blocks; an inline stimulus has its blocks alone. It is centred in the pane at the width
- * rule of the question column (DEC-38), and the blocks keep the stimulus's own scope (DEC-51).
+ * stimulus title, then its blocks; an inline stimulus has its blocks alone. It is centred in the pane (DEC-38),
+ * and the blocks keep the stimulus's own scope (DEC-51).
  */
 export function StimulusColumn({ stimulus, exam }: { stimulus: StimulusView; exam: string }) {
   return <div class="StimulusColumn" data-stimulus={stimulus.scope}>
@@ -30,13 +30,11 @@ export function StimulusColumn({ stimulus, exam }: { stimulus: StimulusView; exa
 }
 
 /**
- * The open Section I question in the frame's content band. Everything it shows comes from the engine; a choice, a
- * mark or a divider move is a command, and the storage binding saves the result as it changes (UI-QBAR-08), so the
- * answer and the split are there again after Next and Back or a reload.
+ * Both layouts send choices, marks, strikes and the eliminator mode to the engine. The storage binding saves
+ * each change along with the divider position (UI-QBAR-08, DEC-36, DEC-37, DEC-40).
  *
- * A `single` question (#78) is the question pane in a column 664 px wide, or the band less 32 px each side when that
- * is narrower, centred on the page axis 56 px under the header rule (UI-QCOL-01, UI-QCOL-02, DEC-32); each new
- * question opens at the top of the band (DEC-40).
+ * A `single` question (#78) is centred on the page axis 56 px under the header rule (UI-QCOL-01, UI-QCOL-02,
+ * DEC-32). Each new question opens at the top of the band (DEC-40).
  *
  * A `split` question (#79) puts its stimulus in the left pane and the question pane in the right (UI-SPLIT-02, DEC-38),
  * each pane centring its own column and scrolling on its own (DEC-40). The split stays mounted while consecutive
@@ -61,8 +59,10 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
     if (attempt) dispatch(choiceCommand(attempt, number, option));
   };
   const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected}
-    marked={model.marked} eliminatorMode={model.eliminatorMode} stimulus={stacked} onChoose={choose}
-    onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }} />;
+    marked={model.marked} eliminatorMode={model.eliminatorMode} eliminated={model.eliminated} stimulus={stacked} onChoose={choose}
+    onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }}
+    onEliminator={on => { dispatch({ type: 'setPref', key: 'eliminatorMode', value: on }); }}
+    onEliminate={(option, eliminated) => { dispatch({ type: 'setEliminated', question: number, option, eliminated }); }} />;
   if (model.layout === 'split' && model.stimulus) {
     const stimulus = model.stimulus;
     return <SplitPanes ratio={model.dividerRatio} onRatio={value => { dispatch({ type: 'setPref', key: 'dividerRatio', value }); }}

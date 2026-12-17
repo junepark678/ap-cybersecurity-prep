@@ -1,7 +1,8 @@
 import { useRef, useState } from 'preact/hooks';
+import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
 import { Blocks } from '../../render';
-import { t } from '../../text/catalogue';
+import { t, text } from '../../text/catalogue';
 import { blocksOf, isChooseKey, moveFocus, OPTION_IDS, scopeId, type Question } from './model';
 
 export interface ChoicesProps {
@@ -10,6 +11,12 @@ export interface ChoicesProps {
   selected: OptionId | null;
   /** Activation of a choice; the screen turns it into a select or a clear for the engine (DEC-33). */
   onChoose: (option: OptionId) => void;
+  /** The struck choices (UI-CHOICE-09, DEC-35): greyed with a line across the row whether or not the mode is on (DEC-36). */
+  eliminated?: readonly OptionId[];
+  /** Elimination mode (UI-ELM-01, DEC-36): each row shows its own control outside the right edge of its box. */
+  eliminatorMode?: boolean;
+  /** A row's outer control: strike (`true`) or restore (`false`) that choice (UI-ELM-02, UI-ELM-03, DEC-35). */
+  onEliminate?: (option: OptionId, eliminated: boolean) => void;
 }
 
 export interface ChoiceGroupProps extends ChoicesProps {
@@ -33,10 +40,26 @@ function selectingTextIn(element: HTMLElement): boolean {
 const keyName = (event: KeyboardEvent) => (event.key === 'Unidentified' ? event.code : event.key);
 
 /**
- * The four choices as drawn: a radio group whose radios are the boxes of UI-CHOICE-01, each named by its letter and
- * then its text. It keeps no state; `Choices` supplies the Tab stop and the focus moves.
+ * A row's outer control while elimination mode is on (UI-CHOICE-09, UI-ELM-02, UI-ELM-03): our strike icon button on a
+ * choice that stands, the bold underlined text Undo on a struck one. It is its own Tab stop and Enter or Space activates
+ * it alone, never the choice beside it (DEC-12). It is one button in both states, so focus stays on it when a press
+ * swaps the state, and its name says which choice it acts on.
  */
-export function ChoiceGroup({ question, exam, selected, onChoose, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
+function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; struck: boolean; onEliminate: (option: OptionId, eliminated: boolean) => void }) {
+  return <button type="button" data-control={option}
+    class={struck ? 'TextButton TextButton--underlined ChoiceControl ChoiceControl--undo' : 'IconButton IconButton--plain IconButton--choice ChoiceControl'}
+    aria-label={struck ? t('undoElimination', { letter: option }) : t('eliminateChoice', { letter: option })}
+    onClick={() => onEliminate(option, !struck)}>
+    {struck ? <span class="TextButton__label">{text.undo}</span> : <Icon icon="strike" class="IconButton__icon" />}
+  </button>;
+}
+
+/**
+ * The four choices as drawn: a radio group whose radios are the boxes of UI-CHOICE-01, each named by its letter and
+ * then its text. Keep the buttons after the radio group in the DOM so Tab reaches the selected answer first
+ * even when it is B, C or D. The grid aligns each control with its choice regardless of how many lines it wraps.
+ */
+export function ChoiceGroup({ question, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -51,35 +74,48 @@ export function ChoiceGroup({ question, exam, selected, onChoose, stop, focusCho
       if (!event.repeat) onChoose(option);
     }
   };
-  return <div class="Choices" role="radiogroup" aria-label={t('answerChoices')}
+  const group = <div class="Choices__group" role="radiogroup" aria-label={t('answerChoices')}
     onFocusOut={(event: FocusEvent) => {
       // Leaving the group: the next Tab into it lands on the selected choice again.
       if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) onLeave();
     }}>
     {OPTION_IDS.map((option, index) => {
       const checked = option === selected;
+      const struck = eliminated.includes(option);
       const scope = scopeId(question.number, `option-${option}`);
-      return <div key={option} ref={choiceRef ? (element: HTMLDivElement | null) => choiceRef(index, element) : undefined}
-        class={`Choice${checked ? ' Choice--selected' : ''}`} role="radio" aria-checked={checked}
-        aria-labelledby={`${scope}--letter ${scope}--text`} tabIndex={index === stop ? 0 : -1} data-option={option}
-        onFocus={() => onFocusChoice(index)}
-        onKeyDown={onKeyDown(index, option)}
-        onPointerDown={(event: PointerEvent) => { press.current = { x: event.clientX, y: event.clientY }; }}
-        onPointerCancel={() => { press.current = null; }}
-        onClick={(event: MouseEvent) => {
-          const start = press.current;
-          press.current = null;
-          // Browsers can retain highlighted text through the next click.
-          const dragged = start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
-          if ((dragged || event.detail > 1) && selectingTextIn(event.currentTarget as HTMLElement)) return;
-          onChoose(option);
-        }}>
-        <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
-        <div class="Choice__text" id={`${scope}--text`}>
-          <Blocks blocks={blocksOf(question.options[option])} scope={scope} exam={exam} />
+      return <div key={option} class={`ChoiceRow${struck ? ' ChoiceRow--eliminated' : ''}`} data-row={option}>
+        <div ref={choiceRef ? (element: HTMLDivElement | null) => choiceRef(index, element) : undefined}
+          class={`Choice${checked ? ' Choice--selected' : ''}${struck ? ' Choice--eliminated' : ''}`} role="radio" aria-checked={checked}
+          aria-labelledby={`${scope}--letter ${scope}--text`} aria-describedby={struck ? `${scope}--state` : undefined}
+          tabIndex={index === stop ? 0 : -1} data-option={option}
+          onFocus={() => onFocusChoice(index)}
+          onKeyDown={onKeyDown(index, option)}
+          onPointerDown={(event: PointerEvent) => { press.current = { x: event.clientX, y: event.clientY }; }}
+          onPointerCancel={() => { press.current = null; }}
+          onClick={(event: MouseEvent) => {
+            const start = press.current;
+            press.current = null;
+            // Browsers can retain highlighted text through the next click.
+            const dragged = start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
+            if ((dragged || event.detail > 1) && selectingTextIn(event.currentTarget as HTMLElement)) return;
+            // Choosing a struck choice restores and selects it in one action (DEC-35); the screen sends one command.
+            onChoose(option);
+          }}>
+          <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
+          <div class="Choice__text" id={`${scope}--text`}>
+            <Blocks blocks={blocksOf(question.options[option])} scope={scope} exam={exam} />
+          </div>
         </div>
+        {/* UI-CHOICE-09: the thin dark line across the row, from just left of the box to just right of it. */}
+        {struck ? <span class="ChoiceRow__strike" aria-hidden="true" /> : null}
+        {struck ? <span id={`${scope}--state`} hidden>{text.choiceEliminated}</span> : null}
       </div>;
     })}
+  </div>;
+  return <div class="Choices">
+    {group}
+    {eliminatorMode && onEliminate ? OPTION_IDS.map(option =>
+      <ChoiceControl key={option} option={option} struck={eliminated.includes(option)} onEliminate={onEliminate} />) : null}
   </div>;
 }
 
@@ -87,7 +123,7 @@ export function ChoiceGroup({ question, exam, selected, onChoose, stop, focusCho
  * The four answer choices (UI-CHOICE-01 to UI-CHOICE-05, DEC-33, DEC-34) as one radio group for assistive technology:
  * one Tab stop, which lands on the selected choice or else on A; arrow keys, Home and End move focus inside the group
  * without changing the answer; Space, Enter or a click chooses the focused choice, and choosing the selected one
- * clears it.
+ * clears it. The outer eliminate and Undo controls (#83) are separate Tab stops in row order (DEC-12).
  */
 export function Choices(props: ChoicesProps) {
   const press = useRef<{ x: number; y: number } | null>(null);
