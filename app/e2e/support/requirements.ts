@@ -50,6 +50,7 @@ export function loadRequirementRecords(dir: string): RequirementRecord[] {
   catch (error) { throw new Error(`Cannot read requirements directory ${dir}: ${(error as Error).message}`); }
   const records: RequirementRecord[] = [];
   const seen = new Map<string, string>();
+  const originals = new Map<string, Record<string, unknown>>();
   for (const name of names) {
     const source = join(dir, name);
     const document: unknown = parse(readFileSync(source, 'utf8'));
@@ -60,6 +61,7 @@ export function loadRequirementRecords(dir: string): RequirementRecord[] {
       const first = seen.get(record.id);
       if (first) throw new Error(`Requirement id ${record.id} is defined twice: ${first} and ${source}`);
       seen.set(record.id, source);
+      originals.set(record.id, raw);
       records.push(record);
     });
   }
@@ -79,7 +81,7 @@ export function loadRequirementRecords(dir: string): RequirementRecord[] {
         if (index === -1) throw new Error(decisions + ': unknown requirement ' + raw.id);
         if (overridden.has(raw.id)) throw new Error(decisions + ': duplicate override ' + raw.id);
         overridden.add(raw.id);
-        const record = toRecord({ ...records[index].requirement, ...raw }, decisions + '#' + raw.decision, index);
+        const record = toRecord({ ...originals.get(raw.id), ...raw }, decisions + '#' + raw.decision, index);
         if (record.problem) throw new Error(record.problem);
         records[index] = record;
       }

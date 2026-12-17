@@ -65,3 +65,12 @@ it('applies decision measurements to the assertion and coverage readers', () => 
   writeFileSync(join(dir, 'decisions.md'), '~~~yaml requirements\n- {id: OTHER, decision: DEC-02, value: 5}\n~~~');
   expect(() => loadRequirementRecords(dir)).toThrow(/unknown requirement OTHER/);
 });
+
+it('fills missing values without discarding the original property, unit or tolerance', () => {
+  const dir = directoryWith({
+    'requirements-base.yaml': '- {id: H, property: height, tolerance: 3, unit: px}\n- {id: C, property: color}',
+    'decisions.md': '~~~yaml requirements\n- {id: H, decision: DEC-02, value: 40}\n- {id: C, decision: DEC-03, value: red}\n~~~'
+  });
+  expect(readRequirement(dir, 'H')).toMatchObject({ property: 'height', value: 40, tolerance: 3, unit: 'px' });
+  expect(readRequirement(dir, 'C')).toMatchObject({ property: 'color', value: 'red' });
+});
