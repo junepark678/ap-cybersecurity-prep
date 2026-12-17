@@ -544,8 +544,19 @@ export function addLink({ id, href, text, download, target, left, top }) {
   link.style.background = '#fff';
   link.style.color = '#000';
   link.style.border = '1px solid #000';
+  const clicks = [];
+  link[Symbol.for('apcy.smoke.clicks')] = clicks;
+  link.addEventListener('click', (event) => {
+    clicks.push({ event, href: link.href, target: link.target });
+  });
   document.body.appendChild(link);
   return { id, href: link.href, rect: JSON.parse(JSON.stringify(link.getBoundingClientRect())) };
+}
+
+/** Read cancellation after dispatch, from this particular anchor only. */
+export function linkClicks(id) {
+  const clicks = document.getElementById(id)?.[Symbol.for('apcy.smoke.clicks')];
+  return clicks?.map(({ event, href, target }) => ({ href, target, trusted: event.isTrusted, prevented: event.defaultPrevented })) ?? null;
 }
 
 export function removeElement(id) {
@@ -601,21 +612,18 @@ export function scriptNavigate({ how, url }) {
     if (how === 'href') location.href = url;
     else if (how === 'assign') location.assign(url);
     else if (how === 'replace') location.replace(url);
-    else if (how === 'open') {
-      const opened = window.open(url, '_blank');
-      return { opened: opened === null ? null : typeof opened };
-    } else if (how === 'open-self') {
-      const opened = window.open(url, '_self');
-      return { opened: opened === null ? null : typeof opened };
+    else if (how === 'open' || how === 'open-self') {
+      const opened = window.open(url, how === 'open' ? '_blank' : '_self');
+      return { threw: null, opened: opened === null ? null : typeof opened };
     } else if (how === 'meta') {
       const meta = document.createElement('meta');
       meta.httpEquiv = 'refresh';
       meta.content = `0;url=${url}`;
       document.head.appendChild(meta);
-    }
+    } else throw new Error(`unknown navigation action: ${how}`);
     return { threw: null };
   } catch (error) {
-    return { threw: error && error.name };
+    return { threw: String(error) };
   }
 }
 

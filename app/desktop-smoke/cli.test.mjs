@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -65,18 +65,23 @@ test('a missing binary, a release build, and a missing environment stop the run 
   assert.match(releaseRun.stderr, /not the development build/);
 
   const dev = executable(join(dir, 'dev-app'), '#!/bin/sh\n# dev.apcyprep.practice.dev\n');
-  assert.match(smoke(['--app', dev]).stderr, /tauri-driver is not on PATH/);
-
   const bin = join(dir, 'bin');
+  mkdirSync(bin);
+  // which() needs sh, but no driver installed on the host should be visible.
+  symlinkSync('/bin/sh', join(bin, 'sh'));
+  const env = { PATH: bin };
+  assert.match(smoke(['--app', dev], env).stderr, /tauri-driver is not on PATH/);
   executable(join(bin, 'tauri-driver'));
-  assert.match(smoke(['--app', dev], { PATH: `${bin}:/bin:/usr/bin` }).stderr, /WebKitWebDriver is not on PATH/);
+  const noNative = smoke(['--app', dev], env);
+  assert.equal(noNative.status, 2);
+  assert.match(noNative.stderr, /WebKitWebDriver is not on PATH/);
 
   executable(join(bin, 'WebKitWebDriver'));
-  const noDisplay = smoke(['--app', dev], { PATH: `${bin}:/bin:/usr/bin` });
+  const noDisplay = smoke(['--app', dev], env);
   assert.equal(noDisplay.status, 2);
   assert.match(noDisplay.stderr, /DISPLAY is not set/);
 
-  const noBus = smoke(['--app', dev], { PATH: `${bin}:/bin:/usr/bin`, DISPLAY: ':99' });
+  const noBus = smoke(['--app', dev], { ...env, DISPLAY: ':99' });
   assert.equal(noBus.status, 2);
   assert.match(noBus.stderr, /session bus/);
 });

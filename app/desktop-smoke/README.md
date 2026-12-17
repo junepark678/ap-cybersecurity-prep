@@ -75,9 +75,16 @@ finds and ends anything left, and says so.
 
 Windows cannot redirect its known folders. `--shared-profile` acknowledges that the
 run uses the development identifier's own folder under `%LOCALAPPDATA%` and the
-user's Downloads (only `practice-attempt-*` files made by the run are removed);
-an existing development folder stops the run unless `--reset-dev-profile` is given.
-Use it on a throwaway runner.
+user's Downloads. An existing development folder stops the run unless
+`--reset-dev-profile` is given. Use a throwaway runner.
+
+On Windows, PowerShell and `Get-CimInstance` must identify one app with the
+development binary's full path under the driver PID. The harness stops only
+the trees it spawned, waits for the observed app PID and reports any survivor.
+It leaves unverified files in Downloads. To qualify for cleanup, a new export
+must match the exact synthetic payload, including a random ID for this run.
+Teardown checks the recorded file identity and bytes again before removal.
+Files exported via the optional app controls lack this ID and stay in Downloads.
 
 ## What it asserts
 
@@ -93,7 +100,7 @@ this build or on this platform, with the reason) and `skip` are the outcomes.
 | Traffic | a loopback sentinel server is never reached; the app tree holds no non-loopback socket; the driver listens on loopback only (Linux, from `/proc`) |
 | Fonts | every declared `@font-face` loads by relative URL, none from `data:` or `local()` |
 | Keys | F6, Shift+F6, Ctrl+Alt+T, Ctrl+Alt+Shift+D, Ctrl+Alt+1, Ctrl+Shift+1 and Shift+Tab (by `code`) reach the page as trusted events and the webview acts on none; F5, Ctrl+R and Ctrl+Shift+R reload nothing; the same through OS-level events (`xdotool`) |
-| Zoom | Ctrl+=, Ctrl+-, Ctrl+0 change and restore the viewport (120% and 80% steps on WebKitGTK); the first zoom logs exactly one `connect-src` violation for `ipc://localhost` and no other, the second none; no other violation anywhere outside the deliberate policy checks |
+| Zoom | Ctrl+=, Ctrl+-, Ctrl+0 change and restore the viewport (120% and 80% steps on WebKitGTK). The first Linux zoom reports only `connect-src` for `ipc://localhost/plugin%3Awebview%7Cset_webview_zoom`, once per delivered policy. Further zoom and reset keys must log nothing. |
 | Navigation | location set, assigned, replaced; meta refresh; link click by script and by WebDriver; `file:`, `data:`, another path and a query on the app origin; popups and `target=_blank`; none replaces the page, resets its timer or typed state, opens a window or reaches the sentinel |
 | Blobs | the four cases (marked own-origin UUID, unmarked, other origin, non-UUID path, with variants and both HTML and JSON content) each opened by link click and by script navigation: none replaces the page, its state or its timer, and no file is saved |
 | External drops (Linux) | the sentinel URL and all 12 blob variants reach the page as trusted drops with the exact URL and the default action enabled; the page, typed state, timer, window count, Downloads and sentinel checks hold for each |
@@ -103,6 +110,15 @@ this build or on this platform, with the reason) and `skip` are the outcomes.
 | Instance | a second launch exits 0 at once, the first keeps one window, one main process and its page |
 | Kill | SIGTERM of the app, SIGKILL of the app, SIGKILL of the app and its web helpers, each while a record is written every 100 ms: the store opens, no record below the recovered head is missing, at most `--kill-loss-ms` of writes are lost, and a write after recovery reads back |
 | Teardown | no app, web helper or driver process outlives the run; the profile folder is gone; nothing new in the real data root |
+
+## Navigation delivery
+
+The 10 external actions and 48 blob actions each require successful delivery.
+Each script must acknowledge the operation without an exception. Each link
+must receive exactly one uncancelled click with the intended URL and target.
+WebDriver clicks must be trusted and scripted clicks untrusted. A driver error,
+missing link or missing click fails the vector even when the page stays intact.
+The harness still checks the page, windows, sentinel and Downloads after each attempt.
 
 ## External drops on Linux
 

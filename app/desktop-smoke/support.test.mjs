@@ -2,7 +2,7 @@
 // reader, the check kit and the in-page probes. Run with `node --test desktop-smoke/`.
 
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -12,7 +12,8 @@ import { Assertions, Gap, formatResults, runChecks, summarise } from './kit.mjs'
 import { contentStats, decodePng } from './png.mjs';
 import * as probes from './probes.mjs';
 import { DEV_IDENTIFIER, RELEASE_IDENTIFIER, appFoldersIn, assertIsolated, createProfile, createSharedProfile, isInside } from './profile.mjs';
-import { windowsKillArgs } from './driver.mjs';
+import { windowsAppPid, windowsKillArgs } from './driver.mjs';
+import { createHarness, trackDownloads } from './harness.mjs';
 import { TOKEN_VAR, decodeAddress, externalSockets, isLoopbackAddress, listeningSockets, parseNetTable, processesWithToken } from './procfs.mjs';
 
 const scratch = (t) => {
@@ -281,6 +282,36 @@ test('a check that starts after the deadline fails instead of running', async ()
 
 // -- probes -----------------------------------------------------------------------------------------
 
+test('each link records its own click and observes cancellation after dispatch', () => {
+  let link;
+  const document = {
+    getElementById: (id) => link?.id === id ? link : null,
+    createElement: () => Object.assign(new EventTarget(), {
+      style: {}, target: '', remove: () => { link = null; }, getBoundingClientRect: () => ({}),
+    }),
+    body: { appendChild: (node) => { link = node; } },
+  };
+  const run = (probe, arg) => new Function('document', 'arg', `return (${probe})(arg)`)(document, arg);
+  const spec = { id: 'test-link', href: 'blob:example#fragment', target: '_blank' };
+  run(probes.addLink, spec);
+  assert.deepEqual(run(probes.linkClicks, spec.id), []);
+  link.addEventListener('click', (event) => event.preventDefault());
+  link.dispatchEvent(new Event('click', { cancelable: true }));
+  assert.deepEqual(run(probes.linkClicks, spec.id), [{ href: spec.href, target: spec.target, trusted: false, prevented: true }]);
+  run(probes.addLink, spec);
+  assert.deepEqual(run(probes.linkClicks, spec.id), [], 'no stale clicks on the replacement link');
+  assert.equal(run(probes.linkClicks, 'missing'), null);
+  assert.equal(run(probes.clickById, 'missing'), false);
+});
+
+test('a script exception is distinguishable from a submitted navigation', () => {
+  const location = { assign: () => { throw new TypeError('blocked before delivery'); } };
+  const navigate = new Function('location', 'how', `return (${probes.scriptNavigate})({ how, url: 'about:blank' })`);
+  assert.equal(navigate(location, 'href').threw, null);
+  assert.match(navigate(location, 'assign').threw, /blocked before delivery/);
+  assert.match(navigate(location, 'unknown').threw, /unknown navigation/);
+});
+
 test('the drop recorder reads the payload during dispatch and leaves the default action alone', () => {
   const page = new EventTarget();
   const clock = { ticks: 10 };
@@ -361,6 +392,87 @@ test('the shared profile needs consent, the development identifier and an empty 
   assert.equal(statSync(join(localAppData, RELEASE_IDENTIFIER)).isDirectory(), true);
 });
 
-test('on Windows a whole process tree is ended by taskkill', () => {
-  assert.deepEqual(windowsKillArgs(4321), ['/PID', '4321', '/T', '/F']);
+test('Windows tracks only the development app under this driver, even with a same-name release running', () => {
+  const dev = 'C:/build/dev/practice-exam.exe';
+  const driver = { ProcessId: 100, ParentProcessId: 1, ExecutablePath: 'C:/tools/tauri-driver.exe' };
+  const native = { ProcessId: 101, ParentProcessId: 100, ExecutablePath: 'C:/tools/msedgedriver.exe' };
+  const app = { ProcessId: 102, ParentProcessId: 101, ExecutablePath: dev };
+  const release = { ProcessId: 200, ParentProcessId: 1, ExecutablePath: 'C:/Program Files/Practice Exam/practice-exam.exe' };
+  const otherDev = { ProcessId: 201, ParentProcessId: 1, ExecutablePath: dev };
+  const rows = [release, otherDev, driver, native, app];
+  assert.equal(windowsAppPid(rows, driver.ProcessId, dev.toUpperCase()), app.ProcessId);
+  assert.deepEqual(windowsKillArgs(driver.ProcessId), ['/PID', '100', '/T', '/F']);
+  assert.throws(() => windowsKillArgs(undefined), /missing driver PID/);
+  const withoutApp = rows.slice(0, -1);
+  assert.throws(() => windowsAppPid(withoutApp, driver.ProcessId, dev), /found 0/);
+  assert.throws(() => windowsAppPid([...withoutApp, { ...release, ParentProcessId: native.ProcessId }], driver.ProcessId, dev), /found 0/);
+  assert.throws(() => windowsAppPid([...rows, { ...app, ProcessId: 103 }], driver.ProcessId, dev), /found 2/);
+  assert.throws(() => windowsAppPid(rows.filter((row) => row !== native), driver.ProcessId, dev), /found 0/);
+});
+
+test('Windows teardown before a session never targets a running release or a new release export', { skip: process.platform !== 'linux' }, async (t) => {
+  const root = scratch(t);
+  const downloads = join(root, 'Downloads');
+  const appPath = join(root, 'practice-exam.exe');
+  mkdirSync(downloads);
+  writeFileSync(appPath, 'development binary');
+  // Simulate the shared Windows profile and process tools without running taskkill.
+  writeFileSync(join(root, 'tasklist'), `#!/bin/sh
+echo '"practice-exam.exe","200"'
+`, { mode: 0o755 });
+  const calls = join(root, 'taskkill.log');
+  writeFileSync(join(root, 'taskkill'), `#!/bin/sh
+echo "$@" >> "$USERPROFILE/taskkill.log"
+`, { mode: 0o755 });
+  t.mock.property(process, 'env', { ...process.env, LOCALAPPDATA: root, USERPROFILE: root, PATH: root });
+  t.mock.property(process, 'platform', 'win32');
+  const harness = await createHarness({ appPath, sharedProfile: true, token: 'test' });
+  const release = join(downloads, 'practice-attempt-20261217-110000.json');
+  writeFileSync(release, 'release export');
+  const report = await harness.stop();
+  assert.deepEqual(report.leftovers, []);
+  assert.equal(existsSync(calls), false);
+  assert.equal(readFileSync(release, 'utf8'), 'release export');
+});
+
+test('shared Downloads cleanup removes only verified exports, preserving matching files created before and during a run', (t) => {
+  const dir = scratch(t);
+  const file = (index) => `practice-attempt-20261217-10000${index}.json`;
+  const save = (index, text) => writeFileSync(join(dir, file(index)), text);
+  save(0, 'earlier release export');
+  const downloads = trackDownloads(dir);
+  const text = JSON.stringify({ synthetic: true, smokeId: downloads.smokeId });
+  save(1, text);
+  save(2, JSON.stringify({ synthetic: true, smokeId: 'another run' }));
+  assert.equal(downloads.verifyExport(file(0), text), false);
+  assert.equal(downloads.verifyExport(file(1), text), true);
+  assert.equal(downloads.verifyExport(file(2), text), false);
+  assert.equal(downloads.verifyExport(file(2), readFileSync(join(dir, file(2)), 'utf8')), false);
+  save(3, text); // Even an exact copy is not ours unless explicitly verified.
+  save(4, 'unrelated release export');
+  downloads.cleanup();
+  assert.equal(existsSync(join(dir, file(1))), false);
+  assert.equal(readFileSync(join(dir, file(0)), 'utf8'), 'earlier release export');
+  assert.deepEqual(downloads.list().map((item) => item.name), [file(2), file(3), file(4)]);
+});
+
+test('shared Downloads cleanup leaves modified or replaced exports alone, even a replacement with identical bytes', (t) => {
+  const dir = scratch(t);
+  const downloads = trackDownloads(dir);
+  const text = JSON.stringify({ smokeId: downloads.smokeId });
+  const names = [1, 2, 3].map((i) => `practice-attempt-20261217-11000${i}.json`);
+  const [modified, replaced, missing] = names.map((name) => join(dir, name));
+  for (const name of names) {
+    writeFileSync(join(dir, name), text);
+    assert.equal(downloads.verifyExport(name, text), true);
+  }
+  writeFileSync(modified, 'x'.repeat(text.length));
+  renameSync(replaced, join(dir, 'moved.json'));
+  writeFileSync(replaced, text);
+  rmSync(missing);
+  assert.equal(downloads.verifyExport(names[1], text), false);
+  downloads.cleanup();
+  assert.equal(readFileSync(modified, 'utf8'), 'x'.repeat(text.length));
+  assert.equal(readFileSync(replaced, 'utf8'), text);
+  assert.equal(readFileSync(join(dir, 'moved.json'), 'utf8'), text);
 });

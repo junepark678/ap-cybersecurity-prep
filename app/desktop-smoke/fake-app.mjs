@@ -274,9 +274,14 @@ export function makeFake(mutation = {}) {
     },
     async addLink(spec) {
       s.link = spec;
+      s.clicks = [];
       return { id: spec.id, href: spec.href };
     },
-    async removeElement() {
+    async linkClicks(id) {
+      return s.link?.id === id ? s.clicks : null;
+    },
+    async removeElement(id) {
+      if (s.link?.id === id) s.link = null;
       return true;
     },
     async makeBlobUrl({ text }) {
@@ -297,9 +302,9 @@ export function makeFake(mutation = {}) {
         if (m.popup) {
           s.windows += 1;
           if (url.startsWith(SENTINEL)) s.hits += 1;
-          return { opened: 'object' };
+          return { threw: null, opened: 'object' };
         }
-        return { opened: null };
+        return { threw: null, opened: null };
       }
       navigate(url);
       return { threw: null };
@@ -312,7 +317,9 @@ export function makeFake(mutation = {}) {
       if (!s.chosen) return { chosen: false };
       return { chosen: true, name: s.chosen.name, size: s.chosen.text.length, text: m.importMangles ? `${s.chosen.text}!` : s.chosen.text };
     },
-    async clickById() {
+    async clickById(id) {
+      if (s.link?.id !== id) return false;
+      s.clicks.push({ href: s.link.href, target: s.link.target, trusted: false, prevented: false });
       if (s.link?.target === '_blank' && m.popup) s.windows += 1;
       navigate(s.link.href);
       return true;
@@ -376,6 +383,9 @@ export function makeFake(mutation = {}) {
       },
       handles: async () => Array.from({ length: s.windows }, (_, index) => `w${index}`),
       async clickSelector(selector) {
+        if (s.link && selector === `#${s.link.id}`) {
+          s.clicks.push({ href: s.link.href, target: s.link.target, trusted: true, prevented: false });
+        }
         if (selector === '#apcy-smoke-export') return exportClick();
         if (selector === '#app-export') {
           s.link = { href: await page.makeBlobUrl({ text: '{"app":true}' }) + '#attempt-export', download: 'a.json' };
@@ -425,6 +435,8 @@ export function makeFake(mutation = {}) {
     },
     downloads: {
       dir: downloadsDir,
+      smokeId: 'fake-run',
+      verifyExport: async (name, text) => s.downloads.get(name) === text,
       list: async () => [...s.downloads.entries()].map(([name, text]) => ({ name, size: text.length })).sort((l, r) => l.name.localeCompare(r.name)),
       read: async (name) => Buffer.from(s.downloads.get(name)),
       pathOf: (name) => `${downloadsDir}/${name}`,
