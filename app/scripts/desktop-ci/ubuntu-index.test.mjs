@@ -247,7 +247,7 @@ test('indexes load only from InRelease files a pinned key signed', { skip: !gpgA
   });
 });
 
-test('cache entries are read without following links and written through exclusive temporary files', t => {
+test('cache entries are read without following links and written through exclusive temporary files', { skip: process.platform === 'win32' }, t => {
   const dir = scratch(t);
   assert.equal(readCacheEntry(join(dir, 'absent')), null);
   writeCacheEntry(join(dir, 'entry'), Buffer.from('one'));

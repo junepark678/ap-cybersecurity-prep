@@ -181,11 +181,20 @@ export function dropLoaderBlock(text, module) {
   return kept;
 }
 
+// The omission model only resolves literal library names. A path or loader
+// token could resolve to a removed file through an adjacent alias.
+function checkNeeded(name, info) {
+  for (const need of info.needed) {
+    if (need.includes('/') || need.includes('$')) throw new Error(name + ' has unsupported DT_NEEDED ' + need);
+  }
+}
+
 // Remove `start` and every library it alone brings in. Libraries are found by
 // their DT_NEEDED name directly under usr/lib, which is how linuxdeploy lays
 // them out, following `links` (link name -> regular file) to the file itself.
 // A library that any other ELF still needs, by any of its names, stays.
 export function exclusiveClosure(start, elfs, links = {}) {
+  for (const [name, info] of elfs) checkNeeded(name, info);
   const fileFor = need => {
     const name = 'usr/lib/' + need;
     const file = Object.hasOwn(links, name) ? links[name] : name;
@@ -494,6 +503,13 @@ export function auditTree(root, report, { shim = null } = {}) {
     } catch (error) {
       problems.push(name + ': ' + error.message);
       continue;
+    }
+    if (report.omission) {
+      try {
+        checkNeeded(name, info);
+      } catch (error) {
+        problems.push(error.message);
+      }
     }
     for (const need of info.needed) if (gone.has(need)) problems.push(name + ' needs removed ' + need);
   }

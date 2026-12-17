@@ -457,6 +457,34 @@ test('an unsafe link anywhere stops the omission before it deletes anything', po
   assert.deepEqual(host.downloads, [], 'nothing is fetched for a tree with an unsafe link');
 });
 
+test('path-qualified dependencies block omission before writes and in the final audit', posixOnly, async t => {
+  const need = '$ORIGIN/libtiff-alias.so';
+  const member = makeElf({ needed: ['libjpeg.so.8', need], buildId: '05'.repeat(20) });
+  const name = 'usr/lib/libgdk_pixbuf-2.0.so.0';
+  for (const stage of ['bundled', 'restored', 'audit']) {
+    await t.test(stage, t => {
+      const root = scratch(t);
+      const host = tiffTree(root);
+      const alias = join(root, 'usr/lib/libtiff-alias.so');
+      symlinkSync('libtiff.so.5', alias);
+      if (stage === 'bundled') put(root, name, member);
+      if (stage === 'restored') host.members.set(lib + 'libgdk_pixbuf-2.0.so.0.4200.8', member);
+      const before = readFileSync(join(root, name));
+      const { problems, report } = restoreTree(root, host);
+      if (stage === 'audit') {
+        assert.deepEqual(problems, []);
+        put(root, name, member);
+        problems.push(...auditTree(root, report));
+      } else {
+        assert.ok(existsSync(alias) && existsSync(join(root, TIFF_LOADER)));
+        assert.deepEqual(readFileSync(join(root, name)), before);
+        assert.match(readFileSync(join(root, LOADER_CACHE), 'utf8'), /tiff/);
+      }
+      assert.ok(problems.includes(name + ' has unsupported DT_NEEDED ' + need), problems.join('\n'));
+    });
+  }
+});
+
 test('restored package bytes that need the TIFF stack stop the omission', posixOnly, t => {
   const root = scratch(t);
   const host = tiffTree(root);
