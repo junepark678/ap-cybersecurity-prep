@@ -149,11 +149,12 @@ level of defensive evidence, with no working malicious input.
   collisions matter. Q55 uses a separate password rule. Exam 5 B(iii)
   reserves the effect of distinct salts on equal passwords.
 - Exam 4 A(ii) asks which repeated observation in S1 warrants investigation
-  for impersonation. Require two scan times showing the same network name
-  advertised concurrently by different radio identifiers. Contrast this
+  for impersonation. State in the scenario that the site operates only one
+  radio for this network. Require two scan times showing the same network
+  name advertised concurrently by different radio identifiers. Contrast this
   with a single transmitter changing channels. The pattern alone cannot
-  establish intent. A(i) still needs S2 to compare authorization. Exam 3 Q51 uses the spelling
-  of a network name in a single observation.
+  establish intent. A(i) still needs S2 to compare authorization. Exam 3 Q51
+  uses the spelling of a network name in a single observation.
 
 ## Verification
 
