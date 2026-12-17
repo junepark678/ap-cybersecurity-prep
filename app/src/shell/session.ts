@@ -19,10 +19,11 @@ const isObject = (value: unknown): value is Record<string, unknown> => !!value &
 
 /**
  * The phases this build draws: Section I's working screens and its review page (#76), the Section I intro and the
- * Section II working screen with its directions (#81).
+ * Section II working screen with its directions (#81), and the scheduled break between them (#91).
  */
 function framed(phase: unknown): boolean {
-  return isObject(phase) && (phase.kind === 'sectionIntro' || ((phase.kind === 'question' || phase.kind === 'review') && (phase.section === 'I' || phase.section === 'II')));
+  return isObject(phase) && (phase.kind === 'sectionIntro' || phase.kind === 'break' ||
+    ((phase.kind === 'question' || phase.kind === 'review') && (phase.section === 'I' || phase.section === 'II')));
 }
 
 /**

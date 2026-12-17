@@ -224,6 +224,10 @@ export const TOKENS: Token[] = [
   { name: '--break-box-width', value: px(274), ids: ['UI-UBK-05'], note: 'Break countdown box' },
   { name: '--break-box-height', value: px(143), ids: ['UI-UBK-05'], note: 'Break countdown box' },
   { name: '--break-box-left', value: '18vw', ids: ['UI-UBK-06'], note: 'Break countdown box from the left edge' },
+  { name: '--type-break-clock', value: px(64), ids: ['UI-BRK-03', 'UI-UBK-04'], note: 'The very large break countdown', own: true },
+  { name: '--type-break-heading', value: px(28), ids: ['UI-BRK-04'], note: 'Two-line break heading', own: true },
+  { name: '--break-group-gap', value: 'clamp(40px, 6vw, 120px)', ids: ['UI-BRK-03', 'UI-BRK-04'], note: 'Space between the countdown box and the right group', own: true },
+  { name: '--break-group-width', value: px(600), ids: ['UI-BRK-04'], note: 'Widest line of the right group', own: true },
 
   // ----------------------------------------------------------------------------------- content blocks (#77)
   { name: '--type-code', value: px(14), ids: ['UI-TYPE-03', 'DEC-06'], note: 'Code, terminal and log text and inline code chips', own: true },

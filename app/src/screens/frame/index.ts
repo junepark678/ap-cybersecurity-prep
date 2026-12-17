@@ -8,3 +8,8 @@ export { TimeUp, endedFrame, timeUpMessage } from './TimeUp';
 export { DirectionsPanel, DirectionsScrim, useDirections, type DirectionsPanelProps } from './DirectionsPanel';
 export { DirectionsLead, SectionIntro } from './SectionIntro';
 export { defaultDirections, introModel, isDirectionsChord, sectionDirections, shortcutPlatform, type IntroModel } from './directions';
+
+// Section transitions (#91): the early-end confirmation over the review page and the scheduled break.
+export { BreakScreen } from './BreakScreen';
+export { EarlyEndDialog } from './EarlyEndDialog';
+export { breakCommand, breakModel, earlyEndModel, type BreakModel, type EarlyEndModel } from './break-model';

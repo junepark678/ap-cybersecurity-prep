@@ -186,6 +186,10 @@
     --break-box-width: 274px;                                  /* UI-UBK-05 */
     --break-box-height: 143px;                                 /* UI-UBK-05 */
     --break-box-left: 18vw;                                    /* UI-UBK-06 */
+    --type-break-clock: 64px;                                  /* UI-BRK-03, UI-UBK-04 (own design) */
+    --type-break-heading: 28px;                                /* UI-BRK-04 (own design) */
+    --break-group-gap: clamp(40px, 6vw, 120px);                /* UI-BRK-03, UI-BRK-04 (own design) */
+    --break-group-width: 600px;                                /* UI-BRK-04 (own design) */
     --type-code: 14px;                                         /* UI-TYPE-03, DEC-06 (own design) */
     --line-code: 22px;                                         /* UI-TYPE-09, DEC-41 (own design) */
     --type-table: 14px;                                        /* UI-SPLIT-08, DEC-41 (own design) */

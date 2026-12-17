@@ -449,7 +449,9 @@ test.describe('Section I timer', () => {
     await checkRequirement('UI-TIMER-20', async () => {
       await expect(page.locator('.TimeUp')).toHaveCount(0);
       await expect(page.locator('.ExamFrame')).toHaveCount(0);
-      await expect(page.locator('.Pending')).toBeVisible();
+      // The scheduled break of #91 follows, with no press.
+      await expect(page.locator('.BreakScreen')).toBeVisible();
+      await expect(page.getByRole('button', { name: text.skipBreak, exact: true })).toBeVisible();
       expect((await storedRecord(page))!.attempt!.sections.I.endedBy).toBe('timeUp');
     });
   });

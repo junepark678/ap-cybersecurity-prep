@@ -73,6 +73,26 @@ describe('reopening a stored sitting', () => {
     expect(chosen?.record.phase).toEqual({ kind: 'question', section: 'II', index: 0 });
   });
 
+  it('reopens a sitting on the scheduled break, running or held at 0:00, and saves the reconciled break (#91)', async () => {
+    const clock = new FakeClock(3_000);
+    const engine = createEngine({ clock, newId: () => 'rest', getQuestions: exam => (exam === full.pack.exam ? full.pack : undefined) });
+    for (const command of [{ type: 'openSetup', examId: full.pack.exam }, { type: 'startAttempt', studentName: 'Robin', options: practice },
+      { type: 'beginSection' }, { type: 'openReview' }, { type: 'endSection', confirmed: true }] as const)
+      expect(engine.dispatch(command)).toEqual({ ok: true });
+    const store = storeWith(sitting('one', 3, new FakeClock(1_000)), engine.snapshot());
+    expect(chooseRecord(store, [fullEntry])?.record.phase).toEqual({ kind: 'break', ended: false });
+    clock.advance(4 * 60_000);
+    const running = (await openSitting([fullEntry], { store, loader: loaderOf(), dependencies: get => ({ ...browserDependencies(get), clock }) }))!;
+    expect(running.engine.getState().attempt!.break.remainingSeconds).toBe(6 * 60);
+    running.dispose();
+    clock.advance(8 * 60_000);
+    const waiting = (await openSitting([fullEntry], { store, loader: loaderOf(), dependencies: get => ({ ...browserDependencies(get), clock }) }))!;
+    expect(waiting.engine.getState().phase).toEqual({ kind: 'break', ended: true });
+    expect((store.read('rest') as Snapshot).phase).toEqual({ kind: 'break', ended: true });
+    expect(waiting.engine.getState().attempt!.sections.II.status).toBe('notStarted');
+    waiting.dispose();
+  });
+
   it('ignores another build of the exam and records that are not sittings', () => {
     const store = createMemoryStorage();
     store.write(sitting('built', 2));

@@ -23,6 +23,8 @@ export interface FrameControls {
   /** B1.5: the question navigator (UI-FOOT-03). */
   navigatorOpen: boolean;
   onNavigator: () => void;
+  /** B3.3: review Next opens the early-end confirmation (S5, DEC-25). */
+  onEndSection: () => void;
 }
 
 export interface ExamFrameProps {
@@ -114,9 +116,10 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
           {model.back ? <Pill variant="primary" size="nav" onClick={() => onCommand({ type: 'back' })}>{text.back}</Pill> : null}
-          {/* On the review page Next asks the engine to end the section; it refuses until the student confirms, and the
-              confirmation dialog (B3.3, DEC-25) answers that refusal. */}
-          {model.next ? <Pill variant="primary" size="nav" onClick={() => onCommand(model.position ? { type: 'next' } : { type: 'endSection', confirmed: false })}>{text.next}</Pill> : null}
+          {/* On the review page Next never ends the section by itself: it opens the early-end confirmation (B3.3,
+              DEC-25), and only that dialog's End Section sends the confirmed command. */}
+          {model.next ? <Pill variant="primary" size="nav" aria-haspopup={model.review ? 'dialog' : undefined}
+            onClick={() => { if (model.review) controls.onEndSection?.(); else onCommand({ type: 'next' }); }}>{text.next}</Pill> : null}
         </div>
       </div>
     </footer>

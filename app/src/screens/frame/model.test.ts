@@ -20,13 +20,13 @@ describe('the frame model (#76)', () => {
     two.start('II');
     const model = frameModel(two.engine.getState(), full.pack)!;
     expect(model).toEqual({
-      section: 'II', title: 'Section II', studentName: 'Robin', position: null, back: false, next: true,
+      section: 'II', title: 'Section II', studentName: 'Robin', position: null, review: false, back: false, next: true,
       timer: { remainingSeconds: full.pack.section2.minutes * 60, hidden: false, warning: false, noticeOpen: false },
     });
     two.send({ type: 'next' });
     expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ back: true, next: true });
     two.send({ type: 'openReview' });
-    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ section: 'II', position: null, back: true, next: false });
+    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ section: 'II', position: null, review: true, back: true, next: false });
   });
 
   it('shows question 1 without Back, with the title, name and the engine time', () => {
@@ -36,7 +36,7 @@ describe('the frame model (#76)', () => {
     expect(model).toEqual({
       section: 'I', title: 'Section I', studentName: 'Robin',
       timer: { remainingSeconds: full.pack.section1.minutes * 60, hidden: false, warning: false, noticeOpen: false },
-      position: { number: 1, total: 60, label: 'Question 1 of 60' }, back: false, next: true,
+      position: { number: 1, total: 60, label: 'Question 1 of 60' }, review: false, back: false, next: true,
     });
   });
 
