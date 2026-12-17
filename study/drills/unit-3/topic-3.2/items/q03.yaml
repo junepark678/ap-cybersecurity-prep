@@ -1,0 +1,74 @@
+schema_version: 1
+id: drill-3-2-q03
+exam: drill-3-2
+number: 3
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.1
+- 3.2.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Kitewater College switches off beacon frames on class-ap and keeps WPA3 encryption. A student
+    argues that encryption is now unnecessary because outsiders can no longer find the network. Which
+    response is best?
+options:
+  A:
+  - type: paragraph
+    text: Agree, because a network without beacons sends nothing outsiders can capture
+  B:
+  - type: paragraph
+    text: Disagree, since hidden networks still send frames that can be captured
+  C:
+  - type: paragraph
+    text: Agree, because WPA3 is weaker than hiding the network, so it adds little
+  D:
+  - type: paragraph
+    text: Disagree, because switching beacons off also switches the encryption off
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: 'It reaches the right verdict, disagreement, but for a false reason: turning beacons off leaves
+    the encryption setting as it was.'
+option_evidence:
+  A: Defeated. Devices on the network keep sending frames, and those can be captured.
+  B: Supported. Switching off beacons makes the network harder to find, while encryption keeps the frames
+    that are sent unreadable.
+  C: Defeated. WPA3 is the strongest protocol the course lists, and hiding the network does not encrypt
+    anything.
+  D: Defeated here. Beacon frames and encryption are separate settings; one does not turn off the other.
+misconception_tags:
+- hidden-means-secure
+- settings-linked
+explanation:
+- type: paragraph
+  text: Without beacon frames, adversaries have more trouble finding the network and learning about it.
+    Devices still send frames, though, and strong encryption such as WPA3 is what keeps intercepted frames
+    unreadable. The two settings do different jobs.
+- type: paragraph
+  text: A network without beacons is not silent, WPA3 is the strongest protocol listed, and the two settings
+    are independent.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: hidden-network-overreliance
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: study-kitewater-hidden-network
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

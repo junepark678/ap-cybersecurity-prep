@@ -1,0 +1,74 @@
+schema_version: 1
+id: drill-3-4-q03
+exam: drill-3-4
+number: 3
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.C
+ek:
+- 3.4.C.2
+- 3.4.C.1
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Pinecross Library has two segments, each behind its own firewall. The loan records segment holds
+    borrower addresses and is used by staff. The kiosk segment offers catalog search to visitors. To simplify
+    upkeep, a technician proposes copying the kiosk firewall's rules, which allow inbound web requests
+    from any source, onto the loan records firewall. Which evaluation is best?
+options:
+  A:
+  - type: paragraph
+    text: Reject it, because the loan segment's sensitive data calls for stricter rules
+  B:
+  - type: paragraph
+    text: Accept it, because segmentation needs the same rule set on each segment's firewall
+  C:
+  - type: paragraph
+    text: Accept it, because each segment's firewall should match the least strict segment
+  D:
+  - type: paragraph
+    text: Reject it, because the kiosk segment should have no firewall of its own to copy
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: 'It reaches the right decision, rejecting the copy, but for a reason the course contradicts: each
+    segment, the kiosk segment included, should have its own firewall.'
+option_evidence:
+  A: Supported. Each segment's firewall is set to the strictness its data and services require.
+  B: Defeated. Segments can be given different controls; that is part of their value.
+  C: Defeated. Matching the least strict segment would open the sensitive segment to visitor traffic.
+  D: Defeated here. The rejection is right, but every segment deserves a dedicated firewall, the kiosk
+    segment included.
+misconception_tags:
+- uniform-rules-required
+- least-strict-baseline
+explanation:
+- type: paragraph
+  text: Every segment deserves its own firewall, and because each segment's data and services set its
+    security needs, each firewall can be configured to its own level of strictness. Borrower addresses
+    call for stricter rules than a public catalog search.
+- type: paragraph
+  text: Copying the kiosk rules would let web requests from any source into the loan records segment.
+    Neither a shared rule set nor a least-strict baseline is part of the course's guidance.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: per-segment-strictness
+  evidence_kind: config-setting
+  direction: remedy
+scenario: study-pinecross-two-segments
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

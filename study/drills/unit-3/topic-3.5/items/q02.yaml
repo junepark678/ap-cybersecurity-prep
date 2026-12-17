@@ -1,0 +1,91 @@
+schema_version: 1
+id: drill-3-5-q02
+exam: drill-3-5
+number: 2
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek:
+- 3.5.C.1
+- 3.5.C.3
+- 3.5.C.4
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Two Pinecross Library networks
+    columns:
+    - Network
+    - Traffic
+    - What it carries
+    - Budget
+    rows:
+    - - Visitor kiosks
+      - Very high volume
+      - Catalog searches of low sensitivity
+      - Covers any method
+    - - Loan records
+      - Steady and predictable
+      - Borrower data that is critical to the library
+      - Covers any method
+stem:
+- type: paragraph
+  text: Pinecross Library is choosing a detection method for each network. Which assignment follows the
+    course's guidance for both networks?
+options:
+  A:
+  - type: paragraph
+    text: 'Kiosks: anomaly-based; loan records: signature-based'
+  B:
+  - type: paragraph
+    text: 'Kiosks: hybrid; loan records: signature-based'
+  C:
+  - type: paragraph
+    text: 'Kiosks: signature-based; loan records: anomaly-based'
+  D:
+  - type: paragraph
+    text: 'Kiosks: signature-based; loan records: hybrid'
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Steady traffic does suit anomaly-based detection, but the course prefers hybrid for critical networks
+    and turns to anomaly-based only when hybrid is unaffordable.
+option_evidence:
+  A: Defeated. High volume favors the faster signature-based method, and critical data favors hybrid.
+  B: Defeated. Hybrid suits sensitive or critical networks, which the kiosks are not.
+  C: Defeated here. Anomaly-based is the fallback when hybrid costs too much, and this budget covers hybrid.
+  D: Supported. Very high volume points to signature-based; critical data with an ample budget points
+    to hybrid.
+misconception_tags:
+- volume-rule-ignored
+- fallback-chosen-first
+explanation:
+- type: paragraph
+  text: High traffic volume favors signature-based detection because it runs faster. A network whose data
+    matters more points to hybrid detection, which combines signature-based and anomaly-based methods
+    at a higher cost.
+- type: paragraph
+  text: Anomaly-based detection fits steady traffic and novel attacks, but it is the better pick when
+    hybrid costs too much. Here the budget covers any method.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: profile-to-method-pairing
+  evidence_kind: table-row
+  direction: forward
+scenario: study-pinecross-detector-choice
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

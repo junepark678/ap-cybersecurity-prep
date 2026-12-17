@@ -1,0 +1,77 @@
+schema_version: 1
+id: drill-2-1-q02
+exam: drill-2-1
+number: 2
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.C
+ek:
+- 2.1.C.5
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Incident notes, Thimblerock Press
+    body:
+    - type: list
+      style: unordered
+      items:
+      - 'Day 1: an intruder signs in to the front-desk computer press-node with a password stolen through
+        a phishing email.'
+      - 'Day 3: on press-node, the intruder finds an administrator password saved in a web browser and
+        uses it to sign in to the file server shelf-srv, which holds customer orders.'
+stem:
+- type: paragraph
+  text: Which attack phase does the Day 3 note describe?
+options:
+  A:
+  - type: paragraph
+    text: Evading detection
+  B:
+  - type: paragraph
+    text: Lateral movement
+  C:
+  - type: paragraph
+    text: Persistence
+  D:
+  - type: paragraph
+    text: Reconnaissance
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Nothing in the note deletes records or removes planted files.
+  B: Supported. The intruder pivots from press-node to another computer using an account with wider permissions.
+  C: Defeated. The note describes reaching a new system, not setting up a way back into press-node.
+  D: Defeated. Reconnaissance is research before the first foothold, which came on Day 1.
+misconception_tags:
+- persistence-versus-movement
+- access-phase-confused
+explanation:
+- type: paragraph
+  text: Lateral movement is the phase in which an adversary pivots to other computers and accounts that
+    hold wider permissions. Using a saved administrator password to reach the file server is exactly that.
+- type: paragraph
+  text: Day 1 is initial access. Persistence would be a way back into press-node without repeating the
+    break-in, and evading detection would mean erasing logs or planted files.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: privileged-account-pivot
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-thimblerock-saved-password
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

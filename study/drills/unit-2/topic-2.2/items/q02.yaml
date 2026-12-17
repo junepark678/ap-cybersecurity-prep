@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-2-2-q02
+exam: drill-2-2
+number: 2
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.2
+- 2.2.B.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Someone cuts the power cable feeding the Alderplait Gardens server seed-lab. Seed catalog lookups
+    stop for the rest of the day. Staff confirm that no records were copied, viewed or changed, and no
+    equipment is missing. Which form of compromise did the gardens suffer?
+options:
+  A:
+  - type: paragraph
+    text: Disruption of its digital services
+  B:
+  - type: paragraph
+    text: Unauthorized access to its data
+  C:
+  - type: paragraph
+    text: Unauthorized alteration of its data
+  D:
+  - type: paragraph
+    text: Theft of its physical equipment
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supported. Cutting the power left the server and its lookups unavailable.
+  B: Defeated. Staff confirm no records were viewed or copied.
+  C: Defeated. Staff confirm no records were changed.
+  D: Defeated. No equipment is missing.
+misconception_tags:
+- access-assumed
+- availability-overlooked
+explanation:
+- type: paragraph
+  text: Cutting a cable is one of the power attacks, and each of them leaves a device and its services
+    unavailable. The seed catalog lookups stopping is that disruption.
+- type: paragraph
+  text: Compromise can also mean data entered or changed without permission, or resources taken or wrecked.
+    The staff findings rule those out here.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: severed-power-outcome
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-alderplait-cut-cable
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

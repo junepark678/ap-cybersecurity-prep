@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-3-3-q03
+exam: drill-3-3
+number: 3
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.B
+ek:
+- 3.3.B.2
+- 3.3.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Opalstream Club splits its network into a guest segment and a members' segment. An adversary on
+    the guest segment floods a switch port with frames from many hardware (MAC) addresses, so the switch
+    starts broadcasting the frames it carries. Which statement best describes what segmentation and switch
+    port security each contribute against this attack?
+options:
+  A:
+  - type: paragraph
+    text: Segmentation keeps exposed traffic inside the guest segment; port security caps addresses per
+      port, stopping the flood
+  B:
+  - type: paragraph
+    text: Segmentation stops the flood at the switch port itself; port security keeps the exposed traffic
+      within the guest segment
+  C:
+  - type: paragraph
+    text: Segmentation encrypts the guest segment's traffic; port security hides the guest segment from
+      outside scans
+  D:
+  - type: paragraph
+    text: Segmentation and port security each stop the flood at the switch port, so adding the second
+      one changes nothing
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: It names the right two effects, containment and stopping the flood, but gives each to the wrong
+    control.
+option_evidence:
+  A: Supported. Segmentation keeps traffic inside each subnet, and port security caps the addresses one
+    port may be assigned.
+  B: Defeated. The roles are reversed; capping addresses per port is what port security does.
+  C: Defeated. Neither control encrypts or hides anything in the course's description.
+  D: Defeated. Segmentation limits where the damage spreads; it does not stop the flood itself.
+misconception_tags:
+- roles-swapped
+- segmentation-as-encryption
+explanation:
+- type: paragraph
+  text: Port security on a switch blocks MAC flooding by capping how many addresses a single port may
+    be assigned. Segmentation keeps traffic within each subnet, so an attack on the guest segment does
+    not expose devices in the members' segment.
+- type: paragraph
+  text: The two controls work at different points, which is why using both helps. Neither one encrypts
+    traffic or hides a segment.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: containment-versus-flood-prevention
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: study-opalstream-guest-flood
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

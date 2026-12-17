@@ -1,0 +1,66 @@
+schema_version: 1
+id: drill-1-5-q01
+exam: drill-1-5
+number: 1
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.A
+ek:
+- 1.5.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An AI tool drafts a new rule for Pinecross Library's automated detection system. Before the rule
+    is switched on, who should review it?
+options:
+  A:
+  - type: paragraph
+    text: Database administrator
+  B:
+  - type: paragraph
+    text: Detection engineer
+  C:
+  - type: paragraph
+    text: Programmer
+  D:
+  - type: paragraph
+    text: Security technician
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. The course names no review role for a database administrator.
+  B: Supported. AI-proposed detection rules go to an experienced detection engineer before use.
+  C: Defeated. A programmer reviews AI suggestions for application code.
+  D: Defeated. A security technician reviews AI proposals for security settings such as firewall rules.
+misconception_tags:
+- reviewer-role-swap
+explanation:
+- type: paragraph
+  text: AI can generate rules for automated detection systems, but an experienced detection engineer should
+    review each one before it goes into a system.
+- type: paragraph
+  text: 'Each kind of AI proposal has its own human check: a security technician for configuration changes
+    and a programmer for code fixes. The course gives a database administrator no part in checking AI
+    proposals.'
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: detection-rule-reviewer
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: study-pinecross-detection-rule
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

@@ -1,0 +1,66 @@
+schema_version: 1
+id: drill-2-3-q01
+exam: drill-2-3
+number: 1
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.A
+ek:
+- 2.3.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At the Pinecross Library returns desk, patrons waiting in line can read borrower names on the
+    staff screen. Which workstation security policy rule addresses this exposure?
+options:
+  A:
+  - type: paragraph
+    text: Lock the device whenever it is left unattended
+  B:
+  - type: paragraph
+    text: Fit a privacy screen filter to the display
+  C:
+  - type: paragraph
+    text: Clear sensitive papers off the desk
+  D:
+  - type: paragraph
+    text: Plug the device into an uninterruptible power supply
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. The screen is read while staff are using it, not while it is unattended.
+  B: Supported. A privacy filter is a barrier against onlookers reading the screen.
+  C: Defeated. The exposure is on the screen, not on paper.
+  D: Defeated. A UPS keeps the device running during power loss; it does nothing about onlookers.
+misconception_tags:
+- lock-versus-onlooker
+- clean-desk-confused
+explanation:
+- type: paragraph
+  text: A workstation security policy can require privacy screen filters or similar barriers so that people
+    nearby cannot read the display.
+- type: paragraph
+  text: Locking unattended devices, keeping desks clear of papers and using a UPS are rules from the same
+    kind of policy, but each answers a different weakness.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: onlooker-screen-exposure
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: study-pinecross-returns-screen
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

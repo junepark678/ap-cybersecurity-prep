@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-3-2-q01
+exam: drill-3-2
+number: 1
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.A
+ek:
+- 3.2.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'A Thimblerock Press policy says: "Disable Telnet and any other service the device does not need,
+    and require a firewall, either built in or as a separate device." Which kind of policy does this clause
+    belong to?'
+options:
+  A:
+  - type: paragraph
+    text: Router security policy
+  B:
+  - type: paragraph
+    text: Switch security policy
+  C:
+  - type: paragraph
+    text: VPN policy
+  D:
+  - type: paragraph
+    text: Wireless security policy
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supported. A router security policy sets minimum router settings, including turning off unneeded
+    services such as Telnet and requiring a firewall.
+  B: Defeated. A switch policy is about port security, MAC filtering and central logins.
+  C: Defeated. A VPN policy covers who may connect remotely and how they authenticate.
+  D: Defeated. A wireless policy covers EAP logins, AES encryption and beacon frames.
+misconception_tags:
+- switch-router-confused
+explanation:
+- type: paragraph
+  text: A router security policy sets the minimum configuration for routers. Disabling services that are
+    not needed, with Telnet as the named example, and requiring a firewall are both among its requirements.
+- type: paragraph
+  text: Switch, VPN and wireless security policies set baselines for other devices and connections, such
+    as port security, remote access roles and wireless encryption.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: unneeded-service-clause
+  evidence_kind: policy-clause
+  direction: forward
+scenario: study-thimblerock-device-policy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

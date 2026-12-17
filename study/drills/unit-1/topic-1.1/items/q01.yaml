@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-1-1-q01
+exam: drill-1-1
+number: 1
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.A
+ek:
+- 1.1.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: message
+    headers:
+    - name: From
+      value: Holds desk
+    - name: To
+      value: Library member
+    body:
+    - type: paragraph
+      text: 'Pinecross Library: three of your holds will be released tonight. To keep them, reply to this
+        text with your library card number and the name of your first pet.'
+stem:
+- type: paragraph
+  text: Leah Neri receives the text message shown. Which act is the sender trying to get her to perform?
+options:
+  A:
+  - type: paragraph
+    text: Open an attached file that installs harmful software
+  B:
+  - type: paragraph
+    text: Follow a link to a counterfeit sign-in page
+  C:
+  - type: paragraph
+    text: Reveal private details by replying to the message
+  D:
+  - type: paragraph
+    text: Read out a login code sent to her phone
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. The message carries no attachment, so there is no file to open.
+  B: Defeated. The message contains no link of any kind.
+  C: Supported. The message asks for a reply holding her card number and her first pet's name.
+  D: Defeated. The message neither mentions nor requests a login code.
+misconception_tags:
+- attachment-assumed
+- link-assumed
+- code-request-confused
+explanation:
+- type: paragraph
+  text: The message asks Leah to reply with her library card number and the name of her first pet. Drawing
+    private details out of a target is elicitation, one of the three acts social engineering tries to
+    provoke.
+- type: paragraph
+  text: Opening a harmful file and following a harmful link are the other two acts, but this message has
+    no attachment and no link. It also never asks for a login code. The threat that the holds will be
+    released tonight is pressure meant to hurry her; the act it pushes toward is the reply.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: requested-disclosure-act
+  evidence_kind: message-body
+  direction: forward
+scenario: study-pinecross-holds-text
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

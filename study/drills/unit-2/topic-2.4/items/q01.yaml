@@ -1,0 +1,76 @@
+schema_version: 1
+id: drill-2-4-q01
+exam: drill-2-4
+number: 1
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.A
+ek:
+- 2.4.A.3
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Crocusmere Theater security plan (draft)
+    body:
+    - type: list
+      style: unordered
+      items:
+      - Bollards at the loading dock entrance
+      - A lock on the costume store
+      - A motion sensor in the prop store
+      - A fence along the car park
+stem:
+- type: paragraph
+  text: Which item in the plan is a means of noticing a physical attack, rather than stopping one?
+options:
+  A:
+  - type: paragraph
+    text: Bollards at the loading dock entrance
+  B:
+  - type: paragraph
+    text: A motion sensor in the prop store
+  C:
+  - type: paragraph
+    text: A lock on the costume store
+  D:
+  - type: paragraph
+    text: A fence along the car park
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Bollards are a barrier that discourages entry; they report nothing.
+  B: Supported. A motion sensor tells security staff that something is moving where it should not be.
+  C: Defeated. A lock keeps people out; it does not report anyone.
+  D: Defeated. A fence is a perimeter barrier, not a detection method.
+misconception_tags:
+- barrier-counted-as-detection
+explanation:
+- type: paragraph
+  text: Cameras, guards, motion sensors and the employees who work in a space are the ways a physical
+    attack is noticed. A motion sensor alerts security staff to movement where none is expected.
+- type: paragraph
+  text: Bollards, locks and fences make entry harder. They help stop an attack but do not tell anyone
+    that one is happening.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: detective-device-pick
+  evidence_kind: policy-clause
+  direction: forward
+scenario: study-crocusmere-security-plan
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

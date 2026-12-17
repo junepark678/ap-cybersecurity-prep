@@ -1,0 +1,77 @@
+schema_version: 1
+id: drill-2-3-q02
+exam: drill-2-3
+number: 2
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.4
+- 2.3.B.1
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Requirements for the Thimblerock Press type room door
+    body:
+    - type: list
+      style: ordered
+      items:
+      - Record which badge entered and at what time.
+      - Turn away people whose access has been withdrawn.
+stem:
+- type: paragraph
+  text: Which control meets both requirements?
+options:
+  A:
+  - type: paragraph
+    text: A card reader on the type room door
+  B:
+  - type: paragraph
+    text: A keyed lock on the type room door
+  C:
+  - type: paragraph
+    text: A fence around the press's rear yard
+  D:
+  - type: paragraph
+    text: A vestibule at the building's main entrance
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supported. A card reader logs each badge, entrance and time, and rejects badges that are not authorized.
+  B: Defeated. A key records nothing, and anyone who kept a key still gets in.
+  C: Defeated. A perimeter fence discourages entry to the property, not to this room, and records nothing.
+  D: Defeated. A vestibule limits bringing others through at the main entrance; it neither guards this
+    door nor records badges.
+misconception_tags:
+- lock-without-record
+- perimeter-misapplied
+explanation:
+- type: paragraph
+  text: A card reader keeps a record of badge use (which badge, which entrance, what time) and turns away
+    badges that are not authorized, so it meets both requirements.
+- type: paragraph
+  text: A keyed lock keeps out people without a key but logs nothing. A fence and a vestibule protect
+    other places and do not record who entered the type room.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: logged-entry-control
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: study-thimblerock-type-room
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

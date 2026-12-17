@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-3-1-q02
+exam: drill-3-1
+number: 2
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A wall data port in the Kitewater College evening study hall is live and connects to a switch
+    port. Port security is not enabled on that switch port. A visitor plugs a laptop into the wall port.
+    Which attack does this weakness open to the visitor?
+options:
+  A:
+  - type: paragraph
+    text: Jamming the hall's wireless signal from a car outside the building
+  B:
+  - type: paragraph
+    text: Setting up an evil twin of the hall's wireless network
+  C:
+  - type: paragraph
+    text: War driving to map where the hall's signal can be picked up
+  D:
+  - type: paragraph
+    text: Flooding the switch with frames from many hardware (MAC) addresses
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Jamming uses radio interference and does not depend on a wired port.
+  B: Defeated. An evil twin is a wireless trick that needs no access to the wired port.
+  C: Defeated. War driving scouts wireless beacons from outside; the wall port plays no part.
+  D: Supported. Without port security, the switch port accepts any number of MAC addresses, so the visitor
+    can flood it.
+misconception_tags:
+- wireless-attack-assumed
+explanation:
+- type: paragraph
+  text: Where port security is not enabled, someone who plugs into a wall data port reaches the LAN through
+    the matching switch port. That opens the door to denial of service, MAC flooding and MAC spoofing.
+    Here MAC means media access control, the hardware address of a network device.
+- type: paragraph
+  text: Jamming, evil twins and war driving are wireless attacks. None of them needs the wired port.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: open-wall-port-attack
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: study-kitewater-wall-port
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,90 @@
+schema_version: 1
+id: drill-2-1-q04
+exam: drill-2-1
+number: 4
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.F
+ek:
+- 2.1.F.2
+- 2.1.F.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Control labels drafted for Crocusmere Theater
+    row_numbers: true
+    columns:
+    - Control
+    - Type
+    - Function
+    rows:
+    - - Camera over the stage entrance
+      - Physical
+      - Preventative
+    - - Policy requiring passwords of at least 14 characters
+      - Technical
+      - Preventative
+    - - Intrusion prevention system (IPS) on the box-office network
+      - Technical
+      - Detective
+    - - Security patch applied to the ticketing server
+      - Technical
+      - Corrective
+stem:
+- type: paragraph
+  text: Which control has both its type and its function labeled the way this course classifies them?
+options:
+  A:
+  - type: paragraph
+    text: The camera's labels
+  B:
+  - type: paragraph
+    text: The password policy's labels
+  C:
+  - type: paragraph
+    text: The prevention system's labels
+  D:
+  - type: paragraph
+    text: The patch's labels
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. A camera is physical, but its function is detective, not preventative.
+  B: Defeated. A password policy is a rule, so its type is managerial, not technical.
+  C: Defeated. The course files an IPS as corrective, not detective.
+  D: Supported. A patch is a technical control that corrects a problem, and patching is the course's example
+    of corrective.
+misconception_tags:
+- camera-filed-preventative
+- policy-filed-technical
+- ips-filed-detective
+explanation:
+- type: paragraph
+  text: Applying a patch fixes a weakness in software, so it is technical in type and corrective in function.
+- type: paragraph
+  text: A camera watches a space, so it is detective. A password policy is one of the rules that say what
+    protection must exist, which makes it managerial. This course files an intrusion prevention system
+    as corrective, even though it acts on network traffic.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: mislabeled-control-row
+  evidence_kind: table-row
+  direction: forward
+scenario: study-crocusmere-control-labels
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

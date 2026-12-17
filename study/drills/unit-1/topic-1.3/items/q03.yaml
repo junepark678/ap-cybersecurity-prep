@@ -1,0 +1,75 @@
+schema_version: 1
+id: drill-1-3-q03
+exam: drill-1-3
+number: 3
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.C
+ek:
+- 1.3.C.1
+- 1.3.C.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Leah Neri is in the Kitewater College evening study hall. An adversary has set up an access point
+    that copies the hall's network name character for character. Leah also needs to visit a few sites
+    that do not use HTTPS. Which habit does the most to keep her traffic unreadable to that access point's
+    operator?
+options:
+  A:
+  - type: paragraph
+    text: Checking that the network name matches the hall's sign exactly
+  B:
+  - type: paragraph
+    text: Turning on a VPN before opening any site
+  C:
+  - type: paragraph
+    text: Joining whichever network shows the strongest signal
+  D:
+  - type: paragraph
+    text: Forgetting the network after each study session
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Confirming the exact name is the usual first habit, but this copy matches character for character,
+    so it does not stop Leah joining the adversary's access point.
+option_evidence:
+  A: Defeated here. The copy matches character for character, so the check cannot tell the two apart.
+  B: Supported. Traffic is encrypted on its way to the VPN operator, so the access point's operator captures
+    only unreadable data.
+  C: Defeated. A nearby rogue access point can easily have the strongest signal.
+  D: Defeated. Forgetting the network later does nothing for traffic sent while connected.
+misconception_tags:
+- name-check-sufficient
+- signal-strength-trust
+explanation:
+- type: paragraph
+  text: With a VPN on, everything Leah sends is encrypted on its way to the VPN operator's system. The
+    rogue access point can still capture it but cannot read it, even for the sites without HTTPS. The
+    VPN operator, not the network, is now the party that can see her traffic.
+- type: paragraph
+  text: Checking the name character for character is a good habit, but it fails against an exact copy.
+    Choosing the strongest signal favors a nearby rogue device, and forgetting the network afterward does
+    not protect what was already sent.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: exact-name-copy-fallback
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: study-kitewater-study-hall-twin
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

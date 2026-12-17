@@ -1,0 +1,98 @@
+schema_version: 1
+id: drill-3-4-q04
+exam: drill-3-4
+number: 4
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.D
+ek:
+- 3.4.D.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Rules on the Pinecross Library server shelf-srv
+    columns:
+    - Rule
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    rows:
+    - - '1'
+      - Allow
+      - Inbound
+      - TCP
+      - '22'
+      - 10.42.20.0/24
+    - - '2'
+      - Deny
+      - Inbound
+      - TCP
+      - '22'
+      - ALL
+    - - '3'
+      - Allow
+      - Inbound
+      - TCP
+      - '443'
+      - ALL
+stem:
+- type: paragraph
+  text: The library wrote these rules so that staff computers in 10.42.20.0 through 10.42.20.255 can reach
+    shelf-srv by SSH. Which packet do the rules allow?
+options:
+  A:
+  - type: paragraph
+    text: Inbound TCP port 22 from 10.42.20.200
+  B:
+  - type: paragraph
+    text: Inbound TCP port 3389 from 10.42.20.20
+  C:
+  - type: paragraph
+    text: Inbound TCP port 22 from 10.42.21.20
+  D:
+  - type: paragraph
+    text: Inbound UDP port 22 from 10.42.20.20
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supported. 10.42.20.200 is inside 10.42.20.0/24, so rule 1 allows it.
+  B: Defeated. No rule covers TCP port 3389, so the implicit final deny applies.
+  C: Defeated. 10.42.21.20 is outside the /24 block, so rule 2 denies it.
+  D: Defeated. No rule covers UDP, so the implicit final deny applies.
+misconception_tags:
+- third-octet-ignored
+- protocol-ignored
+- unlisted-port-allowed
+explanation:
+- type: paragraph
+  text: A /24 source covers the 256 addresses that share the first three numbers, here 10.42.20.0 to 10.42.20.255.
+    The port in a rule is the destination port, and port 22 is SSH. Rule 1 matches TCP port 22 from 10.42.20.200
+    and allows it.
+- type: paragraph
+  text: 10.42.21.20 falls outside the block, so rule 2 denies it. The UDP packet and the TCP port 3389
+    packet match no rule, so the final implicit deny blocks them.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: slash-block-membership
+  evidence_kind: table-row
+  direction: forward
+scenario: study-pinecross-shelf-ssh
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: drill
+review_note: application

@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-1-2-q03
+exam: drill-1-2
+number: 3
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.C
+ek:
+- 1.2.C.3
+- 1.2.C.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An adversary captured Kim Soto's library account password on a counterfeit sign-in page. The password
+    was long, random and used for no other account. Which practice, already in place before the capture,
+    would still keep the adversary from signing in to that account?
+options:
+  A:
+  - type: paragraph
+    text: Choosing a password with no names or dates in it
+  B:
+  - type: paragraph
+    text: Storing the password in a password manager
+  C:
+  - type: paragraph
+    text: Requiring a one-time code as well as the password
+  D:
+  - type: paragraph
+    text: Using a different password for each of her accounts
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Once the exact password is captured, what it contains no longer slows the adversary.
+  B: Defeated. The manager stores the password; the captured copy still works.
+  C: Supported. MFA asks for a code the adversary does not have, so the password alone fails.
+  D: Defeated. Her password was already unique; uniqueness protects other accounts, not this one.
+misconception_tags:
+- password-quality-after-capture
+- reuse-confused-with-capture
+explanation:
+- type: paragraph
+  text: Multifactor authentication makes the user prove identity with something beyond the password, such
+    as a one-time code. An adversary holding the captured password still lacks that code.
+- type: paragraph
+  text: Long, random and unique passwords and a password manager all make passwords harder to guess or
+    reuse. They stop helping once the adversary has the exact password for this account.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: stolen-password-second-layer
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: study-pinecross-captured-password
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

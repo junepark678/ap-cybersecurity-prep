@@ -1,0 +1,64 @@
+schema_version: 1
+id: drill-3-5-q01
+exam: drill-3-5
+number: 1
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.D
+ek:
+- 3.5.D.2
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Opalstream Club is pricing attack detection for its boathouse network. From cheapest to most expensive
+    to buy and run, how does the course rank the three detection methods?
+options:
+  A:
+  - type: paragraph
+    text: Anomaly-based, then signature-based, then hybrid
+  B:
+  - type: paragraph
+    text: Hybrid, then anomaly-based, then signature-based
+  C:
+  - type: paragraph
+    text: Signature-based, then anomaly-based, then hybrid
+  D:
+  - type: paragraph
+    text: Signature-based, then hybrid, then anomaly-based
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Signature-based is the cheapest; anomaly-based needs costlier hardware.
+  B: Defeated. This reverses the ranking; hybrid is the most expensive.
+  C: Supported. Signature-based is cheapest, anomaly-based costs more, and hybrid, which combines both,
+    costs most.
+  D: Defeated. Hybrid combines both methods, so it cannot cost less than anomaly-based.
+misconception_tags:
+- hybrid-cheapest
+- anomaly-cheapest
+explanation:
+- type: paragraph
+  text: Signature-based detection is the cheapest. Anomaly-based detection needs costlier hardware. Hybrid
+    detection combines both and so costs the most, upfront and to run.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: detection-cost-order
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: study-opalstream-detector-pricing
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

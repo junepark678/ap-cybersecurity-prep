@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-3-3-q01
+exam: drill-3-3
+number: 1
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Pinecross Library is adding a public catalog website that anyone on the internet can visit. Which
+    network location keeps this server apart from internal systems while letting the public reach it?
+options:
+  A:
+  - type: paragraph
+    text: The internal staff segment, on the same switch as the loan database
+  B:
+  - type: paragraph
+    text: Directly on the internet, with no firewall in front
+  C:
+  - type: paragraph
+    text: The same VLAN as the staff workstations
+  D:
+  - type: paragraph
+    text: A screened subnet between the internet and the internal network
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Putting a public server among internal systems is what the design should avoid.
+  B: Defeated. That leaves the server unprotected.
+  C: Defeated. That places the public server inside the staff network.
+  D: Supported. A screened subnet (DMZ) hosts public-facing resources apart from internal systems.
+misconception_tags:
+- public-server-internal
+- vlan-as-dmz
+explanation:
+- type: paragraph
+  text: A screened subnet, also called a DMZ, is a segment built with firewall zones and rules that sits
+    between public networks and the private internal network. It normally hosts an organization's public-facing
+    resources, keeping them apart from internal systems.
+- type: paragraph
+  text: Placing the server in a staff segment or VLAN mixes public traffic with internal systems, and
+    leaving it on the internet with no firewall leaves it exposed.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: public-service-placement
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: study-pinecross-catalog-site
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

@@ -1,0 +1,83 @@
+schema_version: 1
+id: drill-1-5-q03
+exam: drill-1-5
+number: 3
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.1
+- 1.5.B.2
+- 1.5.B.4
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: list
+    style: unordered
+    items:
+    - 'Setup X: two analysts open a sample of the previous day''s events each morning at 09:00.'
+    - 'Setup Y: a trained AI tool labels each event as it arrives and alerts the on-call analyst when
+      it finds a likely harmful one.'
+    - 'What happened: an adversary signed in with a stolen password at 02:10 and started copying borrower
+      records at 02:50.'
+stem:
+- type: paragraph
+  text: Pinecross Library records about two million network events a day. Which comparison of the two
+    setups is best supported?
+options:
+  A:
+  - type: paragraph
+    text: Setup X is likelier to catch the sign-in, because its analysts examine events closely
+  B:
+  - type: paragraph
+    text: Both setups catch the sign-in at about the same time, because they read the same events
+  C:
+  - type: paragraph
+    text: Setup Y removes the need for analysts, because the tool handles each alert by itself
+  D:
+  - type: paragraph
+    text: Setup Y gives staff a chance to act before 02:50; Setup X likely sees the sign-in later
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: 'Both setups do draw on the same events, but timing is what differs: Setup X looks the next morning,
+    long after copying began, while Setup Y labels events as they arrive.'
+option_evidence:
+  A: Defeated. Two analysts cannot closely examine two million events; they see a sample hours later.
+  B: Defeated. Setup X reads the events the next morning; Setup Y labels them as they arrive.
+  C: Defeated. Setup Y alerts the on-call analyst, who still has to act.
+  D: Supported. An alert near 02:10 leaves time to intervene before copying starts; a morning sample comes
+    after it.
+misconception_tags:
+- human-review-scales
+- automation-replaces-staff
+explanation:
+- type: paragraph
+  text: People cannot closely examine millions of events a day. A trained AI tool can quickly separate
+    likely harmful events from harmless ones and alert staff, who can then step in before data is lost.
+    Here that means acting between 02:10 and 02:50.
+- type: paragraph
+  text: Setup X looks at a sample the next morning, after the copying has started, and may miss the sign-in
+    entirely. Setup Y still depends on the on-call analyst to respond, so it does not remove people from
+    the process.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: overnight-detection-lead-time
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: study-pinecross-overnight-copy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

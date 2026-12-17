@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-1-3-q02
+exam: drill-1-3
+number: 2
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.A
+ek:
+- 1.3.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A report on an attack against Crocusmere Theater's ticket page says the attacker bought a ready-made
+    attack kit online and could not modify it. Based on that description, which weakness is within this
+    attacker's reach?
+options:
+  A:
+  - type: paragraph
+    text: A flaw in the ticket page that nobody has documented yet
+  B:
+  - type: paragraph
+    text: A patched flaw, by reworking the kit to get around the patch
+  C:
+  - type: paragraph
+    text: A new flaw the attacker finds by studying the page's code
+  D:
+  - type: paragraph
+    text: A publicly documented flaw the theater has left unpatched
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Finding undocumented flaws (zero days) takes the skill this attacker lacks.
+  B: Defeated. Reworking tools as defenses change is what high-skilled adversaries do.
+  C: Defeated. Discovering new flaws is beyond an attacker limited to bought tools.
+  D: Supported. Bought tools work against weaknesses that are already known, and this one is still open.
+misconception_tags:
+- skill-level-overestimated
+- zero-day-reach
+explanation:
+- type: paragraph
+  text: Buying ready-made tools and being unable to change them marks a low-skilled adversary. Such tools
+    only target weaknesses that are already known, so a documented flaw left unpatched is within reach.
+- type: paragraph
+  text: Reworking a tool around a new defense and finding flaws nobody has documented are what a high-skilled
+    adversary can do. The report gives this attacker neither ability.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: known-flaw-limit
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: study-crocusmere-ticket-kit
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

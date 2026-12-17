@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-2-1-q01
+exam: drill-2-1
+number: 1
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.7
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A caller tells Asha Flint, "Hi, I'm a friend of Leah Neri from the rowing club. She said you'd
+    lend me your workshop key card this afternoon." The caller gives no other reason, claims no rank and
+    sets no deadline. Which social engineering tactic is the caller relying on?
+options:
+  A:
+  - type: paragraph
+    text: Authority
+  B:
+  - type: paragraph
+    text: Consensus
+  C:
+  - type: paragraph
+    text: Familiarity
+  D:
+  - type: paragraph
+    text: Intimidation
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. The caller claims no position Asha must obey and does not speak for a superior.
+  B: Defeated. The caller does not say that everyone else is already doing this.
+  C: Supported. The caller passes as an acquaintance of Leah, someone close to Asha, to win her trust.
+  D: Defeated. The caller warns of no unpleasant result if Asha refuses.
+misconception_tags:
+- authority-versus-familiarity
+- peer-pressure-confused
+explanation:
+- type: paragraph
+  text: 'Familiarity aims at trust: the adversary passes as someone near the target, or as an acquaintance
+    of such a person. Mentioning a friendship with Leah is the whole of this caller''s case.'
+- type: paragraph
+  text: Authority would rest on a rank or a superior's instruction, consensus on what everyone else is
+    doing, and intimidation on a threat of what happens if Asha says no. The caller uses none of these.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: acquaintance-claim
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: study-thimblerock-borrowed-card
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

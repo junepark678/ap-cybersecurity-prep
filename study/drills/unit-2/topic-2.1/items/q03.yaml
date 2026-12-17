@@ -1,0 +1,97 @@
+schema_version: 1
+id: drill-2-1-q03
+exam: drill-2-1
+number: 3
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.E
+ek:
+- 2.1.E.6
+- 2.1.E.4
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Proposals for the Thimblerock Press online order form
+    columns:
+    - Proposal
+    - Yearly cost to deploy and maintain
+    - Expected yearly loss it prevents
+    - Upkeep
+    rows:
+    - - Encrypt the stored order records
+      - $1,200
+      - $5,000
+      - 'Low: runs automatically'
+    - - Hire a night guard for the server closet
+      - $18,000
+      - $4,000
+      - 'High: a shift each night'
+    - - Review order logs by hand each week
+      - $3,000
+      - $3,500
+      - 'High: four staff hours a week'
+    - - Replace the office computers
+      - $9,000
+      - $2,000
+      - 'Medium: a one-time project'
+stem:
+- type: paragraph
+  text: The press wants a proposal that is cost-effective and also the easiest to keep running. Which
+    proposal should it choose?
+options:
+  A:
+  - type: paragraph
+    text: Encrypt the stored order records
+  B:
+  - type: paragraph
+    text: Hire a night guard for the server closet
+  C:
+  - type: paragraph
+    text: Review order logs by hand each week
+  D:
+  - type: paragraph
+    text: Replace the office computers
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Weekly log review also costs less than the loss it prevents, but its high upkeep makes it harder
+    to keep running than encryption.
+option_evidence:
+  A: Supported. It costs less than the loss it prevents and has the lightest upkeep.
+  B: Defeated. It costs far more than the loss it prevents.
+  C: Defeated here. It is cost-effective, but it needs hours of staff time every week.
+  D: Defeated. It costs more than the loss it prevents.
+misconception_tags:
+- cost-effective-misread
+- upkeep-ignored
+explanation:
+- type: paragraph
+  text: A solution is cost-effective when deploying and maintaining it costs less than the loss an attack
+    would be expected to cause. Encryption ($1,200 against $5,000) and weekly log review ($3,000 against
+    $3,500) pass that test; the guard and the new computers do not.
+- type: paragraph
+  text: Between the two that pass, organizations prefer the one that is easier to keep running. Encryption
+    runs automatically, while log review uses staff hours every week.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: cost-below-expected-loss
+  evidence_kind: table-row
+  direction: remedy
+scenario: study-thimblerock-order-form
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

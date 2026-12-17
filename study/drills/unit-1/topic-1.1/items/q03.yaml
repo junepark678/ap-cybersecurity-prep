@@ -1,0 +1,75 @@
+schema_version: 1
+id: drill-1-1-q03
+exam: drill-1-1
+number: 3
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.C
+ek:
+- 1.1.C.1
+- 1.1.C.2
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: During a friendly-sounding call, Asha Flint told a stranger four things about herself. The caller
+    already has her email password from an old leak and wants to sign in to her email account in the next
+    few minutes. Her email provider asks for the password plus a code it texts to her phone, and it does
+    not use challenge questions. Which disclosure does the most to help the caller reach that aim?
+options:
+  A:
+  - type: paragraph
+    text: The name of the pet she gives as her security answer
+  B:
+  - type: paragraph
+    text: The code her email provider had just texted her
+  C:
+  - type: paragraph
+    text: The street where she lived as a child
+  D:
+  - type: paragraph
+    text: The name of the press where she works
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Pet names often answer challenge questions, which makes this option tempting, but the stem says
+    this provider uses none, so it does nothing for a sign-in in the next few minutes.
+option_evidence:
+  A: Defeated. A pet's name can answer challenge questions, but this provider asks none.
+  B: Supported. With the leaked password, the texted code is the one missing piece the provider asks for.
+  C: Defeated. The provider asks no challenge questions, so this detail does not get the caller signed
+    in.
+  D: Defeated. An employer's name can help someone pose as her, but the provider does not ask for it.
+misconception_tags:
+- challenge-answer-overvalued
+- code-harm-underestimated
+explanation:
+- type: paragraph
+  text: A victim who gives away a one-time login code hands the adversary a way into that service in the
+    victim's name. The caller already holds the password, so the code is exactly what the provider still
+    asks for.
+- type: paragraph
+  text: 'Personal details such as a pet''s name, a childhood street or an employer are still harmful:
+    they help an adversary impersonate Asha and can answer the challenge questions other sites use. Here,
+    though, the provider asks no challenge questions, so none of them completes the sign-in.'
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: disclosure-harm-ranking
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: study-thimblerock-friendly-call
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

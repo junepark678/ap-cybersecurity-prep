@@ -1,0 +1,83 @@
+schema_version: 1
+id: drill-1-1-q02
+exam: drill-1-1
+number: 2
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.B
+ek:
+- 1.1.B.2
+- 1.1.B.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: list
+    style: unordered
+    items:
+    - 'Request 1, a text to Asha Flint: "The Thimblerock Press print queue closes in ten minutes. Send
+      the poster file now so it runs today."'
+    - 'Request 2, a call to Asha Flint: "If you won''t send me the poster file, I will tell your manager
+      you are blocking the job."'
+stem:
+- type: paragraph
+  text: Asha does not know the person behind either request. Which statement correctly pairs each request
+    with the human tendency it exploits?
+options:
+  A:
+  - type: paragraph
+    text: Request 1 exploits the habit of hurrying when time seems short; Request 2 exploits the urge
+      to avoid harmful outcomes.
+  B:
+  - type: paragraph
+    text: Request 1 exploits the urge to avoid harmful outcomes; Request 2 exploits the habit of hurrying
+      when time seems short.
+  C:
+  - type: paragraph
+    text: Both requests exploit the habit of hurrying when time seems short, since each one wants the
+      file sent.
+  D:
+  - type: paragraph
+    text: Both requests exploit the urge to avoid harmful outcomes, since each one mentions the poster
+      job.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supported. Request 1 sets a ten-minute deadline and threatens nothing; Request 2 threatens a report
+    to her manager and sets no deadline.
+  B: Defeated. The pairing is reversed; Request 1 threatens no consequence and Request 2 names no deadline.
+  C: Defeated. Request 2 gives no time limit, so nothing in it rushes her.
+  D: Defeated. Request 1 threatens no harm; it only says the queue is about to close.
+misconception_tags:
+- tactic-reversal
+- deadline-read-as-threat
+explanation:
+- type: paragraph
+  text: Request 1 uses urgency. People tend to hurry when something seems time-critical, and the ten-minute
+    deadline leaves Asha little chance to stop and ask whether the request makes sense.
+- type: paragraph
+  text: Request 2 uses intimidation. People are wired to steer clear of harmful outcomes, so the threat
+    of being reported to her manager can provoke a hasty reaction.
+- type: paragraph
+  text: Reversing the pairing mixes up the two tactics. Saying both requests work the same way ignores
+    that Request 2 sets no deadline and Request 1 makes no threat.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: tendency-pairing
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: study-thimblerock-poster-file
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

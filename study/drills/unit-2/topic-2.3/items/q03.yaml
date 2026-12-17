@@ -1,0 +1,94 @@
+schema_version: 1
+id: drill-2-3-q03
+exam: drill-2-3
+number: 3
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.8
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: 'Open physical risks at Alderplait Gardens (budget for one fix this quarter: $2,000)'
+    columns:
+    - Risk
+    - Rating
+    - Proposed fix
+    - Cost
+    rows:
+    - - Gap in the garden perimeter fence
+      - Moderate
+      - Repair the fence section
+      - $900
+    - - No UPS for the visitor map kiosk
+      - Low
+      - Add a UPS for the kiosk
+      - $120
+    - - Lobby lets two people pass on one badge
+      - Moderate
+      - Install an entry vestibule
+      - $25,000
+    - - Server cabinet in a public hallway is unlocked
+      - High
+      - Lock the server cabinet
+      - $150
+stem:
+- type: paragraph
+  text: Weighing each risk's severity against the cost of its fix, which fix should the gardens make first?
+options:
+  A:
+  - type: paragraph
+    text: Repair the fence section
+  B:
+  - type: paragraph
+    text: Add a UPS for the kiosk
+  C:
+  - type: paragraph
+    text: Install an entry vestibule
+  D:
+  - type: paragraph
+    text: Lock the server cabinet
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The fence repair fits the budget and addresses a moderate risk, but the cabinet lock answers a
+    high risk for less money.
+option_evidence:
+  A: Defeated here. It is affordable, but its risk is only moderate while a high risk costs less to fix.
+  B: Defeated. It is the cheapest fix, but it answers the least severe risk.
+  C: Defeated. Its cost is far beyond the $2,000 budget.
+  D: Supported. It addresses the one high risk, and its cost is small and within the budget.
+misconception_tags:
+- cheapest-first
+- severity-ignored-for-cost
+explanation:
+- type: paragraph
+  text: Organizations rank mitigations by weighing how severe each risk is against what each fix would
+    cost. Locking the cabinet answers the only high risk and costs $150, well inside the budget.
+- type: paragraph
+  text: The fence repair is affordable but answers a lower risk. The UPS is cheapest but answers the lowest
+    risk, and the vestibule costs far more than the budget allows.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: severity-cost-ranking
+  evidence_kind: table-row
+  direction: remedy
+scenario: study-alderplait-fix-order
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-3-4-q01
+exam: drill-3-4
+number: 1
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.A
+ek:
+- 3.4.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: The firewall at the Thimblerock Press office decides what happens to each packet by looking at
+    the addresses, ports and protocol in its header, and it keeps no record of connections. Which kind
+    of firewall is this?
+options:
+  A:
+  - type: paragraph
+    text: Intrusion detection system
+  B:
+  - type: paragraph
+    text: Next-generation firewall
+  C:
+  - type: paragraph
+    text: Stateful firewall
+  D:
+  - type: paragraph
+    text: Stateless firewall
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. An intrusion detection system raises alerts; it does not decide what happens to packets.
+  B: Defeated. An NGFW adds application filtering and deep packet inspection beyond header checks.
+  C: Defeated. A stateful firewall tracks the state of connections, which this one does not.
+  D: Supported. Stateless filtering decides each packet from its header fields alone.
+misconception_tags:
+- stateful-stateless-swap
+- ngfw-overreach
+explanation:
+- type: paragraph
+  text: A stateless firewall looks only at packet headers (IP addresses, ports and protocols) to decide
+    each packet's fate.
+- type: paragraph
+  text: A stateful firewall also tracks connection state, and a next-generation firewall adds application
+    filtering, deep packet inspection and intrusion prevention. An intrusion detection system only reports;
+    it is not a firewall.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: header-only-filtering
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: study-thimblerock-office-firewall
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

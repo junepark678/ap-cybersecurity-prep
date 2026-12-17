@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-1-4-q01
+exam: drill-1-4
+number: 1
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.5
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An adversary points an AI tool at social media and public websites. Within an hour it produces
+    a profile of Nicolette Grey listing her role at Crocusmere Theater, her rehearsal schedule and the
+    names of her coworkers. Which adversary use of AI does this show?
+options:
+  A:
+  - type: paragraph
+    text: Cloning a voice to pose as someone on calls
+  B:
+  - type: paragraph
+    text: Planting false claims that a model later repeats
+  C:
+  - type: paragraph
+    text: Automating reconnaissance of public information
+  D:
+  - type: paragraph
+    text: Writing prompts that draw secrets out of a model
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. No voice or call is involved; the tool only collects published information.
+  B: Defeated. Nothing false is planted; the tool gathers what is already public.
+  C: Supported. The tool combs social media and public sites to build a profile of the target.
+  D: Defeated. The information comes from public pages, not from a model's training data or user input.
+misconception_tags:
+- data-source-confused
+- impersonation-assumed
+explanation:
+- type: paragraph
+  text: 'AI tools let an adversary automate reconnaissance: combing social media and public websites for
+    anything published about a target, much faster than by hand.'
+- type: paragraph
+  text: Voice cloning, planting false claims for a model to learn, and prompts that coax data out of a
+    model are other adversary uses of AI. None of them is what this tool did.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: public-profile-harvest
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: study-crocusmere-profile-harvest
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

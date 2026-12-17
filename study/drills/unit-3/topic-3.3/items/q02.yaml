@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-3-3-q02
+exam: drill-3-3
+number: 2
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'The study hall devices at Kitewater College sit in their own subnet, '
+  - code: 10.42.60.0/24
+  - ', which covers 10.42.60.0 through 10.42.60.255. One device in that subnet has been compromised, and
+    the subnet limits the breach to its own devices. Which of these devices is inside the subnet?'
+options:
+  A:
+  - type: paragraph
+    text: 10.42.6.60
+  B:
+  - type: paragraph
+    text: 10.42.61.17
+  C:
+  - type: paragraph
+    text: 10.42.60.217
+  D:
+  - type: paragraph
+    text: 172.25.60.17
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Its third number is 6, not 60, so it lies outside the range.
+  B: Defeated. Its third number is 61, just past the range.
+  C: Supported. It falls between 10.42.60.0 and 10.42.60.255.
+  D: Defeated. It belongs to a different address block altogether.
+misconception_tags:
+- octet-misread
+- neighbor-range-included
+explanation:
+- type: paragraph
+  text: The subnet runs from 10.42.60.0 to 10.42.60.255, so only an address beginning 10.42.60 is inside
+    it. The device at 10.42.60.217 shares the subnet with the compromised device.
+- type: paragraph
+  text: Subnetting divides addressing into separate subnets, so a compromise in one reaches fewer devices.
+    The devices at 10.42.6.60, 10.42.61.17 and 172.25.60.17 sit outside the breached subnet.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: shared-subnet-exposure
+  evidence_kind: config-setting
+  direction: consequence
+scenario: study-kitewater-hall-subnet
+artifacts: []
+verification:
+  kind: computed
+  hook: addresses.in-network
+bank: drill
+review_note: application

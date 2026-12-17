@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-2-2-q01
+exam: drill-2-2
+number: 1
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.A
+ek:
+- 2.2.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: list
+    style: ordered
+    items:
+    - Nicolette Grey badges in at the Crocusmere Theater stage entrance and walks on toward the dressing
+      rooms without looking back.
+    - The door closes slowly behind her.
+    - Before it latches, a person with no badge slips through. Nicolette does not notice.
+stem:
+- type: paragraph
+  text: Which physical attack does this sequence show?
+options:
+  A:
+  - type: paragraph
+    text: Card cloning
+  B:
+  - type: paragraph
+    text: Piggybacking
+  C:
+  - type: paragraph
+    text: Shoulder surfing
+  D:
+  - type: paragraph
+    text: Tailgating
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. The person uses no badge, copied or otherwise.
+  B: Defeated. Piggybacking needs an authorized person who knowingly lets the adversary in; Nicolette
+    never notices.
+  C: Defeated. Nobody watches a screen or keypad to steal information.
+  D: Supported. The person follows closely behind an authorized person who does not notice.
+misconception_tags:
+- piggybacking-versus-tailgating
+explanation:
+- type: paragraph
+  text: Tailgating gets an adversary into a restricted area by following closely behind an authorized
+    person who does not notice.
+- type: paragraph
+  text: Piggybacking also ends with an unauthorized person inside, but there the authorized person is
+    deceived into opening the way on purpose. Nicolette never sees the follower, so this is tailgating.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: unnoticed-follow-entry
+  evidence_kind: event-sequence
+  direction: forward
+scenario: study-crocusmere-stage-door
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

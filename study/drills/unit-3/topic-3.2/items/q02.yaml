@@ -1,0 +1,83 @@
+schema_version: 1
+id: drill-3-2-q02
+exam: drill-3-2
+number: 2
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Current settings on the access point class-ap, Kitewater College
+    columns:
+    - Setting
+    - Value
+    rows:
+    - - Beacon frames
+      - 'On'
+    - - Encryption
+      - WPA3
+    - - Hardware (MAC) address filtering
+      - 'Off'
+    - - User login
+      - Required
+stem:
+- type: paragraph
+  text: The college wants to stop devices it has not registered from joining, while keeping the user login.
+    Which change does that?
+options:
+  A:
+  - type: paragraph
+    text: Switch the encryption setting from WPA3 to the original WPA
+  B:
+  - type: paragraph
+    text: Turn the user login requirement off
+  C:
+  - type: paragraph
+    text: Turn on MAC address filtering for registered devices
+  D:
+  - type: paragraph
+    text: Raise the access point's transmit power
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Encryption does not decide which devices may join, and the original WPA is insecure.
+  B: Defeated. The college wants to keep the login, and removing it admits more devices, not fewer.
+  C: Supported. MAC filtering blocks devices whose hardware addresses are not on the registered list.
+  D: Defeated. More power widens coverage; it does not decide which devices may join.
+misconception_tags:
+- encryption-as-admission
+- signal-as-control
+explanation:
+- type: paragraph
+  text: 'Two measures restrict who joins a wireless network: MAC filtering, which blocks devices that
+    are not authorized, and a login requirement for users. The login is already on, so turning on MAC
+    filtering adds the device check.'
+- type: paragraph
+  text: Downgrading to the original WPA weakens the encryption, switching the login off removes a control,
+    and raising transmit power spreads the signal further.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: registered-device-restriction
+  evidence_kind: config-setting
+  direction: remedy
+scenario: study-kitewater-class-ap
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

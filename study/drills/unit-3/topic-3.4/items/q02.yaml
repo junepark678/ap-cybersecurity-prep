@@ -1,0 +1,103 @@
+schema_version: 1
+id: drill-3-4-q02
+exam: drill-3-4
+number: 2
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.2
+- 3.4.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Rule list for the Pinecross Library catalog server
+    columns:
+    - Rule
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    rows:
+    - - '1'
+      - Allow
+      - Inbound
+      - TCP
+      - '443'
+      - ALL
+    - - '2'
+      - Deny
+      - Inbound
+      - TCP
+      - '22'
+      - ALL
+    - - '3'
+      - Allow
+      - Inbound
+      - TCP
+      - '22'
+      - 10.42.20.0/24
+    - - '4'
+      - Allow
+      - Inbound
+      - UDP
+      - '53'
+      - 10.42.0.0/16
+stem:
+- type: paragraph
+  text: 'A packet reaches the catalog server: Inbound TCP port 22 from 10.42.20.14. Which rule decides
+    what happens to it?'
+options:
+  A:
+  - type: paragraph
+    text: Rule 1
+  B:
+  - type: paragraph
+    text: Rule 2
+  C:
+  - type: paragraph
+    text: Rule 3
+  D:
+  - type: paragraph
+    text: Rule 4
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Rule 1 covers port 443, not port 22.
+  B: Supported. Rule 2 is the first rule that matches inbound TCP port 22, and it matches any source.
+  C: Defeated. Rule 3 also matches, but it comes after rule 2, so it never gets to apply.
+  D: Defeated. Rule 4 covers UDP port 53, not TCP port 22.
+misconception_tags:
+- specific-rule-wins
+- shadowed-rule-applied
+explanation:
+- type: paragraph
+  text: A firewall works down its list and applies the first rule that matches, then stops. Rule 2 denies
+    inbound TCP port 22 from any source, so it decides this packet and the packet is denied.
+- type: paragraph
+  text: Rule 3 would allow the staff address, but it sits below a broader rule that already matched. Rules
+    1 and 4 cover other ports and protocols.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: deciding-rule-for-packet
+  evidence_kind: table-row
+  direction: forward
+scenario: study-pinecross-catalog-firewall
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.matching-rule
+bank: drill
+review_note: application

@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-2-4-q03
+exam: drill-2-4
+number: 3
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.B
+ek:
+- 2.4.B.4
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Alderplait Gardens has a long outdoor perimeter with several gaps in its hedges. One guard stands
+    at the main gate all night, and intruders have begun entering through the far hedges once they see
+    where the guard is. Which change best addresses this pattern?
+options:
+  A:
+  - type: paragraph
+    text: Add a second stationary guard beside the first at the gate
+  B:
+  - type: paragraph
+    text: Add motion sensors along the busy daytime visitor path
+  C:
+  - type: paragraph
+    text: Have a guard patrol the perimeter on a route that varies
+  D:
+  - type: paragraph
+    text: Mount a camera inside the greenhouse office facing the desk
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: More guards can sound stronger, but a second stationary guard still stands at the same known spot
+    and leaves the far hedges uncovered.
+option_evidence:
+  A: Defeated here. A second guard at the gate leaves the far hedges unwatched and just as predictable.
+  B: Defeated. A busy path triggers false alarms, and the intruders come at night through the hedges.
+  C: Supported. Patrolling guards suit perimeters and are harder to predict, which puts intruders under
+    time pressure.
+  D: Defeated. An indoor camera does not watch the hedges where intruders enter.
+misconception_tags:
+- stationary-at-perimeter
+- busy-area-sensor
+explanation:
+- type: paragraph
+  text: Stationary guards work best at choke points such as gates. Patrolling guards suit perimeters and
+    outdoor areas, and a varying route makes them harder to predict and puts an intruder under time pressure.
+- type: paragraph
+  text: Adding a guard at the gate keeps the same blind spots. A motion sensor on a busy path would raise
+    false alarms and still miss the hedges, and an indoor camera covers the wrong place.
+difficulty: hard
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: unpredictable-perimeter-coverage
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: study-alderplait-hedge-gaps
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

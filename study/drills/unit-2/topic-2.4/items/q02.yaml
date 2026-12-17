@@ -1,0 +1,94 @@
+schema_version: 1
+id: drill-2-4-q02
+exam: drill-2-4
+number: 2
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Stage entrance badge log, Crocusmere Theater (the door normally stays open 3 to 5 seconds)
+    row_numbers: true
+    columns:
+    - Time
+    - Badge
+    - Door
+    - Seconds open
+    rows:
+    - - '19:02:14'
+      - ngrey
+      - Stage entrance
+      - '4'
+    - - '19:10:41'
+      - rmori
+      - Stage entrance
+      - '5'
+    - - '19:18:07'
+      - ksoto
+      - Stage entrance
+      - '17'
+    - - '19:26:55'
+      - lneri
+      - Stage entrance
+      - '3'
+stem:
+- type: paragraph
+  text: Which row is consistent with piggybacking or tailgating at this door?
+options:
+  A:
+  - type: paragraph
+    text: Row 1
+  B:
+  - type: paragraph
+    text: Row 2
+  C:
+  - type: paragraph
+    text: Row 3
+  D:
+  - type: paragraph
+    text: Row 4
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. Four seconds is within the normal range.
+  B: Defeated. Five seconds is at the top of the normal range, not beyond it.
+  C: Supported. Seventeen seconds is far longer than normal, which may mean someone followed the badge
+    holder in.
+  D: Defeated. Three seconds is within the normal range.
+misconception_tags:
+- boundary-value-flagged
+- short-open-flagged
+explanation:
+- type: paragraph
+  text: When staff unlock a restricted door with a badge and a sensor records how long it stays open,
+    piggybacking or tailgating can show up as an open time much longer than normal. Row 3 stays open 17
+    seconds against a normal 3 to 5.
+- type: paragraph
+  text: The other rows fall within the normal range. A long open time is a sign to check, for example
+    against camera footage; on its own it does not say whether a second person entered or how.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: extended-open-duration
+  evidence_kind: table-row
+  direction: forward
+scenario: study-crocusmere-door-log
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

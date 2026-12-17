@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-3-1-q03
+exam: drill-3-1
+number: 3
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.6
+- 3.1.C.4
+- 3.1.C.5
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: A scan finds that the management page of a Pinecross Library switch can be reached from the visitor
+    Wi-Fi. Which added fact would support rating this finding low rather than moderate or high?
+options:
+  A:
+  - type: paragraph
+    text: Exploiting it needs an unpublished flaw, and the switch serves one lobby display
+  B:
+  - type: paragraph
+    text: The page shows the switch's model and the devices on each of its ports
+  C:
+  - type: paragraph
+    text: The page accepts the factory default password and changes how staff traffic flows
+  D:
+  - type: paragraph
+    text: Hundreds of visitors join the Wi-Fi each day and can load the page
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supported. Hard to exploit and little damage if exploited is what makes a network weakness low risk.
+  B: Defeated. An exposure whose main payoff is information about systems is a moderate risk.
+  C: Defeated. Easy exploitation with significant impact makes the risk high.
+  D: Defeated. More people able to reach the page makes exploitation more likely, not less.
+misconception_tags:
+- information-exposure-rated-low
+- audience-size-confused
+explanation:
+- type: paragraph
+  text: A network weakness is low risk when exploiting it is hard and the likely damage is minimal. An
+    unpublished flaw is hard to use, and a switch that serves one lobby display offers little to damage.
+- type: paragraph
+  text: A page that reveals models and port lists mainly helps an adversary learn about the network, a
+    moderate risk. A default password that controls staff traffic is easy to exploit with significant
+    impact, a high risk. A larger audience raises the likelihood instead of lowering it.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: low-rating-conditions
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: study-pinecross-switch-page
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

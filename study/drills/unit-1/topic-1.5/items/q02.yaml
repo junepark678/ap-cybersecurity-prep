@@ -1,0 +1,88 @@
+schema_version: 1
+id: drill-1-5-q02
+exam: drill-1-5
+number: 2
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.3
+skill_category: 3
+skill: 3.A
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: table
+    caption: Overnight decisions from the library's AI triage tool
+    row_numbers: true
+    columns:
+    - Event
+    - Label
+    - Tool response
+    rows:
+    - - New sign-in for ksoto from an unrecognized device
+      - Likely harmful
+      - Message sent to the on-call analyst
+    - - Catalog search from desk-01
+      - Harmless
+      - No action
+    - - Fourteen failed sign-ins for mvale from 203.0.113.240
+      - Likely harmful
+      - Account mvale locked until staff check it
+    - - Large export of loans.csv by aflint
+      - Likely harmful
+      - Event added to the staff review list
+stem:
+- type: paragraph
+  text: For which event does the tool respond on its own with a corrective step, rather than passing the
+    event to people?
+options:
+  A:
+  - type: paragraph
+    text: The new sign-in for ksoto
+  B:
+  - type: paragraph
+    text: The catalog search from desk-01
+  C:
+  - type: paragraph
+    text: The failed sign-ins for mvale
+  D:
+  - type: paragraph
+    text: The large export by aflint
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. The tool alerts the on-call analyst; a person decides what to do.
+  B: Defeated. The event is labeled harmless and nothing is done.
+  C: Supported. The tool itself locks the account, a corrective step matched to the failed sign-ins.
+  D: Defeated. Adding the event to a review list passes it to people.
+misconception_tags:
+- alert-counted-as-action
+- harmless-label-confused
+explanation:
+- type: paragraph
+  text: On spotting probable malice, an AI tool can be set to alert security staff or to respond itself
+    with a corrective step. Locking the account after repeated failures is the tool acting on its own.
+- type: paragraph
+  text: The new sign-in and the large export are handed to people, by a message and by a review list.
+    The catalog search is labeled harmless, so no response follows.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: alert-versus-corrective-response
+  evidence_kind: alert-detail
+  direction: forward
+scenario: study-pinecross-ai-triage
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

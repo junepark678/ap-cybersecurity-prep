@@ -1,0 +1,76 @@
+schema_version: 1
+id: drill-1-4-q03
+exam: drill-1-4
+number: 3
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.B
+ek:
+- 1.4.B.1
+- 1.4.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Olav Renn and his sister agreed in person on a secret phrase of four unrelated words, to confirm
+    each other's identity on urgent calls. Neither has spoken it on a call, recorded it or posted it.
+    Last month Olav pasted the phrase into a chatbot that reuses what users type for continuous training,
+    to draft a reminder note. A caller who sounds exactly like his sister now asks him for money and gives
+    the phrase. What is the most likely way the caller learned it?
+options:
+  A:
+  - type: paragraph
+    text: The voice-cloning tool rebuilt it from recordings of his sister
+  B:
+  - type: paragraph
+    text: The caller guessed it from a list of common passwords
+  C:
+  - type: paragraph
+    text: The caller found it in his sister's public social media posts
+  D:
+  - type: paragraph
+    text: It was pulled from a chatbot that trains on what users type
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Guessing is possible in principle, but a phrase of four unrelated words is not a common password,
+    while the chatbot gives a documented route to the exact phrase.
+option_evidence:
+  A: Defeated. The phrase was never spoken on a call or recorded, so no recording holds it.
+  B: Defeated. Four unrelated words chosen in person are unlikely to be on a common-password list.
+  C: Defeated. The stem says the phrase was never posted.
+  D: Supported. Olav entered the phrase into a chatbot that reuses input for training, so an adversary
+    could later draw it out.
+misconception_tags:
+- voice-clone-overreach
+- public-post-assumed
+explanation:
+- type: paragraph
+  text: A secret phrase confirms identity only while the two people are the only ones who know it. Some
+    chatbots feed what users type back into training, so an adversary may later coax it out. Typing the
+    phrase into such a tool is the one route the stem leaves open.
+- type: paragraph
+  text: Voice cloning copies how someone sounds, not words they never said aloud. The phrase was never
+    posted, and four unrelated words are a poor match for a common-password list. Olav and his sister
+    should agree on a new phrase in person and keep it out of AI tools.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: leaked-secret-phrase-path
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: study-opalstream-secret-phrase
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

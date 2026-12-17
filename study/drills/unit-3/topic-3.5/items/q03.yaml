@@ -1,0 +1,89 @@
+schema_version: 1
+id: drill-3-5-q03
+exam: drill-3-5
+number: 3
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek:
+- 3.5.A.2
+- 3.5.A.3
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Events on the Thimblerock Press network (NIDS is the network intrusion detection system)
+    columns:
+    - Time
+    - Source
+    - Event
+    rows:
+    - - 01:12:04
+      - NIDS
+      - Alert on a flood of requests to press-node from 203.0.113.210
+    - - 01:12:04 to 01:40:00
+      - press-node
+      - Order page slow or unreachable
+    - - 01:40:00
+      - Analyst
+      - Blocks 203.0.113.210 by hand; the order page recovers
+stem:
+- type: paragraph
+  text: The alert was raised within seconds, yet the order page stayed down until the analyst acted. Which
+    change would most directly have shortened the outage?
+options:
+  A:
+  - type: paragraph
+    text: Add a SIEM to correlate the alert with the firewall logs
+  B:
+  - type: paragraph
+    text: Replace the NIDS with a NIPS that can block the source
+  C:
+  - type: paragraph
+    text: Add a second NIDS so that two alerts are raised
+  D:
+  - type: paragraph
+    text: Lower the NIDS alert threshold so it alerts sooner
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A SIEM adds evidence from other sources, but it also ends in an alert for an analyst to investigate,
+    so the response would still wait for a person.
+option_evidence:
+  A: Defeated here. A SIEM finds combinations of events and raises alerts; an analyst still has to act.
+  B: Supported. A NIPS can halt the attack itself, for example by blocking the source address.
+  C: Defeated. A second NIDS also only alerts, and the first alert already came promptly.
+  D: Defeated. The alert was already raised at the start; the delay was in the response.
+misconception_tags:
+- correlation-as-response
+- earlier-alert-fix
+explanation:
+- type: paragraph
+  text: 'A NIDS only reports: it raises an alert and takes no countermeasure. A network intrusion prevention
+    system (NIPS) does the same analysis but can act, for example by blocking an IP address, so it could
+    have stopped the flood when it was detected.'
+- type: paragraph
+  text: The delay came between the alert and the response. More alerts, earlier alerts or correlation
+    by a SIEM still leave the blocking to a person.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: sensor-to-blocker-upgrade
+  evidence_kind: alert-detail
+  direction: remedy
+scenario: study-thimblerock-order-outage
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

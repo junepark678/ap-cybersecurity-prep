@@ -1,0 +1,69 @@
+schema_version: 1
+id: drill-3-1-q01
+exam: drill-3-1
+number: 1
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.A
+ek:
+- 3.1.A.4
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An adversary sends many ICMP requests to the Kitewater College network's broadcast address, each
+    stamped with the college web server's address as the sender. The devices that receive them all reply
+    to the web server, and the replies crowd out ordinary requests. Which category of attack is this?
+options:
+  A:
+  - type: paragraph
+    text: Credential harvesting
+  B:
+  - type: paragraph
+    text: Denial of service
+  C:
+  - type: paragraph
+    text: Eavesdropping
+  D:
+  - type: paragraph
+    text: On-path attack
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. No counterfeit login page collects anyone's credentials.
+  B: Supported. This is a smurf attack, which floods the victim with replies so authorized users cannot
+    reach it.
+  C: Defeated. Nothing is captured or recorded; the replies are aimed at the victim.
+  D: Defeated. The adversary does not sit between two parties relaying their traffic.
+misconception_tags:
+- broadcast-read-as-sniffing
+- redirection-confused
+explanation:
+- type: paragraph
+  text: 'This is a smurf attack: ICMP requests sent to the broadcast address with the victim''s address
+    as the sender make every device reply to the victim. The flood of replies makes the web server unavailable,
+    so it is a denial of service attack.'
+- type: paragraph
+  text: Eavesdropping captures traffic, an on-path attack places the adversary between two parties, and
+    credential harvesting relies on a counterfeit login site. None of these describes a flood of replies.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: smurf-category-label
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: study-kitewater-broadcast-flood
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

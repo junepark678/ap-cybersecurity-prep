@@ -1,0 +1,83 @@
+schema_version: 1
+id: drill-1-3-q01
+exam: drill-1-3
+number: 1
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.B
+ek:
+- 1.3.B.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Wireless networks listed on Olav Renn's phone at the racing boathouse
+    columns:
+    - Network name
+    - Security
+    - Signal
+    rows:
+    - - Opalstream Club
+      - WPA3
+      - Strong
+    - - Opalstream Club Free
+      - Open
+      - Very strong
+stem:
+- type: paragraph
+  text: The club runs one access point, and its network name is Opalstream Club. After members joined
+    the second network in the list, the club found that their traffic had been captured. Which attack
+    does the second network represent?
+options:
+  A:
+  - type: paragraph
+    text: Evil twin
+  B:
+  - type: paragraph
+    text: Jamming
+  C:
+  - type: paragraph
+    text: Shoulder surfing
+  D:
+  - type: paragraph
+    text: War driving
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Supported. A rogue access point with a name close to the real one lets its operator capture the traffic
+    of anyone who joins.
+  B: Defeated. Jamming blocks traffic with interference; members here connected and sent traffic.
+  C: Defeated. Shoulder surfing is watching someone's screen or keystrokes, not running a network.
+  D: Defeated. War driving scouts for beacons; it does not offer a network for people to join.
+misconception_tags:
+- rogue-ap-misnamed
+- scouting-confused-with-capture
+explanation:
+- type: paragraph
+  text: An evil twin is a rogue wireless access point whose name matches or closely resembles a real one.
+    Members who join it by mistake send their traffic through the adversary, who can capture it.
+- type: paragraph
+  text: Jamming denies service with interference, war driving only searches for wireless beacons, and
+    shoulder surfing is watching a person. None of them offers a network for members to join.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: lookalike-network-capture
+  evidence_kind: table-row
+  direction: forward
+scenario: study-opalstream-boathouse-wifi
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

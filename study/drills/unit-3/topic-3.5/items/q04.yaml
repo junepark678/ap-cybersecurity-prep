@@ -1,0 +1,104 @@
+schema_version: 1
+id: drill-3-5-q04
+exam: drill-3-5
+number: 4
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.7
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Firewall log from pine-edge, Pinecross Library
+    rows:
+    - n: 1
+      text: 'Mar  9 21:40:02 pine-edge kernel: [UFW ALLOW] IN=eth0 OUT= SRC=203.0.113.201 DST=10.42.10.5
+        PROTO=TCP PORT=443'
+    - n: 2
+      text: 'Mar  9 21:40:05 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.230 DST=10.42.10.5
+        PROTO=TCP PORT=21'
+    - n: 3
+      text: 'Mar  9 21:40:05 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.230 DST=10.42.10.5
+        PROTO=TCP PORT=22'
+    - n: 4
+      text: 'Mar  9 21:40:06 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.230 DST=10.42.10.5
+        PROTO=TCP PORT=23'
+    - n: 5
+      text: 'Mar  9 21:40:06 pine-edge kernel: [UFW ALLOW] IN=eth0 OUT= SRC=203.0.113.201 DST=10.42.10.5
+        PROTO=TCP PORT=443'
+    - n: 6
+      text: 'Mar  9 21:40:07 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.230 DST=10.42.10.5
+        PROTO=TCP PORT=25'
+    - n: 7
+      text: 'Mar  9 21:40:07 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.245 DST=10.42.10.5
+        PROTO=TCP PORT=8080'
+    - n: 8
+      text: 'Mar  9 21:40:08 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.230 DST=10.42.10.5
+        PROTO=TCP PORT=110'
+    - n: 9
+      text: 'Mar  9 21:40:09 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.245 DST=10.42.10.5
+        PROTO=TCP PORT=8080'
+    - n: 10
+      text: 'Mar  9 21:40:09 pine-edge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.230 DST=10.42.10.5
+        PROTO=TCP PORT=139'
+stem:
+- type: paragraph
+  text:
+  - 'Using the rows marked '
+  - code: UFW BLOCK
+  - ', which source address shows an unapproved scan of the library''s server?'
+options:
+  A:
+  - type: paragraph
+    text: 10.42.10.5
+  B:
+  - type: paragraph
+    text: 203.0.113.201
+  C:
+  - type: paragraph
+    text: 203.0.113.230
+  D:
+  - type: paragraph
+    text: 203.0.113.245
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Defeated. This is the destination being probed, not a source.
+  B: Defeated. Its rows are allowed requests to port 443, ordinary web traffic.
+  C: Supported. It has the most blocked rows, each to a different port, in quick succession.
+  D: Defeated. It tries one port twice; that is not a sweep across ports.
+misconception_tags:
+- destination-read-as-source
+- repeated-port-read-as-scan
+explanation:
+- type: paragraph
+  text: Network indicators of compromise show up in source and destination addresses, ports and protocols,
+    and a network scan nobody approved is one of them. 203.0.113.230 tries ports 21, 22, 23, 25, 110 and
+    139 on the same server within a few seconds.
+- type: paragraph
+  text: 203.0.113.245 repeats one port, 203.0.113.201 makes allowed web requests, and 10.42.10.5 is the
+    server receiving the traffic.
+difficulty: medium
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: port-sweep-source
+  evidence_kind: log-line
+  direction: forward
+scenario: study-pinecross-edge-scan
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.top-source
+bank: drill
+review_note: application
