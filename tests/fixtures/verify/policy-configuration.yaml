@@ -1,0 +1,34 @@
+id: synthetic-policy-q02
+number: 2
+stimulus:
+  blocks:
+    - type: table
+      caption: Cedar Hall local password settings
+      columns: [Setting, Current value]
+      rows:
+        - [Optional character types, Symbols and digits]
+        - [Minimum length, 11 characters]
+        - [Required character types, Uppercase and lowercase letters]
+    - type: paragraph
+      text: >-
+        The new policy raises the minimum by three characters and requires at least one
+        character from each letter case and at least one symbol. Staff may still omit digits.
+stem:
+  - type: paragraph
+    text: >-
+      Which configuration best implements the new policy without rejecting passwords it permits?
+options:
+  A:
+    - type: paragraph
+      text: Set a minimum of 14 with both letter cases and a digit.
+  B:
+    - type: paragraph
+      text: Set a minimum of 14 with both letter cases, a digit and a symbol.
+  C:
+    - type: paragraph
+      text: Set a minimum of 15 with both letter cases and a symbol.
+  D:
+    - type: paragraph
+      text: Set a minimum of 14 with a symbol and both letter cases.
+key: D
+verification: {kind: computed, hook: policy.password-configuration}
