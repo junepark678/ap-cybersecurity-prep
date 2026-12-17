@@ -412,3 +412,37 @@ It warns, without failing, when an item's longest option has more than 1.8 times
 | `registry/course-phrases.txt` | course vocabulary containing a denylisted word, blanked out before the denylist is applied |
 
 One entry per line; blank lines and `#` comments are ignored; a missing file fails the gate.
+
+## Review ledger
+
+Owned by milestone A0 (issue 12). `reviews/<exam>/ledger.yaml` records the council's review rounds; `reviews/batch/ledger.yaml` records the batch diversity rounds. Both are strict YAML (repeated keys are errors) validated by `review-ledger.schema.json` and `review-batch-ledger.schema.json`, then by the rules below. Nothing under `reviews/` feeds any content hash: hashes come only from the records in `exams/<exam>/`.
+
+**Exam ledger.** `exam` (must equal the directory name) and `rounds`, in chronological order. A round has:
+
+| Field | Meaning |
+| --- | --- |
+| `stage` | `astra`, `opus` or `fable`. Every exam and the batch go through all three, in that order. |
+| `reviewer_model`, `date` | Reviewer model id and a `YYYY-MM-DD` date; dates never decrease down the file. |
+| `exam_hash` | The `exam_hash` of the build that was reviewed. |
+| `scores` | Integers 0 to 100 for criteria `1` to `9` and `overall`. A criterion that is `null` or absent is unset, which is not the same as 0: both prevent clearance, but a 0 is a recorded failing score. |
+| `covered_items` | One row per item the reviewer solved: item `id`, the `hash` solved, and `full_solve`. The free-response section is the scope entry `frq`, hashed by `frq_hash`. |
+| `findings` | `id` and `status` (`open`, `fixed`, `disputed`, `withdrawn`), optionally `item`, `criterion` and `summary`. |
+| `report` | A repository-relative path to the written report; the file must exist. |
+| `pages` | Optional. The build's `pages.json` rows (`document`, `page`, `sha256`) as they were when reviewed. |
+
+Rules, all enforced by `apcy council check` (structure and cross-round rules) or `apcy council status` (rules that need the build):
+
+- A round with any of criteria `1`, `2`, `3`, `4` or `6` at 100 needs `covered_items` that is not empty and has `full_solve: true` on every row (schema check). A round with incomplete coverage can still record findings and the whole-exam criteria.
+- Coverage accumulates per stage: the latest row for an item decides, and it counts only while its `hash` equals the item's current hash and `full_solve` is true. A round that names the current `exam_hash` and scores 100 on one of those criteria while some current item still lacks a full solve is an error, whichever rows it lists. Rows of such a round must also match the build's item hashes.
+- A stage reviews only after the stage before it approved the same `exam_hash` (every score 100, no open or disputed finding) in an earlier round. Batch rounds follow the same order over the same set of exams.
+- Findings are carried: every open or disputed finding of a stage must be restated, with its new status, in each later round of that stage, and a finding id belongs to the stage that first recorded it. A later round cannot make an unresolved finding disappear.
+- Item hashes are compared exactly: lowercase 64-digit SHA-256 only.
+
+**Commands.** All take `--root <repository>` (default `.`), read `build/<exam>/hashes.json` as `apcy compile` writes it (the exam hash must follow from its parts, and must match a recompile when `exams/<exam>` or `exams/fixtures/<exam>` exists, so a stale build is refused) and read `build/<exam>/pdf/pages.json` when it exists.
+
+- `apcy council check` validates every ledger under `reviews/`; `make check` runs it. With no ledger present it passes.
+- `apcy council status <exam>` prints, per stage, the items lacking a full solve at their current hash (`missing_items`), whether the exam hash changed (`whole_exam_due`, with criteria `5`, `7`, `8` and `9` due), unresolved findings, unset scores and scores below 100, and `cleared`. An exam is cleared when all three stages have a latest round on the current `exam_hash` with every score 100, no missing item and no open or disputed finding. With no ledger nothing is cleared and every item is missing.
+- `apcy council next <exam>` names the first stage that is not satisfied and its scope: `full` when the stage has no round, otherwise `changed`: the missing items, the criteria to re-score (items: 1 to 4 and 6; exam changed: 5, 7, 8 and 9; plus any criterion not yet at 100) and the pages for criterion 8. The pages are those whose `sha256` differs between the stage's latest round and the current build, with the removed ones listed separately. When either `pages.json` is absent (the round has no `pages`, or the build has no `pdf/pages.json`) the scope is `all` pages.
+- `apcy council bundle <exam> --stage <stage> [--output <dir>]` writes, by default under `build/review-bundle/<exam>/<stage>`, the booklets (`section-i.pdf`, `section-ii.pdf`, `answer-sheet.pdf`), a `sealed/` folder (`answer-key.pdf`, `explanations.pdf`, `scoring-guidelines.pdf`, `score-worksheet.pdf`) and a `solve-table.yaml` with a blank row (`id`, `hash`, `answer`, `full_solve`) per scope entry at its current hash. Only those named PDFs are copied. `section-i`, `section-ii`, `answer-key`, `explanations` and `scoring-guidelines` are required; the others are copied when present. It needs no ledger. The output must be under `build/` or outside the repository; an existing directory is replaced only when it holds an earlier bundle (`bundle.json`), and the new bundle is staged first so a failure leaves the old one intact.
+
+**Batch ledger.** `rounds` with `stage`, `reviewer_model`, `date`, `exams` (at least two rows of `exam` and `exam_hash`), `scores` (`diversity` and `overall`, unset when `null` or absent), `findings` and `report`. An exam can appear only once in a round and two exams cannot share an exam hash, so one exam is never counted twice. Stage order, carried findings and chronology are the same as for exams.

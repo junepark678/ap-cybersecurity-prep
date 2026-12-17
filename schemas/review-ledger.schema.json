@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Council review ledger of one exam",
+  "description": "reviews/<exam>/ledger.yaml. Structure only; the rules that need other rounds, the build or the file system (stage order, carried findings, item hashes, report files) are checked by `apcy council check` and `apcy council status`.",
+  "type": "object",
+  "required": ["exam", "rounds"],
+  "additionalProperties": false,
+  "properties": {
+    "exam": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
+    "rounds": { "type": "array", "items": { "$ref": "#/$defs/round" } }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "finding": {
+      "type": "object",
+      "required": ["id", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["open", "fixed", "disputed", "withdrawn"] },
+        "item": { "type": "string", "minLength": 1 },
+        "criterion": { "enum": ["1", "2", "3", "4", "5", "6", "7", "8", "9"] },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["document", "page", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "document": { "type": "string", "minLength": 1 },
+        "page": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "round": {
+      "type": "object",
+      "required": ["stage", "reviewer_model", "date", "exam_hash", "scores", "covered_items", "findings", "report"],
+      "additionalProperties": false,
+      "properties": {
+        "stage": { "enum": ["astra", "opus", "fable"] },
+        "reviewer_model": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "exam_hash": { "$ref": "#/$defs/hash" },
+        "scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "1": { "$ref": "#/$defs/score" },
+            "2": { "$ref": "#/$defs/score" },
+            "3": { "$ref": "#/$defs/score" },
+            "4": { "$ref": "#/$defs/score" },
+            "5": { "$ref": "#/$defs/score" },
+            "6": { "$ref": "#/$defs/score" },
+            "7": { "$ref": "#/$defs/score" },
+            "8": { "$ref": "#/$defs/score" },
+            "9": { "$ref": "#/$defs/score" },
+            "overall": { "$ref": "#/$defs/score" }
+          }
+        },
+        "covered_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "hash", "full_solve"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "hash": { "$ref": "#/$defs/hash" },
+              "full_solve": { "type": "boolean" }
+            }
+          }
+        },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "report": { "type": "string", "minLength": 1 },
+        "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } }
+      },
+      "allOf": [
+        {
+          "description": "A round whose coverage is incomplete may record findings but cannot score 100 on criteria 1-4 or 6.",
+          "if": {
+            "required": ["scores"],
+            "properties": {
+              "scores": {
+                "anyOf": [
+                  { "required": ["1"], "properties": { "1": { "const": 100 } } },
+                  { "required": ["2"], "properties": { "2": { "const": 100 } } },
+                  { "required": ["3"], "properties": { "3": { "const": 100 } } },
+                  { "required": ["4"], "properties": { "4": { "const": 100 } } },
+                  { "required": ["6"], "properties": { "6": { "const": 100 } } }
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "covered_items": {
+                "minItems": 1,
+                "items": { "properties": { "full_solve": { "const": true } } }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
