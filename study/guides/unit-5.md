@@ -149,35 +149,38 @@ listing protected witnesses could change the rating dramatically.
 
 **Key terms**
 
-- **Confidentiality** limits who learns information. **Integrity** preserves
-  authorized content. **Availability** keeps information usable when needed.
+- **Confidentiality** limits access to approved people, systems and processes.
+  **Integrity** keeps information accurate and trustworthy. **Availability**
+  lets authorized users get information or service when needed.
 - **Encryption at rest** protects stored bytes with a key. **Access control**
   determines which actions a requester may perform.
 - An **administrator** can manage the system. A **standard user** works
   within ordinary assigned rights.
 - An **application** is executable software for a task. **Input validation**
-  checks whether a submitted value fits its field. **Injection** lets supplied
-  data influence instructions.
-- **Structured query language (SQL)** expresses database operations.
-  **SQL injection** changes such an operation through input.
+  tests a value against its requirements. **Injection** lets supplied data
+  influence instructions.
+- **Structured query language (SQL)** expresses database operations. **SQL
+  injection** changes database instructions through input.
 - **Hypertext markup language (HTML)** describes page elements.
   **JavaScript** provides programmable behavior in the page.
-- **XSS** runs unwanted script in a visitor's page. **Reflected XSS**
+- **XSS** lets unwanted script run in a visitor's browser. **Reflected XSS**
   (**Type I**) returns link input immediately. **Stored XSS** (**Type II**)
   delivers saved input to later viewers.
-- A **buffer** holds data temporarily. A **buffer overflow** writes past its
-  allocated space.
+- A **buffer** holds data temporarily. A **buffer overflow** writes beyond a
+  memory boundary.
 - **Hypertext transfer protocol (HTTP)** sets rules for web requests and
   responses. **HTTP GET** requests a resource.
-- **Directory traversal** escapes an intended file area. `/var/www/images/`
-  is the permitted image folder in the trace. `../../../etc/passwd` is the
-  recorded relative path that climbed three levels to the **root directory**,
-  the top of the tree, before naming an account file.
-- **High risk** fits highly likely exposure of very sensitive data with
-  serious consequences. **Moderate risk** can arise when weak encryption
-  or lax permissions expose sensitive data to more limited harm.
-  **Low risk** typically involves less sensitive data and little expected
-  harm even with short keys or loose access rules.
+- **Directory traversal** lets a file request escape its permitted area.
+  `/var/www/images/` is the permitted image folder in the trace.
+  `../../../etc/passwd` is the recorded relative path that climbed three
+  levels to the **root directory**, the top of the tree, before naming an
+  account file.
+- Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it fits highly likely exposure of very sensitive data with
+  serious consequences. Use **moderate risk** for meaningful but constrained
+  exposure or harm. It can arise here when weak encryption or lax permissions
+  expose sensitive data to more limited harm. Use **low risk** where little
+  harm is likely. Here it typically involves less sensitive data and little
+  expected harm even with short keys or loose access rules.
 
 **Check yourself**
 
@@ -426,7 +429,7 @@ subtracts one from each of the first two digits.
 **Key terms**
 
 - **Compliance** means meeting applicable obligations. **Data classification**
-  assigns a handling category. **Data labeling** marks the record with it.
+  assigns a handling category. **Data labeling** marks a record with its handling category.
 - **Data at rest** sit in storage. **Data in transit** travel between
   endpoints. **Data in use** are being examined or processed.
 - **Personally identifiable information (PII)** can single out a person.
@@ -447,19 +450,21 @@ subtracts one from each of the first two digits.
 - A **role** collects job rights. **Role-based access control (RBAC)** grants
   rights by assignment. **Rule-based access control (RuBAC)** checks conditions
   on a request.
-- **Discretionary access control (DAC)** lets the owner choose grants.
-  An **administrator** with overriding authority is a **super user**.
+- **Discretionary access control (DAC)** lets the owner choose grants. An
+  **administrator** can manage the system. An administrator with overriding
+  authority is a **super user**.
 - **Mandatory access control (MAC)** enforces assigned levels. **Subject level**
   ranks the requester and **object level** ranks the resource.
 - **Bell-LaPadula** limits information flow for confidentiality. Its **simple security property**
   bars reading up. Its **star property**, also called the `* (Star) Security Property`,
   bars writing down. **WURD** recalls the permitted directions, **write up, read down**.
 - **Least privilege** limits authority to what the work requires.
-- The **owner** is the account holding the file. The **group** is its
-  associated set of users. **Others** are outside those two classes.
+- The **owner** is the account holding the file. The **group** is the set
+  of users associated with a file for permission checks. **Others** are
+  users who neither own the file nor belong to its group.
 - **rwx** gives the position order. **r = read** contents, **w = write**
-  changes, **x = execute** a program. An **ACL** is an access control list
-  that can record additional grants.
+  changes, **x = execute** a program. An **access control list (ACL)** specifies which actions are permitted or denied for a resource or network connection. It
+  can record additional grants.
 - **chmod** changes permissions. The **numeric method** sets bit totals per
   class. **Symbolic mode** adds or removes specified rights.
 
@@ -645,21 +650,19 @@ question of unauthorized modification to a separate integrity check.
 **Key terms**
 
 - **Plaintext** is the original usable data. **Ciphertext** is the protected
-  result. **Encryption** produces that result and **decryption** restores
-  the original.
-- An **encryption algorithm** gives the procedure. A **key** is the value
-  that directs it. The **keyspace** contains the possible keys at the
+  result. **Encryption** turns plaintext into ciphertext and **decryption** restores the plaintext.
+- An **encryption algorithm** gives the procedure. A **key** is a value that controls how a cryptographic algorithm transforms data. The **keyspace** contains the possible keys at the
   chosen size.
-- **Symmetric encryption** shares one secret between the two operations.
-  **Asymmetric encryption** uses a related pair.
+- **Symmetric encryption** uses the same secret key to encrypt and decrypt.
+  **Asymmetric encryption** uses a related key pair.
 - A **block cipher** transforms fixed-width groups. A **stream cipher**
   processes a succession of small units.
 - The **Advanced Encryption Standard (AES)** is a symmetric cipher with
   a 128-bit **block size**, the data width per block. **Key length** counts
   the bits in the key.
-- **OpenSSL** provides cryptographic commands. **AES Crypt** is a file
-  encryption application. **AES-128-CBC** specifies AES with a 128-bit
-  key and the CBC mode of operation.
+- **OpenSSL** is a command-line cryptography toolkit. **AES Crypt** is a file
+  encryption application. **AES-128-CBC** specifies AES with a 128-bit key and
+  the CBC mode of operation.
 
 **Check yourself**
 
@@ -844,12 +847,13 @@ the private key across the line, revisit who needs to open the message.
 - **Asymmetric encryption** uses a related **key pair**. In **public-key encryption**
   for confidentiality, a sender uses the recipient's shareable **public key**.
   The recipient recovers the data with the secret **private key**.
-- **Key length** is measured in bits. **Keyspace** is the set of possible
-  values. **Brute force** tries candidate values exhaustively.
-  `2^(n-1) expected guesses` is the course estimate for reaching a uniformly
-  placed secret about halfway through a list of `2^n` possibilities.
-- **AES** uses a symmetric key. **RSA** and **ECC** (elliptic curve
-  cryptography) are families using paired keys.
+- **Key length** counts the bits in the key. The **keyspace** contains the
+  possible keys at the chosen size. **Brute force** tries candidate values
+  exhaustively. `2^(n-1) expected guesses` is the course estimate for reaching
+  a uniformly placed secret about halfway through a list of `2^n`
+  possibilities.
+- The **Advanced Encryption Standard (AES)** is a symmetric cipher with a 128-bit block size, the data width per block. AES uses a shared secret key. **RSA** and **ECC** (elliptic curve cryptography)
+  are families using paired keys.
 - A **digital signature** provides evidence about the signer and integrity
   of signed data. A **digital certificate** connects a key with an identity.
 - **OpenSSL** is a command-line cryptography toolkit. **RSA Encryption Tool**
@@ -1011,9 +1015,9 @@ access, the database can return readable results to its queries.
 - **Input validation** tests a value against its requirements.
   **Input sanitization** cleans a value for use. Rejection returns it for
   correction instead.
-- **SQL injection** lets data interfere with database instructions.
-  **XSS** lets unwanted script run in a visitor's browser. **Directory traversal**
-  lets a file request escape its permitted area.
+- **SQL injection** changes database instructions through input. **XSS** lets
+  unwanted script run in a visitor's browser. **Directory traversal** lets a
+  file request escape its permitted area.
 
 **Check yourself**
 
@@ -1219,29 +1223,30 @@ clue, possible mechanism, observed result and next evidence needed.
 
 - **Accounting** traces activity to accounts and times. An **audit log**
   is the recorded history. A **honeypot** is a monitored decoy.
-- A **hash** is a content digest. **Integrity** concerns authorized change.
-  **File integrity** concerns whether a file remains as intended.
-- **Data loss prevention (DLP)** monitors and can restrict sensitive data
-  use and movement. **Criticality** measures dependence on an asset.
-  **Sensitivity** reflects harm from exposure. **Data classification**
-  groups records by their protection needs.
-- **Automated log analysis** uses software to recognize events.
-  **Real-time detection** flags activity as it happens. **Retrospective analysis**
-  examines past evidence. A **false negative** is a missed incident.
+- A **hash** is a content digest. **Integrity** keeps information accurate and
+  trustworthy. **File integrity** concerns whether a file remains as intended.
+- **Data loss prevention (DLP)** monitors and can restrict sensitive data use
+  and movement. **Criticality** measures dependence on an asset.
+  **Sensitivity** concerns harm from exposure. **Data classification** assigns
+  a handling category.
+- **Automated log analysis** uses software to recognize events. **Real-time
+  detection** flags activity as it happens. **Retrospective analysis**
+  examines past evidence. A **false negative** misses an actual threat.
 - **SHA-256** yields a fixed 256-bit digest. **PowerShell**, **Bash** and
   **Zsh** are command shells in which a suitable hashing tool can run.
-- **SQL injection** changes database instructions through input. A
-  **single quote** or **double quote** may delimit text. In `OR 1=1`,
-  the equality is always true if the database evaluates it as a condition.
-  `--` can mark a comment in SQL.
-  These are review clues when unexpected in a data field.
+- **SQL injection** changes database instructions through input. A **single
+  quote** (`'`) or **double quote** (`"`) may bound text. In `OR 1=1`, the
+  equality is always true if the database evaluates it as a condition. `--`
+  can mark a comment in SQL. These are review clues when unexpected in a data
+  field.
 - **Capitalized SQL keywords** are visual cues to investigate. `WHERE`
   introduces a filter, `IN` can test membership and `FROM` identifies
   a data source in a query.
-- **XSS** involves unwanted browser script. `<script>` begins a script
-  element. A **buffer overflow** writes beyond a memory boundary.
-- **HTTP GET** requests a resource. `../` indicates a parent directory,
-  a possible sign of **directory traversal** beyond the allowed location.
+- **XSS** lets unwanted script run in a visitor's browser. `<script>` begins a
+  script element. A **buffer overflow** writes beyond a memory boundary.
+- **HTTP GET** requests a resource. `../` indicates a parent directory, a
+  possible sign of directory traversal beyond the allowed location.
+  **Directory traversal** lets a file request escape its permitted area.
 
 **Check yourself**
 
