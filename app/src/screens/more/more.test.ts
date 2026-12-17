@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -19,7 +19,10 @@ describe('the licence notices Help shows (ADR 0002 section 13)', () => {
   function runtimePackages(): Map<string, string> {
     const found = new Map<string, string>();
     const visit = (name: string, from: string) => {
-      const file = createRequire(from).resolve(`${name}/package.json`);
+      const roots = [resolve(app, 'node_modules'), ...(createRequire(from).resolve.paths(name) ?? [])];
+      const path = roots.map(root => resolve(root, name, 'package.json')).find(file => existsSync(file));
+      if (!path) throw new Error('Missing runtime dependency ' + name);
+      const file = realpathSync(path);
       const metadata = readJson(file);
       if (found.has(metadata.name)) return;
       found.set(metadata.name, metadata.license);

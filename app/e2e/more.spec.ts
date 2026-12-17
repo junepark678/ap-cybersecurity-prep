@@ -157,10 +157,13 @@ test.describe('the More menu (#86)', () => {
       await chooseFromMenu(page, label);
       const body = u.dialog.locator('.Dialog__body');
       await expect(body).toBeFocused();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await expect(body).toBeFocused();
       await page.keyboard.press('End');
       await checkRequirement('DEC-10', async () => {
         await expect(body).toHaveCSS('outline-width', '3px');
-        await expect(body).toHaveAccessibleName(label);
+        await expect(body).toHaveAccessibleName(label === text.moreHelp ? text.helpTitle : text.shortcutsTitle);
       });
       await checkRequirement('DEC-17', async () => {
         await expect.poll(() => body.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
