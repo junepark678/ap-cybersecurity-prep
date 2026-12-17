@@ -1,28 +1,104 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/registry.schema.json",
   "title": "Scenario registry",
+  "description": "Fictional scenario artifacts per namespace. Every namespace lists every category; a category may be empty.",
   "type": "object",
-  "required": ["namespaces"],
+  "required": [
+    "namespaces"
+  ],
   "additionalProperties": false,
   "properties": {
     "namespaces": {
       "type": "object",
-      "required": ["exam-1", "exam-2", "exam-3", "exam-4", "exam-5", "study", "fixtures"],
-      "additionalProperties": {"$ref": "#/$defs/namespace"}
+      "required": [
+        "exam-1",
+        "exam-2",
+        "exam-3",
+        "exam-4",
+        "exam-5",
+        "study",
+        "fixtures"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "exam-1": {
+          "$ref": "#/$defs/namespace"
+        },
+        "exam-2": {
+          "$ref": "#/$defs/namespace"
+        },
+        "exam-3": {
+          "$ref": "#/$defs/namespace"
+        },
+        "exam-4": {
+          "$ref": "#/$defs/namespace"
+        },
+        "exam-5": {
+          "$ref": "#/$defs/namespace"
+        },
+        "study": {
+          "$ref": "#/$defs/namespace"
+        },
+        "fixtures": {
+          "$ref": "#/$defs/namespace"
+        }
+      }
     }
   },
   "$defs": {
     "namespace": {
       "type": "object",
+      "required": [
+        "organizations",
+        "sectors",
+        "settings",
+        "people",
+        "usernames",
+        "hostnames",
+        "domains",
+        "address_blocks",
+        "file_names"
+      ],
       "additionalProperties": false,
       "properties": {
-        "organizations": {"$ref": "#/$defs/list"}, "sectors": {"$ref": "#/$defs/list"},
-        "settings": {"$ref": "#/$defs/list"}, "people": {"$ref": "#/$defs/list"},
-        "usernames": {"$ref": "#/$defs/list"}, "hostnames": {"$ref": "#/$defs/list"},
-        "domains": {"$ref": "#/$defs/list"}, "address_blocks": {"$ref": "#/$defs/list"},
-        "file_names": {"$ref": "#/$defs/list"}
+        "organizations": {
+          "$ref": "#/$defs/list"
+        },
+        "sectors": {
+          "$ref": "#/$defs/list"
+        },
+        "settings": {
+          "$ref": "#/$defs/list"
+        },
+        "people": {
+          "$ref": "#/$defs/list"
+        },
+        "usernames": {
+          "$ref": "#/$defs/list"
+        },
+        "hostnames": {
+          "$ref": "#/$defs/list"
+        },
+        "domains": {
+          "$ref": "#/$defs/list"
+        },
+        "address_blocks": {
+          "$ref": "#/$defs/list"
+        },
+        "file_names": {
+          "$ref": "#/$defs/list"
+        }
       }
     },
-    "list": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+    "list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S(?:.*\\S)?$"
+      },
+      "uniqueItems": true
+    }
   }
 }

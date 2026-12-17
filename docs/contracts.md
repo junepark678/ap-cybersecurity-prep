@@ -269,16 +269,60 @@ The unit files under `specs/framework/` are written in the dirty room and valida
 
 ## Scenario registry and content lint
 
-`schemas/registry.schema.json` defines `namespaces`, with separate entries for `exam-1` through
-`exam-5`, `study` and `fixtures`. Each namespace may list `organizations`, `sectors`, `settings`,
-`people`, `usernames`, `hostnames`, `domains`, `address_blocks` and `file_names`. Values are unique
-within a category and an artifact value may belong to only one namespace. The checked-in
-`registry/scenarios.yaml` is a deliberately minimal fixture; all categories may be empty. Run
-`apcy registry check` to verify artifact ownership.
+Three gates read the exam content under `exams/`: `apcy registry check`, `apcy lint safety` and `apcy lint style`. All three are listed in `registry/gates.txt`, so `make check` runs them.
 
-`apcy lint safety` accepts IPv4 addresses only in `10.0.0.0/8`, `172.16.0.0/12`,
-`192.168.0.0/16`, `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `127.0.0.0/8`, and IPv6
-`2001:db8::/32`. Domains must be under `.example`, `.test`, `.invalid`, `.localhost`, `example.com`,
-`example.net` or `example.org`. Organization names in `registry/real-orgs-denylist.txt` are rejected.
-`apcy lint style` checks option wording, key length balance, text encoding and production words in
-explanations.
+### What they read
+
+Items, stimuli, FRQs and manifests, every fixture exam included. Only the text a reader sees is read, following the block contract above: a paragraph is one text with its inline runs concatenated (`["None of the ", {"em": "above"}]` reads `None of the above`), a list entry is one text, a `code` block is literal text, a `log` shows its rows but not their numbers, a `table` shows its cells, a `figure` shows its caption (its alt text is read aloud, so it is scanned but not counted as visible), and a `message` or `excerpt` shows its headers or title and then its body. Block types, field names, ids and tags are metadata and are never scanned. Text is compared after Unicode compatibility normalization (full-width letters fold to ASCII) with invisible format characters removed.
+
+### Registry
+
+`schemas/registry.schema.json` defines `namespaces`: one entry for each of `exam-1`, `exam-2`, `exam-3`, `exam-4`, `exam-5`, `study` and `fixtures`, and no others. Every namespace lists all of `organizations`, `sectors`, `settings`, `people`, `usernames`, `hostnames`, `domains`, `address_blocks` and `file_names`; a list may be empty, a namespace may not be missing a category or have a misspelled one. Entries are non-empty strings without leading or trailing space, unique within a list. `apcy registry check` validates the file against the schema first and stops there if it fails. Then:
+
+- `address_blocks` are networks (`192.0.2.0/24`, `2001:db8:1::/48`) with no host bits set; `hostnames` and `domains` are DNS names, compared in lowercase without a trailing dot; every other entry is compared ignoring case and repeated spaces. Duplicates after that normalization fail, also inside one namespace.
+- An entry may belong to one namespace only. Address blocks of different namespaces may not overlap, and a dotted DNS name may not equal, or lie under, a name registered in another namespace (`corp.example.test` in one namespace excludes `mail.corp.example.test` in another).
+- Registered names may not be on the real-organization denylist.
+
+Each artifact in a content file is harvested by category and must belong to that file's namespace (`exams/exam-N` is `exam-N`, everything under `exams/fixtures` is `fixtures`; fixtures get no exemption):
+
+| Category | Harvested from | Owned when |
+|---|---|---|
+| address | IPv4 and IPv6 literals, including bracketed URL hosts | a registered block of the namespace contains it |
+| domain | URL authorities, the domain of an email address, bare dotted names (`unreserved.co`) | it equals or lies under a registered `domains` entry, or equals a registered `hostnames` entry |
+| hostname | a single-label URL host, the host of `user@host`, the host of a syslog-style log row, `host=`, `hostname=` and `Host:` | it is a registered `hostnames` entry |
+| username | the part before `@`, URL userinfo, `user=`, `login=`, `account=`, `Failed password for NAME`, `invalid user NAME` | it is a registered `usernames` entry |
+| organization | names ending in `Inc`, `Corp`, `Corporation`, `LLC`, `Ltd`, `GmbH` or `PLC` | it is a registered `organizations` entry |
+| file name | bare dotted names with a known extension | it is not registered in another namespace |
+
+A bare dotted word is a file name when its last label is listed in `registry/file-extensions.txt` or the name is a registered `file_names` entry, and a domain otherwise. A name inside a URL authority or an email address is always a domain, so `https://badsite.txt/` is a domain and `report.csv` in a path is a file name.
+
+Because a name a writer never typed as an identifier cannot be harvested, every registered organization, person, hostname and username is also searched for inside the text of every other namespace. Organizations and people are matched anywhere; a hostname or username made only of letters (`backup`) is also an everyday word, so it is matched in code blocks and logs only, while one with a digit, hyphen, dot or underscore is matched anywhere. Names shorter than three characters are not searched.
+
+`registry/scenarios.yaml` is deliberately minimal: the exam and study namespaces are empty and `fixtures` lists what the fixture exams use (`host-a`, `host-b`, `example.invalid`, the fixture usernames, `10.0.0.0/24` and `10.0.1.0/24`).
+
+### Safety
+
+`apcy lint safety` accepts addresses only in `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `127.0.0.0/8` and the IPv6 documentation prefix `2001:db8::/32`. A dotted-quad that does not parse (`999.1.1.1`, `010.0.0.1`) fails. Domains and URL hosts (including a single-label host such as `https://unregistered/`) must equal or lie under `example`, `test`, `invalid`, `localhost`, `example.com`, `example.net` or `example.org`; case and a trailing dot do not matter. Organization names on `registry/real-orgs-denylist.txt` fail wherever they appear in the text, case-insensitively and on word boundaries (a space in a name also matches a hyphen or a line break). The denylist holds at least 200 well-known company, agency and product names; names that are also ordinary course vocabulary (the CIA triad, slack space, threat intel, a target shell) are listed in a longer form or left out. Add names freely.
+
+### Style
+
+`apcy lint style` fails on:
+
+- `all of the above` or `none of the above` in an option, however the runs are split;
+- a word from `registry/absolute-words.txt` in an option's rendered text (whole words, hyphens separate words; fixtures are included);
+- a key that is the unique longest option in more than 30% of one exam's items (counted per exam directory, never pooled across exams);
+- a production word from `registry/production-words.txt` in an explanation's rendered text;
+- in any string of an item, stimulus, FRQ or manifest: U+FFFD, private-use characters (including planes 15 and 16), C0 and C1 control characters other than newline, carriage return and tab, noncharacters, and mojibake (UTF-8 text decoded as Windows-1252 or Latin-1, such as `Ã©` or `â€™`).
+
+It warns, without failing, when an item's longest option has more than 1.8 times the visible characters of its shortest. Visible length is the rendered text with whitespace collapsed and nothing inserted between inline runs or blocks.
+
+### Config files
+
+| File | Holds |
+|---|---|
+| `registry/real-orgs-denylist.txt` | real organization, agency and product names for the safety gate |
+| `registry/absolute-words.txt` | absolute words for the style gate |
+| `registry/production-words.txt` | production words for the style gate |
+| `registry/file-extensions.txt` | extensions that make a bare dotted word a file name |
+
+One entry per line; blank lines and `#` comments are ignored; a missing file fails the gate.

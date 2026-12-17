@@ -22,6 +22,7 @@ SCHEMA_NAMES = (
     "exam-manifest",
     "exam-package",
     "exam-package-questions",
+    "registry",
 )
 
 

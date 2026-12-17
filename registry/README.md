@@ -1,5 +1,9 @@
 # Registry
 
-Store project registries and registered check gates here. `scenarios.yaml` assigns fictional artifacts to namespaces; the minimal schema is documented in `schemas/registry.schema.json`. Every category is a list of literal names or values. Empty categories are valid. `exam-1` through `exam-5`, `study`, and `fixtures` are separate namespaces.
+Store project registries and registered check gates here.
 
-Run `uv run apcy registry check` to check ownership and `uv run apcy lint safety` / `uv run apcy lint style` for the content gates.
+- `scenarios.yaml` assigns fictional artifacts to namespaces (`exam-1` to `exam-5`, `study`, `fixtures`). Every namespace lists all nine categories; a category may be empty. The schema is `schemas/registry.schema.json`.
+- `real-orgs-denylist.txt`, `absolute-words.txt`, `production-words.txt` and `file-extensions.txt` are the word lists the content gates read. One entry per line, `#` for comments.
+- `gates.txt` lists the commands `make check` runs, one per line.
+
+Run `uv run apcy registry check` for the schema and ownership checks and `uv run apcy lint safety` / `uv run apcy lint style` for the content gates. What each gate checks is described in `docs/contracts.md`, section Scenario registry and content lint.

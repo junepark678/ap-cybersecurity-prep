@@ -1,0 +1,7 @@
+# Production words that must not appear in an explanation shown to students.
+# One word per line, case-insensitive, matched as whole words in the rendered explanation text.
+council
+reviewer
+verify
+blueprint
+slot

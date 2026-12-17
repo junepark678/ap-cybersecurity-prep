@@ -30,16 +30,16 @@ stem:
 options:
   A:
   - type: paragraph
-    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option A)
+    text: This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option A)
   B:
   - type: paragraph
-    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option B)
+    text: This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option B)
   C:
   - type: paragraph
-    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option C)
+    text: This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option C)
   D:
   - type: paragraph
-    text: This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists only to make the stem wrap over many lines of the question screen. (option D)
+    text: This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. This sentence is placeholder wording that exists just to make the stem wrap over many lines of the question screen. (option D)
 key: B
 option_order: free
 judgment: true

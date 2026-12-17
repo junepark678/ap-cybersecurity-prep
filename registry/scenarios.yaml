@@ -1,9 +1,74 @@
-# Minimal fixture registry. Each artifact is owned by exactly one namespace.
+# Scenario registry (schemas/registry.schema.json). Every namespace lists every category; an artifact
+# is owned by exactly one namespace. The exam and study namespaces are empty until their scenarios are
+# written. `fixtures` lists what the fixture exams under exams/fixtures use.
 namespaces:
-  exam-1: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
-  exam-2: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
-  exam-3: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
-  exam-4: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
-  exam-5: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
-  study: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [], domains: [], address_blocks: [], file_names: []}
-  fixtures: {organizations: [], sectors: [], settings: [], people: [], usernames: [], hostnames: [host-a], domains: [fixture.invalid], address_blocks: [], file_names: []}
+  exam-1:
+    organizations: []
+    sectors: []
+    settings: []
+    people: []
+    usernames: []
+    hostnames: []
+    domains: []
+    address_blocks: []
+    file_names: []
+  exam-2:
+    organizations: []
+    sectors: []
+    settings: []
+    people: []
+    usernames: []
+    hostnames: []
+    domains: []
+    address_blocks: []
+    file_names: []
+  exam-3:
+    organizations: []
+    sectors: []
+    settings: []
+    people: []
+    usernames: []
+    hostnames: []
+    domains: []
+    address_blocks: []
+    file_names: []
+  exam-4:
+    organizations: []
+    sectors: []
+    settings: []
+    people: []
+    usernames: []
+    hostnames: []
+    domains: []
+    address_blocks: []
+    file_names: []
+  exam-5:
+    organizations: []
+    sectors: []
+    settings: []
+    people: []
+    usernames: []
+    hostnames: []
+    domains: []
+    address_blocks: []
+    file_names: []
+  study:
+    organizations: []
+    sectors: []
+    settings: []
+    people: []
+    usernames: []
+    hostnames: []
+    domains: []
+    address_blocks: []
+    file_names: []
+  fixtures:
+    organizations: []
+    sectors: []
+    settings: []
+    people: []
+    usernames: [a, b, fixture, fixture-sender, fixture-team]
+    hostnames: [host-a, host-b]
+    domains: [example.invalid]
+    address_blocks: [10.0.0.0/24, 10.0.1.0/24]
+    file_names: [a.txt, b.txt, c.txt]
