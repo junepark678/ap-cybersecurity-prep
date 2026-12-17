@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from apcy import __version__, dupes
+from apcy import __version__, drills, dupes
 from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
 from apcy.blueprint_cli import blueprint_main, keys_command
@@ -26,6 +26,7 @@ def main() -> None:
     subparsers.add_parser("guard", help="check clean-room repository rules")
     study = subparsers.add_parser("study", help="inspect study guides and generate topic drills")
     study.add_argument("args", nargs=argparse.REMAINDER)
+    drills.configure(subparsers.add_parser("drills", help="practice procedural skills"))
     compile_parser = subparsers.add_parser("compile", help="assemble derived exam artifacts")
     compile_parser.add_argument("exam_dir", type=Path)
     compile_parser.add_argument("-o", "--output", type=Path)
@@ -71,6 +72,8 @@ def main() -> None:
         raise SystemExit(guard_main())
     if arguments.command == "study":
         raise SystemExit(study_main(arguments.args))
+    if arguments.command == "drills":
+        raise SystemExit(arguments.drill_main(arguments))
     if arguments.command == "render":
         directory = "pdf" if arguments.paper == "a4" else "pdf-letter"
         output = arguments.output or Path("build") / arguments.exam_dir.name / directory
