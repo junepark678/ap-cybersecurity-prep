@@ -1,0 +1,107 @@
+schema_version: 1
+id: drill-3-4-q02
+exam: drill-3-4
+number: 2
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Firewall test policy for inbound packets
+    columns:
+    - Rule
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    rows:
+    - - '1'
+      - Allow
+      - Inbound
+      - TCP
+      - '443'
+      - 10.42.6.0 - 10.42.6.255
+    - - '2'
+      - Deny
+      - Inbound
+      - TCP
+      - '443'
+      - 10.42.7.0 - 10.42.7.255
+    - - '3'
+      - Allow
+      - Inbound
+      - UDP
+      - '443'
+      - ALL
+    - - '4'
+      - Allow
+      - Inbound
+      - TCP
+      - '8443'
+      - ALL
+  - type: excerpt
+    title: Test report
+    body:
+    - type: paragraph
+      text: The firewall denied one of four test packets. The report lost the packet details. Each
+        packet in the test plan matches exactly one listed rule.
+stem:
+- type: paragraph
+  text: Which packet from the test plan could account for the denial?
+options:
+  A:
+  - type: paragraph
+    text: Inbound TCP port 443 from 10.42.6.18
+  B:
+  - type: paragraph
+    text: Inbound UDP port 443 from 10.42.7.18
+  C:
+  - type: paragraph
+    text: Inbound TCP port 443 from 10.42.7.18
+  D:
+  - type: paragraph
+    text: Inbound TCP port 8443 from 10.42.7.18
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: Rule 1 permits TCP on port 443 from the range containing 10.42.6.18.
+  B: The packet uses UDP, which rule 3 permits on port 443.
+  C: The source is in the range denied by rule 2 for TCP on port 443.
+  D: The port is 8443, so the TCP packet matches the permission in rule 4.
+misconception_tags:
+- ignore-protocol
+- ignore-source-range
+- port-substring
+explanation:
+- type: paragraph
+  text: Start with the denial in rule 2. A matching packet needs TCP, destination port 443 and a source
+    in the 10.42.7.0 through 10.42.7.255 range. The TCP packet from 10.42.7.18 to port 443 fits. Changing
+    the source to 10.42.6.18, switching to UDP or using port 8443 leads to a different, permitted
+    case.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: protocol-and-source-filter
+  evidence_kind: cross-source-match
+  direction: inverse
+scenario: study-inbound-policy-trial
+artifacts:
+- table
+- excerpt
+verification:
+  kind: computed
+  hook: firewall.packet-denied
+bank: drill
+review_note: application

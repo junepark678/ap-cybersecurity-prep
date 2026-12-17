@@ -1,0 +1,88 @@
+schema_version: 1
+id: drill-1-3-q02
+exam: drill-1-3
+number: 2
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.C
+ek:
+- 1.3.C.1
+- 1.3.C.2
+- 1.3.C.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Leah Neri’s device at Pinecross Library
+    columns:
+    - Setting
+    - Observation
+    rows:
+    - - Guest Wi-Fi
+      - Open network with the name posted by the library
+    - - Website name lookups
+      - Sent in plain text without a VPN
+    - - Trusted VPN
+      - When connected, carries the entire browsing session, including name lookups
+stem:
+- type: paragraph
+  text: Leah needs to use this connection. Which action best keeps the local network operator from
+    reading the names in her website lookups?
+options:
+  A:
+  - type: paragraph
+    text: Check the spelling of the network name again before browsing.
+  B:
+  - type: paragraph
+    text: Visit pages that encrypt their contents while leaving lookups unchanged.
+  C:
+  - type: paragraph
+    text: Connect the VPN before browsing and keep it active throughout.
+  D:
+  - type: paragraph
+    text: Remove the saved network from the device after browsing.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Encrypted pages help protect the text Leah reads. The question concerns the separate site lookups,
+    which the device still sends in plain text outside the VPN.
+option_evidence:
+  A: A name check helps Leah select a network. It leaves the lookup traffic unchanged.
+  B: The page and the request to find its site are separate. The request still travels in plain text.
+  C: The VPN encrypts the lookups on their way across the local network to the VPN service.
+  D: Forgetting the network affects later connections. The lookups have already crossed the network.
+misconception_tags:
+- page-encryption-covers-lookups
+- network-name-implies-privacy
+- forgetting-erases-traffic
+explanation:
+- type: paragraph
+  text: Follow the lookup from Leah’s device. With the VPN active, the local operator sees an encrypted
+    exchange with the VPN service. The service can see the plain-text lookups when they leave the
+    tunnel, so Leah still needs to trust it.
+- type: paragraph
+  text: Checking the network name and forgetting it later help manage which network she joins. Page
+    encryption protects what she reads. None of those steps encrypts the separate lookup described
+    here.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: private-site-lookups
+  evidence_kind: config-setting
+  direction: remedy
+scenario: study-returns-desk-guest-network
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-1-4-q02
+exam: drill-1-4
+number: 2
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.B
+ek:
+- 1.4.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Training lab authentication trial
+    columns:
+    - Setup
+    - Voice check result
+    - Additional requirement
+    rows:
+    - - Older
+      - Pass
+      - No further check
+    - - Newer
+      - Pass
+      - Code on owner’s phone
+stem:
+- type: paragraph
+  text: An AI imitation of the owner’s voice passes both voice checks. The tester cannot get the code
+    sent to the owner’s phone. Which result follows from the settings?
+options:
+  A:
+  - type: paragraph
+    text: The older setup admits the tester and the newer one stops the login.
+  B:
+  - type: paragraph
+    text: The older setup stops the login and the newer one admits the tester.
+  C:
+  - type: paragraph
+    text: Both setups admit the tester because the voice check succeeds.
+  D:
+  - type: paragraph
+    text: Both setups stop the login because the tester lacks the phone.
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The old setup ends at the successful voice check, while the new one also requires the phone.
+  B: This reverses the requirements. The newer setup is the one that checks the phone code.
+  C: The newer setup still requires the separate code.
+  D: The missing code affects the newer setup alone.
+misconception_tags:
+- voice-success-ends-login
+- retroactive-mfa
+explanation:
+- type: paragraph
+  text: Follow each row to the end of its checks. The older setup accepts the simulated voice. The
+    newer setup also asks for something the tester lacks, a code on the owner’s phone. Reversing the
+    outcomes swaps the settings, while giving both the same result ignores the added factor.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: second-factor-after-imitation
+  evidence_kind: table-row
+  direction: consequence
+scenario: study-voice-check-trial
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

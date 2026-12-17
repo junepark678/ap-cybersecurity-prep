@@ -1,0 +1,88 @@
+schema_version: 1
+id: drill-3-5-q04
+exam: drill-3-5
+number: 4
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek:
+- 3.5.C.1
+- 3.5.C.2
+- 3.5.C.3
+- 3.5.C.4
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Kitewater College monitoring requirements
+    columns:
+    - Network
+    - Required coverage
+    - Budget
+    rows:
+    - - Training lab
+      - Detect departures from a steady, clean baseline, including activity with no known signature.
+      - Covers the two less expensive methods.
+    - - Loan records
+      - Check known attack signatures and spot deviations from a clean baseline.
+      - Covers any of the three methods.
+stem:
+- type: paragraph
+  text: The college can use one detection method on each network. Which plan satisfies both sets of
+    requirements at a cost each network can afford?
+options:
+  A:
+  - type: paragraph
+    text: Use signature detection for the lab and hybrid detection for loan records.
+  B:
+  - type: paragraph
+    text: Use hybrid detection for the lab and hybrid detection for loan records.
+  C:
+  - type: paragraph
+    text: Use anomaly detection for the lab and hybrid detection for loan records.
+  D:
+  - type: paragraph
+    text: Use anomaly detection for the lab and anomaly detection for loan records.
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: Matching known signatures alone would miss the new patterns the lab needs to flag.
+  B: Hybrid covers both tasks but is the most expensive method and exceeds the lab budget.
+  C: Anomaly detection fits the lab’s budget and baseline requirement. Hybrid supplies both checks
+    on loan records.
+  D: The lab is covered, but loan records also require explicit matching against known signatures.
+misconception_tags:
+- ignore-hybrid-cost
+- signature-for-novel-pattern
+- baseline-as-signature-list
+explanation:
+- type: paragraph
+  text: Start with the lab. A signature list cannot identify a pattern that has no entry. Both anomaly
+    and hybrid detection can flag departures from normal traffic. Hybrid combines two methods and
+    costs the most, leaving anomaly detection as the affordable fit.
+- type: paragraph
+  text: Loan records need both kinds of checks. Anomaly detection alone could miss a known pattern
+    that blends into ordinary traffic. The loan network can afford hybrid detection, which checks
+    signatures as well as the baseline.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: paired-detection-requirements
+  evidence_kind: table-row
+  direction: forward
+scenario: study-lab-and-loan-monitors
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning • Also assesses 3.5.D.2. Cost separates two otherwise suitable plans for the
+  lab.

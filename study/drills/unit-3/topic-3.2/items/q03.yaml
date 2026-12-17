@@ -1,0 +1,85 @@
+schema_version: 1
+id: drill-3-2-q03
+exam: drill-3-2
+number: 3
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.1
+- 3.2.B.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Training lab wireless trials
+    columns:
+    - Trial
+    - Network name in announcements
+    - Wireless encryption
+    rows:
+    - - I
+      - Hidden
+      - WEP
+    - - II
+      - Shown
+      - WPA3
+stem:
+- type: paragraph
+  text: A student argues that trial I is safer because its network is harder to find. A tester captured
+    wireless traffic in both trials. Which response best addresses the privacy of the captured contents?
+options:
+  A:
+  - type: paragraph
+    text: Trial I offers stronger protection because the network name stays hidden.
+  B:
+  - type: paragraph
+    text: Trial II offers stronger protection because WPA3 better protects captured data.
+  C:
+  - type: paragraph
+    text: Trial I offers stronger protection because WEP prevents traffic from being recorded.
+  D:
+  - type: paragraph
+    text: Trial II offers weaker protection because the announced name reveals the encryption key.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A hidden name can make casual discovery harder. Once frames have been captured, their contents
+    depend on the encryption used.
+option_evidence:
+  A: Hiding the name affects discovery. The tester already captured the traffic.
+  B: WPA3 provides stronger protection for the contents of intercepted frames than WEP.
+  C: The tester recorded traffic in both trials, including the one with WEP.
+  D: Announcing a network name does not give out the encryption key.
+misconception_tags:
+- visibility-vs-encryption
+- encryption-prevents-capture
+- name-as-key
+explanation:
+- type: paragraph
+  text: Consider what the tester has already done. Both networks were found and both produced traffic
+    the tester could record. Hiding a network name does little at that point. The remaining question
+    is how well the data is encrypted. WPA3 protects it better than WEP, and announcing the name does
+    not reveal the key.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: discovery-vs-confidentiality
+  evidence_kind: table-row
+  direction: consequence
+scenario: study-wireless-privacy-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-3-1-q02
+exam: drill-3-1
+number: 2
+set_id: null
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.4
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Alderplait Gardens wireless survey
+    columns:
+    - Observation point
+    - Network announcement received
+    - Connection attempted
+    rows:
+    - - Outside the door
+      - 'Yes'
+      - 'No'
+    - - Far end of the path
+      - 'No'
+      - 'No'
+stem:
+- type: paragraph
+  text: An inspector stayed outside the locked seed collection room throughout the survey. Which exposure
+    does the survey demonstrate?
+options:
+  A:
+  - type: paragraph
+    text: An outsider could read the contents of encrypted files.
+  B:
+  - type: paragraph
+    text: An outsider could learn about the wireless network.
+  C:
+  - type: paragraph
+    text: An outsider could sign in using a staff identity.
+  D:
+  - type: paragraph
+    text: An outsider could change the records stored inside.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The inspector saw a network announcement and no decrypted file contents.
+  B: The network advertised its presence beyond the secured room.
+  C: The survey shows no successful sign-in or staff credentials.
+  D: The survey provides no evidence of access to stored records.
+misconception_tags:
+- physical-boundary-equals-radio-boundary
+- discovery-equals-access
+explanation:
+- type: paragraph
+  text: A locked door limits who can enter, but a radio signal can cross it. Receiving a network announcement
+    outside reveals that the network exists. It does not establish the ability to read encrypted files,
+    sign in as staff or alter records.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: signal-reach
+  evidence_kind: table-row
+  direction: forward
+scenario: study-garden-wireless-boundary
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

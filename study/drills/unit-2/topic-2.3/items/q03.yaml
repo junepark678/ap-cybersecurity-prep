@@ -1,0 +1,98 @@
+schema_version: 1
+id: drill-2-3-q03
+exam: drill-2-3
+number: 3
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.1
+- 2.3.B.3
+- 2.3.B.8
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Kitewater College funding review
+    columns:
+    - Risk
+    - Severity
+    - Proposal
+    - Funding this term
+    rows:
+    - - Theft of laptops
+      - High
+      - Record the laptop area with a camera
+      - Within budget, lowest cost
+    - - Theft of laptops
+      - High
+      - Anchor laptops to desks
+      - Within budget, higher cost
+    - - Loss of public handouts
+      - Low
+      - Lock the supply cabinet
+      - Within budget, lowest cost
+    - - Unauthorized entry to the records room
+      - High
+      - Install an access control vestibule
+      - Over budget
+stem:
+- type: paragraph
+  text: The college can fund one project and wants a physical barrier against a high-risk loss this
+    term. The finance team suggests picking one of the cheapest proposals. Which project best meets
+    the college’s goal within budget?
+options:
+  A:
+  - type: paragraph
+    text: Install the vestibule at the records room.
+  B:
+  - type: paragraph
+    text: Record the laptop area with a camera.
+  C:
+  - type: paragraph
+    text: Put a lock on the supply cabinet.
+  D:
+  - type: paragraph
+    text: Anchor the laptops to their desks.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: The camera addresses the same high risk for less money, but recording an incident does not
+    physically prevent removal.
+option_evidence:
+  A: The vestibule could impede entry, but the college cannot pay for it this term.
+  B: A recording documents a theft. It puts no physical barrier in the way of taking a laptop.
+  C: The cabinet lock is affordable and preventative, but it protects low-risk handouts.
+  D: The anchors are affordable and physically restrain the laptops at risk.
+misconception_tags:
+- lowest-cost-first
+- detection-vs-prevention
+- ignore-budget
+explanation:
+- type: paragraph
+  text: Start with what the college can fund. That takes the vestibule out of consideration. The cabinet
+    lock is cheap, but the possible loss is small. Both remaining projects concern laptop theft. A
+    recording can help staff investigate afterward. An anchor physically resists removal, which is
+    the protection the college needs even at the higher price.
+difficulty: hard
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: affordable-theft-prevention
+  evidence_kind: table-row
+  direction: forward
+scenario: study-funded-physical-fix
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning
