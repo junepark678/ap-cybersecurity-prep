@@ -185,8 +185,11 @@ function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): bo
     // minutes) records the exact lower bound, so never discount a clock tick.
     const rounding = b.skipped ? Number.EPSILON * b.deadline : 0;
     if (deadline < (earliest - rounding) + minutes * minute) return false;
-    if (a.options.clockOnExit === 'runs' &&
-        seconds(remainingMs(b.deadline + minutes * minute, deadline)) !== b.remainingSeconds) return false;
+    // Without pauses the recorded second also bounds the latest skip.
+    // Compare in deadline coordinates so subtracting two independently
+    // rounded deadlines cannot turn 60 displayed seconds into 61.
+    if (b.skipped && a.options.clockOnExit === 'runs' &&
+        deadline >= earliest + 1000 + minutes * minute) return false;
   }
   return true;
 }
