@@ -25,4 +25,17 @@ export default [{
       { selector: 'CallExpression[callee.name="require"], TSImportEqualsDeclaration', message: 'Use static ES imports.' }
     ]
   }
+}, {
+  // The engine and its contracts are UI-free and clock-injected (ADR 0001 sections 6 and 12):
+  // no browser globals, no wall clock and no randomness of their own.
+  files: ['src/engine/**/*.ts', 'src/contracts/**/*.ts'],
+  ignores: ['**/*.test.ts'],
+  rules: {
+    'no-restricted-globals': ['error', ...[
+      'window', 'document', 'navigator', 'location', 'history', 'self', 'globalThis', 'localStorage', 'sessionStorage',
+      'indexedDB', 'fetch', 'XMLHttpRequest', 'crypto', 'performance', 'setTimeout', 'setInterval', 'clearTimeout',
+      'clearInterval', 'requestAnimationFrame', 'queueMicrotask', 'addEventListener', 'Date'
+    ].map(name => ({ name, message: 'The engine reads time from its injected clock and touches no browser API.' }))],
+    'no-restricted-properties': ['error', { object: 'Math', property: 'random', message: 'Ids come from the injected newId().' }]
+  }
 }];

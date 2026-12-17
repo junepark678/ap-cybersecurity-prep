@@ -4,6 +4,10 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they are loaded only when a future results view requests them and are not secret.
 
+## Session engine
+
+`src/engine/` is the UI-free model of a sitting (phases, clocks, answers, responses, snapshots and scoring), `src/storage/` holds the storage adapters and `src/testing/` the fake clock and snapshot fixtures. [`docs/app/session.md`](../docs/app/session.md) lists every state, command, event and snapshot field. No screen uses the engine yet.
+
 ## Browser tests
 
 `pnpm build`, then `pnpm exec playwright test` runs the three projects of ADR 0002 section 7 against `dist/`: `chromium-http` and `webkit-http` run the whole suite over a static server on a free loopback port, and `chromium-file` runs only the eight specs tagged `@file`, from a copy of `dist/` in a directory whose name has a space and a non-ASCII character, with every non-`file:` request aborted and recorded. Install the browsers once with `pnpm exec playwright install chromium webkit` (Playwright 1.66.0).
