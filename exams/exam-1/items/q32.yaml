@@ -60,6 +60,6 @@ scenario: barrowmere-boundary
 artifacts:
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: firewall.unfiltered-route
 bank: exam

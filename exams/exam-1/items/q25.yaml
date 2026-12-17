@@ -46,6 +46,7 @@ option_evidence:
 misconception_tags:
 - jamming-confused-with-evil-twin
 - availability-attack-read-as-confidentiality
+- interference-confused-with-data-tampering
 explanation:
 - type: paragraph
   text: 'C is correct. Row 9 describes jamming conditions: strong electromagnetic interference tuned to
