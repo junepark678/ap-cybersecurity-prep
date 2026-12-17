@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-5-q32
+exam: exam-5
+number: 32
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.D
+ek: [4.4.D.5]
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: paragraph
+      text: >-
+        Investigators confirmed that an intruder copied the password hashes for Rivermint
+        Dispatch at 09:10. The complete authentication log for the service from 09:00 through
+        09:30 is shown.
+    - type: log
+      rows:
+        - n: 1
+          text: "Nov 15 09:04:00 parcel-mon auth: Failed password for lperri from 10.55.3.4"
+        - n: 2
+          text: "Nov 15 09:06:00 parcel-mon auth: Accepted password for lperri from 10.55.3.4"
+        - n: 3
+          text: "Nov 15 09:18:00 parcel-mon auth: Accepted password for sirie from 10.55.3.7"
+        - n: 4
+          text: "Nov 15 09:24:00 parcel-mon auth: Session ended for sirie"
+    - type: paragraph
+      text: >-
+        AI assessment — No failed sign-ins followed the exposure, so nobody tried to guess
+        passwords after the copy was taken.
+stem:
+  - type: paragraph
+    text: "Which finding justifies revising the AI assessment?"
+options:
+  A:
+    - type: paragraph
+      text: "The 09:04 failure is evidence of a guess against the copied hashes."
+  B:
+    - type: paragraph
+      text: "The 09:18 success indicates someone guessed a password offline."
+  C:
+    - type: paragraph
+      text: "The log through 09:30 leaves offline guessing unresolved."
+  D:
+    - type: paragraph
+      text: "The gap in failures after 09:10 is evidence that guesses shifted offline."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The failure predates the confirmed copy by six minutes."
+  B: "A successful sign-in gives no evidence of how the password was obtained."
+  C: "The service log covers a limited time and cannot observe activity away from the service."
+  D: "A lack of failures does not establish that anyone used the exposed hashes."
+misconception_tags:
+  - pre-exposure-attribution
+  - success-proves-guess
+  - absence-as-proof
+explanation:
+  - type: paragraph
+    text: >-
+      The log shows no sign-in failures between 09:10 and 09:30. It says nothing about later
+      times or guesses made away from the service against the copied hashes. The 09:04 failure
+      came too early, and the 09:18 success does not reveal how the password was obtained.
+      Offline guessing remains possible but unconfirmed.
+difficulty: hard
+est_seconds: 96
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: limits-of-ai-all-clear-after-hash-exposure
+  evidence_kind: alert-detail
+  direction: forward
+scenario: dispatch-alert-coverage
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,91 @@
+schema_version: 1
+id: exam-5-q13
+exam: exam-5
+number: 13
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.C
+ek:
+- 4.3.C.1
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Update server log from parcel-mon, Rivermint Dispatch
+    rows:
+    - n: 1
+      text: 'Oct 4 01:00:03 parcel-mon updater[880]: maintainer released patch UP-27 for a flaw in the
+        label-scan service'
+    - n: 2
+      text: 'Oct 4 01:05:11 parcel-mon updater[880]: client=part-scan patch=UP-27 result=installed'
+    - n: 3
+      text: 'Oct 4 01:05:49 parcel-mon updater[880]: client=bin-tablet patch=UP-27 result=installed'
+    - n: 4
+      text: 'Oct 4 01:06:20 parcel-mon updater[880]: client=lace-kiosk patch=UP-27 result=failed reason=disk-full'
+    - n: 5
+      text: 'Oct 4 01:06:58 parcel-mon updater[880]: client=slate-ws patch=UP-27 result=not-needed reason=label-scan-not-installed'
+    - n: 6
+      text: 'Oct 4 01:07:30 parcel-mon updater[880]: run complete installed=2 failed=1 not-needed=1'
+stem:
+- type: paragraph
+  text: Which conclusion about the flaw fixed by patch UP-27 is best supported by the log?
+options:
+  A:
+  - type: paragraph
+    text: The four clients are now protected from the flaw.
+  B:
+  - type: paragraph
+    text: part-scan, bin-tablet and lace-kiosk are protected; slate-ws is exposed.
+  C:
+  - type: paragraph
+    text: part-scan and bin-tablet are protected; lace-kiosk and slate-ws are exposed.
+  D:
+  - type: paragraph
+    text: part-scan and bin-tablet are protected; lace-kiosk is still exposed.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C correctly keeps lace-kiosk exposed, but slate-ws does not run the label-scan service, so it does
+    not have the flaw.
+option_evidence:
+  A: Row 4 shows the patch failed on lace-kiosk, so not every client gained the fix.
+  B: lace-kiosk's install failed (row 4), and slate-ws lacks the flawed service (row 5).
+  C: Row 5 shows slate-ws does not have the label-scan service, so it has no exposure to this flaw.
+  D: Rows 2-3 show the fix installed on part-scan and bin-tablet; row 4 shows it failed on lace-kiosk,
+    which still runs the flawed service.
+misconception_tags:
+- run-completion-means-coverage
+- not-needed-means-exposed
+- attempted-means-patched
+explanation:
+- type: paragraph
+  text: A patch fixes a known flaw only where it is installed. Rows 2 and 3 show UP-27 installed on part-scan
+    and bin-tablet, so they are no longer exposed. Row 4 shows the install failed on lace-kiosk, which
+    therefore still has the flaw. Row 5 shows slate-ws does not run the label-scan service, so the flaw
+    does not apply to it. D is best supported.
+- type: paragraph
+  text: A treats the completed run as full coverage. B counts lace-kiosk as protected even though its
+    install failed. C counts slate-ws as exposed even though it lacks the flawed service.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: update-coverage-gap
+  evidence_kind: log-line
+  direction: consequence
+scenario: rivermint-parcel-mon-patch-run
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. EK basis 4.3.C.1 (a fix is distributed as an update). Assesses what the
+  update run actually changed (2.C). Host is not the FRQ device.'

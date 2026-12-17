@@ -1,0 +1,83 @@
+schema_version: 1
+id: exam-3-q25
+exam: exam-3
+number: 25
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.D
+ek: [4.4.D.1]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      rows:
+        - n: 1
+          text: "Oct 21 14:02:31 score-ws auth: Failed password for rpal from 10.53.7.16"
+        - n: 2
+          text: "Oct 21 14:02:32 score-ws auth: Failed password for rpal from 10.53.7.16"
+        - n: 3
+          text: "Oct 21 14:02:33 score-ws auth: Accepted password for bsung from 10.53.7.18"
+        - n: 4
+          text: "Oct 21 14:02:34 score-ws auth: Failed password for rpal from 10.53.7.16"
+        - n: 5
+          text: "Oct 21 14:02:35 score-ws auth: Failed password for rpal from 10.53.7.16"
+stem:
+  - type: paragraph
+    text: >-
+      Which assessment of the failed attempts is best supported by the accounts, times and
+      outcomes shown?
+options:
+  A:
+    - type: paragraph
+      text: "The failures suggest online password guessing against rpal."
+  B:
+    - type: paragraph
+      text: "The failures led to a successful sign-in for rpal."
+  C:
+    - type: paragraph
+      text: "The failures suggest a service outage affecting both users."
+  D:
+    - type: paragraph
+      text: "The failures show that the owner mistyped a password."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: >-
+    A typing mistake is possible, but the log lacks evidence identifying the person behind the
+    rapid attempts.
+option_evidence:
+  A: "Four password failures for rpal arrive from one source in four seconds."
+  B: "The successful sign-in names bsung, not rpal."
+  C: "The service accepts a password for bsung between failures."
+  D: "The log does not identify who submitted the failed passwords or why."
+misconception_tags:
+  - wrong-account-success
+  - failures-as-service-outage
+  - assuming-user-error
+explanation:
+  - type: paragraph
+    text: >-
+      The close spacing of four failed sign-ins for rpal suggests online guessing. That account
+      has no recorded success. The successful sign-in belongs to bsung and weighs against an
+      outage affecting both users. A mistake is possible, but the log does not establish who
+      was typing.
+difficulty: medium
+est_seconds: 66
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: single-account-failure-burst
+  evidence_kind: event-sequence
+  direction: forward
+scenario: score-desk-failures
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

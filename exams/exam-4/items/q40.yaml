@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-4-q40
+exam: exam-4
+number: 40
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.C
+ek: [4.3.C.1, 4.3.C.2]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        aviary-net   Security update status
+        Component      Running   Fixed in   Status
+        System         12        12         Installed
+        Intake app      6         7         Downloaded
+        Photo app       9         9         Installed
+stem:
+  - type: paragraph
+    text: >-
+      The update report gives the version containing each security fix. Which maintenance entry
+      records the action still needed to address the listed vulnerabilities?
+options:
+  A:
+    - type: paragraph
+      text: "Install system version 12 and mark the applications current."
+  B:
+    - type: paragraph
+      text: "Install photo app version 9 and mark the system current."
+  C:
+    - type: paragraph
+      text: "Install intake app version 7 and confirm it is running."
+  D:
+    - type: paragraph
+      text: "Mark the system and applications current after the download."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The system already runs version 12, while the intake app still runs version 6."
+  B: "The photo app already runs its fixed version, 9."
+  C: "The intake app has downloaded version 7 but is running version 6."
+  D: "A downloaded update has yet to replace the vulnerable running version."
+misconception_tags:
+  - system-reinstall
+  - wrong-application
+  - download-as-installation
+explanation:
+  - type: paragraph
+    text: >-
+      The intake app still runs version 6. Installing version 7 and checking the running
+      version addresses the remaining flaw. The system and photo app already run the versions
+      containing their fixes. A completed download alone leaves the old application running.
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: security-update-status
+  evidence_kind: command-output
+  direction: remedy
+scenario: refuge-update-record
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

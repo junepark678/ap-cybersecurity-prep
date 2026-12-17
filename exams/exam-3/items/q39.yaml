@@ -1,0 +1,136 @@
+schema_version: 1
+id: exam-3-q39
+exam: exam-3
+number: 39
+set_id: null
+unit: '4'
+topic: '4.3'
+lo: 4.3.D
+ek:
+- 4.3.D.1
+- 4.3.D.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Segment 10.53.40.0/24 at Whiteplume Acoustics (one switch; the boundary firewall sits between
+      this switch and other segments)
+    columns:
+    - Host
+    - Address
+    - Role
+    - Path to frame-nas
+    rows:
+    - - plume-mix
+      - 10.53.40.11
+      - mixing computer
+      - same switch; does not pass the boundary firewall
+    - - tone-desk
+      - 10.53.40.12
+      - session engineer's desk
+      - same switch; does not pass the boundary firewall
+    - - rig-02
+      - 10.53.40.13
+      - rack controller (believed compromised)
+      - same switch; does not pass the boundary firewall
+    - - frame-nas
+      - 10.53.40.20
+      - file server
+      - '-'
+  - type: table
+    caption: Local ACL on frame-nas (traffic that matches no rule is allowed)
+    columns:
+    - Rule
+    - Action
+    - Source
+    - Destination
+    - Direction
+    - Port
+    - Protocol
+    rows:
+    - - '1'
+      - Allow
+      - 10.53.40.0/24
+      - 10.53.40.20
+      - Inbound
+      - '443'
+      - HTTPS
+    - - '2'
+      - Deny
+      - ANY
+      - 10.53.40.20
+      - Inbound
+      - '23'
+      - TELNET
+stem:
+- type: paragraph
+  text: Whiteplume must stop rig-02 from reaching frame-nas's file-sharing service (inbound TCP port 445)
+    while tone-desk keeps using it. The change record must name the device whose rules change and the
+    rule added. Each proposed rule matches traffic that no existing rule matches. Which entry should the
+    change record contain?
+options:
+  A:
+  - type: paragraph
+    text:
+    - 'Boundary firewall: '
+    - code: Deny 10.53.40.13 10.53.40.20 Inbound 445 SMB
+  B:
+  - type: paragraph
+    text:
+    - 'tone-desk local ACL: '
+    - code: Deny 10.53.40.13 10.53.40.20 Inbound 445 SMB
+  C:
+  - type: paragraph
+    text:
+    - 'frame-nas local ACL: '
+    - code: Deny ANY 10.53.40.20 Inbound 445 SMB
+  D:
+  - type: paragraph
+    text:
+    - 'frame-nas local ACL: '
+    - code: Deny 10.53.40.13 10.53.40.20 Inbound 445 SMB
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The table shows rig-02 reaches frame-nas through the same switch without passing the boundary firewall,
+    so a rule there never sees this traffic.
+  B: Traffic from rig-02 to 10.53.40.20 is delivered to frame-nas, not tone-desk, so tone-desk's ACL never
+    processes it.
+  C: Source ANY also matches tone-desk (10.53.40.12), which must keep using port 445.
+  D: frame-nas receives the traffic, and the rule matches only rig-02's address on inbound port 445, leaving
+    tone-desk's access in place.
+misconception_tags:
+- perimeter-rule-for-internal-traffic
+- rule-on-wrong-host
+- overbroad-source
+explanation:
+- type: paragraph
+  text: A host firewall applies a local ACL to traffic entering or leaving that one host, which adds protection
+    even inside a compromised segment. rig-02 reaches frame-nas through the same switch, so the restriction
+    belongs on frame-nas, the host receiving the traffic. A rule limited to source 10.53.40.13 and inbound
+    port 445 blocks rig-02 and leaves tone-desk's access alone. D is the correct record.
+- type: paragraph
+  text: A places the rule on the boundary firewall, which this traffic does not pass. B places it on tone-desk,
+    which never handles traffic sent to frame-nas. C uses source ANY, which would also cut off tone-desk.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: local-acl-placement-for-internal-traffic
+  evidence_kind: table-row
+  direction: forward
+scenario: whiteplume-frame-nas-local-acl
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. EK basis 4.3.D.1 (local firewall protects one host even on a compromised
+  network) and 4.3.D.2 (local ACL). Options are disjoint from rules 1-2 so ordering cannot matter; direction
+  is supplied. No reversed-direction distractor (E(i)).'
