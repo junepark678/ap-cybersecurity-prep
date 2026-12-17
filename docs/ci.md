@@ -9,6 +9,8 @@ The required checks are `content` and `guard` (the job names shown in the GitHub
 
 Each follow-up CI issue adds its own workflow file; it does not edit `.github/workflows/ci.yml`.
 
+[PDF qualification](pdf.md) runs separately on request with the `qualify:pdf` label or manual dispatch.
+
 The repository is private. As of 2026-12-17 the repository rulesets API (`gh api repos/junepark678/ap-cybersecurity-prep/rulesets`) returns HTTP 200 with an empty list, so rulesets are available on this plan; none is configured yet, and `main` has no classic branch protection. The orchestrator enables a ruleset requiring `content` and `guard` once this workflow lands on `main`. Until then, and as a fallback if protection is ever removed, the orchestrator checks both `content` and `guard` results before every merge.
 
 Pushes to `main` never cancel or queue behind each other (each `main` run gets its own concurrency group via `github.run_id`); other refs cancel superseded runs. The `content` job runs `make -k check`, so a lint failure still lets the tests run and write their JUnit report, and the job keeps its failing status.

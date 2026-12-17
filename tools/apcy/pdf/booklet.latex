@@ -1,0 +1,84 @@
+\documentclass[11pt,$paper$paper]{article}
+\usepackage[margin=19mm,top=23mm,bottom=23mm,headheight=16pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{fontspec,graphicx,fancyhdr,booktabs,tikz}
+\usepackage{colortbl}
+\defaultfontfeatures{Path=fonts/,Extension=.otf,RawFeature={-liga;-tlig}}
+\setmainfont{SourceSerif4}[UprightFont=*-Regular,ItalicFont=*-RegularIt,BoldFont=*-Semibold]
+\setsansfont{SourceSans3}[UprightFont=*-Regular,BoldFont=*-Bold]
+\setmonofont{SourceCodePro-Regular}[Scale=0.92]
+\pdfvariable suppressoptionalinfo 767
+\pdfextension info {/Author (Practice) /Creator (Practice) /Producer (Practice)}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{accent}{HTML}{006961}
+\definecolor{muted}{HTML}{425869}
+\definecolor{line}{HTML}{A4B6BD}
+\definecolor{wash}{HTML}{EFF5F5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{3pt}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\small\color{accent}#1}}
+\newcommand{\hairline}{\par{\color{line}\hrule height .45pt}\nobreak}
+\newcommand{\heading}[2]{%
+  {\fontsize{26}{30}\selectfont\bfseries #1\hfill\labeltext{#2}\par}%
+  \vskip4pt\hairline\vskip5pt}
+\newcommand{\subhead}[2]{%
+  \par\vskip7pt{\sffamily\bfseries\large #1\hfill\labeltext{#2}\par}\nobreak}
+\newcommand{\folio}[2]{%
+  \fancyhf{}
+  \fancyhead[L]{\color{accent}\rule{2pt}{7pt}\kern2pt\rule{4pt}{7pt}\kern2pt\rule{7pt}{7pt}%
+    \quad\sffamily\bfseries\small #1}
+  \fancyhead[R]{\sffamily\small\color{muted}#2}
+  \fancyfoot[L]{\sffamily\small\color{muted}#1\quad / \quad #2}
+  \fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrule}{\color{line}\hrule height .45pt\vskip5pt}
+  \pagestyle{fancy}}
+
+% Keep a question, source or rubric together when it fits on a fresh sheet.
+\newbox\itembox
+\newenvironment{unit}{\par\setbox\itembox=\vbox\bgroup\hsize=\linewidth}
+  {\par\egroup\ifdim\dimexpr\ht\itembox+\dp\itembox>\textheight
+   \unvbox\itembox\else\nointerlineskip\box\itembox\fi\penalty0}
+% Measure the whole set. Oversized sets split between units with a repeated range.
+\newbox\setboxall
+\newdimen\available
+\newenvironment{questionset}[1]{%
+  \par\def\range{#1}\setbox\setboxall=\vbox\bgroup\hsize=\linewidth}
+  {\par\egroup\available=\textheight
+   \loop\ifdim\dimexpr\ht\setboxall+\dp\setboxall>\available
+     \newpage\splittopskip=0pt\vbadness=10000
+     \ifdim\available<\textheight\setlabel{\range}{continued}\fi
+     \setbox\itembox=\vsplit\setboxall to \available
+     \unvbox\itembox\available=\dimexpr\textheight-40pt\relax
+   \repeat
+   \ifdim\available<\textheight\newpage\setlabel{\range}{continued}\fi
+   \nointerlineskip\box\setboxall\penalty0}
+\newcommand{\setlabel}[2]{%
+  \par\vskip5pt{\color{accent}\hrule height 1.6pt}\nobreak
+  {\sffamily\bfseries\large Questions #1\hfill\labeltext{#2}\par}\nobreak\vskip3pt}
+\newcommand{\question}[1]{%
+  \par\vskip10pt\hairline\vskip7pt
+  \hbox{\llap{\raisebox{-10pt}[0pt][0pt]{\color{accent}\sffamily\bfseries\large #1\kern6pt}}}%
+  \nobreak\nointerlineskip\ignorespaces}
+\newcommand{\choice}[1]{%
+  \par\hangindent=22pt\noindent\makebox[22pt][l]{\kern4pt\labeltext{#1}}\ignorespaces}
+\newcommand{\capline}[2]{\par\vskip2pt\labeltext{#1}\quad{\sffamily #2}\par\nobreak\vskip3pt}
+\newcommand{\literal}[2]{%
+  \par\nointerlineskip\begingroup\parskip=0pt\fboxsep=0pt
+  \colorbox{wash}{\hbox to \linewidth{%
+    \makebox[23pt][r]{\sffamily\bfseries\footnotesize\color{accent}#1}\kern8pt
+    \ttfamily\fontsize{9}{12}\selectfont\strut #2\hfil}}\par\endgroup}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep\relax}}
+\newenvironment{grid}[1]{%
+  \par\begingroup\sffamily\small\renewcommand{\arraystretch}{1.21}\arrayrulecolor{line}%
+  \begin{tabular}{#1}\toprule}
+  {\bottomrule\end{tabular}\par\endgroup\vskip3pt}
+\newcommand{\bubble}[1]{%
+  \tikz[baseline=(b.base)]\node[draw=muted,line width=.6pt,circle,
+    inner sep=0pt,minimum size=5.2mm,font=\sffamily\footnotesize] (b) {#1};}
+\newcommand{\response}{\vskip12pt\labeltext{RESPONSE}\par
+  {\color{line}\cleaders\vbox to 23pt{\vfil\hrule width \linewidth height .45pt}\vfill\kern0pt}}
+\begin{document}
+\color{ink}\raggedright\raggedbottom
+$body$
+\end{document}

@@ -10,6 +10,7 @@ from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.content_lint import check_registry, lint_main
 from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
+from apcy.pdf import render
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
 from apcy.verify import main as verify_main
@@ -26,6 +27,11 @@ def main() -> None:
     compile_parser.add_argument("exam_dir", type=Path)
     compile_parser.add_argument("-o", "--output", type=Path)
     compile_parser.add_argument("--check", action="store_true")
+    pdf = subparsers.add_parser("render", help="typeset and check printable exam documents")
+    pdf.add_argument("exam_dir", type=Path)
+    pdf.add_argument("-o", "--output", type=Path)
+    pdf.add_argument("--paper", choices=["a4", "letter"], default="a4")
+    pdf.add_argument("--check", action="store_true", help="only inspect existing output")
     hash_parser = subparsers.add_parser("hash", help="print exam content hashes")
     hash_parser.add_argument("args", nargs=argparse.REMAINDER)
     validate = subparsers.add_parser(
@@ -54,6 +60,9 @@ def main() -> None:
         raise SystemExit(guard_main())
     if arguments.command == "study":
         raise SystemExit(study_main(arguments.args))
+    if arguments.command == "render":
+        output = arguments.output or Path("build") / arguments.exam_dir.name / "pdf"
+        raise SystemExit(render(arguments.exam_dir, output, arguments.paper, arguments.check))
     if arguments.command == "compile":
         compile_args = [str(arguments.exam_dir)]
         if arguments.output is not None:
