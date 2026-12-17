@@ -1,5 +1,7 @@
 # 0001: Exam-app architecture
 
+Amended by [0002 (Tauri 2 desktop shell)](0002-tauri-desktop-shell.md).
+
 - Status: accepted (2026-12-17), issue #70
 - Applies to: every issue in series B
 - Room: clean. Written from the repository at `2cd7a00`, issues #4 and #70 to #97, and general knowledge. No reference material was read.
