@@ -1,7 +1,7 @@
 // Run from app/ on a fresh runner. Only the verified output directory is uploaded.
 import assert from 'node:assert/strict';
 import {
-  copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { withPayload, bundleType } from '../native-archive.mjs';
@@ -104,7 +104,24 @@ async function verify() {
       } else {
         const built = one(join(release, 'bundle'), files[format]);
         bundle = join(output, basename(built));
-        copyFileSync(built, bundle);
+        if (format === 'appimage') {
+          // Only the independently reopened image may enter verification or upload.
+          const { main: restoreLibraries } = await import('./linux-library-bytes.mjs');
+          const staging = join(work, 'ubuntu');
+          try {
+            await restoreLibraries([
+              '--appdir', one(join(release, 'bundle'), 'appimage/*.AppDir'),
+              '--appimage', built, '--output', bundle, '--work', staging,
+              '--report', join(evidence, 'appimage-provenance.json'),
+            ]);
+          } catch (error) {
+            const corrections = join(staging, 'manifest-corrections.json');
+            if (existsSync(corrections)) copyFileSync(corrections, join(evidence, 'manifest-corrections.json'));
+            throw error;
+          }
+        } else {
+          copyFileSync(built, bundle);
+        }
       }
       try {
         verified.push(await verifyOne(format, bundle, work));

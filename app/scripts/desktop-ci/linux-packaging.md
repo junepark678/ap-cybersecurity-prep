@@ -6,10 +6,8 @@ permits *unmodified* LGPL system libraries in the AppImage. The
 172 Ubuntu ELF files in the Tauri AppImage differ from the installed bytes.
 [linux-library-bytes.mjs](linux-library-bytes.mjs) is a tested post-bundle
 step that ships every Ubuntu file with the exact bytes of its archive package
-and still runs on a host without WebKitGTK. It is not wired into the workflow,
-policy or review record yet, and it fails on the committed review record
-until that record lists one missing package, `gcc-12-base` (see
-[Evidence](#evidence)).
+and still runs on a host without WebKitGTK. The Linux bundle job calls it
+from `bundles.mjs verify` before inspecting or launching the AppImage.
 Nothing here approves a component. The inventory continues to block the
 AppImage until the parent change updates those records (see
 [Integration](#integration)).
@@ -353,11 +351,11 @@ C compiler on Linux or without `gpg` and `gpgv`.
 
 ## Integration
 
-These belong to the parent change.
-
-- **Workflow.** The step runs after `pnpm desktop:build` on ubuntu-22.04,
-  replaces the bundled AppImage before `bundles.mjs verify` and uploads the
-  report with the evidence. It needs network access to `archive.ubuntu.com`
+- **Workflow.** The step runs after `pnpm desktop:build` on ubuntu-22.04.
+  It leaves the bundler output untouched and writes a new image directly
+  into the verification directory. The job includes `appimage-provenance.json`
+  in its evidence on success and preserves `manifest-corrections.json` on a
+  record mismatch. It needs network access to `archive.ubuntu.com`
   for the signed indexes (about 75 MB; cache them with `--indexes`) and for
   126 packages through `apt-get download` after `apt-get update` (about
   69 MB; cache them with `--debs`). It also needs `gpgv` and the Ubuntu
