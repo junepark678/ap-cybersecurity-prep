@@ -19,6 +19,7 @@ import { InterimScreen } from '../screens/interim';
 import { SetupScreen } from '../screens/setup';
 import { ReadOnlyNotice } from '../screens/window';
 import { t, text } from '../text/catalogue';
+import { sameRecord } from '../storage';
 import { App } from './app';
 import { AnnotationViewContext, EngineContext, useDispatch, useEngine, useEngineState } from './hooks';
 import { useShortcuts } from './keys';
@@ -272,6 +273,7 @@ function Home({ session }: { session: WindowSession }) {
   const [loadingExam, setLoadingExam] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [focus, setFocus] = useState<HomeFocus>(() => session.returnFocus());
+  const [returnRecord] = useState(() => focus?.kind === 'attempt' ? byId.get(focus.id) : undefined);
   const usage = useMemo(() => session.saves.usage(), [session, version]);
   const examErrors = Object.fromEntries([...session.examErrors].map(([id, detail]) => [id, t('examLoadFailed', { detail })]));
   /** The exam build Home showed for a row, so Resume and Results open that record and no other. */
@@ -310,13 +312,17 @@ function Home({ session }: { session: WindowSession }) {
     });
   }
   function retrySave() {
+    // A retry can save a different sitting after this one became an export-only copy.
+    const pending = returnRecord?.memoryOnly && returnRecord.status === 'ready' &&
+      session.saves.hasFailures(returnRecord.id) &&
+      sameRecord(returnRecord.identity, session.saves.record(returnRecord.id).identity);
     session.saves.flush();
     const status = session.saveStatus();
     if (status === 'failed') return;
-    if (status === 'saved') setNotice({ tone: 'info', text: text.homeSaveRetried });
-    const target = session.returnFocus();
-    setFocus(status === 'saved' && target?.kind === 'attempt' && byId.get(target.id)?.status === 'ready'
-      ? { ...target } : { kind: 'heading' });
+    if (session.saves.hasConflictCopies()) setNotice({ tone: 'error', text: text.homeSaveConflicts });
+    else if (status === 'saved') setNotice({ tone: 'info', text: text.homeSaveRetried });
+    setFocus(status === 'saved' && pending && session.saves.ownsSavedRecord(returnRecord.id)
+      ? { kind: 'attempt', id: returnRecord.id } : { kind: 'heading' });
   }
   async function importFile(file: File): Promise<ImportOutcome> {
     let json: string;
