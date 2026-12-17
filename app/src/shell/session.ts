@@ -71,7 +71,8 @@ export async function openSitting(exams: readonly CatalogueEntry[], host: Sessio
   // A different section may now be active in the owner's window.
   const initial = chosen.record.phase;
   const restored = storage.resume(chosen.record.attempt!.id, ({ phase, attempt }) =>
-    framed(phase) && 'section' in phase && 'section' in initial && phase.section === initial.section &&
+    framed(phase) && (initial.kind === 'break' ? phase.kind === 'break' :
+      'section' in phase && 'section' in initial && phase.section === initial.section) &&
     attempt.examId === chosen.entry.id && attempt.examHash === chosen.entry.hash);
   off();
   if (!restored.ok) {
