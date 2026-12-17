@@ -77,6 +77,6 @@ fingerprint:
 scenario: parcel-cookie-alerts
 artifacts: [log]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.cookie-only
 bank: exam
