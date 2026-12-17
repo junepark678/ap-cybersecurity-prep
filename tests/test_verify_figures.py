@@ -10,7 +10,12 @@ from apcy.verify.items import OPTION_LABELS, parse_item
 from apcy.yamlio import load_yaml
 
 Record = dict[str, Any]
-PLACEMENT, POWER, VIDEO = RECIPES = ("camera-placement", "strip-outage", "live-replay")
+PLACEMENT, POWER, VIDEO, EGRESS = RECIPES = (
+    "camera-placement",
+    "strip-outage",
+    "live-replay",
+    "egress-outage",
+)
 
 
 def record(recipe: str) -> Record:
@@ -161,6 +166,23 @@ def test_retention_and_boarding_ramp_alias() -> None:
     assert runner.check_item(item, {}) == (runner.VERIFIED, "")
 
 
+def test_backup_merge_and_primary_link_both_determine_egress() -> None:
+    item = record(EGRESS)
+    block = figure(item)
+    replace(block, "alt", "after F3", "before F3")
+    fails(item, "no option satisfies")
+    replace(block, "alt", "before F8", "after F8")
+    fails(item, "selects D")
+    replace(block, "alt", "before F3", "after F3")
+    fails(item, "not unique: options C, D")
+    replace(block, "alt", "after F8", "before F8")
+    # Change the originating junctions while keeping both exits in place.
+    replace(block, "alt", "reaches P", "reaches T")
+    replace(block, "alt", "reaches R", "reaches P")
+    replace(block, "alt", "reaches T", "reaches R")
+    fails(item, "selects A")
+
+
 @pytest.mark.parametrize("recipe", RECIPES)
 def test_missing_or_extra_evidence_fails(recipe: str) -> None:
     item = record(recipe)
@@ -196,6 +218,9 @@ def test_missing_or_extra_evidence_fails(recipe: str) -> None:
         (VIDEO, "throughout", "after"),
         (VIDEO, "could also", "could never"),
         (VIDEO, "replay", "ignore"),
+        (EGRESS, "one outage", "two outages"),
+        (EGRESS, "do not apply", "apply"),
+        (EGRESS, "bypassing", "passing through"),
     ],
 )
 def test_rule_changes_are_findings(recipe: str, old: str, new: str) -> None:
@@ -230,6 +255,14 @@ def test_rule_changes_are_findings(recipe: str, old: str, new: str) -> None:
         (VIDEO, "three days", "0 days"),
         (VIDEO, "three days", "three hours"),
         (VIDEO, "for three days.", "for three days. The recorder keeps video for 5 days."),
+        (EGRESS, "reaches R", "reaches P"),
+        (EGRESS, "after F3", "after F8"),
+        (EGRESS, "after F3", "beside F3"),
+        (EGRESS, "to the satellite link", "to the radio link"),
+        (EGRESS, "radio route before F8", "satellite route before F3"),
+        (EGRESS, "solid route from R", "solid route from P"),
+        (EGRESS, "dashed route from P", "dashed route from T"),
+        (EGRESS, "through an internal firewall", "without a firewall"),
         (VIDEO, "The recorder keeps video for three days.", ""),
     ],
 )
@@ -252,6 +285,8 @@ def test_bad_description_fails(recipe: str, old: str, new: str) -> None:
         (VIDEO, "At the ramp and pier"),
         (VIDEO, "In the parking lot"),
         (VIDEO, "IN THE WAITING AREA"),
+        (EGRESS, "Loading dock during a satellite outage"),
+        (EGRESS, "Ticket booth during a fiber outage"),
     ],
 )
 def test_unknown_or_duplicate_distractors_name_the_option(recipe: str, invalid: str) -> None:

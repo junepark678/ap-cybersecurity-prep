@@ -11,6 +11,56 @@ def _sentences(alt: str) -> list[str]:
     return " ".join(alt.lower().split()).removesuffix(".").split(". ")
 
 
+def egress_outages(alt: str) -> dict[str, bool]:
+    """Trace single-link outages. An internal firewall cannot enforce the internet policy."""
+    starts = {}
+    primary = {}
+    backup = {}
+    for sentence in _sentences(alt):
+        start = re.fullmatch(
+            r"the ([a-z]+ [a-z]+) reaches ([a-z]) through an internal firewall", sentence
+        )
+        solid = re.fullmatch(
+            r"the solid route from ([a-z]) passes firewall (f[1-9]\d*) to the ([a-z]+) link",
+            sentence,
+        )
+        dashed = re.fullmatch(
+            r"the dashed route from ([a-z]) joins the ([a-z]+) route (before|after) (f[1-9]\d*)",
+            sentence,
+        )
+        if start and start[1] not in starts:
+            starts[start[1]] = start[2]
+        elif solid and solid[1] not in primary:
+            primary[solid[1]] = (solid[2], solid[3])
+        elif dashed and dashed[1] not in backup:
+            backup[dashed[1]] = (dashed[2], dashed[3], dashed[4])
+        else:
+            raise ValueError(f"unknown or duplicate route description {sentence!r}")
+
+    junctions = set(starts.values())
+    filters = {link: firewall for firewall, link in primary.values()}
+    if (
+        len(starts) != 2
+        or len(junctions) != 2
+        or junctions != primary.keys()
+        or junctions != backup.keys()
+        or len(filters) != 2
+        or len(set(filters.values())) != 2
+    ):
+        raise ValueError("expected two junctions, each with a distinct filtered exit and backup")
+    choices = {}
+    for origin, junction in starts.items():
+        _, normal = primary[junction]
+        alternate, position, firewall = backup[junction]
+        if alternate == normal or filters.get(alternate) != firewall:
+            raise ValueError("backup must join the other exit at its own firewall")
+        for failed in filters:
+            article = "an" if failed[0] in "aeiou" else "a"
+            choice = f"{origin} during {article} {failed} outage"
+            choices[choice] = failed == normal and position == "after"
+    return choices
+
+
 _VIEW = re.compile(
     r"at the ([a-z]+ (?:wall|beam)), "
     r"(?:(both(?: dots)? are inside)|both(?: dots)? are outside|the (?:left|right) dot is outside)"

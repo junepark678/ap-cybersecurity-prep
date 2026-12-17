@@ -51,6 +51,20 @@ def _locations(item: ParsedItem, choices: dict[str, bool]) -> list[bool]:
     return flags
 
 
+@hook("figures.egress-outage")
+def egress_outage(item: ParsedItem) -> list[bool]:
+    """Distinguish a backup that bypasses an internet firewall from one that still crosses it."""
+    if _stem(item) != (
+        "Each junction uses its solid route unless that internet link fails. It then uses "
+        "its dashed route. The internal firewalls check local traffic and do not apply the "
+        "internet restrictions. During tests of one outage at a time, which outbound route "
+        "should an administrator record as bypassing the internet firewalls?"
+    ):
+        raise ValueError("ask about internet filtering during one outage at a time")
+    alt = _description(item, rf"{_NAME} · outbound routes to two internet links")
+    return _locations(item, figures.egress_outages(alt))
+
+
 @hook("figures.camera-placement")
 def camera_placement(item: ParsedItem) -> list[bool]:
     """Find fixed cameras that see both doors and remain out of reach."""

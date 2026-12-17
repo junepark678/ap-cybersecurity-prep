@@ -6,7 +6,7 @@ kind: table
 blocks:
 - type: paragraph
   text: Goldfinch Bay Bakery is reviewing its equipment. The packing station at 10.55.7.21
-    uses the services at 10.55.7.30. The host firewall applies the first matching rule.
+    and the service desk at 10.55.7.22 use the services at 10.55.7.30.
     A proposed local detector needs at least 12 MB of free memory and at least 5% spare
     processing capacity.
 - type: table
@@ -45,15 +45,18 @@ blocks:
   - Protocol
   - Destination port
   rows:
-  - - Temperature reading
+  - - Temperature readings
     - TCP
     - '8120'
   - - Temperature adjustment
     - UDP
-    - '8120'
-  - - Maintenance
+    - '8121'
+  - - Diagnostics
     - TCP
     - '8121'
+  - - Maintenance
+    - TCP
+    - '8122'
 - type: table
   caption: Host firewall at 10.55.7.30
   columns:
@@ -67,12 +70,19 @@ blocks:
   rows:
   - - '1'
     - Allow
-    - 10.55.7.21
+    - 10.55.7.22
     - 10.55.7.30
     - Inbound
     - ALL
     - ALL
   - - '2'
+    - Allow
+    - 10.55.7.21
+    - 10.55.7.30
+    - Inbound
+    - ALL
+    - ALL
+  - - '3'
     - Deny
     - ALL
     - 10.55.7.30

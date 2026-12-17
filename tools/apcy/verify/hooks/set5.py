@@ -202,6 +202,7 @@ class _Workshop:
     staff_file: str
     mode: permissions.Mode
     owner: str
+    group: str
     members: set[str]
 
 
@@ -277,6 +278,7 @@ def _workshop(item: ParsedItem) -> _Workshop:
         staff,
         permissions.decode(mode).mode,
         owner,
+        group,
         set(members),
     )
 
@@ -337,19 +339,34 @@ def review_deadline(item: ParsedItem) -> list[bool]:
 
 @hook("permissions.writer-class")
 def writer_class(item: ParsedItem) -> list[bool]:
-    target = _stem(
-        item,
-        rf"Four applicants request write access to ({_FILE})\. Which approval cites the "
-        r"permissions that actually authorize the write\?",
-    )[1]
     file = _workshop(item)
+    pair = item.stem_text.startswith("Both members")
+    if pair:
+        group, target = _stem(
+            item,
+            rf"Both members of ({_NAME}) request write access to ({_FILE})\. The owner uses the "
+            r"owner permissions even when listed in the group\. Which approval cites the "
+            r"permissions that authorize the write\?",
+        ).groups()
+        if group != file.group or len(file.members) != 2 or file.owner not in file.members:
+            raise ValueError("expected the owner and one other member of the file group")
+    else:
+        target = _stem(
+            item,
+            rf"Four applicants request write access to ({_FILE})\. Which approval cites the "
+            r"permissions that actually authorize the write\?",
+        )[1]
     if target != file.staff_file:
         raise ValueError(f"no permission listing for {target}")
     choices = _options(
         item,
         rf"Approve ({_NAME}) under the (?:(owner|group) permissions|permissions for others)\.",
     )
-    if len({m[1] for m in choices}) != 4:
+    if pair:
+        claims = {(user, role) for user in file.members for role in ("owner", "group")}
+        if {m.groups() for m in choices} != claims:
+            raise ValueError("expected owner and group claims for both listed applicants")
+    elif len({m[1] for m in choices}) != 4:
         raise ValueError("expected four different applicants")
     results = []
     for choice in choices:
@@ -371,6 +388,8 @@ class _Inventory:
     cpu: int
     services: dict[str, fw.Packet]
     rules: list[fw.Rule]
+    station: str
+    desk: str | None
 
 
 def _table(table: Table, title: str, *headers: str) -> None:
@@ -387,9 +406,10 @@ def _port(text: str) -> int:
 
 
 def _inventory(item: ParsedItem) -> _Inventory:
-    source, host, memory, cpu = _read(
-        rf"{_ORG} is reviewing its equipment\. The packing station at ([0-9.]+) uses the "
-        r"services at ([0-9.]+)\. The host firewall applies the first matching rule\. "
+    source, desk, host, memory, cpu = _read(
+        rf"{_ORG} is reviewing its equipment\. The packing station at ([0-9.]+) "
+        r"(?:and the service desk at (?P<desk>[0-9.]+) use|uses) the services at ([0-9.]+)\. "
+        r"(?(desk)|The host firewall applies the first matching rule\. )"
         rf"A proposed local detector needs at least ({_POS}) MB of free memory and at least "
         rf"({_POS})% spare processing capacity\.",
         _intro(item, "table", "table", "table"),
@@ -411,8 +431,14 @@ def _inventory(item: ParsedItem) -> _Inventory:
             raise ValueError("duplicate device, repeated address or invalid capacity")
         resources[number] = available, processing
         addresses.add(address)
-    if source == host or not {source, host} <= addresses or int(cpu) > 100:
-        raise ValueError("expected two inventory endpoints and a valid processor requirement")
+    sources = [source, desk] if desk else [source]
+    if (
+        len(set(sources)) != len(sources)
+        or host in sources
+        or not {host, *sources} <= addresses
+        or int(cpu) > 100
+    ):
+        raise ValueError("expected distinct inventory endpoints and a valid CPU requirement")
 
     _table(services, f"Services at {host}", "Service", "Protocol", "Destination port")
     packets = {}
@@ -437,17 +463,25 @@ def _inventory(item: ParsedItem) -> _Inventory:
         "Port",
         "Protocol",
     )
-    if len(rules.rows) != 2:
-        raise ValueError("expected one station rule and one final denial")
-    allow, deny = rules.rows
+    if len(rules.rows) != len(sources) + 1:
+        raise ValueError("expected one allowance per source and one final denial")
+    *allows, deny = rules.rows
     for row in rules.rows:
         _read(_POS, row[0], "rule number")
-    if allow[1:] != ("Allow", source, host, "Inbound", "ALL", "ALL"):
-        raise ValueError("expected a broad inbound allow for the station")
+    if {row[1:] for row in allows} != {
+        ("Allow", address, host, "Inbound", "ALL", "ALL") for address in sources
+    }:
+        raise ValueError("expected a broad inbound allow for each source")
     if deny[1:] != ("Deny", "ALL", host, "Inbound", "ALL", "ALL"):
         raise ValueError("expected an explicit final inbound deny")
     return _Inventory(
-        resources, int(memory), int(cpu), packets, fw.parse_rule_table(rules.columns, rules.rows)
+        resources,
+        int(memory),
+        int(cpu),
+        packets,
+        fw.parse_rule_table(rules.columns, rules.rows),
+        source,
+        desk,
     )
 
 
@@ -481,6 +515,55 @@ def restrict_service(item: ParsedItem) -> list[bool]:
             if fw.evaluate([edited, deny], packet).allowed
         }
         results.append(admitted == {target})
+    return results
+
+
+@hook("firewall.restrict-sources")
+def restrict_sources(item: ParsedItem) -> list[bool]:
+    """Test both edited allowances against every service from each source."""
+    station, first, second = _stem(
+        item,
+        r"The packing station needs ([a-z ]+)\. The service desk needs ([a-z ]+) and ([a-z ]+)\. "
+        r"Which port and protocol settings for the two Allow rules best limit each source "
+        r"to its required services among those listed\?",
+    ).groups()
+    inventory = _inventory(item)
+    requested = {station, first, second}
+    if not inventory.desk or len(requested) != 3 or not requested <= inventory.services.keys():
+        raise ValueError("expected listed services for the station and the service desk")
+    required = {inventory.station: {station}, inventory.desk: {first, second}}
+    *allows, deny = inventory.rules
+    setting = rf"(TCP|UDP|both protocols) on (?:port ({_POS})|any port) for rule ({_POS})"
+    choices = _options(item, rf"Use {setting} and {setting}\.")
+    results = []
+    seen = set()
+    for choice in choices:
+        edits = {}
+        for protocol, port, number in (choice.groups()[:3], choice.groups()[3:]):
+            edits[int(number)] = (
+                "ALL" if protocol == "both protocols" else protocol,
+                fw.PortSpec.parse(str(_port(port)) if port else "ALL"),
+            )
+        if edits.keys() != {rule.number for rule in allows}:
+            raise ValueError("each option must edit both Allow rules")
+        signature = tuple(edits[rule.number] for rule in allows)
+        if signature in seen:
+            raise ValueError("duplicate pair of edits")
+        seen.add(signature)
+        rules = [
+            replace(rule, protocol=protocol, port=port)
+            for rule, (protocol, port) in zip(allows, signature, strict=True)
+        ]
+        rules.append(deny)
+        admitted = {
+            address: {
+                name
+                for name, packet in inventory.services.items()
+                if fw.evaluate(rules, replace(packet, source=IPv4Address(address))).allowed
+            }
+            for address in required
+        }
+        results.append(admitted == required)
     return results
 
 
