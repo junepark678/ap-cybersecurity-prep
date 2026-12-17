@@ -1,23 +1,75 @@
-import { useEffect, useState } from 'preact/hooks';
-import type { QuestionPackage } from '../engine';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Command, Engine, QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
-import { ExamFrame, frameModel } from '../screens/frame';
+import { ExamFrame, frameModel, isTimerShortcut, shortcutCommand, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { text } from '../text/catalogue';
 import { App } from './app';
-import { EngineContext, useDispatch, useEngineState } from './hooks';
+import { EngineContext, useDispatch, useEngine, useEngineState } from './hooks';
 import { openSitting, type Sitting } from './session';
 import { startTicker } from './ticker';
 
 /**
- * The phase-to-screen switch for an open sitting. Section I's working screens and review page sit in the exam frame
- * (#76); the content band and the frame's panels are slots that B1.3 to B2.5 fill. Any other phase is not drawn by
- * this build yet.
+ * The timer shortcut (UI-KEY-05, UI-TIMER-22) while a framed screen is drawn: the engine decides what it does from
+ * the current timer, read at the moment of the press. It never acts behind a modal dialog (DEC-64) and works with
+ * focus anywhere on the page, a typing field included, which keeps its focus (DEC-24). The dispatcher of B2.6 may
+ * take this over together with the Control+comma fallback.
+ */
+function useTimerShortcut(engine: Engine, questions: QuestionPackage, active: boolean) {
+  useEffect(() => {
+    if (!active) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || !isTimerShortcut(event)) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+      const timer = frameModel(engine.getState(), questions)?.timer;
+      if (!timer) return;
+      event.preventDefault();
+      const command = shortcutCommand(timer);
+      if (command) engine.dispatch(command);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [engine, questions, active]);
+}
+
+/**
+ * The time-up hand-off (UI-TIMER-20): when the engine ends a framed section by its clock, the frame that was showing
+ * is held at 0:00 for `TIME_UP_MS`, inert, and then the new phase draws. No press is needed at any point.
+ */
+function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null {
+  const last = useRef(model);
+  if (model) last.current = model;
+  const [ended, setEnded] = useState<FrameModel | null>(null);
+  useEffect(() => engine.on('timeUp', event => {
+    const shown = last.current;
+    if (shown && shown.section === event.section) setEnded(shown);
+  }), [engine]);
+  useEffect(() => {
+    if (!ended) return undefined;
+    const handle = window.setTimeout(() => setEnded(null), TIME_UP_MS);
+    return () => window.clearTimeout(handle);
+  }, [ended]);
+  return ended;
+}
+
+/**
+ * The phase-to-screen switch for an open sitting. Each section's working screens and review page sit in the exam
+ * frame (#76) with the section timer (#82); the content band and the frame's panels are slots that B1.3 to B2.5 fill.
+ * Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
  */
 export function SittingScreen({ questions }: { questions: QuestionPackage }) {
+  const engine = useEngine();
   const model = useEngineState(state => frameModel(state, questions));
   const dispatch = useDispatch();
-  if (!model) return <main class="Pending"><p>{text.screenPending}</p></main>;
-  return <ExamFrame model={model} onCommand={command => { dispatch(command); }} />;
+  const ended = useTimeUp(engine, model);
+  useTimerShortcut(engine, questions, !!model && !ended);
+  const onCommand = (command: Command) => { dispatch(command); };
+  const screen = ended ? <TimeUp model={ended} />
+    : model ? <ExamFrame model={model} onCommand={onCommand} />
+    : <main class="Pending"><p>{text.screenPending}</p></main>;
+  return <>
+    <div class="SittingScreen__announcer" role="status">{ended ? timeUpMessage(ended) : null}</div>
+    {screen}
+  </>;
 }
 
 /**

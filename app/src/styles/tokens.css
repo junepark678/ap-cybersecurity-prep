@@ -100,6 +100,8 @@
     --timer-icon: 16px;                                        /* DEC-23, UI-TIMER-12 */
     --timer-notice-width: 320px;                               /* DEC-24, UI-TIMER-18 */
     --timer-notice-offset: 8px;                                /* DEC-24 */
+    --timer-notice-border: 1px;                                /* DEC-24 */
+    --timer-notice-radius: 8px;                                /* DEC-24 */
     --column-width: 664px;                                     /* UI-QCOL-01, DEC-32 */
     --column-gutter: 32px;                                     /* DEC-32 */
     --column-top: 56px;                                        /* UI-QCOL-02 */

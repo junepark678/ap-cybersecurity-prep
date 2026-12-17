@@ -35,7 +35,7 @@ const frame = (page: Page) => ({
   title: page.locator('.ExamFrame__title'),
   directions: page.locator('.ExamFrame__head .TextButton'),
   directionsLabel: page.locator('.ExamFrame__head .TextButton__label'),
-  timer: page.locator('.ExamFrame__digits'),
+  timer: page.locator('.Timer__digits'),
   hide: page.locator('.ExamFrame__head .Pill'),
   annotate: page.locator('.ExamFrame__tool--annotate .ToolButton'),
   more: page.locator('.ExamFrame__tool--more .ToolButton'),
