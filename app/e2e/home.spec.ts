@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { checkRequirement, expectNoHorizontalOverflow } from './harness.ts';
+import { checkRequirement, expectNoHorizontalOverflow, expectStyle } from './harness.ts';
 import { readDistCatalogue } from './support/dist.ts';
 import {
   EPOCH, attemptRow, finishedRecord, questionPackage, recordKey, resumeFromHome, seedRecords, sittingRecord
@@ -458,6 +458,26 @@ test('unreadable, changed and unmatched records are listed with their status and
   await expect(attemptRow(page, 'broken')).toHaveCount(0);
   await expect(page.locator('.Notice--action')).toHaveText(text.deleted);
   expect(Object.keys(await storedAttempts(page)).sort()).toEqual(['changed', 'stranger']);
+});
+
+test('Setup keeps the timing ring on arrow navigation and clears it on pointer selection', { tag: ['@DEC-10', '@UI-FOCUS-01'] }, async ({ page, appUrl, shot }) => {
+  await openHome(page, appUrl);
+  await chooseExam(page, 'fx-full');
+  const s = setup(page);
+  await expect(s.name).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(s.standard).toBeFocused();
+  for (const next of [s.extended, s.untimed]) {
+    await page.keyboard.press('ArrowDown');
+    await expect(next).toBeFocused();
+    await expect(next).toBeChecked();
+    await expectStyle(next, 'outline-color', 'UI-FOCUS-01');
+    await checkRequirement('DEC-10', () => expect(next).toHaveCSS('outline-width', '3px'));
+  }
+  await shot('setup-timing-arrow', page.locator('.Setup__timing'));
+  await page.getByText(text.timingStandard, { exact: true }).click();
+  await expect(s.standard).toBeChecked();
+  await checkRequirement('DEC-10', () => expect(s.standard).toHaveCSS('outline-style', 'none'));
 });
 
 test('home and setup work from the keyboard and focus returns where the student was', async ({ page, appUrl, browserName }) => {

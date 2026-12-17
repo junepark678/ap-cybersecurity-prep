@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { useRadioFocus } from './focus';
 import { classes } from './state';
 import './Segmented.css';
 
@@ -32,7 +33,8 @@ export type SegmentedProps<T extends string> = {
  * DEC-10 ring goes around the focused segment.
  */
 export function Segmented<T extends string>({ name, legend, hideLegend, options, value, onChange, disabled = false, size = 'regular' }: SegmentedProps<T>) {
-  return <fieldset class={classes('Segmented', `Segmented--${size}`, disabled && 'Segmented--disabled')} disabled={disabled}>
+  const focus = useRadioFocus();
+  return <fieldset class={classes('Segmented', `Segmented--${size}`, disabled && 'Segmented--disabled')} disabled={disabled} {...focus}>
     <legend class={classes('Segmented__legend', hideLegend && 'Segmented__legend--hidden')}>{legend}</legend>
     <div class="Segmented__options">
       {options.map(option => <label key={option.value}
