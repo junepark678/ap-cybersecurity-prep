@@ -165,6 +165,24 @@ export const text = {
   resumeTestingNow: 'Resume Testing Now',
   breakEnded: 'The break is over. Select Resume Testing Now to start Section II.',
 
+  // Completion (S10, DEC-30 and DEC-31). Only a write accepted by storage counts as saved.
+  home: 'Home',
+  completionLinks: 'Completion links',
+  completionHeading: 'This practice exam is over',
+  completionSaving: 'Saving your answers on this device…',
+  completionSaved: 'Your answers are saved on this device.',
+  completionFailed: 'Your answers could not be saved. They are kept in this window only until it closes.',
+  completionUnavailable: 'Storage is unavailable. Your answers are kept in this window only until it closes.',
+  completionSuperseded: 'This attempt is now open in another window.',
+  completionGuidance: 'After the exam',
+  guideDeviceTitle: 'Only on this computer',
+  guideDevice: 'This app keeps attempts on this computer and sends nothing anywhere.',
+  guideResultsTitle: 'Your results',
+  guideResults: 'On the home page, choose Results beside this attempt to see your Section I score and to score your Section II answers.',
+  guideAgainTitle: 'Practise again',
+  guideAgain: 'You can sit this exam again or try another one. A new attempt never replaces this one.',
+  returnHome: 'Return to Homepage',
+
   // Our own default directions (#81), used when an exam package carries none. Each states the number of questions,
   // the time, how answers are recorded, free movement within the section and the five-minute timer change.
   defaultLeadI: 'Section I has {count} multiple-choice questions and {minutes} minutes. Answer as many as you can before the clock reaches zero.',
@@ -183,6 +201,7 @@ export const text = {
   homeStorage: 'Attempts are saved in this app’s own storage on this device. Export an attempt to keep a copy somewhere else.',
   storageUnavailable: 'Saving is unavailable in this window. Your work is kept in memory only and is lost when the window closes. Export each attempt to keep it.',
   homeSaveFailed: 'Some work could not be saved. It is kept in memory in this window. Try saving again, or export the attempt.',
+  homeSaveRetried: 'Your changes are saved on this device.',
   saveRetry: 'Try saving again',
   unfinishedHeading: 'Unfinished attempts',
   unfinishedLead: 'Resume an attempt where you left it. A running section clock does not stop while you are away.',

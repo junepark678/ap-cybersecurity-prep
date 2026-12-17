@@ -332,6 +332,58 @@ describe('the window session', () => {
     session.dispose();
   });
 
+  it('reports a saved completion independently of another failed attempt and keeps the Home warning', async () => {
+    const clock = new FakeClock();
+    const h = harness(full.pack, clock);
+    h.start('II');
+    const store = storeWith(sitting('earlier', 0, clock), h.engine.snapshot());
+    const { session, log } = open(store, clock);
+    await session.prepare();
+    const write = store.write;
+    store.write = (snapshot, ...rest) => snapshot.attempt?.id === 'earlier'
+      ? { ok: false, error: 'quota' } : write(snapshot, ...rest);
+    expect(session.resume('earlier').ok).toBe(true);
+    expect(session.engine.dispatch({ type: 'exitToHome', confirmed: true }).ok).toBe(true);
+    clock.advance(full.pack.section2.minutes * 60_000);
+    expect(session.resume('test').ok).toBe(true);
+    expect(session.saveStatus('test')).toBe('saved');
+    expect(session.completionFile()).toBeUndefined();
+    expect(store.read('test')?.phase.kind).toBe('finished');
+    expect(session.engine.dispatch({ type: 'exitToHome' }).ok).toBe(true);
+    expect(session.returnFocus()).toEqual({ kind: 'attempt', id: 'test' });
+    expect(session.saveStatus()).toBe('failed');
+    expect(session.saveStatus('earlier')).toBe('failed');
+    expect(log).toEqual(['fx-full']);
+    session.dispose();
+  });
+
+  it('pins recovery export to the failed completion and releases it after a successful retry', async () => {
+    const clock = new FakeClock();
+    const h = harness(full.pack, clock);
+    h.start('II');
+    const { session, store, downloads } = open(storeWith(h.engine.snapshot()), clock);
+    await session.prepare();
+    expect(session.resume('test').ok).toBe(true);
+    expect(session.engine.dispatch({ type: 'openReview' }).ok).toBe(true);
+    const write = store.write;
+    store.write = () => ({ ok: false, error: 'quota' });
+    expect(session.engine.dispatch({ type: 'endSection', confirmed: true }).ok).toBe(true);
+    const locked = session.engine.snapshot();
+    const file = session.completionFile();
+    expect(file).toMatchObject({ id: 'test', name: 'Robin', examId: 'fx-full' });
+    expect(session.saveStatus('test')).toBe('failed');
+    expect(store.read('test')?.phase.kind).toBe('review');
+    store.write = write;
+    session.saves.flush();
+    expect(session.saveStatus('test')).toBe('saved');
+    expect(session.completionFile()).toBeUndefined();
+    expect(store.read('test')).toEqual(locked);
+    expect(session.engine.dispatch({ type: 'exitToHome' }).ok).toBe(true);
+    file!.download();
+    expect(JSON.parse(downloads[0])).toMatchObject({ revision: null, snapshot: locked, results: { decisions: {} } });
+    session.dispose();
+  });
+
   it('opens Results with answers loaded only then, and releases them on leaving', async () => {
     const clock = new FakeClock();
     const { record } = finished(clock);

@@ -92,6 +92,8 @@ export interface WindowSession {
    */
   takeRestoreWarning(): boolean;
   openResults(id: string, expected?: AttemptIdentity): Promise<{ ok: true } | { ok: false; detail: string }>;
+  /** Pin the unsaved completion to this window's locked work, even if storage is replaced during export. */
+  completionFile(): AttemptFile | undefined;
   recoveryFiles(): AttemptFile[];
   deleteAttempt(identity: RecordIdentity): boolean;
   importAttempt(json: string): Promise<ImportResult>;
@@ -211,8 +213,14 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     engine, saves, exams, examErrors, storageAvailable: store.available,
     entry,
     questions: examId => packages.get(examId),
-    saveStatus: id => !store.available ? 'unavailable' : saves.hasFailures(id) ? 'failed'
-      : status === 'failed' || status === 'unavailable' ? null : status,
+    saveStatus(id) {
+      if (!store.available) return 'unavailable';
+      if (saves.hasFailures(id)) return 'failed';
+      if (status === 'superseded' && (!id || engine.getState().readOnly)) return status;
+      if (status !== 'failed' && status !== 'unavailable' && status !== 'superseded') return status;
+      // Another attempt can fail or lose ownership in the same window. Check this finished record independently.
+      return id && saves.read(id)?.phase.kind === 'finished' ? 'saved' : null;
+    },
     returnFocus: () => focus,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     ensureQuestions,
@@ -262,6 +270,12 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
         return { ok: false, detail: text.openInvalid };
       }
       return { ok: true };
+    },
+    completionFile() {
+      const { phase, attempt, readOnly } = engine.getState();
+      if (readOnly || phase.kind !== 'finished' || !attempt || !saves.hasFailures(attempt.id)) return;
+      const json = saves.exportAttempt(attempt.id);
+      return json ? attemptFile(attempt, () => json) : undefined;
     },
     recoveryFiles: () => saves.exportUnsaved().map(({ json, copy }) => recoveryFile(json, copy)),
     deleteAttempt(identity) {
