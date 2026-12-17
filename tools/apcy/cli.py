@@ -57,14 +57,14 @@ def main() -> None:
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":
         raise SystemExit(validate_main(arguments.paths))
-    if arguments.command == "verify":
-        raise SystemExit(verify_main(arguments.paths))
-    if arguments.command == "framework":
-        raise SystemExit(framework_main(arguments.rest))
     if arguments.command == "blueprint":
         raise SystemExit(blueprint_main(arguments.rest))
     if arguments.command == "keys":
         raise SystemExit(keys_command(arguments.rest))
+    if arguments.command == "verify":
+        raise SystemExit(verify_main(arguments.paths))
+    if arguments.command == "framework":
+        raise SystemExit(framework_main(arguments.rest))
 
 
 if __name__ == "__main__":
