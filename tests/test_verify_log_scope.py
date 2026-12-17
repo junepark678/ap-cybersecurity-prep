@@ -359,6 +359,9 @@ def test_unparsed_zone_and_year_never_fall_back_to_all_rows(tmp_path: Path) -> N
             cli(tmp_path / str(index), "logs.count-status", stem, counts, "B", row),
             "time constraint",
         )
+    for label in ("web-01", "port 8080", "port 2025"):
+        stem = utc_stem(f"in the {label} log")
+        passes(cli(tmp_path / label, "logs.count-status", stem, counts, "B", row))
     stem = utc_stem("in 2025")
     rows = [row.replace("2026", "2025"), row]
     fails(cli(tmp_path / "year", "logs.count-status", stem, counts, "C", *rows), "time constraint")
