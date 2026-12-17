@@ -17,6 +17,31 @@ async function refusal(promise: Promise<unknown>): Promise<ExamDataError> {
 }
 
 describe('schema version', () => {
+  it.each(['format', 'schema_version', 'kind', 'exam_id', 'exam_hash'])('refuses malformed %s without coercing JSON objects', async field => {
+    const files = filesFor(sample);
+    const entry = entryFor(sample);
+    const malformed = { ...files[entry.questions], [field]: { toString: null } };
+    const loader = createExamDataLoader(memorySource({ ...files, [entry.questions]: malformed }).source);
+    const error = await refusal(loader.questions(entry));
+    expect(error.message).toContain('invalid value');
+    expect(error.message).toContain('expected');
+  });
+
+  it('reports a malformed version consistently in packages and question payloads', async () => {
+    const schema_version = [{ toString: null }];
+    const problems = [{ path: 'schema_version', reason: 'Unsupported schema version (invalid value); expected 1.' }];
+    expect(checkExamPackage({ schema_version })).toEqual(problems);
+    expect(checkExamQuestions({ schema_version })).toEqual(problems);
+    const files = filesFor(sample);
+    const entry = entryFor(sample);
+    const file = files[entry.questions];
+    const malformed = { ...file, payload: { ...file.payload, schema_version } };
+    const loader = createExamDataLoader(memorySource({ ...files, [entry.questions]: malformed }).source);
+    const error = await refusal(loader.questions(entry));
+    expect(error.code).toBe('unsupported-version');
+    expect(error.message).toBe(problems[0].reason);
+  });
+
   it('names the expected version when a package carries an unknown one', () => {
     const unsupported = [{ path: 'schema_version', reason: 'Unsupported schema version 99; expected 1.' }];
     expect(checkExamPackage({ schema_version: 99 })).toEqual(unsupported);

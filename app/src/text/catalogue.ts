@@ -13,6 +13,7 @@ export const text = {
   cataloguePathsSame: 'the questions file and the answers file must be different files',
 
   // Exam data loading: one message per way a data file can be refused (ADR 0001 section 4).
+  invalidMetadata: '(invalid value)',
   schemaVersion: 'Unsupported schema version {version}; expected {expected}.',
   dataScriptFailed: 'The exam data file {path} could not be loaded.',
   dataNotRegistered: 'The exam data file {path} loaded but did not register {key}.',

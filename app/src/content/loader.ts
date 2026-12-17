@@ -146,11 +146,16 @@ function shapeProblems(errors: ErrorObject[] | null | undefined): Problem[] {
   return problems.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 }
 
+// JSON objects may shadow toString. Never coerce a container while reporting a refusal.
+function metadataLabel(value: unknown): string {
+  return value !== null && typeof value === 'object' ? t('invalidMetadata') : String(value);
+}
+
 /** The refusal for a payload whose own schema_version is not the one this build reads, if it is one. */
 function versionProblem(value: object): Problem | null {
   const version = (value as { schema_version?: unknown }).schema_version;
   return 'schema_version' in value && version !== SCHEMA_VERSION
-    ? { path: 'schema_version', reason: t('schemaVersion', { version: String(version), expected: SCHEMA_VERSION }) }
+    ? { path: 'schema_version', reason: t('schemaVersion', { version: metadataLabel(version), expected: SCHEMA_VERSION }) }
     : null;
 }
 
@@ -168,7 +173,7 @@ export function checkExamQuestions(value: unknown): Problem[] { return checkPayl
 export function checkExamPackage(value: unknown): Problem[] { return checkPayload(validateExamPackageShape, value); }
 
 const unsupportedVersion = (version: unknown): ExamDataError => {
-  const reason = t('schemaVersion', { version: String(version), expected: SCHEMA_VERSION });
+  const reason = t('schemaVersion', { version: metadataLabel(version), expected: SCHEMA_VERSION });
   return new ExamDataError('unsupported-version', reason, [{ path: 'schema_version', reason }]);
 };
 
@@ -184,11 +189,11 @@ function readEnvelope(raw: unknown, key: string, kind: Kind, entry: CatalogueEnt
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new ExamDataError('envelope-shape', t('envelopeShape', { key }));
   const envelope = raw as Envelope;
   if (envelope.format !== ENVELOPE_FORMAT)
-    throw new ExamDataError('envelope-format', t('envelopeFormat', { key, found: String(envelope.format), expected: ENVELOPE_FORMAT }));
+    throw new ExamDataError('envelope-format', t('envelopeFormat', { key, found: metadataLabel(envelope.format), expected: ENVELOPE_FORMAT }));
   if (envelope.schema_version !== SCHEMA_VERSION) throw unsupportedVersion(envelope.schema_version);
-  if (envelope.kind !== kind) throw new ExamDataError('envelope-kind', t('envelopeKind', { key, found: String(envelope.kind), expected: kind }));
-  if (envelope.exam_id !== entry.id) throw new ExamDataError('envelope-exam', t('envelopeExam', { key, found: String(envelope.exam_id), expected: entry.id }));
-  if (envelope.exam_hash !== entry.hash) throw new ExamDataError('envelope-hash', t('envelopeHash', { key, found: String(envelope.exam_hash), expected: entry.hash }));
+  if (envelope.kind !== kind) throw new ExamDataError('envelope-kind', t('envelopeKind', { key, found: metadataLabel(envelope.kind), expected: kind }));
+  if (envelope.exam_id !== entry.id) throw new ExamDataError('envelope-exam', t('envelopeExam', { key, found: metadataLabel(envelope.exam_id), expected: entry.id }));
+  if (envelope.exam_hash !== entry.hash) throw new ExamDataError('envelope-hash', t('envelopeHash', { key, found: metadataLabel(envelope.exam_hash), expected: entry.hash }));
   return envelope;
 }
 
