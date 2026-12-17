@@ -1,0 +1,18 @@
+id: sample-broadcast-q01
+number: 1
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      During broadcasts, a computer has 50% of its processor capacity and 750 MB of
+      memory free. Audio needs 14% of total processor capacity and 250 MB kept in
+      reserve. A signature detector uses 37% and 430 MB at peak. An anomaly detector
+      uses 36% and 500 MB. Which assessment best preserves both reserves while
+      monitoring locally?
+options:
+  A: [{type: paragraph, text: "Use neither method because each consumes more than 250 MB."}]
+  B: [{type: paragraph, text: "Use anomaly analysis because it leaves 250 MB for audio."}]
+  C: [{type: paragraph, text: "Use either method because each fits in the free capacity."}]
+  D: [{type: paragraph, text: "Use signature matching because it leaves 13% and 320 MB."}]
+key: B
+verification: {kind: computed, hook: capacity.detector-reserves}
