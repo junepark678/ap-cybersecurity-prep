@@ -445,8 +445,42 @@ test('a long stem and long options wrap without overlapping the badge, the bar o
   expect(await v.content.evaluate(element => element.scrollTop)).toBe(0);
 });
 
+test('dragging highlights text and the next click chooses even inside that selection', async ({ page, appUrl }) => {
+  const v = await openQuestion(page, appUrl);
+  await v.choice('C').click();
+  const box = await measure(v.choiceText('B'));
+  const y = box.y + 10;
+  await page.mouse.move(box.x + 2, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 55, y, { steps: 10 });
+  await page.mouse.up();
+  expect(await page.evaluate(() => window.getSelection()?.toString().trim())).toBeTruthy();
+  await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+  await page.mouse.click(box.x + 20, y);
+  await saved(page, 1).toMatchObject({ selected: 'B' });
+});
+
+test('a focusable table inside an option can scroll without moving radio focus', async ({ page, appUrl }) => {
+  const v = await openQuestion(page, appUrl);
+  await v.choiceText('B').evaluate(container => {
+    const region = document.createElement('div');
+    region.tabIndex = 0;
+    region.style.cssText = 'width:150px; overflow:auto';
+    const table = document.createElement('table');
+    table.style.width = '800px';
+    table.insertRow().insertCell().textContent = 'Wide table';
+    region.append(table);
+    container.append(region);
+    region.focus();
+  });
+  const region = v.choiceText('B').locator('[tabindex="0"]');
+  await page.keyboard.press('ArrowRight');
+  await expect(region).toBeFocused();
+  await expect.poll(() => region.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+});
+
 for (const viewport of REQUIRED_VIEWPORTS) {
-  test(`screenshots of the default, hover, focused, selected and long-content states at ${name(viewport)}`, { tag: ['@UI-QCOL-01', '@DEC-34'] }, async ({ page, appUrl, shot, browser }) => {
+  test(`screenshots of the default, hover, focused and selected states at ${name(viewport)}`, { tag: ['@UI-QCOL-01', '@DEC-34'] }, async ({ page, appUrl, shot }) => {
     const v = await openQuestion(page, appUrl, viewport);
     await rest(page);
     await checkRequirement('UI-QCOL-01', async () => {
@@ -467,21 +501,17 @@ for (const viewport of REQUIRED_VIEWPORTS) {
     await expect(v.choice('B')).toHaveAttribute('aria-checked', 'true');
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await shot(`selected-b-${name(viewport)}`, 'viewport');
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
-    try {
-      const other = await context.newPage();
-      const long = await openQuestion(other, appUrl, viewport, { index: LONG });
-      await other.mouse.move(5, 300);
-      await long.choice('A').click();
-      await other.mouse.move(5, 300);
-      await other.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-      await shot(`long-content-${name(viewport)}`, 'viewport');
-      await long.content.evaluate(element => { element.scrollTop = element.scrollHeight; });
-      await expect(long.choice('D')).toBeInViewport();
-      await shot(`long-content-end-${name(viewport)}`, 'viewport');
-    } finally {
-      await context.close();
-    }
+  });
+
+  test(`long-content screenshots at ${name(viewport)}`, async ({ page, appUrl, shot }) => {
+    const long = await openQuestion(page, appUrl, viewport, { index: LONG });
+    await rest(page);
+    await expect(long.number).toHaveText('35');
+    await expect(long.number).toBeInViewport();
+    await shot(`long-content-${name(viewport)}`, 'viewport');
+    await long.content.evaluate(element => { element.scrollTop = element.scrollHeight; });
+    await expect(long.choice('D')).toBeInViewport();
+    await shot(`long-content-end-${name(viewport)}`, 'viewport');
   });
 }
 

@@ -32,6 +32,7 @@ const question = full.pack.section1.questions[0];
 function group(props: Partial<ChoiceGroupProps>) {
   const selected = props.selected ?? null;
   return ChoiceGroup({
+    press: { current: null },
     question, exam: full.pack.exam, selected, onChoose: () => {}, focusChoice: () => {}, onFocusChoice: () => {}, onLeave: () => {},
     stop: selected ? ['A', 'B', 'C', 'D'].indexOf(selected) : 0, ...props,
   } as ChoiceGroupProps);
@@ -129,8 +130,12 @@ describe('the answer choices (#78)', () => {
     const radio = radios(group({ onChoose: option => { chosen.push(option); } }))[0];
     const inside = {};
     const element = { contains: (node: unknown) => node === inside, ownerDocument: { getSelection: () => ({ isCollapsed: false, anchorNode: inside }) } };
-    radio.props.onClick({ currentTarget: element } as unknown as MouseEvent);
+    radio.props.onPointerDown({ clientX: 10, clientY: 30 });
+    radio.props.onClick({ currentTarget: element, clientX: 60, clientY: 30 } as unknown as MouseEvent);
     expect(chosen).toEqual([]);
+    radio.props.onPointerDown({ clientX: 40, clientY: 30 });
+    radio.props.onClick({ currentTarget: element, clientX: 40, clientY: 30 } as unknown as MouseEvent);
+    expect(chosen).toEqual(['A']);
   });
 
   it('draw option text as text, never as markup', () => {

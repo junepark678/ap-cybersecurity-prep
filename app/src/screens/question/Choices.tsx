@@ -13,6 +13,7 @@ export interface ChoicesProps {
 }
 
 export interface ChoiceGroupProps extends ChoicesProps {
+  press: { current: { x: number; y: number } | null };
   /** The one choice in the Tab order. */
   stop: number;
   /** Focus the choice at an index (arrow keys, Home, End). */
@@ -35,8 +36,10 @@ const keyName = (event: KeyboardEvent) => (event.key === 'Unidentified' ? event.
  * The four choices as drawn: a radio group whose radios are the boxes of UI-CHOICE-01, each named by its letter and
  * then its text. It keeps no state; `Choices` supplies the Tab stop and the focus moves.
  */
-export function ChoiceGroup({ question, exam, selected, onChoose, stop, focusChoice, onFocusChoice, onLeave, choiceRef }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, exam, selected, onChoose, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
+    // A nested scrolling table owns its own navigation keys.
+    if (event.target !== event.currentTarget) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const target = moveFocus(keyName(event), index, OPTION_IDS.length);
     if (target !== null) {
@@ -61,7 +64,16 @@ export function ChoiceGroup({ question, exam, selected, onChoose, stop, focusCho
         aria-labelledby={`${scope}--letter ${scope}--text`} tabIndex={index === stop ? 0 : -1} data-option={option}
         onFocus={() => onFocusChoice(index)}
         onKeyDown={onKeyDown(index, option)}
-        onClick={(event: MouseEvent) => { if (!selectingTextIn(event.currentTarget as HTMLElement)) onChoose(option); }}>
+        onPointerDown={(event: PointerEvent) => { press.current = { x: event.clientX, y: event.clientY }; }}
+        onPointerCancel={() => { press.current = null; }}
+        onClick={(event: MouseEvent) => {
+          const start = press.current;
+          press.current = null;
+          // Browsers can retain highlighted text through the next click.
+          const dragged = start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
+          if ((dragged || event.detail > 1) && selectingTextIn(event.currentTarget as HTMLElement)) return;
+          onChoose(option);
+        }}>
         <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
         <div class="Choice__text" id={`${scope}--text`}>
           <Blocks blocks={blocksOf(question.options[option])} scope={scope} exam={exam} />
@@ -78,10 +90,11 @@ export function ChoiceGroup({ question, exam, selected, onChoose, stop, focusCho
  * clears it.
  */
 export function Choices(props: ChoicesProps) {
+  const press = useRef<{ x: number; y: number } | null>(null);
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
   const selectedIndex = props.selected ? OPTION_IDS.indexOf(props.selected) : -1;
-  return <ChoiceGroup {...props}
+  return <ChoiceGroup {...props} press={press}
     stop={focused ?? (selectedIndex >= 0 ? selectedIndex : 0)}
     focusChoice={index => elements.current[index]?.focus()}
     onFocusChoice={setFocused}
