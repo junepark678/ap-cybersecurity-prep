@@ -6,6 +6,8 @@ import { build } from 'esbuild';
 
 const root = resolve('..');
 const dist = resolve('dist');
+const release = process.argv[2] === '--release';
+if (process.argv.length !== (release ? 3 : 2)) throw new Error('usage: node scripts/build.mjs [--release]');
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'exams'), { recursive: true });
@@ -17,7 +19,8 @@ await build({
   outfile: resolve(dist, 'app.js'), minify: true, legalComments: 'none'
 });
 
-const ids = ['fx-mini', 'fx-full'];
+// #96 supplies the release manifest. Until then, embed an empty catalogue.
+const ids = release ? [] : ['fx-mini', 'fx-full'];
 const exams = [];
 for (const [index, id] of ids.entries()) {
   const source = await readPackage(resolve(root, 'exams/fixtures', id, 'package.json'), id);
@@ -54,4 +57,9 @@ async function collectNotice(packageName, from = import.meta.url) {
   for (const dependency of Object.keys(metadata.dependencies ?? {}).sort()) await collectNotice(dependency, packageFile);
 }
 for (const dependency of Object.keys(JSON.parse(await readFile('package.json', 'utf8')).dependencies).sort()) await collectNotice(dependency);
+if (release && process.env.APCY_RUST_NOTICES) {
+  const rust = await readFile(process.env.APCY_RUST_NOTICES, 'utf8');
+  if (!rust.trim()) throw new Error('Empty Rust notices');
+  notices.push(rust);
+}
 await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), `Third-party software included in app.js.\n${notices.join('\n')}`);
