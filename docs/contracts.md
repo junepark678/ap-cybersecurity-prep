@@ -249,7 +249,7 @@ It asserts 5 units, 24 topics, 79 LOs, 335 EKs and 16 skills; per-unit topic cou
 
 ### Framework index fields (`schemas/framework.schema.json`)
 
-The unit files under `specs/framework/` are written in the dirty room and validated against `schemas/framework.schema.json`. Beyond the ids and nesting above, these fields carry the content that clean-room writers use.
+The unit files under `specs/framework/` are written in the dirty room and validated against `schemas/framework.schema.json`. Beyond the ids and nesting above, these fields carry the content that clean-room writers use, except `source_page`, which is reserved for the wall gate and the audits.
 
 | Field | Where | Meaning |
 |---|---|---|
@@ -257,11 +257,11 @@ The unit files under `specs/framework/` are written in the dirty room and valida
 | `suggested_periods` | unit | Suggested class periods for the unit, as published. |
 | `suggested_skills` | topic | Skill category numbers the topic suggests (1 Analyze Risk, 2 Mitigate Risk, 3 Detect Attacks, 4 Collaborate). |
 | `summary` | topic | A summary of the topic, in our own words. |
-| `source_page` | LO, EK | The PDF page of the course description where the id appears (the printed folio plus 7). |
+| `source_page` | LO, EK | Reserved for the wall gate and audits; clean-room writers do not use it. The page where the id appears, counted from the start of the course-description PDF (the printed folio plus 7). |
 | `paraphrase` | LO, EK | What the student must be able to do or know, in our own words. |
 | `terms` | EK | Technical terms a question may use. |
 | `commands` | EK | Exact command or rule syntax where the framework teaches one; empty when none. |
-| `depth` | EK | `taught` when a question may test meaning or consequence; `named-only` when it may only name the thing. |
+| `depth` | EK | `taught` when a question may test meaning or consequence; `named-only` when it may test only recognition or classification. |
 | `classification` | EK | A category the framework files the item under, which a question must respect. |
 | `hands_on` | EK | What a student reads or writes in relation to the item. |
 | `not_taught` | file | Related terms outside the framework's coverage for the unit; a question must not test them. |
