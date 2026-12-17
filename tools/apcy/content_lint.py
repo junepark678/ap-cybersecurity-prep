@@ -396,11 +396,17 @@ LEAK_NAMES = {
 }
 
 
-def scenario_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFile, list[Segment]]]:
-    for item, data in load_content(content_files(root), root, errors):
-        yield item, content_segments(item.kind, data)
-    for directory in STUDY_PATHS:
-        guides = root / directory
+def scenario_content(
+    root: Path, errors: list[str], study_only: Path | None = None
+) -> Iterator[tuple[ContentFile, list[Segment]]]:
+    """Include generated worksheets and keys, or validate just a staged study directory."""
+    if study_only is None:
+        for item, data in load_content(content_files(root), root, errors):
+            yield item, content_segments(item.kind, data)
+        directories = [root / path for path in (*STUDY_PATHS, Path("study/drills/generated"))]
+    else:
+        directories = [study_only]
+    for guides in directories:
         for path in guide_files(guides):
             try:
                 segments = list(guide_artifacts(path))
@@ -410,7 +416,7 @@ def scenario_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFil
             yield ContentFile("study", guides, "guide", path), segments
 
 
-def check_registry(root: Path | None = None) -> int:
+def check_registry(root: Path | None = None, *, study_only: Path | None = None) -> int:
     root = root or Path(".")
     errors: list[str] = []
     registry = load_registry(root, errors)
@@ -432,7 +438,7 @@ def check_registry(root: Path | None = None) -> int:
                         f"organization is on the real-org denylist ({hit})"
                     )
     leaks = leak_patterns(registry)
-    for item, segments in scenario_content(root, errors):
+    for item, segments in scenario_content(root, errors, study_only):
         relative = posix(item.path, root)
         if item.namespace not in registry.values:
             errors.append(f"{relative}: no namespace {item.namespace} in {REGISTRY}")
@@ -557,7 +563,7 @@ def safety_errors(artifact: Artifact, relative: str, segment: Segment) -> list[s
     return []
 
 
-def safety(root: Path | None = None) -> int:
+def safety(root: Path | None = None, *, study_only: Path | None = None) -> int:
     root = root or Path(".")
     errors: list[str] = []
     registry_errors: list[str] = []
@@ -567,7 +573,7 @@ def safety(root: Path | None = None) -> int:
         denied = load_denylist(root)
     except ConfigError as exc:
         return report([str(exc)])
-    for item, segments in scenario_content(root, errors):
+    for item, segments in scenario_content(root, errors, study_only):
         relative = posix(item.path, root)
         for segment in segments:
             for artifact in harvest(
