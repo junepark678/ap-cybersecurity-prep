@@ -115,7 +115,7 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
         onEndSection: ending.show }}
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
-      overlay={overlay}>
+      modalOpen={ending.open && !directions.open} overlay={overlay}>
       {visible.position ? <QuestionScreen questions={questions} /> : visible.section === 'I' ? <ReviewPage questions={questions} /> : null}
       {visible.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}>
         <p class="DirectionsLead__pending">{text.partsPending}</p>

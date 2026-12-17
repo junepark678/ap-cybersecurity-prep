@@ -230,6 +230,34 @@ async function expectResumePill(page: Page, skipBox: Box) {
 }
 
 test.describe('Section I ends', () => {
+  test('immediate keys after opening the confirmation cannot reach Back', {
+    tag: ['@UI-DLG-08', '@DEC-14'],
+  }, async ({ page, appUrl }) => {
+    await seedSitting(page, record('review'));
+    await page.goto(appUrl);
+    const u = ui(page);
+    await u.next.focus();
+    await checkRequirement('UI-DLG-08', async () => {
+      for (const keys of [['Escape'], ['Shift+Tab', 'Enter']]) {
+        await page.keyboard.press('Enter');
+        for (const key of keys) await page.keyboard.press(key);
+        await expect(u.dialog).toHaveCount(0);
+        await expect(u.review).toBeVisible();
+        await expect(u.next).toBeFocused();
+      }
+    });
+    await checkRequirement('DEC-14', async () => {
+      await page.keyboard.press('Enter');
+      await expect(u.checkbox).toBeFocused();
+      for (const band of ['header', 'content', 'footer']) {
+        await expect(page.locator('.ExamFrame__' + band)).toHaveAttribute('inert', '');
+      }
+      await page.locator('.ExamFrame__footer button').first().evaluate(button => (button as HTMLElement).click());
+      await expect(u.checkbox).toBeFocused();
+      await expect(u.review).toBeVisible();
+    });
+  });
+
   test('when Section I reaches 0:00 the break screen appears with no click, Skip Break already on it', {
     tag: ['@UI-FLOW-05', '@UI-FLOW-16', '@UI-TIMER-20', '@UI-BRK-07', '@DEC-26'],
   }, async ({ page, appUrl, shot }) => {

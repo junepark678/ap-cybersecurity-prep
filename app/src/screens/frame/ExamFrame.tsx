@@ -48,6 +48,7 @@ export interface ExamFrameProps {
   moreMenu?: ComponentChildren;
   /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
+  modalOpen?: boolean;
 }
 
 /**
@@ -60,25 +61,26 @@ export interface ExamFrameProps {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
   // Inert removes the dimmed bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
-  const dimmed = {
-    'aria-hidden': directionsOpen || undefined,
-    ref: (band: HTMLElement | null) => { band?.toggleAttribute('inert', directionsOpen); },
-    onClickCapture: directionsOpen ? (event: MouseEvent) => {
+  const blocked = (inactive: boolean) => ({
+    'aria-hidden': inactive || undefined,
+    ref: (band: HTMLElement | null) => { band?.toggleAttribute('inert', inactive); },
+    onClickCapture: inactive ? (event: MouseEvent) => {
       event.preventDefault();
       event.stopPropagation();
     } : undefined,
-  };
+  });
+  const dimmed = blocked(directionsOpen || modalOpen);
   return <div class="ExamFrame" data-section={model.section}>
-    {onDismissWindowNotice && <div class="ExamFrame__notice">
+    {onDismissWindowNotice && <div {...blocked(modalOpen)} class="ExamFrame__notice">
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
     <div class="ExamFrame__body">
-    <header class="ExamFrame__header" aria-label={text.examHeader}>
+    <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
           <h1 class="ExamFrame__title">{model.title}</h1>
