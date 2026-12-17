@@ -1896,8 +1896,8 @@
         "5.3.A"
       ],
       "assessed_skills": [
-        "1.A",
-        "1.B",
+        "3.C",
+        "3.D",
         "2.A",
         "2.B",
         "3.A",
@@ -1957,7 +1957,7 @@
           "notes": null,
           "part": "A",
           "points": 2,
-          "skill": "1.A",
+          "skill": "3.C",
           "sub": null
         },
         {
@@ -2009,7 +2009,7 @@
           "notes": null,
           "part": "B",
           "points": 2,
-          "skill": "1.B",
+          "skill": "3.D",
           "sub": "i"
         },
         {
@@ -2215,7 +2215,7 @@
           ],
           "model_response": [
             {
-              "text": "Placeholder model response for part E.",
+              "text": "Run `chmod 640 fixture.conf` to set the fixture permissions.",
               "type": "paragraph"
             }
           ],
@@ -2239,7 +2239,7 @@
   },
   "break_minutes": 10,
   "exam": "fx-full",
-  "exam_hash": "5e6b511a3f5a01aa09f07e874813cad1ffd4273a0ff15f282c4bcfdb238a4a7e",
+  "exam_hash": "7cdc838a1c5735327c8822bae4b6effb10d166c9040955b47758c8f935a79da8",
   "schema_version": 1,
   "section1": {
     "directions": [
@@ -4900,7 +4900,7 @@
           }
         ],
         "sub": null,
-        "verb": "Justify"
+        "verb": "Explain"
       },
       {
         "part": "D",
@@ -4924,7 +4924,7 @@
           }
         ],
         "sub": null,
-        "verb": "Propose"
+        "verb": "Write"
       }
     ],
     "sources": [

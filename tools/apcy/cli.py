@@ -7,6 +7,8 @@ from apcy import __version__
 from apcy.assemble import hash_main
 from apcy.assemble import main as assemble_main
 from apcy.framework import main as framework_main
+from apcy.frq import gate_main as frq_gate_main
+from apcy.frq import main as frq_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
@@ -31,6 +33,12 @@ def main() -> None:
     validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
     framework = subparsers.add_parser("framework", help="framework index checks")
     framework.add_argument("rest", nargs=argparse.REMAINDER)
+    frq = subparsers.add_parser("frq", help="free-response checks")
+    frq_sub = frq.add_subparsers(dest="frq_command", required=True)
+    frq_check = frq_sub.add_parser("check", help="check one FRQ record")
+    frq_check.add_argument("path", type=Path)
+    frq_gate = frq_sub.add_parser("gate", help="check every FRQ record under exams/")
+    frq_gate.set_defaults(frq_gate=True)
     arguments = parser.parse_args()
     if arguments.command == "guard":
         raise SystemExit(guard_main())
@@ -49,6 +57,10 @@ def main() -> None:
         raise SystemExit(validate_main(arguments.paths))
     if arguments.command == "framework":
         raise SystemExit(framework_main(arguments.rest))
+    if arguments.command == "frq":
+        if arguments.frq_command == "gate":
+            raise SystemExit(frq_gate_main([]))
+        raise SystemExit(frq_main([str(arguments.path)]))
 
 
 if __name__ == "__main__":
