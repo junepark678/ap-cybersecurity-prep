@@ -7,7 +7,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from apcy import drill_bank
 from apcy.schemas import schema_errors
+from apcy.validate import Report, validate_drills
 from apcy.verify import registry
 from apcy.verify.items import OPTION_LABELS, ParsedItem, StimulusError, parse_item
 from apcy.yamlio import LoadError, load_yaml
@@ -162,6 +164,9 @@ def verify_exam(root: Path) -> ExamResult:
     stimuli = {data["id"]: data for _, data in _load(root / "stimuli", "stimulus", result)}
     loaded = _load(root / "items", "item", result)
     for path, item in loaded:
+        if item["bank"] != "exam":
+            result.errors.append(f"{path}: bank: exam records must use bank: exam")
+            continue
         status, message = check_item(item, stimuli)
         result.outcomes.append(Outcome(item["id"], path, status, message))
     result.outcomes.sort(key=lambda outcome: outcome.item_id)
@@ -177,11 +182,22 @@ def find_exams(path: Path) -> list[Path]:
 
 def main(argv: list[str]) -> int:
     if not argv:
-        print("usage: apcy verify <exam-dir> [<exam-dir> ...]", file=sys.stderr)
+        print("usage: apcy verify <path> [<path> ...]", file=sys.stderr)
         return 2
-    exams: list[Path] = []
+    results: list[ExamResult] = []
     for argument in argv:
         path = Path(argument)
+        if drill_bank.bank_root(path) is not None:
+            report = Report()
+            topics = validate_drills(path, report)
+            if report.errors:
+                results.append(ExamResult(path, errors=report.errors))
+            for topic, items in topics.items():
+                result = ExamResult(topic)
+                for source, item in items.items():
+                    result.outcomes.append(Outcome(item["id"], source, *check_item(item, {})))
+                results.append(result)
+            continue
         found = find_exams(path) if path.is_dir() else []
         if not found:
             print(
@@ -189,8 +205,7 @@ def main(argv: list[str]) -> int:
                 file=sys.stderr,
             )
             return 1
-        exams += found
-    results = [verify_exam(root) for root in exams]
+        results.extend(verify_exam(root) for root in found)
     problems = 0
     for result in results:
         for error in result.errors:

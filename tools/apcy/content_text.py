@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from apcy import drill_bank
 from apcy.yamlio import LoadError, load_yaml
 
 PROSE = "prose"
@@ -56,9 +57,14 @@ def posix(path: Path, root: Path) -> str:
         return path.as_posix()
 
 
-def content_files(root: Path) -> list[ContentFile]:
-    """Every YAML record under exams/, with the registry namespace that owns it."""
+def content_files(root: Path, errors: list[str] | None = None) -> list[ContentFile]:
+    """Exam and topic drill records, grouped for style by exam or drill unit."""
     found: list[ContentFile] = []
+    drills = root / drill_bank.ROOT
+    if drills.exists() or drills.is_symlink():
+        topics = drill_bank.discover(drills, errors if errors is not None else [])
+        for topic, files in topics.items():
+            found.extend(ContentFile("study", topic.parent, "item", path) for path in files)
     exams = root / "exams"
     if not exams.is_dir():
         return found

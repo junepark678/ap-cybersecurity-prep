@@ -13,6 +13,7 @@ from apcy.dupes.normalize import tokens
 REPORT_AT = 0.5
 FAIL_AT = 0.7
 GUIDE_FAIL_AT = 0.5
+DRILL_EXAM_FAIL_AT = 0.5
 FINGERPRINT_FAIL_AT = 3  # equal parts, out of four, within one LO
 LEAK_WINDOW = 6
 LEAK_MIN_CONTENT = 4
@@ -38,11 +39,13 @@ class Finding:
     similar_by: str = "full"  # full, body (shared context excluded), or prompt (no options)
 
     @property
-    def is_guide_pair(self) -> bool:
-        return self.a.bank == "guide" or self.b.bank == "guide"
+    def crosses_banks(self) -> bool:
+        return self.a.bank != self.b.bank
 
     def threshold(self, fail_at: float) -> float:
-        return GUIDE_FAIL_AT if self.is_guide_pair else fail_at
+        if "guide" in (self.a.bank, self.b.bank):
+            return GUIDE_FAIL_AT
+        return min(fail_at, DRILL_EXAM_FAIL_AT) if self.crosses_banks else fail_at
 
     def failing(self, fail_at: float) -> list[str]:
         reasons = []
@@ -151,7 +154,10 @@ def compare(
         if not comparable(i, j):
             continue
         score, mode = _score(units[i], units[j], sets)
-        if score >= report_at:
+        threshold = (
+            min(report_at, DRILL_EXAM_FAIL_AT) if units[i].bank != units[j].bank else report_at
+        )
+        if score >= threshold:
             finding = entry(i, j)
             finding.score, finding.similar_by = score, mode
     by_options: dict[tuple[str, ...], list[int]] = defaultdict(list)

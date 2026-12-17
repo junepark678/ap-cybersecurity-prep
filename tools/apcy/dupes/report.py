@@ -6,7 +6,7 @@ import difflib
 from dataclasses import dataclass, field
 
 from apcy.dupes.bank import Bank
-from apcy.dupes.checks import FINGERPRINT_FAIL_AT, GUIDE_FAIL_AT, Finding, Leak
+from apcy.dupes.checks import DRILL_EXAM_FAIL_AT, FINGERPRINT_FAIL_AT, GUIDE_FAIL_AT, Finding, Leak
 from apcy.dupes.waivers import Waiver
 
 DIFF_LIMIT = 40
@@ -33,7 +33,7 @@ def classify(findings: list[Finding], waivers: list[Waiver], fail_at: float) -> 
         pair = frozenset((finding.a.id, finding.b.id))
         if not reasons:
             outcome.reported.append(finding)
-        elif pair in by_pair and not finding.is_guide_pair:
+        elif pair in by_pair and not finding.crosses_banks:
             outcome.waived.append((finding, reasons, by_pair[pair]))
             used.add(pair)
         else:
@@ -140,6 +140,12 @@ def render_dupes(
         f"| reported pairs ({report_at:.2f} up to {fail_at:.2f}) | {len(outcome.reported)} |",
         "",
     ]
+    if drills:
+        out += [
+            f"Drills vs exams: {drills} × {bank.exam_count} units "
+            f"(fails at {min(DRILL_EXAM_FAIL_AT, fail_at):.2f}).",
+            "",
+        ]
     if bank.guide_count:
         out += [
             f"{guide_summary(bank)}. The higher of prompt-only and full-text similarity counts.",

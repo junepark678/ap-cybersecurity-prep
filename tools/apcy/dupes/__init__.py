@@ -82,7 +82,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--cross-bank",
         action="store_true",
-        help="compare drills and guide questions only against exams (guides fail at 0.5)",
+        help="compare drills and guide questions only against exams (both fail at 0.5)",
     )
     parser.add_argument(
         "--guides",
