@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q60
+exam: exam-3
+number: 60
+set_id: null
+unit: "1"
+topic: "1.3"
+lo: 1.3.A
+ek: [1.3.A.1]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      After a defense changes, an adversary writes a new program to target a publicly
+      known weakness. Which assessment of the adversary’s skill fits the Unit 1
+      categories?
+options:
+  A:
+    - type: paragraph
+      text: "Low-skilled, because the weakness was already documented"
+  B:
+    - type: paragraph
+      text: "High-skilled, because the adversary developed a new tool"
+  C:
+    - type: paragraph
+      text: "Low-skilled, because the adversary had to adapt to a defense"
+  D:
+    - type: paragraph
+      text: "High-skilled, because the adversary uncovered an unknown flaw"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Knowledge of a public weakness does not rule out the ability to develop tools."
+  B: "Creating a tool in response to changed defenses demonstrates high skill."
+  C: "Adapting to a defense by writing a program supports the higher skill classification."
+  D: "The weakness is already public, so this incident shows no discovery of an unknown flaw."
+misconception_tags:
+  - known-flaw-implies-low-skill
+  - adaptation-implies-low-skill
+  - new-tool-implies-new-flaw
+explanation:
+  - type: paragraph
+    text: >-
+      The adversary demonstrates high skill by creating a tool in response to a
+      changed defense. Having to adapt is consistent with that skill. A skilled person
+      can work on a known weakness, and a new program need not involve the discovery
+      of a new flaw.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: novel-tool-capability
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: custom-tool-revision
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

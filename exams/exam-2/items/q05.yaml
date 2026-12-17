@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-2-q05
+exam: exam-2
+number: 5
+set_id: null
+unit: "1"
+topic: "1.4"
+lo: 1.4.A
+ek: [1.4.A.2]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Oatspire Radio staff look for awkward translations to spot phishing. An
+      adversary uses generative AI to write messages in each recipient’s language. How
+      does this affect that check?
+options:
+  A:
+    - type: paragraph
+      text: "Correct grammar becomes stronger evidence of the sender’s identity."
+  B:
+    - type: paragraph
+      text: "Unusual word order becomes more common in fraudulent requests."
+  C:
+    - type: paragraph
+      text: "Natural wording makes fraudulent requests harder to recognize."
+  D:
+    - type: paragraph
+      text: "Grammatical mistakes become a reliable way to identify AI writing."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Well-written text can come from an adversary using the same language tools."
+  B: "Generated phrasing can be idiomatic, making the word order less conspicuous."
+  C: "Natural wording takes away the clue staff rely on, so readers may trust a deceptive request."
+  D: "A mistake alone does not identify the author or the tool used."
+misconception_tags:
+  - fluency-proves-sender-identity
+  - generated-text-sounds-translated
+  - error-identifies-machine-author
+explanation:
+  - type: paragraph
+    text: >-
+      Generative AI can produce a request that reads as if a fluent speaker wrote it.
+      Staff who expect odd word order may trust a phishing message that lacks that
+      clue. Correct grammar cannot establish the sender’s identity, and a mistake does
+      not establish that a computer wrote the message.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: fluent-message-trust
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: multilingual-phishing
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

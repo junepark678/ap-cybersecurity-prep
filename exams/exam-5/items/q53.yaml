@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-5-q53
+exam: exam-5
+number: 53
+set_id: null
+unit: "1"
+topic: "1.4"
+lo: 1.4.B
+ek: [1.4.B.3]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A craft instructor uses fictional student details when asking a chatbot to draft
+      a class reminder. How does this precaution protect the students’ privacy?
+options:
+  A:
+    - type: paragraph
+      text: "It prevents other users from submitting a similar request to the chatbot."
+  B:
+    - type: paragraph
+      text: "It leaves real student information out of potential training data."
+  C:
+    - type: paragraph
+      text: "It removes earlier copies of student information from the chatbot."
+  D:
+    - type: paragraph
+      text: "It restricts access to the instructor’s past conversations."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Changing the details in one request does not limit what other users can ask."
+  B: "Fictional examples leave real information out of a prompt that could become training material."
+  C: "Replacing details in this prompt cannot erase information previously supplied."
+  D: "The instructor changes the content of a new request without changing access to earlier chats."
+misconception_tags:
+  - fictional-data-restricts-other-users
+  - new-prompt-erases-old-input
+  - substitution-controls-chat-access
+explanation:
+  - type: paragraph
+    text: >-
+      Some chatbots train on user prompts. Private details supplied in a prompt could
+      later surface in a response to someone else. Fictional examples keep the
+      students’ real information out of that training material. They do not limit
+      other users’ questions, erase earlier submissions or change who can see previous
+      conversations.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: chatbot-disclosure-restraint
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: class-contact-list
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

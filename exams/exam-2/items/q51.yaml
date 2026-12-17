@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-2-q51
+exam: exam-2
+number: 51
+set_id: null
+unit: "1"
+topic: "1.3"
+lo: 1.3.C
+ek: [1.3.C.3]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q51-vpn-routes.svg
+      alt: >-
+        The upper route leads from a laptop through its internet provider to a site.
+        The lower route runs from the laptop through that provider to a VPN
+        operator and then to the site. A bracket labeled VPN tunnel spans the
+        path from the laptop to the operator.
+stem:
+  - type: paragraph
+    text: >-
+      A laptop sends a request to a site that uses no encryption of its own. On the
+      lower route, which providers can read the contents of the request?
+options:
+  A:
+    - type: paragraph
+      text: "Both providers, since the request passes through each of their networks"
+  B:
+    - type: paragraph
+      text: "Neither provider, since the tunnel extends to the destination site"
+  C:
+    - type: paragraph
+      text: "The internet provider alone, since it receives the request first"
+  D:
+    - type: paragraph
+      text: "The VPN operator alone, since it removes the tunnel’s protection"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Passing through the internet provider does not make the protected contents readable there."
+  B: "The diagram ends the tunnel at the operator, and the site provides no further encryption."
+  C: "The internet provider receives traffic already protected by the laptop’s VPN."
+  D: "The operator handles the unencrypted request after it leaves the tunnel."
+misconception_tags:
+  - forwarding-means-reading
+  - vpn-encrypts-through-destination
+  - first-provider-sees-plaintext
+explanation:
+  - type: paragraph
+    text: >-
+      On the direct route the internet provider can read the unencrypted request. On
+      the lower route the laptop encrypts it before the internet provider carries it.
+      The VPN operator removes that protection and forwards the request to the site.
+      Since the request has no other encryption, the operator can read it. Carrying
+      the traffic earlier in the route gives the internet provider no such access.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: vpn-observer-shift
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: laptop-vpn-route
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam

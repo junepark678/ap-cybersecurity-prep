@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="288" viewBox="0 0 800 288" role="img" aria-labelledby="route-title route-description">
+  <title id="route-title">Routes from a laptop to a site</title>
+  <desc id="route-description">The upper route passes through the internet provider. The lower route passes through the internet provider and then a VPN operator. A bracket marks a tunnel from the laptop to the operator.</desc>
+  <rect width="800" height="288" fill="#fff"/>
+  <g stroke="#263547" stroke-width="2.5" fill="none">
+    <path d="M145 67H206M376 67H658M145 191H206M376 191H442M592 191H658"/>
+    <path d="M195 61L206 67L195 73M647 61L658 67L647 73M195 185L206 191L195 197M431 185L442 191L431 197M647 185L658 191L647 197" stroke-linejoin="round"/>
+    <g fill="#f0f4f7">
+      <rect x="16" y="36" width="129" height="62" rx="6"/>
+      <rect x="209" y="36" width="167" height="62" rx="6"/>
+      <rect x="661" y="36" width="123" height="62" rx="6"/>
+      <rect x="16" y="160" width="129" height="62" rx="6"/>
+      <rect x="209" y="160" width="167" height="62" rx="6"/>
+      <rect x="445" y="160" width="147" height="62" rx="6"/>
+      <rect x="661" y="160" width="123" height="62" rx="6"/>
+    </g>
+    <path d="M80 232V248H518V232" stroke="#285469"/>
+    <path d="M16 129H784" stroke="#a6b1bb" stroke-width="1"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" font-size="21" fill="#152438" text-anchor="middle">
+    <text x="80" y="75">Laptop</text>
+    <text x="292" y="63">Internet<tspan x="292" dy="23">provider</tspan></text>
+    <text x="722" y="75">Site</text>
+    <text x="80" y="199">Laptop</text>
+    <text x="292" y="187">Internet<tspan x="292" dy="23">provider</tspan></text>
+    <text x="518" y="187">VPN<tspan x="518" dy="23">operator</tspan></text>
+    <text x="722" y="199">Site</text>
+    <text x="299" y="276" font-weight="bold" fill="#285469">VPN tunnel</text>
+  </g>
+</svg>

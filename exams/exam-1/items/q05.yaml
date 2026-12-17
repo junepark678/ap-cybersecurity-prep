@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q05
+exam: exam-1
+number: 5
+set_id: null
+unit: "1"
+topic: "1.2"
+lo: 1.2.C
+ek: [1.2.C.1]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Jo Melin reuses a short password across booking services. Which password manager
+      setup makes guessing difficult and limits the damage if one service exposes its
+      password?
+options:
+  A:
+    - type: paragraph
+      text: "Save the same long random passphrase for several services."
+  B:
+    - type: paragraph
+      text: "Save short passphrases made from words on each service’s home page."
+  C:
+    - type: paragraph
+      text: "Save a long random base phrase and append each service’s name to it."
+  D:
+    - type: paragraph
+      text: "Generate and save a new long random passphrase for each service."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "One shared value still works at the other services after a disclosure."
+  B: "Short phrases drawn from public home pages give a guesser a small, visible set of words."
+  C: "Removing the service name from an exposed value reveals the base used elsewhere."
+  D: "The manager can store independently generated long phrases, so an exposed value gives no shared pattern."
+misconception_tags:
+  - length-compensates-for-reuse
+  - public-words-are-random
+  - service-suffix-creates-independence
+explanation:
+  - type: paragraph
+    text: >-
+      A password manager can remember a different long, randomly generated phrase for
+      each service. Length and randomness make guessing harder. Keeping the phrases
+      independent limits the damage from one disclosure. Sharing a phrase exposes the
+      other accounts that use it, and adding a service name still leaves a shared
+      base. Short phrases copied from a public page give a guesser clues.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: unique-passphrase-storage
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: tour-booking-accounts
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam
