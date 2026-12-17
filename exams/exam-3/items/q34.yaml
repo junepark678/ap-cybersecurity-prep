@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-3-q34
+exam: exam-3
+number: 34
+set_id: exam-3-s03
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-3-s03
+stem:
+- type: paragraph
+  text: After the person in row 4 got through the wardrobe entrance, which route does the camera footage
+    show that person taking?
+options:
+  A:
+  - type: paragraph
+    text: Main corridor, then fitting room, then back out the wardrobe entrance
+  B:
+  - type: paragraph
+    text: Fitting room, then stock room, then out through the loading door
+  C:
+  - type: paragraph
+    text: Main corridor, then stock room, then out through the loading door
+  D:
+  - type: paragraph
+    text: Main corridor, then stock room, then back out the wardrobe entrance
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The red-cap person never appears on cam-3; row 6's fitting room entry is a customer in a red scarf
+    with Lina Roe.
+  B: The red-cap person is first seen in the main corridor (row 5), not the fitting room.
+  C: Rows 5, 7, 8 and 9 follow the red cap from the corridor to the stock room, where a garment bag is
+    taken, back along the corridor and out through the loading door.
+  D: Row 9 shows the exit on cam-5 at the loading door; no later cam-1 row shows the red cap leaving by
+    the wardrobe entrance.
+misconception_tags:
+- similar-description-conflated
+- entry-assumed-to-be-exit
+explanation:
+- type: paragraph
+  text: 'C is correct. After a physical breach, live and recorded footage lets defenders retrace where
+    the adversary went and what they did. Following the red cap through the rows: cam-2 in the main corridor
+    (row 5), cam-4 in the stock room taking a garment bag (row 7), cam-2 again heading for the loading
+    door (row 8) and cam-5 leaving with the bag (row 9).'
+- type: paragraph
+  text: A and B are led astray by the customer in a red scarf on cam-3 in row 6. D assumes the person
+    left the way they came in, but the last sighting is at the loading door.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: camera-route-reconstruction
+  evidence_kind: event-sequence
+  direction: forward
+scenario: thorncap-wardrobe-entrance
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

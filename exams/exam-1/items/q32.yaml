@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-1-q32
+exam: exam-1
+number: 32
+set_id: exam-1-s03
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-1-s03
+stem:
+- type: paragraph
+  text: An adversary outside Elmloop wants to flood devices with traffic until they stop responding, and
+    to map what runs on them. Which route would carry whatever traffic the adversary sends, because nothing
+    on it decides what may pass?
+options:
+  A:
+  - type: paragraph
+    text: From the backup broadband line through rail-gate to the platform display network
+  B:
+  - type: paragraph
+    text: From the internet through loop-edge to the mail server
+  C:
+  - type: paragraph
+    text: From the maintenance office through loop-edge to the fare site
+  D:
+  - type: paragraph
+    text: From the signalling contractor through loop-edge to seam-station
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Link 3 says rail-gate passes traffic both ways and holds no rule list, so flooding, mapping or spoofing
+    traffic reaches the display network unfiltered.
+  B: Link 1 crosses loop-edge; rule 3 admits only TCP port 25 to the mail server and rule 6 denies other
+    inbound traffic.
+  C: Link 2 crosses loop-edge; rule 4 admits only SSH from 172.20.4.0/24 to the fare site and rule 6 denies
+    the rest.
+  D: Link 4 crosses loop-edge, whose rules decide what passes; contractor traffic meets the final inbound
+    deny in rule 6.
+misconception_tags:
+- public-service-assumed-unfiltered
+- internal-link-assumed-safe
+explanation:
+- type: paragraph
+  text: A is correct. A network with no firewall, or a badly configured one, is open to traffic meant
+    to swamp it, chart its devices or impersonate a legitimate device. Link 3 reaches the platform display
+    network through rail-gate, a router that passes traffic both ways with no rule list, so the adversary's
+    traffic of any kind arrives.
+- type: paragraph
+  text: B, C and D all cross loop-edge. Its rules admit only named services to named destinations and
+    end with a deny for other inbound traffic, so on those routes the firewall decides what gets through.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: unfiltered-disruption-route
+  evidence_kind: table-row
+  direction: consequence
+scenario: elmloop-boundary-links
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

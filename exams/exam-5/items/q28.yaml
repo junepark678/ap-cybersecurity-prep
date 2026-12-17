@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-5-q28
+exam: exam-5
+number: 28
+set_id: exam-5-s02
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek:
+- 3.5.C.2
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-5-s02
+stem:
+- type: paragraph
+  text: Northspool will use anomaly-based detection on the tooling segment, alerting when an hour's traffic
+    falls outside 10% of the baseline average. Which observation in rows 1 to 8 best supports building
+    that baseline from those hours?
+options:
+  A:
+  - type: paragraph
+    text: The office segment's clean hours ranged from 140 MB to 520 MB, wider than the tooling hours.
+  B:
+  - type: paragraph
+    text: The tooling segment carried more traffic in total than the office segment over those hours.
+  C:
+  - type: paragraph
+    text: The tooling segment carried the same two traffic types each hour, within 10% of average volume.
+  D:
+  - type: paragraph
+    text: The tooling segment listed fewer traffic types than the office segment, so fewer signatures
+      apply.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A is a true observation that the tooling hours are steadier than the office hours, but only C checks
+    them against the stated 10% tolerance.
+option_evidence:
+  A: This is true, but it describes the office segment; a narrower spread elsewhere does not show the
+    tooling hours fit a 10% tolerance.
+  B: Total volume (1,612 MB against 1,250 MB) says nothing about whether each hour stays near the average.
+  C: Rows 1, 3, 5 and 7 show machine-jobs and telemetry at 402, 396, 410 and 404 MB; the average is 403
+    MB and each hour lies within 10% (about 363 to 443 MB).
+  D: Signatures belong to signature-based detection; a baseline is about the types and volumes of normal
+    traffic.
+misconception_tags:
+- comparison-instead-of-tolerance-check
+- volume-confused-with-consistency
+- signature-confused-with-baseline
+explanation:
+- type: paragraph
+  text: C is correct. Anomaly-based detection compares what it sees with a baseline of normal activity,
+    recorded while systems are known to be clean, and alerts when readings fall outside a chosen tolerance.
+    It works best where traffic is consistent. The tooling hours carried the same two types at 396 to
+    410 MB, all within 10% of their 403 MB average.
+- type: paragraph
+  text: A compares segments without checking the tooling hours against the tolerance. B measures how much
+    traffic there was, not how steady it was. D mixes in signatures, which a baseline does not use.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: baseline-suitability
+  evidence_kind: log-line
+  direction: inverse
+scenario: northspool-floor-switch
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Recomputed: tooling 402+396+410+404=1612, mean 403, 10% band 362.7-443.3, all inside; office
+  140/520/260/330, mean 312.5, band 281.25-343.75, three outside.'

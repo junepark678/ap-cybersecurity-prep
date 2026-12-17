@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-3-q20
+exam: exam-3
+number: 20
+set_id: exam-3-s01
+unit: '5'
+topic: '5.1'
+lo: 5.1.A
+ek:
+- 5.1.A.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-3-s01
+stem:
+- type: paragraph
+  text: An audit shows that tdel saved changes to jacket.pdf at 09:40 on 9 March. Which permission made
+    that edit possible?
+options:
+  A:
+  - type: paragraph
+    text: The owner class's write permission on jacket.pdf
+  B:
+  - type: paragraph
+    text: The others class's write permission on jacket.pdf
+  C:
+  - type: paragraph
+    text: The group class's write permission on jacket.pdf
+  D:
+  - type: paragraph
+    text: The editors group's write permission on timings.txt
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The owner of jacket.pdf is mcole, not tdel, so the owner triplet does not apply to tdel.
+  B: tdel is neither the owner (mcole) nor in the file's group (layout), so the others triplet rw- applies,
+    and its w lets tdel change the file.
+  C: The groups output shows tdel only in editors; the group triplet applies to layout members.
+  D: timings.txt does give the editors group write, but that triplet belongs to a different file; jacket.pdf's
+    group is layout.
+misconception_tags:
+- group-triplet-applied-to-nonmember
+- owner-triplet-applied-to-anyone
+- permissions-carried-across-files
+explanation:
+- type: paragraph
+  text: 'B is correct. Overly broad permissions can expose a file to editing by people who should not
+    change it. jacket.pdf belongs to mcole and the layout group, and tdel is neither: the groups output
+    places tdel in editors. That puts tdel in the others class, whose triplet is rw-, so write is granted
+    to tdel.'
+- type: paragraph
+  text: A and C apply triplets that belong to mcole and to layout members. D borrows the editors group's
+    write from timings.txt, but each file carries its own triplets.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: unauthorized-edit-path
+  evidence_kind: permission-bits
+  direction: consequence
+scenario: glassmoth-editorial-share
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

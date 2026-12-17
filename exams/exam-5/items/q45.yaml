@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q45
+exam: exam-5
+number: 45
+set_id: exam-5-s04
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.1
+- 5.2.D.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: The bakery confirms that stockclerk's edits to flour.txt are permitted by the file's standard
+    permissions. Which detail in the session supports that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: flour.txt's owner triplet is rw-, and stockclerk can use the owner's rights.
+  B:
+  - type: paragraph
+    text: flour.txt's group triplet is rw-, and stockclerk belongs to the stock group.
+  C:
+  - type: paragraph
+    text: flour.txt's others triplet is ---, and stockclerk is outside the stock group.
+  D:
+  - type: paragraph
+    text: counts.csv's others triplet is r--, and stockclerk can read the bakery files.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The listing shows oglen as owner; the owner triplet applies to oglen, not to stockclerk.
+  B: The listing shows group stock with rw-, and id stockclerk lists 2002(stock) among its groups.
+  C: id stockclerk shows stock membership, and an others triplet of --- would grant no write at all.
+  D: counts.csv is a different file, and read permission does not allow edits to flour.txt.
+misconception_tags:
+- owner-triplet-applied-to-anyone
+- wrong-file-permissions
+explanation:
+- type: paragraph
+  text: B is correct. Authorization decides what an account may do with a resource, and Linux shows it
+    as three triplets in owner, group, others order. flour.txt's group is stock with rw-, and the id output
+    shows stockclerk in the stock group, so stockclerk's write comes from the group class.
+- type: paragraph
+  text: A gives stockclerk the owner's rights, but the owner is oglen. C misreads both the membership
+    and the effect of ---. D looks at a different file and a read right.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: authorized-writer-class
+  evidence_kind: command-output
+  direction: inverse
+scenario: goldfinch-file-monitoring
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

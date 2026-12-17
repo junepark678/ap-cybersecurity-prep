@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-5-q43
+exam: exam-5
+number: 43
+set_id: exam-5-s04
+unit: '5'
+topic: '5.6'
+lo: 5.6.D
+ek:
+- 5.6.D.1
+- 5.6.D.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: Based on the digest history, when was orders.csv changed?
+options:
+  A:
+  - type: paragraph
+    text: After the 12:00 run and before the 14:00 run
+  B:
+  - type: paragraph
+    text: After the 07:00 baseline and before the 08:00 run
+  C:
+  - type: paragraph
+    text: After the 08:00 run and before the 10:00 run
+  D:
+  - type: paragraph
+    text: After the 10:00 run and before the 12:00 run
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The 12:00 and 14:00 digests are identical (165d...e564), so nothing changed between those runs.
+  B: The 08:00 digest equals the 07:00 baseline (5a02...6236), so the file was unchanged at 08:00.
+  C: The 10:00 digest still equals the baseline, so the file was unchanged at 10:00.
+  D: 10:00 is the last run that matches the baseline and 12:00 the first that differs, so the change falls
+    between them.
+misconception_tags:
+- first-mismatch-taken-as-change-time
+- matching-digests-misread
+explanation:
+- type: paragraph
+  text: D is correct. The same contents processed with the same hash algorithm give the same digest, and
+    a mismatch between a recorded baseline and a later digest means the file changed between the two measurements.
+    The 08:00 and 10:00 digests equal the baseline; the 12:00 digest differs. The change happened after
+    the 10:00 run and before the 12:00 run.
+- type: paragraph
+  text: B and C place the change at times when the digest still matched. A looks at the second mismatching
+    run, but 12:00 and 14:00 agree with each other, so the change was already in place by 12:00.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: change-window-between-last-match-and-first-mismatch
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: goldfinch-file-monitoring
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-3-q19
+exam: exam-3
+number: 19
+set_id: exam-3-s01
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.2
+- 5.2.D.3
+- 5.2.D.6
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-3-s01
+stem:
+- type: paragraph
+  text:
+  - 'nkern proposes running '
+  - code: chmod 640 timings.txt
+  - . If the command runs, what follows for lroe and asorrel?
+options:
+  A:
+  - type: paragraph
+    text: lroe could still change timings.txt, and asorrel could still read it.
+  B:
+  - type: paragraph
+    text: lroe could read timings.txt but not change it, and asorrel could still read it.
+  C:
+  - type: paragraph
+    text: lroe could read timings.txt but not change it, and asorrel could no longer read it.
+  D:
+  - type: paragraph
+    text: lroe could no longer read timings.txt, and asorrel could no longer read it.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: This is the current mode 664; 640 removes the group's write and the others' read.
+  B: The last digit of 640 is 0, so the others class, which includes asorrel (rights), loses read.
+  C: 640 gives owner rw-, group r-- and others ---; lroe is in editors (group) and asorrel is not (others).
+  D: The middle digit 4 keeps read for the editors group, so lroe can still read the file.
+misconception_tags:
+- digits-read-as-unchanged
+- zero-misread-as-read
+- group-digit-misread
+explanation:
+- type: paragraph
+  text:
+  - 'C is correct. In '
+  - code: chmod 640
+  - ', each digit sets one class in owner, group, others order, with read worth 4, write 2 and execute
+    1. 6 gives the owner nkern rw-, 4 gives the editors group r--, and 0 gives others no rights. The groups
+    output shows lroe in editors, so lroe can read but not change the file, and asorrel is in rights,
+    so asorrel falls under others and loses read.'
+- type: paragraph
+  text: A describes the file as it is now (rw-rw-r--). B misreads the final 0 as keeping read for others.
+    D misreads the group digit 4, which still grants read. The owner's rights stay rw- either way.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: proposed-mode-outcome
+  evidence_kind: permission-bits
+  direction: consequence
+scenario: glassmoth-editorial-share
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Recomputed: start -rw-rw-r-- (664); chmod 640 gives -rw-r-----. Owner execute absent before
+  and after.'

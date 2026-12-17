@@ -1,0 +1,24 @@
+schema_version: 1
+id: exam-3-s01
+exam: exam-3
+title: Glassmoth Editions staff files
+kind: mixed
+blocks:
+- type: paragraph
+  text: 'Glassmoth Editions keeps three staff files on a shared drive in its editorial office. Each of
+    the three departments that own these files has its own group: editors, layout and rights.'
+- type: code
+  variant: terminal
+  text: |-
+    $ ls -l /srv/editorial
+    -rw-rw-r-- 1 nkern editors 18204 Mar  9 10:12 timings.txt
+    -rw-rw-rw- 1 mcole layout  92311 Mar  9 09:40 jacket.pdf
+    -rw-r----- 1 rpal  rights   4410 Mar  9 08:55 dialog.csv
+    $ groups nkern lroe tdel mcole bsung rpal asorrel
+    nkern : nkern editors
+    lroe : lroe editors
+    tdel : tdel editors
+    mcole : mcole layout
+    bsung : bsung layout
+    rpal : rpal rights
+    asorrel : asorrel rights

@@ -1,0 +1,89 @@
+schema_version: 1
+id: exam-3-s05
+exam: exam-3
+title: Whiteplume Acoustics wireless inventory
+kind: table
+blocks:
+- type: paragraph
+  text: 'Whiteplume Acoustics'' approved configuration for its staff access points has two goals: the
+    staff network should be hard for outsiders to find, and frames captured from it should be unreadable.
+    The approved network names are Whiteplume-Staff and Whiteplume-Guest; the guest network runs on a
+    separate unit not listed here.'
+- type: table
+  caption: Staff access points
+  columns:
+  - Access point
+  - Location
+  - Network name
+  - Beacon broadcast
+  - Encryption
+  rows:
+  - - AP-1
+    - Mixing room
+    - Whiteplume-Staff
+    - 'On'
+    - WPA3
+  - - AP-2
+    - Screening room
+    - Whiteplume-Staff
+    - 'Off'
+    - WPA3
+  - - AP-3
+    - Lobby
+    - Whiteplume-Staff
+    - 'Off'
+    - Original WPA
+  - - AP-4
+    - Rear loading bay
+    - Whiteplume-Staff
+    - 'Off'
+    - WEP
+- type: table
+  caption: Networks seen in the 14 March walk-around scan
+  row_numbers: true
+  columns:
+  - Network name
+  - Channel
+  - Strongest near
+  rows:
+  - - Whiteplume-Guest
+    - '1'
+    - Lobby
+  - - Highreed-Practice
+    - '11'
+    - North wall
+  - - Whiteplume-Staf
+    - '6'
+    - Rear loading bay
+  - - Whiteplume-Staff
+    - '36'
+    - Mixing room
+- type: table
+  caption: Vulnerability scanner report, 14 March
+  columns:
+  - Finding
+  - Device
+  - Scanner detail
+  - Scanner severity
+  - Recommended fix
+  rows:
+  - - F1
+    - tone-desk
+    - Remote admin page accepts the factory password
+    - Critical
+    - Set a unique admin password
+  - - F2
+    - frame-nas
+    - Client contract folder opens for any device on the network without a sign-in
+    - High
+    - Require sign-in
+  - - F3
+    - leaf-edge
+    - Status page shows the device model and firmware version to any device on the network
+    - High
+    - Turn off the status page
+  - - F4
+    - Spare access point
+    - Outdated firmware; unit is powered off in a locked cupboard
+    - Medium
+    - Update or remove the unit

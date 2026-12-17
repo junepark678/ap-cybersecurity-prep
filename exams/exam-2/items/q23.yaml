@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-2-q23
+exam: exam-2
+number: 23
+set_id: exam-2-s02
+unit: '1'
+topic: '1.2'
+lo: 1.2.A
+ek:
+- 1.2.A.1
+- 1.2.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-2-s02
+stem:
+- type: paragraph
+  text: Between 13:00:00 and 13:06:00 the log records failed sign-ins for four accounts. Whose failures
+    in that interval best support the conclusion that someone was guessing passwords against the live
+    sign-in service?
+options:
+  A:
+  - type: paragraph
+    text: abeck
+  B:
+  - type: paragraph
+    text: rweiss
+  C:
+  - type: paragraph
+    text: icorso
+  D:
+  - type: paragraph
+    text: koren
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: icorso also has several failures, but they are spread over almost five minutes and end in a success,
+    unlike rweiss's six failures in 15 seconds.
+option_evidence:
+  A: 'Row 10 is a single failure for abeck, followed seven seconds later by a success in row 11: the pattern
+    of a mistyped password.'
+  B: 'Rows 12 to 17 are six failures for rweiss in 15 seconds (13:02:20 to 13:02:35) from one address,
+    with no success: a burst in a short window.'
+  C: Rows 9, 18 and 21 are three failures for icorso spread over almost five minutes and ending in a success
+    at row 22, which fits a user retrying.
+  D: Row 19 is one failure for koren and row 20 a success nine seconds later, again a typing slip.
+misconception_tags:
+- failure-count-without-timing
+- typo-retries-read-as-guessing
+explanation:
+- type: paragraph
+  text: B is correct. An online password attack works against a live sign-in, and a burst of failures
+    in a short window is a warning sign that someone is guessing. rweiss has six failures between 13:02:20
+    and 13:02:35, three seconds apart and with no success.
+- type: paragraph
+  text: abeck and koren each have one failure followed by a quick success, which is what a mistyped password
+    looks like. icorso's three failures are minutes apart and end in a success, so they lack the compressed
+    timing of guessing.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: guessing-warning-pattern
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: cinderbay-studio-signins
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

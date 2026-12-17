@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-5-q44
+exam: exam-5
+number: 44
+set_id: exam-5-s04
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.2
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: stockclerk changed flour.txt at 14:20, and the bakery must hand evidence of that change to its
+    auditor by 15:30. Which evaluation of digest-run for this purpose is best supported?
+options:
+  A:
+  - type: paragraph
+    text: It cannot provide the evidence by 15:30, since its first run after the change is at 16:00.
+  B:
+  - type: paragraph
+    text: It can provide the evidence by 15:30, since it raises an alert the moment a file changes.
+  C:
+  - type: paragraph
+    text: It can provide the evidence by 15:30, since the 14:00 run already captured the change.
+  D:
+  - type: paragraph
+    text: It cannot provide the evidence by 15:30, since a change by a permitted account keeps the digest.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: 'D reaches the right verdict for a wrong reason: the deadline is missed because of the schedule,
+    and the 16:00 run will still show the change.'
+option_evidence:
+  A: The schedule runs every two hours on the hour, so after 14:20 the next run is 16:00, half an hour
+    after the deadline.
+  B: The schedule shows runs on the hour every two hours, which is a later check, not an alert during
+    the change.
+  C: The 14:00 run took place 20 minutes before the 14:20 change, so it could not capture it.
+  D: A digest depends on the file's contents, not on who made the change; the 16:00 run will show the
+    change.
+misconception_tags:
+- scheduled-check-treated-as-live
+- run-before-change-counted
+- digest-depends-on-editor
+explanation:
+- type: paragraph
+  text: A is correct. Digest checks reveal evidence after the event, when the next scheduled comparison
+    runs, unlike alerts that fire while an attack is underway. digest-run checks every two hours on the
+    hour, so the first run after the 14:20 change is at 16:00, after the 15:30 deadline.
+- type: paragraph
+  text: B treats the scheduled check as live monitoring. C counts a run that happened before the change.
+    D wrongly links the digest to the account; any change to the contents changes the digest.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: retrospective-review-limit
+  evidence_kind: command-output
+  direction: forward
+scenario: goldfinch-file-monitoring
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

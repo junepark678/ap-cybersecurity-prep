@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-5-q26
+exam: exam-5
+number: 26
+set_id: exam-5-s02
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-5-s02
+stem:
+- type: paragraph
+  text: Suppose malware gives an adversary control of slate-ws. Using rows 9 to 14, which device lies
+    within the adversary's reach as a next step from slate-ws?
+options:
+  A:
+  - type: paragraph
+    text: tool-06
+  B:
+  - type: paragraph
+    text: part-scan
+  C:
+  - type: paragraph
+    text: mint-sort
+  D:
+  - type: paragraph
+    text: bin-tablet
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 9 puts tool-06 on the tooling segment, and row 14 shows craft-fw denying traffic between the
+    two segments.
+  B: Row 10 puts part-scan on the tooling segment, behind the craft-fw deny in row 14.
+  C: Rows 11 and 12 put slate-ws and mint-sort on the same office segment (10.55.30.0/24); row 14's filter
+    sits between segments, not inside one.
+  D: Row 13 puts bin-tablet on the tooling segment, behind the craft-fw deny in row 14.
+misconception_tags:
+- segment-filter-assumed-to-cover-peers
+- segment-membership-misread
+explanation:
+- type: paragraph
+  text: C is correct. An adversary who controls one device often uses it as a stepping stone to other
+    machines on the same local network. The port events place slate-ws and mint-sort together on the office
+    segment, and nothing in the log filters traffic between them.
+- type: paragraph
+  text: tool-06, part-scan and bin-tablet are on the tooling segment, and row 14 shows craft-fw denying
+    traffic between the segments in both directions.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: peer-device-reach
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: northspool-floor-switch
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

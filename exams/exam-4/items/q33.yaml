@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q33
+exam: exam-4
+number: 33
+set_id: exam-4-s03
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.1
+- 2.2.B.3
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: Which outage threat should the review rank as most severe, weighing how likely it is and how much
+    harm it would do?
+options:
+  A:
+  - type: paragraph
+    text: A main-breaker trip at the unlocked corridor panel, which stops power to the dome at once
+  B:
+  - type: paragraph
+    text: Damage to the fenced transformer, which could cut mains power for up to a week
+  C:
+  - type: paragraph
+    text: A cut cable to the parking-lot lights, which would leave them dark until morning
+  D:
+  - type: paragraph
+    text: An ice storm on the overhead line, which recurs and can cut power for two days
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Transformer damage would last longer, but row 3 shows it is fenced, locked and unrecorded in 20
+    years, while ice storms recur every winter.
+option_evidence:
+  A: 'Row 2: the trip is easy to cause, but night staff restore power in about five minutes, so the harm
+    is short.'
+  B: 'Row 3: the outage would be long, but the transformer is fenced and locked with no damage in 20 years,
+    so it is unlikely.'
+  C: 'Row 4: the harm is dark parking-lot lights until morning, with no effect on the dome or telescope.'
+  D: 'Rows 1 and 6: storms down the line about twice a winter, cut the whole site for up to two days and
+    come with the rain or snow that damages the mirror if the shutter cannot close.'
+misconception_tags:
+- impact-without-likelihood
+- likelihood-without-impact
+- minor-outage-overrated
+explanation:
+- type: paragraph
+  text: D is correct. A natural disaster is a threat just as a human adversary is, and it can knock out
+    equipment and the services it provides. The ice storm is likely (about twice a winter), long (up to
+    two days), site-wide, and arrives with the rain or snow that row 6 says will damage the mirror if
+    the shutter cannot close.
+- type: paragraph
+  text: Each power attack in A to C leaves something unavailable, but A is fixed in about five minutes,
+    B is long but has not happened in 20 years behind a fence and lock, and C only darkens the parking
+    lot.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: outage-severity
+  evidence_kind: table-row
+  direction: forward
+scenario: blueheath-overnight-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

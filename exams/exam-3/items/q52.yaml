@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-3-q52
+exam: exam-3
+number: 52
+set_id: exam-3-s05
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.2
+- 3.1.C.5
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: Whiteplume's risk record rates F3 as moderate network risk, even though the scanner lists its
+    severity as High. Which detail justifies the team's rating?
+options:
+  A:
+  - type: paragraph
+    text: leaf-edge shares a network with frame-nas, whose folder holds client contracts.
+  B:
+  - type: paragraph
+    text: F3 is a known weakness that the scanner already holds in its database.
+  C:
+  - type: paragraph
+    text: F3's recommended fix is a single setting that staff can change quickly.
+  D:
+  - type: paragraph
+    text: F3 shows leaf-edge's model and firmware, with no way to change or read data.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The contract exposure belongs to F2 on frame-nas; sharing a network says nothing about what F3 itself
+    gives an adversary.
+  B: Every finding in the report is a known weakness; that is how scanners work, so it cannot separate
+    moderate from high.
+  C: How easy a fix is describes the mitigation, not how much an adversary gains from the weakness.
+  D: 'F3''s detail shows the payoff is learning about a device: its model and firmware, with no control
+    and no data, which is what moderate network risk covers.'
+misconception_tags:
+- scanner-severity-copied
+- fix-effort-as-risk
+- neighbor-finding-borrowed
+explanation:
+- type: paragraph
+  text: D is correct. A scanner report lists each known weakness with a severity and a recommended fix,
+    but the team still has to judge the risk. Moderate network risk covers weaknesses whose main payoff
+    is learning about systems or devices. F3 shows a model and firmware version and nothing more, so moderate
+    fits.
+- type: paragraph
+  text: A borrows the impact of F2, a different finding. B is true of every scanner finding. C concerns
+    the effort of fixing, not the harm the weakness allows.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: scanner-disclosure-record
+  evidence_kind: table-row
+  direction: inverse
+scenario: whiteplume-wireless-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

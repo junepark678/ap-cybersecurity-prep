@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q26
+exam: exam-2
+number: 26
+set_id: exam-2-s02
+unit: '4'
+topic: '4.4'
+lo: 4.4.A
+ek:
+- 4.4.A.3
+- 4.4.A.6
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: exam-2-s02
+stem:
+- type: paragraph
+  text: What do rows 23 to 26 together reveal about the jbenet account?
+options:
+  A:
+  - type: paragraph
+    text: It was used to guess another user's password until the guesses succeeded.
+  B:
+  - type: paragraph
+    text: After a normal sign-in, it tried to gain administrator rights and was refused.
+  C:
+  - type: paragraph
+    text: It was locked out after a run of failed sign-ins from an unknown address.
+  D:
+  - type: paragraph
+    text: It signed in at an unusual hour and then copied files from the server.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 23 is an accepted sign-in with jbenet's own password, and no row shows a successful sign-in to
+    another account.
+  B: Row 23 is a normal 15:20 sign-in from a studio address; rows 24 and 25 are refused attempts to run
+    administrator commands, and row 26 refuses jbenet's request to join kilnadmin.
+  C: No failed sign-in or lockout appears for jbenet; row 23 succeeds at the first attempt.
+  D: 15:20 is inside working hours, and the rows record administrator commands and a group request, not
+    file copies.
+misconception_tags:
+- privilege-attempt-read-as-guessing
+- lockout-assumed
+explanation:
+- type: paragraph
+  text: B is correct. Authentication and access logs can reveal attempts to gain elevated privileges.
+    After an ordinary sign-in (row 23), jbenet tried to add itself to the administrator group and to change
+    kilnlead's password through sudo (rows 24 and 25), and the system refused because jbenet is not allowed
+    to run administrator commands. Row 26 then refuses a request to join kilnadmin.
+- type: paragraph
+  text: A misreads the passwd command in row 25 as guessing; it was refused before it ran. C invents failures
+    and a lockout, and D invents an odd-hour sign-in and file copies that the rows do not show.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: elevated-access-trail
+  evidence_kind: event-sequence
+  direction: forward
+scenario: cinderbay-studio-signins
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

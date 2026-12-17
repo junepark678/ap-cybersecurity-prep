@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-2-q25
+exam: exam-2
+number: 25
+set_id: exam-2-s02
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-2-s02
+stem:
+- type: paragraph
+  text: A manager suspects that someone signed in to kiln-log with a stolen password. Which row best supports
+    that suspicion?
+options:
+  A:
+  - type: paragraph
+    text: 'Row 2: koren''s successful sign-in at 07:06:20'
+  B:
+  - type: paragraph
+    text: 'Row 11: abeck''s successful sign-in at 13:01:12'
+  C:
+  - type: paragraph
+    text: 'Row 1: mivo''s successful sign-in at 02:47:13'
+  D:
+  - type: paragraph
+    text: 'Row 27: nleto''s failed sign-in at 22:14:09'
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D is also outside working hours, but a failed attempt does not show that the person held the password;
+    row 1 succeeded.
+option_evidence:
+  A: 07:06:20 falls inside the 07:00 to 19:00 sign-in window, from a studio address.
+  B: 13:01:12 is inside working hours, from a studio address, right after a single mistyped attempt.
+  C: 02:47:13 is hours outside the 07:00 to 19:00 window, and the sign-in succeeded, so whoever used mivo's
+    password knew it.
+  D: 22:14:09 is outside working hours, but the attempt failed, so it does not show that anyone held nleto's
+    password.
+misconception_tags:
+- failed-attempt-as-stolen-password
+- normal-hours-success-flagged
+explanation:
+- type: paragraph
+  text: C is correct. A sign-in at an unexpected time can signal a stolen password. Staff sign in between
+    07:00 and 19:00, and row 1 is a successful sign-in for mivo at 02:47:13. Every address in the log
+    is a studio workstation, so the timing is what stands out.
+- type: paragraph
+  text: A and B are successful sign-ins inside normal hours. D is outside normal hours but failed, so
+    it shows an attempt, not use of a known password.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: successful-login-outside-stated-hours
+  evidence_kind: log-line
+  direction: inverse
+scenario: cinderbay-studio-signins
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

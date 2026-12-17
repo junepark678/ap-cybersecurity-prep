@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-1-q53
+exam: exam-1
+number: 53
+set_id: exam-1-s05
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.3
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  ref: exam-1-s05
+stem:
+- type: paragraph
+  text: The 10:03:15 copy placed seal.bin on removable media. Which prediction about how the 10:15:00
+    digest check will treat seal.bin is best supported?
+options:
+  A:
+  - type: paragraph
+    text: It will flag seal.bin, because copying a file changes the file's digest.
+  B:
+  - type: paragraph
+    text: It will not flag seal.bin, because the copy left the file's contents and digest unchanged.
+  C:
+  - type: paragraph
+    text: It will flag seal.bin, because the check records which accounts opened each file.
+  D:
+  - type: paragraph
+    text: It will not flag seal.bin, because seal.bin is outside the set of files the check compares.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A is the common belief that touching a file alters it, but a copy leaves the contents, and so the
+    SHA-256 digest, the same.
+option_evidence:
+  A: A copy reads the file without altering it; the same contents give the same SHA-256 digest, so seal.bin
+    still matches its baseline.
+  B: Row 4 is a copy, not a write; seal.bin's contents are as they were at 09:15, so its digest matches
+    the baseline and the check stays silent.
+  C: The lead-in says the check compares digests with baselines; it does not track who opened a file.
+  D: The lead-in lists seal.bin among the files the check compares; the check misses the copy because
+    nothing changed, not because seal.bin is unchecked.
+misconception_tags:
+- copy-assumed-to-change-digest
+- digest-check-confused-with-access-log
+explanation:
+- type: paragraph
+  text: B is correct. A digest check compares a file's current digest with its baseline, so it reveals
+    changes to the file. Copying seal.bin to removable media discloses it without changing a byte, so
+    the 10:15 run will find a matching digest and raise nothing. The disclosure is a blind spot for this
+    kind of check.
+- type: paragraph
+  text: A assumes a copy alters the original, which it does not. C credits the check with tracking who
+    opened files; the audit log does that, not the digest comparison. D contradicts the lead-in, which
+    lists seal.bin among the checked files.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: unchanged-copy-blind-spot
+  evidence_kind: alert-detail
+  direction: consequence
+scenario: elmloop-fare-server
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

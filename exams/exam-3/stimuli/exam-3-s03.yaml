@@ -1,0 +1,40 @@
+schema_version: 1
+id: exam-3-s03
+exam: exam-3
+title: Thorncap Costume Hire entry and camera log
+kind: log
+blocks:
+- type: paragraph
+  text: Thorncap Costume Hire's badge reader on door-1 and its cameras log events. cam-1 watches the wardrobe
+    entrance, cam-2 the main corridor, cam-3 the fitting room, cam-4 the stock room and cam-5 the loading
+    door. A badge is meant to admit only its holder.
+- type: log
+  caption: Entry and camera log, 11 March
+  rows:
+  - n: 1
+    text: '10:02:11 door-1 wardrobe entrance: badge accepted for Mina Cole; door open 4 s'
+  - n: 2
+    text: '10:02:13 cam-1 wardrobe entrance: Mina Cole enters alone'
+  - n: 3
+    text: '10:14:40 door-1 wardrobe entrance: badge accepted for Remi Pal; door open 21 s'
+  - n: 4
+    text: '10:14:44 cam-1 wardrobe entrance: Remi Pal talks briefly with a person in a red cap carrying
+      two boxes, then holds the door and waves that person in'
+  - n: 5
+    text: '10:15:32 cam-2 main corridor: person in a red cap, without boxes, walks toward the stock room'
+  - n: 6
+    text: '10:15:50 cam-3 fitting room: Lina Roe and a customer in a red scarf enter'
+  - n: 7
+    text: '10:17:05 cam-4 stock room: person in a red cap takes a garment bag from a rack'
+  - n: 8
+    text: '10:18:40 cam-2 main corridor: person in a red cap carrying a garment bag walks toward the loading
+      door'
+  - n: 9
+    text: '10:19:02 cam-5 loading door: person in a red cap leaves with a garment bag'
+  - n: 10
+    text: '10:21:09 door-1 wardrobe entrance: badge accepted for Bela Sung; door open 9 s'
+  - n: 11
+    text: '10:21:12 cam-1 wardrobe entrance: Bela Sung walks in looking ahead; a person in a green coat
+      slips in close behind before the door shuts'
+  - n: 12
+    text: '10:23:30 cam-3 fitting room: person in a green coat enters'

@@ -1,0 +1,29 @@
+schema_version: 1
+id: exam-5-s04
+exam: exam-5
+title: Goldfinch Bay Bakery file monitoring session
+kind: mixed
+blocks:
+- type: paragraph
+  text: An administrator at Goldfinch Bay Bakery ran these commands on the file server proof-box. digest-run
+    is the bakery's scheduled file integrity check.
+- type: code
+  variant: terminal
+  text: |-
+    $ date
+    Mon Mar 16 14:35:10 2026
+    $ digest-run --schedule
+    every 2 hours on the hour, 08:00 to 18:00; each run computes SHA-256 digests and stores them
+    $ digest-run --history orders.csv
+    07:00 baseline  5a0251bb1e9646445b251a616f18b3d4ce867cdcba9dd4e178e39a9e83056236
+    08:00           5a0251bb1e9646445b251a616f18b3d4ce867cdcba9dd4e178e39a9e83056236
+    10:00           5a0251bb1e9646445b251a616f18b3d4ce867cdcba9dd4e178e39a9e83056236
+    12:00           165d441e3749c4a4c2fa6c4fb059e4b3636578def4b9d649285e8fcb251ed564
+    14:00           165d441e3749c4a4c2fa6c4fb059e4b3636578def4b9d649285e8fcb251ed564
+    $ ls -l /srv/bakery/flour.txt /srv/bakery/counts.csv
+    -rw-rw---- 1 oglen  stock   2210 Mar 16 14:20 flour.txt
+    -rw-r--r-- 1 lperri packing 9120 Mar 16 07:55 counts.csv
+    $ id stockclerk
+    uid=1104(stockclerk) gid=1104(stockclerk) groups=1104(stockclerk),2002(stock)
+    $ id sirie
+    uid=1107(sirie) gid=1107(sirie) groups=1107(sirie),2003(packing)

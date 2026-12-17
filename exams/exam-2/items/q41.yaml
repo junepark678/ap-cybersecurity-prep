@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q41
+exam: exam-2
+number: 41
+set_id: exam-2-s04
+unit: '4'
+topic: '4.3'
+lo: 4.3.C
+ek:
+- 4.3.C.2
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-2-s04
+stem:
+- type: paragraph
+  text: Reedmarsh wants to close the known flaws that row 4 lists for shed-edge. Which plan best does
+    that?
+options:
+  A:
+  - type: paragraph
+    text: Apply the operating system update and leave the recorder application for its next release
+  B:
+  - type: paragraph
+    text: Apply the recorder application update and keep the current operating system version
+  C:
+  - type: paragraph
+    text: Move shed-edge to its own network segment and postpone both of the updates
+  D:
+  - type: paragraph
+    text: Apply both the operating system update and the recorder application update
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Updating the operating system closes one flaw, but row 4 also lists an unpatched recorder application
+    flaw that A leaves open.
+option_evidence:
+  A: Row 4 also lists a known flaw in the recorder application, which this plan leaves open.
+  B: Row 4 also lists a known operating system flaw, which this plan leaves open.
+  C: A separate segment can limit who reaches shed-edge, but both fixed flaws stay on the device.
+  D: Row 4 lists one known flaw in the operating system and one in the recorder application; applying
+    both updates removes both.
+misconception_tags:
+- operating-system-only-patching
+- isolation-instead-of-update
+explanation:
+- type: paragraph
+  text: D is correct. Keeping both the operating system and the applications up to date reduces exposure
+    to flaws their maintainers have already fixed. Row 4 lists a fixed flaw in each, so only applying
+    both updates closes them.
+- type: paragraph
+  text: A and B each leave one known flaw in place. C limits who can reach the recorder, but the flaws
+    remain on the device for anyone who does reach it.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: os-and-application-updates
+  evidence_kind: config-setting
+  direction: remedy
+scenario: reedmarsh-server-rollout
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

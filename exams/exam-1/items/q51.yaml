@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-1-q51
+exam: exam-1
+number: 51
+set_id: exam-1-s05
+unit: '5'
+topic: '5.1'
+lo: 5.1.A
+ek:
+- 5.1.A.3
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-1-s05
+stem:
+- type: paragraph
+  text: Which assessment of the harm that followed the change to fares.txt is best supported by the log?
+options:
+  A:
+  - type: paragraph
+    text: 'Disclosure: staff outside the fares team read the fare table, exposing its contents.'
+  B:
+  - type: paragraph
+    text: 'Destruction: the fare table was erased and had to be rebuilt before sales could resume.'
+  C:
+  - type: paragraph
+    text: 'Interruption: the edited table did not load, so 14 machines stopped sales for about 7 minutes.'
+  D:
+  - type: paragraph
+    text: 'Integrity loss: altered fares reached the machines, so passengers paid wrong prices for a time.'
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The file's contents did change, but rows 6 to 8 show the machines rejected it and sold nothing
+    until the cached fares returned.
+option_evidence:
+  A: Row 3 is a read by a staff account, but nothing shows the fare table leaving Elmloop or the read
+    causing harm; the harm the log records is lost sales.
+  B: Row 5 records a write, not a deletion, and row 8 shows sales resuming from a cached copy rather than
+    a rebuilt file.
+  C: Row 5's write is followed by failed reloads at rows 6 and 7 and sales paused on 14 machines from
+    10:07:30 until row 8 resumes them at 10:14:05.
+  D: Rows 6 and 7 show the machines rejected the edited file and paused sales, and row 8 restored the
+    09:58:02 fares, so no altered fares were charged.
+misconception_tags:
+- any-access-equals-theft
+- edit-equals-deletion
+- integrity-change-assumed-to-reach-users
+explanation:
+- type: paragraph
+  text: C is correct. Overly broad permissions let accounts outside the fares team edit fares.txt, and
+    abuse of that access can interrupt the application that depends on the file. After the write at 10:06:52,
+    the ticket machines rejected the file (line 18 unreadable) and paused sales on all 14 machines from
+    10:07:30 until 10:14:05, about seven minutes, when they fell back to cached fares.
+- type: paragraph
+  text: A rests on a read that shows no sign of the data leaving. B treats the write as an erasure, but
+    sales came back from a cached copy. D assumes the altered fares were used; the machines refused the
+    file, so the harm was lost service, not wrong prices.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: shared-edit-disruption
+  evidence_kind: log-line
+  direction: consequence
+scenario: elmloop-fare-server
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

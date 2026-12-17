@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-3-q35
+exam: exam-3
+number: 35
+set_id: exam-3-s03
+unit: '2'
+topic: '2.2'
+lo: 2.2.A
+ek:
+- 2.2.A.2
+- 2.2.A.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-3-s03
+stem:
+- type: paragraph
+  text: Rows 4 and 11 each record a person without a badge getting through the wardrobe entrance. Using
+    the course's definitions of piggybacking and tailgating, which statement correctly compares the two
+    entries?
+options:
+  A:
+  - type: paragraph
+    text: Row 4 is tailgating and row 11 is piggybacking.
+  B:
+  - type: paragraph
+    text: Row 4 is piggybacking and row 11 is tailgating.
+  C:
+  - type: paragraph
+    text: Both are tailgating, because neither person used a badge.
+  D:
+  - type: paragraph
+    text: Both are piggybacking, because a badge holder opened the door each time.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'This reverses the two: in row 4 Remi Pal knowingly lets the person in, which is piggybacking.'
+  B: 'Row 4: Remi Pal talks with the person and waves them in, a knowing but deceived admission. Row 11:
+    Bela Sung looks ahead and does not notice the person slipping in.'
+  C: Not using a badge is true of both, but the terms are separated by whether the badge holder knew;
+    Remi Pal did.
+  D: Who opened the door does not decide the term; Bela Sung did not notice the person in row 11.
+misconception_tags:
+- classified-by-door-opener
+- piggybacking-tailgating-swapped
+explanation:
+- type: paragraph
+  text: B is correct. The difference is the badge holder's awareness. In piggybacking an authorized person
+    is talked into letting the adversary through and does so on purpose; carrying bulky items is a typical
+    ruse. In tailgating the adversary follows closely behind someone who does not notice. Row 4 fits the
+    first and row 11 the second.
+- type: paragraph
+  text: A swaps the labels. C and D use one label for both, judging by the missing badge or by who opened
+    the door instead of by whether the badge holder knew.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: assisted-entry-awareness
+  evidence_kind: log-line
+  direction: forward
+scenario: thorncap-wardrobe-entrance
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

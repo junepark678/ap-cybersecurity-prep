@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-5-q51
+exam: exam-5
+number: 51
+set_id: exam-5-s05
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.1
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: A proposed detection agent needs at least 128 MB of free memory in signature mode and 512 MB in
+    anomaly mode. The team concluded that it cannot run on the sign-in tablet (row 4) in either mode.
+    Which detail best justifies that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: The tablet has 96 MB free, below even the 128 MB that signature mode needs.
+  B:
+  - type: paragraph
+    text: The tablet has under the 512 MB anomaly mode needs, which also rules out signatures.
+  C:
+  - type: paragraph
+    text: The tablet accepts connections from one source, the booking server.
+  D:
+  - type: paragraph
+    text: The tablet offers one network service, its sign-in sync on TCP port 443.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B rests on the anomaly mode's 512 MB, but that does not rule out the lighter signature mode; only
+    the 96 MB versus 128 MB comparison does.
+option_evidence:
+  A: Row 4 lists 96 MB of free memory, less than the 128 MB of the lighter signature mode, so neither
+    mode fits.
+  B: Falling short of anomaly mode's 512 MB does not by itself rule out the lighter signature mode; the
+    128 MB comparison does.
+  C: Which sources may connect is a filter setting; it does not limit the memory a local agent can use.
+  D: The number of services offered says nothing about whether the agent fits in the tablet's memory.
+misconception_tags:
+- anomaly-requirement-applied-to-signature
+- filter-confused-with-capacity
+explanation:
+- type: paragraph
+  text: A is correct. Detection uses memory and processing power, and signature matching usually needs
+    less than anomaly analysis, which is why it suits weaker hardware. The tablet's 96 MB falls short
+    even of signature mode's 128 MB, so the agent cannot run in either mode.
+- type: paragraph
+  text: B's reasoning fails because the lighter mode needs only 128 MB. C and D describe what the tablet
+    allows and offers on the network, not its capacity to run an agent.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: limited-local-capacity
+  evidence_kind: table-row
+  direction: inverse
+scenario: bricklace-classroom-devices
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

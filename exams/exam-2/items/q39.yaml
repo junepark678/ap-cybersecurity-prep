@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-2-q39
+exam: exam-2
+number: 39
+set_id: exam-2-s04
+unit: '4'
+topic: '4.1'
+lo: 4.1.C
+ek:
+- 4.1.C.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-2-s04
+stem:
+- type: paragraph
+  text: An adversary has gained a foothold on a computer in Reedmarsh's office network. What does the
+    unapplied update in row 2 leave the adversary able to do?
+options:
+  A:
+  - type: paragraph
+    text: Read the traffic that staff send over the office wireless network
+  B:
+  - type: paragraph
+    text: Guess staff passwords faster at the server's sign-in page
+  C:
+  - type: paragraph
+    text: Nothing new, since pond-fs cannot be reached directly from the internet
+  D:
+  - type: paragraph
+    text: Use the known flaw to take over pond-fs and copy or delete the scans
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 2 concerns a flaw in pond-fs's operating system, not the wireless network's protection.
+  B: A missing operating system update does not change how fast passwords can be guessed; row 2 lists
+    no sign-in weakness.
+  C: Row 2 says pond-fs is reachable from the office network, where the adversary already has a foothold.
+  D: Row 2 lists a known, already fixed operating system flaw on a server that holds scanned customer
+    records and is reachable from the office network.
+misconception_tags:
+- internal-server-assumed-safe
+- unrelated-attack-path
+explanation:
+- type: paragraph
+  text: D is correct. A known flaw in an unpatched operating system can let an adversary crash a host,
+    watch it, change it or take it over, putting its data at risk of theft or destruction. pond-fs is
+    reachable from the office network, where the adversary already has a foothold, and it holds scanned
+    customer records.
+- type: paragraph
+  text: A and B describe attacks that row 2 does nothing to enable. C assumes a server out of reach of
+    the internet is safe, but the adversary is already on the office network that reaches pond-fs.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: unpatched-system-route
+  evidence_kind: table-row
+  direction: consequence
+scenario: reedmarsh-server-rollout
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

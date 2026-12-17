@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-5-s02
+exam: exam-5
+title: Northspool Fabrication switch log
+kind: log
+blocks:
+- type: paragraph
+  text: Northspool Fabrication's floor switch fern-dock connects two segments, the tooling segment and
+    the office segment, and logs hourly traffic summaries, port events and notable flows. The hours on
+    2 March were verified clean after a full rebuild. An AI triage tool on parcel-mon labels flagged events.
+- type: log
+  caption: fern-dock, craft-fw and parcel-mon log
+  rows:
+  - n: 1
+    text: 'Mar  2 01:00:00 fern-dock swlog[220]: summary segment=tooling hour-ending=01:00 types=machine-jobs,telemetry
+      volume=402MB window=verified-clean'
+  - n: 2
+    text: 'Mar  2 01:00:00 fern-dock swlog[220]: summary segment=office hour-ending=01:00 types=web,mail,file-share,print
+      volume=140MB window=verified-clean'
+  - n: 3
+    text: 'Mar  2 02:00:00 fern-dock swlog[220]: summary segment=tooling hour-ending=02:00 types=machine-jobs,telemetry
+      volume=396MB window=verified-clean'
+  - n: 4
+    text: 'Mar  2 02:00:00 fern-dock swlog[220]: summary segment=office hour-ending=02:00 types=web,mail,file-share,print
+      volume=520MB window=verified-clean'
+  - n: 5
+    text: 'Mar  2 03:00:00 fern-dock swlog[220]: summary segment=tooling hour-ending=03:00 types=machine-jobs,telemetry
+      volume=410MB window=verified-clean'
+  - n: 6
+    text: 'Mar  2 03:00:00 fern-dock swlog[220]: summary segment=office hour-ending=03:00 types=web,mail,file-share,print
+      volume=260MB window=verified-clean'
+  - n: 7
+    text: 'Mar  2 04:00:00 fern-dock swlog[220]: summary segment=tooling hour-ending=04:00 types=machine-jobs,telemetry
+      volume=404MB window=verified-clean'
+  - n: 8
+    text: 'Mar  2 04:00:00 fern-dock swlog[220]: summary segment=office hour-ending=04:00 types=web,mail,file-share,print
+      volume=330MB window=verified-clean'
+  - n: 9
+    text: 'Mar  9 08:01:12 fern-dock swlog[220]: port 3 up device=tool-06 ip=10.55.20.16 segment=tooling'
+  - n: 10
+    text: 'Mar  9 08:01:15 fern-dock swlog[220]: port 4 up device=part-scan ip=10.55.20.23 segment=tooling'
+  - n: 11
+    text: 'Mar  9 08:02:40 fern-dock swlog[220]: port 9 up device=slate-ws ip=10.55.30.12 segment=office'
+  - n: 12
+    text: 'Mar  9 08:02:44 fern-dock swlog[220]: port 10 up device=mint-sort ip=10.55.30.15 segment=office'
+  - n: 13
+    text: 'Mar  9 08:03:05 fern-dock swlog[220]: port 6 up device=bin-tablet ip=10.55.20.41 segment=tooling'
+  - n: 14
+    text: 'Mar  9 08:03:30 craft-fw fw[51]: policy loaded: deny traffic between 10.55.20.0/24 and 10.55.30.0/24
+      in both directions'
+  - n: 15
+    text: 'Mar  9 10:15:00 fern-dock swlog[220]: flow bin-tablet 10.55.20.41 -> part-scan 10.55.20.23
+      port 443 (scheduled inventory sync, every 15 min)'
+  - n: 16
+    text: 'Mar  9 10:31:07 fern-dock swlog[220]: flow bin-tablet 10.55.20.41 -> 38 addresses in 10.55.20.0/24
+      on ports 22, 80 and 445 within 25 s'
+  - n: 17
+    text: 'Mar  9 10:31:40 parcel-mon ai-triage[77]: event from bin-tablet at 10:31:07 classified as routine
+      inventory sync; priority=low'

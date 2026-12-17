@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-4-q18
+exam: exam-4
+number: 18
+set_id: exam-4-s01
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: exam-4-s01
+stem:
+- type: paragraph
+  text: Investigators conclude that the asorel account added the note in row 3. Which records together
+    support that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: Row 1, where lreed signed in shortly before the note was added, and row 3
+  B:
+  - type: paragraph
+    text: Row 4, where the monitor's alarm names the account behind the note, and row 3
+  C:
+  - type: paragraph
+    text: Row 10, where session s-7781 viewed record 2231 after the note, and row 3
+  D:
+  - type: paragraph
+    text: Row 2, where asorel's sign-in opened session s-7781, and row 3's session
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 1 opens session s-7779, but row 3 was added under s-7781; signing in earlier does not tie lreed
+    to the note.
+  B: Row 4 names the record and a suspected attack but no account.
+  C: Row 10 is a later view by s-7781; viewing a record does not show who added the note, and the row
+    names no account.
+  D: Row 2 shows user=asorel receiving session s-7781, and row 3 records the note added under session=s-7781.
+misconception_tags:
+- time-proximity-as-attribution
+- view-mistaken-for-submission
+explanation:
+- type: paragraph
+  text: D is correct. Accounting tracks who accessed data and when. The note in row 3 names only a session,
+    s-7781, and row 2 records that session being opened by the asorel sign-in. Linking the two rows ties
+    the note to the account.
+- type: paragraph
+  text: A relies on timing, but lreed's session is s-7779. B credits the alarm with naming an account
+    it never names. C shows a later view, which neither names an account nor shows who wrote the note.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: audit-sequence-for-submission
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: fernpocket-intake-notes
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

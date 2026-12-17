@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-2-s02
+exam: exam-2
+title: Cinderbay Kilns sign-in and policy log
+kind: log
+blocks:
+- type: paragraph
+  text: kiln-log is the glaze studio server at Cinderbay Kilns. It runs a live SSH sign-in service and
+    enforces the studio's password policy. Staff work and sign in between 07:00 and 19:00, and every address
+    in 10.52.14.0/24 is a studio workstation. The policy rejects a new password that matches any of the
+    user's last N passwords, the current one included; N is set to 3.
+- type: log
+  caption: kiln-log, 4 March
+  rows:
+  - n: 1
+    text: 'Mar  4 02:47:13 kiln-log sshd[1840]: Accepted password for mivo from 10.52.14.33 port 50311
+      ssh2'
+  - n: 2
+    text: 'Mar  4 07:06:20 kiln-log sshd[1902]: Accepted password for koren from 10.52.14.18 port 50402
+      ssh2'
+  - n: 3
+    text: 'Mar  4 07:09:02 kiln-log passwd[1950]: koren: password changed; history check passed (N=3)'
+  - n: 4
+    text: 'Mar  4 07:09:41 kiln-log passwd[1951]: koren: password changed; history check passed (N=3)'
+  - n: 5
+    text: 'Mar  4 07:10:15 kiln-log passwd[1952]: koren: password changed; history check passed (N=3)'
+  - n: 6
+    text: 'Mar  4 07:10:52 kiln-log passwd[1953]: koren: password changed; history check passed (N=3)'
+  - n: 7
+    text: 'Mar  4 07:11:30 kiln-log passwd[1954]: koren: password changed; history check passed (N=3)'
+  - n: 8
+    text: 'Mar  4 07:30:00 kiln-log pwaudit[1990]: koren: the password set at 07:11:30 is the same as
+      the one in use before 07:09:02'
+  - n: 9
+    text: 'Mar  4 13:00:41 kiln-log sshd[2101]: Failed password for icorso from 10.52.14.27 port 51110
+      ssh2'
+  - n: 10
+    text: 'Mar  4 13:01:05 kiln-log sshd[2104]: Failed password for abeck from 10.52.14.21 port 51120
+      ssh2'
+  - n: 11
+    text: 'Mar  4 13:01:12 kiln-log sshd[2105]: Accepted password for abeck from 10.52.14.21 port 51121
+      ssh2'
+  - n: 12
+    text: 'Mar  4 13:02:20 kiln-log sshd[2110]: Failed password for rweiss from 10.52.14.57 port 51130
+      ssh2'
+  - n: 13
+    text: 'Mar  4 13:02:23 kiln-log sshd[2111]: Failed password for rweiss from 10.52.14.57 port 51131
+      ssh2'
+  - n: 14
+    text: 'Mar  4 13:02:26 kiln-log sshd[2112]: Failed password for rweiss from 10.52.14.57 port 51132
+      ssh2'
+  - n: 15
+    text: 'Mar  4 13:02:29 kiln-log sshd[2113]: Failed password for rweiss from 10.52.14.57 port 51133
+      ssh2'
+  - n: 16
+    text: 'Mar  4 13:02:32 kiln-log sshd[2114]: Failed password for rweiss from 10.52.14.57 port 51134
+      ssh2'
+  - n: 17
+    text: 'Mar  4 13:02:35 kiln-log sshd[2115]: Failed password for rweiss from 10.52.14.57 port 51135
+      ssh2'
+  - n: 18
+    text: 'Mar  4 13:03:10 kiln-log sshd[2120]: Failed password for icorso from 10.52.14.27 port 51140
+      ssh2'
+  - n: 19
+    text: 'Mar  4 13:03:58 kiln-log sshd[2124]: Failed password for koren from 10.52.14.18 port 51150
+      ssh2'
+  - n: 20
+    text: 'Mar  4 13:04:07 kiln-log sshd[2125]: Accepted password for koren from 10.52.14.18 port 51151
+      ssh2'
+  - n: 21
+    text: 'Mar  4 13:05:30 kiln-log sshd[2130]: Failed password for icorso from 10.52.14.27 port 51160
+      ssh2'
+  - n: 22
+    text: 'Mar  4 13:05:44 kiln-log sshd[2131]: Accepted password for icorso from 10.52.14.27 port 51161
+      ssh2'
+  - n: 23
+    text: 'Mar  4 15:20:02 kiln-log sshd[2301]: Accepted password for jbenet from 10.52.14.40 port 52010
+      ssh2'
+  - n: 24
+    text: 'Mar  4 15:21:15 kiln-log sudo: jbenet : user NOT in sudoers ; TTY=pts/2 ; PWD=/home/jbenet
+      ; COMMAND=/usr/sbin/usermod -aG kilnadmin jbenet'
+  - n: 25
+    text: 'Mar  4 15:21:40 kiln-log sudo: jbenet : user NOT in sudoers ; TTY=pts/2 ; PWD=/home/jbenet
+      ; COMMAND=/usr/bin/passwd kilnlead'
+  - n: 26
+    text: 'Mar  4 15:23:05 kiln-log groupreq[2410]: request from jbenet to join administrator group kilnadmin
+      denied by kilnlead'
+  - n: 27
+    text: 'Mar  4 22:14:09 kiln-log sshd[2620]: Failed password for nleto from 10.52.14.36 port 53001
+      ssh2'

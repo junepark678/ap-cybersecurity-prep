@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-1-q52
+exam: exam-1
+number: 52
+set_id: exam-1-s05
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: exam-1-s05
+stem:
+- type: paragraph
+  text: Which account does the audit log show changing the contents of fares.txt?
+options:
+  A:
+  - type: paragraph
+    text: elmops
+  B:
+  - type: paragraph
+    text: jmelin
+  C:
+  - type: paragraph
+    text: dtoma
+  D:
+  - type: paragraph
+    text: zrist
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 2 records elmops reading fares.txt (op=read), which is the ticket machines' normal reload.
+  B: Row 3 records jmelin reading fares.txt (op=read); reading leaves the contents unchanged.
+  C: Row 4 records dtoma copying seal.bin, a different file; dtoma never touches fares.txt.
+  D: Row 5 records op=write on /srv/fares/fares.txt by user=zrist, the one change to the file's contents.
+misconception_tags:
+- read-mistaken-for-change
+- wrong-file-attribution
+explanation:
+- type: paragraph
+  text: D is correct. Accounting tracks who accessed data and when. The audit log names the operation,
+    the file and the account for each event, and the only write to fares.txt (row 5) was made by zrist.
+- type: paragraph
+  text: elmops and jmelin only read the file, which leaves it as it was. dtoma copied seal.bin, not fares.txt.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: formats.system_log
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: audit-attribution
+  evidence_kind: log-line
+  direction: forward
+scenario: elmloop-fare-server
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

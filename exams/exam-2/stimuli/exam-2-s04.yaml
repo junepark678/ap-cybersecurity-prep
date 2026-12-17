@@ -1,0 +1,44 @@
+schema_version: 1
+id: exam-2-s04
+exam: exam-2
+title: Reedmarsh Storage server rollout
+kind: table
+blocks:
+- type: paragraph
+  text: Reedmarsh Storage is rolling out four servers at its records storage site. Each known flaw listed
+    below has already been fixed by its maintainer in an update that Reedmarsh has not yet applied.
+- type: table
+  caption: Rollout status and draft risk ratings
+  row_numbers: true
+  columns:
+  - Server
+  - Role
+  - Operating system
+  - Application
+  - Reachable from
+  - Draft rating
+  rows:
+  - - reed-store
+    - Customer box index (customer names and box contents)
+    - Up to date
+    - Up to date
+    - Office network
+    - Low
+  - - pond-fs
+    - File share for scanned customer records
+    - Update for a known flaw not applied
+    - Up to date
+    - Office network
+    - Moderate
+  - - rainpost
+    - Climate control for the cold storage annex; stored film spoils if it stops
+    - Update for a known critical flaw not applied
+    - Up to date
+    - Internet (vendor monitoring)
+    - Moderate
+  - - shed-edge
+    - Gate camera recorder
+    - Update for a known flaw not applied
+    - 'Recorder application: update for a known flaw not applied'
+    - Office network
+    - Moderate

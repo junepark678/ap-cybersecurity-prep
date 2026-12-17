@@ -1,0 +1,45 @@
+schema_version: 1
+id: exam-5-s05
+exam: exam-5
+title: Bricklace Workshops classroom devices
+kind: table
+blocks:
+- type: paragraph
+  text: Bricklace Workshops lists the networked devices in its craft classroom. Each device's own filter
+    decides which sources may connect to it. The booking server sends firing schedules to the kiln controller
+    through the controller's firing-schedule page; it needs no other kiln service.
+- type: table
+  caption: Craft classroom devices
+  row_numbers: true
+  columns:
+  - Device
+  - Address
+  - What it does
+  - Free memory
+  - Services offered
+  - Device filter
+  rows:
+  - - Booking server
+    - 10.55.60.10
+    - Runs the class booking site for staff and students
+    - 6 GB
+    - 'Booking site: TCP 443'
+    - Allow inbound TCP port 443 from ALL;
+  - - Instructor laptop
+    - 10.55.60.21
+    - Lesson planning, email and slides
+    - 3 GB
+    - No network services
+    - Deny inbound ALL ALL from ALL;
+  - - Glass kiln controller
+    - 10.55.60.35
+    - Controller built into the classroom kiln that runs its firing schedules
+    - Not reported (fixed firmware)
+    - 'Firing-schedule page: TCP 443; firmware upload: TCP 8443; diagnostics console: TCP 23'
+    - Allow inbound ALL ALL from 10.55.60.10;
+  - - Sign-in tablet lace-kiosk
+    - 10.55.60.44
+    - Handheld tablet at the classroom door where students sign in
+    - 96 MB
+    - 'Sign-in sync: TCP 443'
+    - Allow inbound TCP port 443 from 10.55.60.10;

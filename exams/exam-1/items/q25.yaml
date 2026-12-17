@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-1-q25
+exam: exam-1
+number: 25
+set_id: exam-1-s02
+unit: '1'
+topic: '1.3'
+lo: 1.3.B
+ek:
+- 1.3.B.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-1-s02
+stem:
+- type: paragraph
+  text: Row 9 announces a controlled test. What will happen to wireless devices in the commuter dispatch
+    office while the test emitter runs?
+options:
+  A:
+  - type: paragraph
+    text: They join a lookalike network that the emitter advertises.
+  B:
+  - type: paragraph
+    text: Their traffic is captured and its contents read by the emitter.
+  C:
+  - type: paragraph
+    text: They cannot reach the access point, so service is down.
+  D:
+  - type: paragraph
+    text: They stay connected, but their data is altered before it arrives.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 9 describes a strong signal on the zone's frequencies, not a broadcast of a network name that
+    resembles Elmloop's.
+  B: Flooding the frequencies with interference blocks traffic; nothing in row 9 describes capturing or
+    decrypting it.
+  C: Row 9 says the emitter floods the zone's wireless frequencies with a strong signal, which keeps traffic
+    between devices and the access point from getting through.
+  D: Strong interference stops traffic rather than letting it through in altered form; row 9 gives no
+    sign of tampering with data.
+misconception_tags:
+- jamming-confused-with-evil-twin
+- availability-attack-read-as-confidentiality
+explanation:
+- type: paragraph
+  text: 'C is correct. Row 9 describes jamming conditions: strong electromagnetic interference tuned to
+    the network''s frequencies. Jamming is a wireless denial of service, because legitimate traffic between
+    devices and the access point cannot get through, so the zone loses wireless service for the five minutes.'
+- type: paragraph
+  text: A describes an evil twin, which advertises a lookalike network name. B and D describe threats
+    to confidentiality and integrity; an emitter that drowns the frequencies in noise blocks traffic instead
+    of reading or changing it.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: jammed-wireless-availability
+  evidence_kind: log-line
+  direction: consequence
+scenario: elmloop-wireless-zones
+artifacts:
+- log
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-3-q51
+exam: exam-3
+number: 51
+set_id: exam-3-s05
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: Which row of the walk-around scan should prompt Whiteplume to look for an evil twin?
+options:
+  A:
+  - type: paragraph
+    text: 'Row 1: Whiteplume-Guest'
+  B:
+  - type: paragraph
+    text: 'Row 3: Whiteplume-Staf'
+  C:
+  - type: paragraph
+    text: 'Row 2: Highreed-Practice'
+  D:
+  - type: paragraph
+    text: 'Row 4: Whiteplume-Staff'
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Whiteplume-Guest is an approved name, seen near the lobby where the guest network runs.
+  B: Whiteplume-Staf is not an approved name but differs from Whiteplume-Staff by one letter, the kind
+    of lookalike an evil twin uses.
+  C: Highreed-Practice does not resemble either Whiteplume name; it reads as a neighbour's network.
+  D: Whiteplume-Staff is approved and seen near the mixing room, where AP-1 broadcasts its beacons.
+misconception_tags:
+- approved-name-flagged
+- unfamiliar-name-flagged
+explanation:
+- type: paragraph
+  text: 'B is correct. To find an evil twin, check which network names are broadcast around the site:
+    a name that resembles one of the organization''s own, or just looks off, is the warning sign. Whiteplume-Staf
+    is one letter short of the approved staff name, so triangulating its signal near the rear loading
+    bay is the next step.'
+- type: paragraph
+  text: Rows 1 and 4 are Whiteplume's approved names. Row 2 is unfamiliar but does not imitate a Whiteplume
+    name.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: deceptive-network-name
+  evidence_kind: table-row
+  direction: forward
+scenario: whiteplume-wireless-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

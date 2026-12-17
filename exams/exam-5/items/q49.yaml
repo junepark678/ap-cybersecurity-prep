@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-5-q49
+exam: exam-5
+number: 49
+set_id: exam-5-s05
+unit: '4'
+topic: '4.1'
+lo: 4.1.A
+ek:
+- 4.1.A.5
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: Which row lists a device that falls under the Internet of Things?
+options:
+  A:
+  - type: paragraph
+    text: Row 1, the booking server
+  B:
+  - type: paragraph
+    text: Row 2, the instructor laptop
+  C:
+  - type: paragraph
+    text: Row 3, the glass kiln controller
+  D:
+  - type: paragraph
+    text: Row 4, the sign-in tablet
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A computer that supplies services over the network, here the booking site, is a server.
+  B: A laptop that supports one person's work is a personal computer.
+  C: 'Row 3 is a controller built into everyday equipment, a kiln, and it is networked: an IoT device.'
+  D: A handheld, battery-powered tablet is a mobile device, not an appliance with a built-in controller.
+misconception_tags:
+- networked-device-equals-iot
+- mobile-device-as-iot
+explanation:
+- type: paragraph
+  text: C is correct. Everyday equipment with a built-in controller that connects to a network often falls
+    under the Internet of Things; appliances such as washers, coffee makers and thermostats are typical.
+    The kiln controller is that kind of device.
+- type: paragraph
+  text: The booking server supplies services over the network, the laptop is a personal computer, and
+    the tablet is a mobile device. Being on the network does not by itself make a device IoT.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: connected-appliance-role
+  evidence_kind: table-row
+  direction: forward
+scenario: bricklace-classroom-devices
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

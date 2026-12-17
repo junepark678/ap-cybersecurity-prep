@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-3-q50
+exam: exam-3
+number: 50
+set_id: exam-3-s05
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.1
+- 3.2.B.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: Which staff access point's settings best meet both goals of the approved configuration?
+options:
+  A:
+  - type: paragraph
+    text: AP-1 in the mixing room
+  B:
+  - type: paragraph
+    text: AP-2 in the screening room
+  C:
+  - type: paragraph
+    text: AP-3 in the lobby
+  D:
+  - type: paragraph
+    text: AP-4 in the rear loading bay
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: AP-1 has the strongest encryption, but with beacons on it fails the goal of being hard to find;
+    AP-2 meets both goals.
+option_evidence:
+  A: AP-1 uses WPA3 but broadcasts beacons, which helps outsiders find the network and learn about it.
+  B: AP-2 turns beacon broadcast off and uses WPA3, meeting both the discovery goal and the unreadable-frames
+    goal.
+  C: AP-3 hides its beacons but uses the original WPA, which the course lists as insecure.
+  D: AP-4 hides its beacons but uses WEP, which the course lists as insecure.
+misconception_tags:
+- encryption-only-comparison
+- hidden-network-assumed-secure
+explanation:
+- type: paragraph
+  text: B is correct. Without beacon broadcasts, adversaries have more trouble finding a wireless network
+    and learning its basic characteristics, and WPA3 is the strongest of the listed encryption protocols.
+    AP-2 is the only access point with both.
+- type: paragraph
+  text: AP-1 encrypts well but advertises itself. AP-3 and AP-4 hide their beacons but rely on the original
+    WPA and WEP, which have documented weaknesses, so captured frames could be read.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: beacon-and-protection-settings
+  evidence_kind: config-setting
+  direction: forward
+scenario: whiteplume-wireless-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

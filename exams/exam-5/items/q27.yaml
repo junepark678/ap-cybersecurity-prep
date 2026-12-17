@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-5-q27
+exam: exam-5
+number: 27
+set_id: exam-5-s02
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.7
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  ref: exam-5-s02
+stem:
+- type: paragraph
+  text: Row 17 gives the AI triage tool's label for the event in row 16. Which evaluation does the log
+    support?
+options:
+  A:
+  - type: paragraph
+    text: 'The label holds: reaching many addresses briefly is normal for an inventory sync.'
+  B:
+  - type: paragraph
+    text: 'The label holds: the traffic stayed inside the tooling segment, so it is not an attack.'
+  C:
+  - type: paragraph
+    text: 'The label is wrong: the event is a port-application mismatch on the sync''s port 443.'
+  D:
+  - type: paragraph
+    text: 'The label is wrong: one device probing 38 internal addresses on three ports is an unapproved
+      scan.'
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Row 15 shows the real sync: one destination, part-scan, on port 443 every 15 minutes, unlike row
+    16.'
+  B: Staying inside one segment does not make traffic safe; scans of internal devices are a network-based
+    indicator of compromise.
+  C: Row 16 uses ports 22, 80 and 445, not 443, and shows no application on an unexpected port.
+  D: Row 16 shows bin-tablet contacting 38 addresses in its own segment on ports 22, 80 and 445 within
+    25 seconds, nothing like the single-destination sync in row 15.
+misconception_tags:
+- accepting-ai-label
+- internal-traffic-assumed-safe
+- indicator-misnamed
+explanation:
+- type: paragraph
+  text: D is correct. Network traffic can show indicators of compromise in its addresses, ports and protocols,
+    and a network scan nobody approved is one of them. In row 16 bin-tablet reaches 38 addresses on three
+    ports within 25 seconds, while its scheduled sync in row 15 goes to one device on one port. The AI
+    label in row 17 does not fit the evidence.
+- type: paragraph
+  text: A and B accept the label for reasons the log contradicts. C names a different indicator that the
+    ports in row 16 do not show.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: unusual-internal-scan
+  evidence_kind: alert-detail
+  direction: forward
+scenario: northspool-floor-switch
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-2-q40
+exam: exam-2
+number: 40
+set_id: exam-2-s04
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-2-s04
+stem:
+- type: paragraph
+  text: The draft rates rainpost (row 3) as moderate. Which rating and reason best fit row 3 for the risk
+    record?
+options:
+  A:
+  - type: paragraph
+    text: Moderate, because rainpost stores no customer records that a breach could expose
+  B:
+  - type: paragraph
+    text: Low, because exploiting a flaw in an operating system needs advanced skill
+  C:
+  - type: paragraph
+    text: High, because an unpatched critical flaw on an internet-reachable host could halt climate control
+  D:
+  - type: paragraph
+    text: High, because any server reachable from the internet is high risk whatever its role
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D gives the right tier, but its reason ignores the unpatched critical flaw and the essential climate
+    control that make row 3 high.
+option_evidence:
+  A: Row 3 shows the harm is to an essential operation, climate control whose loss spoils stored film,
+    so a lack of customer records does not keep the risk moderate.
+  B: The flaw is known and critical and the host is reachable from the internet, which raises likelihood;
+    row 3 gives no reason to call exploitation unlikely.
+  C: Row 3 combines a known critical flaw left unpatched, internet reachability and an essential operation
+    whose disruption spoils stored film.
+  D: The tier is right, but reachability alone is not the reason; the rating rests on the flaw and on
+    what rainpost runs.
+misconception_tags:
+- confidentiality-only-impact
+- skill-assumption-lowers-likelihood
+- right-tier-wrong-reason
+explanation:
+- type: paragraph
+  text: C is correct. A weakness can be high risk when exploiting it could disrupt essential operations,
+    not only when it exposes sensitive data. rainpost runs the annex's climate control, its loss spoils
+    stored film, and it has a known critical flaw left unpatched while it is reachable from the internet.
+    The record should say high and give both the likelihood and the impact.
+- type: paragraph
+  text: A considers only data exposure and ignores the operation rainpost supports. B assumes an attack
+    is unlikely even though the flaw is known and the host is exposed. D reaches high for a reason that
+    would rate every internet-facing server the same, whatever it runs.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: essential-node-likelihood
+  evidence_kind: config-setting
+  direction: forward
+scenario: reedmarsh-server-rollout
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

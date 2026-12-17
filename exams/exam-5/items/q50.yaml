@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-5-q50
+exam: exam-5
+number: 50
+set_id: exam-5-s05
+unit: '4'
+topic: '4.3'
+lo: 4.3.D
+ek:
+- 4.3.D.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: Row 3's filter lets the booking server reach each service on the kiln controller. Which replacement
+    rule best removes the unneeded access while keeping the service the booking server uses?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: Allow inbound TCP port 443 from 10.55.60.10;
+  B:
+  - type: paragraph
+    text:
+    - code: Allow inbound UDP port 443 from 10.55.60.10;
+  C:
+  - type: paragraph
+    text:
+    - code: Allow inbound TCP port 8443 from 10.55.60.10;
+  D:
+  - type: paragraph
+    text:
+    - code: Allow inbound TCP port 23 from 10.55.60.10;
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B keeps the right source and port 443, but row 3 lists the firing-schedule page on TCP, so a UDP
+    rule would cut off the needed service.
+option_evidence:
+  A: The lead-in says the booking server uses the firing-schedule page, which row 3 lists as TCP 443;
+    the source stays 10.55.60.10.
+  B: Row 3 lists the firing-schedule page on TCP, not UDP, so this rule would cut off the needed service.
+  C: TCP 8443 is the firmware upload service, which the booking server does not need.
+  D: TCP 23 is the diagnostics console, which the booking server does not need.
+misconception_tags:
+- wrong-protocol
+- neighbouring-service-port
+- source-only-thinking
+explanation:
+- type: paragraph
+  text: A is correct. A host's rules can filter by source or destination address, port, protocol or service.
+    The source, the booking server at 10.55.60.10, is already right; what is too broad is ALL ALL. The
+    booking server needs only the firing-schedule page, which row 3 lists on TCP port 443, so the rule
+    should name that protocol and port.
+- type: paragraph
+  text: B keeps the port but changes the protocol, which would block the page. C and D keep the source
+    but open firmware upload or the diagnostics console instead of the page.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: service-specific-source-filter
+  evidence_kind: table-row
+  direction: remedy
+scenario: bricklace-classroom-devices
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

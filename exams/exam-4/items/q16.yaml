@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-4-q16
+exam: exam-4
+number: 16
+set_id: exam-4-s01
+unit: '5'
+topic: '5.6'
+lo: 5.6.E
+ek:
+- 5.6.E.2
+skill_category: 3
+skill: 3.D
+ai_support: output-review
+stimulus:
+  ref: exam-4-s01
+stem:
+- type: paragraph
+  text: Which conclusion about the AI alarm in row 4 does the input logged in row 3 support?
+options:
+  A:
+  - type: paragraph
+    text: 'The alarm misnames the attack: the script tag in the note points to cross-site scripting.'
+  B:
+  - type: paragraph
+    text: 'The alarm is right: the angle brackets in the note are SQL characters that point to SQL injection.'
+  C:
+  - type: paragraph
+    text: 'The alarm misnames the attack: the slash in the closing tag points to directory traversal.'
+  D:
+  - type: paragraph
+    text: 'The alarm misnames the attack: the length of the note points to a buffer overflow attempt.'
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 3 logs a script tag inside a note, an ordinary text field; unexpected script tags in logged input
+    indicate cross-site scripting.
+  B: Angle brackets here form an HTML script tag; the note holds no SQL keywords, operators or quote delimiters.
+  C: Directory traversal shows up as ../ segments in a requested path; a / inside a closing tag in a note
+    is not a path.
+  D: The note is a short sentence plus a tag, nothing like an oversized request.
+misconception_tags:
+- accepting-ai-label
+- markup-read-as-sql
+- slash-read-as-path
+explanation:
+- type: paragraph
+  text: A is correct. Unexpected script tags in logged user input can indicate cross-site scripting. Row
+    3 shows a note, a field meant for plain text, carrying a script element. The AI monitor in row 4 flagged
+    the right record but gave it the wrong label, so its output needs a person to check it against the
+    evidence.
+- type: paragraph
+  text: B accepts the AI's label, but the note contains no SQL keywords, operators or delimiters. C mistakes
+    the closing tag's slash for a ../ path segment. D assumes an oversized input, but the note is short.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: client-script-alert
+  evidence_kind: alert-detail
+  direction: forward
+scenario: fernpocket-intake-notes
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

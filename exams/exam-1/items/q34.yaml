@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-1-q34
+exam: exam-1
+number: 34
+set_id: exam-1-s03
+unit: '3'
+topic: '3.4'
+lo: 3.4.D
+ek:
+- 3.4.D.1
+- 3.4.D.2
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-1-s03
+stem:
+- type: paragraph
+  text: Elmloop will insert one rule between rules 5 and 6 to meet the requirement for link 4. No earlier
+    rule matches the contractor's traffic, so the rule's position does not change the outcome. Which rule
+    best implements the requirement?
+options:
+  A:
+  - type: paragraph
+    text:
+    - code: Allow inbound TCP port 80 from 203.0.113.88/29 to 10.51.30.7;
+  B:
+  - type: paragraph
+    text:
+    - code: Allow inbound UDP port 22 from 203.0.113.88/29 to 10.51.30.7;
+  C:
+  - type: paragraph
+    text:
+    - code: Allow inbound TCP port 22 from 203.0.113.88/29 to 10.51.30.7;
+  D:
+  - type: paragraph
+    text:
+    - code: Allow outbound TCP port 22 from 203.0.113.88/29 to 10.51.30.7;
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D names the right protocol, port, source and destination but the wrong direction, so the contractor's
+    inbound sessions still fall to rule 6.
+option_evidence:
+  A: The requirement names SSH on TCP port 22; port 80 opens HTTP to seam-station and leaves SSH to rule
+    6.
+  B: SSH runs over TCP as the requirement states; a UDP rule leaves the contractor's TCP sessions to rule
+    6.
+  C: 'Matches the requirement exactly: inbound, TCP, destination port 22, from the contractor block to
+    seam-station, and nothing else.'
+  D: The contractor's traffic arrives from outside, so it is inbound; an outbound rule never matches it
+    and rule 6 still denies it.
+misconception_tags:
+- wrong-service-port
+- wrong-protocol
+- direction-reversed
+explanation:
+- type: paragraph
+  text: C is correct. A firewall requirement says which traffic, between which parties, is allowed. Link
+    4 needs SSH, which is TCP port 22, coming in from 203.0.113.88/29 to seam-station at 10.51.30.7. In
+    the course notation that is an inbound allow for TCP port 22 from the contractor block, here also
+    naming the destination.
+- type: paragraph
+  text: 'A permits the wrong service (port 80 is HTTP). B names the wrong protocol, so the contractor''s
+    TCP sessions still reach rule 6. D reverses the direction: traffic from the contractor to seam-station
+    enters Elmloop''s network, so an outbound rule never applies to it.'
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: scoped-inbound-exception
+  evidence_kind: config-setting
+  direction: remedy
+scenario: elmloop-boundary-links
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

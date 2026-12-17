@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-3-q36
+exam: exam-3
+number: 36
+set_id: exam-3-s03
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.5
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-3-s03
+stem:
+- type: paragraph
+  text: Which control at the wardrobe entrance would best prevent an entry like the one in row 11, and
+    why?
+options:
+  A:
+  - type: paragraph
+    text: A camera aimed at the door, because its footage shows who came in
+  B:
+  - type: paragraph
+    text: An access control vestibule, because it lets one person through per badge
+  C:
+  - type: paragraph
+    text: A motion sensor in the corridor, because it alerts staff to movement
+  D:
+  - type: paragraph
+    text: A card reader on the stock room door, because it records each badge that is used
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A camera at the door is useful for reviewing row 11, but it detects an entry after the fact; the
+    vestibule stops the second person from getting in.
+option_evidence:
+  A: Row 11 was already caught on cam-1; a camera records the entry but does not stop it.
+  B: In row 11 a second person slipped through on Bela Sung's badge; a vestibule makes it hard to bring
+    anyone else through on one badge.
+  C: A corridor sensor would react after the person was already inside, and in a busy corridor it would
+    mostly raise false alarms.
+  D: A reader on another door logs badges there; it does nothing about a second person entering on one
+    badge at the wardrobe entrance.
+misconception_tags:
+- detective-control-chosen-to-prevent
+- control-at-wrong-location
+explanation:
+- type: paragraph
+  text: B is correct. Vestibules and turnstiles at an entry point make it hard for a badge holder to bring
+    an unauthorized person through, whether on purpose or, as in row 11, without noticing. Admitting one
+    person per badge read stops the entry itself.
+- type: paragraph
+  text: 'A and C detect: a camera records what happened, and a corridor sensor alerts to movement once
+    someone is already in. D works at a different door and only records badges, so it does not stop a
+    second person following on one badge.'
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: single-person-passage
+  evidence_kind: log-line
+  direction: remedy
+scenario: thorncap-wardrobe-entrance
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

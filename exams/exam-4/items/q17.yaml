@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-4-q17
+exam: exam-4
+number: 17
+set_id: exam-4-s01
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.6
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-4-s01
+stem:
+- type: paragraph
+  text: Suppose the content added in row 3 is confirmed to be malicious, as the alarm suggests. Using
+    rows 5 to 10, which assessment of its consequences is best supported?
+options:
+  A:
+  - type: paragraph
+    text: Animal records in the database could be changed for any user of the intake system.
+  B:
+  - type: paragraph
+    text: Three later viewers are exposed, and the coordinator's administrator rights make it most serious.
+  C:
+  - type: paragraph
+    text: Files outside the application's folder on aviary-net could be read by the note's author.
+  D:
+  - type: paragraph
+    text: The submitting volunteer's session is exposed, while later viewers of the record are not.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D recognises that a browser is affected, but the note is stored on the record, so rows 5, 7 and
+    9 show three later viewers, one with administrator rights.
+option_evidence:
+  A: Changing database records is a consequence of SQL injection; the note carries a script tag, not database
+    instructions.
+  B: Rows 5, 7 and 9 show sessions s-7779 (lreed), s-7790 (tbain) and s-7802 (phan, coordinator) opening
+    record 2231 after the note was stored.
+  C: Reading files outside the site's folder is a consequence of directory traversal, which row 3 does
+    not show.
+  D: The note is stored on the record, so it reaches whoever opens it later; rows 5, 7 and 9 are such
+    views.
+misconception_tags:
+- stored-treated-as-reflected
+- viewer-privilege-ignored
+- wrong-attack-consequence
+explanation:
+- type: paragraph
+  text: 'B is correct. Stored cross-site scripting keeps malicious content in a place such as a note or
+    post, where it can run in the browser of each later visitor. Matching sessions to sign-ins shows three
+    other people opened record 2231 after 09:14: lreed (s-7779), tbain (s-7790) and phan (s-7802). phan
+    signed in as coordinator, the role with administrator rights, so that view carries the most harm.'
+- type: paragraph
+  text: A and C describe what SQL injection and directory traversal would do. D treats the note as if
+    it only affected the person who sent it, but a stored note reaches every later viewer.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: repeated-viewer-exposure
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: fernpocket-intake-notes
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-3-q21
+exam: exam-3
+number: 21
+set_id: exam-3-s01
+unit: '5'
+topic: '5.6'
+lo: 5.6.B
+ek:
+- 5.6.B.1
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-3-s01
+stem:
+- type: paragraph
+  text: Glassmoth wants an alert whenever any of these three files is sent outside the company, and it
+    can spend up to $400 a month. A DLP service costs $120 a month for each department it covers, and
+    Glassmoth has five departments. Which choice best meets the goal?
+options:
+  A:
+  - type: paragraph
+    text: Digest checks on the three files, which cost little and reveal any changed files
+  B:
+  - type: paragraph
+    text: A decoy file on the shared drive, since opening it raises an alert at once
+  C:
+  - type: paragraph
+    text: The DLP service for the editors, layout and rights departments, at $360 a month
+  D:
+  - type: paragraph
+    text: The DLP service for Glassmoth's five departments, at $600 a month
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D would also watch the three files, but at $600 it breaks the $400 limit and pays for two departments
+    that own none of them.
+option_evidence:
+  A: A file sent outside the company can be unchanged, so its digest still matches and the check raises
+    nothing about the transfer.
+  B: A decoy alerts when the decoy itself is touched; sending one of the three real files never touches
+    it.
+  C: The listing shows the files are owned by nkern, mcole and rpal in the editors, layout and rights
+    groups; covering those three departments costs $360, within $400.
+  D: Five departments cost $600, more than the $400 limit, and two of them own none of these files.
+misconception_tags:
+- digest-check-for-transfers
+- decoy-for-real-files
+- coverage-over-budget
+explanation:
+- type: paragraph
+  text: C is correct. Decoys and digest checks are cheap, while a third-party DLP service costs more but
+    can watch how data is accessed, used and transferred. The goal is about transfers, so DLP fits. The
+    listing shows each file has a different owner and group (editors, layout, rights), so all three departments
+    need coverage, which costs 3 x $120 = $360.
+- type: paragraph
+  text: 'A and B are inexpensive but do not see a file being sent: a digest only changes when the file
+    does, and a decoy only alerts when it is opened. D covers more than the goal needs and costs $600,
+    over the limit.'
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: transfer-monitoring-across-staff-file-owners
+  evidence_kind: command-output
+  direction: remedy
+scenario: glassmoth-editorial-share
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

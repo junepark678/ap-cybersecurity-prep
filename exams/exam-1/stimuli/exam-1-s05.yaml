@@ -1,0 +1,36 @@
+schema_version: 1
+id: exam-1-s05
+exam: exam-1
+title: Elmloop Transit fare server audit log
+kind: log
+blocks:
+- type: paragraph
+  text: Elmloop Transit's fare server line-ops records file activity. The ticket machines' service account
+    elmops reloads fares.txt whenever it changes. fares.txt has mode -rw-rw-rw-, so any staff account
+    can edit it, although only the fares team (famari and hdaro) is meant to. A digest check runs every
+    hour at a quarter past and compares the SHA-256 digests of fares.txt, seal.bin and shifts.log with
+    their baselines.
+- type: log
+  caption: line-ops log, 12 March
+  rows:
+  - n: 1
+    text: 'Mar 12 09:15:00 line-ops digestcheck[903]: run complete; fares.txt, seal.bin and shifts.log
+      match their baselines; next run 10:15:00'
+  - n: 2
+    text: 'Mar 12 09:58:02 line-ops fileaudit[811]: op=read file=/srv/fares/fares.txt user=elmops result=ok'
+  - n: 3
+    text: 'Mar 12 10:01:40 line-ops fileaudit[811]: op=read file=/srv/fares/fares.txt user=jmelin result=ok'
+  - n: 4
+    text: 'Mar 12 10:03:15 line-ops fileaudit[811]: op=copy file=/srv/seals/seal.bin dest=/media/usb0/seal.bin
+      user=dtoma result=ok'
+  - n: 5
+    text: 'Mar 12 10:06:52 line-ops fileaudit[811]: op=write file=/srv/fares/fares.txt user=zrist result=ok'
+  - n: 6
+    text: 'Mar 12 10:07:30 line-ops farekiosk[2290]: reload of fares.txt failed (line 18 unreadable);
+      sales paused on 14 ticket machines'
+  - n: 7
+    text: 'Mar 12 10:12:30 line-ops farekiosk[2290]: reload of fares.txt failed (line 18 unreadable);
+      sales still paused on 14 ticket machines'
+  - n: 8
+    text: 'Mar 12 10:14:05 line-ops farekiosk[2290]: restored cached fares from 09:58:02; sales resumed
+      on 14 ticket machines'

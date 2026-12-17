@@ -1,0 +1,99 @@
+schema_version: 1
+id: exam-1-s03
+exam: exam-1
+title: Elmloop Transit network boundary
+kind: table
+blocks:
+- type: paragraph
+  text: Elmloop Transit's network meets outside networks at four links.
+- type: table
+  caption: Boundary links
+  row_numbers: true
+  columns:
+  - From
+  - To
+  - Passes through
+  rows:
+  - - Internet
+    - Fare site 10.51.10.5, mail server 10.51.10.9 and dispatch workstations 10.51.20.0/24
+    - loop-edge firewall, rules 1 to 7
+  - - Maintenance office 172.20.4.0/24
+    - Fare site 10.51.10.5
+    - loop-edge firewall, rules 1 to 7
+  - - Backup broadband line
+    - Platform display network 10.51.40.0/24
+    - rail-gate router, which passes traffic both ways and holds no rule list
+  - - Signalling contractor 203.0.113.88/29
+    - Signal gateway seam-station 10.51.30.7
+    - loop-edge firewall, rules 1 to 7
+- type: paragraph
+  text: 'Requirement for link 4: the contractor needs SSH (TCP port 22) to seam-station. No other contractor
+    traffic is needed. loop-edge applies the first rule that matches.'
+- type: table
+  caption: loop-edge rules
+  columns:
+  - Rule
+  - Action
+  - Direction
+  - Protocol
+  - Port
+  - Source
+  - Destination
+  - Service
+  rows:
+  - - '1'
+    - Allow
+    - Inbound
+    - TCP
+    - '443'
+    - ALL
+    - 10.51.10.5
+    - HTTPS to fare site
+  - - '2'
+    - Allow
+    - Inbound
+    - TCP
+    - '80'
+    - ALL
+    - 10.51.10.5
+    - HTTP to fare site
+  - - '3'
+    - Allow
+    - Inbound
+    - TCP
+    - '25'
+    - ALL
+    - 10.51.10.9
+    - Mail delivery
+  - - '4'
+    - Allow
+    - Inbound
+    - TCP
+    - '22'
+    - 172.20.4.0/24
+    - 10.51.10.5
+    - SSH from maintenance office
+  - - '5'
+    - Allow
+    - Outbound
+    - TCP
+    - '443'
+    - 10.51.20.0/24
+    - ALL
+    - HTTPS from dispatch workstations
+  - - '6'
+    - Deny
+    - Inbound
+    - ALL
+    - ALL
+    - ALL
+    - ALL
+    - Final inbound deny
+  - - '7'
+    - Deny
+    - Outbound
+    - ALL
+    - ALL
+    - ALL
+    - ALL
+    - Final outbound deny
