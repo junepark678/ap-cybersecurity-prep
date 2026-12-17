@@ -118,7 +118,8 @@ def _log_time(text: str, number: int, profile: LogProfile | None) -> tuple[datet
     parsed = logs.parse_row(text)
     family = parsed.family
     # The generic syslog grammar also accepts broken firewall messages as arbitrary prose.
-    if re.match(r"\[UFW\b", parsed.fields.get("message", ""), re.I):
+    message = parsed.fields.get("message", "")
+    if re.match(r"\s*\[?UFW\b", message, re.I) or re.search(r"\bIN=\S* OUT=\S* SRC=", message):
         family = "firewall_log"
     if family == "auth_log":
         logs.source_address(parsed)
@@ -398,7 +399,7 @@ def frq_problems(frq: dict[str, Any], *, path: Path | None = None) -> tuple[list
     fixture = (
         path is not None
         and exam in ISO_FIXTURES
-        and path.resolve() == FIXTURE_ROOT / exam / "frq.yaml"
+        and path.absolute() == path.resolve() == FIXTURE_ROOT / exam / "frq.yaml"
     )
     partial = fixture and exam in PARTIAL_FIXTURES
     problems: list[Problem] = []

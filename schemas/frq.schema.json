@@ -65,22 +65,18 @@
           "if": { "properties": { "kind": { "const": "none" } } },
           "then": {
             "properties": { "hook": { "const": "none" } },
-            "not": {
-              "anyOf": [
-                { "required": ["criterion"] },
-                { "required": ["source"] },
-                { "required": ["packet"] },
-                { "required": ["file"] },
-                { "required": ["command"] },
-                { "required": ["expect"] }
-              ]
-            }
+            "maxProperties": 2
           }
         },
         {
           "if": { "properties": { "kind": { "const": "computed" } } },
           "then": {
-            "properties": { "hook": { "not": { "const": "none" } } },
+            "properties": {
+              "hook": { "not": { "const": "none" } },
+              "criterion": true,
+              "source": true,
+              "expect": true
+            },
             "required": ["criterion", "source", "expect"]
           }
         }

@@ -183,6 +183,9 @@ def test_iso_logs_are_scoped_to_the_real_fixture_path(path: Path, tmp_path: Path
     copied.parent.mkdir(parents=True)
     shutil.copy(path, copied)
     assert any("rows[0].text" in e for e in check_file(copied)[0])
+    alias = tmp_path / "frq.yaml"
+    alias.symlink_to(path.resolve())
+    assert any("rows[0].text" in e for e in check_file(alias)[0])
     assert any("rows[0].text" in e for e in messages(load_yaml(path)))
     wrong_exam = load_yaml(path)
     wrong_exam["exam"] = "exam-1"
@@ -257,6 +260,7 @@ def test_web_timestamps_compare_instants_and_reject_incomparable_rows(frq: dict[
         "1 - " + COMPACT,
         FIREWALL.replace("BLOCK", "DENY"),
         FIREWALL.replace("PORT=", "DPT="),
+        FIREWALL.replace("[UFW BLOCK] ", ""),
         FIREWALL + " extra",
         FIREWALL.replace("192.0.2.4", "no-address"),
         FIREWALL.replace("443", "0"),
@@ -636,7 +640,7 @@ def test_schema_rejects_arguments_on_a_judgment_only_part(
     record["parts"][0]["verification"].update(extra)
     path = tmp_path / "frq.yaml"
     path.write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
-    assert check_file(path)[0]
+    assert any("parts[0].verification" in error for error in check_file(path)[0])
 
 
 def test_schema_requires_arguments_on_a_computed_part(tmp_path: Path) -> None:
@@ -644,7 +648,21 @@ def test_schema_requires_arguments_on_a_computed_part(tmp_path: Path) -> None:
     record["parts"][0]["verification"] = {"kind": "computed", "hook": "frq.chmod-result"}
     path = tmp_path / "frq.yaml"
     path.write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
-    assert any("verification" in error for error in check_file(path)[0])
+    errors, _, _ = check_file(path)
+    for field in ("criterion", "source", "expect"):
+        assert any(f"parts[0].verification.{field}" in error for error in errors)
+
+
+def test_file_counts_only_matching_computed_write(frq: dict[str, Any], tmp_path: Path) -> None:
+    part = computed_write(frq)
+    path = tmp_path / "frq.yaml"
+    path.write_text(yaml.safe_dump(frq), encoding="utf-8")
+    assert check_file(path) == ([], 1, 13)
+    part["model_response"][0]["text"] = "chmod 600 fixture.conf"
+    path.write_text(yaml.safe_dump(frq), encoding="utf-8")
+    errors, verified, judgment = check_file(path)
+    assert (verified, judgment) == (0, 14)
+    assert any("parts[5] (E).verification" in e and "model_response" in e for e in errors)
 
 
 def test_supported_hooks_are_the_documented_pair() -> None:
