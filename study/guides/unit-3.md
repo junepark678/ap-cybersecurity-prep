@@ -185,7 +185,7 @@ Finally check message privacy. Strong wireless encryption protects the contents 
 - A **wireless access point (WAP)** links wireless devices to a network. A **beacon frame** periodically announces network information.
 - **Signal strength** measures how strong a radio signal is at a location. **Broadcast direction** describes where the antenna directs its energy.
 - **Authentication** checks a claimed identity. A **wireless encryption protocol** specifies how data is protected over radio.
-- **WEP** is an obsolete wireless protection scheme. In this unit, **WPA** means the weak original version of Wi-Fi Protected Access. **WPA3** is the strongest of this unit's wireless encryption choices.
+- **WEP** is an obsolete wireless protection scheme. In this unit, **WPA** means the weak original version of Wi-Fi Protected Access. **WPA3** provides stronger wireless protection than WEP or the original WPA.
 - **WPS** is Wi-Fi Protected Setup, a device enrollment feature classified as weak in this unit.
 
 ### Check yourself [coverage: LO-3.2.A, EK-3.2.A.1, EK-3.2.A.3, LO-3.2.B, EK-3.2.B.2, EK-3.2.B.3, EK-3.2.B.4]

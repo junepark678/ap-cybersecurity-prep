@@ -178,6 +178,24 @@ def test_every_definition_opens_without_leaning_on_the_previous_sentence() -> No
     assert leaning == []
 
 
+@pytest.mark.parametrize(
+    ("term", "context"),
+    [
+        ("**escalate privileges**", "lateral movement"),
+        ("**taking action**", "stealing records"),
+        ("**WPA3**", "WEP or the original WPA"),
+        (
+            "**Health Insurance Portability and Accountability Act of 1996**",
+            "protected health information",
+        ),
+        ("`../../../etc/passwd`", "`/var/www/images/`"),
+    ],
+)
+def test_glossary_explains_examples_without_the_guide(term: str, context: str) -> None:
+    row = entries(GLOSSARY.read_text(encoding="utf-8"))[term]
+    assert context in row.split(" ([Unit", 1)[0]
+
+
 def test_seeded_conflict_in_a_copy_of_the_repository_fails(tmp_path: Path) -> None:
     shutil.copytree(ROOT / "study/guides", tmp_path / "study/guides")
     shutil.copytree(ROOT / "specs/framework", tmp_path / "specs/framework")

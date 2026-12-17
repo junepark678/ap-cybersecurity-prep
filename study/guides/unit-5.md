@@ -171,11 +171,9 @@ listing protected witnesses could change the rating dramatically.
 - **Hypertext transfer protocol (HTTP)** sets rules for web requests and
   responses. **HTTP GET** requests a resource.
 - **Directory traversal** lets a file request escape its permitted area.
-  `/var/www/images/` is the image folder a web application may serve files
-  from in the Unit 5 traversal example.
-  `../../../etc/passwd` is the recorded relative path that climbed three
-  levels to the **root directory**, the top of the tree, before naming an
-  account file.
+  In the traversal example, the relative path `../../../etc/passwd` starts in
+  the web application's image folder `/var/www/images/` and climbs three levels to the **root directory**,
+  the top of the tree, before naming an account file.
 - Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it fits highly likely exposure of very sensitive data with
   serious consequences. Use **moderate risk** for meaningful but constrained
   exposure or harm. It can arise here when weak encryption or lax permissions
@@ -439,7 +437,7 @@ subtracts one from each of the first two digits.
   under 13 in covered online collection.
 - **Protected health information (PHI)** links someone to health, care or
   payment information in a covered setting. The **Health Insurance Portability and Accountability Act of 1996**
-  is the associated US health privacy law.
+  is a US law that sets rules for protecting the privacy of protected health information.
 - **Payment card information (PCI)** comprises details involved in a card
   payment. The **Payment Card Industry Data Security Standard (PCI DSS)**
   sets safeguards for handling card data.
