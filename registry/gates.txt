@@ -1,1 +1,4 @@
 uv run apcy guard
+uv run apcy study lint
+uv run apcy study coverage
+uv run apcy study run-examples
