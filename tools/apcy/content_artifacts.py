@@ -450,13 +450,28 @@ def _syslog_hosts(work: str) -> list[tuple[int, str]]:
             continue
         host, offset = tokens[skip]
         program = tokens[skip + 1][0]
+        # A calibrated ARP record has no syslog host before its event label.
+        if (
+            host == "ARP"
+            and program == "Reply:"
+            and re.fullmatch(
+                r"ARP Reply: (?:[0-9]{1,3}\.){3}[0-9]{1,3} is-at "
+                r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}",
+                work[offset : line.end()].strip(),
+            )
+        ):
+            continue
         if not host.endswith(":") and re.fullmatch(r"[^\s:]+:", program):
             found.append((offset, host))
     return found
 
 
 def harvest(
-    raw: str, ctx: str, lexicon: Lexicon | None = None, file_field: bool = False
+    raw: str,
+    ctx: str,
+    lexicon: Lexicon | None = None,
+    file_field: bool = False,
+    inline_code: tuple[tuple[int, int], ...] = (),
 ) -> list[Artifact]:
     """Every artifact one piece of rendered text mentions, by category."""
     lexicon = lexicon or Lexicon()
@@ -501,17 +516,27 @@ def harvest(
             found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
             work = _mask(work, start, match.end(1))
 
-    for pattern in USER_AUTH:  # before the dotted names: `alice.smith` is a user, not a domain
-        for match in list(pattern.finditer(text)):
-            start = match.start(1)
-            if work[start] != " ":
-                found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
-                work = _mask(work, start, match.end(1))
+    # A code span can hold a complete log line inside a sentence. Respect its
+    # anchors without losing the surrounding file cues for the dotted-name pass.
+    for left, right in ((0, len(text)), *inline_code):
+        for pattern in USER_AUTH:
+            for match in pattern.finditer(text[left:right]):
+                start = left + match.start(1)
+                if work[start] != " ":
+                    found.append(
+                        Artifact("username", normalize_name(match.group(1)), match.group(1))
+                    )
+                    work = _mask(work, start, left + match.end(1))
 
-    for offset, token in _syslog_hosts(work):
-        host, used = parse_host(token)
-        if used == len(token):
-            take(host, offset, used)
+        for offset, token in _syslog_hosts(work[left:right]):
+            host, used = parse_host(token)
+            if used == len(token):
+                take(host, left + offset, used)
+    for start, end in inline_code:
+        header = HOST_HEADER.match(work[start:end])
+        if header:
+            host, used = parse_host(header.group(1))
+            take(host, start + header.start(1), used)
     if ctx in (LOG, CODE, HEADER):
         for match in list(HOST_HEADER.finditer(work)):
             host, used = parse_host(match.group(1))
@@ -533,6 +558,14 @@ def harvest(
         take(artifact, match.start(), match.end() - match.start())
 
     for match in BARE_DOMAIN.finditer(work):
+        # A code operator must be inside the same span as the dotted name.
+        if any(
+            start <= match.start(1)
+            and match.end(1) < end
+            and _code_name(text[:end], match.start(1), match.end(1), CODE)
+            for start, end in inline_code
+        ):
+            continue
         artifact = _dotted(match, text, ctx, lexicon, file_field)
         if artifact is not None:
             found.append(artifact)

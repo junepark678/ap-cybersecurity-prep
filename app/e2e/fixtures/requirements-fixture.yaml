@@ -1,0 +1,28 @@
+# Synthetic requirements for the harness self-tests. They describe nothing about any real screen.
+requirements:
+  - id: FIXTURE-BOX
+    property: width
+    value: 100
+    tolerance: 1
+    unit: px
+  - id: FIXTURE-HEIGHT
+    property: height
+    value: 40
+    tolerance: 0
+  # Deliberately incomplete: the record after it carries a value, which must not leak into this one.
+  - id: FIXTURE-NO-VALUE
+    property: width
+  - id: FIXTURE-NEXT
+    property: width
+    value: 999
+    tolerance: 9
+  - id: FIXTURE-COLOR
+    property: color
+    value: 'rgb(10, 20, 30)'
+  - id: FIXTURE-COLOR-WRONG
+    property: color
+    value: 'rgb(0, 0, 0)'
+  - id: FIXTURE-WIDTH-STYLE
+    property: font-family
+    value: 12
+    tolerance: 1

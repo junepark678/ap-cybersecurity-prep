@@ -15,6 +15,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote
@@ -23,8 +24,10 @@ import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
+from apcy.content_text import CODE, Segment, scan_text
 from apcy.example_grammar import validate_argv
 
+STUDY_PATHS = (Path("study/guides"), Path("study/reference"))
 TAG = re.compile(r"\[coverage:\s*([^\]]+)\]")
 _FRONT_START = re.compile(r"---[ \t]*\r?\n")
 _FRONT = re.compile(r"\A---[ \t]*\r?\n(?P<body>.*?)^---[ \t]*(?:\r?\n|\Z)", re.S | re.M)
@@ -282,6 +285,49 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
     return los, eks
 
 
+def _guide_children(inline: Token) -> Iterator[Token]:
+    for child in inline.children or []:
+        yield child
+        if child.type == "image":
+            yield from _guide_children(child)
+
+
+def guide_artifacts(path: Path) -> Iterator[Segment]:
+    """Keep code spans in their sentence so file verbs still apply across Markdown runs."""
+    text = path.read_text(encoding="utf-8")
+    front = _FRONT.match(text)
+    offset = 0
+    if front:
+        offset = text[: front.end()].count("\n")
+        text = text[front.end() :]
+        metadata = yaml.safe_load(front.group("body"))
+        if isinstance(metadata, dict) and isinstance(metadata.get("title"), str):
+            yield Segment("line 1", metadata["title"])
+    for token in _MD.parse(text):
+        field = f"line {offset + (token.map or [0])[0] + 1}"
+        if token.type in {"fence", "code_block"}:
+            yield Segment(field, token.content, CODE)
+        elif token.type == "inline":
+            rendered = ""
+            spans = []
+            for child in _guide_children(token):
+                if child.type in {"link_open", "image"}:
+                    target = str(child.attrGet("href") or child.attrGet("src") or "")
+                    if _EXTERNAL.match(target):
+                        yield Segment(
+                            field, "https:" + target if target.startswith("//") else target
+                        )
+                elif child.type in {"softbreak", "hardbreak"}:
+                    rendered += " "
+                elif child.type == "text":
+                    rendered += child.content
+                elif child.type == "code_inline":
+                    start = len(scan_text(rendered))
+                    rendered += child.content
+                    spans.append((start, len(scan_text(rendered))))
+            yield Segment(field, rendered, inline_code=tuple(spans))
+
+
 def guide_files(path: Path) -> list[Path]:
     if path.is_file():
         return [path]
@@ -473,23 +519,25 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="apcy study")
     sub = parser.add_subparsers(dest="action", required=True)
     lint = sub.add_parser("lint")
-    lint.add_argument("path", nargs="?", default="study/guides")
+    lint.add_argument("path", nargs="?")
     cov = sub.add_parser("coverage")
     cov.add_argument("path", nargs="?", default="study/guides")
     cov.add_argument("--require-full", action="store_true")
     cov.add_argument("--root", default=".")
     run = sub.add_parser("run-examples")
-    run.add_argument("path", nargs="?", default="study/guides")
+    run.add_argument("path", nargs="?")
     args = parser.parse_args(argv)
     errors: list[str] = []
+    paths = (Path(args.path),) if args.path else STUDY_PATHS
     if args.action == "lint":
         try:
             los, eks = framework_ids(Path.cwd())
         except FrameworkError as exc:
             los, eks = set(), set()
             errors.append(str(exc))
-        for guide in guide_files(Path(args.path)):
-            errors.extend(validate_guide(guide, los, eks))
+        for path in paths:
+            for guide in guide_files(path):
+                errors.extend(validate_guide(guide, los, eks))
     elif args.action == "coverage":
         report, errors = coverage(Path(args.path), Path(args.root), args.require_full)
         output = Path(args.root) / "build/coverage.md"
@@ -497,7 +545,8 @@ def main(argv: list[str] | None = None) -> int:
         output.write_text(report, encoding="utf-8")
         print(f"Wrote {output}")
     else:
-        errors = run_examples(Path(args.path))
+        for path in paths:
+            errors.extend(run_examples(path))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
