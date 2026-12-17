@@ -1,0 +1,42 @@
+/*
+ * The content-block gallery's own layout (development only, #77). The widths stand in for the panes of B1.3 and B1.4:
+ * the 664 px question column (UI-QCOL-01, DEC-32), one half of a split (DEC-38, DEC-39) and a narrow frame.
+ */
+@layer screens {
+  .BlockGallery { min-width: 0; padding-bottom: 96px; }
+  .BlockGallery__masthead { max-width: 1240px; margin: 0 auto; padding: 32px 32px 24px; }
+  .BlockGallery__eyebrow { margin: 0 0 6px; color: var(--colour-accent); font-size: 12px; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .BlockGallery__title { margin: 0; font-size: 30px; font-weight: var(--weight-medium); line-height: 1.15; }
+  .BlockGallery__intro { max-width: 760px; margin: 10px 0 0; font-family: var(--font-reading); font-size: var(--type-reading); line-height: var(--line-stem); }
+  .BlockGallery__heading { margin: 0; font-size: 16px; font-weight: var(--weight-medium); }
+  .BlockGallery__note { margin: 4px 0 8px; color: #4a4a4a; font-size: 13px; }
+
+  .BlockGallery__controls { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 18px; }
+  .BlockGallery__toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .BlockGallery__toggleLabel { margin-right: 4px; color: #4a4a4a; font-size: 13px; font-weight: var(--weight-medium); }
+  .BlockGallery__choice { padding: 6px 12px; border: 1px solid var(--colour-choice-border); border-radius: var(--radius-pill); font-size: 13px; }
+  .BlockGallery__choice:hover { background: var(--colour-outline-hover); }
+  .BlockGallery__choice[aria-pressed="true"] { background: var(--colour-ink); color: var(--colour-page); }
+
+  .BlockGallery__selection { margin-top: 18px; padding: 14px 16px; border: 1px solid #dcdcdc; border-radius: var(--radius-popup); }
+  .BlockGallery__readout { display: block; font-family: var(--font-code); font-size: 13px; overflow-wrap: anywhere; }
+  .BlockGallery__fields { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 10px; }
+  .BlockGallery__field { display: grid; gap: 2px; font-size: 12px; color: #4a4a4a; }
+  .BlockGallery__field input { width: 12em; padding: 4px 6px; border: 1px solid var(--colour-choice-border); border-radius: 4px; }
+  .BlockGallery__field input[type="number"] { width: 6em; }
+
+  .BlockGallery__status, .BlockGallery__count { color: #4a4a4a; font-size: 13px; }
+  .BlockGallery__stage { padding-top: 24px; }
+  .BlockGallery__scope { padding: 16px 0 24px; border-top: 1px solid #e4e4e4; }
+  .BlockGallery__scopeLabel { margin: 0 0 10px; color: #6a6a6a; font-size: 12px; font-weight: var(--weight-medium); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* The 664 px question column, narrowed to leave 32 px each side on a small window (DEC-32). */
+  .BlockGallery__stage--column .BlockGallery__pane { width: min(var(--column-width), 100% - 2 * var(--column-gutter)); margin: 0 auto; }
+  /* One half of a split: equal halves beside a 16 px divider, a column of up to 664 px centred in each (DEC-38, DEC-39). */
+  .BlockGallery__stage--half { display: grid; grid-template-columns: minmax(0, 1fr) var(--divider-hit) minmax(0, 1fr); }
+  .BlockGallery__stage--half .BlockGallery__pane { min-width: 0; padding: 0 var(--column-gutter); }
+  .BlockGallery__stage--half .BlockGallery__pane > * { max-width: var(--column-width); margin-left: auto; margin-right: auto; }
+  .BlockGallery__divider { justify-self: center; width: var(--divider-rule); background: var(--colour-divider); }
+  /* A 200 px frame, narrower than every fixture figure, to show figures scaling down and lines wrapping in very little space. */
+  .BlockGallery__stage--narrow .BlockGallery__pane { width: 200px; margin: 0 auto; }
+}

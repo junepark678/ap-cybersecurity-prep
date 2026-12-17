@@ -40,6 +40,11 @@ if (!release) {
   if (!policy(galleryHtml) || policy(galleryHtml) !== policy(indexHtml)) throw new Error('gallery.html must carry the same Content-Security-Policy meta as index.html');
   await writeFile(resolve(dist, 'gallery.html'), galleryHtml);
   await bundle('src/gallery.tsx', 'gallery.js');
+  // The content-block gallery (#77) draws the fixture exams with the content renderer; development builds only too.
+  const blocksHtml = await readFile('gallery-blocks.html', 'utf8');
+  if (policy(blocksHtml) !== policy(indexHtml)) throw new Error('gallery-blocks.html must carry the same Content-Security-Policy meta as index.html');
+  await writeFile(resolve(dist, 'gallery-blocks.html'), blocksHtml);
+  await bundle('src/gallery/blocks.tsx', 'gallery-blocks.js');
 }
 
 // #96 supplies the release manifest. Until then, embed an empty catalogue.
