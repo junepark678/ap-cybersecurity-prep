@@ -1,0 +1,36 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-mini-s01
+exam: fx-mini
+title: Placeholder shared stimulus
+kind: mixed
+blocks:
+- type: excerpt
+  title: Placeholder policy excerpt
+  body:
+  - type: paragraph
+    text:
+    - 'The placeholder policy says to '
+    - em: review
+    - ' every '
+    - code: fixture-item
+    - ' before release.'
+  - type: list
+    style: ordered
+    items:
+    - Collect the placeholder items.
+    - Check each placeholder item.
+- type: message
+  headers:
+  - name: From
+    value: fixture-sender@example.invalid
+  - name: To
+    value: fixture-team@example.invalid
+  - name: Subject
+    value: Placeholder notice
+  body:
+  - type: paragraph
+    text: This is placeholder message text.
+  - type: code
+    variant: terminal
+    text: echo placeholder

@@ -1,0 +1,122 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q15
+exam: fx-full
+number: 15
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.C
+ek:
+- 2.1.C.1
+- 2.1.C.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Placeholder nine-column table.
+    columns:
+    - ts
+    - src
+    - dst
+    - proto
+    - sport
+    - dport
+    - action
+    - bytes
+    - note
+    rows:
+    - - t1
+      - 10.0.0.1
+      - 10.0.1.1
+      - tcp
+      - '40001'
+      - '443'
+      - allow
+      - '100'
+      - placeholder
+    - - t2
+      - 10.0.0.2
+      - 10.0.1.1
+      - tcp
+      - '40002'
+      - '443'
+      - allow
+      - '200'
+      - placeholder
+    - - t3
+      - 10.0.0.3
+      - 10.0.1.1
+      - tcp
+      - '40003'
+      - '443'
+      - allow
+      - '300'
+      - placeholder
+    - - t4
+      - 10.0.0.4
+      - 10.0.1.1
+      - tcp
+      - '40004'
+      - '443'
+      - allow
+      - '400'
+      - placeholder
+    - - t5
+      - 10.0.0.5
+      - 10.0.1.1
+      - tcp
+      - '40005'
+      - '443'
+      - allow
+      - '500'
+      - placeholder
+    row_numbers: true
+stem:
+- type: paragraph
+  text: Placeholder stem for question 15.
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 15.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 15.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 15.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 15.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: supported by the placeholder evidence in the stem.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: option C is a placeholder distractor.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 15. Option A is keyed.
+difficulty: easy
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-0
+  evidence_kind: table
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

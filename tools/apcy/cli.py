@@ -3,8 +3,10 @@
 import argparse
 
 from apcy import __version__
+from apcy.framework import main as framework_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
+from apcy.validate import main as validate_main
 
 
 def main() -> None:
@@ -14,8 +16,22 @@ def main() -> None:
     subparsers.add_parser("guard", help="check clean-room repository rules")
     study = subparsers.add_parser("study", help="lint and inspect study guides")
     study.add_argument("args", nargs=argparse.REMAINDER)
+    validate = subparsers.add_parser(
+        "validate", help="validate exam records, packages and samples against the schemas"
+    )
+    validate.add_argument("paths", nargs="+", help="exam directory, directory of exams, or file")
+    framework = subparsers.add_parser("framework", help="framework index checks")
+    framework.add_argument("rest", nargs=argparse.REMAINDER)
     arguments = parser.parse_args()
     if arguments.command == "guard":
         raise SystemExit(guard_main())
     if arguments.command == "study":
         raise SystemExit(study_main(arguments.args))
+    if arguments.command == "validate":
+        raise SystemExit(validate_main(arguments.paths))
+    if arguments.command == "framework":
+        raise SystemExit(framework_main(arguments.rest))
+
+
+if __name__ == "__main__":
+    main()

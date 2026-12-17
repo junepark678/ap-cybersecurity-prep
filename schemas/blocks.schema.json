@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/blocks.schema.json",
+  "title": "Content blocks",
+  "description": "Shared block vocabulary for stems, stimuli, FRQ sources, options, prompts and explanations.",
+  "$defs": {
+    "inline": {
+      "description": "Inline text: a plain string, or a list of runs (plain strings, {em}, {code}).",
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              { "type": "string", "minLength": 1 },
+              { "$ref": "#/$defs/em_run" },
+              { "$ref": "#/$defs/code_run" }
+            ]
+          }
+        }
+      ]
+    },
+    "em_run": {
+      "type": "object",
+      "required": ["em"],
+      "properties": { "em": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "code_run": {
+      "type": "object",
+      "required": ["code"],
+      "properties": { "code": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "paragraph": {
+      "type": "object",
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "paragraph" },
+        "text": { "$ref": "#/$defs/inline" }
+      },
+      "additionalProperties": false
+    },
+    "list": {
+      "type": "object",
+      "required": ["type", "style", "items"],
+      "properties": {
+        "type": { "const": "list" },
+        "style": { "enum": ["ordered", "unordered"] },
+        "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/inline" } }
+      },
+      "additionalProperties": false
+    },
+    "code": {
+      "type": "object",
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "code" },
+        "variant": { "enum": ["code", "terminal"] },
+        "lang": { "type": "string", "pattern": "^[a-z0-9][a-z0-9+#-]*$" },
+        "text": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "log": {
+      "type": "object",
+      "required": ["type", "rows"],
+      "properties": {
+        "type": { "const": "log" },
+        "caption": { "$ref": "#/$defs/inline" },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["n", "text"],
+            "properties": {
+              "n": { "type": "integer", "minimum": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "required": ["type", "columns", "rows"],
+      "properties": {
+        "type": { "const": "table" },
+        "caption": { "$ref": "#/$defs/inline" },
+        "columns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/inline" } },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/inline" } }
+        },
+        "row_numbers": { "type": "boolean" },
+        "first_row": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "figure": {
+      "type": "object",
+      "required": ["type", "src", "alt"],
+      "properties": {
+        "type": { "const": "figure" },
+        "src": { "type": "string", "pattern": "^figures/[a-z0-9][a-z0-9._-]*\\.svg$" },
+        "alt": { "type": "string", "minLength": 1 },
+        "caption": { "$ref": "#/$defs/inline" }
+      },
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "required": ["type", "headers", "body"],
+      "properties": {
+        "type": { "const": "message" },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "value"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "value": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "body": { "$ref": "#/$defs/flow_blocks" }
+      },
+      "additionalProperties": false
+    },
+    "excerpt": {
+      "type": "object",
+      "required": ["type", "title", "body"],
+      "properties": {
+        "type": { "const": "excerpt" },
+        "title": { "type": "string", "minLength": 1 },
+        "body": { "$ref": "#/$defs/flow_blocks" }
+      },
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["paragraph", "list", "code", "log", "table", "figure", "message", "excerpt"]
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "paragraph" } } }, "then": { "$ref": "#/$defs/paragraph" } },
+        { "if": { "properties": { "type": { "const": "list" } } }, "then": { "$ref": "#/$defs/list" } },
+        { "if": { "properties": { "type": { "const": "code" } } }, "then": { "$ref": "#/$defs/code" } },
+        { "if": { "properties": { "type": { "const": "log" } } }, "then": { "$ref": "#/$defs/log" } },
+        { "if": { "properties": { "type": { "const": "table" } } }, "then": { "$ref": "#/$defs/table" } },
+        { "if": { "properties": { "type": { "const": "figure" } } }, "then": { "$ref": "#/$defs/figure" } },
+        { "if": { "properties": { "type": { "const": "message" } } }, "then": { "$ref": "#/$defs/message" } },
+        { "if": { "properties": { "type": { "const": "excerpt" } } }, "then": { "$ref": "#/$defs/excerpt" } }
+      ]
+    },
+    "flow_block": {
+      "description": "Blocks allowed inside a message body or an excerpt body.",
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "enum": ["paragraph", "list", "code"] } },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "paragraph" } } }, "then": { "$ref": "#/$defs/paragraph" } },
+        { "if": { "properties": { "type": { "const": "list" } } }, "then": { "$ref": "#/$defs/list" } },
+        { "if": { "properties": { "type": { "const": "code" } } }, "then": { "$ref": "#/$defs/code" } }
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/block" }
+    },
+    "flow_blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/flow_block" }
+    }
+  }
+}

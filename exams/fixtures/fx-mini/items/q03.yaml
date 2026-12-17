@@ -1,0 +1,76 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-mini-q03
+exam: fx-mini
+number: 3
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.C
+ek:
+- 2.1.C.1
+- 2.1.C.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Placeholder log.
+    rows:
+    - n: 1
+      text: '2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder event 1'
+    - n: 2
+      text: '2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder-field=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+    - n: 3
+      text: '2026-01-01T00:00:02Z host-a fixture-daemon[1]: placeholder event 3'
+    - n: 4
+      text: '2026-01-01T00:00:03Z host-a fixture-daemon[1]: placeholder event 4'
+    - n: 5
+      text: '2026-01-01T00:00:04Z host-a fixture-daemon[1]: placeholder event 5'
+stem:
+- type: paragraph
+  text: Which line of the placeholder log is keyed?
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 3.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 3.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 3.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 3.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: supported by the placeholder evidence in the stem.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: option C is a placeholder distractor.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 3. Option A is keyed.
+difficulty: easy
+est_seconds: 105
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-3
+  evidence_kind: log
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: fixture.log-line
+bank: exam

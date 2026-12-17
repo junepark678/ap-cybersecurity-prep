@@ -1,0 +1,26 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-s02
+exam: fx-full
+title: Placeholder set two
+kind: table
+blocks:
+- type: paragraph
+  text: Placeholder lead-in.
+- type: table
+  caption: Placeholder table.
+  columns:
+  - name
+  - mode
+  - owner
+  rows:
+  - - a.txt
+    - rw-r--r--
+    - u1
+  - - b.txt
+    - rwxr-xr-x
+    - u2
+  - - c.txt
+    - rw-------
+    - u1
+  row_numbers: true

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "file": "valid/full.json",
+      "schema": "exam-package",
+      "valid": true
+    },
+    {
+      "file": "valid/questions-only.json",
+      "schema": "exam-package-questions",
+      "valid": true
+    },
+    {
+      "file": "invalid/missing-option.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "section1.questions[0].options"
+    },
+    {
+      "file": "invalid/key-not-a-to-d.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "answers.keys[0].key"
+    },
+    {
+      "file": "invalid/dangling-stimulus-ref.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "section1.questions[1].stimulus.ref"
+    },
+    {
+      "file": "invalid/unknown-block-type.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "section1.questions[0].stem[0].type"
+    },
+    {
+      "file": "invalid/earn-points-two.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "answers.scoring.parts[0].earn_rules[0].points"
+    },
+    {
+      "file": "invalid/unknown-schema-version.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "schema_version"
+    },
+    {
+      "file": "invalid/lo-outside-topic.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "answers.alignment[0].lo"
+    },
+    {
+      "file": "invalid/frq-row-missing.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "answers.scoring.parts[0].evidence_rows[0]"
+    },
+    {
+      "file": "invalid/layout-mismatch.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "section1.questions[1].layout"
+    },
+    {
+      "file": "invalid/points-total-mismatch.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "answers.scoring.parts"
+    },
+    {
+      "file": "invalid/keys-incomplete.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "answers.keys"
+    },
+    {
+      "file": "invalid/duplicate-key.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "(file)"
+    },
+    {
+      "file": "invalid/duplicate-key-nested.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "(file)"
+    },
+    {
+      "file": "invalid/questions-only-leak-key.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "section1.questions[0]"
+    },
+    {
+      "file": "invalid/questions-only-leak-explanation.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "section1.questions[0]"
+    },
+    {
+      "file": "invalid/questions-only-leak-option-evidence.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "section1.questions[0]"
+    },
+    {
+      "file": "invalid/questions-only-leak-skill.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "section1.questions[0]"
+    },
+    {
+      "file": "invalid/questions-only-leak-lo.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "section1.questions[0]"
+    },
+    {
+      "file": "invalid/questions-only-leak-review-note.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "section1.questions[0]"
+    },
+    {
+      "file": "invalid/questions-only-leak-difficulty.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "section2.parts[0]"
+    },
+    {
+      "file": "invalid/questions-only-has-answers.json",
+      "schema": "exam-package-questions",
+      "valid": false,
+      "error_field": "(whole file)"
+    },
+    {
+      "file": "valid/with-figure.json",
+      "schema": "exam-package",
+      "valid": true,
+      "check_files": true
+    },
+    {
+      "file": "invalid/missing-figure.json",
+      "schema": "exam-package",
+      "valid": false,
+      "check_files": true,
+      "error_field": "section1.questions[0].stimulus.blocks[0].src"
+    },
+    {
+      "file": "invalid/smp-stale",
+      "schema": "exam",
+      "valid": false,
+      "error_file": "package.json",
+      "error_field": "(file)"
+    }
+  ]
+}

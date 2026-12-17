@@ -1,0 +1,21 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+exam: fx-full
+title: Fixture exam, full
+section1:
+  minutes: 90
+  question_count: 60
+  directions:
+  - type: paragraph
+    text: Placeholder directions for Section I.
+  - type: list
+    style: unordered
+    items:
+    - Choose the single best answer.
+    - Use the sources shown with a question.
+break_minutes: 10
+section2:
+  minutes: 60
+  directions:
+  - type: paragraph
+    text: Placeholder directions for Section II. Read each source before you respond.

@@ -1,0 +1,367 @@
+{
+  "answers": {
+    "alignment": [
+      {
+        "difficulty": "medium",
+        "ek": [
+          "1.1.A.1",
+          "1.1.A.2"
+        ],
+        "lo": "1.1.A",
+        "number": 1,
+        "skill": "1.A",
+        "skill_category": 1,
+        "topic": "1.1",
+        "unit": "1"
+      },
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.B.1"
+        ],
+        "lo": "1.2.B",
+        "number": 2,
+        "skill": "1.B",
+        "skill_category": 1,
+        "topic": "1.2",
+        "unit": "1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "1.2.B.1"
+        ],
+        "lo": "1.2.B",
+        "number": 3,
+        "skill": "1.B",
+        "skill_category": 1,
+        "topic": "1.2",
+        "unit": "1"
+      }
+    ],
+    "explanations": [
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 1. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 1,
+        "option_evidence": {
+          "A": "Placeholder: supported by the placeholder evidence in the stem.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 2. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 2,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: supported by the placeholder evidence in the stem.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 3. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 3,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: supported by the placeholder evidence in the stem.",
+          "D": "Placeholder: option D is a placeholder distractor."
+        }
+      }
+    ],
+    "keys": [
+      {
+        "key": "A",
+        "number": 1
+      },
+      {
+        "key": "B",
+        "number": 2
+      },
+      {
+        "key": "C",
+        "number": 3
+      }
+    ],
+    "scoring": {
+      "assessed_lo": [
+        "1.1.A"
+      ],
+      "assessed_skills": [
+        "1.A"
+      ],
+      "parts": [
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "a-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part A."
+            },
+            {
+              "id": "a-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part A."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 2,
+              "source": "S1"
+            }
+          ],
+          "lo": [
+            "1.1.A"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part A.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "a-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "A",
+          "points": 2,
+          "skill": "1.A",
+          "sub": null
+        }
+      ]
+    }
+  },
+  "break_minutes": 10,
+  "exam": "smp-min",
+  "exam_hash": "2ae4d8fe0a06ccbdbe120a178e0d9386d3801b3d2b03b204f2f4288b1814cbce",
+  "schema_version": 1,
+  "section1": {
+    "directions": [
+      {
+        "text": "Sample directions.",
+        "type": "paragraph"
+      }
+    ],
+    "minutes": 5,
+    "questions": [
+      {
+        "id": "smp-min-q01",
+        "layout": "single",
+        "number": 1,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 1.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Sample question one.",
+            "type": "banner"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "smp-min-q02",
+        "layout": "split",
+        "number": 2,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 2.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 2.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 2.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 2.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Sample question two.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "smp-min-s01"
+        }
+      },
+      {
+        "id": "smp-min-q03",
+        "layout": "split",
+        "number": 3,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 3.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 3.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 3.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 3.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Sample question three.",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "smp-min-s01"
+        }
+      }
+    ],
+    "stimuli": [
+      {
+        "blocks": [
+          {
+            "rows": [
+              {
+                "n": 1,
+                "text": "sample row one"
+              },
+              {
+                "n": 2,
+                "text": "sample row two"
+              }
+            ],
+            "type": "log"
+          }
+        ],
+        "id": "smp-min-s01",
+        "kind": "log",
+        "title": "Sample shared stimulus"
+      }
+    ]
+  },
+  "section2": {
+    "directions": [
+      {
+        "text": "Sample directions.",
+        "type": "paragraph"
+      }
+    ],
+    "minutes": 5,
+    "parts": [
+      {
+        "part": "A",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Sample prompt.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Identify"
+      }
+    ],
+    "sources": [
+      {
+        "blocks": [
+          {
+            "rows": [
+              {
+                "n": 1,
+                "text": "source row one"
+              },
+              {
+                "n": 2,
+                "text": "source row two"
+              }
+            ],
+            "type": "log"
+          }
+        ],
+        "id": "S1",
+        "kind": "log",
+        "title": "Sample log"
+      }
+    ]
+  },
+  "title": "Sample exam"
+}

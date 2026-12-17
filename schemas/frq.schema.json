@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/frq.schema.json",
+  "title": "Free-response record",
+  "description": "The Section II question with its sources and scoring guideline (exams/<exam>/frq.yaml).",
+  "type": "object",
+  "required": ["schema_version", "exam", "title", "device", "sources", "parts", "assessed_lo", "assessed_skills"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "exam": { "$ref": "common.schema.json#/$defs/exam_id" },
+    "title": { "$ref": "common.schema.json#/$defs/text" },
+    "device": { "$ref": "common.schema.json#/$defs/kebab" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "kind", "blocks"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/source_id" },
+          "title": { "$ref": "common.schema.json#/$defs/text" },
+          "kind": { "$ref": "common.schema.json#/$defs/source_kind" },
+          "blocks": { "$ref": "blocks.schema.json#/$defs/blocks" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/part" }
+    },
+    "assessed_lo": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/lo" }
+    },
+    "assessed_skills": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/skill" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "earn_rule": {
+      "type": "object",
+      "required": ["id", "text", "points"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/kebab" },
+        "text": { "$ref": "blocks.schema.json#/$defs/inline" },
+        "points": { "enum": [0, 1] }
+      },
+      "additionalProperties": false
+    },
+    "no_earn_rule": {
+      "type": "object",
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/kebab" },
+        "text": { "$ref": "blocks.schema.json#/$defs/inline" }
+      },
+      "additionalProperties": false
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "part", "sub", "verb", "prompt", "points", "skill", "lo", "evidence_rows",
+        "model_response", "earn_rules", "no_earn_rules", "earn_examples", "no_earn_examples",
+        "notes", "fingerprint", "verification"
+      ],
+      "properties": {
+        "part": { "$ref": "common.schema.json#/$defs/part_letter" },
+        "sub": { "$ref": "common.schema.json#/$defs/part_sub" },
+        "verb": { "type": "string", "pattern": "^[A-Z][a-z]+$" },
+        "prompt": { "$ref": "blocks.schema.json#/$defs/blocks" },
+        "points": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "skill": { "$ref": "common.schema.json#/$defs/skill" },
+        "lo": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/lo" }
+        },
+        "evidence_rows": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/evidence_row" }
+        },
+        "model_response": { "$ref": "blocks.schema.json#/$defs/blocks" },
+        "earn_rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/earn_rule" } },
+        "no_earn_rules": { "type": "array", "items": { "$ref": "#/$defs/no_earn_rule" } },
+        "earn_examples": { "type": "array", "items": { "$ref": "blocks.schema.json#/$defs/inline" } },
+        "no_earn_examples": { "type": "array", "items": { "$ref": "blocks.schema.json#/$defs/inline" } },
+        "notes": { "type": ["string", "null"] },
+        "fingerprint": { "$ref": "common.schema.json#/$defs/fingerprint" },
+        "verification": { "$ref": "common.schema.json#/$defs/verification" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

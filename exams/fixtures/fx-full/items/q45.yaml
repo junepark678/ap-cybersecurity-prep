@@ -1,0 +1,69 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q45
+exam: fx-full
+number: 45
+set_id: null
+unit: '2'
+topic: '2.1'
+lo: 2.1.C
+ek:
+- 2.1.C.1
+- 2.1.C.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Placeholder stem with markup-looking code.
+- type: code
+  lang: html
+  text: |-
+    <script>alert("fixture")</script>
+    <b>not bold</b> **not bold** [not a link](http://example.invalid)
+    &amp; &lt;tag&gt; {{template}} ${var} <!-- not a comment -->
+    | not | a | table |
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 45.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 45.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 45.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 45.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: supported by the placeholder evidence in the stem.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: option C is a placeholder distractor.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 45. Option A is keyed.
+difficulty: easy
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-0
+  evidence_kind: code
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- code
+verification:
+  kind: none
+  hook: none
+bank: exam

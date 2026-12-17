@@ -1,0 +1,62 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-q11
+exam: fx-full
+number: 11
+set_id: fx-full-s01
+unit: '4'
+topic: '4.2'
+lo: 4.2.B
+ek:
+- 4.2.B.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: fx-full-s01
+stem:
+- type: paragraph
+  text: Placeholder stem for question 11.
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 11.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 11.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 11.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 11.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: option A is a placeholder distractor.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: supported by the placeholder evidence in the stem.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 11. Option C is keyed.
+difficulty: hard
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-1
+  evidence_kind: log
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

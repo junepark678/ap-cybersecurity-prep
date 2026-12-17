@@ -1,0 +1,64 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-mini-q06
+exam: fx-mini
+number: 6
+set_id: fx-mini-s01
+unit: '5'
+topic: '5.3'
+lo: 5.3.A
+ek:
+- 5.3.A.2
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: fx-mini-s01
+stem:
+- type: paragraph
+  text: Placeholder set question 6.
+options:
+  A:
+  - type: paragraph
+    text: Placeholder option A for question 6.
+  B:
+  - type: paragraph
+    text: Placeholder option B for question 6.
+  C:
+  - type: paragraph
+    text: Placeholder option C for question 6.
+  D:
+  - type: paragraph
+    text: Placeholder option D for question 6.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: supported by the placeholder evidence in the stem.'
+  B: 'Placeholder: option B is a placeholder distractor.'
+  C: 'Placeholder: option C is a placeholder distractor.'
+  D: 'Placeholder: option D is a placeholder distractor.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 6. Option A is keyed.
+difficulty: easy
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: placeholder-shape
+  concept: placeholder-concept-1
+  evidence_kind: excerpt-message-terminal
+  direction: forward
+scenario: fixture-scenario
+artifacts:
+- excerpt
+- message
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

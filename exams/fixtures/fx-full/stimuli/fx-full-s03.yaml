@@ -1,0 +1,22 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-full-s03
+exam: fx-full
+title: Placeholder set three
+kind: mixed
+blocks:
+- type: excerpt
+  title: Placeholder excerpt
+  body:
+  - type: paragraph
+    text: Placeholder excerpt text.
+  - type: list
+    style: unordered
+    items:
+    - one
+    - two
+- type: code
+  lang: sh
+  text: |-
+    placeholder --flag value
+    placeholder --other

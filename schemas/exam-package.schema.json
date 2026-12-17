@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/exam-package.schema.json",
+  "title": "Exam package",
+  "description": "What the app loads: the question part (see exam-package-questions) plus an answers object that question screens never read.",
+  "type": "object",
+  "required": [
+    "schema_version", "exam", "title", "exam_hash", "section1", "break_minutes", "section2", "answers"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "exam": { "$ref": "common.schema.json#/$defs/exam_id" },
+    "title": { "$ref": "common.schema.json#/$defs/text" },
+    "exam_hash": { "$ref": "exam-package-questions.schema.json#/properties/exam_hash" },
+    "section1": { "$ref": "exam-package-questions.schema.json#/properties/section1" },
+    "break_minutes": { "$ref": "exam-package-questions.schema.json#/properties/break_minutes" },
+    "section2": { "$ref": "exam-package-questions.schema.json#/properties/section2" },
+    "answers": { "$ref": "#/$defs/answers" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "answers": {
+      "type": "object",
+      "required": ["keys", "explanations", "alignment", "scoring"],
+      "properties": {
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["number", "key"],
+            "properties": {
+              "number": { "$ref": "common.schema.json#/$defs/question_number" },
+              "key": { "$ref": "common.schema.json#/$defs/option_letter" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "explanations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["number", "explanation", "option_evidence"],
+            "properties": {
+              "number": { "$ref": "common.schema.json#/$defs/question_number" },
+              "explanation": { "$ref": "blocks.schema.json#/$defs/blocks" },
+              "option_evidence": { "$ref": "common.schema.json#/$defs/option_texts" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "alignment": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "number", "unit", "topic", "lo", "ek", "skill_category", "skill", "difficulty"
+            ],
+            "properties": {
+              "number": { "$ref": "common.schema.json#/$defs/question_number" },
+              "unit": { "$ref": "common.schema.json#/$defs/unit" },
+              "topic": { "$ref": "common.schema.json#/$defs/topic" },
+              "lo": { "$ref": "common.schema.json#/$defs/lo" },
+              "ek": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "common.schema.json#/$defs/ek" }
+              },
+              "skill_category": { "$ref": "common.schema.json#/$defs/skill_category" },
+              "skill": { "$ref": "common.schema.json#/$defs/skill" },
+              "difficulty": { "$ref": "common.schema.json#/$defs/difficulty" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "scoring": {
+          "type": "object",
+          "required": ["parts", "assessed_lo", "assessed_skills"],
+          "properties": {
+            "parts": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "part", "sub", "points", "skill", "lo", "evidence_rows", "model_response",
+                  "earn_rules", "no_earn_rules", "earn_examples", "no_earn_examples", "notes"
+                ],
+                "properties": {
+                  "part": { "$ref": "common.schema.json#/$defs/part_letter" },
+                  "sub": { "$ref": "common.schema.json#/$defs/part_sub" },
+                  "points": { "type": "integer", "minimum": 1, "maximum": 6 },
+                  "skill": { "$ref": "common.schema.json#/$defs/skill" },
+                  "lo": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": { "$ref": "common.schema.json#/$defs/lo" }
+                  },
+                  "evidence_rows": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": { "$ref": "common.schema.json#/$defs/evidence_row" }
+                  },
+                  "model_response": { "$ref": "blocks.schema.json#/$defs/blocks" },
+                  "earn_rules": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "$ref": "frq.schema.json#/$defs/earn_rule" }
+                  },
+                  "no_earn_rules": {
+                    "type": "array",
+                    "items": { "$ref": "frq.schema.json#/$defs/no_earn_rule" }
+                  },
+                  "earn_examples": {
+                    "type": "array",
+                    "items": { "$ref": "blocks.schema.json#/$defs/inline" }
+                  },
+                  "no_earn_examples": {
+                    "type": "array",
+                    "items": { "$ref": "blocks.schema.json#/$defs/inline" }
+                  },
+                  "notes": { "type": ["string", "null"] }
+                },
+                "additionalProperties": false
+              }
+            },
+            "assessed_lo": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "common.schema.json#/$defs/lo" }
+            },
+            "assessed_skills": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "common.schema.json#/$defs/skill" }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
