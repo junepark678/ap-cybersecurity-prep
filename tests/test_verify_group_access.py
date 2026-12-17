@@ -82,7 +82,8 @@ def test_unsupported_or_ambiguous_evidence(item):
 
 OWNER = "permissions.owner-execute"
 TASK = (
-    "After an audit, the owner alone should be able to run start.sh. The group and others "
+    "After an audit, the owner alone should retain execute permission on start.sh. "
+    "The group and others "
     "must keep read access. Which symbolic command does this without changing "
     "any other permissions?"
 )
@@ -114,6 +115,7 @@ def test_symbolic_command_uses_the_listing_and_rejects_ties():
     [
         sample(LISTING, COMMANDS, TASK.replace("owner", "group")),
         sample(LISTING * 2, COMMANDS, TASK),
+        sample(("reader@lab:~$ ls -l start.sh", LISTING[1]), COMMANDS, TASK),
         sample((LISTING[0], LISTING[1].replace("start", "other")), COMMANDS, TASK),
         sample((LISTING[0], LISTING[1].replace("rwxr-xr-x", "rwx--xr-x")), COMMANDS, TASK),
         sample(LISTING, ("chmod go-x other.sh", *COMMANDS[1:]), TASK),
