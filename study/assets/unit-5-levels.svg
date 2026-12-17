@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 804 314" width="804" height="314" role="img" aria-labelledby="title desc">
+  <title id="title">Bell-LaPadula with a subject at Internal</title>
+  <desc id="desc">Levels run from Restricted at the top to Public at the bottom. An Internal subject cannot read up or write down. Neither restriction blocks same-level access.</desc>
+  <defs>
+    <g id="allow" fill="#07594e">
+      <circle r="11"/>
+      <path d="m-5 0 3.5 4 7-8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="21" y="7">Allowed</text>
+    </g>
+    <g id="deny" fill="#92391c">
+      <rect x="-10" y="-10" width="20" height="20" rx="4"/>
+      <path d="M-5 0H5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="21" y="7">Blocked</text>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="802" height="312" rx="16" fill="#f7f9fc" stroke="#c4cfdc" stroke-width="2"/>
+  <path d="M1 62V17Q1 1 17 1H787Q803 1 803 17V62Z" fill="#19354b"/>
+  <path d="M1 145H803V229H1Z" fill="#e2eefb"/>
+  <path d="M291 62V313M546 62V313M1 145H803M1 229H803" stroke="#c4cfdc"/>
+  <g font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="20" fill="#19354b">
+    <g fill="white">
+      <text x="30" y="39">File level</text>
+      <text x="418" y="39" text-anchor="middle">Read from file</text>
+      <text x="674" y="39" text-anchor="middle">Write to file</text>
+    </g>
+    <text x="30" y="111">Restricted</text>
+    <text x="30" y="194">Internal</text>
+    <text x="133" y="194" font-size="16" fill="#285587">your level</text>
+    <text x="30" y="278">Public</text>
+    <use href="#deny" x="368" y="104"/>
+    <use href="#allow" x="368" y="187"/>
+    <use href="#allow" x="368" y="271"/>
+    <use href="#allow" x="623" y="104"/>
+    <use href="#allow" x="623" y="187"/>
+    <use href="#deny" x="623" y="271"/>
+  </g>
+</svg>
