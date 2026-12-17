@@ -20,3 +20,10 @@ subcommands and flags per executable (`openssl` only `enc`, `dgst`, `genrsa`, `r
 `pkeyutl` and `rand` forms). Every filename must be a plain relative name inside the
 temporary directory (no leading `-`, no absolute path, no `..`, no symlink escape). A
 whole block is validated before any command in it runs.
+
+Known limitations (study guides are our own agent-written notes, so these are accepted):
+
+- A link reference definition placed between a paired `runnable` and `expected-output`
+  fence is not treated as an intervening block, so the pair is still accepted.
+- Marker-shaped content on the last line of an unterminated fence (for example a bare
+  closing-fence run) can make the unterminated check misjudge that fence as closed.

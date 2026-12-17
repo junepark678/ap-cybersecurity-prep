@@ -574,3 +574,92 @@ def test_guide_with_bad_front_matter_is_reported_by_coverage(tmp_path: Path) -> 
     (root / "study/guides/g.md").write_text("---\nunit: [\n---\n# T [coverage: LO-1]\n")
     _, problems = coverage(root / "study/guides", root, False)
     assert problems and "g.md" in problems[0]
+
+
+# --- review round 4 ---------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "openssl dgst -sha256 a -r",
+        "openssl dgst -sha256 a -hex",
+        "openssl rand 16 -hex",
+        "openssl genrsa 2048 -out key.pem",
+        "ls a.txt -l",
+        "mkdir one -p",
+        "stat a.txt -c %a",
+        "shasum a.txt -a 256",
+        "chmod 600 a.txt -x",
+    ],
+)
+def test_option_after_operand_is_rejected(tmp_path: Path, command: str) -> None:
+    with pytest.raises(GrammarError, match="after operand"):
+        validate_argv(command.split(), tmp_path)
+
+
+def test_formatted_text_in_undefined_reference_fails(tmp_path: Path) -> None:
+    for body in ["[**formatted**][missing]\n", "[a *b* c][missing]\n", "![**alt**][missing]\n"]:
+        errors = _lint(tmp_path, body)
+        assert any("undefined reference" in error for error in errors), body
+    assert _lint(tmp_path, "[**formatted**][r]\n\n[r]: https://example.com\n") == []
+
+
+@pytest.mark.parametrize(
+    ("headings", "expected"),
+    [
+        (["Foo", "Foo", "Foo 1"], ["foo", "foo-1", "foo-1-1"]),
+        (["Foo", "Foo 1", "Foo", "Foo"], ["foo", "foo-1", "foo-2", "foo-3"]),
+        (["Foo 1", "Foo", "Foo"], ["foo-1", "foo", "foo-2"]),
+    ],
+)
+def test_duplicate_heading_slugs_follow_github(
+    tmp_path: Path, headings: list[str], expected: list[str]
+) -> None:
+    from apcy.study import parse_guide
+
+    guide = tmp_path / "g.md"
+    guide.write_text(FRONT + "".join(f"# {text}\n\n" for text in headings), encoding="utf-8")
+    assert [heading.slug for heading in parse_guide(guide).headings] == expected
+
+
+def test_impossible_front_matter_date_is_reported_with_filename(tmp_path: Path) -> None:
+    guide = tmp_path / "g.md"
+    guide.write_text(
+        "---\nunit: 1\ntitle: X\ntopics: []\ndate: 2026-02-31\n---\n# T [coverage: LO-1]\n"
+    )
+    errors = validate_guide(guide, {"LO-1"}, set())
+    assert len(errors) == 1 and errors[0].startswith(f"{guide}: invalid YAML front matter")
+    root = _framework_root(tmp_path / "r", {"u.yaml": "los:\n  - id: LO-1\n"})
+    (root / "study/guides/g.md").write_text(guide.read_text())
+    _, problems = coverage(root / "study/guides", root, False)
+    assert problems and "g.md" in problems[0] and "invalid YAML" in problems[0]
+
+
+def test_framework_yaml_with_impossible_date_raises_with_filename(tmp_path: Path) -> None:
+    root = _framework_root(tmp_path, {"bad.yaml": "los:\n  - id: LO-1\n    when: 2026-02-31\n"})
+    with pytest.raises(FrameworkError, match="bad.yaml"):
+        framework_ids(root)
+
+
+@pytest.mark.parametrize(
+    "body", ["Some <b>inline</b> code.\n", "A <span>x</span>\n", "Line <br/> x\n"]
+)
+def test_inline_raw_html_fails_lint(tmp_path: Path, body: str) -> None:
+    assert any("raw HTML" in error for error in _lint(tmp_path, body))
+
+
+def test_html_in_code_and_autolinks_is_not_raw_html(tmp_path: Path) -> None:
+    body = "Use `<b>` or <https://example.com> here.\n\n```html\n<b>x</b>\n```\n"
+    assert _lint(tmp_path, body) == []
+
+
+@pytest.mark.parametrize("front", ["[]\n", "", "just text\n", "unit: 1\ntitle: X\n"])
+@pytest.mark.parametrize("require_full", [False, True])
+def test_coverage_rejects_structurally_invalid_front_matter(
+    tmp_path: Path, front: str, require_full: bool
+) -> None:
+    root = _framework_root(tmp_path, {"u.yaml": "los:\n  - id: LO-1\n"})
+    (root / "study/guides/g.md").write_text(f"---\n{front}---\n# T [coverage: LO-1]\n")
+    _, problems = coverage(root / "study/guides", root, require_full)
+    assert any("g.md" in p and "front matter requires" in p for p in problems)

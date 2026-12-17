@@ -1,6 +1,7 @@
 """Closed grammar for the commands that runnable study examples may execute.
 
-Each executable has an explicit allow-list of options and positional forms. Anything
+Each executable has an explicit allow-list of options and positional forms; every
+option must come before the first operand. Anything
 not described here is rejected, so there is no general option parser to confuse: an
 unknown subcommand, an unknown flag, or a flag-like filename never reaches
 ``subprocess``. Every filename must be a plain relative name inside the example's
@@ -170,6 +171,10 @@ def _check_form(argv: list[str], form: Form, directory: Path) -> None:
         if not arg.startswith("-"):
             positionals.append(arg)
             continue
+        if positionals:
+            # Real tools (OpenSSL's `-r`, GNU getopt permutation) may treat a later
+            # option-shaped token as an option or a filename; the grammar accepts neither.
+            raise GrammarError(f"option after operand is not allowed: {arg}")
         if arg in seen:
             raise GrammarError(f"repeated option: {arg}")
         if arg in form.flags or any(arg in group for group in form.one_of):

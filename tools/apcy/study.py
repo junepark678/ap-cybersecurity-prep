@@ -88,6 +88,20 @@ def _slug(text: str) -> str:
     return re.sub(r"[^\w -]", "", text.lower()).replace(" ", "-")
 
 
+def _unique_slug(base: str, occurrences: dict[str, int]) -> str:
+    """Disambiguate duplicate anchors exactly as github-slugger does.
+
+    Every slug handed out is itself recorded, so a natural heading "Foo 1" (``foo-1``)
+    pushes a later duplicate "Foo" on to ``foo-2`` instead of colliding.
+    """
+    slug = base
+    while slug in occurrences:
+        occurrences[base] += 1
+        slug = f"{base}-{occurrences[base]}"
+    occurrences[slug] = 0
+    return slug
+
+
 def _plain_text(inline: Token) -> str:
     parts: list[str] = []
     for child in inline.children or []:
@@ -98,6 +112,33 @@ def _plain_text(inline: Token) -> str:
         elif child.type == "image":
             parts.append(child.content)
     return "".join(parts)
+
+
+def _text_segments(inline: Token) -> list[str]:
+    """Reconstruct literal inline source between links, images, code and raw HTML.
+
+    Emphasis markers are put back, so ``[**x**][missing]`` is one segment even though
+    the parser splits it into several text tokens.
+    """
+    segments: list[str] = []
+    current: list[str] = []
+
+    def flush() -> None:
+        if current:
+            segments.append("".join(current))
+            current.clear()
+
+    for child in inline.children or []:
+        if child.type == "text":
+            current.append(child.content)
+        elif child.type in {"softbreak", "hardbreak"}:
+            current.append(" ")
+        elif child.type in {"em_open", "em_close", "strong_open", "strong_close"}:
+            current.append(child.markup)
+        else:  # links, images, code spans and raw HTML end the literal run
+            flush()
+    flush()
+    return segments
 
 
 def _is_closed(fence: Token, lines: list[str]) -> bool:
@@ -125,7 +166,7 @@ def parse_guide(path: Path) -> Guide:
         body = text[match.end() :]
         try:
             metadata = yaml.safe_load(front)
-        except yaml.YAMLError as exc:
+        except (yaml.YAMLError, ValueError) as exc:  # e.g. date: 2026-02-31
             front_error = f"invalid YAML front matter: {exc}"
     elif _FRONT_START.match(text):
         front_error = "unterminated YAML front matter"
@@ -135,7 +176,7 @@ def parse_guide(path: Path) -> Guide:
     env: dict = {}
     tokens = _MD.parse(body, env)
     lines = body.splitlines()
-    seen_slugs: dict[str, int] = {}
+    occurrences: dict[str, int] = {}
     fence_positions: list[tuple[int, Fence]] = []
     for index, token in enumerate(tokens):
         if token.type in {"html_block", "html_inline"}:
@@ -153,12 +194,8 @@ def parse_guide(path: Path) -> Guide:
                 guide.errors.append(f"unterminated code fence at line {fence.line}")
         elif token.type == "heading_open":
             inline = tokens[index + 1]
-            slug = _slug(_plain_text(inline))
-            count = seen_slugs.get(slug, 0)
-            seen_slugs[slug] = count + 1
-            guide.headings.append(
-                Heading(int(token.tag[1]), inline.content, f"{slug}-{count}" if count else slug)
-            )
+            slug = _unique_slug(_slug(_plain_text(inline)), occurrences)
+            guide.headings.append(Heading(int(token.tag[1]), inline.content, slug))
         elif token.type == "inline":
             for tag in TAG.finditer(token.content):
                 guide.tag_ids.extend(split_ids(tag.group(1)))
@@ -167,10 +204,13 @@ def parse_guide(path: Path) -> Guide:
                     guide.destinations.append(str(child.attrGet("href") or ""))
                 elif child.type == "image":
                     guide.destinations.append(str(child.attrGet("src") or ""))
-                elif child.type == "text" and _BROKEN_SYNTAX.search(child.content):
-                    guide.errors.append(
-                        f"undefined reference or malformed link/image: {child.content.strip()}"
-                    )
+                elif child.type == "html_inline":
+                    guide.has_html = True
+            guide.errors.extend(
+                f"undefined reference or malformed link/image: {segment.strip()}"
+                for segment in _text_segments(token)
+                if _BROKEN_SYNTAX.search(segment)
+            )
     guide.destinations.extend(
         str(ref.get("href", "")) for ref in env.get("references", {}).values()
     )
@@ -225,7 +265,7 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
         if path.is_file() and path.suffix.lower() in {".yaml", ".yml"}:
             try:
                 visit(yaml.safe_load(path.read_text(encoding="utf-8")))
-            except (yaml.YAMLError, UnicodeDecodeError) as exc:
+            except (yaml.YAMLError, ValueError) as exc:  # includes UnicodeDecodeError
                 raise FrameworkError(f"{path}: cannot read framework YAML: {exc}") from exc
     return los, eks
 
@@ -264,6 +304,19 @@ def _link_errors(guide: Guide) -> list[str]:
     return errors
 
 
+def front_matter_schema_error(guide: Guide) -> str | None:
+    """Shared by lint and coverage: the structural front-matter contract."""
+    metadata = guide.metadata
+    if (
+        not isinstance(metadata, dict)
+        or not isinstance(metadata.get("unit"), (str, int))
+        or not isinstance(metadata.get("title"), str)
+        or not isinstance(metadata.get("topics"), list)
+    ):
+        return "front matter requires unit, title, and topics[]"
+    return None
+
+
 def validate_guide(path: Path, known_los: set[str], known_eks: set[str]) -> list[str]:
     def relative(item: str) -> str:
         return f"{path}: {item}"
@@ -272,14 +325,8 @@ def validate_guide(path: Path, known_los: set[str], known_eks: set[str]) -> list
     if guide.front_matter_error:
         return [relative(guide.front_matter_error)]
     errors: list[str] = []
-    metadata = guide.metadata
-    if (
-        not isinstance(metadata, dict)
-        or not isinstance(metadata.get("unit"), (str, int))
-        or not isinstance(metadata.get("title"), str)
-        or not isinstance(metadata.get("topics"), list)
-    ):
-        errors.append(relative("front matter requires unit, title, and topics[]"))
+    if schema_error := front_matter_schema_error(guide):
+        errors.append(relative(schema_error))
     errors.extend(relative(error) for error in guide.errors)
     if guide.has_html:
         errors.append(relative("raw HTML is not allowed"))
@@ -383,6 +430,8 @@ def coverage(path: Path, root: Path, require_full: bool) -> tuple[str, list[str]
         guide = parse_guide(guide_path)
         if guide.front_matter_error:
             problems.append(f"{guide_path}: {guide.front_matter_error}")
+        elif schema_error := front_matter_schema_error(guide):
+            problems.append(f"{guide_path}: {schema_error}")
         metadata = guide.metadata
         unit = str(metadata.get("unit", "unknown")) if isinstance(metadata, dict) else "unknown"
         for heading in guide.headings:
