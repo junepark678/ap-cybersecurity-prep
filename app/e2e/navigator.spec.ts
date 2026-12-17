@@ -259,7 +259,7 @@ test('popover, cells, gaps and legend conform to the spec at 1909×951', {
     expect(await css(u.title, 'font-weight')).toBe('700');
     near('UI-NAV-03', Math.abs(centreX(await measure(u.title)) - centreX(popover)), 'title off centre', 0);
   });
-  await expectBox(u.close.locator('.Icon'), 'UI-NAV-04');
+  await expectBox(u.close.locator('.Icon path'), 'UI-NAV-04');
   await checkRequirement('UI-NAV-04', async () => {
     await expect(u.close).toHaveAccessibleName(text.close);
     const [close, title] = [await measure(u.close), await measure(u.title)];
@@ -593,6 +593,7 @@ test('the popover is a labelled dialog and the grid is keyboard-navigable', { ta
     expect(await css(focused, 'outline-style')).toBe('solid');
     expect(await css(focused, 'outline-width')).toBe('3px');
     expect(await css(focused, 'outline-color')).toBe(rgb('#9095d1'));
+    expect(await css(focused, 'border-radius')).toBe('4px');
     expect(await css(focused, 'background-color'), 'the answered fill stays under the ring').toBe(rgb('#006abd'));
     // The ring is not clipped by the grid's scroll box.
     const [cell, grid] = [await measure(focused), await measure(u.grid)];

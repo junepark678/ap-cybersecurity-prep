@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Command, Engine, QuestionPackage } from '../engine';
 import { readCatalogue } from '../content/exam-catalogue';
-import { QuestionScreen } from '../screens/question';
+import { questionModel, QuestionScreen } from '../screens/question';
 import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
 import { DirectionsLead, DirectionsPanel, DirectionsScrim, introModel, SectionIntro, sectionDirections, useDirections } from '../screens/frame';
 import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } from '../screens/frame';
@@ -82,6 +82,7 @@ function useEarlyEnd(available: boolean) {
 export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
   const engine = useEngine();
   const model = useEngineState(state => frameModel(state, questions));
+  const split = useEngineState(state => questionModel(state, questions)?.layout === 'split');
   const dispatch = useDispatch();
   const ended = useTimeUp(engine, model);
   const intro = useEngineState(state => introModel(state, questions));
@@ -107,7 +108,7 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
   const screen = ended ? <TimeUp model={ended} />
     // R17, DEC-26: one activation opens Section II directly; the engine ignores any repeat once it has begun.
     : rest ? <BreakScreen model={rest} onContinue={() => { dispatch(breakCommand(rest)); }} />
-    : visible ? <ExamFrame model={visible} onCommand={onCommand}
+    : visible ? <ExamFrame model={visible} panes={split} onCommand={onCommand}
       onDismissWindowNotice={noticeDismissed ? undefined : () => setNoticeDismissed(true)}
       navigatorPopover={menu.open ? <Navigator questions={questions} onClose={menu.close} /> : null}
       controls={{ navigatorOpen: menu.open, onNavigator: menu.toggle, directionsOpen: directions.open, onDirections: directions.toggle,

@@ -8,7 +8,8 @@
   .IconButton--eliminator { width: var(--eliminator-width); height: var(--eliminator-height); border-radius: 3px; }
   /* UI-NAV-04: an icon about 10 px wide in a larger hit box. */
   .IconButton--close { width: 24px; height: 24px; }
-  .IconButton--close .IconButton__icon { width: var(--nav-close); height: var(--nav-close); }
+  /* The cross spans 12 of 24 viewBox units, plus its rounded stroke ends. */
+  .IconButton--close .IconButton__icon { width: calc(1.8 * var(--nav-close)); height: calc(1.8 * var(--nav-close)); }
   .IconButton--choice { width: 28px; height: 28px; }
 
   /* DEC-11 plain icon button. */

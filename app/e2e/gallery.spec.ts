@@ -195,7 +195,7 @@ function measureControls(reference: { width: number; height: number }) {
 
   test('tool, mark and eliminator controls', { tag: ['@UI-NAV-04', '@UI-HEAD-09', '@UI-HEAD-10', '@UI-ANN-18', '@UI-QBAR-04', '@UI-QBAR-05', '@UI-QBAR-06', '@DEC-11'] }, async ({ page, appUrl, shot }) => {
     await openGallery(page, appUrl, reference);
-    await expectBox(cell(page, 'iconbutton', 'plain', 'default', '.IconButton__icon'), 'UI-NAV-04', { property: 'width' });
+    await expectBox(cell(page, 'iconbutton', 'plain', 'default', '.IconButton__icon path'), 'UI-NAV-04', { property: 'width' });
     const focused = cell(page, 'tool', 'more', 'focus', '.ToolButton');
     await expectBox(focused, 'UI-HEAD-10');
     const ring = await measure(focused);

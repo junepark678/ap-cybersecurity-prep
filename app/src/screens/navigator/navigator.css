@@ -60,6 +60,7 @@
     font-family: var(--font-ui); font-size: var(--type-cell); font-weight: var(--weight-bold); line-height: 1; font-variant-numeric: tabular-nums;
     user-select: none;
   }
+  .QuestionCell:focus-visible { border-radius: var(--focus-radius); }
   .QuestionCell--blank:hover { background: var(--colour-outline-hover); }
   .QuestionCell--blank:active { background: var(--colour-outline-pressed); }
   .QuestionCell--answered { border-style: solid; border-color: var(--colour-accent); background: var(--colour-accent); color: var(--colour-page); }
