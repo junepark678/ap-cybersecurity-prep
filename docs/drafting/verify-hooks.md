@@ -139,6 +139,45 @@ Recommend each printed cutoff once. Start with `Retain 72% to` for the current c
 
 Write whole percentages from 0% through 100% and nonnegative counts in digits without leading zeros. The stem's limits and the reserve may also use words from zero through twelve. Exactly one row must meet both limits, independently of its reason. In the example, 22 true alerts and seven false alerts meet both limits at equality.
 
+### Shared switch, file and equipment exhibits
+
+Use the paragraph, stem and option forms in the [synthetic records](../../tests/test_verify_set5.py).
+Each recipe reads the complete shared exhibit and one question. Supply a single paragraph for
+each option. Times use a 24-hour clock with leading zeros. Keep the names, numbers and units
+consistent wherever they recur. Unsupported wording, extra blocks and duplicate choices fail.
+
+| Hook | Decision from the printed evidence |
+|---|---|
+| `logs.isolation-peer` | Replay joins and departures. Take the other device on the target’s LAN immediately before isolation. Check the connection minute in each option. |
+| `logs.baseline-sample` | Select the clean sample with one service and three counts each within the inclusive tolerance around the expected rate. |
+| `hashes.change-window` | For the named file, use the last matching observation before the earliest mismatch and the time of that mismatch. |
+| `hashes.review-deadline` | Find the earliest check after a persistent edit. Compare the report time and signed margin with the deadline. |
+| `permissions.writer-class` | Determine which permission triplet applies to each applicant. Both the claimed class and its write bit must support the approval. |
+| `firewall.restrict-service` | Apply each proposed edit and evaluate an inbound packet for each listed service. Exactly the requested service must remain accessible. |
+| `capacity.installation-shortfall` | Find the single device below either minimum. Match its number and the complete set of insufficient resources. |
+
+**Switch log.** Use one dated, numbered log from one host with strictly increasing times.
+Begin with four clean samples like `8 type=web,web,web count=6,7,8`. Follow with link
+changes from an empty network, including one isolation. End with the AI label and switch
+observation for the same event and connected device. The recipes check that link. A person
+still has to judge what the observed activity suggests.
+
+**File checks.** Separate the three sections of a single terminal block with blank lines.
+Use `HH:MM  trusted copies` and increasing `HH:MM  check` headings. Print one or more
+`filename - digest` lines per heading with 64 lowercase hexadecimal digits per SHA-256 digest.
+A later return to the starting digest leaves the earliest mismatch unchanged. For a separate
+file, list ordered report times bracketing the edit and an explicit deadline. Use `on time`
+for zero margin, otherwise whole minutes early or late. Finish with a regular file listing
+and its group's complete roster. Owner permissions take precedence over membership.
+
+**Equipment tables.** Give four devices. Keep the three captions and column orders shown in the examples.
+The two endpoints in the introduction must have distinct inventory addresses. Use whole MB
+and percentages from 0 to 100. Equality meets a minimum. Each service needs a distinct name
+and a unique TCP or UDP destination port and protocol combination. Print the station’s broad
+inbound allow followed by a numbered denial covering the host. Options change one or both of
+the port and protocol fields. A retained wildcard can make an additional edit valid, so check
+both shared ports and shared protocols when designing distractors.
+
 ### Request sizes
 
 Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with four uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each ID one row and one option, in any order. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.

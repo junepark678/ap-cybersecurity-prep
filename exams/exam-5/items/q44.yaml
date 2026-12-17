@@ -15,42 +15,43 @@ stimulus:
   ref: exam-5-s04
 stem:
 - type: paragraph
-  text: The edit to steps.pdf remains in place. Which assessment best explains whether the scheduled
-    checks can report that change by the deadline?
+  text: The edit to steps.pdf changes its digest and remains in place. Which assessment best
+    describes the earliest scheduled report that can reveal the edit?
 options:
   A:
   - type: paragraph
-    text: They fall short because the next comparison is at 10:00.
+    text: The 10:00 report is 40 minutes late.
   B:
   - type: paragraph
-    text: They meet it because the 09:00 check was on the same day.
+    text: The 09:00 report is 20 minutes early.
   C:
   - type: paragraph
-    text: They meet it because the edit time falls before the deadline.
+    text: The 09:05 report is 15 minutes early.
   D:
   - type: paragraph
-    text: They fall short because a digest cannot show a content change.
+    text: The 10:00 report is 55 minutes late.
 key: A
 option_order: free
 judgment: true
 runner_up:
-  option: C
-  why: The edit occurs in time, but the scheduled check that could reveal it occurs too late.
+  option: D
+  why: The 55 minutes measure the wait from the edit to the check. Lateness starts at the deadline.
 option_evidence:
   A: The next report arrives 40 minutes after the deadline.
   B: The 09:00 measurement precedes the edit.
   C: An edit at 09:05 does not itself run the scheduled check.
-  D: A changed digest can reveal an edit after a comparison.
+  D: The 55 minutes start at 09:05, while the deadline is 09:20.
 misconception_tags:
 - preceding-check-as-detection
 - edit-time-as-report
-- dismisses-integrity-check
+- wait-as-lateness
 explanation:
 - type: paragraph
-  text: The 09:00 check predates the 09:05 edit. Knowing the edit time does not move the next comparison
-    forward. The 10:00 report can reveal the change, but the 09:20 deadline will have passed.
+  text: The 09:00 check predates the edit. Editing the file at 09:05 does not trigger a report.
+    The next digest comparison at 10:00 can reveal the change. That is 55 minutes after the edit
+    and 40 minutes past the 09:20 deadline.
 difficulty: medium
-est_seconds: 64
+est_seconds: 69
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -62,6 +63,6 @@ scenario: workshop-file-monitor
 artifacts:
 - terminal
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: hashes.review-deadline
 bank: exam
