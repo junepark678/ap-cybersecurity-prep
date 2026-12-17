@@ -13,7 +13,7 @@
 
 Findings that change a rule in 0001:
 
-1. A write made in `pagehide` at window close is not persisted on WebKitGTK, so the 250 ms coalescing window is the real durability bound (spike).
+1. A write made in `pagehide` at window close is not persisted on WebKitGTK, so the durability bound is the 250 ms coalescing window plus the engine's commit delay, never the window alone; a hard kill lost up to 393 ms (spike).
 2. Blob-and-anchor export is silently dropped unless the Rust side registers a download hook, and a navigation guard that denies everything also blocks it (spike, source).
 3. Tauri answers a request for a missing asset with `index.html`, so a missing data script fires `load`, not `error` (spike, source).
 4. The shipped Rust crates and the AppImage carry licences outside 0001 section 7 (spike).
@@ -88,11 +88,16 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | Page zoom | `zoomHotkeysEnabled: true` plus exactly one permission, `core:webview:allow-set-webview-zoom`, window `main` | UI-FRAME-08 requires keyboard zoom; on Linux and macOS Tauri implements it with an injected script that needs this permission |
 | macOS menu | Tauri's default menu, left on | supplies the Edit roles; its accelerators (Cmd+Q, H, W, M, Z, Shift+Z, X, C, V, A, Ctrl+Cmd+F) collide with no required chord |
 
-**Navigation rule.** `on_navigation` allows only (a) the exact app entry URL, compared as parsed scheme, host, port, path, query and fragment against the URL the window was created with, and (b) `blob:` URLs whose inner origin is the app origin and which carry the fragment `#attempt-export`. Everything else is denied: other documents, local files, dropped URLs, other blobs. The marker routes a download and confers no trust.
+**Navigation rule.** `on_navigation` allows only (a) the exact app entry URL, compared as parsed scheme, host, port, path, query and fragment against the URL the window was created with, and (b) `blob:` URLs that parse with an inner origin exactly equal to the app origin, a path that is a generated UUID in the shape `crypto.randomUUID()` produces (canonical lowercase 8-4-4-4-12 hexadecimal), no credentials, and the fragment exactly `#attempt-export`. Everything else is denied: other documents, local files, dropped URLs, and any other blob, including one whose path is not a UUID. The marker routes a download and confers no trust.
 
 **Download rule.** `on_download` accepts only URLs allowed by (b). It saves into the user's Downloads folder under a name the shell builds (a fixed stem, a timestamp, and a counter if the name exists), never overwrites, and never takes a path or name from content. The page claims no completion result: its text says where to look and nothing more. Import is a user file input (unverified on WebKit; B0.8).
 
-**Tests of the rule.** A non-download `blob:` document (an unmarked one, or one with another origin) cannot replace the UI. How each backend preserves the fragment is unverified and checked on every platform (section 12). If a target cannot support this constrained flow, settle a scoped export change before shipping it; export is not silently dropped from #75.
+**Tests of the rule, required before the shell ships on any platform.**
+
+- A marked own-origin `blob:` URL (valid UUID path, `#attempt-export`) opened as a document, by link click, by script navigation and by drop, must not replace the UI: the exam page, its state and its timers stay in place. The same test runs for an unmarked blob, a blob of another origin, and a blob with a non-UUID path.
+- A real export still succeeds through the download hook on the same build.
+- If a platform lets such a document replace the UI, the shell does not ship on that platform until the document load is intercepted at the platform policy layer (the webview's own navigation or response policy, below `on_navigation`) or this record is amended with a revised export decision.
+- How each backend preserves the fragment is unverified and checked on every platform (section 12). If a target cannot support this constrained flow, settle a scoped export change before shipping it; export is not silently dropped from #75.
 
 **Settings that need no native code.**
 
@@ -131,7 +136,7 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | Windows | `%LOCALAPPDATA%\<identifier>\EBWebView\` | unverified |
 | macOS | `~/Library/WebKit/<identifier>/WebsiteData/` | unverified |
 
-- Installers and updates do not touch these. They are stable while four things never change, so a config test freezes them: `identifier`, `useHttpsScheme: true`, no `dataDirectory`, no `profileIdentifier`. The webview is never private.
+- Installers and updates that keep the data folder retain them; an uninstall that removes app data deletes them. They are stable while four things never change, so a config test freezes them: `identifier`, `useHttpsScheme: true`, no `dataDirectory`, no `profileIdentifier`. The webview is never private.
 - On Windows the HTTP and HTTPS schemes are distinct storage namespaces even with one WebView2 data directory (source: the Tauri configuration reference). The scheme is therefore pinned before the first kept build and never flipped. If it ever must change, the change needs a build of the old origin that can export, a validated import in the new origin, and written rollback steps; there is no automatic access across origins.
 - A Tauri version bump is neither a migration nor proof of compatibility. It must pass the `self.origin` and storage-round-trip assertions of the smoke first.
 - Development and smoke builds use the identifier `dev.apcyprep.practice.dev` and never touch real attempts.
@@ -142,11 +147,11 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 
 **(c) Crash survival.**
 
-- The durability bound is the adapter's 250 ms coalescing window plus the engine's commit delay (about 0.4 s measured on WebKitGTK, below).
-- `pagehide` and `beforeunload` writes at window close were not persisted on WebKitGTK (spike). They are best effort; no rule may depend on them. Ordinary edits still flush at most 250 ms apart while dirty, and immediately on a phase or section change, on exit and on visibility loss.
+- The durability bound is the adapter's 250 ms coalescing window plus the engine's commit delay, stated that way everywhere and never as 250 ms alone. The largest loss observed was 393 ms, on a kill of the app and both WebKit helpers together (spike, below).
+- `pagehide` and `beforeunload` writes at window close were not persisted on WebKitGTK (spike). They are best effort; no rule may depend on them. Ordinary edits still flush at most 250 ms apart while dirty (the coalescing window, which is not by itself a durability bound), and immediately on a phase or section change, on exit and on visibility loss.
 - Measured on WebKitGTK with a write every 100 ms (spike): clean close lost 22 ms; SIGKILL of the app lost 2 to 38 ms; SIGTERM lost 31 ms; SIGKILL of the app and both WebKit helpers lost 115 to 393 ms. After ten SIGKILLs and one SIGTERM the store opened every time with earlier records intact. One further forced exit one second after a write recovered that write (spike).
 - A crash may skip every lifecycle event. On restart the adapter resumes the newest valid persisted record, restores the clock high-water mark, and reconciles deadlines before input. The adapter writes the attempt record first, in one replacement, and then its derived index; at startup it rebuilds the index from the prefixed keys, keeps corrupt, newer or unmatched attempts with a readable status, and never lets an older revision replace a finished attempt. Forced termination is tested separately from orderly close.
-- `saved` means storage accepted a write. The webview commits to disk later. The coalescing window bounds scheduled application work only; nothing promises zero loss, an fsync, or a 250 ms bound after power failure. Export is the portable backup.
+- `saved` means storage accepted a write. The webview commits to disk later. The coalescing window bounds scheduled application work only; nothing promises zero loss, an fsync, or any bound after power failure. Export is the portable backup.
 - Timers are unaffected, because they are deadlines.
 - Not measured: power loss, and any Windows or macOS engine. Chromium batches local-storage commits and its window may be seconds (unverified). A kill test on Windows is a release prerequisite; a multi-second result there is the trigger to revisit a file-backed adapter. A Rust close hook that evaluates a flush event in the page before closing (no IPC, about ten lines) is held in reserve for B0.6 if its tests show a real loss at close.
 
@@ -165,7 +170,7 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 
 | Setting | Value |
 |---|---|
-| Product name and window title | `Practice Exam` (R14), equal to `<title>` in `index.html`, carrying no mark that `apcy guard` forbids |
+| Product name and window title | `Practice Exam` (R14). The source is the text catalogue; a test checks parity between the catalogue, `<title>` in `index.html` and `tauri.conf.json`. The dev overlay's product-name suffix is a defined dev-only exception to that parity. No mark that `apcy guard` forbids |
 | Default inner size | 1280×768 logical px, centred, `preventOverflow: true` so a smaller work area clamps it |
 | Minimum inner size | 960×540 |
 | Resizable, maximizable | yes |
@@ -183,7 +188,7 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 
 **Evidence.**
 
-- Linux (spike): every one of these reached the page as `keydown` and the webview acted on none: F6, Shift+F6, Ctrl+Alt+T/R/V/O/G/X/B, Ctrl+Alt+Shift+D, Ctrl+Alt+1, Ctrl+Shift+1, F1, F3, F5, F7, F10, F11, F12, Ctrl+P/F/G/U/S/O/N/T/W/L/R, Ctrl+Shift+I, Alt+Left/Right, Backspace, Escape. A second run with OS-level event injection delivered F6, Shift+F6, F5, Ctrl+Alt+T, Ctrl+Alt+Shift+D, Ctrl+Alt+G/V, Ctrl+Shift+1, Ctrl+=, Ctrl+0 and Ctrl+R, with no desktop environment present to compete for them. With zoom enabled, Ctrl+=, Ctrl+- and Ctrl+0 zoom.
+- Linux (spike): every one of these reached the page as `keydown` and the webview acted on none: F6, Shift+F6, Ctrl+Alt+T/R/V/O/G/X/B, Ctrl+Alt+Shift+D, Ctrl+Alt+1, Ctrl+Shift+1, F1, F3, F5, F7, F10, F11, F12, Ctrl+P/F/G/U/S/O/N/T/W/L/R, Ctrl+Shift+I, Alt+Left/Right, Backspace, Escape. Spike B, with OS-level event injection and no desktop environment present, delivered only a subset: F6, Shift+F6, F5, Ctrl+Alt+T, Ctrl+Alt+Shift+D, Ctrl+Alt+G/V, Ctrl+Shift+1, Ctrl+=, Ctrl+0 and Ctrl+R. With zoom enabled, Ctrl+=, Ctrl+- and Ctrl+0 zoom.
 - Inner size was exactly 1280×768 and a resize to 600×400 was clamped to 960×540 (spike).
 - macOS (source): wry sets `tabFocusesLinks`, so Tab reaches buttons (`wry-0.58.2/src/wkwebview/mod.rs:586-588`).
 
@@ -207,9 +212,9 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 
 **Feature floor.** CSS and JS must work in Safari 16.4, Chromium 111 and WebKitGTK 2.40. esbuild's target becomes `['es2020', 'safari16.4', 'chrome111']`, which also lowers CSS nesting. `bundle.macOS.minimumSystemVersion` is `13.0`.
 
-- Inside the floor: cascade layers, `:has()`, `:focus-visible`, container queries, `dvh`, subgrid, `color-mix()`, `inert`, `<dialog>`, Grid and Flex with explicit minimums.
-- Outside the floor, allowed only behind feature detection with a tested fallback: CSS Custom Highlight API (B2.3's choice, with a text-run fallback), popover, `text-wrap: balance`, `scrollbar-gutter`, anchor positioning, view transitions.
-- All of both lists are present in WebKitGTK 2.50.6 and 2.54.3 (spike). The macOS floor is from memory and unverified; WKWebView's engine version follows the macOS version.
+- Inside the floor: cascade layers, `:has()`, `:focus-visible`, container queries, `dvh`, `color-mix()`, `inert`, `<dialog>`, Grid and Flex with explicit minimums.
+- Outside the floor, allowed only behind feature detection with a tested fallback: CSS Custom Highlight API (B2.3's choice, with a text-run fallback), subgrid (Chrome 117, above the Chromium 111 floor; detected with `@supports`), popover, `text-wrap: balance`, `scrollbar-gutter`, anchor positioning, view transitions.
+- All of both lists are present in WebKitGTK 2.50.6 (spike A only; spike B did not test the feature lists). The macOS floor is from memory and unverified; WKWebView's engine version follows the macOS version.
 
 **Both engines in the visual checks.** Playwright's Chromium and WebKit projects both run the conformance suite and both are required (section 7).
 
@@ -246,26 +251,30 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 
 | Project | Host | Status | Scope |
 |---|---|---|---|
-| `chromium-http` | static server | required | everything |
-| `chromium-file` | `file://`, path with spaces and non-ASCII characters, network attempts failing | required | the offline subset of 0001 section 9 |
-| `webkit-http` | static server | required | everything |
+| `chromium-http` | static server | required | the full suite |
+| `chromium-file` | `file://`, path with spaces and non-ASCII characters, network attempts failing | required | the offline subset, enumerated below |
+| `webkit-http` | static server | required | the full suite |
 | Firefox | | dropped | |
 
+- The full suite means every Playwright spec: conformance, behaviour, robustness and #97's scenarios. `chromium-http` and `webkit-http` each run all of it.
+- The `chromium-file` subset is exactly these eight checks, and nothing else runs from `file://`: (1) the app boots from a path containing spaces and non-ASCII characters; (2) the catalogue lists the fixtures; (3) one exam's questions load on demand; (4) answers are not loaded before results; (5) CSP refusals (inline script, `eval`, inline style attribute, `fetch`); (6) no network attempts, any request failing the test; (7) a storage round-trip; (8) fonts load by relative URL.
 - All required projects run the same visual assertions at the three required viewports of #72 and at the layout checks 1280×768 and 960×540, plus #97's scenarios, seeded clock and robustness cases, with traces and screenshots outside the tree (0001 section 9).
 - Playwright's WebKit is not a substitute for the real webview. A WebKit pass is never desktop evidence.
+- R20 retires 0001 section 14's assignment to B0.3 of Firefox and WebKit `file://` verification (storage scoping, font loading by relative URL, handling of the policy tag). `file://` is a Chromium-only development mode; WebKit is tested over HTTP, and the shipped WebKit hosts are tested by the desktop smoke on the Tauri origin.
 
 Desktop smoke against the real Tauri build:
 
 | Platform | Method | Status |
 |---|---|---|
 | Linux | `tauri-driver` 2.2.0 with WebKitWebDriver, under `xvfb-run` and `dbus-run-session` | required |
-| Windows | `tauri-driver` with a version-matched msedgedriver | non-blocking until ten consecutive green runs, then required |
-| macOS | scripted launch of the `.app`: it stays up ten seconds, its data folder appears, a window with rendered content is confirmed where the runner allows UI automation, then quit and relaunch | required, as liveness |
+| Windows | job `desktop-smoke-windows` on windows-latest, on `main` and `cand/**`: `tauri-driver` with a version-matched msedgedriver | non-blocking until ten consecutive green runs on `main`, then required |
+| macOS | scripted launch of the `.app` in the `desktop-bundle` macOS job: it stays up ten seconds, its data folder appears, then window and content evidence (below), then quit and relaunch | required |
 | macOS | manual checklist on a real Mac at the B4.4 (#99) gate: keys, Tab order, persistence, export, zoom, fullscreen, resume after quit | required at the gate |
 
+- **macOS window and content evidence.** A bare process-alive check is not enough. The launch job uses UI automation if the runner allows it. Otherwise it takes a `screencapture` of the app window and asserts the image is non-blank (it holds more than one colour and has the window's size), and asserts the window title through `osascript` and System Events (`Practice Exam`). The job fails if neither route can produce the evidence, and it uploads the capture.
 - The smoke client is our own small W3C WebDriver script over `fetch` (`app/desktop-smoke/`). It adds no dependency. Its probes run through WebDriver `execute`; no test hook enters the bundle.
 - It runs against a build of the development `dist/` (fixtures) with the `.dev` identifier, in an isolated profile, bound to loopback, with a timeout, explicit assertions and teardown. The release bundles get a launch-and-list check only. Evidence uses synthetic attempts only.
-- It asserts: title, `self.origin`, `isSecureContext`, inner size and minimum, both fixtures listed (8 and 60 questions), `eval` and inline script blocked, no external traffic, loaded fonts, a storage round-trip across a relaunch, delivered keys (F6 and one chord of each family), zoom, an export file in a temporary Downloads folder, denied external navigation and popup, a non-download blob unable to replace the UI, a second launch exiting, and the kill test of section 4. OS-level key events, not WebDriver injection, are used for menu and accelerator checks.
+- It asserts: title, `self.origin`, `isSecureContext`, inner size and minimum, both fixtures listed (8 and 60 questions), `eval` and inline script blocked, no external traffic, loaded fonts, a storage round-trip across a relaunch, delivered keys (F6 and one chord of each family), zoom, an export file in a temporary Downloads folder and its reimport through the file input (the export and reimport check #75 requires),  denied external navigation and popup, a non-download blob unable to replace the UI, a second launch exiting, and the kill test of section 4. OS-level key events, not WebDriver injection, are used for menu and accelerator checks.
 
 **Alternatives considered.** WebdriverIO or Selenium as the client (large dependency trees for a dozen calls). Pointing Playwright at the Tauri window (it cannot attach to WebKitGTK or WKWebView). A self-test mode inside the app for macOS (a test hook, which 0001 forbids). Skipping the real-build smoke (nothing would test the origin, the hooks or the storage location, which are exactly what this decision adds). Keeping WebKit non-blocking with native qualification as the blocker (a failing WebKit layout would merge and be found late). A paid device farm.
 
@@ -290,14 +299,15 @@ Desktop smoke against the real Tauri build:
 | `@tauri-apps/cli` | `2.13.1`, exact, dev dependency | `app/package.json` |
 | `tauri-driver` | 2.2.0, installed in test jobs only | CI |
 
-Spike builds resolved `wry` 0.58.2 and `tao` 0.38.0. Tauri 3 exists only as an alpha (3.0.0-alpha.7), so the project stays on 2. `pnpm-lock.yaml` and `Cargo.lock` are committed; installs are frozen, every cargo call uses `--locked`, and drift fails the job. Versions move together in reviewed changes with upgrade evidence.
+Spike builds resolved `wry` 0.58.2 and `tao` 0.38.0. Tauri 3 exists only as an alpha (3.0.0-alpha.7), so the project stays on 2. `pnpm-lock.yaml` and `Cargo.lock` are committed; installs are frozen, every cargo call uses `--locked`, and drift fails the job. The Tauri build recipes forward it to Cargo: `tauri build -- --locked` (the CLI passes arguments after `--` to cargo; unverified here, so B0.7 confirms it with a drifted-lockfile test that must fail the build, and uses the CLI's equivalent if it differs). CI selects the pinned toolchain either by running the Tauri CLI from `app/src-tauri/`, where rustup reads `rust-toolchain.toml`, or by setting `RUSTUP_TOOLCHAIN` from that file's `channel`; it never relies on an unpinned `stable`. Versions move together in reviewed changes with upgrade evidence.
 
 **Workflow `.github/workflows/desktop.yml`,** plain CLI calls, actions pinned by commit like `ci.yml`.
 
 | Job | Runner | Triggers | Does |
 |---|---|---|---|
 | `desktop-smoke` | ubuntu-24.04 | pull requests touching `app/**`, `main`, `cand/**` | build the development `dist/`, `tauri build --no-bundle` with the dev overlay, run the smoke |
-| `desktop-bundle` | ubuntu-22.04, macos-latest, windows-latest | `main`, `cand/**`, manual, and pull requests touching `app/src-tauri/**` or the workflow | `pnpm build:release`, release-content check, `tauri build`, no-Python check, launch check, upload |
+| `desktop-smoke-windows` | windows-latest | `main`, `cand/**` | build the development `dist/`, `tauri build --no-bundle` with the dev overlay, run the `tauri-driver` smoke with a version-matched msedgedriver. Non-blocking until ten consecutive green runs on `main`, then required |
+| `desktop-bundle` | ubuntu-22.04, macos-latest, windows-latest | `main`, `cand/**`, manual, and pull requests touching `app/src-tauri/**` or the workflow | `pnpm build:release`, release-content check, `tauri build`, no-Python check, launch check, upload. On macOS the launch check produces the window and content evidence of section 7 |
 
 **Bundle formats.**
 
@@ -309,7 +319,7 @@ Spike builds resolved `wry` 0.58.2 and `tao` 0.38.0. Tauri 3 exists only as an a
 
 - **Artifacts.** Uploaded per run, named by commit, platform and architecture, with checksums, the licence notices, the dependency inventory and the verification report. Release attachment happens only at A7.4 (#69).
 - **Signing.** None on Linux and Windows. macOS is ad-hoc signed and not notarized. No signing secrets exist, and none reach a pull request. A7.3 (#68) explains the Gatekeeper and SmartScreen prompts. Revisit before any public redistribution.
-- **Updater.** None: no updater plugin, no updater artifacts, no telemetry. A new installer over the old one keeps attempts.
+- **Updater.** None: no updater plugin, no updater artifacts, no telemetry. A new installer over the old one keeps attempts while the profile and origin are retained.
 - **Caching.** pnpm store keyed on the lock file and the Node and pnpm versions; cargo registry and `target/` keyed on OS, architecture, `Cargo.lock` and the toolchain; the `tauri-driver` binary keyed on its version; Playwright by version; the bundler's downloaded tools. Final packages, profiles and generated exam data are never cached.
 - **Unpinned bundler tool.** `tauri build` fetches the AppImage tooling at bundle time, one piece from a release tagged `continuous` (spike). The job caches it and logs its SHA-256.
 - **Release content.** Before bundling, a release-content check fails if `dist/` holds fixtures, the gallery or a source map.
@@ -317,19 +327,20 @@ Spike builds resolved `wry` 0.58.2 and `tao` 0.38.0. Tauri 3 exists only as an a
 
 **Licences (amends 0001 section 7).** The web bundle and font allowlists are unchanged. Rust crates in the shell may additionally be MPL-2.0 (unmodified), Unicode-3.0 or Zlib. The AppImage may carry unmodified LGPL system libraries with their copyright files. A native inventory covers the locked runtime crates and each bundle's actual redistributable libraries and installer components, records the approval, notice and source provision per component, keeps build-only packages and OS-provided components separate, and fails distribution on any unreviewed licence. `THIRD-PARTY-LICENSES.txt` gains the Rust notices and travels in every installer. The spike found MPL-2.0 (`cssparser`, `cssparser-macros`, `selectors`, `dtoa-short`, `option-ext`), Unicode-3.0 (18 ICU4X crates) and Zlib (`foldhash`); everything else has an MIT, Apache-2.0 or BSD-3-Clause option. The crate counts were 271 for Linux, 210 for Windows and 208 for macOS. The AppImage also redistributes WebKitGTK and GTK, with 107 Debian copyright files beside them.
 
-**No-Python gate (R18).** `app/scripts/check-no-python.mjs` is a Node script, so the checker is itself not Python. It runs in an isolated step on `dist/`, on the bare binary, and on every final artifact after unpacking, including nested installers (`dpkg-deb -x`, `--appimage-extract`, `hdiutil attach`, `7z x`, and the NSIS payload). It fails on any of:
+**No-Python gate (R18).** `app/scripts/check-no-python.mjs` is a Node script, so the checker is itself not Python. It grows in three steps: #71 adds it with the path, shebang and metadata rules over `dist/`; B0.7 expands it to the native binary and every bundle; A7.2 (#67) is the cross-release R18 owner and runs it over the final release archive and the study PDFs. Its full scope is fail-closed and covers the allowlisted `dist/` used for embedding and the exact final artifacts:
 
-1. a path matching, case-insensitively: `*.py`, `*.pyc`, `*.pyo`, `*.pyd`, `*.pyw`, `*.pyz`, `*.whl`, `*.egg`, `__pycache__`, `site-packages`, `dist-packages`, `*.dist-info`, `*.egg-info`, `pyvenv.cfg`, `pyproject.toml`, `uv.lock`, `requirements*.txt`, a base name starting `python`, `pythonw`, `libpython` or `pip`, or `Python.framework`;
-2. a text file whose first line is a shebang naming python;
-3. a binary that links to Python or carries frozen-runtime markers: ELF `NEEDED` and symbols, Mach-O slices and load commands, PE imports including delayed loads;
-4. package or installer metadata naming python: `Depends`, `Pre-Depends`, `Recommends` and `Suggests` in a `deb`, installer commands, and the resolved runtime dependency list;
-5. an artifact it cannot unpack or read, or a missing expected content, or an unknown opaque sidecar. The check fails closed.
+1. **Extraction.** Recursive, in an isolated job: the AppImage SquashFS and launcher, `deb` control and data (`dpkg-deb -x` and `-e`), the archived `.app` and the DMG mounted read-only (`hdiutil attach`), and the NSIS installer with its extracted files (`7z x`). Content that cannot be unpacked or read, or expected content that is missing, fails the check.
+2. **Paths**, case-insensitively: `*.py`, `*.pyc`, `*.pyo`, `*.pyd`, `*.pyw`, `*.pyz`, `*.whl`, `*.egg`, `__pycache__`, `site-packages`, `dist-packages`, `*.dist-info`, `*.egg-info`, `pyvenv.cfg`, `pyproject.toml`, `uv.lock`, `requirements*.txt`, a base name starting `python`, `pythonw`, `libpython` or `pip`, and `Python.framework`.
+3. **Launchers, scripts and control files.** A text file whose first line is a shebang naming python; the AppImage launcher; `deb` `control`, `preinst`, `postinst`, `prerm` and `postrm`; the NSIS script and its actions; and, should an `msi` ever be added, its tables, custom actions and CABs.
+4. **Binary signature and provenance**, by file signature and not by name, so a renamed interpreter is caught: ELF `NEEDED` entries and symbols, Mach-O load commands, slices and linked frameworks, PE imports including delayed loads, and known frozen-runtime markers. Unknown opaque sidecars are rejected.
+5. **Dependency metadata.** `Depends`, `Pre-Depends`, `Recommends` and `Suggests` in a `deb`, installer commands, and the resolved runtime dependency inventory. The static inputs are reconciled with that inventory, because filename and string checks alone cannot rule out a stripped embedded interpreter.
+6. **Installed tree.** The extracted contents are compared with a clean installed tree of the same installer; any difference must be explained. The shipped filenames and hashes are verified against the scan report before promotion.
+7. **PDFs.** Every study PDF's attachments, actions and embedded streams are inspected with a PDF parser, recursing into embedded PDFs, and the release archive around the PDFs is scanned.
 
-- The shipped filenames and hashes are verified against the scan report before promotion.
-- A unit test feeds the script negative fixtures and requires each to fail: a nested `.pyc`, a renamed interpreter, a `libpython` import, a package dependency, and an unreadable payload. A dev-only Python validator in the repository and ordinary prose that mentions Python must pass; build and dev tooling may stay Python.
-- Study PDFs are covered by the same gate in A7.2 (#67): the release archive is scanned, and each PDF's attachments, actions and embedded streams are inspected with a PDF parser.
+- A unit test feeds the script negative fixtures and requires each to fail: a nested `.pyc`, a renamed interpreter, a `libpython` import, a package dependency, an unreadable payload, and a PDF with an embedded PDF attachment that carries one of the above. A dev-only Python validator in the repository and ordinary prose that mentions Python must pass; build and dev tooling may stay Python.
+- It scans the shipped closure, not the CI machine.
 
-**Evidence (spike).** A shell version of rules 1 to 4 found nothing in the `deb` (6 files, 3.79 MiB) or the AppImage (414 files, 95.05 MiB). `ldd` on the binary lists no Python.
+**Evidence (spike).** A shell version of the path, shebang, `ldd` and `deb` `Depends` checks ran on the two Linux bundles and found nothing in the `deb` (6 files, 3.79 MiB) or the AppImage (414 files, 95.05 MiB); `ldd` on the binary lists no Python. The binary-signature, runtime-inventory, installed-tree, launcher-script and PDF checks were not run.
 
 **Reason.** Pinned toolchains and lock files make the build repeatable; the cheap Linux job guards every app change while the slow three-platform job runs where packaging can actually break; and the Python rule is checked on the artifacts themselves, not on intent.
 
@@ -356,13 +367,13 @@ app/
 
 - `src-tauri/` sits inside `app/` because the Node project root is `app/` and the CLI looks for it there. No Rust dependency enters the browser build or #71's path.
 - `frontendDist` is `../dist`. Explicit package scripts make the order visible instead of `beforeDevCommand` and `beforeBuildCommand`:
-  - `pnpm desktop:dev-build` = `pnpm build`, then `tauri build --no-bundle --config src-tauri/tauri.dev.conf.json`
-  - `pnpm desktop:build` = `pnpm build:release`, the release-content check, then `tauri build`
+  - `pnpm desktop:dev-build` = `pnpm build`, then `tauri build --no-bundle --config src-tauri/tauri.dev.conf.json -- --locked`
+  - `pnpm desktop:build` = `pnpm build:release`, the release-content check, then `tauri build -- --locked`
 - `dist/` is cleaned between modes. The release-content check makes it impossible to package a development `dist/`.
 - The app icon is our own SVG at `app/src/assets/own/app-icon.svg`. `tauri icon` turns it into the platform set at build time (spike: SVG input accepted). Starter icons, demo commands and starter permissions are never committed.
 - `apcy guard` skips `app/src-tauri/target`, `app/src-tauri/gen` and `app/src-tauri/icons`: it walks git-ignored folders, rejects PNG files outside two paths and reads every file under `app/` as text, so `.gitignore` alone does not exempt generated files. The change is a small A0 issue (section 13).
 - `CARGO_TARGET_DIR`, Playwright output and screenshots may live outside the repository.
-- The window title and the macOS menu strings sit outside the text catalogue. C0.2's audit (#101) lists them.
+- The window title comes from the text catalogue (section 5). The native macOS menu (Tauri's default) is the one exception to 0001 section 12's catalogue of every user-visible string; its strings belong to the platform, and C0.2's audit (#101) lists them.
 - `check-desktop-config.mjs` is the config-freeze test: identifier, `useHttpsScheme`, no `dataDirectory`, no `profileIdentifier`, the CSP string against the meta tag, `capabilities/` holding exactly one file with one permission, and `withGlobalTauri: false`.
 
 **What changes in B0.2 (#71).** Its scope stays the browser build, with these edits:
@@ -372,7 +383,7 @@ app/
 - a lint rule forbidding `@tauri-apps/*` imports and `__TAURI*` references in `app/src`;
 - a loader unit test for "loaded but not registered";
 - Node and pnpm pins as in section 8, relative asset paths, `.gitignore` entries for the three generated folders;
-- the `app` job runs the no-Python check on `dist/`;
+- the initial `check-no-python.mjs` (path, shebang and metadata rules over `dist/`, with negative fixtures), run by the `app` job; B0.7 expands it to the native bundles and A7.2 (#67) to the final archive and the PDFs;
 - a catalogue entry for the native title;
 - the acceptance line about `file://` stays, read as the Chromium development mode.
 
@@ -388,7 +399,7 @@ app/
 | 1, ruling | `target: es2020` | `target: ['es2020', 'safari16.4', 'chrome111']` |
 | 1, reason | Module scripts and dynamic import are blocked from `file://`. | Still true for `file://`. They load on the Tauri origin, but the rule stands so one `dist/` serves every host. |
 | 1, toolchain bullet | Node 24 or later, CI pins the major; pnpm pinned. | Exact pins: Node 26.15.0, pnpm 12.29.0, Rust 1.100.1, with locked installs (section 8). |
-| 1, build modes | `pnpm build` and `pnpm build:release`. | Unchanged, plus `desktop:dev-build` and `desktop:build`, and a release-content check that refuses fixtures, the gallery and source maps in a packaged `dist/`. |
+| 1, build modes | `pnpm build` and `pnpm build:release`. | Unchanged, plus `desktop:dev-build` and `desktop:build` (both forwarding `--locked` to Cargo), and a release-content check that refuses fixtures, the gallery and source maps in a packaged `dist/`. |
 | 1, policy bullet | The meta tag stays only if the Firefox and WebKit smoke jobs pass with it. | The policy string has one source. It is written to the meta tag and to `app.security.csp`; a test asserts they are identical. It stays unconditionally. |
 | 1, globals bullet | One global, no test hooks. | Unchanged, plus: no `@tauri-apps/*` import and no `__TAURI*` reference in `app/src`; lint enforces it. |
 | 3 | Plain CSS; measured values in `px`. | Unchanged, plus `color-scheme: only light`, and nesting lowered by the new target. |
@@ -396,25 +407,28 @@ app/
 | 4, loader bullet | Rejects on `error` (file missing) or when the key is absent. | Unchanged, plus: in the desktop host a missing file fires `load` because Tauri answers with `index.html`; key absence is the authoritative signal and both paths are tested. |
 | 5, reason | Durable from `file://` in Chromium; a flush on `pagehide` completes. | Durable on the Tauri origin in the webview data folder. A `pagehide` write at window close is not persisted on WebKitGTK. |
 | 5, shared-storage bullet | Chromium gives all local files one shared storage area. | Applies to the `file://` development mode only. In the app, storage belongs to the identifier and origin; `identifier`, `useHttpsScheme: true`, no `dataDirectory` and no `profileIdentifier` are frozen by a test and never changed after release. |
-| 5, flush bullet | Section transitions, exit, `pagehide` and visibility loss force a flush. | Section transitions, exit and visibility loss force a flush. `pagehide` is best effort and no rule depends on it. The durability bound is the 250 ms window plus the engine's commit delay (about 0.4 s measured on WebKitGTK). |
-| 5, index and recovery | Not stated. | Write the attempt record first, then the derived index; rebuild the index from prefixed keys at startup; keep corrupt or newer records with a status; never resurrect an older revision over a finished attempt. `saved` promises no disk commit. |
+| 5, flush bullet | Section transitions, exit, `pagehide` and visibility loss force a flush. | Any phase change (section transitions and a response locking included), exit and visibility loss force a flush. `pagehide` is best effort and no rule depends on it. The durability bound is the 250 ms coalescing window plus the engine's commit delay, never the window alone (393 ms was the largest loss measured on WebKitGTK). |
+| 5, index and recovery | Keys `apcy:v1:index` and `apcy:v1:attempt:<attempt-id>`; no write order, and no rebuild of the index, is stated. | Write the attempt record first, then the derived index; rebuild the index from prefixed keys at startup; keep corrupt or newer records with a status; never resurrect an older revision over a finished attempt. `saved` promises no disk commit. |
 | 5, writer bullet | A superseded window becomes read-only. | Unchanged for the browser build. The desktop app allows one instance and denies new windows. |
-| 5, export bullet | Blob and anchor with `download`; moving the distribution may make records unavailable. | Same page code. In the app, the navigation guard allows only the entry URL and own-origin `blob:` URLs marked `#attempt-export`, and the download hook saves only those to Downloads under a shell-built name; the page does not learn the result. Records survive reinstall and update. |
+| 11, last bullet | On `superseded` the adapter dispatches `setReadOnly`; "continue here" reloads the newest record and dispatches `continueHere`. | Unchanged in the engine and the browser build. On desktop, single instance and one window mean `superseded` is not expected; the read-only takeover stays as the backstop only. |
+| 5, export bullet | Blob and anchor with `download`; moving the distribution may make records unavailable. | Same page code. In the app, the navigation guard allows only the entry URL and own-origin `blob:` URLs marked `#attempt-export`, and the download hook saves only those to Downloads under a shell-built name; the page does not learn the result. |
+| 5, persistence across installs | Moving or copying the distribution may make earlier records unavailable in some browsers. | Records survive an update or a reinstall only when the profile and origin are retained (same identifier and scheme, data folder kept). An uninstall that removes app data deletes them. Export and import remain the portable path. |
 | 7, ruling | Allowed licences: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD. Notice travels with `dist/`. | Same for the web bundle. Rust crates in the shell may also be MPL-2.0 (unmodified), Unicode-3.0 or Zlib. A native inventory fails distribution on any unreviewed licence. The notice file covers them and travels inside every installer. The AppImage may carry unmodified LGPL system libraries with their copyright files. |
 | 7, tables | No native dependencies. | Add shipped: `tauri` 2.13.1, `tauri-plugin-single-instance` 2.5.5. Add development: `tauri-build` 2.8.1, `@tauri-apps/cli` 2.13.1, `tauri-driver` 2.2.0. |
 | 8, tokens bullet | Until the spec names families the roles resolve to system stacks. | True for development builds. A release build fails unless every role has a vendored WOFF2 face. |
-| 8, last bullet | If a smoke job shows a face failing from `file://`, faces move to data URIs and `data:` joins `font-src`. | Deleted. Faces load by relative URL on every shipped and tested host. `data:` is never allowed. |
-| 9, ruling | R13: Chromium required; Firefox and WebKit non-blocking. | R20: Chromium and WebKit required; Firefox dropped. |
+| 8, last bullet | If the Firefox or WebKit smoke job shows a face failing to load from `file://`, the faces move into the stylesheet as data URIs; that change also adds `data:` to `font-src` in the policy tag. | Deleted. Faces load by relative URL on every shipped and tested host. `data:` is never allowed. |
+| 9, ruling | R13 is fixed: Chromium is the required browser in CI; Firefox and WebKit run as non-blocking smoke jobs. | R20: Chromium and WebKit required; Firefox dropped. |
 | 9, serving bullet | E2e runs over a static server and from `file://`. | Chromium: both. WebKit: static server. Plus the desktop smoke of section 7 against the real build. |
 | 9, robustness list | Reload at each durable phase, blocked storage, quota failure, and so on. | Add a forced-termination case, a missing-script-fires-`load` case, and the export and navigation-guard cases. |
 | 10 | Answer data ships in `dist/exams/<exam-id>.answers.js`. | Same file, embedded in the app binary. Still no claim of secrecy. |
+| 12, text catalogue | The catalogue holds every user-visible string. | Unchanged for the window title, which is read from it. The native macOS menu (Tauri's default) is an exception: its strings are the platform's and sit outside the catalogue. The dev overlay's product-name suffix is a dev-only exception. |
 | 12, tree | No `src-tauri/`. | Add `app/src-tauri/` and `app/desktop-smoke/`, and the two scripts, as in section 9. |
 | 13 | Below the floor the page scrolls with a notice. | Unchanged. The window cannot go below 960×540, but zoom can: 200% in a 1280×768 window gives a 640×384 viewport. Zoom is the webview's page zoom. |
-| 14 | Chromium-only spike. | Historical findings unchanged; supplemented by section 11 of this record. |
-| 15, item 2 | If a face fails from `file://`, data URIs are the fallback. | No fallback; see the row for section 8. |
+| 14, spike | Chromium-only spike. | Historical findings unchanged; supplemented by section 11 of this record. |
+| 14, not verified | Firefox and WebKit storage scoping, font loading by relative URL and the policy tag from `file://` are left to the B0.3 smoke jobs. | R20 retires that assignment. Firefox is dropped; WebKit runs over HTTP only; `file://` is a Chromium-only development mode, and the shipped WebKit hosts are tested by the desktop smoke. |
+| 15, first paragraph | Vitest and Playwright under R13. | Vitest and Playwright under R20, which supersedes R13. |
+| 15, item 2 | Relative URLs stand, with the fallback if a smoke job fails. | No fallback; see the row for section 8. |
 | 15, item 6 | The release build can swap exams without rebuilding the app. | True for the browser build only. The desktop build embeds assets at compile time. |
-
-R13, referred to in the 0001 sections 9 and 15, is superseded by R20 (section 7).
 
 ## 11. Evidence
 
@@ -426,16 +440,22 @@ Two Linux spikes ran on 2026-12-17, each with Tauri 2.13.1 and wry 0.58.2. Neith
 | Check | Result | Spike |
 |---|---|---|
 | Window | opens at inner 1280×768; a resize to 600×400 is clamped to 960×540 | A |
-| Origin | `tauri://localhost`, secure context, `__TAURI__` undefined | A, B |
-| Classic scripts, catalogue, injected data script | all load; a `__proto__` key in data changes no prototype | A, B |
+| Window size | the window used the requested dimensions | B |
+| Origin | `tauri://localhost`, secure context, `__TAURI__` undefined | A |
+| Origin | `tauri://localhost/` | B |
+| Classic scripts, catalogue, injected data script | all load; a `__proto__` key in data changes no prototype | A |
+| Classic scripts, catalogue, dynamic questions script | the catalogue listed 8; the dynamically loaded questions script ran | B |
 | Missing data script | fires `load`, key absent (Tauri serves `index.html`) | A |
 | Module script and `import()` | both load on the Tauri origin | A |
 | `fetch` and XHR of a sibling file | refused by `connect-src` | A |
-| `eval`, inline script, inline `style` attribute | blocked; CSSOM style changes apply | A, B |
+| `eval`, inline script, inline `style` attribute | blocked; CSSOM style changes apply | A |
+| `eval`, dynamic inline script | `eval` threw; the inline script did not run | B |
 | Fonts | relative-URL WOFF2 loads; data-URI face blocked by `font-src` | A |
-| Policy delivery | both: each violation reported twice; Tauri's alone: once, same blocks; config alone and config plus meta gave the same results | A, B |
+| Policy delivery | both: each violation reported twice; Tauri's alone: once, same blocks | A |
+| Policy delivery | config alone, then config plus the meta tag: same stored value and same script, CSS and negative results (no violation counts reported) | B |
 | Generated capabilities with no capability file | `{}` | B |
-| `localStorage` across restart | value kept across 18 launches in A and across two launches in B | A, B |
+| `localStorage` across restart | counter kept through 18 launches | A |
+| `localStorage` across restart | value written in the first launch read in the second | B |
 | Storage file | `~/.local/share/<identifier>/localstorage/tauri_localhost_0.localstorage` | A |
 | Quota | 5,200,000 code units written, then `QuotaExceededError`; earlier record readable | A |
 | Close events | `pagehide`, `beforeunload` and `visibilitychange` writes absent after a clean close | A |
@@ -444,7 +464,8 @@ Two Linux spikes ran on 2026-12-17, each with Tauri 2.13.1 and wry 0.58.2. Neith
 | Loss, SIGTERM | 31 ms | A |
 | Loss, SIGKILL of app and both helpers | 115, 354, 386, 388, 393 ms; store intact every time | A |
 | Forced exit one second after a write | next process recovered it | B |
-| Keys | every key and chord of section 5 reached the page; none acted on by the webview | A, B |
+| Keys | every key and chord of section 5 reached the page; none acted on by the webview | A |
+| Keys | OS-level injection delivered F6, Shift+F6, F5, Ctrl+Alt+T, Ctrl+Alt+Shift+D, Ctrl+Alt+G/V, Ctrl+Shift+1, Ctrl+=, Ctrl+0 and Ctrl+R to a focused window; no desktop environment present; not the full matrix | B |
 | Reload keys | F5, Ctrl+R, Ctrl+Shift+R: no reload | A |
 | Context menu | Back, Forward, Stop, Reload; no Inspect | A |
 | `window.open` | `null` | A |
@@ -461,7 +482,8 @@ Two Linux spikes ran on 2026-12-17, each with Tauri 2.13.1 and wry 0.58.2. Neith
 | WebDriver smoke | passes in 3.05 s, including the restart round-trip | A |
 | Bundles | `deb` 3.79 MiB, depends on `libwebkit2gtk-4.1-0, libgtk-3-0`; AppImage 95.05 MiB, 414 files, carries WebKitGTK and GTK | A |
 | Python scan | nothing in either bundle; none in `ldd` output | A |
-| Crate licences | see section 8; `option-ext` (MPL-2.0) and the ICU data crates (Unicode-3.0) confirmed in B | A, B |
+| Crate licences | see section 8 | A |
+| Crate licences | `option-ext` (MPL-2.0) and the ICU data crates (Unicode-3.0) in the normal non-proc-macro graph | B |
 
 ## 12. Not verified
 
@@ -473,7 +495,7 @@ Two Linux spikes ran on 2026-12-17, each with Tauri 2.13.1 and wry 0.58.2. Neith
 - A physical keyboard on any platform; desktop-environment grabs on Linux.
 - Playwright's WebKit against the real pages.
 - The `tauri dev` path, which this design does not use.
-- Behaviour of the single-instance plugin without a session bus.
+- The cause of the single-instance result without a session bus: spike A observed both instances running and a shared counter advancing once; the cause was not investigated.
 - The NVIDIA and Wayland blank-window report.
 - A Tauri version transition (any bump) and an installer upgrade with a real attempt.
 - Real fonts and glyph coverage; signed or optimized installers; the AppImage on older distributions.
@@ -483,16 +505,16 @@ Two Linux spikes ran on 2026-12-17, each with Tauri 2.13.1 and wry 0.58.2. Neith
 
 **New issues to file.**
 
-1. **B0.7: Package the app as a Tauri 2 desktop shell.** `src-tauri/`, the two configs, `main.rs` (window, navigation guard, download hook, single instance), the capability file, the icon source, `desktop.yml` with both jobs, the package scripts and release-content check, `check-no-python.mjs` with its negative-fixture test, `check-desktop-config.mjs`, the native licence inventory, the Linux smoke, and the checksums and artifact naming. Depends on B0.2 (#71) and B0.3 (#72). Settles with #96 what a bundle built before real exams exist contains.
-2. **B0.8: Verify the desktop shell on Windows and macOS.** The Windows smoke with `isSecureContext`, key delivery with accelerator keys off, zoom, the kill test and an installer upgrade; the macOS scripted launch and the manual checklist (chords, Tab order, export, zoom, fullscreen, resume after quit); the download and navigation regression on every platform; a clean upgrade trial before each release.
+1. **B0.7: Package the app as a Tauri 2 desktop shell.** `src-tauri/`, the two configs, `main.rs` (window, navigation guard, download hook, single instance), the capability file, the icon source, `desktop.yml` with its three jobs (`desktop-smoke`, `desktop-smoke-windows`, `desktop-bundle`), the package scripts and release-content check, the expansion of `check-no-python.mjs` (from #71) to the native binary and every bundle, with negative fixtures, `check-desktop-config.mjs`, the native licence inventory, the Linux smoke, and the checksums and artifact naming. Depends on B0.2 (#71) and B0.3 (#72). Settles with #96 what a bundle built before real exams exist contains.
+2. **B0.8: Verify the desktop shell on Windows and macOS.** The Windows smoke with `isSecureContext`, key delivery with accelerator keys off, zoom, the kill test and an installer upgrade; the macOS launch job's window and content evidence and the manual checklist (chords, Tab order, export, zoom, fullscreen, resume after quit); the download and navigation regression on every platform; a clean upgrade trial before each release.
 3. **A0.x: Teach `apcy guard` to skip `app/src-tauri/{target,gen,icons}`,** with a guard test.
 
 **Rescope.**
 
 - **B0.2 (#71):** the edits listed in section 9.
 - **B0.3 (#72):** the three Playwright projects of R20; Firefox removed; WebKit required; the WebKit visual run at the required viewports; CSP and font assertions in both modes; helpers for keyboard and geometry.
-- **B0.4 (#73):** decides the three font families and their licences, glyph coverage and the original app icon, with the release rule of section 6.
-- **B0.5 (#74) and B0.6 (#75):** `pagehide` best effort; record-then-index writes and index rebuild; the multi-window rule is browser-only, with single instance on desktop; export depends on the shell's hook and import on a file input, both checked in the smoke; the kill-test numbers; a Windows kill test before release.
+- **B0.4 (#73):** decides the three font families and their licences, glyph coverage and the original app icon, with the release rule of section 6. It coordinates with the A1 series (the clean specs' named families and their licences); a role whose source is not open-licensed is an A1 gap to close by naming an open family, as 0001 section 8 says.
+- **B0.5 (#74) and B0.6 (#75):** `pagehide` best effort; record-then-index writes and index rebuild; the multi-window rule is browser-only, with single instance on desktop; export depends on the shell's hook and import on a file input; #75's required export and reimport check is in the smoke list of section 7; the kill-test numbers; a Windows kill test before release.
 - **B1.1 (#76):** the frame checks hold on both engines.
 - **B2.3 (#84), B2.4 (#85):** annotation anchoring is checked under webview zoom and on WebKit.
 - **B2.5 (#86):** show the licence notices; "exit" means back to home, and quitting is the window's close control.
@@ -503,7 +525,7 @@ Two Linux spikes ran on 2026-12-17, each with Tauri 2.13.1 and wry 0.58.2. Neith
 - **B3.6 (#94):** completion and save text claims no export result.
 - **B4.1 (#96):** exams are embedded by `tauri build`; the release-content check; the final manifest.
 - **B4.2 (#97), B4.3 (#98), B4.4 (#99):** run on both Playwright engines; production-mode native smoke; the gate includes the desktop build on each OS and the macOS manual checklist.
-- **A7.2 (#67), A7.3 (#68), A7.4 (#69):** installers in the release bundle, the no-Python gate on the final archive and the study PDFs, and README text for Gatekeeper, SmartScreen, WebView2, the AppImage and the DMA-BUF workaround.
+- **A7.2 (#67), A7.3 (#68), A7.4 (#69):** A7.2 is the cross-release R18 owner: the no-Python gate on the final archive and the study PDFs, with the embedded-PDF fixture; installers in the release bundle; and README text for Gatekeeper, SmartScreen, WebView2, the AppImage and the DMA-BUF workaround.
 - **C0.1 (#100), C0.2 (#101):** the Rust shell, the app icon, the window title and the macOS menu strings enter the audits.
 - **Tracker (#1):** R13 is superseded by R20; the orchestrator updates the tracker's rule list.
 
@@ -518,7 +540,7 @@ Both answers agreed on the architecture: keep the IIFE and script-registered dat
 5. **Navigation and export.** The stricter guard (entry URL plus marked own-origin blob) and a download hook that takes nothing from content; the page claims no result.
 6. **Bundles.** Linux deb and AppImage on ubuntu-22.04; macOS universal dmg, ad-hoc signed; Windows nsis only with `embedBootstrapper`; no updater; artifacts per commit.
 7. **Licences.** 0001 section 7 amended for Rust crates and AppImage libraries, with a native inventory.
-8. **Testing.** R20 replaces R13; Linux smoke required, Windows non-blocking until ten green runs, macOS liveness plus a manual gate checklist.
+8. **Testing.** R20 replaces R13; Linux smoke required; `desktop-smoke-windows` non-blocking until ten consecutive green runs on `main`; the macOS launch job must produce window and content evidence, plus a manual gate checklist.
 9. **Build orchestration.** Explicit package scripts, no Tauri before-commands; the release-content check.
 10. **Pins.** The exact pins of section 8.
 11. **Feature floor and fonts.** Safari 16.4, Chromium 111, WebKitGTK 2.40; no release without vendored faces; the data-URI fallback deleted.
