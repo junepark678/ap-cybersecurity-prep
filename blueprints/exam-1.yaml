@@ -550,7 +550,7 @@ slots:
     unit: "4"
     topic: "4.2"
     lo: 4.2.C
-    ek: [4.2.C.2, 4.2.C.3, 4.2.C.6]
+    ek: [4.2.C.1, 4.2.C.2, 4.2.C.3]
     skill: 2.B
     ai_support: none
     stimulus_type: stem-only
@@ -558,7 +558,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: evaluate, concept: independent-factor-pair, evidence_kind: scenario-fact, direction: remedy}
+    fingerprint: {task_shape: evaluate, concept: pre-access-identity-checks-under-recall-and-copying-constraints, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.6
   - number: 38  # recognition
