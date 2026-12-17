@@ -45,9 +45,9 @@ def test_fixture_exams_verify_and_count() -> None:
     result = run(FIXTURES / EXAM)
     assert problems(result) == []
     assert result.count(runner.VERIFIED) == 16 and result.count(runner.CONCEPTUAL) == 2
-    for name in ("fx-mini", "fx-full"):
+    for name in ("fx-mini", "fx-full"):  # each holds one placeholder log question with a hook
         other = run(FIXTURES / name)
-        assert problems(other) == [] and other.count(runner.VERIFIED) == 0
+        assert problems(other) == [] and other.count(runner.VERIFIED) == 1
 
 
 def test_every_helper_has_a_hook_in_the_fixtures() -> None:
@@ -63,9 +63,11 @@ def test_every_helper_has_a_hook_in_the_fixtures() -> None:
 def test_cli_passes_and_states_counts() -> None:
     result = verify_cli(FIXTURES)
     assert result.returncode == 0, result.stderr
-    assert "16 script-verified" in result.stdout and "conceptual" in result.stdout
+    assert "18 script-verified" in result.stdout and "conceptual" in result.stdout
     assert f"{FIXTURES / EXAM}: 16 script-verified, 2 conceptual" in result.stdout
     assert "conceptual in fx-verify (not script-verified): q17, q18" in result.stdout
+    assert f"{FIXTURES / 'fx-full'}: 1 script-verified, 59 conceptual" in result.stdout
+    assert f"{FIXTURES / 'fx-mini'}: 1 script-verified, 7 conceptual" in result.stdout
 
 
 def test_gate_is_registered_for_make_check() -> None:
@@ -362,3 +364,73 @@ def test_every_python_block_in_the_authoring_guide_runs(monkeypatch: pytest.Monk
     for block in blocks:
         exec(compile(block, "verify-hooks.md", "exec"), {})
     assert "firewall.first-allowing-rule" in registry.registered()
+
+
+# ---------------------------------------------------------------------------
+# the exam must be whole; conceptual ids are printed even when a run fails
+# ---------------------------------------------------------------------------
+
+
+def test_the_manifest_question_count_must_match_the_items(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path, EXAM)
+    (root / "items" / "q18.yaml").unlink()
+    messages = problems(run(root))
+    assert any("question_count" in m and "18" in m and "17 item" in m for m in messages), messages
+    assert any("missing 18" in m for m in messages), messages
+    cli = verify_cli(root)
+    assert cli.returncode == 1 and "manifest says 18" in cli.stderr
+
+
+def test_an_empty_exam_fails(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path, EXAM)
+    for path in (root / "items").glob("*.yaml"):
+        path.unlink()
+    result = run(root)
+    assert result.failed and any("empty exam" in m for m in problems(result))
+    cli = verify_cli(root)
+    assert cli.returncode == 1 and "empty exam" in cli.stderr
+    assert "0 script-verified" in cli.stderr
+
+
+def test_an_exam_without_a_readable_manifest_fails(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path, EXAM)
+    (root / "manifest.yaml").write_text("exam: [unclosed\n", encoding="utf-8")
+    assert any("manifest.yaml" in m for m in problems(run(root)))
+
+
+def test_item_numbers_must_run_from_one_to_the_manifest_count(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path, EXAM)
+    edit_yaml(root / "items" / "q18.yaml", lambda d: d.update(number=20))
+    messages = problems(run(root))
+    assert any("missing 18" in m and "outside 1-N 20" in m for m in messages), messages
+
+
+def test_a_missing_stimulus_fails_and_names_it(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path, EXAM)
+    (root / "stimuli" / "fx-verify-s01.yaml").unlink()
+    messages = problems(run(root))
+    assert any("missing stimulus 'fx-verify-s01'" in m for m in messages), messages
+
+
+def test_conceptual_ids_are_printed_when_verification_fails(tmp_path: Path) -> None:
+    root = copy_fixture(tmp_path, EXAM)
+    edit_yaml(root / "items" / "q01.yaml", lambda d: d.update(key="A"))
+    cli = verify_cli(root)
+    assert cli.returncode == 1 and "q01.yaml: verification:" in cli.stderr
+    assert "conceptual in fx-verify (not script-verified): q17, q18" in cli.stdout
+
+
+def test_the_fixture_log_questions_are_computed_and_survive_rotation(tmp_path: Path) -> None:
+    for name, item in (("fx-full", "q05"), ("fx-mini", "q03")):
+        record = load_yaml(FIXTURES / name / "items" / f"{item}.yaml")
+        assert record["verification"] == {"kind": "computed", "hook": "logs.row-containing"}
+        assert "placeholder event" in record["stem"][0]["text"]  # a real question, not a stub
+        assert not record["explanation"][0]["text"].startswith("Placeholder")
+        root = copy_fixture(tmp_path, name)
+        edit_yaml(root / "items" / f"{item}.yaml", lambda d: rotate_options(d, 1))
+        assert problems(run(root)) == []
+        edit_yaml(
+            root / "items" / f"{item}.yaml",
+            lambda d: d.update(key="ABCD"["ABCD".index(d["key"]) - 1]),
+        )
+        assert any(f"{name}-{item}" in m for m in problems(run(root)))

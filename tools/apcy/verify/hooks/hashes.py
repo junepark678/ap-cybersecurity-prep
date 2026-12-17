@@ -46,15 +46,43 @@ def length_matches(item: ParsedItem) -> list[bool]:
     return flags
 
 
+def _algorithm_and_input(item: ParsedItem) -> tuple[str, str]:
+    """The one algorithm and the one input a `real-digest` stem names.
+
+    The algorithm is named in prose or as an inline code run that is nothing but its name; the
+    input is the one other inline code run. An algorithm name inside the input text (`md5 sum`)
+    is part of the input, not a second algorithm. No input, two inputs, no algorithm or two
+    algorithms make the stem ambiguous and are findings.
+    """
+    named: list[str] = []
+    inputs: list[str] = []
+    for run in item.stem_runs():
+        if run.kind == "code":
+            as_name = hs.find_algorithms(run.text)
+            if len(as_name) == 1 and re.fullmatch(r"[\s`]*[\w-]+[\s`]*", run.text):
+                named += as_name
+            else:
+                inputs.append(run.text)
+        else:
+            named += hs.find_algorithms(run.text)
+    if len(set(named)) != 1:
+        raise hs.HashError(f"the stem must name exactly one hash algorithm, found {named}")
+    if len(inputs) != 1:
+        raise hs.HashError(
+            f"the stem must give exactly one inline code run as the input to hash, found "
+            f"{len(inputs)}: {inputs}"
+        )
+    return named[0], inputs[0]
+
+
 @hook("hashes.real-digest")
 def real_digest(item: ParsedItem) -> list[bool]:
-    """The stem names one algorithm and gives the input as its first inline code run; each option
-    prints a hex digest. The option satisfied is the real digest of that input (UTF-8)."""
-    algorithm = _stem_algorithm(item)
-    runs = item.stem_code_runs()
-    if not runs:
-        raise hs.HashError("the hashed input must be an inline code run in the stem")
-    expected = hs.digest(algorithm, runs[0])
+    """The stem names one algorithm (in prose, or as an inline code run holding only its name) and
+    gives the input as the one other inline code run; each option prints a hex digest. The option
+    satisfied is the real digest of that input (UTF-8). A stem with no input, two inputs or two
+    algorithms is ambiguous and is a finding."""
+    algorithm, text = _algorithm_and_input(item)
+    expected = hs.digest(algorithm, text)
     flags = []
     for option in item.options:
         found = _HEX_RUN.findall(option.text)

@@ -1,5 +1,11 @@
-"""Log recipes. The log is the question's own `log` block(s); the pattern is the stem's first
-inline code run; an optional window is written `between HH:MM:SS and HH:MM:SS` in the stem."""
+"""Log recipes. The log is the question's own `log` block(s); the pattern is the stem's one inline
+code run; an optional window is written `between HH:MM:SS and HH:MM:SS` in the stem.
+
+A stem that states any other time constraint (`from 18:47:10 through 18:47:30`, `after 18:47`,
+`in the first minute`) is a finding: the hook would otherwise ignore it and count the wrong rows.
+Options must be whole non-negative numbers (or, for the top-* recipes, one address or account);
+words such as `three` are findings, not silent misses.
+"""
 
 from __future__ import annotations
 
@@ -10,67 +16,195 @@ from apcy.verify.helpers import logs as lg
 from apcy.verify.items import ParsedItem
 from apcy.verify.registry import hook
 
+_CLOCK = r"(\d{2}:\d{2}:\d{2})"
 _WINDOW = re.compile(
-    r"\bbetween\s+(\d{2}:\d{2}:\d{2})\s+and\s+(\d{2}:\d{2}:\d{2})\b(?:\s+inclusive)?", re.IGNORECASE
+    rf"\bbetween\s+{_CLOCK}\s+and\s+{_CLOCK}\b"
+    r"(?:\s*,?\s*(?:both ends included|ends included|inclusively|inclusive))?",
+    re.IGNORECASE,
+)
+_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
+_OTHER_TIME = re.compile(
+    r"\b\d{1,2}:\d{2}\b"  # any clock time left over
+    r"|\b\d{4}-\d{2}-\d{2}\b"  # a date
+    rf"|\b{_MONTH}\s+\d{{1,2}}\b"  # Feb 17
+    r"|\b\d+\s*(?:seconds?|secs?|minutes?|mins?|hours?)\b"  # a duration
+    r"|\b(?:before|after|since|until|till|through|thru|during|within|between|inclusively|"
+    r"inclusive|exclusively|exclusive|ends)\b",
+    re.IGNORECASE,
 )
 
 
-def _rows(item: ParsedItem) -> list[lg.LogRow]:
-    blocks = item.logs()
-    if not blocks:
-        raise lg.LogError("no log block is printed with the question")
-    printed = [row for block in blocks for row in block.rows]
-    return lg.parse_rows(printed)
+def _parts(item: ParsedItem) -> tuple[str, list[str]]:
+    """The stem's prose (everything but inline code) and its inline code runs."""
+    runs = item.stem_runs()
+    return (
+        "".join(run.text for run in runs if run.kind != "code"),
+        [run.text for run in runs if run.kind == "code"],
+    )
 
 
-def _pattern(item: ParsedItem) -> str | None:
-    runs = item.stem_code_runs()
-    return runs[0] if runs else None
+def _code_run(item: ParsedItem, *, required: bool) -> str | None:
+    codes = _parts(item)[1]
+    if len(codes) > 1:
+        raise lg.LogError(
+            f"the stem has {len(codes)} inline code runs {codes}; give exactly one "
+            "(the text or field to count)"
+        )
+    if required and not codes:
+        raise lg.LogError("the text to count must be an inline code run in the stem")
+    return codes[0] if codes else None
 
 
 def _window(item: ParsedItem) -> tuple[time, time] | None:
-    match = _WINDOW.search(item.stem_text)
-    if not match:
+    prose = _parts(item)[0]
+    found = list(_WINDOW.finditer(prose))
+    if len(found) > 1:
+        raise lg.LogError("the stem gives more than one `between HH:MM:SS and HH:MM:SS` window")
+    rest = _WINDOW.sub(" ", prose)
+    other = _OTHER_TIME.search(rest)
+    if other:
+        raise lg.LogError(
+            f"the stem states a time constraint the hook does not read ({other.group(0)!r}); "
+            "write the window as `between HH:MM:SS and HH:MM:SS` (ends included) or drop it"
+        )
+    if not found:
         return None
-    return time.fromisoformat(match[1]), time.fromisoformat(match[2])
+    return time.fromisoformat(found[0][1]), time.fromisoformat(found[0][2])
+
+
+def _rows(item: ParsedItem, window: tuple[time, time] | None) -> list[lg.LogRow]:
+    blocks = item.logs()
+    if not blocks:
+        raise lg.LogError("no log block is printed with the question")
+    rows = lg.parse_rows([row for block in blocks for row in block.rows])
+    if window is not None:
+        # A time-of-day window compares printed clock times, so it is only meaningful when every
+        # row is on one day and in one zone.
+        days = {(row.time.month, row.time.day) for row in rows}
+        zones = {row.time.utcoffset() for row in rows}
+        if len(days) > 1 or len(zones) > 1:
+            raise lg.LogError(
+                "the log spans more than one day or time zone; a `between HH:MM:SS and "
+                "HH:MM:SS` window would be ambiguous"
+            )
+    return rows
+
+
+_COUNT = re.compile(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+")
+_NEGATIVE = re.compile(r"[-−–]\s*[0-9]+")
+
+
+def _whole_number(label: str, text: str) -> int | None:
+    """A complete non-negative whole number (`3`, `1,204`, `3.`), else None for a negative number
+    (readable, but never a count). Anything else cannot be read and is a finding."""
+    word = text.strip().removesuffix(".").strip()
+    if _COUNT.fullmatch(word):
+        return int(word.replace(",", ""))
+    if _NEGATIVE.fullmatch(word):
+        return None
+    raise lg.LogError(f"option {label} cannot be read as a whole number: {text!r}")
+
+
+def _count_flags(item: ParsedItem, expected: int) -> list[bool]:
+    flags = []
+    for option in item.options:
+        number = _whole_number(option.label, option.text)
+        flags.append(number is not None and number == expected)
+    return flags
 
 
 @hook("logs.count-matching")
 def count_matching(item: ParsedItem) -> list[bool]:
-    """Count the log rows that contain the stem's first inline code run, inside the window the stem
+    """Count the log rows that match the stem's one inline code run, inside the window the stem
     gives (`between 18:47:00 and 18:47:30`, ends included; no window means the whole log). Each
-    option holds one whole number; the option satisfied is the count."""
-    pattern = _pattern(item)
-    if pattern is None:
-        raise lg.LogError("the text to count must be an inline code run in the stem")
-    expected = lg.count_matching(_rows(item), pattern, _window(item))
-    flags = []
-    for option in item.options:
-        numbers = re.findall(r"(?<![\w.])\d+(?![\w.])", option.text)
-        flags.append(len(numbers) == 1 and int(numbers[0]) == expected)
-    return flags
+    option holds one whole number; the option satisfied is the count.
+
+    The pattern is a substring of the whole row, so `404` also counts a row whose byte count is
+    404. Write `status=404` (or any `field=value` naming a parsed field: `status`, `bytes`,
+    `method`, `path`, `client`, `user`, `verdict`, `port`, ...) to match that field exactly, or use
+    `logs.count-status`.
+    """
+    window = _window(item)
+    pattern = lg.parse_pattern(_code_run(item, required=True) or "")
+    return _count_flags(item, lg.count_matching(_rows(item, window), pattern, window))
+
+
+@hook("logs.count-status")
+def count_status(item: ParsedItem) -> list[bool]:
+    """Count the web-log rows (compact or combined) whose HTTP status is the stem's one inline code
+    run (three digits, `404`), inside the optional window. The status is anchored to its place
+    after the request: a row with `404` as its byte count, path or agent does not count."""
+    window = _window(item)
+    code = _code_run(item, required=True) or ""
+    return _count_flags(item, lg.count_status(_rows(item, window), code, window))
 
 
 def _top(item: ParsedItem, key: str) -> list[bool]:
-    rows = lg.select(_rows(item), _pattern(item), _window(item))
+    window = _window(item)
+    pattern = _code_run(item, required=False)
+    rows = lg.select(
+        _rows(item, window), lg.parse_pattern(pattern) if pattern is not None else None, window
+    )
     leaders = lg.top(lg.group_by(rows, key))
     if len(leaders) != 1:
         raise lg.LogError(f"the most frequent {key} is not unique in the log: {leaders}")
     flags = []
     for option in item.options:
-        flags.append(leaders[0] in re.findall(r"[A-Za-z0-9_.-]+", option.text))
+        text = option.text.strip().removesuffix(".")
+        if key == "source":
+            value = lg.normalize_address(text, f"option {option.label}")
+        elif re.fullmatch(r"[A-Za-z_][\w.-]*", text):
+            value = text
+        else:
+            raise lg.LogError(f"option {option.label} cannot be read as an account name: {text!r}")
+        flags.append(value == leaders[0])
     return flags
 
 
 @hook("logs.top-source")
 def top_source(item: ParsedItem) -> list[bool]:
     """Among the rows matching the stem's inline code run (all rows when it has none) and the
-    window, group by source address. Each option holds one address; the option satisfied is the
-    address with the most rows. A tie is a defect in the question and is reported."""
+    window, group by source address. Each option holds exactly one address (a malformed one, or
+    one written with leading zeros, is a finding); the option satisfied is the address with the
+    most rows. A tie is a defect in the question and is reported."""
     return _top(item, "source")
 
 
 @hook("logs.top-account")
 def top_account(item: ParsedItem) -> list[bool]:
-    """As `top-source`, grouping by account name (`for root`, `invalid user admin`, ...)."""
+    """As `top-source`, grouping by the account an authentication row names (`for root`,
+    `invalid user admin`, `session opened for user x`, ...; see `helpers.logs.account`). Each
+    option holds exactly one account name."""
     return _top(item, "account")
+
+
+_QUOTED = re.compile(r"[\"“]([^\"”]+)[\"”]")
+
+
+@hook("logs.row-containing")
+def row_containing(item: ParsedItem) -> list[bool]:
+    """The log rows are read as printed (they need not follow a calibration family). The stem
+    gives the text as its one inline code run or one double-quoted string; each option is a row
+    number (`3` or `Row 3`) as printed in the block. The option satisfied is the row whose text
+    contains it. The text is a substring: `event 1` also sits inside `event 10`."""
+    prose, codes = _parts(item)
+    quoted = _QUOTED.findall(prose)
+    sources = [*codes, *quoted]
+    if len(sources) != 1:
+        raise lg.LogError(
+            f"the stem must give the text to find exactly once (inline code or double quotes), "
+            f"found {sources}"
+        )
+    blocks = item.logs()
+    if not blocks:
+        raise lg.LogError("no log block is printed with the question")
+    numbers = [n for block in blocks for n, _ in block.rows]
+    if len(numbers) != len(set(numbers)):
+        raise lg.LogError("the printed log rows are not numbered uniquely")
+    found = {n for block in blocks for n, text in block.rows if sources[0] in text}
+    flags = []
+    for option in item.options:
+        text = re.sub(r"(?i)^row\s+", "", option.text.strip()).removesuffix(".")
+        number = _whole_number(option.label, text)
+        flags.append(number is not None and number in found)
+    return flags

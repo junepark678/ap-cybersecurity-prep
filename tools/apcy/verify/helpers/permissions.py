@@ -173,9 +173,62 @@ def find_mode(text: str) -> Mode | None:
     return None
 
 
-_WHO_BITS = {"u": 0o700, "g": 0o070, "o": 0o007}
-_CLAUSE = re.compile(r"([ugoa]*)((?:[-+=][rwxXstugo]*)+)")
-_OP = re.compile(r"([-+=])([rwxXstugo]*)")
+# `chmod` is a port of the mode arithmetic of GNU coreutils (lib/modechange.c: `mode_compile` and
+# `mode_adjust`), so special bits and the umask behave as the system `chmod` does. The tests run
+# the system `chmod` on temporary files (umask 022) and compare.
+_AFFECTED = {"u": SETUID | 0o700, "g": SETGID | 0o070, "o": STICKY | 0o007, "a": 0o7777}
+_COPY_SOURCE = {"u": 0o700, "g": 0o070, "o": 0o007}
+_RWX = {"r": 0o444, "w": 0o222, "x": 0o111}
+_CLAUSE = re.compile(r"([ugoa]*)((?:[-+=](?:[ugo]|[rwxXst]*))+)")
+_OP = re.compile(r"([-+=])([ugo]|[rwxXst]*)")
+
+
+@dataclass(frozen=True)
+class _Change:
+    op: str
+    flag: str  # "plain", "copy" (u/g/o source) or "x" (X)
+    affected: int
+    value: int
+    mentioned: int
+
+
+def _parse_changes(spec: str) -> list[_Change]:
+    text = spec.strip()
+    if not text:
+        raise ChmodError("empty chmod mode")
+    if re.fullmatch(r"[0-7]+", text):
+        value = int(text, 8)
+        if value > 0o7777:
+            raise ChmodError(f"octal mode out of range: {spec!r}")
+        # Fewer than five digits leave the setuid and setgid bits of a directory alone unless
+        # the mode gives them.
+        mentioned = ((value & (SETUID | SETGID)) | STICKY | 0o777) if len(text) < 5 else 0o7777
+        return [_Change("=", "plain", 0o7777, value, mentioned)]
+    changes: list[_Change] = []
+    for clause in text.split(","):
+        match = _CLAUSE.fullmatch(clause)
+        if not match:
+            raise ChmodError(f"cannot read chmod clause {clause!r} in {spec!r}")
+        affected = 0
+        for letter in match[1]:
+            affected |= _AFFECTED[letter]
+        for operator, letters in _OP.findall(match[2]):
+            flag, value = "plain", 0
+            if letters in ("u", "g", "o"):
+                flag, value = "copy", _COPY_SOURCE[letters]
+            else:
+                for letter in letters:
+                    if letter in _RWX:
+                        value |= _RWX[letter]
+                    elif letter == "X":
+                        flag = "x"
+                    elif letter == "s":
+                        value |= SETUID | SETGID
+                    else:  # t
+                        value |= STICKY
+            mentioned = affected & value if affected else value
+            changes.append(_Change(operator, flag, affected, value, mentioned))
+    return changes
 
 
 def chmod(
@@ -187,17 +240,20 @@ def chmod(
 ) -> Mode:
     """Apply a chmod mode argument to `mode` and return the result.
 
-    `spec` is numeric (one to four octal digits; with fewer than four digits the special bits are
-    cleared) or one or more comma-separated symbolic clauses `[ugoa]*([-+=][rwxXst]*|[ugo])+`.
+    `spec` is numeric (octal, up to 7777) or one or more comma-separated symbolic clauses
+    `[ugoa]*([-+=]([rwxXst]*|[ugo]))+`. The arithmetic is that of GNU coreutils `chmod`:
 
-    Symbolic rules follow GNU chmod:
-    - with no who letters the clause means `a`, but bits set in `umask` are not touched
-      (default umask 022; this is why `chmod +w` alone gives only the owner write access);
-    - `=` first clears the named classes' rwx bits (and setuid for u, setgid for g), then adds;
-    - `X` adds execute only for a directory (`is_dir`) or when some execute bit is already set;
-    - a permission letter `u`, `g` or `o` copies that class's current rwx bits;
-    - `s` sets setuid for u and setgid for g; `t` sets the sticky bit for o (or a, or no who).
-    Clauses are applied left to right, each seeing the result of the one before it.
+    - a clause with no who letters is limited to the bits the umask does not protect
+      (default umask 022), and `=` with no who letters first clears every bit;
+    - `=` with who letters clears the named classes first: `u` takes the setuid bit with it, `g`
+      the setgid bit, `o` the sticky bit and `a` all three (`o=r` on 1777 gives 0774);
+    - `X` adds execute only for a directory or when some execute bit is already set;
+    - `u`, `g` or `o` as the permission copies that class's rwx bits, as they are at that point;
+    - `s` sets setuid for `u` and setgid for `g`, `t` sets the sticky bit for `o` or `a`; with no
+      who letters they follow the umask rule above;
+    - on a directory (`is_dir`) the setuid and setgid bits change only when the clause or a
+      numeric mode of five digits names them;
+    - clauses and operators apply left to right, each seeing the result of the one before.
     """
     if isinstance(mode, Mode):
         current = mode
@@ -206,49 +262,25 @@ def chmod(
     else:
         current = parse_mode_text(mode)
     bits = current.bits
-    text = spec.strip()
-    if not text:
-        raise ChmodError("empty chmod mode")
-    if re.fullmatch(r"[0-7]{1,4}", text):
-        return Mode(int(text, 8))
-    for clause in text.split(","):
-        match = _CLAUSE.fullmatch(clause)
-        if not match:
-            raise ChmodError(f"cannot read chmod clause {clause!r} in {spec!r}")
-        who_letters = set(match[1])
-        implicit = not who_letters
-        if "a" in who_letters or implicit:
-            who_letters |= {"u", "g", "o"}
-        who_mask = sum(_WHO_BITS[w] for w in who_letters if w in _WHO_BITS)
-        locked = umask & 0o777 if implicit else 0
-        start = bits
-        for operator, perms in _OP.findall(match[2]):
-            add = 0
-            for letter in perms:
-                if letter in "rwx":
-                    value = {"r": 4, "w": 2, "x": 1}[letter]
-                    add |= value * sum(1 << (3 * n) for n in range(3)) & who_mask
-                elif letter == "X":
-                    if is_dir or start & 0o111:
-                        add |= 0o111 & who_mask
-                elif letter == "s":
-                    if "u" in who_letters:
-                        add |= SETUID
-                    if "g" in who_letters:
-                        add |= SETGID
-                elif letter == "t":
-                    if "o" in who_letters:
-                        add |= STICKY
-                else:  # copy from u, g or o
-                    shift = {"u": 6, "g": 3, "o": 0}[letter]
-                    copied = (bits >> shift) & 0o7
-                    add |= (copied * 0o111) & who_mask
-            if operator == "=":
-                bits &= ~((who_mask & ~locked) | (SETUID if "u" in who_letters else 0))
-                bits &= ~(SETGID if "g" in who_letters else 0)
-                bits |= add & ~locked
-            elif operator == "+":
-                bits |= add & ~locked
-            else:
-                bits &= ~(add & ~locked)
+    for change in _parse_changes(spec):
+        omit = (SETUID | SETGID if is_dir else 0) & ~change.mentioned
+        value = change.value
+        if change.flag == "copy":
+            value &= bits
+            value |= (
+                (0o444 if value & 0o444 else 0)
+                | (0o222 if value & 0o222 else 0)
+                | (0o111 if value & 0o111 else 0)
+            )
+        elif change.flag == "x" and (bits & 0o111 or is_dir):
+            value |= 0o111
+        value &= (change.affected if change.affected else ~umask) & ~omit
+        if change.op == "=":
+            preserved = (~change.affected if change.affected else 0) | omit
+            bits = (bits & preserved) | value
+        elif change.op == "+":
+            bits |= value
+        else:
+            bits &= ~value
+        bits &= 0o7777
     return Mode(bits)

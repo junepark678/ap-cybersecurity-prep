@@ -47,7 +47,7 @@ class AddressSpec:
         raw = text.strip()
         if not raw:
             raise AddressError("empty address specification")
-        if raw.upper() == "ALL":
+        if raw.upper() in ("ALL", "ANY", "*"):
             return cls("all", None, 0, 2**128 - 1, "ALL")
         if "/" in raw:
             try:

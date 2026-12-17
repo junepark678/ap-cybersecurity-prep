@@ -9,7 +9,7 @@ from typing import Any
 
 from apcy.schemas import schema_errors
 from apcy.verify import registry
-from apcy.verify.items import OPTION_LABELS, ParsedItem, parse_item
+from apcy.verify.items import OPTION_LABELS, ParsedItem, StimulusError, parse_item
 from apcy.yamlio import LoadError, load_yaml
 
 VERIFIED = "verified"
@@ -85,7 +85,11 @@ def check_item(item: dict[str, Any], stimuli: dict[str, dict[str, Any]]) -> tupl
         return FAILED, f"{item['id']}: verification kind {kind!r} is neither computed nor none"
     if not isinstance(name, str) or name in ("", "none"):
         return FAILED, f"{item['id']}: marked computed but no hook is named"
-    message = check_hook(parse_item(item, stimuli), name, item["key"])
+    try:
+        parsed = parse_item(item, stimuli)
+    except StimulusError as error:
+        return FAILED, str(error)
+    message = check_hook(parsed, name, item["key"])
     return (VERIFIED, "") if message is None else (FAILED, message)
 
 
@@ -106,13 +110,60 @@ def _load(directory: Path, schema: str, result: ExamResult) -> list[tuple[Path, 
     return loaded
 
 
+def _check_manifest(root: Path, items: list[dict[str, Any]], result: ExamResult) -> None:
+    """The exam must be whole: a readable manifest, and exactly the questions it promises,
+    numbered 1 to N. An exam with no items, or with fewer than the manifest says, would
+    otherwise verify "ok" while checking nothing."""
+    path = root / "manifest.yaml"
+    try:
+        manifest = load_yaml(path)
+    except LoadError as error:
+        where = f"{error.path}:{error.line}" if error.line else error.path
+        result.errors.append(f"{where}: (file): {error.message}")
+        return
+    problems = schema_errors("exam-manifest", manifest)
+    if problems:
+        result.errors.extend(f"{path}: {where}: {message}" for where, message in problems)
+        return
+    if result.errors:  # unreadable records already explain a short count
+        return
+    expected = manifest["section1"]["question_count"]
+    if not items:
+        result.errors.append(f"{root}: (exam): no question records in items/ (empty exam)")
+        return
+    if len(items) != expected:
+        result.errors.append(
+            f"{path}: section1.question_count: manifest says {expected} question(s) but "
+            f"{len(items)} item record(s) were read"
+        )
+    numbers = sorted(item["number"] for item in items)
+    missing = sorted(set(range(1, expected + 1)) - set(numbers))
+    extra = sorted(set(numbers) - set(range(1, expected + 1)))
+    repeated = sorted({n for n in numbers if numbers.count(n) > 1})
+    if missing or extra or repeated:
+        detail = [
+            f"{label} {', '.join(map(str, values))}"
+            for label, values in (
+                ("missing", missing),
+                ("outside 1-N", extra),
+                ("repeated", repeated),
+            )
+            if values
+        ]
+        result.errors.append(
+            f"{root}: (exam): item numbers are not 1 to {expected}: {'; '.join(detail)}"
+        )
+
+
 def verify_exam(root: Path) -> ExamResult:
     result = ExamResult(root)
     stimuli = {data["id"]: data for _, data in _load(root / "stimuli", "stimulus", result)}
-    for path, item in _load(root / "items", "item", result):
+    loaded = _load(root / "items", "item", result)
+    for path, item in loaded:
         status, message = check_item(item, stimuli)
         result.outcomes.append(Outcome(item["id"], path, status, message))
     result.outcomes.sort(key=lambda outcome: outcome.item_id)
+    _check_manifest(root, [item for _, item in loaded], result)
     return result
 
 
@@ -156,18 +207,20 @@ def main(argv: list[str]) -> int:
             f"{conceptual} conceptual, {failed} failed",
             file=sys.stderr,
         )
-        return 1
-    print(f"apcy verify: ok ({verified} script-verified, {conceptual} conceptual)")
-    for result in results:
-        print(
-            f"  {result.root}: {result.count(VERIFIED)} script-verified, "
-            f"{result.count(CONCEPTUAL)} conceptual"
-        )
+    else:
+        print(f"apcy verify: ok ({verified} script-verified, {conceptual} conceptual)")
+        for result in results:
+            print(
+                f"  {result.root}: {result.count(VERIFIED)} script-verified, "
+                f"{result.count(CONCEPTUAL)} conceptual"
+            )
+    # The conceptual items are listed whether or not verification passed: a failing run still
+    # shows which items no script covers.
     for result in results:
         names = [o.item_id for o in result.outcomes if o.status == CONCEPTUAL]
         if names:
             print(f"conceptual in {result.root.name} (not script-verified): {_ranges(names)}")
-    return 0
+    return 1 if problems else 0
 
 
 def _ranges(item_ids: list[str]) -> str:

@@ -6,9 +6,11 @@ import re
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, time
+from datetime import datetime, time, timedelta, timezone
+from ipaddress import ip_address
 
-# Syslog-style rows carry no year; compare them inside this (leap) year.
+# Syslog-style rows carry no year; unless the caller gives one they are placed in this (leap) year
+# and compared by month, day and clock time only (a datetime window needs a real year).
 DEFAULT_YEAR = 2000
 FAMILIES = (
     "arp_log",
@@ -18,6 +20,7 @@ FAMILIES = (
     "auth_log",
     "firewall_log",
 )
+MAX_PORT = 65535
 _AUTH_PROCESSES = {"sshd", "sudo", "su", "login", "passwd", "polkitd", "useradd", "gdm-password"}
 _MONTHS = {
     name: number
@@ -35,12 +38,14 @@ class LogError(ValueError):
 class LogRow:
     family: str
     number: int | None  # the printed row number (`n`), when the block gave one
-    time: datetime
+    time: datetime  # timezone-aware when the row prints an offset (`+0100`)
     text: str
     fields: dict[str, str] = field(default_factory=dict, compare=False)
+    year_assumed: bool = field(default=False, compare=False)  # syslog row, year not given
 
     @property
     def clock(self) -> time:
+        """The wall-clock time as printed (the offset, if any, is kept in `time.tzinfo`)."""
         return self.time.time()
 
 
@@ -56,16 +61,21 @@ _ARP = re.compile(
 )
 _WEB_STAMP = r"\[(?P<stamp>\d{2}/[A-Za-z]{3}/\d{4}:\d{2}:\d{2}:\d{2})(?: (?P<zone>[+-]\d{4}))?\]"
 _WEB_COMPACT = re.compile(
-    _PREFIX + _WEB_STAMP + r' "(?P<method>[A-Z]+) (?P<path>\S+) (?P<proto>HTTP/[\d.]+)" '
+    _PREFIX
+    + _WEB_STAMP
+    + r' "(?P<request>(?P<method>[A-Z]+) (?P<path>\S+) (?P<proto>HTTP/[\d.]+))" '
     r"(?P<status>\d{3}) (?P<bytes>\d+|-)"
 )
 _WEB_COMBINED = re.compile(
     _PREFIX
     + r"(?P<client>\S+) (?P<identity>\S+) (?P<user>\S+) "
     + _WEB_STAMP
-    + r' "(?P<method>[A-Z]+) (?P<path>\S+) (?P<proto>HTTP/[\d.]+)" '
+    + r' "(?P<request>[^"]+)" '
     r'(?P<status>\d{3}) (?P<bytes>\d+|-) "(?P<referer>[^"]*)" "(?P<agent>[^"]*)"'
 )
+# The quoted request of a combined row is `METHOD path HTTP/x` or anything else quoted, such as
+# the `-` of a request the server could not read.
+_REQUEST = re.compile(r"(?P<method>[A-Z]+) (?P<path>\S+) (?P<proto>HTTP/[\d.]+)")
 _FIREWALL = re.compile(
     r"\[UFW (?P<verdict>BLOCK|ALLOW)\] IN=(?P<in>\S*) OUT=(?P<out>\S*) SRC=(?P<src>\S+) "
     r"DST=(?P<dst>\S+) PROTO=(?P<proto>[A-Z][A-Z0-9]*) PORT=(?P<port>\d+)(?: (?P<flag>[A-Z]+))?"
@@ -81,11 +91,33 @@ def _syslog_time(match: re.Match[str], year: int) -> datetime:
 
 
 def _web_time(match: re.Match[str]) -> datetime:
-    return datetime.strptime(match["stamp"], "%d/%b/%Y:%H:%M:%S")
+    """The stamp of a web row, with its `+hhmm` offset kept when the row prints one."""
+    day, name, rest = match["stamp"].split("/")
+    year, clock = rest.split(":", 1)
+    month = _MONTHS.get(name.capitalize())
+    if month is None:
+        raise LogError(f"unknown month {name!r}")
+    hour, minute, second = (int(part) for part in clock.split(":"))
+    zone = None
+    if match["zone"]:
+        sign = -1 if match["zone"][0] == "-" else 1
+        zone = timezone(
+            sign * timedelta(hours=int(match["zone"][1:3]), minutes=int(match["zone"][3:]))
+        )
+    return datetime(int(year), month, int(day), hour, minute, second, tzinfo=zone)
+
+
+def normalize_address(value: str, what: str = "address") -> str:
+    """The canonical text of an IP address. A malformed address, or one written with leading zeros
+    (`203.0.113.032`, which some readers take as octal), is an error rather than a guess."""
+    try:
+        return str(ip_address(value))
+    except ValueError:
+        raise LogError(f"{what} {value!r} is not an IP address") from None
 
 
 def parse_row(
-    text: str, family: str | None = None, number: int | None = None, year: int = DEFAULT_YEAR
+    text: str, family: str | None = None, number: int | None = None, year: int | None = None
 ) -> LogRow:
     """Parse one logical line. With no `family`, it is detected from the line's shape.
 
@@ -115,60 +147,89 @@ def parse_row(
             continue
         printed = int(match["row"]) if match.groupdict().get("row") else None
         row_number = number if number is not None else printed
-        if name == "arp_log":
-            return LogRow(
-                "arp_log",
-                row_number,
-                datetime.strptime(match["stamp"], "%Y-%m-%d %H:%M:%S"),
-                line,
-                {"ip": match["ip"], "mac": match["mac"].lower(), "source": match["ip"]},
-            )
-        if name in ("web_log_combined", "web_log_compact"):
-            data = {k: v for k, v in match.groupdict().items() if v is not None and k != "row"}
-            if name == "web_log_combined":
-                data["source"] = match["client"]
-                data["account"] = match["user"] if match["user"] != "-" else ""
-            return LogRow(name, row_number, _web_time(match), line, data)
-        # syslog family
-        message = match["message"]
-        fields = {
-            "host": match["host"],
-            "process": match["process"],
-            "pid": match["pid"] or "",
-            "message": message,
-        }
-        fw = _FIREWALL.match(message)
-        if fw:
-            kind = "firewall_log"
-            fields |= {
-                "verdict": fw["verdict"],
-                "source": fw["src"],
-                "destination": fw["dst"],
-                "protocol": fw["proto"],
-                "port": fw["port"],
-                "in": fw["in"],
-                "out": fw["out"],
-            }
-        elif match["process"].lower() in _AUTH_PROCESSES:
-            kind = "auth_log"
-        else:
-            kind = "system_log"
-        if family is not None and family != kind:
-            # An explicit family only forces the choice between the two prose families.
-            if family in ("system_log", "auth_log") and kind in ("system_log", "auth_log"):
-                kind = family
-            else:
-                raise LogError(f"row is shaped like {kind}, not {family}: {line!r}")
-        return LogRow(kind, row_number, _syslog_time(match, year), line, fields)
+        try:
+            return _build_row(name, match, line, row_number, year, family)
+        except ValueError as error:  # an impossible date, port or address in an otherwise valid row
+            if isinstance(error, LogError):
+                raise
+            raise LogError(f"{error}: {line!r}") from error
     raise LogError(f"row does not match {family or 'any known log family'}: {line!r}")
+
+
+def _build_row(
+    name: str,
+    match: re.Match[str],
+    line: str,
+    row_number: int | None,
+    year: int | None,
+    family: str | None,
+) -> LogRow:
+    if name == "arp_log":
+        address = normalize_address(match["ip"], "ARP address")
+        return LogRow(
+            "arp_log",
+            row_number,
+            datetime.strptime(match["stamp"], "%Y-%m-%d %H:%M:%S"),
+            line,
+            {"ip": address, "mac": match["mac"].lower(), "source": address},
+        )
+    if name in ("web_log_combined", "web_log_compact"):
+        data = {k: v for k, v in match.groupdict().items() if v is not None and k != "row"}
+        if name == "web_log_combined":
+            request = _REQUEST.fullmatch(match["request"])
+            if request:
+                data |= request.groupdict()
+            if match["client"] != "-":
+                data["client"] = normalize_address(match["client"], "client")
+            data["source"] = data["client"]
+            data["account"] = match["user"] if match["user"] != "-" else ""
+        return LogRow(name, row_number, _web_time(match), line, data)
+    # syslog family
+    message = match["message"]
+    fields = {
+        "host": match["host"],
+        "process": match["process"],
+        "pid": match["pid"] or "",
+        "message": message,
+    }
+    fw = _FIREWALL.match(message)
+    if fw:
+        kind = "firewall_log"
+        if int(fw["port"]) > MAX_PORT:
+            raise LogError(f"firewall port {fw['port']} is above {MAX_PORT}")
+        fields |= {
+            "verdict": fw["verdict"],
+            "source": normalize_address(fw["src"], "SRC"),
+            "destination": normalize_address(fw["dst"], "DST"),
+            "protocol": fw["proto"],
+            "port": fw["port"],
+            "in": fw["in"],
+            "out": fw["out"],
+        }
+    elif match["process"].lower() in _AUTH_PROCESSES:
+        kind = "auth_log"
+    else:
+        kind = "system_log"
+    if family is not None and family != kind:
+        # An explicit family only forces the choice between the two prose families.
+        if family in ("system_log", "auth_log") and kind in ("system_log", "auth_log"):
+            kind = family
+        else:
+            raise LogError(f"row is shaped like {kind}, not {family}: {line!r}")
+    stamp = _syslog_time(match, DEFAULT_YEAR if year is None else year)
+    return LogRow(kind, row_number, stamp, line, fields, year_assumed=year is None)
 
 
 def parse_rows(
     rows: Iterable[str | tuple[int | None, str]],
     family: str | None = None,
-    year: int = DEFAULT_YEAR,
+    year: int | None = None,
 ) -> list[LogRow]:
-    """Parse many rows: plain strings, or `(n, text)` pairs from a `log` block."""
+    """Parse many rows: plain strings, or `(n, text)` pairs from a `log` block.
+
+    Syslog-style rows print no year. Give `year` to place them in a real year (needed for a
+    datetime window); without it they are compared by month, day and clock time only.
+    """
     parsed = []
     for entry in rows:
         number, text = (None, entry) if isinstance(entry, str) else entry
@@ -180,11 +241,79 @@ def parse_rows(
     return parsed
 
 
+@dataclass(frozen=True)
+class FieldEquals:
+    """A field-qualified pattern: the row's parsed field `name` is exactly `value`.
+
+    A bare string pattern is a substring of the whole row, so `404` also matches a row whose byte
+    count is 404. `FieldEquals("status", "404")` matches the status field and nothing else.
+    """
+
+    name: str
+    value: str
+
+    def __call__(self, row: LogRow) -> bool:
+        return row.fields.get(self.name) == self.value
+
+
 Pattern = str | re.Pattern[str] | Callable[[LogRow], bool]
+
+# Field names a `name=value` pattern may use (the keys of `LogRow.fields`).
+FIELD_NAMES = frozenset(
+    {
+        "status",
+        "bytes",
+        "method",
+        "path",
+        "request",
+        "proto",
+        "protocol",
+        "client",
+        "source",
+        "destination",
+        "account",
+        "user",
+        "identity",
+        "referer",
+        "agent",
+        "zone",
+        "verdict",
+        "port",
+        "host",
+        "process",
+        "pid",
+        "ip",
+        "mac",
+        "in",
+        "out",
+    }
+)
+_QUALIFIED = re.compile(r"([a-z_]+)=(.+)", re.DOTALL)
+
+
+def parse_pattern(text: str) -> Pattern:
+    """`status=404` is field-qualified (exact match of the parsed field); anything else is a
+    plain substring of the row. `user=root` reads the combined web log's user column."""
+    found = _QUALIFIED.fullmatch(text)
+    if found and found[1] in FIELD_NAMES:
+        name = "account" if found[1] == "user" else found[1]
+        return FieldEquals(name, found[2])
+    return text
+
+
+def status_pattern(code: int | str) -> re.Pattern[str]:
+    """A regex anchored on the end of a web row: the request's closing quote, then exactly this
+    status code, then the byte count (and, in a combined row, the referer and agent). It cannot
+    match `404` anywhere else in the row."""
+    text = str(code)
+    if not re.fullmatch(r"\d{3}", text):
+        raise LogError(f"an HTTP status is three digits, got {code!r}")
+    return re.compile(rf'" {text} (?:\d+|-)(?: "[^"]*" "[^"]*")?$')
 
 
 def matches(row: LogRow, pattern: Pattern) -> bool:
-    """A string pattern is a case-sensitive substring of the row; a regex is searched."""
+    """A string pattern is a case-sensitive substring of the row; a regex is searched; a callable
+    (such as `FieldEquals`) is called with the row."""
     if callable(pattern) and not isinstance(pattern, re.Pattern):
         return bool(pattern(row))
     if isinstance(pattern, re.Pattern):
@@ -195,13 +324,25 @@ def matches(row: LogRow, pattern: Pattern) -> bool:
 def in_window(row: LogRow, start: time | datetime, end: time | datetime) -> bool:
     """Is the row inside the window, both ends included?
 
-    Times of day compare the row's clock time; a window with start after end wraps midnight.
-    Datetimes compare the full timestamp (and must not be reversed).
+    Times of day compare the row's printed clock time (a `+0100` offset does not shift it); a
+    window with start after end wraps midnight. Datetimes compare the full timestamp (and must not
+    be reversed); a row printed with an offset needs offset-aware datetimes, and a syslog row
+    needs a year (`parse_rows(..., year=2026)`), or the comparison is refused.
     """
     if isinstance(start, datetime) and isinstance(end, datetime):
         if start > end:
             raise LogError("window ends before it starts")
-        return start <= row.time <= end
+        if row.year_assumed:
+            raise LogError(
+                "a datetime window needs rows with a year: syslog rows print none "
+                "(parse them with year=...)"
+            )
+        try:
+            return start <= row.time <= end
+        except TypeError:
+            raise LogError(
+                "log times and window must both carry a timezone offset, or both none"
+            ) from None
     if isinstance(start, datetime) or isinstance(end, datetime):
         raise LogError("give the window as two times of day or two datetimes, not a mix")
     clock = row.clock
@@ -216,6 +357,8 @@ def select(
     window: tuple[time | datetime, time | datetime] | None = None,
 ) -> list[LogRow]:
     chosen = list(rows)
+    if isinstance(pattern, FieldEquals) and not any(pattern.name in row.fields for row in chosen):
+        raise LogError(f"no row carries the field {pattern.name!r}")
     if pattern is not None:
         chosen = [row for row in chosen if matches(row, pattern)]
     if window is not None:
@@ -232,29 +375,62 @@ def count_matching(
     return len(select(rows, pattern, window))
 
 
+def count_status(
+    rows: Sequence[LogRow],
+    code: int | str,
+    window: tuple[time | datetime, time | datetime] | None = None,
+) -> int:
+    """Web rows whose status is `code` (not rows that merely contain those digits)."""
+    web = [row for row in rows if row.family.startswith("web_log")]
+    if len(web) != len(rows):
+        raise LogError("count_status needs web log rows only")
+    return len(select(web, status_pattern(code), window))
+
+
 _IPV4 = r"(?:\d{1,3}\.){3}\d{1,3}"
 _FROM = re.compile(rf"\bfrom ({_IPV4})\b")
 _SRC_FIELD = re.compile(rf"\bSRC=({_IPV4})\b")
-_USER = re.compile(r"\b(?:for\s+)?(?:invalid\s+)?user\s+([A-Za-z_][\w.-]*)", re.IGNORECASE)
-_FOR = re.compile(r"\bfor\s+(?:invalid\s+user\s+)?([A-Za-z_][\w.-]*)")
+_NAME = r"(?P<name>[A-Za-z_][\w.-]*)"
+# The message shapes in which an auth-family row names the account it concerns. Nothing else
+# counts: `waiting for connection` names no account.
+_ACCOUNT_SHAPES = tuple(
+    re.compile(shape)
+    for shape in (
+        rf"{_NAME} : .*\bCOMMAND=",  # sudo's own log line: the account is the one that ran it
+        rf"(?:Failed|Accepted) \S+ for (?:invalid user )?{_NAME} from ",
+        rf"(?:Invalid|Illegal) user {_NAME}(?: from |\b)",
+        rf"(?:Connection (?:closed|reset) by|Disconnected from) (?:invalid |authenticating )?user "
+        rf"{_NAME}\b",
+        rf"[Ss]ession (?:opened|closed|started|ended) for (?:user )?{_NAME}\b",
+        rf"(?:^|[\s;(])(?:user|USER|account)={_NAME}",
+    )
+)
 
 
 def source_address(row: LogRow) -> str | None:
-    """The address the event came from: SRC, the client, the ARP reply's IP, or `from <addr>`."""
+    """The address the event came from: SRC, the client, the ARP reply's IP, or `from <addr>`.
+    Addresses are normalised; a malformed one (`203.0.113.032`, `999.1.1.1`) is an error."""
     if "source" in row.fields:
         return row.fields["source"]
     found = _FROM.search(row.text) or _SRC_FIELD.search(row.text)
-    return found.group(1) if found else None
+    return normalize_address(found.group(1), "source address") if found else None
 
 
 def account(row: LogRow) -> str | None:
-    """The account an authentication event names: `for <user>`, `for invalid user <user>`,
-    `user <user>`, or the user field of a combined web log."""
+    """The account an authentication row names, in one of the known message shapes
+    (`Failed password for [invalid user] root from ...`, `Invalid user x from ...`,
+    `session opened for user x`, `user=x`, sudo's `x : ... COMMAND=...`), or the user field of a
+    combined web log. Other rows name no account."""
     if row.fields.get("account"):
         return row.fields["account"]
+    if row.family != "auth_log":
+        return None
     message = row.fields.get("message", row.text)
-    found = _USER.search(message) or _FOR.search(message)
-    return found.group(1).rstrip(".,;:") if found else None
+    for shape in _ACCOUNT_SHAPES:
+        found = shape.search(message)
+        if found:
+            return found["name"].rstrip(".,;:")
+    return None
 
 
 def group_by(rows: Sequence[LogRow], key: str | Callable[[LogRow], str | None]) -> Counter[str]:

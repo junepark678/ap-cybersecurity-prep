@@ -14,10 +14,14 @@ def rules_of(item: ParsedItem) -> list[fw.Rule]:
     otherwise the first code block whose every line is a rule line."""
     last_error: Exception | None = None
     for table in item.tables():
-        try:
-            return fw.parse_rule_table(table.columns, table.rows)
-        except fw.FirewallError as error:
-            last_error = error
+        if not fw.is_rule_header(table.columns):
+            last_error = fw.FirewallError(
+                f"table with columns {list(table.columns)} is not a rule table"
+            )
+            continue
+        # A table that reads as rules but has a bad cell is a defect of the question, not a
+        # reason to look for some other table.
+        return fw.parse_rule_table(table.columns, table.rows)
     for text in item.code_blocks():
         try:
             return fw.parse_rule_lines(text)
@@ -32,9 +36,11 @@ def _packet_options(item: ParsedItem, wanted: str) -> list[bool]:
     for option in item.options:
         try:
             packet = fw.parse_packet(option.text)
-        except fw.FirewallError:
-            flags.append(False)
-            continue
+        except fw.FirewallError as error:
+            # An option the hook cannot read could be the answer; it must not pass as False.
+            raise fw.FirewallError(
+                f"option {option.label} cannot be read as a packet: {error}"
+            ) from error
         flags.append(fw.evaluate(rules, packet).action == wanted)
     return flags
 
@@ -42,7 +48,9 @@ def _packet_options(item: ParsedItem, wanted: str) -> list[bool]:
 @hook("firewall.packet-allowed")
 def packet_allowed(item: ParsedItem) -> list[bool]:
     """Each option describes a packet (`Inbound TCP port 22 from 198.51.100.7`); the rule table is
-    printed with the question; the option satisfied is the packet the table lets through."""
+    printed with the question; the option satisfied is the packet the table lets through. An
+    option that does not read as a packet (or names a protocol other than TCP, UDP or ICMP, or a
+    port outside 0-65535) is a finding."""
     return _packet_options(item, "allow")
 
 
@@ -70,5 +78,8 @@ def matching_rule(item: ParsedItem) -> list[bool]:
         elif re.search(r"(?i)\bimplicit\b|\bno rule\b|\bnone\b", text):
             flags.append(expected is None)
         else:
-            flags.append(False)
+            raise fw.FirewallError(
+                f"option {option.label} cannot be read as a rule number or `No rule: implicit "
+                f"deny`: {text!r}"
+            )
     return flags

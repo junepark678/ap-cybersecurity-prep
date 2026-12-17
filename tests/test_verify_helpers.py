@@ -3,7 +3,13 @@ logs, keys): normal cases plus edge cases for each."""
 
 from __future__ import annotations
 
-from datetime import datetime, time
+import os
+import random
+import re
+import shutil
+import subprocess
+from datetime import datetime, time, timedelta, timezone
+from pathlib import Path
 
 import pytest
 from apcy.verify.helpers import addresses as addr
@@ -421,11 +427,14 @@ def test_window_wraps_midnight_and_datetime_windows() -> None:
     assert lg.in_window(late, time(23, 59, 0), time(0, 1, 0))
     assert lg.in_window(early, time(23, 59, 0), time(0, 1, 0))
     assert not lg.in_window(early, time(0, 1, 0), time(23, 59, 0))
-    assert lg.in_window(late, datetime(2000, 2, 17, 23, 59, 50), datetime(2000, 2, 18, 0, 0, 5))
+    dated = lg.parse_row(
+        "Feb 17 23:59:50 h sshd[1]: Failed password for root from 1.2.3.4", year=2000
+    )
+    assert lg.in_window(dated, datetime(2000, 2, 17, 23, 59, 50), datetime(2000, 2, 18, 0, 0, 5))
     with pytest.raises(lg.LogError):
         lg.in_window(late, time(1, 0, 0), datetime(2000, 2, 18))
     with pytest.raises(lg.LogError):
-        lg.in_window(late, datetime(2000, 2, 18), datetime(2000, 2, 17))
+        lg.in_window(dated, datetime(2000, 2, 18), datetime(2000, 2, 17))
 
 
 def test_pattern_kinds() -> None:
@@ -521,3 +530,277 @@ def test_parse_key_ref() -> None:
     assert ky.parse_key_ref("Alice’s public key.") == ky.KeyRef("public", "Alice")
     assert ky.parse_key_ref("The same shared secret key") == ky.KeyRef("shared")
     assert ky.parse_key_ref("a lock") is None
+
+
+# ---------------------------------------------------------------------------
+# review fixes: logs
+# ---------------------------------------------------------------------------
+
+COMBINED = (
+    '203.0.113.88 - kiosk [17/Feb/2026:18:47:06 {zone}] "GET /tours HTTP/2" 200 514 "-" "G/2"'
+)
+
+
+def test_web_timestamps_keep_their_timezone_offset() -> None:
+    plus = lg.parse_row(COMBINED.format(zone="+0530"))
+    minus = lg.parse_row(COMBINED.format(zone="-0700"))
+    assert plus.time.utcoffset() == timedelta(hours=5, minutes=30)
+    assert minus.time.utcoffset() == timedelta(hours=-7)
+    assert plus.time == datetime(2026, 2, 17, 18, 47, 6, tzinfo=timezone(timedelta(hours=5.5)))
+    assert plus.clock == time(18, 47, 6)  # a time-of-day window compares the printed clock
+    compact = lg.parse_row('[17/Feb/2026:18:47:06] "GET /map.svg HTTP/2" 304 0')
+    assert compact.time.tzinfo is None
+
+
+def test_datetime_windows_need_matching_offset_awareness() -> None:
+    row = lg.parse_row(COMBINED.format(zone="+0100"))
+    utc = timezone.utc
+    assert lg.in_window(
+        row,
+        datetime(2026, 2, 17, 17, 47, 6, tzinfo=utc),
+        datetime(2026, 2, 17, 17, 47, 6, tzinfo=utc),
+    )  # 18:47:06 +0100 is 17:47:06 UTC
+    with pytest.raises(lg.LogError, match="timezone"):
+        lg.in_window(row, datetime(2026, 2, 17, 18, 0, 0), datetime(2026, 2, 17, 19, 0, 0))
+
+
+@pytest.mark.parametrize("request_text", ["-", "GET /a HTTP/1.1", "BREW /pot HTCPCP/1.0", "x y"])
+def test_a_combined_row_accepts_any_quoted_request_including_a_hyphen(request_text: str) -> None:
+    text = f'7 - 203.0.113.88 - kiosk [17/Feb/2026:18:47:06 +0000] "{request_text}" 400 0 "-" "-"'
+    row = lg.parse_row(text)
+    assert row.family == "web_log_combined" and row.number == 7
+    assert row.fields["request"] == request_text and row.fields["status"] == "400"
+    assert ("method" in row.fields) == request_text.startswith("GET")
+
+
+def test_a_bare_pattern_counts_the_byte_count_but_a_field_pattern_does_not() -> None:
+    rows = lg.parse_rows(
+        [
+            '[17/Feb/2026:18:47:06] "GET /a HTTP/1.1" 404 120',
+            '[17/Feb/2026:18:47:07] "GET /b HTTP/1.1" 200 404',
+            '[17/Feb/2026:18:47:08] "GET /c HTTP/1.1" 404 -',
+        ]
+    )
+    assert lg.count_matching(rows, "404") == 3
+    assert lg.count_matching(rows, lg.FieldEquals("status", "404")) == 2
+    assert lg.count_matching(rows, lg.parse_pattern("status=404")) == 2
+    assert lg.count_matching(rows, lg.parse_pattern("bytes=404")) == 1
+    assert lg.count_matching(rows, lg.status_pattern(404)) == 2
+    assert lg.count_status(rows, "404") == 2
+    assert lg.parse_pattern("status") == "status" and lg.parse_pattern("a=b") == "a=b"
+    with pytest.raises(lg.LogError):
+        lg.status_pattern("4040")
+
+
+def test_status_pattern_is_anchored_in_combined_rows_too() -> None:
+    rows = lg.parse_rows(
+        [
+            '1 - 192.0.2.1 - - [17/Feb/2026:18:47:06 +0000] "GET /x HTTP/2" 404 404 "-" "404"',
+            '2 - 192.0.2.1 - - [17/Feb/2026:18:47:07 +0000] "GET /404 HTTP/2" 200 404 "-" "a 404"',
+        ]
+    )
+    assert lg.count_matching(rows, "404") == 2
+    assert lg.count_status(rows, 404) == 1
+
+
+def test_syslog_rows_without_a_year_refuse_a_datetime_window() -> None:
+    line = "Feb 17 18:47:00 h sshd[1]: Failed password for root from 203.0.113.9 port 1 ssh2"
+    window = (datetime(2026, 2, 17, 18, 0), datetime(2026, 2, 17, 19, 0))
+    assumed = lg.parse_row(line)
+    assert assumed.year_assumed
+    with pytest.raises(lg.LogError, match="year"):
+        lg.in_window(assumed, *window)
+    with pytest.raises(lg.LogError, match="year"):
+        lg.count_matching([assumed], "Failed", window)
+    dated = lg.parse_row(line, year=2026)
+    assert not dated.year_assumed and lg.in_window(dated, *window)
+    other = (datetime(2025, 2, 17, 18, 0), datetime(2025, 2, 17, 19, 0))
+    assert not lg.in_window(dated, *other)  # a real year that differs is simply outside
+    assert lg.parse_rows([line], year=2026)[0].time.year == 2026
+
+
+def test_an_account_needs_an_auth_row_and_a_known_message_shape() -> None:
+    def who(line: str) -> str | None:
+        return lg.account(lg.parse_row(line))
+
+    assert who("Feb 17 18:47:00 h sshd[1]: waiting for connection from 203.0.113.9") is None
+    assert who("Feb 17 18:47:00 h cron[1]: Started job for backup") is None  # system_log
+    assert who("Feb 17 18:47:00 h sshd[1]: Failed password for root from 1.2.3.4 port 1") == "root"
+    assert (
+        who("Feb 17 18:47:00 h sshd[1]: Failed password for invalid user guest from 1.2.3.4")
+        == "guest"
+    )
+    assert (
+        who("Feb 17 18:47:00 h sshd[1]: Accepted publickey for kiosk from 1.2.3.4 port 1")
+        == "kiosk"
+    )
+    assert who("Feb 17 18:47:00 h sshd[1]: Invalid user oracle from 1.2.3.4 port 1") == "oracle"
+    assert who("Feb 17 18:47:00 h sshd[1]: Session ended for exhibit.") == "exhibit"
+    assert who("Feb 17 18:47:00 h sshd[1]: session opened for user svc by (uid=0)") == "svc"
+    assert (
+        who("Feb 17 18:47:00 h sshd[1]: pam_unix(sshd:auth): authentication failure; user=eve")
+        == "eve"
+    )
+    assert (
+        who("Feb 17 18:47:00 h sudo[1]: alice : TTY=pts/0 ; USER=root ; COMMAND=/bin/ls") == "alice"
+    )
+    combined = lg.parse_row(COMBINED.format(zone="+0000"))
+    assert lg.account(combined) == "kiosk"
+
+
+def test_log_addresses_are_normalised_and_bad_ones_rejected() -> None:
+    firewall = (
+        "Feb 17 18:47:06 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC={src} DST=192.0.2.90 "
+        "PROTO=UDP PORT={port}"
+    )
+    row = lg.parse_row(firewall.format(src="2001:DB8:0:0::1", port=5353))
+    assert row.fields["source"] == "2001:db8::1"
+    for src in ("203.0.113.032", "999.1.1.1", "not-an-address"):
+        with pytest.raises(lg.LogError, match="SRC"):
+            lg.parse_row(firewall.format(src=src, port=5353))
+    assert lg.parse_row(firewall.format(src="192.0.2.1", port=65535)).fields["port"] == "65535"
+    with pytest.raises(lg.LogError, match="65535"):
+        lg.parse_row(firewall.format(src="192.0.2.1", port=65536))
+    with pytest.raises(lg.LogError, match="ARP"):
+        lg.parse_row("2026-02-16 18:47:06 ARP Reply: 192.0.2.055 is-at 02:b1:52:0a:13:49")
+    with pytest.raises(lg.LogError, match="client"):
+        lg.parse_row(COMBINED.replace("203.0.113.88", "203.0.113.088").format(zone="+0000"))
+    with pytest.raises(lg.LogError, match="source address"):
+        lg.source_address(
+            lg.parse_row(
+                "Feb 17 18:47:00 h sshd[1]: Failed password for root from 203.0.113.032 port 1"
+            )
+        )
+    with pytest.raises(lg.LogError):
+        lg.parse_row("Feb 30 18:47:00 h sshd[1]: Failed password for root from 1.2.3.4 port 1")
+
+
+# ---------------------------------------------------------------------------
+# review fixes: chmod follows the system chmod
+# ---------------------------------------------------------------------------
+
+
+def test_no_who_equals_is_limited_by_the_umask() -> None:
+    assert perm.chmod(perm.Mode(0o666), "=rw").octal == "644"
+    assert perm.chmod(perm.Mode(0o777), "=rw").octal == "644"  # everything is cleared first
+    assert perm.chmod(perm.Mode(0o666), "=rw", umask=0).octal == "666"
+    assert perm.chmod(perm.Mode(0o600), "=rwx").octal == "755"
+    assert perm.chmod(perm.Mode(0o7777), "=").bits == 0
+
+
+def test_equals_on_other_or_all_clears_the_sticky_bit() -> None:
+    assert perm.chmod(perm.Mode(0o1777), "o=r").bits == 0o774
+    assert perm.chmod(perm.Mode(0o1777), "o=rx").bits == 0o775
+    assert perm.chmod(perm.Mode(0o7777), "a=r").bits == 0o444
+    assert perm.chmod(perm.Mode(0o7777), "u=r").bits == 0o3477  # setuid goes, setgid stays
+    assert perm.chmod(perm.Mode(0o7777), "g=r").bits == 0o5747  # setgid goes
+    assert (
+        perm.chmod(perm.Mode(0o1777), "o+r").bits == 0o1777
+        and perm.chmod(perm.Mode(0o1777), "o-x").bits == 0o1776
+    )  # + and - leave the sticky bit alone
+
+
+def test_numeric_modes_on_a_directory_keep_setuid_and_setgid_unless_named() -> None:
+    assert perm.chmod(perm.Mode(0o2755), "755", is_dir=True).bits == 0o2755
+    assert perm.chmod(perm.Mode(0o2755), "755").bits == 0o755  # a file loses them
+    assert perm.chmod(perm.Mode(0o2755), "00755", is_dir=True).bits == 0o755
+    assert perm.chmod(perm.Mode(0o755), "2750", is_dir=True).bits == 0o2750
+    assert perm.chmod(perm.Mode(0o4755), "g+w", is_dir=True).bits == 0o4775
+
+
+@pytest.mark.parametrize("bad", ["", "u+ur", "u+r,", ",u+r", "u", "a+rwq", "8", "17777", "u+r u"])
+def test_chmod_rejects_what_gnu_chmod_rejects(bad: str) -> None:
+    with pytest.raises(perm.ChmodError):
+        perm.chmod(perm.Mode(0o644), bad)
+
+
+def _gnu_chmod() -> str | None:
+    path = shutil.which("chmod")
+    if path is None:
+        return None
+    version = subprocess.run([path, "--version"], capture_output=True, text=True, check=False)
+    return path if "GNU coreutils" in version.stdout else None
+
+
+def _a_chmod(start: int, change: str) -> int:
+    """The explicit-who `chmod` of the other candidate, as a second oracle: octal modes and
+    comma-separated `[ugoa]+[-+=][rwx]*` clauses on a regular file."""
+    who_shift = {"u": 6, "g": 3, "o": 0}
+    bits = {"r": 4, "w": 2, "x": 1}
+    mode = start
+    if re.fullmatch(r"[0-7]{3,4}", change):
+        return int(change, 8)
+    for clause in change.split(","):
+        who, operator, permissions = re.fullmatch(r"([ugoa]+)([+=-])([rwx]*)", clause).groups()  # type: ignore[union-attr]
+        for target in who_shift if "a" in who else dict.fromkeys(who):
+            shift = who_shift[target]
+            mask = sum(bits[char] for char in set(permissions)) << shift
+            if operator == "=":
+                mode &= ~((7 << shift) | (1 << (9 + shift // 3)))
+            if operator == "-":
+                mode &= ~mask
+            else:
+                mode |= mask
+    return mode
+
+
+def _random_spec(rng: random.Random) -> str:
+    if rng.random() < 0.15:
+        return "".join(rng.choice("01234567") for _ in range(rng.choice([1, 2, 3, 3, 4, 4, 5])))
+    clauses = []
+    for _ in range(rng.randint(1, 3)):
+        who = "".join(rng.choice("ugoa") for _ in range(rng.choice([0, 0, 1, 1, 2, 3])))
+        steps = ""
+        for _ in range(rng.randint(1, 3)):
+            if rng.random() < 0.2:
+                permissions = rng.choice("ugo")
+            else:
+                permissions = "".join(
+                    rng.choice("rwxXst") for _ in range(rng.choice([0, 1, 1, 2, 3]))
+                )
+            steps += rng.choice("+-=") + permissions
+        clauses.append(who + steps)
+    spec = ",".join(clauses)
+    return spec if not spec.startswith("-") else "a" + spec  # `-w` alone would be an option
+
+
+@pytest.mark.skipif(_gnu_chmod() is None, reason="needs GNU coreutils chmod")
+def test_chmod_matches_the_system_chmod_on_random_modes(tmp_path: Path) -> None:
+    """3500 random start modes and mode arguments (numeric and symbolic, s and t included, files
+    and directories, umask 022), run through the system `chmod` on a real file or directory."""
+    chmod_path = _gnu_chmod()
+    assert chmod_path is not None
+    target_file, target_dir = tmp_path / "file", tmp_path / "dir"
+    target_file.write_text("x")
+    target_dir.mkdir()
+    rng = random.Random(20260217)
+    starts = [0o0, 0o777, 0o666, 0o644, 0o1777, 0o7777, 0o2755, 0o4755]
+    cases = oracle_cases = special = 0
+    old = os.umask(0o022)
+    try:
+        while cases < 3500:
+            spec = _random_spec(rng)
+            is_dir = rng.random() < 0.4
+            target = target_dir if is_dir else target_file
+            os.chmod(target, rng.choice(starts + [rng.randrange(0o10000)]))
+            start = os.stat(target).st_mode & 0o7777  # what the kernel kept (it may drop setgid)
+            outcome = subprocess.run([chmod_path, spec, str(target)], capture_output=True)
+            expected = os.stat(target).st_mode & 0o7777
+            try:
+                got: int | None = perm.chmod(perm.Mode(start), spec, is_dir=is_dir).bits
+            except perm.ChmodError:
+                got = None
+            assert (outcome.returncode == 0) == (got is not None), (spec, oct(start), is_dir)
+            if got is not None:
+                assert got == expected, (spec, oct(start), is_dir, oct(got), oct(expected))
+                special += bool(expected & 0o7000 or start & 0o7000)
+                explicit = re.fullmatch(
+                    r"(?:[ugoa]+[-+=][rwx]*)(?:,[ugoa]+[-+=][rwx]*)*|[0-7]{3,4}", spec
+                )
+                if explicit and not is_dir:
+                    assert _a_chmod(start, spec) == expected, (spec, oct(start))
+                    oracle_cases += 1
+            cases += 1
+    finally:
+        os.umask(old)
+    assert special > 300 and oracle_cases > 200  # the special bits and the second oracle were hit

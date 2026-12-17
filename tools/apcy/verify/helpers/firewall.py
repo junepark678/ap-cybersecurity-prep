@@ -16,6 +16,27 @@ class FirewallError(ValueError):
 ANY_DIRECTION = "any"
 DIRECTIONS = ("inbound", "outbound")
 ACTIONS = ("allow", "deny")
+PROTOCOLS = ("TCP", "UDP", "ICMP")
+WILDCARDS = ("ALL", "ANY", "*")  # every spelling of "all" a rule table may use
+MAX_PORT = 65535
+
+
+def rule_protocol(text: str) -> str:
+    """The protocol of a rule: TCP, UDP, ICMP, or ALL (also written ANY or `*`)."""
+    word = text.strip().upper()
+    if word in WILDCARDS:
+        return "ALL"
+    if word not in PROTOCOLS:
+        raise FirewallError(f"protocol must be TCP, UDP, ICMP or ALL, got {text!r}")
+    return word
+
+
+def packet_protocol(text: str) -> str:
+    """The protocol of a packet: one of TCP, UDP or ICMP (a packet is never `ALL`)."""
+    word = text.strip().upper()
+    if word not in PROTOCOLS:
+        raise FirewallError(f"packet protocol must be TCP, UDP or ICMP, got {text!r}")
+    return word
 
 
 @dataclass(frozen=True)
@@ -29,14 +50,14 @@ class PortSpec:
     @classmethod
     def parse(cls, text: str) -> PortSpec:
         raw = text.strip()
-        if raw.upper() == "ALL":
-            return cls(0, 65535, True)
+        if raw.upper() in WILDCARDS:
+            return cls(0, MAX_PORT, True)
         match = re.fullmatch(r"(\d+)(?:\s*[-–]\s*(\d+))?", raw)
         if not match:
             raise FirewallError(f"not a port or port range: {text!r}")
         low = int(match[1])
         high = int(match[2]) if match[2] else low
-        if low > high or high > 65535:
+        if low > high or high > MAX_PORT:
             raise FirewallError(f"invalid port range: {text!r}")
         return cls(low, high)
 
@@ -63,6 +84,18 @@ class Packet:
     destination: Address | None = None
 
 
+def _packet_port(port: int | str | None) -> int | None:
+    if port is None:
+        return None
+    try:
+        number = int(port)
+    except (TypeError, ValueError):
+        raise FirewallError(f"packet port must be a number, got {port!r}") from None
+    if not 0 <= number <= MAX_PORT:
+        raise FirewallError(f"packet port must be 0-{MAX_PORT}, got {number}")
+    return number
+
+
 def make_packet(
     direction: str,
     protocol: str,
@@ -73,10 +106,10 @@ def make_packet(
     word = direction.strip().lower()
     if word not in DIRECTIONS:
         raise FirewallError(f"direction must be Inbound or Outbound, got {direction!r}")
-    number = int(port) if port is not None else None
+    number = _packet_port(port)
     return Packet(
         word,
-        protocol.strip().upper(),
+        packet_protocol(protocol),
         number,
         parse_address(source),
         parse_address(destination) if destination else None,
@@ -135,7 +168,7 @@ def make_rule(
     if verb not in ACTIONS:
         raise FirewallError(f"action must be Allow or Deny, got {action!r}")
     way = direction.strip().lower()
-    if way == "all":
+    if way in ("all", "any", "both", "*"):
         way = ANY_DIRECTION
     if way not in (*DIRECTIONS, ANY_DIRECTION):
         raise FirewallError(f"direction must be Inbound or Outbound, got {direction!r}")
@@ -143,7 +176,7 @@ def make_rule(
         int(number),
         verb,
         way,
-        protocol.strip().upper(),
+        rule_protocol(protocol),
         PortSpec.parse(str(port)),
         AddressSpec.parse(source),
         AddressSpec.parse(destination),
@@ -208,22 +241,37 @@ _COLUMN_ALIASES = {
 _REQUIRED = ("rule", "action", "direction", "protocol", "port", "source")
 
 
+def column_index(columns: Sequence[str]) -> dict[str, int]:
+    """Canonical column name -> position, for the columns of a rule table that are recognised."""
+    index: dict[str, int] = {}
+    for position, name in enumerate(columns):
+        canonical = _COLUMN_ALIASES.get(name.strip().lower())
+        if canonical and canonical not in index:
+            index[canonical] = position
+    return index
+
+
+def is_rule_header(columns: Sequence[str]) -> bool:
+    """Does this header read as a rule table (every required column present)?"""
+    return all(name in column_index(columns) for name in _REQUIRED)
+
+
 def parse_rule_table(columns: Sequence[str], rows: Sequence[Sequence[str]]) -> list[Rule]:
     """Rules from a table with a header row. Column order is free; the names are not.
 
     Needs rule, action, direction, protocol, port and source columns; destination is optional.
     Rule numbers must strictly increase, so the printed order is unambiguous.
     """
-    index: dict[str, int] = {}
-    for position, name in enumerate(columns):
-        canonical = _COLUMN_ALIASES.get(name.strip().lower())
-        if canonical and canonical not in index:
-            index[canonical] = position
+    index = column_index(columns)
     missing = [name for name in _REQUIRED if name not in index]
     if missing:
         raise FirewallError(f"rule table lacks column(s): {', '.join(missing)}")
     rules = []
-    for row in rows:
+    for number, row in enumerate(rows, 1):
+        if len(row) < len(columns):
+            raise FirewallError(
+                f"rule table row {number} has {len(row)} cell(s) but the header has {len(columns)}"
+            )
         cells = {name: row[position].strip() for name, position in index.items()}
         rules.append(
             make_rule(
@@ -243,7 +291,8 @@ def parse_rule_table(columns: Sequence[str], rows: Sequence[Sequence[str]]) -> l
 
 
 _RULE_LINE = re.compile(
-    r"^\s*(\d+)\s+(allow|deny)\s+(inbound|outbound)\s+(\S+)\s+(\d+(?:-\d+)?|ALL)\s+(.+?)\s*$",
+    r"^\s*(\d+)\s+(allow|deny)\s+(inbound|outbound|any|all|both|\*)\s+(\S+)\s+"
+    r"(\d+(?:-\d+)?|ALL|ANY|\*)\s+(.+?)\s*$",
     re.IGNORECASE,
 )
 

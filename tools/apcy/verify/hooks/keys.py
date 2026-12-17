@@ -9,52 +9,87 @@ from apcy.verify.items import ParsedItem
 from apcy.verify.registry import hook
 
 _FLOW = re.compile(
-    r"\b([A-Z][a-z]+)\s+(?:sends|transmits|writes|signs)\b.*?\bto\s+([A-Z][a-z]+)\b", re.DOTALL
+    r"\b([A-Z][a-z]+)\s+(?:sends|transmits|writes|signs|encrypts|mails|emails)\b.*?"
+    r"\bto\s+([A-Z][a-z]+)\b",
+    re.DOTALL,
 )
-_OPERATION = re.compile(
-    r"\b(?:which key|what key)\b.*?\b(encrypts?|decrypts?|signs?|verif(?:y|ies))\b",
-    re.IGNORECASE | re.DOTALL,
+_QUESTION = re.compile(r"\b(?:which|what) key\b[^?]*\??", re.IGNORECASE)
+_OPERATION = re.compile(r"\b(encrypt|decrypt|sign|verif)(?:s|ed|ing|y|ies)?\b", re.IGNORECASE)
+_SYMMETRIC = re.compile(
+    r"\bsymmetric\b|\bshared[- ](?:secret[- ])?key\b|\bsecret[- ]key\b", re.IGNORECASE
 )
+_ASYMMETRIC = re.compile(
+    r"\basymmetric\b|\b(?:public|private)[- ]key\b|\bkey pair\b|\bpublic/private\b",
+    re.IGNORECASE,
+)
+_SIGNING = re.compile(r"\bsign(?:s|ed|ing|ature|atures)?\b", re.IGNORECASE)
+_SECRECY = re.compile(
+    r"\bconfidential(?:ity)?\b|\bsecrecy\b|\bprivacy\b|\bencrypt(?:s|ed|ing|ion)?\b",
+    re.IGNORECASE,
+)
+_FAMILY = {"encrypt": "confidentiality", "decrypt": "confidentiality"}
 
 
-def _operation(text: str) -> str:
-    found = _OPERATION.search(text)
+def _operation(text: str) -> tuple[str, str, str]:
+    """The operation the question asks about, the question clause and the rest of the stem."""
+    found = _QUESTION.search(text)
     if not found:
         raise ky.KeyFlowError("the stem must ask `Which key encrypts/decrypts/signs/verifies ...`")
-    word = found.group(1).lower()
-    return {
-        "encrypts": "encrypt",
-        "decrypts": "decrypt",
-        "signs": "sign",
-        "verifies": "verify",
-    }.get(word, word.removesuffix("s"))
+    clause = found.group(0)
+    setup = text[: found.start()] + " " + text[found.end() :]
+    words = [word.lower() for word in _OPERATION.findall(clause)]
+    if not words:
+        raise ky.KeyFlowError("the stem must ask `Which key encrypts/decrypts/signs/verifies ...`")
+    if len({_FAMILY.get(word, "signature") for word in words}) > 1:
+        raise ky.KeyFlowError(
+            f"ambiguous question {clause!r}: it mixes encryption and signing; ask for one operation"
+        )
+    return {"verif": "verify"}.get(words[0], words[0]), clause, setup
 
 
 @hook("keys.which-key")
 def which_key(item: ParsedItem) -> list[bool]:
     """The stem describes the flow and asks `Which key encrypts/decrypts/signs/verifies ...?`.
 
-    Symmetric flow: the stem says `symmetric` (and not `asymmetric`); the satisfying option is the
-    shared secret key. Asymmetric flow: the stem says `<Sender> sends ... to <Receiver>` and either
-    mentions a signature (then the key is the sender's) or not (then the key is the receiver's).
-    Each option names a key as `Bob's public key`, `Alice's private key` or `the shared secret
-    key`.
+    The purpose comes from the operation asked about: `sign` and `verify` are about a signature
+    (the sender's key pair), `encrypt` and `decrypt` are about confidentiality (the receiver's key
+    pair). A stem may mention both (`Alice signs and encrypts ...`); the operation decides. A
+    question that mixes the two (`which key decrypts the signature`), or that asks `encrypt` or
+    `decrypt` of a flow that only signs, is ambiguous and is a finding.
+
+    Symmetric flow: the stem says `symmetric` and uses no public/private/asymmetric wording; the
+    satisfying option is the shared secret key. Wording of both kinds (a hybrid session-key
+    stem) is a finding. Asymmetric flow: the stem says `<Sender> sends ... to <Receiver>`. Each
+    option names a key as `Bob's public key`, `Alice's private key` or `the shared secret key`.
     """
     text = item.stem_text
-    operation = _operation(text)
-    if re.search(r"\bsymmetric\b", text, re.IGNORECASE) and not re.search(
-        r"asymmetric", text, re.IGNORECASE
-    ):
+    operation, clause, setup = _operation(text)
+    symmetric, asymmetric = _SYMMETRIC.search(text), _ASYMMETRIC.search(text)
+    if symmetric and asymmetric:
+        raise ky.KeyFlowError(
+            f"the stem mixes symmetric wording ({symmetric.group(0)!r}) with public/private-key "
+            f"wording ({asymmetric.group(0)!r}); ask about one kind of key"
+        )
+    if symmetric:
         expected = ky.symmetric_key(operation)
     else:
         flow = _FLOW.search(text)
         if not flow:
             raise ky.KeyFlowError("the stem must say `<Sender> sends ... to <Receiver>`")
-        purpose = (
-            "signature"
-            if re.search(r"\bsign(?:ature|ed|s)?\b", text, re.IGNORECASE)
-            else "confidentiality"
-        )
+        if operation in ("sign", "verify"):
+            purpose = "signature"
+        else:
+            if _SIGNING.search(clause):
+                raise ky.KeyFlowError(
+                    f"ambiguous question {clause!r}: it asks to {operation} something signed; "
+                    "ask which key signs or verifies, or which key encrypts or decrypts the message"
+                )
+            if _SIGNING.search(setup) and not _SECRECY.search(setup):
+                raise ky.KeyFlowError(
+                    "ambiguous: the flow only signs, yet the question asks which key "
+                    f"{operation}s; ask which key signs or verifies"
+                )
+            purpose = "confidentiality"
         expected = ky.asymmetric_key(purpose, operation, flow.group(1), flow.group(2))
     return [ky.parse_key_ref(option.text) == expected for option in item.options]
 
