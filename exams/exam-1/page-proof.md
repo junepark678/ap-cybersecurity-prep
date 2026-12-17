@@ -1,0 +1,39 @@
+# Practice Exam 1 print proof
+
+Pilot inspection at 150 dpi. The final render used 90623d5. All seven A4
+documents passed both render checks. The two later changes to the draft gate
+and verification code leave the printed material unchanged. No item, option,
+source, scoring rule or key was edited during layout. No manual break was needed.
+
+| Document | Pages inspected | Checks |
+| --- | --- | --- |
+| Section I | 1–20 | All 60 stems and choice groups, 52 numbered log entries, four figures and five sets. Continuation headers match the preceding footers. |
+| Section II | 1–19 | Six sources, 14 prompts, part labels, writing space and row references. |
+| Answer sheet | 1 | Rows 1–60 and four choices in each row. |
+| Answer key | 1–2 | All 60 answers, skill and objective fields compared with the records. |
+| Explanations | 1–15 | Every answer and its explanation, including page boundaries and technical terms. |
+| Scoring guidelines | 1–7 | All 14 criteria and 63 evidence references checked against the written question. |
+| Score worksheet | 1 | Formula, worked examples and available writing space. |
+
+## Layout changes
+
+The first proof showed small figure labels and hard breaks within evidence.
+The revised renderer preserves proportions with a 70 mm figure height limit.
+It moves complete log fields to continuation lines and keeps long digests together.
+Section I pages 1, 6–10, 16–18 and 20 and Section II pages 1, 4 and 5 were
+inspected again. The other 52 page images were byte-identical.
+
+A final adjustment to 88 monospaced characters changed Section I pages 1, 8
+and 18 and Section II pages 1 and 5. Reinspection confirmed the eight failure
+counts on I 8 each stay on their own record line. Row numbers, arrows, filenames
+and addresses remain legible. Physical prints and student timing remain untested.
+
+## Answer cues
+
+The duplicate report flagged the word “authority” in Q16 and Q56. The first
+question concerns a caller's influence. The second uses purchasing authority
+in an alternative. Neither supplies the other's decision. The written response
+comparison found no direct answer in the 60 multiple-choice records.
+
+The cross-exam review is still open. Repeat these checks on any revised pages
+and refresh the record hashes before submitting the pilot to council.
