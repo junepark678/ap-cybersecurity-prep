@@ -100,6 +100,7 @@ describe('figure URLs', () => {
     ['fx-full', 'figures/x.SVG'], ['fx-full', 'figures/x.png'], ['fx-full', 'javascript:alert(1)'], ['fx-full', 'https://example.invalid/x.svg'],
     ['fx-full', '//example.invalid/figures/x.svg'], ['fx-full', 'data:image/svg+xml,<svg/>'], ['fx-full', 'figures/.x.svg'],
     ['../x', 'figures/x.svg'], ['FX', 'figures/x.svg'], ['', 'figures/x.svg'], ['a/b', 'figures/x.svg'],
+    ['fx--full', 'figures/x.svg'], ['fx-full-', 'figures/x.svg'], ['x'.repeat(41), 'figures/x.svg'],
   ])('refuse exam %j with src %j', (exam, src) => {
     expect(figureUrl(exam, src)).toBeNull();
   });

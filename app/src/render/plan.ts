@@ -142,7 +142,7 @@ export function planRuns(plan: readonly PlannedBlock[]): Run[] {
 export const planText = (plan: readonly PlannedBlock[]): string => planRuns(plan).map((run) => run.text).join('');
 
 /** Exam ids and figure paths as the schemas allow them; anything else is never turned into a URL. */
-const EXAM_ID = /^[a-z0-9][a-z0-9-]*$/;
+const EXAM_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const FIGURE_SRC = /^figures\/[a-z0-9][a-z0-9._-]*\.svg$/;
 
 /**
@@ -151,5 +151,5 @@ const FIGURE_SRC = /^figures\/[a-z0-9][a-z0-9._-]*\.svg$/;
  * for an exam id or path the schemas would refuse, and the figure is then shown by its alternative text only.
  */
 export function figureUrl(exam: string, src: string): string | null {
-  return EXAM_ID.test(exam) && FIGURE_SRC.test(src) ? `exams/${exam}/${src}` : null;
+  return exam.length <= 40 && EXAM_ID.test(exam) && FIGURE_SRC.test(src) ? `exams/${exam}/${src}` : null;
 }

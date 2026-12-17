@@ -138,7 +138,7 @@
   .Message { border: 1px solid var(--colour-rule); }
   .Message__headers {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(42%) minmax(0, 1fr);
     gap: 2px 10px;
     padding: var(--block-pad);
     border-bottom: 1px solid var(--colour-rule);
@@ -147,6 +147,7 @@
     line-height: 20px;
   }
   .Message__header { display: contents; }
+  .Message__name, .Message__value { min-width: 0; overflow-wrap: anywhere; }
   .Message__name { font-weight: var(--weight-bold); }
   .Message__name::after { content: ":"; }
   .Message__body { padding: var(--block-pad); }

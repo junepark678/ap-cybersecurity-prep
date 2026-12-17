@@ -21,6 +21,8 @@ type Width = 'column' | 'half' | 'narrow';
 type Content = 'fx-full' | 'fx-mini' | 'hostile';
 const FULL: Viewport = { width: 1920, height: 1080 };
 const LAPTOP: Viewport = { width: 1280, height: 800 };
+const SHELL: Viewport = { width: 1909, height: 951 };
+test.use({ deviceScaleFactor: 1 });
 
 const packageOf = (id: string) => JSON.parse(readFileSync(join(repoRoot, 'exams', 'fixtures', id, 'package.json'), 'utf8'));
 function expectedScopes(content: Content) {
@@ -37,6 +39,7 @@ const clientWidth = (page: Page) => page.evaluate(() => document.documentElement
 
 async function openBlocks(page: Page, appUrl: string, { viewport = FULL, content = 'fx-full', width = 'column' }: { viewport?: Viewport; content?: Content; width?: Width } = {}) {
   await page.setViewportSize(viewport);
+  expect(await page.evaluate(() => window.devicePixelRatio)).toBe(1);
   await page.goto(new URL('gallery-blocks.html', appUrl).href);
   await expect(page.getByRole('heading', { level: 1, name: blockGalleryText.title })).toBeVisible();
   await page.locator(`#content-toggle [data-value="${content}"]`).click();
@@ -295,7 +298,18 @@ test.describe('content blocks', () => {
     });
   }
 
-  for (const viewport of REQUIRED_VIEWPORTS) {
+  test('message names wrap without squeezing out their values', async ({ page, appUrl }) => {
+    await openBlocks(page, appUrl, { content: 'hostile', width: 'narrow', viewport: { width: 960, height: 540 } });
+    const headers = scope(page, 'hostile--5').locator('.Message__headers');
+    for (const longName of [false, true]) {
+      if (longName) await headers.locator('dt').evaluate(node => { node.textContent = 'X'.repeat(150); });
+      expect(await headers.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+      expect(await headers.locator('dd').evaluate(node => node.clientWidth > 0 && node.scrollWidth <= node.clientWidth)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(960);
+    }
+  });
+
+  for (const viewport of [SHELL, ...REQUIRED_VIEWPORTS]) {
     test(`type roles and sizes match the specs at ${viewport.width}×${viewport.height}`, { tag: ['@UI-TYPE-02', '@UI-TYPE-03', '@UI-TYPE-04', '@UI-TYPE-05', '@UI-TYPE-09', '@UI-QCOL-05', '@UI-DIR-03', '@DEC-05', '@DEC-06', '@DEC-41', '@UI-FRAME-02'] }, async ({ page, appUrl, shot }) => {
       await openBlocks(page, appUrl, { viewport });
       const stem = scope(page, 'fx-full--q35-stem').locator('p.Blocks__paragraph').first();
