@@ -9,6 +9,7 @@ raises an error and never reports an exam as cleared.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import re
@@ -58,7 +59,8 @@ class Build:
     exam: str
     exam_hash: str
     items: dict[str, str]  # item id (and FRQ_ID last) -> current content hash
-    pages: dict[tuple[str, int], str] | None  # None when pdf/pages.json is absent
+    pages: dict[tuple[str, int], str] | None  # only inventories for this build
+    render_error: str | None = None  # status can still report item coverage after recompilation
 
 
 # -- reading ------------------------------------------------------------------------------------
@@ -120,6 +122,34 @@ def _load_pages(path: Path) -> dict[tuple[str, int], str]:
     return pages
 
 
+def _render_matches(directory: Path, exam: str, digest: str, numbers: list[int]) -> bool:
+    """The renderer writes an independent copy of the canonical key, including the exam hash."""
+    compiled = directory / "key.csv"
+    rendered = directory / "pdf" / "key.csv"
+    if (
+        not compiled.is_file()
+        or not rendered.is_file()
+        or rendered.is_symlink()
+        or rendered.samefile(compiled)
+    ):
+        return False
+    data = rendered.read_bytes()
+    if data != compiled.read_bytes():
+        return False
+    # Even matching copies could both predate hashes.json in a partially restored build.
+    try:
+        rows = csv.reader(data.decode("utf-8").splitlines(), strict=True)
+        if next(rows, None) != ["exam", "exam_hash", "question", "key"]:
+            return False
+        for number in numbers:
+            row = next(rows, [])
+            if len(row) != 4 or row[:3] != [exam, digest, str(number)]:
+                return False
+        return next(rows, None) is None
+    except (UnicodeError, csv.Error):
+        return False
+
+
 def _source_dir(root: Path, exam: str) -> Path | None:
     for candidate in (root / "exams" / exam, root / "exams" / "fixtures" / exam):
         if (candidate / "manifest.yaml").is_file():
@@ -173,7 +203,8 @@ def load_build(root: Path, exam: str) -> Build:
             ids.add(row["id"])
     if problems:
         raise CouncilError(f"{path}: " + "; ".join(problems))
-    ordered = [by_number[number] for number in sorted(by_number)]
+    numbers = sorted(by_number)
+    ordered = [by_number[number] for number in numbers]
     if (
         pkg.exam_hash(
             [digest for _, digest in ordered], document["frq_hash"], document["manifest_hash"]
@@ -186,12 +217,21 @@ def load_build(root: Path, exam: str) -> Build:
     source = _source_dir(root, exam)
     if source is not None and _source_hashes(source) != document:
         raise CouncilError(f"{path} is stale relative to {source}; run `apcy compile` again")
-    pages_path = directory / "pdf" / "pages.json"
+    pdf = directory / "pdf"
+    pages_path = pdf / "pages.json"
+    pages = None
+    render_error = None
+    if pages_path.is_file() or any((pdf / name).is_file() for name in PAGE_DOCUMENTS):
+        if not _render_matches(directory, exam, document["exam_hash"], numbers):
+            render_error = f"{pdf}: stale or missing render key.csv. Run `apcy render` again."
+        elif pages_path.is_file():
+            pages = _load_pages(pages_path)
     return Build(
         exam=exam,
         exam_hash=document["exam_hash"],
         items={**dict(ordered), FRQ_ID: document["frq_hash"]},
-        pages=_load_pages(pages_path) if pages_path.is_file() else None,
+        pages=pages,
+        render_error=render_error,
     )
 
 
@@ -234,6 +274,7 @@ def _round_errors(
     owner: dict[str, str] = {}  # finding id -> the stage that first recorded it
     carried: dict[str, dict[str, str]] = {}  # stage -> finding id -> status in its latest round
     approved: dict[str, Any] = {}  # only the latest round of each stage can authorize another
+    scope = "five exam hashes" if batch else "exam hash and page inventory"
     for index, round_ in enumerate(rounds):
         where = f"rounds[{index}]"
         stage = round_["stage"]
@@ -253,14 +294,20 @@ def _round_errors(
         else:
             values = [scores.get(name) for name in CRITERIA]
             expected = None if None in values else min(values)
-            if scores.get("overall") is not None and scores["overall"] != expected:
-                errors.append(f"{where}: overall must equal the minimum or be unset if incomplete")
-            key = round_["exam_hash"]
+            if scores.get("overall") != expected:
+                errors.append(
+                    f"{where}: overall must equal the minimum of all nine scores "
+                    "and must be unset while any score is unset"
+                )
             ids = [row["id"] for row in round_["covered_items"]]
             if len(set(ids)) != len(ids):
                 errors.append(f"{where}: an item is covered twice in one round")
+            pages = None
             if "pages" in round_:
-                errors += [f"{where}: {message}" for message in _page_rows(round_["pages"])[1]]
+                pages, page_errors = _page_rows(round_["pages"])
+                errors += [f"{where}: {message}" for message in page_errors]
+            # A new presentation needs its own ordered approvals, even at the same exam hash.
+            key = (round_["exam_hash"], pages)
         if round_["date"] < previous_date:
             errors.append(f"{where}: dated {round_['date']}, before the previous round")
         previous_date = round_["date"]
@@ -268,7 +315,7 @@ def _round_errors(
             if approved.get(prior) != key:
                 errors.append(
                     f"{where}: stage {stage} needs an earlier {prior} round of the same "
-                    "content with every score 100 and no open or disputed finding"
+                    f"{scope} with every score 100 and no open or disputed finding"
                 )
         finding_ids = [finding["id"] for finding in round_["findings"]]
         if len(set(finding_ids)) != len(finding_ids):
@@ -414,12 +461,8 @@ def _stage_state(
     scores = latest["scores"] if latest else {}
     due = latest is None or latest["exam_hash"] != build.exam_hash
     # A new render can change page text or pagination without changing the records.
-    pages_changed = (
-        latest is not None
-        and "pages" in latest
-        and build.pages is not None
-        and _page_rows(latest["pages"])[0] != build.pages
-    )
+    reviewed = _page_rows(latest["pages"])[0] if latest and "pages" in latest else None
+    pages_changed = build.render_error is not None or reviewed != build.pages
     criteria_due = list(WHOLE_EXAM_CRITERIA) if due else []
     if pages_changed and not due:
         criteria_due.append("8")
@@ -467,6 +510,7 @@ def status(root: Path, exam: str) -> dict[str, Any]:
     return {
         "exam": exam,
         "exam_hash": build.exam_hash,
+        **({"render_error": build.render_error} if build.render_error else {}),
         "cleared": all(state["satisfied"] for state in states.values()),
         "stages": public,
     }
@@ -492,6 +536,8 @@ def _page_scope(latest: dict[str, Any] | None, build: Build) -> dict[str, Any]:
 
 def next_stage(root: Path, exam: str) -> dict[str, Any]:
     build, states = evaluate(root, exam)
+    if build.render_error:
+        raise CouncilError(build.render_error)
     stage = next((name for name in STAGES if not states[name]["satisfied"]), None)
     if stage is None:
         return {"exam": exam, "stage": None, "scope": None, "cleared": True}
@@ -546,6 +592,11 @@ def bundle(root: Path, exam: str, stage: str, output: Path | None) -> Path:
     """Write the review bundle: booklets, a sealed folder and a blank solve table."""
     build = load_build(root, exam)
     pdfs = root / "build" / exam / "pdf"
+    if build.render_error:
+        raise CouncilError(build.render_error)
+    # The renderer removes this inventory before updating the key and publishes it last.
+    if build.pages is None:
+        raise CouncilError(f"{pdfs}: missing pages.json. Complete `apcy render` before bundling.")
     missing = [name for name in REQUIRED_PDFS if not _is_pdf(pdfs / f"{name}.pdf")]
     if missing:
         raise CouncilError(
@@ -580,8 +631,11 @@ def bundle(root: Path, exam: str, stage: str, output: Path | None) -> Path:
         )
     if target.exists() and not target.is_dir():
         raise CouncilError(f"{target}: not a directory")
-    if target.is_dir() and any(target.iterdir()) and not (target / BUNDLE_MARKER).is_file():
-        raise CouncilError(f"{target}: not an earlier review bundle; refusing to replace it")
+    if target.is_dir() and any(target.iterdir()):
+        raise CouncilError(
+            f"{target}: refusing to overwrite a nonempty directory. "
+            "Choose a new --output directory to preserve existing work."
+        )
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=f".{target.name}.", dir=target.parent))
     try:
@@ -606,8 +660,7 @@ def bundle(root: Path, exam: str, stage: str, output: Path | None) -> Path:
         )
         staging.chmod(0o755)
         (staging / "sealed").chmod(0o755)
-        if target.exists():
-            shutil.rmtree(target)
+        # A directory rename also refuses a destination populated while we were staging.
         os.replace(staging, target)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)

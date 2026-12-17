@@ -58,6 +58,8 @@ def write_pdfs(
     """Synthetic PDFs plus a pages.json in the #11 shape; `changed` pages get another hash."""
     directory = root / "build" / EXAM / "pdf"
     directory.mkdir(parents=True, exist_ok=True)
+    # The renderer writes its own copy before typesetting and publishes pages.json last.
+    shutil.copyfile(directory.parent / "key.csv", directory / "key.csv")
     for name, token in {**OPEN_TOKENS, **TOKENS}.items():
         (directory / f"{name}.pdf").write_bytes(b"%PDF-1.4\n% " + token + b"\n%%EOF\n")
     rows = [
@@ -222,6 +224,7 @@ def test_manifest_change_requires_whole_exam_review_without_new_solves(repo: Pat
     write_ledger(repo, approve_all(repo))
     edit_yaml(repo / "exams" / EXAM / "manifest.yaml", lambda record: record.update(title="New"))
     compile_build(repo)
+    write_pdfs(repo)
     scope = next_stage(repo, EXAM)["scope"]
     assert scope["items"] == []
     assert scope["criteria"] == ["5", "7", "8", "9", "overall"]
@@ -440,6 +443,20 @@ def test_overall_is_the_minimum_and_stays_unset_if_incomplete(repo: Path) -> Non
         row["scores"]["overall"] = 100
 
 
+@pytest.mark.parametrize("minimum", [0, 97, 100])
+def test_all_nine_scores_require_overall_even_when_the_minimum_is_zero(
+    repo: Path, minimum: int
+) -> None:
+    row = make_round(repo, "astra")
+    row["scores"]["9"] = minimum
+    del row["scores"]["overall"]
+    assert any("overall" in e for e in errors_of(repo, [row]))
+    row["scores"]["overall"] = None
+    assert any("overall" in e for e in errors_of(repo, [row]))
+    row["scores"]["overall"] = minimum
+    assert errors_of(repo, [row]) == []
+
+
 def test_approval_of_another_content_hash_does_not_open_the_next_stage(repo: Path) -> None:
     astra, opus, _ = approve_all(repo)
     astra["exam_hash"] = "0" * 64
@@ -450,6 +467,7 @@ def test_a_change_reopens_the_stages_in_order(repo: Path) -> None:
     write_ledger(repo, approve_all(repo))
     assert next_stage(repo, EXAM)["stage"] is None
     change_item(repo, 5)
+    write_pdfs(repo)
     state = next_stage(repo, EXAM)
     assert state["stage"] == "astra" and state["scope"]["items"] == [ITEM_Q05]
 
@@ -466,6 +484,7 @@ def test_rounds_are_chronological(repo: Path) -> None:
 def test_a_partial_round_for_changed_items_keeps_prior_unchanged_coverage(repo: Path) -> None:
     write_ledger(repo, approve_all(repo))
     change_item(repo, 5)
+    write_pdfs(repo)
     old = yaml.safe_load((repo / "reviews" / EXAM / "ledger.yaml").read_text())["rounds"]
     astra = make_round(repo, "astra", n=2, items=[ITEM_Q05])
     write_ledger(repo, [*old, astra])
@@ -486,6 +505,7 @@ def test_a_perfect_round_that_omits_a_changed_item_is_rejected(repo: Path) -> No
     write_ledger(repo, approve_all(repo))
     change_item(repo, 5)
     change_item(repo, 6)
+    write_pdfs(repo)
     old = yaml.safe_load((repo / "reviews" / EXAM / "ledger.yaml").read_text())["rounds"]
     astra = make_round(repo, "astra", n=2, items=[ITEM_Q05])  # q06 changed too
     write_ledger(repo, [*old, astra])
@@ -566,6 +586,82 @@ def test_a_stale_build_is_refused(repo: Path) -> None:
     for call in (status, next_stage):
         with pytest.raises(CouncilError, match="stale"):
             call(repo, EXAM)
+
+
+def test_recompiling_in_place_cannot_pair_old_pdfs_with_new_hashes(
+    repo: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    write_ledger(repo, approve_all(repo))
+    build = repo / "build" / EXAM
+    pdf = build / "pdf"
+    before = files_under(pdf)
+    change_item(repo, 5)
+    assert files_under(pdf) == before
+    assert (build / "key.csv").read_bytes() != before["key.csv"]
+    report = status(repo, EXAM)
+    assert not report["cleared"] and "stale" in report["render_error"]
+    for state in report["stages"].values():
+        assert state["missing_items"] == [ITEM_Q05]
+    out = tmp_path / "bundle"
+    capsys.readouterr()
+    for action in (["next", EXAM], ["bundle", EXAM, "--stage", "astra", "--output", str(out)]):
+        assert council.main([*action, "--root", str(repo)]) == 1
+        result = capsys.readouterr()
+        assert not result.out and "stale" in result.err and "apcy render" in result.err
+        assert not out.exists()
+
+    # A failed render can leave new key data alongside the previous PDFs.
+    (pdf / "pages.json").unlink()
+    shutil.copyfile(build / "key.csv", pdf / "key.csv")
+    assert next_stage(repo, EXAM)["scope"]["criterion_8"] == {"scope": "all", "pages": []}
+    with pytest.raises(CouncilError, match="pages.json"):
+        council.bundle(repo, EXAM, "astra", out)
+    assert not out.exists()
+
+    write_pdfs(repo, changed=frozenset({("section-i.pdf", 2)}))
+    assert next_stage(repo, EXAM)["scope"]["criterion_8"]["pages"] == [
+        {"document": "section-i.pdf", "page": 2}
+    ]
+    council.bundle(repo, EXAM, "astra", out)
+    assert json.loads((out / "bundle.json").read_text())["exam_hash"] == report["exam_hash"]
+
+
+@pytest.mark.parametrize("defect", ["missing", "symlink", "hardlink", "both stale"])
+def test_the_render_needs_independent_evidence_of_the_current_exam(repo: Path, defect: str) -> None:
+    write_ledger(repo, approve_all(repo))
+    compiled = repo / "build" / EXAM / "key.csv"
+    rendered = compiled.parent / "pdf" / "key.csv"
+    if defect == "both stale":
+        change_item(repo, 5)
+        shutil.copyfile(rendered, compiled)
+    else:
+        rendered.unlink()
+        if defect == "symlink":
+            rendered.symlink_to(compiled)
+        elif defect == "hardlink":
+            rendered.hardlink_to(compiled)
+    assert not status(repo, EXAM)["cleared"]
+    with pytest.raises(CouncilError, match="key.csv"):
+        next_stage(repo, EXAM)
+    with pytest.raises(CouncilError, match="key.csv"):
+        council.bundle(repo, EXAM, "astra", None)
+
+
+def test_next_without_any_render_uses_the_all_pages_fallback(repo: Path) -> None:
+    shutil.rmtree(repo / "build" / EXAM / "pdf")
+    assert next_stage(repo, EXAM)["scope"]["criterion_8"] == {"scope": "all", "pages": []}
+
+
+def test_an_interrupted_rerender_cannot_reuse_approval_of_the_previous_pages(repo: Path) -> None:
+    write_ledger(repo, approve_all(repo))
+    (repo / "build" / EXAM / "pdf" / "pages.json").unlink()
+    assert not status(repo, EXAM)["cleared"]
+    result = next_stage(repo, EXAM)
+    assert result["stage"] == "astra"
+    assert result["scope"]["criteria"] == ["8", "overall"]
+    assert result["scope"]["criterion_8"] == {"scope": "all", "pages": []}
+    with pytest.raises(CouncilError, match="pages.json"):
+        council.bundle(repo, EXAM, "astra", None)
 
 
 def test_a_ledger_for_another_exam_is_refused(repo: Path) -> None:
@@ -722,6 +818,39 @@ def test_a_changed_page_alone_reopens_presentation(repo: Path) -> None:
     assert scope["criterion_8"]["pages"] == [{"document": "section-ii.pdf", "page": 1}]
 
 
+def test_a_page_change_needs_new_approvals_in_stage_order(repo: Path) -> None:
+    old = approve_all(repo)
+    write_pdfs(repo, changed=frozenset({("section-i.pdf", 2)}))
+    astra, opus, fable = approve_all(repo, n=2)
+    assert astra["exam_hash"] == old[0]["exam_hash"]
+    assert any("opus needs an earlier astra" in e for e in errors_of(repo, [*old, opus]))
+    assert any("fable needs an earlier opus" in e for e in errors_of(repo, [*old, astra, fable]))
+    write_ledger(repo, [*old, fable, opus, astra])
+    assert council.main(["check", "--root", str(repo)]) == 1
+    for call in (status, next_stage):
+        with pytest.raises(CouncilError, match="fable needs an earlier"):
+            call(repo, EXAM)
+
+    # Row order has no effect on presentation identity.
+    opus["pages"].reverse()
+    write_ledger(repo, [*old, astra])
+    assert next_stage(repo, EXAM)["stage"] == "opus"
+    write_ledger(repo, [*old, astra, opus])
+    assert next_stage(repo, EXAM)["stage"] == "fable"
+    write_ledger(repo, [*old, astra, opus, fable])
+    assert status(repo, EXAM)["cleared"]
+
+
+def test_missing_inventory_cannot_stand_in_for_approval_of_new_pages(repo: Path) -> None:
+    old = approve_all(repo, pages=False)
+    assert not errors_of(repo, old)
+    write_ledger(repo, old)
+    scope = next_stage(repo, EXAM)["scope"]
+    assert scope["criteria"] == ["8", "overall"]
+    assert scope["criterion_8"]["scope"] == "all"
+    assert any("opus needs" in e for e in errors_of(repo, [*old, make_round(repo, "opus", n=2)]))
+
+
 def test_changed_pages_sort_by_document_and_numeric_page(repo: Path) -> None:
     write_pdfs(repo, pages={"section-i.pdf": 12, "section-ii.pdf": 3, "answer-sheet.pdf": 1})
     write_ledger(repo, approve_all(repo))
@@ -754,6 +883,7 @@ def test_either_pages_file_missing_means_all_pages(repo: Path) -> None:
     every = [{"document": r["document"], "page": r["page"]} for r in page_rows(repo)]
     write_ledger(repo, [make_round(repo, "astra", pages=False)])  # reviewed build has no pages
     change_item(repo, 5)
+    write_pdfs(repo)
     assert next_stage(repo, EXAM)["scope"]["criterion_8"] == {"scope": "all", "pages": every}
 
     write_ledger(repo, approve_all(repo))  # the reviewed build had pages ...
@@ -1040,18 +1170,54 @@ def test_optional_pdfs_are_left_out_when_absent(repo: Path, tmp_path: Path) -> N
     assert "sealed/score-worksheet.pdf" not in files_under(tmp_path / "out")
 
 
-def test_a_rebuilt_bundle_leaves_no_stale_file_behind(repo: Path, tmp_path: Path) -> None:
+def test_bundling_again_preserves_saved_solves_and_refuses_to_mix_files(repo: Path) -> None:
+    out = council.bundle(repo, EXAM, "astra", None)
+    table = out / "solve-table.yaml"
+    edit_yaml(table, lambda data: data["items"][0].update(answer="C", full_solve=True))
+    before = files_under(out)
+    with pytest.raises(CouncilError, match="--output"):
+        council.bundle(repo, EXAM, "astra", None)
+    assert files_under(out) == before
+
+    (out / "answer-key.pdf").write_bytes(b"%PDF-1.4\n" + TOKENS["answer-key"])
+    (out / "notes.txt").write_text("keep these notes")
+    before = files_under(out)
+    with pytest.raises(CouncilError, match="nonempty"):
+        council.bundle(repo, EXAM, "opus", out)
+    assert files_under(out) == before
+    fresh = council.bundle(repo, EXAM, "astra", out.with_name("astra-r2"))
+    assert "answer-key.pdf" not in files_under(fresh)
+    assert "notes.txt" not in files_under(fresh)
+    assert files_under(out) == before
+
+
+def test_bundle_marker_never_authorizes_removing_other_files(repo: Path, tmp_path: Path) -> None:
     out = tmp_path / "bundle"
-    council.bundle(repo, EXAM, "astra", out)
-    (out / "answer-key.pdf").write_bytes(b"%PDF-1.4\n" + TOKENS["answer-key"])  # a stale leak
-    (out / "notes.txt").write_text("stale")
-    (repo / "build" / EXAM / "pdf" / "answer-sheet.pdf").unlink()
-    council.bundle(repo, EXAM, "opus", out)
-    files = files_under(out)
-    assert "answer-key.pdf" not in files and "notes.txt" not in files
-    assert "answer-sheet.pdf" not in files  # the artifact that no longer exists is not kept
-    assert yaml.safe_load(files["solve-table.yaml"])["stage"] == "opus"
-    assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []  # no staging dirs
+    (out / "other").mkdir(parents=True)
+    (out / "bundle.json").touch()
+    (out / "other" / "notes.txt").write_text("mine")
+    before = files_under(out)
+    with pytest.raises(CouncilError, match="nonempty"):
+        council.bundle(repo, EXAM, "astra", out)
+    assert files_under(out) == before
+
+
+def test_files_added_during_bundle_staging_are_preserved(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    out = tmp_path / "bundle"
+    out.mkdir()
+    copyfile = shutil.copyfile
+
+    def copy_while_saving(source: Path, destination: Path) -> None:
+        (out / "notes.txt").write_text("saved during copy")
+        copyfile(source, destination)
+
+    monkeypatch.setattr(shutil, "copyfile", copy_while_saving)
+    with pytest.raises(OSError):
+        council.bundle(repo, EXAM, "astra", out)
+    assert files_under(out) == {"notes.txt": b"saved during copy"}
+    assert not list(tmp_path.glob(".bundle.*"))
 
 
 def test_a_failed_bundle_keeps_the_previous_one_untouched(repo: Path, tmp_path: Path) -> None:
@@ -1070,7 +1236,7 @@ def test_a_bundle_never_replaces_a_directory_that_is_not_a_bundle(
     out = tmp_path / "precious"
     out.mkdir()
     (out / "keep.txt").write_text("mine")
-    with pytest.raises(CouncilError, match="not an earlier review bundle"):
+    with pytest.raises(CouncilError, match="nonempty"):
         council.bundle(repo, EXAM, "astra", out)
     assert (out / "keep.txt").read_text() == "mine"
     file_target = tmp_path / "file"
