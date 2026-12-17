@@ -54,6 +54,8 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
 | `logs.time-origin` | four accepted sign-ins, normal hours and two usual addresses | the event outside normal hours that also came from an unexpected address |
 | `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
+| `logs.url-limit` | one inclusive URL limit and four requests with URL and reply lengths | the request whose URL exceeds the limit |
+| `logs.cookie-only` | four alerts and separate limits for the query, cookie and whole request | the alert whose cookie exceeds its limit while the query and total stay within theirs |
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
@@ -134,6 +136,26 @@ Recommend each printed cutoff once. Start with `Retain 72% to` for the current c
 | `use the full false alarm allowance.` | The row's false alerts equal the limit. |
 
 Write whole percentages from 0% through 100% and nonnegative counts in digits without leading zeros. The stem's limits and the reserve may also use words from zero through twelve. Exactly one row must meet both limits, independently of its reason. In the example, 22 true alerts and seven false alerts meet both limits at equality.
+
+### Request sizes
+
+Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with four uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each ID one row and one option, in any order. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.
+
+#### `logs.url-limit`
+
+Use a capitalized organization name and a caption like `Exhibit service lengths in bytes`, replacing “Exhibit” with one capitalized word.
+
+> Maple Gallery accepts URLs up to and including 1,200 bytes. The log gives the URL length and the size of the reply. Which request should an analyst flag as a possible buffer overflow attempt based on the length of the incoming data?
+
+Pair `May 10 08:31:02 gallery web: id=Z2 url=1199 reply=1201` with `The request labeled Z2`. Only the incoming URL length matters. A URL of 1,200 bytes is allowed and one of 1,201 bytes qualifies for investigation, regardless of the reply size.
+
+#### `logs.cookie-only`
+
+Caption the log `Large request alerts with sizes in bytes`. State all three conditions explicitly.
+
+> An analyst flags a possible buffer overflow attempt because the cookie exceeded its limit while the query and total stayed within theirs. The service allows up to 600 bytes for the query, 1,500 for the cookie and 3,000 for the whole request. Which alert supports the analyst’s specific claim?
+
+Pair `May 10 08:31:00 gallery web: id=N6 query=600 cookie=1501 total=3000` with `N6 with a 1,501-byte cookie and a 3,000-byte total`. The total must cover at least the query plus the cookie. Every option must quote both sizes from its own row, including distractors. Here the query and total meet their limits exactly and the cookie exceeds its limit by one byte. A cookie of exactly 1,500 bytes would fail the test.
 
 ### Physical access logs
 
