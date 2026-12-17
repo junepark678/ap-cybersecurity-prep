@@ -7,7 +7,7 @@
 | --- | --- | --- | --- |
 | Push to `main` or `cand/**` | Required | Advisory | Required |
 | PR changing `app/**` | Required | — | Only for `app/src-tauri/**` or a workflow change |
-| PR changing the desktop workflow alone | — | — | Required |
+| PR changing the desktop workflow or shared release render script alone | — | — | Required |
 | Manual run | — | — | Required |
 
 After ten consecutive successful Windows smoke jobs on `main`, remove the job's
@@ -31,12 +31,21 @@ per-package inventories and reports, launch evidence and `SHA256SUMS`. On failur
 only the evidence folder can be uploaded. Files ending in `-unverified.json`
 are diagnostic inspections after a failed inventory. They cannot qualify a package.
 
-Until #96 provides release exams, the release build registers an empty catalogue.
-The current UI renders the heading, a load error and the specific empty-list
-validation detail. The Linux and Windows checks require these lines, a registered
-empty catalogue, zero listed items, the correct origin and title. A missing script
-or a blank page fails. Update the release expectation and its tests with #96.
-The development smoke separately requires both fixtures.
+The Ubuntu preparation job and App CI share [the render step](../../../.github/render-release.sh).
+When the release decisions require page evidence, the desktop job passes only
+`pages.json` and `key.csv` for those forms to the three runners. Each runner
+installs the locked compiler. Verification recompiles the release, checks every
+catalogue entry in [manifest order](../../../exams/released.yaml) and compares
+both scripts and the referenced figures with the compiled packages. It matches
+the verified file hashes to the Brotli streams embedded by the pinned Tauri
+build in each installed executable, including both slices on macOS.
+
+The empty release must register zero entries and display the heading, load error
+and specific empty-list detail. A populated release must show the numbered forms
+in order with their question counts, Choose actions and initial statuses. Package
+titles can differ from those numbered labels. Linux and Windows also check the
+registered catalogue, title, origin and a painted frame. The development smoke
+separately requires both fixtures.
 
 - Linux installs the deb with a private dpkg database. For the AppImage the runtime
   extracts its own tree and WebDriver starts its `AppRun`. The scanner uses
@@ -47,7 +56,8 @@ The development smoke separately requires both fixtures.
   the installed app with `ditto` and verifies the archive as well. Each launch must
   stay up ten seconds, create or reuse the app's WebKit data folder and present the
   expected title and content. The probe uses Accessibility or System Events with
-  text recognition inside the captured window. It quits, rejects a real blank
+  text recognition inside the captured window. The capture fallback zooms out
+  if the full list does not fit. It quits, rejects a real blank
   WKWebView with the same decorations and relaunches. A failed capture is a failure
   of the test, including for the negative control.
 

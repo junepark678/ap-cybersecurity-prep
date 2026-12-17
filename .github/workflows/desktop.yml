@@ -5,6 +5,7 @@ on:
     paths:
       - 'app/**'
       - '.github/workflows/desktop.yml'
+      - '.github/render-release.sh'
   push:
     branches: [main, 'cand/**']
   workflow_dispatch:
@@ -53,7 +54,7 @@ jobs:
             fi
           }
           smoke=$(changed app/)
-          bundle=$(changed app/src-tauri/ .github/workflows/desktop.yml)
+          bundle=$(changed app/src-tauri/ .github/workflows/desktop.yml .github/render-release.sh)
           printf 'smoke=%s\nbundle=%s\n' "$smoke" "$bundle" >> "$GITHUB_OUTPUT"
 
   desktop-smoke:
@@ -187,9 +188,45 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/smoke/smoke.log"
       - *smoke-evidence
 
-  desktop-bundle:
+  release-inputs:
     needs: changes
     if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.bundle == 'true') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact: ${{ steps.render.outputs.artifact }}
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - &uv
+        uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182
+      - &compiler
+        name: Install the locked release compiler
+        working-directory: .
+        run: uv sync --locked
+      - name: Reproduce reviewed page inventories in the print environment
+        id: render
+        working-directory: .
+        run: |
+          bash .github/render-release.sh
+          if compgen -G 'build/exam-*/pdf/pages.json' >/dev/null; then
+            echo "artifact=desktop-renders-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.render.outputs.artifact != ''
+        with:
+          name: ${{ steps.render.outputs.artifact }}
+          path: |
+            build/exam-*/pdf/pages.json
+            build/exam-*/pdf/key.csv
+          if-no-files-found: error
+          retention-days: 1
+
+  desktop-bundle:
+    needs: release-inputs
+    if: ${{ !cancelled() && needs.release-inputs.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -217,6 +254,14 @@ jobs:
           sudo apt-get install -y --no-install-recommends --no-remove \
             libatomic1:amd64=12.3.0-1ubuntu1~22.04.5 gcc-12-base:amd64=12.3.0-1ubuntu1~22.04.5
       - *install
+      - *uv
+      - *compiler
+      - name: Restore only the reviewed inventories and render keys
+        if: needs.release-inputs.outputs.artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.release-inputs.outputs.artifact }}
+          path: build
       - *tests
       - name: Type-check the macOS launch probe
         if: runner.os == 'macOS'

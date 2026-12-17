@@ -5,15 +5,18 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { fakePng } from '../../desktop-smoke/fake-app.mjs';
 import { RELEASE_IDENTIFIER } from '../../desktop-smoke/profile.mjs';
 import { WebDriverClient, WebDriverError } from '../../desktop-smoke/webdriver.mjs';
-import { catalogue, expected, verifyWindow } from './release.mjs';
+import { expectedPage, verifyWindow } from './release.mjs';
 import { launchWindows } from './windows-session.mjs';
 
 // Keep expected failure reports out of the real Windows job's diagnostics.
 test.beforeEach(t => { t.mock.method(console, 'error', () => {}); });
 
-const page = { title: 'Practice Exam', origin: 'https://tauri.localhost', items: 0, catalogue, lines: expected };
+const expected = expectedPage({ schema_version: 1, exams: [] });
+const page = { ...expected, origin: 'https://tauri.localhost' };
+const screenshot = fakePng({ blank: false });
 const publishPort = `
   function publish(port) {
     const fs = require('node:fs');
@@ -57,7 +60,7 @@ function fixture(context, { program = webview, window = page, handshake = '12345
         return Response.json({ value: { sessionId: 'one', capabilities: { browserVersion: '158' } } });
       }
       if (path.endsWith('/execute/sync')) return Response.json({ value: window });
-      if (path.endsWith('/screenshot')) return Response.json({ value: Buffer.from('image').toString('base64') });
+      if (path.endsWith('/screenshot')) return Response.json({ value: screenshot.toString('base64') });
       if (path === '/session/one' && request.method === 'DELETE') return Response.json({ value: null });
       throw new Error('unexpected command ' + path);
     },
@@ -114,7 +117,7 @@ function fixture(context, { program = webview, window = page, handshake = '12345
   });
   return {
     options, root, events, client,
-    launch: (exe = application) => launchWindows(exe, root, driver => verifyWindow(driver, 'nsis', root, 'win32'), options),
+    launch: (exe = application) => launchWindows(exe, root, driver => verifyWindow(driver, 'nsis', root, 'win32', expected), options),
     report: () => JSON.parse(readFileSync(join(root, 'nsis-session.json'))),
   };
 }
@@ -136,7 +139,7 @@ test('launch the installed exe once, attach only after ownership, verify the rel
   assert.equal(report().browserVersion, '158');
   assert.deepEqual(report().errors, []);
   assert.deepEqual(JSON.parse(readFileSync(join(root, 'nsis-page.json'))), page);
-  assert.equal(readFileSync(join(root, 'nsis-window.png'), 'utf8'), 'image');
+  assert.deepEqual(readFileSync(join(root, 'nsis-window.png')), screenshot);
 });
 
 test('require the matched EdgeDriver and a ready server before launch', async t => {
@@ -367,7 +370,7 @@ test('a session timeout is diagnosed, cleaned up and rethrown without retry or p
 });
 
 test('wrong installed content still fails and cleanup failures preserve the original error', async t => {
-  const { launch, client, events, report } = fixture(t, { window: { ...page, lines: [...expected, 'extra'] } });
+  const { launch, client, events, report } = fixture(t, { window: { ...page, lines: [...expected.lines, 'extra'] } });
   client.deleteSession = async () => { throw new Error('cannot close session'); };
   await assert.rejects(launch, AggregateError);
   assert.match(report().errors[0].message, /wrong or missing visible release content/);
