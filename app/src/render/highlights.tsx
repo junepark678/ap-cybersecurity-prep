@@ -1,4 +1,4 @@
-import { OFFSET_ATTRIBUTE, type AnnotationLayer, type OffsetRange } from './dom-contract';
+import { OFFSET_ATTRIBUTE, validTextRange, type AnnotationLayer, type OffsetRange } from './dom-contract';
 import { visitRuns, type PlannedBlock, type Run } from './plan';
 
 /**
@@ -16,8 +16,10 @@ export function paintHighlights(plan: PlannedBlock[], layer: AnnotationLayer): v
     const span = bounds.get(block);
     return span && span.start <= offset && offset < span.end;
   };
+  const text = runs.map(run => run.text).join('');
   const records = layer.records.filter(({ anchor: a }) =>
-    a.scope === layer.scope && contains(a.startBlock, a.start) && contains(a.endBlock, a.end - 1));
+    a.scope === layer.scope && validTextRange(text, a) && contains(a.startBlock, a.start) &&
+    contains(a.endBlock, a.end - 1) && text.slice(a.start, a.end).trim()).sort((a, b) => a.order - b.order);
   for (const run of runs) {
     const end = run.start + run.text.length;
     const covering = records.filter(({ anchor }) => anchor.start < end && anchor.end > run.start);
@@ -28,11 +30,13 @@ export function paintHighlights(plan: PlannedBlock[], layer: AnnotationLayer): v
       cuts.add(Math.min(end, anchor.end));
     }
     const edges = [...cuts].sort((a, b) => a - b);
-    run.pieces = edges.slice(0, -1).map((start, i) => ({
-      start,
-      text: run.text.slice(start - run.start, edges[i + 1] - run.start),
-      highlights: covering.filter(({ anchor }) => anchor.start <= start && anchor.end > start),
-    }));
+    run.pieces = edges.slice(0, -1).map((start, i) => {
+      const highlights = covering.filter(({ anchor }) => anchor.start <= start && anchor.end > start);
+      return {
+        start, text: run.text.slice(start - run.start, edges[i + 1] - run.start), highlights,
+        editing: highlights.some(item => item.order === layer.editing),
+      };
+    });
   }
 }
 
@@ -44,12 +48,12 @@ export function paintHighlights(plan: PlannedBlock[], layer: AnnotationLayer): v
 export function runProps(run: Run) {
   if (!run.pieces) return { [OFFSET_ATTRIBUTE]: run.start, children: run.text };
   return {
-    children: run.pieces.map(({ start, text, highlights }) => {
+    children: run.pieces.map(({ start, text, highlights, editing }) => {
       const props = { [OFFSET_ATTRIBUTE]: start };
       if (!highlights.length) return <span key={start} {...props}>{text}</span>;
       const { colour, underline } = highlights[0].style;
       return <mark key={start} {...props} data-apcy-mark={highlights.map(item => item.order).join(' ')}
-        class={'Blocks__mark Blocks__mark--' + colour + (underline ? ' Blocks__mark--underline' : '')}>{text}</mark>;
+        class={'Blocks__mark Blocks__mark--' + colour + (underline ? ' Blocks__mark--underline' : '') + (editing ? ' Blocks__mark--editing' : '')}>{text}</mark>;
     }),
   };
 }

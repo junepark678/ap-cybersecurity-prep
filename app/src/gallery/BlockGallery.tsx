@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { annotationsFor, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation, selectionAnchor, type AnnotationStore } from '../annotations';
+import { annotationsFor, captureSelection, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation, type AnnotationStore } from '../annotations';
 import { Separator } from '../components';
 import { readCatalogue } from '../content/exam-catalogue';
 import { createExamDataLoader } from '../content/loader';
@@ -116,13 +116,13 @@ export function BlockGallery({ catalogue }: { catalogue: unknown }) {
   const [stores, setStores] = useState<Record<string, AnnotationStore>>({});
   const store = stores[exam] ?? {};
   function annotate(action: 'add' | 'remove') {
-    const anchor = selectionAnchor(document.getSelection());
-    if (!anchor) return;
-    const hit = firstOverlap(store, anchor);
+    const target = captureSelection(document.getSelection());
+    if (!target) return;
+    const hit = firstOverlap(store, target);
     // Make the boundary between overlapping records visible in the gallery.
     const change = action === 'add'
-      ? saveAnnotation(store, { anchor, style: hit ? { colour: 'blue', underline: true } : defaultStyle, note: '' })
-      : hit && removeAnnotation(store, anchor.scope, hit.order);
+      ? saveAnnotation(store, { ...target, style: hit ? { colour: 'blue', underline: true } : defaultStyle, note: '' })
+      : hit && removeAnnotation(store, hit.anchor.scope, hit.order);
     if (!change) return;
     // The native selection would otherwise obscure the saved fill and underline.
     document.getSelection()?.removeAllRanges();

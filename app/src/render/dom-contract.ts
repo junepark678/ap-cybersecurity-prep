@@ -23,7 +23,14 @@ export interface OffsetRange { start: number; end: number }
 export interface Anchor extends OffsetRange { scope: string; startBlock: string; endBlock: string }
 export interface HighlightStyle { colour: 'yellow' | 'blue' | 'pink'; underline: boolean }
 export interface Highlight { anchor: Anchor; style: HighlightStyle; order: number }
-export interface AnnotationLayer { scope: string; records: readonly Highlight[] }
+export interface AnnotationLayer { scope: string; records: readonly Highlight[]; editing?: number }
+
+/** A cut after the high half of a surrogate pair would split one character between two text nodes. */
+export function validTextRange(text: string, { start, end }: OffsetRange): boolean {
+  const boundary = (at: number) => at === 0 || text.codePointAt(at - 1)! <= 0xffff;
+  return Number.isSafeInteger(start) && Number.isSafeInteger(end) && start >= 0 && start < end &&
+    end <= text.length && boundary(start) && boundary(end);
+}
 
 const TEXT_NODE = 3;
 
@@ -94,9 +101,8 @@ export function rangeOffsets(scope: Element, range: AbstractRange, runs = runsOf
 }
 
 /** A DOM range over offsets [start, end) of a scope, or null if they do not lie inside its text. */
-export function rangeFor(scope: Element, start: number, end: number): Range | null {
+export function rangeFor(scope: Element, start: number, end: number, runs = runsOf(scope)): Range | null {
   if (!(end > start)) return null;
-  const runs = runsOf(scope);
   const from = pointAt(scope, start, 'start', runs);
   const to = pointAt(scope, end, 'end', runs);
   if (!from || !to) return null;

@@ -1,3 +1,4 @@
+import { annotationScope, annotationsFor, type AnnotationStore } from '../../annotations';
 import type { OptionId } from '../../engine';
 import { IconButton, Separator, TextButton } from '../../components';
 import { Blocks } from '../../render';
@@ -8,6 +9,7 @@ import './QuestionPane.css';
 
 export interface QuestionPaneProps {
   question: Question;
+  annotations?: AnnotationStore;
   exam: string;
   selected: OptionId | null;
   marked: boolean;
@@ -27,7 +29,9 @@ export interface QuestionPaneProps {
  * its container and draws only its props, so the single column (#78) and the question pane of the split layout (B1.4)
  * use it alike.
  */
-export function QuestionPane({ question, exam, selected, marked, eliminatorMode, stimulus, onChoose, onMark, onEliminator }: QuestionPaneProps) {
+export function QuestionPane({ question, annotations = {}, exam, selected, marked, eliminatorMode, stimulus, onChoose, onMark, onEliminator }: QuestionPaneProps) {
+  const stimulusKey = question.stimulus && 'ref' in question.stimulus
+    ? annotationScope.stimulus(question.stimulus.ref) : annotationScope.inlineStimulus(question.number);
   return <section class="QuestionPane" aria-label={t('questionLabel', { number: question.number })} data-question={question.number}>
     <div class="QuestionBar">
       <span class="QuestionBar__number" aria-hidden="true">{question.number}</span>
@@ -39,8 +43,10 @@ export function QuestionPane({ question, exam, selected, marked, eliminatorMode,
       </span>
     </div>
     <Separator placement="bar" />
-    {stimulus ? <Blocks blocks={stimulus.blocks} scope={stimulus.scope} exam={exam} class="QuestionPane__stimulus" /> : null}
-    <Blocks blocks={blocksOf(question.stem)} scope={scopeId(question.number, 'stem')} exam={exam} class="QuestionPane__stem" />
-    <Choices question={question} exam={exam} selected={selected} onChoose={onChoose} />
+    {stimulus ? <Blocks blocks={stimulus.blocks} scope={stimulus.scope} exam={exam} class="QuestionPane__stimulus"
+      annotations={annotationsFor(annotations, stimulusKey)} /> : null}
+    <Blocks blocks={blocksOf(question.stem)} scope={scopeId(question.number, 'stem')} exam={exam} class="QuestionPane__stem"
+      annotations={annotationsFor(annotations, annotationScope.stem(question.number))} />
+    <Choices question={question} annotations={annotations} exam={exam} selected={selected} onChoose={onChoose} />
   </section>;
 }

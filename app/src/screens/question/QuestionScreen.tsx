@@ -37,7 +37,7 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
     if (attempt) dispatch(choiceCommand(attempt, number, option));
   };
   return <div class="QuestionColumn" ref={column} key={model.index}>
-    <QuestionPane question={model.question} exam={model.exam} selected={model.selected} marked={model.marked}
+    <QuestionPane question={model.question} exam={model.exam} annotations={model.annotations} selected={model.selected} marked={model.marked}
       eliminatorMode={model.eliminatorMode} stimulus={model.stimulus} onChoose={choose}
       onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }} />
   </div>;
