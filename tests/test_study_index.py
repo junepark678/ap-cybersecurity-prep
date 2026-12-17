@@ -287,3 +287,19 @@ def test_only_fully_cleared_current_exam_exposes_questions(repo: Path) -> None:
         assert generate_index(repo) == []
         text = checklist.read_text()
         assert "../exams/" not in text and text.count("not yet released") == 5
+
+
+def test_index_command(repo: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+    from apcy.study import main
+
+    monkeypatch.chdir(repo)
+    assert main(["index", "--check"]) == 1
+    assert "missing or stale" in capsys.readouterr().err
+    assert not (repo / "study/checklist.md").exists()
+    assert main(["index"]) == 0
+    assert main(["index", "--check"]) == 0
+    plan = repo / "study/plan.md"
+    plan.write_text("stale")
+    assert main(["index", "--check"]) == 1
+    assert "plan.md" in capsys.readouterr().err
+    assert plan.read_text() == "stale"

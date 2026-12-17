@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument("--version", action="version", version=f"apcy {__version__}")
     subparsers = parser.add_subparsers(dest="command")
     subparsers.add_parser("guard", help="check clean-room repository rules")
-    study = subparsers.add_parser("study", help="inspect study guides and generate topic drills")
+    study = subparsers.add_parser("study", help="check guides and generate drills or the index")
     study.add_argument("args", nargs=argparse.REMAINDER)
     compile_parser = subparsers.add_parser("compile", help="assemble derived exam artifacts")
     compile_parser.add_argument("exam_dir", type=Path)
