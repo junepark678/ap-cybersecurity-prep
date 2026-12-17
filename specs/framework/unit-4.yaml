@@ -1,805 +1,824 @@
-# source_page uses the printed Course Framework page number.
-id: 4
-title: Securing Devices
-description: Assess, protect and monitor computers and embedded endpoints.
-suggested_periods: 23
+schema_version: 1
+unit:
+  id: '4'
+  title: Securing Devices
+  description: Assess, protect and monitor computers and embedded endpoints.
+  suggested_periods: 23
 topics:
-- id: '4.1'
-  title: Device Vulnerabilities and Attacks
-  suggested_skills:
-  - '1'
-  summary: Connect endpoint characteristics and weaknesses to security risk.
-  los:
-  - id: 4.1.A
-    paraphrase: Classify a computing device from its function and form.
-    source_page: 95
-    eks:
-    - id: 4.1.A.1
-      paraphrase: A server supplies a network service, regardless of whether its hardware was built for
-        enterprise workloads.
-      source_page: 95
-      terms:
-      - server
-      - DNS
-      - DHCP
-      - FTP
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.A.2
-      paraphrase: A personal computer supports one person's general computing tasks and may be a desktop
-        or laptop.
-      source_page: 95
-      terms:
-      - personal computer
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.A.3
-      paraphrase: Phones, tablets and wearables are portable computers that typically rely on batteries.
-      source_page: 95
-      terms:
-      - handheld computer
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.A.4
-      paraphrase: A machine can contain a dedicated controller with resources sized for the work it performs.
-      source_page: 95
-      terms:
-      - embedded computer
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.A.5
-      paraphrase: Embedded controllers integrated into everyday equipment may be part of the Internet
-        of Things.
-      source_page: 96
-      terms:
-      - IoT
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.1.B
-    paraphrase: Recognize malware categories from their effects and behavior.
-    source_page: 96
-    eks:
-    - id: 4.1.B.1
-      paraphrase: Malicious software can disrupt systems or give an unauthorized party access to resources.
-      source_page: 96
-      terms:
-      - malware
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.B.2
-      paraphrase: Distinguish viruses that need activation, self-spreading worms, disguised trojans and
-        remote access trojans. Classify other malware by its effects, including extortion, surveillance,
-        keystroke capture, conditional activation and concealed privileged access.
-      source_page: 96
-      terms:
-      - virus
-      - worm
-      - trojan
-      - RAT
-      - ransomware
-      - spyware
-      - keylogger
-      - logic bomb
-      - rootkit
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.B.3
-      paraphrase: Fileless malware can operate in memory and abuse tools already present on a host.
-      source_page: 97
-      terms:
-      - fileless malware
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.1.C
-    paraphrase: Relate endpoint configuration weaknesses to potential compromise.
-    source_page: 97
-    eks:
-    - id: 4.1.C.1
-      paraphrase: Known software flaws leave unpatched hosts exposed.
-      source_page: 97
-      terms:
-      - patch
-      - vulnerability
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.C.2
-      paraphrase: Weak credentials increase the risk of unauthorized sign-ins.
-      source_page: 97
-      terms:
-      - authentication
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.C.3
-      paraphrase: Unprotected firmware settings weaken control over how the machine starts.
-      source_page: 97
-      terms:
-      - BIOS
-      - UEFI
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.C.4
-      paraphrase: Automatic execution from removable media increases malware exposure.
-      source_page: 97
-      terms:
-      - autorun
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.C.5
-      paraphrase: Any reachable service adds a point of exposure for the host.
-      source_page: 97
-      terms:
-      - open port
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.C.6
-      paraphrase: Missing or misconfigured firewall rules can admit harmful traffic.
-      source_page: 98
-      terms:
-      - firewall
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.C.7
-      paraphrase: Without anti-malware protection, suspicious software can escape local detection and
-        containment.
-      source_page: 98
-      terms:
-      - anti-malware
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.1.D
-    paraphrase: Assign and document a device risk rating using likelihood and potential harm.
-    source_page: 98
-    eks:
-    - id: 4.1.D.1
-      paraphrase: Record what an intruder or malicious program could affect on the host or connected systems.
-      source_page: 98
-      terms:
-      - device risk
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.1.D.2
-      paraphrase: Rate a likely compromise with serious consequences for sensitive information or critical
-        operations as high.
-      source_page: 98
-      terms:
-      - high risk
-      commands: []
-      depth: taught
-      classification: high
-      hands_on: ''
-    - id: 4.1.D.3
-      paraphrase: Rate a meaningful exposure with limited impact or likelihood as moderate.
-      source_page: 98
-      terms:
-      - moderate risk
-      commands: []
-      depth: taught
-      classification: moderate
-      hands_on: ''
-    - id: 4.1.D.4
-      paraphrase: Rate a weakness with relatively minor expected consequences as low.
-      source_page: 98
-      terms:
-      - low risk
-      commands: []
-      depth: taught
-      classification: low
-      hands_on: ''
-- id: '4.2'
-  title: Authentication
-  suggested_skills:
-  - '2'
-  summary: Explain credential protection and choose login safeguards.
-  los:
-  - id: 4.2.A
-    paraphrase: Explain how hashing supports password verification and storage.
-    source_page: 99
-    eks:
-    - id: 4.2.A.1
-      paraphrase: A digest has a set size for a given hash function, even when the input sizes differ.
-      source_page: 99
-      terms:
-      - MD5
-      - SHA-1
-      - SHA-256
-      - SHA-512
-      - NTHash
-      - RIPEMD-160
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.A.2
-      paraphrase: An n-bit digest has 2^n possibilities, so distinct messages must sometimes share one
-        digest.
-      source_page: 99
-      terms:
-      - collision
-      - keyspace
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.A.3
-      paraphrase: Useful cryptographic hashes give consistent digests and make it difficult to reverse
-        a digest or find colliding inputs.
-      source_page: 99
-      terms:
-      - determinism
-      - preimage resistance
-      - collision resistance
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.A.4
-      paraphrase: Treat MD5 and SHA-1 as legacy choices because their collision resistance has been broken.
-      source_page: 100
-      terms:
-      - MD5
-      - SHA-1
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.A.5
-      paraphrase: During sign-in, hash the supplied password and verify it against the stored result.
-      source_page: 100
-      terms:
-      - password hash
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.A.6
-      paraphrase: A distinct salt for each password record makes matching passwords produce different
-        stored hashes.
-      source_page: 100
-      terms:
-      - salt
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.2.B
-    paraphrase: Distinguish common threats to password-based authentication.
-    source_page: 100
-    eks:
-    - id: 4.2.B.1
-      paraphrase: A compromised password can be enough for account access when it is the only factor.
-      source_page: 100
-      terms:
-      - MFA
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.B.2
-      paraphrase: Online guesses reach a login service. Offline guessing against exposed hashes produces
-        no login attempts for that service to rate-limit.
-      source_page: 100
-      terms:
-      - online password attack
-      - offline password attack
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.B.3
-      paraphrase: Password reuse extends the impact of a credential breach to additional services.
-      source_page: 101
-      terms:
-      - credential reuse
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.B.4
-      paraphrase: Password spraying is characterized by one candidate password tried across many accounts.
-      source_page: 101
-      terms:
-      - password spraying
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.B.5
-      paraphrase: Credential stuffing reuses existing credentials. The framework also groups attempts
-        involving factory credentials under this label.
-      source_page: 101
-      terms:
-      - credential stuffing
-      - default credentials
-      commands: []
-      depth: taught
-      classification: Credential stuffing includes attempts with default credentials in this objective.
-      hands_on: ''
-    - id: 4.2.B.6
-      paraphrase: Offline guessing can draw candidates from a word list or an exhaustive search space.
-      source_page: 101
-      terms:
-      - dictionary attack
-      - brute force
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.B.7
-      paraphrase: Rainbow tables are precomputed lookups that are useful against unsalted password hashes.
-      source_page: 101
-      terms:
-      - rainbow table
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.2.C
-    paraphrase: Classify ways to verify a user's identity and recognize multifactor combinations.
-    source_page: 102
-    eks:
-    - id: 4.2.C.1
-      paraphrase: Authentication checks a claimed identity before access proceeds.
-      source_page: 102
-      terms:
-      - authentication
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.C.2
-      paraphrase: A memorized secret or response is a knowledge factor.
-      source_page: 102
-      terms:
-      - knowledge factor
-      - PIN
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.C.3
-      paraphrase: A user-held token or access card supplies a possession factor.
-      source_page: 102
-      terms:
-      - possession factor
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.C.4
-      paraphrase: A measurement such as a fingerprint represents a biometric factor.
-      source_page: 102
-      terms:
-      - biometric factor
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.2.C.5
-      paraphrase: Network and device signals can provide evidence about the user's location.
-      source_page: 102
-      terms:
-      - location factor
-      - Wi-Fi
-      - GPS
-      - IP address
-      - time zone
-      commands: []
-      depth: taught
-      classification: Location is a distinct authentication factor in this framework.
-      hands_on: ''
-    - id: 4.2.C.6
-      paraphrase: Multifactor authentication combines distinct factor types.
-      source_page: 102
-      terms:
-      - MFA
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.2.D
-    paraphrase: Choose login policy settings appropriate for a device.
-    source_page: 103
-    eks:
-    - id: 4.2.D.1
-      paraphrase: Character-class rules can require mixtures of uppercase letters, lowercase letters,
-        digits and symbols.
-      source_page: 103
-      terms:
-      - password complexity
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Choose settings in a local login policy.
-    - id: 4.2.D.2
-      paraphrase: A minimum length sets the shortest password the system accepts.
-      source_page: 103
-      terms:
-      - minimum password length
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Choose settings in a local login policy.
-    - id: 4.2.D.3
-      paraphrase: An age limit forces a change once the password expires. Rotation guidance varies.
-      source_page: 103
-      terms:
-      - maximum password age
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Choose settings in a local login policy.
-    - id: 4.2.D.4
-      paraphrase: Password history compares new choices against stored records to prevent recent reuse.
-      source_page: 103
-      terms:
-      - password history
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Choose settings in a local login policy.
-    - id: 4.2.D.5
-      paraphrase: An account lockout policy limits continued guessing after repeated failures.
-      source_page: 103
-      terms:
-      - account lockout
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Choose settings in a local login policy.
-- id: '4.3'
-  title: Protecting Devices
-  suggested_skills:
-  - '2'
-  summary: Choose administrative and technical endpoint protections.
-  los:
-  - id: 4.3.A
-    paraphrase: Identify policies that govern secure device use.
-    source_page: 107
-    eks:
-    - id: 4.3.A.1
-      paraphrase: Acceptable-use rules set boundaries on permitted activities with organizational equipment.
-      source_page: 107
-      terms:
-      - acceptable use policy
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.3.A.2
-      paraphrase: Password policy defines credential requirements and how users handle secrets.
-      source_page: 107
-      terms:
-      - password policy
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.3.A.3
-      paraphrase: Installation policy specifies who may install software and what software is permitted.
-      source_page: 108
-      terms:
-      - software installation policy
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.3.B
-    paraphrase: Explain how anti-malware software limits endpoint harm.
-    source_page: 108
-    eks:
-    - id: 4.3.B.1
-      paraphrase: A scanner can isolate a suspicious file for investigation or remove the threat.
-      source_page: 108
-      terms:
-      - quarantine
-      - antivirus
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.3.B.2
-      paraphrase: Recurring scans compare host content with known malware signatures.
-      source_page: 108
-      terms:
-      - signature
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.3.C
-    paraphrase: Explain the security effect of applying software updates.
-    source_page: 108
-    eks:
-    - id: 4.3.C.1
-      paraphrase: Vendors can distribute a patch after a vulnerability is identified.
-      source_page: 108
-      terms:
-      - patch
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.3.C.2
-      paraphrase: Keeping operating systems and applications current reduces exposure to flaws already
-        fixed by their maintainers.
-      source_page: 108
-      terms:
-      - software update
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.3.D
-    paraphrase: Configure traffic rules for an individual host.
-    source_page: 108
-    eks:
-    - id: 4.3.D.1
-      paraphrase: A local firewall controls traffic at the endpoint for both incoming and outgoing connections.
-      source_page: 108
-      terms:
-      - host-based firewall
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read and adjust ordered host firewall rules.
-    - id: 4.3.D.2
-      paraphrase: Evaluate the rule list from top to bottom and apply the first matching action.
-      source_page: 108
-      terms:
-      - ACL
-      - first match
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read and adjust ordered host firewall rules.
-    - id: 4.3.D.3
-      paraphrase: Outbound restrictions can limit unauthorized transfers. Block traffic for services the
-        endpoint does not need.
-      source_page: 109
-      terms:
-      - outbound filtering
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read and adjust ordered host firewall rules.
-    - id: 4.3.D.4
-      paraphrase: Rules can compare traffic against an address, port, service, protocol or application.
-      source_page: 109
-      terms:
-      - IP address
-      - port
-      - service
-      - protocol
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read and adjust ordered host firewall rules.
-- id: '4.4'
-  title: Detecting Attacks on Devices
-  suggested_skills:
-  - '3'
-  summary: Select endpoint monitoring and interpret its evidence.
-  los:
-  - id: 4.4.A
-    paraphrase: Explain how endpoint records and artifacts reveal suspicious activity.
-    source_page: 110
-    eks:
-    - id: 4.4.A.1
-      paraphrase: System logs help reconstruct an incident by putting recorded events in sequence.
-      source_page: 110
-      terms:
-      - system log
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.A.2
-      paraphrase: An indicator of compromise is an artifact or observation that suggests an intrusion
-        occurred.
-      source_page: 110
-      terms:
-      - IoC
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.A.3
-      paraphrase: Authentication records provide evidence of genuine and suspicious sign-in attempts.
-      source_page: 110
-      terms:
-      - authentication log
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.A.4
-      paraphrase: Unexpected processes, configuration changes and software installations can indicate
-        a host compromise.
-      source_page: 110
-      terms:
-      - host-based IoC
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.A.5
-      paraphrase: Known malicious digests, unexpected file names and unusual locations can flag artifacts
-        for investigation.
-      source_page: 111
-      terms:
-      - file-based IoC
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.A.6
-      paraphrase: Suspicious sign-in patterns, unusual access to sensitive records and attempts to elevate
-        privileges can signal misuse.
-      source_page: 111
-      terms:
-      - behavior-based IoC
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.4.B
-    paraphrase: Choose a detection control given endpoint resources, budget and criticality.
-    source_page: 111
-    eks:
-    - id: 4.4.B.1
-      paraphrase: Detection consumes device resources, and anomaly analysis can demand more processing
-        than a small controller can spare.
-      source_page: 111
-      terms:
-      - anomaly detection
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.B.2
-      paraphrase: An endpoint detection and response service can consolidate monitoring and alerts at
-        additional cost.
-      source_page: 111
-      terms:
-      - EDR
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.B.3
-      paraphrase: Sensitive endpoints may justify combining signature and anomaly detection.
-      source_page: 112
-      terms:
-      - hybrid detection
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.4.C
-    paraphrase: Evaluate endpoint detection by its operational cost and its effect during an attack.
-    source_page: 112
-    eks:
-    - id: 4.4.C.1
-      paraphrase: Measure both how quickly the detector responds and how much it slows the host.
-      source_page: 112
-      terms:
-      - performance
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.C.2
-      paraphrase: Host evidence may surface after earlier defenses have already been passed and can still
-        support containment.
-      source_page: 112
-      terms:
-      - attack phase
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-    - id: 4.4.C.3
-      paraphrase: Known-pattern checks can limit spurious alerts but miss unfamiliar threats. Anomaly
-        detectors may raise more alerts for benign activity.
-      source_page: 112
-      terms:
-      - false positive
-      - signature detection
-      - anomaly detection
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: ''
-  - id: 4.4.D
-    paraphrase: Use authentication evidence to recognize possible password attacks.
-    source_page: 112
-    eks:
-    - id: 4.4.D.1
-      paraphrase: Many failed sign-ins for one account can indicate online guessing. Evidence of password
-        database theft may warrant forced resets.
-      source_page: 112
-      terms:
-      - authentication log
-      - password reset
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read sign-in records and cite evidence for the suspected activity.
-    - id: 4.4.D.2
-      paraphrase: A login from an unfamiliar place or address can indicate credential misuse, especially
-        when its timing is unusual.
-      source_page: 112
-      terms:
-      - IP address
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read sign-in records and cite evidence for the suspected activity.
-    - id: 4.4.D.3
-      paraphrase: Rapid attempts against numerous accounts from one unusual source can suggest password
-        spraying.
-      source_page: 113
-      terms:
-      - password spraying
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read sign-in records and cite evidence for the suspected activity.
-    - id: 4.4.D.4
-      paraphrase: A burst of sign-in attempts using recognizable defaults can indicate the framework's
-        credential stuffing pattern.
-      source_page: 113
-      terms:
-      - credential stuffing
-      commands: []
-      depth: taught
-      classification: Default-credential activity is classified as credential stuffing in this objective.
-      hands_on: Read sign-in records and cite evidence for the suspected activity.
-    - id: 4.4.D.5
-      paraphrase: Authentication logs cannot show guesses made away from the service against stolen hashes.
-      source_page: 113
-      terms:
-      - offline password attack
-      commands: []
-      depth: taught
-      classification: ''
-      hands_on: Read sign-in records and cite evidence for the suspected activity.
+  - id: '4.1'
+    title: Device Vulnerabilities and Attacks
+    suggested_skills:
+      - 1
+    summary: Connect endpoint characteristics and weaknesses to security risk.
+    learning_objectives:
+      - id: 4.1.A
+        source_page: 102
+        paraphrase: Classify a computing device from its function and form.
+        essential_knowledge:
+          - id: 4.1.A.1
+            source_page: 102
+            paraphrase: Any computer that supplies services over a network can act as a server. Enterprise
+              servers usually outstrip personal computers in processing power and storage.
+            terms:
+              - server
+              - DNS
+              - DHCP
+              - FTP
+            commands: []
+            depth: taught
+          - id: 4.1.A.2
+            source_page: 102
+            paraphrase: Personal computers support one person's work and recreation, from editing documents
+              and designing graphics to browsing and creating or viewing media. The category includes desktops,
+              laptops and notebooks.
+            terms:
+              - personal computer
+            commands: []
+            depth: taught
+          - id: 4.1.A.3
+            source_page: 102
+            paraphrase: Phones, tablets and devices such as smartwatches are smaller than PCs and run on batteries.
+            terms:
+              - handheld computer
+              - mobile computer
+              - information appliance
+            commands: []
+            depth: taught
+          - id: 4.1.A.4
+            source_page: 102
+            paraphrase: Embedded computers are built into machines and use specialized instructions to communicate
+              with their components. Compared with other computers, they tend to run slower, cost less and
+              have very little storage.
+            terms:
+              - embedded computer
+            commands: []
+            depth: taught
+          - id: 4.1.A.5
+            source_page: 103
+            paraphrase: Everyday equipment with embedded controllers often falls under the Internet of Things.
+              Examples span road, rail and air transport, substation breakers and water pumps, IV and insulin
+              pumps, pacemakers and MRI scanners, and appliances such as washers, coffee makers and thermostats.
+            terms:
+              - IoT
+            commands: []
+            depth: taught
+      - id: 4.1.B
+        source_page: 103
+        paraphrase: Recognize malware categories from their effects and behavior.
+        essential_knowledge:
+          - id: 4.1.B.1
+            source_page: 103
+            paraphrase: Malicious software can disrupt systems or give an unauthorized party access to resources.
+            terms:
+              - malware
+            commands: []
+            depth: taught
+          - id: 4.1.B.2
+            source_page: 103
+            paraphrase: A virus needs a user to open or run a file. Worms spread on their own, while trojans
+              hide in seemingly safe software and remote access trojans give remote control. Ransomware locks
+              up files through encryption and typically demands payment by a deadline in exchange for a promised
+              key. Spyware reports user activity. Software or hardware keyloggers capture keystrokes that may
+              contain credentials. Logic bombs trigger on conditions such as a specific date, OS version or
+              character set. A rootkit can control much of an operating system while hiding itself.
+            terms:
+              - virus
+              - worm
+              - trojan
+              - RAT
+              - ransomware
+              - spyware
+              - keylogger
+              - logic bomb
+              - rootkit
+            commands: []
+            depth: taught
+          - id: 4.1.B.3
+            source_page: 104
+            paraphrase: Fileless malware can operate in memory and abuse tools already present on a host.
+            terms:
+              - fileless malware
+              - RAM
+            commands: []
+            depth: taught
+      - id: 4.1.C
+        source_page: 104
+        paraphrase: Explain how common device weaknesses can be abused and what damage or disruption can follow.
+        essential_knowledge:
+          - id: 4.1.C.1
+            source_page: 104
+            paraphrase: Known flaws in unpatched applications or operating systems can expose a host to crashes,
+              surveillance, unwanted changes to services or hardware, and takeover that puts data at risk of
+              theft or destruction.
+            terms:
+              - patch
+              - vulnerability
+            commands: []
+            depth: taught
+          - id: 4.1.C.2
+            source_page: 104
+            paraphrase: Weak sign-in requirements leave accounts exposed to password guessing and to social
+              engineering that coaxes users into revealing their credentials.
+            terms:
+              - authentication
+            commands: []
+            depth: taught
+          - id: 4.1.C.3
+            source_page: 104
+            paraphrase: Unprotected BIOS or UEFI settings expose privileged startup options, such as recovery
+              mode or external boot, and can undermine protection for local accounts and passwords.
+            terms:
+              - BIOS
+              - UEFI
+            commands: []
+            depth: taught
+          - id: 4.1.C.4
+            source_page: 104
+            paraphrase: Automatic execution from removable media increases malware exposure.
+            terms:
+              - autorun
+            commands: []
+            depth: taught
+          - id: 4.1.C.5
+            source_page: 104
+            paraphrase: Any reachable service adds a point of exposure for the host.
+            terms:
+              - open port
+            commands: []
+            depth: taught
+          - id: 4.1.C.6
+            source_page: 105
+            paraphrase: Missing or misconfigured firewall rules can admit harmful traffic.
+            terms:
+              - firewall
+            commands: []
+            depth: taught
+          - id: 4.1.C.7
+            source_page: 105
+            paraphrase: Without anti-malware protection, suspicious software can escape local detection and
+              containment.
+            terms:
+              - anti-malware
+            commands: []
+            depth: taught
+      - id: 4.1.D
+        source_page: 105
+        paraphrase: Assign and document a device risk rating using likelihood and potential harm.
+        essential_knowledge:
+          - id: 4.1.D.1
+            source_page: 105
+            paraphrase: Unauthorized access or malware can lead to impersonation, remote control, drive encryption
+              for ransom or data loss from wiping a device. Severity depends on the importance of the system,
+              its services and its data.
+            terms:
+              - device risk
+            commands: []
+            depth: taught
+          - id: 4.1.D.2
+            source_page: 105
+            paraphrase: Exposure of sensitive information or disruption of essential operations can make a
+              weakness high risk. An email server missing a critical security patch illustrates the tier.
+            terms:
+              - high risk
+            commands: []
+            depth: taught
+            classification: high
+          - id: 4.1.D.3
+            source_page: 105
+            paraphrase: Weak authentication or a vulnerability with lower odds of exploitation can qualify
+              as moderate risk. One example is a remotely managed water pump that requires a password alone.
+            terms:
+              - moderate risk
+            commands: []
+            depth: taught
+            classification: moderate
+          - id: 4.1.D.4
+            source_page: 105
+            paraphrase: A vulnerability typically rates low when exploitation would have little effect. The
+              framework illustrates this with an employee laptop exposing Telnet on port 23.
+            terms:
+              - low risk
+            commands: []
+            depth: taught
+            classification: low
+  - id: '4.2'
+    title: Authentication
+    suggested_skills:
+      - 2
+    summary: Explain credential protection and choose login safeguards.
+    learning_objectives:
+      - id: 4.2.A
+        source_page: 106
+        paraphrase: Explain why systems store password hashes and how that choice supports authentication.
+        essential_knowledge:
+          - id: 4.2.A.1
+            source_page: 106
+            paraphrase: A digest has a set size for a given hash function, even when the input sizes differ.
+            terms:
+              - MD5
+              - SHA-1
+              - SHA-256
+              - SHA-512
+              - NTHash
+              - RIPEMD-160
+              - message digest function
+              - hash output
+              - checksum
+              - message digest
+              - Secure Hash Algorithm (SHA)
+            commands: []
+            depth: taught
+          - id: 4.2.A.2
+            source_page: 106
+            paraphrase: An n-bit digest has 2^n possibilities, so distinct messages must sometimes share one
+              digest.
+            terms:
+              - collision
+              - keyspace
+            commands: []
+            depth: taught
+          - id: 4.2.A.3
+            source_page: 106
+            paraphrase: Cryptographic digests are repeatable and fixed in size for the algorithm. A suitable
+              hash makes both finding colliding inputs and recovering an input from its digest impractical.
+            terms:
+              - determinism
+              - preimage resistance
+              - collision resistance
+              - repeatability
+              - fixed length
+            commands: []
+            depth: taught
+          - id: 4.2.A.4
+            source_page: 107
+            paraphrase: MD5 and SHA-1 are deprecated for secure use because efficient methods exist to cause
+              collisions.
+            terms:
+              - MD5
+              - SHA-1
+              - deprecated
+            commands: []
+            depth: taught
+          - id: 4.2.A.5
+            source_page: 107
+            paraphrase: Storing hashes in place of plaintext keeps a stolen database from directly revealing
+              everyone's passwords. At sign-in, the system hashes the supplied password and accepts a match
+              with the stored digest.
+            terms:
+              - password hash
+            commands: []
+            depth: taught
+          - id: 4.2.A.6
+            source_page: 107
+            paraphrase: Each password is hashed with its own random salt bits. This makes identical passwords
+              yield different stored digests across accounts.
+            terms:
+              - salt
+            commands: []
+            depth: taught
+      - id: 4.2.B
+        source_page: 107
+        paraphrase: Explain which weaknesses make password attacks possible.
+        essential_knowledge:
+          - id: 4.2.B.1
+            source_page: 107
+            paraphrase: Without MFA or another safeguard, a stolen password can give an adversary all the legitimate
+              user's permissions.
+            terms:
+              - MFA
+            commands: []
+            depth: taught
+          - id: 4.2.B.2
+            source_page: 107
+            paraphrase: Online guesses reach a login service. Offline guessing against exposed hashes produces
+              no login attempts for that service to rate-limit.
+            terms:
+              - online password attack
+              - offline password attack
+            commands: []
+            depth: taught
+          - id: 4.2.B.3
+            source_page: 108
+            paraphrase: Reusing passwords or slight variations across services spreads the harm when credentials
+              are stolen, posted publicly or sold.
+            terms:
+              - credential reuse
+            commands: []
+            depth: taught
+          - id: 4.2.B.4
+            source_page: 108
+            paraphrase: Password spraying applies a commonly used password across many different accounts.
+            terms:
+              - password spraying
+            commands: []
+            depth: taught
+          - id: 4.2.B.5
+            source_page: 108
+            paraphrase: Credential stuffing reuses stolen credentials. The framework also includes attempts
+              involving factory credentials, such as the preset administrative logins on some switches, routers
+              and IoT devices.
+            terms:
+              - credential stuffing
+              - default credentials
+            commands: []
+            depth: taught
+            classification: Credential stuffing includes attempts with default credentials in this objective.
+          - id: 4.2.B.6
+            source_page: 108
+            paraphrase: Offline guessing compares candidate digests with the exposed hash. Dictionary attacks
+              limit candidates to a word list, while brute force covers the whole candidate space.
+            terms:
+              - dictionary attack
+              - brute force
+            commands: []
+            depth: taught
+          - id: 4.2.B.7
+            source_page: 108
+            paraphrase: Rainbow tables index precomputed password and digest pairs by hash. They make matching
+              a stolen unsalted hash to a candidate password faster.
+            terms:
+              - rainbow table
+            commands: []
+            depth: taught
+      - id: 4.2.C
+        source_page: 109
+        paraphrase: Classify ways to verify a user's identity and recognize multifactor combinations.
+        essential_knowledge:
+          - id: 4.2.C.1
+            source_page: 109
+            paraphrase: Authentication verifies identity before allowing access. The evidence supplied is a
+              factor, commonly based on knowledge, possession, biometrics or location.
+            terms:
+              - authentication
+            commands: []
+            depth: taught
+          - id: 4.2.C.2
+            source_page: 109
+            paraphrase: Passwords, PINs and answers to preset challenge questions are knowledge factors. Making
+              them harder to guess can also make them harder for users to remember.
+            terms:
+              - knowledge factor
+              - PIN
+            commands: []
+            depth: taught
+          - id: 4.2.C.3
+            source_page: 109
+            paraphrase: A possession factor relies on something individually held, such as an access card,
+              bank card, phone or authentication token. Its protection depends on how hard the item is to obtain
+              or copy.
+            terms:
+              - possession factor
+            commands: []
+            depth: taught
+          - id: 4.2.C.4
+            source_page: 109
+            paraphrase: Biometric factors rely on individual physical traits that can be hard to duplicate,
+              including fingerprints, palm prints, face, iris or retina patterns and voice.
+            terms:
+              - biometric factor
+            commands: []
+            depth: taught
+          - id: 4.2.C.5
+            source_page: 109
+            paraphrase: Signals such as Wi-Fi, GPS, time zone and IP address can establish location for rules
+              that grant or deny access.
+            terms:
+              - location factor
+              - Wi-Fi
+              - GPS
+              - IP address
+              - time zone
+            commands: []
+            depth: taught
+            classification: Location is a distinct authentication factor in this framework.
+          - id: 4.2.C.6
+            source_page: 109
+            paraphrase: MFA strengthens sign-in by requiring at least two different kinds of evidence.
+            terms:
+              - MFA
+            commands: []
+            depth: taught
+      - id: 4.2.D
+        source_page: 110
+        paraphrase: Configure login settings that strengthen device security.
+        essential_knowledge:
+          - id: 4.2.D.1
+            source_page: 110
+            paraphrase: A complexity rule can require at least one character from each selected class, typically
+              A–Z, a–z, 0–9 and symbols. More classes make guessing harder.
+            terms:
+              - password complexity
+            commands: []
+            depth: taught
+            hands_on: Choose settings in a local login policy.
+          - id: 4.2.D.2
+            source_page: 110
+            paraphrase: A minimum length sets the shortest accepted password. Greater length and character
+              diversity increase the time needed to crack it.
+            terms:
+              - minimum password length
+            commands: []
+            depth: taught
+            hands_on: Choose settings in a local login policy.
+          - id: 4.2.D.3
+            source_page: 110
+            paraphrase: A maximum password age prompts for a change, commonly after 90 or 120 days. Changing
+              a compromised password can block further access. Some standards advise against scheduled rotation
+              because users tend to develop predictable patterns.
+            terms:
+              - maximum password age
+              - 90 or 120 days
+            commands: []
+            depth: taught
+            hands_on: Choose settings in a local login policy.
+          - id: 4.2.D.4
+            source_page: 110
+            paraphrase: Organizations often retain the previous 5–10 password hashes so users cannot choose
+              one of those passwords again.
+            terms:
+              - password history
+              - 5–10 stored hashes
+            commands: []
+            depth: taught
+            hands_on: Choose settings in a local login policy.
+          - id: 4.2.D.5
+            source_page: 110
+            paraphrase: Lockouts commonly begin after 3–5 failed sign-ins. The restriction lasts for a configurable
+              period and limits repeated guessing.
+            terms:
+              - account lockout
+              - 3–5 invalid login attempts
+            commands: []
+            depth: taught
+            hands_on: Choose settings in a local login policy.
+  - id: '4.3'
+    title: Protecting Devices
+    suggested_skills:
+      - 2
+    summary: Choose administrative and technical endpoint protections.
+    learning_objectives:
+      - id: 4.3.A
+        source_page: 114
+        paraphrase: Identify policies that govern secure device use.
+        essential_knowledge:
+          - id: 4.3.A.1
+            source_page: 114
+            paraphrase: Acceptable-use rules can restrict site visits or external storage, allow peripherals
+              and require software updates on organizational devices.
+            terms:
+              - acceptable use policy
+            commands: []
+            depth: taught
+          - id: 4.3.A.2
+            source_page: 114
+            paraphrase: Password policy can set minimum or maximum length and age, bar reuse and dictionary
+              words, require character classes and recommend a secure password manager in place of written
+              passwords.
+            terms:
+              - password policy
+            commands: []
+            depth: taught
+          - id: 4.3.A.3
+            source_page: 115
+            paraphrase: Installation policy can restrict user installations, list approved programs and provide
+              a way to request software needed for work.
+            terms:
+              - software installation policy
+            commands: []
+            depth: taught
+      - id: 4.3.B
+        source_page: 115
+        paraphrase: Explain how anti-malware software limits endpoint harm.
+        essential_knowledge:
+          - id: 4.3.B.1
+            source_page: 115
+            paraphrase: Anti-malware, also called antivirus, can quarantine and remove malicious files. Signatures
+              are telltale features that help identify malware.
+            terms:
+              - quarantine
+              - antivirus
+            commands: []
+            depth: taught
+          - id: 4.3.B.2
+            source_page: 115
+            paraphrase: Recurring scans compare local files with a signature database. A match can trigger
+              quarantine and removal.
+            terms:
+              - signature
+            commands: []
+            depth: taught
+      - id: 4.3.C
+        source_page: 115
+        paraphrase: Explain the security effect of applying software updates.
+        essential_knowledge:
+          - id: 4.3.C.1
+            source_page: 115
+            paraphrase: A vendor or maintainer can fix an identified software or OS vulnerability and distribute
+              the fix as an update. A patch is a small update.
+            terms:
+              - patch
+            commands: []
+            depth: taught
+          - id: 4.3.C.2
+            source_page: 115
+            paraphrase: Keeping operating systems and applications current reduces exposure to flaws already
+              fixed by their maintainers.
+            terms:
+              - software update
+            commands: []
+            depth: taught
+      - id: 4.3.D
+        source_page: 115
+        paraphrase: Configure traffic rules for an individual host.
+        essential_knowledge:
+          - id: 4.3.D.1
+            source_page: 115
+            paraphrase: A local firewall controls incoming and outgoing traffic for one host, adding protection
+              even on a compromised network.
+            terms:
+              - host-based firewall
+            commands: []
+            depth: taught
+            hands_on: Read and adjust ordered host firewall rules.
+          - id: 4.3.D.2
+            source_page: 115
+            paraphrase: A host firewall uses an ACL locally. It processes rules in sequence and follows the
+              first one that matches.
+            terms:
+              - ACL
+              - first match
+            commands: []
+            depth: taught
+            hands_on: Read and adjust ordered host firewall rules.
+          - id: 4.3.D.3
+            source_page: 116
+            paraphrase: Outbound restrictions can limit data loss, such as by blocking unauthorized FTP transfers.
+              Unneeded ports and services should be blocked.
+            terms:
+              - outbound filtering
+            commands: []
+            depth: taught
+            hands_on: Read and adjust ordered host firewall rules.
+          - id: 4.3.D.4
+            source_page: 116
+            paraphrase: Rules can filter by source or destination IP address or port, as well as by service,
+              protocol or application.
+            terms:
+              - IP address
+              - port
+              - service
+              - protocol
+            commands: []
+            depth: taught
+            hands_on: Read and adjust ordered host firewall rules.
+  - id: '4.4'
+    title: Detecting Attacks on Devices
+    suggested_skills:
+      - 3
+    summary: Select endpoint monitoring and interpret its evidence.
+    learning_objectives:
+      - id: 4.4.A
+        source_page: 117
+        paraphrase: Explain how endpoint records and artifacts reveal suspicious activity.
+        essential_knowledge:
+          - id: 4.4.A.1
+            source_page: 117
+            paraphrase: System logs help reconstruct events leading up to and during an incident. They can
+              record login attempts, download attempts, user activity, and system processes and settings.
+            terms:
+              - system log
+            commands: []
+            depth: taught
+          - id: 4.4.A.2
+            source_page: 117
+            paraphrase: An indicator of compromise is an artifact or observation that suggests an intrusion
+              occurred.
+            terms:
+              - IoC
+            commands: []
+            depth: taught
+          - id: 4.4.A.3
+            source_page: 117
+            paraphrase: Authentication logs record every sign-in attempt. Reviewing them can reveal signs of
+              an attack.
+            terms:
+              - authentication log
+              - auth log
+            commands: []
+            depth: taught
+          - id: 4.4.A.4
+            source_page: 117
+            paraphrase: Host-based indicators appear in authentication logs, activity logs and system settings.
+              Examples include unusual files or processes, unexpected services, and unauthorized configuration
+              changes, installs or updates.
+            terms:
+              - host-based IoC
+            commands: []
+            depth: taught
+          - id: 4.4.A.5
+            source_page: 118
+            paraphrase: File-based indicators are often found in executables. A known malware hash, a name
+              associated with malware or a path linked to malicious activity can flag a file for review.
+            terms:
+              - file-based IoC
+            commands: []
+            depth: taught
+          - id: 4.4.A.6
+            source_page: 118
+            paraphrase: Authentication and access logs can reveal repeated failures, logins at unusual times
+              or places, attempts to reach sensitive data without approval and efforts to gain elevated privileges.
+            terms:
+              - behavior-based IoC
+            commands: []
+            depth: taught
+      - id: 4.4.B
+        source_page: 118
+        paraphrase: Choose a detection control given endpoint resources, budget and criticality.
+        essential_knowledge:
+          - id: 4.4.B.1
+            source_page: 118
+            paraphrase: Detection consumes memory and processing power. Signature matching typically uses fewer
+              resources than anomaly analysis and better suits weak hardware. Many embedded devices cannot
+              run a local detector at all.
+            terms:
+              - anomaly detection
+            commands: []
+            depth: taught
+          - id: 4.4.B.2
+            source_page: 118
+            paraphrase: Detection software budgeting depends on the licence cost per monitored device. A third-party
+              EDR service costs more and can centralize detection and alerting across the device fleet.
+            terms:
+              - EDR
+            commands: []
+            depth: taught
+          - id: 4.4.B.3
+            source_page: 119
+            paraphrase: Sensitive or operationally critical endpoints are likelier targets and can benefit
+              from a hybrid of signature and anomaly detection when resources permit.
+            terms:
+              - hybrid detection
+            commands: []
+            depth: taught
+      - id: 4.4.C
+        source_page: 119
+        paraphrase: Evaluate endpoint detection by its operational cost and its effect during an attack.
+        essential_knowledge:
+          - id: 4.4.C.1
+            source_page: 119
+            paraphrase: Signature matching generally responds faster than anomaly analysis, especially on devices
+              with limited processing power. A resource-intensive detector can slow down its host.
+            terms:
+              - performance
+            commands: []
+            depth: taught
+          - id: 4.4.C.2
+            source_page: 119
+            paraphrase: Host evidence may surface after physical or network protective, deterrent and detective
+              controls have been bypassed. Stopping the attack at the device may still protect sensitive information
+              and critical services.
+            terms:
+              - attack phase
+            commands: []
+            depth: taught
+          - id: 4.4.C.3
+            source_page: 119
+            paraphrase: Signature-based detection rarely generates false positives and is easier for attackers
+              to evade.
+            terms:
+              - signature-based detection
+              - false positive
+              - evasion
+            commands: []
+            depth: taught
+      - id: 4.4.D
+        source_page: 119
+        paraphrase: Use authentication evidence to recognize possible password attacks.
+        essential_knowledge:
+          - id: 4.4.D.1
+            source_page: 119
+            paraphrase: Repeated failed sign-ins for one account can indicate online guessing. If the password
+              hash database is compromised, consider all passwords in it insecure and require a password reset
+              on every affected account.
+            terms:
+              - authentication log
+              - password reset
+            commands: []
+            depth: taught
+            hands_on: Read sign-in records and cite evidence for the suspected activity.
+          - id: 4.4.D.2
+            source_page: 119
+            paraphrase: A sign-in from an unexpected place or IP address, or at an atypical time, can signal
+              a stolen password.
+            terms:
+              - IP address
+            commands: []
+            depth: taught
+            hands_on: Read sign-in records and cite evidence for the suspected activity.
+          - id: 4.4.D.3
+            source_page: 120
+            paraphrase: Password spraying can show up as login attempts for many accounts within seconds, from
+              a shared IP address or unusual addresses.
+            terms:
+              - password spraying
+            commands: []
+            depth: taught
+            hands_on: Read sign-in records and cite evidence for the suspected activity.
+          - id: 4.4.D.4
+            source_page: 120
+            paraphrase: A burst of attempts involving default credentials, often from one IP address, can indicate
+              credential stuffing as the framework defines it.
+            terms:
+              - credential stuffing
+            commands: []
+            depth: taught
+            classification: Default-credential activity is classified as credential stuffing in this objective.
+            hands_on: Read sign-in records and cite evidence for the suspected activity.
+          - id: 4.4.D.5
+            source_page: 120
+            paraphrase: Authentication logs cannot show guesses made away from the service against stolen hashes.
+            terms:
+              - offline password attack
+            commands: []
+            depth: taught
+            hands_on: Read sign-in records and cite evidence for the suspected activity.
 open_points:
-- id: 4.2.B.5
-  note: The framework applies credential stuffing to factory credentials here and to reuse across services
-    in the diagram. Give enough evidence to make the intended interpretation clear.
-- id: 4.2.D.3
-  note: Password expiration is a configurable policy. The framework acknowledges variation in guidance
-    about periodic changes.
+  - ids:
+      - 4.1.D.4
+    note: The framework's own illustration for the low-risk tier involves exposing a legacy plaintext remote-login
+      port, which many practitioners would not call low. Items must follow the framework's tiering and should
+      not make an exposed legacy remote-access service the deciding factor.
+  - ids:
+      - 4.2.B.5
+      - 4.2.B.4
+    note: Credential stuffing is defined in the entry text as default or stolen credentials against services
+      and devices, while a figure caption on page 112 describes reuse of credentials from one service on another.
+      Keep stems consistent with the entry-text definition, or state the scenario explicitly.
+  - ids:
+      - 4.2.B.2
+      - 4.2.B.4
+      - 4.2.B.5
+      - 4.2.B.7
+    note: Only brute force and dictionary attacks are explicitly placed under offline attacks. Spraying and
+      stuffing are never labelled online in a sentence, though 4.4.D treats them as visible in authentication
+      logs, which implies online. Rainbow table is described separately and works from a captured database,
+      which implies offline.
+  - ids:
+      - 4.2.D.3
+    note: The entry presents typical rotation intervals and, in the same breath, notes that some standards
+      advise against forced rotation. Items about rotation should state which view applies.
+  - ids:
+      - 4.2.A.5
+      - 4.2.A.6
+      - 4.2.B.7
+    note: Salt is introduced only to separate identical-password hashes; its role in defeating precomputed
+      tables is implied by a figure caption (unsalted databases) rather than stated in an entry.
+  - ids:
+      - 4.4.B.1
+      - 4.4.C.1
+    note: The resource-cost difference between signature-based and anomaly-based detection is stated twice,
+      once as a selection criterion and once as an impact factor.
+  - ids:
+      - 4.4.A.4
+      - 4.4.A.6
+    note: Authentication logs are named as a source of both host-based and behavior-based indicators, so a
+      log-line indicator can legitimately fit either category; items should name the category asked about or
+      use a clearly separating example.
+  - ids:
+      - 4.4.D.3
+      - 4.4.D.4
+    note: Spraying and stuffing indicators are described qualitatively (within seconds, quick succession) with
+      no numeric thresholds.
+  - ids:
+      - 4.3.D.2
+    note: Host firewall rules are said to apply the first match, but the framework never states what happens
+      when no rule matches (default action).
+not_taught:
+  - bcrypt
+  - scrypt
+  - Argon2
+  - PBKDF2
+  - pepper
+  - key stretching
+  - hashcat
+  - John the Ripper
+  - pass-the-hash
+  - Kerberos
+  - Active Directory
+  - LDAP
+  - RADIUS
+  - SAML
+  - OAuth
+  - TOTP
+  - FIDO
+  - passkeys
+  - smart cards
+  - Secure Boot
+  - TPM
+  - BitLocker
+  - full-disk encryption
+  - application allowlisting
+  - sandboxing
+  - SELinux
+  - AppArmor
+  - group policy objects

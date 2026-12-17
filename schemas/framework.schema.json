@@ -1,215 +1,139 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Curriculum framework unit",
+  "$id": "https://example.invalid/schemas/framework.schema.json",
+  "title": "Clean framework index for one unit",
+  "description": "One file per course unit. Holds codes, official unit/topic titles (identifiers only) and our own paraphrases. Nothing here may be copied source prose.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "id",
-    "title",
-    "description",
-    "suggested_periods",
-    "topics",
-    "open_points"
-  ],
+  "required": ["schema_version", "unit", "topics", "open_points"],
   "properties": {
-    "id": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 5
-    },
-    "title": {
-      "type": "string",
-      "minLength": 1,
-      "pattern": "\\S"
-    },
-    "description": {
-      "type": "string",
-      "minLength": 1,
-      "pattern": "\\S"
-    },
-    "suggested_periods": {
-      "type": "integer",
-      "minimum": 1
-    },
+    "schema_version": { "const": 1 },
+    "unit": { "$ref": "#/$defs/unit" },
     "topics": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/topic"
-      },
-      "minItems": 1
-    },
-    "open_points": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/open_point"
-      },
-      "minItems": 0
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/topic" }
     },
     "not_taught": {
-      "$ref": "#/$defs/terms"
+      "description": "Related topics outside the framework coverage for this unit.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "open_points": {
+      "description": "Ambiguities or terminology conflicts in the source, listed by id and described in our own words. May be empty.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/open_point" }
     }
   },
   "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source_page": {
+      "description": "Page number counted from the first page of the source PDF (not the printed folio). Used only by the wall gate and later audits; clean-room agents must not use it.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "description", "suggested_periods"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[1-5]$" },
+        "title": { "$ref": "#/$defs/text" },
+        "description": { "description": "Our one-line description.", "$ref": "#/$defs/text" },
+        "suggested_periods": { "type": "integer", "minimum": 1 }
+      }
+    },
     "topic": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "title",
-        "suggested_skills",
-        "summary",
-        "los"
-      ],
+      "required": ["id", "title", "suggested_skills", "summary", "learning_objectives"],
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^[1-5]\\.[1-9][0-9]*$"
-        },
-        "title": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
-        },
+        "id": { "type": "string", "pattern": "^[1-5]\\.[1-9]$" },
+        "title": { "$ref": "#/$defs/text" },
         "suggested_skills": {
+          "description": "Skill category numbers (1 Analyze Risk, 2 Mitigate Risk, 3 Detect Attacks, 4 Collaborate).",
           "type": "array",
-          "items": {
-            "enum": [
-              "1",
-              "2",
-              "3"
-            ]
-          },
           "minItems": 1,
-          "uniqueItems": true
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 4 }
         },
-        "summary": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
-        },
-        "los": {
+        "summary": { "description": "Our summary of the topic.", "$ref": "#/$defs/text" },
+        "learning_objectives": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/lo"
-          },
-          "minItems": 1
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/learning_objective" }
         }
       }
     },
-    "lo": {
+    "learning_objective": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "paraphrase",
-        "source_page",
-        "eks"
-      ],
+      "required": ["id", "source_page", "paraphrase", "essential_knowledge"],
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^[1-5]\\.[1-9][0-9]*\\.[A-Z]$"
-        },
+        "id": { "type": "string", "pattern": "^[1-5]\\.[1-9]\\.[A-Z]$" },
+        "source_page": { "$ref": "#/$defs/source_page" },
         "paraphrase": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
+          "description": "Our paraphrase of what the student must be able to do.",
+          "$ref": "#/$defs/text"
         },
-        "source_page": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "eks": {
+        "essential_knowledge": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/ek"
-          },
-          "minItems": 1
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/essential_knowledge" }
         }
       }
     },
-    "ek": {
+    "essential_knowledge": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "paraphrase",
-        "source_page",
-        "terms",
-        "commands",
-        "depth",
-        "classification",
-        "hands_on"
-      ],
+      "required": ["id", "source_page", "paraphrase", "terms", "commands", "depth"],
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^[1-5]\\.[1-9][0-9]*\\.[A-Z]\\.[1-9][0-9]*$"
-        },
+        "id": { "type": "string", "pattern": "^[1-5]\\.[1-9]\\.[A-Z]\\.[1-9][0-9]?$" },
+        "source_page": { "$ref": "#/$defs/source_page" },
         "paraphrase": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
-        },
-        "source_page": {
-          "type": "integer",
-          "minimum": 1
+          "description": "Our paraphrase of the fact or concept.",
+          "$ref": "#/$defs/text"
         },
         "terms": {
-          "$ref": "#/$defs/terms"
+          "description": "Technical terms a question may use.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
         },
         "commands": {
+          "description": "Exact command or rule syntax where the framework teaches one. Empty when none.",
           "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "\\S"
-          },
-          "minItems": 0,
-          "uniqueItems": true
+          "items": { "$ref": "#/$defs/text" }
         },
         "depth": {
-          "enum": [
-            "taught",
-            "named-only"
-          ]
+          "description": "taught: the framework says what the thing is, does or implies, so a question may test meaning or consequence. named-only: the framework only lists or names it, so a question stays at recognise/classify level.",
+          "enum": ["taught", "named-only"]
         },
         "classification": {
-          "type": "string"
+          "description": "Where the framework files something in a specific category that a question must respect.",
+          "$ref": "#/$defs/text"
         },
         "hands_on": {
-          "type": "string"
+          "description": "What a student reads or writes in relation to this item.",
+          "$ref": "#/$defs/text"
         }
       }
     },
     "open_point": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "note"
-      ],
+      "required": ["ids", "note"],
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^[1-5](\\.[1-9][0-9]*(\\.[A-Z](\\.[1-9][0-9]*)?)?)?$"
+        "ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[1-5](\\.[1-9](\\.[A-Z](\\.[1-9][0-9]?)?)?)?$" }
         },
-        "note": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
-        }
+        "note": { "$ref": "#/$defs/text" }
       }
-    },
-    "terms": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1,
-        "pattern": "\\S"
-      },
-      "minItems": 0,
-      "uniqueItems": true
     }
   }
 }
