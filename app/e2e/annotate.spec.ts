@@ -3,7 +3,7 @@ import { annotationScope, defaultStyle } from '../src/annotations/index.ts';
 import { t, text } from '../src/text/catalogue.ts';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectPixel, expectStyle, measure, pressCode } from './harness.ts';
-import { EPOCH, questionPackage, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
+import { EPOCH, questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
 
 /**
  * The annotate tool of #85 in the built app, over HTTP in Chromium and WebKit (ADR 0002 section 7). A sitting written
@@ -25,6 +25,7 @@ async function open(page: Page, appUrl: string, viewport: { width: number; heigh
   await page.setViewportSize(viewport);
   await seedSitting(page, sittingRecord({ id: RECORD, index }));
   await page.goto(appUrl);
+  await resumeFromHome(page, RECORD);
   await expect(page.locator('.QuestionPane')).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   return view(page);
@@ -53,6 +54,30 @@ const view = (page: Page) => ({
   back: page.getByRole('button', { name: text.back, exact: true }),
 });
 type View = ReturnType<typeof view>;
+
+test('another window taking ownership closes the draft and prevents editing saved marks', async ({ page, appUrl }) => {
+  const v = await open(page, appUrl);
+  await select(page, STEM.scope, STEM.start, STEM.end);
+  await v.annotate.click();
+  await v.notes.fill('Saved note');
+  await v.save.click();
+  // Let the debounced save reach storage before the other window claims it.
+  await savedItems(page, annotationScope.stem(1)).toEqual([expect.objectContaining({ order: 1, note: 'Saved note' })]);
+  await marks(page, 1).first().click();
+  await v.notes.fill('Unsaved edit');
+  const other = await page.context().newPage();
+  await other.clock.setFixedTime(EPOCH);
+  await other.goto(appUrl);
+  await resumeFromHome(other, RECORD);
+  await expect(page.locator('.ReadOnlyNotice')).toBeVisible();
+  await expect(v.sheet).toHaveCount(0);
+  await marks(page, 1).first().click();
+  await v.annotate.click();
+  await expect(v.sheet).toHaveCount(0);
+  await marks(other, 1).first().click();
+  await expect(view(other).notes).toHaveValue('Saved note');
+  await other.close();
+});
 
 const scope = (page: Page, id: string) => page.locator(`[data-apcy-scope="${id}"]`);
 const marks = (page: Page, order: number) => page.locator(`[data-apcy-mark~="${order}"]`);
@@ -397,6 +422,7 @@ test('a highlight on a set stimulus shows on every question of the set and survi
     await expect(page.locator('[data-apcy-mark~="2"]')).toHaveCount(0);
   });
   await page.reload();
+  await resumeFromHome(page, RECORD);
   await expect(scope(page, 'q11-stem')).toBeAttached();
   await checkRequirement('UI-SPLIT-09', async () => {
     expect(await painted(page, 1)).toBe('placeholder event 2');
@@ -580,6 +606,7 @@ test('coincident and overlapping saved highlights each have a named, independent
   record.attempt!.annotations = { [key]: { v: 1, items } };
   await seedSitting(page, record);
   await page.goto(appUrl);
+  await resumeFromHome(page, RECORD);
   const v = view(page);
   const stem = scope(page, STEM.scope);
   await expect(stem.locator('[data-apcy-start]')).toHaveCount(3);
@@ -727,6 +754,7 @@ test('clicking a different mark in the same split choice after Cancel edits the 
   record.attempt!.annotations = { [key]: { v: 1, items } };
   await seedSitting(page, record);
   await page.goto(appUrl);
+  await resumeFromHome(page, RECORD);
   const v = view(page);
   for (const { order, note } of items) {
     await marks(page, order).click();

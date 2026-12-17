@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectStyle, measure, pressCode, type Box } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { EPOCH, questionPackage, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
+import { EPOCH, questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
 import { TIME_UP_MS } from '../src/screens/frame/timer-model.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
@@ -75,6 +75,8 @@ async function openAt(page: Page, appUrl: string, start: number, pause: number, 
   await recordAnnouncements(page);
   await seedSitting(page, sittingRecord({ section }), start, 'installed');
   await page.goto(appUrl);
+  // Home lists the stored sitting; only Resume reopens it (#90, DEC-29).
+  await resumeFromHome(page);
   await expect(page.locator('.ExamFrame')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await afterEffects(page);
@@ -101,6 +103,7 @@ async function settle(page: Page) {
 async function reloadAt(page: Page, pause: number) {
   await page.clock.resume();
   await page.reload();
+  await resumeFromHome(page);
   await expect(page.locator('.ExamFrame')).toBeVisible();
   await afterEffects(page);
   await page.clock.pauseAt(pause);
@@ -515,6 +518,6 @@ test.describe('Section II timer', () => {
     // The hand-off's timer is set by an effect after the next frame; run a little past it.
     await page.clock.runFor(TIME_UP_MS.II + 100);
     await expect(page.locator('.TimeUp')).toHaveCount(0);
-    await expect(page.locator('.Pending')).toBeVisible();
+    await expect(page.locator('.Interim[data-phase="finished"]')).toBeVisible();
   });
 });

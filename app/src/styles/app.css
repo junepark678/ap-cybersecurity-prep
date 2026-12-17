@@ -1,12 +1,7 @@
 @layer screens {
-  /* Development catalogue (#71). It is not an exam screen and has no requirement ids; it uses the shared tokens. */
-  .App { max-width: 960px; margin: 0 auto; padding: 56px 32px; }
-  .App__eyebrow { color: var(--colour-accent); font-size: 0.8rem; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; }
-  .App h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: var(--weight-medium); margin: 0.3em 0 1em; }
-  .ExamList { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; }
-  .ExamList__item { background: var(--colour-page); border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); padding: 22px 24px; }
-  .ExamList__item h2 { margin: 0; font-size: 1.25rem; font-weight: var(--weight-medium); }
-  .ExamList__item p { margin: 8px 0 0; color: var(--colour-disabled-ink); }
+  /* The catalogue failure screen. It is not an exam screen and has no requirement ids; it uses the shared tokens. */
+  .App { max-width: 960px; margin: 0 auto; padding: 56px 32px; font-family: var(--font-ui); }
+  .App h1 { font-size: 32px; font-weight: var(--weight-medium); margin: 0 0 24px; }
 }
 
 @layer screens {
