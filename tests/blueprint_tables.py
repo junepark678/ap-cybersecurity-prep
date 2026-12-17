@@ -16,6 +16,11 @@ MARKER = "<!-- Derived by tests/blueprint_tables.py -->"
 def report() -> str:
     index = read_index(FRAMEWORK_DIR)
     slots = [f["slots"] for f in FORMS.values()]
+    distances = Counter(
+        sum(a["fingerprint"][k] != b["fingerprint"][k] for k in K.FINGERPRINT_DISTANCE_FIELDS)
+        for a, b in combinations((slot for form in slots for slot in form), 2)
+        if a["lo"] == b["lo"]
+    )
     lines = [
         MARKER,
         "## Section I counts and distances",
@@ -121,6 +126,17 @@ def report() -> str:
             )
         row(letter, cells)
 
+    gaps = [grid_distance(a, b) for a, b in combinations(grids, 2)]
+    concepts = {s["fingerprint"]["concept"] for f in slots for s in f}
+    lines.extend(
+        [
+            "",
+            f"The planned grids differ in {min(gaps)}–{max(gaps)} positions. "
+            f"Of the {distances.total()} same-LO slot pairs, {distances[2]} differ in two "
+            f"fingerprint fields and {distances[3]} differ in all three. "
+            f"The plans use {len(concepts)} distinct MCQ concept labels.",
+        ]
+    )
     covered = {ek for f in slots for s in f for ek in s["ek"]}
     lines.extend(
         [

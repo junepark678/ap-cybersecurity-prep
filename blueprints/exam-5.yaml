@@ -232,7 +232,7 @@ slots:
     unit: "2"
     topic: "2.4"
     lo: 2.4.B
-    ek: [2.4.B.3]
+    ek: [2.4.B.3, 2.4.B.4]
     skill: 3.B
     ai_support: none
     stimulus_type: figure
@@ -240,7 +240,7 @@ slots:
     difficulty: easy
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: locate, concept: vestibule-observation-point, evidence_kind: diagram-element, direction: forward}
+    fingerprint: {task_shape: locate, concept: stationary-guard-at-vestibule-chokepoint, evidence_kind: diagram-element, direction: forward}
     calibration_anchor: none
     cluster: A3.3
   - number: 17  # judgment

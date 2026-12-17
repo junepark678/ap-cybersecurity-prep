@@ -932,7 +932,7 @@ frq:
       skill: 3.D
       lo: [3.5.E]
       source_refs: [S1]
-      fingerprint: {task_shape: justify, concept: lookalike-broadcast, evidence_kind: log-line, direction: inverse}
+      fingerprint: {task_shape: locate, concept: lookalike-broadcast, evidence_kind: log-line, direction: inverse}
     - part: A
       sub: iii
       verb: Describe

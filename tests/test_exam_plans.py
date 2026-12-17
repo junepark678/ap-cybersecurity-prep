@@ -229,3 +229,32 @@ def test_registry_in_isolation(tmp_path: Path) -> None:
 def test_count_and_fingerprint_tables_are_current() -> None:
     actual = (BLUEPRINT_DIR / "README.md").read_text(encoding="utf-8")
     assert actual.endswith(report()), "Run uv run python tests/blueprint_tables.py"
+
+
+def test_planned_fingerprints_clear_the_duplicate_gate_across_both_sections() -> None:
+    from apcy.dupes.bank import Unit
+    from apcy.dupes.checks import compare
+
+    units = []
+    for exam, form in FORMS.items():
+        for record in form["slots"] + form["frq"]["parts"]:
+            item = "number" in record
+            label = f"q{record['number']:02}" if item else f"{record['part']}-{record['sub']}"
+            units.append(
+                Unit(
+                    id=f"{exam}-{label}",
+                    kind="item" if item else "frq-part",
+                    exam=exam,
+                    bank="exam",
+                    path=f"{exam}.yaml",
+                    lo=(record["lo"],) if item else tuple(record["lo"]),
+                    fingerprint=record["fingerprint"],
+                    group=None,
+                    context=[],
+                    body=[],
+                    options=[],
+                    options_light=[],
+                )
+            )
+    assert len(units) == 370
+    assert not [pair for pair in compare(units) if pair.fingerprint_equal]

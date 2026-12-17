@@ -939,7 +939,7 @@ frq:
       skill: 3.D
       lo: [4.4.D, 4.2.B]
       source_refs: [S4]
-      fingerprint: {task_shape: compare, concept: password-spraying, evidence_kind: log-line, direction: forward}
+      fingerprint: {task_shape: infer, concept: password-spraying, evidence_kind: event-sequence, direction: forward}
     - part: B
       sub: ii
       verb: Describe

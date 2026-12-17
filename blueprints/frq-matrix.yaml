@@ -272,7 +272,7 @@ exams:
         skill: 3.D
         lo: [4.4.D, 4.2.B]
         source_refs: [S4]
-        fingerprint: {task_shape: compare, concept: password-spraying, evidence_kind: log-line, direction: forward}
+        fingerprint: {task_shape: infer, concept: password-spraying, evidence_kind: event-sequence, direction: forward}
       - part: B
         sub: ii
         verb: Describe
@@ -381,7 +381,7 @@ exams:
         skill: 3.D
         lo: [3.5.E]
         source_refs: [S1]
-        fingerprint: {task_shape: justify, concept: lookalike-broadcast, evidence_kind: log-line, direction: inverse}
+        fingerprint: {task_shape: locate, concept: lookalike-broadcast, evidence_kind: log-line, direction: inverse}
       - part: A
         sub: iii
         verb: Describe

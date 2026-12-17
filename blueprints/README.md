@@ -136,9 +136,7 @@ level of defensive evidence, with no working malicious input.
 
 ## Verification
 
-The planned grids differ in 44–50 positions. Of the 474 same-LO slot pairs,
-276 differ in two fingerprint fields and 198 differ in all three. All 300
-concept labels are distinct. These measurements cover the plans. Wording,
+The generated tables below summarize key distances and same-LO pairs. Wording,
 independent solvability and actual reading time require drafted items.
 
 Run `make setup && make check` from the repository root. The following checks
@@ -262,7 +260,7 @@ All allocations below are R6 assumptions. Counts include set members.
 | AI output reviews | 4 | 3 | 4 | 4 | 4 |
 | In sets | 16 | 16 | 16 | 16 | 16 |
 | Distinct LOs | 59 | 60 | 59 | 59 | 60 |
-| Distinct EKs | 80 | 76 | 78 | 73 | 82 |
+| Distinct EKs | 80 | 76 | 78 | 73 | 83 |
 | Mean difficulty | 1.983 | 2.000 | 1.983 | 2.017 | 2.017 |
 | Hard by quarter | 3 / 3 / 5 / 4 | 3 / 3 / 4 / 4 | 3 / 3 / 5 / 4 | 4 / 4 / 4 / 3 | 4 / 4 / 3 / 5 |
 
@@ -301,6 +299,8 @@ All allocations below are R6 assumptions. Counts include set members.
 | D | log + table | mixed | table | table | table |
 | E | log + table | mixed + table | log + table | log + table | table |
 
+The planned grids differ in 44–50 positions. Of the 474 same-LO slot pairs, 274 differ in two fingerprint fields and 200 differ in all three. The plans use 300 distinct MCQ concept labels.
+
 ## Section I fingerprints by LO and exam
 
 The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, evidence kind, direction and concept. The minimum distance Δ counts differences in the first three fingerprint fields across all pairs for that LO, including pairs on one form. Concept does not count.
@@ -333,7 +333,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 2.3.A (2) | — | **53** classify / scenario-fact / forward<br>clean-desk-requirement | **30** locate / scenario-fact / inverse<br>badge-training-objective | — | — |
 | 2.3.B (2) | **41** choose / policy-clause / remedy<br>badge-and-cabinet-layers | **15** prioritize / diagram-element / remedy<br>perimeter-and-entry-barriers | **36** explain / log-line / remedy<br>single-person-passage | **34** compare / table-row / remedy<br>standby-power-coverage | **25** evaluate / scenario-fact / remedy<br>removable-device-controls |
 | 2.4.A (2) | **42** explain / message-body / inverse<br>guard-intervention-cue | — | **10** infer / scenario-fact / inverse<br>motion-sensor-purpose | **50** locate / diagram-element / forward<br>recorded-camera-coverage | **02** classify / scenario-fact / forward<br>personnel-reporting |
-| 2.4.B (2) | **23** choose / diagram-element / remedy<br>tamper-resistant-sightline | **37** evaluate / diagram-element / consequence<br>hallway-nuisance-alarms | — | **36** apply-rule / table-row / remedy<br>guard-coverage-plan | **16** locate / diagram-element / forward<br>vestibule-observation-point |
+| 2.4.B (2) | **23** choose / diagram-element / remedy<br>tamper-resistant-sightline | **37** evaluate / diagram-element / consequence<br>hallway-nuisance-alarms | — | **36** apply-rule / table-row / remedy<br>guard-coverage-plan | **16** locate / diagram-element / forward<br>stationary-guard-at-vestibule-chokepoint |
 | 2.4.C (2) | **35** compare / log-line / forward<br>abnormal-door-dwell | **06** infer / alert-detail / forward<br>motion-alert-corroboration | **34** trace / event-sequence / forward<br>camera-route-reconstruction | — | **08** apply-rule / log-line / inverse<br>confirmed-motion-event |
 | 3.1.A (2) | **22** infer / scenario-fact / forward<br>switch-table-saturation | **02** classify / log-line / forward<br>misdirected-name-record | **26** infer / log-line / inverse<br>broadcast-denial-signal | **58** explain / diagram-element / forward<br>false-address-binding | **39** predict / scenario-fact / consequence<br>broadcast-exposure |
 | 3.1.B (2) | **32** trace / table-row / consequence<br>unfiltered-disruption-route | **33** evaluate / message-body / consequence<br>exposed-switch-risk | **31** explain / diagram-element / forward<br>unauthorized-access-point-path | **46** trace / message-body / forward<br>exposed-wireless-payload | **26** predict / event-sequence / consequence<br>peer-device-reach |
