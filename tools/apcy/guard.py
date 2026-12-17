@@ -43,7 +43,7 @@ def violations(root: Path) -> list[str]:
     found: list[str] = []
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
-        if any(relative.parts[: len(prefix)] == prefix for prefix in SKIPPED_PATHS):
+        if len(relative.parts) > 3 and relative.parts[:3] in SKIPPED_PATHS:
             continue
         ignored = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "node_modules"}
         if any(part in ignored for part in relative.parts):

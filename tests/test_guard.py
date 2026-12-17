@@ -71,7 +71,7 @@ def test_guard_skips_tauri_icons(tmp_path: Path, relative_path: str) -> None:
 def test_guard_skips_non_utf8_tauri_generated_files(tmp_path: Path, directory: str) -> None:
     target = tmp_path / "app" / "src-tauri" / directory / "nested" / "generated.bin"
     target.parent.mkdir(parents=True)
-    target.write_bytes(b"\xff\xfe\x00\x80")
+    target.write_bytes(b"\xff Bluebook")
 
     assert violations(tmp_path) == []
 
@@ -98,6 +98,9 @@ def test_guard_still_rejects_png_outside_tauri_icons(tmp_path: Path, relative_pa
         "app/src-tauri/tauri.conf.json",
         "app/src-tauri/src/main.rs",
         "app/src-tauri/owned-file.txt",
+        "app/src-tauri/target",
+        "app/src-tauri/gen",
+        "app/src-tauri/icons",
     ],
 )
 def test_guard_still_rejects_app_marks_in_tauri_source(tmp_path: Path, relative_path: str) -> None:
