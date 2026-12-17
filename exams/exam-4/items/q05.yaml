@@ -78,6 +78,6 @@ fingerprint:
 scenario: refuge-file-notifications
 artifacts: [log]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.decoy-alert
 bank: exam
