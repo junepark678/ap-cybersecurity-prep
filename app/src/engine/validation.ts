@@ -180,7 +180,11 @@ function validProgress(a: SavedAttempt, phase: Phase, pack: QuestionPackage): bo
     // display bounds the earliest possible skip, even after multiple pauses.
     const deadline = two.mode === 'deadline' ? two.deadline : a.lastObservedNow + two.remainingMs;
     const earliest = b.deadline - b.remainingSeconds * 1000;
-    if (deadline < earliest + minutes * minute) return false;
+    // Only a skipped break reconstructs the start by subtracting time
+    // from an already rounded deadline. An elapsed break (including zero
+    // minutes) records the exact lower bound, so never discount a clock tick.
+    const rounding = b.skipped ? Number.EPSILON * b.deadline : 0;
+    if (deadline < (earliest - rounding) + minutes * minute) return false;
     if (a.options.clockOnExit === 'runs' &&
         seconds(remainingMs(b.deadline + minutes * minute, deadline)) !== b.remainingSeconds) return false;
   }

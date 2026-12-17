@@ -187,3 +187,15 @@ it.each([[2 ** 52, 1], [1_900_000_000_000, 0.000244140625]])(
     expect(createEngine(h.deps).restore(h.engine.snapshot())).toEqual({ ok: true });
   }
 );
+
+it.each([1, 10])('G18 accepts a rounded fractional anchor after skipping a %d-minute break', breakMinutes => {
+  const h = harness(full.pack, new FakeClock(0.013));
+  h.start('I', { timing: 'standard', clockOnExit: 'freezes', allowEarlyEnd: true, breakMinutes });
+  h.advance(240_000);
+  h.end();
+  h.send({ type: 'skipBreak' });
+  expect(createEngine(h.deps).restore(h.engine.snapshot())).toEqual({ ok: true });
+  h.advance(full.pack.section2.minutes * 60_000);
+  expect(h.phase().kind).toBe('finished');
+  expect(createEngine(h.deps).restore(h.engine.snapshot())).toEqual({ ok: true });
+});
