@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-5-6-q01
+exam: drill-5-6
+number: 1
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.C
+ek: [5.6.C.1, 5.6.C.3]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A decoy looks like a customer list. Routine work never requires opening it. Each time
+      someone opens the decoy, an alert immediately reports the account, time and device.
+      Which activity could escape this alert?
+options:
+  A:
+    - type: paragraph
+      text: "A visitor opens several lists in the folder, including the decoy."
+  B:
+    - type: paragraph
+      text: "An editor opens the decoy and closes it without reading further."
+  C:
+    - type: paragraph
+      text: "An intruder copies the real list from an unfamiliar device."
+  D:
+    - type: paragraph
+      text: "A staff member opens the decoy by mistake during working hours."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The visitor opens the monitored file along with the other lists."
+  B: "Closing the decoy quickly does not undo the open event."
+  C: "The intruder can copy the real list without ever opening the decoy."
+  D: "An accidental opening still triggers the alert during normal hours."
+misconception_tags: [bulk-access-exception, short-access-exception, intent-based-alert]
+explanation:
+  - type: paragraph
+    text: >-
+      Opening the decoy is unusual because nobody needs it for routine work. Even a brief
+      or accidental opening triggers an alert. The account, time and device help an analyst
+      investigate what happened.
+  - type: paragraph
+    text: >-
+      Those details are recorded only when the decoy opens. A thief who copies just the real
+      list can leave the decoy silent, even on an unfamiliar device.
+difficulty: easy
+est_seconds: 43
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: decoy-blind-spot
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: quiet-decoy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition — Also covers 5.6.A.2 through the reason for alerting on any decoy opening.

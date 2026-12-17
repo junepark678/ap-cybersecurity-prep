@@ -1,0 +1,4 @@
+<!-- Function: Marked cell: the triangle in the lower-left corner of a question-menu cell whose question is marked. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="8" height="8" fill="currentColor" stroke="#ffffff" stroke-width="1" stroke-linejoin="miter">
+  <path d="M.5 .5v7h7Z"/>
+</svg>

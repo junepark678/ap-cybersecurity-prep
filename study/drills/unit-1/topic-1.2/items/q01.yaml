@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-1-2-q01
+exam: drill-1-2
+number: 1
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.B
+ek:
+- 1.2.B.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Habits reported after a guessing incident
+    columns:
+    - Group
+    - How the group chooses passwords
+    rows:
+    - - I
+      - A password manager generates a fresh random string for each account.
+    - - II
+      - People draw unrelated words at random to build long passphrases.
+    - - III
+      - People add two digits and a symbol after a common word.
+    - - IV
+      - People use the name of a different relative for each account.
+stem:
+- type: paragraph
+  text: Which group uses a predictable ending that a stranger could anticipate without knowing anything
+    about the owner?
+options:
+  A:
+  - type: paragraph
+    text: Group I
+  B:
+  - type: paragraph
+    text: Group II
+  C:
+  - type: paragraph
+    text: Group III
+  D:
+  - type: paragraph
+    text: Group IV
+key: C
+option_order: fixed
+judgment: false
+option_evidence:
+  A: A newly generated random string has no fixed word and suffix.
+  B: Random word selection leaves many possible combinations for a long phrase.
+  C: The predictable order of word, digits and symbol narrows the likely choices.
+  D: Family names are risky personal clues, but this habit gives no fixed ending to expect.
+misconception_tags:
+- symbol-means-unpredictable
+- personal-clue-vs-fixed-suffix
+explanation:
+- type: paragraph
+  text: Even a password that includes letters, digits and a symbol can follow a familiar pattern.
+    Here the digits and symbol turn up in predictable positions. Random strings and long phrases made
+    from randomly chosen words avoid that pattern. Family names are risky for a different reason.
+    Someone who knows the family may recognize them.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: predictable-word-structure
+  evidence_kind: table-row
+  direction: inverse
+scenario: study-password-habit
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

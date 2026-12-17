@@ -1,0 +1,68 @@
+schema_version: 1
+id: drill-5-1-q01
+exam: drill-5-1
+number: 1
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.B
+ek: [5.1.B.7, 5.1.B.8]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Which weakness can let a long piece of input overwrite data in the memory just beyond the
+      space set aside for it?
+options:
+  A:
+    - type: paragraph
+      text: "A database treats field contents as instructions."
+  B:
+    - type: paragraph
+      text: "A browser runs a script saved in a comment."
+  C:
+    - type: paragraph
+      text: "A program writes past the end of a buffer."
+  D:
+    - type: paragraph
+      text: "A server accepts a request outside the intended folder."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Database instructions supplied through input describe injection."
+  B: "A stored script runs in the browser, without requiring a memory overwrite."
+  C: "The buffer sets a boundary that the write exceeds."
+  D: "A request outside a folder concerns file paths."
+misconception_tags: [query-as-overflow, script-as-overflow, path-as-overflow]
+explanation:
+  - type: paragraph
+    text: >-
+      A buffer reserves a finite region of memory. If the program keeps writing after that
+      region fills, the extra data can overwrite neighboring memory. This is a buffer overflow
+      and can crash the program.
+  - type: paragraph
+    text: >-
+      Look at which boundary the input crosses. Directory traversal reaches outside an allowed
+      folder. Injection changes a database query, and stored cross-site scripting runs saved
+      code in a visitor’s browser.
+difficulty: easy
+est_seconds: 30
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: buffer-overflow-effect
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: memory-boundary
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

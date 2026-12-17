@@ -1,23 +1,49 @@
 import { shellHtml } from './shell-html.ts';
 import { readPackage } from './read-package.ts';
-import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { checkFonts, readManifest } from './fonts.mjs';
+import { copyFile, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 
 const root = resolve('..');
-const dist = resolve('dist');
+// APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
+const dist = resolve(process.env.APCY_BUILD_OUT ?? 'dist');
+const release = process.argv[2] === '--release';
+if (process.argv.length !== (release ? 3 : 2)) throw new Error('usage: node scripts/build.mjs [--release]');
+
+// ADR 0002 section 6: a release build fails before it writes anything unless every type role resolves to a vendored
+// WOFF2 face whose bytes match the manifest. APCY_FONT_MANIFEST names another manifest (the seeded-failure test).
+const fonts = checkFonts(readManifest().manifest, { release });
+for (const problem of fonts.problems) console.warn(`build: font warning: ${problem}`);
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'exams'), { recursive: true });
 const htmlPath = resolve(dist, 'index.html');
-await writeFile(htmlPath, shellHtml(process.cwd()));
+const indexHtml = shellHtml(process.cwd());
+await writeFile(htmlPath, indexHtml);
 
-await build({
-  entryPoints: ['src/main.tsx'], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
-  outfile: resolve(dist, 'app.js'), minify: true, legalComments: 'none'
+// Font files are not bundled: app.css names them by a URL relative to itself, and they are copied below.
+const bundle = (entry, outfile) => build({
+  entryPoints: [entry], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
+  outfile: resolve(dist, outfile), minify: true, legalComments: 'none', external: ['fonts/*']
 });
+await bundle('src/main.tsx', 'app.js');
+for (const { from, to } of fonts.copies) {
+  await mkdir(dirname(resolve(dist, to)), { recursive: true });
+  await copyFile(from, resolve(dist, to));
+}
 
-const ids = ['fx-mini', 'fx-full'];
+// The primitive gallery (#73) is a development page: built only without --release.
+if (!release) {
+  const galleryHtml = await readFile('gallery.html', 'utf8');
+  const policy = html => /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/i.exec(html)?.[1];
+  if (!policy(galleryHtml) || policy(galleryHtml) !== policy(indexHtml)) throw new Error('gallery.html must carry the same Content-Security-Policy meta as index.html');
+  await writeFile(resolve(dist, 'gallery.html'), galleryHtml);
+  await bundle('src/gallery.tsx', 'gallery.js');
+}
+
+// #96 supplies the release manifest. Until then, embed an empty catalogue.
+const ids = release ? [] : ['fx-mini', 'fx-full'];
 const exams = [];
 for (const [index, id] of ids.entries()) {
   const source = await readPackage(resolve(root, 'exams/fixtures', id, 'package.json'), id);
@@ -54,4 +80,14 @@ async function collectNotice(packageName, from = import.meta.url) {
   for (const dependency of Object.keys(metadata.dependencies ?? {}).sort()) await collectNotice(dependency, packageFile);
 }
 for (const dependency of Object.keys(JSON.parse(await readFile('package.json', 'utf8')).dependencies).sort()) await collectNotice(dependency);
+// The vendored fonts travel as dist/fonts/<family>/ with their licence file; their notices are repeated here.
+for (const family of Object.values(readManifest().manifest.roles)) {
+  const heading = `${family.family}, from ${family.source.package} ${family.source.version} (${family.licence}), fonts/${family.directory}/`;
+  notices.push(`\n${heading}\n${'='.repeat(heading.length)}\n${await readFile(resolve('src/assets/fonts', family.directory, family.licenceFile), 'utf8')}`);
+}
 await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), `Third-party software included in app.js.\n${notices.join('\n')}`);
+if (release) {
+  const shipped = await readdir(dist, { recursive: true });
+  const development = shipped.filter(name => /(?:^|[\/._-])gallery(?=[\/._-]|$)/i.test(name));
+  if (development.length) throw new Error(`release build contains development pages: ${development.join(', ')}`);
+}

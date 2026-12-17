@@ -1,4 +1,9 @@
-const structural = new Set(['class', 'className', 'role', 'id', 'type']);
+const structural = new Set(['class', 'className', 'role', 'id', 'type',
+  // Enumerated props of our primitive components (#73) and SVG geometry: values chosen from a fixed list, never shown.
+  'icon', 'iconAfter', 'variant', 'size', 'placement', 'state', 'focusable', 'preserveAspectRatio', 'viewBox']);
+// ARIA attributes that carry words a person hears; every other aria-* attribute is a state or a reference.
+const spokenAria = new Set(['aria-label', 'aria-description', 'aria-roledescription', 'aria-valuetext', 'aria-placeholder', 'aria-braillelabel', 'aria-brailleroledescription']);
+const isStructural = name => structural.has(name) || (name.startsWith('aria-') && !spokenAria.has(name));
 
 export default {
   meta: {
@@ -50,11 +55,11 @@ export default {
     return {
       JSXText: check,
       JSXExpressionContainer(node) {
-        if (node.parent.type !== 'JSXAttribute' || !structural.has(node.parent.name.name))
+        if (node.parent.type !== 'JSXAttribute' || !isStructural(node.parent.name.name))
           check(node.expression);
       },
       JSXAttribute(node) {
-        if (!structural.has(node.name.name) && node.value?.type === 'Literal') check(node.value);
+        if (!isStructural(node.name.name) && node.value?.type === 'Literal') check(node.value);
       }
     };
   }

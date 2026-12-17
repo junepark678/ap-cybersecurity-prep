@@ -1,0 +1,64 @@
+schema_version: 1
+id: drill-5-3-q01
+exam: drill-5-3
+number: 1
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.A
+ek: [5.3.A.1, 5.3.A.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      An AES decryption tool already has all the file format settings it needs. Which pair
+      of inputs does it use to recover the original file contents?
+options:
+  A:
+    - type: paragraph
+      text: "The original plaintext and a file name"
+  B:
+    - type: paragraph
+      text: "The ciphertext and its digest"
+  C:
+    - type: paragraph
+      text: "The plaintext and a secret key"
+  D:
+    - type: paragraph
+      text: "The ciphertext and the correct key"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The plaintext is the result the user wants to recover."
+  B: "A digest can help check for changes but cannot unlock the contents."
+  C: "Combining plaintext with a key describes the encryption step."
+  D: "Decryption takes the encrypted form and the key needed to reverse the transformation."
+misconception_tags: [filename-as-secret, digest-as-key, encryption-direction]
+explanation:
+  - type: paragraph
+    text: >-
+      Decryption starts with ciphertext and uses the correct key to recover plaintext.
+      Starting with plaintext and a key would describe encryption, the reverse operation.
+      A file name labels the data and a digest helps check for changes. Neither can replace
+      the key.
+difficulty: easy
+est_seconds: 29
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: decryption-input
+  evidence_kind: crypto-parameter
+  direction: inverse
+scenario: recovering-contents
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

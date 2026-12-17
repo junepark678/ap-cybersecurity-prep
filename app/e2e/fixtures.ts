@@ -1,4 +1,4 @@
-import { test as base, expect, type Page } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import { mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { installNetworkGuard, type NetworkGuard } from './support/network-guard.ts';
@@ -15,8 +15,12 @@ type Fixtures = {
   guard: NetworkGuard;
   /** Auto fixture: records the engine name and version the test ran against as an annotation (ADR 0002 section 6). */
   engine: void;
-  /** Saves a full-page screenshot as `<out>/screenshots/<project>/<spec>--<name>.png` and returns its path. */
-  shot: (name: string) => Promise<string>;
+  /**
+   * Saves a full-page screenshot (given a locator, a screenshot of that element; given 'viewport', of the window as
+   * it stands, which is how a fixed modal layer reads) as
+   * `<out>/screenshots/<project>/<spec>--<name>.png` and returns its path.
+   */
+  shot: (name: string, target?: Locator | 'viewport') => Promise<string>;
 };
 
 const slug = (value: string) => value.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -39,12 +43,14 @@ export const test = base.extend<Fixtures & Options>({
     guard.assertNoAttempts();
   }, { auto: true }],
   shot: async ({ page }, use, testInfo) => {
-    await use(async (name: string) => {
+    await use(async (name: string, target?: Locator | 'viewport') => {
       const directory = join(outDir(), 'screenshots', slug(testInfo.project.name));
       const path = join(directory, `${slug(testInfo.file.split('/').pop()!.replace(/\.spec\.ts$/, ''))}--${slug(name)}.png`);
       if (existsSync(path)) throw new Error(`Screenshot name collision: ${path} was already written in this run`);
       mkdirSync(directory, { recursive: true });
-      await page.screenshot({ path, fullPage: true });
+      if (target === 'viewport') await page.screenshot({ path });
+      else if (target) await target.screenshot({ path, animations: 'disabled' });
+      else await page.screenshot({ path, fullPage: true });
       await testInfo.attach(name, { path, contentType: 'image/png' });
       return path;
     });

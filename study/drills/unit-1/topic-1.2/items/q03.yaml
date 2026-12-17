@@ -1,0 +1,83 @@
+schema_version: 1
+id: drill-1-2-q03
+exam: drill-1-2
+number: 3
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.C
+ek:
+- 1.2.C.1
+- 1.2.C.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Account settings for a single owner
+    columns:
+    - Account
+    - Password
+    - Additional check
+    rows:
+    - - Opalstream Club
+      - Club password
+      - 'No'
+    - - Pinecross Library
+      - Same as club
+      - Code from owner’s device
+    - - Kitewater College
+      - Different from club
+      - 'No'
+stem:
+- type: paragraph
+  text: An outsider knows the owner’s usernames and the current club password but lacks the owner’s
+    other secrets and devices. Which accounts could the outsider enter using that password alone?
+options:
+  A:
+  - type: paragraph
+    text: The club and the library
+  B:
+  - type: paragraph
+    text: The club and the college
+  C:
+  - type: paragraph
+    text: The club, library and college
+  D:
+  - type: paragraph
+    text: The club by itself
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The library also checks a code sent to the owner’s device.
+  B: The college uses a different password.
+  C: The library needs a code and the college needs a different password.
+  D: The club accepts the exposed password without an additional check.
+misconception_tags:
+- reuse-bypasses-mfa
+- separate-passwords-linked
+explanation:
+- type: paragraph
+  text: Check each account separately. The club accepts the password on its own. At the library the
+    same password gets the outsider through one check, but the device code is still missing. At the
+    college the password itself is wrong. Unique passwords limit how far a leak can spread, and a
+    second factor helps even if a password leaks.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: independent-login-barriers
+  evidence_kind: table-row
+  direction: forward
+scenario: study-three-account-settings
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

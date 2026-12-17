@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-4-1-q04
+exam: drill-4-1
+number: 4
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.D
+ek: [4.1.D.1, 4.1.D.2, 4.1.D.4]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A device at Alderplait Gardens has a flaw that anyone on the public network can trigger.
+      Attempts are frequent and usually succeed. The team rated the risk low because a failure
+      briefly blanks a public display. Which new finding most strongly supports raising the rating
+      to high?
+options:
+  A:
+    - type: paragraph
+      text: "A failure also stops cooling long enough to ruin the seed collection."
+  B:
+    - type: paragraph
+      text: "A larger display now shows the same public information to visitors."
+  C:
+    - type: paragraph
+      text: "The device also stores copies of the public planting calendar."
+  D:
+    - type: paragraph
+      text: "The display now goes blank twice as often for the same brief interval."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: >-
+    Twice as many interruptions would be disruptive, but brief display outages cause much less
+    harm than losing the collection.
+option_evidence:
+  A: "Loss of cooling puts the collection at risk on each likely failure."
+  B: "A bigger screen does not change the limited effect of a brief outage."
+  C: "The added material is public and copies are available."
+  D: "More frequent blanking increases disruption but leaves each interruption minor."
+misconception_tags: [display-size, public-data-sensitivity, frequency-without-impact]
+explanation:
+  - type: paragraph
+    text: >-
+      Keep likelihood and impact separate. The flaw is already easy to reach and attempts
+      usually succeed. Losing cooling would put the entire seed collection at risk each time,
+      turning a display problem into a threat to the garden’s work.
+  - type: paragraph
+    text: >-
+      More frequent blanking changes how often a minor disruption occurs. A larger display and
+      another copy of a public calendar add little to the harm from a failure.
+difficulty: medium
+est_seconds: 71
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: device-risk-reassessment
+  evidence_kind: incident-finding
+  direction: inverse
+scenario: seed-room-outage
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

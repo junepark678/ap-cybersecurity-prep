@@ -12,7 +12,7 @@ unverified reference screen. All icons, decoration and explanatory text are our 
 
 ## Fixed inputs
 
-- **R2** fixes the function and position of UI-SEP-01 and UI-SEP-02. Draw an original multicolour dashed rule across the full container width below the header, above the footer and below each question bar. It marks the boundary of each region. B0.4 will enter its original sequence and rhythm here.
+- **R2** fixes the function and position of UI-SEP-01 and UI-SEP-02. Draw an original multicolour dashed rule across the full container width below the header, above the footer and below each question bar. It marks the boundary of each region. The table below records the sequence and rhythm. The five colour tokens are named `--sep-colour-1` through `--sep-colour-5`.
 - **R10** requires confirmation for a practice early end (UI-DEV-02, UI-FLOW-15, UI-DLG-09). With both review pages present, only S4 and S9 can open that dialog. See DEC-25.
 - **R11** replaces check-in with home and setup (UI-DEV-03). See DEC-18.
 - **R17** requires Skip Break under constraint 8 (UI-DEV-01, UI-FLOW-17, UI-BRK-08). Both break controls go directly from S6 to S8. See DEC-26.
@@ -20,8 +20,8 @@ unverified reference screen. All icons, decoration and explanatory text are our 
 | Separator token | Value |
 |---|---|
 | `--sep-thickness` | `2px` |
-| `--sep-colours` | Pending B0.4, ordered sequence of at least three hues |
-| `--sep-rhythm` | Pending B0.4, repeating dash and gap lengths in px |
+| `--sep-colours` | `#0e7c86` `#e2a21b` `#d4523d` `#4a4fb0` `#3e9a4b`, in this order: one dash of each per period (B0.4, our own sequence) |
+| `--sep-rhythm` | `28 4 10 4 18 4 6 4 14 4` px (dash, gap, one dash per colour), a 96 px period at the 1920 px reference band. Each rule draws whole periods across its container, 20 for a band and 7 for a question bar, so dashes and gaps scale with the container's width (B0.4) |
 
 ## Frame, type and labels
 

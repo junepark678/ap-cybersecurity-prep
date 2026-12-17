@@ -1,0 +1,75 @@
+schema_version: 1
+id: drill-5-1-q02
+exam: drill-5-1
+number: 2
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.A
+ek: [5.1.A.2, 5.1.A.3]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "File rights by account type"
+      columns: ["Account type","Unreleased proof","Print instructions","Change access settings"]
+      rows:
+        - ["Guest","Read","No access","No"]
+        - ["Editor","Read and edit","Read","No"]
+        - ["Administrator","Read and edit","Read and edit","Yes"]
+stem:
+  - type: paragraph
+    text: >-
+      An intruder takes over a guest account at Thimblerock Press. Which harm is possible using
+      the listed permissions of that account alone?
+options:
+  A:
+    - type: paragraph
+      text: "Reading the text of the unreleased proof"
+  B:
+    - type: paragraph
+      text: "Replacing the text of the unreleased proof"
+  C:
+    - type: paragraph
+      text: "Editing the instructions for the next print run"
+  D:
+    - type: paragraph
+      text: "Changing who can update the print instructions"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The guest has read access to the proof."
+  B: "The proof entry withholds the right to edit."
+  C: "The guest has no access to the instructions."
+  D: "Changing access settings requires rights the guest lacks."
+misconception_tags: [read-implies-edit, access-across-files, implicit-administrator]
+explanation:
+  - type: paragraph
+    text: >-
+      An intruder inherits the guest account’s rights. Read access alone is enough to reveal a
+      proof before publication, even if its text stays intact.
+  - type: paragraph
+    text: >-
+      Follow the Guest row across the table. Editing the proof requires a write permission. The
+      guest has no access to print instructions, and the administrator alone can change who has
+      access.
+difficulty: medium
+est_seconds: 51
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: unauthorized-read-path
+  evidence_kind: access-matrix
+  direction: forward
+scenario: proof-access
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

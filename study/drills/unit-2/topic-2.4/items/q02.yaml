@@ -1,0 +1,85 @@
+schema_version: 1
+id: drill-2-4-q02
+exam: drill-2-4
+number: 2
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.B
+ek:
+- 2.4.B.2
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Motion sensor survey across four sites
+    columns:
+    - Location
+    - Expected activity during opening hours
+    - Material present
+    rows:
+    - - Archive reading room
+      - Empty
+      - Public copies
+    - - Seed collection room
+      - Empty
+      - Confidential donor records
+    - - Library returns desk
+      - Busy
+      - Private lending records
+    - - Evening study hall
+      - Busy
+      - Public handouts
+stem:
+- type: paragraph
+  text: Staff need to place a motion sensor where movement during opening hours is unusual and private
+    records are at risk. Which location fits?
+options:
+  A:
+  - type: paragraph
+    text: The archive reading room
+  B:
+  - type: paragraph
+    text: The evening study hall
+  C:
+  - type: paragraph
+    text: The library returns desk
+  D:
+  - type: paragraph
+    text: The seed collection room
+key: D
+option_order: fixed
+judgment: false
+option_evidence:
+  A: The archive room is quiet but currently holds public copies.
+  B: The study hall is busy and holds public material.
+  C: The returns desk holds private material but is busy during opening hours.
+  D: Movement is unexpected there and the room holds confidential records.
+misconception_tags:
+- sensitivity-alone
+- quietness-alone
+explanation:
+- type: paragraph
+  text: A useful motion alert stands out from ordinary activity. The seed collection room is quiet
+    during opening hours and holds private records. The archive reading room lacks sensitive material.
+    Frequent movement at the desk and study hall would produce routine alerts, and the hall also lacks
+    private material.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: motion-sensor-placement
+  evidence_kind: table-row
+  direction: forward
+scenario: study-quiet-sensor-location
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

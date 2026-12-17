@@ -1,0 +1,76 @@
+schema_version: 1
+id: drill-4-3-q04
+exam: drill-4-3
+number: 4
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.D
+ek: [4.3.D.2, 4.3.D.4]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Inbound rules on the host"
+      columns: ["Rule","Action","Source","Destination","Direction","Port","Protocol"]
+      rows:
+        - ["1","Deny","10.42.8.31","10.42.8.12","Inbound","443","TCP"]
+        - ["2","Allow","ALL","10.42.8.12","Inbound","443","TCP"]
+        - ["3","Deny","ALL","10.42.8.12","Inbound","8443","TCP"]
+        - ["4","Deny","ALL","10.42.8.12","Inbound","ALL","ALL"]
+stem:
+  - type: paragraph
+    text: >-
+      The host firewall at 10.42.8.12 uses the first rule that matches a packet. Which test packet
+      reaches the host under these settings?
+options:
+  A:
+    - type: paragraph
+      text: "Inbound TCP port 443 from 10.42.8.31 to 10.42.8.12"
+  B:
+    - type: paragraph
+      text: "Inbound UDP port 443 from 10.42.8.32 to 10.42.8.12"
+  C:
+    - type: paragraph
+      text: "Inbound TCP port 8443 from 10.42.8.32 to 10.42.8.12"
+  D:
+    - type: paragraph
+      text: "Inbound TCP port 443 from 10.42.8.32 to 10.42.8.12"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Rule 1 denies this source before the general allowance in rule 2."
+  B: "The allowance requires TCP, so this UDP packet reaches rule 4."
+  C: "Port 8443 matches the denial in rule 3."
+  D: "The source bypasses rule 1 and its TCP packet matches rule 2."
+misconception_tags: [last-rule-wins, protocol-mismatch, wrong-destination-port]
+explanation:
+  - type: paragraph
+    text: >-
+      Stop at the first rule that matches all packet fields. Rule 1 blocks TCP traffic on port
+      443 from 10.42.8.31. The same traffic from 10.42.8.32 reaches the broader allowance in
+      rule 2.
+  - type: paragraph
+    text: >-
+      Port 443 alone is insufficient. The UDP packet misses both TCP rules for that port and
+      reaches the final denial. The TCP packet on port 8443 is denied earlier by rule 3.
+difficulty: hard
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: admitted-test-packet
+  evidence_kind: table-row
+  direction: inverse
+scenario: inbound-exception
+artifacts: [table]
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: drill
+review_note: reasoning

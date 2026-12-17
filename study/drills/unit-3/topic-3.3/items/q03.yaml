@@ -1,0 +1,90 @@
+schema_version: 1
+id: drill-3-3-q03
+exam: drill-3-3
+number: 3
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.B
+ek:
+- 3.3.B.2
+- 3.3.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Opalstream Club switch review
+    columns:
+    - Observation
+    - Finding
+    rows:
+    - - Network layout
+      - Guest and member devices share a switch but use separate VLANs with no forwarding between
+        them.
+    - - Incident
+      - One guest port learned a burst of different hardware addresses. The switch began sending copies
+        of guest traffic to other guest ports.
+    - - Proposed change
+      - Enable port security on the guest port.
+stem:
+- type: paragraph
+  text: Which statement best explains what the existing segmentation achieved and what the proposed
+    change would add?
+options:
+  A:
+  - type: paragraph
+    text: The VLANs confined the exposure to guests. Port security would limit addresses learned on
+      the affected port.
+  B:
+  - type: paragraph
+    text: The VLANs limited addresses learned on the port. Port security would separate guest devices
+      from member devices.
+  C:
+  - type: paragraph
+    text: The VLANs encrypted the copied traffic. Port security would keep the guest network name
+      private.
+  D:
+  - type: paragraph
+    text: The VLANs stopped the address flood. Port security would repeat the same protection at the
+      guest port.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: Both effects matter, but the VLAN boundary separates groups of devices while the port setting
+    controls address learning.
+option_evidence:
+  A: Isolation kept the copies in the guest VLAN. A per-port limit addresses the source of the flooding.
+  B: The VLANs set traffic boundaries. Port security supplies the limit on learned addresses.
+  C: Separating VLANs supplies no encryption. A switch port limit does not hide a network name.
+  D: The guest port learned many addresses during the incident despite the existing VLANs.
+misconception_tags:
+- roles-swapped
+- segmentation-as-encryption
+explanation:
+- type: paragraph
+  text: Member devices stayed outside the affected group because the two VLANs were isolated. Guests
+    could still see copies of other guest traffic, so the existing boundary did not prevent the flood.
+- type: paragraph
+  text: Port security limits how many hardware addresses the switch learns on that port. That tackles
+    the flood where it starts. Neither measure encrypts the copied data or hides a network name.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: containment-versus-flood-prevention
+  evidence_kind: table-row
+  direction: consequence
+scenario: study-opalstream-guest-flood
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

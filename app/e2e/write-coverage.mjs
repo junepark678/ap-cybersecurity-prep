@@ -1,7 +1,8 @@
 // Builds the requirement-coverage report for the run recorded in $APCY_E2E_OUT. Node runs the .ts support modules directly.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { loadRequirementRecords } from './support/requirements.ts';
+import { citableIds, loadRequirementRecords } from './support/requirements.ts';
+import { requirementsDir as defaultRequirementsDir } from './support/paths.ts';
 
 const out = process.env.APCY_E2E_OUT;
 if (!out) throw new Error('APCY_E2E_OUT must name the directory of the run to report on.');
@@ -18,23 +19,25 @@ for (const name of (await readdir(shardDirectory).catch(() => [])).sort()) {
   }
 }
 
-const requirementsDir = process.env.APCY_REQUIREMENTS_DIR ? resolve(process.env.APCY_REQUIREMENTS_DIR) : null;
-const defined = requirementsDir ? loadRequirementRecords(requirementsDir) : [];
+const requirementsDir = defaultRequirementsDir();
+const defined = loadRequirementRecords(requirementsDir);
 const appEntries = entries.filter(entry => entry.scope === 'app');
 const requirements = defined.map(record => {
   const hits = appEntries.filter(entry => entry.id === record.id);
   return { id: record.id, source: record.source, measurable: Boolean(record.requirement), assertions: hits.length, projects: [...new Set(hits.map(hit => hit.project))].sort() };
 });
-const definedIds = new Set(defined.map(record => record.id));
+const definedIds = citableIds(requirementsDir);
+const cited = [...new Set(appEntries.map(entry => entry.id).filter(id => /^(DEC-\d+|R\d+)$/.test(id)))].sort();
 const report = {
   runId: run.runId,
   generatedAt: new Date().toISOString(),
   requirementsDir,
-  note: requirementsDir ? 'Assertions are recorded by expectBox and expectStyle against the requirements in requirementsDir.' : 'No requirements directory is configured (the UI specs are not certified), so no application requirement can be asserted yet.',
+  note: 'Assertions are recorded by expectBox, expectStyle, expectPixel and checkRequirement against the requirements in requirementsDir; DEC and R ids are decisions and rulings of its decisions.md.',
   definedRequirements: requirements.length,
   assertedRequirements: requirements.filter(item => item.assertions > 0).length,
   unassertedIds: requirements.filter(item => item.assertions === 0).map(item => item.id),
   assertedIdsNotDefined: [...new Set(appEntries.map(entry => entry.id).filter(id => !definedIds.has(id)))].sort(),
+  decisionsAndRulingsChecked: cited,
   requirements,
   selfTest: { assertions: entries.filter(entry => entry.scope === 'self-test').length, ids: [...new Set(entries.filter(entry => entry.scope === 'self-test').map(entry => entry.id))].sort() },
   ignoredEntriesFromOtherRuns: staleEntries,

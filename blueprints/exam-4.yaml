@@ -82,7 +82,7 @@ slots:
     unit: "3"
     topic: "3.5"
     lo: 3.5.D
-    ek: [3.5.D.4]
+    ek: [3.5.D.1]
     skill: 3.C
     ai_support: none
     stimulus_type: stem-only
@@ -90,7 +90,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: infer, concept: silent-detector-warning, evidence_kind: scenario-fact, direction: inverse}
+    fingerprint: {task_shape: infer, concept: traffic-volume-behind-network-detection-lag, evidence_kind: scenario-fact, direction: inverse}
     calibration_anchor: none
     cluster: A3.5
   - number: 7  # application
@@ -172,7 +172,7 @@ slots:
     unit: "5"
     topic: "5.6"
     lo: 5.6.B
-    ek: [5.6.B.1]
+    ek: [5.6.B.2]
     skill: 3.B
     ai_support: none
     stimulus_type: stem-only
@@ -180,7 +180,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: compare, concept: organization-wide-transfer-monitor, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: compare, concept: closer-monitoring-for-critical-data, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.9
   - number: 13  # recognition
@@ -550,7 +550,7 @@ slots:
     unit: "4"
     topic: "4.2"
     lo: 4.2.B
-    ek: [4.2.B.5]
+    ek: [4.2.B.4]
     skill: 1.C
     ai_support: none
     stimulus_type: log
@@ -558,7 +558,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: B
-    fingerprint: {task_shape: evaluate, concept: default-account-exposure, evidence_kind: event-sequence, direction: forward}
+    fingerprint: {task_shape: evaluate, concept: account-risk-across-a-confirmed-password-spray, evidence_kind: event-sequence, direction: forward}
     calibration_anchor: none
     cluster: A3.6
   - number: 38  # application
