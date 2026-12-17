@@ -97,7 +97,7 @@ slots:
     unit: "3"
     topic: "3.5"
     lo: 3.5.C
-    ek: [3.5.C.3]
+    ek: [3.5.C.1]
     skill: 3.B
     ai_support: none
     stimulus_type: stem-only
@@ -105,7 +105,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: prioritize, concept: critical-traffic-hybrid, evidence_kind: scenario-fact, direction: remedy}
+    fingerprint: {task_shape: prioritize, concept: peak-traffic-monitor-with-current-signatures, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.5
   - number: 8  # recognition
@@ -127,7 +127,7 @@ slots:
     unit: "4"
     topic: "4.2"
     lo: 4.2.B
-    ek: [4.2.B.4]
+    ek: [4.2.B.5]
     skill: 1.C
     ai_support: none
     stimulus_type: log
@@ -135,7 +135,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: compare, concept: broad-guess-exposure, evidence_kind: log-line, direction: forward}
+    fingerprint: {task_shape: compare, concept: relative-risk-of-unchanged-factory-logins, evidence_kind: log-line, direction: forward}
     calibration_anchor: none
     cluster: A3.6
   - number: 10  # recognition
@@ -187,7 +187,7 @@ slots:
     unit: "3"
     topic: "3.3"
     lo: 3.3.A
-    ek: [3.3.A.2]
+    ek: [3.3.A.1]
     skill: 2.A
     ai_support: none
     stimulus_type: figure
@@ -195,7 +195,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: locate, concept: subnet-boundary, evidence_kind: diagram-element, direction: inverse}
+    fingerprint: {task_shape: locate, concept: screened-zone-between-public-and-private-networks, evidence_kind: diagram-element, direction: inverse}
     calibration_anchor: none
     cluster: A3.4
   - number: 14  # judgment
@@ -308,7 +308,7 @@ slots:
     unit: "5"
     topic: "5.6"
     lo: 5.6.B
-    ek: [5.6.B.2]
+    ek: [5.6.B.1]
     skill: 3.B
     ai_support: none
     stimulus_type: command-output
@@ -316,7 +316,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: evaluate, concept: critical-file-review, evidence_kind: command-output, direction: remedy}
+    fingerprint: {task_shape: evaluate, concept: transfer-monitoring-across-staff-file-owners, evidence_kind: command-output, direction: remedy}
     calibration_anchor: none
     cluster: A3.11
   - number: 22  # recognition
@@ -565,15 +565,15 @@ slots:
     unit: "5"
     topic: "5.6"
     lo: 5.6.D
-    ek: [5.6.D.1]
-    skill: 3.D
+    ek: [5.6.D.2]
+    skill: 3.A
     ai_support: none
     stimulus_type: command-output
     set_id: null
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: infer, concept: unchanged-file-expectation, evidence_kind: command-output, direction: inverse}
+    fingerprint: {task_shape: locate, concept: zsh-sha256-option, evidence_kind: command-output, direction: inverse}
     calibration_anchor: none
     cluster: A3.9
   - number: 39  # application
@@ -588,7 +588,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: trace, concept: host-priority-outcome, evidence_kind: table-row, direction: forward}
+    fingerprint: {task_shape: document, concept: local-acl-placement-for-internal-traffic, evidence_kind: table-row, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 40  # application
