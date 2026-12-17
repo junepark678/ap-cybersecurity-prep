@@ -6,7 +6,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from apcy.dupes.bank import FINGERPRINT_PARTS, SECTION, Bank, Unit, padded
-from apcy.dupes.minhash import LshIndex, MinHasher, jaccard, shingles
+from apcy.dupes.minhash import LshIndex, MinHasher, jaccard, prefix_pairs, shingles
 from apcy.dupes.normalize import tokens
 
 REPORT_AT = 0.5
@@ -55,26 +55,53 @@ def _score(a: Unit, b: Unit, sets: dict[tuple[str, str], frozenset[str]]) -> tup
     return jaccard(sets[(a.id, mode)], sets[(b.id, mode)]), mode
 
 
+def _candidates(units: list[Unit], sets: dict[tuple[str, str], frozenset[str]]) -> set[
+    tuple[int, int]
+]:
+    """Pairs worth scoring: MinHash bands (fast, probabilistic) plus the exact prefix filter.
+
+    The prefix filter guarantees that no pair at Jaccard 0.5 or more is left out, which MinHash
+    alone cannot (it misses about one pair in 270 at 0.5).
+    """
+    index = LshIndex()
+    hasher = MinHasher()
+    for position, unit in enumerate(units):
+        index.add(position, hasher.signature(sets[(unit.id, "full")]))
+        if unit.context_words():
+            index.add(position, hasher.signature(sets[(unit.id, "body")]))
+    pairs = index.candidate_pairs()
+    pairs.update(prefix_pairs([sets[(unit.id, "full")] for unit in units]))
+    groups: dict[str, list[int]] = defaultdict(list)
+    for position, unit in enumerate(units):
+        if unit.group is not None:  # a pair in one group is scored on its bodies alone
+            groups[unit.group].append(position)
+    for members in groups.values():
+        for i, j in prefix_pairs([sets[(units[m].id, "body")] for m in members]):
+            pairs.add((members[i], members[j]))
+    return pairs
+
+
 def compare(
-    units: list[Unit], report_at: float = REPORT_AT, fail_at: float = FAIL_AT
+    units: list[Unit],
+    report_at: float = REPORT_AT,
+    fail_at: float = FAIL_AT,
+    cross_bank: bool = False,
 ) -> list[Finding]:
     """Every pair that scores `report_at`, shares an option set or collides in a fingerprint.
 
     Sorted by score, highest first. A pair in one group (items of one set, parts of one FRQ) is
-    scored without the stimulus or sources they share by construction.
+    scored without the stimulus or sources they share by construction. With `cross_bank`, only
+    pairs of one drill unit and one exam unit are compared.
     """
     sets: dict[tuple[str, str], frozenset[str]] = {}
-    index = LshIndex()
-    hasher = MinHasher()
-    for position, unit in enumerate(units):
+    for unit in units:
         body_words = unit.body_words()
-        context_words = unit.context_words()
         sets[(unit.id, "body")] = shingles(body_words)
-        sets[(unit.id, "full")] = shingles(context_words + body_words)
-        index.add(position, hasher.signature(sets[(unit.id, "full")]))
-        if context_words:
-            index.add(position, hasher.signature(sets[(unit.id, "body")]))
+        sets[(unit.id, "full")] = shingles(unit.context_words() + body_words)
     found: dict[tuple[int, int], Finding] = {}
+
+    def comparable(i: int, j: int) -> bool:
+        return not cross_bank or units[i].bank != units[j].bank
 
     def entry(i: int, j: int) -> Finding:
         i, j = (i, j) if i < j else (j, i)
@@ -82,10 +109,12 @@ def compare(
             found[(i, j)] = Finding(units[i], units[j])
         return found[(i, j)]
 
-    for i, j in index.candidate_pairs():
-        score, mode = _score(units[i], units[j], sets)  # type: ignore[index]
+    for i, j in sorted(_candidates(units, sets)):
+        if not comparable(i, j):
+            continue
+        score, mode = _score(units[i], units[j], sets)
         if score >= report_at:
-            finding = entry(i, j)  # type: ignore[arg-type]
+            finding = entry(i, j)
             finding.score, finding.similar_by = score, mode
     by_options: dict[tuple[str, ...], list[int]] = defaultdict(list)
     for position, unit in enumerate(units):
@@ -95,21 +124,18 @@ def compare(
     for members in by_options.values():
         for n, i in enumerate(members):
             for j in members[n + 1 :]:
-                entry(i, j).options_equal = True
-    by_lo: dict[str, list[int]] = defaultdict(list)
+                if comparable(i, j):
+                    entry(i, j).options_equal = True
+    by_lo: dict[str, list[tuple[int, dict[str, str]]]] = defaultdict(list)
     for position, unit in enumerate(units):
         if unit.fingerprint is not None:
             for lo in unit.lo:
-                by_lo[lo].append(position)
+                by_lo[lo].append((position, unit.fingerprint))
     for lo, members in sorted(by_lo.items()):
-        for n, i in enumerate(members):
-            for j in members[n + 1 :]:
-                equal = [
-                    part
-                    for part in FINGERPRINT_PARTS
-                    if units[i].fingerprint[part] == units[j].fingerprint[part]  # type: ignore[index]
-                ]
-                if len(equal) >= FINGERPRINT_FAIL_AT:
+        for n, (i, first) in enumerate(members):
+            for j, second in members[n + 1 :]:
+                equal = [part for part in FINGERPRINT_PARTS if first[part] == second[part]]
+                if len(equal) >= FINGERPRINT_FAIL_AT and comparable(i, j):
                     finding = entry(i, j)
                     if len(equal) > len(finding.fingerprint_equal):
                         finding.fingerprint_lo, finding.fingerprint_equal = lo, equal
@@ -136,10 +162,26 @@ def _content_count(words: list[str]) -> int:
     return sum(1 for w in words if w not in _STOPWORDS and not w.startswith("<") and w != SECTION)
 
 
+SINGLE_KEY_MIN = 5  # letters in a one-word key that is searched ("phishing", not "spam")
+
+
+def _searchable_key(words: list[str]) -> bool:
+    """A key worth searching: two content words, or one alphabetic word that is not a stop word.
+
+    The words come from text normalized with numbers left as written, so a key that names a
+    number (`443`, `tcp port 443`) is never a placeholder that would match every other number.
+    """
+    if len(words) == 1:
+        word = words[0]
+        return word.isalpha() and len(word) >= SINGLE_KEY_MIN and word not in _STOPWORDS
+    return _content_count(words) >= 2
+
+
 def find_leaks(bank: Bank) -> list[Leak]:
     """Report-only: a key or a distinctive explanation phrase that shows up in another question.
 
-    Within one exam, an item's key text (two or more content words) or a run of explanation words
+    Within one exam, an item's key text (two or more content words, or one alphabetic word of five
+    or more letters that is not a stop word) or a run of explanation words
     (a window of six holding four or more content words and not part of the item's own text) is
     searched in the stems, options and stimuli of the other items and in the FRQ sources and
     prompts. A stimulus the two items share is not a leak. The match is exact on normalized
@@ -165,7 +207,7 @@ def find_leaks(bank: Bank) -> list[Leak]:
         for unit in items:
             own = padded(unit.own_text)
             key_words = tokens(unit.key_text)
-            if _content_count(key_words) >= 2:
+            if _searchable_key(key_words):
                 needle = f" {' '.join(key_words)} "
                 for target, where, text in targets:
                     if target == unit.id or needle not in text:

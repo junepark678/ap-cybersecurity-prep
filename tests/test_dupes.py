@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import random
 import re
 import subprocess
@@ -12,12 +13,13 @@ from typing import Any
 
 import pytest
 import yaml
-from apcy.dupes import main as dupes_main
-from apcy.dupes import registry_names
-from apcy.dupes.bank import load_bank
+from apcy import dupes
+from apcy.dupes import registry_entries
+from apcy.dupes import report as dupes_report
+from apcy.dupes.bank import Unit, load_bank
 from apcy.dupes.checks import Finding, compare, find_leaks
-from apcy.dupes.minhash import LshIndex, MinHasher, jaccard, shingles
-from apcy.dupes.normalize import name_pattern, normalize
+from apcy.dupes.minhash import LshIndex, MinHasher, jaccard, prefix_pairs, shingles
+from apcy.dupes.normalize import normalize, registry_masks
 from apcy.dupes.waivers import load_waivers
 from helpers import FIXTURES
 
@@ -84,6 +86,13 @@ def write_pack(root: Path, exam: str, items: list[dict[str, Any]], **extra: Any)
     if "frq" in extra:
         (pack / "frq.yaml").write_text(yaml.safe_dump(extra["frq"], sort_keys=False), "utf-8")
     return pack
+
+
+def dupes_main(argv: list[str]) -> int:
+    """Run the command in this process, parsed the way `apcy dupes` parses it."""
+    parser = argparse.ArgumentParser(prog="apcy dupes")
+    dupes.configure(parser)
+    return dupes.main(parser.parse_args(argv))
 
 
 def run_cli(tmp_path: Path, *args: str) -> subprocess.CompletedProcess[str]:
@@ -173,7 +182,7 @@ SECOND = {
         ("Priya's laptop failed", "<name>'s laptop failed"),
         ("TLS 1.3 uses AES", "tls <n> uses aes"),
         ("sha256 and base64 stay", "sha256 and base64 stay"),
-        ("logins for alice from <ip>", "logins for <name> from <ip>"),
+        ("logins for alice from <ip>", "logins for <user> from <ip>"),
         ("Will the sam database mark it?", "will the sam database mark it?"),
     ],
 )
@@ -181,30 +190,146 @@ def test_normalization_masks_volatile_details(text: str, expected: str) -> None:
     assert normalize(text) == expected
 
 
-def test_registry_names_are_dropped_case_insensitively() -> None:
-    pattern = name_pattern(["Northwind Traders", "Alice Chen"])
-    assert normalize("northwind traders hired ALICE; Chen left", pattern) == (
-        "<name> hired <name> ; <name> left"
-    )
-
-
-def test_registry_names_come_from_name_lists(tmp_path: Path) -> None:
-    path = tmp_path / "scenarios.yaml"
-    path.write_text(
-        yaml.safe_dump(
-            {
-                "scenarios": [
-                    {"id": "sc-1", "cast": ["Marisol Vega", "Dev Patel"], "title": "Not a name"},
-                    {"id": "sc-2", "organizations": [{"name": "Harborlight Clinic"}]},
-                ]
-            }
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("ssh as user jdoe", "as user <user>"),
+        ("account jdoe", "account <user>"),
+        ("login jdoe failed", "login <user> failed"),
+        ("logged in as jdoe", "as <user>"),
+        (
+            "Failed password for jsmith from 203.0.113.9 port 22 ssh2",
+            "failed password for <user> from <ip> port <port> ssh2",
         ),
-        encoding="utf-8",
+        (
+            "Failed password for invalid user admin from 198.51.100.4",
+            "failed password for invalid user <user> from <ip>",
+        ),
+        (
+            "Accepted publickey for jdoe from 10.1.1.1 port 51123 ssh2",
+            "accepted publickey for <user> from <ip> port <port> ssh2",
+        ),
+        ("copy it to \\\\fs01\\finance now", "copy it to <file> now"),
+        ("open \\\\10.0.0.5\\share\\q3.xlsx", "open <file>"),
+        ("\\\\fs01\\finance", "<file>"),
+        # Ordinary prose after the same labels is left alone.
+        ("the user receives a message", "the user receives a message"),
+        ("file permissions and the account lockout policy", None),
+        ("logged in as the administrator", "logged in as the administrator"),
+        ("a host firewall blocks traffic for data from the sensor", None),
+    ],
+)
+def test_usernames_hostnames_and_unc_paths_are_masked_in_prose_and_syslog(
+    text: str, expected: str | None
+) -> None:
+    result = normalize(text)
+    if expected is None:
+        assert "<user>" not in result and "<host>" not in result
+    else:
+        assert result == expected
+
+
+def test_a_syslog_pair_that_differs_in_user_and_address_scores_one(tmp_path: Path) -> None:
+    def story(exam: str, number: int, user: str, address: str) -> dict[str, Any]:
+        stem = (
+            f"Failed password for {user} from {address} port 22 ssh2. The analyst then runs "
+            f"ssh as user {user} and opens the account {user} on the file server."
+        )
+        return item(exam, number, stem, ["Lock it", "Wait it out", "Reboot", "Log it"])
+
+    write_pack(tmp_path, "exam-1", [story("exam-1", 1, "jsmith", "203.0.113.9")])
+    write_pack(tmp_path, "exam-2", [story("exam-2", 2, "jdoe", "198.51.100.77")])
+    (finding,) = scan([tmp_path / "exam-1", tmp_path / "exam-2"])
+    assert finding.score == 1.0
+
+
+def test_registry_names_are_dropped_case_insensitively() -> None:
+    masks = registry_masks([("<name>", "Northwind Traders"), ("<name>", "Alice Chen")])
+    # Whole registered names only: "Chen" alone is not a registered name.
+    assert normalize("northwind traders hired ALICE CHEN; Chen left", masks) == (
+        "<name> hired <name>; chen left"
     )
-    names, errors = registry_names(path)
+
+
+def _scenarios(path: Path, **lists: list[str]) -> Path:
+    """A registry in the shape of schemas/registry.schema.json (from the #9 branch)."""
+    empty = dict.fromkeys(
+        "organizations sectors settings people usernames hostnames domains address_blocks "
+        "file_names".split(),
+        [],
+    )
+    data = {"namespaces": {"exam-1": {**empty, **lists}, "study": empty}}
+    path.write_text(yaml.safe_dump(data), encoding="utf-8")
+    return path
+
+
+def test_the_registry_is_harvested_as_typed_placeholders(tmp_path: Path) -> None:
+    path = _scenarios(
+        tmp_path / "scenarios.yaml",
+        organizations=["Summit Network Services"],
+        people=["Marisol Vega"],
+        usernames=["jdoe"],
+        hostnames=["ledger-srv"],
+        domains=["harborlight.example"],
+        file_names=["payroll-final"],
+        sectors=["healthcare"],
+    )
+    entries, errors = registry_entries(path)
     assert errors == []
-    assert set(names) == {"Marisol Vega", "Dev Patel", "Harborlight Clinic"}
-    assert registry_names(tmp_path / "absent.yaml") == ([], [])
+    assert set(entries) == {
+        ("<name>", "Summit Network Services"),
+        ("<name>", "Marisol Vega"),
+        ("<user>", "jdoe"),
+        ("<host>", "ledger-srv"),
+        ("<domain>", "harborlight.example"),
+        ("<file>", "payroll-final"),
+    }
+    masks = registry_masks(entries)
+    text = "jdoe copied payroll-final from ledger-srv for Marisol Vega at Summit Network Services."
+    assert normalize(text, masks) == "<user> copied <file> from <host> for <name> at <name>."
+    assert registry_entries(tmp_path / "absent.yaml") == ([], [])
+    bad = tmp_path / "bad.yaml"
+    bad.write_text("namespaces:\n  exam-1: {usernames: jdoe}\n", encoding="utf-8")
+    assert "usernames" in registry_entries(bad)[1][0]
+    bad.write_text("scenarios: []\n", encoding="utf-8")
+    assert "namespaces" in registry_entries(bad)[1][0]
+
+
+def test_a_registered_name_stays_out_of_a_structural_host_name() -> None:
+    """`db-07.northwind.example` is one domain, not `<host> . <name> .example`."""
+    masks = registry_masks([("<name>", "Northwind"), ("<host>", "db-07")])
+    assert normalize("Backups on db-07.northwind.example failed", masks) == (
+        "backups on <domain> failed"
+    )
+    assert normalize("mail northwind@db-07.northwind.example", masks) == "mail <email>"
+    assert normalize("see https://northwind.example/db-07", masks) == "see <url>"
+    # Standing alone, and before a full stop, the same values are masked.
+    assert normalize("Northwind restored db-07.", masks) == "<name> restored <host>."
+
+
+def test_registered_names_are_masked_whole_never_word_by_word() -> None:
+    masks = registry_masks([("<name>", "Summit Network Services")])
+    text = "The network services team at Summit Network Services reviewed the network."
+    assert normalize(text, masks) == "the network services team at <name> reviewed the network."
+
+
+def test_the_registry_masks_are_used_by_the_gate(tmp_path: Path) -> None:
+    """The command reads `usernames` from the registry, not only people and organizations."""
+
+    def story(exam: str, number: int, user: str, last: str) -> dict[str, Any]:
+        stem = (
+            f"Analysts confirm that {user} reused a password. {user} then signed in from home, "
+            f"and {user} opened the shared drive. Later {user} mailed the quarterly report. "
+            f"Finally {user} asked the help desk to unlock the account."
+        )
+        return item(exam, number, stem, ["Reset it", "Ignore it", "Wait", last])
+
+    write_pack(tmp_path, "exam-1", [story("exam-1", 1, "qzx7", "Archive it")])
+    write_pack(tmp_path, "exam-2", [story("exam-2", 2, "mvk3", "Archive them")])
+    roots = [str(tmp_path / "exam-1"), str(tmp_path / "exam-2")]
+    assert run_cli(tmp_path, *roots).returncode == 0  # the two user names keep them apart
+    _scenarios(tmp_path / "registry.yaml", usernames=["qzx7", "mvk3"])
+    assert run_cli(tmp_path, *roots).returncode == 1
 
 
 # -- similarity --------------------------------------------------------------------------------
@@ -233,8 +358,8 @@ def test_registered_names_in_prose_are_masked(tmp_path: Path) -> None:
     write_pack(tmp_path, "exam-2", [story("exam-2", "Dev Patel", "the spam filter")])
     roots = [tmp_path / "exam-1", tmp_path / "exam-2"]
     plain = scan(roots)
-    pattern = name_pattern(["Marisol Vega", "Dev Patel"])
-    named = compare(load_bank(roots, [], pattern, False).units)
+    masks = registry_masks([("<name>", "Marisol Vega"), ("<name>", "Dev Patel")])
+    named = compare(load_bank(roots, [], masks, False).units)
     assert plain[0].score < 1.0 and named[0].score == 1.0
 
 
@@ -359,6 +484,52 @@ def test_numeric_options_are_compared_on_their_raw_values(tmp_path: Path) -> Non
     assert pairs == {("exam-1-q01", "exam-1-q03")}
 
 
+def test_a_mixed_option_set_is_flagged_after_readdressing_and_reordering(tmp_path: Path) -> None:
+    """Two addresses and two phrases: masking makes the addresses equal, so no raw fallback."""
+    first = item(
+        "exam-1",
+        1,
+        "Which rule stops the scan shown in the capture?",
+        ["10.0.0.5", "10.0.0.6", "Block the outbound traffic", "Allow all inbound traffic"],
+    )
+    second = item(
+        "exam-1",
+        2,
+        "Name the change that guests need on the wireless segment.",
+        ["Allow all inbound traffic", "192.168.4.1", "Block the outbound traffic", "172.16.2.2"],
+        key="B",
+    )
+    write_pack(tmp_path, "exam-1", [first, second])
+    (finding,) = scan([tmp_path / "exam-1"])
+    assert finding.options_equal and "options" in finding.failing(0.7)
+
+
+def test_option_multiplicity_is_kept_when_comparing_option_sets(tmp_path: Path) -> None:
+    """Three addresses and a phrase is not the set of one address and three phrases."""
+    first = item(
+        "exam-1",
+        1,
+        "Which entry belongs in the allow list for the new vendor?",
+        ["10.0.0.5", "10.0.0.6", "10.0.0.7", "Block the outbound traffic"],
+    )
+    second = item(
+        "exam-1",
+        2,
+        "Name the setting that guests need on the wireless segment.",
+        ["10.1.1.1", *["Block the outbound traffic"] * 3],
+        key="B",
+    )
+    write_pack(tmp_path, "exam-1", [first, second])
+    assert [f for f in scan([tmp_path / "exam-1"]) if f.options_equal] == []
+
+
+def test_unrelated_all_numeric_option_sets_are_not_flagged(tmp_path: Path) -> None:
+    first = item("exam-1", 1, "Which port is the shell default?", ["22", "80", "443", "3389"])
+    second = item("exam-1", 2, "Which port carries mail submission?", ["21", "25", "110", "143"])
+    write_pack(tmp_path, "exam-1", [first, second])
+    assert [f for f in scan([tmp_path / "exam-1"]) if f.options_equal] == []
+
+
 # -- fingerprints ------------------------------------------------------------------------------
 
 
@@ -432,7 +603,9 @@ def test_item_bank_field_overrides_the_directory(tmp_path: Path) -> None:
 def test_frq_parts_are_compared_across_exams() -> None:
     bank = load_bank([FIXTURES / "fx-mini", FIXTURES / "fx-full"], [], None, False)
     parts = [unit for unit in bank.units if unit.kind == "frq-part"]
-    assert {unit.id for unit in parts} >= {"fx-mini-frq-a", "fx-mini-frq-b", "fx-full-frq-b-ii"}
+    # The ids carry the part label the exam uses (`apcy.validate.part_label`): B.ii, not b-ii.
+    assert {unit.id for unit in parts} >= {"fx-mini-frq-A", "fx-mini-frq-B", "fx-full-frq-B.ii"}
+    assert not any("frq-b-ii" in unit.id for unit in parts)
     findings = compare(bank.units)
     assert any(f.a.kind == "frq-part" and f.b.kind == "frq-part" for f in findings)
 
@@ -500,6 +673,9 @@ def test_waivers_covering_every_pair_pass(tmp_path: Path) -> None:
         {"pair": ["a", "b"]},
         {"pair": ["a", "b"], "reason": ""},
         {"pair": ["a", "b"], "reason": "   "},
+        {"pair": ["a", "b"], "reason": "\u200b"},
+        {"pair": ["a", "b"], "reason": " \u200b\u200d\u2060\ufeff "},
+        {"pair": ["a", "b"], "reason": "..."},
         {"pair": ["a", "b"], "reason": 3},
         {"pair": ["a"], "reason": "x"},
         {"pair": ["a", "a"], "reason": "x"},
@@ -513,6 +689,32 @@ def test_invalid_waivers_are_errors_and_waive_nothing(
     path.write_text(yaml.safe_dump({"schema_version": 1, "waivers": [entry]}), encoding="utf-8")
     waivers, errors = load_waivers(path)
     assert waivers == [] and len(errors) == 1
+
+
+def test_a_reason_with_a_letter_or_digit_is_accepted(tmp_path: Path) -> None:
+    path = tmp_path / "w.yaml"
+    entry = {"pair": ["a", "b"], "reason": "\u200bSame story, reviewed in A3.12.\u200b"}
+    path.write_text(yaml.safe_dump({"schema_version": 1, "waivers": [entry]}), encoding="utf-8")
+    waivers, errors = load_waivers(path)
+    assert errors == [] and len(waivers) == 1
+
+
+def test_a_zero_width_reason_keeps_the_gate_red(tmp_path: Path) -> None:
+    roots = _three_way(tmp_path)
+    pairs = [
+        ["exam-1-q01", "exam-2-q01"],
+        ["exam-1-q01", "exam-3-q01"],
+        ["exam-2-q01", "exam-3-q01"],
+    ]
+    (tmp_path / "waivers.yaml").write_text(
+        yaml.safe_dump(
+            {"schema_version": 1, "waivers": [{"pair": p, "reason": "\u200b"} for p in pairs]}
+        ),
+        encoding="utf-8",
+    )
+    result = run_cli(tmp_path, *[str(r) for r in roots])
+    assert result.returncode == 1 and result.stderr.count("FAIL ") == 3
+    assert "non-empty reason" in result.stderr
 
 
 def test_an_empty_reason_keeps_the_gate_red(tmp_path: Path) -> None:
@@ -686,6 +888,131 @@ def test_a_shared_stimulus_is_not_a_leak(tmp_path: Path) -> None:
     assert find_leaks(load_bank([pack], [], None, False)) == []
 
 
+def _frq_record(prompt_b_ii: str) -> dict[str, Any]:
+    def part(label: str, sub: str | None, prompt: str) -> dict[str, Any]:
+        return {
+            "part": label,
+            "sub": sub,
+            "verb": "Describe",
+            "prompt": para(prompt),
+            "lo": ["1.1.A"],
+            "evidence_rows": [],
+        }
+
+    return {
+        "schema_version": 1,
+        "exam": "exam-1",
+        "title": "FRQ",
+        "device": "review",
+        "sources": [],
+        "parts": [
+            part("A", None, "Describe one risk of the described design."),
+            part("B", "i", "Explain one control that lowers the first risk."),
+            part("B", "ii", prompt_b_ii),
+        ],
+    }
+
+
+def test_frq_unit_ids_use_the_part_label(tmp_path: Path) -> None:
+    pack = _leak_pack(tmp_path, "Quiet quarter.")
+    frq = _frq_record("Justify the control by naming a trade-off it introduces.")
+    (pack / "frq.yaml").write_text(yaml.safe_dump(frq, sort_keys=False), encoding="utf-8")
+    bank = load_bank([pack], [], None, False)
+    parts = sorted(unit.id for unit in bank.units if unit.kind == "frq-part")
+    assert parts == ["exam-1-frq-A", "exam-1-frq-B.i", "exam-1-frq-B.ii"]
+
+
+def test_a_waiver_names_an_frq_part_by_its_label(tmp_path: Path) -> None:
+    twin = _frq_record("Justify the control by naming a trade-off it introduces.")
+    write_pack(tmp_path, "exam-1", [], frq=twin)
+    write_pack(tmp_path, "exam-2", [], frq={**twin, "exam": "exam-2"})
+    roots = [str(tmp_path / "exam-1"), str(tmp_path / "exam-2")]
+    assert run_cli(tmp_path, *roots).returncode == 1
+    pairs = [[f"exam-1-frq-{label}", f"exam-2-frq-{label}"] for label in ("A", "B.i", "B.ii")]
+    (tmp_path / "waivers.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "waivers": [{"pair": p, "reason": "Shared template."} for p in pairs],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert run_cli(tmp_path, *roots).returncode == 0
+
+
+def _keyed_pack(tmp_path: Path, key: str, other_stem: str) -> Path:
+    first = item(
+        "exam-1",
+        1,
+        "Which answer completes the statement that the reviewer asked about?",
+        [key, "Isolate the affected host", "Replace the network cable", "Close the open ticket"],
+    )
+    second = item(
+        "exam-1",
+        2,
+        other_stem,
+        ["Rebuild the image", "Notify the owner", "Update the diagram", "Review the runbook"],
+        lo="3.1.A",
+    )
+    return write_pack(tmp_path, "exam-1", [first, second])
+
+
+def _leaks_of(pack: Path) -> list[tuple[str, str, str, str]]:
+    leaks = find_leaks(load_bank([pack], [], None, False))
+    return [(x.source, x.what, x.target, x.where) for x in leaks]
+
+
+def test_a_single_word_key_is_searched(tmp_path: Path) -> None:
+    pack = _keyed_pack(
+        tmp_path, "Phishing", "A staff member reports a phishing campaign. What happens next?"
+    )
+    assert _leaks_of(pack) == [("exam-1-q01", "key", "exam-1-q02", "stem")]
+
+
+@pytest.mark.parametrize(
+    ("key", "stem"),
+    [
+        ("Spam", "A staff member reports spam. What happens next?"),  # under five letters
+        ("Other", "A staff member reports another matter and other mail. What now?"),  # stop word
+        ("443", "The scanner finds 443 open on the gateway. What happens next?"),  # numeric
+        ("Phishing", "A staff member reports a campaign. What happens next?"),  # no mention
+    ],
+)
+def test_single_word_keys_that_are_short_numeric_or_stop_words_are_not_searched(
+    tmp_path: Path, key: str, stem: str
+) -> None:
+    assert _leaks_of(_keyed_pack(tmp_path, key, stem)) == []
+
+
+def test_numeric_keys_are_searched_as_written_not_as_placeholders(tmp_path: Path) -> None:
+    other_port = _keyed_pack(
+        tmp_path / "a", "TCP port 443", "The scanner found tcp port 80 open. What happens next?"
+    )
+    assert _leaks_of(other_port) == []
+    same_port = _keyed_pack(
+        tmp_path / "b", "TCP port 443", "The scanner found tcp port 443 open. What happens next?"
+    )
+    assert _leaks_of(same_port) == [("exam-1-q01", "key", "exam-1-q02", "stem")]
+    address = _keyed_pack(
+        tmp_path / "c", "198.51.100.7", "Logs name the sender 198.51.100.7 twice. What now?"
+    )
+    assert _leaks_of(address) == [("exam-1-q01", "key", "exam-1-q02", "stem")]
+    other_address = _keyed_pack(
+        tmp_path / "d", "198.51.100.7", "Logs name the sender 203.0.113.50 twice. What now?"
+    )
+    assert _leaks_of(other_address) == []
+
+
+def test_leaks_in_an_frq_part_name_the_part_label(tmp_path: Path) -> None:
+    phrase = "replacing the credential invalidates anything an intruder copied earlier"
+    pack = _leak_pack(tmp_path, "Quiet quarter.")
+    frq = _frq_record(f"Remember that {phrase}.")
+    (pack / "frq.yaml").write_text(yaml.safe_dump(frq, sort_keys=False), encoding="utf-8")
+    hit = [x for x in find_leaks(load_bank([pack], [], None, False)) if x.what == "explanation"]
+    assert [(x.target, x.where) for x in hit] == [("FRQ", "FRQ prompt B.ii")]
+
+
 # -- MinHash index -----------------------------------------------------------------------------
 
 
@@ -712,6 +1039,70 @@ def test_signatures_are_deterministic() -> None:
     items = shingles("a b c d e f g h".split())
     assert MinHasher().signature(items) == MinHasher().signature(items)
     assert MinHasher().signature([]) == ()
+
+
+def _unit(name: str, words: list[str], bank: str = "exam") -> Unit:
+    return Unit(
+        id=name,
+        kind="item",
+        exam=name,
+        bank=bank,
+        path=name,
+        lo=(),
+        fingerprint=None,
+        group=None,
+        context=[],
+        body=[" ".join(words)],
+        options=[],
+        options_light=[],
+    )
+
+
+def test_a_pair_at_jaccard_one_half_that_minhash_misses_is_still_found() -> None:
+    # Seed 515 gives two texts at exactly 0.5 (20 of 40 shingles shared) that the 42 bands of
+    # three rows never put in one bucket: MinHash alone proposes one pair in 270 too few.
+    long_text = [f"w515x{i}" for i in range(44)]
+    short_text = long_text[:24]
+    a, b = shingles(long_text), shingles(short_text)
+    assert jaccard(a, b) == 0.5
+    hasher, index = MinHasher(), LshIndex()
+    index.add(0, hasher.signature(a))
+    index.add(1, hasher.signature(b))
+    assert (0, 1) not in index.candidate_pairs()  # the premise: MinHash alone misses it
+    (finding,) = compare([_unit("first", long_text), _unit("second", short_text)])
+    assert finding.score == 0.5 and finding.failing(0.7) == []
+
+
+def test_the_prefix_filter_proposes_every_pair_at_jaccard_one_half() -> None:
+    rng = random.Random(3)
+    universe = [f"g{i}" for i in range(150)]  # small, so many shingles are shared and ranked
+    sets: list[frozenset[str]] = []
+    wanted: set[tuple[int, int]] = set()
+    for n in range(300):
+        size = rng.randrange(2, 40)
+        base = rng.sample(universe, size)
+        if n % 2:  # the tightest case: a subset of half the size, Jaccard exactly 0.5
+            other = base[: size // 2 or 1]
+        else:  # two thirds shared and one third fresh, on both sides of 0.5
+            keep = base[: min(size, -(-2 * size // 3) + rng.randrange(-1, 3))]
+            fresh = [gram for gram in rng.sample(universe, size + 3) if gram not in base]
+            other = [*keep, *fresh[: size - len(keep)]]
+        left, right = frozenset(base), frozenset(other)
+        sets += [left, right]
+        if jaccard(left, right) >= 0.5:
+            wanted.add((2 * n, 2 * n + 1))
+    assert len(wanted) > 150
+    proposed = set(prefix_pairs(sets))
+    assert wanted <= proposed
+
+
+def test_candidates_include_the_prefix_filter_for_pairs_in_one_group() -> None:
+    long_text = [f"w515x{i}" for i in range(44)]
+    short_text = long_text[:24]
+    first, second = _unit("first", long_text), _unit("second", short_text)
+    first.group = second.group = "exam:set"
+    (finding,) = compare([first, second])
+    assert finding.score == 0.5 and finding.similar_by == "body"
 
 
 # -- scale -------------------------------------------------------------------------------------
@@ -790,6 +1181,104 @@ def test_a_synthetic_bank_of_400_items_completes_in_under_60_seconds(tmp_path: P
     report = (tmp_path / "build" / "dupes.md").read_text(encoding="utf-8")
     assert "| items | 400 |" in report
     assert "| failing pairs | 1 |" in report and "`synth-1-q01` and `synth-1-q02`" in report
+
+
+# -- command line -----------------------------------------------------------------------------
+
+
+def _apcy(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-m", "apcy.cli", *args],
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=cwd,
+        env={"PYTHONPATH": str(Path("tools").resolve()), "PATH": ""},
+    )
+
+
+def test_the_cli_wires_dupes_through_configure_not_argv_sniffing() -> None:
+    source = Path("tools/apcy/cli.py").read_text(encoding="utf-8")
+    assert "sys.argv" not in source and "import sys" not in source
+    assert "dupes.configure(" in source and "dupes.main(arguments)" in source
+    result = _apcy("dupes", "--help")
+    assert result.returncode == 0
+    for flag in ("--drills", "--cross-bank", "--waivers", "--registry", "--out-dir", "--fail-at"):
+        assert flag in result.stdout
+
+
+def test_options_may_come_before_or_after_the_paths(tmp_path: Path) -> None:
+    write_pack(tmp_path, "exam-1", [seeded("exam-1", 1, **FIRST)])
+    write_pack(tmp_path, "exam-2", [seeded("exam-2", 1, **SECOND)])
+    roots = [str(tmp_path / "exam-1"), str(tmp_path / "exam-2")]
+    common = ["--waivers", str(tmp_path / "w.yaml"), "--registry", str(tmp_path / "r.yaml")]
+    after = _apcy("dupes", *roots, "--out-dir", str(tmp_path / "after"), *common)
+    before = _apcy("dupes", "--out-dir", str(tmp_path / "before"), *common, *roots)
+    assert after.returncode == before.returncode == 1
+    assert (tmp_path / "after" / "dupes.md").is_file()
+    assert (tmp_path / "before" / "leaks.md").is_file()
+
+
+def test_the_other_commands_are_not_affected_by_dupes_wiring() -> None:
+    assert _apcy("--version").stdout.startswith("apcy ")
+    assert _apcy("validate", "exams/fixtures", "schemas/samples").returncode == 0
+
+
+def test_cross_bank_compares_drill_units_against_exam_units_only(tmp_path: Path) -> None:
+    write_pack(tmp_path, "exam-1", [seeded("exam-1", 1, **FIRST), seeded("exam-1", 2, **SECOND)])
+    drills = tmp_path / "drills"
+    write_pack(drills, "drill-1", [seeded("drill-1", 3, **SECOND)])
+    exam = str(tmp_path / "exam-1")
+    everything = run_cli(tmp_path, exam, "--drills", str(drills))
+    assert everything.stderr.count("FAIL ") == 3
+    crossing = run_cli(tmp_path, exam, "--drills", str(drills), "--cross-bank")
+    assert crossing.returncode == 1 and crossing.stderr.count("FAIL ") == 2
+    assert "exam-1-q01 <-> exam-1-q02" not in crossing.stderr
+    assert "drill-1-q03" in crossing.stderr
+    # No drills, nothing to cross: the duplicate inside the exam bank is out of scope.
+    assert run_cli(tmp_path, exam, "--cross-bank").returncode == 0
+
+
+# -- reports and docs --------------------------------------------------------------------------
+
+
+def test_the_detailed_pair_sections_are_capped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert dupes_report.DETAIL_LIMIT == 200
+    monkeypatch.setattr(dupes_report, "DETAIL_LIMIT", 3)
+    items = [seeded("exam-1", number, **FIRST) for number in range(1, 6)]  # ten failing pairs
+    write_pack(tmp_path, "exam-1", items)
+    code = dupes_main(
+        [
+            str(tmp_path / "exam-1"),
+            "--out-dir",
+            str(tmp_path / "build"),
+            "--waivers",
+            str(tmp_path / "none.yaml"),
+            "--registry",
+            str(tmp_path / "none.yaml"),
+        ]
+    )
+    assert code == 1
+    report = (tmp_path / "build" / "dupes.md").read_text(encoding="utf-8")
+    assert "| failing pairs | 10 |" in report
+    assert report.count("### `") == 3
+    assert "... and 7 more failing pairs" in report
+    assert "Their scores run from 1.000 to 1.000." in report
+
+
+def test_no_type_ignore_comments_remain_in_the_dupes_tool() -> None:
+    sources = [*Path("tools/apcy/dupes").glob("*.py"), Path("tools/apcy/cli.py")]
+    assert sources and not [p for p in sources if "type: ignore" in p.read_text(encoding="utf-8")]
+
+
+def test_the_dupes_gate_and_its_artifact_are_documented_in_ci_docs() -> None:
+    docs = Path("docs/ci.md").read_text(encoding="utf-8")
+    workflow = Path(".github/workflows/dupes.yml").read_text(encoding="utf-8")
+    assert "name: Dupes gate" in workflow and "name: dupes-${{ github.sha }}" in workflow
+    assert "`Dupes gate`" in docs and ".github/workflows/dupes.yml" in docs
+    assert "dupes-<commit SHA>" in docs and "build/dupes.md" in docs and "build/leaks.md" in docs
 
 
 # -- repository --------------------------------------------------------------------------------

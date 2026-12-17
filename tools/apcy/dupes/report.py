@@ -10,6 +10,8 @@ from apcy.dupes.checks import FINGERPRINT_FAIL_AT, Finding, Leak
 from apcy.dupes.waivers import Waiver
 
 DIFF_LIMIT = 40
+DETAIL_LIMIT = 200  # pairs written out in full (with their diff) per section; the rest is counted
+TABLE_LIMIT = 1000  # rows of the reported-pairs table
 
 
 @dataclass
@@ -89,6 +91,16 @@ def _pair_section(
     return out
 
 
+def _rest_summary(findings: list[Finding]) -> list[str]:
+    """One line for the pairs that get no section: how many, and the span of their scores."""
+    scores = [finding.score for finding in findings]
+    return [f"Their scores run from {min(scores):.3f} to {max(scores):.3f}.", ""]
+
+
+def _more(count: int, what: str) -> list[str]:
+    return [f"... and {count} more {what} not detailed here.", ""]
+
+
 def render_dupes(
     bank: Bank,
     outcome: Outcome,
@@ -120,27 +132,41 @@ def render_dupes(
         out += ["## Problems", ""] + [f"- {error}" for error in errors] + [""]
     out += ["## Failing pairs", ""]
     if outcome.failing:
-        for finding, reasons in outcome.failing:
+        for finding, reasons in outcome.failing[:DETAIL_LIMIT]:
             out += _pair_section(finding, reasons, fail_at)
+        if len(outcome.failing) > DETAIL_LIMIT:
+            rest = outcome.failing[DETAIL_LIMIT:]
+            out += _more(len(rest), "failing pairs (every one is also printed by the command)")
+            out += _rest_summary([finding for finding, _ in rest])
     else:
         out += ["None.", ""]
     out += ["## Waived pairs", ""]
     if outcome.waived:
-        for finding, reasons, waiver in outcome.waived:
+        for finding, reasons, waiver in outcome.waived[:DETAIL_LIMIT]:
             out += _pair_section(finding, reasons, fail_at, waiver)
+        if len(outcome.waived) > DETAIL_LIMIT:
+            rest_waived = outcome.waived[DETAIL_LIMIT:]
+            out += _more(len(rest_waived), "waived pairs")
+            out += _rest_summary([finding for finding, _, _ in rest_waived])
     else:
         out += ["None.", ""]
     out += [f"## Reported pairs ({report_at:.2f} up to {fail_at:.2f}, not failing)", ""]
     if outcome.reported:
         out += ["| pair | score | banks |", "|---|---|---|"]
-        for finding in outcome.reported:
+        for finding in outcome.reported[:TABLE_LIMIT]:
             out.append(
                 f"| `{finding.a.id}` / `{finding.b.id}` | {finding.score:.3f} | "
                 f"{finding.a.bank} / {finding.b.bank} |"
             )
         out.append("")
-        for finding in outcome.reported:
+        if len(outcome.reported) > TABLE_LIMIT:
+            out += _more(len(outcome.reported) - TABLE_LIMIT, "reported pairs")
+        for finding in outcome.reported[:DETAIL_LIMIT]:
             out += _pair_section(finding, [], fail_at)
+        if len(outcome.reported) > DETAIL_LIMIT:
+            rest_reported = outcome.reported[DETAIL_LIMIT:]
+            out += _more(len(rest_reported), "reported pairs without a diff")
+            out += _rest_summary(rest_reported)
     else:
         out += ["None.", ""]
     if outcome.unused_waivers:

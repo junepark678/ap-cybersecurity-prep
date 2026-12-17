@@ -14,7 +14,8 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 from typing import Any
 
 PLACEHOLDERS = (
@@ -83,66 +84,141 @@ _TS_PATTERNS = (
     r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?: ?[ap]m)?\b",
 )
 
-_ORDERED_RULES: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"\b(?:https?|ftp|ssh|sftp|smb|ldaps?)://[^\s<>\"')\]]+"), " <url> "),
-    (re.compile(r"[\w.+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+"), " <email> "),
-    (re.compile(r"\b(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b"), " <mac> "),
-    *[(re.compile(pattern), " <ts> ") for pattern in _TS_PATTERNS],
-    (re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?(?::\d{1,5})?(?![\w.]*\w)"), " <ip> "),
-    (
-        re.compile(r"(?<![\w:.])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?:/\d{1,3})?(?![\w:.])"),
-        " <ip6> ",
-    ),
-    (re.compile(r"\b[a-z]:\\(?:[^\\\s]+\\)*[^\\\s]*"), " <file> "),
-    (re.compile(r"(?<![\w/.<>)-])(?:~|\.{1,2})?/(?:[\w.@%+=,-]+/)*[\w.@%+=,-]+"), " <file> "),
-    (
-        re.compile(r"\b[\w-]+(?:\.[\w-]+)*\.(?:" + "|".join(_FILE_EXTENSIONS) + r")\b"),
+# Words that follow a label ("user", "for ... from") without being a user, host or file name.
+_NON_NAMES = frozenset(
+    "a an the is are was were has have had can could should must needs uses with from and or to "
+    "of on in by for that this which who it its be been being does did do not no yes if as at "
+    "all any each every some one none both either other another same new old own more most less "
+    "name names id ids type types data record records account accounts user users login logins "
+    "page pages screen portal prompt form request requests event events attempt attempts "
+    "failure failures failed success password passwords credential credentials session sessions "
+    "access permission permissions privilege privileges policy policies lockout lockouts training "
+    "awareness management manager security profile profiles group groups role roles rights "
+    "receives receive opens open clicks click reports report enters enter sees see downloads "
+    "download installs install notices notice submits submit tries try reuses reuse shares share "
+    "traffic connections connection messages message email emails mail files file hosts host "
+    "systems system servers server devices device clients client networks network "
+    "example instance now there here when while after before during".split()
+)
+
+Replacement = str | Callable[[re.Match[str]], str]
+
+
+def _rule(pattern: str, replacement: Replacement, numeric: bool = False) -> tuple[
+    re.Pattern[str], Replacement, bool
+]:
+    return re.compile(pattern), replacement, numeric
+
+
+def _named(value: str) -> bool:
+    """A value worth masking after a label: not a function word or a common prose word."""
+    return value not in _NON_NAMES and not value.isdigit()
+
+
+def _as_user(match: re.Match[str]) -> str:
+    value = match["value"]
+    if not _named(value) or value in ("user", "username", "account"):
+        return match[0]
+    label = f"{match['label']} " if match["label"] else ""
+    return f" as {label}<user> "
+
+
+def _for_from(match: re.Match[str]) -> str:
+    if not _named(match["value"]):
+        return match[0]
+    return f" {match['lead']}<user> from"
+
+
+def _context(match: re.Match[str]) -> str:
+    label, value = match["label"], match["value"]
+    kind = _CONTEXT_TYPES[label]
+    if not _named(value):
+        return match[0]
+    spaced = match["separator"].isspace()
+    if kind == "<file>" and spaced:
+        return match[0]  # "file permissions" is ordinary prose
+    if label == "host" and spaced and not re.search(r"[\d._-]", value):
+        return match[0]  # "host firewall" is ordinary prose; names like fs01 or web.corp are not
+    return f"{label} {kind}"
+
+
+_CONTEXT = re.compile(
+    r"\b(?P<label>user(?:name)?|account|login|host(?:name)?|file(?:name)?)"
+    r"(?P<separator>\s*[:=]\s*|[ \t]+)(?P<value>[\w-]+(?:\.[\w-]+)*)"
+)
+_CONTEXT_TYPES = {
+    "user": "<user>",
+    "username": "<user>",
+    "account": "<user>",
+    "login": "<user>",
+    "host": "<host>",
+    "hostname": "<host>",
+    "file": "<file>",
+    "filename": "<file>",
+}
+
+# Structure first, then network identifiers, files, hosts and accounts; digests, ports and plain
+# numbers last. The third field marks the rules that turn numbers into placeholders: the leak
+# search keeps those literal, so a key naming port 443 does not match every other port.
+_ORDERED_RULES: list[tuple[re.Pattern[str], Replacement, bool]] = [
+    # Windows UNC paths: \\fs01\finance, \\10.0.0.5\share\report.xlsx
+    _rule(
+        r"(?<![\w\\])\\\\[\w$-]+(?:\.[\w$-]+)*"
+        r"(?:\\[\w$@%+=~-]+(?:\.[\w$@%+=~-]+)*)*",
         " <file> ",
     ),
-    (
-        re.compile(r"\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:" + "|".join(_TLDS) + r")\b"),
-        " <domain> ",
+    _rule(r"\b(?:https?|ftp|ssh|sftp|smb|ldaps?)://[^\s<>\"')\]]+", " <url> "),
+    _rule(r"[\w.+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+", " <email> "),
+    _rule(r"\b(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b", " <mac> "),
+    *[_rule(pattern, " <ts> ", True) for pattern in _TS_PATTERNS],
+    _rule(r"\b(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?(?::\d{1,5})?(?![\w.]*\w)", " <ip> ", True),
+    _rule(
+        r"(?<![\w:.])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?:/\d{1,3})?(?![\w:.])",
+        " <ip6> ",
+        True,
     ),
-    (re.compile(r"@[a-z_][\w.-]{1,30}\b"), " <user> "),
-    (
-        re.compile(
-            r"\b(user(?:name)?|usr|acct|account|login|uid|owner|principal)\s*[=:]\s*['\"]?"
-            r"[\w.\\@-]+['\"]?"
-        ),
+    _rule(r"\b[a-z]:\\(?:[^\\\s]+\\)*[^\\\s]*", " <file> "),
+    _rule(r"(?<![\w/.<>)-])(?:~|\.{1,2})?/(?:[\w.@%+=,-]+/)*[\w.@%+=,-]+", " <file> "),
+    _rule(r"\b[\w-]+(?:\.[\w-]+)*\.(?:" + "|".join(_FILE_EXTENSIONS) + r")\b", " <file> "),
+    _rule(r"\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:" + "|".join(_TLDS) + r")\b", " <domain> "),
+    _rule(r"@[a-z_][\w.-]{1,30}\b", " <user> "),
+    _rule(
+        r"\b(user(?:name)?|usr|acct|account|login|uid|owner|principal)\s*[=:]\s*['\"]?"
+        r"[\w.\\@-]+['\"]?",
         r" \1=<user> ",
     ),
-    (
-        re.compile(
-            r"\b(user(?:name)?|account|login)\s+['\"“‘]([\w.\\@ -]{1,40})['\"”’]",
-        ),
-        r" \1 <user> ",
+    _rule(r"\b(user(?:name)?|account|login)\s+['\"“‘]([\w.\\@ -]{1,40})['\"”’]", r" \1 <user> "),
+    # "ssh as user jdoe", "logged in as jdoe", "su - jdoe": keep the label, mask the name.
+    _rule(
+        r"\b(?:logged in|logs in|log in|login|ssh|su|sudo -u)\s+(?:as|-)\s+"
+        r"(?:(?P<label>user(?:name)?|account)\s+)?(?P<value>[\w.-]+)",
+        _as_user,
     ),
-    (
-        re.compile(r"\b(?:logged in|logs in|log in|login|ssh|su|sudo -u)\s+(?:as|-)\s+[\w.-]+"),
-        " as <user> ",
-    ),
-    (
-        re.compile(
-            r"\b(?:hostname|host|server|workstation|desktop|laptop|machine|device|client|node)"
-            r"\s*[:=]?\s+(?=[\w.-]*[\d-])[a-z][\w.-]*\b"
-        ),
+    # syslog: "Failed password for jsmith from ...", "for invalid user admin from ..."
+    _rule(r"\b(?P<lead>for (?:invalid user |user )?)(?P<value>[\w.@-]+) from\b", _for_from),
+    _rule(
+        r"\b(?:hostname|host|server|workstation|desktop|laptop|machine|device|client|node)"
+        r"\s*[:=]?\s+(?=[\w.-]*[\d-])[a-z][\w.-]*\b",
         " <host> ",
     ),
-    (
-        re.compile(
-            r"\b(?:" + "|".join(_HOST_STEMS) + r")(?:[-_][a-z0-9]+)*[-_]?\d+[a-z0-9-]*\b"
-            r"|\b(?:" + "|".join(_HOST_STEMS) + r")[-_][a-z]\b"
-        ),
+    _rule(_CONTEXT.pattern, _context),
+    _rule(
+        r"\b(?:" + "|".join(_HOST_STEMS) + r")(?:[-_][a-z0-9]+)*[-_]?\d+[a-z0-9-]*\b"
+        r"|\b(?:" + "|".join(_HOST_STEMS) + r")[-_][a-z]\b",
         " <host> ",
     ),
-    (re.compile(r"(?<![\w<])(?:" + "|".join(_GIVEN_NAMES) + r")(?![\w>])"), " <name> "),
-    (re.compile(r"\b0x[0-9a-f]+\b"), " <hex> "),
-    (re.compile(r"\b[0-9a-f]{32,}\b"), " <digest> "),
-    (re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{8,31}\b"), " <hex> "),
-    (re.compile(r"\b(\d{1,5})/(tcp|udp)\b"), r" <port>/\2 "),
-    (re.compile(r"\b(ports?|tcp|udp)([\s/:=]+)\d{1,5}\b"), r" \1\2<port> "),
-    (re.compile(r"(?<=>):\d{1,5}\b"), " :<port> "),
-    (re.compile(r"(?<![\w<])\d+(?:[.,]\d+)*(?![\w>])"), " <n> "),
+    _rule(r"(?<![\w<])(?:" + "|".join(_GIVEN_NAMES) + r")(?![\w>])", " <name> "),
+    _rule(r"\b0x[0-9a-f]+\b", " <hex> "),
+    _rule(r"\b[0-9a-f]{32,}\b", " <digest> "),
+    _rule(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{8,31}\b", " <hex> "),
+    _rule(r"\b(\d{1,5})/(tcp|udp)\b", r" <port>/\2 ", True),
+    _rule(r"\b(ports?|tcp|udp)([\s/:=]+)\d{1,5}\b", r" \1\2<port> ", True),
+    _rule(r"(?<=>):\d{1,5}\b", " :<port> ", True),
+    _rule(r"(?<![\w<])\d+(?:[.,]\d+)*(?![\w>])", " <n> ", True),
+]
+_MASKING_RULES = [(pattern, replacement) for pattern, replacement, _ in _ORDERED_RULES]
+_LITERAL_RULES = [
+    (pattern, replacement) for pattern, replacement, numeric in _ORDERED_RULES if not numeric
 ]
 
 _ROLE_NAME = re.compile(
@@ -157,32 +233,61 @@ _TOKEN = re.compile(r"<[a-z0-9]+>|\w+", re.UNICODE)
 _QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "–": "-", "—": "-", " ": " "})
 
 
-def name_pattern(names: Iterable[str]) -> re.Pattern[str] | None:
-    """A case-insensitive pattern for the registered scenario names, longest first."""
-    parts: set[str] = set()
-    for name in names:
-        text = " ".join(str(name).split())
-        if len(text) < 2:
-            continue
-        parts.add(text)
-        parts.update(word for word in re.findall(r"[^\W\d_]{3,}", text) if word[0].isupper())
-    if not parts:
+def _fold(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", str(value)).casefold().split())
+
+
+@dataclass(frozen=True)
+class RegistryMasks:
+    """Registered scenario names, as one pattern plus the placeholder each value becomes."""
+
+    pattern: re.Pattern[str]
+    placeholders: dict[str, str]
+
+
+def registry_masks(entries: Iterable[tuple[str, str]]) -> RegistryMasks | None:
+    """Masks for registered values: (placeholder, value) pairs, such as `("<host>", "db-07")`.
+
+    Whole registered values only: "Summit Network Services" masks that name, never the words
+    "network" or "services" on their own. A value is masked where it stands alone, so it is left
+    inside a longer host name, domain, mail address, URL or path (`db-07.northwind.example` is one
+    `<domain>` for the structural rules, not `<host> . <name> .example`). When one value is
+    listed twice, the first entry wins.
+    """
+    placeholders: dict[str, str] = {}
+    for placeholder, value in entries:
+        text = _fold(value)
+        if len(text) >= 2:
+            placeholders.setdefault(text, placeholder)
+    if not placeholders:
         return None
-    ordered = sorted(parts, key=lambda value: (-len(value), value))
-    return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(p) for p in ordered) + r")(?!\w)", re.I)
+    ordered = sorted(placeholders, key=lambda value: (-len(value), value))
+    body = "|".join(r"\s+".join(re.escape(word) for word in value.split()) for value in ordered)
+    return RegistryMasks(
+        re.compile(
+            r"(?<![\w@/\\-])(?<!\w\.)(?:" + body + r")(?![\w@/\\-])(?!\.\w)", re.IGNORECASE
+        ),
+        placeholders,
+    )
 
 
-def normalize(text: str, names: re.Pattern[str] | None = None) -> str:
-    """Lower-cased text with volatile details replaced by typed placeholders."""
+def normalize(
+    text: str, masks: RegistryMasks | None = None, *, literal_numbers: bool = False
+) -> str:
+    """Lower-cased text with volatile details replaced by typed placeholders.
+
+    `literal_numbers` keeps numbers, addresses, timestamps and ports as written; the leak search
+    uses it so that a key naming port 443 is not turned into "any port".
+    """
     text = unicodedata.normalize("NFKC", text).translate(_QUOTES)
-    if names is not None:
-        text = names.sub(" <name> ", text)
+    if masks is not None:
+        text = masks.pattern.sub(lambda m: masks.placeholders[_fold(m[0])], text)
     text = _ROLE_NAME.sub(
         lambda m: m.group(1) + ("<name>" if m.group(2)[0].isupper() else m.group(2)), text
     )
     text = _POSSESSIVE_NAME.sub("<name>'s ", text)
     text = text.lower()
-    for pattern, replacement in _ORDERED_RULES:
+    for pattern, replacement in _LITERAL_RULES if literal_numbers else _MASKING_RULES:
         text = pattern.sub(replacement, text)
     return " ".join(text.split())
 

@@ -8,12 +8,13 @@ FRQ, one with `kind`, `title` and `blocks` and an `id` is a stimulus. Schema che
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from apcy.dupes.normalize import block_lines, light, normalize, tokens
+from apcy.dupes.normalize import RegistryMasks, block_lines, light, normalize, tokens
+from apcy.package import resolve_stimulus
+from apcy.validate import part_label
 from apcy.yamlio import LoadError, load_yaml
 
 FINGERPRINT_PARTS = ("task_shape", "concept", "evidence_kind", "direction")
@@ -35,9 +36,10 @@ class Unit:
     body: list[str]  # normalized stem (or prompt) lines
     options: list[str]  # normalized option texts, sorted
     options_light: list[str]  # lower-cased option texts, sorted (used when masking collapses)
+    # The leak search reads these four with numbers, addresses and ports left as written.
     key_text: str = ""  # normalized text of the keyed option
     explanation: str = ""  # normalized explanation
-    own_text: str = ""  # padded normalized text of the unit itself
+    own_text: str = ""  # normalized text of the unit itself
     fields: dict[str, str] = field(default_factory=dict)  # leak search targets, padded
     stimulus_id: str | None = None
 
@@ -52,11 +54,18 @@ class Unit:
         return words
 
     def option_key(self) -> tuple[str, ...] | None:
+        """The sorted tuple of all four normalized options, kept with their multiplicity.
+
+        When every option reduces to placeholders (four port numbers all become `<n>`), masking
+        has erased what tells the options apart, so the lower-cased raw texts are compared instead.
+        A mixed set keeps its placeholders (two addresses and two phrases): re-addressing it or
+        reordering it does not make it a new set.
+        """
         if not self.options:
             return None
-        if len(set(self.options)) == len(self.options):
-            return ("n", *self.options)
-        return ("l", *self.options_light)
+        if all(placeholder_only(option) for option in self.options):
+            return ("raw", *self.options_light)
+        return ("norm", *self.options)
 
     def sections(self) -> list[str]:
         """Labelled normalized lines, the material of the report's diff."""
@@ -77,8 +86,15 @@ def padded(text: str) -> str:
     return f" {' '.join(tokens(text))} "
 
 
-def _norm_lines(lines: list[str], names: re.Pattern[str] | None) -> list[str]:
-    result = [normalize(line, names) for line in lines]
+def placeholder_only(text: str) -> bool:
+    """True when normalized text holds no word besides placeholders (or nothing at all)."""
+    return all(word.startswith("<") for word in tokens(text))
+
+
+def _norm_lines(
+    lines: list[str], masks: RegistryMasks | None, literal_numbers: bool = False
+) -> list[str]:
+    result = [normalize(line, masks, literal_numbers=literal_numbers) for line in lines]
     return [line for line in result if tokens(line)]
 
 
@@ -114,13 +130,13 @@ def _yaml_files(root: Path, skip_fixtures: bool) -> list[Path]:
 def load_bank(
     exam_roots: list[Path],
     drill_roots: list[Path],
-    names: re.Pattern[str] | None,
+    masks: RegistryMasks | None,
     skip_fixtures: bool,
 ) -> Bank:
     bank = Bank()
     items: list[tuple[Path, dict[str, Any], str]] = []
     frqs: list[tuple[Path, dict[str, Any], str]] = []
-    stimuli: dict[tuple[str, str], dict[str, Any]] = {}
+    stimuli: dict[str, dict[str, dict[str, Any]]] = {}  # exam -> stimulus id -> record
     for roots, default_bank in ((exam_roots, "exam"), (drill_roots, "drill")):
         for root in roots:
             if not root.exists():
@@ -138,7 +154,7 @@ def load_bank(
                 elif kind == "frq":
                     frqs.append((path, data, default_bank))
                 elif kind == "stimulus":
-                    stimuli[(str(data.get("exam")), str(data["id"]))] = data
+                    stimuli.setdefault(str(data.get("exam")), {})[str(data["id"])] = data
     seen: dict[str, str] = {}
 
     def add(unit: Unit) -> None:
@@ -149,22 +165,30 @@ def load_bank(
         bank.units.append(unit)
 
     for path, data, default_bank in items:
-        unit = _item_unit(path, data, default_bank, stimuli, names, bank.errors)
+        unit = _item_unit(path, data, default_bank, stimuli, masks, bank.errors)
         if unit is not None:
             add(unit)
     for path, data, default_bank in frqs:
-        for unit in _frq_units(path, data, default_bank, names, bank):
+        for unit in _frq_units(path, data, default_bank, masks, bank):
             add(unit)
     bank.units.sort(key=lambda unit: unit.id)
     return bank
+
+
+def _stimulus_lines(resolved: Any) -> list[str]:
+    """Title and blocks of a resolved stimulus (a referenced record or an inline slot)."""
+    if not isinstance(resolved, dict):
+        return []
+    title = resolved.get("title")
+    return [title if isinstance(title, str) else "", *block_lines(resolved.get("blocks"))]
 
 
 def _item_unit(
     path: Path,
     data: dict[str, Any],
     default_bank: str,
-    stimuli: dict[tuple[str, str], dict[str, Any]],
-    names: re.Pattern[str] | None,
+    stimuli: dict[str, dict[str, dict[str, Any]]],
+    masks: RegistryMasks | None,
     errors: list[str],
 ) -> Unit | None:
     item_id = data.get("id")
@@ -174,30 +198,36 @@ def _item_unit(
         return None
     exam = str(data.get("exam", ""))
     slot = data.get("stimulus")
-    context_raw: list[str] = []
     group: str | None = None
     stimulus_id: str | None = None
+    known = stimuli.get(exam, {})
     if isinstance(slot, dict) and "ref" in slot:
-        record = stimuli.get((exam, str(slot["ref"])))
-        if record is None:
-            errors.append(f"{path}: stimulus {slot['ref']} not found in the scanned directories")
+        ref = slot["ref"]
+        if not isinstance(ref, str) or ref not in known:
+            errors.append(f"{path}: stimulus {ref} not found in the scanned directories")
             return None
-        context_raw = [str(record.get("title", "")), *block_lines(record.get("blocks"))]
-        group = f"{exam}:{slot['ref']}"
-        stimulus_id = str(slot["ref"])
-    elif isinstance(slot, dict) and "blocks" in slot:
-        context_raw = block_lines(slot.get("blocks"))
-    context = _norm_lines(context_raw, names)
-    body = _norm_lines(block_lines(data.get("stem")), names)
+        group = f"{exam}:{ref}"
+        stimulus_id = ref
+    context_raw = _stimulus_lines(resolve_stimulus(data, known))
     letters = [letter for letter in OPTION_LETTERS if letter in options] or sorted(options)
     raw_options = {letter: " ".join(block_lines(options[letter])) for letter in letters}
-    normalized = {letter: normalize(text, names) for letter, text in raw_options.items()}
+    stem_lines = block_lines(data.get("stem"))
+    explanation_lines = block_lines(data.get("explanation"))
+    context = _norm_lines(context_raw, masks)
+    body = _norm_lines(stem_lines, masks)
+    normalized = {letter: normalize(text, masks) for letter, text in raw_options.items()}
     key = data.get("key")
-    fields = {"stem": padded(" ".join(body))}
+    # What the leak search reads: the same text with every number left as written.
+    lit_context = _norm_lines(context_raw, masks, True)
+    lit_body = _norm_lines(stem_lines, masks, True)
+    lit_options = {
+        letter: normalize(text, masks, literal_numbers=True) for letter, text in raw_options.items()
+    }
+    fields = {"stem": padded(" ".join(lit_body))}
     for letter in letters:
-        fields[f"option {letter}"] = padded(normalized[letter])
-    if context:
-        fields["stimulus"] = padded(" ".join(context))
+        fields[f"option {letter}"] = padded(lit_options[letter])
+    if lit_context:
+        fields["stimulus"] = padded(" ".join(lit_context))
     lo = data.get("lo")
     unit = Unit(
         id=item_id,
@@ -211,27 +241,21 @@ def _item_unit(
         context=context,
         body=body,
         options=sorted(normalized.values()),
-        options_light=sorted(light(text) for text in raw_options.values()),
-        key_text=normalized.get(key, "") if isinstance(key, str) else "",
-        explanation=" ".join(_norm_lines(block_lines(data.get("explanation")), names)),
+        options_light=sorted(" ".join(tokens(light(text))) for text in raw_options.values()),
+        key_text=lit_options.get(key, "") if isinstance(key, str) else "",
+        explanation=" ".join(_norm_lines(explanation_lines, masks, True)),
         fields=fields,
         stimulus_id=stimulus_id,
     )
-    unit.own_text = " ".join([" ".join(context), " ".join(body), *normalized.values()])
+    unit.own_text = " ".join([" ".join(lit_context), " ".join(lit_body), *lit_options.values()])
     return unit
-
-
-def _part_id(exam: str, part: dict[str, Any]) -> str:
-    sub = part.get("sub")
-    label = str(part.get("part", "")).lower()
-    return f"{exam}-frq-{label}" + (f"-{sub}" if sub else "")
 
 
 def _frq_units(
     path: Path,
     data: dict[str, Any],
     default_bank: str,
-    names: re.Pattern[str] | None,
+    masks: RegistryMasks | None,
     bank: Bank,
 ) -> list[Unit]:
     exam = str(data.get("exam", ""))
@@ -241,11 +265,9 @@ def _frq_units(
         if not isinstance(source, dict):
             continue
         source_id = str(source.get("id", ""))
-        lines = _norm_lines(
-            [str(source.get("title", "")), *block_lines(source.get("blocks"))], names
-        )
-        sources[source_id] = lines
-        fields[f"FRQ source {source_id}"] = padded(" ".join(lines))
+        raw = [str(source.get("title", "")), *block_lines(source.get("blocks"))]
+        sources[source_id] = _norm_lines(raw, masks)
+        fields[f"FRQ source {source_id}"] = padded(" ".join(_norm_lines(raw, masks, True)))
     units = []
     for part in data.get("parts") or []:
         if not isinstance(part, dict) or "part" not in part:
@@ -257,12 +279,13 @@ def _frq_units(
             if isinstance(source_id, str) and source_id in sources and source_id not in cited:
                 cited.append(source_id)
         context = [line for source_id in cited for line in sources[source_id]]
-        body = _norm_lines([str(part.get("verb", "")), *block_lines(part.get("prompt"))], names)
-        part_id = _part_id(exam, part)
-        fields[f"FRQ prompt {part_id.removeprefix(exam + '-frq-')}"] = padded(" ".join(body))
+        prompt = [str(part.get("verb", "")), *block_lines(part.get("prompt"))]
+        body = _norm_lines(prompt, masks)
+        label = part_label(part)  # "A", "B.ii": the label the exam itself uses
+        fields[f"FRQ prompt {label}"] = padded(" ".join(_norm_lines(prompt, masks, True)))
         lo = part.get("lo")
         unit = Unit(
-            id=part_id,
+            id=f"{exam}-frq-{label}",
             kind="frq-part",
             exam=exam,
             bank=default_bank,

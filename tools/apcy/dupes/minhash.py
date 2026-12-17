@@ -1,15 +1,17 @@
-"""Word 5-gram shingles, Jaccard similarity and a MinHash locality-sensitive index.
+"""Word 5-gram shingles, Jaccard similarity, and two ways to propose candidate pairs.
 
-The index only proposes candidate pairs. Every reported score is the exact Jaccard of the two
-shingle sets, so the numbers in the report do not depend on the signature size.
+MinHash banding is fast and probabilistic (a pair at Jaccard 0.5 is missed about once in 270).
+The prefix filter is exact: every pair at Jaccard 0.5 or more is proposed. The checks use both.
+Neither decides anything: every reported score is the exact Jaccard of the two shingle sets, so
+the numbers in the report do not depend on the signature size.
 """
 
 from __future__ import annotations
 
 import hashlib
 import random
-from collections import defaultdict
-from collections.abc import Hashable, Iterable, Sequence
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Iterator, Sequence
 
 SHINGLE_WORDS = 5
 PERMUTATIONS = 126
@@ -56,20 +58,34 @@ class LshIndex:
 
     def __init__(self, rows: int = BAND_ROWS) -> None:
         self.rows = rows
-        self.buckets: dict[tuple[int, tuple[int, ...]], list[Hashable]] = defaultdict(list)
+        self.buckets: dict[tuple[int, tuple[int, ...]], list[int]] = defaultdict(list)
 
-    def add(self, key: Hashable, signature: tuple[int, ...]) -> None:
+    def add(self, key: int, signature: tuple[int, ...]) -> None:
         for band in range(len(signature) // self.rows):
             start = band * self.rows
             self.buckets[(band, signature[start : start + self.rows])].append(key)
 
-    def candidate_pairs(self) -> set[tuple[Hashable, Hashable]]:
-        pairs: set[tuple[Hashable, Hashable]] = set()
+    def candidate_pairs(self) -> set[tuple[int, int]]:
+        pairs: set[tuple[int, int]] = set()
         for members in self.buckets.values():
             if len(members) < 2:
                 continue
-            ordered = sorted(set(members))  # type: ignore[type-var]
+            ordered = sorted(set(members))
             for i, first in enumerate(ordered):
                 for second in ordered[i + 1 :]:
                     pairs.add((first, second))
         return pairs
+
+
+def prefix_pairs(sets: Sequence[frozenset[str]]) -> Iterator[tuple[int, int]]:
+    """Guarantee recall at 0.5 by indexing prefixes in a common rare-first ordering."""
+    frequency = Counter(gram for grams in sets for gram in grams)
+    postings: dict[str, list[int]] = defaultdict(list)
+    for index, grams in enumerate(sets):
+        # At least ceil(len(grams) / 2) grams must be shared. If the first common
+        # gram were outside either prefix, that set could not share enough grams.
+        prefix = sorted(grams, key=lambda gram: (frequency[gram], gram))[: len(grams) // 2 + 1]
+        for gram in prefix:
+            for previous in postings[gram]:
+                yield previous, index
+            postings[gram].append(index)

@@ -20,7 +20,8 @@ class Waiver:
 def load_waivers(path: Path) -> tuple[list[Waiver], list[str]]:
     """Return (valid waivers, errors). A missing file means no waivers.
 
-    An entry needs `pair` (two different unit ids) and a non-empty `reason`. An invalid entry is
+    An entry needs `pair` (two different unit ids) and a `reason` with at least one letter or
+    digit (blank text and invisible characters such as U+200B do not count). An invalid entry is
     an error and waives nothing; so does a second entry for a pair that is already waived.
     """
     if not path.exists():
@@ -62,8 +63,10 @@ def load_waivers(path: Path) -> tuple[list[Waiver], list[str]]:
         if pair is None:
             bad(f"{where}.pair", "expected a list of two different unit ids")
         reason = entry.get("reason")
-        if not isinstance(reason, str) or not reason.strip():
-            bad(f"{where}.reason", "a waiver needs a non-empty reason")
+        if not isinstance(reason, str) or not any(char.isalnum() for char in reason):
+            # `strip()` leaves zero-width characters (U+200B and the like) in place, so a reason
+            # is only real when it has at least one letter or digit.
+            bad(f"{where}.reason", "a waiver needs a non-empty reason with a letter or digit")
         if pair is not None and pair in seen:
             bad(f"{where}.pair", "this pair is already waived above")
         if len(errors) == before and pair is not None and isinstance(reason, str):
