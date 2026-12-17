@@ -177,6 +177,17 @@ def set_log(frq: dict[str, Any], text: str) -> list[dict[str, Any]]:
     return rows
 
 
+@pytest.mark.parametrize("host", ["192.0.2.8", "[2001:db8::1]"])
+def test_ports_attached_to_log_addresses_are_checked(frq: dict[str, Any], host: str) -> None:
+    row = frq["sources"][0]["blocks"][0]["rows"][0]
+    endpoint = AUTH.split(" from ")[0] + f" from {host}:"
+    row["text"] = endpoint + "65535"
+    assert messages(frq) == []
+    for port in (0, 70000):
+        row["text"] = endpoint + str(port)
+        assert any(f"port {port} is outside" in e and "rows[0]" in e for e in messages(frq))
+
+
 @pytest.mark.parametrize("path", ALL_FIXTURES)
 def test_iso_logs_are_scoped_to_the_real_fixture_path(path: Path, tmp_path: Path) -> None:
     copied = tmp_path / path
@@ -332,6 +343,24 @@ def test_every_row_of_a_list_is_checked(frq: dict[str, Any]) -> None:
     assert not any("row 2 " in e or "row 3 " in e for e in found)
 
 
+@pytest.mark.parametrize(
+    "text", ["S2 row 6 and S1 row 1", "row 6 of S2 and row 1 of S1", "S1 row 1 and S2 row 6"]
+)
+def test_citations_are_bound_to_their_own_source(frq: dict[str, Any], text: str) -> None:
+    response = frq["parts"][0]["model_response"][0]
+    response["text"] = text
+    assert messages(frq) == ["parts[0] (A).model_response: cited row 6 does not exist in S2"]
+    response["text"] = text.replace("6", "4")
+    assert messages(frq) == []
+
+
+def test_serial_comma_keeps_the_final_row_in_the_citation(frq: dict[str, Any]) -> None:
+    rows = set_log(frq, SYSTEM)
+    rows.extend({"n": n, "text": SYSTEM} for n in range(7, 11))
+    frq["parts"][0]["model_response"][0]["text"] = "See rows 1, 2, and 12 of S1."
+    assert messages(frq) == ["parts[0] (A).model_response: cited row 12 does not exist in S1"]
+
+
 def test_example_and_note_citations_are_checked(frq: dict[str, Any]) -> None:
     frq["parts"][0]["earn_examples"] = ["The event appears in row 12 of S1.", "Another example."]
     frq["parts"][0]["notes"] = "Scorers may accept row 13 of S1."
@@ -341,6 +370,26 @@ def test_example_and_note_citations_are_checked(frq: dict[str, Any]) -> None:
 
 
 # --- firewall verification -------------------------------------------------------------------
+
+
+def test_inline_table_headers_and_cells_are_read_as_printed(
+    frq: dict[str, Any], tmp_path: Path
+) -> None:
+    frq["sources"][1]["blocks"][0]["columns"][0] = [{"em": "ts"}]
+    add_rule_table(frq, [["1", "Allow", "Inbound", "TCP", "443", "10.0.0.1"]])
+    table = frq["sources"][-1]["blocks"][0]
+    table["columns"] = [["ru", {"code": "le"}], *RULE_COLUMNS[1:]]
+    table["rows"][0][1] = [{"em": "Allow"}]
+    verify(
+        frq,
+        hook="frq.firewall-verdict",
+        source="S7",
+        packet="Inbound TCP port 443 from 10.0.0.1",
+        expect="allow",
+    )
+    path = tmp_path / "frq.yaml"
+    path.write_text(yaml.safe_dump(frq), encoding="utf-8")
+    assert check_file(path) == ([], 1, 13)
 
 
 def test_firewall_verdict_that_matches_the_table_is_script_verified(frq: dict[str, Any]) -> None:
@@ -389,6 +438,14 @@ def test_firewall_implicit_deny_is_the_verdict_for_an_unmatched_packet(frq: dict
 def test_unreadable_firewall_rule_table_is_reported(frq: dict[str, Any]) -> None:
     add_rule_table(frq, [["1", "Permit", "Inbound", "TCP", "443", "10.0.0.1"]])
     assert any("sources[6]" in e and "firewall rule table" in e for e in messages(frq))
+
+
+def test_mixed_source_firewall_rules_are_checked_at_their_block(frq: dict[str, Any]) -> None:
+    add_rule_table(frq, [["1", "Permit", "Inbound", "TCP", "443", "10.0.0.1"]])
+    source = frq["sources"][-1]
+    source.update(kind="mixed", title="Network settings")
+    source["blocks"].insert(0, {"type": "paragraph", "text": "Inbound rules follow."})
+    assert any("sources[6].blocks[1]" in e and "Permit" in e for e in messages(frq))
 
 
 def test_firewall_verification_needs_a_rule_table_and_a_readable_packet(
@@ -493,6 +550,13 @@ def test_permission_source_line_that_does_not_parse_is_reported(frq: dict[str, A
     assert any("permission listing does not parse" in e for e in messages(frq))
 
 
+@pytest.mark.parametrize("title", ["Permission listing", "Server settings"])
+def test_permission_mode_alone_is_an_incomplete_listing(frq: dict[str, Any], title: str) -> None:
+    add_listing(frq, f"{LISTING}\n-rw-r--r--")
+    frq["sources"][-1]["title"] = title
+    assert any("lines[1]" in e and "permission listing" in e for e in messages(frq))
+
+
 def test_blank_lines_in_a_permission_source_are_ignored(frq: dict[str, Any]) -> None:
     add_listing(frq, f"\n{LISTING}\n\n")
     assert messages(frq) == []
@@ -545,6 +609,60 @@ def test_computed_write_matches_inline_command_and_filename(frq: dict[str, Any])
     assert frq_problems(frq) == ([], 1)
     part["model_response"][0]["text"] = ["Run ", {"code": "chmod  -R g+w,o-r fixture.conf"}, "."]
     part["verification"].update(command="chmod -R g+w,o-r fixture.conf", expect="660")
+    assert frq_problems(frq) == ([], 1)
+
+
+@pytest.mark.parametrize("location", ["prompt", "source", "model_response"])
+def test_computed_write_uses_the_printed_umask(frq: dict[str, Any], location: str) -> None:
+    part = computed_write(frq)
+    command = "chmod +w fixture.conf"
+    part["verification"].update(command=command, expect="666")
+    part["model_response"] = [{"type": "code", "text": command}]
+    if location == "source":
+        frq["sources"][-1]["blocks"][0]["text"] += "\numask 000"
+    elif location == "prompt":
+        part["prompt"][0]["text"] = ["With ", {"code": "umask 000"}, ", set the mode."]
+    else:
+        part["model_response"][0]["text"] = f"umask 000\n{command}"
+    assert frq_problems(frq) == ([], 1)
+    part["verification"]["expect"] = "644"
+    problems, verified = frq_problems(frq)
+    assert verified == 0
+    assert any("gives rw-rw-rw-" in message for _, message in problems)
+
+
+def test_only_setup_before_chmod_affects_the_result(frq: dict[str, Any]) -> None:
+    part = computed_write(frq)
+    command = "chmod +w fixture.conf"
+    part["verification"].update(command=command, expect="644")
+    part["model_response"] = [{"type": "code", "text": f"{command}\numask 000\n"}]
+    assert frq_problems(frq) == ([], 1)
+
+
+def test_incomplete_listing_cannot_verify_chmod(frq: dict[str, Any]) -> None:
+    computed_write(frq)
+    frq["sources"][-1]["blocks"][0]["text"] = "-rw-r--r-- fixture.conf"
+    problems, verified = frq_problems(frq)
+    assert verified == 0
+    assert any("permission listing" in message for _, message in problems)
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        {"type": "code", "text": "chmod 640 fixture.conf."},
+        {"type": "paragraph", "text": ["Run ", {"code": "chmod 640 fixture.conf."}]},
+    ],
+)
+def test_computed_write_keeps_literal_filename_punctuation(
+    frq: dict[str, Any], block: dict[str, Any]
+) -> None:
+    part = computed_write(frq)
+    part["model_response"] = [block]
+    problems, verified = frq_problems(frq)
+    assert verified == 0
+    assert any("model_response" in message for _, message in problems)
+    part["model_response"] = [{"type": "paragraph", "text": "Run chmod 640 fixture.conf."}]
     assert frq_problems(frq) == ([], 1)
 
 
