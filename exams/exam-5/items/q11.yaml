@@ -76,7 +76,7 @@ scenario: tallyfern-parts-server-open-ports
 artifacts:
 - terminal
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: firewall.uncovered-service
 bank: exam
-review_note: 'Demand: application. Hard because three facts combine: the listening scope of each service, whether any rule names its port, and the default inbound action. Key rests on 4.1.C.5 (any reachable service adds exposure) and 4.1.C.6 (missing or misconfigured rules can admit harmful traffic). The rule table follows the firewall_network columns. firewall.packet-allowed would mark both ports 80 and 3306 as allowed, so it cannot separate the key; the key was recomputed by hand. Tool names are fictional; no scanner syntax is used.'
+review_note: 'Demand: application. Hard because three facts combine: the listening scope of each service, whether any rule names its port, and the default inbound action. Key rests on 4.1.C.5 (any reachable service adds exposure) and 4.1.C.6 (missing or misconfigured rules can admit harmful traffic). The rule table follows the firewall_network columns. firewall.packet-allowed would mark both ports 80 and 3306 as allowed, so it cannot separate the key; the uncovered-service check also tests whether an explicit rule applies. Tool names are fictional; no scanner syntax is used.'
