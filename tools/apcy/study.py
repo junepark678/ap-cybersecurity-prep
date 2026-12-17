@@ -15,6 +15,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote
@@ -280,6 +281,32 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
             except (yaml.YAMLError, ValueError) as exc:  # includes UnicodeDecodeError
                 raise FrameworkError(f"{path}: cannot read framework YAML: {exc}") from exc
     return los, eks
+
+
+def guide_artifacts(path: Path) -> Iterator[tuple[int, str, bool]]:
+    """Yield source line, rendered text and code context for the scenario gates."""
+    text = path.read_text(encoding="utf-8")
+    front = _FRONT.match(text)
+    offset = 0
+    if front:
+        offset = text[: front.end()].count("\n")
+        text = text[front.end() :]
+        metadata = yaml.safe_load(front.group("body"))
+        if isinstance(metadata, dict) and isinstance(metadata.get("title"), str):
+            yield 1, metadata["title"], False
+    for token in _MD.parse(text):
+        line = offset + (token.map or [0])[0] + 1
+        if token.type in {"fence", "code_block"}:
+            yield line, token.content, True
+        elif token.type == "inline":
+            yield line, _plain_text(token), False
+            for child in token.children or []:
+                if child.type == "code_inline":
+                    yield line, child.content, True
+                if child.type in {"link_open", "image"}:
+                    target = str(child.attrGet("href") or child.attrGet("src") or "")
+                    if _EXTERNAL.match(target) or target.startswith("//"):
+                        yield line, target, False
 
 
 def guide_files(path: Path) -> list[Path]:
