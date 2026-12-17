@@ -1,0 +1,585 @@
+schema_version: 1
+exam: exam-5
+title: Stock counts at Tallyfern Supply
+device: stockroom-database-host
+sources:
+  - id: S1
+    kind: table
+    title: Inventory policy for tally-bay
+    blocks:
+      - type: table
+        row_numbers: true
+        columns: [Area, Requirement]
+        rows:
+          - [Records, "The stockroom host tally-bay (10.55.8.6) stores live stock quantities in a database. The file counts.csv is a separate count sheet."]
+          - [Search fields, "A bay code consists of two letters. IN is a valid bay code. A part number consists of six digits."]
+          - [Lookups, "For every search the application uses a database account whose only privilege is reading stock quantities."]
+          - [Staff access, "Each employee gets the application permissions of their assigned job. Clerks can only look up quantities. Leads can also post corrections through a separate function."]
+          - [Assignments, "Ravi Eames (reames) is a clerk. Eva Jin (ejin) is a lead."]
+          - [Count sheet, "The owner and members of the file’s group must be able to read and edit counts.csv. No one else may access it."]
+          - [Stockroom feed, "Accept counts on TCP port 8640 at tally-bay from 10.55.8.42 only."]
+  - id: S2
+    kind: log
+    title: Search field checks on tally-bay
+    blocks:
+      - type: log
+        caption: "Each entry summarizes a separate search request. Flags can occur on valid entries. The log omits the full input."
+        rows:
+          - n: 1
+            text: "Oct 14 09:16:02 tally-bay inventory[812]: user=ejin bay code flagged (word IN)"
+          - n: 2
+            text: "Oct 14 09:16:08 tally-bay inventory[812]: user=ejin part number flagged (word IN)"
+          - n: 3
+            text: "Oct 14 09:16:14 tally-bay inventory[812]: user=ejin part number rejected (quote, word WHERE)"
+          - n: 4
+            text: "Oct 14 09:16:21 tally-bay inventory[812]: user=ejin part number rejected (statement separator, word FROM)"
+          - n: 5
+            text: "Oct 14 09:16:36 tally-bay inventory[812]: user=ejin part number rejected (quote, word WHERE)"
+  - id: S3
+    kind: table
+    title: Password records on tally-bay
+    blocks:
+      - type: table
+        row_numbers: true
+        columns: [Report, Finding]
+        rows:
+          - [Confirmed theft, "An intruder stole a copy of the unsalted password hashes for three accounts on tally-bay. The affected accounts were ejin, reames and oglen."]
+          - [Incident finding, "Investigators confirmed that the intruder matched the hash for ejin in an index of password and hash pairs compiled before the theft. No other match has been confirmed."]
+          - [Account status, "All three passwords are still valid."]
+          - [Separate storage test, "Two test accounts use the same password and hash function. The system assigns each a different random salt."]
+  - id: S4
+    kind: table
+    title: Local file access on tally-bay
+    blocks:
+      - type: table
+        row_numbers: true
+        columns: [Record, Details]
+        rows:
+          - [File, ["The owner of counts.csv is reames. The group is stockclerk. The permission bits are ", {code: "rw-r-----"}, "."]]
+          - [Membership, "Eva Jin (ejin) belongs to stockclerk."]
+          - [Membership, "Omar Glen (oglen) does not belong to stockclerk."]
+          - [Scope, "Only the standard owner, group and other permission bits govern access for these users."]
+      - type: code
+        variant: terminal
+        text: "-rw-r----- 1 reames stockclerk 2184 Oct 14 08:50 counts.csv"
+  - id: S5
+    kind: table
+    title: Incoming rules on tally-bay
+    blocks:
+      - type: table
+        caption: "The host firewall applies the first matching rule. Port is the destination port."
+        row_numbers: true
+        columns: [Rule, Action, Source, Destination, Direction, Port, Protocol]
+        rows:
+          - ["1", Allow, 10.55.8.42, 10.55.8.6, Inbound, "443", TCP]
+          - ["2", Allow, 10.55.8.24, 10.55.8.6, Inbound, "22", TCP]
+          - ["3", Deny, ALL, ALL, Inbound, ALL, ALL]
+  - id: S6
+    kind: log
+    title: Blocked connections on tally-bay
+    blocks:
+      - type: log
+        caption: "Incoming traffic during the stockroom feed test. PORT is the destination port."
+        rows:
+          - n: 1
+            text: "Oct 14 09:27:04 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.8.24 DST=10.55.8.6 PROTO=TCP PORT=8640"
+          - n: 2
+            text: "Oct 14 09:27:17 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.8.42 DST=10.55.8.6 PROTO=TCP PORT=8640"
+          - n: 3
+            text: "Oct 14 09:27:41 tally-bay kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.55.8.42 DST=10.55.8.6 PROTO=UDP PORT=8640"
+
+parts:
+  - part: A
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: "Determine which type of attack on the database the rejected searches in S2 suggest."
+    points: 1
+    skill: 3.D
+    lo: [5.6.E]
+    evidence_rows:
+      - {source: S2, row: 3}
+      - {source: S2, row: 4}
+      - {source: S2, row: 5}
+    model_response:
+      - type: paragraph
+        text: "The rejected part numbers suggest an SQL injection attempt. S2 rows 3–5 show words such as WHERE and FROM along with punctuation used to control a database query."
+    earn_rules:
+      - id: attack-type
+        text: "Identifies attempted SQL injection or describes an attempt to make part number input alter a database query."
+        points: 1
+    no_earn_rules:
+      - id: generic-error
+        text: "Merely reports a validation failure without identifying an attack."
+      - id: wrong-target
+        text: "Attributes the markers to an attack on a browser or the file system."
+    earn_examples:
+      - "Someone tried to make the database treat part of the search value as a query instruction."
+    no_earn_examples:
+      - "The part number has a typing error."
+      - "This is cross-site scripting."
+    notes: "An attack name alone suffices. The rejections do not establish a successful change or identify the person at the keyboard."
+    fingerprint: {task_shape: infer, concept: sql-injection, evidence_kind: log-line, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: A
+    sub: ii
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: "Identify the S2 row in which the flagged word IN conflicts with S1. Give the field requirement that makes it suspicious."
+    points: 1
+    skill: 3.D
+    lo: [5.6.E]
+    evidence_rows:
+      - {source: S1, row: 2}
+      - {source: S2, row: 1}
+      - {source: S2, row: 2}
+    model_response:
+      - type: paragraph
+        text: "S2 row 2 flags IN in a part number. S1 row 2 requires six digits there. The same word in the bay code in S2 row 1 is allowed."
+    earn_rules:
+      - id: unexpected-word
+        text: "Locates S2 row 2 and connects the letters IN to the digits-only requirement for part numbers in S1."
+        points: 1
+    no_earn_rules:
+      - id: valid-code
+        text: "Selects the bay code event even though IN is an allowed code."
+      - id: flag-only
+        text: "Selects the part number event without giving the field constraint that makes it suspicious."
+    earn_examples:
+      - "The 09:16:08 entry contains letters where all six characters have to be digits."
+    no_earn_examples:
+      - "S2 row 1 is suspicious because IN is capitalized."
+      - "S2 row 2 is suspicious because the application flagged it."
+    notes: "Accept an unambiguous timestamp or field and event description in place of the row number. The response need not name an attack."
+    fingerprint: {task_shape: locate, concept: non-data-query-markers, evidence_kind: cross-source-match, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: A
+    sub: iii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: "Describe a way to alert staff while a sequence like the one in S2 is still underway. Specify which events would trigger the alert."
+    points: 1
+    skill: 3.B
+    lo: [5.6.A, 5.6.C]
+    evidence_rows:
+      - {source: S2, row: 3}
+      - {source: S2, row: 4}
+      - {source: S2, row: 5}
+    model_response:
+      - type: paragraph
+        text: "Monitor the application log automatically as searches arrive. Send an alert on a second rejected part number for the same account within a minute. S2 rows 3 and 4 would trigger it before the next rejection in S2 row 5."
+    earn_rules:
+      - id: live-alert
+        text: "Describes monitoring search events as they arrive and alerting on a specific suspicious event or pattern in S2 early enough to warn staff during the sequence."
+        points: 1
+    no_earn_rules:
+      - id: late-review
+        text: "Waits for a scheduled review after the sequence ends."
+      - id: missing-trigger
+        text: "Proposes live monitoring without stating what should raise the alert."
+    earn_examples:
+      - "Watch for a rejected part number containing both a quote and a database keyword. Notify staff as soon as the log records one."
+    no_earn_examples:
+      - "At closing time, report accounts with repeated search rejections."
+      - "Stream the log to the staff dashboard and alert on anything suspicious."
+    notes: "Accept different triggers and thresholds if they could warn during the sequence. A particular tool, attack label or exact time interval is unnecessary."
+    fingerprint: {task_shape: choose, concept: live-query-event-review, evidence_kind: event-sequence, direction: remedy}
+    verification: {kind: none, hook: none}
+
+  - part: A
+    sub: iv
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: "Explain why it helps to combine the input check in S2 with the lookup account restrictions in S1. Give an example of an operation that would still be blocked if the check missed an invalid entry."
+    points: 1
+    skill: 2.B
+    lo: [5.5.B, 5.2.C]
+    evidence_rows:
+      - {source: S1, row: 3}
+      - {source: S2, row: 3}
+      - {source: S2, row: 4}
+      - {source: S2, row: 5}
+    model_response:
+      - type: paragraph
+        text: "Rejecting entries like those in S2 rows 3–5 keeps them from changing a query. Even if a bad entry gets through, the lookup account can only read quantities under S1 row 3, so it cannot change a stock count."
+    earn_rules:
+      - id: paired-controls
+        text: "Connects rejection of unsafe input to preventing changes in query behavior and identifies an operation the read-only lookup account still cannot perform if validation fails."
+        points: 1
+    no_earn_rules:
+      - id: one-layer
+        text: "Describes only one safeguard or gives no specific remaining restriction."
+      - id: overclaim
+        text: "Claims that the account prevents an operation it is permitted to perform."
+    earn_examples:
+      - "Screening out the rejected punctuation helps keep input in the data field. A missed entry still cannot use the lookup account to delete a stock record."
+    no_earn_examples:
+      - "Bad part numbers are rejected, and having two checks is safer."
+      - "Validation rejects malformed values. If one slips through, the lookup account prevents all reading of stock quantities."
+    notes: "Credit equivalent examples of a prohibited operation. Judge the privileges of the lookup account separately from those of an employee posting corrections."
+    fingerprint: {task_shape: explain, concept: input-check-and-restricted-role, evidence_kind: policy-clause, direction: remedy}
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: i
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: "Identify the specific password attack confirmed in S3 and the finding that distinguishes it from other password attacks."
+    points: 1
+    skill: 3.D
+    lo: [4.4.D, 4.2.B]
+    evidence_rows:
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+    model_response:
+      - type: paragraph
+        text: "It was a rainbow table attack. The stolen hashes were unsalted, and the confirmed match for ejin came from an index of password and hash pairs that already existed before the theft (S3 rows 1–2)."
+    earn_rules:
+      - id: precomputed-match
+        text: "Identifies a rainbow table attack by name or description and ties the match on a stolen hash to the index of password and hash pairs prepared in advance."
+        points: 1
+    no_earn_rules:
+      - id: exposure-only
+        text: "Cites only the theft or lack of salt, which leaves other attack methods possible."
+      - id: wrong-method
+        text: "Treats the reported index as merely a list of words to try."
+    earn_examples:
+      - "A rainbow table attack. The hash for ejin matched an entry already computed before the theft."
+    no_earn_examples:
+      - "Rainbow table attack, because the stolen records had no salt."
+      - "A dictionary attack because the intruder had a word list."
+    notes: "Accept a clear description of the specific method in place of its name. A label such as offline attack alone is too broad."
+    fingerprint: {task_shape: classify, concept: rainbow-table-attack, evidence_kind: crypto-parameter, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: ii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: "Describe what the local sign-in policy should require for passwords affected by the incident in S3. Specify which accounts it must cover and what must happen before normal access resumes."
+    points: 1
+    skill: 2.D
+    lo: [4.2.D, 4.4.D]
+    evidence_rows:
+      - {source: S3, row: 1}
+      - {source: S3, row: 2}
+      - {source: S3, row: 3}
+    model_response:
+      - type: paragraph
+        text: "Require ejin, reames and oglen to replace their passwords before allowing normal access again. All three hashes were exposed and the passwords are still valid, even though only one match is confirmed (S3 rows 1–3)."
+    earn_rules:
+      - id: reset-policy
+        text: "Requires every account in the stolen copy to have a new password before normal access resumes."
+        points: 1
+    no_earn_rules:
+      - id: partial-reset
+        text: "Limits the reset to the confirmed match or excludes an exposed account."
+      - id: delayed-action
+        text: "Allows normal use of the exposed passwords until a future condition is met."
+    earn_examples:
+      - "Immediately invalidate the three exposed passwords and require new ones for all affected accounts before use."
+    no_earn_examples:
+      - "Require only ejin to choose a new password before signing in."
+      - "Let all three keep using their passwords until the next scheduled change."
+    notes: "Accept all accounts in the stolen copy as a precise scope. Do not require a list of names, a particular expiration interval or a correct attack classification."
+    fingerprint: {task_shape: document, concept: exposed-account-reset-policy, evidence_kind: incident-finding, direction: remedy}
+    verification: {kind: none, hook: none}
+
+  - part: B
+    sub: iii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: "Explain whether comparing the stored digests alone would reveal that the two test accounts in S3 share a password. Relate your answer to the inputs to the hash function."
+    points: 1
+    skill: 2.A
+    lo: [4.2.A]
+    evidence_rows:
+      - {source: S3, row: 4}
+    model_response:
+      - type: paragraph
+        text: "No. In S3 row 4 each salt becomes part of the input along with the password. The two inputs differ, so the stored digests are expected to differ even with the same password."
+    earn_rules:
+      - id: salt-effect
+        text: "Explains that the distinct salts give different inputs to the hash function, so the expected digests differ and a direct comparison does not reveal the shared password."
+        points: 1
+    no_earn_rules:
+      - id: password-only
+        text: "Predicts matching digests by considering only the password and algorithm."
+      - id: no-mechanism
+        text: "Gives the comparison result without relating it to how the salts affect the inputs."
+    earn_examples:
+      - "The same password is combined with different salt values. The resulting hashes should look different, concealing the reuse from a comparison."
+    no_earn_examples:
+      - "The two hashes will be identical because the passwords match."
+      - "No, the hashes will look different."
+    notes: "Accept ordinary statements that the digests differ. No calculation or explanation of other attacks is required. Score the test records independently of the theft."
+    fingerprint: {task_shape: predict, concept: distinct-salts-equal-passwords-different-digests, evidence_kind: incident-finding, direction: consequence}
+    verification: {kind: none, hook: none}
+
+  - part: C
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: "Determine why the firewall blocked the connection in S6 row 2. Trace it through S5 and give the number and action of the matching rule."
+    points: 1
+    skill: 2.C
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S5, row: 1}
+      - {source: S5, row: 2}
+      - {source: S5, row: 3}
+      - {source: S6, row: 2}
+    model_response:
+      - type: paragraph
+        text: "S6 row 2 shows inbound TCP from 10.55.8.42 to 10.55.8.6 on port 8640. In S5, rule 1 allows port 443 and rule 2 allows port 22 from 10.55.8.24. Neither permits this connection, so rule 3 denies it."
+    earn_rules:
+      - id: denied-feed
+        text: "Traces the TCP request on port 8640 past the two earlier allows, which do not cover it, to the explicit deny in rule 3."
+        points: 1
+    no_earn_rules:
+      - id: source-only
+        text: "Treats a matching source as sufficient for a rule to apply."
+      - id: untraced
+        text: "Repeats the logged block or invokes an unspecified default without tracing the missing permission to the numbered rule."
+    earn_examples:
+      - "Neither listed allow covers destination port 8640. The request in S6 row 2 reaches rule 3, which blocks all remaining incoming traffic."
+    no_earn_examples:
+      - "Rule 1 permits it because the sender is 10.55.8.42."
+      - "The firewall blocked the connection by default."
+    notes: "One shared mismatch, such as the destination port, can eliminate both allows. An explicit reference to rule 3 and its effect is required."
+    fingerprint: {task_shape: trace, concept: missing-allow-before-default-deny, evidence_kind: cross-source-match, direction: forward}
+    verification:
+      kind: computed
+      hook: frq.firewall-verdict
+      criterion: denied-feed
+      source: S5
+      packet: Inbound TCP port 8640 from 10.55.8.42 to 10.55.8.6
+      expect: deny
+
+  - part: C
+    sub: ii
+    verb: Describe
+    prompt:
+      - type: paragraph
+        text: "Describe one change to S5 that meets the stockroom feed requirement in S1 while preserving the treatment of all other traffic. Specify the action, traffic and position in the rule list."
+    points: 1
+    skill: 2.D
+    lo: [4.3.D]
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 7}
+      - {source: S5, row: 1}
+      - {source: S5, row: 2}
+      - {source: S5, row: 3}
+    model_response:
+      - type: paragraph
+        text: "Add an inbound allow rule before rule 3 in S5 for TCP from 10.55.8.42 to 10.55.8.6 on destination port 8640 only (S1 rows 1 and 7). Leave the existing rules in place."
+    earn_rules:
+      - id: feed-exception
+        text: "Adds a permit before the final deny for inbound TCP from 10.55.8.42 to tally-bay on destination port 8640 only, preserving the existing decisions for other traffic."
+        points: 1
+    no_earn_rules:
+      - id: unreachable
+        text: "Places an otherwise suitable exception after the rule that blocks the traffic."
+      - id: too-broad
+        text: "Permits additional senders, services or protocols."
+    earn_examples:
+      - "Insert an inbound allow at the top of S5 for 10.55.8.42 to 10.55.8.6, TCP destination port 8640. Keep the other rules."
+    no_earn_examples:
+      - "Append an inbound allow for TCP port 8640 from 10.55.8.42 to tally-bay after rule 3."
+      - "Before rule 3, allow inbound TCP to port 8640 on tally-bay from any source."
+    notes: "Accept any effective position ahead of the current rule 3. The destination may be implicit when the answer clearly concerns incoming traffic on this host. No firewall command syntax is required."
+    fingerprint: {task_shape: choose, concept: limited-stockroom-exception, evidence_kind: cross-source-match, direction: remedy}
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: i
+    verb: Determine
+    prompt:
+      - type: paragraph
+        text: "Determine which count sheet duty in S1 Eva Jin cannot perform under the permissions in S4. Support your answer with the bits that apply to her."
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 6}
+      - {source: S4, row: 1}
+      - {source: S4, row: 2}
+      - {source: S4, row: 4}
+    model_response:
+      - type: paragraph
+        text: "Eva cannot edit counts.csv as S1 row 6 requires. She belongs to stockclerk, so the middle triplet r-- applies. It allows reading but lacks write permission (S4 rows 1, 2 and 4)."
+    earn_rules:
+      - id: edit-gap
+        text: "Determines that Eva cannot edit the sheet and links her stockclerk membership to the group triplet lacking write permission."
+        points: 1
+    no_earn_rules:
+      - id: wrong-class
+        text: "Applies the owner or other triplet to Eva."
+      - id: unsupported-result
+        text: "States that an edit is impossible without supporting that conclusion from the applicable file permissions."
+    earn_examples:
+      - "Eva falls under the group bits, r--. She can read the count sheet but cannot record a correction."
+    no_earn_examples:
+      - "Eva cannot even read it because the last three bits are all dashes."
+      - "Eva cannot make corrections to the file."
+    notes: "Credit a clear reading of the middle triplet or its numeric equivalent. The response need not propose a repair."
+    fingerprint: {task_shape: evaluate, concept: stock-edit-access-gap, evidence_kind: permission-bits, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: D
+    sub: ii
+    verb: Write
+    prompt:
+      - type: paragraph
+        text: "Write one chmod command that brings the count sheet in S4 into compliance with S1 without changing any other permissions. Assume the owner runs the command in the directory containing the file."
+    points: 1
+    skill: 2.D
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 6}
+      - {source: S4, row: 1}
+      - {source: S4, row: 4}
+    model_response:
+      - type: code
+        text: "chmod g+w counts.csv"
+    earn_rules:
+      - id: sheet-mode
+        text: "Gives one valid chmod command targeting counts.csv that leaves read and write for both owner and group, no access for others and no execute permission."
+        points: 1
+    no_earn_rules:
+      - id: extra-access
+        text: "Changes the file in a way that grants access outside the required classes or adds execution."
+      - id: missing-duty
+        text: "Leaves the owner or group without a required permission."
+    earn_examples:
+      - "chmod 660 counts.csv"
+    no_earn_examples:
+      - "chmod 664 counts.csv"
+      - "chmod 620 counts.csv"
+    notes: "Accept equivalent symbolic or numeric commands that give mode 660 from the listed mode. Score the command on its effect on the original file, independently of any other response."
+    fingerprint: {task_shape: apply-rule, concept: add-group-write, evidence_kind: access-matrix, direction: remedy}
+    verification:
+      kind: computed
+      hook: frq.chmod-result
+      criterion: sheet-mode
+      source: S4
+      file: counts.csv
+      command: chmod g+w counts.csv
+      expect: "660"
+
+  - part: D
+    sub: iii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: "Explain whether meeting the count sheet policy in S1 requires changing Omar Glen’s access. Refer to his file access class and current permissions in S4."
+    points: 1
+    skill: 2.C
+    lo: [5.2.D]
+    evidence_rows:
+      - {source: S1, row: 6}
+      - {source: S4, row: 1}
+      - {source: S4, row: 3}
+      - {source: S4, row: 4}
+    model_response:
+      - type: paragraph
+        text: "Omar is outside stockclerk and reames owns the file. The final triplet --- gives Omar no rights (S4 rows 1, 3 and 4). That already meets S1 row 6, so his access should stay unchanged."
+    earn_rules:
+      - id: outsider
+        text: "Explains that Omar is neither owner nor group member, so the empty other triplet already excludes him as required by the policy."
+        points: 1
+    no_earn_rules:
+      - id: wrong-triplet
+        text: "Uses the group or owner permissions for Omar."
+      - id: no-policy-test
+        text: "States an outcome without relating the applicable current permissions to the policy."
+    earn_examples:
+      - "Omar is in the other class. Its value is zero, so he already has no access. The policy requires that to stay true."
+    no_earn_examples:
+      - "Omar can read the sheet now because the middle triplet starts with r."
+      - "Leave Omar’s access unchanged."
+    notes: "Accept a verbal description of the other bits. Evaluate the stated policy and original listing independently of any command the student wrote."
+    fingerprint: {task_shape: justify, concept: unchanged-outsider-access, evidence_kind: policy-clause, direction: consequence}
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: i
+    verb: Identify
+    prompt:
+      - type: paragraph
+        text: "Identify the access control model that S1 uses to assign employees their permissions in the inventory application."
+    points: 1
+    skill: 2.A
+    lo: [5.2.C]
+    evidence_rows:
+      - {source: S1, row: 4}
+    model_response:
+      - type: paragraph
+        text: "The application uses role-based access control. Each job carries a set of permissions (S1 row 4)."
+    earn_rules:
+      - id: job-model
+        text: "Identifies role-based access control as the model that assigns inventory application privileges by job."
+        points: 1
+    no_earn_rules:
+      - id: principle-only
+        text: "Names an access principle without identifying the assignment model."
+      - id: wrong-model
+        text: "Identifies a different model based on a supposed operation rule or owner decision."
+    earn_examples:
+      - "Role-based access control."
+    no_earn_examples:
+      - "The principle of least privilege."
+      - "Discretionary access control, because the owner selects the clerks."
+    notes: "Accept an unambiguous equivalent, including a description that permissions come from an assigned job role."
+    fingerprint: {task_shape: classify, concept: inventory-role-assignment, evidence_kind: policy-clause, direction: forward}
+    verification: {kind: none, hook: none}
+
+  - part: E
+    sub: ii
+    verb: Explain
+    prompt:
+      - type: paragraph
+        text: "Explain whether Ravi Eames can correct a quantity in the live inventory and whether he can edit counts.csv. Use S1 and S4 to support your comparison."
+    points: 1
+    skill: 2.C
+    lo: [5.2.C]
+    evidence_rows:
+      - {source: S1, row: 1}
+      - {source: S1, row: 4}
+      - {source: S1, row: 5}
+      - {source: S4, row: 1}
+      - {source: S4, row: 4}
+    model_response:
+      - type: paragraph
+        text: "Ravi is a clerk, so he can look up live quantities but cannot post corrections (S1 rows 4–5). He owns counts.csv and has rw- there (S4 rows 1 and 4), so he can edit that separate sheet without changing the database (S1 row 1)."
+    earn_rules:
+      - id: separate-authority
+        text: "Explains that the clerk assignment prevents Ravi from posting a live correction while his owner write permission allows edits to the separate count sheet."
+        points: 1
+    no_earn_rules:
+      - id: merged-access
+        text: "Transfers a permission from the file to the application or vice versa."
+      - id: incomplete-comparison
+        text: "Addresses only one resource or omits the basis for the difference."
+    earn_examples:
+      - "Ravi has lookup access only in the application. On counts.csv he is the owner, so the w in the first triplet lets him change the sheet."
+    no_earn_examples:
+      - "Owning counts.csv lets Ravi post corrections to the database too."
+      - "Ravi is a clerk, so he cannot post live corrections."
+    notes: "Credit equivalent wording that distinguishes the job assignment from the file owner’s rights. A model name and a proposed permission change are unnecessary."
+    fingerprint: {task_shape: compare, concept: application-versus-file-authority, evidence_kind: table-row, direction: consequence}
+    verification: {kind: none, hook: none}
+
+assessed_lo: [4.2.A, 4.2.B, 4.2.D, 4.3.D, 4.4.D, 5.2.C, 5.2.D, 5.5.B, 5.6.A, 5.6.C, 5.6.E]
+assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
