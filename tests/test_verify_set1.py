@@ -4,7 +4,13 @@ from dataclasses import replace
 from itertools import permutations
 
 import pytest
-from apcy.verify.hooks.set1 import reviewed_misses, service_addition, unfiltered_route
+from apcy.verify.hooks.set1 import (
+    image_move,
+    outbound_request,
+    reviewed_misses,
+    service_addition,
+    unfiltered_route,
+)
 from apcy.verify.items import Option, ParsedItem
 
 
@@ -29,7 +35,8 @@ def check_orders(recipe, item, index):
 
 def events(second="Malicious", flag="Yes"):
     return question(
-        "Does the 80% alert cutoff miss attacks?",
+        "A manager asks whether the 80% alert cutoff is letting attacks go unnoticed. "
+        "Taking the staff review results as correct, which assessment does the table best support?",
         "A model raises an alert when a score is 80% or higher.",
         [
             table(
@@ -60,7 +67,8 @@ def test_misses():
 
 def paths(first="No", last="Yes"):
     return question(
-        "Which route has no limit?",
+        "An incoming flood interrupts catalog access without encountering a traffic limit. "
+        "Which path to the catalog explains the disruption?",
         "A firewall at either end of a route limits incoming floods.",
         [
             table(
@@ -90,7 +98,9 @@ def test_paths():
 
 def services(protocol="UDP", existing="443", other="443"):
     return question(
-        "We accept new image deliveries from 192.0.2.9. Which rule?",
+        "The archive will accept new image deliveries from 192.0.2.9. Which addition to the "
+        "main firewall best meets that requirement while preserving the restrictions on other "
+        "services?",
         "Ports are destination ports. Unmatched traffic is denied.",
         [
             table(
@@ -118,3 +128,88 @@ def test_services():
     for item in (services(existing="7010"), services(other="7010"), services(other="65536")):
         with pytest.raises(ValueError):
             service_addition(item)
+
+
+def outbound():
+    return question(
+        "Which packet does the main firewall allow for an outbound service request from 10.0.0.3?",
+        "Ports are destination ports. Unmatched traffic is denied.",
+        [
+            table(
+                "Rule|Action|Direction|Protocol|Port|Source",
+                ["1", "Allow", "Outbound", "TCP", "443", "10.0.0.3"],
+                ["2", "Allow", "Inbound", "TCP", "443", "10.0.0.3"],
+                ["3", "Allow", "Outbound", "TCP", "443", "10.0.0.4"],
+            )
+        ],
+        [
+            "Outbound TCP port 443 from 10.0.0.3",
+            "Inbound TCP port 443 from 10.0.0.3",
+            "Outbound TCP port 443 from 10.0.0.4",
+            "Outbound TCP port 80 from 10.0.0.3",
+        ],
+    )
+
+
+def audit(action="move chart.png to archive", extra="copy chart.png to desk"):
+    rows = [
+        {"n": n, "text": f"May 15 12:00:0{n} box sshd[3]: file audit user={entry}"}
+        for n, entry in enumerate(["oak open chart.png", f"elm {action}", f"ash {extra}"], start=1)
+    ]
+    return question(
+        "Which account does the audit log associate with the move operation on the image?",
+        "Recorded activity.",
+        [{"type": "log", "rows": rows}],
+        ["oak", "elm", "ash", "fir"],
+    )
+
+
+def test_permitted_packets_must_also_match_the_request():
+    item = outbound()
+    check_orders(outbound_request, item, 0)
+    assert not any(outbound_request(replace(item, options=item.options[1:])))
+
+
+def test_only_the_image_mover_qualifies():
+    check_orders(image_move, audit(), 1)
+    check_orders(image_move, audit("move data.csv to archive", "move chart.png to desk"), 2)
+
+
+@pytest.mark.parametrize(
+    "action",
+    ["remove data.csv", "move data.csv to archive", "move chart.png", "move other.png to desk"],
+)
+def test_invalid_moves(action):
+    with pytest.raises(ValueError):
+        image_move(audit(action))
+
+
+def test_multiple_actors():
+    with pytest.raises(ValueError):
+        image_move(audit(extra="move chart.png to desk"))
+
+
+@pytest.mark.parametrize(
+    "recipe,item,old,new",
+    [
+        (reviewed_misses, events(), "letting attacks go unnoticed", "raising benign alerts"),
+        (unfiltered_route, paths(), "without encountering", "despite encountering"),
+        (service_addition, services(), "best meets", "instead blocks"),
+        (outbound_request, outbound(), "outbound", "inbound"),
+        (image_move, audit(), "move", "copy"),
+    ],
+)
+def test_changed_question(recipe, item, old, new):
+    with pytest.raises(ValueError):
+        stem = {"type": "paragraph", "text": item.stem_text.replace(old, new)}
+        recipe(replace(item, stem=(stem,)))
+
+
+@pytest.mark.parametrize("index,score", [(2, "80%"), (3, "71%")])
+def test_bad_percentages_in_false_claims(index, score):
+    item = events("Benign")
+    options = list(item.options)
+    option = options[index]
+    options[index] = replace(option, text=option.text.replace(score, "999%"))
+    with pytest.raises(ValueError, match="percentage"):
+        reviewed_misses(replace(item, options=tuple(options)))

@@ -62,5 +62,5 @@ artifacts:
 - log
 verification:
   kind: computed
-  hook: logs.top-account
+  hook: logs.image-move
 bank: exam

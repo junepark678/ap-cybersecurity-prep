@@ -8,7 +8,11 @@ For whole exams, run `uv run apcy verify exams/<exam>` or pass a folder of exams
 
 ## Shared event and route exhibits
 
-- `logs.reviewed-misses` compares the stated inclusive alert cutoff with every score and alert flag. Use unique ev-number identifiers, Yes/No flags and Malicious/Benign reviews. The supported assessments discuss two correct alerts, a benign score, exactly one named miss or two named misses.
+Use the complete question wording shown in `tests/test_verify_set1.py` for these five recipes. Changing the requested decision requires a corresponding verifier change.
+
+- `logs.reviewed-misses` compares the stated inclusive alert cutoff with every score and alert flag. Use unique ev-number identifiers, Yes/No flags and Malicious/Benign reviews. Both option percentages must be within 0–100%. The supported assessments discuss two correct alerts, a benign score, exactly one named miss or two named misses.
+- `logs.image-move` requires one image filename and one account moving it. Print a single system log with batch updates and sshd file audit entries. Moves and copies name their destination, edits and restores include revision and role, and opens name just the file.
+- `firewall.outbound-request` checks each packet against the requested source IPv4 address and outbound direction as well as the rule table. Print destination ports and default deny.
 - `firewall.unfiltered-route` requires a route table with Yes/No checkpoints at the entrance and catalog link. Each named route must appear once in the options. Either firewall limits floods.
 - `firewall.service-addition` checks a new inbound image delivery against the services and main rules tables. Print destination ports, default deny and a single IPv4 source. The server protocol and port must uniquely identify the service and no existing rule may cover that flow.
 
