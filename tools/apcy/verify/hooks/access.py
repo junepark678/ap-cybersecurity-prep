@@ -1,12 +1,13 @@
-"""Physical access recipes. Each option must identify one distinct printed syslog event."""
+"""Physical access recipes using printed syslog events and access rules."""
 
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from datetime import datetime, time, timedelta
 
 from apcy.verify.helpers import logs as lg
-from apcy.verify.items import ParsedItem
+from apcy.verify.items import LogBlock, ParsedItem
 from apcy.verify.registry import hook
 
 _NAME = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
@@ -30,26 +31,36 @@ def _stem(item: ParsedItem) -> str:
     return " ".join(item.stem_text.lower().split())
 
 
-def _rows(item: ParsedItem, process: str) -> list[lg.LogRow]:
+def _log(item: ParsedItem) -> LogBlock:
     if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "log":
         raise lg.LogError("print exactly one log block as the stimulus")
     (block,) = item.logs()
-    if block.caption and not re.fullmatch(
-        r"(?:[A-Z][A-Za-z0-9-]* )*" + re.escape(_CAPTIONS[process]), block.caption
-    ):
-        raise lg.LogError(f"unsupported {process} log caption, expected {_CAPTIONS[process]!r}")
     if not block.rows or len({n for n, _ in block.rows}) != len(block.rows):
         raise lg.LogError("print a nonempty log with unique row numbers")
+    return block
+
+
+def _syslog(block: LogBlock, *processes: str) -> list[lg.LogRow]:
     rows = lg.parse_rows(block.rows, family="system_log")
     for row in rows:
         if (
-            row.fields["process"] != process
+            row.fields["process"] not in processes
             or row.fields["pid"]
             or row.text[0].isdigit()  # a second row number in the syslog text
             or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", row.fields["host"])
         ):
-            raise lg.LogError(f"row {row.number}: expected 'Mon DD HH:MM:SS host {process}: ...'")
+            expected = "/".join(processes)
+            raise lg.LogError(f"row {row.number}: expected 'Mon DD HH:MM:SS host {expected}: ...'")
     return rows
+
+
+def _rows(item: ParsedItem, process: str) -> list[lg.LogRow]:
+    block = _log(item)
+    if block.caption and not re.fullmatch(
+        r"(?:[A-Z][A-Za-z0-9-]* )*" + re.escape(_CAPTIONS[process]), block.caption
+    ):
+        raise lg.LogError(f"unsupported {process} log caption, expected {_CAPTIONS[process]!r}")
+    return _syslog(block, process)
 
 
 def _flags(
@@ -178,3 +189,147 @@ def camera_clip(item: ParsedItem) -> list[bool]:
     return _flags(
         item, events, rf"the clip from the ({_NAME}) camera", "The clip from the ramp camera"
     )
+
+
+def _claims(item: ParsedItem) -> Iterator[tuple[str, str]]:
+    """Read each complete claim, keeping the label only for diagnostics."""
+    for option in item.options:
+        if len(option.blocks) != 1 or option.blocks[0]["type"] != "paragraph":
+            raise lg.LogError(f"option {option.label}: expected one claim in one paragraph")
+        yield option.label, " ".join(option.text.lower().split()).removesuffix(".")
+
+
+_ORG = r"[A-Z][A-Za-z0-9-]*(?: [A-Z][A-Za-z0-9-]*)*"
+_BADGE_CAPTION = re.compile(
+    rf"({_ORG}) badge log\. The readers share a clock and require a physical card\."
+)
+_TRAVEL = re.compile(
+    r"travel between the sites takes ([1-9][0-9]*) (seconds?|minutes?|hours?)\. "
+    r"(.+) issued one card with this number\. which attack would explain both successful scans\?"
+)
+_SCAN = re.compile(rf"site=({_NAME}) badge=({_NUMBER}) granted")
+_DUPLICATE = re.compile(rf"someone used a duplicate card at the ({_NAME}) site")
+_FOLLOW = re.compile(rf"a stranger followed a worker through the ({_NAME}) door")
+_HOLD = re.compile(rf"a visitor persuaded a worker to hold the ({_NAME}) door open")
+
+
+def _travel_time(stem: str, caption: str) -> timedelta:
+    readers = _BADGE_CAPTION.fullmatch(caption)
+    if not readers:
+        raise lg.LogError("the badge log caption must state a shared clock and physical card use")
+    rule = _TRAVEL.fullmatch(stem)
+    if not rule or rule[3] != readers[1].lower():
+        raise lg.LogError("give travel time, one card from the issuer and ask about both scans")
+    amount, unit = int(rule[1]), rule[2]
+    if (amount == 1) == unit.endswith("s"):
+        raise lg.LogError("travel time and unit disagree")
+    return timedelta(seconds=amount * {"second": 1, "minute": 60, "hour": 3600}[unit.rstrip("s")])
+
+
+@hook("logs.badge-travel")
+def badge_travel(item: ParsedItem) -> list[bool]:
+    """Which attacks can account for two physical scans of the same badge number?"""
+    block = _log(item)
+    travel = _travel_time(_stem(item), block.caption)
+    rows = _syslog(block, "reader")
+    if len(rows) != 2 or len({row.time.date() for row in rows}) != 1:
+        raise lg.LogError("print two scans on one day")
+    sites, badges = set(), set()
+    for row in rows:
+        scan = _SCAN.fullmatch(row.fields["message"].lower())
+        if not scan:
+            raise lg.LogError(f"row {row.number}: expected 'site=NAME badge=N granted'")
+        sites.add(scan[1])
+        badges.add(scan[2])
+    if len(sites) != 2 or len(badges) != 1:
+        raise lg.LogError("both grants must use one badge number at two different sites")
+
+    first, last = sorted(row.time for row in rows)
+    flags = []
+    for label, claim in _claims(item):
+        if claim == "someone stole the card and carried it between sites":
+            flags.append(last - first >= travel)
+            continue
+        duplicate = _DUPLICATE.fullmatch(claim)
+        attack = duplicate or _FOLLOW.fullmatch(claim) or _HOLD.fullmatch(claim)
+        if not attack:
+            raise lg.LogError(f"option {label}: expected card theft, duplication or a door bypass")
+        if attack[1] not in sites:
+            raise lg.LogError(f"option {label}: unknown site {attack[1]!r}")
+        # Either site could have the copy. Following or holding a door adds no card scan.
+        flags.append(duplicate is not None)
+    return flags
+
+
+_ESCORT = re.compile(
+    rf"a visitor may enter the ({_NAME}(?: {_NAME}){{0,2}}) only with a staff escort\. "
+    r"the camera covers the entire room and its one doorway\. "
+    r"what does the footage establish about the activity around the alert\?"
+)
+_UNAUTHORIZED = re.compile(
+    r"the visitor entered without permission (after|before) the staff member left"
+)
+
+
+def _visit(block: LogBlock, room: str) -> tuple[str, bool]:
+    """Return the visitor's observed action and whether staff had already left."""
+    if not re.fullmatch(rf"{_ORG} security log with camera observations", block.caption):
+        raise lg.LogError("expected a security log caption with camera observations")
+    rows = _syslog(block, "entry", "sensor", "camera")
+    if len({(row.fields["host"], row.time.date()) for row in rows}) != 1:
+        raise lg.LogError("print one security log from one host on one day")
+    events = {
+        ("entry", f"{room} staff badge accepted"): "badge",
+        ("sensor", f"{room} motion alert"): "alert",
+    }
+    for name in {room, room.split()[-1]}:
+        events.update(
+            {
+                ("camera", f"staff member leaves {name}"): "departure",
+                ("camera", f"visitor enters empty {name} alone"): "alone",
+                ("camera", f"visitor remains outside the {name}"): "outside",
+                ("camera", f"visitor enters {name} with the staff member as escort"): "escorted",
+            }
+        )
+    times = {}
+    for row in rows:
+        event = events.get((row.fields["process"], row.fields["message"].lower()))
+        if not event or event in times:
+            raise lg.LogError(f"row {row.number}: unknown or repeated event for {room!r}")
+        times[event] = row.time
+    required = {"badge", "alert", "departure"}
+    if len(times) != 4 or not required <= times.keys():
+        raise lg.LogError("print one badge acceptance, alert, departure and visitor observation")
+    (action,) = times.keys() - required
+    if times["departure"] == times[action]:
+        raise lg.LogError("the camera times do not establish which event came first")
+    return action, times["departure"] < times[action]
+
+
+@hook("logs.visitor-escort")
+def visitor_escort(item: ParsedItem) -> list[bool]:
+    """Apply an escort requirement to what the camera shows at the covered doorway."""
+    rule = _ESCORT.fullmatch(_stem(item))
+    if not rule:
+        raise lg.LogError("state the staff escort rule, full camera coverage and footage question")
+    room = rule[1]
+    action, left_first = _visit(_log(item), room)
+    flags = []
+    for label, claim in _claims(item):
+        if claim == "the visitor had permission because a staff badge was accepted":
+            # The rule requires an escort. Badge acceptance alone never establishes permission.
+            flags.append(False)
+        elif match := _UNAUTHORIZED.fullmatch(claim):
+            flags.append(action == "alone" and left_first == (match[1] == "after"))
+        elif claim == "the visitor came in with an escort who then left the room":
+            flags.append(action == "escorted" and not left_first)
+        elif claim in {
+            f"the staff member left and the visitor remained outside the {name}"
+            for name in (room, room.split()[-1])
+        }:
+            flags.append(action == "outside" and left_first)
+        else:
+            raise lg.LogError(
+                f"option {label}: expected a badge, unescorted entry, escort or outside claim"
+            )
+    return flags

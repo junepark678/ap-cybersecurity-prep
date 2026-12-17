@@ -73,5 +73,5 @@ fingerprint:
   direction: forward
 scenario: nursery-escort-alert
 artifacts: [log]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: logs.visitor-escort}
 bank: exam
