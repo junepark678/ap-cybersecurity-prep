@@ -14,11 +14,17 @@ nothing but bold text. A table cell that is only a bold term (``**Avoid**``) lab
 and takes the first sentence of the next cell in that row as its definition.
 
 A term written ``long form (ABBR)`` or ``long (ABBR) tail`` also answers to ``long form`` and
-``ABBR`` (``long tail`` and ``ABBR tail``). Those aliases count for coverage and are listed as
-cross-references. A separately defined abbreviation must agree with its expanded entry.
+``ABBR`` (``long tail``, ``ABBR tail`` and bare ``ABBR``). Those aliases count for coverage
+and are listed as cross-references. A separately defined abbreviation must agree with its
+expanded entry.
 
 Terms are compared case-insensitively. A term listed more than once must carry the same
 definition every time; otherwise rendering fails and names every differing definition.
+The one exception is a name reached only as an abbreviation of other terms and never
+defined on its own: ``MAC`` abbreviates both ``Mandatory access control (MAC)`` and
+``media access control (MAC) address``. When those terms spell the abbreviation out
+differently, its row lists each meaning with that meaning's own guide links, and each
+meaning's entry names the others.
 Rendering also fails unless every ``terms`` entry of ``specs/framework/unit-N.yaml`` is a
 term or alias in the key-terms lists of ``study/guides/unit-N.md``.
 """
@@ -283,15 +289,52 @@ def guide_occurrences(path: Path, unit: str) -> list[Occurrence]:
     return found
 
 
-def aliases(occurrence: Occurrence) -> set[str]:
-    """Other names a bold term written with a parenthesized abbreviation answers to."""
+def _alias_parts(occurrence: Occurrence) -> tuple[set[str], set[str]]:
+    """(spelled-out names, abbreviated names) of a bold ``long (ABBR) tail`` term."""
     term = occurrence.text
     match = _PAREN.match(term) if occurrence.term.startswith("**") else None
     if not match:
-        return set()
+        return set(), set()
     head, abbr, tail = match.group("head"), match.group("abbr"), match.group("tail")
-    names = {_squash(head + tail), _squash(abbr + tail)}
-    return {name for name in names if name and normalize(name) != normalize(term)}
+    long_names = {_squash(head + tail)}
+    short_names = {_squash(abbr + tail)}
+    if tail.strip():
+        short_names.add(_squash(abbr))
+
+    def keep(names: set[str]) -> set[str]:
+        return {name for name in names if name and normalize(name) != normalize(term)}
+
+    return keep(long_names), keep(short_names)
+
+
+def aliases(occurrence: Occurrence) -> set[str]:
+    """Other names a bold term written with a parenthesized abbreviation answers to."""
+    long_names, short_names = _alias_parts(occurrence)
+    return long_names | short_names
+
+
+def abbreviations(occurrence: Occurrence) -> set[str]:
+    """The abbreviated aliases of a term: ``ABBR tail`` and, with a tail, bare ``ABBR``."""
+    return _alias_parts(occurrence)[1]
+
+
+def expansion(occurrence: Occurrence) -> str:
+    """Comparison key for what a parenthesized abbreviation stands for ("" if none)."""
+    match = _PAREN.match(occurrence.text) if occurrence.term.startswith("**") else None
+    return normalize(match.group("head")) if match else ""
+
+
+def _shared_abbreviation(name: str, occurrences: list[Occurrence], entries: dict) -> bool:
+    """True when ``name`` is reached only as the abbreviation of other terms.
+
+    Such a name is never defined on its own, so the terms it abbreviates may carry
+    different definitions: ``MAC`` abbreviates both mandatory access control and a media
+    access control address. Each of those terms is still checked under its own name, and a
+    name that is also defined directly, or that is a spelled-out alias, stays strict.
+    """
+    if name in entries:
+        return False
+    return all(name in {normalize(a) for a in abbreviations(o)} for o in occurrences)
 
 
 def framework_terms(root: Path) -> dict[str, list[str]]:
@@ -360,7 +403,7 @@ def collect(root: Path) -> tuple[dict[str, Entry], dict[str, list[str]]]:
         definitions: dict[str, list[Occurrence]] = {}
         for occurrence in by_name[key]:
             definitions.setdefault(plain_text(occurrence.definition), []).append(occurrence)
-        if len(definitions) > 1:
+        if len(definitions) > 1 and not _shared_abbreviation(key, by_name[key], entries):
             lines = [f"conflicting definitions for {key!r}:"]
             for where in definitions.values():
                 definition = _squash(where[0].definition)
@@ -433,10 +476,20 @@ def render_glossary(root: Path) -> str:
                 alias_key = normalize(alias)
                 alias_targets.setdefault(alias_key, set()).add(key)
                 alias_names.setdefault(alias_key, framework.get(alias_key, alias))
+    meanings = {
+        alias_key: sorted(targets, key=lambda target: sort_key(displays[target]))
+        for alias_key, targets in alias_targets.items()
+        if alias_key not in entries
+        and len({expansion(entries[target].occurrences[0]) for target in targets}) > 1
+    }
     for key, entry in entries.items():
         definition = _squash(entry.occurrences[0].definition)
         links = _guide_links([entry])
         line = f"- {displays[key]}: {definition} ({links})"
+        for alias_key, targets in sorted(meanings.items()):
+            if key in targets:
+                others = ", ".join(displays[target] for target in targets if target != key)
+                line += f" **{alias_names[alias_key]}** can also mean {others}."
         own_aliases = {
             normalize(alias) for occurrence in entry.occurrences for alias in aliases(occurrence)
         }
@@ -452,6 +505,14 @@ def render_glossary(root: Path) -> str:
         if alias_key in entries:
             continue
         name = f"**{alias_names[alias_key]}**"
+        if alias_key in meanings:
+            each = "; ".join(
+                f"{displays[target]} ({_guide_links([entries[target]])})"
+                for target in meanings[alias_key]
+            )
+            line = f"- {name}: stands for more than one term. See {each}."
+            lines_by_name.append((name, line))
+            continue
         ordered = sorted(targets, key=lambda t: sort_key(displays[t]))
         see = ", ".join(displays[target] for target in ordered)
         links = _guide_links([entries[target] for target in ordered])
@@ -465,7 +526,8 @@ def render_glossary(root: Path) -> str:
         f"({guides}), in alphabetical order. Each definition is quoted from the guide, "
         "and each link leads back to the section that lists the term. "
         "A term shown with an abbreviation in parentheses is also listed under the "
-        "abbreviation and under its spelled-out form.",
+        "abbreviation and under its spelled-out form. An abbreviation that stands for "
+        "more than one term lists each meaning with links to the sections that teach it.",
         "",
         "This file is generated from the guides. Edit the guides, not this file.",
     ]

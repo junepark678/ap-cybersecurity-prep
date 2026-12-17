@@ -320,7 +320,8 @@ Topic 1.1. Use a code only for a sign-in you initiated on the intended service.
   dictionary** collects likely password choices. An **automated tool** is
   software that carries out tasks with little repeated human input.
 - **Long** describes a secret with many characters. **Random** describes a
-  choice made by chance. **Unique** means used for just one account here.
+  choice made by chance. **Unique** describes a secret used for just one
+  account.
 - A **password manager** stores login secrets and can generate them.
   A **passphrase** uses several words as one secret.
 - **Multifactor authentication (MFA)** checks identity using at least two
@@ -478,7 +479,8 @@ whether to trust that provider with the information it can observe.
   **high-skilled adversary** can build or adapt tools and discover new flaws.
 - A **known vulnerability** is an already identified weakness. An
   **undocumented vulnerability** is a flaw that hasn’t been recorded before.
-  **Zero day** is the Unit 1 name for such a newly discovered flaw.
+  **Zero day** is the Unit 1 name for a newly discovered flaw that hasn’t been
+  recorded before.
 - **Greed** seeks financial gain. **Recognition** means wanting attention.
   **Revenge** aims to repay a perceived wrong.
 - **Politics** involves pursuing political goals. **Beliefs** are personal
@@ -490,7 +492,7 @@ whether to trust that provider with the information it can observe.
 - An **encrypted protocol** uses agreed rules to protect the contents of
   messages. **HTTPS** is the encrypted protocol used for secure web connections.
 - An **electromagnetic (EM) signal** carries energy through electric and
-  magnetic fields. A **wireless signal** here is a radio transmission.
+  magnetic fields. In this unit, a **wireless signal** is a radio transmission.
   **Jamming** disrupts radio communication with interference. **Denial of
   service (DoS)** deprives authorized users of service.
 - A **beacon** announces a wireless network. **War driving** surveys wireless
@@ -499,8 +501,9 @@ whether to trust that provider with the information it can observe.
   is a lookup request, often for a site’s address. **Data sensitivity** reflects
   how much harm disclosure could cause.
 - A **virtual private network (VPN)** provides an encrypted path to another
-  network. A **VPN provider** runs the far end of that path. A **service provider**
-  here supplies the internet connection that carries it.
+  network. A **VPN provider** runs the far end of a VPN’s encrypted path. For a
+  VPN user, a **service provider** supplies the internet connection that carries
+  the encrypted path.
 
 ## 1.4 AI-Based Cybersecurity Attacks [coverage: LO-1.4.A, LO-1.4.B]
 
@@ -647,7 +650,7 @@ different words.
 **Key terms**
 
 - **Impersonation** means posing as someone else. **Voice impersonation**
-  imitates how that person sounds. A **digital avatar** is a computer-made
+  imitates how a particular person sounds. A **digital avatar** is a computer-made
   representation of someone.
 - **Voice-based authentication**, also called **voice authentication**, checks
   identity using vocal characteristics.
@@ -658,16 +661,17 @@ different words.
   **Unnatural language** is wording that sounds awkward or out of place.
 - A **prompt** is a request given to an AI tool. **User input** includes
   anything the user supplies. **Training data** consists of examples a model
-  learns from. A **training set** is the collection used for that learning.
+  learns from. A **training set** is the collection of examples used to train a
+  model.
 - **False information** is an inaccurate claim. **Reconnaissance** gathers
-  information about the target. **Social media** lets people share posts and
+  information about a target. **Social media** lets people share posts and
   messages. A **public website** offers information anyone can read.
 - An **AI-enhanced coding tool** assists with writing or reviewing programs. A
   **code base** is a project’s collection of code. A **vulnerability** is a
   weakness that could be exploited. The term **malware** covers software
   intended to cause harm or unauthorized access.
 - A **shared secret** is private information agreed on by the people using it.
-  A **secret word** is one such private check. To **authenticate identity**
+  A **secret word** is a shared secret used as a private identity check. To **authenticate identity**
   means to verify who someone claims to be.
 - **Multifactor authentication (MFA)** checks identity using at least two
   different kinds of evidence. A **second authentication factor** adds a
@@ -675,7 +679,7 @@ different words.
 - A **chatbot** exchanges conversational messages. A **virtual assistant**
   helps carry out tasks in response to requests. **Continuous training** uses
   additional data to keep updating a model.
-- **AI output** is the material a tool produces. A **reputable source** has
+- **AI output** is the material an AI tool produces. A **reputable source** has
   relevant expertise and a record of reliability. A **non-AI-based source**
   provides evidence independent of AI generation.
 
@@ -840,13 +844,15 @@ the right evidence.
 - A **security configuration** is the set of settings that protect a system.
   **Firewall rules** decide which network traffic can pass. **Access controls**
   determine who may use a resource and what they may do with it. A
-  **security technician** evaluates and maintains these settings.
+  **security technician** evaluates and maintains security settings such as
+  firewall rules and access controls.
 - **Application code** gives a program its instructions. A **vulnerability**
   is a weakness that could be exploited. A **mitigation** reduces a risk.
   A **programmer** writes, checks and changes code.
 - A **detection rule** describes a pattern to flag. An
   **automated detection system** checks activity for warning signs.
-  A **detection engineer** designs and tests ways to identify such activity.
+  A **detection engineer** designs and tests ways to identify suspicious
+  activity.
 - A **network** connects devices so they can exchange information.
   A **digital event** is an occurrence such as a sign-in or file request.
   **Malicious activity** is behavior intended to cause harm or misuse access.
@@ -857,5 +863,5 @@ the right evidence.
   changes conditions to reduce or stop a problem. **Cybersecurity personnel**
   are people responsible for protecting systems and information.
 - **Threat detection** identifies signs of possible harm. A **response**
-  is what people or systems do about them. **Digital infrastructure**
+  is what people or systems do about detected threats. **Digital infrastructure**
   includes the devices, networks and services that keep digital work running.
