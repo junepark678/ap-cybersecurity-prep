@@ -8,3 +8,15 @@ and one allow-listed command per line. Example output comparison replaces
 ISO-style dates, conventional `stat` date stamps, and the current account name
 with `<date>` and `<owner>` before comparison. Output mismatches include a
 unified diff.
+
+Markdown is parsed with markdown-it-py (CommonMark) once per guide; fences, headings,
+links, images, reference definitions and fragment targets all come from that token
+stream. Fragment targets use GitHub heading slugs (exact, lowercase). A runnable fence
+must be immediately followed, ignoring blank lines, by its `expected-output` fence in the
+same container.
+
+Runnable commands follow a closed grammar in `tools/apcy/example_grammar.py`: exact
+subcommands and flags per executable (`openssl` only `enc`, `dgst`, `genrsa`, `rsa`,
+`pkeyutl` and `rand` forms). Every filename must be a plain relative name inside the
+temporary directory (no leading `-`, no absolute path, no `..`, no symlink escape). A
+whole block is validated before any command in it runs.

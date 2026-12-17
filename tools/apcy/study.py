@@ -1,4 +1,9 @@
-"""Validation and execution tools for study guides."""
+"""Validation and execution tools for study guides.
+
+Markdown is parsed once per guide with markdown-it-py (CommonMark). Fences, headings,
+links, images, reference definitions and fragment targets all come from that token
+stream, and lint, coverage and run-examples share it.
+"""
 
 from __future__ import annotations
 
@@ -10,69 +15,191 @@ import shlex
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
+from markdown_it import MarkdownIt
+from markdown_it.token import Token
+
+from apcy.example_grammar import validate_argv
 
 TAG = re.compile(r"\[coverage:\s*([^\]]+)\]")
+_FRONT_START = re.compile(r"---[ \t]*\r?\n")
+_FRONT = re.compile(r"\A---[ \t]*\r?\n(?P<body>.*?)^---[ \t]*(?:\r?\n|\Z)", re.S | re.M)
+_CLOSING_FENCE = re.compile(r"^[\s>]*(?P<run>`{3,}|~{3,})[ \t]*$")
+_EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
+# Text left over by the inline parser that looks like link or image syntax means the
+# reference is undefined or the destination is malformed.
+_BROKEN_SYNTAX = re.compile(r"!\[|\[[^\]]*\]\[[^\]]*\]|\[[^\]]*\]\(")
 
 
 @dataclass
 class Fence:
-    start: int
-    end: int
-    marker: str
-    length: int
+    line: int
     info: str
     content: str
+    closed: bool
+
+    @property
+    def classes(self) -> set[str]:
+        return set(self.info.split())
 
 
-def parse_markdown(text: str) -> tuple[str, list[Fence], list[str]]:
-    """Return prose (front matter and fence bodies omitted), parsed fences and errors."""
+@dataclass
+class Heading:
+    level: int
+    text: str
+    slug: str
+
+
+@dataclass
+class Guide:
+    """Everything lint, coverage and run-examples need, from one parse."""
+
+    path: Path
+    front_matter: str | None
+    front_matter_error: str | None
+    metadata: object
+    headings: list[Heading] = field(default_factory=list)
+    fences: list[Fence] = field(default_factory=list)
+    pairs: list[tuple[Fence, Fence]] = field(default_factory=list)
+    pairing_malformed: bool = False
+    has_html: bool = False
+    destinations: list[str] = field(default_factory=list)
+    tag_ids: list[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+
+    @property
+    def slugs(self) -> set[str]:
+        return {heading.slug for heading in self.headings}
+
+
+_MD = MarkdownIt("commonmark")
+
+
+def split_ids(value: str) -> list[str]:
+    return [item.strip() for item in re.split(r"[,;]", value) if item.strip()]
+
+
+def _slug(text: str) -> str:
+    """GitHub-style heading anchor: lowercase, drop punctuation, spaces become hyphens."""
+    return re.sub(r"[^\w -]", "", text.lower()).replace(" ", "-")
+
+
+def _plain_text(inline: Token) -> str:
+    parts: list[str] = []
+    for child in inline.children or []:
+        if child.type in {"text", "code_inline"}:
+            parts.append(child.content)
+        elif child.type in {"softbreak", "hardbreak"}:
+            parts.append(" ")
+        elif child.type == "image":
+            parts.append(child.content)
+    return "".join(parts)
+
+
+def _is_closed(fence: Token, lines: list[str]) -> bool:
+    if not fence.map:
+        return True
+    start, end = fence.map
+    if end - 1 <= start:
+        return False
+    closing = _CLOSING_FENCE.match(lines[end - 1])
+    if not closing:
+        return False
+    run = closing.group("run")
+    return run[0] == fence.markup[0] and len(run) >= len(fence.markup)
+
+
+def parse_guide(path: Path) -> Guide:
+    text = path.read_text(encoding="utf-8")
+    front: str | None = None
+    front_error: str | None = None
+    metadata: object = None
     body = text
-    if body.startswith("---\n"):
-        end = body.find("\n---\n", 4)
-        if end >= 0:
-            body = body[end + 5 :]
-    lines = body.splitlines(keepends=True)
-    fences: list[Fence] = []
-    errors: list[str] = []
-    prose: list[str] = []
-    active: tuple[int, str, int, str, list[str]] | None = None
-    offset = 0
-    for line in lines:
-        match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*?)(?:\r?\n)?$", line)
-        if active is None:
-            if match:
-                marker = match.group(1)[0]
-                info = match.group(2).strip()
-                if marker == "`" and "`" in info:
-                    errors.append("malformed code fence info string")
-                    prose.append(line)
-                else:
-                    active = (offset, marker, len(match.group(1)), info, [])
-                    prose.append("\n")
+    match = _FRONT.match(text)
+    if match:
+        front = match.group("body")
+        body = text[match.end() :]
+        try:
+            metadata = yaml.safe_load(front)
+        except yaml.YAMLError as exc:
+            front_error = f"invalid YAML front matter: {exc}"
+    elif _FRONT_START.match(text):
+        front_error = "unterminated YAML front matter"
+    else:
+        front_error = "missing YAML front matter"
+    guide = Guide(path, front, front_error, metadata)
+    env: dict = {}
+    tokens = _MD.parse(body, env)
+    lines = body.splitlines()
+    seen_slugs: dict[str, int] = {}
+    fence_positions: list[tuple[int, Fence]] = []
+    for index, token in enumerate(tokens):
+        if token.type in {"html_block", "html_inline"}:
+            guide.has_html = True
+        elif token.type == "fence":
+            fence = Fence(
+                (token.map or [0])[0] + 1,
+                token.info.strip(),
+                token.content,
+                _is_closed(token, lines),
+            )
+            guide.fences.append(fence)
+            fence_positions.append((index, fence))
+            if not fence.closed:
+                guide.errors.append(f"unterminated code fence at line {fence.line}")
+        elif token.type == "heading_open":
+            inline = tokens[index + 1]
+            slug = _slug(_plain_text(inline))
+            count = seen_slugs.get(slug, 0)
+            seen_slugs[slug] = count + 1
+            guide.headings.append(
+                Heading(int(token.tag[1]), inline.content, f"{slug}-{count}" if count else slug)
+            )
+        elif token.type == "inline":
+            for tag in TAG.finditer(token.content):
+                guide.tag_ids.extend(split_ids(tag.group(1)))
+            for child in token.children or []:
+                if child.type == "link_open":
+                    guide.destinations.append(str(child.attrGet("href") or ""))
+                elif child.type == "image":
+                    guide.destinations.append(str(child.attrGet("src") or ""))
+                elif child.type == "text" and _BROKEN_SYNTAX.search(child.content):
+                    guide.errors.append(
+                        f"undefined reference or malformed link/image: {child.content.strip()}"
+                    )
+    guide.destinations.extend(
+        str(ref.get("href", "")) for ref in env.get("references", {}).values()
+    )
+    _pair_fences(guide, tokens, fence_positions)
+    return guide
+
+
+def _pair_fences(guide: Guide, tokens: list[Token], positions: list[tuple[int, Fence]]) -> None:
+    """A runnable fence must be the token immediately before its expected-output fence."""
+    by_index = dict(positions)
+    consumed: set[int] = set()
+    for index, fence in positions:
+        classes = fence.classes
+        if "runnable" in classes and "expected-output" in classes:
+            guide.pairing_malformed = True
+        elif "runnable" in classes:
+            following = by_index.get(index + 1)
+            if following is not None and "expected-output" in following.classes:
+                guide.pairs.append((fence, following))
+                consumed.add(index + 1)
             else:
-                prose.append(line)
-        else:
-            start, marker, length, info, content = active
-            close = re.match(r"^ {0,3}(?P<run>`+|~+)[ \t]*(?:\r?\n)?$", line)
-            if close and close.group("run")[0] == marker and len(close.group("run")) >= length:
-                fences.append(
-                    Fence(start, offset + len(line), marker, length, info, "".join(content))
-                )
-                active = None
-                prose.append("\n")
-            else:
-                content.append(line)
-                prose.append("\n")
-        offset += len(line)
-    if active is not None:
-        _, _, _, info, _ = active
-        if {"runnable", "expected-output"} & set(info.split()):
-            errors.append("unterminated runnable or expected-output fence")
-    return "".join(prose), fences, errors
+                guide.pairing_malformed = True
+    for index, fence in positions:
+        if "expected-output" in fence.classes and index not in consumed:
+            guide.pairing_malformed = True
+
+
+class FrameworkError(ValueError):
+    """The framework index could not be read; carries the source file name."""
 
 
 def framework_ids(root: Path) -> tuple[set[str], set[str]]:
@@ -94,12 +221,12 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
             for child in value:
                 visit(child)
 
-    for path in (root / "specs/framework").rglob("*"):
+    for path in sorted((root / "specs/framework").rglob("*")):
         if path.is_file() and path.suffix.lower() in {".yaml", ".yml"}:
             try:
                 visit(yaml.safe_load(path.read_text(encoding="utf-8")))
-            except yaml.YAMLError:
-                continue
+            except (yaml.YAMLError, UnicodeDecodeError) as exc:
+                raise FrameworkError(f"{path}: cannot read framework YAML: {exc}") from exc
     return los, eks
 
 
@@ -109,90 +236,43 @@ def guide_files(path: Path) -> list[Path]:
     return sorted(item for item in path.rglob("*.md") if item.name.lower() != "readme.md")
 
 
-def _heading_slug(value: str) -> str:
-    value = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", value)
-    value = re.sub(r"<[^>]+>", "", value).lower()
-    value = re.sub(r"[^\w -]", "", value)
-    return re.sub(r"\s+", "-", value.strip())
-
-
-def _link_errors(path: Path, prose: str) -> list[str]:
+def _link_errors(guide: Guide) -> list[str]:
     errors: list[str] = []
-    definitions = {}
-    for match in re.finditer(r"^ {0,3}\[([^]]+)\]:\s*(?:<([^>]+)>|(\S+))", prose, re.M):
-        definitions[match.group(1).strip().lower()] = match.group(2) or match.group(3)
-    targets = []
-    inline = re.compile(r"!?\[[^]]*\]\((?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\)")
-    targets.extend(m.group(1) or m.group(2) for m in inline.finditer(prose))
-    refs = re.compile(r"!?\[([^]]*)\](?:\[([^]]*)\])?")
-    for match in refs.finditer(prose):
-        label = (match.group(2) or match.group(1)).strip().lower()
-        if label in definitions:
-            targets.append(definitions[label])
-    slugs = {
-        _heading_slug(m.group(1))
-        for m in re.finditer(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$", prose, re.M)
-    }
-    for destination in targets:
-        destination = destination.strip()
+    for raw in dict.fromkeys(guide.destinations):
+        destination = raw.strip()
+        if _EXTERNAL.match(destination):
+            continue
         target, _, fragment = destination.partition("#")
-        local_path = path.parent / target if target else path
-        if target and not re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
-            if not local_path.exists():
-                errors.append(f"broken link or image: {target}")
-        if fragment and not re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
-            fragment_slugs = slugs
-            if target and local_path.suffix.lower() == ".md" and local_path.is_file():
-                target_prose, _, _ = parse_markdown(local_path.read_text(encoding="utf-8"))
-                fragment_slugs = {
-                    _heading_slug(match.group(1))
-                    for match in re.finditer(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$", target_prose, re.M)
-                }
-            if _heading_slug(fragment) not in fragment_slugs:
-                errors.append(f"broken fragment: #{fragment}")
+        target = unquote(target)
+        fragment = unquote(fragment)
+        local = guide.path.parent / target if target else guide.path
+        if target.startswith("/"):
+            errors.append(f"link or image must be relative: {target}")
+            continue
+        if target and not local.exists():
+            errors.append(f"broken link or image: {target}")
+            continue
+        if fragment:
+            if not target:
+                slugs = guide.slugs
+            elif local.suffix.lower() == ".md" and local.is_file():
+                slugs = parse_guide(local).slugs
+            else:
+                continue
+            if fragment not in slugs:
+                errors.append(f"broken fragment: {target}#{fragment}")
     return errors
 
 
-def _pairs(fences: list[Fence]) -> tuple[list[tuple[Fence, Fence]], bool]:
-    pairs: list[tuple[Fence, Fence]] = []
-    malformed = False
-    index = 0
-    while index < len(fences):
-        fence = fences[index]
-        classes = set(fence.info.split())
-        if "runnable" in classes:
-            if index + 1 >= len(fences) or "expected-output" not in set(
-                fences[index + 1].info.split()
-            ):
-                malformed = True
-                index += 1
-            else:
-                pairs.append((fence, fences[index + 1]))
-                index += 2
-        elif "expected-output" in classes:
-            malformed = True
-            index += 1
-        else:
-            index += 1
-    return pairs, malformed
-
-
 def validate_guide(path: Path, known_los: set[str], known_eks: set[str]) -> list[str]:
-    errors: list[str] = []
-    text = path.read_text(encoding="utf-8")
-
     def relative(item: str) -> str:
         return f"{path}: {item}"
 
-    if not text.startswith("---\n"):
-        return [relative("missing YAML front matter")]
-    ending = text.find("\n---\n", 4)
-    if ending < 0:
-        return [relative("unterminated YAML front matter")]
-    try:
-        metadata = yaml.safe_load(text[4:ending])
-    except yaml.YAMLError as exc:
-        return [relative(f"invalid YAML front matter: {exc}")]
+    guide = parse_guide(path)
+    if guide.front_matter_error:
+        return [relative(guide.front_matter_error)]
+    errors: list[str] = []
+    metadata = guide.metadata
     if (
         not isinstance(metadata, dict)
         or not isinstance(metadata.get("unit"), (str, int))
@@ -200,115 +280,60 @@ def validate_guide(path: Path, known_los: set[str], known_eks: set[str]) -> list
         or not isinstance(metadata.get("topics"), list)
     ):
         errors.append(relative("front matter requires unit, title, and topics[]"))
-    prose, fences, parse_errors = parse_markdown(text)
-    errors.extend(relative(error) for error in parse_errors)
-    if re.search(r"<[^>]+>", prose):
+    errors.extend(relative(error) for error in guide.errors)
+    if guide.has_html:
         errors.append(relative("raw HTML is not allowed"))
-    headings = list(re.finditer(r"^ {0,3}(#{1,6})\s+(.+)$", prose, re.M))
-    levels = [len(match.group(1)) for match in headings]
-    if levels and any(current > previous + 1 for previous, current in zip(levels, levels[1:])):
+    levels = [heading.level for heading in guide.headings]
+    if any(current > previous + 1 for previous, current in zip(levels, levels[1:])):
         errors.append(relative("heading levels skip a level"))
-    if any(not TAG.search(match.group(2)) for match in headings):
+    if any(not TAG.search(heading.text) for heading in guide.headings):
         errors.append(relative("every section heading needs a coverage tag"))
-    errors.extend(relative(error) for error in _link_errors(path, prose))
-    for match in TAG.finditer(prose):
-        ids = [value.strip() for value in re.split(r"[,;]", match.group(1)) if value.strip()]
-        for value in ids:
-            if value not in known_los and value not in known_eks:
-                errors.append(relative(f"unknown coverage id: {value}"))
-    pairs, malformed = _pairs(fences)
-    if malformed:
+    errors.extend(relative(error) for error in _link_errors(guide))
+    for value in guide.tag_ids:
+        if value not in known_los and value not in known_eks:
+            errors.append(relative(f"unknown coverage id: {value}"))
+    if guide.pairing_malformed:
         errors.append(
             relative("every runnable block needs an immediately following expected-output block")
         )
     return errors
 
 
-def _safe_argv(argv: list[str], directory: Path) -> None:
-    if not argv or argv[0] not in {
-        "chmod",
-        "ls",
-        "stat",
-        "sha256sum",
-        "shasum",
-        "openssl",
-        "printf",
-        "cat",
-        "mkdir",
-        "touch",
-    }:
-        raise ValueError("command is outside the allow-list")
-    if any(re.search(r"[|&;<>`$\n\r]", arg) for arg in argv):
-        raise ValueError("unsafe shell syntax in command")
-    cmd, args = argv[0], argv[1:]
-    if cmd == "openssl":
-        if len(args) != 3 or args[:2] != ["dgst", "-sha256"]:
-            raise ValueError("only openssl dgst -sha256 <file> is allowed")
-        paths = args[2:]
-    elif cmd in {"sha256sum", "cat", "stat", "touch", "mkdir", "ls"}:
-        paths = [arg for arg in args if not arg.startswith("-")]
-        allowed_flags = {"ls": {"-l", "-a", "-la", "-al"}, "stat": {"-c", "%a"}, "sha256sum": set()}
-        if any(arg.startswith("-") and arg not in allowed_flags.get(cmd, set()) for arg in args):
-            raise ValueError(f"unsupported {cmd} option")
-        if cmd == "stat" and (
-            args != ["-c", "%a", *args[2:]] or not args or args[0:2] != ["-c", "%a"]
-        ):
-            raise ValueError("only stat -c %a <file> is allowed")
-    elif cmd == "shasum":
-        if len(args) < 3 or args[:2] != ["-a", "256"]:
-            raise ValueError("only shasum -a 256 <file> is allowed")
-        paths = args[2:]
-    elif cmd == "chmod":
-        if len(args) != 2 or not re.fullmatch(r"(?:[0-7]{3,4}|[ugo]+[+-][rwx]+)", args[0]):
-            raise ValueError("chmod requires a mode and one relative file")
-        paths = args[1:]
-    elif cmd == "printf":
-        if (
-            not args
-            or len(args[0]) > 200
-            or re.search(r"%(?![sd%])", args[0])
-            or any(len(arg) > 1000 for arg in args[1:])
-        ):
-            raise ValueError("unsupported printf format")
-        paths = []
-    else:
-        paths = []
-    for value in paths:
-        path = Path(value)
-        if path.is_absolute() or ".." in path.parts:
-            raise ValueError("file access must stay inside the temporary directory")
-        resolved = (directory / path).resolve()
-        if not resolved.is_relative_to(directory.resolve()):
-            raise ValueError("file access must stay inside the temporary directory")
+def _parse_block(content: str, directory: Path) -> list[list[str]]:
+    """Validate every command in a block against the closed grammar before any runs."""
+    commands: list[list[str]] = []
+    for line in content.splitlines():
+        if line.strip():
+            argv = shlex.split(line)
+            validate_argv(argv, directory)
+            commands.append(argv)
+    return commands
 
 
 def run_examples(path: Path) -> list[str]:
     errors: list[str] = []
-    for guide in guide_files(path):
-        text = guide.read_text(encoding="utf-8")
-        _, fences, parse_errors = parse_markdown(text)
-        pairs, malformed = _pairs(fences)
-        if parse_errors or malformed:
-            errors.append(f"{guide}: malformed runnable/expected-output blocks")
+    for guide_path in guide_files(path):
+        guide = parse_guide(guide_path)
+        if guide.errors or guide.pairing_malformed:
+            errors.append(f"{guide_path}: malformed runnable/expected-output blocks")
             continue
-        for index, (block, expected) in enumerate(pairs, 1):
+        for index, (block, expected) in enumerate(guide.pairs, 1):
             with tempfile.TemporaryDirectory(prefix="apcy-example-") as directory:
+                work = Path(directory)
                 actual = ""
                 try:
-                    commands = []
-                    for line in block.content.splitlines():
-                        if line.strip():
-                            argv = shlex.split(line)
-                            _safe_argv(argv, Path(directory))
-                            commands.append(argv)
+                    commands = _parse_block(block.content, work)
                     for argv in commands:
+                        validate_argv(argv, work)  # re-check paths right before running
                         result = subprocess.run(
                             argv,
                             cwd=directory,
                             capture_output=True,
                             text=True,
+                            errors="replace",
+                            stdin=subprocess.DEVNULL,
                             timeout=5,
-                            env={"PATH": "/usr/bin:/bin"},
+                            env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
                         )
                         actual += result.stdout
                         if result.returncode:
@@ -316,7 +341,7 @@ def run_examples(path: Path) -> list[str]:
                                 result.stderr.strip() or f"exit status {result.returncode}"
                             )
                 except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
-                    errors.append(f"{guide}: runnable block {index}: {exc}")
+                    errors.append(f"{guide_path}: runnable block {index}: {exc}")
                     continue
                 want = normalize_output(expected.content)
                 actual = normalize_output(actual)
@@ -330,7 +355,7 @@ def run_examples(path: Path) -> list[str]:
                             lineterm="",
                         )
                     )
-                    errors.append(f"{guide}: runnable block {index} output mismatch\n{diff}")
+                    errors.append(f"{guide_path}: runnable block {index} output mismatch\n{diff}")
     return errors
 
 
@@ -347,24 +372,23 @@ def normalize_output(output: str) -> str:
 
 
 def coverage(path: Path, root: Path, require_full: bool) -> tuple[str, list[str]]:
-    known_los, known_eks = framework_ids(root)
+    try:
+        known_los, known_eks = framework_ids(root)
+    except FrameworkError as exc:
+        return "# Study coverage\n\nFramework index could not be read.\n", [str(exc)]
     mapped: dict[str, list[str]] = {key: [] for key in known_los | known_eks}
     units: dict[str, list[str]] = {}
-    for guide in guide_files(path):
-        text = guide.read_text(encoding="utf-8")
-        prose, _, _ = parse_markdown(text)
-        fm = re.match(r"---\n(.*?)\n---\n", text, re.S)
-        try:
-            metadata = yaml.safe_load(fm.group(1)) if fm else {}
-        except yaml.YAMLError:
-            metadata = {}
+    problems: list[str] = []
+    for guide_path in guide_files(path):
+        guide = parse_guide(guide_path)
+        if guide.front_matter_error:
+            problems.append(f"{guide_path}: {guide.front_matter_error}")
+        metadata = guide.metadata
         unit = str(metadata.get("unit", "unknown")) if isinstance(metadata, dict) else "unknown"
-        for heading in re.finditer(r"^ {0,3}(#{1,6})\s+(.+)$", prose, re.M):
-            section = f"{guide.as_posix()} — {heading.group(2).strip()}"
-            tag = TAG.search(heading.group(2))
-            if tag:
-                for identifier in re.split(r"[,;]", tag.group(1)):
-                    key = identifier.strip()
+        for heading in guide.headings:
+            section = f"{guide_path.as_posix()} — {heading.text.strip()}"
+            for tag in TAG.finditer(heading.text):
+                for key in split_ids(tag.group(1)):
                     if key in mapped:
                         mapped[key].append(section)
                         units.setdefault(unit, []).append(f"{key}: {section}")
@@ -376,9 +400,11 @@ def coverage(path: Path, root: Path, require_full: bool) -> tuple[str, list[str]
         )
     for key in sorted(mapped):
         lines.append(f"- {key}: {', '.join(mapped[key]) or 'uncovered'}")
-    problems = (
-        [f"uncovered framework ids: {', '.join(uncovered)}"] if require_full and uncovered else []
-    )
+    if require_full:
+        if not mapped:
+            problems.append("framework index has no LO or EK ids; nothing to cover")
+        elif uncovered:
+            problems.append(f"uncovered framework ids: {', '.join(uncovered)}")
     return "\n".join(lines) + "\n", problems
 
 
@@ -396,7 +422,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     errors: list[str] = []
     if args.action == "lint":
-        los, eks = framework_ids(Path.cwd())
+        try:
+            los, eks = framework_ids(Path.cwd())
+        except FrameworkError as exc:
+            los, eks = set(), set()
+            errors.append(str(exc))
         for guide in guide_files(Path(args.path)):
             errors.extend(validate_guide(guide, los, eks))
     elif args.action == "coverage":
