@@ -100,12 +100,13 @@ test('exact Jammy evidence remains pending and cannot approve any library or the
   const problems = [];
   const { policy: checked, pending } = await loadLinuxPolicy(policy, 'appimage', files, problems);
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /pending review.*libfuse.*96 Ubuntu.*jbigkit/);
+  assert.match(problems[0], /pending review.*libfuse.*93 Ubuntu/);
   assert.deepEqual(checked.components.filter(item => item.formats.includes('appimage')).map(item => item.files),
-    [['AppRun.wrapped'], ['AppRun']]);
+    [['AppRun.wrapped'], ['AppRun'], ['usr/lib/libapcy-webkit-paths.so']]);
   assert.ok(!checked.osProvided.some(item => item.formats.includes('appimage')));
-  assert.equal([...pending.keys()].filter(name => name.endsWith('/copyright')).length, 98);
-  assert.equal(review.ubuntu.find(item => item.name === 'jbigkit').licences, 'GPL-2+');
+  assert.equal([...pending.keys()].filter(name => name.endsWith('/copyright')).length, 95);
+  assert.ok(!review.ubuntu.some(item => item.name === 'jbigkit'));
+  assert.ok(!pending.has('usr/lib/libjbig.so.0'));
   assert.equal(review.launcher.dependencies.length, 6);
   for (const item of review.ubuntu) {
     assert.ok(item.packages.length && Object.keys(item.files).length);
@@ -115,11 +116,12 @@ test('exact Jammy evidence remains pending and cannot approve any library or the
 
   files.installed.delete(index);
   files.payload.delete('usr/share/common-licenses/LGPL-2.1');
-  files.payload.set('usr/lib/libjbig.so.0', { hash: sha256('changed') });
+  files.payload.set('usr/lib/libgdk_pixbuf-2.0.so.0', { hash: sha256('changed') });
+  files.installed.delete('usr/lib/libapcy-webkit-paths.so');
   files.installed.set('AppRun', { hash: sha256('changed wrapper') });
   const changed = [];
   await loadLinuxPolicy(policy, 'appimage', files, changed);
-  for (const name of [index, 'LGPL-2.1', 'libjbig.so.0', 'AppRun']) {
+  for (const name of [index, 'LGPL-2.1', 'libgdk_pixbuf-2.0.so.0', 'libapcy-webkit-paths.so', 'AppRun']) {
     assert.ok(changed.some(message => message.includes(name + ': expected SHA-256')), name);
   }
 });

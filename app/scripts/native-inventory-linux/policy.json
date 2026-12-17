@@ -60,7 +60,7 @@
       "copyright": [
         {
           "path": "usr/share/doc/practice-exam/copyright",
-          "sha256": "888d118659b6fb283cd37526bfb3a5574af403c456a9bf8758fbbecdebec94db"
+          "sha256": "a1369150ac9999c781dd734ef61c9c603a6efc22171a50cc9f7985f51f6b8c72"
         }
       ]
     },
@@ -82,7 +82,29 @@
       "copyright": [
         {
           "path": "usr/share/doc/practice-exam/copyright",
-          "sha256": "888d118659b6fb283cd37526bfb3a5574af403c456a9bf8758fbbecdebec94db"
+          "sha256": "a1369150ac9999c781dd734ef61c9c603a6efc22171a50cc9f7985f51f6b8c72"
+        }
+      ]
+    },
+    {
+      "id": "apcy-webkit-paths",
+      "name": "apcy-webkit-paths",
+      "version": "4631ba9",
+      "kind": "library",
+      "formats": [
+        "appimage"
+      ],
+      "licences": "MIT",
+      "approval": "Project source under the MIT allowlist in ADR 0001 section 7. Built with the Jammy toolchain for the AppImage only.",
+      "unmodified": true,
+      "source": "https://github.com/junepark678/ap-cybersecurity-prep/blob/4631ba916caa2c3712d7eec7260232b47917585e/app/scripts/desktop-ci/apcy-webkit-paths.c",
+      "files": {
+        "usr/lib/libapcy-webkit-paths.so": "218c8745509facb545c0f5b49fbf2a9ecb791fb2522c113b245dcaa7e4259a9b"
+      },
+      "copyright": [
+        {
+          "path": "usr/share/doc/practice-exam/copyright",
+          "sha256": "a1369150ac9999c781dd734ef61c9c603a6efc22171a50cc9f7985f51f6b8c72"
         }
       ]
     }

@@ -7,6 +7,11 @@ changes and checksums. The other copyright files are under usr/share/doc.
 The licence summaries identify terms to review in the source packages.
 Distribution review is pending, including the static runtime dependencies.
 
+libapcy-webkit-paths.so (WebKit helper redirect)
+https://github.com/junepark678/ap-cybersecurity-prep/blob/4631ba916caa2c3712d7eec7260232b47917585e/app/scripts/desktop-ci/apcy-webkit-paths.c
+Copyright (c) 2026 Practice Exam contributors
+The MIT permission and warranty terms below also apply to this library.
+
 AppRun.wrapped (AppImageKit)
 https://github.com/AppImage/AppImageKit/blob/5735cc5bed206497cddfbd2a75e1982c2606c35d/src/AppRun.c
 

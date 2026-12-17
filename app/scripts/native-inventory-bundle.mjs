@@ -191,7 +191,7 @@ async function pendingAppImage(files, problems) {
   const review = JSON.parse(bytes);
   if (review.status !== 'pending' || !review.ubuntu.length) throw new Error('invalid pending AppImage review');
   problems.push('AppImage distribution pending review of the static runtime (patched libfuse), GTK hook and ' +
-    review.ubuntu.length + ' Ubuntu source packages including jbigkit (GPL-2+). See native-inventory-linux/appimage-review.json.');
+    review.ubuntu.length + ' Ubuntu source packages. See native-inventory-linux/appimage-review.json.');
   const pending = new Map();
   for (const item of [review.gtk, ...review.ubuntu]) {
     if (!item.name || !item.licences || !item.source?.startsWith('https://') ||

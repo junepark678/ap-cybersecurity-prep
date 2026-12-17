@@ -123,14 +123,15 @@ node scripts/desktop-ci/linux-library-bytes.mjs \
    files must have their proved bytes, nothing removed may remain and no ELF
    may be unreviewed.
 8. **Reconciles the report with the source manifest.** Ownership must be
-   exact both ways. Every shipped or omitted package file must be listed in
+   exact both ways. Every shipped package file must be listed in
    `SOURCES.json` under the source package and version from the signed index,
    and its actual owning binary package must be listed there. The manifest's
    `.dsc` URL and SHA-256 must be the signed ones, and its file pins must equal
-   the bundler's bytes. Every manifest file must be shipped or omitted by its
-   owner. Every listed binary package must own at least one shipped or omitted
-   file under that source, so an omission no longer excuses an absent or
-   unknown package. The common licence texts must match their pins. On any
+   the shipped archive member bytes. Every listed binary package must own
+   at least one shipped file under that source. The separate build record
+   `appimage-omitted.json` identifies removed files by their bundled hashes,
+   package owners, archive paths and signed source descriptors.
+   The common licence texts must match their pins. On any
    disagreement the step writes `manifest-corrections.json` in `--work` and
    fails: the problems, and per source what the record would list if it
    followed the provenance found (packages to add or remove, each package's
@@ -361,18 +362,10 @@ C compiler on Linux or without `gpg` and `gpgv`.
   69 MB; cache them with `--debs`). It also needs `gpgv` and the Ubuntu
   keyring, `cc`, `patchelf` and `squashfs-tools`, all already on the runner.
   Cached files are always checked again.
-- **Review record and policy.** `appimage-review.json` must list
-  `gcc-12-base` under `gcc-12`, or the step fails; `manifest-corrections.json`
-  from a failing run gives that change with its provenance. Its Ubuntu file
-  pins are the bundler's bytes; the report gives the `.deb` member hashes that
-  ship. The
-  record drops `libtiff5`, `libjbig0` and `libdeflate0`, takes the new
-  `loaders.cache` hash, adds the redirect as an MIT project component and
-  notes the binary's new `DT_NEEDED`. Changing the file pins means changing
-  the reconciliation to compare each record's `sha256` instead of `bundled`
-  (omitted files have only `bundled`). The README rows
-  for "Ubuntu packages" and "jbigkit" change accordingly. Licence, source and
-  approval decisions remain open, and the AppImage stays blocked.
+- **Review record and policy.** The shipped record lists `gcc-12-base` under
+  `gcc-12` and pins the revised loader cache. The Linux inventory checks
+  the project redirect and its notice separately. The launcher and system
+  component reviews remain open and distribution stays blocked.
 - **Updates.** A new WebKitGTK must still name the same directory, or the step
   fails. A new TIFF dependency outside the reviewed stack also fails the step.
   A new Ubuntu archive key means a new pin in `ubuntu-index.mjs`.
