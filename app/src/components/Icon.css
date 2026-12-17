@@ -1,0 +1,7 @@
+@layer components {
+  .Icon { flex: none; overflow: visible; }
+  :where(.Icon:not([width])) { width: 1em; }
+  :where(.Icon:not([height])) { height: 1em; }
+  .Icon .Icon__fill { fill: none; }
+  .Icon--filled .Icon__fill { fill: currentColor; }
+}

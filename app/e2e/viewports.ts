@@ -1,6 +1,6 @@
 /**
  * Viewports for the visual assertions, identical in both HTTP projects. The three required viewports of issue #72 use
- * 1920×1080 as the reference (the UI specs are not certified yet, so no other reference is available), plus the layout
+ * 1920×1080 as the flow reference. The gallery also checks the 1909×951 shell. Include the layout
  * checks 1280×768 and 960×540 of ADR 0002 section 7.
  */
 export const REQUIRED_VIEWPORTS = [

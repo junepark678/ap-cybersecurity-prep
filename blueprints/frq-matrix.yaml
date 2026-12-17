@@ -1,0 +1,584 @@
+# Each source has numbered rows. Each subpart is one binary criterion.
+# The exam files carry the schema projection of these plans. See tests/test_exam_plans.py.
+schema_version: 1
+exams:
+  exam-1:
+    password_ek: 1.2.B.2
+    row_numbered: true
+    device: station-print-server
+    host: press-elm
+    password_attack: tailored-dictionary-guessing
+    second_attack: ransomware
+    firewall_failure: shadowed-deny
+    permission_task: remove-other-write
+    points_split: [2, 2, 3, 3, 4]
+    sources:
+      - {id: S1, kind: log, role: authentication-events}
+      - {id: S2, kind: table, role: release-policy-and-confirmed-incident-findings}
+      - {id: S3, kind: table, role: inbound-rule-order}
+      - {id: S4, kind: log, role: connection-decisions}
+      - {id: S5, kind: table, role: spool-file-modes}
+      - {id: S6, kind: log, role: file-activity-and-ransom-alerts}
+    parts:
+      - part: A
+        sub: i
+        verb: Determine
+        skill: 3.D
+        lo: [1.2.B, 4.4.D]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: classify, concept: tailored-dictionary-guessing, evidence_kind: event-sequence, direction: forward}
+      - part: A
+        sub: ii
+        verb: Identify
+        skill: 3.D
+        lo: [1.2.B, 4.4.D]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: justify, concept: target-specific-list-corroboration, evidence_kind: incident-finding, direction: inverse}
+      - part: B
+        sub: i
+        verb: Explain
+        skill: 2.A
+        lo: [4.2.D]
+        source_refs: [S2]
+        fingerprint: {task_shape: explain, concept: temporary-lockout-purpose, evidence_kind: policy-clause, direction: forward}
+      - part: B
+        sub: ii
+        verb: Describe
+        skill: 2.B
+        lo: [4.2.C, 4.2.D]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: choose, concept: second-factor-and-throttling, evidence_kind: policy-clause, direction: remedy}
+      - part: C
+        sub: i
+        verb: Identify
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S5]
+        fingerprint: {task_shape: locate, concept: public-edit-exposure, evidence_kind: permission-bits, direction: forward}
+      - part: C
+        sub: ii
+        verb: Explain
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S2, S5]
+        fingerprint: {task_shape: predict, concept: queue-integrity-after-restriction, evidence_kind: policy-clause, direction: consequence}
+      - part: C
+        sub: iii
+        verb: Write
+        skill: 2.D
+        lo: [5.2.D]
+        source_refs: [S2, S5]
+        fingerprint: {task_shape: construct, concept: remove-other-write, evidence_kind: permission-bits, direction: remedy}
+      - part: D
+        sub: i
+        verb: Determine
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S3, S4]
+        fingerprint: {task_shape: apply-rule, concept: shadowed-deny, evidence_kind: config-setting, direction: forward}
+      - part: D
+        sub: ii
+        verb: Describe
+        skill: 2.D
+        lo: [4.3.D]
+        source_refs: [S2, S3]
+        fingerprint: {task_shape: document, concept: bound-the-general-allow, evidence_kind: table-row, direction: remedy}
+      - part: D
+        sub: iii
+        verb: Explain
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S2, S3, S4]
+        fingerprint: {task_shape: predict, concept: retained-printer-access, evidence_kind: log-line, direction: consequence}
+      - part: E
+        sub: i
+        verb: Identify
+        skill: 3.D
+        lo: [4.4.A]
+        source_refs: [S6]
+        fingerprint: {task_shape: classify, concept: ransomware, evidence_kind: alert-detail, direction: forward}
+      - part: E
+        sub: ii
+        verb: Describe
+        skill: 3.D
+        lo: [4.4.A]
+        source_refs: [S6]
+        fingerprint: {task_shape: trace, concept: mass-file-change-timeline, evidence_kind: event-sequence, direction: forward}
+      - part: E
+        sub: iii
+        verb: Determine
+        skill: 3.B
+        lo: [5.6.B]
+        source_refs: [S2, S6]
+        fingerprint: {task_shape: prioritize, concept: queue-integrity-monitor, evidence_kind: policy-clause, direction: remedy}
+      - part: E
+        sub: iv
+        verb: Explain
+        skill: 2.A
+        lo: [4.3.B]
+        source_refs: [S6]
+        fingerprint: {task_shape: explain, concept: containment-by-quarantine, evidence_kind: alert-detail, direction: remedy}
+  exam-2:
+    password_ek: 4.2.B.5
+    row_numbered: true
+    device: orchard-sensor-gateway
+    host: dew-hub
+    password_attack: credential-stuffing
+    second_attack: wireless-jamming
+    firewall_failure: overbroad-source-range
+    permission_task: numeric-calibration-mode
+    points_split: [2, 2, 3, 3, 4]
+    sources:
+      - {id: S1, kind: mixed, role: sensor-zone-map-with-numbered-access-requirements}
+      - {id: S2, kind: log, role: gateway-radio-diagnostics}
+      - {id: S3, kind: table, role: local-service-rules}
+      - {id: S4, kind: log, role: gateway-sign-ins}
+      - {id: S5, kind: table, role: confirmed-credential-exposure-report}
+      - {id: S6, kind: table, role: calibration-file-ownership}
+    parts:
+      - part: A
+        sub: i
+        verb: Identify
+        skill: 3.D
+        lo: [3.5.E]
+        source_refs: [S2]
+        fingerprint: {task_shape: classify, concept: wireless-jamming, evidence_kind: event-sequence, direction: forward}
+      - part: A
+        sub: ii
+        verb: Describe
+        skill: 3.B
+        lo: [3.5.E]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: choose, concept: interference-confirmation, evidence_kind: diagram-element, direction: inverse}
+      - part: B
+        sub: i
+        verb: Determine
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S1, S3]
+        fingerprint: {task_shape: compare, concept: overbroad-source-range, evidence_kind: table-row, direction: forward}
+      - part: B
+        sub: ii
+        verb: Explain
+        skill: 2.D
+        lo: [4.3.D]
+        source_refs: [S1, S3]
+        fingerprint: {task_shape: justify, concept: restrict-to-maintenance-range, evidence_kind: config-setting, direction: remedy}
+      - part: C
+        sub: i
+        verb: Determine
+        skill: 3.D
+        lo: [4.4.D, 4.2.B]
+        source_refs: [S4, S5]
+        fingerprint: {task_shape: compare, concept: credential-stuffing, evidence_kind: cross-source-match, direction: forward}
+      - part: C
+        sub: ii
+        verb: Identify
+        skill: 3.D
+        lo: [4.4.D]
+        source_refs: [S4]
+        fingerprint: {task_shape: locate, concept: anomalous-session-origin, evidence_kind: event-sequence, direction: inverse}
+      - part: C
+        sub: iii
+        verb: Explain
+        skill: 2.A
+        lo: [4.2.C]
+        source_refs: [S4, S5]
+        fingerprint: {task_shape: explain, concept: independent-proof-of-possession, evidence_kind: cross-source-match, direction: remedy}
+      - part: D
+        sub: i
+        verb: Describe
+        skill: 2.B
+        lo: [3.2.B, 3.2.A]
+        source_refs: [S1]
+        fingerprint: {task_shape: choose, concept: wireless-policy-and-encryption, evidence_kind: policy-clause, direction: remedy}
+      - part: D
+        sub: ii
+        verb: Explain
+        skill: 2.C
+        lo: [3.3.B]
+        source_refs: [S1]
+        fingerprint: {task_shape: predict, concept: sensor-zone-isolation, evidence_kind: diagram-element, direction: consequence}
+      - part: D
+        sub: iii
+        verb: Identify
+        skill: 2.A
+        lo: [3.3.A]
+        source_refs: [S1]
+        fingerprint: {task_shape: locate, concept: separated-control-segment, evidence_kind: diagram-element, direction: forward}
+      - part: E
+        sub: i
+        verb: Determine
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S1, S6]
+        fingerprint: {task_shape: apply-rule, concept: technician-group-membership, evidence_kind: access-matrix, direction: forward}
+      - part: E
+        sub: ii
+        verb: Identify
+        skill: 2.A
+        lo: [5.2.C]
+        source_refs: [S1]
+        fingerprint: {task_shape: locate, concept: least-privilege-bound, evidence_kind: policy-clause, direction: forward}
+      - part: E
+        sub: iii
+        verb: Write
+        skill: 2.D
+        lo: [5.2.D]
+        source_refs: [S1, S6]
+        fingerprint: {task_shape: construct, concept: numeric-calibration-mode, evidence_kind: policy-clause, direction: remedy}
+      - part: E
+        sub: iv
+        verb: Describe
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S1, S6]
+        fingerprint: {task_shape: infer, concept: retained-owner-editing, evidence_kind: table-row, direction: consequence}
+  exam-3:
+    password_ek: 4.2.B.4
+    row_numbered: true
+    device: animation-render-workstation
+    host: cel-forge
+    password_attack: password-spraying
+    second_attack: trojan
+    firewall_failure: reversed-filter-direction
+    permission_task: grant-owner-execute
+    points_split: [2, 2, 3, 3, 4]
+    sources:
+      - {id: S1, kind: table, role: approved-render-workflow}
+      - {id: S2, kind: table, role: script-listing}
+      - {id: S3, kind: log, role: installation-and-process-history}
+      - {id: S4, kind: log, role: login-results}
+      - {id: S5, kind: table, role: host-traffic-controls}
+      - {id: S6, kind: log, role: transfer-decisions}
+    parts:
+      - part: A
+        sub: i
+        verb: Identify
+        skill: 2.A
+        lo: [4.3.A]
+        source_refs: [S1]
+        fingerprint: {task_shape: locate, concept: installation-approval-boundary, evidence_kind: policy-clause, direction: inverse}
+      - part: A
+        sub: ii
+        verb: Explain
+        skill: 2.C
+        lo: [4.3.A]
+        source_refs: [S1, S3]
+        fingerprint: {task_shape: compare, concept: unapproved-plugin-impact, evidence_kind: event-sequence, direction: consequence}
+      - part: B
+        sub: i
+        verb: Determine
+        skill: 3.D
+        lo: [4.4.D, 4.2.B]
+        source_refs: [S4]
+        fingerprint: {task_shape: infer, concept: password-spraying, evidence_kind: event-sequence, direction: forward}
+      - part: B
+        sub: ii
+        verb: Describe
+        skill: 3.B
+        lo: [4.4.A]
+        source_refs: [S4]
+        fingerprint: {task_shape: choose, concept: multi-account-activity-monitor, evidence_kind: log-line, direction: remedy}
+      - part: C
+        sub: i
+        verb: Determine
+        skill: 3.D
+        lo: [4.4.A]
+        source_refs: [S1, S3]
+        fingerprint: {task_shape: classify, concept: trojan, evidence_kind: cross-source-match, direction: forward}
+      - part: C
+        sub: ii
+        verb: Identify
+        skill: 3.D
+        lo: [4.4.A]
+        source_refs: [S3]
+        fingerprint: {task_shape: locate, concept: unexpected-background-process, evidence_kind: log-line, direction: inverse}
+      - part: C
+        sub: iii
+        verb: Explain
+        skill: 2.B
+        lo: [4.3.A, 4.3.B]
+        source_refs: [S1, S3]
+        fingerprint: {task_shape: explain, concept: approval-plus-scanning, evidence_kind: policy-clause, direction: remedy}
+      - part: D
+        sub: i
+        verb: Determine
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: justify, concept: missing-script-right, evidence_kind: permission-bits, direction: inverse}
+      - part: D
+        sub: ii
+        verb: Write
+        skill: 2.D
+        lo: [5.2.D]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: construct, concept: grant-owner-execute, evidence_kind: cross-source-match, direction: remedy}
+      - part: D
+        sub: iii
+        verb: Describe
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S2]
+        fingerprint: {task_shape: compare, concept: unchanged-group-rights, evidence_kind: permission-bits, direction: consequence}
+      - part: E
+        sub: i
+        verb: Identify
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S5, S6]
+        fingerprint: {task_shape: trace, concept: reversed-filter-direction, evidence_kind: log-line, direction: forward}
+      - part: E
+        sub: ii
+        verb: Explain
+        skill: 2.A
+        lo: [4.3.D]
+        source_refs: [S1, S6]
+        fingerprint: {task_shape: explain, concept: export-limiting-effect, evidence_kind: event-sequence, direction: consequence}
+      - part: E
+        sub: iii
+        verb: Describe
+        skill: 2.D
+        lo: [4.3.D]
+        source_refs: [S1, S5]
+        fingerprint: {task_shape: document, concept: outbound-protocol-constraint, evidence_kind: config-setting, direction: remedy}
+      - part: E
+        sub: iv
+        verb: Determine
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S1, S5, S6]
+        fingerprint: {task_shape: apply-rule, concept: unaffected-render-traffic, evidence_kind: table-row, direction: consequence}
+  exam-4:
+    password_ek: 4.2.B.6
+    row_numbered: true
+    device: field-survey-laptop
+    host: cairn-kit
+    password_attack: offline-dictionary-attack
+    second_attack: evil-twin
+    firewall_failure: incorrect-service-port
+    permission_task: owner-only-key-file
+    points_split: [3, 4, 2, 2, 3]
+    sources:
+      - {id: S1, kind: log, role: nearby-radio-scan}
+      - {id: S2, kind: table, role: approved-access-points}
+      - {id: S3, kind: table, role: key-file-listing-and-custody}
+      - {id: S4, kind: table, role: password-incident-findings}
+      - {id: S5, kind: log, role: client-firewall-events}
+      - {id: S6, kind: table, role: outbound-rules-and-required-services}
+    parts:
+      - part: A
+        sub: i
+        verb: Determine
+        skill: 3.D
+        lo: [3.5.E]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: compare, concept: evil-twin, evidence_kind: cross-source-match, direction: forward}
+      - part: A
+        sub: ii
+        verb: Identify
+        skill: 3.D
+        lo: [3.5.E]
+        source_refs: [S1]
+        fingerprint: {task_shape: locate, concept: persistent-impersonation-signal-across-scans, evidence_kind: event-sequence, direction: inverse}
+      - part: A
+        sub: iii
+        verb: Describe
+        skill: 3.B
+        lo: [3.5.E]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: choose, concept: repeated-radio-surveys, evidence_kind: table-row, direction: remedy}
+      - part: B
+        sub: i
+        verb: Determine
+        skill: 3.D
+        lo: [4.4.D, 4.2.B]
+        source_refs: [S4]
+        fingerprint: {task_shape: infer, concept: offline-dictionary-attack, evidence_kind: incident-finding, direction: forward}
+      - part: B
+        sub: ii
+        verb: Explain
+        skill: 3.D
+        lo: [4.4.D]
+        source_refs: [S4]
+        fingerprint: {task_shape: justify, concept: absence-of-login-attempts, evidence_kind: incident-finding, direction: consequence}
+      - part: B
+        sub: iii
+        verb: Describe
+        skill: 2.B
+        lo: [4.2.A, 4.2.D]
+        source_refs: [S4]
+        fingerprint: {task_shape: prioritize, concept: salt-and-length-controls, evidence_kind: crypto-parameter, direction: remedy}
+      - part: B
+        sub: iv
+        verb: Explain
+        skill: 2.A
+        lo: [4.2.A]
+        source_refs: [S4]
+        fingerprint: {task_shape: explain, concept: stored-verifier-purpose, evidence_kind: crypto-parameter, direction: forward}
+      - part: C
+        sub: i
+        verb: Determine
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S3]
+        fingerprint: {task_shape: compare, concept: excess-private-key-readers, evidence_kind: access-matrix, direction: forward}
+      - part: C
+        sub: ii
+        verb: Write
+        skill: 2.D
+        lo: [5.2.D]
+        source_refs: [S3]
+        fingerprint: {task_shape: construct, concept: owner-only-key-file, evidence_kind: access-matrix, direction: remedy}
+      - part: D
+        sub: i
+        verb: Explain
+        skill: 2.A
+        lo: [5.4.A]
+        source_refs: [S3]
+        fingerprint: {task_shape: explain, concept: protected-recipient-secret, evidence_kind: policy-clause, direction: consequence}
+      - part: D
+        sub: ii
+        verb: Describe
+        skill: 2.D
+        lo: [5.2.C]
+        source_refs: [S3]
+        fingerprint: {task_shape: document, concept: custody-review-record, evidence_kind: access-matrix, direction: remedy}
+      - part: E
+        sub: i
+        verb: Identify
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S5, S6]
+        fingerprint: {task_shape: locate, concept: incorrect-service-port, evidence_kind: cross-source-match, direction: forward}
+      - part: E
+        sub: ii
+        verb: Describe
+        skill: 2.D
+        lo: [4.3.D]
+        source_refs: [S6]
+        fingerprint: {task_shape: construct, concept: approved-destination-service, evidence_kind: table-row, direction: remedy}
+      - part: E
+        sub: iii
+        verb: Explain
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S5, S6]
+        fingerprint: {task_shape: predict, concept: unrelated-service-rejection, evidence_kind: table-row, direction: consequence}
+  exam-5:
+    password_ek: 4.2.B.7
+    row_numbered: true
+    device: stockroom-database-host
+    host: tally-bay
+    password_attack: rainbow-table-attack
+    second_attack: sql-injection
+    firewall_failure: missing-allow-before-default-deny
+    permission_task: add-group-write
+    points_split: [4, 3, 2, 3, 2]
+    sources:
+      - {id: S1, kind: table, role: local-inventory-application-policy}
+      - {id: S2, kind: log, role: application-validation-events}
+      - {id: S3, kind: table, role: verifier-incident-and-salt-comparison}
+      - {id: S4, kind: table, role: inventory-file-access-classes}
+      - {id: S5, kind: table, role: incoming-service-allow-list}
+      - {id: S6, kind: log, role: blocked-connections}
+    parts:
+      - part: A
+        sub: i
+        verb: Determine
+        skill: 3.D
+        lo: [5.6.E]
+        source_refs: [S2]
+        fingerprint: {task_shape: infer, concept: sql-injection, evidence_kind: log-line, direction: forward}
+      - part: A
+        sub: ii
+        verb: Identify
+        skill: 3.D
+        lo: [5.6.E]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: locate, concept: non-data-query-markers, evidence_kind: cross-source-match, direction: forward}
+      - part: A
+        sub: iii
+        verb: Describe
+        skill: 3.B
+        lo: [5.6.A, 5.6.C]
+        source_refs: [S2]
+        fingerprint: {task_shape: choose, concept: live-query-event-review, evidence_kind: event-sequence, direction: remedy}
+      - part: A
+        sub: iv
+        verb: Explain
+        skill: 2.B
+        lo: [5.5.B, 5.2.C]
+        source_refs: [S1, S2]
+        fingerprint: {task_shape: explain, concept: input-check-and-restricted-role, evidence_kind: policy-clause, direction: remedy}
+      - part: B
+        sub: i
+        verb: Identify
+        skill: 3.D
+        lo: [4.4.D, 4.2.B]
+        source_refs: [S3]
+        fingerprint: {task_shape: classify, concept: rainbow-table-attack, evidence_kind: crypto-parameter, direction: forward}
+      - part: B
+        sub: ii
+        verb: Describe
+        skill: 2.D
+        lo: [4.2.D, 4.4.D]
+        source_refs: [S3]
+        fingerprint: {task_shape: document, concept: exposed-account-reset-policy, evidence_kind: incident-finding, direction: remedy}
+      - part: B
+        sub: iii
+        verb: Explain
+        skill: 2.A
+        lo: [4.2.A]
+        source_refs: [S3]
+        fingerprint: {task_shape: predict, concept: distinct-salts-equal-passwords-different-digests, evidence_kind: incident-finding, direction: consequence}
+      - part: C
+        sub: i
+        verb: Determine
+        skill: 2.C
+        lo: [4.3.D]
+        source_refs: [S5, S6]
+        fingerprint: {task_shape: trace, concept: missing-allow-before-default-deny, evidence_kind: cross-source-match, direction: forward}
+      - part: C
+        sub: ii
+        verb: Describe
+        skill: 2.D
+        lo: [4.3.D]
+        source_refs: [S1, S5]
+        fingerprint: {task_shape: choose, concept: limited-stockroom-exception, evidence_kind: cross-source-match, direction: remedy}
+      - part: D
+        sub: i
+        verb: Determine
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S1, S4]
+        fingerprint: {task_shape: evaluate, concept: stock-edit-access-gap, evidence_kind: permission-bits, direction: forward}
+      - part: D
+        sub: ii
+        verb: Write
+        skill: 2.D
+        lo: [5.2.D]
+        source_refs: [S1, S4]
+        fingerprint: {task_shape: apply-rule, concept: add-group-write, evidence_kind: access-matrix, direction: remedy}
+      - part: D
+        sub: iii
+        verb: Explain
+        skill: 2.C
+        lo: [5.2.D]
+        source_refs: [S1, S4]
+        fingerprint: {task_shape: justify, concept: unchanged-outsider-access, evidence_kind: policy-clause, direction: consequence}
+      - part: E
+        sub: i
+        verb: Identify
+        skill: 2.A
+        lo: [5.2.C]
+        source_refs: [S1]
+        fingerprint: {task_shape: classify, concept: inventory-role-assignment, evidence_kind: policy-clause, direction: forward}
+      - part: E
+        sub: ii
+        verb: Explain
+        skill: 2.C
+        lo: [5.2.C]
+        source_refs: [S1, S4]
+        fingerprint: {task_shape: compare, concept: application-versus-file-authority, evidence_kind: table-row, direction: consequence}

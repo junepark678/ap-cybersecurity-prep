@@ -1,0 +1,9 @@
+<!-- Function: Grip: the handle of a draggable divider between two panes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6 36" width="6" height="36" fill="currentColor">
+  <circle cx="3" cy="11" r="1.25"/>
+  <circle cx="3" cy="15" r="1.25"/>
+  <circle cx="3" cy="19" r="1.25"/>
+  <circle cx="3" cy="23" r="1.25"/>
+  <circle cx="3" cy="27" r="1.25"/>
+  <path fill="none" stroke="currentColor" stroke-width="1" d="M3 1.5v5M3 29.5v5"/>
+</svg>

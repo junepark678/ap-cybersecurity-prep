@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from apcy import blocks as blk
+from apcy import drill_bank
 from apcy import package as pkg
 from apcy.schemas import schema_errors
 from apcy.yamlio import LoadError, load_any, load_json, load_yaml
@@ -154,29 +155,67 @@ class Records:
     failed_stimuli: int = 0
 
 
+def _record(path: Path, schema: str, report: Report) -> dict[str, Any] | None:
+    try:
+        data = load_yaml(path)
+    except LoadError as error:
+        report.load_error(error)
+        return None
+    problems = schema_errors(schema, data)
+    if problems:
+        report.add_all(path, problems)
+        return None
+    return data
+
+
+def _check_question(
+    path: Path, item: dict[str, Any], root: Path, stimulus_blocks: Any, report: Report
+) -> None:
+    """Checks shared by exam items after resolving references and by topic drills."""
+    slot = item["stimulus"]
+    report.add_all(
+        path,
+        alignment_problems(
+            item["unit"],
+            item["topic"],
+            item["lo"],
+            item["ek"],
+            item["skill_category"],
+            item["skill"],
+        ),
+    )
+    runner = item.get("runner_up")
+    if runner and runner["option"] == item["key"]:
+        report.add(path, "runner_up.option", "the runner-up cannot be the keyed option")
+    for name in ("stem", "explanation"):
+        report.add_all(path, blk.check_blocks(item[name], name, root))
+    for letter, option in item["options"].items():
+        report.add_all(path, blk.check_blocks(option, f"options.{letter}", root))
+    if isinstance(slot, dict) and "blocks" in slot:
+        report.add_all(path, blk.check_blocks(slot["blocks"], "stimulus.blocks", root))
+        report.add_all(path, blk.check_unique_rows(slot["blocks"], "stimulus.blocks"))
+    declared = set(item["artifacts"])
+    present = blk.artifact_kinds(item["stem"], stimulus_blocks, *item["options"].values())
+    if declared != present:
+        report.add(
+            path,
+            "artifacts",
+            f"declared {sorted(declared)} but the question shows {sorted(present)}",
+        )
+
+
 def _load_records(root: Path, report: Report) -> Records:
     records = Records(root)
 
     def attempt(path: Path, schema: str) -> dict[str, Any] | None:
-        try:
-            data = load_yaml(path)
-        except LoadError as error:
-            report.load_error(error)
-            fail(schema)
-            return None
-        problems = schema_errors(schema, data)
-        if problems:
-            report.add_all(path, problems)
-            fail(schema)
-            return None
-        return data
-
-    def fail(schema: str) -> None:
+        if (data := _record(path, schema, report)) is not None:
+            return data
         records.broken = True
         if schema == "item":
             records.failed_items += 1
         elif schema == "stimulus":
             records.failed_stimuli += 1
+        return None
 
     records.manifest_path = root / "manifest.yaml"
     records.manifest = attempt(records.manifest_path, "exam-manifest")
@@ -226,17 +265,8 @@ def _check_records(records: Records, report: Report) -> None:
                 report.add(path, "exam", f"{item['exam']!r} does not match manifest exam {exam!r}")
             if item["id"] != f"{exam}-q{number:02d}":
                 report.add(path, "id", f"id {item['id']} should be {exam}-q{number:02d}")
-        report.add_all(
-            path,
-            alignment_problems(
-                item["unit"],
-                item["topic"],
-                item["lo"],
-                item["ek"],
-                item["skill_category"],
-                item["skill"],
-            ),
-        )
+        if item["bank"] != "exam":
+            report.add(path, "bank", "exam records must use bank: exam")
         slot = item["stimulus"]
         set_id = item["set_id"]
         ref = slot["ref"] if isinstance(slot, dict) and "ref" in slot else None
@@ -261,29 +291,10 @@ def _check_records(records: Records, report: Report) -> None:
             and not records.failed_stimuli
         ):
             report.add(path, "set_id", f"no stimulus record {set_id} (dangling set reference)")
-        runner = item.get("runner_up")
-        if runner and runner["option"] == item["key"]:
-            report.add(path, "runner_up.option", "the runner-up cannot be the keyed option")
-        stimulus_blocks = (
-            slot.get("blocks") if isinstance(slot, dict) and "blocks" in slot else None
-        )
+        stimulus_blocks = slot.get("blocks") if slot else None
         if ref in stimuli:
             stimulus_blocks = stimuli[ref][1]["blocks"]
-        for name in ("stem", "explanation"):
-            report.add_all(path, blk.check_blocks(item[name], name, root))
-        for letter, option in item["options"].items():
-            report.add_all(path, blk.check_blocks(option, f"options.{letter}", root))
-        if isinstance(slot, dict) and "blocks" in slot:
-            report.add_all(path, blk.check_blocks(slot["blocks"], "stimulus.blocks", root))
-            report.add_all(path, blk.check_unique_rows(slot["blocks"], "stimulus.blocks"))
-        declared = set(item["artifacts"])
-        present = blk.artifact_kinds(item["stem"], stimulus_blocks, *item["options"].values())
-        if declared != present:
-            report.add(
-                path,
-                "artifacts",
-                f"declared {sorted(declared)} but the question shows {sorted(present)}",
-            )
+        _check_question(path, item, root, stimulus_blocks, report)
 
     # An item that failed its schema is missing from `users` and `numbers`; checks that count
     # items would only echo that failure, so they wait until every item loads.
@@ -739,7 +750,27 @@ def _exam_root(path: Path) -> Path | None:
     return None
 
 
+def validate_drills(path: Path, report: Report) -> drill_bank.Topics:
+    topics: drill_bank.Topics = {}
+    for topic, files in drill_bank.discover(path, report.errors).items():
+        items = topics[topic] = {}
+        for source in files:
+            report.checked.append(str(source))
+            item = _record(source, "item", report)
+            if item is not None:
+                items[source] = item
+                blocks = (item["stimulus"] or {}).get("blocks")
+                _check_question(source, item, topic, blocks, report)
+        if len(items) == len(files):
+            drill_bank.check_topic(topic, items, report.errors)
+    drill_bank.check_balance(topics, report.errors)
+    return topics
+
+
 def validate_path(path: Path, report: Report) -> None:
+    if drill_bank.bank_root(path) is not None:
+        validate_drills(path, report)
+        return
     if path.is_file():
         entry = _sample_entry(path)
         if entry is not None and entry.get("schema") != "exam":
@@ -769,6 +800,8 @@ def validate_path(path: Path, report: Report) -> None:
             report.load_error(error)
             return
         report.add_all(path, schema_errors(schema, data))
+        if schema == "item" and isinstance(data, dict) and data.get("bank") == "drill":
+            report.add(path, "bank", "topic drill records belong under study/drills")
         return
     if not path.is_dir():
         report.add(path, "(file)", "no such file or directory")

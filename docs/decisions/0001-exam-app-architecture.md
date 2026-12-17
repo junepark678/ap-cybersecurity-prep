@@ -1,6 +1,7 @@
 # 0001: Exam-app architecture
 
-Amended by [0002 (Tauri 2 desktop shell)](0002-tauri-desktop-shell.md).
+Amended by [0002 (Tauri 2 desktop shell)](0002-tauri-desktop-shell.md) and
+[R17 in #21](ui-unknowns.md#section-starts) for the transition out of the break.
 
 - Status: accepted (2026-12-17), issue #70
 - Applies to: every issue in series B
@@ -103,8 +104,9 @@ File template, exactly:
 - The engine keeps the largest clock value it has observed, in the snapshot. Effective time is the larger of that and the clock, so a clock moved backwards never adds time.
 - Timer modes: `deadline`, `frozen` (a stored remainder, for an exit ruling that freezes) and `untimed`.
 - Transitions missed while the page was hidden or closed are applied in order at the next observation, with each deadline anchored as B0.5 specifies. Restore never crosses a transition that requires a student action.
-- Entering a section intro does not start its clock; `beginSection` does, with the full configured duration.
-- Section I expiry anchors the scheduled break to the Section I deadline; a confirmed early end anchors it to confirmation time. The break offers Skip throughout (constraint 8, R17); at zero, Resume is enabled and the screen waits. Skip and Resume both enter the Section II intro, exactly once, and repeated or competing break commands are harmless after the first.
+- Only Section I has an intro. Its clock starts with the full configured duration when `beginSection` opens question 1.
+- Section I expiry anchors the scheduled break to the Section I deadline. A confirmed early end anchors it to confirmation time. Skip Break is available immediately (constraint 8, R17). At zero, Resume Testing Now replaces it and the screen waits.
+- Either action opens the Section II working view at part A and starts its full clock in the same transition. Ignore repeated or competing break commands after the first successful action. [UI-FLOW-17 and UI-BRK-08](../../specs/ui/flow-tools-section-2.md#33-section-clocks) retire the Section II intro.
 - Section II cannot return to Section I. An unscheduled break leaves the section clock running. Section II expiry locks responses and finishes the attempt.
 
 ## 7. Dependencies
@@ -198,7 +200,7 @@ type OptionId = 'A' | 'B' | 'C' | 'D';
 type Phase =
   | { kind: 'home' }
   | { kind: 'setup'; examId: string }
-  | { kind: 'sectionIntro'; section: SectionId }
+  | { kind: 'sectionIntro'; section: 'I' }
   | { kind: 'question'; section: SectionId; index: number } // Section II: index is the part
   | { kind: 'review'; section: SectionId }
   | { kind: 'unscheduledBreak'; section: SectionId; returnTo: 'question' | 'review' }
@@ -401,7 +403,7 @@ Differences and how they were resolved:
 1. **Versions.** Astra proposed Preact 10 and TypeScript 5.9; Fable proposed Preact 11 and TypeScript 6.0, verified against the registry and the spike. Fable's versions stand.
 2. **Fonts.** Astra preferred embedding fonts as data URIs; Fable preferred relative URLs with data URIs as the fallback. Both load in Chromium; relative URLs stand, with the fallback if a smoke job fails.
 3. **Viewport floor.** Astra gave no hard floor; Fable added 960×540 to match 200% zoom. Fable's floor stands.
-4. **Additions taken from Astra:** explicit Section II intro/start separation and exactly-once Skip/Resume (section 6); 250 ms write coalescing, revisions, writer ids and forced flushes (section 5); storage-status-accurate completion messages (section 5); dual serving modes and the robustness case list in tests (section 9); the question-only schema rejecting answer fields (section 4); distinct unscored/zero/one criterion states (section 11).
+4. **Additions taken from Astra** include exactly-once Skip/Resume (section 6, amended under R17), 250 ms write coalescing, revisions, writer ids and forced flushes (section 5), storage-status-accurate completion messages (section 5), dual serving modes and the robustness case list in tests (section 9), the question-only schema rejecting answer fields (section 4), and distinct unscored/zero/one criterion states (section 11).
 5. **Storage budgets.** Astra proposed 512 KiB per attempt and 2 MiB total as warning thresholds; Fable proposed hard caps of 400,000 and 2,500,000 code units. Fable's numbers stand (measured against the 5.24 million quota), but as warning thresholds per Astra, with no lost edits (section 5).
 6. **Catalogue delivery.** Astra embedded the catalogue in the app bundle; Fable ships `exams/catalog.js` as a separate static script. Fable's stands: the release build can swap exams without rebuilding the app, and the spike exercised it.
 7. **Registration.** Astra used `registerQuestions`/`registerAnswers` functions on a scoped namespace; Fable assigns keyed entries on `APCY_DATA` parsed from a string literal. Fable's stands: the spike showed it immune to `__proto__` keys and markup in data.

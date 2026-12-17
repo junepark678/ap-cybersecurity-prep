@@ -1,0 +1,4 @@
+<!-- Function: Mark for Review: toggles the review mark on a question; outline when unmarked, filled when marked. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 21" width="17" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+  <path class="Icon__fill" d="M2.75 2.9A1.9 1.9 0 0 1 4.65 1h7.7a1.9 1.9 0 0 1 1.9 1.9V19.25L8.5 15.1l-5.75 4.15Z"/>
+</svg>

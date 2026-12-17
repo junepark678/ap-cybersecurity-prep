@@ -6,6 +6,11 @@
 //   exam-package-questions.ts   types of the question-only package
 //   info.ts             the expected schema_version and a digest of the schemas the output came from
 //
+// It also turns our own icons (src/assets/own/*.svg) into src/assets/generated/icons.ts (git-ignored too; see
+// scripts/icons.mjs for the checks applied to each drawing), and rewrites two committed style sheets from their
+// sources: src/styles/tokens.css from src/styles/tokens.ts and src/styles/fonts.css from src/assets/fonts/fonts.json.
+// Both are deterministic, so a clean checkout regenerates them byte for byte (tests check that they are in sync).
+//
 // Why standalone code: the shipped policy (ADR 0001 section 1, ADR 0002 section 4) forbids eval, and
 // `ajv.compile()` builds its validator with `new Function`, which that policy refuses. Standalone
 // code is plain JavaScript produced here, in Node, where eval is allowed. The two small Ajv runtime
@@ -23,10 +28,13 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import standaloneCode from 'ajv/dist/standalone/index.js';
 import { build } from 'esbuild';
 import { compile } from 'json-schema-to-typescript';
+import { iconModule, readIcons } from './icons.mjs';
+import { fontFaceCss, fontsCssPath, readManifest } from './fonts.mjs';
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const schemaDir = resolve(appRoot, '../schemas');
 const outDir = resolve(appRoot, 'src/content/generated');
+const iconDir = resolve(appRoot, 'src/assets/generated');
 
 // Two entry points the app validates against. Each export name maps to a schema file.
 const ENTRY_POINTS = {
@@ -129,6 +137,13 @@ export async function generate() {
   await writeFile(resolve(outDir, 'validators.d.ts'), validatorTypings());
   for (const [name, text] of types) await writeFile(resolve(outDir, name), text);
   await writeFile(resolve(outDir, 'info.ts'), info);
+  const icons = iconModule(readIcons());
+  await rm(iconDir, { recursive: true, force: true });
+  await mkdir(iconDir, { recursive: true });
+  await writeFile(resolve(iconDir, 'icons.ts'), icons);
+  const { tokensCss } = await import('../src/styles/tokens.ts');
+  await writeFile(resolve(appRoot, 'src/styles/tokens.css'), tokensCss());
+  await writeFile(fontsCssPath, fontFaceCss(readManifest().manifest));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await generate();

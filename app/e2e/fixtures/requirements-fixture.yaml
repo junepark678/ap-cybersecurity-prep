@@ -26,3 +26,11 @@ requirements:
     property: font-family
     value: 12
     tolerance: 1
+  - id: FIXTURE-WH
+    value: [80, 40]
+    unit: px-wh
+    tolerance: 1
+  - id: FIXTURE-HEX
+    value: '#336699'
+    unit: hex-rgb
+    tolerance: 2

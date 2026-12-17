@@ -1,0 +1,5 @@
+/* The shared style entry (#73): layer order, vendored faces, tokens and base. Every bundle imports it first. */
+@layer reset, tokens, base, components, screens;
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";

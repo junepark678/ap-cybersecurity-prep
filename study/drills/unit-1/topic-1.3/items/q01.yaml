@@ -1,0 +1,63 @@
+schema_version: 1
+id: drill-1-3-q01
+exam: drill-1-3
+number: 1
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.A
+ek:
+- 1.3.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: An intruder tells an interviewer, “I wanted to see my name in the headlines.” Which motive
+    does the statement express?
+options:
+  A:
+  - type: paragraph
+    text: Attracting attention
+  B:
+  - type: paragraph
+    text: Furthering a political cause
+  C:
+  - type: paragraph
+    text: Making money from theft
+  D:
+  - type: paragraph
+    text: Settling a personal grudge
+key: A
+option_order: fixed
+judgment: false
+option_evidence:
+  A: The intruder wants personal recognition.
+  B: The statement names no cause to advance.
+  C: The goal has no financial component.
+  D: There is no stated grievance or wish for revenge.
+misconception_tags:
+- attention-vs-cause
+- motive-vs-money
+explanation:
+- type: paragraph
+  text: The intruder wants to become known personally. That is a wish for attention. A cause would
+    involve a goal beyond personal fame, a profit motive would involve money, and revenge would involve
+    a perceived wrong.
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: attention-motive
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-motive-in-an-interview
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

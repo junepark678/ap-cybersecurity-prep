@@ -1,0 +1,10 @@
+@layer components {
+  /* UI-SEP-01: 2 px thick, the full width of its container. UI-SEP-02 and R2: our colours, in our order. */
+  .Separator { width: 100%; height: var(--sep-thickness); flex: none; }
+  .Separator__svg { width: 100%; height: var(--sep-thickness); }
+  .Separator__dash--1 { fill: var(--sep-colour-1); }
+  .Separator__dash--2 { fill: var(--sep-colour-2); }
+  .Separator__dash--3 { fill: var(--sep-colour-3); }
+  .Separator__dash--4 { fill: var(--sep-colour-4); }
+  .Separator__dash--5 { fill: var(--sep-colour-5); }
+}

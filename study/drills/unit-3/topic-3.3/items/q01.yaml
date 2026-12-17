@@ -1,0 +1,71 @@
+schema_version: 1
+id: drill-3-3-q01
+exam: drill-3-3
+number: 1
+set_id: null
+unit: '3'
+topic: '3.3'
+lo: 3.3.A
+ek:
+- 3.3.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Pinecross Library hosting requirements
+    body:
+    - type: paragraph
+      text: Visitors on the internet need access to the catalog. Its server must sit in a separate
+        zone with firewall rules controlling access from the internet and access to the internal network.
+stem:
+- type: paragraph
+  text: Which location meets the library’s requirements?
+options:
+  A:
+  - type: paragraph
+    text: The private staff segment alongside the lending database
+  B:
+  - type: paragraph
+    text: A standalone public connection without a firewall
+  C:
+  - type: paragraph
+    text: The internal VLAN used by the staff workstations
+  D:
+  - type: paragraph
+    text: A screened subnet between the internet and staff network
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The lending database and public server would share a private segment.
+  B: An independent connection could separate the server but would lack the required firewall controls.
+  C: Staff workstations and the server would share a zone.
+  D: A screened subnet provides a distinct public zone with firewall controls at its boundaries.
+misconception_tags:
+- public-server-internal
+- vlan-as-dmz
+explanation:
+- type: paragraph
+  text: A screened subnet, also called a DMZ, lets visitors reach the catalog while the library controls
+    traffic between that zone and staff systems. Putting the catalog beside either the workstations
+    or the lending database loses that separation. Putting it on a separate, unfiltered connection
+    loses the firewall protection.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: public-service-placement
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: study-pinecross-catalog-site
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

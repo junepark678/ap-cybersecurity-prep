@@ -1,0 +1,1019 @@
+# R6 planning assumptions and count tables are in README.md.
+schema_version: 1
+exam: exam-4
+skill_split: [19, 23, 18]
+slots:
+  - number: 1  # judgment
+    unit: "1"
+    topic: "1.5"
+    lo: 1.5.B
+    ek: [1.5.B.3]
+    skill: 3.C
+    ai_support: output-review
+    stimulus_type: log
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: evaluate, concept: automatic-response-delay, evidence_kind: alert-detail, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.1
+  - number: 2  # application
+    unit: "5"
+    topic: "5.2"
+    lo: 5.2.D
+    ek: [5.2.D.4]
+    skill: 2.D
+    ai_support: none
+    stimulus_type: command-output
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: locate, concept: extended-permission-indicator, evidence_kind: permission-bits, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.8
+  - number: 3  # application
+    unit: "4"
+    topic: "4.4"
+    lo: 4.4.A
+    ek: [4.4.A.1, 4.4.A.2]
+    skill: 3.A
+    ai_support: none
+    stimulus_type: log
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: apply-rule, concept: system-event-indicator, evidence_kind: log-line, direction: forward}
+    calibration_anchor: none
+    cluster: A3.7
+  - number: 4  # recognition
+    unit: "3"
+    topic: "3.3"
+    lo: 3.3.A
+    ek: [3.3.A.1, 3.3.A.2]
+    skill: 2.A
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: compare, concept: public-zone-versus-internal-segment, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.4
+  - number: 5  # application
+    unit: "5"
+    topic: "5.6"
+    lo: 5.6.C
+    ek: [5.6.C.1]
+    skill: 3.C
+    ai_support: none
+    stimulus_type: log
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: infer, concept: decoy-notification-timing, evidence_kind: log-line, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.9
+  - number: 6  # application
+    unit: "3"
+    topic: "3.5"
+    lo: 3.5.D
+    ek: [3.5.D.4]
+    skill: 3.C
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: infer, concept: silent-detector-warning, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.5
+  - number: 7  # application
+    unit: "5"
+    topic: "5.4"
+    lo: 5.4.C
+    ek: [5.4.C.3]
+    skill: 2.D
+    ai_support: none
+    stimulus_type: command-output
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: apply-rule, concept: decryption-key-selection, evidence_kind: command-output, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.9
+  - number: 8  # recognition
+    unit: "1"
+    topic: "1.2"
+    lo: 1.2.B
+    ek: [1.2.B.2]
+    skill: 1.B
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: infer, concept: dictionary-guess-source, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.1
+  - number: 9  # judgment
+    unit: "4"
+    topic: "4.1"
+    lo: 4.1.D
+    ek: [4.1.D.1, 4.1.D.2]
+    skill: 1.D
+    ai_support: none
+    stimulus_type: log
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: infer, concept: storage-extortion-severity, evidence_kind: log-line, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.6
+  - number: 10  # judgment
+    unit: "3"
+    topic: "3.5"
+    lo: 3.5.C
+    ek: [3.5.C.4]
+    skill: 3.B
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: justify, concept: novel-threat-resource-fit, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.5
+  - number: 11  # judgment
+    unit: "4"
+    topic: "4.4"
+    lo: 4.4.B
+    ek: [4.4.B.2]
+    skill: 3.B
+    ai_support: none
+    stimulus_type: config-table
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: compare, concept: central-alerting-budget, evidence_kind: table-row, direction: forward}
+    calibration_anchor: none
+    cluster: A3.7
+  - number: 12  # judgment
+    unit: "5"
+    topic: "5.6"
+    lo: 5.6.B
+    ek: [5.6.B.1]
+    skill: 3.B
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: compare, concept: organization-wide-transfer-monitor, evidence_kind: scenario-fact, direction: forward}
+    calibration_anchor: none
+    cluster: A3.9
+  - number: 13  # recognition
+    unit: "5"
+    topic: "5.1"
+    lo: 5.1.A
+    ek: [5.1.A.2]
+    skill: 1.B
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: explain, concept: excessive-administrator-reach, evidence_kind: scenario-fact, direction: forward}
+    calibration_anchor: none
+    cluster: A3.8
+  - number: 14  # application
+    unit: "4"
+    topic: "4.4"
+    lo: 4.4.D
+    ek: [4.4.D.4]
+    skill: 3.D
+    ai_support: none
+    stimulus_type: log
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: compare, concept: default-login-burst, evidence_kind: event-sequence, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.7
+  - number: 15  # recognition
+    unit: "3"
+    topic: "3.5"
+    lo: 3.5.A
+    ek: [3.5.A.1]
+    skill: 3.A
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: infer, concept: network-record-origin, evidence_kind: scenario-fact, direction: forward}
+    calibration_anchor: none
+    cluster: A3.5
+  # exam-4-s01 — maintenance application journal and AI alarm
+  - number: 16  # application
+    unit: "5"
+    topic: "5.6"
+    lo: 5.6.E
+    ek: [5.6.E.2]
+    skill: 3.D
+    ai_support: output-review
+    stimulus_type: log
+    set_id: exam-4-s01
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: infer, concept: client-script-alert, evidence_kind: alert-detail, direction: forward}
+    calibration_anchor: none
+    cluster: A3.11
+  - number: 17  # judgment
+    unit: "5"
+    topic: "5.1"
+    lo: 5.1.B
+    ek: [5.1.B.6]
+    skill: 1.C
+    ai_support: none
+    stimulus_type: log
+    set_id: exam-4-s01
+    difficulty: hard
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: evaluate, concept: repeated-viewer-exposure, evidence_kind: event-sequence, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.11
+  - number: 18  # application
+    unit: "5"
+    topic: "5.6"
+    lo: 5.6.A
+    ek: [5.6.A.1]
+    skill: 3.A
+    ai_support: none
+    stimulus_type: log
+    set_id: exam-4-s01
+    difficulty: hard
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: trace, concept: audit-sequence-for-submission, evidence_kind: event-sequence, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.11
+  - number: 19  # judgment
+    unit: "3"
+    topic: "3.4"
+    lo: 3.4.A
+    ek: [3.4.A.2, 3.4.A.3]
+    skill: 2.C
+    ai_support: none
+    stimulus_type: config-table
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: compare, concept: return-traffic-treatment, evidence_kind: table-row, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.5
+  - number: 20  # recognition
+    unit: "5"
+    topic: "5.2"
+    lo: 5.2.A
+    ek: [5.2.A.4]
+    skill: 2.A
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: alpha
+    planned_key: C
+    fingerprint: {task_shape: classify, concept: sensitive-record-class, evidence_kind: scenario-fact, direction: forward}
+    calibration_anchor: none
+    cluster: A3.8
+  - number: 21  # judgment
+    unit: "4"
+    topic: "4.2"
+    lo: 4.2.D
+    ek: [4.2.D.3]
+    skill: 2.C
+    ai_support: none
+    stimulus_type: config-table
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: predict, concept: predictable-replacements-under-mandatory-expiry, evidence_kind: config-setting, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.6
+  - number: 22  # recognition
+    unit: "4"
+    topic: "4.4"
+    lo: 4.4.C
+    ek: [4.4.C.3]
+    skill: 3.C
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: infer, concept: low-false-alarm-profile, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.7
+  - number: 23  # application
+    unit: "5"
+    topic: "5.1"
+    lo: 5.1.C
+    ek: [5.1.C.1]
+    skill: 1.D
+    ai_support: none
+    stimulus_type: config-table
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: translate, concept: data-integrity-risk-record, evidence_kind: table-row, direction: forward}
+    calibration_anchor: none
+    cluster: A3.8
+  - number: 24  # recognition
+    unit: "2"
+    topic: "2.1"
+    lo: 2.1.D
+    ek: [2.1.D.1, 2.1.D.2]
+    skill: 1.A
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: alpha
+    planned_key: D
+    fingerprint: {task_shape: classify, concept: threatened-intangible-asset, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.2
+  # exam-4-s02 — security advisory on falsified public information
+  - number: 25  # judgment
+    unit: "1"
+    topic: "1.4"
+    lo: 1.4.B
+    ek: [1.4.B.4]
+    skill: 2.B
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s02
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: choose, concept: independent-checks, evidence_kind: message-body, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 26  # recognition
+    unit: "1"
+    topic: "1.4"
+    lo: 1.4.A
+    ek: [1.4.A.4]
+    skill: 1.A
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s02
+    difficulty: medium
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: infer, concept: polluted-training-sources, evidence_kind: message-body, direction: forward}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 27  # recognition
+    unit: "2"
+    topic: "2.1"
+    lo: 2.1.B
+    ek: [2.1.B.2]
+    skill: 1.A
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s02
+    difficulty: easy
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: locate, concept: cause-driven-motive, evidence_kind: message-body, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 28  # judgment
+    unit: "5"
+    topic: "5.3"
+    lo: 5.3.A
+    ek: [5.3.A.2, 5.3.A.4]
+    skill: 2.B
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: choose, concept: shared-secret-handling, evidence_kind: scenario-fact, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.8
+  - number: 29  # recognition
+    unit: "4"
+    topic: "4.3"
+    lo: 4.3.B
+    ek: [4.3.B.2]
+    skill: 2.A
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: infer, concept: matching-signature-evidence, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.7
+  - number: 30  # judgment
+    unit: "3"
+    topic: "3.1"
+    lo: 3.1.C
+    ek: [3.1.C.4]
+    skill: 1.D
+    ai_support: output-review
+    stimulus_type: log
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: document, concept: service-interruption-risk, evidence_kind: log-line, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.4
+  - number: 31  # application
+    unit: "2"
+    topic: "2.2"
+    lo: 2.2.A
+    ek: [2.2.A.4]
+    skill: 1.A
+    ai_support: none
+    stimulus_type: figure
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: locate, concept: visual-observation-route, evidence_kind: diagram-element, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.3
+  - number: 32  # application
+    unit: "3"
+    topic: "3.3"
+    lo: 3.3.B
+    ek: [3.3.B.4]
+    skill: 2.C
+    ai_support: none
+    stimulus_type: config-table
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: explain, concept: switch-port-limit, evidence_kind: config-setting, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.4
+  # exam-4-s03 — controls matrix for overnight operations
+  - number: 33  # judgment
+    unit: "2"
+    topic: "2.2"
+    lo: 2.2.B
+    ek: [2.2.B.1, 2.2.B.3]
+    skill: 1.C
+    ai_support: none
+    stimulus_type: config-table
+    set_id: exam-4-s03
+    difficulty: hard
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: prioritize, concept: outage-severity, evidence_kind: table-row, direction: forward}
+    calibration_anchor: none
+    cluster: A3.11
+  - number: 34  # judgment
+    unit: "2"
+    topic: "2.3"
+    lo: 2.3.B
+    ek: [2.3.B.7, 2.3.B.8]
+    skill: 2.B
+    ai_support: none
+    stimulus_type: config-table
+    set_id: exam-4-s03
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: compare, concept: standby-power-coverage, evidence_kind: table-row, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.11
+  - number: 35  # recognition
+    unit: "2"
+    topic: "2.1"
+    lo: 2.1.F
+    ek: [2.1.F.2, 2.1.F.3]
+    skill: 2.A
+    ai_support: none
+    stimulus_type: config-table
+    set_id: exam-4-s03
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: classify, concept: control-type-and-function, evidence_kind: config-setting, direction: forward}
+    calibration_anchor: none
+    cluster: A3.11
+  - number: 36  # judgment
+    unit: "2"
+    topic: "2.4"
+    lo: 2.4.B
+    ek: [2.4.B.4]
+    skill: 3.B
+    ai_support: none
+    stimulus_type: config-table
+    set_id: exam-4-s03
+    difficulty: hard
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: apply-rule, concept: guard-coverage-plan, evidence_kind: table-row, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.11
+  - number: 37  # judgment
+    unit: "4"
+    topic: "4.2"
+    lo: 4.2.B
+    ek: [4.2.B.5]
+    skill: 1.C
+    ai_support: none
+    stimulus_type: log
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: evaluate, concept: default-account-exposure, evidence_kind: event-sequence, direction: forward}
+    calibration_anchor: none
+    cluster: A3.6
+  - number: 38  # application
+    unit: "3"
+    topic: "3.4"
+    lo: 3.4.D
+    ek: [3.4.D.1, 3.4.D.2]
+    skill: 2.D
+    ai_support: none
+    stimulus_type: config-table
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: justify, concept: required-source-boundary, evidence_kind: config-setting, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.5
+  - number: 39  # application
+    unit: "3"
+    topic: "3.5"
+    lo: 3.5.E
+    ek: [3.5.E.5]
+    skill: 3.D
+    ai_support: none
+    stimulus_type: log
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: justify, concept: redirection-record-check, evidence_kind: log-line, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.5
+  - number: 40  # application
+    unit: "4"
+    topic: "4.3"
+    lo: 4.3.C
+    ek: [4.3.C.1, 4.3.C.2]
+    skill: 2.D
+    ai_support: none
+    stimulus_type: command-output
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: document, concept: security-update-status, evidence_kind: command-output, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.7
+  - number: 41  # recognition
+    unit: "5"
+    topic: "5.5"
+    lo: 5.5.B
+    ek: [5.5.B.2]
+    skill: 2.C
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: predict, concept: rejected-untrusted-data, evidence_kind: scenario-fact, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.9
+  - number: 42  # recognition
+    unit: "4"
+    topic: "4.1"
+    lo: 4.1.C
+    ek: [4.1.C.3]
+    skill: 1.B
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: infer, concept: firmware-configuration-risk, evidence_kind: scenario-fact, direction: forward}
+    calibration_anchor: none
+    cluster: A3.6
+  - number: 43  # recognition
+    unit: "5"
+    topic: "5.2"
+    lo: 5.2.C
+    ek: [5.2.C.4]
+    skill: 2.C
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: infer, concept: discretionary-owner-authority, evidence_kind: scenario-fact, direction: forward}
+    calibration_anchor: none
+    cluster: A3.8
+  # exam-4-s04 — travel brief on wireless use
+  - number: 44  # recognition
+    unit: "1"
+    topic: "1.3"
+    lo: 1.3.B
+    ek: [1.3.B.3]
+    skill: 1.A
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s04
+    difficulty: easy
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: classify, concept: beacon-survey-activity, evidence_kind: message-body, direction: forward}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 45  # judgment
+    unit: "1"
+    topic: "1.3"
+    lo: 1.3.C
+    ek: [1.3.C.1, 1.3.C.2]
+    skill: 2.B
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s04
+    difficulty: medium
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: choose, concept: trusted-name-and-data-sensitivity, evidence_kind: policy-clause, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 46  # application
+    unit: "3"
+    topic: "3.1"
+    lo: 3.1.B
+    ek: [3.1.B.7]
+    skill: 1.B
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s04
+    difficulty: medium
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: trace, concept: exposed-wireless-payload, evidence_kind: message-body, direction: forward}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 47  # application
+    unit: "5"
+    topic: "5.4"
+    lo: 5.4.B
+    ek: [5.4.B.2]
+    skill: 2.C
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: natural-numeric
+    planned_key: C
+    fingerprint: {task_shape: infer, concept: key-length-from-average-guesses, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.9
+  - number: 48  # recognition
+    unit: "4"
+    topic: "4.1"
+    lo: 4.1.A
+    ek: [4.1.A.3]
+    skill: 1.A
+    ai_support: none
+    stimulus_type: figure
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: compare, concept: handheld-computing-role, evidence_kind: diagram-element, direction: forward}
+    calibration_anchor: none
+    cluster: A3.6
+  - number: 49  # recognition
+    unit: "3"
+    topic: "3.2"
+    lo: 3.2.A
+    ek: [3.2.A.4]
+    skill: 2.A
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: locate, concept: wireless-policy-scope, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.4
+  - number: 50  # application
+    unit: "2"
+    topic: "2.4"
+    lo: 2.4.A
+    ek: [2.4.A.1]
+    skill: 3.A
+    ai_support: none
+    stimulus_type: figure
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: locate, concept: recorded-camera-coverage, evidence_kind: diagram-element, direction: forward}
+    calibration_anchor: none
+    cluster: A3.3
+  - number: 51  # judgment
+    unit: "2"
+    topic: "2.2"
+    lo: 2.2.C
+    ek: [2.2.C.2]
+    skill: 1.D
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: justify, concept: uncontrolled-entry-rating, evidence_kind: scenario-fact, direction: inverse}
+    calibration_anchor: none
+    cluster: A3.3
+  - number: 52  # judgment
+    unit: "3"
+    topic: "3.5"
+    lo: 3.5.B
+    ek: [3.5.B.4]
+    skill: 3.C
+    ai_support: output-review
+    stimulus_type: log
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: choose, concept: lowered-alarm-threshold, evidence_kind: alert-detail, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.5
+  # exam-4-s05 — digest exposure notice and new authentication policy
+  - number: 53  # application
+    unit: "4"
+    topic: "4.4"
+    lo: 4.4.D
+    ek: [4.4.D.2]
+    skill: 3.D
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s05
+    difficulty: hard
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: explain, concept: suspicious-origin-predating-reported-exposure, evidence_kind: message-body, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 54  # recognition
+    unit: "4"
+    topic: "4.2"
+    lo: 4.2.A
+    ek: [4.2.A.4]
+    skill: 2.A
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s05
+    difficulty: medium
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: explain, concept: deprecated-digest-collision-weakness, evidence_kind: policy-clause, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 55  # judgment
+    unit: "4"
+    topic: "4.3"
+    lo: 4.3.A
+    ek: [4.3.A.2]
+    skill: 2.D
+    ai_support: none
+    stimulus_type: message-document
+    set_id: exam-4-s05
+    difficulty: hard
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: document, concept: password-policy-revision, evidence_kind: policy-clause, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.10
+  - number: 56  # recognition
+    unit: "1"
+    topic: "1.1"
+    lo: 1.1.B
+    ek: [1.1.B.3]
+    skill: 1.B
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: easy
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: predict, concept: compressed-deliberation, evidence_kind: scenario-fact, direction: consequence}
+    calibration_anchor: none
+    cluster: A3.1
+  - number: 57  # application
+    unit: "5"
+    topic: "5.6"
+    lo: 5.6.D
+    ek: [5.6.D.2]
+    skill: 3.A
+    ai_support: none
+    stimulus_type: command-output
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: choose, concept: matching-digest-utility, evidence_kind: command-output, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.9
+  - number: 58  # recognition
+    unit: "3"
+    topic: "3.1"
+    lo: 3.1.A
+    ek: [3.1.A.1]
+    skill: 1.A
+    ai_support: none
+    stimulus_type: figure
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: explain, concept: false-address-binding, evidence_kind: diagram-element, direction: forward}
+    calibration_anchor: none
+    cluster: A3.4
+  - number: 59  # application
+    unit: "5"
+    topic: "5.3"
+    lo: 5.3.B
+    ek: [5.3.B.4]
+    skill: 2.D
+    ai_support: none
+    stimulus_type: command-output
+    set_id: null
+    difficulty: medium
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: trace, concept: password-consistency-across-file-operations, evidence_kind: command-output, direction: forward}
+    calibration_anchor: none
+    cluster: A3.8
+  - number: 60  # judgment
+    unit: "2"
+    topic: "2.1"
+    lo: 2.1.E
+    ek: [2.1.E.2, 2.1.E.6]
+    skill: 2.C
+    ai_support: none
+    stimulus_type: stem-only
+    set_id: null
+    difficulty: hard
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: compare, concept: activity-retirement-cost, evidence_kind: scenario-fact, direction: remedy}
+    calibration_anchor: none
+    cluster: A3.2
+frq:
+  device: field-survey-laptop
+  points_split: [3, 4, 2, 2, 3]
+  sources:
+    - {kind: log}
+    - {kind: table}
+    - {kind: table}
+    - {kind: table}
+    - {kind: log}
+    - {kind: table}
+  parts:
+    - part: A
+      sub: i
+      verb: Determine
+      skill: 3.D
+      lo: [3.5.E]
+      source_refs: [S1, S2]
+      fingerprint: {task_shape: compare, concept: evil-twin, evidence_kind: cross-source-match, direction: forward}
+    - part: A
+      sub: ii
+      verb: Identify
+      skill: 3.D
+      lo: [3.5.E]
+      source_refs: [S1]
+      fingerprint: {task_shape: locate, concept: persistent-impersonation-signal-across-scans, evidence_kind: event-sequence, direction: inverse}
+    - part: A
+      sub: iii
+      verb: Describe
+      skill: 3.B
+      lo: [3.5.E]
+      source_refs: [S1, S2]
+      fingerprint: {task_shape: choose, concept: repeated-radio-surveys, evidence_kind: table-row, direction: remedy}
+    - part: B
+      sub: i
+      verb: Determine
+      skill: 3.D
+      lo: [4.4.D, 4.2.B]
+      source_refs: [S4]
+      fingerprint: {task_shape: infer, concept: offline-dictionary-attack, evidence_kind: incident-finding, direction: forward}
+    - part: B
+      sub: ii
+      verb: Explain
+      skill: 3.D
+      lo: [4.4.D]
+      source_refs: [S4]
+      fingerprint: {task_shape: justify, concept: absence-of-login-attempts, evidence_kind: incident-finding, direction: consequence}
+    - part: B
+      sub: iii
+      verb: Describe
+      skill: 2.B
+      lo: [4.2.A, 4.2.D]
+      source_refs: [S4]
+      fingerprint: {task_shape: prioritize, concept: salt-and-length-controls, evidence_kind: crypto-parameter, direction: remedy}
+    - part: B
+      sub: iv
+      verb: Explain
+      skill: 2.A
+      lo: [4.2.A]
+      source_refs: [S4]
+      fingerprint: {task_shape: explain, concept: stored-verifier-purpose, evidence_kind: crypto-parameter, direction: forward}
+    - part: C
+      sub: i
+      verb: Determine
+      skill: 2.C
+      lo: [5.2.D]
+      source_refs: [S3]
+      fingerprint: {task_shape: compare, concept: excess-private-key-readers, evidence_kind: access-matrix, direction: forward}
+    - part: C
+      sub: ii
+      verb: Write
+      skill: 2.D
+      lo: [5.2.D]
+      source_refs: [S3]
+      fingerprint: {task_shape: construct, concept: owner-only-key-file, evidence_kind: access-matrix, direction: remedy}
+    - part: D
+      sub: i
+      verb: Explain
+      skill: 2.A
+      lo: [5.4.A]
+      source_refs: [S3]
+      fingerprint: {task_shape: explain, concept: protected-recipient-secret, evidence_kind: policy-clause, direction: consequence}
+    - part: D
+      sub: ii
+      verb: Describe
+      skill: 2.D
+      lo: [5.2.C]
+      source_refs: [S3]
+      fingerprint: {task_shape: document, concept: custody-review-record, evidence_kind: access-matrix, direction: remedy}
+    - part: E
+      sub: i
+      verb: Identify
+      skill: 2.C
+      lo: [4.3.D]
+      source_refs: [S5, S6]
+      fingerprint: {task_shape: locate, concept: incorrect-service-port, evidence_kind: cross-source-match, direction: forward}
+    - part: E
+      sub: ii
+      verb: Describe
+      skill: 2.D
+      lo: [4.3.D]
+      source_refs: [S6]
+      fingerprint: {task_shape: construct, concept: approved-destination-service, evidence_kind: table-row, direction: remedy}
+    - part: E
+      sub: iii
+      verb: Explain
+      skill: 2.C
+      lo: [4.3.D]
+      source_refs: [S5, S6]
+      fingerprint: {task_shape: predict, concept: unrelated-service-rejection, evidence_kind: table-row, direction: consequence}

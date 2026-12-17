@@ -1,17 +1,17 @@
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import type { Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, recordCspViolations, test } from './fixtures.ts';
 import { FIXTURES, readDistCatalogue, readFixture } from './support/dist.ts';
-import { distDir } from './support/paths.ts';
+import { appRoot, distDir } from './support/paths.ts';
 
 /**
  * The eight checks of ADR 0002 section 7. They are the only specs that run from file:// (project chromium-file
  * selects them by the @file tag) and they also run over HTTP, where CSP and font assertions must hold too.
  *
  * Each check tests what the built app does today. Where a feature is not built yet (an exam-loading UI, a storage
- * adapter, vendored fonts) the test says so in its annotations and asserts only what is true of the build.
+ * adapter) the test says so in its annotations and asserts only what is true of the build.
  */
 const TITLE = 'Practice Exam';
 const HEADING = 'Available practice exams';
@@ -197,34 +197,55 @@ test.describe('offline subset', () => {
     await page.evaluate(k => localStorage.removeItem(k), key);
   });
 
-  test('8 fonts load by relative URL', { tag: '@file' }, async ({ page, appUrl, guard }) => {
+  test('8 fonts load by relative URL', { tag: '@file' }, async ({ page, appUrl }) => {
     const requested = requestsOf(page);
+    const violations = await recordCspViolations(page);
     await boot(page, appUrl);
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.fonts.status)).toBe('loaded');
-    guard.assertNoAttempts();
 
-    // Faces the document knows about (FontFaceSet lists CSS-declared faces) and, from disk, how the built stylesheet names
-    // their sources: file:// stylesheets are cross-origin to the page, so their rules cannot be read from inside it.
-    const faces = await page.evaluate(() => Array.from(document.fonts).map(face => face.family));
-    const stylesheet = readFileSync(join(distDir(), 'app.css'), 'utf8');
-    const sources = [...stylesheet.matchAll(/@font-face\s*{[^}]*}/g)].flatMap(block => [...block[0].matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)].map(match => match[1]));
-    if (!faces.length && !sources.length) {
-      expect(requested.filter(url => /\.(woff2?|ttf|otf)(\?|$)/i.test(url)), 'no font file is requested unless a face is declared').toEqual([]);
+    // How the built stylesheets name their sources, read from disk: file:// stylesheets are cross-origin to the page, so
+    // their rules cannot be read from inside it. Every source is relative (no scheme, no leading slash, so no data:),
+    // there is no local() and each face is WOFF2 (ADR 0002 section 6).
+    const manifest = JSON.parse(readFileSync(join(appRoot, 'src', 'assets', 'fonts', 'fonts.json'), 'utf8')) as { roles: Record<string, { faces: unknown[] }> };
+    const declared = Object.values(manifest.roles).reduce((sum, role) => sum + role.faces.length, 0);
+    for (const name of ['app.css', 'gallery.css'].filter(file => existsSync(join(distDir(), file)))) {
+      const stylesheet = readFileSync(join(distDir(), name), 'utf8');
+      const blocks = [...stylesheet.matchAll(/@font-face\s*{[^}]*}/g)].map(block => block[0]);
+      expect(blocks, `${name} declares every vendored face`).toHaveLength(declared);
+      expect(stylesheet, `${name} has no local() source`).not.toMatch(/local\(/);
+      for (const block of blocks) {
+        const sources = [...block.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)\s*format\(\s*["']?([^"')]+)["']?\s*\)/g)];
+        expect(sources, 'one woff2 source per face').toHaveLength(1);
+        expect(sources[0][1], 'font source is a relative URL').not.toMatch(/^([a-z][a-z0-9+.-]*:|\/)/i);
+        expect(sources[0][1]).toMatch(/^fonts\/[a-z0-9-]+\/[a-z0-9-]+\.woff2$/);
+        expect(sources[0][2]).toBe('woff2');
+      }
     }
-    test.fixme(faces.length === 0 && sources.length === 0, 'Not covered: the development build declares no @font-face (vendored WOFF2 faces are decided by #73). Only the facts above were asserted; nothing about relative-URL loading was.');
 
-    // Live once a face ships (not exercised yet): every source is a relative URL (no scheme, no leading slash, no data:),
-    // each declared face loads, and each font request stays under the app's own directory.
-    expect(sources.length, 'declared faces have url() sources').toBeGreaterThan(0);
-    for (const source of sources) expect(source, 'font source is a relative URL').not.toMatch(/^([a-z][a-z0-9+.-]*:|\/)/i);
-    for (const family of new Set(faces)) {
-      await page.evaluate(name => document.fonts.load(`16px ${name}`), family);
-      expect(await page.evaluate(name => document.fonts.check(`16px ${name}`), family), `${family} loaded`).toBe(true);
-    }
+    // Every face the document declares loads from beside the page, in this serving mode.
+    const statuses = await page.evaluate(async () => Promise.all(Array.from(document.fonts).map(face => face.load().then(() => face.status, () => 'error'))));
+    expect(statuses).toHaveLength(declared);
+    expect(statuses.every(status => status === 'loaded'), `all ${declared} faces loaded (${statuses.join(', ')})`).toBe(true);
+    const families = await page.evaluate(() => [...new Set(Array.from(document.fonts).map(face => face.family.replace(/^"|"$/g, '')))].sort());
+    expect(families).toEqual(['Noto Sans Math', 'Noto Serif', 'Roboto', 'Roboto Mono']);
+    for (const family of families) expect(await page.evaluate(name => document.fonts.check(`16px "${name}"`), family), `${family} is usable`).toBe(true);
+    // The UI role is drawn in the vendored face, not a system fallback ahead of it.
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/^"?Roboto"?, "?Noto Sans Math"?,/);
+
     const base = new URL('.', page.url()).href;
     const fontRequests = requested.filter(url => /\.woff2(\?|$)/i.test(url));
-    expect(fontRequests.length).toBeGreaterThan(0);
-    expect(fontRequests.every(url => url.startsWith(base))).toBe(true);
+    expect(fontRequests).toHaveLength(declared);
+    expect(fontRequests.every(url => url.startsWith(`${base}fonts/`)), 'each font request stays under the app\'s own fonts/ directory').toBe(true);
+    expect(await violations(), 'no font-src or other policy violation').toEqual([]);
+
+    // The development gallery (absent from a release build) draws from the same faces in this serving mode too.
+    if (existsSync(join(distDir(), 'gallery.html'))) {
+      await page.goto(new URL('gallery.html', page.url()).href);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      const loaded = await page.evaluate(async () => Promise.all(Array.from(document.fonts).map(face => face.load().then(() => face.status, () => 'error'))));
+      expect(loaded.filter(status => status === 'loaded')).toHaveLength(declared);
+      expect(await violations(), 'the gallery raised no policy violation').toEqual([]);
+    }
   });
 });

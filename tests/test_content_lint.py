@@ -1949,7 +1949,7 @@ def test_every_gate_and_command_is_registered_after_the_merge() -> None:
     for command in (
         "guard",
         "study lint",
-        "study coverage",
+        "study coverage --require-full",
         "study run-examples",
         "validate exams/fixtures schemas/samples",
         "framework check",
