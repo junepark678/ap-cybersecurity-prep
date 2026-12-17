@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="t d">
+  <title id="t">What a VPN changes</title>
+  <desc id="d">Two paths from a laptop to a website. Without a VPN, the Wi-Fi network and the service provider can see DNS lookups, destinations and any unencrypted content. With a VPN, they see only encrypted traffic going to the VPN provider, and the VPN provider now sees the destinations, lookups and any unencrypted content instead.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52606d"/>
+    </marker>
+  </defs>
+  <rect width="720" height="360" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#1f2933">
+    <text x="360" y="30" text-anchor="middle" font-size="18" font-weight="700">A VPN moves the observer; it does not remove it</text>
+
+    <!-- Row 1 -->
+    <text x="24" y="66" font-size="14" font-weight="700">Without a VPN</text>
+    <rect x="24" y="80" width="110" height="46" rx="8" fill="#e8f0f7" stroke="#2f6f9f" stroke-width="2"/>
+    <text x="79" y="108" text-anchor="middle" font-size="14">Laptop</text>
+    <rect x="200" y="80" width="230" height="46" rx="8" fill="#fff8e6" stroke="#b86e1c" stroke-width="2"/>
+    <text x="315" y="101" text-anchor="middle" font-size="13" font-weight="700">Wi-Fi network and</text>
+    <text x="315" y="118" text-anchor="middle" font-size="13" font-weight="700">service provider</text>
+    <rect x="586" y="80" width="110" height="46" rx="8" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="2"/>
+    <text x="641" y="108" text-anchor="middle" font-size="14">Website</text>
+    <line x1="134" y1="103" x2="198" y2="103" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="430" y1="103" x2="584" y2="103" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="315" y="148" text-anchor="middle" font-size="12" fill="#52606d">sees: DNS lookups, destinations, any unencrypted content</text>
+
+    <line x1="24" y1="172" x2="696" y2="172" stroke="#cbd2d9" stroke-width="1"/>
+
+    <!-- Row 2 -->
+    <text x="24" y="204" font-size="14" font-weight="700">With a VPN</text>
+    <rect x="24" y="218" width="110" height="46" rx="8" fill="#e8f0f7" stroke="#2f6f9f" stroke-width="2"/>
+    <text x="79" y="246" text-anchor="middle" font-size="14">Laptop</text>
+    <!-- tunnel -->
+    <rect x="134" y="231" width="296" height="20" rx="10" fill="#dfe7ef" stroke="#2f6f9f" stroke-width="1.5"/>
+    <text x="282" y="245" text-anchor="middle" font-size="11" fill="#2f6f9f" font-weight="700">encrypted tunnel</text>
+    <rect x="200" y="276" width="164" height="40" rx="8" fill="#fff8e6" stroke="#b86e1c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="282" y="293" text-anchor="middle" font-size="12" font-weight="700">Wi-Fi network and</text>
+    <text x="282" y="308" text-anchor="middle" font-size="12" font-weight="700">service provider</text>
+    <text x="282" y="334" text-anchor="middle" font-size="12" fill="#52606d">sees: only encrypted traffic to the VPN</text>
+    <rect x="432" y="218" width="120" height="46" rx="8" fill="#f9e7e7" stroke="#b23a3a" stroke-width="2"/>
+    <text x="492" y="246" text-anchor="middle" font-size="14" font-weight="700">VPN provider</text>
+    <rect x="586" y="218" width="110" height="46" rx="8" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="2"/>
+    <text x="641" y="246" text-anchor="middle" font-size="14">Website</text>
+    <line x1="552" y1="241" x2="584" y2="241" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="560" y="300" text-anchor="middle" font-size="12" fill="#b23a3a">now sees: lookups, destinations,</text>
+    <text x="560" y="316" text-anchor="middle" font-size="12" fill="#b23a3a">any unencrypted content</text>
+  </g>
+</svg>
