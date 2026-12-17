@@ -1,0 +1,27 @@
+{
+  "name": "ap-cybersecurity-prep-app",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.29.0",
+  "engines": { "node": ">=26.15.0" },
+  "scripts": {
+    "gen": "node scripts/gen.mjs",
+    "lint": "eslint src scripts eslint-rules",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "pnpm gen && node scripts/build.mjs",
+    "check": "pnpm gen && pnpm lint && pnpm type-check && pnpm test && node scripts/build.mjs"
+  },
+  "dependencies": { "ajv": "^8.20.0", "preact": "^11.3.0" },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/parser": "^8.76.0",
+    "esbuild": "~0.28.2",
+    "eslint": "^10.17.0",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

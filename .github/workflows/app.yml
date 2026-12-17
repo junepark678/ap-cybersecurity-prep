@@ -1,0 +1,60 @@
+name: App CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'cand/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.ref == 'refs/heads/main' && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          package_json_file: app/package.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: app/.node-version
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          enable-cache: true
+      - name: Check compiled fixtures against their source records
+        run: uv run --locked apcy validate exams/fixtures/fx-mini exams/fixtures/fx-full
+      - name: Install and generate schema validators
+        working-directory: app
+        run: pnpm install --frozen-lockfile && pnpm gen
+      - name: Run independent app checks in parallel
+        working-directory: app
+        shell: bash
+        run: |
+          set +e
+          pnpm lint & p1=$!
+          pnpm type-check & p2=$!
+          pnpm test & p3=$!
+          node scripts/build.mjs & p4=$!
+          wait "$p1"; s1=$?
+          wait "$p2"; s2=$?
+          wait "$p3"; s3=$?
+          wait "$p4"; s4=$?
+          node scripts/check-no-python.mjs dist; s5=$?
+          node --test scripts/check-no-python.test.mjs; s6=$?
+          printf 'lint=%s type-check=%s test=%s build=%s no-python=%s no-python-test=%s\n' "$s1" "$s2" "$s3" "$s4" "$s5" "$s6"
+          test "$s1" -eq 0 && test "$s2" -eq 0 && test "$s3" -eq 0 && test "$s4" -eq 0 && test "$s5" -eq 0 && test "$s6" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: app-dist-${{ github.sha }}
+          path: app/dist/
+          if-no-files-found: error
