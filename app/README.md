@@ -36,7 +36,7 @@ pnpm desktop:check-locks
 
 The development build embeds both fixtures in `src-tauri/target/release/practice-exam` (`.exe` on Windows). Its profile is `dev.apcyprep.practice.dev`. Run Linux tests inside a D-Bus session so the single-instance guard works. The build reads Rust 1.100.1 from `src-tauri/rust-toolchain.toml` and generates the platform icons from `src/assets/own/app-icon.svg`. Keep the generated icons, schemas and Cargo output out of git.
 
-`pnpm test:desktop` runs the config, release-content and no-Python tests. Some tests require platform tools and report a skip when absent. `pnpm desktop:check-locks` seeds both lockfiles in a temporary copy. It runs both frozen installs and checks for Cargo's specific rejection of drift through both Tauri invocations. Run `cargo test --locked --release` from `src-tauri/` after building the assets and icons to test the navigation and export rules.
+`pnpm test:desktop` runs the config, release-content, no-Python, [native inventory](scripts/native-inventory.md) and [WebDriver harness](desktop-smoke/README.md) tests. Run `xvfb-run -a dbus-run-session -- pnpm desktop:smoke` on Linux after the development build to exercise the actual application. Some tests require platform tools and report a skip when absent. `pnpm desktop:check-locks` seeds both lockfiles in a temporary copy. It runs both frozen installs and checks for Cargo's specific rejection of drift through both Tauri invocations. Run `cargo test --locked --release` from `src-tauri/` after building the assets and icons to test the navigation and export rules.
 
 ### Packaging and verification
 
