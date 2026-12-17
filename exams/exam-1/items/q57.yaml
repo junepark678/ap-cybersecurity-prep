@@ -75,5 +75,5 @@ fingerprint:
   direction: forward
 scenario: barrowmere-index-edits
 artifacts: [table]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: risk.register-completion}
 bank: exam

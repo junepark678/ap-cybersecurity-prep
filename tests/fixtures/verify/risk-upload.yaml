@@ -1,0 +1,25 @@
+id: synthetic-q03
+number: 3
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Seabird Rentals must keep online reservations. It expects to lose $5,800 next year
+      from attacks through its site's optional photo uploads. The quoted costs cover next year.
+  - type: paragraph
+    text: Which plan best meets the requirement and provides cost-effective risk avoidance?
+options:
+  A:
+    - type: paragraph
+      text: Remove the upload feature for $2,400 plus $1,850 in upkeep.
+  B:
+    - type: paragraph
+      text: Screen incoming photos for $150 plus $450 in upkeep.
+  C:
+    - type: paragraph
+      text: Replace the site with one lacking uploads for $1,500 plus $5,500 in upkeep.
+  D:
+    - type: paragraph
+      text: Replace the site with phone reservations for $900 plus $300 in upkeep.
+key: A
+verification: {kind: computed, hook: risk.upload-avoidance}

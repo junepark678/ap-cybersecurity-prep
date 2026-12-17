@@ -73,5 +73,5 @@ fingerprint:
   direction: remedy
 scenario: spindlevale-photo-uploads
 artifacts: []
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: risk.upload-avoidance}
 bank: exam
