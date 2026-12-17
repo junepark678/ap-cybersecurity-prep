@@ -63,6 +63,6 @@ fingerprint:
 scenario: vault-lockout-policy
 artifacts: [table]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: policy.lockout-threshold
 bank: exam
