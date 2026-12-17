@@ -6,6 +6,7 @@ uv run apcy validate exams/fixtures schemas/samples
 uv run apcy validate study/drills
 uv run apcy verify study/drills
 uv run apcy study drills --check
+uv run apcy study index --check
 uv run apcy frq gate
 uv run apcy framework check
 uv run apcy compile exams/fixtures/fx-mini -o build/fx-mini
