@@ -23,13 +23,17 @@
   \vskip4pt\hairline\vskip5pt}
 \newcommand{\subhead}[2]{%
   \par\vskip7pt{\sffamily\bfseries\large #1\hfill\labeltext{#2}\par}\nobreak}
+\newcommand{\setnext}{}
+\newcommand{\setpagebreak}[1]{%
+  \def\setnext{Questions #1 continue on the next page →\quad}%
+  \newpage\def\setnext{}}
 \newcommand{\folio}[2]{%
   \fancyhf{}
   \fancyhead[L]{\color{accent}\rule{2pt}{7pt}\kern2pt\rule{4pt}{7pt}\kern2pt\rule{7pt}{7pt}%
     \quad\sffamily\bfseries\small #1}
   \fancyhead[R]{\sffamily\small\color{muted}#2}
   \fancyfoot[L]{\sffamily\small\color{muted}#1\quad / \quad #2}
-  \fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+  \fancyfoot[R]{\sffamily\bfseries\color{accent}\setnext\thepage}
   \renewcommand{\headrulewidth}{0pt}
   \renewcommand{\footrule}{\color{line}\hrule height .45pt\vskip5pt}
   \pagestyle{fancy}}
@@ -46,12 +50,13 @@
   \par\def\range{#1}\setbox\setboxall=\vbox\bgroup\hsize=\linewidth}
   {\par\egroup\available=\textheight
    \loop\ifdim\dimexpr\ht\setboxall+\dp\setboxall>\available
-     \newpage\splittopskip=0pt\vbadness=10000
-     \ifdim\available<\textheight\setlabel{\range}{continued}\fi
+     \ifdim\available<\textheight\setpagebreak{\range}\setlabel{\range}{continued}%
+     \else\newpage\fi
+     \splittopskip=0pt\vbadness=10000
      \setbox\itembox=\vsplit\setboxall to \available
      \unvbox\itembox\available=\dimexpr\textheight-40pt\relax
    \repeat
-   \ifdim\available<\textheight\newpage\setlabel{\range}{continued}\fi
+   \ifdim\available<\textheight\setpagebreak{\range}\setlabel{\range}{continued}\fi
    \nointerlineskip\box\setboxall\penalty0}
 \newcommand{\setlabel}[2]{%
   \par\vskip5pt{\color{accent}\hrule height 1.6pt}\nobreak
@@ -63,6 +68,7 @@
 \newcommand{\choice}[1]{%
   \par\hangindent=22pt\noindent\makebox[22pt][l]{\kern4pt\labeltext{#1}}\ignorespaces}
 \newcommand{\capline}[2]{\par\vskip2pt\labeltext{#1}\quad{\sffamily #2}\par\nobreak\vskip3pt}
+\newcommand{\literalbreak}{\discretionary{}{\hbox{\labeltext{→}\kern3pt}}{}}
 \newcommand{\literal}[2]{%
   \par\nointerlineskip\begingroup\parskip=0pt\fboxsep=0pt
   \colorbox{wash}{\hbox to \linewidth{%

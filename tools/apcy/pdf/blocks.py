@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from typing import Any
 
@@ -12,12 +13,23 @@ type Inline = str | list[str | dict[str, str]]
 def text(value: Inline) -> list[Record]:
     result = []
     for run in [value] if isinstance(value, str) else value:
-        if isinstance(run, str):
-            result.append({"t": "Str", "c": " ".join(run.splitlines())})
-        elif "em" in run:
+        if isinstance(run, dict) and "em" in run:
             result.append({"t": "Emph", "c": text(run["em"])})
-        else:
-            result.append({"t": "Code", "c": [["", [], []], run["code"]]})
+            continue
+        # Give TeX break points inside long tokens, including plain-text digests.
+        # Only the discretionary break is raw. Pandoc still escapes every chunk.
+        code = isinstance(run, dict)
+        content = run["code"] if code else " ".join(run.splitlines())
+        for i, part in enumerate(re.split(r"(\S{32,})", content)):
+            step = 8 if i % 2 else len(part) or 1
+            for offset in range(0, len(part), step):
+                if offset:
+                    result.append({"t": "RawInline", "c": ["latex", r"\literalbreak{}"]})
+                chunk = part[offset : offset + step]
+                if code:
+                    result.append({"t": "Code", "c": [["", [], []], chunk]})
+                else:
+                    result.append({"t": "Str", "c": chunk})
     return result
 
 

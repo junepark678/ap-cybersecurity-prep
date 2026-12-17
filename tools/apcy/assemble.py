@@ -63,7 +63,16 @@ def _csv_bytes(headers: list[str], rows: list[list[Any]]) -> bytes:
 
 
 def _artifacts(root: Path) -> dict[str, bytes]:
-    manifest, items, stimuli, frq = _records(root)
+    return artifacts_from_records(*_records(root))
+
+
+def artifacts_from_records(
+    manifest: dict[str, Any],
+    items: list[dict[str, Any]],
+    stimuli: dict[str, dict[str, Any]],
+    frq: dict[str, Any],
+) -> dict[str, bytes]:
+    """Assemble from the same validated records used by downstream checks."""
     package = pkg.build_package(manifest, items, stimuli, frq)
     hashes = _hash_report(manifest, items, stimuli, frq)
     keys = _csv_bytes(

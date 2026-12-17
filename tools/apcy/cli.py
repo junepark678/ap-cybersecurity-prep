@@ -61,7 +61,8 @@ def main() -> None:
     if arguments.command == "study":
         raise SystemExit(study_main(arguments.args))
     if arguments.command == "render":
-        output = arguments.output or Path("build") / arguments.exam_dir.name / "pdf"
+        directory = "pdf" if arguments.paper == "a4" else "pdf-letter"
+        output = arguments.output or Path("build") / arguments.exam_dir.name / directory
         raise SystemExit(render(arguments.exam_dir, output, arguments.paper, arguments.check))
     if arguments.command == "compile":
         compile_args = [str(arguments.exam_dir)]

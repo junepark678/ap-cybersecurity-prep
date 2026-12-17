@@ -6,7 +6,7 @@ status=0
 exams=()
 case "$TARGET" in
   fixtures|all)
-    exams=(exams/fixtures/fx-mini exams/fixtures/fx-full)
+    for manifest in exams/fixtures/*/manifest.yaml; do exams+=("${manifest%/*}"); done
     if [[ "$TARGET" == all ]]; then
       for manifest in exams/*/manifest.yaml; do exams+=("${manifest%/*}"); done
     fi
@@ -35,6 +35,7 @@ for exam in "${exams[@]}"; do
   uv run apcy render "$exam" -o "$output" --check || status=1
   if [[ "$exam" == exams/fixtures/fx-mini ]]; then
     uv run apcy render "$exam" --paper letter -o /out/fx-mini/letter || status=1
+    uv run apcy render "$exam" --paper letter -o /out/fx-mini/letter --check || status=1
   fi
 done
 if [[ "$TARGET" == fixtures || "$TARGET" == all ]]; then
@@ -42,13 +43,13 @@ if [[ "$TARGET" == fixtures || "$TARGET" == all ]]; then
 fi
 
 cd /out
-for pdf in */*/*.pdf; do
+for pdf in */*/*.pdf */*/failed/*.pdf; do
   pdfinfo "$pdf" || status=1
   pdffonts "$pdf" || status=1
   mkdir -p "${pdf%/*}/images"
   name=${pdf##*/}
   pdftoppm -png -r 150 "$pdf" "${pdf%/*}/images/${name%.pdf}" || status=1
 done
-find . -type f \( -name '*.pdf' -o -name '*.png' -o -name 'pages.json' \) -print0 \
+find . -type f \( -name '*.pdf' -o -name '*.png' -o -name '*.json' \) -print0 \
   | sort -z | xargs -0 -r sha256sum > SHA256SUMS
 exit "$status"

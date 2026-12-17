@@ -6,20 +6,30 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
-from apcy.assemble import _artifacts, _figure_sources
+from apcy.assemble import _figure_sources, _records, artifacts_from_records
 from apcy.pdf.blocks import Document
 from apcy.pdf.checks import FONTS, inspect
 from apcy.pdf.documents import documents
-from apcy.yamlio import LoadError, load_json
+from apcy.pdf.report import ERRORS, Report
+from apcy.pdf.student import PrivateMaterial
+from apcy.yamlio import load_json
 
 TEMPLATE = Path(__file__).with_name("booklet.latex").resolve()
-ERRORS = (OSError, ValueError, LoadError, ElementTree.ParseError, subprocess.CalledProcessError)
+DOCUMENTS = (
+    "section-i",
+    "section-ii",
+    "answer-sheet",
+    "answer-key",
+    "explanations",
+    "scoring-guidelines",
+    "score-worksheet",
+)
+OUTPUTS = ["key.csv", *(name + ext for name in DOCUMENTS for ext in (".log", ".pdf"))]
 
 
 def prepare(root: Path, package: dict, work: Path) -> list[int]:
@@ -92,42 +102,77 @@ def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, vers
         raise ValueError(f"LuaLaTeX failed for {name}. See {output}/{name}.log\n" + "\n".join(tail))
 
 
+def _reset(output: Path, stage: Path) -> None:
+    """Invalidate the published build before validation or external tool calls."""
+    if (output / "manifest.yaml").exists():
+        raise ValueError("use a separate output directory for PDFs")
+    output.mkdir(exist_ok=True, parents=True)
+    (output / "pages.json").unlink(missing_ok=True)
+    (output / "render-check.json").unlink(missing_ok=True)
+    for name in OUTPUTS:
+        (output / name).unlink(missing_ok=True)
+    if stage.is_symlink():
+        raise ValueError(f"refusing to write into symlink {stage}")
+    stage.mkdir(exist_ok=True)
+    for name in ["pages.json", *OUTPUTS]:
+        (stage / name).unlink(missing_ok=True)
+
+
+def _run(root: Path, proof: Path, paper: str, check: bool, report: Report) -> list[dict]:
+    records = _records(root)
+    artifacts = artifacts_from_records(*records)
+    package = json.loads(artifacts["package.json"])
+    material = PrivateMaterial.from_records(records[1], package["answers"]["scoring"])
+    books = documents(package, root / "layout.yaml")
+    keys = proof / "key.csv"
+    if not check:
+        keys.write_bytes(artifacts["key.csv"])
+        with TemporaryDirectory(prefix="apcy-pdf-") as tmp:
+            work = Path(tmp)
+            version = prepare(root, package, work)
+            for name, doc in books.items():
+                with report.check("typeset", name + ".pdf"):
+                    typeset(name, doc, work, proof, paper, version)
+    with report.check("canonical", keys.name):
+        if keys.read_bytes() != artifacts["key.csv"]:
+            raise ValueError(f"{keys} differs from the canonical key.csv")
+    pages = []
+    for name in DOCUMENTS:
+        pdf = proof / (name + ".pdf")
+        if not pdf.is_file():
+            report.record("output", pdf.name, ValueError("missing PDF"))
+            continue
+        pages.extend(inspect(pdf, paper, material, report))
+    if check:
+        with report.check("pages", "pages.json"):
+            if load_json(proof / "pages.json") != {"pages": pages}:
+                raise ValueError("page hashes differ")
+    return pages
+
+
 def render(root: Path, output: Path, paper: str, check: bool) -> int:
-    """Check mode never writes, invokes a typesetter or repairs an artifact."""
+    """Publish only checked proofs, with pages.json as the final completion marker."""
+    report = Report()
+    proof = output if check else output / "failed"
+    print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
-        artifacts = _artifacts(root)
-        package = json.loads(artifacts["package.json"])
-        books = documents(package, root / "layout.yaml")
-        index = output / "pages.json"
-        keys = output / "key.csv"
-        if check:
-            if keys.read_bytes() != artifacts["key.csv"]:
-                raise ValueError(f"{keys} differs from the canonical key.csv")
-        else:
-            output.mkdir(exist_ok=True, parents=True)
-            index.unlink(missing_ok=True)
-            keys.write_bytes(artifacts["key.csv"])
-            with TemporaryDirectory(prefix="apcy-pdf-") as tmp:
-                work = Path(tmp)
-                version = prepare(root, package, work)
-                for name, doc in books.items():
-                    typeset(name, doc, work, output, paper, version)
+        if not check:
+            _reset(output, proof)
         pages = []
-        for name in books:
-            path = output / (name + ".pdf")
-            try:
-                rows = inspect(path, paper)
-            except ERRORS as error:
-                raise ValueError(f"{path}: {error}") from error
-            print(f"{path}: ok ({len(rows)} pages)")
-            pages.extend(rows)
-        manifest = {"pages": pages}
-        if check:
-            if load_json(index) != manifest:
-                raise ValueError(f"{index}: page hashes differ")
-        else:
-            index.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        try:
+            pages = _run(root, proof, paper, check, report)
+        except ERRORS as error:
+            report.record("input", str(root), error)
+        if not check:
+            (output / "render-check.json").write_text(report.json(), encoding="utf-8")
+            if not report.failures:
+                for name in OUTPUTS:
+                    (proof / name).replace(output / name)
+                if not any(proof.iterdir()):
+                    proof.rmdir()
+                manifest = json.dumps({"pages": pages}, indent=2) + "\n"
+                (output / "pages.json").write_text(manifest, encoding="utf-8")
     except ERRORS as error:
-        print(f"apcy render: {error}", file=sys.stderr)
-        return 1
-    return 0
+        report.record("output", str(output), error)
+    report.print()
+    return int(bool(report.failures))

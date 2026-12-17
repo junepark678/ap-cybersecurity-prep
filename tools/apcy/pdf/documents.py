@@ -65,7 +65,9 @@ def section_one(title: str, section: Record, breaks: set[int]) -> Document:
             if forced:
                 if ref and i:
                     doc.line(r"\end{questionset}")
-                doc.line(r"\newpage")
+                    doc.line(rf"\setpagebreak{{{span}}}")
+                else:
+                    doc.line(r"\newpage")
             if ref and (i == 0 or forced):
                 doc.line(rf"\begin{{questionset}}{{{span}}}\begin{{unit}}")
                 doc.line(
@@ -135,8 +137,9 @@ def answer_sheet(title: str, count: int) -> Document:
         )
         for n in range(start, start + 20):
             doc.line(
-                rf"\par\vskip7pt\makebox[16pt][l]{{\sffamily\bfseries {n}}}",
+                rf"\par\vskip9pt\makebox[25pt][l]{{\sffamily\bfseries {n}}}",
                 r"\hfill".join(rf"\bubble{{{letter}}}" for letter in "ABCD"),
+                r"\kern3pt",
             )
             if n % 5 == 0:
                 doc.line(r"\par\vskip6pt\hairline")
