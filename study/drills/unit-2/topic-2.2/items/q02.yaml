@@ -1,0 +1,72 @@
+schema_version: 1
+id: drill-2-2-q02
+exam: drill-2-2
+number: 2
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.2
+- 2.2.B.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: excerpt
+    title: Alderplait Gardens service report
+    body:
+    - type: paragraph
+      text: The power cable to seed-lab was damaged. Seed catalog searches stopped until technicians
+        restored power. Staff checked the server and found the same records and equipment as before.
+        No one else had viewed or copied the records.
+stem:
+- type: paragraph
+  text: Which form of compromise did Alderplait Gardens suffer when the server lost power?
+options:
+  A:
+  - type: paragraph
+    text: Unauthorized access to its data
+  B:
+  - type: paragraph
+    text: Disruption of its catalog service
+  C:
+  - type: paragraph
+    text: Unauthorized alteration of its data
+  D:
+  - type: paragraph
+    text: Theft of its physical equipment
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The investigation found no outside viewing or copying of records.
+  B: Visitors could not use the catalog while the server was without power.
+  C: The stored records were unchanged when service returned.
+  D: The server and the rest of the equipment were still present.
+misconception_tags:
+- access-assumed
+- availability-overlooked
+explanation:
+- type: paragraph
+  text: A catalog can fail its users even when the records are intact. People who needed a lookup
+    could not get one during the outage. That is a loss of availability. The staff found no disclosure
+    or alteration of records, and the equipment stayed in place.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: power-loss-outcome
+  evidence_kind: incident-finding
+  direction: forward
+scenario: study-seed-catalog-outage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

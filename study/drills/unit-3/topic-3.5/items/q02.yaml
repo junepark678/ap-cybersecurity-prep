@@ -1,0 +1,101 @@
+schema_version: 1
+id: drill-3-5-q02
+exam: drill-3-5
+number: 2
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.7
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Firewall observations from pine-edge
+    rows:
+    - n: 1
+      text: 'May 6 16:04:10 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.20 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 2
+      text: 'May 6 16:04:12 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.32 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 3
+      text: 'May 6 16:04:13 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.56 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 4
+      text: 'May 6 16:04:15 pine-edge kernel: [UFW ALLOW] IN=eth1 OUT= SRC=10.42.3.20 DST=10.42.4.8
+        PROTO=TCP PORT=8443'
+    - n: 5
+      text: 'May 6 16:04:19 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.32 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 6
+      text: 'May 6 16:04:20 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.44 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 7
+      text: 'May 6 16:04:23 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.32 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 8
+      text: 'May 6 16:04:25 pine-edge kernel: [UFW BLOCK] IN=eth1 OUT= SRC=10.42.3.56 DST=10.42.4.8
+        PROTO=TCP PORT=443'
+    - n: 9
+      text: 'May 6 16:04:26 pine-edge kernel: [UFW ALLOW] IN=eth1 OUT= SRC=10.42.3.20 DST=10.42.4.8
+        PROTO=TCP PORT=8443'
+    - n: 10
+      text: 'May 6 16:04:28 pine-edge kernel: [UFW ALLOW] IN=eth1 OUT= SRC=10.42.3.20 DST=10.42.4.8
+        PROTO=TCP PORT=8443'
+stem:
+- type: paragraph
+  text:
+  - 'Which source address appears in the most firewall entries marked '
+  - code: UFW BLOCK
+  - '?'
+options:
+  A:
+  - type: paragraph
+    text: 10.42.3.20
+  B:
+  - type: paragraph
+    text: 10.42.3.32
+  C:
+  - type: paragraph
+    text: 10.42.3.44
+  D:
+  - type: paragraph
+    text: 10.42.3.56
+key: B
+option_order: fixed
+judgment: false
+option_evidence:
+  A: Four rows name this source, but the firewall allowed three of them.
+  B: Rows 2, 5 and 7 each record a block from this address.
+  C: Row 6 records the single block from this source.
+  D: Rows 3 and 8 record two blocks, one fewer than the leading source.
+misconception_tags:
+- count-allowed-as-blocked
+- overlook-repeated-source
+explanation:
+- type: paragraph
+  text: First keep the rows marked UFW BLOCK. Then tally the SRC field. The address ending in 32 has
+    three blocks, the one ending in 56 has two, and the other two have one apiece. Counting every
+    row would put the address ending in 20 first because rows 4, 9 and 10 were allowed. Repeated blocks
+    warrant investigation, but they do not establish intent.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: calculate
+  concept: repeated-blocked-source
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: study-blocked-source-review
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.top-source
+bank: drill
+review_note: application
