@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
@@ -21,6 +21,8 @@ export interface FrameControls {
   /** B2.5: the More menu (UI-HEAD-10). */
   moreOpen: boolean;
   onMore: () => void;
+  /** The More button itself, so the menu can return focus to it (DEC-16, DEC-17). */
+  moreRef: Ref<HTMLButtonElement>;
   /** B1.5: the question navigator (UI-FOOT-03). */
   navigatorOpen: boolean;
   onNavigator: () => void;
@@ -83,7 +85,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           </span>
           <span class="ExamFrame__tool ExamFrame__tool--more">
             <PopoverAnchor>
-              <ToolButton icon="more" open={moreOpen} aria-haspopup="menu" onClick={controls.onMore}>{text.more}</ToolButton>
+              <ToolButton icon="more" open={moreOpen} aria-haspopup="menu" buttonRef={controls.moreRef} onClick={controls.onMore}>{text.more}</ToolButton>
               {moreMenu}
             </PopoverAnchor>
           </span>

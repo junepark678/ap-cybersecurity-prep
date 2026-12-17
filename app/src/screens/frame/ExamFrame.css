@@ -47,6 +47,10 @@
   .ExamFrame__tool > * { flex: none; }
   .ExamFrame__tool--annotate { right: var(--tool-annotate-axis); }
   .ExamFrame__tool--more { right: var(--tool-more-axis); }
+  /* UI-MORE-03: the More dropdown's right edge sits 30 px inside the window's right edge, measured from the tool's
+     axis column rather than from the button, whose width follows its label. */
+  .ExamFrame__tool--more > .PopoverAnchor { position: static; }
+  .ExamFrame__tool--more .Menu--end { right: calc(var(--menu-inset) - var(--tool-more-axis)); }
 
   /* ----------------------------------------------------------------------------------------------- content */
   .ExamFrame__content { position: relative; z-index: 1; min-width: 0; min-height: 0; overflow: auto; }

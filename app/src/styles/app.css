@@ -7,4 +7,10 @@
   .ExamList__item { background: var(--colour-page); border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); padding: 22px 24px; }
   .ExamList__item h2 { margin: 0; font-size: 1.25rem; font-weight: var(--weight-medium); }
   .ExamList__item p { margin: 8px 0 0; color: var(--colour-disabled-ink); }
+  /* The Resume stand-in (#86) until B3.2 builds home. */
+  .ResumeCard { margin: 0 0 24px; padding: 22px 24px; border: 2px solid var(--colour-accent); border-radius: var(--radius-popup); background: var(--colour-page); }
+  .ResumeCard h2 { margin: 0; font-size: 1.25rem; font-weight: var(--weight-medium); }
+  .ResumeCard p { margin: 8px 0 16px; }
+  /* The sitting's frame layer: it only carries `inert` while the unscheduled break covers it. */
+  .SittingFrame { display: contents; }
 }

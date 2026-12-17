@@ -1,0 +1,41 @@
+import { useEffect, useRef } from 'preact/hooks';
+import { Pill } from '../../components';
+import { t, text } from '../../text/catalogue';
+import { useDispatch, useEngineState } from '../../shell/hooks';
+
+/**
+ * Step two of the unscheduled break (UI-UBK-03 to UI-UBK-12, DEC-27): a full-screen dark view over the screen it was
+ * taken from. At the left, a thin white box names the section and shows its live clock, which keeps running
+ * (UI-UBK-09); at the right, a heading, two lines of guidance and Resume Testing, which returns to that same screen.
+ * If the section's time runs out here, the engine moves the flow on and this view goes with it (UI-UBK-10). An untimed
+ * section shows that it has no limit in place of digits. `formatClock` is the frame's DEC-22 format.
+ */
+export function UnscheduledBreak({ formatClock }: { formatClock: (seconds: number) => string }) {
+  const dispatch = useDispatch();
+  const view = useEngineState(state => {
+    const { phase, attempt } = state;
+    if (phase.kind !== 'unscheduledBreak' || !attempt) return null;
+    return { section: phase.section, seconds: attempt.sections[phase.section].remainingSeconds };
+  });
+  const resume = useRef<HTMLButtonElement>(null);
+  useEffect(() => { resume.current?.focus({ preventScroll: true }); }, []);
+  if (!view) return null;
+  const section = view.section === 'I' ? text.sectionI : text.sectionII;
+  const untimed = view.seconds === null;
+  return <div class="UnscheduledBreak" role="region" aria-label={text.breakRegion}>
+    <div class="UnscheduledBreak__box">
+      <p class="UnscheduledBreak__caption">{t(untimed ? 'breakCaptionUntimed' : 'breakCaption', { section })}</p>
+      <p class={untimed ? 'UnscheduledBreak__clock UnscheduledBreak__clock--untimed' : 'UnscheduledBreak__clock'} role="timer">
+        {view.seconds === null ? text.breakUntimed : formatClock(view.seconds)}
+      </p>
+    </div>
+    <div class="UnscheduledBreak__group">
+      <h1 class="UnscheduledBreak__heading">{text.breakHeading}</h1>
+      <ul class="UnscheduledBreak__list">
+        <li>{text.breakBulletDevice}</li>
+        <li>{untimed ? text.breakBulletUntimed : text.breakBulletTime}</li>
+      </ul>
+      <Pill variant="attention" size="resume" buttonRef={resume} onClick={() => { dispatch({ type: 'endUnscheduledBreak' }); }}>{text.breakResume}</Pill>
+    </div>
+  </div>;
+}

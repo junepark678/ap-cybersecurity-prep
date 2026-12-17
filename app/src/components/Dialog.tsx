@@ -27,6 +27,8 @@ export type DialogProps = {
   actions?: ComponentChildren;
   /** Drawn in place without trapping focus or dimming the window: the gallery's static samples. */
   inline?: boolean;
+  /** An extra class on the dialog layer, for a screen's own variant (the scrollable views of DEC-17). */
+  class?: string;
   children?: ComponentChildren;
 };
 
@@ -37,7 +39,7 @@ export type DialogProps = {
  * close control call `onClose`. When the dialog closes, focus returns to the element that had it when it opened.
  * The panel is 900 px wide (UI-DLG-02), at least 251 px tall (UI-DLG-03), its top 38% down the window (UI-DLG-04).
  */
-export function Dialog({ title, closeLabel, onClose, icon, actions, inline = false, children }: DialogProps) {
+export function Dialog({ title, closeLabel, onClose, icon, actions, inline = false, class: extra, children }: DialogProps) {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const close = useRef(onClose);
@@ -68,7 +70,7 @@ export function Dialog({ title, closeLabel, onClose, icon, actions, inline = fal
       if (opener?.isConnected) opener.focus();
     };
   }, [inline]);
-  return <div class={classes('Dialog', inline && 'Dialog--inline')}>
+  return <div class={classes('Dialog', inline && 'Dialog--inline', extra)}>
     <Scrim variant="dialog" contained={inline} />
     <div ref={panel} class="Dialog__panel" role="dialog" aria-modal={inline ? undefined : 'true'} aria-labelledby={titleId} tabIndex={-1}>
       <div class="Dialog__titleRow">

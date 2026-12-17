@@ -1,0 +1,186 @@
+import type { ComponentChildren, RefObject } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { Checkbox, Dialog, Menu, Pill, type MenuItem } from '../../components';
+import { text } from '../../text/catalogue';
+import { useDispatch, useEngineState } from '../../shell/hooks';
+import { SHORTCUTS, platformOf } from './keymap';
+import { FONT_NOTICES, PACKAGE_NOTICES } from './licences';
+import { screenOf } from './phase';
+import './More.css';
+
+/** The views the More rows open (UI-MORE-02): Help, Shortcuts and Assistive Technology, then two confirmations. */
+export type MoreView = 'help' | 'shortcuts' | 'assistive' | 'unscheduledBreak' | 'exit';
+
+export interface MoreTools {
+  /** Whether the dropdown is open; the frame draws the More button's underline from it (UI-MORE-01, UI-MORE-03). */
+  open: boolean;
+  view: MoreView | null;
+  /** The More button's handler: opens the menu, or closes it when it is open. */
+  toggle(): void;
+  /** Closes the menu and any view without acting, for the shell to call when another panel opens (DEC-14). */
+  close(): void;
+  /** The More button, which every dismissal returns focus to (DEC-16, DEC-17, DEC-27, DEC-28). */
+  moreRef: RefObject<HTMLButtonElement | null>;
+  /** The frame's More menu slot. */
+  menu: ComponentChildren;
+  /** The frame's overlay slot: the open view or confirmation. */
+  overlay: ComponentChildren;
+}
+
+/**
+ * Everything behind the header's More control (#86). The dropdown opens under the button (UI-MORE-03), its five rows
+ * (UI-MORE-02, DEC-16) take Up, Down, Home and End, and Escape, Tab, focus leaving it or a press outside it closes it.
+ * Help, Shortcuts and Assistive Technology open scrollable views (DEC-17); Unscheduled Break and Exit the Exam open
+ * confirmations whose confirm button waits for a fresh acknowledgment (DEC-27, DEC-28) and then send the command to
+ * the engine. A change of screen, such as a deadline passing, closes the menu and every view (DEC-24, "expiry wins").
+ * `onOpen` lets the shell close Directions, the navigator or the annotation sheet first (DEC-14).
+ */
+export function useMoreTools({ onOpen }: { onOpen?: () => void } = {}): MoreTools {
+  const dispatch = useDispatch();
+  const { screen, untimed, lineReader } = useEngineState(state => ({
+    screen: screenOf(state.phase),
+    untimed: state.attempt?.options.timing === 'untimed',
+    lineReader: state.attempt?.prefs.lineReader ?? false,
+  }));
+  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<MoreView | null>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const menuRoot = useRef<HTMLDivElement>(null);
+  const focusMore = () => moreRef.current?.focus({ preventScroll: true });
+
+  // Expiry and confirmed moves change the screen: whatever was open closes. Coming back from the break restores the
+  // screen beneath with focus on More, where the break was started (DEC-27).
+  const seen = useRef(screen);
+  useEffect(() => {
+    if (seen.current === screen) return;
+    const from = seen.current;
+    seen.current = screen;
+    setOpen(false);
+    setView(null);
+    if (from.startsWith('unscheduledBreak:') && /^(question|review):/.test(screen)) focusMore();
+  }, [screen]);
+
+  // A press anywhere outside the menu and its button closes it, and so does focus landing anywhere else; the press
+  // itself goes on to its target.
+  useEffect(() => {
+    if (!open) return undefined;
+    const outside = (event: Event) => {
+      const target = event.target as Node | null;
+      if (target && (menuRoot.current?.contains(target) || moreRef.current?.contains(target))) return;
+      setOpen(false);
+    };
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('focusin', outside, true);
+    return () => {
+      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('focusin', outside, true);
+    };
+  }, [open]);
+
+  const dismissMenu = () => { setOpen(false); focusMore(); };
+  // Focus goes to More before the view opens, so the dialog takes More as the control to return to (DEC-17).
+  const choose = (next: MoreView) => () => { focusMore(); setOpen(false); setView(next); };
+  const closeView = () => setView(null);
+
+  const rows: MenuItem[] = [
+    { id: 'help', icon: 'help', label: text.moreHelp, onSelect: choose('help') },
+    { id: 'shortcuts', icon: 'keyboard', label: text.moreShortcuts, onSelect: choose('shortcuts') },
+    { id: 'assistive', icon: 'accessibility', label: text.moreAssistive, onSelect: choose('assistive') },
+    { id: 'unscheduled-break', icon: 'break', label: text.moreUnscheduledBreak, onSelect: choose('unscheduledBreak') },
+    { id: 'exit', icon: 'exit', label: text.moreExit, onSelect: choose('exit') },
+  ];
+  const menu = open ? <div ref={menuRoot} class="MoreMenu">
+    <Menu items={rows} label={text.moreMenu} onDismiss={dismissMenu} autoFocus />
+  </div> : null;
+
+  let overlay: ComponentChildren = null;
+  if (view === 'help') overlay = <Dialog class="MoreView" title={text.helpTitle} closeLabel={text.close} onClose={closeView}><HelpBody /></Dialog>;
+  else if (view === 'shortcuts') overlay = <Dialog class="MoreView" title={text.shortcutsTitle} closeLabel={text.close} onClose={closeView}><ShortcutsBody /></Dialog>;
+  else if (view === 'assistive') overlay = <Dialog class="MoreView" title={text.assistiveTitle} closeLabel={text.close} onClose={closeView}>
+    <AssistiveBody lineReader={lineReader} onLineReader={value => { dispatch({ type: 'setPref', key: 'lineReader', value }); }} />
+  </Dialog>;
+  else if (view === 'unscheduledBreak') overlay = <Confirm variant="break" title={untimed ? text.ubkTitleUntimed : text.ubkTitle}
+    acknowledge={untimed ? text.ubkAcknowledgeUntimed : text.ubkAcknowledge} confirmLabel={text.ubkConfirm}
+    after={<p>{text.ubkDevice}</p>} onCancel={closeView}
+    onConfirm={() => { setView(null); dispatch({ type: 'startUnscheduledBreak', confirmed: true }); }} />;
+  else if (view === 'exit') overlay = <Confirm variant="exit" title={text.exitTitle}
+    acknowledge={untimed ? text.exitAcknowledgeUntimed : text.exitAcknowledge} confirmLabel={text.moreExit}
+    before={<><p>{text.exitResume}</p><p>{untimed ? text.exitClockUntimed : text.exitClock}</p></>} onCancel={closeView}
+    onConfirm={() => { setView(null); dispatch({ type: 'exitToHome', confirmed: true }); }} />;
+
+  return {
+    open, view, moreRef, menu, overlay,
+    toggle: () => { if (!open) { onOpen?.(); setView(null); } setOpen(!open); },
+    close: () => { setOpen(false); setView(null); },
+  };
+}
+
+/**
+ * A confirmation in the dialog pattern (UI-DLG-01, UI-DLG-06): Cancel on the left, the confirm pill on the right,
+ * disabled until the acknowledgment is ticked. Each opening starts unticked. The unscheduled-break variant puts the
+ * checkbox before its body line (UI-UBK-02); ours otherwise follow the move-on order, body then checkbox (UI-DLG-08).
+ */
+function Confirm({ variant, title, acknowledge, confirmLabel, before, after, onCancel, onConfirm }: {
+  variant: 'break' | 'exit'; title: string; acknowledge: string; confirmLabel: string;
+  before?: ComponentChildren; after?: ComponentChildren; onCancel: () => void; onConfirm: () => void;
+}) {
+  const [checked, setChecked] = useState(false);
+  return <Dialog class={`MoreConfirm MoreConfirm--${variant}`} title={title} closeLabel={text.close} onClose={onCancel}
+    actions={<>
+      <Pill variant="secondary" size="nav" onClick={onCancel}>{text.cancel}</Pill>
+      <Pill variant="primary" size="nav" disabled={!checked} onClick={onConfirm}>{confirmLabel}</Pill>
+    </>}>
+    {before}
+    <Checkbox checked={checked} onChange={setChecked}>{acknowledge}</Checkbox>
+    {after}
+  </Dialog>;
+}
+
+const HELP_SECTIONS = [
+  ['helpMovingHeading', 'helpMovingBody'],
+  ['helpClockHeading', 'helpClockBody'],
+  ['helpToolsHeading', 'helpToolsBody'],
+  ['helpLeavingHeading', 'helpLeavingBody'],
+] as const;
+
+/** Our own short guide to the tools (UI-MORE-06), then the licence notices (ADR 0002 section 13). */
+function HelpBody() {
+  return <div class="MoreHelp">
+    <p>{text.helpIntro}</p>
+    {HELP_SECTIONS.map(([heading, body]) => <section key={heading}>
+      <h3>{text[heading]}</h3>
+      <p>{text[body]}</p>
+    </section>)}
+    <section class="MoreHelp__licences">
+      <h3>{text.helpLicencesHeading}</h3>
+      <p>{text.helpLicencesBody}</p>
+      <ul>{[...Object.values(PACKAGE_NOTICES), ...Object.values(FONT_NOTICES)].map(key => <li key={key}>{text[key]}</li>)}</ul>
+    </section>
+  </div>;
+}
+
+/** The keymap for the system in use, each action with its primary chord and its Control + comma fallback (DEC-64). */
+function ShortcutsBody() {
+  const column = platformOf(typeof navigator === 'undefined' ? '' : navigator.platform || navigator.userAgent);
+  return <div class="MoreShortcuts">
+    <p>{text.shortcutsIntro}</p>
+    <table>
+      <thead><tr><th>{text.shortcutsAction}</th><th>{text.shortcutsKeys}</th><th>{text.shortcutsFallback}</th></tr></thead>
+      <tbody>{SHORTCUTS.map(row => <tr key={row.id} data-requirement={row.id}>
+        <th>{text[row.action]}</th>
+        <td><kbd>{row[column]}</kbd></td>
+        <td>{row.fallback === null ? text.shortcutsNoFallback : <kbd>{row.fallback}</kbd>}</td>
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
+/** DEC-16: the accommodations sentence, the Line Reader switch (drawn by the line reader's own issue) and zoom keys. */
+function AssistiveBody({ lineReader, onLineReader }: { lineReader: boolean; onLineReader: (on: boolean) => void }) {
+  return <div class="MoreAssistive">
+    <p>{text.assistiveUnavailable}</p>
+    <Checkbox checked={lineReader} onChange={onLineReader}>{text.assistiveLineReader}</Checkbox>
+    <p class="MoreAssistive__hint">{text.assistiveLineReaderHint}</p>
+    <p>{text.assistiveZoom}</p>
+  </div>;
+}
