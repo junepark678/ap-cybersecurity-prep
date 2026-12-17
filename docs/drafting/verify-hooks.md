@@ -148,6 +148,27 @@ reads one titled paragraph independently of the other excerpts.
   and last digit checks to the other. Use letters and digits in the choices. A whole
   number beyond the page limit still has the required type.
 
+### Network monitoring and segmentation
+
+Use the [synthetic examples](../../tests/test_verify_network.py) for the wording,
+captions and option formats. Print the stem and each option in one paragraph.
+Each log uses one collector, one day, consecutive row numbers from 1 and
+nondecreasing timestamps. Use whole numbers without leading zeros.
+
+| Hook | Printed evidence | Decision |
+|---|---|---|
+| `logs.case-queue` | Two successive batches with record totals, normal and malicious pattern counts and case updates | Compare changes in malicious labels and new cases separately. Subtract updates from malicious labels within each batch before comparing cases. |
+| `logs.switch-surge` | Frame totals and distinct sources on two ports a minute apart, followed by new and approved table counts per port | Match the increase in sources and the unapproved entries on the same port. Earlier devices can go quiet, so the increase can be smaller than the new entry count. |
+| `logs.alert-response` | NIDS and NIPS alerts, a source block and the precise delay in seconds | Find the unique alert at that delay before the block of the same source. Either sensor may report it. The NIPS enforces the block. |
+| `figures.screened-paths` | One diagram and four segment names. Give three Yes/No values per segment in the alternative text | Require access from the internet and the private network and deny connections initiated back into the private network. |
+| `outages.subnet-services` | A stem giving the subnets of the servers used to create and reprint labels, plus an outage on the checkout subnet | Check each service separately. A permitted request still needs a reachable server. |
+
+For the switch, both ports gain sources and learn approved addresses. Give
+one port an unexplained burst. The hook checks the counts. A human checks
+whether the scale and timing plausibly suggest flooding. For the figure,
+compare the rendered paths with the alternative text in the order above.
+The hook reads the alternative text and cannot detect an SVG mismatch.
+
 ### Shared file, camera and wireless exhibits
 
 Use the [synthetic questions and exhibits](../../tests/test_verify_set3.py) as wording templates. Each recipe expects one paragraph per stem and per choice. The examples vary the names, prices, numbers, order and correct responses independently of the exam records.

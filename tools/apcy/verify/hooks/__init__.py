@@ -17,6 +17,7 @@ from apcy.verify.hooks import (  # noqa: F401
     host_policy,
     keys,
     logs,
+    network,
     outages,
     permissions,
     policy,

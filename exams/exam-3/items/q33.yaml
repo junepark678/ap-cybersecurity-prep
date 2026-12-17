@@ -14,45 +14,44 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Thorncap Costume Hire moved its checkout tablets and wardrobe displays into separate,
-      isolated subnets. A compromised tablet floods the checkout subnet with local traffic.
-      What effect does the separation have during this incident?
+      Thorncap Costume Hire has separate checkout and wardrobe subnets.
+      Only label requests and replies can cross between them.
+      A desk on the wardrobe subnet uses a server on the checkout subnet to create labels
+      and a server on the wardrobe subnet to reprint saved labels.
+      A compromised till floods the checkout subnet with unrelated traffic, cutting off devices there.
+      What can the wardrobe desk do during the flood?
 options:
   A:
     - type: paragraph
-      text: >-
-        It restores normal checkout traffic as the displays take on the excess load.
+      text: "It can create labels and reprint saved labels."
   B:
     - type: paragraph
-      text: >-
-        It protects the other tablets by confining the traffic to the compromised device.
+      text: "It can create labels but cannot reprint saved labels."
   C:
     - type: paragraph
-      text: "It slows both groups because the two subnets share the local traffic."
+      text: "It can neither create labels nor reprint saved labels."
   D:
     - type: paragraph
-      text: "It protects the displays while other checkout tablets can still slow down."
+      text: "It can reprint saved labels but cannot create labels."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The isolated display subnet cannot take overflow traffic from checkout."
-  B: >-
-    The boundary surrounds the entire checkout group, including the other tablets.
-  C: "The scenario states that the subnets are isolated."
-  D: >-
-    The attack fills the checkout subnet, and its traffic stays out of the display subnet.
-misconception_tags: ["segmentation-as-load-sharing", "isolation-per-device", "shared-local-traffic"]
+  A: "Permission to request a label cannot restore access to the server cut off by the flood."
+  B: "Creating labels depends on checkout. Reprinting uses the separate wardrobe server."
+  C: "The flood cannot cross into wardrobe, where the desk and the saved labels remain available."
+  D: "The wardrobe desk can still reach its local server. It cannot get a new label from checkout."
+misconception_tags: ["permission-as-availability", "reversed-service-dependency", "exception-passes-flood"]
 explanation:
   - type: paragraph
     text: >-
-      Isolation keeps the excess traffic inside the checkout subnet. Other tablets share that
-      subnet, so they may still slow down. The displays neither receive the excess traffic nor
-      absorb it to speed up checkout. Separating the groups does not isolate each tablet from
-      its peers.
+      The network permits label requests, but the checkout server cannot answer them
+      during the flood. That stops the desk from creating labels. The exception for
+      label requests does not carry the flood into wardrobe. The desk can still use
+      the wardrobe server to reprint saved labels.
 difficulty: medium
-est_seconds: 52
+est_seconds: 61
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -63,6 +62,6 @@ fingerprint:
 scenario: thorncap-local-outage
 artifacts: []
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: outages.subnet-services
 bank: exam
