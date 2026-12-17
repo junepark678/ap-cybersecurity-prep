@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-3-q59
+exam: exam-3
+number: 59
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.1]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Thorncap Costume Hire wants a saved design to stay unreadable to someone who copies the disk. How does AES protect the file?"
+options:
+  A:
+    - type: paragraph
+      text: "It encrypts the file with a symmetric key."
+  B:
+    - type: paragraph
+      text: "It compares the file with a trusted digest."
+  C:
+    - type: paragraph
+      text: "It limits which users can change the file."
+  D:
+    - type: paragraph
+      text: "It records attempts to open the saved file."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "AES is a symmetric encryption algorithm for data such as a disk file."
+  B: "Comparing digests helps identify changes rather than hiding content."
+  C: "Editing permissions restrict changes but leave the design readable."
+  D: "A record of opens describes activity without concealing the design."
+misconception_tags:
+  - digest-as-encryption
+  - editing-limit-as-secrecy
+  - logging-as-encryption
+explanation:
+  - type: paragraph
+    text: "AES uses symmetric encryption to protect the saved design. A person who copies the encrypted file still needs the key to read it. A digest comparison can reveal a change, an editing restriction can limit changes, and a log can record access. Those actions leave the copied contents readable."
+difficulty: easy
+est_seconds: 41
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: stored-file-aes
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: costume-archive-protection
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

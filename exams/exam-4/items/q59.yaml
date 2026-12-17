@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-4-q59
+exam: exam-4
+number: 59
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.4]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        OpenSSL audit     Password labels replace secret values
+        Seal   enc -aes-128-cbc -e -in bearings.csv -k [P1] -out contours.bin
+        Test 1 enc -aes-128-cbc -d -in contours.bin -k [P2] -out bearings.csv
+        Test 2 enc -aes-128-cbc -d -in contours.bin -k [P1] -out bearings.csv
+stem:
+  - type: paragraph
+    text: "Each test starts with a fresh copy of the sealed file. Different labels represent different passwords. Which note correctly records whether the tests met the password requirement for recovery?"
+options:
+  A:
+    - type: paragraph
+      text: "Both tests qualify because they use the original cipher."
+  B:
+    - type: paragraph
+      text: "Test 1 qualifies because recovery calls for a new password."
+  C:
+    - type: paragraph
+      text: "Test 2 qualifies because it uses the original password."
+  D:
+    - type: paragraph
+      text: "Neither qualifies because the tests use different passwords."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The cipher matches in both tests, but Test 1 uses P2 instead of P1."
+  B: "Changing to P2 breaks the link to the original operation."
+  C: "The sealing operation and Test 2 both refer to P1."
+  D: "Each test is compared with the sealing operation independently."
+misconception_tags:
+  - matching-cipher-suffices
+  - change-password-for-recovery
+  - compare-tests-to-each-other
+explanation:
+  - type: paragraph
+    text: "Look at the password label after -k in the sealing operation. It is P1. Test 2 uses P1 again, as recovery requires. Test 1 uses P2, so matching the cipher alone is insufficient. The tests need not match each other because each starts from the same sealed file."
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: password-consistency-across-file-operations
+  evidence_kind: command-output
+  direction: forward
+scenario: contour-recovery-test
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

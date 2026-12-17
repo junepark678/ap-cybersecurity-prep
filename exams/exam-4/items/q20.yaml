@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-4-q20
+exam: exam-4
+number: 20
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.A
+ek: [5.2.A.4]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Spindlevale Camping keeps a register of visitors’ names, dates of birth and home addresses. The register contains no billing or medical details. Which category describes the collected fields?"
+options:
+  A:
+    - type: paragraph
+      text: "Equipment identifiers"
+  B:
+    - type: paragraph
+      text: "Payment card information"
+  C:
+    - type: paragraph
+      text: "Personally identifiable information"
+  D:
+    - type: paragraph
+      text: "Protected health information"
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The listed fields describe people and omit equipment details."
+  B: "The register has no payment details."
+  C: "Names, birth dates and addresses can identify individual visitors."
+  D: "The register describes no medical care or condition."
+misconception_tags:
+  - people-as-devices
+  - address-as-card-record
+  - birth-date-as-health-record
+explanation:
+  - type: paragraph
+    text: "These fields can identify individual visitors, so they are personally identifiable information. The register contains no equipment numbers. An address alone does not make this a payment card record, and a birth date alone does not make it a health record."
+difficulty: easy
+est_seconds: 39
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: sensitive-record-class
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: camp-registration-category
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
