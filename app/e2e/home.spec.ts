@@ -346,9 +346,10 @@ test('export, delete and import bring back a finished attempt and its results', 
   // Results loads the answers only now, rebuilds from the restored judgments, and releases them on leaving.
   expect(requested.filter(url => url.includes('.answers.js'))).toEqual([]);
   await row.getByRole('button', { name: text.results }).click();
-  await expect(page.locator('.Interim[data-phase="results"]')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: text.resultsTitle })).toBeFocused();
+  await expect(page.locator('[data-figure="frq-scored"]').first()).toHaveText(/^2\/\d+ criteria scored$/);
   expect(requested.filter(url => url.includes('.answers.js'))).toHaveLength(1);
-  await button(page, text.interimHome).click();
+  await button(page, text.resultsHome).click();
   await expect(row.getByRole('button', { name: text.results })).toBeFocused();
   expect(await page.evaluate(() => Object.keys((window as unknown as { APCY_DATA: object }).APCY_DATA).filter(key => key.endsWith('/answers')))).toEqual([]);
   expect((await storedAttempts(page)).kept).toEqual(original);
