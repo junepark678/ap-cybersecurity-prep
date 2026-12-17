@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-4-q51
+exam: exam-4
+number: 51
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Spindlevale Camping's physical risk register rates its trailhead office as high risk. Which finding from the site survey best justifies recording that rating?
+options:
+  A:
+  - type: paragraph
+    text: The office laptop runs an outdated system, but it sits in a staff room behind a keypad lock.
+  B:
+  - type: paragraph
+    text: The main campground gate stays open at night, but two managers hold the office's door keys.
+  C:
+  - type: paragraph
+    text: A kiosk in the open office lobby is free to use, but it shows trail maps and stores no guest data.
+  D:
+  - type: paragraph
+    text: Guest payment forms sit on an open shelf in a room campers can enter with no staff present.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C shows a space with uncontrolled entry, but the kiosk holds nothing sensitive; a high rating needs sensitive assets in that uncontrolled space, which D supplies.
+option_evidence:
+  A: The laptop has a weakness, but entry to its room is restricted by a keypad lock.
+  B: The gate is open, but the office itself is locked and two managers control its keys.
+  C: Entry to the lobby is uncontrolled, but the kiosk stores no guest data, so nothing sensitive is exposed there.
+  D: Sensitive guest payment forms sit in a room that campers can walk into with no staff present, so entry to sensitive assets is not controlled.
+misconception_tags:
+- any-weakness-justifies-high
+- perimeter-gap-equals-high
+- uncontrolled-space-alone-equals-high
+explanation:
+- type: paragraph
+  text: Physical risk is high when sensitive systems or information sit in a space where entry is not restricted or controlled enough. A finding that justifies a high rating has to show both parts.
+- type: paragraph
+  text: D does. Guest payment forms are sensitive, and they lie on an open shelf in a room campers can enter with no staff present. That is the evidence the high rating needs.
+- type: paragraph
+  text: A names a weakness, but the laptop sits behind a keypad lock. B describes an open gate, but the office keeps a locked door with two keyholders. C shows uncontrolled entry, but to a kiosk that holds nothing sensitive.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: uncontrolled-entry-rating
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: spindlevale-trailhead-office
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Starts with the high rating and asks for the evidence that entry controls fail to restrict access to sensitive assets (cross-form reservation for 2.2.C). Each distractor supplies one half of the high condition at most.'

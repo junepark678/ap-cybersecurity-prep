@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q02
+exam: exam-5
+number: 2
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.A
+ek:
+- 2.4.A.4
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At Goldfinch Bay Bakery, a baker working by the bakery loading door spots a stranger with no visitor pass heading toward the flour store and phones the security office. Which detection method found this intruder?
+options:
+  A:
+  - type: paragraph
+    text: Camera monitoring
+  B:
+  - type: paragraph
+    text: Employee observation
+  C:
+  - type: paragraph
+    text: Motion sensing
+  D:
+  - type: paragraph
+    text: Security guard patrol
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: No camera is mentioned; the baker saw the stranger directly.
+  B: A baker who works in the space noticed the stranger and alerted security, which is detection by an employee.
+  C: No sensor raised an alert; the warning came from the baker's phone call.
+  D: The person who spotted the stranger is a baker, not a security guard.
+misconception_tags:
+- any-detection-is-a-guard
+- assume-camera-involvement
+- assume-sensor-involvement
+explanation:
+- type: paragraph
+  text: The four ways to notice a physical intrusion are cameras, guards, motion sensors and the employees who work in a space. Staff are often the first to see an intruder, and they can alert security.
+- type: paragraph
+  text: Here a baker, an employee working at the loading door, saw a stranger without a pass and called the security office. That is employee observation (B).
+- type: paragraph
+  text: No camera (A) or motion sensor (C) raised the alarm, and the person who noticed the stranger was a baker, not a guard (D).
+difficulty: easy
+est_seconds: 35
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: personnel-reporting
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: goldfinch-loading-door-stranger
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Alphabetical options (camera, employee, motion, security) put the key at B.'

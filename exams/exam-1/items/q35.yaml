@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-1-q35
+exam: exam-1
+number: 35
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.3
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Badge door log for the commuter dispatch office at Elmloop Transit. The open value is how many seconds the door stayed open after each event.
+    rows:
+    - n: 1
+      text: 'Mar 10 07:58:12 rail-gate doorctl[311]: granted user=ipike door=dispatch open=4s'
+    - n: 2
+      text: 'Mar 10 08:03:40 rail-gate doorctl[311]: granted user=famari door=dispatch open=5s'
+    - n: 3
+      text: 'Mar 10 08:03:51 rail-gate doorctl[311]: granted user=hdaro door=dispatch open=4s'
+    - n: 4
+      text: 'Mar 10 08:11:07 rail-gate doorctl[311]: denied user=alind door=dispatch open=0s'
+    - n: 5
+      text: 'Mar 10 08:11:30 rail-gate doorctl[311]: granted user=alind door=dispatch open=5s'
+    - n: 6
+      text: 'Mar 10 08:24:18 rail-gate doorctl[311]: granted user=jmelin door=dispatch open=21s'
+    - n: 7
+      text: 'Mar 10 08:31:02 rail-gate doorctl[311]: granted user=dtoma door=dispatch open=6s'
+stem:
+- type: paragraph
+  text: On this door, a badge unlock normally leaves the door open for 3 to 6 seconds. Which entry should the security team flag as a possible case of a second person passing through on a single badge unlock?
+options:
+  A:
+  - type: paragraph
+    text: The 08:03 unlocks by famari and hdaro
+  B:
+  - type: paragraph
+    text: The 08:11 denial and retry by alind
+  C:
+  - type: paragraph
+    text: The 08:24 unlock by jmelin
+  D:
+  - type: paragraph
+    text: The 08:31 unlock by dtoma
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Rows 2 and 3 are two separate badge grants, each with a normal open time of 5 and 4 seconds, so each person badged in.
+  B: Row 4 is a refused badge with the door kept shut (0 seconds), and row 5 is a normal 5-second grant; no one passed on another's unlock.
+  C: Row 6 shows the door open for 21 seconds after one unlock, far beyond the stated 3 to 6 seconds.
+  D: Row 7 shows 6 seconds, which is the top of the normal range, not beyond it.
+misconception_tags:
+- close-timing-equals-following
+- denied-badge-equals-intrusion
+- upper-normal-equals-abnormal
+explanation:
+- type: paragraph
+  text: When a badge unlocks a door and a sensor records how long it stays open, a much longer open time than usual can mean a second person came through on the same unlock, by tailgating or piggybacking. The normal range here is 3 to 6 seconds.
+- type: paragraph
+  text: Row 6 (C) stands out. jmelin's unlock left the door open for 21 seconds, more than three times the usual maximum, so it is the entry to flag.
+- type: paragraph
+  text: The 08:03 entries (A) are two people each using their own badge with normal open times. The 08:11 denial (B) kept the door closed, and the retry that followed was normal. The 08:31 unlock (D) lasted 6 seconds, which is still within the normal range.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: abnormal-door-dwell
+  evidence_kind: log-line
+  direction: forward
+scenario: elmloop-dispatch-door-log
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Log rows follow the system_log line shape with registered exam-1 host and usernames; no recipe reads open durations, so the key was checked by hand (21s is the one value above 6s).'

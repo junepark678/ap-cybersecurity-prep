@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-2-q37
+exam: exam-2
+number: 37
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.B
+ek:
+- 2.4.B.2
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q37-station-motion-sensors.svg
+    alt: Floor plan of Oatspire Radio. A main hallway runs across the middle from the entrance on the left. Studio A, Studio B and the local broadcast booth open onto the hallway from above; the staff kitchen, an office and the transmitter equipment room open onto it from below. Motion sensor M1 is in the middle of the main hallway. Motion sensor M2 is inside the transmitter equipment room. Notes say about 40 people pass through the main hallway each hour from 06:00 to 23:00, and the transmitter equipment room is entered about once a week for maintenance.
+    caption: Oatspire Radio floor plan with motion sensors M1 and M2.
+stem:
+- type: paragraph
+  text: Oatspire Radio is reviewing the two motion sensors marked on its floor plan. Which statement best evaluates the placement of sensor M1?
+options:
+  A:
+  - type: paragraph
+    text: M1 fires on routine hallway traffic, so its many false alarms lead guards to dismiss alerts.
+  B:
+  - type: paragraph
+    text: M1 catches more intruders than M2 would, because more people pass through the hallway.
+  C:
+  - type: paragraph
+    text: M1 sits on an entry route, where cameras usually go, so it is the better placed of the two sensors.
+  D:
+  - type: paragraph
+    text: M1 is better placed than M2, because a room entered once a week needs no motion sensor.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: Entry and exit routes are common sites for cameras, but a motion sensor in a hallway that about 40 people use each hour fires constantly; C borrows camera guidance that does not fit a motion sensor.
+option_evidence:
+  A: The plan notes about 40 people an hour in the hallway from 06:00 to 23:00, so M1 fires often on normal movement and its alerts stop being taken seriously.
+  B: Frequent triggers from staff are false alarms, not detections, and they bury any real alert.
+  C: The hallway is a busy route, and a motion sensor there triggers on normal traffic; camera placement advice does not carry over.
+  D: The transmitter room, entered about once a week, is where movement is unexpected, which makes it a good motion sensor site.
+misconception_tags:
+- more-traffic-more-detection
+- camera-rules-apply-to-sensors
+- rarely-used-rooms-need-no-sensor
+explanation:
+- type: paragraph
+  text: A motion sensor tells security that something is moving where it should not be. In a busy area it triggers again and again on ordinary movement, and those false alarms teach staff to ignore its alerts, including real ones. Better sites are places where movement is not expected.
+- type: paragraph
+  text: M1 sits in a hallway that about 40 people use every hour for most of the day, so A correctly describes the effect of its placement. M2, in a room entered about once a week, is the kind of site where a motion alert means something.
+- type: paragraph
+  text: B counts routine staff movement as detection. C applies a rule for cameras, which are often placed at entry routes, to a motion sensor. D reverses the guidance, because a rarely entered room is where a motion sensor is most useful.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: hallway-nuisance-alarms
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: oatspire-motion-sensor-review
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Traffic figures on the plan decide the consequence of M1 placement. Q06 in this form uses camera checks of motion alerts; this item does not mention camera checks, and Q06 does not discuss placement.'

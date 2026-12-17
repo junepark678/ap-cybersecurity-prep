@@ -1,0 +1,83 @@
+schema_version: 1
+id: exam-2-q06
+exam: exam-2
+number: 6
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Motion alerts, camera checks and door events for the cold storage annex at Reedmarsh Storage.
+    rows:
+    - n: 1
+      text: 'Nov 18 21:05:44 reed-store motiond[402]: MOTION zone=annex-aisle'
+    - n: 2
+      text: 'Nov 18 21:06:02 reed-store camcheck[415]: cam=annex-2 staff member in uniform with visible badge pushing a cleaning cart'
+    - n: 3
+      text: 'Nov 18 21:48:10 reed-store doorctl[388]: exit user=koren door=annex'
+    - n: 4
+      text: 'Nov 19 02:14:31 reed-store motiond[402]: MOTION zone=annex-rear'
+    - n: 5
+      text: 'Nov 19 02:14:50 reed-store camcheck[415]: cam=annex-4 person with covered face climbing in under the raised loading shutter'
+    - n: 6
+      text: 'Nov 19 02:16:05 reed-store motiond[402]: MOTION zone=annex-rear'
+stem:
+- type: paragraph
+  text: Reedmarsh Storage pairs each motion sensor in its cold storage annex with a camera, and a guard checks the camera view whenever a sensor fires. Cleaning staff work in the annex until 22:00, and no one is scheduled there after that. Which conclusion do the records support?
+options:
+  A:
+  - type: paragraph
+    text: Both alerts show unauthorized entry, since motion was detected in each zone.
+  B:
+  - type: paragraph
+    text: Neither alert shows unauthorized entry, since no badge was denied at the annex door.
+  C:
+  - type: paragraph
+    text: The 02:14 alert shows unauthorized entry; the 21:05 alert shows cleaning.
+  D:
+  - type: paragraph
+    text: Neither alert can be judged, since a motion sensor cannot tell who is moving.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 2 shows the 21:05 motion was a badged staff member cleaning during scheduled hours, so motion alone did not mean an intrusion.
+  B: Row 5 shows a person with a covered face climbing in under the loading shutter at 02:14, an entry that never passes the badge door.
+  C: Row 2 matches the 21:05 alert to scheduled cleaning, and row 5 matches the 02:14 alert to a person entering through the shutter after 22:00.
+  D: Each alert was paired with a camera check (rows 2 and 5) that shows who was moving, so both can be judged.
+misconception_tags:
+- motion-alert-equals-breach
+- no-denied-badge-means-no-breach
+- motion-alert-cannot-be-checked
+explanation:
+- type: paragraph
+  text: A motion sensor reports only that something moved. Pairing it with a camera lets the guard look at the space when the alert fires and decide whether the movement is a real breach.
+- type: paragraph
+  text: At 21:05 the camera shows a uniformed staff member with a badge pushing a cleaning cart, during the hours cleaners are scheduled. At 02:14, after everyone has left, the camera shows a person with a covered face climbing in under the loading shutter. So C is correct.
+- type: paragraph
+  text: A treats every alert as a breach, but the 21:05 camera check explains that movement. B relies on the badge door, but the intruder came in through the shutter and never used a badge. D ignores the camera checks, which show who was moving each time.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: motion-alert-corroboration
+  evidence_kind: alert-detail
+  direction: forward
+scenario: reedmarsh-annex-motion-check
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The camera observation printed with each motion alert decides whether entry was unauthorized (cross-form reservation for 2.4.C). Kept clear of Q37 (sensor placement and false alarms).'

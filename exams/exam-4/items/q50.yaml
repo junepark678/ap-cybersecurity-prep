@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-4-q50
+exam: exam-4
+number: 50
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.A
+ek:
+- 2.4.A.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q50-warehouse-cameras.svg
+    alt: Plan of the atlas warehouse with atlas racks, an office, a loading bay with a bay door, and a front gate onto the street. Four cameras are marked with their fields of view. C1 and C2 both view the loading bay. C3 views the office. C4 is at the front gate and is aimed at the street. A settings list says C1 has live view and recording, C2 has live view but is not recorded, C3 has live view and recording, and C4 has live view and recording.
+    caption: Marblebrook Maps atlas warehouse, camera positions and settings.
+stem:
+- type: paragraph
+  text: Boxes of atlases were taken from the loading bay of the Marblebrook Maps atlas warehouse overnight. No one watched the live camera screens that night, and the theft was found the next morning. Which camera can supply footage of the theft for the investigation?
+options:
+  A:
+  - type: paragraph
+    text: Camera C1, over the loading bay
+  B:
+  - type: paragraph
+    text: Camera C2, over the loading bay
+  C:
+  - type: paragraph
+    text: Camera C3, in the office
+  D:
+  - type: paragraph
+    text: Camera C4, at the front gate
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: C1 views the loading bay and its feed is recorded, so footage of the overnight theft exists.
+  B: C2 views the loading bay, but its feed is live view only and not recorded, and no one watched it that night.
+  C: C3 is recorded, but it views the office, not the loading bay.
+  D: C4 is recorded, but it is aimed at the street from the front gate, not at the loading bay.
+misconception_tags:
+- live-view-equals-recording
+- any-recorded-camera-helps
+- coverage-ignored
+explanation:
+- type: paragraph
+  text: A camera is most useful when its feed is both monitored and recorded. Recorded footage documents what an adversary did, which is especially valuable when an incident is investigated afterward.
+- type: paragraph
+  text: No one watched the screens that night, so live view did not help. The investigation needs a recording of the loading bay, and C1 (A) is the one camera that both views the bay and records.
+- type: paragraph
+  text: C2 (B) views the bay but keeps no recording. C3 (C) and C4 (D) record, but they view the office and the street.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: recorded-camera-coverage
+  evidence_kind: diagram-element
+  direction: forward
+scenario: marblebrook-bay-theft-footage
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Coverage and recording settings on the plan decide the key together.'

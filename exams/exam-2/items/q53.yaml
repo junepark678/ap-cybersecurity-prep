@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q53
+exam: exam-2
+number: 53
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.A
+ek:
+- 2.3.A.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Cinderbay Kilns' workstation security policy says that before leaving the glaze studio for the day, staff must clear printed customer orders off their desks and lock them in a drawer. Which requirement of the policy is this?
+options:
+  A:
+  - type: paragraph
+    text: Clean desk requirement
+  B:
+  - type: paragraph
+    text: Device lock requirement
+  C:
+  - type: paragraph
+    text: Privacy screen requirement
+  D:
+  - type: paragraph
+    text: Surge protection requirement
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: Clearing sensitive papers off desks and locking them away is the clean desk rule of a workstation security policy.
+  B: Locking a device when it is left unattended protects the computer, but the rule here concerns printed orders.
+  C: A privacy screen blocks onlookers from reading a display, and no display is involved.
+  D: Surge protection guards equipment against power spikes and says nothing about papers on desks.
+misconception_tags:
+- device-lock-covers-paper
+- privacy-screen-covers-paper
+- confuse-power-and-information-rules
+explanation:
+- type: paragraph
+  text: A workstation security policy protects the physical workplace. Its rules include locking devices left unattended, clearing sensitive papers off desks, using privacy screens against onlookers, and plugging equipment into surge protection or backup power.
+- type: paragraph
+  text: Requiring staff to clear printed customer orders from their desks and lock them away is the clean desk requirement (A). It lowers risk because papers left out can be read or taken by anyone who walks past after hours.
+- type: paragraph
+  text: A device lock (B) applies to computers, a privacy screen (C) applies to displays, and surge protection (D) applies to power, so none of them describes this rule.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: clean-desk-requirement
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: cinderbay-glaze-studio-desks
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Alphabetical options (clean, device, privacy, surge) put the key at A.'

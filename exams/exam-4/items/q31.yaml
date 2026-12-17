@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-4-q31
+exam: exam-4
+number: 31
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.A
+ek:
+- 2.2.A.4
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q31-terminal-counter.svg
+    alt: Plan of the ticket counter at the riverside terminal. The clerk sits behind the counter. The screen faces the clerk, with the keyboard in front of it, and the counter has a raised front lip on the passenger side. Position 1 is in the passenger queue in front of the counter. Position 2 is to the left of the counter, on the far side of a full-height side wall. Position 3 is on a waiting bench directly behind the clerk, separated from the clerk only by a waist-height glass rail. Position 4 is at a ticket machine across the hall that faces a wall.
+    caption: Ticket counter at the Lowbell Ferry riverside terminal. Numbered circles mark where a person could stand or sit.
+stem:
+- type: paragraph
+  text: A Lowbell Ferry clerk's booking password was later used by someone else. The clerk never wrote it down or told anyone, and the security lead suspects that someone watched it being typed at the counter shown on the plan. From which marked position could an onlooker have seen the clerk type it?
+options:
+  A:
+  - type: paragraph
+    text: Position 1, in the queue in front of the counter
+  B:
+  - type: paragraph
+    text: Position 2, beside the counter behind the side wall
+  C:
+  - type: paragraph
+    text: Position 3, on the waiting bench behind the clerk
+  D:
+  - type: paragraph
+    text: Position 4, at the ticket machine across the hall
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The screen faces the clerk, and the raised front lip hides the keyboard from the passenger side.
+  B: A full-height wall stands between position 2 and the counter, blocking any view.
+  C: Position 3 is directly behind the clerk across a waist-height glass rail, with a clear view over the clerk's shoulder of the keyboard and screen.
+  D: The ticket machine faces a wall across the hall, away from the counter.
+misconception_tags:
+- closest-position-sees-most
+- ignore-screen-orientation
+- ignore-physical-barriers
+explanation:
+- type: paragraph
+  text: Shoulder surfing means watching someone as they view or enter sensitive information, so that it can be used later. To work, the onlooker needs a clear line of sight to the keyboard or screen.
+- type: paragraph
+  text: The waiting bench at position 3 (C) sits right behind the clerk, and only a waist-height glass rail lies between them. Someone sitting there can look over the clerk's shoulder at both the screen and the keyboard.
+- type: paragraph
+  text: The queue (A) is close, but it faces the back of the screen and the counter lip hides the keyboard. Position 2 (B) is behind a full-height wall. Position 4 (D) faces a wall across the hall.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: visual-observation-route
+  evidence_kind: diagram-element
+  direction: inverse
+scenario: lowbell-counter-onlooker
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Inverse: the suspected shoulder surfing is given and the student locates the sightline on the plan.'

@@ -1,0 +1,90 @@
+schema_version: 1
+id: exam-5-q47
+exam: exam-5
+number: 47
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.3
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Two unrated entries in the Bricklace Workshops physical risk register.
+    row_numbers: true
+    columns:
+    - Device
+    - Location
+    - Value on its own
+    - Likelihood of physical access
+    - Connected to
+    rows:
+    - - Label printer
+      - Craft classroom store room
+      - 'Low: prints class name tags'
+      - 'Unlikely: room locked outside class hours'
+      - A standalone laptop used for labels
+    - - Timetable tablet (lace-kiosk)
+      - Craft classroom store room
+      - 'Low: shows the class timetable'
+      - 'Unlikely: room locked outside class hours'
+      - Office switch that also serves the staff file server
+stem:
+- type: paragraph
+  text: Bricklace Workshops is completing the two entries in the table. Which ratings should the register record, and why?
+options:
+  A:
+  - type: paragraph
+    text: Low for both rows, because each device holds little of value on its own.
+  B:
+  - type: paragraph
+    text: Moderate for both rows, because physical access to each is equally likely.
+  C:
+  - type: paragraph
+    text: Moderate for row 1 and low for row 2, because a label printer keeps copies of past print jobs.
+  D:
+  - type: paragraph
+    text: Low for row 1 and moderate for row 2, since the tablet links onward to the file server.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A is right that both devices have little value on their own, but it ignores the last column; row 2's link to the office switch offers a route to the staff file server, which raises it to moderate.
+option_evidence:
+  A: Both values are low, but row 2's connection to the office switch serving the staff file server is a route onward that row 1 lacks.
+  B: Equal likelihood does not make the rows equal, and row 1 offers no route anywhere.
+  C: The table gives the printer's value as printing name tags and its connection as a standalone laptop, so it offers no onward route.
+  D: Row 1 is low value, unlikely to be reached and leads nowhere; row 2 is equally low value but its switch link reaches the staff file server.
+misconception_tags:
+- low-value-means-low-risk
+- equal-likelihood-equal-rating
+- invent-device-value
+explanation:
+- type: paragraph
+  text: The two rows match on value and likelihood. Both devices are worth little on their own, and both sit in a store room that is locked outside class hours. They differ only in the last column.
+- type: paragraph
+  text: The label printer connects to nothing beyond a standalone laptop, so low value and unlikely access make it low risk. The timetable tablet is just as low in value, but it is wired to an office switch that also serves the staff file server, so an adversary who reaches it gains a first foothold toward other resources. That onward route makes it moderate. D records both ratings with the reason, so it is correct.
+- type: paragraph
+  text: A ignores the tablet's onward route. B treats equal likelihood as equal risk. C relies on stored print jobs that the table never mentions and reverses the two ratings.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: indirect-physical-risk
+  evidence_kind: table-row
+  direction: forward
+scenario: bricklace-store-room-register
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Per the 2.2.C cross-form reservation: equal low value and equal likelihood, one row with onward access; options carry the reason with the ratings. The inference is the risk tier of a physical foothold, distinct from Q03 (containment boundary), Q26 (next reachable device) and Q09 (critical segment risk).'

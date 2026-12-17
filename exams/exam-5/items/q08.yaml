@@ -1,0 +1,83 @@
+schema_version: 1
+id: exam-5-q08
+exam: exam-5
+number: 8
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Motion alerts and camera records from the Rivermint Dispatch courier sorting hub.
+    rows:
+    - n: 1
+      text: 'Dec 12 00:52:30 mint-sort motiond[77]: MOTION zone=B'
+    - n: 2
+      text: 'Dec 12 00:52:44 mint-sort camlog[81]: cam=B2 person in courier vest scanning parcels at bench'
+    - n: 3
+      text: 'Dec 12 01:12:09 mint-sort motiond[77]: MOTION zone=B'
+    - n: 4
+      text: 'Dec 12 01:12:20 mint-sort camlog[81]: cam=B2 person in dark jacket lifting parcels from rack'
+    - n: 5
+      text: 'Dec 12 01:12:31 mint-sort camlog[81]: cam=A1 person in dark jacket crossing loading area'
+    - n: 6
+      text: 'Dec 12 01:31:50 mint-sort camlog[81]: cam=B1 person in dark jacket at rear door'
+stem:
+- type: paragraph
+  text: Rivermint Dispatch has confirmed that an intruder was in zone B of its courier sorting hub between 01:10 and 01:20. Cameras B1 and B2 cover zone B, and camera A1 covers zone A. Which camera record corroborates the motion alert for this event?
+options:
+  A:
+  - type: paragraph
+    text: Row 2, camera B2 at 00:52
+  B:
+  - type: paragraph
+    text: Row 4, camera B2 at 01:12
+  C:
+  - type: paragraph
+    text: Row 5, camera A1 at 01:12
+  D:
+  - type: paragraph
+    text: Row 6, camera B1 at 01:31
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Row 2 is from a zone B camera, but 00:52 is before the 01:10 to 01:20 window, and it shows a worker in a courier vest.
+  B: Row 4 is from zone B camera B2 at 01:12:20, inside the window, eleven seconds after the zone B motion alert in row 3.
+  C: Row 5 falls inside the window, but camera A1 covers zone A, not zone B.
+  D: Row 6 is from a zone B camera, but 01:31 is after the window closed at 01:20.
+misconception_tags:
+- similar-person-equals-same-event
+- ignore-camera-zone
+- ignore-time-window
+explanation:
+- type: paragraph
+  text: Pairing a motion detector with cameras lets defenders look at the space when an alert fires and confirm whether a breach is real. The camera record that backs up an alert has to show the same zone during the same period.
+- type: paragraph
+  text: The zone B alert in this window is row 3 at 01:12:09. Row 4 comes from camera B2, which covers zone B, eleven seconds later, and it shows a person in a dark jacket lifting parcels. So B is correct.
+- type: paragraph
+  text: Row 5 (C) is in the window but comes from the zone A camera. Rows 2 (A) and 6 (D) are from zone B cameras but fall outside 01:10 to 01:20, even though row 6 also shows a person in a dark jacket.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: confirmed-motion-event
+  evidence_kind: log-line
+  direction: inverse
+scenario: rivermint-zone-b-intrusion
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Starts from the confirmed event; zone and window select the corroborating camera record among similar dark-jacket observations (cross-form reservation for 2.4.C). Options name rows with camera and time, so no logs recipe applies; key checked by hand.'

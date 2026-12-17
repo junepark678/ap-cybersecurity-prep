@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" font-family="sans-serif" font-size="12">
+  <title>Deed vault corridor with four camera mounting points</title>
+  <rect x="0" y="0" width="600" height="300" fill="#ffffff"/>
+  <!-- corridor -->
+  <rect x="30" y="110" width="370" height="80" fill="#f3f3f3" stroke="#333" stroke-width="2"/>
+  <text x="215" y="205" text-anchor="middle" fill="#333">Corridor (ceiling 3.5 m)</text>
+  <!-- stair exit -->
+  <rect x="30" y="110" width="40" height="80" fill="#dcdcdc" stroke="#333"/>
+  <text x="50" y="230" text-anchor="middle">Stair exit</text>
+  <line x1="50" y1="190" x2="50" y2="218" stroke="#333"/>
+  <!-- vault room -->
+  <rect x="400" y="40" width="170" height="220" fill="#ececec" stroke="#333" stroke-width="2"/>
+  <text x="485" y="60" text-anchor="middle" font-weight="bold">Deed vault</text>
+  <rect x="520" y="80" width="30" height="160" fill="#c8c8c8" stroke="#333"/>
+  <text x="535" y="275" text-anchor="middle">Shelves</text>
+  <!-- door gap -->
+  <line x1="400" y1="130" x2="400" y2="170" stroke="#ffffff" stroke-width="4"/>
+  <line x1="400" y1="130" x2="430" y2="140" stroke="#333" stroke-width="2"/>
+  <text x="400" y="100" text-anchor="middle">Vault door</text>
+  <!-- P1 above door, ceiling, aimed down corridor (left) -->
+  <polygon points="392,150 300,118 300,182" fill="#7fb3d5" fill-opacity="0.35" stroke="none"/>
+  <circle cx="392" cy="150" r="6" fill="#1f4e79"/>
+  <text x="352" y="146" text-anchor="end" font-weight="bold">P1</text>
+  <text x="352" y="160" text-anchor="end">ceiling 3.5 m</text>
+  <!-- P2 wall beside door at 1.5 m, aimed down corridor -->
+  <polygon points="392,182 310,160 310,188" fill="#7fb3d5" fill-opacity="0.35" stroke="none"/>
+  <rect x="386" y="176" width="12" height="12" fill="#1f4e79"/>
+  <text x="300" y="250" text-anchor="middle" font-weight="bold">P2</text>
+  <text x="300" y="264" text-anchor="middle">wall 1.5 m</text>
+  <line x1="300" y1="240" x2="388" y2="190" stroke="#333" stroke-dasharray="3,3"/>
+  <!-- P3 inside vault ceiling just inside door, aimed at shelves -->
+  <polygon points="412,150 515,110 515,190" fill="#7fb3d5" fill-opacity="0.35" stroke="none"/>
+  <circle cx="412" cy="150" r="6" fill="#1f4e79"/>
+  <text x="455" y="215" text-anchor="middle" font-weight="bold">P3</text>
+  <text x="455" y="229" text-anchor="middle">ceiling 3.5 m</text>
+  <line x1="455" y1="204" x2="414" y2="157" stroke="#333" stroke-dasharray="3,3"/>
+  <!-- P4 corridor ceiling by stair exit, aimed at stair exit -->
+  <polygon points="88,150 72,118 72,182" fill="#7fb3d5" fill-opacity="0.35" stroke="none"/>
+  <circle cx="88" cy="150" r="6" fill="#1f4e79"/>
+  <text x="105" y="135" font-weight="bold">P4</text>
+  <text x="105" y="149">ceiling 3.5 m</text>
+  <!-- legend -->
+  <circle cx="40" cy="30" r="6" fill="#1f4e79"/>
+  <text x="52" y="34">ceiling mount</text>
+  <rect x="150" y="24" width="12" height="12" fill="#1f4e79"/>
+  <text x="168" y="34">wall mount</text>
+  <polygon points="260,30 290,20 290,40" fill="#7fb3d5" fill-opacity="0.35"/>
+  <text x="298" y="34">field of view</text>
+  <text x="40" y="60">Heights are mounting heights above the floor.</text>
+</svg>

@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-3-q55
+exam: exam-3
+number: 55
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.1
+- 2.2.C.3
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q55-court-tablet-paths.svg
+    alt: Layout of three areas at Firline Sports. The indoor playing court, open to players and spectators, holds the court-pad tablet, which shows game schedules and has a screen lock set. A marker X on the tablet notes that an intruder has opened its case and can reach its network cable. Blue arrows run from the tablet's cable to the office switch in the locked staff office, and from the switch to the score-ws workstation, which holds fixtures and bookings. A dashed line labelled blocked runs from the office switch to a firewall in the locked records room, and the firewall connects to frame-nas, which holds member payments. Notes say the firewall rule blocking traffic from the office switch to frame-nas is still working, and the doors to the staff office and records room are locked and still closed.
+    caption: Firline Sports layout. Blue arrows show where traffic from the court-pad cable can go.
+stem:
+- type: paragraph
+  text: On the diagram, an intruder at the indoor playing court has opened the case of the court-pad tablet and reached its network cable. Which risk entry best accounts for what the intruder can now reach?
+options:
+  A:
+  - type: paragraph
+    text: 'Low: the tablet shows public schedules, so access to it leads nowhere beyond the court.'
+  B:
+  - type: paragraph
+    text: 'Moderate: the tablet is of little value, but its cable reaches score-ws through the office switch.'
+  C:
+  - type: paragraph
+    text: 'High: the tablet''s cable leads on to frame-nas and its member payment records.'
+  D:
+  - type: paragraph
+    text: 'Moderate: the tablet''s screen lock still stops a person who opens the case from using its network link.'
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: C follows the cable past the office switch, but the diagram marks the switch-to-frame-nas path as blocked by a firewall rule that still works, and the records room stays locked, so the payment records are out of reach.
+option_evidence:
+  A: The blue arrows show the cable reaching the office switch and score-ws, so access does lead beyond the court.
+  B: The tablet holds only schedules, yet the blue arrows carry its cable traffic through the office switch to score-ws, a route to other resources.
+  C: The diagram marks the path from the office switch to frame-nas as blocked by a firewall that is still working, and the records room door stays locked.
+  D: With the case open, the intruder uses the network cable directly, so the screen lock does nothing to stop the onward path.
+misconception_tags:
+- low-value-means-low-risk
+- reachable-equals-everything-reachable
+- technical-control-survives-physical-access
+explanation:
+- type: paragraph
+  text: Many technical controls stop mattering once an adversary can physically touch a device. A physical weakness is moderate risk when the exposed item is worth little on its own but gives the adversary a first foothold toward other resources.
+- type: paragraph
+  text: The court-pad tablet only shows schedules, so it has little value by itself. With its case open, though, its network cable carries the intruder's traffic through the office switch to score-ws. The firewall rule still blocks the switch from reaching frame-nas, and the locked doors still hold. B records that onward reach and stops where the barriers hold, so it is correct.
+- type: paragraph
+  text: A ignores the onward path to score-ws. C claims the payment records are reachable, but the working firewall rule and the locked records room keep them out of reach. D trusts the screen lock, but the intruder bypasses it by using the cable directly.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: secondary-access-foothold
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: firline-court-tablet-foothold
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Per the 2.2.C cross-form reservation, the diagram marks the onward path and the barriers that still hold; every option carries the reachability reasoning, not a bare tier. D gives the key tier with a reason that contradicts 2.2.C.1. Distinct from avoid entry Q16 in shape (evaluate) and evidence (diagram).'

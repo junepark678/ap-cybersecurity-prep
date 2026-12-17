@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q34
+exam: exam-2
+number: 34
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.C
+ek:
+- 2.2.C.4
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Spiralfin Hatchery's physical risk register needs an entry for the thermometer in its fish nursery. The thermometer shows the tank temperature on a small screen, stores no data and connects to no other device. The nursery is inside a locked building that two staff members can open. Which entry should the register record?
+options:
+  A:
+  - type: paragraph
+    text: High, because the thermometer sits in a room where entry is not controlled.
+  B:
+  - type: paragraph
+    text: Moderate, because the thermometer gives an intruder a foothold toward other systems.
+  C:
+  - type: paragraph
+    text: Low, because the thermometer has little value and is unlikely to be reached.
+  D:
+  - type: paragraph
+    text: Low, because the network firewall keeps intruders away from the thermometer.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The stem says the nursery is in a locked building that two staff members can open, so entry is controlled.
+  B: The thermometer connects to no other device, so it offers no route onward.
+  C: It stores no data and connects to nothing (little value), and it sits in a locked building with two keyholders (unlikely to be reached).
+  D: The rating is right, but the thermometer connects to no network, so a firewall plays no part in protecting it.
+misconception_tags:
+- any-device-in-room-is-high-risk
+- every-device-is-a-foothold
+- right-rating-wrong-reason
+explanation:
+- type: paragraph
+  text: A physical weakness is rated low when the exposed item has little value and exploitation is unlikely. A risk entry should record the rating together with the facts that justify it.
+- type: paragraph
+  text: The thermometer stores no data and is connected to nothing, so it is worth little to an adversary. It is inside a locked building that two staff members can open, so an intruder is unlikely to reach it. C records the low rating with both reasons, so it is correct.
+- type: paragraph
+  text: A misstates the facts, because entry to the building is controlled. B treats the thermometer as a stepping stone, but it connects to nothing. D gives the right rating for a reason that does not apply, since the thermometer is not on any network.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: unlikely-low-value-loss
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: spiralfin-nursery-thermometer
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Options pair each tier with a justification so the rating rests on printed value and likelihood facts (no bare tier choice). D carries the right tier with a false reason.'

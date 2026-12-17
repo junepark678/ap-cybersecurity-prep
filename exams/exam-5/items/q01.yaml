@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-5-q01
+exam: exam-5
+number: 1
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.A
+ek:
+- 2.2.A.6
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Badge reader events at the Tallyfern Supply warehouse.
+    rows:
+    - n: 1
+      text: 'Dec  3 13:02:10 part-scan badged[210]: granted user=tnovik door=packing-station'
+    - n: 2
+      text: 'Dec  3 13:02:41 part-scan badged[210]: granted user=byu door=parts-counter'
+    - n: 3
+      text: 'Dec  3 13:03:05 part-scan badged[210]: granted user=tnovik door=component-cage'
+    - n: 4
+      text: 'Dec  3 13:03:07 part-scan badged[210]: granted user=tnovik door=packing-station'
+stem:
+- type: paragraph
+  text: The component cage and the packing station are at opposite ends of the Tallyfern Supply warehouse, about a three-minute walk apart. Which explanation fits rows 3 and 4?
+options:
+  A:
+  - type: paragraph
+    text: 'Tailgating: a second person followed tnovik through the cage door unnoticed.'
+  B:
+  - type: paragraph
+    text: 'Shoulder surfing: someone watched tnovik''s screen as tnovik typed an order.'
+  C:
+  - type: paragraph
+    text: 'Reader fault: the system logged one swipe twice at the same door.'
+  D:
+  - type: paragraph
+    text: 'Card cloning: a copy of tnovik''s badge is in use alongside the original.'
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A person who follows unnoticed makes no badge event of their own, yet rows 3 and 4 are two granted badge events.
+  B: Watching a screen produces no badge events, and the rows record door access, not orders.
+  C: Rows 3 and 4 name two different doors, the component cage and the packing station, so they are not one swipe logged twice.
+  D: The same badge opens two doors two seconds apart, though they are a three-minute walk apart, so two copies of tnovik's badge are in use at once.
+misconception_tags:
+- following-creates-badge-event
+- confuse-observation-with-access
+- duplicate-event-means-fault
+explanation:
+- type: paragraph
+  text: Rows 3 and 4 show tnovik's badge granted at the component cage and then at the packing station two seconds later. The stem says those doors are about three minutes apart on foot, so one person carrying one badge could not use both. Two badges with tnovik's identity are in use.
+- type: paragraph
+  text: A cloned access card is a duplicate of a real one, and it opens everything its legitimate holder is authorized to use. That explains the two grants, so D is correct.
+- type: paragraph
+  text: Tailgating (A) would let a second person in without any badge event of their own. Shoulder surfing (B) captures what someone views or types and creates no badge events. A reader fault (C) would repeat an event at one door, but these events are at two different doors.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: formats.system_log
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: duplicated-badge-activity
+  evidence_kind: event-sequence
+  direction: forward
+scenario: tallyfern-badge-overlap
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Rows match the system_log grammar (row prefix supplied by n) with registered exam-5 host part-scan and usernames tnovik and byu. Conceptual: no recipe decides an attack type from timing, so the two-second gap and different doors were checked by hand.'

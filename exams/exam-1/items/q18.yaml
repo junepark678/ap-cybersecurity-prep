@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-1-q18
+exam: exam-1
+number: 18
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.A
+ek:
+- 2.2.A.5
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Late one evening, a person outside Barrowmere Archives is seen pulling torn staff rosters and printed shipping labels out of the building's recycling bins and photographing them. Which attack is this person carrying out?
+options:
+  A:
+  - type: paragraph
+    text: Card cloning
+  B:
+  - type: paragraph
+    text: Dumpster diving
+  C:
+  - type: paragraph
+    text: Shoulder surfing
+  D:
+  - type: paragraph
+    text: Tailgating
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: The person handles thrown-out paper, not an access card, so nothing is being duplicated.
+  B: Searching the organization's discarded trash for useful records is the defining act of dumpster diving.
+  C: No one is being watched while viewing or entering information; the papers have already been thrown away.
+  D: The person stays outside and follows no one into a restricted area.
+misconception_tags:
+- information-gathering-equals-shoulder-surfing
+- any-outside-attack-is-entry-attack
+- copying-paper-equals-card-cloning
+explanation:
+- type: paragraph
+  text: The person is going through physical trash that the archives threw out, looking for staff names and shipping details that could help a later attack. Rummaging through a target's discarded trash for anything useful is dumpster diving, so B is correct.
+- type: paragraph
+  text: Shoulder surfing (C) means watching someone while they view or type sensitive information; here no one is being watched. Tailgating (D) is following an authorized person through a restricted entrance, and the person never enters the building. Card cloning (A) duplicates an access card, and no card is involved.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: discarded-record-recovery
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: barrowmere-recycling-bins
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Alpha order of four named attacks; key lands at B. Conceptual item, no hook applies.'

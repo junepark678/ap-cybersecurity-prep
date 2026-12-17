@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-1-q49
+exam: exam-1
+number: 49
+set_id: null
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q49-dispatch-power.svg
+    alt: Power diagram. Street supply feeds a transformer, which feeds an electrical panel in the junction staff lounge; the panel door is unlocked. The panel has three breakers. Breaker B1 feeds the platform lights. Breaker B2 feeds a line that splits to the dispatch server and the radio console. Breaker B3 feeds a battery unit, which feeds the ticket kiosks.
+    caption: Power feed for the commuter dispatch office at Elmloop Transit.
+stem:
+- type: paragraph
+  text: An intruder walks into the junction staff lounge at Elmloop Transit, opens the unlocked electrical panel shown in the diagram, and switches off breaker B2. What is the result?
+options:
+  A:
+  - type: paragraph
+    text: The dispatch server and the radio console both lose power, so dispatch services stop.
+  B:
+  - type: paragraph
+    text: The radio console loses power, while the dispatch server stays up on a separate feed.
+  C:
+  - type: paragraph
+    text: The dispatch server keeps running on the battery unit until breaker B2 is switched on.
+  D:
+  - type: paragraph
+    text: The ticket kiosks lose power, while the dispatch server and radio console stay on.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The diagram shows one line from breaker B2 splitting to both the dispatch server and the radio console, so both go dark.
+  B: The dispatch server has no separate feed in the diagram; it hangs from the same B2 line as the radio console.
+  C: The battery unit sits on the B3 line to the ticket kiosks, not on the B2 line to the server.
+  D: The ticket kiosks are fed by B3, not B2, and the dispatch equipment is fed by B2.
+misconception_tags:
+- assume-redundant-feed
+- backup-covers-everything
+- misread-breaker-mapping
+explanation:
+- type: paragraph
+  text: Tampering with a panel's breakers is one way to attack power, and it leaves the equipment on that circuit, and its services, unavailable. Trace breaker B2 in the diagram. Its line splits to the dispatch server and the radio console, and neither has another power source.
+- type: paragraph
+  text: So A is correct. Switching off B2 shuts down both pieces of dispatch equipment, and dispatch services stop.
+- type: paragraph
+  text: B assumes the server has its own feed, but the diagram shows none. C borrows the battery unit, which protects the ticket kiosks on B3. D mixes up the breakers, because the kiosks are on B3.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: single-power-dependency
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: elmloop-dispatch-power
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. Key rests on 2.2.B.3 (breaker tampering leaves devices and services unavailable) traced through the diagram. Battery unit is a diagram element only; no UPS knowledge is needed to answer.'

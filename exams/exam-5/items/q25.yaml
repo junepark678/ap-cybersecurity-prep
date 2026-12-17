@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q25
+exam: exam-5
+number: 25
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.1
+- 2.3.B.6
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Last month a visitor''s USB drive, plugged into the shared workstation in Slatebird Design''s color sample library, put malware on it. The library is open to clients during the day. A review found two gaps: nothing stops a drive from being used on the workstation, and staff could not tell which visitor plugged it in. Which pair of controls best closes both gaps?'
+options:
+  A:
+  - type: paragraph
+    text: Disable the workstation's USB ports, and record a camera view of the workstation.
+  B:
+  - type: paragraph
+    text: Record a camera view of the workstation, and require a longer sign-in password.
+  C:
+  - type: paragraph
+    text: Disable the workstation's USB ports, and require a longer sign-in password.
+  D:
+  - type: paragraph
+    text: Post a sign that bans outside drives, and record a camera view of the workstation.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: D records who uses the workstation, but a sign only asks visitors not to plug in drives; it does not stop a drive from working, while disabled USB ports do.
+option_evidence:
+  A: Disabled USB ports stop a plugged-in drive from loading malware, and a recorded camera view shows who used the workstation.
+  B: The camera covers identification, but a password does not stop a drive plugged into the ports from loading malware.
+  C: Disabled ports stop the drive, but a password does nothing to show which visitor plugged in a drive.
+  D: The camera covers identification, but a sign does not stop a drive from working if a visitor ignores it.
+misconception_tags:
+- password-blocks-physical-ports
+- warning-equals-prevention
+- prevention-alone-covers-detection
+explanation:
+- type: paragraph
+  text: Choosing a control starts with picturing the attack. Here a visitor plugs a drive into the workstation and the drive loads malware. A defender then asks what would prevent that, and what would detect who did it.
+- type: paragraph
+  text: With its USB ports disabled, the workstation cannot be infected by a plugged-in drive, which closes the first gap. A recorded camera view of the workstation shows which visitor used it, which closes the second. A pairs these two controls, so it is correct.
+- type: paragraph
+  text: A longer password (B and C) protects the sign-in screen, but it neither blocks the USB ports nor identifies anyone. A sign (D) asks visitors not to use drives, but it does not stop a drive from working.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: removable-device-controls
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: slatebird-library-usb
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Two printed gaps (prevent the drive, identify the visitor) decide the pair. 2.3.B.1 supplies the prevent-and-detect reasoning and 2.3.B.6 the disabled-port fact.'

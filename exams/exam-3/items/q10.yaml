@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q10
+exam: exam-3
+number: 10
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.A
+ek:
+- 2.4.A.3
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At 03:10 the Celgrove Studio security desk received a warning that something was moving inside the locked render suite. No camera covers that room, no guard was on duty in the building, and no employees were present. Which detection method sent the warning?
+options:
+  A:
+  - type: paragraph
+    text: A motion sensor in the render suite
+  B:
+  - type: paragraph
+    text: A guard patrolling the building
+  C:
+  - type: paragraph
+    text: A camera recording the render suite
+  D:
+  - type: paragraph
+    text: An employee working in the building
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A motion sensor reports movement where none should be, and it is the one method the stem does not rule out.
+  B: The stem says no guard was on duty in the building.
+  C: The stem says no camera covers the render suite.
+  D: The stem says no employees were present.
+misconception_tags:
+- any-alert-comes-from-camera
+- warnings-need-a-person
+- ignore-stated-conditions
+explanation:
+- type: paragraph
+  text: Physical attacks can be noticed by cameras, guards, motion sensors and the employees who work in a space. A motion sensor's job is to tell security staff that something is moving somewhere it should not be.
+- type: paragraph
+  text: The warning reported movement in a locked, empty room. With no camera on the room, no guard on duty and no employees present, the warning came from a motion sensor (A).
+- type: paragraph
+  text: Each of the other methods needs something the stem rules out. A guard (B) or an employee (D) has to be there to see the movement, and a camera (C) has to cover the room.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: motion-sensor-purpose
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: celgrove-render-suite-warning
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse direction: the reported movement warning is given and the student works back to the method that produced it.'

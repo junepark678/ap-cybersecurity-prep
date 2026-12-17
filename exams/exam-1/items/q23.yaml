@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-1-q23
+exam: exam-1
+number: 23
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.B
+ek:
+- 2.4.B.1
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q23-vault-camera-mounts.svg
+    alt: Floor plan of a corridor that runs from a stair exit on the left to the deed vault door on the right, with the vault room and its shelves beyond the door. The corridor ceiling is 3.5 meters high. Four camera mounting points are marked. P1 is on the corridor ceiling directly above the vault door, 3.5 meters up, aimed back down the corridor toward the stairs. P2 is on the corridor wall beside the vault door, 1.5 meters up, aimed down the corridor. P3 is on the vault ceiling just inside the door, 3.5 meters up, aimed into the vault at the shelves. P4 is on the corridor ceiling next to the stair exit, 3.5 meters up, aimed at the stair exit.
+    caption: Deed vault corridor at Barrowmere Archives. Heights are mounting heights above the floor.
+stem:
+- type: paragraph
+  text: Barrowmere Archives will install one camera near its deed vault. The camera should capture the face of anyone walking up to the vault door, and it should be mounted out of a visitor's reach so that it cannot easily be covered or turned. Which mounting point on the plan best meets both needs?
+options:
+  A:
+  - type: paragraph
+    text: P1, on the ceiling above the vault door, facing the corridor
+  B:
+  - type: paragraph
+    text: P2, on the wall beside the vault door, facing the corridor
+  C:
+  - type: paragraph
+    text: P3, on the vault ceiling inside the door, facing the shelves
+  D:
+  - type: paragraph
+    text: P4, on the corridor ceiling by the stairs, facing the stair exit
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: P2 has the same useful view of approaching faces, but at 1.5 meters it sits within easy reach, so a visitor could cover or turn it; P1 gives that view from 3.5 meters.
+option_evidence:
+  A: P1 is 3.5 meters up, above the door, and aimed down the corridor, so people walking toward the door face it and cannot easily reach it.
+  B: P2 views the approach but is mounted at 1.5 meters on the wall, within reach of anyone standing at the door.
+  C: P3 is out of reach, but it looks away from the door toward the shelves, so it sees entrants from behind.
+  D: P4 is out of reach, but it is aimed at the stair exit and its view does not include the vault door.
+misconception_tags:
+- any-view-of-entry-is-enough
+- ignore-tampering-risk
+- out-of-reach-is-enough
+explanation:
+- type: paragraph
+  text: Camera placement weighs what the camera can see, its angle, how easily someone could interfere with it, and how useful its footage would be. The plan needs a mount that shows faces approaching the vault door and that a visitor cannot reach.
+- type: paragraph
+  text: P1 (A) meets both needs. It sits on the 3.5-meter ceiling directly above the door and points back down the corridor, so everyone walking toward the door faces the camera, and it is too high to grab or cover.
+- type: paragraph
+  text: P2 (B) has a similar view, but at 1.5 meters a visitor can easily block or turn it. P3 (C) is high but points into the vault, so it records the backs of people who enter. P4 (D) is high but looks at the stair exit, so the vault door is outside its view.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: tamper-resistant-sightline
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: barrowmere-vault-camera
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Each distractor fails exactly one of the two printed needs (reach, view of approaching faces) through a diagram detail. Figure is original SVG.'

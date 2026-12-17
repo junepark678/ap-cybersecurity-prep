@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-2-q15
+exam: exam-2
+number: 15
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.2
+- 2.3.B.5
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q15-orchard-site-plan.svg
+    alt: Site plan of Dewbasket Orchards. A road runs along the top. The property boundary is fenced on three sides, but the edge along the road has no fence. Inside are orchard rows, a barrel store with one door, and the ridge pump house with one door. Marker 1 is on the road edge, with the note that there is no fence and that people and vehicles come onto the property at night. Marker 2 is at the barrel store door, with the note that a card reader is in place but one swipe opens the door and groups walk in together. Marker 3 is at the pump house door, with the note that a card reader and lock are in place and no problem was found.
+    caption: Survey of the Dewbasket Orchards site, with notes for each marked entry point.
+stem:
+- type: paragraph
+  text: Dewbasket Orchards can pay for two additions this season and wants them to cover the problems the survey found. Which pair of additions should it fund?
+options:
+  A:
+  - type: paragraph
+    text: Build a fence with a locked gate along the road edge, and add a second card reader at the barrel store door.
+  B:
+  - type: paragraph
+    text: Build a fence with a locked gate along the road edge, and add a second lock to the pump house door.
+  C:
+  - type: paragraph
+    text: Build a fence with a locked gate along the road edge, and install a turnstile at the barrel store door.
+  D:
+  - type: paragraph
+    text: Install a turnstile at the barrel store door, and add a second lock to the pump house door.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A also closes the open road edge, but a second card reader at the barrel store still lets a whole group walk through on one swipe; the turnstile in C admits one person per swipe.
+option_evidence:
+  A: The fence covers marker 1, but marker 2 already has a card reader, and another reader does not stop a group following one swipe.
+  B: The fence covers marker 1, but marker 3 has no problem to fix, and the group entry at marker 2 is left open.
+  C: The fence and gate close the open road edge at marker 1, and the turnstile stops groups passing on one swipe at marker 2.
+  D: The turnstile covers marker 2, but the road edge at marker 1 stays unfenced, and marker 3 needs nothing.
+misconception_tags:
+- add-more-of-existing-control
+- spend-on-controlled-entry
+- overlook-perimeter-gap
+explanation:
+- type: paragraph
+  text: The survey found two problems. At marker 1 the road edge has no fence, so people and vehicles come onto the property at night. At marker 2 one swipe opens the barrel store door and groups walk in together. Marker 3 already has working controls.
+- type: paragraph
+  text: A fence with a gate is a perimeter barrier that discourages people from coming onto the property, which covers marker 1. A turnstile makes it hard for a badge holder to bring others through on one swipe, which covers marker 2. C funds exactly these two, so it is correct.
+- type: paragraph
+  text: A adds another card reader where one already exists, and it still lets a group follow one swipe. B and D both spend one addition on the pump house, which had no problem, and each leaves one real gap open.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: perimeter-and-entry-barriers
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: dewbasket-site-survey
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: judgment. Budget of two additions forces a choice across three marked points; the key pairs a perimeter barrier (2.3.B.2) with an entry turnstile (2.3.B.5). Each distractor wastes an addition or leaves one gap.'

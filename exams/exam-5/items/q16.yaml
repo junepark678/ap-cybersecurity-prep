@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-5-q16
+exam: exam-5
+number: 16
+set_id: null
+unit: '2'
+topic: '2.4'
+lo: 2.4.B
+ek:
+- 2.4.B.3
+- 2.4.B.4
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/q16-tooling-floor-entries.svg
+    alt: Plan of Northspool Fabrication. A fenced parking lot lies to the left of the building, and a yard lies outside the loading dock below it. Inside, a lobby and corridor connect a staff door from the parking lot, a side door, and a dock door, with a break room off the corridor. Arrows show foot traffic from all three doors flowing along the corridor into a vestibule, which is the one way into the secure tooling floor. Guard position G1 is at the vestibule. G2 is in the parking lot along its fence. G3 is in the break room. G4 is in the yard outside the loading dock.
+    caption: Northspool Fabrication plan. Blue arrows show foot traffic; G1 to G4 are possible guard positions.
+stem:
+- type: paragraph
+  text: Northspool Fabrication will post one stationary guard to give continuous cover at the place where foot traffic into the tooling floor funnels together. Which marked position on the plan fits?
+options:
+  A:
+  - type: paragraph
+    text: G1, at the vestibule into the tooling floor
+  B:
+  - type: paragraph
+    text: G2, along the parking lot fence
+  C:
+  - type: paragraph
+    text: G3, in the break room off the corridor
+  D:
+  - type: paragraph
+    text: G4, in the yard outside the loading dock door
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The arrows from the staff, side and dock doors converge on the vestibule, the one way into the secure tooling floor.
+  B: The parking lot fence is a perimeter, where a patrolling guard fits better, and traffic does not funnel there.
+  C: The break room lies off the corridor, away from the traffic flowing to the tooling floor.
+  D: The yard is an exterior area outside one of three doors, so traffic from the other two doors never passes it.
+misconception_tags:
+- guard-belongs-at-perimeter
+- any-occupied-room-is-a-chokepoint
+- single-door-coverage-is-enough
+explanation:
+- type: paragraph
+  text: Stationary guards give continuous cover for a particular area or entrance and work best at choke points, where traffic funnels toward a more secure zone. Patrolling guards suit perimeters and outdoor areas.
+- type: paragraph
+  text: On the plan, people coming in through the staff door, side door and dock door all pass along the corridor and into the vestibule, which is the one way onto the tooling floor. G1 (A) is posted where that traffic converges.
+- type: paragraph
+  text: G2 (B) and G4 (D) are outdoor perimeter spots better suited to patrols, and each sees traffic from at most one door. G3 (C) is in a side room that the traffic to the tooling floor never enters.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: stationary-guard-at-vestibule-chokepoint
+  evidence_kind: diagram-element
+  direction: forward
+scenario: northspool-vestibule-guard
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The vestibule is treated as a secure entry point (2.4.B.3), never labelled detective, per the open point on 2.4.B.3. Differs from exam-4 Q36 (patrol planning from a table).'
