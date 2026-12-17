@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ExamDataError, browserScriptEnvironment, checkExamPackage, checkExamQuestions, createExamDataLoader, loadScript, scriptSource
 } from './loader';
-import { entryFor, envelope, fakeDocument, fakeEnvironment, filesFor, memorySource, readRepoJson } from './test-support';
+import { entryFor, envelope, fakeDocument, fakeEnvironment, filesFor, flush, gatedEnvironment, keysFor, memorySource, readRepoJson } from './test-support';
 import type { CatalogueEntry } from './types';
 
 type Json = Record<string, any>;
@@ -336,5 +336,275 @@ describe('answer checks', () => {
     const again = await loader.answers(entry);
     expect(again).toEqual(first);
     expect(env.injected.filter((path) => path === entry.answers)).toHaveLength(2);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Lifecycle: requests that overlap, fail, are retried, or outlive the thing they were for. These run
+// the real fx-mini and fx-full packages through the real script source on a page whose scripts finish
+// only when the test lets them, so the order of events is the test's and not the scheduler's.
+// ---------------------------------------------------------------------------------------------
+
+describe('request lifecycle', () => {
+  const pack = fixtures['fx-mini'];
+  const entry = entryFor(pack);
+  /** The same exam as another build: only its hash differs, which is all the catalogue names a build by. */
+  const rebuilt: Json = { ...pack, exam_hash: 'b'.repeat(64) };
+  const rebuiltEntry = entryFor(rebuilt);
+  const setup = (served: Record<string, unknown> = filesFor(pack)) => {
+    const env = gatedEnvironment(served, keysFor(entry));
+    return { env, served, loader: createExamDataLoader(scriptSource(env)) };
+  };
+  /** Questions loaded and answers still to ask for. */
+  async function withQuestions() {
+    const page = setup();
+    const loading = page.loader.questions(entry);
+    await flush();
+    page.env.settle(entry.questions);
+    await loading;
+    return page;
+  }
+  const answerScripts = (env: { injected: string[] }) => env.injected.filter((path) => path === entry.answers).length;
+
+  describe('a changed catalogue hash', () => {
+    it('never serves cached answers for a build the loaded questions are not', async () => {
+      const { env, loader } = await withQuestions();
+      const first = loader.answers(entry);
+      await flush();
+      env.settle(entry.answers);
+      await first;
+      const before = env.injected.length;
+      const error = await refusal(loader.answers(rebuiltEntry));
+      expect(error.code).toBe('answers-other-build');
+      expect(env.injected).toHaveLength(before); // refused from what is held; no file was asked for
+      expect(await loader.answers(entry)).toBe(await first); // the build that is loaded is still served
+    });
+
+    it('starts the exam again from nothing when its questions are asked for under the new hash', async () => {
+      const { env, served, loader } = await withQuestions();
+      const old = loader.answers(entry);
+      await flush();
+      env.settle(entry.answers);
+      await old;
+
+      Object.assign(served, filesFor(rebuilt));
+      const reloading = loader.questions(rebuiltEntry);
+      expect(env.registry).not.toHaveProperty('fx-mini/answers'); // the old build's answers are gone at once
+      await flush();
+      env.settle(entry.questions);
+      expect((await reloading).exam_hash).toBe(rebuilt.exam_hash);
+
+      expect((await refusal(loader.answers(entry))).code).toBe('answers-other-build'); // the old hash no longer matches
+      const fresh = loader.answers(rebuiltEntry);
+      await flush();
+      env.settle(entry.answers);
+      expect(await fresh).toEqual(rebuilt.answers);
+      expect((env.registry['fx-mini/answers'] as Json).exam_hash).toBe(rebuilt.exam_hash);
+      expect(answerScripts(env)).toBe(2);
+    });
+
+    it('loads once for several callers that ask under the new hash at the same time', async () => {
+      const { env, served, loader } = await withQuestions();
+      Object.assign(served, filesFor(rebuilt));
+      const calls = Promise.all([loader.questions(rebuiltEntry), loader.questions(rebuiltEntry), loader.questions(rebuiltEntry)]);
+      await flush();
+      expect(env.waiting(entry.questions)).toBe(1);
+      env.settle(entry.questions);
+      const [a, b, c] = await calls;
+      expect(a).toBe(b);
+      expect(b).toBe(c);
+      expect(env.injected.filter((path) => path === entry.questions)).toHaveLength(2); // the old build, then the new one
+    });
+
+    it('replaces a request still in flight for the old build, and leaves only the new build registered', async () => {
+      const { env, served, loader } = setup();
+      const old = refusal(loader.questions(entry));
+      await flush();
+      const current = loader.questions(rebuiltEntry);
+      await flush();
+      expect(env.waiting(entry.questions)).toBe(1); // the new request waits for the old script to finish
+
+      env.settle(entry.questions); // the old script arrives late, with the old build
+      const replaced = await old;
+      expect(replaced.code).toBe('superseded');
+      expect(replaced.message).toBe('The request for exam data fx-mini/questions was replaced or released before it finished.');
+      expect(env.registry).not.toHaveProperty('fx-mini/questions'); // the stale arrival was forgotten
+
+      await flush();
+      Object.assign(served, filesFor(rebuilt));
+      env.settle(entry.questions);
+      expect((await current).exam_hash).toBe(rebuilt.exam_hash);
+      expect((env.registry['fx-mini/questions'] as Json).exam_hash).toBe(rebuilt.exam_hash);
+    });
+
+    it('tells a replaced request it was replaced even when its own script failed', async () => {
+      const { env, loader } = setup();
+      const old = refusal(loader.questions(entry));
+      await flush();
+      const current = loader.questions(rebuiltEntry);
+      await flush();
+      env.fail(entry.questions);
+      expect((await old).code).toBe('superseded');
+      await flush();
+      env.fail(entry.questions);
+      await expect(current).rejects.toMatchObject({ code: 'script-failed' });
+    });
+
+    it('replaces answers still in flight when their questions are loaded again for a new build', async () => {
+      const { env, served, loader } = await withQuestions();
+      const pending = refusal(loader.answers(entry));
+      await flush();
+      Object.assign(served, filesFor(rebuilt));
+      const reloading = loader.questions(rebuiltEntry);
+      env.settle(entry.answers); // the old build's answers arrive after the questions moved on
+      expect((await pending).code).toBe('superseded');
+      expect(env.registry).not.toHaveProperty('fx-mini/answers');
+      await flush();
+      env.settle(entry.questions);
+      await reloading;
+    });
+  });
+
+  describe('releasing answers', () => {
+    it('does not leave a registration behind when answers are released while they load', async () => {
+      const { env, loader } = await withQuestions();
+      const pending = refusal(loader.answers(entry));
+      await flush();
+      expect(env.waiting(entry.answers)).toBe(1);
+      loader.releaseAnswers(entry);
+      env.settle(entry.answers); // the script lands after the release
+      expect((await pending).code).toBe('superseded');
+      expect(env.registry).not.toHaveProperty('fx-mini/answers');
+    });
+
+    it('serves the next request after such a release, without a duplicate and without a second script racing the first', async () => {
+      const { env, loader } = await withQuestions();
+      const pending = refusal(loader.answers(entry));
+      await flush();
+      loader.releaseAnswers(entry);
+      const again = loader.answers(entry); // asked while the released script is still on its way
+      await flush();
+      expect(answerScripts(env)).toBe(1); // nothing new is injected until the old script is out of the way
+      env.settle(entry.answers);
+      expect((await pending).code).toBe('superseded');
+      await flush();
+      expect(answerScripts(env)).toBe(2);
+      env.settle(entry.answers);
+      const answers = await again;
+      expect(answers.keys).toHaveLength(entry.question_count);
+      expect(await loader.answers(entry)).toBe(answers);
+      expect(answerScripts(env)).toBe(2);
+    });
+
+    it('lets a released request that fails report that it was released', async () => {
+      const { env, loader } = await withQuestions();
+      const pending = refusal(loader.answers(entry));
+      await flush();
+      loader.releaseAnswers(entry);
+      env.fail(entry.answers);
+      expect((await pending).code).toBe('superseded');
+    });
+  });
+
+  describe('failure and retry', () => {
+    it('does not remember a failed load: asking again loads the file again', async () => {
+      const { env, loader } = setup();
+      const failing = refusal(loader.questions(entry));
+      await flush();
+      env.fail(entry.questions);
+      expect((await failing).code).toBe('script-failed');
+      const retry = loader.questions(entry);
+      await flush();
+      expect(env.injected).toEqual([entry.questions, entry.questions]);
+      env.settle(entry.questions);
+      expect((await retry).section1.questions).toHaveLength(entry.question_count);
+    });
+
+    it('gives callers that ask while a load is failing the one failure, and the next caller a fresh load', async () => {
+      const { env, loader } = setup();
+      const both = [refusal(loader.questions(entry)), refusal(loader.questions(entry))];
+      await flush();
+      expect(env.injected).toEqual([entry.questions]);
+      env.fail(entry.questions);
+      expect((await Promise.all(both)).map((error) => error.code)).toEqual(['script-failed', 'script-failed']);
+      const retry = loader.questions(entry);
+      await flush();
+      env.settle(entry.questions);
+      await retry;
+      expect(env.injected).toHaveLength(2);
+    });
+
+    it('retries answers after a failure while the questions stay loaded', async () => {
+      const { env, loader } = await withQuestions();
+      const failing = refusal(loader.answers(entry));
+      await flush();
+      env.fail(entry.answers);
+      expect((await failing).code).toBe('script-failed');
+      const retry = loader.answers(entry);
+      await flush();
+      env.settle(entry.answers);
+      expect((await retry).keys).toHaveLength(entry.question_count);
+      expect(env.injected.filter((path) => path === entry.questions)).toHaveLength(1);
+    });
+
+    it('forgets answers it refused, so the retry reports the real fault or loads the repaired file, not a duplicate', async () => {
+      const { env, served, loader } = await withQuestions();
+      const files = filesFor(pack);
+      const broken = JSON.parse(JSON.stringify(files[entry.answers]));
+      broken.payload.keys.pop();
+      served[entry.answers] = broken;
+      const first = refusal(loader.answers(entry));
+      await flush();
+      env.settle(entry.answers);
+      expect((await first).code).toBe('payload-invalid');
+      expect(env.registry).not.toHaveProperty('fx-mini/answers');
+
+      const second = refusal(loader.answers(entry));
+      await flush();
+      env.settle(entry.answers);
+      expect((await second).code).toBe('payload-invalid'); // the fault again, not 'duplicate'
+
+      served[entry.answers] = files[entry.answers]; // the file is repaired
+      const third = loader.answers(entry);
+      await flush();
+      env.settle(entry.answers);
+      expect((await third).keys).toHaveLength(entry.question_count);
+    });
+
+    it('does not request answers whose questions failed to load', async () => {
+      const { env, loader } = setup();
+      const questions = refusal(loader.questions(entry));
+      const answers = refusal(loader.answers(entry)); // asked while the questions are still loading
+      await flush();
+      env.fail(entry.questions);
+      expect((await questions).code).toBe('script-failed');
+      expect((await answers).code).toBe('answers-before-questions');
+      expect(answerScripts(env)).toBe(0);
+    });
+  });
+
+  it('keeps two exams apart: fx-mini and fx-full load, release and fail independently', async () => {
+    const mini = entryFor(fixtures['fx-mini']);
+    const full = entryFor(fixtures['fx-full']);
+    const served = { ...filesFor(fixtures['fx-mini']), ...filesFor(fixtures['fx-full']) };
+    const env = gatedEnvironment(served, { ...keysFor(mini), ...keysFor(full) });
+    const loader = createExamDataLoader(scriptSource(env));
+    const both = Promise.all([loader.questions(mini), loader.questions(full)]);
+    await flush();
+    env.settle(mini.questions);
+    env.settle(full.questions);
+    const [a, b] = await both;
+    expect([a.section1.questions.length, b.section1.questions.length]).toEqual([mini.question_count, full.question_count]);
+
+    const miniAnswers = loader.answers(mini);
+    const fullAnswers = loader.answers(full);
+    await flush();
+    loader.releaseAnswers(mini);
+    env.settle(mini.answers);
+    env.settle(full.answers);
+    expect((await refusal(miniAnswers)).code).toBe('superseded');
+    expect((await fullAnswers).keys).toHaveLength(full.question_count);
+    expect(env.registry).not.toHaveProperty('fx-mini/answers');
+    expect(env.registry).toHaveProperty('fx-full/answers');
   });
 });
