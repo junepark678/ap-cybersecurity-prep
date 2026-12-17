@@ -263,6 +263,12 @@ test('triple-click selects the entire stem and dragging through a label into a c
     await expect.poll(() => painted(root, 3)).toBe(text.slice(start));
     await expect(option.locator('mark')).toHaveCount(0);
     expect(await painted(root, 1)).toBe(text);
+    // Remove just the full-paragraph record to expose the two coincident clipped ranges.
+    await selectOffsets(page, stem, 0, start);
+    await page.locator('#remove-highlight').click();
+    await expect(root.locator('mark')).toHaveAttribute('data-apcy-mark', '2 3');
+    await expect(root.locator('mark')).toHaveText(text.slice(start));
+    await expect(root.locator('mark')).toHaveAttribute('data-apcy-o', String(start));
     await shot('stem-clipped', root);
   });
   // Drag backwards to the stem’s end. Only the option has text after clipping.
