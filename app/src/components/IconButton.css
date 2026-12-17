@@ -1,0 +1,29 @@
+@layer components {
+  .IconButton {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 32px; height: 32px; border: 1px solid transparent; border-radius: var(--focus-radius); color: var(--colour-ink);
+  }
+  .IconButton__icon { width: 18px; height: 18px; }
+  /* UI-QBAR-06: 28 x 26 px. */
+  .IconButton--eliminator { width: var(--eliminator-width); height: var(--eliminator-height); border-radius: 3px; }
+  /* UI-NAV-04: an icon about 10 px wide in a larger hit box. */
+  .IconButton--close { width: 24px; height: 24px; }
+  .IconButton--close .IconButton__icon { width: var(--nav-close); height: var(--nav-close); }
+  .IconButton--choice { width: 28px; height: 28px; }
+
+  /* DEC-11 plain icon button. */
+  .IconButton--plain:not([aria-disabled]):hover, .IconButton--plain.is-hover { background: var(--colour-hover); }
+  .IconButton--plain:not([aria-disabled]):active, .IconButton--plain.is-pressed { background: var(--colour-pressed); }
+
+  /* UI-QBAR-06 off and on; DEC-11: off behaves as a white outlined control, on as an active icon toggle. */
+  .IconButton--toggle { background: var(--colour-page); border-color: var(--colour-choice-border); }
+  .IconButton--toggle:not([aria-disabled]):hover, .IconButton--toggle.is-hover { background: var(--colour-outline-hover); }
+  .IconButton--toggle:not([aria-disabled]):active, .IconButton--toggle.is-pressed { background: var(--colour-outline-pressed); }
+  .IconButton--toggle.IconButton--on { background: var(--colour-eliminator-on); border-color: var(--colour-eliminator-on); color: var(--colour-page); }
+  .IconButton--toggle.IconButton--on:not([aria-disabled]):hover, .IconButton--toggle.IconButton--on.is-hover {
+    background: linear-gradient(var(--tint-dark-hover), var(--tint-dark-hover)), var(--colour-eliminator-on); }
+  .IconButton--toggle.IconButton--on:not([aria-disabled]):active, .IconButton--toggle.IconButton--on.is-pressed {
+    background: linear-gradient(var(--tint-dark-pressed), var(--tint-dark-pressed)), var(--colour-eliminator-on); }
+
+  .IconButton[aria-disabled] { color: var(--colour-disabled-ink); background: var(--colour-disabled-fill); border-color: var(--colour-disabled-fill); cursor: default; }
+}

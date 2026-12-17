@@ -1,0 +1,4 @@
+<!-- Function: Bold: makes the selected response text bold. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+  <path d="M7 4.75h5.75a3.6 3.6 0 0 1 0 7.2H7Zm0 7.2h6.6a3.65 3.65 0 0 1 0 7.3H7Z"/>
+</svg>

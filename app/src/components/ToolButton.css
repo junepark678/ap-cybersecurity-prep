@@ -1,0 +1,22 @@
+@layer components {
+  /* Header tool button. UI-HEAD-07: an icon about 11 px tall over a 12 px label, the block 29 px from icon top to
+     label bottom. UI-HEAD-10: the ring box is 34 x 51 px, so the ring is drawn inside the button box. */
+  .ToolButton {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center;
+    min-width: var(--tool-ring-width); height: var(--tool-ring-height); padding: 11px 3px 0;
+    border-radius: var(--focus-radius); color: var(--colour-ink);
+    font-family: var(--font-ui); font-size: var(--type-tool-label); font-weight: var(--weight-regular); line-height: 14px;
+  }
+  .ToolButton:focus-visible, .ToolButton.is-focus { outline-offset: calc(-1 * var(--focus-width)); }
+  .ToolButton__icon { width: var(--tool-icon); height: var(--tool-icon); }
+  .ToolButton__label { position: relative; display: block; margin-top: 4px; white-space: nowrap; }
+  /* The open underline: 2 px, the label's width, 3 px under the label (UI-HEAD-08 open state is 54 px under "Reference"). */
+  .ToolButton__label::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: var(--tool-underline); background: transparent; }
+  .ToolButton--open .ToolButton__label::after { background: var(--colour-ink); }
+  .ToolButton--muted { color: var(--colour-tool-muted); }
+
+  /* UI-FOCUS-05 and DEC-11 "plain icon button": #eeeeee on hover, #e0e0e0 pressed. */
+  .ToolButton:not([aria-disabled]):hover, .ToolButton.is-hover { background: var(--colour-hover); }
+  .ToolButton:not([aria-disabled]):active, .ToolButton.is-pressed { background: var(--colour-pressed); }
+  .ToolButton[aria-disabled] { color: var(--colour-disabled-ink); cursor: default; }
+}

@@ -28,9 +28,9 @@ export const fileRootDir = (): string => join(outDir(), 'file root', 'fixture bu
 export const fileEntryUrl = (): string => pathToFileURL(join(fileRootDir(), 'index.html')).href;
 
 /**
- * Where `expectBox` and `expectStyle` find `requirements-*.yaml`. Nothing is wired by default: the UI specs are not
- * certified yet, so the harness reads requirements only from a directory named explicitly (the self-tests name their
- * synthetic fixture directory in code).
+ * Where `expectBox`, `expectStyle` and the other requirement helpers find `requirements-*.yaml` and decisions.md: the
+ * certified UI specs in `specs/ui` (wall log, #20), unless `APCY_REQUIREMENTS_DIR` names another directory. The
+ * self-tests name their synthetic fixture directory in code.
  */
-export const requirementsDir = (): string | undefined =>
-  process.env.APCY_REQUIREMENTS_DIR ? resolve(process.env.APCY_REQUIREMENTS_DIR) : undefined;
+export const requirementsDir = (): string =>
+  resolve(process.env.APCY_REQUIREMENTS_DIR ?? join(repoRoot, 'specs', 'ui'));

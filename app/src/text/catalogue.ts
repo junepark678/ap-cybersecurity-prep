@@ -5,6 +5,7 @@ export const text = {
   loadError: 'The exam catalogue could not be loaded.',
   questionCount: '{count} questions',
   fixtureNote: 'Development fixtures',
+  close: 'Close',
 
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',

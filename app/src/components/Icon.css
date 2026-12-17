@@ -1,0 +1,7 @@
+@layer components {
+  .Icon { flex: none; overflow: visible; }
+  .Icon:not([width]) { width: 1em; }
+  .Icon:not([height]) { height: 1em; }
+  .Icon .Icon__fill { fill: none; }
+  .Icon--filled .Icon__fill { fill: currentColor; }
+}

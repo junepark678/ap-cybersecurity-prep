@@ -1,0 +1,14 @@
+@layer components {
+  .PopoverAnchor { position: relative; display: inline-flex; }
+  /* UI-NAV-02: white, about 8 px corners, a soft shadow about 7 px wide. UI-NAV-01: 4 px clear of the edge it opens
+     from, with a caret toward the opener (the caret size is ours). */
+  .Popover { position: absolute; left: 50%; z-index: 20; transform: translateX(-50%); width: max-content; max-width: min(var(--nav-width), calc(100vw - 2 * var(--column-gutter)));
+    border-radius: var(--radius-popup); background: var(--colour-page); box-shadow: var(--shadow-popup); color: var(--colour-ink); }
+  .Popover--above { bottom: calc(100% + var(--popup-gap) + var(--popup-caret)); }
+  .Popover--below { top: calc(100% + var(--popup-gap) + var(--popup-caret)); }
+  .Popover__body { position: relative; z-index: 1; padding: var(--popup-padding); border-radius: var(--radius-popup); background: var(--colour-page); }
+  .Popover__caret { position: absolute; left: 50%; width: calc(var(--popup-caret) * 1.42); height: calc(var(--popup-caret) * 1.42);
+    background: var(--colour-page); box-shadow: var(--shadow-popup); transform: translate(-50%, -50%) rotate(45deg); }
+  .Popover--above .Popover__caret { top: 100%; }
+  .Popover--below .Popover__caret { top: 0; }
+}

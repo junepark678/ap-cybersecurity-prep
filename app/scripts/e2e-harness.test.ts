@@ -2,7 +2,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { loadRequirementRecords, readRequirement } from '../e2e/support/requirements';
+import { citableIds, loadRequirementRecords, readRequirement } from '../e2e/support/requirements';
+import { decodePng } from '../e2e/support/png';
+import { deflateSync } from 'node:zlib';
 
 const fixtures = resolve(import.meta.dirname, '..', 'e2e', 'fixtures');
 const temporary: string[] = [];
@@ -24,6 +26,19 @@ describe('requirements reader (synthetic fixtures)', () => {
     const color = readRequirement(fixtures, 'FIXTURE-COLOR');
     expect(color.value).toBe('rgb(10, 20, 30)');
     expect(color.tolerance).toBeUndefined();
+  });
+
+  it('reads px-wh pairs and hex-rgb colours', () => {
+    expect(readRequirement(fixtures, 'FIXTURE-WH')).toMatchObject({ value: [80, 40], unit: 'px-wh', tolerance: 1 });
+    expect(readRequirement(fixtures, 'FIXTURE-HEX')).toMatchObject({ value: '#336699', unit: 'hex-rgb', tolerance: 2 });
+    expect(loadRequirementRecords(directoryWith({ 'requirements-a.yaml': '- {id: L, value: [1, two], tolerance: 0}\n- {id: M, value: [1, 2]}\n' })).map(record => record.problem))
+      .toEqual([expect.stringMatching(/L has a list "value" that is not all numbers/), expect.stringMatching(/M has a numeric "value" but no finite/)]);
+  });
+
+  it('cites requirement ids, decision rows and rulings', () => {
+    const ids = citableIds(fixtures);
+    for (const id of ['FIXTURE-BOX', 'DEC-90', 'R90']) expect(ids.has(id)).toBe(true);
+    expect(ids.has('DEC-91')).toBe(false);
   });
 
   it('does not read the next record\'s value into a record that has none', () => {
@@ -73,4 +88,40 @@ it('fills missing values without discarding the original property, unit or toler
   });
   expect(readRequirement(dir, 'H')).toMatchObject({ property: 'height', value: 40, tolerance: 3, unit: 'px' });
   expect(readRequirement(dir, 'C')).toMatchObject({ property: 'color', value: 'red' });
+});
+
+describe('PNG decoder', () => {
+  const chunk = (type: string, body: Buffer) => {
+    const length = Buffer.alloc(4); length.writeUInt32BE(body.length);
+    return Buffer.concat([length, Buffer.from(type, 'latin1'), body, Buffer.alloc(4)]);
+  };
+  const png = (width: number, rows: number[][], channels: 3 | 4) => {
+    const header = Buffer.alloc(13);
+    header.writeUInt32BE(width, 0); header.writeUInt32BE(rows.length, 4); header[8] = 8; header[9] = channels === 4 ? 6 : 2;
+    return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', header), chunk('IDAT', deflateSync(Buffer.from(rows.flat()))), chunk('IEND', Buffer.alloc(0))]);
+  };
+
+  it('undoes every filter type', () => {
+    // Two RGB pixels per row: row 0 raw, then sub, up, average and Paeth over known values.
+    const image = decodePng(png(2, [
+      [0, 10, 20, 30, 40, 50, 60],
+      [1, 11, 21, 31, 1, 1, 1],
+      [2, 1, 1, 1, 1, 1, 1],
+      [3, 6, 11, 16, 1, 1, 1],
+      [4, 1, 1, 1, 1, 1, 1],
+    ], 3));
+    expect(image.pixel(1, 0)).toEqual([40, 50, 60, 255]);
+    expect(image.pixel(1, 1)).toEqual([12, 22, 32, 255]);
+    expect(image.pixel(0, 2)).toEqual([12, 22, 32, 255]);
+    expect(image.pixel(1, 2)).toEqual([13, 23, 33, 255]);
+    expect(image.pixel(0, 3)).toEqual([12, 22, 32, 255]);
+    expect(image.pixel(1, 3)).toEqual([13, 23, 33, 255]);
+    expect(image.pixel(0, 4)).toEqual([13, 23, 33, 255]);
+    expect(image.pixel(1, 4)).toEqual([14, 24, 34, 255]);
+  });
+
+  it('reads RGBA and refuses other formats', () => {
+    expect(decodePng(png(1, [[0, 1, 2, 3, 4]], 4)).pixel(0, 0)).toEqual([1, 2, 3, 4]);
+    expect(() => decodePng(Buffer.from('not a png at all'))).toThrow(/not a PNG/);
+  });
 });
