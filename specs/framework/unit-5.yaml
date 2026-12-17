@@ -894,7 +894,7 @@ open_points:
       not a model.
   - ids:
       - "5"
-    note: "Entries under terms are working labels for question writers. Some are our own descriptive labels, not wording the framework uses (for example capitalized SQL keywords, real-time detection, numeric method). A question must not present a label of that kind as vocabulary the framework teaches; use the framework's own name for the idea or describe it."
+    note: "The terms list includes descriptive labels such as capitalized SQL keywords and real-time detection. When writing a question, describe those ideas in context or use the corresponding framework terminology. Students need not recognize our shorthand."
   - ids:
       - "5.2.C.5"
       - "5.2.C.6"

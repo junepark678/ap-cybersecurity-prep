@@ -96,7 +96,7 @@ topics:
             hands_on: "Read a login history listing times, devices and sources, and pick out the rows that fit these signs."
       - id: "1.2.B"
         source_page: 42
-        paraphrase: "Describe the method an adversary uses to turn predictable password habits into guesses it can submit."
+        paraphrase: "Explain how an adversary uses predictable password habits to choose which guesses to submit."
         essential_knowledge:
           - id: "1.2.B.1"
             source_page: 42
@@ -339,4 +339,4 @@ open_points:
   - ids: ["1.1.A.2", "1.3.A.1"]
     note: "Intimidation and urgency are introduced here with short definitions and are restated more fully in Unit 2; low-skilled adversaries are also described again there (script kiddies). The wording across units is consistent, but a question should say which unit's vocabulary it uses."
   - ids: ["1"]
-    note: "Entries under terms are working labels for question writers. Some are our own descriptive labels, not wording the framework uses (for example unknown device, personally significant date, network name). A question must not present a label of that kind as vocabulary the framework teaches; use the framework's own name for the idea or describe it."
+    note: "The terms list includes descriptive labels such as network name. When writing a question, describe those ideas in context or use the corresponding framework terminology. Students need not recognize our shorthand."
