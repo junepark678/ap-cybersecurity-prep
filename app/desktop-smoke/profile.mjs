@@ -123,10 +123,10 @@ export function assertIsolated(profile, { realHome = homedir(), realData = realD
  * Windows: the webview data folder and Downloads come from known-folder APIs that no
  * environment variable redirects, so the profile cannot be moved to a temporary folder. The
  * run instead uses the development identifier's own folder under LOCALAPPDATA, which is
- * separate from the release identifier's, and the user's Downloads folder (the run deletes
- * only the export files it created). The caller must say so (`acknowledged`), and the dev
- * folder must not hold data unless the caller asked for it to be reset: the smoke starts
- * from nothing and removes what it made. Intended for a throwaway CI runner.
+ * separate from the release identifier's. The run leaves all files in the user's
+ * Downloads folder untouched during teardown. The caller must acknowledge the shared
+ * profile. Existing development data requires an explicit reset. Teardown removes only
+ * the temporary profile and the development data. Use a throwaway CI runner.
  */
 export function createSharedProfile({ identifier, token, inherit = process.env, base = tmpdir(), acknowledged = false, resetDevData = false }) {
   if (identifier !== DEV_IDENTIFIER) {
