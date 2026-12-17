@@ -1,14 +1,19 @@
-export interface ExamQuestions {
-  schema_version: number;
-  exam: string;
-  title: string;
-  exam_hash: string;
-  section1: { questions: unknown[]; [key: string]: unknown };
-  section2: { [key: string]: unknown };
-  break_minutes: number;
-}
+// Package types come from schemas/ through `pnpm gen`; nothing here restates a package field.
+import type { ExamPackage } from './generated/exam-package';
+import type { ExamPackageQuestions } from './generated/exam-package-questions';
 
-export interface ExamAnswers { [key: string]: unknown }
+export type { ExamPackage };
+/** What question screens may read: a package with no answers. */
+export type ExamQuestions = ExamPackageQuestions;
+/** The answers object of a package; kept in its own file and loaded only for results. */
+export type ExamAnswers = ExamPackage['answers'];
+
+// Compile-time proof that the question-only schema is the full package without `answers`: if the
+// two schemas drift, this stops type-checking instead of letting the loader hand out a wrong type.
+type MustBeTrue<T extends true> = T;
+export type QuestionPartIsPackageMinusAnswers = MustBeTrue<ExamPackage extends ExamQuestions ? true : false>;
+
+/** One row of exams/catalog.js. It holds no key, scoring rule or explanation. */
 export interface CatalogueEntry {
   id: string;
   title: string;
