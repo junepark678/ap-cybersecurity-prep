@@ -1,0 +1,98 @@
+schema_version: 1
+skills:
+  - id: "1.A"
+    category: 1
+    category_title: "Analyze Risk"
+    paraphrase: "Name weaknesses, threats and attack techniques, with or without an AI assistant, and say how each one adds to risk."
+    assessed: true
+    source_page: 23
+  - id: "1.B"
+    category: 1
+    category_title: "Analyze Risk"
+    paraphrase: "Work out the routes by which an adversary takes advantage of a weakness to break into a valuable asset."
+    assessed: true
+    source_page: 23
+  - id: "1.C"
+    category: 1
+    category_title: "Analyze Risk"
+    paraphrase: "Judge how probable a risk is and how much damage it would do, using AI help or not."
+    assessed: true
+    source_page: 23
+  - id: "1.D"
+    category: 1
+    category_title: "Analyze Risk"
+    paraphrase: "Write down the rated probability and damage of risks so the assessment is on record, with or without AI help."
+    assessed: true
+    source_page: 23
+  - id: "2.A"
+    category: 2
+    category_title: "Mitigate Risk"
+    paraphrase: "Recognize protective measures and explain why each one lowers risk."
+    assessed: true
+    source_page: 23
+  - id: "2.B"
+    category: 2
+    category_title: "Mitigate Risk"
+    paraphrase: "Choose a set of overlapping safeguards that together cover the known weaknesses."
+    assessed: true
+    source_page: 23
+  - id: "2.C"
+    category: 2
+    category_title: "Mitigate Risk"
+    paraphrase: "Assess what a protective approach to handling risk actually changes, with or without AI help."
+    assessed: true
+    source_page: 23
+  - id: "2.D"
+    category: 2
+    category_title: "Mitigate Risk"
+    paraphrase: "Put mitigations into place and keep a record of them, with or without AI help."
+    assessed: true
+    source_page: 23
+  - id: "3.A"
+    category: 3
+    category_title: "Detect Attacks"
+    paraphrase: "Recognize ways of watching over systems and say how they reveal an attack."
+    assessed: true
+    source_page: 23
+  - id: "3.B"
+    category: 3
+    category_title: "Detect Attacks"
+    paraphrase: "Pick approaches for spotting attacks that suit the situation at hand."
+    assessed: true
+    source_page: 23
+  - id: "3.C"
+    category: 3
+    category_title: "Detect Attacks"
+    paraphrase: "Assess what effect different threat-spotting techniques have."
+    assessed: true
+    source_page: 23
+  - id: "3.D"
+    category: 3
+    category_title: "Detect Attacks"
+    paraphrase: "Examine digital evidence, with or without AI help, to find an attack and say what kind it is."
+    assessed: true
+    source_page: 23
+  - id: "4.A"
+    category: 4
+    category_title: "Collaborate"
+    paraphrase: "Agree on clear goals that the whole team shares for a security task."
+    assessed: false
+    source_page: 23
+  - id: "4.B"
+    category: 4
+    category_title: "Collaborate"
+    paraphrase: "Decide who on a team does what in a security task."
+    assessed: false
+    source_page: 23
+  - id: "4.C"
+    category: 4
+    category_title: "Collaborate"
+    paraphrase: "Use AI as a tool for working together, both alone and as part of a group."
+    assessed: false
+    source_page: 23
+  - id: "4.D"
+    category: 4
+    category_title: "Collaborate"
+    paraphrase: "Finish the work assigned to you within a team security effort."
+    assessed: false
+    source_page: 23
