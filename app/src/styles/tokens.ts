@@ -221,6 +221,21 @@ export const TOKENS: Token[] = [
   { name: '--break-box-height', value: px(143), ids: ['UI-UBK-05'], note: 'Break countdown box' },
   { name: '--break-box-left', value: '18vw', ids: ['UI-UBK-06'], note: 'Break countdown box from the left edge' },
 
+  // ----------------------------------------------------------------------------------- content blocks (#77)
+  { name: '--type-code', value: px(14), ids: ['UI-TYPE-03', 'DEC-06'], note: 'Code, terminal and log text and inline code chips', own: true },
+  { name: '--line-code', value: px(22), ids: ['UI-TYPE-09', 'DEC-41'], note: 'Code and log line pitch: the stem pitch, so wrapped rows keep the reading rhythm', own: true },
+  { name: '--type-table', value: px(14), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table cells and headers (interface face)', own: true },
+  { name: '--line-table', value: px(20), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table line pitch', own: true },
+  { name: '--type-caption', value: px(14), ids: ['UI-SPLIT-08'], note: 'Block captions and message header names (interface face)', own: true },
+  { name: '--block-gap', value: px(16), ids: ['UI-SPLIT-08', 'UI-QCOL-05'], note: 'Space between blocks of one scope', own: true },
+  { name: '--block-pad', value: px(12), ids: ['UI-SPLIT-08'], note: 'Inner padding of code, log, message and excerpt boxes', own: true },
+  { name: '--cell-pad-x', value: px(10), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table cell side padding', own: true },
+  { name: '--cell-pad-y', value: px(6), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table cell top and bottom padding', own: true },
+  { name: '--gutter-gap', value: px(12), ids: ['DEC-41'], note: 'Row-number gutter to row text', own: true },
+  { name: '--chip-pad', value: px(3), ids: ['UI-TYPE-04'], note: 'Inline code chip side padding', own: true },
+  { name: '--colour-rule', value: '#a9a9a9', ids: ['DEC-41', 'DEC-39'], note: 'Table and block borders, the divider grey', own: true },
+  { name: '--colour-gutter', value: '#5f5f5f', ids: ['DEC-41'], note: 'Row numbers', own: true },
+
   // ------------------------------------------------------------------------------------------------- focus
   { name: '--focus-width', value: px(3), ids: ['UI-FOCUS-01', 'UI-DIR-05', 'DEC-10'], note: 'Focus ring thickness' },
   { name: '--focus-radius', value: px(4), ids: ['UI-FOCUS-01', 'DEC-10'], note: 'Focus ring corner on square controls (small radius)' },
