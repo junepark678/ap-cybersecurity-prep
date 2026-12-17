@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q22
+exam: exam-5
+number: 22
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At Rivermint Dispatch, two security analysts review network events by hand. Months after an intrusion, a review found the adversary's events in the stored records, and each one looked plainly hostile once someone read it. The review concluded that the analysts missed the intrusion because of how many events the network produces.
+- type: paragraph
+  text: Which finding supports that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: Logging on the courier sorting hub's servers had been switched off during the week of the intrusion.
+  B:
+  - type: paragraph
+    text: The intrusion produced an unfamiliar error code that the analysts did not know how to interpret.
+  C:
+  - type: paragraph
+    text: The two analysts could read the firewall records but had no permission to open the server records.
+  D:
+  - type: paragraph
+    text: The network recorded about 3 million events a day, while the two analysts examined about 5,000.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The stem says the adversary's events were found in the stored records, so logging was working.
+  B: The stem says each event looked plainly hostile once read, so being hard to interpret was not the problem.
+  C: Missing permission is a cause unrelated to the number of events, so it does not support the stated conclusion.
+  D: Examining about 5,000 of some 3 million daily events leaves the vast majority unread, which is the volume problem the review describes.
+misconception_tags:
+- missing-logs-explains-every-miss
+- unreadable-evidence-explains-every-miss
+- access-gap-equals-volume-gap
+explanation:
+- type: paragraph
+  text: Networks produce far more events each day than people can examine closely, and some of those events probably come from an adversary. At Rivermint, about 3 million events a day met two analysts who could look at about 5,000, so most hostile events were never read. That gap between event volume and human review is what the conclusion describes, and it is why defenders turn to automated tools that sort events quickly.
+- type: paragraph
+  text: Logging was working, because the events were found later. The events were plainly hostile once read, so an unreadable code does not fit. A permission gap would be a different cause from the number of events.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: event-volume-bottleneck
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: rivermint-manual-review-volume
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: from the stated conclusion back to the finding that shows the 1.5.B.1 volume gap. Raw event volume only; alert workload stays with Exam 5 Q14 and model labeling (1.5.B.2) is not tested.'

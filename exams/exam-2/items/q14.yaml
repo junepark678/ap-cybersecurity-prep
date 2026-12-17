@@ -1,0 +1,83 @@
+schema_version: 1
+id: exam-2-q14
+exam: exam-2
+number: 14
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.A
+ek:
+- 1.1.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: message
+    headers:
+    - name: From
+      value: Workshop roster desk
+    - name: To
+      value: Rina Weiss
+    - name: Subject
+      value: Volunteer roster refresh
+    body:
+    - type: paragraph
+      text: Hi Rina,
+    - type: paragraph
+      text: We are tidying up the volunteer roster for the shared cycle workshop before the spring repair days. When you have a moment, could you reply to this email with your date of birth, your home address and your mobile number? We will add them to your roster entry.
+    - type: paragraph
+      text: Thanks again for all your help with the repair stands. The roster desk
+stem:
+- type: paragraph
+  text: Rina Weiss volunteers at Russetwheel Repair and receives the email shown, which arrived with no attachments.
+- type: paragraph
+  text: What is the sender trying to get Rina to do?
+options:
+  A:
+  - type: paragraph
+    text: Give away private details in a reply to the sender
+  B:
+  - type: paragraph
+    text: Open a harmful file that came with the email
+  C:
+  - type: paragraph
+    text: Follow a harmful link to a page that collects sign-ins
+  D:
+  - type: paragraph
+    text: Send a payment to keep a place on the roster
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The body asks Rina to reply with a date of birth, home address and mobile number, which is a request for private details.
+  B: The stem says the email arrived with no attachments, so there is no file to open.
+  C: The body contains no link, only a request to reply.
+  D: The body never mentions money; it asks for personal details and thanks Rina for past help.
+misconception_tags:
+- every-phishing-email-has-a-link
+- every-phishing-email-has-an-attachment
+- social-engineering-means-payment
+explanation:
+- type: paragraph
+  text: Social engineering most often arrives by email, text or social media and pushes the target toward one of three acts. The target gives away private details, opens a harmful file or follows a harmful link. This email has no attachment and no link. It asks Rina to reply with a date of birth, home address and mobile number, so it aims at the first act, giving away private details, which is called elicitation.
+- type: paragraph
+  text: With no file and no link in the email, the other two acts are not available to the sender here. The email also makes no request for money.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: information-elicitation
+  evidence_kind: message-body
+  direction: forward
+scenario: russetwheel-roster-detail-request
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: classifies the requested act among the three named in 1.1.A.1. The message has no pressure language (1.1.A.2 belongs to Exam 3 Q11) and the key is the act requested, not the later misuse of the details (1.1.C, avoid entry Q10).'

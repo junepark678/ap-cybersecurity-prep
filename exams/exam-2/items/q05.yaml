@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q05
+exam: exam-2
+number: 5
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Staff in the fish nursery at Spiralfin Hatchery were taught that clumsy grammar or misspellings mark an email as phishing. An adversary now uses a large language model (LLM) to write phishing emails to them in their working language.
+- type: paragraph
+  text: If staff keep relying on that clue, what follows?
+options:
+  A:
+  - type: paragraph
+    text: Phishing gets easier to catch, because an LLM repeats the same phrases in each email.
+  B:
+  - type: paragraph
+    text: The risk is unchanged, because an LLM cannot write in the staff's working language.
+  C:
+  - type: paragraph
+    text: The emails read like a native speaker's, so staff are likelier to trust and act on them.
+  D:
+  - type: paragraph
+    text: The emails carry malware by themselves, because LLM-written text hides code that runs when read.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The stem gives no sign of repeated phrasing, and fluent, varied text is what makes LLM output hard to tell from human writing.
+  B: The stem says the adversary writes in the language the staff use, so the claim that an LLM cannot do so contradicts it.
+  C: Fluent LLM output removes the grammar clue the staff depend on, so a phishing email passes their check and is more likely to be trusted.
+  D: Generated text is words, not a program; the stem describes a change in writing quality, not a hidden file.
+misconception_tags:
+- ai-text-is-easy-to-spot
+- llm-limited-to-one-language
+- generated-text-is-malware
+explanation:
+- type: paragraph
+  text: Awkward wording used to give phishing away, because many adversaries wrote in a language that was not their own. A large language model can write smooth text in almost any language, so its phishing reads as if a native speaker wrote it. Staff who still treat bad grammar as the warning sign will find none, trust the email and are more likely to follow its request.
+- type: paragraph
+  text: Nothing in the scenario shows repeated phrasing, and the adversary is already writing in the staff's language. The text an LLM writes is ordinary words; it does not turn into malware on its own.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: fluent-message-trust
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: spiralfin-nursery-fluent-phishing
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: retrieves the 1.4.A.2 fact that generative AI removes the unnatural-language clue and predicts the trust consequence. No message is shown, so Q14 cannot be answered from it and Q14''s message carries no grammar cue.'

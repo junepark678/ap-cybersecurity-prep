@@ -1,0 +1,96 @@
+schema_version: 1
+id: exam-1-q39
+exam: exam-1
+number: 39
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.A
+ek:
+- 1.5.A.1
+skill_category: 2
+skill: 2.C
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: table
+    caption: Proposals from the AI configuration assistant for the vault-scan file server
+    row_numbers: true
+    columns:
+    - Setting
+    - Current value
+    - AI proposal
+    - AI reason
+    rows:
+    - - Read access to the deed scans folder
+      - archivists, volunteers
+      - archivists
+      - Volunteers do not use deed scans.
+    - - Remote sign-in to vault-scan
+      - any address
+      - 10.51.0.0/16
+      - Limit sign-in to the staff network.
+    - - Write access to the deed scans folder
+      - archivists, scanner account
+      - archivists
+      - Service accounts should not hold write access.
+    - - Minimum password length for archivists
+      - 8 characters
+      - 14 characters
+      - Longer passwords resist guessing.
+stem:
+- type: paragraph
+  text: At Barrowmere Archives, archivists read and edit the deed scans. Each night the scanner in the deed vault signs in with its own scanner account and uploads new scans into the deed scans folder. Volunteers work on the public catalogue, which is kept in a different folder. Staff sign in remotely from the archive network, 10.51.0.0/16.
+- type: paragraph
+  text: An AI configuration assistant produced the proposals shown. Given the archive's stated needs, which response to this output is most appropriate before any change takes effect?
+options:
+  A:
+  - type: paragraph
+    text: Apply the four proposals as written, since each one narrows access to vault-scan or makes sign-in harder.
+  B:
+  - type: paragraph
+    text: Have a security technician check each one and reject row 1, because volunteers need to read the deed scans.
+  C:
+  - type: paragraph
+    text: Have a security technician check each one and reject row 3, since nightly scan uploads need write access.
+  D:
+  - type: paragraph
+    text: Have a security technician approve the four proposals together, since a qualified check makes them safe.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B has the right reviewer and singles out one row, but the stem says volunteers work in a different folder, so removing their read access to the deed scans takes away nothing they need.
+option_evidence:
+  A: Row 3 removes write access from the scanner account, which the stem says uploads new scans each night, so applying it as written breaks a stated need.
+  B: The stem places volunteers' work in a different folder, so row 1 removes access they do not use and is a safe change.
+  C: Row 3 is the only proposal that conflicts with a stated need, the nightly uploads by the scanner account, and a security technician is the right person to catch it.
+  D: Naming a qualified person settles nothing by itself; approving the proposals together would still put row 3 into effect and stop the uploads.
+misconception_tags:
+- narrower-access-is-always-safer
+- ai-output-accepted-as-is
+- naming-a-reviewer-settles-the-change
+- wrong-row-flagged
+explanation:
+- type: paragraph
+  text: An AI tool can inspect access controls and propose safer settings, but a knowledgeable security technician has to check each proposal against what the organization needs before it takes effect. Here the check finds a real problem. Row 3 would remove write access from the scanner account, which the scanner uses to upload new scans every night, so the uploads would fail. The technician should reject row 3 while the other rows can go ahead.
+- type: paragraph
+  text: Applying everything as written assumes that narrower access is always better and would break the uploads. Rejecting row 1 protects access the volunteers never use, because their catalogue is in another folder. Approving the four together names the right person but skips the actual check, so row 3 would still stop the uploads.
+difficulty: hard
+est_seconds: 110
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: proposed-access-restriction
+  evidence_kind: config-setting
+  direction: remedy
+scenario: barrowmere-vault-ai-access-proposals
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'judgment: weighs four AI proposals against three stated needs; the key pairs the technician review of 1.5.A.1 with the one defect (row 3 removes required write access). D names the reviewer without the defect, per the 1.5.A reservation. Rows 2 and 4 are sound changes so the defect is the deciding fact.'

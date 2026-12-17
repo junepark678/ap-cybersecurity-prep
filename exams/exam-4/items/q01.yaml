@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-4-q01
+exam: exam-4
+number: 1
+set_id: null
+unit: '1'
+topic: '1.5'
+lo: 1.5.B
+ek:
+- 1.5.B.3
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: log
+    caption: Records from the AI monitoring tool and one staff action on ferry-07, one night
+    rows:
+    - n: 1
+      text: 'Apr 18 02:14:07 ferry-07 ai-monitor[3310]: event=outbound-transfer dst=203.0.113.140 size=48MB label=probably-malicious score=0.94'
+    - n: 2
+      text: 'Apr 18 02:14:08 ferry-07 ai-monitor[3310]: response-mode=alert-only action=notified recipient=ferryshift'
+    - n: 3
+      text: 'Apr 18 03:40:51 ferry-07 ai-monitor[3310]: event=outbound-transfer dst=203.0.113.140 size=2.1GB label=probably-malicious score=0.96'
+    - n: 4
+      text: 'Apr 18 03:40:52 ferry-07 ai-monitor[3310]: response-mode=alert-only action=notified recipient=ferryshift'
+    - n: 5
+      text: 'Apr 18 06:47:15 ferry-07 netctl[812]: rule added by ferryshift: block outbound to 203.0.113.140'
+    - n: 6
+      text: 'Apr 18 06:47:16 ferry-07 ai-monitor[3310]: event=outbound-transfer dst=203.0.113.140 total=6.3GB status=stopped'
+stem:
+- type: paragraph
+  text: Lowbell Ferry runs an AI monitoring tool on ferry-07, the booking server at the riverside terminal. The on-call shift account, ferryshift, is checked when staff arrive at 06:30. The transfers in the log were later confirmed to be unauthorized copies of passenger records.
+- type: paragraph
+  text: Which statement best evaluates how the tool's response setting affected this incident?
+options:
+  A:
+  - type: paragraph
+    text: The tool did not recognize the transfers, so its model needs more training before it can find this kind of activity.
+  B:
+  - type: paragraph
+    text: The setting made little difference, because staff blocked the destination soon after the first alert reached them.
+  C:
+  - type: paragraph
+    text: The tool flagged the first transfer at once, but its notify-staff setting let copying run until staff acted hours later.
+  D:
+  - type: paragraph
+    text: The tool labelled routine backups as malicious, so its alerts at this score can be set aside until the scores reach 0.99.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B is right that staff did block the destination, but row 5 shows the block at 06:47, about four and a half hours after the 02:14 alert, while about 6.3GB left the server.
+option_evidence:
+  A: Rows 1 and 3 label both transfers probably malicious, so the tool recognized them.
+  B: The first alert is at 02:14 (row 2) and the block is at 06:47 (row 5), hours apart, and the total in row 6 grew to 6.3GB in that gap.
+  C: Row 1 flags the transfer at 02:14:07, row 2 shows alert-only mode at 02:14:08, and nothing stops the copying until the staff block in rows 5 and 6.
+  D: The stem says the transfers were confirmed unauthorized copies of passenger records, so they were not routine backups.
+misconception_tags:
+- detection-equals-response
+- alert-arrives-means-staff-acts
+- confirmed-alert-treated-as-false-positive
+explanation:
+- type: paragraph
+  text: An AI tool that spots probable malice can be set to alert staff or to take a corrective step itself. Here it detected the first transfer at 02:14:07 and, in alert-only mode, did nothing but notify ferryshift. Nobody read the alerts until staff arrived after 06:30, and the destination was blocked at 06:47. By then about 6.3GB of passenger records had left the server. Detection was fast; the response setting caused the delay, and an automatic corrective step such as blocking the destination could have acted near 02:14.
+- type: paragraph
+  text: The tool recognized both transfers, so the problem was not training. The block came hours after the first alert, not soon after. The transfers were confirmed to be unauthorized, so treating the alerts as false alarms would have made the loss worse.
+difficulty: medium
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: automatic-response-delay
+  evidence_kind: alert-detail
+  direction: consequence
+scenario: lowbell-booking-server-alert-only-delay
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'judgment: weighs detection time against response time in the tool''s output; the key rests on 1.5.B.3 (alert staff versus respond automatically). Decoy notification timing (Exam 4 Q05) and false-alarm tuning (Q22) are not involved; the score is printed only as context.'

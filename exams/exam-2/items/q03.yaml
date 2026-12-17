@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q03
+exam: exam-2
+number: 3
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.B
+ek:
+- 1.2.B.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Owen Tern runs the orchard irrigation shed at Dewbasket Orchards and uses the password Pruning24! on the shed's pump controller. Each January, when the controller asks for a new password, Owen changes the two digits to match the new year and keeps the rest.
+- type: paragraph
+  text: Which approach lets an adversary take advantage of this habit?
+options:
+  A:
+  - type: paragraph
+    text: Try the same word and symbol with nearby two-digit years, since the year is the part that changes
+  B:
+  - type: paragraph
+    text: Capture the new password on the shed's wireless network, since each change is sent to the controller
+  C:
+  - type: paragraph
+    text: Try random ten-character strings, since knowing the length is enough to find it in a few tries
+  D:
+  - type: paragraph
+    text: Guess the names of Owen's relatives, since a year in a password shows family names are in it too
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The stem gives a word, a two-digit year and a symbol, with the year as the one part that changes, so a few guesses of nearby years cover it.
+  B: The stem describes how the password is chosen, not how it travels; nothing about the shed's network is given, so this does not use the habit.
+  C: Knowing the length leaves a huge number of random strings, and the stem's habit is a pattern, not randomness.
+  D: The password holds a word about pruning, not a relative's name, so a year in it gives no reason to try family names.
+misconception_tags:
+- password-change-means-new-password
+- length-alone-narrows-guessing
+- every-pattern-means-family-names
+explanation:
+- type: paragraph
+  text: Many passwords follow a common recipe of one or two words, a two-digit number that is often a year, and a symbol at the end. Pruning24! follows that recipe, and Owen's yearly change replaces only the year. An adversary who learns or guesses the pattern can keep the word and symbol and try a handful of recent and upcoming years, so each new password is barely harder to guess than the last.
+- type: paragraph
+  text: The habit concerns how the password is built, so capturing it on a network does not use it. Knowing the length alone still leaves an enormous number of random strings to try. The password contains a work word rather than a relative's name, so there is no reason to switch to family names.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: predictable-date-substitution
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: dewbasket-pump-controller-yearly-password
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: recalls the word, two-digit year and symbol pattern of 1.2.B.1 and traces how a yearly date swap keeps it guessable. No researched dictionary (Exam 4 Q08) and no stolen-credential reuse (Exam 2 Section II).'

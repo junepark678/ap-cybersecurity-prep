@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q34
+exam: exam-5
+number: 34
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.A
+ek:
+- 1.3.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Investigators at Northspool Fabrication conclude that an attack on the scheduling system for the tooling floor was carried out for revenge.
+- type: paragraph
+  text: Which detail from their notes supports that conclusion?
+options:
+  A:
+  - type: paragraph
+    text: The attacker posted an essay arguing that automated tooling is morally wrong and should be stopped.
+  B:
+  - type: paragraph
+    text: The attacker shared screenshots of the breach online and asked readers to credit it to a nickname.
+  C:
+  - type: paragraph
+    text: The attacker's messages urged readers to vote for one particular candidate in the next local election.
+  D:
+  - type: paragraph
+    text: The attacker was dismissed from the tooling floor last month and wrote that the firm would regret it.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: An argument that automation is morally wrong points to beliefs, not to paying back a past wrong.
+  B: Seeking credit under a nickname points to a wish for recognition.
+  C: Urging votes for a candidate points to a political agenda.
+  D: A recent dismissal followed by a warning that the firm would regret it points to revenge for that dismissal.
+misconception_tags:
+- beliefs-read-as-revenge
+- recognition-read-as-revenge
+- politics-read-as-revenge
+explanation:
+- type: paragraph
+  text: Adversaries act from several motives, among them financial gain, a wish to be noticed, revenge, political agendas, personal beliefs and devotion to a cause. Revenge means striking back at someone over a past wrong. An attacker who was dismissed last month and wrote that the firm would regret it is striking back at the firm, which supports the revenge conclusion.
+- type: paragraph
+  text: Arguing that automation is morally wrong reflects beliefs. Asking to be credited under a nickname reflects a wish for recognition. Urging votes for a candidate reflects politics.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: adversary-motivation
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: northspool-dismissed-worker-motive
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: matches a cue to one motive label from the 1.3.A.2 list (named-only, kept at recognition). Per the Exam 5 reservation it starts from vengeance and omits financial cues and group identity, leaving the organized-for-profit category to Q10.'

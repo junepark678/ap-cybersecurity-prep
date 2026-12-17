@@ -1,0 +1,87 @@
+schema_version: 1
+id: exam-1-q30
+exam: exam-1
+number: 30
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.A
+ek:
+- 1.2.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    caption: Sign-in attempts for the account famari on the rail-gate staff portal, one working day
+    rows:
+    - n: 1
+      text: 'Mar  9 07:06:14 rail-gate portal-auth[1408]: login ok user=famari device=line-ops src=10.51.12.40'
+    - n: 2
+      text: 'Mar  9 09:41:52 rail-gate portal-auth[1408]: login failed user=famari device=seam-station src=10.51.12.77'
+    - n: 3
+      text: 'Mar  9 09:42:10 rail-gate portal-auth[1408]: login ok user=famari device=seam-station src=10.51.12.77'
+    - n: 4
+      text: 'Mar  9 11:18:33 rail-gate portal-auth[1408]: login failed user=famari device=fiber-03 src=172.20.9.15'
+    - n: 5
+      text: 'Mar  9 11:19:02 rail-gate portal-auth[1408]: login failed user=famari device=fiber-03 src=172.20.9.15'
+    - n: 6
+      text: 'Mar  9 13:25:47 rail-gate portal-auth[1408]: login ok user=famari device=line-ops src=10.51.12.40'
+    - n: 7
+      text: 'Mar  9 15:51:20 rail-gate portal-auth[1408]: login failed user=famari device=line-ops src=10.51.12.40'
+    - n: 8
+      text: 'Mar  9 15:51:41 rail-gate portal-auth[1408]: login ok user=famari device=line-ops src=10.51.12.40'
+stem:
+- type: paragraph
+  text: Finn Amari works from 07:00 to 16:00 in the commuter dispatch office at Elmloop Transit. Finn signs in to the rail-gate staff portal from two devices, line-ops and seam-station. Finn suspects that someone else tried to get into the account on the day shown.
+- type: paragraph
+  text: Which attempts in the log support Finn's suspicion?
+options:
+  A:
+  - type: paragraph
+    text: The two failed attempts from fiber-03 at 11:18 and 11:19
+  B:
+  - type: paragraph
+    text: The failed attempt from seam-station at 09:41, followed by a success
+  C:
+  - type: paragraph
+    text: The failed attempt from line-ops at 15:51, near the end of the shift
+  D:
+  - type: paragraph
+    text: The successful sign-in from line-ops at 07:06, early in the shift
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Rows 4 and 5 come from fiber-03, a device outside the two Finn uses, during working hours and at a low volume, so the device is the warning sign.
+  B: Rows 2 and 3 come from seam-station, one of Finn's own devices, and a single miss followed by a success fits a mistyped password.
+  C: Rows 7 and 8 come from line-ops, Finn's own device, at 15:51, which is inside Finn's 07:00 to 16:00 hours.
+  D: Row 1 is a success from Finn's own device at 07:06, inside working hours, so it shows nothing unusual.
+misconception_tags:
+- any-failure-is-an-attack
+- shift-edge-is-unusual-time
+- normal-hours-success-is-suspicious
+explanation:
+- type: paragraph
+  text: Signs that someone is guessing at a login include a burst of failures, attempts at unusual times and attempts from a device the owner does not recognize. Every attempt in this log falls inside Finn's 07:00 to 16:00 working hours, and no stretch of the log shows a burst, so timing and volume reveal nothing here. Rows 4 and 5, however, come from fiber-03, which is neither line-ops nor seam-station. Those attempts come from an unrecognized device and support Finn's suspicion.
+- type: paragraph
+  text: The failure at 09:41 and the failure at 15:51 each come from one of Finn's own devices and are followed seconds later by a success, which fits a mistyped password. The 07:06 sign-in is a success from line-ops just after Finn's hours begin, so it is neither an unusual time nor an unknown device.
+difficulty: easy
+est_seconds: 75
+calibration_anchor: formats.auth_log
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: atypical-login-cluster
+  evidence_kind: log-line
+  direction: inverse
+scenario: elmloop-dispatch-unknown-device-signins
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'application: maps log rows to the unknown-device sign of 1.2.A.2 with timing and volume held normal. Options describe attempts by device and time rather than row numbers, so no row hook applies. Bursts are left to Exam 2 Q23 and odd-hour success to Exam 2 Q25; the Section II burst on press-elm is not touched.'

@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q05
+exam: exam-1
+number: 5
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.C
+ek:
+- 1.2.C.1
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Inez Pike, a clerk in the platform ticket hall at Elmloop Transit, uses one six-letter password for the ticketing console, staff email and shift scheduler. Remembering several long, different passwords seems impossible to Inez.
+- type: paragraph
+  text: Which change fixes both the short length and the reuse without making Inez memorize a long password for each account?
+options:
+  A:
+  - type: paragraph
+    text: Add six more characters to the current password and keep it on the three accounts.
+  B:
+  - type: paragraph
+    text: Add a different digit to the end of the current password for each of the three accounts.
+  C:
+  - type: paragraph
+    text: Write the current password on a card kept in a locked drawer in the ticket hall.
+  D:
+  - type: paragraph
+    text: Have a password manager create and store a long, random password for each account.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The stem names two weaknesses; a longer password still serves three accounts, so the repeated use remains.
+  B: The result is seven characters, still short, and each password is the same base plus one digit, so a leak of one makes the others easy to guess.
+  C: Locking the card away changes where the password is kept, not its six-letter length or its use on three accounts.
+  D: A password manager gives each account its own long, random password and stores them, which meets the stem's limit on memorizing.
+misconception_tags:
+- longer-but-reused-is-enough
+- predictable-variation-counts-as-unique
+- safer-storage-fixes-weak-password
+explanation:
+- type: paragraph
+  text: A strong password is long, random and different for every account. Inez's problem has two parts, a short password and one password shared by three accounts, plus a limit on what Inez can remember. A password manager can create a long, random password for each account and store them, so it covers both weaknesses and the memory limit.
+- type: paragraph
+  text: Adding characters makes the password longer, but one leak would still open all three accounts. Adding one digit per account leaves a seven-character password, and the three differ only in a predictable way, so anyone who learns one can work out the others. Locking the card in a drawer protects the written copy but leaves the password short and shared.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: unique-passphrase-storage
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: elmloop-ticket-hall-shared-password
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: retrieves the length, randomness and uniqueness properties of 1.2.C.1 and the password manager that supplies them. MFA and personal-information content are left to Exam 3 Q28 and Exam 5 Q36.'

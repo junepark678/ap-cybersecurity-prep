@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q08
+exam: exam-4
+number: 8
+set_id: null
+unit: '1'
+topic: '1.2'
+lo: 1.2.B
+ek:
+- 1.2.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'An automated tool submitted failed sign-ins to Luca Reed''s account at Cairnpath Survey, with guesses such as Marlow0412!, marlow2016, Marlow2016# and Fernhill0412. Luca has a dog named Marlow, lives on Fernhill Road and married on April 12, 2016.'
+- type: paragraph
+  text: An administrator concludes that the adversary researched Luca first. Which source could have supplied the details in these guesses?
+options:
+  A:
+  - type: paragraph
+    text: A widely shared list of the passwords that turn up most often in past data breaches
+  B:
+  - type: paragraph
+    text: Cairnpath Survey's public staff page, which shows Luca's job title, office phone and email
+  C:
+  - type: paragraph
+    text: The terrain maps and survey notes that Luca has published on the company website
+  D:
+  - type: paragraph
+    text: Luca's public posts about walking Marlow on Fernhill Road and an April 12, 2016 wedding
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A list of common passwords is not built for one person, so it would not hold Luca's dog's name, street and wedding date.
+  B: A job title, office phone and email are work details; none of them is a pet, a street or a date.
+  C: Maps and survey notes contain work data, not Luca's pet, home street or wedding date.
+  D: These posts name the dog, the street and the date, which are exactly the pieces the guesses combine.
+misconception_tags:
+- common-list-covers-personal-guesses
+- work-profile-holds-personal-details
+- any-public-material-fits
+explanation:
+- type: paragraph
+  text: An adversary who researches a target can collect personal details such as a pet's name, a street and an important date, combine them into a list of likely passwords and let an automated tool try them one after another. Every guess here mixes Marlow, Fernhill and 0412 or 2016. Luca's public posts about walking Marlow on Fernhill Road and the April 12, 2016 wedding contain all three details, so they are the source that fits.
+- type: paragraph
+  text: A list of common passwords is the same for everyone and would not contain Luca's dog's name. The staff page and the published maps show work information, not the personal details the guesses use.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: dictionary-guess-source
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: cairnpath-researched-guess-list
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: from the conclusion (researched list) back to the source of its ingredients, per 1.2.B.2. The attack named in Section II B(i) is not named; the word dictionary does not appear in student-facing text.'

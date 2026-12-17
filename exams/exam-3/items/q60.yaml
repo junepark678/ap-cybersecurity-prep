@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q60
+exam: exam-3
+number: 60
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.A
+ek:
+- 1.3.A.1
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Investigators at Firline Sports describe an attack on the league administration system. The adversary wrote a new program for the attack and used a flaw in the scheduling software that its maker had not documented. When the league changed its defenses, the adversary reworked the program within days.
+- type: paragraph
+  text: Which classification of the adversary's skill level, with its reason, fits these facts?
+options:
+  A:
+  - type: paragraph
+    text: Low-skilled, because the flaw sat in scheduling software that many sports leagues rely on
+  B:
+  - type: paragraph
+    text: High-skilled, because the adversary built a new tool and used an undocumented flaw
+  C:
+  - type: paragraph
+    text: Low-skilled, because the attack was carried out with a computer program
+  D:
+  - type: paragraph
+    text: High-skilled, because the attack was aimed at a well-known sports league
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: How widely the software is used says nothing about who made the tool, and the flaw was undocumented, not a known weakness.
+  B: Writing a new program, reworking it as defenses change and using a flaw nobody documented are the marks of a high-skilled adversary.
+  C: Both groups use programs; the difference is whether the adversary buys ready-made tools or makes them, and this one made its own.
+  D: The class is right, but the reason is not; the size or fame of the target does not decide skill level.
+misconception_tags:
+- popular-software-means-low-skill
+- using-a-tool-means-low-skill
+- famous-target-means-high-skill
+explanation:
+- type: paragraph
+  text: Skill level is decided by who makes the tools. A low-skilled adversary buys ready-made tools and is limited to weaknesses that are already known. A high-skilled adversary writes new tools or reworks old ones as defenses change and can find flaws nobody has documented, called zero days. This adversary wrote a new program, reworked it when the league changed its defenses and used an undocumented flaw, so it is high-skilled.
+- type: paragraph
+  text: Every adversary uses some program, and popular software can contain both known and unknown flaws, so neither fact points to low skill. A famous target is the right answer for the wrong reason, because the target's fame is not what separates the two groups.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: novel-tool-capability
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: firline-league-scheduler-new-tool
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: classifies by the tool-maker dividing line of 1.3.A.1 with a high-skill key. Avoid entry Q17 (low-skill adversary from a reused technique in an article) differs in concept, evidence and direction. Motive (1.3.A.2) is absent.'

@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q53
+exam: exam-5
+number: 53
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.B
+ek:
+- 1.4.B.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Staff in the color sample library at Slatebird Design use a free online chatbot to draft label text. A new office rule says staff may not type client names, home addresses or project budgets into the chatbot.
+- type: paragraph
+  text: Why does this rule lower risk?
+options:
+  A:
+  - type: paragraph
+    text: The chatbot's answers about clients can be wrong, so staff should confirm them with reliable non-AI sources.
+  B:
+  - type: paragraph
+    text: The chatbot may use what staff type to keep training its model, and an adversary could later draw it out.
+  C:
+  - type: paragraph
+    text: Long prompts typed into the chatbot slow the office network, which delays uploads to the sample library.
+  D:
+  - type: paragraph
+    text: A chatbot that has read a client's name can sign in to that client's accounts without any other details.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Checking answers is a separate good habit about trusting output; the rule limits what staff type in, not what they believe.
+  B: Input that feeds continued training can later be pulled out by an adversary's prompts, so keeping client details out removes that exposure.
+  C: The rule names the kind of data, not the length of prompts, so network speed is not what it protects.
+  D: A name alone gives no way to sign in, and the risk of input lies in what the model may later reveal, not in the chatbot acting on accounts.
+misconception_tags:
+- input-rule-confused-with-output-checking
+- rule-is-about-performance
+- chatbot-acts-on-accounts
+explanation:
+- type: paragraph
+  text: Some chatbots feed what users type back into continued training of their model, and an adversary can later write prompts that coax that information back out. Keeping client names, addresses and budgets out of the chatbot means that information never enters the model, so it cannot leak this way. That is why the rule lowers risk.
+- type: paragraph
+  text: Checking AI answers against non-AI sources is a different safeguard, aimed at wrong output rather than exposed input. The rule concerns the kind of data, not prompt length or network speed. A chatbot does not gain the ability to sign in to accounts by reading a name.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: chatbot-disclosure-restraint
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: slatebird-chatbot-client-data-rule
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: explains why the 1.4.B.3 restraint lowers risk. Option A is the 1.4.B.4 habit placed as a distractor that answers a different risk; Q52''s regulated-file rating does not depend on this item.'

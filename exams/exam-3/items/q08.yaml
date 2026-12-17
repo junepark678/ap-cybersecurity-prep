@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q08
+exam: exam-3
+number: 8
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At Highreed Conservatory, the bursar, Remi Pal, approves a payment when the director, Nora Kern, phones and Remi recognizes Nora's voice. Dozens of Nora's recorded lectures, with sound and video, are posted on the conservatory's public website.
+- type: paragraph
+  text: How could an adversary use these two facts to get a payment approved?
+options:
+  A:
+  - type: paragraph
+    text: Read Nora's password from the captions on the lecture videos and sign in to the payment system
+  B:
+  - type: paragraph
+    text: Jam the signal around Remi's phone so that Remi cannot call Nora back to confirm the request
+  C:
+  - type: paragraph
+    text: Train an AI tool on the lectures to imitate Nora's voice, then phone Remi to request a payment
+  D:
+  - type: paragraph
+    text: Post false lecture pages online so that an AI chatbot repeats invented payment details to students
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Nothing in the stem puts a password in the lectures, and approval here rests on a voice, not a sign-in.
+  B: Jamming would stop calls rather than produce one, and Remi approves only after hearing a voice that sounds like Nora's.
+  C: The public recordings supply the training material, and the voice approval is the weakness a convincing imitation passes.
+  D: False pages might mislead a chatbot, but students do not approve payments; the stem ties approval to Remi recognizing Nora's voice.
+misconception_tags:
+- recordings-leak-passwords
+- disruption-equals-impersonation
+- wrong-ai-attack-for-the-weakness
+explanation:
+- type: paragraph
+  text: AI tools can learn from recordings and images of a real person and produce a convincing imitation of that person's voice or appearance. Highreed's approval check is a voice check, and Nora's lectures give an adversary plenty of material to train on. An adversary could imitate Nora on a call to Remi, pass the voice check and get a payment approved.
+- type: paragraph
+  text: The lectures contain no password, and the payment step depends on a phone call rather than a sign-in. Jamming Remi's phone would block calls instead of delivering a convincing one. Planting false pages targets what a chatbot tells students, which has nothing to do with Remi's approval.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: synthetic-voice-trust
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: highreed-bursar-voice-approval
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: traces the 1.4.A.1 route from public recordings to a voice imitation that passes voice-based approval. Shared-secret and MFA remedies (1.4.B) are not offered, and the stem uses no urgency so Q11 stays independent.'

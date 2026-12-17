@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q51
+exam: exam-2
+number: 51
+set_id: null
+unit: '1'
+topic: '1.3'
+lo: 1.3.C
+ek:
+- 1.3.C.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+  - type: figure
+    src: figures/vpn-path.svg
+    alt: 'A left-to-right path of five boxes joined by lines: Kai''s laptop, a public Wi-Fi hotspot, an internet service provider, a VPN provider server and a news website. A dashed band labeled encrypted VPN tunnel surrounds the laptop, the hotspot, the internet service provider and the VPN provider server, and ends at the VPN provider server. An arrow runs from the VPN provider server to the news website, with a note that the traffic leaves the tunnel there.'
+    caption: Path of Kai's traffic with the VPN turned on
+stem:
+- type: paragraph
+  text: Kai Oren reports for Oatspire Radio from events away from the local broadcast booth and connects through public Wi-Fi hotspots. The figure shows the path of Kai's traffic after Kai turns on a virtual private network (VPN).
+- type: paragraph
+  text: Compared with the same connection without the VPN, how does the VPN change which parties on the path can view Kai's traffic?
+options:
+  A:
+  - type: paragraph
+    text: The hotspot can still view the traffic, while the VPN provider cannot view it.
+  B:
+  - type: paragraph
+    text: No party on the path can view the traffic once it has entered the tunnel.
+  C:
+  - type: paragraph
+    text: The service provider can still view the traffic, while the hotspot cannot view it.
+  D:
+  - type: paragraph
+    text: The hotspot and service provider cannot view it, while the VPN provider can.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The figure puts the hotspot inside the encrypted tunnel and shows the tunnel ending at the VPN provider server, so both halves of this claim are reversed.
+  B: The tunnel ends at the VPN provider server, so the traffic is decrypted there and that operator can view it.
+  C: The figure shows the service provider inside the tunnel too, so it sees only encrypted traffic, just as the hotspot does.
+  D: The hotspot and service provider both sit inside the encrypted tunnel, which ends at the VPN provider server, so viewing shifts from them to the VPN operator.
+misconception_tags:
+- vpn-hides-traffic-from-everyone
+- vpn-protects-wireless-hop-alone
+- vpn-reverses-observers
+explanation:
+- type: paragraph
+  text: A VPN changes who can observe traffic rather than removing every observer. Kai's traffic is encrypted from the laptop all the way to the VPN provider's server, so the hotspot and the internet service provider in between see only encrypted data. The tunnel ends at the VPN provider's server, where the traffic is decrypted, so the VPN operator can now view it.
+- type: paragraph
+  text: Claiming that no party can view the traffic ignores where the tunnel ends. The tunnel covers the service provider as well as the hotspot, so the service provider loses its view too. The hotspot is the party that loses its view, and the VPN provider is the one that gains it, not the reverse.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: vpn-observer-shift
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: oatspire-field-reporter-vpn-path
+artifacts:
+- figure
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: traces the 1.3.C.3 observer shift along the drawn path. DNS exposure (1.3.C.2) and network-name checks (1.3.C.1, Exam 4 Q45) stay out. Figure is original SVG; the alt text describes the drawn elements only.'

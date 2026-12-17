@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q56
+exam: exam-4
+number: 56
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.B
+ek:
+- 1.1.B.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Sol Arlen works at Lowbell Ferry''s riverside terminal and receives a text message: "The 7:15 crossing closes boarding in four minutes. Reply with your passage code now so your vehicle can board." The message threatens no penalty.'
+- type: paragraph
+  text: What effect does the four-minute limit tend to have on Sol's response?
+options:
+  A:
+  - type: paragraph
+    text: Sol grows more careful and checks the sender, because a short limit draws attention to the message.
+  B:
+  - type: paragraph
+    text: Sol ignores the message, because people tend to disregard requests that come with short time limits.
+  C:
+  - type: paragraph
+    text: Sol replies before pausing to consider whether the request makes sense and whether it is safe.
+  D:
+  - type: paragraph
+    text: Sol replies out of fear of punishment, because the message warns of a penalty for failing to act.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: People hurry when something seems time-critical, so a short limit cuts checking rather than adding to it.
+  B: The tendency the limit exploits is to hurry and comply, not to disregard the request.
+  C: A four-minute limit pushes Sol to act at once, leaving little chance to weigh whether the request is sensible and safe.
+  D: The stem says the message threatens no penalty, so fear of punishment is not what drives Sol here.
+misconception_tags:
+- time-pressure-increases-caution
+- short-deadline-is-ignored
+- urgency-confused-with-intimidation
+explanation:
+- type: paragraph
+  text: People tend to hurry when something seems time-critical. An adversary who sets a short limit, such as four minutes before boarding closes, uses that habit to leave the target little time to stop and ask whether the request makes sense and whether it is safe. Sol is therefore likely to reply with the passage code before thinking it through.
+- type: paragraph
+  text: A short limit cuts down on checking rather than encouraging it, and the habit it exploits is hurrying to comply, not ignoring the request. The message contains no threat, so fear of punishment is not the tactic at work.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: compressed-deliberation
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: lowbell-boarding-code-text
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: predicts the 1.1.B.3 effect of urgency (little chance to weigh the request). The stem states that no penalty is threatened so the fear mechanism of 1.1.B.2 is decidably out.'

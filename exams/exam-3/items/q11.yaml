@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-3-q11
+exam: exam-3
+number: 11
+set_id: null
+unit: '1'
+topic: '1.1'
+lo: 1.1.A
+ek:
+- 1.1.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Two messages reach staff at Thorncap Costume Hire.'
+- type: list
+  style: unordered
+  items:
+  - 'Message 1: "The courier is at the wardrobe entrance and leaves in ten minutes. Reply with the delivery code right away so the costumes can be dropped off."'
+  - 'Message 2: "If you refuse to confirm your account details, we will close your account and report you for fraud."'
+- type: paragraph
+  text: Which statement correctly compares the pressure tactics in the two messages?
+options:
+  A:
+  - type: paragraph
+    text: Message 1 uses intimidation, and Message 2 uses urgency.
+  B:
+  - type: paragraph
+    text: Both messages use urgency, since each one asks for a reply.
+  C:
+  - type: paragraph
+    text: Both messages use intimidation, since each one mentions a loss.
+  D:
+  - type: paragraph
+    text: Message 1 uses urgency, and Message 2 uses intimidation.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Message 1 gives a ten-minute reason to act at once and threatens nothing, while Message 2 threatens penalties and sets no time limit, so the labels are swapped.
+  B: Message 2 sets no deadline; it threatens closure and a fraud report for refusing.
+  C: Message 1 threatens no penalty; its pressure comes from the courier leaving in ten minutes.
+  D: Message 1 invents a reason to act right away, which is urgency, and Message 2 threatens bad results for refusing, which is intimidation.
+misconception_tags:
+- urgency-intimidation-swapped
+- any-request-is-urgency
+- any-loss-is-intimidation
+explanation:
+- type: paragraph
+  text: Urgency invents a reason why the target has to act immediately. Intimidation threatens bad consequences if the target refuses. Message 1 claims the courier leaves in ten minutes, a reason to reply at once, and threatens nothing, so it uses urgency. Message 2 sets no time limit but threatens to close the account and report the reader for fraud on refusal, so it uses intimidation.
+- type: paragraph
+  text: Asking for a reply does not make a message urgent, and mentioning an inconvenience is not a threat. Swapping the two labels reverses the definitions.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: deadline-versus-threat
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: thorncap-courier-and-closure-messages
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'recognition: separates the two tactics named in 1.1.A.2 using Unit 1 vocabulary only, as its classification note requires. Short quoted lines in a stem-only item, not an email exhibit, so the avoid entry Q08 (locate urgency in an email) does not apply.'
