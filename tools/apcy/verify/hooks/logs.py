@@ -14,10 +14,10 @@ words such as `three` are findings, not silent misses.
 from __future__ import annotations
 
 import re
-from datetime import time, timedelta, timezone, tzinfo
+from datetime import date, time, timedelta, timezone, tzinfo
 
 from apcy.verify.helpers import logs as lg
-from apcy.verify.items import ParsedItem
+from apcy.verify.items import LogBlock, ParsedItem
 from apcy.verify.registry import hook
 
 _CLOCK = r"(\d{2}:\d{2}:\d{2})"
@@ -293,3 +293,86 @@ def row_containing(item: ParsedItem) -> list[bool]:
         number = _whole_number(option.label, text)
         flags.append(number is not None and number in found)
     return flags
+
+
+_DEVICE = r"[a-z0-9]+(?:[._-][a-z0-9]+)*"
+_DEVICE_STEM = re.compile(
+    r"The times and number of failures are typical for ([A-Z][a-z]+(?:[-' ][A-Z][a-z]+)*)\. "
+    rf"(?:She recognizes|He recognizes|They recognize) ({_DEVICE}) and ({_DEVICE}) "
+    r"but no other devices\. Which two attempts warrant investigation for possible "
+    r"password guessing\?"
+)
+_FAILURE = re.compile(
+    rf"Failed password for ([a-z_][a-z0-9_]*(?:[.-][a-z0-9_]+)*) device=({_DEVICE})"
+)
+_ATTEMPT = r"(morning|afternoon) of ([A-Z][a-z]+) ([0-9]{1,2})"
+_PAIR = re.compile(rf"The {_ATTEMPT} and the {_ATTEMPT}\.?")
+
+
+def _device_attempts(log: LogBlock) -> dict[tuple[date, str], str]:
+    """Index each failure by its printed day and period, independent of row order."""
+    numbers = {n for n, _ in log.rows if type(n) is int and n > 0}
+    if len(log.rows) != 4 or len(numbers) != 4:
+        raise lg.LogError("print four uniquely numbered failed sign-ins")
+    attempts = {}
+    accounts = set()
+    for row in lg.parse_rows(log.rows):
+        if row.family != "auth_log" or row.fields["process"] != "login" or row.fields["pid"]:
+            raise lg.LogError(f"row {row.number} must be a login authentication record")
+        # The helper also accepts inline row numbers. Here the block already numbers each row.
+        if row.text[0].isdigit() or not row.text.isprintable():
+            raise lg.LogError(f"row {row.number} must be one line starting with the month")
+        match = _FAILURE.fullmatch(row.fields["message"])
+        if not match or not re.fullmatch(_DEVICE, row.fields["host"]):
+            raise lg.LogError(
+                f"row {row.number} must show a host and Failed password for USER device=ID"
+            )
+        accounts.add((row.fields["host"], match[1]))
+        if not 6 <= row.time.hour < 18:
+            raise lg.LogError(f"row {row.number} is outside morning and afternoon hours")
+        slot = row.time.date(), "morning" if row.time.hour < 12 else "afternoon"
+        if slot in attempts:
+            raise lg.LogError(f"row {row.number} repeats a date and period")
+        attempts[slot] = match[2]
+    if len(accounts) != 1 or len({day for day, _ in attempts}) != 2:
+        raise lg.LogError("print failures for one host and account on exactly two dates")
+    return attempts
+
+
+@hook("logs.unrecognized-device-pair")
+def unrecognized_device_pair(item: ParsedItem) -> list[bool]:
+    """Find the two failures on devices outside the person's printed list."""
+    if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "log" or len(item.stem) != 1:
+        raise lg.LogError("print one log and one paragraph describing the known devices")
+    stem = _DEVICE_STEM.fullmatch(item.stem_text)
+    if item.stem[0]["type"] != "paragraph" or not stem:
+        raise lg.LogError("state typical failures, two recognized devices and no other conditions")
+    log = item.logs()[0]
+    if log.caption != f"Failed sign-ins for {stem[1]}":
+        raise lg.LogError("the failed sign-ins caption must name the person in the stem")
+    attempts = _device_attempts(log)
+    known = {stem[2], stem[3]}
+    unknown = {slot for slot, device in attempts.items() if device not in known}
+    if len(known) != 2 or not known.issubset(attempts.values()) or len(unknown) != 2:
+        raise lg.LogError("show both distinct recognized devices and two unrecognized attempts")
+    if len({day for day, _ in unknown}) != 2:
+        raise lg.LogError("show one unrecognized attempt on each date")
+
+    # Only dates validated by the syslog parser can identify a printed attempt.
+    dates = {(day.strftime(fmt), day.day): day for day, _ in attempts for fmt in ("%B", "%b")}
+    if len(item.options) != 4:
+        raise lg.LogError("print exactly four options")
+    pairs = []
+    for option in item.options:
+        match = _PAIR.fullmatch(option.text)
+        if not match or len(option.blocks) != 1 or option.blocks[0]["type"] != "paragraph":
+            raise lg.LogError(f"option {option.label} must name two dated mornings or afternoons")
+        first = dates.get((match[2], int(match[3])))
+        second = dates.get((match[5], int(match[6])))
+        if first is None or second is None or first == second:
+            raise lg.LogError(f"option {option.label} must name each printed date once")
+        pair = {(first, match[1]), (second, match[4])}
+        if pair in pairs:
+            raise lg.LogError(f"option {option.label} duplicates another pair of attempts")
+        pairs.append(pair)
+    return [pair == unknown for pair in pairs]

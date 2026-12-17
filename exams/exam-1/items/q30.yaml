@@ -74,5 +74,5 @@ fingerprint:
   direction: inverse
 scenario: dispatch-sign-in-history
 artifacts: [log]
-verification: {kind: none, hook: none}
+verification: {kind: computed, hook: logs.unrecognized-device-pair}
 bank: exam
