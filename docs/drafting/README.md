@@ -34,6 +34,28 @@ the intended decision even if the structured fields match.
   Time a fresh solve of each form's written response against 50 minutes.
   Include reading and locating evidence in the measured time.
 
+### Checks from the final independent reviews
+
+- On Exam 1 Q03, leave both the alert detail and the file-change volume out
+  of the decision. The matrix assigns alert classification to E(i) and the
+  timeline to E(ii). Read the reservation in the form table as covering
+  both criteria. For Q15–16, distinguish the fear cue from the authority
+  claim. Point Q16 directly at the claim and avoid a second defensible key.
+- On Exam 2, check each of the three AI tasks against its own evidence.
+  Solve both members of s03 independently before comparing them.
+- On Exam 3 Q15, use several explicit, disjoint ranges and plausible
+  boundary cases. Check the hard rating on a blind solve. Keep direction,
+  destination, protocol and service fixed. For Q27, ask about the consequence
+  of disclosing a code. For Q28, test what the added factor still prevents.
+  In s04, separate the evidence for each decision into short messages as
+  needed and count all of them toward the form's reading load.
+- On Exam 5, distinguish Q03's containment boundary, Q26's next reachable
+  device and Q09's risk to the critical segment. Require a different
+  inference in each case.
+- Record the actual Section II solve time for every exam. The estimate
+  consumes the full 50 minutes. Check Exams 1 and 3 especially for time
+  spent switching between sources.
+
 ## Request a slot change after the blueprint freeze
 
 1. Stop drafting the affected slot. Open an issue linked to #24 and the drafting issue. Name the exam, slot or FRQ part, current fingerprint and proposed field changes. Give the evidence that the current assignment cannot work and identify any shared stimulus, key grid, other form or study drill affected.
