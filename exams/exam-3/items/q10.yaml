@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-3-q10
+exam: exam-3
+number: 10
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.A
+ek: [2.4.A.3]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Highreed Conservatory wants a motion sensor for the rehearsal wing after closing. Which
+      observation could that sensor alone report to security?
+options:
+  A:
+    - type: paragraph
+      text: "Something moved inside the wing."
+  B:
+    - type: paragraph
+      text: "Someone used a staff badge to enter."
+  C:
+    - type: paragraph
+      text: "A visitor remained still by the door."
+  D:
+    - type: paragraph
+      text: "A student carried out an instrument."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Movement in a wing expected to be empty is what the sensor can signal."
+  B: "The sensor has no information about a badge transaction."
+  C: "Someone standing still supplies no movement to detect."
+  D: "The sensor cannot identify a student or what the person carries."
+misconception_tags:
+  - motion-as-badge-read
+  - presence-without-motion
+  - object-identification-by-motion
+explanation:
+  - type: paragraph
+    text: >-
+      After closing, movement in the wing is enough to alert security. A motion sensor can give
+      that warning without telling who moved or what they carried. A badge transaction needs a
+      reader, and a person standing still may produce no motion signal.
+difficulty: easy
+est_seconds: 33
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: motion-sensor-purpose
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: rehearsal-wing-notification
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

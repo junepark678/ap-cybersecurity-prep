@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="302" viewBox="0 0 546 302">
+  <title>Viewing angle and visitor positions</title>
+  <rect width="546" height="302" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182331">
+    <path d="M248 92 L63 282 H433 Z" stroke="#526576" stroke-width="1.5" fill="#d3e1e9"/>
+    <path d="M190 91 H306" stroke="#182331" stroke-width="8" fill="none"/>
+    <text x="248" y="77" font-size="17" font-weight="bold">Screen</text>
+    <circle cx="248" cy="33" r="5" fill="#182331" stroke="#182331" stroke-width="2"/>
+    <text x="310" y="39">Map rack</text>
+    <circle cx="449" cy="167" r="5" fill="#182331" stroke="#182331" stroke-width="2"/>
+    <text x="492" y="173">Bench</text>
+    <path d="M144 167 H232" stroke="#182331" stroke-width="9" fill="none"/>
+    <text x="99" y="173" font-size="17">Divider</text>
+    <circle cx="153" cy="244" r="5" fill="#182331" stroke="#182331" stroke-width="2"/>
+    <text x="153" y="270">Queue</text>
+    <circle cx="339" cy="244" r="5" fill="#182331" stroke="#182331" stroke-width="2"/>
+    <text x="323" y="270">Brochure stand</text>
+  </g>
+</svg>

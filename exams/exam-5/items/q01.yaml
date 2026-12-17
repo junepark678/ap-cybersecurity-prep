@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q01
+exam: exam-5
+number: 1
+set_id: null
+unit: "2"
+topic: "2.2"
+lo: 2.2.A
+ek: [2.2.A.6]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Northspool Fabrication badge log. The readers share a clock and require a physical card."
+      rows:
+        - n: 1
+          text: "May 14 08:24:10 tool-06 reader: site=west badge=73 granted"
+        - n: 2
+          text: "May 14 08:24:13 tool-06 reader: site=east badge=73 granted"
+stem:
+  - type: paragraph
+    text: >-
+      Travel between the sites takes 20 minutes. Northspool Fabrication issued one card with
+      this number. Which attack would explain both successful scans?
+options:
+  A:
+    - type: paragraph
+      text: "A stranger followed a worker through the west door."
+  B:
+    - type: paragraph
+      text: "A visitor persuaded a worker to hold the east door open."
+  C:
+    - type: paragraph
+      text: "Someone stole the card and carried it between sites."
+  D:
+    - type: paragraph
+      text: "Someone used a duplicate card at the east site."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Following someone through a door cannot account for a scan at the other site."
+  B: "A held door lets a visitor pass without generating a separate use of the badge."
+  C: "Moving the stolen original in three seconds would require a trip that takes 20 minutes."
+  D: "A duplicate carries the same number and can be presented elsewhere while the original is in use."
+misconception_tags:
+  - following-as-second-scan
+  - assisted-entry-as-reading
+  - single-card-impossible-travel
+explanation:
+  - type: paragraph
+    text: >-
+      Badge 73 was accepted at two sites three seconds apart. One physical card, even a stolen
+      one, cannot travel between them that fast. Card cloning gives a second card the same
+      access, which could explain the two scans. Following someone or persuading them to hold a
+      door can get a person inside without a second scan, so neither explains the two readings.
+difficulty: easy
+est_seconds: 47
+calibration_anchor: formats.system_log
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: duplicated-badge-activity
+  evidence_kind: event-sequence
+  direction: forward
+scenario: fabrication-badge-conflict
+artifacts: [log]
+verification: {kind: none, hook: none}
+bank: exam

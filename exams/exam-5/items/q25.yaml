@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q25
+exam: exam-5
+number: 25
+set_id: null
+unit: "2"
+topic: "2.3"
+lo: 2.3.B
+ek: [2.3.B.1, 2.3.B.6]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Visitors at Bricklace Workshops have plugged infected USB drives into classroom laptops
+      and carried laptops away. Staff leave the laptops in place between classes and need no USB
+      accessories. Which pair of safeguards best prevents both incidents even when a visitor is
+      already inside?
+options:
+  A:
+    - type: paragraph
+      text: "Disable USB ports and lock the laptops to desks."
+  B:
+    - type: paragraph
+      text: "Disable USB ports and record the classroom entrance."
+  C:
+    - type: paragraph
+      text: "Lock laptops to desks and lock unattended screens."
+  D:
+    - type: paragraph
+      text: "Lock unattended screens and check badges at the door."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "Disabling the ports cuts off the infected drive, but recording a theft leaves a visitor free to carry the laptop away."
+option_evidence:
+  A: "Disabling USB ports blocks the drive connection and securing the laptops to desks prevents removal."
+  B: "Recording the entrance supplies evidence without holding the laptops in place."
+  C: "The desk locks resist theft, but a screen lock leaves the USB ports enabled."
+  D: "A visitor already inside can still reach the ports and carry off a laptop with a locked screen."
+misconception_tags:
+  - recording-as-prevention
+  - screen-lock-as-port-control
+  - relying-on-entry-screening
+explanation:
+  - type: paragraph
+    text: >-
+      Match a safeguard to each action. Disabling unused USB ports prevents a drive from
+      delivering malware through them. A lock attaching the laptop to a desk prevents someone
+      from walking away with it. Video can document a theft, and a screen lock restricts access
+      to a session. Neither secures the laptop to a desk or disables its ports. An entry check
+      has already been passed in this scenario.
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: removable-device-controls
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: classroom-usb-protection
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

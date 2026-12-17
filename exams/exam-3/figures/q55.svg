@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="598" height="280" viewBox="0 0 598 280">
+  <title>Access paths from the court display</title>
+  <rect width="598" height="280" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182331">
+    <text x="100" y="24" font-weight="bold">Local controls</text>
+    <text x="100" y="48" font-size="17">skip remote sign-in</text>
+    <path d="M100 57 V91" stroke="#182331" stroke-width="2.5" fill="none"/>
+    <path d="M94 81 L100 91 L106 81 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <rect x="25" y="93" width="150" height="56" fill="#eff3f6" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="100" y="127">Court display</text>
+    <rect x="222" y="93" width="150" height="56" fill="#eff3f6" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="297" y="127">Practice board</text>
+    <rect x="428" y="93" width="158" height="56" fill="#eff3f6" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="507" y="127">Public schedule</text>
+    <path d="M175 121 H222 M372 121 H428" stroke="#182331" stroke-width="2.5" fill="none"/>
+    <path d="M221 121 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M427 121 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <text x="198" y="83" font-size="16">Edit</text>
+    <text x="400" y="83" font-size="16">Update</text>
+    <path d="M100 149 V184 M297 149 V184" stroke="#182331" stroke-width="2.5" fill="none"/>
+    <path d="M85 184 H115 M282 184 H312" stroke="#182331" stroke-width="5" fill="none"/>
+    <text x="100" y="210" font-size="17" font-weight="bold">Staff sign-in</text>
+    <text x="297" y="210" font-size="17" font-weight="bold">Score approval</text>
+    <rect x="25" y="222" width="150" height="48" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="100" y="252">Player files</text>
+    <rect x="222" y="222" width="150" height="48" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="297" y="252">Official scores</text>
+  </g>
+</svg>

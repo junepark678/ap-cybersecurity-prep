@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-1-q18
+exam: exam-1
+number: 18
+set_id: null
+unit: "2"
+topic: "2.2"
+lo: 2.2.A
+ek: [2.2.A.5]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A stranger sorts through bags set out for collection by Settlefin Tours. The stranger
+      finds a discarded sign-in sheet and copies the guides’ private phone numbers. Which
+      physical attack exposed the numbers?
+options:
+  A:
+    - type: paragraph
+      text: "Card cloning"
+  B:
+    - type: paragraph
+      text: "Dumpster diving"
+  C:
+    - type: paragraph
+      text: "Shoulder surfing"
+  D:
+    - type: paragraph
+      text: "Tailgating"
+key: B
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The stranger copied phone numbers from a sheet and made no duplicate access card."
+  B: "The sign-in sheet came from bags the organization had thrown away."
+  C: "The stranger read a discarded page without watching anyone use it."
+  D: "Nobody followed an authorized person into a restricted area."
+misconception_tags:
+  - copying-information-as-cloning
+  - reading-paper-as-shoulder-surfing
+  - access-without-following
+explanation:
+  - type: paragraph
+    text: >-
+      The source of the numbers was a sheet in the trash. Searching refuse for useful
+      information is dumpster diving. Card cloning would involve duplicating a credential,
+      shoulder surfing would involve watching someone handle sensitive information, and
+      tailgating would involve slipping in behind someone.
+difficulty: easy
+est_seconds: 34
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: discarded-record-recovery
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: discarded-tour-roster
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam
