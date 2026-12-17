@@ -96,14 +96,24 @@ async function clickLink(ctx, href, { script = false, target = '', download } = 
   }
 }
 
+// The deliberate probes never issue IPC, including the zoom command.
+async function probeViolations(ctx, label) {
+  const reports = await ctx.page.takeViolations();
+  if (!Array.isArray(reports)) throw new Error(`${label}: the policy violation log was lost`);
+  const unexpected = reports.filter((v) => /^ipc:/i.test(v.blocked));
+  for (const report of unexpected) ctx.ledger.push({ label, ...report });
+  if (unexpected.length) throw new Error(`${label}: unexpected IPC ${unexpected[0].blocked}`);
+  return reports;
+}
+
 /** Run the whole policy probe once per launch and keep its result for the several checks that read it. */
 async function runCsp(ctx) {
   if (!ctx.memo.csp) {
-    await ctx.page.takeViolations();
+    await checkpoint(ctx, 'before policy probes');
     const before = ctx.sentinel.count();
     const result = await ctx.page.cspAttempts(ctx.sentinel.url);
     await ctx.sleep(300);
-    const violations = (await ctx.page.takeViolations()) ?? [];
+    const violations = await probeViolations(ctx, 'policy probes');
     ctx.memo.csp = { ...result, violations, sentinelHits: ctx.sentinel.count() - before };
   }
   return ctx.memo.csp;
@@ -287,7 +297,7 @@ add('csp.document', 'base-uri and form-action are refused; frames do not load', 
   const form = await ctx.page.formSubmit(ctx.sentinel.url);
   a.equal(form.href, form.before, 'a form submit does not navigate');
   a.equal(ctx.sentinel.count(), before, 'a form submit does not reach the sentinel');
-  const violations = (await ctx.page.takeViolations()) ?? [];
+  const violations = await probeViolations(ctx, 'form submission');
   ctx.formViolations = violations;
   a.ok(violations.some((v) => v.directive === 'form-action'), 'a form-action violation is reported');
   await ctx.recoverIfReplaced();

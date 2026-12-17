@@ -435,7 +435,7 @@ echo "$@" >> "$USERPROFILE/taskkill.log"
   assert.equal(readFileSync(release, 'utf8'), 'release export');
 });
 
-test('shared Downloads cleanup removes only verified exports, preserving matching files created before and during a run', (t) => {
+test('shared Downloads reports verified names and leaves every file untouched', (t) => {
   const dir = scratch(t);
   const file = (index) => `practice-attempt-20261217-10000${index}.json`;
   const save = (index, text) => writeFileSync(join(dir, file(index)), text);
@@ -450,13 +450,13 @@ test('shared Downloads cleanup removes only verified exports, preserving matchin
   assert.equal(downloads.verifyExport(file(2), readFileSync(join(dir, file(2)), 'utf8')), false);
   save(3, text); // Even an exact copy is not ours unless explicitly verified.
   save(4, 'unrelated release export');
-  downloads.cleanup();
-  assert.equal(existsSync(join(dir, file(1))), false);
+  assert.deepEqual(downloads.verifiedNames(), [file(1)]);
+  assert.equal(readFileSync(join(dir, file(1)), 'utf8'), text);
   assert.equal(readFileSync(join(dir, file(0)), 'utf8'), 'earlier release export');
-  assert.deepEqual(downloads.list().map((item) => item.name), [file(2), file(3), file(4)]);
+  assert.deepEqual(downloads.list().map((item) => item.name), [file(1), file(2), file(3), file(4)]);
 });
 
-test('shared Downloads cleanup leaves modified or replaced exports alone, even a replacement with identical bytes', (t) => {
+test('shared Downloads reporting leaves modified or replaced exports alone, even a replacement with identical bytes', (t) => {
   const dir = scratch(t);
   const downloads = trackDownloads(dir);
   const text = JSON.stringify({ smokeId: downloads.smokeId });
@@ -471,7 +471,7 @@ test('shared Downloads cleanup leaves modified or replaced exports alone, even a
   writeFileSync(replaced, text);
   rmSync(missing);
   assert.equal(downloads.verifyExport(names[1], text), false);
-  downloads.cleanup();
+  assert.deepEqual(downloads.verifiedNames(), names);
   assert.equal(readFileSync(modified, 'utf8'), 'x'.repeat(text.length));
   assert.equal(readFileSync(replaced, 'utf8'), text);
   assert.equal(readFileSync(join(dir, 'moved.json'), 'utf8'), text);

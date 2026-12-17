@@ -5,7 +5,7 @@
 
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -103,11 +103,8 @@ export function trackDownloads(dir) {
       owned.set(name, { identity, text });
       return true;
     },
-    cleanup() {
-      for (const [name, { text, identity }] of owned) {
-        if (fingerprint(name, text) === identity) unlinkSync(join(dir, name));
-      }
-    },
+    // Shared paths can be replaced even after an identity check. Never unlink them.
+    verifiedNames: () => [...owned.keys()],
   };
 }
 
@@ -420,7 +417,7 @@ export async function createHarness(config) {
       else if (!exited) report.leftovers.push({ pid: state.windowsAppPid, exe: appReal });
       await sentinel.close();
       report.realProfileChanges = appFoldersIn(realDataRoot()).filter((name) => !realBefore.includes(name));
-      if (profile.shared) downloads.cleanup();
+      if (profile.shared) report.verifiedSharedExports = downloads.verifiedNames();
       if (!keepProfile) {
         profile.cleanup();
         try {

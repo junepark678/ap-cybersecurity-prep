@@ -96,6 +96,24 @@ test('lost popup attempts and a missing download click cannot pass as refusals',
 });
 
 const ZOOM_IPC = 'ipc://localhost/plugin%3Awebview%7Cset_webview_zoom';
+for (const probe of ['cspAttempts', 'formSubmit']) {
+  for (const blocked of [ZOOM_IPC, 'ipc://unrelated/command']) {
+    test(`${probe} rejects and records ${blocked} before zoom`, async () => {
+      const ctx = makeFake();
+      const original = ctx.page[probe];
+      ctx.page[probe] = async (...args) => {
+        const result = await original(...args);
+        ctx.fake.violations.push({ directive: 'connect-src', blocked });
+        return result;
+      };
+      const [document, quiet] = await selected(ctx, ['csp.document', 'violations.quiet']);
+      assert.equal(document.status, 'fail');
+      assert.equal(quiet.status, 'fail');
+      assert.equal(ctx.ledger[0].blocked, blocked);
+    });
+  }
+}
+
 for (const blocked of [ZOOM_IPC.replace('localhost', 'localhost.invalid'), ZOOM_IPC.replace('set_webview_zoom', 'other'), ZOOM_IPC + '?x']) {
   test(`the first zoom rejects ${blocked} and records it in the ledger`, async () => {
     const ctx = makeFake({ zoomNoViolation: true });

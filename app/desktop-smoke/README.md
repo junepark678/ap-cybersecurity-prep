@@ -81,10 +81,10 @@ user's Downloads. An existing development folder stops the run unless
 On Windows, PowerShell and `Get-CimInstance` must identify one app with the
 development binary's full path under the driver PID. The harness stops only
 the trees it spawned, waits for the observed app PID and reports any survivor.
-It leaves unverified files in Downloads. To qualify for cleanup, a new export
-must match the exact synthetic payload, including a random ID for this run.
-Teardown checks the recorded file identity and bytes again before removal.
-Files exported via the optional app controls lack this ID and stay in Downloads.
+The harness leaves every shared Downloads file untouched. The teardown report
+lists synthetic exports verified during the run under `verifiedSharedExports`.
+A path can be replaced after verification, so that list does not establish
+current ownership.
 
 ## What it asserts
 
