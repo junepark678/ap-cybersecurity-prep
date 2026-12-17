@@ -246,3 +246,24 @@ Two kinds of sample need files beside them, so a loader without file access may 
 A unit file has a `unit` mapping with `id` (the unit number, `"1"` to `"5"`; a bare number is accepted) and, at the top level of the file, `topics[]`. Each topic has `id` and `learning_objectives[]`, each learning objective has `id` and `essential_knowledge[]`, and each essential-knowledge entry has `id`. `los` and `eks` are read as aliases for `learning_objectives` and `essential_knowledge`; an `id` and `topics` together at the top level, or both under `unit`, are read as well. Other keys are ignored. `skills.yaml` has `skills[]`, each with an `id` such as `1.A`.
 
 It asserts 5 units, 24 topics, 79 LOs, 335 EKs and 16 skills; per-unit topic counts 5/4/5/4/6, LO counts 13/15/16/16/19 and EK counts 40/76/68/71/80; no duplicate id; every id matches its pattern and its parent is the id above it (a topic in its unit, an LO in its topic, an EK in its LO); topic numbers run 1.., LO letters run A.. and EK numbers run 1.. with no gaps. Units may arrive one batch at a time: a file that is not there yet is skipped with a notice, the units that are present are checked fully, and the totals are asserted only once all five exist. The check passes while `specs/framework/` is empty. The constants live in `tools/apcy/framework_constants.py`.
+
+### Framework index fields (`schemas/framework.schema.json`)
+
+The unit files under `specs/framework/` are written in the dirty room and validated against `schemas/framework.schema.json`. Beyond the ids and nesting above, these fields carry the content that clean-room writers use.
+
+| Field | Where | Meaning |
+|---|---|---|
+| `description` | unit | One-line description of the unit, in our own words. |
+| `suggested_periods` | unit | Suggested class periods for the unit, as published. |
+| `suggested_skills` | topic | Skill category numbers the topic suggests (1 Analyze Risk, 2 Mitigate Risk, 3 Detect Attacks, 4 Collaborate). |
+| `summary` | topic | A summary of the topic, in our own words. |
+| `source_page` | LO, EK | The PDF page of the course description where the id appears (the printed folio plus 7). |
+| `paraphrase` | LO, EK | What the student must be able to do or know, in our own words. |
+| `terms` | EK | Technical terms a question may use. |
+| `commands` | EK | Exact command or rule syntax where the framework teaches one; empty when none. |
+| `depth` | EK | `taught` when a question may test meaning or consequence; `named-only` when it may only name the thing. |
+| `classification` | EK | A category the framework files the item under, which a question must respect. |
+| `hands_on` | EK | What a student reads or writes in relation to the item. |
+| `not_taught` | file | Related terms outside the framework's coverage for the unit; a question must not test them. |
+| `open_points` | file | Ambiguities or terminology conflicts in the source, each with `ids` (the ids concerned) and a `note` in our own words. |
+
