@@ -123,6 +123,8 @@ function checkWindow(config, errors, label) {
     height: 768,
     minWidth: 960,
     minHeight: 540,
+    center: true,
+    decorations: true,
     preventOverflow: true,
     resizable: true,
     maximizable: true,
@@ -227,6 +229,11 @@ function checkCargo(tauriDir, errors) {
  */
 export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId = CATALOGUE_TITLE_ID }) {
   const errors = [];
+  const manifest = readJson(join(appDir, 'package.json'), errors, 'package.json');
+  if (manifest?.devDependencies?.['@tauri-apps/cli'] !== '2.13.1') errors.push('package.json: pin @tauri-apps/cli to 2.13.1');
+  if (manifest?.packageManager !== 'pnpm@12.29.0') errors.push('package.json: pin pnpm to 12.29.0');
+  const nodeVersion = join(appDir, '.node-version');
+  if (!existsSync(nodeVersion) || readText(nodeVersion).trim() !== '26.15.0') errors.push('.node-version: pin Node to 26.15.0');
   const tauriDir = join(appDir, 'src-tauri');
   const base = readJson(join(tauriDir, 'tauri.conf.json'), errors, 'tauri.conf.json');
   const overlay = readJson(join(tauriDir, 'tauri.dev.conf.json'), errors, 'tauri.dev.conf.json');

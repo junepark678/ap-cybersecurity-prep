@@ -1,5 +1,5 @@
 // Unit test for check-desktop-config.mjs: the committed shell files pass, and
-// every seeded drift is reported. Run with `node --test scripts/`.
+// every seeded drift is reported. Run with `pnpm test:desktop`.
 
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -33,6 +33,7 @@ function makeRoot(t) {
   const root = mkdtempSync(join(tmpdir(), 'apcy-desktop-config-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'src-tauri', 'capabilities'), { recursive: true });
+  for (const file of ['package.json', '.node-version']) cpSync(join(appDir, file), join(root, file));
   for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'Cargo.toml', 'rust-toolchain.toml', 'capabilities/main.json']) {
     cpSync(join(shipped, file), join(root, 'src-tauri', file));
   }
@@ -70,6 +71,9 @@ test('the real app folder passes once the page and catalogue exist', { skip: !ex
 
 // [name, seed, text the report must contain]
 const seeds = [
+  ['a floating CLI', (r) => editJson(r, 'package.json', (p) => (p.devDependencies['@tauri-apps/cli'] = '^2.13.1')), 'pin @tauri-apps/cli'],
+  ['another pnpm version', (r) => editJson(r, 'package.json', (p) => (p.packageManager = 'pnpm@12.28.0')), 'pin pnpm'],
+  ['another Node version', (r) => edit(r, '.node-version', () => '26.14.0'), 'pin Node'],
   ['a different identifier', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.identifier = 'dev.apcyprep.other')), 'identifier must be dev.apcyprep.practice'],
   ['useHttpsScheme false', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].useHttpsScheme = false)), 'useHttpsScheme'],
   ['useHttpsScheme absent (Tauri defaults it to false)', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => delete c.app.windows[0].useHttpsScheme), 'useHttpsScheme'],

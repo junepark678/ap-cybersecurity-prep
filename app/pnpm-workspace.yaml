@@ -1,4 +1,6 @@
 packages: []
+# A pre-run install can repair drift before the desktop scripts' frozen install.
+verifyDepsBeforeRun: false
 allowBuilds:
   esbuild: true
   rolldown: true

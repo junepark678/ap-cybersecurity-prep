@@ -40,6 +40,9 @@
     "targets": ["deb", "appimage", "dmg", "nsis"],
     "category": "Education",
     "shortDescription": "Offline practice exams",
+    "resources": {
+      "../dist/THIRD-PARTY-LICENSES.txt": "THIRD-PARTY-LICENSES.txt"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

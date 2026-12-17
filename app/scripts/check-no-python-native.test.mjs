@@ -7,7 +7,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { checkText, sha256 } from './check-no-python-files.mjs';
-import { inspectBinary, run } from './native-binary.mjs';
+import { checkRuntime, inspectBinary, run } from './native-binary.mjs';
 import { compareTrees, reconcile, scanNative } from './native-scan.mjs';
 
 const cli = fileURLToPath(new URL('./check-no-python.mjs', import.meta.url));
@@ -34,6 +34,10 @@ test('rejects native signatures and frozen runtimes under unrelated names', asyn
   assert.match(cliRun('--native', file).stderr, /missing native binary signature/);
   await writeFile(file, '\x7fELF');
   assert.equal(cliRun('--native', file).status, 1);
+});
+
+test('the AppImage launcher filename alone never exempts a binary from inspection', () => {
+  assert.throws(() => checkRuntime('/tmp/AppRun.wrapped', Buffer.from('PYTHONHOME=%s/usr/')), /Python binary signature/);
 });
 
 test('checks folded control fields, scripts and NSIS actions without matching prose', () => {
@@ -145,6 +149,10 @@ test('scans ELF launcher, real SquashFS, nested archives and installed tree, the
   await copyFile('/bin/true', native);
   await copyFile(native, dir('AppDir', 'shell'));
   await symlink('shell', dir('AppDir', 'AppRun'));
+  const typeDir = dir('AppDir', 'usr', 'lib', 'girepository-1.0');
+  await mkdir(typeDir, { recursive: true });
+  const typelib = path.join(typeDir, 'Example.typelib');
+  await writeFile(typelib, Buffer.from('GOBJ\nMETADATA\r\n\x1a\x04\0'));
   const launcher = await readFile(native);
   launcher.write('AI\x02', 8);
   const pack = async () => {
@@ -160,6 +168,9 @@ test('scans ELF launcher, real SquashFS, nested archives and installed tree, the
   const clean = scan();
   assert.equal(clean.status, 0, clean.stderr);
   assert.equal(cliRun(...args, '--verify', report).status, 0);
+  await writeFile(typelib, Buffer.from('other\0'));
+  assert.match(scan().stderr, /unknown opaque sidecar/);
+  await writeFile(typelib, Buffer.from('GOBJ\nMETADATA\r\n\x1a\x04\0'));
   await writeFile(dir('AppDir', 'notes'), 'Python is a language.');
   assert.match(scan().stderr, /unexplained installed tree difference/);
   await chmod(dir('AppDir', 'notes'), 0);

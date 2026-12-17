@@ -11,6 +11,8 @@ function knownResource(name, bytes) {
   return staticAsset(name, bytes) ||
     (/\.icns$/i.test(name) && magic === '69636e73') ||
     (/\.mo$/i.test(name) && ['de120495', '950412de'].includes(magic)) ||
+    (/(?:^|\/)girepository-1\.0\/[^/]+\.typelib$/.test(name) &&
+      bytes.toString('latin1', 0, 16) === 'GOBJ\nMETADATA\r\n\x1a') ||
     (/\.DS_Store$/.test(name) && bytes.toString('latin1', 4, 8) === 'Bud1') ||
     (/gschemas\.compiled$/.test(name) && bytes.toString('latin1', 0, 8) === 'GVariant') ||
     (/icon-theme\.cache$/.test(name) && magic === '00010000');
