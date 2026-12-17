@@ -505,17 +505,22 @@ def harvest(
             found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
             work = _mask(work, start, match.end(1))
 
-    for pattern in USER_AUTH:  # before the dotted names: `alice.smith` is a user, not a domain
-        for match in list(pattern.finditer(text)):
-            start = match.start(1)
-            if work[start] != " ":
-                found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
-                work = _mask(work, start, match.end(1))
+    # A code span can hold a complete log line inside a sentence. Respect its
+    # anchors without losing the surrounding file cues for the dotted-name pass.
+    for left, right in ((0, len(text)), *inline_code):
+        for pattern in USER_AUTH:
+            for match in pattern.finditer(text, left, right):
+                start = match.start(1)
+                if work[start] != " ":
+                    found.append(
+                        Artifact("username", normalize_name(match.group(1)), match.group(1))
+                    )
+                    work = _mask(work, start, match.end(1))
 
-    for offset, token in _syslog_hosts(work):
-        host, used = parse_host(token)
-        if used == len(token):
-            take(host, offset, used)
+        for offset, token in _syslog_hosts(work[left:right]):
+            host, used = parse_host(token)
+            if used == len(token):
+                take(host, left + offset, used)
     for start, end in inline_code:
         header = HOST_HEADER.match(work[start:end])
         if header:

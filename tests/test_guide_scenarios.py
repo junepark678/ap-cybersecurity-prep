@@ -76,3 +76,26 @@ def test_inline_host_header_still_requires_registration(tmp_path, guide, capsys)
     guide.write_text("Read `Host: unknown-router` carefully.")
     assert check_registry(tmp_path) == 1
     assert "unknown-router" in capsys.readouterr().err
+
+
+def test_inline_syslog_preserves_line_start(tmp_path, guide, capsys):
+    guide.write_text("Review `Dec 17 12:34:56 outside%2eco sshd[123]: connected` now.")
+    for gate in (check_registry, safety):
+        assert gate(tmp_path) == 1
+        assert "outside%2eco" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "command",
+    ["session opened for user mallory", "session closed for user alice.smith", "id admin"],
+)
+def test_inline_user_checks(tmp_path, guide, capsys, command):
+    guide.write_text(f"Run `{command}` now.")
+    assert check_registry(tmp_path) == 1
+    assert command.split()[-1] in capsys.readouterr().err
+    assert safety(tmp_path) == 0
+
+
+def test_code_only_names_in_surrounding_prose_do_not_leak(tmp_path, guide):
+    guide.write_text("The admin can run `id mvale` here.")
+    assert check_registry(tmp_path) == 0

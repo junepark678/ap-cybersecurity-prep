@@ -445,11 +445,16 @@ def check_registry(root: Path | None = None) -> int:
                 )
             text = scan_text(segment.text)
             for leak in leaks:
-                if leak.namespace == item.namespace or (
-                    leak.code_only and segment.ctx not in (CODE, LOG)
-                ):
+                if leak.namespace == item.namespace:
                     continue
-                for match in leak.pattern.finditer(text):
+                regions = ((0, len(text)),)
+                if leak.code_only and segment.ctx not in (CODE, LOG):
+                    regions = segment.inline_code
+                for match in (
+                    hit
+                    for left, right in regions
+                    for hit in leak.pattern.finditer(text[left:right])
+                ):
                     errors.append(
                         where(
                             relative,
