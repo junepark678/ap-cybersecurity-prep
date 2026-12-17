@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import childProcess, { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,6 +13,7 @@ import { debDependencies, globToRegExp } from './native-inventory-bundle.mjs';
 import { classify, parseLock, shellPackage } from './native-inventory-cargo.mjs';
 import { renderNotices } from './native-inventory-crates.mjs';
 import { clauses, elect, parseExpression } from './native-inventory-licence.mjs';
+import { nsisMembers } from './native-inventory-nsis.mjs';
 import { loadPolicy, parsePolicy } from './native-inventory-policy.mjs';
 
 const cli = fileURLToPath(new URL('./native-inventory.mjs', import.meta.url));
@@ -392,7 +394,7 @@ test('nested archives, unreadable archives and unsafe names cannot hide binaries
   const made = await synthetic(t, [shellSpec], []);
   const run = () => buildInventory({
     policy: parsePolicy(basePolicy()), policyDir: at('policy'), metadata: [made.metadata], lock: made.lock, native,
-    format: 'nsis', payload: at('payload'), installed: at('installed'),
+    format: 'appimage', payload: at('payload'), installed: at('installed'),
   });
   await put('installed/app.txt', 'x');
   await put('payload/app.txt', 'x');
@@ -411,40 +413,228 @@ test('nested archives, unreadable archives and unsafe names cannot hide binaries
   await put('payload/data.xz', 'not really xz');
   await assert.rejects(run(), /unreadable or unsupported archive/);
   await rm(at('payload/data.xz'));
+  await put('payload/uninstall.exe', nsisBytes('uninstall'));
+  await assert.rejects(run(), /nested nsis archive/);
+  await rm(at('payload/uninstall.exe'));
   await put('payload/back\\slash', 'x');
   await assert.rejects(run(), /unsafe filename/);
 });
 
-test('installed tree differences need a reviewed reason and exact hashes', async t => {
-  const { at, put } = await workspace(t);
-  const native = await put('shell.exe', Buffer.from('MZ-native'));
-  await put('payload/shell.exe', Buffer.from('MZ-native'));
-  await put('installed/shell.exe', Buffer.from('MZ-native'));
-  await put('installed/uninstall.exe', Buffer.from('MZ-uninstaller'));
-  await put('payload/readme.txt', 'x');
-  await put('installed/readme.txt', 'x');
-  const bundle = await put('setup.exe', Buffer.from('MZ-installer'));
-  const made = await synthetic(t, [shellSpec], []);
-  const stub = { id: 'nsis', name: 'nsis-stub', kind: 'launcher', formats: ['nsis'], licences: 'Zlib', approval: 'ADR 0002 section 8',
-    unmodified: true, copyright: [{ root: 'policy', path: 'nsis.txt', sha256: hash('zlib\n') }] };
-  const uninstaller = { id: 'uninstall', name: 'nsis-uninstaller', kind: 'installer', formats: ['nsis'], licences: 'Zlib',
-    approval: 'ADR 0002 section 8', unmodified: true, files: ['uninstall.exe'], copyright: stub.copyright };
-  await put('policy/nsis.txt', 'zlib\n');
-  const reason = { path: 'uninstall.exe', formats: ['nsis'], reason: 'written by the installer at install time' };
-  const run = (policy = {}) => buildInventory({
-    policy: parsePolicy(basePolicy({ components: [stub, uninstaller], installDifferences: [reason], ...policy })),
-    policyDir: at('policy'), metadata: [made.metadata], lock: made.lock, native, bundle, format: 'nsis',
-    payload: at('payload'), installed: at('installed'),
+const nsisBytes = label => Buffer.from('MZ' + label + '\xef\xbe\xad\xdeNullsoftInst', 'latin1');
+const shared = '$PLUGINSDIR/System.dll';
+const nested = '$PLUGINSDIR/LangDLL.dll';
+const inside = name => 'uninstall.exe!/' + name;
+
+async function nsisWorkspace(t) {
+  const { at, put, metadata, lock } = await synthetic(t, [shellSpec], []);
+  const copyright = [{ root: 'policy', path: 'notice', sha256: hash('synthetic notice') }];
+  const stub = { id: 'stub', name: 'stub', kind: 'launcher', formats: ['nsis'], licences: 'MIT',
+    approval: 'test fixture', unmodified: true, copyright };
+  const remove = { ...stub, id: 'remove', name: 'remove', kind: 'installer', files: ['uninstall.exe'] };
+  const plugin = { ...remove, id: 'plugin', name: 'plugin', files: [shared, inside(shared)] };
+  const language = { ...remove, id: 'language', name: 'language', files: [inside(nested)] };
+  const components = [stub, remove, plugin, language];
+  const reason = { path: shared, formats: ['nsis'], reason: 'temporary installer plugin' };
+  await put('policy/notice', 'synthetic notice');
+  const native = await put('shell.exe', 'MZ-native');
+  await put('installed/shell.exe', 'MZ-native');
+  const run = (policy = {}, options = {}) => buildInventory({
+    policy: parsePolicy(basePolicy({ components, installDifferences: [reason], ...policy })),
+    policyDir: at('policy'), metadata: [metadata], lock, native, bundle: at('fixture.exe'), format: 'nsis',
+    payload: at('payload'), installed: at('installed'), ...options,
   });
+  return { at, put, run, components, reason };
+}
+
+function listing(names, uninstall) {
+  return 'SubType = NSIS-3 Unicode' + (uninstall ? ' (Uninstall)' : '') + '\n\n----------\n' +
+    names.map(name => 'Path = ' + name + '\nSize = ').join('\n\n') + '\n';
+}
+
+// Exercise the full inventory even on runners without makensis and 7-Zip.
+// The fake extractor only recognises the two precise input byte sequences.
+async function mockNsis(t) {
+  const fixture = await nsisWorkspace(t);
+  const { put } = fixture;
+  const bundle = nsisBytes('installer');
+  const uninstall = nsisBytes('uninstaller');
+  const payload = { 'shell.exe': 'MZ-native', 'uninstall.exe': uninstall, 'readme.txt': 'original', [shared]: 'MZ-shared' };
+  const plugins = { [shared]: 'MZ-shared', [nested]: 'MZ-language' };
+  await put('fixture.exe', bundle);
+  await put('installed/uninstall.exe', uninstall);
+  await put('installed/readme.txt', 'original');
+  for (const [name, bytes] of Object.entries(payload)) await put('payload/' + name, bytes);
+  const dirs = new Set();
+  const extractFiles = (tool, args, { cwd }) => {
+    assert.equal(tool, '7z');
+    assert.ok(args.includes('-tnsis'));
+    dirs.add(cwd);
+    const bytes = readFileSync(path.join(cwd, args.at(-1)));
+    const inner = bytes.equals(uninstall);
+    assert.ok(inner || bytes.equals(bundle));
+    const files = inner ? plugins : payload;
+    if (args[0] === 'l') return { status: 0, stderr: '', stdout: listing(Object.keys(files), inner) };
+    assert.equal(args[0], 'x');
+    for (const [name, content] of Object.entries(files)) {
+      const file = path.join(cwd, 'files', name);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, content);
+    }
+    return { status: 0, stderr: '', stdout: '' };
+  };
+  const extract = t.mock.method(childProcess, 'spawnSync', extractFiles);
+  t.after(async () => {
+    for (const dir of dirs) await assert.rejects(readFile(path.join(dir, 'input.exe')), { code: 'ENOENT' });
+  });
+  return { ...fixture, bundle, uninstall, payload, plugins, extract, extractFiles };
+}
+
+test('NSIS inventory includes the uninstaller and each nested plugin without creating installed files', async t => {
+  const { run, put, bundle, uninstall, reason, components } = await mockNsis(t);
   const { inventory } = await run();
-  assert.deepEqual(inventory.differences, [{ path: 'uninstall.exe', extracted: null, installed: hash('MZ-uninstaller'),
-    reason: 'written by the installer at install time' }]);
-  assert.equal(inventory.binaries[hash('MZ-uninstaller')], 'installer:nsis-uninstaller');
-  assert.equal(inventory.binaries[hash('MZ-installer')], 'launcher:nsis-stub');
-  await assert.rejects(run({ installDifferences: [] }), /unexplained installed tree difference: uninstall\.exe/);
+  checkContract(inventory);
+  assert.deepEqual(inventory.inputs.bundle, { name: 'fixture.exe', sha256: hash(bundle) });
+  assert.deepEqual(inventory.inputs.uninstaller, { name: 'uninstall.exe', sha256: hash(uninstall),
+    files: { [shared]: hash('MZ-shared'), [nested]: hash('MZ-language') } });
+  assert.deepEqual(inventory.binaries, {
+    [hash('MZ-native')]: 'cargo:shell@1.0.0', [hash(bundle)]: 'launcher:stub',
+    [hash(uninstall)]: 'installer:remove', [hash('MZ-shared')]: 'installer:plugin',
+    [hash('MZ-language')]: 'installer:language',
+  });
+  assert.deepEqual(inventory.components.map(item => item.id), ['language', 'plugin', 'remove', 'stub']);
+  assert.ok(inventory.runtime.includes('installer:language'));
+  assert.deepEqual(inventory.differences, [{ path: shared, extracted: hash('MZ-shared'), installed: null, reason: reason.reason }]);
+  await assert.rejects(run({ installDifferences: [] }), /unexplained installed tree difference: \$PLUGINSDIR/);
   await assert.rejects(run({ installDifferences: [{ ...reason, formats: ['deb'] }] }), /unexplained/);
-  await writeFile(at('installed/readme.txt'), 'changed');
-  await assert.rejects(run(), /unexplained installed tree difference: readme\.txt/);
+  await put('installed/helper.exe', 'MZ-helper');
+  const helper = { ...components[1], name: 'helper', id: 'helper', files: ['helper.exe'] };
+  const generated = { ...reason, path: 'helper.exe', reason: 'generated during installation' };
+  const changed = await run({ components: [...components, helper], installDifferences: [reason, generated] });
+  assert.deepEqual(changed.inventory.differences[1],
+    { path: 'helper.exe', extracted: null, installed: hash('MZ-helper'), reason: generated.reason });
+  await put('installed/readme.txt', 'changed');
+  await assert.rejects(run({ components: [...components, helper], installDifferences: [reason, generated] }),
+    /unexplained installed tree difference: readme\.txt/);
+});
+
+test('nested NSIS members need their own unambiguous policy paths, licences and evidence', async t => {
+  const { run, components, plugins } = await mockNsis(t);
+  const [stub, remove, plugin, language] = components;
+  await assert.rejects(run({ components: [] }), /unreviewed binary .*uninstall\.exe!\/\$PLUGINSDIR\/LangDLL\.dll/);
+  await assert.rejects(run({ components: [stub, plugin, language] }), /unreviewed binary payload\/uninstall\.exe/);
+  const change = edit => run({ components: [stub, remove, plugin, { ...language, ...edit }] });
+  await assert.rejects(change({ files: [nested] }), /unreviewed binary .*LangDLL/);
+  await assert.rejects(change({ files: ['**/LangDLL.dll'] }), /unreviewed binary .*LangDLL/);
+  await assert.rejects(change({ files: [inside(nested), inside(shared)] }), /claimed by more than one component/);
+  await assert.rejects(change({ licences: 'GPL-3.0-only' }), /component language: .*GPL/);
+  await assert.rejects(change({ copyright: [{ path: 'absent', sha256: hash('none') }] }), /missing copyright evidence/);
+  plugins['extra.txt'] = 'data';
+  await assert.rejects(run(), /unreviewed member uninstall.exe!\/extra.txt/);
+  delete plugins['extra.txt'];
+  plugins['copy.dll'] = plugins[shared];
+  await assert.rejects(run(), /unreviewed binary .*copy\.dll/);
+  delete plugins['copy.dll'];
+  plugins[nested] = 'not a DLL';
+  await assert.rejects(run(), /invalid NSIS binary .*LangDLL/);
+  plugins[nested] = 'MZ-native';
+  await assert.rejects(run(), /claimed as both cargo:shell/);
+  plugins[nested] = plugins[shared];
+  await assert.rejects(run(), /claimed as both/);
+});
+
+test('partial extraction and installer changes during inventory fail closed', async t => {
+  const { run, at, extract, extractFiles, plugins } = await mockNsis(t);
+  extract.mock.mockImplementationOnce((...args) => {
+    const listed = extractFiles(...args);
+    delete plugins[nested];
+    return listed;
+  }, 2);
+  await assert.rejects(run(), /missing NSIS entry: .*LangDLL/);
+  plugins[nested] = 'MZ-language';
+  extract.mock.mockImplementationOnce((...args) => {
+    writeFileSync(at('fixture.exe'), nsisBytes('swapped'));
+    return extractFiles(...args);
+  });
+  await assert.rejects(run(), /NSIS installer changed during inspection/);
+});
+
+test('the installer, extracted payload and installed uninstaller must agree even with a difference rule', async t => {
+  const { run, put, at, uninstall, reason } = await mockNsis(t);
+  const differences = { installDifferences: [reason, { ...reason, path: 'uninstall.exe' }] };
+  await assert.rejects(run({}, { bundle: undefined }), /--bundle/);
+  await assert.rejects(run({}, { bundle: at('shell.exe') }), /NSIS installer/);
+  await rm(at('installed/uninstall.exe'));
+  await assert.rejects(run(differences), /installed\/uninstall.exe: missing or different/);
+  await put('installed/uninstall.exe', nsisBytes('other'));
+  await assert.rejects(run(differences), /installed\/uninstall.exe: missing or different/);
+  await put('payload/uninstall.exe', nsisBytes('other'));
+  await assert.rejects(run(), /payload\/uninstall.exe: missing or different/);
+  await put('payload/uninstall.exe', uninstall);
+  await put('installed/uninstall.exe', uninstall);
+  await put('payload/' + shared, 'MZ-altered');
+  await assert.rejects(run(), /System.dll: differs from the NSIS installer/);
+  await rm(at('payload/' + shared));
+  await assert.rejects(run(), /System.dll: differs from the NSIS installer/);
+  await put('payload/extra.txt', 'extra');
+  await assert.rejects(run(), /extra.txt: differs from the NSIS installer/);
+});
+
+test('unexpected NSIS containers, deeper archives and extraction failures stay blocked', async t => {
+  const { run, put, at, plugins, payload, uninstall, extract } = await mockNsis(t);
+  await put('installed/other.exe', uninstall);
+  await assert.rejects(run(), /installed\/other.exe: nested nsis archive/);
+  await rm(at('installed/other.exe'));
+  plugins['uninstall.exe'] = uninstall;
+  await assert.rejects(run(), /uninstall.exe!\/uninstall.exe: nested nsis archive/);
+  delete plugins['uninstall.exe'];
+  plugins['extra.xz'] = 'unreadable';
+  await assert.rejects(run(), /extra.xz: unreadable or unsupported archive/);
+  delete plugins['extra.xz'];
+  plugins[nested] = gzipSync(elf('inside'));
+  await assert.rejects(run(), /compressed binary or archive/);
+  plugins[nested] = Buffer.from('504b0304', 'hex');
+  await assert.rejects(run(), /nested zip archive/);
+  payload['uninstall.exe'] = 'MZ-invalid';
+  await assert.rejects(run(), /not an NSIS archive/);
+  extract.mock.mockImplementationOnce(() => ({ status: 1, stderr: 'damaged archive' }));
+  await assert.rejects(run(), /7z NSIS inspection failed: damaged archive/);
+});
+
+test('NSIS listings must describe the right archive and unambiguous Windows paths', () => {
+  assert.deepEqual([...nsisMembers(listing(['dir\\a.dll', 'dir\\b.dll'], true), true)], ['dir/a.dll', 'dir/b.dll']);
+  assert.throws(() => nsisMembers(listing([shared], false), true), /expected .*uninstaller/);
+  assert.throws(() => nsisMembers(listing([], false), false), /non-empty/);
+  assert.throws(() => nsisMembers(listing(['dir/a.dll', 'DIR\\A.dll'], true), true), /duplicate/);
+  for (const name of ['../x', 'C:\\x', '/x', 'a//b', 'x.', 'x ', 'x:stream', 'CON.dll']) {
+    assert.throws(() => nsisMembers(listing([name], false), false), /unsafe/, name);
+  }
+});
+
+test('real NSIS solid installer and generated uninstaller are inspected without executing either', {
+  skip: ['makensis', '7z'].some(tool => spawnSync(tool, ['-h']).error),
+}, async t => {
+  const { at, put, run } = await nsisWorkspace(t);
+  await put('a.dll', 'MZ-shared');
+  await put('b.dll', 'MZ-language');
+  await put('fixture.nsi', [
+    'Unicode true', 'Name "Inventory"', 'OutFile "fixture.exe"', 'SetCompressor /SOLID lzma',
+    'Section "Install"', 'SetOutPath "$INSTDIR"', 'File "shell.exe"', 'InitPluginsDir',
+    'File "/oname=$PLUGINSDIR\\System.dll" "a.dll"', 'WriteUninstaller "$INSTDIR\\uninstall.exe"', 'SectionEnd',
+    'Section "Uninstall"', 'InitPluginsDir', 'File "/oname=$PLUGINSDIR\\System.dll" "a.dll"',
+    'File "/oname=$PLUGINSDIR\\LangDLL.dll" "b.dll"', 'Delete "$INSTDIR\\uninstall.exe"', 'SectionEnd',
+  ].join('\n'));
+  const compile = spawnSync('makensis', ['fixture.nsi'], { cwd: at(), encoding: 'utf8' });
+  assert.equal(compile.status, 0, compile.stderr);
+  const extract = spawnSync('7z', ['x', '-opayload', 'fixture.exe'], { cwd: at(), encoding: 'utf8' });
+  assert.equal(extract.status, 0, extract.stderr);
+  const uninstall = await readFile(at('payload/uninstall.exe'));
+  await put('installed/uninstall.exe', uninstall);
+  const { inventory } = await run();
+  assert.equal(inventory.inputs.uninstaller.sha256, hash(uninstall));
+  assert.equal(inventory.binaries[hash('MZ-language')], 'installer:language');
+  await put('payload/uninstall.exe', nsisBytes('substitute'));
+  await put('installed/uninstall.exe', nsisBytes('substitute'));
+  await assert.rejects(run(), /differs from the NSIS installer/);
 });
 
 test('app bundles compare the installed tree with the one .app in the payload', async t => {

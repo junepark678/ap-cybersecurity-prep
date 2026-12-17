@@ -9,6 +9,7 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { elect } from './native-inventory-licence.mjs';
 import { parsePolicy, sha256 } from './native-inventory-policy.mjs';
+import { readNsis } from './native-inventory-nsis.mjs';
 
 export function binaryType(bytes) {
   const magic = bytes.subarray(0, 4).toString('hex');
@@ -30,6 +31,8 @@ function archiveKind(bytes) {
   return null;
 }
 const archiveName = /\.(?:zip|tar|gz|7z|rar|cab|deb|dmg|msi|appimage|xz|bz2|zst|tgz)$/i;
+const UNINSTALLER = 'uninstall.exe';
+const MEMBER_PREFIX = UNINSTALLER + '!/';
 
 export function globToRegExp(glob) {
   let source = '';
@@ -47,7 +50,7 @@ export function globToRegExp(glob) {
 
 // Walks without following links, like an installer would not. Returns
 // name -> { hash, type } for regular files and 'link:<hash of target>' entries.
-export async function walkTree(root, problems, label) {
+export async function walkTree(root, problems, label, uninstallerHash) {
   const files = new Map();
   if (!(await lstat(root)).isDirectory()) throw new Error(label + ': input must be a real directory');
   async function descend(dir, prefix) {
@@ -65,22 +68,49 @@ export async function walkTree(root, problems, label) {
         files.set(name, { hash: 'link:' + sha256(await readlink(file)), type: null, link: true });
       } else if (info.isFile()) {
         const bytes = await readFile(file);
-        files.set(name, { hash: sha256(bytes), type: binaryType(bytes) });
-        checkNested(label + '/' + name, bytes, problems);
+        const hash = sha256(bytes);
+        files.set(name, { hash, type: binaryType(bytes) });
+        checkNested(label + '/' + name, bytes, problems, name === UNINSTALLER && hash === uninstallerHash);
       } else {
         problems.push(label + ': ' + name + ' is not a regular file or link');
       }
     }
   }
   await descend(root, '');
+  if (uninstallerHash && files.get(UNINSTALLER)?.hash !== uninstallerHash) {
+    problems.push(label + '/uninstall.exe: missing or different from the NSIS installer');
+  }
   if (!files.size) throw new Error(label + ': empty tree');
   return files;
 }
 
+// Re-extract the installer independently of --payload, then open its generated
+// uninstaller. A third archive level has no exception to checkNested.
+async function inspectNsis(bundle, problems) {
+  if (!bundle || archiveKind(bundle.bytes) !== 'nsis') throw new Error('nsis needs an NSIS installer (--bundle)');
+  let uninstaller;
+  let files;
+  const payload = await readNsis(bundle.bytes, false, async root => {
+    const file = path.join(root, UNINSTALLER);
+    if (!(await lstat(file)).isFile()) throw new Error('expected regular NSIS uninstall.exe');
+    const bytes = await readFile(file);
+    if (archiveKind(bytes) !== 'nsis') throw new Error('uninstall.exe is not an NSIS archive');
+    files = await readNsis(bytes, true, dir => walkTree(dir, problems, 'payload/uninstall.exe!'));
+    uninstaller = {
+      name: UNINSTALLER, sha256: sha256(bytes),
+      files: Object.fromEntries([...files].map(([member, entry]) => [member, entry.hash])),
+    };
+    return walkTree(root, problems, 'bundle', uninstaller.sha256);
+  });
+  return { payload, files, uninstaller };
+}
+
 // A gzip member is opened (documentation is routinely compressed); every other
 // archive needs extracting first because its binaries would otherwise be invisible.
-function checkNested(location, bytes, problems) {
+function checkNested(location, bytes, problems, inspectedUninstaller) {
   const kind = archiveKind(bytes);
+  // Only the exact copy opened recursively from this installer qualifies.
+  if (kind === 'nsis' && inspectedUninstaller) return;
   if (kind === 'gzip') {
     try {
       const inner = gunzipSync(bytes, { maxOutputLength: 512 * 1024 * 1024 });
@@ -193,8 +223,20 @@ async function evidenceFile(item, trees, policyDir, files) {
 // copyright files beside them. Returns the pieces of the inventory they own.
 export async function inspectBundle({ policy, policyDir, format, shell, native, bundle, trees, problems }) {
   const files = {};
+  const nsis = format === 'nsis' ? await inspectNsis(bundle, problems) : null;
   for (const [name, dir] of Object.entries(trees)) {
-    if (dir) files[name] = await walkTree(dir, problems, name);
+    const hash = name === 'payload' || name === 'installed' ? nsis?.uninstaller.sha256 : undefined;
+    if (dir) files[name] = await walkTree(dir, problems, name, hash);
+  }
+  if (nsis) {
+    const payload = files.payload ?? new Map();
+    for (const name of new Set([...nsis.payload.keys(), ...payload.keys()])) {
+      if (nsis.payload.get(name)?.hash !== payload.get(name)?.hash) {
+        problems.push('payload/' + name + ': differs from the NSIS installer');
+      }
+    }
+    // Members are not standalone files in the installation diff.
+    files.uninstaller = nsis.files;
   }
   let pending = new Map();
   if (policyDir === import.meta.dirname && ['deb', 'appimage'].includes(format)) {
@@ -210,31 +252,39 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
   };
   const forFormat = policy.components.filter(item => item.formats.includes(format));
   const compiled = forFormat.filter(item => item.kind !== 'launcher').map(item => ({
-    item, patterns: item.files.map(globToRegExp), matched: new Set(),
+    // An existing ** glob in the outer tree cannot approve archive members.
+    item, patterns: item.files.map(glob => ({
+      nested: format === 'nsis' && glob.startsWith(MEMBER_PREFIX), pattern: globToRegExp(glob),
+    })), matched: new Set(),
   }));
   const claimed = new Set();
   const used = new Map();
   const nameOf = item => item.kind + ':' + item.name + (item.version ? '@' + item.version : '');
 
   for (const [treeName, tree] of Object.entries(files)) {
-    for (const [name, entry] of tree) {
-      const owners = compiled.filter(candidate => candidate.patterns.some(pattern => pattern.test(name)));
-      if (owners.length > 1) problems.push(treeName + '/' + name + ': claimed by more than one component: ' +
+    const nested = treeName === 'uninstaller';
+    for (const [member, entry] of tree) {
+      const name = nested ? MEMBER_PREFIX + member : member;
+      const location = (nested ? 'payload' : treeName) + '/' + name;
+      const owners = compiled.filter(candidate => candidate.patterns.some(rule => rule.nested === nested && rule.pattern.test(name)));
+      if (owners.length > 1) problems.push(location + ': claimed by more than one component: ' +
         owners.map(owner => owner.item.id).join(', '));
       for (const owner of owners) {
-        owner.matched.add(treeName + '/' + name);
+        owner.matched.add(location);
         used.set(owner.item.id, owner.item);
       }
       if (pending.size && !owners.length && pending.get(name) !== entry.hash &&
           /^(?:apprun-hooks|usr\/lib\/girepository-1\.0|usr\/share\/glib-2\.0\/schemas)\//.test(name)) {
         problems.push('unreviewed AppImage hook or data file ' + treeName + '/' + name);
       }
-      if (!entry.type) continue;
-      if (entry.hash === native.hash) continue;
-      if (owners.length === 1) claim(entry.hash, nameOf(owners[0].item), treeName + '/' + name);
-      else if (!owners.length && pending.get(name) !== entry.hash) {
-        problems.push('unreviewed binary ' + treeName + '/' + name + ' ' + entry.hash);
+      if (nested && /\.(?:dll|exe)$/i.test(name) && entry.type !== 'PE') problems.push('invalid NSIS binary ' + location);
+      if (!entry.type) {
+        if (nested && !owners.length) problems.push('unreviewed member ' + name);
+        continue;
       }
+      if (entry.hash === native.hash && !nested && !(nsis && name === UNINSTALLER)) continue;
+      if (owners.length === 1) claim(entry.hash, nameOf(owners[0].item), location);
+      else if (!owners.length && pending.get(name) !== entry.hash) problems.push('unreviewed binary ' + location + ' ' + entry.hash);
     }
   }
   if (bundle && bundle.type) {
@@ -317,7 +367,7 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
       }
     }
   }
-  return { binaries, components, osProvided: provided.map(item => ({ ...item })), files };
+  return { binaries, components, osProvided: provided.map(item => ({ ...item })), files, uninstaller: nsis?.uninstaller };
 }
 
 // Extracted payload against the installed tree, as an installer leaves them.

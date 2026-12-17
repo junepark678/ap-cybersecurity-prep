@@ -9,7 +9,7 @@
 // apart, and writes the Rust notices to append to THIRD-PARTY-LICENSES.txt.
 // Any unreviewed or unsupported licence, or anything it cannot classify, fails.
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { lstat, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -57,9 +57,10 @@ export function checkContract(inventory) {
   if (problems.length) fail(problems);
 }
 
-async function fileRecord(file) {
+async function fileRecord(file, keepBytes = false) {
   const bytes = await readFile(file);
-  return { name: path.basename(file), hash: sha256(bytes), sha256: sha256(bytes), type: binaryType(bytes) };
+  const hash = sha256(bytes);
+  return { name: path.basename(file), hash, sha256: hash, type: binaryType(bytes), bytes: keepBytes ? bytes : undefined };
 }
 
 // The crate half shared by the notices command (before bundling) and the full inventory (after): locked metadata for
@@ -173,7 +174,9 @@ export async function buildInventory(options) {
   inventory.binaries[native.hash] = 'cargo:' + shell.name + '@' + shell.version;
   if (options.format) {
     if (!FORMATS.includes(options.format)) throw new Error('unknown bundle format ' + options.format);
-    const bundle = options.bundle ? await fileRecord(options.bundle) : null;
+    const nsis = options.format === 'nsis';
+    if (nsis && options.bundle && !(await lstat(options.bundle)).isFile()) throw new Error('expected a regular NSIS installer');
+    const bundle = options.bundle ? await fileRecord(options.bundle, nsis) : null;
     if (bundle) inventory.inputs.bundle = { name: bundle.name, sha256: bundle.sha256 };
     const trees = { payload: options.payload, installed: options.installed, control: options.control };
     if (!options.payload || !options.installed) problems.push('both --payload and --installed trees are required with a bundle format');
@@ -184,6 +187,10 @@ export async function buildInventory(options) {
     for (const [hash, name] of result.binaries) inventory.binaries[hash] = name;
     for (const item of result.components) names.add(item.name);
     inventory.components = result.components.map(({ package: _package, ...item }) => item);
+    if (result.uninstaller) {
+      inventory.inputs.uninstaller = result.uninstaller;
+      if (sha256(await readFile(options.bundle)) !== bundle.hash) problems.push('NSIS installer changed during inspection');
+    }
     inventory.osProvided = result.osProvided;
     inventory.differences = installDifferences({ policy, format: options.format, files: result.files, problems });
   }
