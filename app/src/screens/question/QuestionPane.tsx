@@ -4,7 +4,7 @@ import { IconButton, Separator, TextButton } from '../../components';
 import { Blocks } from '../../render';
 import { t, text } from '../../text/catalogue';
 import { Choices } from './Choices';
-import { blocksOf, scopeId, type Question, type StackedStimulus } from './model';
+import { blocksOf, scopeId, stimulusKey, type Question, type StimulusView } from './model';
 import './QuestionPane.css';
 
 export interface QuestionPaneProps {
@@ -15,7 +15,7 @@ export interface QuestionPaneProps {
   marked: boolean;
   eliminatorMode: boolean;
   /** Drawn above the stem; the split layout (B1.4) draws its stimulus in the other pane and passes none. */
-  stimulus?: StackedStimulus | null;
+  stimulus?: Pick<StimulusView, 'scope' | 'blocks'> | null;
   onChoose: (option: OptionId) => void;
   onMark: (marked: boolean) => void;
   /** B2.2: the Option Eliminator. Without it the toggle is drawn in its state but does nothing. */
@@ -30,8 +30,6 @@ export interface QuestionPaneProps {
  * use it alike.
  */
 export function QuestionPane({ question, annotations = {}, exam, selected, marked, eliminatorMode, stimulus, onChoose, onMark, onEliminator }: QuestionPaneProps) {
-  const stimulusKey = question.stimulus && 'ref' in question.stimulus
-    ? annotationScope.stimulus(question.stimulus.ref) : annotationScope.inlineStimulus(question.number);
   return <section class="QuestionPane" aria-label={t('questionLabel', { number: question.number })} data-question={question.number}>
     <div class="QuestionBar">
       <span class="QuestionBar__number" aria-hidden="true">{question.number}</span>
@@ -44,7 +42,7 @@ export function QuestionPane({ question, annotations = {}, exam, selected, marke
     </div>
     <Separator placement="bar" />
     {stimulus ? <Blocks blocks={stimulus.blocks} scope={stimulus.scope} exam={exam} class="QuestionPane__stimulus"
-      annotations={annotationsFor(annotations, stimulusKey)} /> : null}
+      annotations={annotationsFor(annotations, stimulusKey(question))} /> : null}
     <Blocks blocks={blocksOf(question.stem)} scope={scopeId(question.number, 'stem')} exam={exam} class="QuestionPane__stem"
       annotations={annotationsFor(annotations, annotationScope.stem(question.number))} />
     <Choices question={question} annotations={annotations} exam={exam} selected={selected} onChoose={onChoose} />

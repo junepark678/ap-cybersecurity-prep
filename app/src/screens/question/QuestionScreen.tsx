@@ -1,7 +1,11 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
+import { annotationsFor } from '../../annotations';
+import { SplitPanes } from '../../components';
 import { choiceCommand, type OptionId, type QuestionPackage } from '../../engine';
+import { Blocks } from '../../render';
 import { useDispatch, useEngine, useEngineState } from '../../shell/hooks';
-import { questionModel } from './model';
+import { t, text } from '../../text/catalogue';
+import { questionModel, stimulusKey, type QuestionModel, type StimulusView } from './model';
 import { QuestionPane } from './QuestionPane';
 
 /** The nearest ancestor that scrolls vertically: the frame's content band, or a pane of the split layout. */
@@ -14,11 +18,32 @@ function scroller(element: HTMLElement): HTMLElement | null {
 }
 
 /**
- * The single-column question screen (#78) for the frame's content band: the question pane in a column 664 px wide,
- * or the band less 32 px each side when that is narrower, centred on the page axis 56 px under the header rule
- * (UI-QCOL-01, UI-QCOL-02, DEC-32). Everything it shows comes from the engine; a choice or a mark is a command, and the
- * storage binding saves the result as it changes (UI-QBAR-08), so the answer is there again after Next and Back or a
- * reload. Each question opens at the top of the band (DEC-40).
+ * The stimulus pane's column (#79): for a shared stimulus, the set label saying which questions it serves and the
+ * stimulus title, then its blocks; an inline stimulus has its blocks alone. It is centred in the pane at the width
+ * rule of the question column (DEC-38), and the blocks keep the stimulus's own scope (DEC-51).
+ */
+export function StimulusColumn({ stimulus, exam, annotations }: { stimulus: StimulusView; exam: string; annotations: ReturnType<typeof annotationsFor> }) {
+  return <div class="StimulusColumn" data-stimulus={stimulus.scope}>
+    {stimulus.set ? <p class="StimulusColumn__label">{t('setLabel', { first: stimulus.set.first, last: stimulus.set.last })}</p> : null}
+    {stimulus.title ? <h2 class="StimulusColumn__title">{stimulus.title}</h2> : null}
+    <Blocks blocks={stimulus.blocks} scope={stimulus.scope} annotations={annotations} exam={exam} class="StimulusColumn__blocks" />
+  </div>;
+}
+
+/**
+ * The open Section I question in the frame's content band. Everything it shows comes from the engine; a choice, a
+ * mark or a divider move is a command, and the storage binding saves the result as it changes (UI-QBAR-08), so the
+ * answer and the split are there again after Next and Back or a reload.
+ *
+ * A `single` question (#78) is the question pane in a column 664 px wide, or the band less 32 px each side when that
+ * is narrower, centred on the page axis 56 px under the header rule (UI-QCOL-01, UI-QCOL-02, DEC-32); each new
+ * question opens at the top of the band (DEC-40).
+ *
+ * A `split` question (#79) puts its stimulus in the left pane and the question pane in the right (UI-SPLIT-02, DEC-38),
+ * each pane centring its own column and scrolling on its own (DEC-40). The split stays mounted while consecutive
+ * questions are split, so the divider holds its place; the stimulus pane is keyed by the stimulus scope, so between
+ * the questions of a set it keeps its scroll offset and everything drawn into its text, and a different stimulus opens
+ * at the top. The question pane is keyed by the question, so each new question opens at the top.
  */
 export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
   const model = useEngineState(state => questionModel(state, questions));
@@ -36,9 +61,17 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
     const attempt = engine.getState().attempt;
     if (attempt) dispatch(choiceCommand(attempt, number, option));
   };
-  return <div class="QuestionColumn" ref={column} key={model.index}>
-    <QuestionPane question={model.question} exam={model.exam} annotations={model.annotations} selected={model.selected} marked={model.marked}
-      eliminatorMode={model.eliminatorMode} stimulus={model.stimulus} onChoose={choose}
-      onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }} />
-  </div>;
+  const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected} annotations={model.annotations}
+    marked={model.marked} eliminatorMode={model.eliminatorMode} stimulus={stacked} onChoose={choose}
+    onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }} />;
+  if (model.layout === 'split' && model.stimulus) {
+    const stimulus = model.stimulus;
+    return <SplitPanes ratio={model.dividerRatio} onRatio={value => { dispatch({ type: 'setPref', key: 'dividerRatio', value }); }}
+      leftKey={stimulus.scope} rightKey={String(model.index)} id="question-split"
+      leftLabel={stimulus.set ? t('setLabel', { first: stimulus.set.first, last: stimulus.set.last }) : text.stimulusPane}
+      rightLabel={text.questionArea}
+      left={<StimulusColumn stimulus={stimulus} exam={model.exam} annotations={annotationsFor(model.annotations, stimulusKey(model.question))} />}
+      right={<div class="QuestionColumn QuestionColumn--split">{pane(null)}</div>} />;
+  }
+  return <div class="QuestionColumn" ref={column} key={model.index}>{pane(model.stimulus)}</div>;
 }

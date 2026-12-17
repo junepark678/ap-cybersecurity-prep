@@ -394,17 +394,20 @@ test('the question screen restores a shared set across navigation and isolates q
   const stimulus = scope(page, 'stimulus-' + shared);
   const question = scope(page, 'q10-stem');
   const answer = scope(page, 'q10-option-A');
-  const allMarks = page.locator('.QuestionPane mark');
+  const allMarks = page.locator('.SplitPanes mark');
   await checkRequirement('DEC-51', async () => {
     await expect(allMarks).toHaveCount(3);
     await expect(question.locator('mark')).toHaveText('Place');
     await expect(answer.locator('mark')).toHaveText((await answer.textContent())!.slice(0, 5));
     await expect(stimulus.locator('mark')).toHaveText('Place');
+    await expect(page.locator('.SplitPanes__scroll--left mark')).toHaveText('Place');
+    const originalMark = await stimulus.locator('mark').elementHandle();
     // Stale records cannot partially paint the remaining text, even over a valid mark.
     await expect(page.locator('[data-apcy-mark~="4"], [data-apcy-mark~="5"]')).toHaveCount(0);
     await page.getByRole('button', { name: text.next, exact: true }).click();
     await expect(scope(page, 'q11-stem')).toBeAttached();
     await expect(allMarks).toHaveCount(1);
+    expect(await originalMark.evaluate(mark => mark.isConnected)).toBe(true);
     expect(await painted(stimulus, 3)).toBe('Place');
   });
   await checkRequirement('UI-ANN-20', async () => {
