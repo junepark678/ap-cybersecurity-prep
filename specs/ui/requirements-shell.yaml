@@ -29,6 +29,7 @@ sources:
   DOC-SHORTCUTS: Official published keyboard shortcut table.
   DOC-TOOLS: Official published description of the in-exam tools.
   DOC-TIMING: Official published statements about timing, navigation and the in-app clock.
+  DOC-SAVING: Official published statement that a student's answers are saved to the device during testing.
   DOC-EXAM: Official published exam overview (question sets of 2 to 4).
   RULING-R2: Project ruling R2 on the decorative separator.
   THIRD-PARTY: Seen only in third-party work or remembered; never an authority for a value.
@@ -41,8 +42,12 @@ requirements:
   kind: layout
   statement: >-
     The screen is three horizontal bands stacked top to bottom: a header, a
-    content band and a footer. Header and footer stay fixed and visible while
-    the content band scrolls; they stay visible while panels and popups are open.
+    content band and a footer. Header and footer stay fixed while the content
+    band scrolls. Overlays differ in what they leave in view. The navigator
+    popup and the directions panel leave header and footer visible (the
+    directions scrim dims the footer but not the header). The annotation sheet
+    is full width and anchored to the window bottom, so it covers the footer.
+    The reference panel covers the right part of the footer.
   basis: measured
   source: CAP-QUESTION
   viewport: reference_viewport
@@ -316,8 +321,8 @@ requirements:
       appearance: Same label, chevron points upward; the directions panel (UI-DIR-01) is showing.
       basis: measured
     - name: keyboard-focus
-      appearance: Focus ring per UI-FOCUS-01.
-      basis: measured
+      appearance: Focus ring per UI-FOCUS-01; no capture shows a ring on this control.
+      basis: unverified
     - name: hover
       appearance: Not captured.
       basis: unknown
@@ -358,14 +363,14 @@ requirements:
       appearance: Reads Hide.
       basis: measured
     - name: timer-hidden
-      appearance: Digits replaced by a clock glyph; pill reads Show.
+      appearance: Digits replaced by an own-design timer indicator (UI-TIMER-12); pill reads Show.
       basis: unverified
     - name: after-five-minutes
       appearance: Whether the pill disappears, greys out or stays active is not known.
       basis: unknown
     - name: keyboard-focus
-      appearance: Focus ring per UI-FOCUS-01.
-      basis: measured
+      appearance: Focus ring per UI-FOCUS-01; no capture shows a ring on this control.
+      basis: unverified
   activation: Toggles whether the timer digits are shown. Hiding never pauses or alters the clock.
   shortcut:
     windows: Ctrl+Alt+T
@@ -381,7 +386,8 @@ requirements:
   kind: layout
   statement: >-
     Right zone holds tool buttons side by side, each a vertical stack of an
-    icon about 17 px tall above a label of about 12 px. Left to right: the
+    icon about 11 px tall (measured 10 to 12 px) above a label of about 12 px.
+    Left to right: the
     reference button, the annotate button, the more button. Label centres sit
     181, 112 and 56 px from the right edge (tolerance 3). The block runs from
     49 px above the header separator (icon top) down to 20 px above it (label
@@ -399,7 +405,7 @@ requirements:
   statement: >-
     Tool button for the reference panel; the icon is our own design and stands
     for reference material (function only). It opens a movable reference panel
-    (specified with the tools). Whether this exam has any reference material
+    (its conditional controls are UI-MORE-10). Whether this exam has any reference material
     is not known (UI-HEAD-13).
   states:
     - name: idle
@@ -409,8 +415,8 @@ requirements:
       appearance: A 2 px dark underline, 54 px wide, sits under the label.
       basis: measured
     - name: keyboard-focus
-      appearance: Focus ring per UI-FOCUS-01.
-      basis: measured
+      appearance: Focus ring per UI-FOCUS-01; no capture shows a ring on this control.
+      basis: unverified
   activation: Opens or closes the reference panel; pressing again closes it.
   shortcut:
     windows: Ctrl+Alt+R
@@ -429,22 +435,28 @@ requirements:
   statement: >-
     Tool button for annotating; the icon is our own design and stands for
     highlighting or noting text (function only). It highlights or notes the
-    selected text; panels and flow are specified with the tools.
+    selected text; panels and flow are specified with the tools. The measured
+    value, 48 px, is the width of the label text.
   states:
     - name: idle
       appearance: Near-black icon and label.
       basis: measured
     - name: while-annotation-sheet-open
-      appearance: Icon and label render in a mid-grey in the capture where the annotation sheet is open.
+      appearance: >-
+        Icon and label render mid-grey (about #777777) in the capture where the
+        annotation sheet is open, and no underline bar sits under the label in that
+        capture; the bar belongs to the open reference panel and the open More menu.
       basis: measured
     - name: needs-selection
-      appearance: Whether the button is disabled until text is selected is not recorded.
+      appearance: >-
+        The idle captures show nothing selected and near-black lettering. Whether the
+        button is also disabled until text is selected is not recorded.
       basis: unknown
   activation: Applies a highlight to the current text selection and opens the annotation sheet.
   basis: measured
   source: CAP-ANNOTATE
   viewport: reference_viewport
-  value: 47
+  value: 48
   unit: px
   tolerance: 3
   own_design: true
@@ -455,8 +467,9 @@ requirements:
   label: More
   statement: >-
     Right-most tool button; the icon is our own design and stands for more
-    options (function only). It opens a dropdown under the button,
-    right-aligned to the window edge.
+    options (function only). It opens a dropdown under the button. The
+    dropdown's right edge sits 30 px inside the window's right edge, level
+    with the right end of the button's underline bar (UI-MORE-03).
   states:
     - name: idle
       appearance: Icon and label in near-black.
@@ -554,20 +567,24 @@ requirements:
   area: TIMER
   kind: style
   statement: >-
-    Exact red of the digits. The only capture is low resolution and anti-aliased;
-    it reads between a brick red and a crimson.
-  basis: unverified
+    Red of the timer digits at 5:00 or less: the darkest pixel of the
+    anti-aliased digits on the low-resolution practice-guide capture. It is the
+    same sample as UI-TIMER-16 and approximate; the true value is probably
+    slightly darker.
+  basis: measured
   source: CAP-ELIMINATOR
-  options:
-    - "#c0213e"
-    - "#cb4846"
-    - "#b82e3f"
+  viewport: reference_viewport
+  value: "#c0213e"
+  unit: hex-rgb
+  tolerance: 20
+  note: Sampled on CAP-ELIMINATOR (691 by 268), not on the 1909 by 951 reference frame.
 - id: UI-TIMER-06
   area: TIMER
   kind: behaviour
   statement: >-
-    At 5 minutes remaining the clock can no longer be hidden and a dismissible
-    message appears. A shortcut closes that message.
+    From the five-minute mark the timer stays on screen: hiding it is refused
+    and a message that the student can dismiss is raised. One shortcut
+    dismisses that message.
   basis: documented
   source: DOC-TOOLS
   options:
@@ -737,8 +754,8 @@ requirements:
       appearance: Icon filled red (about #ab2335); label turns bold.
       basis: measured
     - name: keyboard-focus
-      appearance: Focus ring per UI-FOCUS-01.
-      basis: measured
+      appearance: Focus ring per UI-FOCUS-01; no capture shows a ring on this control.
+      basis: unverified
     - name: hover
       appearance: Not captured.
       basis: unknown
@@ -776,10 +793,10 @@ requirements:
     eliminating answer choices (function only).
   states:
     - name: "off"
-      appearance: Thin dark-grey border, small corner radius, icon in near-black on the bar grey.
+      appearance: Thin dark-grey border, small corner radius, white interior, icon in near-black.
       basis: measured
     - name: "on"
-      appearance: Solid blue-violet fill (about #4356a6) with a white icon.
+      appearance: Solid blue-violet fill (about #4356a6, sampled on CAP-ELIMINATOR) with a white icon.
       basis: measured
     - name: keyboard-focus
       appearance: Focus ring per UI-FOCUS-01.
@@ -813,13 +830,16 @@ requirements:
   area: QBAR
   kind: behaviour
   statement: >-
-    The marked state and the answer are saved the moment they change and
-    survive navigation within the section; marks do not carry into another
-    section.
+    A student's answers are saved on the device while testing goes on, and they
+    survive moving between questions of the section. Our app writes an answer at
+    the moment it changes. When marks are written and how long they last are
+    separate matters and are unverified (UI-QBAR-10).
   basis: documented
-  source: DOC-TIMING
+  source: DOC-SAVING
+  own_design: true
   options:
     - Persist immediately in local storage.
+  note: The saving of answers is documented; writing on every change is our own rule.
 - id: UI-QBAR-09
   area: QBAR
   kind: layout
@@ -832,6 +852,19 @@ requirements:
   value: 1
   unit: px
   tolerance: 1
+- id: UI-QBAR-10
+  area: QBAR
+  kind: behaviour
+  statement: >-
+    When a marked state is written, and whether a mark carries into the next
+    section, are reported only by third-party sources. The saving guarantee of
+    UI-QBAR-08 covers answers only.
+  basis: unverified
+  source: THIRD-PARTY
+  options:
+    - Marks are written at the moment they change and are cleared when the next section opens.
+    - Marks are written at the moment they change and last for the whole attempt.
+  note: Same fact as UI-MRK-05 in requirements-flow.yaml, which carries the same basis.
 
 # ------------------------------------------------------------------ CHOICE
 - id: UI-CHOICE-01
@@ -920,23 +953,28 @@ requirements:
   area: CHOICE
   kind: style
   statement: >-
-    Appearance of a selected choice is not in any official capture. The usual
-    remembered treatment is a heavier blue border and a blue-filled badge with
-    a white letter.
+    Appearance of a selected choice is not in any official capture, so no value
+    is recorded for it. The treatment is our own design: a border heavier than
+    the idle border, in the accent blue of UI-FOOT-05, and a badge filled with
+    the same blue and a white letter. The border width is chosen in A1.9.
   basis: unknown
+  own_design: true
   options:
-    - 2 px blue border (#006abd) and badge filled blue with white letter.
-    - Light blue background tint on the whole box plus blue border.
-    - Badge filled near-black with white letter.
+    - Heavier border and filled badge, both in the accent blue.
+    - Light tint of the accent blue on the whole box plus a blue border.
+    - Badge filled near-black with a white letter.
+  note: Our own design choice; no value comes from a capture or from third-party code.
 - id: UI-CHOICE-07
   area: CHOICE
   kind: style
-  statement: Hover and pressed appearances of a choice are not known.
+  statement: Hover and pressed appearances of a choice are not known; any treatment is our own design.
   basis: unknown
+  own_design: true
   options:
     - No change.
-    - Fill #f5f5f5.
+    - A very light grey fill on the box, value chosen in A1.9.
     - Darker border.
+  note: Our own design choice; no value comes from a capture or from third-party code.
 - id: UI-CHOICE-08
   area: CHOICE
   kind: behaviour
@@ -954,29 +992,32 @@ requirements:
   statement: >-
     While elimination mode is on, each choice row gets a control outside the
     box on its right. Not eliminated: an own-design icon button (function
-    only: eliminate this choice), about 20 px. Eliminated: the box border, badge and
-    text turn light grey (about #bfbcbc), a 2 px near-black horizontal line
-    runs across the middle of the row from just left of the box to just right
-    of it, and the right-hand control becomes the bold underlined text Undo.
+    only: eliminate this choice). Eliminated: the box border, badge and text
+    turn light grey (about #bfbcbc), a thin near-black horizontal line runs
+    across the middle of the row from just left of the box to just right of it,
+    and the right-hand control becomes the bold underlined text Undo. The
+    capture is small, so only colours and structure are taken from it, never
+    lengths.
   states:
     - name: not-eliminated
       appearance: Own-design eliminate icon button to the right of the box.
       basis: measured
     - name: eliminated
-      appearance: Greyed box, 2 px strike line, bold underlined Undo.
+      appearance: Greyed box, thin strike line, bold underlined Undo.
       basis: measured
     - name: keyboard-focus
       appearance: Focus ring per UI-FOCUS-01.
       basis: unknown
   activation: >-
-    Eliminates the choice (icon button) or restores it (Undo). Elimination
-    never selects or clears other choices.
+    Eliminates the choice (icon button) or restores it (Undo). The capture
+    shows the eliminated look, not the effect on the selected answer; that
+    effect is UI-ELM-04.
   basis: measured
   source: CAP-ELIMINATOR
   viewport: reference_viewport
-  value: 2
-  unit: px
-  tolerance: 1
+  value: "#bfbcbc"
+  unit: hex-rgb
+  tolerance: 16
   own_design: true
   note: Measured on CAP-ELIMINATOR (691 by 268), not on the 1909 by 951 reference frame.
 - id: UI-CHOICE-10
@@ -1037,11 +1078,15 @@ requirements:
 - id: UI-SPLIT-03
   area: SPLIT
   kind: layout
-  statement: Width proportions of the two panes are not known.
+  statement: >-
+    Width proportions of the two panes are not known; no official capture shows
+    a split. Every option here is our own design.
   basis: unknown
+  own_design: true
   options:
     - Equal halves, each holding a column no wider than 664 px, centred.
-    - Roughly 48 to 52 percent split.
+    - A stimulus pane wider than the question pane, ratio chosen in A1.9.
+  note: Our own design choice; no ratio comes from a capture or from third-party work.
 - id: UI-SPLIT-04
   area: SPLIT
   kind: behaviour
@@ -1130,7 +1175,6 @@ requirements:
   value: 33
   unit: px
   tolerance: 2
-  label: Student name
 - id: UI-FOOT-03
   area: FOOT
   kind: control
@@ -1167,8 +1211,8 @@ requirements:
   kind: control
   label: Next
   statement: >-
-    Solid blue pill (about #006abd), 74 by 38 px, fully rounded, bold white
-    label of about 15 px, its right edge 44 px from the right window edge.
+    Solid blue pill (about #006abd), 76 by 38 px, fully rounded, bold white
+    label of about 15 px, its right edge 43 px from the right window edge.
   states:
     - name: enabled
       appearance: Solid blue, white label.
@@ -1188,7 +1232,7 @@ requirements:
   basis: measured
   source: CAP-QUESTION
   viewport: reference_viewport
-  value: [74, 38]
+  value: [76, 38]
   unit: px-wh
   tolerance: 2
 - id: UI-FOOT-05
@@ -1255,14 +1299,16 @@ requirements:
   kind: layout
   statement: >-
     The navigator is a white popup opening above the question pill, centred
-    on it, its lower edge resting on the footer separator, with a small
-    downward-pointing caret under the popup toward the pill.
+    on it, its lower edge a few pixels above the footer separator, with a small
+    downward-pointing caret under the popup toward the pill. The measured
+    value, 4 px, is the gap between the popup's lower edge and the top of the
+    footer separator.
   basis: measured
   source: CAP-NAVIGATOR
   viewport: reference_viewport
-  value: 3
+  value: 4
   unit: px
-  tolerance: 3
+  tolerance: 2
 - id: UI-NAV-02
   area: NAV
   kind: layout
@@ -1326,9 +1372,11 @@ requirements:
   kind: text
   statement: >-
     A centred legend row of three entries, each an own-design icon (function
-    only) plus a label of about 14 px: Current (marks the open question),
-    Unanswered (marks a question with no answer) and For Review (marks a
-    question marked for review, in red).
+    only) plus a short caption of about 14 px. The entries stand for the
+    question that is open, a question with no answer, and a question marked
+    for review (in red). The legend is a key, not a control: its captions are
+    static explanatory text, not operating labels, so none is recorded here;
+    write our own.
   basis: measured
   source: CAP-NAVIGATOR
   viewport: reference_viewport
@@ -1336,7 +1384,6 @@ requirements:
   unit: count
   tolerance: 0
   own_design: true
-  label: "Current, Unanswered, For Review"
 - id: UI-NAV-07
   area: NAV
   kind: control
@@ -1345,7 +1392,7 @@ requirements:
     Grid of numbered cells 1 to M, ten per row, left aligned. Each cell is 29
     by 29 px with a 1 px dashed dark border and a bold blue (about #006abd)
     number of about 20 px; horizontal centre-to-centre pitch is 45 px and
-    vertical pitch 53 px. For 60 questions this is six rows.
+    vertical pitch 53 to 54 px. For 60 questions this is six rows.
   states:
     - name: unanswered
       appearance: Dashed border, blue number, white fill.
@@ -1373,14 +1420,18 @@ requirements:
   area: NAV
   kind: style
   statement: >-
-    A marked question shows a small solid red marker (about #bf2b3f) attached
-    to the cell's top-right corner. The red is measured on the legend icon; the
-    in-cell placement is not seen in an official capture.
-  basis: unverified
-  source: THIRD-PARTY
+    A marked question needs a red in-cell indicator. The red is measured on the
+    legend icon (#bf2b3f, UI-NAV-13). The size and the placement of the in-cell
+    indicator are not in any official capture, so none is recorded; both are our
+    own design, chosen in A1.9. The legend icon's measured size belongs to the
+    legend, not to the cell.
+  basis: unknown
+  own_design: true
   options:
-    - Marker overlapping the top-right corner, about 16 px.
-    - Marker replacing the current-question marker position above the cell.
+    - Indicator at the lower-left corner of the cell, about half the cell height.
+    - Indicator centred on the cell's lower edge, about half the cell height.
+    - Indicator in the position above the cell that the current-question marker uses.
+  note: Our own design choice; neither size nor placement comes from a capture or from third-party code.
 - id: UI-NAV-09
   area: NAV
   kind: style
@@ -1389,9 +1440,13 @@ requirements:
     captured. A different official capture (low resolution, another exam
     family) shows solid dark-blue squares with white numbers on the review page.
   basis: unknown
+  own_design: true
   options:
     - Solid blue fill (#006abd), white number, no dashed border.
-    - Solid indigo fill (about #3a4fa8), white number, no dashed border.
+    - A dark indigo fill of our own choosing, white number, no dashed border.
+  note: >-
+    Both options are our own colours. The other capture sits under a scrim, so no
+    fill value is taken from it.
 - id: UI-NAV-10
   area: NAV
   kind: control
@@ -1436,6 +1491,21 @@ requirements:
     - Popup height grows by 53 px per extra row; sets are not grouped.
     - Popup scrolls internally above a maximum height.
     - Cells of one set are bracketed by a thin label.
+- id: UI-NAV-13
+  area: NAV
+  kind: style
+  statement: >-
+    The marked-question icon in the navigator legend measures 13 by 15 px and
+    is red (about #bf2b3f). This is the legend icon's own size and colour; it
+    is not a size for the in-cell indicator (UI-NAV-08).
+  basis: measured
+  source: CAP-NAVIGATOR
+  viewport: reference_viewport
+  value: [13, 15]
+  unit: px-wh
+  tolerance: 2
+  own_design: true
+  note: We draw our own icon; only the measured size and the red are recorded.
 
 # ------------------------------------------------------------------ REVIEW
 - id: UI-REVIEW-01
@@ -1479,8 +1549,9 @@ requirements:
   statement: >-
     Below the paragraph a white card with rounded corners and a soft shadow
     holds a bold heading in the same pattern as the navigator title, a legend
-    (Unanswered, For Review) at the right of that heading and the full grid of
-    question cells.
+    of two entries (the no-answer and marked-for-review entries of UI-NAV-06,
+    static captions of our own) at the right of that heading and the full grid
+    of question cells.
   basis: unverified
   source: CAP-REVIEW
   options:
@@ -1570,9 +1641,10 @@ requirements:
   area: DIR
   kind: text
   statement: >-
-    Panel body is a lead paragraph plus four short paragraphs, roughly 150 to
-    200 words, in the reading face at about 16 px with 24 px line pitch and 30
-    px between paragraphs; a few phrases are bold. Purpose: orient the
+    Panel body is a bold two-line lead paragraph followed by five body blocks
+    that run one, one, one, three and three lines, in the reading face at
+    about 16 px with 24 px line pitch and 30 px between single-line
+    paragraphs; a few phrases are bold. Purpose: orient the
     student on section length and question count, answer format, freedom to
     move between questions, scratch-paper policy and the red-clock rule.
     Write our own.
@@ -1648,23 +1720,26 @@ requirements:
   kind: style
   statement: >-
     Keyboard focus is shown as a 3 px (measured) purple-blue outline with a
-    small corner radius around the focused control or region.
+    small corner radius around the focused control or region. Where the ring
+    lies over the undimmed page it reads #9095d1; that is the ring colour. Over
+    the directions scrim it reads darker (UI-FOCUS-02).
   basis: measured
   source: CAP-DIRECTIONS
   viewport: reference_viewport
-  value: "#6a6fab"
+  value: "#9095d1"
   unit: hex-rgb
   tolerance: 8
 - id: UI-FOCUS-02
   area: FOCUS
   kind: style
   statement: >-
-    The ring around the more button in the question-screen capture reads
-    lighter than the one in the directions capture.
+    Seen through the directions scrim the same ring reads darker; this is its
+    dimmed appearance, not a second tint. The ring around the more button in the
+    undimmed question-screen capture reads the colour of UI-FOCUS-01.
   basis: measured
-  source: CAP-QUESTION
+  source: CAP-DIRECTIONS
   viewport: reference_viewport
-  value: "#9095d1"
+  value: "#6a6fab"
   unit: hex-rgb
   tolerance: 8
 - id: UI-FOCUS-03
@@ -1729,5 +1804,5 @@ requirements:
     fill, underlined label).
   basis: unknown
   options:
-    - Light grey fill (#f0f0f0) on text-like controls and underline on labels.
+    - Light grey fill (#eeeeee, as the hovered more-menu row of UI-MORE-05) on text-like controls and underline on labels.
     - No hover change.
