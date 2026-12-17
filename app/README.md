@@ -13,7 +13,12 @@ Output (traces, screenshots, the HTML and JSON reports, the requirement-coverage
 What the suite covers today, and what it does not:
 
 - The eight file-mode checks run against the real built app, but three exercise only what is built. The app has no exam-selection screen, results view or storage adapter, so questions are loaded by a script tag the test injects (the built payload, not the app's loader), "answers are not loaded before results" asserts that nothing in the current app requests answers, and the storage round-trip tests the browser's `localStorage` rather than the app's own persistence. The font check asserts only that no font is requested, because the development build declares no `@font-face` (vendored faces are decided by #73); it reports as skipped with that reason until a face ships.
-- `expectBox` and `expectStyle` read `requirements-*.yaml` with a YAML parser, but no requirements directory is wired in: the UI specs are not certified, and the self-tests use synthetic fixtures under `e2e/fixtures/`. Set `APCY_REQUIREMENTS_DIR` to point the helpers (and the coverage report) at a directory. Until then the coverage report lists zero defined requirements. The `decisions.md` overrides named in issue #72 are not read yet.
+- `expectBox` and `expectStyle` read `requirements-*.yaml` with a YAML parser, but no requirements directory is wired in: the UI specs are not certified, and the self-tests use synthetic fixtures under `e2e/fixtures/`. Set `APCY_REQUIREMENTS_DIR` to point the helpers (and the coverage report) at a directory. Until then the coverage report lists zero defined requirements. The helpers and report apply numeric or string overrides from `decisions.md` in that directory. Use a fenced YAML list as below. Each id must exist in the requirements and may be overridden once.
+
+~~~yaml requirements
+- {decision: DEC-01, id: FIXTURE-BOX, property: width, value: 104, tolerance: 2}
+~~~
+
 - Playwright's WebKit is not desktop evidence. The Tauri desktop smoke is B0.7.
 
 Seeded failures: `APCY_E2E_SEED_FAILURE=<project>` makes the named project fail (the workflow offers it as a manual input), and `APCY_E2E_SEED_NINTH=1` registers a ninth, untagged spec that `chromium-file` must not run (checked by `scripts/e2e-projects.test.ts`).

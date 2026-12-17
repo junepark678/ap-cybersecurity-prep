@@ -1,3 +1,4 @@
+import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,8 +30,13 @@ const scriptsFor = (urls: string[], kind: 'questions' | 'answers') => urls.filte
 
 test.describe('offline subset', () => {
   test('1 boots from a path with a space and a non-ASCII character', { tag: '@file' }, async ({ page, appUrl, serving, shot }) => {
-    await boot(page, appUrl);
-    await expect(page).toHaveTitle(TITLE);
+    for (const viewport of REQUIRED_VIEWPORTS) {
+      await page.setViewportSize(viewport);
+      await boot(page, appUrl);
+      await expect(page).toHaveTitle(TITLE);
+      await expect(page.getByRole('listitem')).toHaveCount(2);
+      await shot(`boot-${viewport.width}x${viewport.height}`);
+    }
     await expect(page.getByRole('alert')).toHaveCount(0);
     const place = await page.evaluate(() => ({ protocol: window.location.protocol, pathname: decodeURIComponent(window.location.pathname) }));
     if (serving === 'file') {
@@ -42,7 +48,7 @@ test.describe('offline subset', () => {
     }
     // The stylesheet was applied (the build's own `color-scheme: only light` token), so app.css loaded as well as app.js.
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toMatch(/^(only light|light only)$/);
-    await shot('boot');
+
   });
 
   test('2 the catalogue lists the fixtures', { tag: '@file' }, async ({ page, appUrl }) => {
@@ -152,6 +158,7 @@ test.describe('offline subset', () => {
     // never reaches the guard, so the boot must also raise no policy violation.
     const violations = await recordCspViolations(page);
     await boot(page, appUrl);
+    expect(await violations(), "first boot").toEqual([]);
     await page.reload();
     await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
     await page.addScriptTag({ url: new URL(readDistCatalogue()[0].questions, page.url()).href });
@@ -162,6 +169,12 @@ test.describe('offline subset', () => {
   test('7 a storage round-trip', { tag: '@file' }, async ({ page, appUrl }) => {
     test.info().annotations.push({ type: 'limitation', description: 'The app has no storage adapter yet (B0.5). This checks that the browser keeps an apcy:v1 key across a reload in this serving mode, not the app\'s own persistence.' });
     await boot(page, appUrl);
+    // This check does not request the guard. A seed must still fail during automatic teardown.
+    if (test.info().project.name === 'chromium-file' && process.env.APCY_E2E_SEED_FAILURE === 'chromium-file') {
+      const probe = await page.context().newPage();
+      await probe.evaluate(() => fetch('http://127.0.0.1:9020/seed', { mode: 'no-cors' }).catch(() => null));
+      await probe.close();
+    }
     const key = 'apcy:v1:harness-roundtrip';
     const record = { attempt: 'synthetic', answers: { 1: 'B' }, saved: 1 };
     expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
@@ -177,7 +190,6 @@ test.describe('offline subset', () => {
     await boot(page, appUrl);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.fonts.status)).toBe('loaded');
-    expect(requested.filter(url => /\.(woff2?|ttf|otf)(\?|$)/i.test(url)), 'no font file is requested unless a face is declared').toEqual([]);
     guard.assertNoAttempts();
 
     // Faces the document knows about (FontFaceSet lists CSS-declared faces) and, from disk, how the built stylesheet names
@@ -185,6 +197,9 @@ test.describe('offline subset', () => {
     const faces = await page.evaluate(() => Array.from(document.fonts).map(face => face.family));
     const stylesheet = readFileSync(join(distDir(), 'app.css'), 'utf8');
     const sources = [...stylesheet.matchAll(/@font-face\s*{[^}]*}/g)].flatMap(block => [...block[0].matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)].map(match => match[1]));
+    if (!faces.length && !sources.length) {
+      expect(requested.filter(url => /\.(woff2?|ttf|otf)(\?|$)/i.test(url)), 'no font file is requested unless a face is declared').toEqual([]);
+    }
     test.fixme(faces.length === 0 && sources.length === 0, 'Not covered: the development build declares no @font-face (vendored WOFF2 faces are decided by #73). Only the facts above were asserted; nothing about relative-URL loading was.');
 
     // Live once a face ships (not exercised yet): every source is a relative URL (no scheme, no leading slash, no data:),

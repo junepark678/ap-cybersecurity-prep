@@ -54,3 +54,14 @@ describe('requirements reader (synthetic fixtures)', () => {
     expect(() => loadRequirementRecords(join(dir, 'missing'))).toThrow(/Cannot read requirements directory/);
   });
 });
+
+it('applies decision measurements to the assertion and coverage readers', () => {
+  const dir = directoryWith({
+    'requirements-base.yaml': '- {id: EX, value: 10, tolerance: 1, property: height}',
+    'decisions.md': '## DEC-01\n~~~yaml requirements\n- {id: EX, decision: DEC-01, value: 20, tolerance: 2}\n~~~\n'
+  });
+  expect(readRequirement(dir, 'EX')).toMatchObject({ value: 20, tolerance: 2, property: 'height' });
+  expect(loadRequirementRecords(dir)[0].source).toContain('decisions.md#DEC-01');
+  writeFileSync(join(dir, 'decisions.md'), '~~~yaml requirements\n- {id: OTHER, decision: DEC-02, value: 5}\n~~~');
+  expect(() => loadRequirementRecords(dir)).toThrow(/unknown requirement OTHER/);
+});

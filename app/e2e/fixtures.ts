@@ -32,11 +32,12 @@ export const test = base.extend<Fixtures & Options>({
     testInfo.annotations.push({ type: 'engine', description: `${browser.browserType().name()} ${browser.version()}` });
     await use();
   }, { auto: true }],
-  guard: async ({ context, serving }, use) => {
+  guard: [async ({ context, serving }, use) => {
     const origin = process.env.APCY_HTTP_ORIGIN;
     const guard = await installNetworkGuard(context, url => serving === 'file' ? url.protocol === 'file:' : url.origin === origin);
     await use(guard);
-  },
+    guard.assertNoAttempts();
+  }, { auto: true }],
   shot: async ({ page }, use, testInfo) => {
     await use(async (name: string) => {
       const directory = join(outDir(), 'screenshots', slug(testInfo.project.name));
@@ -53,10 +54,16 @@ export { expect };
 
 /** Records `securitypolicyviolation` events in the page from the first script onward (test side only; nothing enters the bundle). */
 export async function recordCspViolations(page: Page): Promise<() => Promise<CspViolation[]>> {
+  const store: CspViolation[] = [];
+  await page.exposeFunction('__recordViolation', (event: CspViolation) => { store.push(event); });
   await page.addInitScript(() => {
-    const store: { directive: string; blockedURI: string }[] = [];
-    (window as unknown as { __cspViolations: typeof store }).__cspViolations = store;
-    document.addEventListener('securitypolicyviolation', event => store.push({ directive: event.effectiveDirective, blockedURI: event.blockedURI }));
+    const report = (window as unknown as { __recordViolation: (event: CspViolation) => Promise<void> }).__recordViolation;
+    document.addEventListener('securitypolicyviolation', event => {
+      void report({ directive: event.effectiveDirective, blockedURI: event.blockedURI });
+    });
   });
-  return () => page.evaluate(() => (window as unknown as { __cspViolations: { directive: string; blockedURI: string }[] }).__cspViolations.slice());
+  return async () => {
+    await page.evaluate(() => new Promise<void>(resolve => setTimeout(resolve, 0)));
+    return store.slice();
+  };
 }

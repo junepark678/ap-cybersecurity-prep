@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
@@ -62,6 +62,28 @@ export function loadRequirementRecords(dir: string): RequirementRecord[] {
       seen.set(record.id, source);
       records.push(record);
     });
+  }
+  // A decision can supply a missing measurement or supersede an earlier one.
+  const decisions = join(dir, 'decisions.md');
+  if (existsSync(decisions)) {
+    const markdown = readFileSync(decisions, 'utf8');
+    const overridden = new Set<string>();
+    const fences = /^~~~yaml requirements[ \t]*\r?\n([\s\S]*?)^~~~[ \t]*\r?$/gm;
+    for (const match of markdown.matchAll(fences)) {
+      const overrides: unknown = parse(match[1]);
+      if (!Array.isArray(overrides)) throw new Error(decisions + ': expected a list of overrides');
+      for (const raw of overrides) {
+        if (!isRecord(raw) || typeof raw.id !== 'string' || typeof raw.decision !== 'string' ||
+            !/^DEC-\d+$/.test(raw.decision)) throw new Error(decisions + ': expected id and DEC-nn decision');
+        const index = records.findIndex(record => record.id === raw.id);
+        if (index === -1) throw new Error(decisions + ': unknown requirement ' + raw.id);
+        if (overridden.has(raw.id)) throw new Error(decisions + ': duplicate override ' + raw.id);
+        overridden.add(raw.id);
+        const record = toRecord({ ...records[index].requirement, ...raw }, decisions + '#' + raw.decision, index);
+        if (record.problem) throw new Error(record.problem);
+        records[index] = record;
+      }
+    }
   }
   return records;
 }
