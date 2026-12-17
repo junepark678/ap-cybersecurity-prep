@@ -1,0 +1,50 @@
+# Our own artwork
+
+Every drawing in this folder is original to this project (#73, B0.4) and drawn from its function alone. Nothing here
+is traced or copied. There are no raster images, no embedded images, no text and no marks. `scripts/icons.mjs`
+checks every UI icon on each `pnpm gen`. Each one must start with a `<!-- Function: ... -->` line and carry a
+`viewBox`. It may use only plain vector elements, painted with `currentColor`, `none` or white. The checked icons
+become `src/assets/generated/icons.ts`, which `components/Icon` draws as inline SVG.
+
+`app-icon.svg` is the desktop application icon. It is a document with a tick, on a rounded square. It is not part of
+the UI set: it keeps its own colours, and `tauri icon` renders the platform icon files from it (ADR 0002 section 9).
+
+| File | Function |
+|---|---|
+| `app-icon.svg` | Application icon: identifies the practice app on the desktop, in the taskbar and in installers. |
+| `accessibility.svg` | Assistive Technology: opens the view aids, such as the line reader. |
+| `battery.svg` | Battery: shows device charge in a status readout. |
+| `bold.svg` | Bold: makes the selected response text bold. |
+| `bookmark.svg` | Mark for Review: toggles the review mark on a question; outline when unmarked, filled when marked. |
+| `break.svg` | Unscheduled Break: starts a break while the section clock keeps running. |
+| `check.svg` | Check: the tick inside a checked checkbox. |
+| `chevron-down.svg` | Chevron down: shows that a menu or panel opens downward or can be closed. |
+| `chevron-left.svg` | Chevron left: points to the previous item. |
+| `chevron-right.svg` | Chevron right: points to the next item. |
+| `chevron-up.svg` | Chevron up: shows that a menu or panel opens upward or can be closed. |
+| `clock.svg` | Timer: stands in for the hidden countdown digits; the clock keeps running. |
+| `close.svg` | Close: dismisses a panel, popup, menu or dialog. |
+| `copy.svg` | Copy: copies the selected response text to the clipboard. |
+| `corner-mark.svg` | Marked cell: the triangle in the lower-left corner of a question-menu cell whose question is marked. |
+| `cut.svg` | Cut: moves the selected response text to the clipboard. |
+| `eliminator.svg` | Option Eliminator: switches answer-elimination mode on and off for the question. |
+| `exit.svg` | Exit the Exam: leaves the attempt so that it can be resumed later. |
+| `flag.svg` | Flag: marks an item that needs the student's attention in a list or summary. |
+| `grip.svg` | Grip: the handle of a draggable divider between two panes. |
+| `help.svg` | Help: opens the help view. |
+| `indent.svg` | Indent: moves the current response paragraph one level in. |
+| `italic.svg` | Italic: makes the selected response text italic. |
+| `keyboard.svg` | Shortcuts: opens the list of keyboard shortcuts. |
+| `location.svg` | Current question: marks the question that is open, in the question menu and its legend. |
+| `more.svg` | More: opens the menu of further tools and options. |
+| `paste.svg` | Paste: inserts the clipboard text at the caret. |
+| `pencil.svg` | Annotate: highlights the selected text and opens a note for it. |
+| `redo.svg` | Redo: reapplies the change that was undone. |
+| `special-characters.svg` | Special characters: opens the picker of symbols to insert at the caret. |
+| `strike.svg` | Eliminate choice: crosses out one answer choice while elimination mode is on. |
+| `subscript.svg` | Subscript: lowers the selected response text. |
+| `superscript.svg` | Superscript: raises the selected response text. |
+| `unanswered.svg` | No answer: stands for a question or part that has no answer yet. |
+| `underline.svg` | Underline: underlines the selected response text or a saved highlight. |
+| `undo.svg` | Undo: reverses the last change to the response. |
+| `warning.svg` | Warning: marks a message about an action that cannot be undone. |

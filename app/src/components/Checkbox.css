@@ -1,0 +1,25 @@
+@layer components {
+  /* Own design for an open state (UI-DLG-06, UI-DLG-08): a 20 px box with a 2 px near-black edge; checked fills it
+     with the accent blue and a white tick. DEC-11's white-outlined hover and pressed fills; DEC-10's ring on the box. */
+  .Checkbox { position: relative; display: inline-flex; align-items: flex-start; gap: 12px; cursor: pointer;
+    font-family: var(--font-ui); font-size: var(--type-control); line-height: 20px; color: var(--colour-ink); }
+  .Checkbox__input { position: absolute; inset: 0 auto auto 0; width: var(--checkbox-size); height: var(--checkbox-size); margin: 0; opacity: 0; cursor: pointer; }
+  .Checkbox__box { display: inline-flex; flex: none; align-items: center; justify-content: center;
+    width: var(--checkbox-size); height: var(--checkbox-size); border: 2px solid var(--colour-ink); border-radius: 3px; background: var(--colour-page); color: var(--colour-page); }
+  .Checkbox__tick { width: 14px; height: 14px; visibility: hidden; }
+  .Checkbox--checked .Checkbox__box { background: var(--colour-accent); border-color: var(--colour-accent); }
+  .Checkbox--checked .Checkbox__tick { visibility: visible; }
+
+  .Checkbox:not(.Checkbox--disabled):hover .Checkbox__box, .Checkbox.is-hover .Checkbox__box { background: var(--colour-outline-hover); }
+  .Checkbox:not(.Checkbox--disabled):active .Checkbox__box, .Checkbox.is-pressed .Checkbox__box { background: var(--colour-outline-pressed); }
+  .Checkbox--checked:not(.Checkbox--disabled):hover .Checkbox__box, .Checkbox--checked.is-hover .Checkbox__box { background: var(--colour-accent-hover); }
+  .Checkbox--checked:not(.Checkbox--disabled):active .Checkbox__box, .Checkbox--checked.is-pressed .Checkbox__box { background: var(--colour-accent-pressed); }
+
+  .Checkbox.is-focus { outline: none; }
+  .Checkbox__input:focus-visible + .Checkbox__box, .Checkbox.is-focus .Checkbox__box {
+    outline: var(--focus-width) solid var(--colour-focus); outline-offset: 2px; }
+
+  .Checkbox--disabled { color: var(--colour-disabled-ink); cursor: default; }
+  .Checkbox--disabled .Checkbox__input { cursor: default; }
+  .Checkbox--disabled .Checkbox__box { background: var(--colour-disabled-fill); border-color: var(--colour-disabled-ink); color: var(--colour-disabled-ink); }
+}

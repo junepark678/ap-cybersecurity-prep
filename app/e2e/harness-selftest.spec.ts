@@ -34,6 +34,30 @@ test.describe('requirement helpers', () => {
     await expect(fixtures.expectBox(page.locator('#p'), 'FIXTURE-COLOR')).rejects.toThrow(/FIXTURE-COLOR.*numeric value and tolerance/);
   });
 
+  test('a px-wh record checks width and height, and a property option measures another side', async ({ page }) => {
+    await page.setContent('<div id="pill" style="width: 80.5px; height: 40px"></div><div id="flat" style="width: 80px; height: 30px"></div>');
+    await fixtures.expectBox(page.locator('#pill'), 'FIXTURE-WH');
+    await expect(fixtures.expectBox(page.locator('#flat'), 'FIXTURE-WH')).rejects.toThrow(/FIXTURE-WH.*height is 30, expected 40 ± 1/);
+    await fixtures.expectBox(page.locator('#flat'), 'FIXTURE-BOX', { property: 'height', box: box => ({ ...box, height: box.height + 70 }) });
+  });
+
+  test('hex-rgb records compare computed colours and rendered pixels per channel', async ({ page }) => {
+    await page.setContent('<style>body{margin:0}</style><div id="near" style="width:20px;height:20px;background:rgb(52, 101, 154)"></div><div id="far" style="width:20px;height:20px;background:rgb(60, 102, 153)"></div>');
+    await fixtures.expectStyle(page.locator('#near'), 'background-color', 'FIXTURE-HEX');
+    await expect(fixtures.expectStyle(page.locator('#far'), 'background-color', 'FIXTURE-HEX')).rejects.toThrow(/FIXTURE-HEX.*rgb\(60, 102, 153\), expected #336699 ± 2/);
+    await fixtures.expectPixel(page, { x: 10, y: 10 }, 'FIXTURE-HEX');
+    await expect(fixtures.expectPixel(page, { x: 10, y: 30 }, 'FIXTURE-HEX')).rejects.toThrow(/FIXTURE-HEX.*pixel at \(10, 30\)/);
+    await expect(fixtures.expectPixel(page, { x: 10, y: 10 }, 'FIXTURE-BOX')).rejects.toThrow(/needs a hex-rgb value/);
+  });
+
+  test('checkRequirement accepts requirement, decision and ruling ids and refuses unknown ones', async () => {
+    let ran = 0;
+    for (const id of ['FIXTURE-BOX', 'DEC-90', 'R90']) await fixtures.checkRequirement(id, () => { ran += 1; });
+    expect(ran).toBe(3);
+    await expect(fixtures.checkRequirement('DEC-91', () => { ran += 1; })).rejects.toThrow(/DEC-91 is not defined/);
+    expect(ran).toBe(3);
+  });
+
   test('assertions are recorded in this worker\'s coverage shard', async ({ page }) => {
     await page.setContent('<div id="box" style="width: 100px"></div>');
     await fixtures.expectBox(page.locator('#box'), 'FIXTURE-BOX');

@@ -1,0 +1,80 @@
+schema_version: 1
+id: drill-1-4-q03
+exam: drill-1-4
+number: 3
+set_id: null
+unit: '1'
+topic: '1.4'
+lo: 1.4.A
+ek:
+- 1.4.A.3
+- 1.4.A.4
+skill_category: 1
+skill: 1.A
+ai_support: output-review
+stimulus:
+  blocks:
+  - type: table
+    caption: Findings from two assistant reviews
+    columns:
+    - Case
+    - Output
+    - Confirmed source
+    rows:
+    - - '1'
+      - A false closing date
+      - A deliberately altered public page used in training
+    - - '2'
+      - A real unpublished phone number
+      - A private conversation with another user
+stem:
+- type: paragraph
+  text: Two assistants supplied these answers to strangers. Which comparison explains the different
+    harms?
+options:
+  A:
+  - type: paragraph
+    text: The first exposed a private note and the second imitated a staff member.
+  B:
+  - type: paragraph
+    text: Both exposed confidential information that users put in conversations.
+  C:
+  - type: paragraph
+    text: Both repeated incorrect statements inserted into public materials.
+  D:
+  - type: paragraph
+    text: The first spread a planted claim and the second leaked private input.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The first finding concerns a public source, and neither involves impersonation.
+  B: Case 1 traces to a public page. Case 2 traces to a user’s conversation.
+  C: The second response disclosed a genuine private detail absent from public pages.
+  D: The first falsehood came from training pages and the second detail came from a private chat.
+misconception_tags:
+- misinformation-vs-disclosure
+- input-vs-training
+explanation:
+- type: paragraph
+  text: Trace each response to its confirmed source. The planted date makes the first answer unreliable.
+    The second answer is accurate, yet it exposes information another user supplied privately. Check
+    dates against a trusted record and keep private details out of chats that may reuse them. Neither
+    report describes someone impersonating a staff member.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: false-claims-and-data-leaks
+  evidence_kind: table-row
+  direction: forward
+scenario: study-assistant-error-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

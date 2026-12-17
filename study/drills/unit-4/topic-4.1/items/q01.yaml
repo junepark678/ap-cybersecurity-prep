@@ -1,0 +1,61 @@
+schema_version: 1
+id: drill-4-1-q01
+exam: drill-4-1
+number: 1
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.B
+ek: [4.1.B.2]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Which observation points specifically to a software keylogger on a shared computer?"
+options:
+  A:
+    - type: paragraph
+      text: "A program hides its own running processes."
+  B:
+    - type: paragraph
+      text: "A program records the sequence of keys pressed."
+  C:
+    - type: paragraph
+      text: "A program locks files and displays a payment demand."
+  D:
+    - type: paragraph
+      text: "A program copies itself to nearby devices."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Concealing processes is characteristic of a rootkit."
+  B: "Recording what a person types is the defining behavior of a keylogger."
+  C: "The demand for payment to unlock files suggests ransomware."
+  D: "Independent spread between devices suggests a worm."
+misconception_tags: [rootkit-concealment, ransom-demand, worm-propagation]
+explanation:
+  - type: paragraph
+    text: >-
+      A keylogger records keystrokes, so it can capture a password while someone types it. Hiding
+      processes points to a rootkit, locking files for payment suggests ransomware, and spreading
+      independently points to a worm.
+difficulty: easy
+est_seconds: 28
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: keystroke-capture
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: typing-exposure
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

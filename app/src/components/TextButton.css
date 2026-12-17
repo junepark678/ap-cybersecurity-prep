@@ -1,0 +1,24 @@
+@layer components {
+  /* Text controls: DEC-11 "text action" states (#eeeeee and underline on hover, #e0e0e0 and underline pressed),
+     UI-QBAR-04 (14 px label, bold when marked), UI-CHOICE-09 (bold underlined Undo), UI-DLG-12 (blue link), DEC-50. */
+  .TextButton {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 6px;
+    border-radius: var(--focus-radius); color: var(--colour-ink);
+    font-family: var(--font-ui); font-size: var(--type-control); font-weight: var(--weight-regular); line-height: 20px; white-space: nowrap;
+  }
+  .TextButton__icon { width: 12px; height: 12px; }
+  .TextButton--pressed .TextButton__label { font-weight: var(--weight-bold); }
+  .TextButton--underlined { font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 3px; }
+  .TextButton--link { color: var(--colour-accent); font-weight: var(--weight-bold); }
+  .TextButton--danger { color: var(--colour-danger); font-weight: var(--weight-bold); }
+
+  .TextButton:not([aria-disabled]):hover, .TextButton.is-hover { background: var(--colour-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .TextButton:not([aria-disabled]):active, .TextButton.is-pressed { background: var(--colour-pressed); text-decoration: underline; text-underline-offset: 3px; }
+  .TextButton[aria-disabled] { color: var(--colour-disabled-ink); cursor: default; }
+}
+@layer components {
+  /* Mark for Review (UI-QBAR-04, UI-QBAR-05): a 17 x 21 px bookmark, outline at rest, filled red when marked. */
+  .TextButton .Icon--bookmark { width: var(--mark-icon-width); height: var(--mark-icon-height); }
+  .TextButton--pressed .Icon--bookmark { color: var(--colour-mark); }
+  .TextButton:has(.Icon--bookmark) { gap: var(--mark-label-gap); }
+}
