@@ -129,7 +129,7 @@ test('every export names and downloads its exact copy, even after Results', asyn
   expect((await download(page, /^Export unsaved copy 1,/, 'Robin')).snapshot).toEqual(mine);
   await page.evaluate(() => window.dispatchEvent(new Event('allow-writes')));
   await attemptRow(page, id).getByRole('button', { name: /^Results,/ }).click();
-  await button(page, text.interimHome).click();
+  await button(page, text.resultsHome).click();
   const recovered = await download(page, /^Export unsaved copy 1,/, 'Robin');
   expect(recovered.snapshot).toEqual(mine);
   expect(recovered.results.decisions).toEqual(mine.attempt!.decisions);
