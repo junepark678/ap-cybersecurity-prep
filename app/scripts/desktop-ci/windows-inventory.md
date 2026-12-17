@@ -15,6 +15,52 @@ source provision. The notice checks look for the complete upstream files
 as candidate evidence. A reviewer should decide which texts to include
 before changing the notice generator or the reviewed policy.
 
+## Retrieving the five notice candidates for independent review
+
+From `app/`, use the project's Node version and libarchive's `bsdtar`
+on Linux (`tar` on Windows and macOS). The first command prints only JSON
+metadata. The second also saves the five separate files and the same
+`provenance.json` in a fresh system temporary directory outside the checkout.
+It prints the directory path to stderr. Keep that directory private and
+remove it after review.
+
+```sh
+node scripts/desktop-ci/windows-notice-inputs.mjs
+node scripts/desktop-ci/windows-notice-inputs.mjs --extract
+```
+
+The [helper](windows-notice-inputs.mjs) uses the exact archive URLs and
+SHA-256 pins from [windows-inputs.mjs](windows-inputs.mjs). It checks the
+download before listing members with `bsdtar -tf -`, requires each path
+exactly once and reads it with `bsdtar -xOf - MEMBER` from the same bytes.
+It checks the candidate's prefix, byte count and full SHA-256 before
+writing any files. The report records upstream sources, download URLs,
+archive hashes, member paths and candidate sizes and hashes. It contains
+no notice text. Missing or changed inputs fail the entire run.
+
+| Package | Exact member | Candidate bytes |
+| --- | --- | ---: |
+| Tauri's NSIS 3.13 ZIP | `nsis-3.13/COPYING` | 15,632 |
+| nsis-tauri-utils 0.6.1 release ZIP | `LICENSE_MIT` (source copy below) | 1,110 |
+| tauri-bundler 2.11.1 crate | `tauri-bundler-2.11.1/LICENSE-MIT` | 2,159 |
+| Microsoft.Web.WebView2 1.0.3800.47 NuGet package | `LICENSE.txt` | 1,487 |
+| Same NuGet package | `NOTICE.txt` | 3,894 |
+
+The plugin's [source file at the pinned commit](https://raw.githubusercontent.com/tauri-apps/nsis-tauri-utils/0e7fc3e4bb8abef88a58c2f8a0644c75bf4334ab/LICENSE_MIT)
+is the inventory candidate. The ZIP member is 1,131 bytes with SHA-256
+`29ac80422dbee6104256b5ce1d45950511fc2a17536f230936daf4c6ac05be39`.
+The helper checks both raw hashes, then confirms that expanding the source
+file's 21 LF endings to CRLF reproduces the ZIP member exactly. It keeps
+the original source bytes. The other four candidates are unchanged archive
+members, including the CRLF in NSIS `COPYING`.
+
+On 2026-12-17 the five files totalled 24,282 bytes. Two independent
+downloads produced identical JSON (SHA-256
+`0c5fb68f4a35219dcaa8c55337e671f1211f71fe38ed9c028806ca512439cb5f`).
+The SDK files concern the static loader. The helper never requests the
+Evergreen bootstrapper or its terms. It does not accept terms, change the
+shipped notices, supply an inventory approval or settle the decisions below.
+
 ## Reproducing the observations
 
 - [Tauri CLI 2.13.1](https://static.crates.io/crates/tauri-cli/tauri-cli-2.13.1.crate)
