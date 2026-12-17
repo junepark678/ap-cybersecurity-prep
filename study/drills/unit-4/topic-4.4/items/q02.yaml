@@ -1,0 +1,81 @@
+schema_version: 1
+id: drill-4-4-q02
+exam: drill-4-4
+number: 2
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.B
+ek: [4.4.B.1, 4.4.B.3]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Local monitoring at Alderplait Gardens"
+      columns: ["Device","Importance","Local monitoring trial"]
+      rows:
+        - ["Collection server","Critical","Runs both methods together without slowing requests"]
+        - ["Label controller","Routine","Prints on time with signature matching but stalls whenever anomaly analysis runs"]
+    - type: excerpt
+      title: "Operating policy"
+      body:
+        - type: paragraph
+          text: >-
+            Every device must keep working normally with a local detector running. Critical
+            devices must detect known malware patterns and departures from normal activity.
+stem:
+  - type: paragraph
+    text: >-
+      Which combination of signature matching and anomaly analysis meets the policy on both
+      devices?
+options:
+  A:
+    - type: paragraph
+      text: "Use signatures on the server and both methods on the controller."
+  B:
+    - type: paragraph
+      text: "Use both methods on the server and signatures on the controller."
+  C:
+    - type: paragraph
+      text: "Use anomaly detection on the server and signatures on the controller."
+  D:
+    - type: paragraph
+      text: "Use both methods on the server and anomaly detection on the controller."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The controller would stall and the critical server would lack a check for unusual activity."
+  B: "Both methods run well together on the server. Signatures alone let the controller keep printing."
+  C: "Anomaly analysis alone leaves the server without matching against known malware patterns."
+  D: "Even on its own, anomaly analysis stalls the controller."
+misconception_tags: [reverse-resource-allocation, single-method-on-critical-device, resource-overcommitment]
+explanation:
+  - type: paragraph
+    text: >-
+      The critical server needs a hybrid detector. Signatures catch known patterns, while
+      anomaly analysis flags activity that differs from the baseline. The trial shows the
+      server can run both at once.
+  - type: paragraph
+    text: >-
+      On the routine controller, adding anomaly analysis would interrupt printing. Signature
+      matching alone keeps that device monitored and usable.
+difficulty: medium
+est_seconds: 56
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: critical-device-coverage
+  evidence_kind: cross-source-match
+  direction: remedy
+scenario: controller-monitoring
+artifacts: [table, excerpt]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application

@@ -1,0 +1,67 @@
+schema_version: 1
+id: drill-4-4-q01
+exam: drill-4-4
+number: 1
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.A
+ek: [4.4.A.4, 4.4.A.5]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Which observation would an analyst record as a file-based indicator of compromise during an
+      inspection of a device?
+options:
+  A:
+    - type: paragraph
+      text: "A service began running outside its scheduled hours."
+  B:
+    - type: paragraph
+      text: "A user account acquired unexpected administrative rights."
+  C:
+    - type: paragraph
+      text: "A process made an unapproved change to a device setting."
+  D:
+    - type: paragraph
+      text: "A program appeared in a folder associated with malware."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Service timing comes from activity records."
+  B: "A change in privileges concerns an account."
+  C: "A settings change is evidence about activity on the host."
+  D: "The folder is part of the executable’s path, which can link it to malware."
+misconception_tags: [service-timing, privilege-change, settings-change]
+explanation:
+  - type: paragraph
+    text: >-
+      The folder is part of the program’s file path. Finding an executable at a path linked to
+      malware gives an analyst a lead even before anyone runs it. The path alone cannot
+      establish that the program is malicious.
+  - type: paragraph
+    text: >-
+      The other clues concern what a service, account or process did. Activity records or system
+      settings would help investigate those events.
+difficulty: easy
+est_seconds: 33
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: suspicious-file-path
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: file-indicator
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: recognition

@@ -1,0 +1,81 @@
+schema_version: 1
+id: drill-4-4-q03
+exam: drill-4-4
+number: 3
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.C
+ek: [4.4.C.1, 4.4.C.3]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Pinecross Library pilot notice"
+      body:
+        - type: paragraph
+          text: >-
+            The library will replace its signature scanner only if the new detector flags both
+            confirmed threats and takes at most two seconds per scan. Checkout waits for
+            scanning to finish. Both trials used the same two threats and ten harmless files.
+    - type: table
+      caption: "Pilot results on the same device"
+      columns: ["Detector","Threats flagged","Harmless files flagged","Scan time per checkout"]
+      rows:
+        - ["Signature","1","0","1 second"]
+        - ["Hybrid","2","1","4 seconds"]
+stem:
+  - type: paragraph
+    text: >-
+      Which finding should the team report about the proposed switch to the hybrid detector?
+options:
+  A:
+    - type: paragraph
+      text: "It met both targets with a scan time of one second per checkout."
+  B:
+    - type: paragraph
+      text: "It missed the detection target because it flagged a harmless file."
+  C:
+    - type: paragraph
+      text: "It met the detection target but exceeded the checkout delay limit."
+  D:
+    - type: paragraph
+      text: "It slowed checkout without catching any additional threat."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "One second was the current scanner’s time. The hybrid scan took four seconds."
+  B: "The harmless file was a false positive. The detector still caught both threats."
+  C: "Both threats triggered alerts, but the wait exceeded the two-second allowance."
+  D: "The current scanner missed one of the two threats. The hybrid detector caught both."
+misconception_tags: [wrong-trial-time, false-alarm-as-miss, overlook-additional-detection]
+explanation:
+  - type: paragraph
+    text: >-
+      Read the threat and harmless-file columns separately. The hybrid detector caught both
+      threats and raised one false alarm. The current scanner caught only one threat. The
+      counts cannot tell you which threat it missed.
+  - type: paragraph
+    text: >-
+      The library also limits how long a patron waits for a scan. Four seconds exceeds that
+      limit, so better detection alone cannot justify the switch under this policy.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: checkout-delay-limit
+  evidence_kind: cross-source-match
+  direction: forward
+scenario: slow-checkout
+artifacts: [excerpt, table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

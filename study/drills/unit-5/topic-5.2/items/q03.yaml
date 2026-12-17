@@ -1,0 +1,78 @@
+schema_version: 1
+id: drill-5-2-q03
+exam: drill-5-2
+number: 3
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.D
+ek: [5.2.D.2, 5.2.D.3, 5.2.D.5, 5.2.D.7]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        -rw-rw---- 1 mvale stackteam 818 Mar 18 17:22 loans.csv
+        chmod ug-w loans.csv
+stem:
+  - type: paragraph
+    text: >-
+      The owner ran the command shown after checking the file. Which nine permission characters
+      should the owner record after the command succeeds?
+options:
+  A:
+    - type: paragraph
+      text: [{code: "r--r-----"}]
+  B:
+    - type: paragraph
+      text: [{code: "r--rw----"}]
+  C:
+    - type: paragraph
+      text: [{code: "rw-r-----"}]
+  D:
+    - type: paragraph
+      text: [{code: "rw-rw----"}]
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Both write bits disappear, and the read bits remain for owner and group."
+  B: "The group would still have write permission."
+  C: "The owner would still have write permission."
+  D: "This is the original mode with both write bits present."
+misconception_tags: [owner-change-alone, group-change-alone, unchanged-mode]
+explanation:
+  - type: paragraph
+    text:
+      - "Skip the first dash, which marks a regular file. Read the remaining characters in groups of three. The owner and group each start with "
+      - {code: "rw-"}
+      - " and others have "
+      - {code: "---"}
+      - "."
+  - type: paragraph
+    text:
+      - "In "
+      - {code: "ug-w"}
+      - ", the letters u and g select both owner and group. Removing write access leaves "
+      - {code: "r--"}
+      - " for each. The final triplet stays unchanged."
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: removing-two-write-grants
+  evidence_kind: command-output
+  direction: consequence
+scenario: loan-list-freeze
+artifacts: [terminal]
+verification:
+  kind: computed
+  hook: permissions.chmod-result
+bank: drill
+review_note: application

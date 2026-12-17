@@ -1,0 +1,70 @@
+schema_version: 1
+id: drill-5-4-q04
+exam: drill-5-4
+number: 4
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.A
+ek: [5.4.A.3, 5.4.A.4]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      After a private key was copied without permission, Crocusmere Theater generated a
+      replacement pair. One sender used the old public key for a new message. A second sender used
+      the new public key. The intruder obtained both messages and has just the copied private key.
+      What can the intruder recover?
+options:
+  A:
+    - type: paragraph
+      text: "Both messages because the recipient is the same"
+  B:
+    - type: paragraph
+      text: "Neither message because the theater replaced its keys"
+  C:
+    - type: paragraph
+      text: "The second message because the new pair is active"
+  D:
+    - type: paragraph
+      text: "The first message because it uses the old pair"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The two messages were encrypted under different pairs."
+  B: "Replacing keys does not change what the copied key can decrypt."
+  C: "The intruder lacks the private half of the new pair."
+  D: "The copied private key still matches the public key used by the first sender."
+misconception_tags: [recipient-as-key, retroactive-revocation, active-pair-confusion]
+explanation:
+  - type: paragraph
+    text: >-
+      The first sender used the old public key, so the copied private key still opens that
+      message. Generating a replacement pair cannot change which key a sender used. The second
+      sender used the replacement public key, whose private partner the intruder lacks.
+  - type: paragraph
+    text: >-
+      This is why replacing a compromised pair also requires getting the new public key to
+      senders. Using the same recipient name tells you little about which pair protected a
+      message.
+difficulty: medium
+est_seconds: 74
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: stale-public-key-impact
+  evidence_kind: incident-finding
+  direction: consequence
+scenario: retired-key-pair
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning
