@@ -21,6 +21,13 @@ subcommands and flags per executable (`openssl` only `enc`, `dgst`, `genrsa`, `r
 temporary directory (no leading `-`, no absolute path, no `..`, no symlink escape). A
 whole block is validated before any command in it runs.
 
+Blueprint commands (A0.6): `apcy blueprint check` enforces the rules of `docs/drafting/blueprint-rules.md` on
+`blueprints/exam-N.yaml` and across the batch, `apcy blueprint conform <exam-dir>` holds drafted items to their
+slots, and `apcy keys check <exam-dir>` enforces the answer-key rules. The rule values are in
+`tools/apcy/blueprint_constants.py` (one file, each value marked as stated, an R6 assumption, a ruling or derived);
+the rules are in `blueprint.py` and `keyrules.py`, the drafted-exam checks in `drafted.py`. All three are build-time
+tooling and never reach the exam app. Details are in `docs/contracts.md` (Blueprints).
+
 Known limitations (study guides are our own agent-written notes, so these are accepted):
 
 - A link reference definition placed between a paired `runnable` and `expected-output`

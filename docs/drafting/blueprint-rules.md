@@ -27,12 +27,12 @@ These numbers are enforced by A0.6 (#7) and consumed by A2.2 (#23). Where the co
 | Skill categories 1, 2, 3 | Nominal 20 / 20 / 20, as in the exam-format spec. Each exam's actual split stays within 15–24 per category, and the five exams use five different splits. Each exam's blueprint records its split as a form-specific difference |
 | Skill letters | Within each category no letter (A–D) falls below 15% of that category across the exam, except 3.B which needs at least 1 |
 | Skill category 4 | Not assessed; no question is tagged with it |
-| AI-support questions | 3–6 per exam whose stimulus is an AI tool's output, alert or recommendation |
+| AI-support questions | 3–6 per exam whose stimulus is an AI tool's output, alert or recommendation; a slot with no stimulus (stem-only) does not count |
 | Item sets | Exactly 5 sets of 3–4 questions sharing one stimulus (as in the exam-format spec); 15–18 questions in sets; a set's questions are consecutive; sets sit between questions 15 and 55; set positions differ between exams |
 | Stimulus mix (target ±2) | logs 13; configuration or tables 10; messages or documents 8; command or crypto output 5; figures 4 (40 stimulus-backed questions, set questions included, as in the exam-format spec); stem-only or one-sentence scenario 20 |
-| Keys | Every slot has a planned key. Exactly 15 per letter; longest run 3, at most two runs of 3; no repeating pattern of period 2–6 across 8 or more consecutive questions; a set never uses one letter for all its questions |
+| Keys | Every slot has a planned key. Exactly 15 per letter; longest run 3, at most two runs of 3; no repeating pattern of period p (2–6) spanning at least max(8, 2p) consecutive questions; a set never uses one letter for all its questions |
 | Option order | `natural-numeric` (ascending) for numeric or ordered options; `alpha` for short term lists; `free` otherwise. Key balance is reached by choosing which slot carries which letter, never by breaking natural order |
-| Difficulty | E/M/H about 15/30/15; first 8 questions E or M; each 15-question quarter has 3–5 H |
+| Difficulty | E/M/H about 15/30/15 ("about" means each count within ±2 of its target); first 8 questions E or M; each 15-question quarter has 3–5 H |
 | Timing budget | Sum of estimated seconds at most 4,400 |
 | Reading load | 5,500–7,000 words, a shared stimulus counted once; within ±8% of the five-exam mean |
 
