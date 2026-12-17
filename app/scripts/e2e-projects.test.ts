@@ -6,8 +6,8 @@ type Suite = { title: string; specs?: { title: string; tests: { projectName: str
 const root = resolve(import.meta.dirname, '..');
 
 /** `playwright test --list` needs no browser: it reports what each project would run. */
-function list(env: Record<string, string> = {}): { projects: string[]; tests: Map<string, string[]> } {
-  const result = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--list', '--reporter=json'], {
+function list(env: Record<string, string> = {}, config?: string): { projects: string[]; tests: Map<string, string[]> } {
+  const result = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--list', '--reporter=json', ...(config ? ['--config', config] : [])], {
     cwd: root, encoding: 'utf8', env: { ...process.env, ...env, APCY_E2E_OUT: resolve(root, 'node_modules', '.cache', 'e2e-list') },
   });
   if (result.status !== 0) throw new Error(`playwright --list failed: ${result.stderr}${result.stdout}`);
@@ -39,6 +39,19 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
     expect(http.length).toBeGreaterThan(8);
     expect(plain.tests.get('webkit-http')).toEqual(http);
     for (const title of plain.tests.get('chromium-file') ?? []) expect(http).toContain(title);
+  });
+
+  it('keeps the release sweep separate and registers exactly five timed sittings and both sizes on each HTTP engine', () => {
+    const sweep = list({}, 'playwright.sweep.config.ts');
+    expect(sweep.projects).toEqual(['chromium-http', 'webkit-http']);
+    for (const project of sweep.projects) {
+      const titles = [1, 2, 3, 4, 5].flatMap(slot => [
+        `form ${slot} sweep 1920x1080`, `form ${slot} sweep 1366x768`,
+        `form ${slot} timed sitting, ${[1, 3, 5].includes(slot) ? 'skip' : 'resume'}`,
+      ]);
+      expect(sweep.tests.get(project)).toEqual(titles);
+      expect(plain.tests.get(project)?.filter(title => titles.includes(title))).toEqual([]);
+    }
   });
 
   it('does not run a seeded ninth spec from file://', () => {

@@ -14,6 +14,33 @@ Only listed exams reach the catalogue, the attempt import metadata and the outpu
 
 The build reports the byte count and checks for development content, source maps and prohibited Python files. The PR job builds this tree separately from its development artifact. `pnpm exec vitest run scripts/release.test.ts` exercises the compiler and gates in temporary repositories with synthetic records. `node --test scripts/check-release-content.test.mjs` exercises the standalone content check.
 
+## Five-form browser sweep (#98)
+
+Run [App candidate sweep](../.github/workflows/app-sweep.yml) manually or apply `qualify:sweep` to a PR. A new commit on a labelled PR also reruns it. The release owner supplies the current tracker (#1) candidate set in the repository variable `APCY_SWEEP_CANDIDATES`, a JSON object mapping each of `exam-1` through `exam-5` to its distinct 64-character lowercase `exam_hash`. Copy these independently from the tracker. Do not derive them from the build being tested. The workflow has read-only access and never changes candidates, clearance or issues.
+
+Both the variable and the complete release manifest are required. The job reproduces any required PDF inventories, builds with `pnpm build:release`, then independently recompiles through #96 and compares the five hashes, Home catalogue, question and answer scripts and figure bytes. The current empty manifest blocks the job. Once those prerequisites are met, reproduce it from `app/` with the same environment variable and any required inventories in place.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm gen
+node e2e/sweep/setup.ts
+pnpm build:release
+export APCY_E2E_OUT="$(mktemp -d)"
+pnpm exec playwright test --config playwright.sweep.config.ts --workers=2
+node e2e/sweep/report.ts
+node e2e/write-coverage.mjs
+```
+
+For a **local development rehearsal only**, use `pnpm build` and a fresh output directory. Run the same Playwright command with `APCY_SWEEP_DEVELOPMENT=fx-full` and the two report commands. This repeats one synthetic fixture in five numbered slots, labels the reports as development evidence and is refused in CI. It needs no candidate hashes or edits to the release manifest. The ordinary fixture suite runs the negative controls in `e2e/sweep-harness.spec.ts`.
+
+Both HTTP projects use the existing loopback-only network guard and fresh contexts. Each visits all 60 questions, each individual source tab, and each prompt including subparts at 1920×1080 and 1366×768. The checks compare visible A–D labels, positions and content runs with the package. DEC-32 allows a tall choice stack to scroll, so in that case each choice must come fully into view without overlap. DEC-41 permits horizontal scrolling inside wide tables. The checks cover blocks across the pane's entire vertical scroll range. A PNG records the viewport at each stop. Playwright 1.66 briefly injects a stylesheet during WebKit screenshots. The row records at most one matching CSP diagnostic during capture as `screenshotCsp`. Other errors fail the run.
+
+Five additional tests per engine start on Home with Practice mode off. They answer all 60 questions, rotating A–D from A on exam 1, B on exam 2, C on exam 3, D on exam 4 and A on exam 5. Playwright advances the browser clock to each deadline. Exams 1, 3 and 5 skip at 10:00. Exams 2 and 4 wait for 0:00 and press Resume Testing Now. Each sitting types in all five editors, checks the finished record and both timeouts, then opens Results and compares the displayed MCQ total with a direct count against the compiled key.
+
+The `app-sweep-<commit>` artifact contains `sweep/form-1.md` through `sweep/form-5.md` with relative PNG links, `sweep/report.json`, Playwright results, coverage and failure traces. Run both report commands even after a failed browser run. The report fails on missing, duplicate, stale or unexpected rows, missing or wrong-size captures, score or break mismatches and incomplete test runs. Record the commit, candidate hashes, `app`, `app-e2e` and sweep run links, counts and affected screenshot paths on the tracker. Link each failure to an issue before qualification. Route content findings to the authors through the council's changed-item rule and renderer findings to B1.2 (#77). After a fix, rerun the full matrix and link both runs.
+
+**Native smoke remains a separate requirement.** #132 must launch the production bundles built from the exact commit in `sweep/plan.json` and verify the five listed exams against that catalogue. Attach the platform run links and bundle identities alongside the browser evidence for #99, following [ADR 0002 §7](../docs/decisions/0002-tauri-desktop-shell.md#7-testing). Playwright WebKit supplies browser evidence only.
+
 ## Tokens, fonts, icons and primitives (#73)
 
 - `src/styles/tokens.ts` lists every colour, type role, size and spacing token, each with the requirement, decision or ruling it comes from. `pnpm gen` writes `src/styles/tokens.css` from it. `src/styles/tokens.test.ts` checks every id against `specs/ui` and every measured value against its tolerance.
