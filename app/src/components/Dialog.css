@@ -1,0 +1,30 @@
+@layer components {
+  /* UI-DLG-05: behind a dialog, white reads #323232 (an 80.4% black scrim). UI-DIR-02: the directions dim, 30%. */
+  .Scrim { position: fixed; inset: 0; z-index: 40; }
+  .Scrim--contained { position: absolute; z-index: 0; }
+  .Scrim--dialog { background: var(--scrim-dialog); }
+  .Scrim--panel { background: var(--scrim-panel); }
+
+  html:has(.Dialog:not(.Dialog--inline)) { overflow: hidden; }
+  .Dialog { position: fixed; inset: 0; z-index: 40; }
+  /* Inside a dialog the scrim fills the dialog's own layer, under the panel. */
+  .Dialog > .Scrim { position: absolute; z-index: 0; }
+  .Dialog--inline { position: relative; inset: auto; z-index: auto; display: flex; justify-content: center; padding: 32px 16px; }
+  /* UI-DLG-02, UI-DLG-03, UI-DLG-04, UI-DLG-11: 900 x 251 px, centred, its top 38% down the window. */
+  .Dialog__panel { position: absolute; top: var(--dialog-top); left: 50%; z-index: 1; transform: translateX(-50%);
+    display: flex; flex-direction: column; width: min(var(--dialog-width), calc(100vw - 2 * var(--column-gutter)));
+    min-height: var(--dialog-min-height); max-height: calc(100vh - var(--dialog-top) - 16px); overflow: auto;
+    padding: 20px 28px 24px; border-radius: var(--radius-popup); background: var(--colour-page); box-shadow: var(--shadow-dialog); color: var(--colour-ink); }
+  .Dialog:not(.Dialog--inline) {
+    --dialog-top: clamp(8px, calc(100vh - var(--dialog-min-height) - 16px), 38vh);
+    --dialog-min-height: min(251px, calc(100vh - 24px));
+  }
+  .Dialog--inline .Dialog__panel { position: relative; top: auto; left: auto; transform: none; width: min(var(--dialog-width), 100%); max-height: none; }
+  .Dialog__panel:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+  .Dialog__titleRow { display: flex; align-items: center; gap: 10px; }
+  .Dialog__icon { width: 22px; height: 22px; color: var(--colour-timer-warning); }
+  .Dialog__title { flex: 1; margin: 0; font-family: var(--font-ui); font-size: var(--type-popup-title); font-weight: var(--weight-bold); line-height: 28px; }
+  .Dialog__body { flex: 1; padding: 14px 0 20px; font-family: var(--font-ui); font-size: var(--type-control); line-height: 22px; }
+  .Dialog__body > p { margin: 0 0 12px; }
+  .Dialog__actions { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+}

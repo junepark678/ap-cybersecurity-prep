@@ -1,0 +1,6 @@
+<!-- Function: Assistive Technology: opens the view aids, such as the line reader. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+  <circle cx="12" cy="12" r="9.25"/>
+  <circle cx="12" cy="7.4" r="1.35" fill="currentColor" stroke="none"/>
+  <path d="M7.5 10.1l4.5.9 4.5-.9M12 11v3.4l-2.6 3.9M12 14.4l2.6 3.9"/>
+</svg>

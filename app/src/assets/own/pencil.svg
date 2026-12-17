@@ -1,0 +1,6 @@
+<!-- Function: Annotate: highlights the selected text and opens a note for it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+  <path class="Icon__fill" d="M15.25 3.25l5.5 5.5L10.5 19H5v-5.5Z"/>
+  <path d="M12.75 5.75l5.5 5.5"/>
+  <path d="M3 21.25h9.5"/>
+</svg>

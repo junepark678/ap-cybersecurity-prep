@@ -1,0 +1,45 @@
+@layer components {
+  /* Pill buttons: UI-FOOT-03, UI-FOOT-04, UI-FOOT-06, UI-HEAD-06, UI-NAV-10, UI-DIR-04, UI-ANN-09, UI-UBK-08, DEC-26.
+     The fill, outline and label of each variant at rest, then DEC-11's hover and pressed states and the disabled look. */
+  .Pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: var(--pill-nav-height); min-width: var(--pill-nav-width); padding: 0 16px;
+    border: 1px solid transparent; border-radius: var(--radius-pill);
+    font-family: var(--font-ui); font-size: var(--type-pill); font-weight: var(--weight-bold); line-height: 1; white-space: nowrap;
+    user-select: none;
+  }
+  .Pill .Icon { width: 14px; height: 14px; }
+  .Pill__label { display: block; }
+
+  .Pill--nav { height: var(--pill-nav-height); min-width: var(--pill-nav-width); }
+  .Pill--question { height: var(--pill-question-height); min-width: var(--pill-question-width); padding: 0 10px; border-radius: var(--radius-question-pill); }
+  .Pill--hide { height: var(--pill-hide-height); min-width: var(--pill-hide-width); padding: 0 10px; font-size: var(--type-pill-small); }
+  .Pill--hide .Icon { width: 11px; height: 11px; }
+  .Pill--review { height: var(--pill-review-height); min-width: var(--pill-review-width); font-size: var(--type-pill-medium); }
+  .Pill--close { height: var(--pill-close-height); min-width: var(--pill-close-width); font-size: var(--type-pill-medium); }
+  .Pill--save { height: var(--pill-save-height); min-width: var(--pill-save-width); }
+  .Pill--resume, .Pill--break { height: var(--pill-resume-height); min-width: var(--pill-resume-width); padding: 0 14px; }
+
+  .Pill--primary { background: var(--colour-accent); color: var(--colour-page); }
+  .Pill--secondary { background: var(--colour-page); border-color: var(--colour-ink); color: var(--colour-ink); }
+  .Pill--outlined { background: var(--colour-page); border-color: var(--colour-accent); color: var(--colour-accent); }
+  .Pill--dark { background: var(--colour-ink); color: var(--colour-page); }
+  .Pill--attention { background: var(--colour-attention); color: var(--colour-ink); }
+  .Pill--on-dark { background: transparent; border-color: var(--colour-page); color: var(--colour-page); }
+
+  /* Pressed takes precedence over hover (DEC-11). */
+  .Pill--primary:not([aria-disabled]):hover, .Pill--primary.is-hover { background: var(--colour-accent-hover); }
+  .Pill--primary:not([aria-disabled]):active, .Pill--primary.is-pressed { background: var(--colour-accent-pressed); }
+  .Pill--secondary:not([aria-disabled]):hover, .Pill--secondary.is-hover,
+  .Pill--outlined:not([aria-disabled]):hover, .Pill--outlined.is-hover { background: var(--colour-outline-hover); }
+  .Pill--secondary:not([aria-disabled]):active, .Pill--secondary.is-pressed,
+  .Pill--outlined:not([aria-disabled]):active, .Pill--outlined.is-pressed { background: var(--colour-outline-pressed); }
+  .Pill--dark:not([aria-disabled]):hover, .Pill--dark.is-hover { background: var(--colour-dark-hover); }
+  .Pill--dark:not([aria-disabled]):active, .Pill--dark.is-pressed { background: var(--colour-dark-pressed); }
+  .Pill--attention:not([aria-disabled]):hover, .Pill--attention.is-hover { background: var(--colour-attention-hover); }
+  .Pill--attention:not([aria-disabled]):active, .Pill--attention.is-pressed { background: var(--colour-attention-pressed); }
+  .Pill--on-dark:not([aria-disabled]):hover, .Pill--on-dark.is-hover { background: var(--tint-light-hover); }
+  .Pill--on-dark:not([aria-disabled]):active, .Pill--on-dark.is-pressed { background: var(--tint-light-pressed); }
+
+  .Pill[aria-disabled] { background: var(--colour-disabled-fill); border-color: var(--colour-disabled-fill); color: var(--colour-disabled-ink); cursor: default; }
+}
