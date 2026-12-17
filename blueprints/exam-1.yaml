@@ -362,7 +362,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: infer, concept: local-radio-interference, evidence_kind: log-line, direction: forward}
+    fingerprint: {task_shape: infer, concept: geographic-limits-of-radio-interference-evidence, evidence_kind: log-line, direction: forward}
     calibration_anchor: none
     cluster: A3.11
   - number: 25  # recognition
@@ -890,7 +890,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: B
-    fingerprint: {task_shape: infer, concept: rapid-multi-account-attempts, evidence_kind: log-line, direction: forward}
+    fingerprint: {task_shape: infer, concept: account-group-scope-of-rapid-attempt-alert, evidence_kind: log-line, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 60  # application
