@@ -4,6 +4,9 @@ from pathlib import Path
 
 from apcy import validate, verify
 from apcy.blueprint_cli import conform_command, keys_command
+from apcy.blueprint_constants import QUESTIONS
+from apcy.pdf.documents import page_breaks
+from apcy.yamlio import LoadError
 
 
 def draft_gate() -> int:
@@ -17,13 +20,20 @@ def draft_gate() -> int:
             p for p in root.rglob("*") if p.suffix.lower() in {".yaml", ".yml"} and p.is_file()
         ]
         for path in sorted(records):
+            if path == root / "layout.yaml":
+                try:
+                    page_breaks(path, QUESTIONS)
+                except (LoadError, ValueError) as error:
+                    print(error)
+                    failed = True
+                continue
             if path in (root / "manifest.yaml", root / "frq.yaml"):
                 continue
             if path.parent in (root / "items", root / "stimuli") and path.suffix == ".yaml":
                 continue
             print(
                 f"{path}: unexpected draft record path; use manifest.yaml, frq.yaml, "
-                "items/*.yaml or stimuli/*.yaml"
+                "layout.yaml, items/*.yaml or stimuli/*.yaml"
             )
             failed = True
         if not records and not (root / "package.json").exists():
