@@ -80,18 +80,21 @@ def _artifacts(value: Any) -> Iterator[bytes]:
 
 def _inline_texts(value: Any) -> Iterator[str]:
     """Find inline arrays even inside a compiled question, rubric or table cell."""
-    if isinstance(value, dict):
-        for child in value.values():
+    if isinstance(value, list):
+        for child in value:
             yield from _inline_texts(child)
-    elif isinstance(value, list):
-        if len(value) > 1 and all(
-            isinstance(run, str) or (isinstance(run, dict) and run.keys() in ({"em"}, {"code"}))
-            for run in value
-        ):
-            yield inline(value)
-        else:
-            for child in value:
-                yield from _inline_texts(child)
+    elif isinstance(value, dict):
+        for name, child in value.items():
+            if isinstance(child, list):
+                if name in ("text", "caption"):
+                    yield inline(child)
+                elif name in ("items", "columns", "earn_examples", "no_earn_examples"):
+                    yield from (inline(cell) for cell in child if isinstance(cell, list))
+                elif name == "rows" and value.get("type") == "table":
+                    for row in child:
+                        if isinstance(row, list):
+                            yield from (inline(cell) for cell in row if isinstance(cell, list))
+            yield from _inline_texts(child)
 
 
 def check_isolation(topics: Topics, errors: list[str]) -> None:

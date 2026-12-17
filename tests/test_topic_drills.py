@@ -454,3 +454,42 @@ def test_isolation_detects_formatted_markers_in_exam_and_compiled_package(bank, 
     check_isolation(validated(), errors)
     for path in [item, package]:
         assert any(str(path) in error and "drill-1-1-q02" in error for error in errors)
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        {"type": "list", "items": ["See drill-1-", "1-q02"]},
+        {"type": "table", "columns": ["See drill-1-", "1-q02"], "rows": [["one", "two"]]},
+        {"type": "table", "columns": ["one", "two"], "rows": [["See drill-1-", "1-q02"]]},
+    ],
+)
+def test_isolation_does_not_join_separate_segments(bank, block):
+    import json
+
+    item = Path("exams/exam-1/items/q01.yaml")
+    package = Path("build/exam-1/package.json")
+    item.parent.mkdir(parents=True)
+    package.parent.mkdir(parents=True)
+    item.write_text(yaml.safe_dump({"stem": [block]}))
+    package.write_text(json.dumps({"section1": {"questions": [{"stem": [block]}]}}))
+    errors = []
+    check_isolation(validated(), errors)
+    assert not errors
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        {"type": "paragraph", "text": ["See drill-1-", "1-q02"]},
+        {"type": "list", "items": [["See drill-1-", "1-q02"]]},
+        {"type": "table", "columns": ["one"], "rows": [[["See drill-1-", "1-q02"]]]},
+    ],
+)
+def test_isolation_joins_adjacent_plain_runs_in_one_segment(bank, block):
+    path = Path("exams/exam-1/items/q01.yaml")
+    path.parent.mkdir(parents=True)
+    path.write_text(yaml.safe_dump({"stem": [block]}))
+    errors = []
+    check_isolation(validated(), errors)
+    assert any("drill-1-1-q02" in error for error in errors)
