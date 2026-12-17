@@ -4,13 +4,13 @@ id: fx-full-q30
 exam: fx-full
 number: 30
 set_id: fx-full-s03
-unit: U5
+unit: '5'
 topic: '5.3'
-lo: 5.3.1
+lo: 5.3.A
 ek:
-- 5.3.1.2
-skill_category: SC3
-skill: SC3.2
+- 5.3.A.2
+skill_category: 3
+skill: 3.B
 ai_support: none
 stimulus:
   ref: fx-full-s03

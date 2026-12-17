@@ -84,6 +84,12 @@
       "error_field": "(file)"
     },
     {
+      "file": "invalid/duplicate-key-nested.json",
+      "schema": "exam-package",
+      "valid": false,
+      "error_field": "(file)"
+    },
+    {
       "file": "invalid/questions-only-leak-key.json",
       "schema": "exam-package-questions",
       "valid": false,
@@ -130,6 +136,26 @@
       "schema": "exam-package-questions",
       "valid": false,
       "error_field": "(whole file)"
+    },
+    {
+      "file": "valid/with-figure.json",
+      "schema": "exam-package",
+      "valid": true,
+      "check_files": true
+    },
+    {
+      "file": "invalid/missing-figure.json",
+      "schema": "exam-package",
+      "valid": false,
+      "check_files": true,
+      "error_field": "section1.questions[0].stimulus.blocks[0].src"
+    },
+    {
+      "file": "invalid/smp-stale",
+      "schema": "exam",
+      "valid": false,
+      "error_file": "package.json",
+      "error_field": "(file)"
     }
   ]
 }

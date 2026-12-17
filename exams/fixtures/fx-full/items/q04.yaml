@@ -4,13 +4,13 @@ id: fx-full-q04
 exam: fx-full
 number: 4
 set_id: null
-unit: U3
+unit: '3'
 topic: '3.4'
-lo: 3.4.1
+lo: 3.4.A
 ek:
-- 3.4.1.1
-skill_category: SC2
-skill: SC2.2
+- 3.4.A.1
+skill_category: 2
+skill: 2.B
 ai_support: none
 stimulus: null
 stem:

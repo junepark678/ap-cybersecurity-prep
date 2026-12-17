@@ -35,8 +35,9 @@ def test_repository_index_state_passes() -> None:
     assert framework_main(["check"]) == 0
 
 
-def test_fixture_index_passes(tmp_path: Path) -> None:
-    build_index(tmp_path)
+@pytest.mark.parametrize("style", ["long", "short"])
+def test_fixture_index_passes(tmp_path: Path, style: str) -> None:
+    build_index(tmp_path, style)
     assert check_framework(tmp_path) == ([], [])
 
 
@@ -46,46 +47,113 @@ def _edit(path: Path, change) -> None:
     path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
 
 
+def _first_lo(data: dict, topic: int = 0, lo: int = 0) -> dict:
+    return data["topics"][topic]["learning_objectives"][lo]
+
+
 def test_seeded_duplicate_id_fails(tmp_path: Path) -> None:
     build_index(tmp_path)
     _edit(
         tmp_path / "unit-2.yaml",
-        lambda d: d["unit"]["topics"][0]["los"][0]["eks"][1].update(id="2.1.1.1"),
+        lambda d: _first_lo(d)["essential_knowledge"][1].update(id="2.1.A.1"),
     )
     errors, _ = check_framework(tmp_path)
-    assert any("duplicate id 2.1.1.1" in e for e in errors), errors
+    assert any("duplicate id 2.1.A.1" in e for e in errors), errors
 
 
 def test_seeded_missing_ek_fails(tmp_path: Path) -> None:
     build_index(tmp_path)
-    _edit(tmp_path / "unit-3.yaml", lambda d: d["unit"]["topics"][4]["los"][-1]["eks"].pop())
+    _edit(tmp_path / "unit-3.yaml", lambda d: _first_lo(d, 4, -1)["essential_knowledge"].pop())
     errors, _ = check_framework(tmp_path)
-    assert any("unit U3 has 67 eks, expected 68" in e for e in errors), errors
+    assert any("unit 3 has 67 eks, expected 68" in e for e in errors), errors
     assert any("index has 334 eks, expected 335" in e for e in errors), errors
 
 
 def test_seeded_gap_in_ek_numbers_fails(tmp_path: Path) -> None:
     build_index(tmp_path)
-    _edit(tmp_path / "unit-1.yaml", lambda d: d["unit"]["topics"][0]["los"][0]["eks"].pop(0))
+    _edit(tmp_path / "unit-1.yaml", lambda d: _first_lo(d)["essential_knowledge"].pop(0))
     errors, _ = check_framework(tmp_path)
-    assert any("gap-free" in e for e in errors), errors
+    assert any("ek numbering is not gap-free" in e for e in errors), errors
+
+
+def test_seeded_gap_in_lo_letters_fails(tmp_path: Path) -> None:
+    build_index(tmp_path)
+
+    def skip_b(data: dict) -> None:
+        _first_lo(data, 0, 1)["id"] = "1.1.C"
+        for ek in _first_lo(data, 0, 1)["essential_knowledge"]:
+            ek["id"] = ek["id"].replace("1.1.B", "1.1.C")
+        _first_lo(data, 0, 2)["id"] = "1.1.D"
+        for ek in _first_lo(data, 0, 2)["essential_knowledge"]:
+            ek["id"] = ek["id"].replace("1.1.C", "1.1.D")
+
+    _edit(tmp_path / "unit-1.yaml", skip_b)
+    errors, _ = check_framework(tmp_path)
+    assert any("lo letter numbering is not gap-free" in e for e in errors), errors
+
+
+def test_seeded_gap_in_topic_numbers_fails(tmp_path: Path) -> None:
+    build_index(tmp_path)
+    _edit(tmp_path / "unit-2.yaml", lambda d: d["topics"][1].update(id="2.3"))
+    errors, _ = check_framework(tmp_path)
+    assert any("topic numbering is not gap-free" in e for e in errors), errors
 
 
 def test_seeded_wrong_per_unit_count_fails(tmp_path: Path) -> None:
     build_index(tmp_path)
-    _edit(tmp_path / "unit-4.yaml", lambda d: d["unit"]["topics"][3]["los"].pop())
+    _edit(tmp_path / "unit-4.yaml", lambda d: d["topics"][3]["learning_objectives"].pop())
     errors, _ = check_framework(tmp_path)
-    assert any("unit U4 has 15 los, expected 16" in e for e in errors), errors
+    assert any("unit 4 has 15 los, expected 16" in e for e in errors), errors
 
 
 def test_ek_under_wrong_lo_fails(tmp_path: Path) -> None:
     build_index(tmp_path)
     _edit(
         tmp_path / "unit-5.yaml",
-        lambda d: d["unit"]["topics"][0]["los"][0]["eks"][0].update(id="5.2.1.1"),
+        lambda d: _first_lo(d)["essential_knowledge"][0].update(id="5.2.A.1"),
     )
     errors, _ = check_framework(tmp_path)
-    assert any("not under lo 5.1.1" in e for e in errors), errors
+    assert any("not under lo 5.1.A" in e for e in errors), errors
+
+
+def test_old_style_ids_are_rejected(tmp_path: Path) -> None:
+    build_index(tmp_path)
+    _edit(tmp_path / "unit-1.yaml", lambda d: d["unit"].update(id="U1"))
+    errors, _ = check_framework(tmp_path)
+    assert any("unit id is 'U1', expected '1'" in e for e in errors), errors
+    assert any("does not match the unit pattern" in e for e in errors), errors
+    _edit(tmp_path / "unit-1.yaml", lambda d: _first_lo(d).update(id="1.1.1"))
+    errors, _ = check_framework(tmp_path)
+    assert any("lo id '1.1.1' does not match the lo pattern" in e for e in errors), errors
+
+
+def test_wrong_unit_number_fails(tmp_path: Path) -> None:
+    build_index(tmp_path)
+    _edit(tmp_path / "unit-3.yaml", lambda d: d["unit"].update(id="4"))
+    errors, _ = check_framework(tmp_path)
+    assert any("unit id is '4', expected '3'" in e for e in errors), errors
+
+
+def test_unit_id_at_top_level_is_read(tmp_path: Path) -> None:
+    build_index(tmp_path)
+
+    def flatten(data: dict) -> None:
+        data["id"] = data.pop("unit")["id"]
+
+    for number in range(1, 6):
+        _edit(tmp_path / f"unit-{number}.yaml", flatten)
+    assert check_framework(tmp_path) == ([], [])
+
+
+def test_topics_under_unit_are_read(tmp_path: Path) -> None:
+    build_index(tmp_path)
+
+    def nest(data: dict) -> None:
+        data["unit"]["topics"] = data.pop("topics")
+
+    for number in range(1, 6):
+        _edit(tmp_path / f"unit-{number}.yaml", nest)
+    assert check_framework(tmp_path) == ([], [])
 
 
 def test_wrong_skill_count_fails(tmp_path: Path) -> None:
@@ -95,13 +163,31 @@ def test_wrong_skill_count_fails(tmp_path: Path) -> None:
     assert any("15 skills, expected 16" in e for e in errors), errors
 
 
-def test_partial_index_checks_present_units_only(tmp_path: Path) -> None:
+def test_old_style_skill_ids_are_rejected(tmp_path: Path) -> None:
     build_index(tmp_path)
+    _edit(tmp_path / "skills.yaml", lambda d: d["skills"][0].update(id="SC1.1"))
+    errors, _ = check_framework(tmp_path)
+    assert any("does not match the skill pattern" in e for e in errors), errors
+
+
+@pytest.mark.parametrize("style", ["long", "short"])
+def test_partial_index_checks_present_units_only(tmp_path: Path, style: str) -> None:
+    build_index(tmp_path, style)
     for number in (4, 5):
         (tmp_path / f"unit-{number}.yaml").unlink()
     errors, notices = check_framework(tmp_path)
     assert errors == []
     assert any("totals not checked" in n for n in notices)
+    assert any("unit 4 not checked" in n for n in notices)
+
+
+def test_partial_index_still_checks_the_units_it_has(tmp_path: Path) -> None:
+    build_index(tmp_path)
+    for number in (3, 4, 5):
+        (tmp_path / f"unit-{number}.yaml").unlink()
+    _edit(tmp_path / "unit-2.yaml", lambda d: d["topics"].pop())
+    errors, _ = check_framework(tmp_path)
+    assert any("unit 2 has 3 topics, expected 4" in e for e in errors), errors
 
 
 # -- strict loading -----------------------------------------------------------

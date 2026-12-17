@@ -1,13 +1,21 @@
 """`apcy framework check`: structural counts and id rules for the clean framework index.
 
-Expected files under specs/framework/ (written by milestone A1):
+Files under specs/framework/ (written by milestone A1), one per unit and one for skills:
 
-* ``unit-1.yaml`` .. ``unit-5.yaml``: a mapping with ``id`` (``U1``..``U5``) and ``topics``; each
-  topic has ``id`` and ``los``; each LO has ``id`` and ``eks``; each EK has ``id``. The same
-  mapping may sit under a top-level ``unit:`` key. Other keys are ignored here.
-* ``skills.yaml``: a mapping with ``skills``, a list of mappings with ``id``.
+* ``unit-1.yaml`` .. ``unit-5.yaml``: ``unit`` is a mapping whose ``id`` is the unit number
+  (``1``..``5``; a bare number is accepted too), and ``topics`` sits at the top level of the file.
+  ``id`` and ``topics`` together at the top level, or both under ``unit:``, are read as well.
+  Each topic has ``id`` and ``learning_objectives``; each learning objective has ``id`` and
+  ``essential_knowledge``; each essential-knowledge entry has ``id``. ``los`` and ``eks`` are read
+  as aliases of ``learning_objectives`` and ``essential_knowledge``. Other keys are ignored here.
+* ``skills.yaml``: a mapping with ``skills``, a list of mappings with ``id`` (``1.A`` ...).
 
-Files that are absent are skipped with a notice, so the check can be registered before A1 lands.
+Ids are CED-style: topic ``1.1``, learning objective ``1.1.A``, essential knowledge ``1.1.A.1``.
+Topic numbers run 1.. in a unit, learning-objective letters run A.. in a topic and essential-
+knowledge numbers run 1.. in a learning objective, with no gaps.
+
+Units may be staged: files that are absent are skipped with a notice, and the totals are only
+asserted once all five units are present.
 """
 
 from __future__ import annotations
@@ -40,6 +48,37 @@ def _entries(value: Any) -> list[dict[str, Any]]:
     return [entry for entry in value if isinstance(entry, dict)] if isinstance(value, list) else []
 
 
+def _children(parent: dict[str, Any], *names: str) -> list[dict[str, Any]]:
+    """The entries under the first of `names` that the parent has."""
+    for name in names:
+        if name in parent:
+            return _entries(parent[name])
+    return []
+
+
+def _text(identifier: Any) -> str | None:
+    """An id as text; a bare unit number such as 4 counts as '4'."""
+    if isinstance(identifier, bool):
+        return None
+    if isinstance(identifier, int):
+        return str(identifier)
+    return identifier if isinstance(identifier, str) else None
+
+
+def _last(identifier: str) -> str:
+    return identifier.rsplit(".", 1)[-1]
+
+
+def _parent(identifier: str) -> str:
+    return identifier.rsplit(".", 1)[0]
+
+
+def _sequence_errors(where: str, noun: str, got: list[str], wanted: list[str]) -> list[str]:
+    if got == wanted:
+        return []
+    return [f"{where}: {noun} numbering is not gap-free from the start: {got}, expected {wanted}"]
+
+
 def check_framework(root: Path) -> tuple[list[str], list[str]]:
     """Return (errors, notices) for the index under `root`."""
     errors: list[str] = []
@@ -48,13 +87,15 @@ def check_framework(root: Path) -> tuple[list[str], list[str]]:
     seen: dict[str, str] = {}
 
     def claim(identifier: Any, where: str, kind: str) -> bool:
-        if not isinstance(identifier, str) or not patterns[kind].fullmatch(identifier):
+        text = _text(identifier)
+        if text is None or not patterns[kind].fullmatch(text):
             errors.append(f"{where}: {kind} id {identifier!r} does not match the {kind} pattern")
             return False
-        if identifier in seen:
-            errors.append(f"{where}: duplicate id {identifier} (first used in {seen[identifier]})")
+        key = f"{kind}:{text}"
+        if key in seen:
+            errors.append(f"{where}: duplicate id {text} (first used in {seen[key]})")
             return False
-        seen[identifier] = where
+        seen[key] = where
         return True
 
     present: dict[int, dict[str, int]] = {}
@@ -68,45 +109,54 @@ def check_framework(root: Path) -> tuple[list[str], list[str]]:
         except LoadError as error:
             errors.append(str(error))
             continue
-        unit = _mapping(_mapping(data).get("unit", data))
+        top = _mapping(data)
+        unit = _mapping(top.get("unit")) if isinstance(top.get("unit"), dict) else top
+        unit_id = _text(unit.get("id"))
         label = str(path)
-        if unit.get("id") != f"U{number}":
-            errors.append(f"{label}: unit id is {unit.get('id')!r}, expected 'U{number}'")
+        if unit_id != str(number):
+            errors.append(f"{label}: unit id is {unit.get('id')!r}, expected '{number}'")
         claim(unit.get("id"), label, "unit")
+        topics = _children(top, "topics") or _children(unit, "topics")
         counts = {"topics": 0, "los": 0, "eks": 0}
-        for topic in _entries(unit.get("topics")):
+        topic_ids: list[str] = []
+        for topic in topics:
             counts["topics"] += 1
-            topic_id = topic.get("id")
+            topic_id = _text(topic.get("id"))
             where = f"{label}: topic {topic_id}"
-            claim(topic_id, where, "topic")
-            if isinstance(topic_id, str) and not topic_id.startswith(f"{number}."):
-                errors.append(f"{where}: topic is not in unit U{number}")
-            lo_numbers = []
-            for lo in _entries(topic.get("los")):
+            claim(topic.get("id"), where, "topic")
+            if topic_id is not None:
+                topic_ids.append(_last(topic_id))
+                if _parent(topic_id) != str(number):
+                    errors.append(f"{where}: topic is not in unit {number}")
+            lo_ids: list[str] = []
+            for lo in _children(topic, "learning_objectives", "los"):
                 counts["los"] += 1
-                lo_id = lo.get("id")
+                lo_id = _text(lo.get("id"))
                 where_lo = f"{label}: lo {lo_id}"
-                claim(lo_id, where_lo, "lo")
-                if isinstance(lo_id, str) and isinstance(topic_id, str):
-                    if not lo_id.startswith(topic_id + "."):
+                claim(lo.get("id"), where_lo, "lo")
+                if lo_id is not None:
+                    lo_ids.append(_last(lo_id))
+                    if topic_id is not None and _parent(lo_id) != topic_id:
                         errors.append(f"{where_lo}: lo is not under topic {topic_id}")
-                    elif lo_id.removeprefix(topic_id + ".").isdigit():
-                        lo_numbers.append(int(lo_id.removeprefix(topic_id + ".")))
-                ek_numbers = []
-                for ek in _entries(lo.get("eks")):
+                ek_ids: list[str] = []
+                for ek in _children(lo, "essential_knowledge", "eks"):
                     counts["eks"] += 1
-                    ek_id = ek.get("id")
+                    ek_id = _text(ek.get("id"))
                     where_ek = f"{label}: ek {ek_id}"
-                    claim(ek_id, where_ek, "ek")
-                    if isinstance(ek_id, str) and isinstance(lo_id, str):
-                        if not ek_id.startswith(lo_id + "."):
+                    claim(ek.get("id"), where_ek, "ek")
+                    if ek_id is not None:
+                        ek_ids.append(_last(ek_id))
+                        if lo_id is not None and _parent(ek_id) != lo_id:
                             errors.append(f"{where_ek}: ek is not under lo {lo_id}")
-                        elif ek_id.removeprefix(lo_id + ".").isdigit():
-                            ek_numbers.append(int(ek_id.removeprefix(lo_id + ".")))
-                if ek_numbers != list(range(1, len(ek_numbers) + 1)):
-                    errors.append(f"{where_lo}: ek numbering is not gap-free from 1: {ek_numbers}")
-            if lo_numbers != list(range(1, len(lo_numbers) + 1)):
-                errors.append(f"{where}: lo numbering is not gap-free from 1: {lo_numbers}")
+                errors += _sequence_errors(
+                    where_lo, "ek", ek_ids, [str(n) for n in range(1, len(ek_ids) + 1)]
+                )
+            errors += _sequence_errors(
+                where, "lo letter", lo_ids, [chr(ord("A") + n) for n in range(len(lo_ids))]
+            )
+        errors += _sequence_errors(
+            label, "topic", topic_ids, [str(n) for n in range(1, len(topic_ids) + 1)]
+        )
         present[number] = counts
         wanted = {
             "topics": K.TOPICS_PER_UNIT[number - 1],
@@ -116,7 +166,7 @@ def check_framework(root: Path) -> tuple[list[str], list[str]]:
         for name, expected in wanted.items():
             if counts[name] != expected:
                 errors.append(
-                    f"{label}: unit U{number} has {counts[name]} {name}, expected {expected}"
+                    f"{label}: unit {number} has {counts[name]} {name}, expected {expected}"
                 )
 
     if len(present) == K.UNITS:

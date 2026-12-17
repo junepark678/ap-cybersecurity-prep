@@ -4,742 +4,742 @@
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 1,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 2,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 3,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 4,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 5,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 6,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 7,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 8,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 9,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 10,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 11,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 12,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 13,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 14,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 15,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 16,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 17,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 18,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 19,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 20,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 21,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 22,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 23,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 24,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 25,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 26,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 27,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 28,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 29,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 30,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 31,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 32,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 33,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 34,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 35,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 36,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 37,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 38,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 39,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 40,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 41,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 42,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 43,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 44,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 45,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 46,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 47,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 48,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 49,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 50,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 51,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 52,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 53,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 54,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "1.1.1.1",
-          "1.1.1.2"
+          "1.1.A.1",
+          "1.1.A.2"
         ],
-        "lo": "1.1.1",
+        "lo": "1.1.A",
         "number": 55,
-        "skill": "SC1.1",
-        "skill_category": "SC1",
+        "skill": "1.A",
+        "skill_category": 1,
         "topic": "1.1",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "1.2.2.1"
+          "1.2.B.1"
         ],
-        "lo": "1.2.2",
+        "lo": "1.2.B",
         "number": 56,
-        "skill": "SC1.2",
-        "skill_category": "SC1",
+        "skill": "1.B",
+        "skill_category": 1,
         "topic": "1.2",
-        "unit": "U1"
+        "unit": "1"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "2.1.3.1",
-          "2.1.3.2"
+          "2.1.C.1",
+          "2.1.C.2"
         ],
-        "lo": "2.1.3",
+        "lo": "2.1.C",
         "number": 57,
-        "skill": "SC2.1",
-        "skill_category": "SC2",
+        "skill": "2.A",
+        "skill_category": 2,
         "topic": "2.1",
-        "unit": "U2"
+        "unit": "2"
       },
       {
         "difficulty": "medium",
         "ek": [
-          "3.4.1.1"
+          "3.4.A.1"
         ],
-        "lo": "3.4.1",
+        "lo": "3.4.A",
         "number": 58,
-        "skill": "SC2.2",
-        "skill_category": "SC2",
+        "skill": "2.B",
+        "skill_category": 2,
         "topic": "3.4",
-        "unit": "U3"
+        "unit": "3"
       },
       {
         "difficulty": "hard",
         "ek": [
-          "4.2.2.1"
+          "4.2.B.1"
         ],
-        "lo": "4.2.2",
+        "lo": "4.2.B",
         "number": 59,
-        "skill": "SC3.1",
-        "skill_category": "SC3",
+        "skill": "3.A",
+        "skill_category": 3,
         "topic": "4.2",
-        "unit": "U4"
+        "unit": "4"
       },
       {
         "difficulty": "easy",
         "ek": [
-          "5.3.1.2"
+          "5.3.A.2"
         ],
-        "lo": "5.3.1",
+        "lo": "5.3.A",
         "number": 60,
-        "skill": "SC3.2",
-        "skill_category": "SC3",
+        "skill": "3.B",
+        "skill_category": 3,
         "topic": "5.3",
-        "unit": "U5"
+        "unit": "5"
       }
     ],
     "explanations": [
@@ -1888,20 +1888,20 @@
     ],
     "scoring": {
       "assessed_lo": [
-        "1.1.1",
-        "1.2.2",
-        "2.1.3",
-        "3.4.1",
-        "4.2.2",
-        "5.3.1"
+        "1.1.A",
+        "1.2.B",
+        "2.1.C",
+        "3.4.A",
+        "4.2.B",
+        "5.3.A"
       ],
       "assessed_skills": [
-        "SC1.1",
-        "SC1.2",
-        "SC2.1",
-        "SC2.2",
-        "SC3.1",
-        "SC3.2"
+        "1.A",
+        "1.B",
+        "2.A",
+        "2.B",
+        "3.A",
+        "3.B"
       ],
       "parts": [
         {
@@ -1937,7 +1937,7 @@
             }
           ],
           "lo": [
-            "1.1.1"
+            "1.1.A"
           ],
           "model_response": [
             {
@@ -1957,7 +1957,7 @@
           "notes": null,
           "part": "A",
           "points": 2,
-          "skill": "SC1.1",
+          "skill": "1.A",
           "sub": null
         },
         {
@@ -1989,7 +1989,7 @@
             }
           ],
           "lo": [
-            "1.2.2"
+            "1.2.B"
           ],
           "model_response": [
             {
@@ -2009,7 +2009,7 @@
           "notes": null,
           "part": "B",
           "points": 2,
-          "skill": "SC1.2",
+          "skill": "1.B",
           "sub": "i"
         },
         {
@@ -2041,7 +2041,7 @@
             }
           ],
           "lo": [
-            "2.1.3"
+            "2.1.C"
           ],
           "model_response": [
             {
@@ -2061,7 +2061,7 @@
           "notes": null,
           "part": "B",
           "points": 2,
-          "skill": "SC2.1",
+          "skill": "2.A",
           "sub": "ii"
         },
         {
@@ -2102,7 +2102,7 @@
             }
           ],
           "lo": [
-            "3.4.1"
+            "3.4.A"
           ],
           "model_response": [
             {
@@ -2122,7 +2122,7 @@
           "notes": null,
           "part": "C",
           "points": 3,
-          "skill": "SC2.2",
+          "skill": "2.B",
           "sub": null
         },
         {
@@ -2159,7 +2159,7 @@
             }
           ],
           "lo": [
-            "4.2.2"
+            "4.2.B"
           ],
           "model_response": [
             {
@@ -2179,7 +2179,7 @@
           "notes": null,
           "part": "D",
           "points": 3,
-          "skill": "SC3.1",
+          "skill": "3.A",
           "sub": null
         },
         {
@@ -2211,7 +2211,7 @@
             }
           ],
           "lo": [
-            "5.3.1"
+            "5.3.A"
           ],
           "model_response": [
             {
@@ -2231,7 +2231,7 @@
           "notes": null,
           "part": "E",
           "points": 2,
-          "skill": "SC3.2",
+          "skill": "3.B",
           "sub": null
         }
       ]
@@ -2239,7 +2239,7 @@
   },
   "break_minutes": 10,
   "exam": "fx-full",
-  "exam_hash": "c838111704f1a5b81691a6cc458095dd4988a5069dbdbebd8e2135e07e2db346",
+  "exam_hash": "5e6b511a3f5a01aa09f07e874813cad1ffd4273a0ff15f282c4bcfdb238a4a7e",
   "schema_version": 1,
   "section1": {
     "directions": [

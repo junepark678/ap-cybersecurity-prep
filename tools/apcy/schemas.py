@@ -92,6 +92,14 @@ def schema_errors(name: str, data: Any) -> list[tuple[str, str]]:
     for error in validator(name).iter_errors(data):
         leaf = _leaf(error) if error.validator in ("anyOf", "oneOf") else error
         path = list(leaf.absolute_path) or list(error.absolute_path)
+        if leaf.validator == "required" and "then" in leaf.schema_path:
+            # A conditional requirement (for example runner_up when judgment is true): name the
+            # missing field itself rather than the whole record.
+            instance = leaf.instance if isinstance(leaf.instance, dict) else {}
+            for name in leaf.validator_value:
+                if name not in instance:
+                    found.append((format_path([*path, name]), f"{name!r} is a required property"))
+            continue
         found.append((format_path(path), leaf.message))
     found.sort()
     seen: set[tuple[str, str]] = set()

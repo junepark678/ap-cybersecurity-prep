@@ -1,0 +1,350 @@
+{
+  "answers": {
+    "alignment": [
+      {
+        "difficulty": "hard",
+        "ek": [
+          "1.2.B.1"
+        ],
+        "lo": "1.2.B",
+        "number": 1,
+        "skill": "1.B",
+        "skill_category": 1,
+        "topic": "1.2",
+        "unit": "1"
+      }
+    ],
+    "explanations": [
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 1. Option D is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 1,
+        "option_evidence": {
+          "A": "Placeholder: option A is a placeholder distractor.",
+          "B": "Placeholder: option B is a placeholder distractor.",
+          "C": "Placeholder: option C is a placeholder distractor.",
+          "D": "Placeholder: supported by the placeholder evidence in the stem."
+        }
+      }
+    ],
+    "keys": [
+      {
+        "key": "D",
+        "number": 1
+      }
+    ],
+    "scoring": {
+      "assessed_lo": [
+        "1.1.A",
+        "2.1.C"
+      ],
+      "assessed_skills": [
+        "1.A",
+        "2.A"
+      ],
+      "parts": [
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "a-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part A."
+            },
+            {
+              "id": "a-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part A."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 2,
+              "source": "S1"
+            },
+            {
+              "row": 3,
+              "source": "S1"
+            }
+          ],
+          "lo": [
+            "1.1.A"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part A.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "a-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "A",
+          "points": 2,
+          "skill": "1.A",
+          "sub": null
+        },
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "b-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part B."
+            },
+            {
+              "id": "b-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part B."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 1,
+              "source": "S2"
+            }
+          ],
+          "lo": [
+            "2.1.C"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part B.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "b-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "B",
+          "points": 2,
+          "skill": "2.A",
+          "sub": null
+        }
+      ]
+    }
+  },
+  "break_minutes": 10,
+  "exam": "smp-stale",
+  "exam_hash": "21e7ec91b15fd2e6d69a797461769194b0f2afbe17b92dac3029e44793ebd3d4",
+  "schema_version": 1,
+  "section1": {
+    "directions": [
+      {
+        "text": "Placeholder directions for Section I.",
+        "type": "paragraph"
+      },
+      {
+        "items": [
+          "Choose the single best answer.",
+          "Use the sources shown with a question."
+        ],
+        "style": "unordered",
+        "type": "list"
+      }
+    ],
+    "minutes": 8,
+    "questions": [
+      {
+        "id": "smp-stale-q01",
+        "layout": "single",
+        "number": 1,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder option A for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder option B for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder option C for question 1.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder option D for question 1.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Placeholder stem with markup-looking code.",
+            "type": "paragraph"
+          },
+          {
+            "lang": "html",
+            "text": "<script>alert(\"fixture\")</script>\n<b>not bold</b> **not bold** [not a link](http://example.invalid)\n&amp; &lt;tag&gt; {{template}} ${var} <!-- not a comment -->\n| not | a | table |",
+            "type": "code"
+          }
+        ],
+        "stimulus": null
+      }
+    ],
+    "stimuli": []
+  },
+  "section2": {
+    "directions": [
+      {
+        "text": "Placeholder directions for Section II. Read each source before you respond.",
+        "type": "paragraph"
+      }
+    ],
+    "minutes": 10,
+    "parts": [
+      {
+        "part": "A",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt for part A.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Identify"
+      },
+      {
+        "part": "B",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt for part B.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Describe"
+      }
+    ],
+    "sources": [
+      {
+        "blocks": [
+          {
+            "caption": "Placeholder log source.",
+            "rows": [
+              {
+                "n": 1,
+                "text": "2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder event 1"
+              },
+              {
+                "n": 2,
+                "text": "2026-01-01T00:00:01Z host-a fixture-daemon[1]: placeholder event 2"
+              },
+              {
+                "n": 3,
+                "text": "2026-01-01T00:00:02Z host-a fixture-daemon[1]: placeholder event 3"
+              },
+              {
+                "n": 4,
+                "text": "2026-01-01T00:00:03Z host-a fixture-daemon[1]: placeholder event 4"
+              }
+            ],
+            "type": "log"
+          }
+        ],
+        "id": "S1",
+        "kind": "log",
+        "title": "Placeholder log"
+      },
+      {
+        "blocks": [
+          {
+            "columns": [
+              "id",
+              "value"
+            ],
+            "row_numbers": true,
+            "rows": [
+              [
+                "a",
+                "1"
+              ],
+              [
+                "b",
+                "2"
+              ],
+              [
+                "c",
+                "3"
+              ]
+            ],
+            "type": "table"
+          }
+        ],
+        "id": "S2",
+        "kind": "table",
+        "title": "Placeholder table"
+      },
+      {
+        "blocks": [
+          {
+            "body": [
+              {
+                "text": "Placeholder message body.",
+                "type": "paragraph"
+              }
+            ],
+            "headers": [
+              {
+                "name": "From",
+                "value": "fixture@example.invalid"
+              },
+              {
+                "name": "Subject",
+                "value": "Placeholder"
+              }
+            ],
+            "type": "message"
+          }
+        ],
+        "id": "S3",
+        "kind": "message",
+        "title": "Placeholder message"
+      }
+    ]
+  },
+  "title": "Sample exam with a stale package"
+}

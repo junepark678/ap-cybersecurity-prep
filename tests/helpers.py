@@ -32,10 +32,19 @@ def run_validate(path: Path) -> list[str]:
     return report.errors
 
 
-def build_index(root: Path) -> None:
-    """Write a complete fixture framework index that satisfies every constant."""
+LO_KEYS = {"long": ("learning_objectives", "essential_knowledge"), "short": ("los", "eks")}
+
+
+def build_index(root: Path, style: str = "long") -> None:
+    """Write a complete fixture framework index that satisfies every constant.
+
+    Both layouts the clean index uses are available: "long" (unit id as text, `learning_objectives`
+    and `essential_knowledge`) and "short" (unit id as a number, `los` and `eks`). In both the
+    `unit` mapping holds the id and `topics` is at the top level.
+    """
     from apcy import framework_constants as K
 
+    los_key, eks_key = LO_KEYS[style]
     los_per_topic = [
         [3, 3, 3, 2, 2],
         [7, 3, 2, 3],
@@ -51,17 +60,21 @@ def build_index(root: Path) -> None:
         lo_index = 0
         for topic_number, count in enumerate(los_per_topic[unit - 1], start=1):
             los = []
-            for lo_number in range(1, count + 1):
-                lo_id = f"{unit}.{topic_number}.{lo_number}"
+            for lo_number in range(count):
+                lo_id = f"{unit}.{topic_number}.{chr(ord('A') + lo_number)}"
                 eks = base + (1 if lo_index < extra else 0)
                 lo_index += 1
                 los.append(
-                    {"id": lo_id, "eks": [{"id": f"{lo_id}.{k}"} for k in range(1, eks + 1)]}
+                    {"id": lo_id, eks_key: [{"id": f"{lo_id}.{k}"} for k in range(1, eks + 1)]}
                 )
-            topics.append({"id": f"{unit}.{topic_number}", "los": los})
-        data = {"unit": {"id": f"U{unit}", "topics": topics}}
+            topics.append({"id": f"{unit}.{topic_number}", los_key: los})
+        data = {
+            "schema_version": 1,
+            "unit": {"id": unit if style == "short" else str(unit)},
+            "topics": topics,
+        }
         (root / f"unit-{unit}.yaml").write_text(
             yaml.safe_dump(data, sort_keys=False), encoding="utf-8"
         )
-    skills = [{"id": f"SC{c}.{k}"} for c in range(1, 5) for k in range(1, 5)]
+    skills = [{"id": f"{c}.{chr(ord('A') + k)}"} for c in range(1, 5) for k in range(4)]
     (root / "skills.yaml").write_text(yaml.safe_dump({"skills": skills}), encoding="utf-8")

@@ -4,13 +4,13 @@ id: fx-full-q60
 exam: fx-full
 number: 60
 set_id: null
-unit: U5
+unit: '5'
 topic: '5.3'
-lo: 5.3.1
+lo: 5.3.A
 ek:
-- 5.3.1.2
-skill_category: SC3
-skill: SC3.2
+- 5.3.A.2
+skill_category: 3
+skill: 3.B
 ai_support: none
 stimulus: null
 stem:

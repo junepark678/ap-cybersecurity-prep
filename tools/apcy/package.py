@@ -1,7 +1,9 @@
 """Content hashes and the assembly of an exam package from canonical records.
 
-This is the reference recipe that docs/contracts.md describes. The compiler (A0.4) is expected to
-reuse it; `apcy validate` uses it to check that a committed package.json still matches its records.
+This is the reference recipe that docs/contracts.md describes, and a consistency checker:
+`apcy validate` uses `build_package` to confirm that a committed package.json still matches its
+records. It is not the assembler. A0.4 owns assembly (selection, ordering, writing the file) and is
+expected to reuse these functions.
 """
 
 from __future__ import annotations
@@ -87,8 +89,30 @@ def frq_hash(frq: dict[str, Any]) -> str:
     return sha256_hex(material)
 
 
-def exam_hash(item_hashes: list[str], frq_digest: str) -> str:
-    return sha256_hex({"items": item_hashes, "frq": frq_digest})
+def manifest_hash(manifest: dict[str, Any]) -> str:
+    """The parts of the manifest a student sees or is timed by: title, minutes, directions, break.
+
+    `exam` and `question_count` are left out: the first is the directory name, the second is
+    implied by the items.
+    """
+    return sha256_hex(
+        {
+            "title": manifest["title"],
+            "section1": {
+                "minutes": manifest["section1"]["minutes"],
+                "directions": manifest["section1"]["directions"],
+            },
+            "break_minutes": manifest["break_minutes"],
+            "section2": {
+                "minutes": manifest["section2"]["minutes"],
+                "directions": manifest["section2"]["directions"],
+            },
+        }
+    )
+
+
+def exam_hash(item_hashes: list[str], frq_digest: str, manifest_digest: str) -> str:
+    return sha256_hex({"items": item_hashes, "frq": frq_digest, "manifest": manifest_digest})
 
 
 def build_package(
@@ -139,7 +163,7 @@ def build_package(
         "schema_version": SCHEMA_VERSION,
         "exam": manifest["exam"],
         "title": manifest["title"],
-        "exam_hash": exam_hash(hashes, frq_hash(frq)),
+        "exam_hash": exam_hash(hashes, frq_hash(frq), manifest_hash(manifest)),
         "section1": {
             "minutes": manifest["section1"]["minutes"],
             "directions": copy.deepcopy(manifest["section1"]["directions"]),

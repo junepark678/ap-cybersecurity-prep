@@ -8,12 +8,27 @@ from pathlib import Path
 
 FORBIDDEN_SEGMENTS = {"bluebook-refs", "clones", "dl", "scratchpad"}
 RASTER_SUFFIXES = {
-    ".png", ".apng", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff",
-    ".webp", ".avif", ".heic", ".heif",
+    ".png",
+    ".apng",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".webp",
+    ".avif",
+    ".heic",
+    ".heif",
 }
 EXTRACTED_TEXT_NAMES = {
-    "extracted.txt", "reference.txt", "source.txt", "bluebook.txt", "ced.txt",
-    "ced-extracted.txt", "ap-cybersecurity-ced.txt",
+    "extracted.txt",
+    "reference.txt",
+    "source.txt",
+    "bluebook.txt",
+    "ced.txt",
+    "ced-extracted.txt",
+    "ap-cybersecurity-ced.txt",
 }
 APP_MARKS = re.compile(r"College Board|Bluebook|Advanced Placement|AP\s*®", re.IGNORECASE)
 
@@ -33,11 +48,15 @@ def violations(root: Path) -> list[str]:
             continue
         if path.suffix.lower() == ".pdf":
             found.append(f"PDF file: {relative}")
-        if path.suffix.lower() in RASTER_SUFFIXES and not (
-            relative.parts[:3] == ("app", "src", "assets")
-            and len(relative.parts) >= 4
-            and relative.parts[3] == "own"
-        ) and not (relative.parts[:2] == ("study", "assets")):
+        if (
+            path.suffix.lower() in RASTER_SUFFIXES
+            and not (
+                relative.parts[:3] == ("app", "src", "assets")
+                and len(relative.parts) >= 4
+                and relative.parts[3] == "own"
+            )
+            and not (relative.parts[:2] == ("study", "assets"))
+        ):
             found.append(f"raster image outside allowed assets: {relative}")
         if path.name.lower() in EXTRACTED_TEXT_NAMES or re.search(
             r"(?:extracted|reference|source)[-_ ]text|(?:ced|ap-cybersecurity-ced)[-_ ]extracted",

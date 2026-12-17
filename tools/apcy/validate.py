@@ -15,6 +15,7 @@ from apcy.yamlio import LoadError, load_any, load_json, load_yaml
 
 Problem = tuple[str, str]
 SAMPLES_VERDICTS = "verdicts.json"
+SAMPLE_SCHEMAS = ("exam-package", "exam-package-questions", "exam")
 
 
 @dataclass
@@ -39,19 +40,30 @@ class Report:
 # ---------------------------------------------------------------------------
 
 
+def parent_code(code: str) -> str:
+    """The id of the parent: drop the last dot-separated part (1.2.A.3 -> 1.2.A)."""
+    return code.rsplit(".", 1)[0]
+
+
 def alignment_problems(
-    unit: str, topic: str, lo: str, eks: list[str], category: str, skill: str, prefix: str = ""
+    unit: str,
+    topic: str,
+    lo: str,
+    eks: list[str],
+    category: int,
+    skill: str,
+    prefix: str = "",
 ) -> list[Problem]:
     """unit contains topic, topic contains lo, lo contains every ek, category contains skill."""
     problems: list[Problem] = []
-    if not topic.startswith(unit[1:] + "."):
+    if parent_code(topic) != unit:
         problems.append((f"{prefix}topic", f"topic {topic} is not in unit {unit}"))
-    if not lo.startswith(topic + "."):
+    if parent_code(lo) != topic:
         problems.append((f"{prefix}lo", f"lo {lo} does not belong to topic {topic}"))
     for index, ek in enumerate(eks):
-        if not ek.startswith(lo + "."):
+        if parent_code(ek) != lo:
             problems.append((f"{prefix}ek[{index}]", f"ek {ek} does not belong to lo {lo}"))
-    if not skill.startswith(category + "."):
+    if parent_code(skill) != str(category):
         problems.append((f"{prefix}skill", f"skill {skill} is not in skill_category {category}"))
     return problems
 
@@ -138,6 +150,8 @@ class Records:
     frq: dict[str, Any] | None = None
     frq_path: Path | None = None
     broken: bool = False
+    failed_items: int = 0
+    failed_stimuli: int = 0
 
 
 def _load_records(root: Path, report: Report) -> Records:
@@ -148,14 +162,21 @@ def _load_records(root: Path, report: Report) -> Records:
             data = load_yaml(path)
         except LoadError as error:
             report.load_error(error)
-            records.broken = True
+            fail(schema)
             return None
         problems = schema_errors(schema, data)
         if problems:
             report.add_all(path, problems)
-            records.broken = True
+            fail(schema)
             return None
         return data
+
+    def fail(schema: str) -> None:
+        records.broken = True
+        if schema == "item":
+            records.failed_items += 1
+        elif schema == "stimulus":
+            records.failed_stimuli += 1
 
     records.manifest_path = root / "manifest.yaml"
     records.manifest = attempt(records.manifest_path, "exam-manifest")
@@ -226,14 +247,20 @@ def _check_records(records: Records, report: Report) -> None:
             if set_id is None:
                 report.add(path, "set_id", f"stimulus references {ref} but set_id is null")
             if ref not in stimuli:
-                report.add(
-                    path,
-                    "stimulus.ref" if set_id is None else "set_id",
-                    f"no stimulus record {ref} (dangling set reference)",
-                )
+                if not records.failed_stimuli:
+                    report.add(
+                        path,
+                        "stimulus.ref" if set_id is None else "set_id",
+                        f"no stimulus record {ref} (dangling set reference)",
+                    )
             else:
                 users.setdefault(ref, []).append(number)
-        if set_id is not None and set_id not in stimuli and ref != set_id:
+        if (
+            set_id is not None
+            and set_id not in stimuli
+            and ref != set_id
+            and not records.failed_stimuli
+        ):
             report.add(path, "set_id", f"no stimulus record {set_id} (dangling set reference)")
         runner = item.get("runner_up")
         if runner and runner["option"] == item["key"]:
@@ -259,14 +286,18 @@ def _check_records(records: Records, report: Report) -> None:
                 f"declared {sorted(declared)} but the question shows {sorted(present)}",
             )
 
+    # An item that failed its schema is missing from `users` and `numbers`; checks that count
+    # items would only echo that failure, so they wait until every item loads.
+    all_items_loaded = records.failed_items == 0
     for ref, (path, _data) in stimuli.items():
         listed = users.get(ref, [])
         if not listed:
-            report.add(path, "id", f"no question uses stimulus {ref}")
-        elif len(listed) != max(listed) - min(listed) + 1:
+            if all_items_loaded:
+                report.add(path, "id", f"no question uses stimulus {ref}")
+        elif len(listed) != max(listed) - min(listed) + 1 and all_items_loaded:
             report.add(path, "id", f"questions of set {ref} must be consecutive, got {listed}")
 
-    if records.manifest:
+    if records.manifest and all_items_loaded:
         expected = records.manifest["section1"]["question_count"]
         if sorted(numbers) != list(range(1, len(numbers) + 1)):
             report.add(
@@ -278,6 +309,7 @@ def _check_records(records: Records, report: Report) -> None:
                 "section1.question_count",
                 f"manifest says {expected} questions but {len(numbers)} item files exist",
             )
+    if records.manifest:
         for section in ("section1", "section2"):
             report.add_all(
                 records.manifest_path,
@@ -314,7 +346,12 @@ def _check_committed_package(records: Records, report: Report, records_ok: bool)
     items = sorted(records.items.values(), key=lambda item: item["number"])
     expected = pkg.build_package(records.manifest, items, stimuli, records.frq)
     if load_json(path) != expected:
-        report.add(path, "(file)", "package.json does not match a fresh assembly of the records")
+        report.add(
+            path,
+            "(file)",
+            "package.json is stale: it does not match a fresh assembly of the records "
+            "(an item, stimulus, FRQ or manifest changed; regenerate package.json and exam_hash)",
+        )
 
 
 def validate_exam_dir(root: Path, report: Report) -> None:
@@ -367,9 +404,21 @@ def package_problems(data: Any, schema: str, base_dir: Path | None) -> list[Prob
                 problems.append((f"{here}.stimulus.ref", f"no stimulus {ref} in section1.stimuli"))
             else:
                 used.setdefault(ref, []).append(number)
-        expected_layout = "split" if ref is not None else "single"
-        if question["layout"] != expected_layout:
-            problems.append((f"{here}.layout", f"layout should be {expected_layout}"))
+        # layout is a rendering hint: a shared set is always split, a question with no stimulus is
+        # always single, and an inline stimulus (a log or a table, say) may go either way.
+        if ref is not None:
+            allowed = ("split",)
+        elif isinstance(slot, dict) and "blocks" in slot:
+            allowed = ("single", "split")
+        else:
+            allowed = ("single",)
+        if question["layout"] not in allowed:
+            problems.append(
+                (
+                    f"{here}.layout",
+                    f"layout should be {' or '.join(allowed)}, got {question['layout']}",
+                )
+            )
         for name in ("stem",):
             problems += [
                 (f"{here}.{f}", m) for f, m in blk.check_blocks(question[name], name, base_dir)
@@ -465,8 +514,19 @@ def validate_package_file(
 # ---------------------------------------------------------------------------
 
 
+def _exam_sample_dirs(spec: dict[str, Any]) -> list[str]:
+    return [entry["file"] for entry in spec["samples"] if entry["schema"] == "exam"]
+
+
+def _needs_verdict(relative: str, exam_dirs: list[str]) -> bool:
+    """A file under a samples directory needs a verdict unless it supports another sample."""
+    if any(relative.startswith(directory + "/") for directory in exam_dirs):
+        return False  # part of an exam-directory sample
+    return "figures" not in relative.split("/")[:-1]  # an SVG a package sample points at
+
+
 def validate_samples(root: Path, report: Report) -> None:
-    """Give every file under a samples directory its expected verdict."""
+    """Give every sample under a samples directory its expected verdict."""
     report.checked.append(str(root))
     verdict_path = root / SAMPLES_VERDICTS
     try:
@@ -479,17 +539,27 @@ def validate_samples(root: Path, report: Report) -> None:
         report.add_all(verdict_path, problems)
         return
     listed = {entry["file"] for entry in spec["samples"]}
+    exam_dirs = _exam_sample_dirs(spec)
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root).as_posix()
-        if path.is_file() and relative != SAMPLES_VERDICTS and relative not in listed:
+        if (
+            path.is_file()
+            and relative != SAMPLES_VERDICTS
+            and relative not in listed
+            and _needs_verdict(relative, exam_dirs)
+        ):
             report.add(verdict_path, "samples", f"{relative} has no expected verdict")
     for entry in spec["samples"]:
         sample = root / entry["file"]
+        if entry["schema"] == "exam":
+            _exam_sample_verdict(sample, entry, report, verdict_path)
+            continue
         if not sample.is_file():
             report.add(verdict_path, "samples", f"{entry['file']} is listed but missing")
             continue
         inner = Report()
-        problems = validate_package_file(sample, inner, schema=entry["schema"], base_dir=None)
+        base_dir = sample.parent if entry.get("check_files") else None
+        problems = validate_package_file(sample, inner, schema=entry["schema"], base_dir=base_dir)
         if entry["valid"] and problems:
             report.errors.extend(inner.errors)
             report.add(sample, "(verdict)", "expected valid but it was rejected")
@@ -505,6 +575,33 @@ def validate_samples(root: Path, report: Report) -> None:
                 )
 
 
+def _exam_sample_verdict(
+    sample: Path, entry: dict[str, Any], report: Report, verdict_path: Path
+) -> None:
+    """An exam directory used as a sample (records plus a committed package.json)."""
+    if not (sample / "manifest.yaml").is_file():
+        report.add(
+            verdict_path, "samples", f"{entry['file']} is listed but is not an exam directory"
+        )
+        return
+    inner = Report()
+    validate_exam_dir(sample, inner)
+    if entry["valid"] and inner.errors:
+        report.errors.extend(inner.errors)
+        report.add(sample, "(verdict)", "expected valid but it was rejected")
+    elif not entry["valid"]:
+        if not inner.errors:
+            report.add(sample, "(verdict)", "expected invalid but it was accepted")
+            return
+        wanted = f"{sample / entry['error_file']}: {entry['error_field']}"
+        if not any(error.startswith(wanted) for error in inner.errors):
+            report.add(
+                sample,
+                "(verdict)",
+                f"rejected, but not at {entry['error_file']}: {entry['error_field']}",
+            )
+
+
 def _verdict_file_problems(spec: Any) -> list[Problem]:
     if not isinstance(spec, dict) or not isinstance(spec.get("samples"), list):
         return [("samples", "verdicts.json must hold a samples list")]
@@ -516,12 +613,21 @@ def _verdict_file_problems(spec: Any) -> list[Problem]:
             continue
         if not isinstance(entry.get("file"), str):
             problems.append((f"{here}.file", "missing"))
-        if entry.get("schema") not in ("exam-package", "exam-package-questions"):
-            problems.append((f"{here}.schema", "must be exam-package or exam-package-questions"))
+        if entry.get("schema") not in SAMPLE_SCHEMAS:
+            problems.append((f"{here}.schema", f"must be one of {', '.join(SAMPLE_SCHEMAS)}"))
+        if "check_files" in entry and not isinstance(entry["check_files"], bool):
+            problems.append((f"{here}.check_files", "must be true or false"))
         if not isinstance(entry.get("valid"), bool):
             problems.append((f"{here}.valid", "must be true or false"))
-        elif not entry["valid"] and not isinstance(entry.get("error_field"), str):
-            problems.append((f"{here}.error_field", "invalid samples name the field that fails"))
+        elif not entry["valid"]:
+            if not isinstance(entry.get("error_field"), str):
+                problems.append(
+                    (f"{here}.error_field", "invalid samples name the field that fails")
+                )
+            if entry.get("schema") == "exam" and not isinstance(entry.get("error_file"), str):
+                problems.append(
+                    (f"{here}.error_file", "invalid exam samples name the file that fails")
+                )
     return problems
 
 
@@ -545,8 +651,8 @@ def _classify_file(path: Path) -> str | None:
     return None
 
 
-def _sample_schema(path: Path) -> str | None:
-    """The schema a file inside a samples directory is checked against, if it is listed."""
+def _sample_entry(path: Path) -> dict[str, Any] | None:
+    """The verdict entry for a file inside a samples directory, if it is listed."""
     for directory in (path.parent, path.parent.parent):
         verdicts = directory / SAMPLES_VERDICTS
         if verdicts.is_file():
@@ -557,8 +663,19 @@ def _sample_schema(path: Path) -> str | None:
             relative = path.relative_to(directory).as_posix()
             for entry in spec.get("samples", []) if isinstance(spec, dict) else []:
                 if isinstance(entry, dict) and entry.get("file") == relative:
-                    return entry.get("schema")
+                    return entry
     return None
+
+
+def _inside_samples(candidate: Path, top: Path) -> bool:
+    """True when a directory from `candidate`'s parent up to `top` holds a verdicts file."""
+    parent = candidate.parent
+    while True:
+        if (parent / SAMPLES_VERDICTS).exists():
+            return True
+        if parent == top or top not in parent.parents:
+            return False
+        parent = parent.parent
 
 
 def _find_targets(path: Path) -> tuple[list[Path], list[Path]]:
@@ -569,24 +686,42 @@ def _find_targets(path: Path) -> tuple[list[Path], list[Path]]:
     if (path / SAMPLES_VERDICTS).exists():
         return [], [path]
     for candidate in sorted(path.rglob("manifest.yaml")):
-        exams.append(candidate.parent)
+        if not _inside_samples(candidate.parent, path):  # exam samples are checked by verdict
+            exams.append(candidate.parent)
     for candidate in sorted(path.rglob(SAMPLES_VERDICTS)):
         samples.append(candidate.parent)
     return exams, samples
 
 
+def _exam_root(path: Path) -> Path | None:
+    """The exam directory a record file belongs to, if its manifest is there."""
+    for root in (path.parent, path.parent.parent):
+        if (root / "manifest.yaml").is_file():
+            return root
+    return None
+
+
 def validate_path(path: Path, report: Report) -> None:
     if path.is_file():
-        sample_schema = _sample_schema(path)
-        if sample_schema is not None:
+        entry = _sample_entry(path)
+        if entry is not None and entry.get("schema") != "exam":
             report.checked.append(str(path))
-            validate_package_file(path, report, schema=sample_schema)
+            base_dir = path.parent if entry.get("check_files") else None
+            validate_package_file(path, report, schema=entry["schema"], base_dir=base_dir)
             return
         schema = _classify_file(path)
         if schema is None:
             report.add(path, "(file)", "not a record file (manifest, frq, item, stimulus, package)")
             return
         report.checked.append(str(path))
+        root = _exam_root(path)
+        if root is not None:
+            # A record file is judged inside its exam: figure files, ids that must agree with the
+            # manifest and a package.json that must match its records all need the siblings.
+            inner = Report()
+            validate_exam_dir(root, inner)
+            report.errors.extend(e for e in inner.errors if e.startswith(f"{path}:"))
+            return
         if schema == "exam-package":
             validate_package_file(path, report, base_dir=path.parent)
             return
