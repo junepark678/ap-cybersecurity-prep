@@ -3,61 +3,56 @@ id: exam-3-q33
 exam: exam-3
 number: 33
 set_id: null
-unit: '3'
-topic: '3.3'
-lo: 3.3.B
-ek:
-- 3.3.B.1
-- 3.3.B.2
+unit: "3"
+topic: "3.3"
+lo: "3.3.B"
+ek: ["3.3.B.1", "3.3.B.2"]
 skill_category: 2
-skill: 2.C
+skill: "2.C"
 ai_support: none
 stimulus: null
 stem:
-- type: paragraph
-  text: Glassmoth Editions split its network into editorial office, print files and visitor segments.
-    Firewall rules stop traffic that starts in the visitor segment from entering the other two. A visitor's
-    laptop there is later found running malware that searches for other computers to infect. What does
-    the segmentation change about this breach?
+  - type: paragraph
+    text: >-
+      Thorncap Costume Hire moved its checkout tablets and wardrobe displays into separate,
+      isolated subnets. A compromised tablet floods the checkout subnet with local traffic.
+      What effect does the separation have during this incident?
 options:
   A:
-  - type: paragraph
-    text: The malware reaches the editorial computers anyway, because they share one building with the
-      visitor segment
+    - type: paragraph
+      text: >-
+        It restores normal checkout traffic as the displays take on the excess load.
   B:
-  - type: paragraph
-    text: The malware is erased from the visitor's laptop as soon as it starts searching for other computers
+    - type: paragraph
+      text: >-
+        It protects the other tablets by confining the traffic to the compromised device.
   C:
-  - type: paragraph
-    text: The laptop could not have been infected in the first place, because it joined a separate segment
+    - type: paragraph
+      text: "It slows both groups because the two subnets share the local traffic."
   D:
-  - type: paragraph
-    text: The malware's search stays within the visitor segment, so editorial and print systems are out
-      of its reach
+    - type: paragraph
+      text: "It protects the displays while other checkout tablets can still slow down."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The firewall rules block visitor-segment traffic from the other segments; sharing a building does
-    not bypass them.
-  B: Segmentation controls where traffic can go; nothing in the stem removes malware from the laptop.
-  C: The laptop was in fact infected; segmentation does not stop a device from being compromised.
-  D: Visitor-segment traffic cannot enter the other two segments, so the attack is contained to the visitor
-    segment.
-misconception_tags:
-- physical-proximity-bypasses-segments
-- segmentation-cleans-devices
-- segmentation-prevents-infection
+  A: "The isolated display subnet cannot take overflow traffic from checkout."
+  B: >-
+    The boundary surrounds the entire checkout group, including the other tablets.
+  C: "The scenario states that the subnets are isolated."
+  D: >-
+    The attack fills the checkout subnet, and its traffic stays out of the display subnet.
+misconception_tags: ["segmentation-as-load-sharing", "isolation-per-device", "shared-local-traffic"]
 explanation:
-- type: paragraph
-  text: Network segmentation splits a network into smaller isolated segments and keeps traffic inside
-    each one, so an attack on one segment does not reach devices in the others. Because visitor-segment
-    traffic cannot enter the editorial and print segments, the malware's search is confined to the visitor
-    segment. Segmentation does not clean the infected laptop and did not prevent it from being infected.
-    Sharing a building does not let traffic past the firewall rules.
+  - type: paragraph
+    text: >-
+      Isolation keeps the excess traffic inside the checkout subnet. Other tablets share that
+      subnet, so they may still slow down. The displays neither receive the excess traffic nor
+      absorb it to speed up checkout. Separating the groups does not isolate each tablet from
+      its peers.
 difficulty: medium
-est_seconds: 65
+est_seconds: 52
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -65,11 +60,9 @@ fingerprint:
   concept: restricted-cross-zone-impact
   evidence_kind: scenario-fact
   direction: consequence
-scenario: glassmoth-visitor-malware
+scenario: thorncap-local-outage
 artifacts: []
 verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. Predicts the containment effect of isolation (3.3.B.1 segment, 3.3.B.2
-  isolation); Q13''s screened subnet is not mentioned.'

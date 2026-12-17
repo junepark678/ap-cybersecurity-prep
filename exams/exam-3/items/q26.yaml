@@ -29,8 +29,8 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      Staff suspect a smurf attack. A separate check confirms that tone-desk sent no requests.
-      Which interpretation connects the suspected attack to the loss of service?
+      Staff conclude that a smurf attack interrupted audio transfers. A separate check confirms
+      that tone-desk sent no requests. Which observed traffic pattern supports their conclusion?
 options:
   A:
     - type: paragraph

@@ -14,8 +14,8 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Fernpocket Refuge puts its public adoption site in a screened subnet and care records on
-      an internal subnet. Which comparison describes the usual protection and isolation?
+      Fernpocket Refuge keeps care records on an internal subnet. Its diagram labels the public
+      adoption site's subnet a screened subnet. Which comparison supports that label?
 options:
   A:
     - type: paragraph
