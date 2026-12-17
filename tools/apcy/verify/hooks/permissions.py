@@ -223,7 +223,8 @@ def group_access(item: ParsedItem) -> list[bool]:
 def owner_execute(item: ParsedItem) -> list[bool]:
     """Evaluate each proposed symbolic change without running a command."""
     question = re.fullmatch(
-        r"After an audit, the owner alone should be able to run ([A-Za-z0-9_-]+\.sh)\. "
+        r"After an audit, the owner alone should retain execute permission "
+        r"on ([A-Za-z0-9_-]+\.sh)\. "
         r"The group and others must keep read access\. Which symbolic command does this "
         r"without changing any other permissions\?",
         item.stem_text,
@@ -237,6 +238,8 @@ def owner_execute(item: ParsedItem) -> list[bool]:
     fields = lines[1].split()
     if len(fields) != 9 or fields[-1] != filename or not re.fullmatch(r"-[rwx-]{9}", fields[0]):
         raise perm.ChmodError("expected one plain regular file with the stated name")
+    if not lines[0].startswith(f"{fields[2]}@"):
+        raise perm.ChmodError("the command prompt must identify the file owner")
     original = perm.decode(fields[0]).mode
     if not (original.group.read and original.others.read):
         raise perm.ChmodError("the listing must already permit group and other reads")
