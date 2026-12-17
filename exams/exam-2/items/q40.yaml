@@ -20,37 +20,38 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Moderate risk. The public service is a likely target, but the alarm has a fallback.
+    text: Moderate risk. A crash is plausible, but losing the alarm would affect monitoring without directly interrupting circulation.
   B:
   - type: paragraph
-    text: High risk. The public viewer is vulnerable and a crash could cost the stock.
+    text: High risk. The stock depends on the alarm, and repeated hostile traffic suggests it has already failed.
   C:
   - type: paragraph
-    text: High risk. Hostile traffic reaches OS 5, and a crash stops the sole alarm.
+    text: High risk. Hostile traffic reaches a vulnerable service, and losing the sole alarm could cost the stock.
   D:
   - type: paragraph
-    text: Moderate risk. A crash could cost the stock, but the service is restricted to staff.
+    text: Moderate risk. A crash could cost the stock, but the lack of reported crashes suggests little exposure.
 key: C
 option_order: free
 judgment: true
 runner_up:
   option: D
-  why: Loss of stock is a real consequence, but the nursery service is public and already receives
-    hostile traffic.
+  why: It recognizes the potential loss, but the service is exposed to hostile traffic even without
+    a reported crash.
 option_evidence:
-  A: The tank alarm has no fallback.
-  B: The viewer has been fixed, and the exposed component is the network service.
+  A: Staff rely on the alarm to respond to a circulation failure in time.
+  B: Hostile traffic indicates exposure but does not show that the alarm has failed.
   C: Public access and repeated hostile traffic expose OS 5, and the tank alarm is essential.
-  D: The staff restriction belongs to records, not the nursery.
+  D: Public access and repeated hostile traffic show exposure despite the lack of reported crashes.
 misconception_tags:
-- assumes-backup
-- wrong-component-as-vulnerable
-- imports-other-access-limit
+- discounts-monitoring-loss
+- treats-traffic-as-failure
+- equates-clean-history-with-low-exposure
 explanation:
 - type: paragraph
-  text: The nursery still runs the affected OS on a public service already receiving hostile traffic.
-    A crash there stops the only alarm, putting the stock at risk. App 4 protects a different component.
-    The nursery has neither the staff restriction nor a backup alarm.
+  text: The public service runs on OS 5 and already receives hostile traffic. That makes a crash
+    plausible even without a past report. The traffic alone cannot tell us whether a crash has
+    occurred. The alarm does not control circulation, but losing it could keep staff from spotting
+    a problem in time to save the stock. That threat to an essential operation warrants a high rating.
 difficulty: hard
 est_seconds: 91
 calibration_anchor: none
