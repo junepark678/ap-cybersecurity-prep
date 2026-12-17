@@ -24,7 +24,7 @@ function TallyCell({ row, kind }: { row: TallyRow; kind: string }) {
 
 function UnitTable({ units, correct, total }: { units: TallyRow[]; correct: number; total: number }) {
   return <section class="Summary__table" aria-labelledby="summary-units">
-    <h3 class="Summary__heading" id="summary-units">{text.summaryByUnit}</h3>
+    <h2 class="Summary__heading" id="summary-units">{text.summaryByUnit}</h2>
     <table class="Tally" {...data('table', 'units')}>
       <thead><tr><th scope={COL}>{text.summaryColumnUnit}</th><th scope={COL} class="Tally__num">{text.summaryColumnCorrect}</th></tr></thead>
       <tbody>{units.map(row => <tr key={row.id} data-row={row.id}><th scope={ROW}>{row.label}</th><TallyCell row={row} kind={UNIT} /></tr>)}</tbody>
@@ -40,9 +40,11 @@ function CategoryRows({ row }: { row: CategoryRow }) {
   return <tbody class="Tally__group" data-row={row.id}>
     <tr class="Tally__category">
       <th scope={ROW}>
-        <span class="Tally__categoryName">{row.label}</span>
-        {row.skills.length ? <Disclosure open={open} onToggle={() => setOpen(!open)} controls={row.skills.map(skill => rowId(skill.id)).join(' ')}
-          label={t('summarySkillsName', { category: row.label })}>{text.summarySkills}</Disclosure> : null}
+        <div class="Tally__categoryLabel">
+          <span class="Tally__categoryName">{row.label}</span>
+          {row.skills.length ? <Disclosure open={open} onToggle={() => setOpen(!open)} controls={row.skills.map(skill => rowId(skill.id)).join(' ')}
+            label={t('summarySkillsName', { category: row.label })}>{text.summarySkills}</Disclosure> : null}
+        </div>
       </th>
       <TallyCell row={row} kind={CATEGORY} />
     </tr>
@@ -53,7 +55,7 @@ function CategoryRows({ row }: { row: CategoryRow }) {
 
 function CategoryTable({ categories, correct, total }: { categories: CategoryRow[]; correct: number; total: number }) {
   return <section class="Summary__table" aria-labelledby="summary-skills">
-    <h3 class="Summary__heading" id="summary-skills">{text.summaryBySkill}</h3>
+    <h2 class="Summary__heading" id="summary-skills">{text.summaryBySkill}</h2>
     <table class="Tally" {...data('table', 'categories')}>
       <thead><tr><th scope={COL}>{text.summaryColumnCategory}</th><th scope={COL} class="Tally__num">{text.summaryColumnCorrect}</th></tr></thead>
       {categories.map(row => <CategoryRows key={row.id} row={row} />)}
@@ -110,7 +112,7 @@ export function Summary({ model, onScoring }: { model: SummaryModel; onScoring: 
       </section> : null}
     </div>
     <section class="Summary__times" aria-labelledby="summary-time">
-      <h3 class="Summary__heading" id="summary-time">{text.summaryTime}</h3>
+      <h2 class="Summary__heading" id="summary-time">{text.summaryTime}</h2>
       <dl class="Summary__timeList">{model.time.map(time => <TimeRow key={time.section} time={time} />)}</dl>
     </section>
     <div class="Summary__tables">

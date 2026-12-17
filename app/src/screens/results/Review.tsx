@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useId, useMemo, useRef } from 'preact/hooks';
+import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import { annotationScope, annotationsFor, type AnnotationStore } from '../../annotations';
 import { Checkbox, Icon, Pill, Segmented, TextButton, type IconName } from '../../components';
 import type { ContentBlock } from '../../content/types';
@@ -109,11 +109,12 @@ function OptionRow({ item, letter, store, exam }: { item: ReviewItem; letter: Op
   </li>;
 }
 
-export function Notes({ notes }: { notes: NoteView[] }) {
+export function Notes({ notes, nested = false }: { notes: NoteView[]; nested?: boolean }) {
   const heading = useId();
   if (!notes.length) return null;
+  const Heading = nested ? 'h4' : 'h3';
   return <section class="ReviewNotes" aria-labelledby={heading}>
-    <h3 class="ReviewSection__title" id={heading}>{text.reviewNotes}</h3>
+    <Heading class="ReviewSection__title" id={heading}>{text.reviewNotes}</Heading>
     <ul class="ReviewNotes__list">{notes.map(note => <li key={note.order} class={`ReviewNote ReviewNote--${note.colour}`}>
       <q class="ReviewNote__quote">{note.quote}</q>
       <p class="ReviewNote__text">{note.note || text.reviewNoNote}</p>
@@ -166,6 +167,41 @@ function QuestionReview({ item, store, nav }: { item: ReviewItem; store: Annotat
   </article>;
 }
 
+/** One Tab stop for the matches. Arrows move focus only, so Tab can always continue to the question controls. */
+function ReviewList({ shown, at, go }: { shown: ReviewItem[]; at: number; go: (index: number) => void }) {
+  const [focused, setFocused] = useState<number | null>(null);
+  const move = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const list = event.currentTarget as HTMLOListElement;
+    const index = focused ?? at;
+    const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+    let next: number;
+    switch (event.key === 'Unidentified' ? event.code : event.key) {
+      case 'ArrowLeft': next = index - 1; break;
+      case 'ArrowRight': next = index + 1; break;
+      case 'ArrowUp': next = index - columns; break;
+      case 'ArrowDown': next = index + columns; break;
+      case 'Home': next = 0; break;
+      case 'End': next = shown.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    list.children[next]?.querySelector('button')?.focus();
+  };
+  return <nav class="ReviewList" aria-label={text.reviewList} aria-description={text.reviewListKeys}>
+    <ol class="ReviewList__items" onKeyDown={move}>{shown.map((entry, index) => <li key={entry.number}>
+      <button type="button" class={`ReviewList__item ReviewList__item--${entry.outcome}`} aria-current={index === at ? 'true' : undefined}
+        aria-label={t(entry.marked ? 'reviewJumpMarked' : 'reviewJump', { number: entry.number, outcome: outcomeText(entry.outcome) })}
+        tabIndex={index === (focused ?? at) ? 0 : -1} onFocus={() => setFocused(index)} onBlur={() => setFocused(null)}
+        onClick={() => go(index)}>
+        <span class="ReviewList__number">{entry.number}</span>
+        <Icon icon={OUTCOME_ICON[entry.outcome]} class="ReviewList__icon" />
+        {entry.marked ? <Icon icon="bookmark" filled class="ReviewList__mark" /> : null}
+      </button>
+    </li>)}</ol>
+  </nav>;
+}
+
 /**
  * The question review (practice-and-results, Question review): every MCQ in form order by default, filtered by the
  * intersection of Result (Wrong includes blanks), Marked, Unit and Skill. The count shown is the length of the list;
@@ -186,7 +222,11 @@ export function Review({ items, store, filters, onFilters, current, onCurrent }:
     moved.current = false;
     heading.current?.focus();
   }, [item?.number]);
-  const go = (index: number) => { moved.current = true; onCurrent(shown[index].number); };
+  const go = (index: number) => {
+    if (index === at) heading.current?.focus();
+    else moved.current = true;
+    onCurrent(shown[index].number);
+  };
   const nav = item ? <div class="ReviewNav">
     <span class="ReviewNav__position" data-position={at + 1}>{t('reviewPosition', { index: at + 1, count: shown.length })}</span>
     {at > 0 ? <Pill variant="secondary" size="nav" onClick={() => go(at - 1)}>{text.reviewBack}</Pill> : null}
@@ -196,17 +236,7 @@ export function Review({ items, store, filters, onFilters, current, onCurrent }:
     <p class="Results__locked">{text.resultsLocked}</p>
     <Filters filters={filters} items={items} onChange={onFilters} count={shown.length} />
     {item ? <div class="Review__body">
-      <nav class="ReviewList" aria-label={text.reviewList}>
-        <ol class="ReviewList__items">{shown.map(entry => <li key={entry.number}>
-          <button type="button" class={`ReviewList__item ReviewList__item--${entry.outcome}`} aria-current={entry.number === item.number ? 'true' : undefined}
-            aria-label={t(entry.marked ? 'reviewJumpMarked' : 'reviewJump', { number: entry.number, outcome: outcomeText(entry.outcome) })}
-            onClick={() => { moved.current = true; onCurrent(entry.number); }}>
-            <span class="ReviewList__number">{entry.number}</span>
-            <Icon icon={OUTCOME_ICON[entry.outcome]} class="ReviewList__icon" />
-            {entry.marked ? <Icon icon="bookmark" filled class="ReviewList__mark" /> : null}
-          </button>
-        </li>)}</ol>
-      </nav>
+      <ReviewList shown={shown} at={at} go={go} />
       <div class="Review__detail" ref={heading} tabIndex={-1} aria-label={t('reviewQuestionLabel', { number: item.number })}>
         <QuestionReview key={item.number} item={item} store={store} nav={nav} />
       </div>

@@ -4,6 +4,8 @@
      a dark green for a correct answer or an earned point (7:1 on white) and the danger red for a wrong one. */
   .Results { --results-positive: #1f6e3a; --results-positive-tint: #e8f3ec; --results-negative-tint: #f8e9eb; --results-max: 1240px;
     min-height: 100vh; background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui); }
+  /* Results scrolls as a page. Reserve space for the notice, including any recovery exports. */
+  .Results > .ReadOnlyNotice { position: static; margin-top: 12px; }
   .Results__header { background: var(--colour-page); box-shadow: 0 1px 0 var(--colour-divider); }
   .Results__headerInner, .Results__tabs, .Results__body { max-width: var(--results-max); margin: 0 auto; padding-left: 40px; padding-right: 40px; }
   .Results__headerInner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 28px; padding-bottom: 16px; }
@@ -54,10 +56,10 @@
   .Tally th, .Tally td { padding: 8px 12px; border-bottom: 1px solid var(--colour-chip); text-align: left; vertical-align: middle; }
   .Tally thead th { color: var(--colour-disabled-ink); font-size: var(--type-control); font-weight: var(--weight-medium); border-bottom-color: var(--colour-divider); }
   .Tally tbody th { font-weight: var(--weight-regular); }
-  .Tally .Tally__num, .Tally__value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .Tally .Tally__num, .Tally .Tally__value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .Tally__value { font-weight: var(--weight-medium); }
   .Tally tfoot th, .Tally tfoot td { border-top: 2px solid var(--colour-divider); border-bottom: 0; font-weight: var(--weight-bold); }
-  .Tally__category th { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+  .Tally__categoryLabel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
   .Tally__categoryName { font-weight: var(--weight-medium); }
   .Tally__skill th { padding-left: 32px; color: var(--colour-ink); font-size: var(--type-control); }
   .Tally__skill td { font-size: var(--type-control); }
@@ -149,19 +151,25 @@
   .ReviewNote__text { margin: 4px 0 0; font-size: var(--type-control); line-height: 20px; overflow-wrap: anywhere; }
 
   /* Section II self-scoring */
-  .Scoring__progress { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  .Scoring { --work-top: 64px; }
+  .Scoring__progress { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
     margin: 0 0 12px; padding: 10px 16px; border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); background: var(--colour-page); }
-  .Scoring__count { margin: 0; font-size: var(--type-section-title); font-weight: var(--weight-bold); line-height: 24px; font-variant-numeric: tabular-nums; }
-  .Scoring__done { color: var(--results-positive); font-size: var(--type-control); }
+  .Scoring__part, .Scoring__count { margin: 0; font-size: var(--type-section-title); font-weight: var(--weight-bold); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .Scoring__done { margin-left: 12px; font-size: var(--type-control); font-weight: var(--weight-regular); }
+  .Scoring__progress a { margin-left: auto; color: var(--colour-accent); font-size: var(--type-control); font-weight: var(--weight-bold); text-underline-offset: 3px; }
   .Scoring__readOnly { margin: 0; color: var(--colour-timer-warning); font-size: var(--type-control); font-weight: var(--weight-medium); }
+  .Scoring .Tabs__tab, .PartScoring__guidelines :focus { scroll-margin-top: var(--work-top); }
   .Scoring__tabLetter { margin-right: 8px; }
   .Scoring__tabCount { color: var(--colour-disabled-ink); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
-  .Scoring__tabCount--done { color: var(--results-positive); }
   .Scoring__panel { padding-top: 20px; }
   .Scoring__panel:focus { outline: none; }
 
   .PartScoring { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-  .PartScoring__work, .PartScoring__guidelines { display: grid; gap: 20px; min-width: 0; }
+  .PartScoring__work, .PartScoring__guidelines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+  /* Keep the response below progress through the final guideline, including at the end of the page. */
+  .Results[data-view="scoring"] .Results__body { padding-bottom: 16px; }
+  .PartScoring__work { position: sticky; top: var(--work-top); max-height: calc(100vh - var(--work-top) - 16px);
+    overflow: auto; padding: 4px; margin: -4px; border-radius: var(--focus-radius); scroll-margin-top: var(--work-top); }
   .PartScoring__heading { margin: 0 0 8px; font-size: var(--type-section-title); font-weight: var(--weight-bold); line-height: 24px; }
   .PartScoring__prompt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
   .PartScoring__prompt + .PartScoring__prompt { margin-top: 12px; }
@@ -196,7 +204,11 @@
   .Guide__modelBody { margin-top: 8px; padding: 12px 16px; border-left: 4px solid var(--colour-accent); background: var(--colour-sheet-body); }
 
   @media (max-width: 1100px) {
-    .PartScoring, .ReviewQuestion__split { grid-template-columns: minmax(0, 1fr); }
+    .ReviewQuestion__split { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 959px) {
+    .PartScoring { grid-template-columns: minmax(0, 1fr); }
+    .PartScoring__work { position: static; max-height: none; }
   }
   @media (max-width: 760px) {
     .Results__headerInner, .Results__tabs, .Results__body { padding-left: 20px; padding-right: 20px; }
@@ -205,8 +217,7 @@
     .ReviewList__items { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
   }
   @media (max-height: 600px) {
-    .ReviewList, .Scoring__progress { position: static; }
-    .ReviewList { max-height: none; }
+    .ReviewList { position: static; max-height: none; }
   }
 
   /* Print: the summary alone, with the no-official-scale statement, in black on white. */
@@ -217,8 +228,18 @@
     .ScoreCard .TextButton, .Disclosure { display: none !important; }
     .Results__panel--summary[hidden] { display: block !important; }
     .Tally__skill[hidden] { display: table-row !important; }
-    .Results__headerInner, .Results__body { max-width: none; padding-left: 0; padding-right: 0; }
-    .Results__noScale { border: 1px solid #000; background: none; }
-    .ScoreCard, .Tally { break-inside: avoid; }
+    .Results__headerInner, .Results__body { max-width: none; padding: 0; }
+    .Results__noScale { margin: 16px 0; padding: 8px 12px; border: 1px solid #000; background: none; }
+    /* Fit all three scores and both expanded breakdowns across Letter and A4 at ordinary margins. */
+    .Summary__cards { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .ScoreCard { padding: 12px; gap: 6px; }
+    .ScoreCard__figure { font-size: 22px; line-height: 28px; }
+    .ScoreCard__facts, .Summary__time, .Tally { font-size: 14px; line-height: 20px; }
+    .Summary__times, .Summary__tables { margin-top: 20px; }
+    .Summary__tables { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .Summary__heading { break-after: avoid; }
+    .ScoreCard, .Summary__times, .Summary__table { break-inside: avoid; }
+    .Tally th, .Tally td { padding: 5px 8px; }
+    .Tally__skill th { padding-left: 24px; }
   }
 }

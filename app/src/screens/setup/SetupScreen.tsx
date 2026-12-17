@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import { Pill, Separator } from '../../components';
+import { useRadioFocus } from '../../components/focus';
 import type { PracticeOptions, QuestionPackage } from '../../engine';
 import { t, text } from '../../text/catalogue';
 import { chooseTiming, DEFAULT_CHOICES, partCount, practiceOptions, sectionMinutes, TIMINGS, type Timing } from './model';
@@ -44,6 +45,7 @@ export function SetupScreen({ title, pack, storageAvailable, earlierRunning, onB
   const [name, setName] = useState('');
   const [choices, setChoices] = useState({ ...DEFAULT_CHOICES, timedPractice: DEFAULT_CHOICES.practice });
   const nameInput = useRef<HTMLInputElement>(null);
+  const timingFocus = useRadioFocus();
   const smallWindow = useSmallWindow();
   const ids = { name: useId(), nameHint: useId(), timing: useId(), practice: useId(), practiceHint: useId() };
   useEffect(() => { nameInput.current?.focus(); }, []);
@@ -89,7 +91,7 @@ export function SetupScreen({ title, pack, storageAvailable, earlierRunning, onB
           <p class="Setup__hint" id={ids.nameHint}>{text.setupNameHint}</p>
         </div>
 
-        <fieldset class="Setup__field Setup__timing">
+        <fieldset class="Setup__field Setup__timing" {...timingFocus}>
           <legend class="Setup__label">{text.setupTiming}</legend>
           {TIMINGS.map(timing => {
             const id = `${ids.timing}-${timing}`;
