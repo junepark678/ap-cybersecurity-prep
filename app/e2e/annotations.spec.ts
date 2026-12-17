@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { annotationScope, defaultStyle } from '../src/annotations/index.ts';
 import { text } from '../src/text/catalogue.ts';
-import { questionPackage, seedSitting, sittingRecord } from './support/sitting.ts';
+import { questionPackage, resumeFromHome, seedSitting, sittingRecord } from './support/sitting.ts';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectStyle } from './harness.ts';
 
@@ -391,6 +391,7 @@ test('the question screen restores a shared set across navigation and isolates q
   await page.setViewportSize(zoomed);
   await seedSitting(page, record);
   await page.goto(appUrl);
+  await resumeFromHome(page, record.attempt!.id);
   const stimulus = scope(page, 'stimulus-' + shared);
   const question = scope(page, 'q10-stem');
   const answer = scope(page, 'q10-option-A');
@@ -414,6 +415,7 @@ test('the question screen restores a shared set across navigation and isolates q
     await page.getByRole('button', { name: text.back, exact: true }).click();
     await expect(question.locator('mark')).toHaveText('Place');
     await page.reload();
+    await resumeFromHome(page, record.attempt!.id);
     await expect(allMarks).toHaveCount(3);
     expect(await painted(stimulus, 3)).toBe('Place');
     expect(await painted(question, 1)).toBe('Place');

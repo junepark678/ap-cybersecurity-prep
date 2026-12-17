@@ -87,8 +87,9 @@ export function useAnnotateTool({ resetKey }: { resetKey: unknown }): AnnotateTo
   const sheet = useRef<HTMLElement>(null);
   const opener = useRef<{ element: HTMLElement | null; order: number; scope: Element } | null>(null);
   const restore = useRef<typeof opener.current>(null);
-  const latest = useRef({ store, draft });
-  latest.current = { store, draft };
+  const readOnly = useEngineState(state => state.readOnly);
+  const latest = useRef({ store, draft, readOnly });
+  latest.current = { store, draft, readOnly };
 
   const begin = (next: Draft, from: HTMLElement | null) => {
     opener.current = { element: from, order: next.order, scope: next.element };
@@ -108,6 +109,7 @@ export function useAnnotateTool({ resetKey }: { resetKey: unknown }): AnnotateTo
     setHint(null);
   }, []);
   const activate = () => {
+    if (latest.current.readOnly) return false;
     if (latest.current.draft) { finish(); return false; }
     const result = openSelection(latest.current.store, captureSelection(document.getSelection()));
     if ('refused' in result) {
@@ -121,7 +123,7 @@ export function useAnnotateTool({ resetKey }: { resetKey: unknown }): AnnotateTo
     return true;
   };
   const reopen = (element: Element, order: number) => {
-    if (latest.current.draft?.order === order) return;
+    if (latest.current.readOnly || latest.current.draft?.order === order) return;
     const next = openSaved(latest.current.store, element, order);
     // Even a click on a later fragment should return to this record's keyboard stop.
     if (next) begin(next, null);

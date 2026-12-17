@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
-import { questionPackage, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import { TOKENS } from '../src/styles/tokens.ts';
 import { t, text } from '../src/text/catalogue.ts';
@@ -53,6 +53,7 @@ async function openQuestion(page: Page, appUrl: string, viewport: Viewport = SHE
   await page.setViewportSize(viewport);
   await seedSitting(page, sittingRecord({ id: ID, ...sitting }));
   await page.goto(appUrl);
+  await resumeFromHome(page, ID);
   await expect(page.locator('.QuestionPane')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   return view(page);
@@ -243,6 +244,7 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
       await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
       await expect(v.strike('B')).toHaveCount(1);
       await page.reload();
+      await resumeFromHome(page, ID);
       await expect(v.pane).toBeVisible();
       await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
       await expect(v.control('B')).toHaveText(text.undo);
@@ -527,6 +529,7 @@ test('Q10 restores its own mark, strikes, selected radio and divider after navig
   await v.navCell(10).click();
   await expect(v.number).toHaveText('10');
   await page.reload();
+  await resumeFromHome(page, ID);
   await expect(divider).toHaveAttribute('aria-valuenow', '70');
   await expect(v.mark).toHaveAttribute('aria-pressed', 'true');
   await expect(v.control('B')).toHaveText(text.undo);
@@ -601,6 +604,7 @@ test.describe('Mark for Review', () => {
       await expect(v.number).toHaveText('5');
     });
     await page.reload();
+    await resumeFromHome(page, ID);
     await expect(v.pane).toBeVisible();
     await checkRequirement('DEC-37', async () => {
       await expect(v.mark, 'the mark survives a reload').toHaveAttribute('aria-pressed', 'true');

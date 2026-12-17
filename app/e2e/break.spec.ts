@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectPixel, expectStyle, measure, type Box } from './harness.ts';
 import { requirementsDir } from './support/paths.ts';
 import { readRequirement } from './support/requirements.ts';
-import { EPOCH, questionPackage, seedSitting, storedRecord } from './support/sitting.ts';
+import { EPOCH, questionPackage, resumeFromHome, seedSitting, storedRecord } from './support/sitting.ts';
 import { VIEWPORTS } from './viewports.ts';
 import { createEngine, type Command, type PracticeOptions, type Snapshot } from '../src/engine/index.ts';
 import { TIME_UP_MS } from '../src/screens/frame/timer-model.ts';
@@ -104,6 +104,7 @@ const flush = (page: Page, ms = 100) => page.clock.runFor(ms);
 async function openAt(page: Page, appUrl: string, sitting: Snapshot, start: number, pause: number) {
   await seedSitting(page, sitting, start, 'installed');
   await page.goto(appUrl);
+  await resumeFromHome(page, ID);
   await expect(page.locator('.ExamFrame, .BreakScreen').first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await afterEffects(page);
@@ -117,6 +118,7 @@ async function openAt(page: Page, appUrl: string, sitting: Snapshot, start: numb
 async function reloadAt(page: Page, pause: number, ready = '.BreakScreen') {
   await page.clock.resume();
   await page.reload();
+  await resumeFromHome(page, ID);
   await expect(page.locator(ready)).toBeVisible();
   await afterEffects(page);
   await page.clock.pauseAt(pause);
@@ -235,6 +237,7 @@ test.describe('Section I ends', () => {
   }, async ({ page, appUrl }) => {
     await seedSitting(page, record('review'));
     await page.goto(appUrl);
+    await resumeFromHome(page, ID);
     const u = ui(page);
     await u.next.focus();
     await checkRequirement('UI-DLG-08', async () => {
@@ -624,6 +627,7 @@ test('after Section II starts, neither the browser\'s back action nor any contro
 }, async ({ page, appUrl }) => {
   await seedSitting(page, record('break'), EPOCH, 'installed');
   await page.goto(appUrl);
+  await resumeFromHome(page, ID);
   const u = ui(page);
   await expect(u.screen).toBeVisible();
   const entries = await page.evaluate(() => history.length);
@@ -649,6 +653,7 @@ test('after Section II starts, neither the browser\'s back action nor any contro
     await expect(u.review).toHaveCount(0);
     await page.goForward().catch(() => null);
     if (!(await page.url()).startsWith(appUrl)) await page.goto(appUrl);
+    if (!await u.frame.isVisible()) await resumeFromHome(page, ID);
     await expect(u.frame).toBeVisible();
     await expect(u.title).toHaveText(text.sectionII);
     await expect(u.question).toHaveCount(0);
@@ -664,6 +669,7 @@ for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await seedSitting(page, record('break'), EPOCH);
     await page.goto(appUrl);
+    await resumeFromHome(page, ID);
     const u = ui(page);
     await expect(u.screen).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
