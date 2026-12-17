@@ -21,9 +21,10 @@ blocks:
   title: Order policy
   body:
   - type: paragraph
-    text: Check page references for whole numbers before indexing a book. New references pass
-      that check before indexing. Imported references go from an editable text field to the
-      index builder, which checks the length of the finished index.
+    text: Page references must be whole numbers from 1 through 250. The form requires one
+      to three digits with no other characters. The importer accepts three characters if
+      the first and last are digits.
+      Both paths send accepted references unchanged to the index.
 - type: excerpt
   title: Export alert
   body:

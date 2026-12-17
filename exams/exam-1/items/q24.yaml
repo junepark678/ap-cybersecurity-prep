@@ -15,51 +15,43 @@ stimulus:
   ref: exam-1-s02
 stem:
 - type: paragraph
-  text: Which zone shows the characteristic warning sign of wireless jamming in rows 1 to 8,
-    and what further evidence is needed to confirm the cause?
+  text: An analyst suspects deliberate radio interference. Which zone shows the characteristic pattern
+    in both the 08:10 and 08:15 reports, and how conclusive is the evidence?
 options:
   A:
   - type: paragraph
-    text: The platform ticket hall, where the highest number of devices failed, was jammed; the counts
-      confirm it.
+    text: The platform ticket hall. The two reports confirm the cause.
   B:
   - type: paragraph
-    text: The junction staff lounge, where each device failed, was jammed; the counts confirm it.
+    text: The junction staff lounge. The two reports confirm the cause.
   C:
   - type: paragraph
-    text: The platform ticket hall may have been jammed; a frequency scan for noise is needed to confirm
-      it.
+    text: The platform ticket hall. Confirmation requires a frequency scan for noise.
   D:
   - type: paragraph
-    text: The junction staff lounge may have been jammed; a frequency scan for noise is needed to confirm
-      it.
+    text: The junction staff lounge. Confirmation requires a frequency scan for noise.
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Rows 3 and 5 show 14 and 15 failures among 64 and 66 ticket hall devices; most stayed connected,
-    and no scan was run, so neither the zone nor the confirmation fits.
-  B: Rows 4 and 6 do show every lounge device failing, but the lead-in says no frequency scan was run,
-    so the counts alone cannot confirm jamming.
-  C: The ticket hall kept 50 and 51 devices connected in rows 3 and 5, so it lacks the sign of every device
-    in one area failing.
-  D: Rows 4 and 6 show 0 of 9 and 0 of 8 lounge devices connected while the ticket hall kept most of its
-    devices; with no scan, jamming is indicated but not confirmed.
+  A: Rows 3 and 5 show 50 and 51 connected devices in the hall. The controller counts cannot
+    establish the cause.
+  B: Rows 4 and 6 show complete loss in the lounge, but repeated counts do not measure noise.
+  C: A scan would be needed for confirmation, but most hall devices stayed connected in both reports.
+  D: The lounge lost 9 of 9 connections and then 8 of 8. No frequency scan was run to confirm
+    interference.
 misconception_tags:
-- absolute-count-over-proportion
-- indicator-treated-as-confirmation
+- largest-count-as-proof
+- repeated-indicator-as-confirmation
 - partial-outage-as-zone-wide-failure
 explanation:
 - type: paragraph
-  text: D is correct. Jamming is indicated when every wireless device in one physical area fails to connect.
-    Rows 4 and 6 show that in the junction staff lounge (9 of 9, then 8 of 8 devices failed), while the
-    platform ticket hall kept most of its devices connected. Confirming jamming takes a scan of the wireless
-    frequencies that finds electromagnetic noise, and the lead-in says no such scan was run.
-- type: paragraph
-  text: A and C point at the ticket hall because it has the larger number of failures, but most of its
-    devices stayed connected, which is not the area-wide loss that indicates jamming. B picks the right
-    zone but treats the indicator as proof; without a frequency scan the counts cannot confirm the cause.
+  text: Compare failures with the number of devices in each zone. The ticket hall had more
+    failures, but 50 of 64 devices and then 51 of 66 stayed connected. In the staff lounge,
+    9 of 9 devices failed and then 8 of 8 failed. That pattern suggests jamming in the lounge.
+    Seeing it twice still leaves the cause uncertain. Confirmation requires a scan that detects
+    noise on the wireless frequencies, and no scan was run.
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none
@@ -74,6 +66,6 @@ artifacts:
 - log
 - table
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.radio-evidence
 bank: exam
