@@ -178,3 +178,73 @@ def chmod_result(item: ParsedItem) -> list[bool]:
         found = perm.find_mode(option.text)
         flags.append(found is not None and found.bits == result.bits)
     return flags
+
+
+@hook("permissions.group-access")
+def group_access(item: ParsedItem) -> list[bool]:
+    """Check read and write access for a non-owner in the group of both files."""
+    question = re.fullmatch(
+        r"The account ([a-z][a-z0-9_-]*) belongs to ([a-z][a-z0-9_-]*) and owns neither file\. "
+        r"Based on these Linux permissions, what access does \1 have\?",
+        item.stem_text,
+    )
+    if not question or len(item.stimulus) != 1 or item.stimulus[0].get("type") != "code":
+        raise perm.ChmodError("expected a non-owner group question with one listing")
+    account, group = question.groups()
+    rows = item.stimulus[0]["text"].splitlines()
+    if len(rows) != 2:
+        raise perm.ChmodError("expected two regular files")
+
+    rights = {}
+    for row in rows:
+        fields = row.split()
+        if len(fields) != 9 or not re.fullmatch(r"-[rwx-]{9}", fields[0]):
+            raise perm.ChmodError("expected a plain regular file listing without ACL markers")
+        mode, owner, file_group, name = fields[0], fields[2], fields[3], fields[-1]
+        if owner == account or file_group != group:
+            raise perm.ChmodError("the listing contradicts the account's group or ownership")
+        if name in rights or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name):
+            raise perm.ChmodError("expected distinct simple filenames")
+        rights[name] = perm.decode(mode).group
+
+    choices = {
+        "Read both files without editing either.": set(),
+        "Read and edit both listed files.": set(rights),
+        **{f"Read both files and edit {name}.": {name} for name in rights},
+    }
+    if {option.text for option in item.options} != choices.keys():
+        raise perm.ChmodError("expected each write-access choice once for the listed files")
+    readable = all(bits.read for bits in rights.values())
+    writable = {name for name, bits in rights.items() if bits.write}
+    return [readable and choices[option.text] == writable for option in item.options]
+
+
+@hook("permissions.owner-execute")
+def owner_execute(item: ParsedItem) -> list[bool]:
+    """Evaluate each proposed symbolic change without running a command."""
+    question = re.fullmatch(
+        r"After an audit, the owner alone should be able to run ([A-Za-z0-9_-]+\.sh)\. "
+        r"The group and others must keep read access\. Which symbolic command does this "
+        r"without changing any other permissions\?",
+        item.stem_text,
+    )
+    if not question or len(item.stimulus) != 1 or item.stimulus[0].get("type") != "code":
+        raise perm.ChmodError("expected a single script listing and an owner-execution question")
+    filename = question[1]
+    lines = item.stimulus[0]["text"].splitlines()
+    if len(lines) != 2 or not lines[0].endswith(f"$ ls -l {filename}"):
+        raise perm.ChmodError("expected ls -l for the named script")
+    fields = lines[1].split()
+    if len(fields) != 9 or fields[-1] != filename or not re.fullmatch(r"-[rwx-]{9}", fields[0]):
+        raise perm.ChmodError("expected one plain regular file with the stated name")
+    original = perm.decode(fields[0]).mode
+    if not (original.group.read and original.others.read):
+        raise perm.ChmodError("the listing must already permit group and other reads")
+    desired = (original.bits | 0o100) & ~0o011
+    flags = []
+    for option in item.options:
+        command = re.fullmatch(r"chmod ([ugoa]+[=+-][rwx]+) " + re.escape(filename), option.text)
+        if not command:
+            raise perm.ChmodError("expected a symbolic chmod command for the listed script")
+        flags.append(perm.chmod(original, command[1]).bits == desired)
+    return flags
