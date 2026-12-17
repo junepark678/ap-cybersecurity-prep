@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="598" height="244" viewBox="0 0 598 244">
+  <title>Approaches and destinations at the sorting hub</title>
+  <rect width="598" height="244" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182331">
+    <rect x="394" y="8" width="196" height="228" fill="#edf2f6" stroke="#182331" stroke-width="1.5" rx="5"/>
+    <text x="492" y="32" font-weight="bold">Restricted area</text>
+    <rect x="6" y="34" width="154" height="50" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="83" y="65">Footpath</text>
+    <rect x="6" y="160" width="154" height="50" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="83" y="191">Loading lane</text>
+    <rect x="439" y="48" width="142" height="48" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="510" y="78">Sorting desks</text>
+    <rect x="439" y="163" width="142" height="48" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="510" y="193">Dispatch</text>
+    <rect x="232" y="90" width="162" height="64" fill="#fff" stroke="#182331" stroke-width="2"/>
+    <text x="313" y="75" font-weight="bold">Vestibule</text>
+    <path d="M160 59 L207 122 H416 L438 72 M160 185 L207 122 M416 122 L438 187" stroke="#182331" stroke-width="2.5" fill="none"/>
+    <path d="M232 103 V141 M394 103 V141" stroke="#182331" stroke-width="5" fill="none"/>
+    <path d="M227 122 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M325 122 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M414 122 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <text x="232" y="180" font-size="17">Outer</text>
+    <text x="232" y="201" font-size="17">door</text>
+    <text x="361" y="180" font-size="17">Inner</text>
+    <text x="361" y="201" font-size="17">door</text>
+    <path d="M367 163 L392 142 M232 163 V144" stroke="#182331" stroke-width="1.5" fill="none"/>
+  </g>
+</svg>

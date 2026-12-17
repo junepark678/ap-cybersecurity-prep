@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-1-q49
+exam: exam-1
+number: 49
+set_id: null
+unit: "2"
+topic: "2.2"
+lo: 2.2.B
+ek: [2.2.B.3]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q49.svg
+      alt: >-
+        The west panel feeds the radio and a shared outlet strip. The strip supplies both the
+        route display and the clock. The east panel feeds the ticket terminal and the lamp.
+      caption: "Power connections in the commuter dispatch office"
+stem:
+  - type: paragraph
+    text: >-
+      Someone deliberately disconnects the outlet strip from its panel at Elmloop Transit. The
+      diagram shows each device’s sole power source. Which pair of services becomes unavailable
+      as a result?
+options:
+  A:
+    - type: paragraph
+      text: "Displaying routes and showing the time"
+  B:
+    - type: paragraph
+      text: "Showing the time and sending radio calls"
+  C:
+    - type: paragraph
+      text: "Sending radio calls and issuing tickets"
+  D:
+    - type: paragraph
+      text: "Issuing tickets and displaying routes"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The display and clock both draw their power through the disconnected strip."
+  B: "The clock loses power, but the radio has its own branch from the west panel."
+  C: "The radio and ticket terminal each receive power without the strip."
+  D: "The route display loses power, but the ticket terminal runs from the east panel."
+misconception_tags:
+  - upstream-outage
+  - independent-feeds-fail
+  - confusing-panel-and-strip
+explanation:
+  - type: paragraph
+    text: >-
+      Follow the branches out of the strip. The display and clock lose power together, so staff
+      lose the route and time displays. The radio connects to the west panel separately. The
+      ticket terminal runs from the east panel, so both radio calls and ticket sales can
+      continue.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: single-power-dependency
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: dispatch-power-branches
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam

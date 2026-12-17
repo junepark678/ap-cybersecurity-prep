@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-2-q53
+exam: exam-2
+number: 53
+set_id: null
+unit: "2"
+topic: "2.3"
+lo: 2.3.A
+ek: [2.3.A.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Before leaving a workstation at Russetwheel Repair, employees put printed estimates
+      bearing customers’ addresses in a locked drawer. Which workstation policy does this
+      practice illustrate?
+options:
+  A:
+    - type: paragraph
+      text: "Clean desk policy"
+  B:
+    - type: paragraph
+      text: "Device locking policy"
+  C:
+    - type: paragraph
+      text: "Screen privacy policy"
+  D:
+    - type: paragraph
+      text: "Surge protection policy"
+key: A
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Putting away printed estimates keeps customer details off an unattended desk."
+  B: "The drawer contains paper estimates. The action does not lock a device."
+  C: "A screen filter limits viewing of a display and leaves loose papers visible."
+  D: "Putting paper away has no effect on voltage changes."
+misconception_tags:
+  - drawer-lock-as-device-lock
+  - screen-filter-for-paper
+  - power-control-for-privacy
+explanation:
+  - type: paragraph
+    text: >-
+      A clean desk policy keeps sensitive papers out of sight when employees step away. Here the
+      locked drawer protects printed addresses. Device locking limits use of an unattended
+      device, screen privacy limits what others see on the display, and surge protection
+      addresses electrical damage.
+difficulty: easy
+est_seconds: 36
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: clean-desk-requirement
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: repair-estimate-storage
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

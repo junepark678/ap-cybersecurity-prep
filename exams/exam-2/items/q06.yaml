@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-2-q06
+exam: exam-2
+number: 6
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.C
+ek: [2.4.C.2]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Spiralfin Hatchery security log with camera observations"
+      rows:
+        - n: 1
+          text: "Nov 18 16:32:00 pond-fs entry: fish nursery staff badge accepted"
+        - n: 2
+          text: "Nov 18 16:32:06 pond-fs camera: staff member leaves nursery"
+        - n: 3
+          text: "Nov 18 16:32:10 pond-fs sensor: fish nursery motion alert"
+        - n: 4
+          text: "Nov 18 16:32:11 pond-fs camera: visitor enters empty nursery alone"
+stem:
+  - type: paragraph
+    text: >-
+      A visitor may enter the fish nursery only with a staff escort. The camera covers the
+      entire room and its one doorway. What does the footage establish about the activity around
+      the alert?
+options:
+  A:
+    - type: paragraph
+      text: "The visitor had permission because a staff badge was accepted."
+  B:
+    - type: paragraph
+      text: "The staff member left and the visitor remained outside the nursery."
+  C:
+    - type: paragraph
+      text: "The visitor entered without permission after the staff member left."
+  D:
+    - type: paragraph
+      text: "The visitor came in with an escort who then left the room."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The staff scan in row 1 does not meet the rule requiring someone to accompany a visitor."
+  B: "The visitor comes inside in row 4."
+  C: "The staff member left in row 2. The camera then shows the visitor entering an empty room alone."
+  D: "The departure precedes the visitor’s arrival, so the two did not enter together."
+misconception_tags:
+  - badge-acceptance-as-escort
+  - ignoring-later-entry
+  - reversing-escort-sequence
+explanation:
+  - type: paragraph
+    text: >-
+      The motion alert signals movement. To tell whether the entry was allowed, check who was
+      present. The staff member left at 16:32:06. At 16:32:11 the visitor came inside alone.
+      That rules out both staying outside and arriving with an escort who left later. The
+      earlier badge scan cannot serve as an escort.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: motion-alert-corroboration
+  evidence_kind: alert-detail
+  direction: forward
+scenario: nursery-escort-alert
+artifacts: [log]
+verification: {kind: none, hook: none}
+bank: exam
