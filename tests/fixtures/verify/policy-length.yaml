@@ -1,0 +1,23 @@
+id: synthetic-policy-q03
+number: 3
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Spring Arts tests a new local password policy. The length check rejects 7 characters
+      as too short and accepts 10 and 8. Which change record describes the setting?
+options:
+  A:
+    - type: paragraph
+      text: The minimum password length is 8 characters.
+  B:
+    - type: paragraph
+      text: The maximum password length is 10 characters.
+  C:
+    - type: paragraph
+      text: The minimum password length is 7 characters.
+  D:
+    - type: paragraph
+      text: The maximum password length is 8 characters.
+key: A
+verification: {kind: computed, hook: policy.minimum-length}
