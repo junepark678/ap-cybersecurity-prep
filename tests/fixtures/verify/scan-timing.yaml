@@ -1,0 +1,36 @@
+id: fx-scan-timing-q01
+number: 1
+stimulus:
+  blocks:
+    - type: table
+      caption: Two scan methods on the same ticket terminal
+      columns: [Trial, Processor load, Scan time, Delivery time]
+      rows:
+        - [M, Light, 6 s, 1 s]
+        - [R, Light, 4 s, 6 s]
+        - [R, Heavy, 9 s, 7 s]
+        - [M, Heavy, 12 s, 2 s]
+stem:
+  - type: paragraph
+    text: >-
+      A terminal with limited processing power uses signature matching and anomaly analysis.
+      The trials follow their usual speed ranking. Under heavy load, a signature alert is due
+      within 15 seconds of scan start. Delivery begins when scanning ends. Which result should
+      the operator record?
+options:
+  A:
+    - type: paragraph
+      text: Trial M would be 1 second early.
+  B:
+    - type: paragraph
+      text: Trial R would be 6 seconds early.
+  C:
+    - type: paragraph
+      text: Trial R would be 1 second late.
+  D:
+    - type: paragraph
+      text: Trial R would be 5 seconds early.
+key: C
+verification:
+  kind: computed
+  hook: scans.alert-deadline
