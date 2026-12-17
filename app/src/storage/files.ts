@@ -1,12 +1,16 @@
-import type { AttemptSnapshot, Engine, Results, Tally } from '../engine';
+import type { AttemptSnapshot, Engine } from '../engine';
 import { migrate, validate } from './snapshot';
 
 const format = 'apcy-attempt';
 
-export function serializeAttempt(snapshot: AttemptSnapshot, scores: Results | null) {
+// The build supplies only qualified one-point ids, scoped by installed
+// exam and hash. A missing index cannot authorize a decision.
+declare const __ATTEMPT_CRITERIA__: Record<string, readonly string[]>;
+
+export function serializeAttempt(snapshot: AttemptSnapshot, revision: number | null) {
   const { examId, examHash, decisions } = snapshot.attempt;
-  const results = snapshot.phase.kind === 'finished' ? { decisions, scores } : undefined;
-  return JSON.stringify({ format, version: 1, examId, examHash, snapshot, results });
+  const results = snapshot.phase.kind === 'finished' ? { decisions } : undefined;
+  return JSON.stringify({ format, version: 1, revision, examId, examHash, snapshot, results });
 }
 
 export function downloadAttempt(json: string) {
@@ -23,7 +27,7 @@ export function downloadAttempt(json: string) {
 }
 
 export type ImportError = 'attemptInvalid' | 'attemptVersion' | 'attemptUnknownExam' | 'attemptExamChanged' |
-  'attemptLocked' | 'attemptConflict' | 'attemptInUse' | 'attemptConfirm';
+  'attemptRevision' | 'attemptLocked' | 'attemptConflict' | 'attemptInUse' | 'attemptConfirm';
 export const refused = (message: ImportError) => ({ ok: false, message } as const);
 
 function fields(value: unknown, names: string[]) {
@@ -31,36 +35,11 @@ function fields(value: unknown, names: string[]) {
     Object.keys(value).length === names.length && names.every(name => Object.prototype.hasOwnProperty.call(value, name));
 }
 
-function validTally(tally: Tally) {
-  return fields(tally, ['correct', 'total']) && Number.isSafeInteger(tally.total) && tally.total > 0 &&
-    Number.isSafeInteger(tally.correct) && tally.correct >= 0 && tally.correct <= tally.total;
-}
-
-function validGroups(groups: Record<string, Tally>, total: number) {
-  return !!groups && typeof groups === 'object' && !Array.isArray(groups) &&
-    Object.values(groups).every(validTally) && Object.values(groups).reduce((sum, row) => sum + row.total, 0) === total;
-}
-
-// A score report is informational. It never enters a snapshot or opens results.
-// Only the validated answer package can supply the key and the real criteria.
-function reportMatches(value: { decisions: Record<string, number>; scores: Results | null }, snapshot: AttemptSnapshot) {
-  const { decisions, questions } = snapshot.attempt;
-  if (!fields(value, ['decisions', 'scores']) || !fields(value.decisions, Object.keys(decisions)) ||
-      !Object.entries(decisions).every(([key, n]) => value.decisions[key] === n)) return false;
-  const s = value.scores;
-  if (s === null) return true;
-  if (!fields(s, ['mcq', 'byUnit', 'bySkill', 'bySkillCategory', 'criteria', 'frqPoints', 'fraction', 'composite']) ||
-      !validTally(s.mcq) || s.mcq.total !== Object.keys(questions).length ||
-      ![s.byUnit, s.bySkill, s.bySkillCategory].every(group => validGroups(group, s.mcq.total)) ||
-      s.frqPoints !== Object.values(decisions).filter(n => n === 1).length ||
-      !s.criteria || typeof s.criteria !== 'object' || Array.isArray(s.criteria)) return false;
-  if (s.fraction === null) {
-    if (s.composite !== null) return false;
-  } else if (!fields(s.fraction, ['numerator', 'denominator']) || !Number.isSafeInteger(s.fraction.numerator) ||
-      !Number.isSafeInteger(s.fraction.denominator) || s.fraction.denominator <= 0 ||
-      s.composite !== s.fraction.numerator / s.fraction.denominator || s.composite < 0 || s.composite > 100) return false;
-  return Object.entries(decisions).every(([key, n]) => s.criteria[key] === n) &&
-    Object.entries(s.criteria).every(([key, n]) => n === (decisions[key] ?? null));
+function validResults(value: { decisions: Record<string, number> }, snapshot: AttemptSnapshot) {
+  const { decisions, examId, examHash } = snapshot.attempt;
+  if (!fields(value, ['decisions']) || !fields(value.decisions, Object.keys(decisions))) return false;
+  const ids = typeof __ATTEMPT_CRITERIA__ === 'undefined' ? undefined : __ATTEMPT_CRITERIA__[examId + ':' + examHash];
+  return Object.entries(decisions).every(([key, n]) => ids?.includes(key) && value.decisions[key] === n);
 }
 
 export function parseAttempt(engine: Engine, json: string) {
@@ -69,19 +48,25 @@ export function parseAttempt(engine: Engine, json: string) {
     if (file?.format !== format) return refused('attemptInvalid');
     const migrated = migrate(file.snapshot);
     if (file.version !== 1 || !migrated) return refused('attemptVersion');
-    const checked = validate(engine, migrated);
+    const checked = validate(engine, migrated, 'import');
     if (checked.status === 'unknownExam') return refused('attemptUnknownExam');
     if (checked.status === 'examChanged') return refused('attemptExamChanged');
     if (checked.status !== 'ready') return refused('attemptInvalid');
     const { snapshot } = checked;
     const names = ['format', 'version', 'examId', 'examHash', 'snapshot'];
+    // Revisionless files can start a new history entry only. Leave room
+    // for the mandatory save on the next resume.
+    if ('revision' in file) names.push('revision');
+    const revision: number | null = file.revision ?? null;
+    if (revision !== null && (!Number.isSafeInteger(revision) || revision < 1 ||
+        revision >= Number.MAX_SAFE_INTEGER)) return refused('attemptInvalid');
     if (snapshot.phase.kind === 'finished') {
       names.push('results');
-      if (!reportMatches(file.results, snapshot)) return refused('attemptInvalid');
+      if (!validResults(file.results, snapshot)) return refused('attemptInvalid');
     }
     if (!fields(file, names) || file.examId !== snapshot.attempt.examId ||
         file.examHash !== snapshot.attempt.examHash) return refused('attemptInvalid');
-    return { ok: true, snapshot } as const;
+    return { ok: true, snapshot, revision } as const;
   } catch {
     return refused('attemptInvalid');
   }

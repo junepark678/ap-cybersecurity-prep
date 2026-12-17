@@ -170,10 +170,13 @@ Windows kill testing remains a release prerequisite under B0.8.
 `snapshot()` returns a detached JSON tree at the last observation. After
 exit, home retains the just-exited attempt for flushing. Opening setup
 releases the current reference. For each id, this engine retains the most
-recent frozen attempt to protect locks, deadlines, break progress and
-warning latches on restore or takeover. An idle checkpoint may trail
-the window's observed clock. Takeover keeps the higher reading and
-reconciles it before publishing. These checks last only for the
+recent writable attempt to protect locks, deadlines, break progress and
+warning latches on restore or takeover. A window yielding ownership still
+observes time. A lock first seen while yielding or failing a takeover
+cannot displace the owner's saved work. On retry the latest clock reading
+applies to that work before another edit. A finished sitting retains its
+final clock and display even when a stale window saw a later time.
+These checks last only for the
 engine's lifetime. The binding checks local revisions and writer ids
 across windows that share live storage.
 

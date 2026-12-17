@@ -10,9 +10,9 @@ export function migrate(value: unknown): Snapshot | undefined {
   return typeof version === 'number' ? migrations.get(version)?.(value) : undefined;
 }
 
-export function validate(engine: Engine, value: unknown): SnapshotCheck {
+export function validate(engine: Engine, value: unknown, source?: 'import'): SnapshotCheck {
   try {
-    return engine.inspectSnapshot(value);
+    return engine.inspectSnapshot(value, source);
   } catch {
     // Imported data can exceed the runtime's nesting limit.
     return { status: 'unreadable' };

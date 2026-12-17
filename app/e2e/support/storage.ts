@@ -2,12 +2,14 @@ import type { Page } from '@playwright/test';
 import { buildSync } from 'esbuild';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '../fixtures.ts';
+import { installedExams } from '../../scripts/read-package.ts';
 import type {} from './storage-page.ts';
 
 // Run the actual adapter and engine with the built exam scripts, using the
 // page's CSP and real storage area. No global or test hook enters dist/.
 async function install(page: Page) {
   const body = buildSync({
+    define: (await installedExams()).define,
     entryPoints: ['e2e/support/storage-page.ts'], write: false, bundle: true, format: 'iife', target: 'es2020'
   }).outputFiles[0].text;
   await page.route('**/__storage__.js', route => route.fulfill({ contentType: 'text/javascript', body }));
@@ -92,7 +94,7 @@ export async function exerciseStorage(page: Page, appUrl: string) {
     }, id);
     const file = await download;
     const buffer = readFileSync(await file.path());
-    expect(JSON.parse(buffer.toString()).snapshot).toEqual(expected);
+    expect(JSON.parse(buffer.toString())).toMatchObject({ revision: expect.any(Number), snapshot: expected });
     await page.evaluate(async id => {
       const { saves } = await window.sitting;
       if (!saves.reset(id).ok || saves.read(id)) throw new Error('Unable to reset');
@@ -107,6 +109,30 @@ export async function exerciseStorage(page: Page, appUrl: string) {
       const result = saves.importAttempt(await (element as HTMLInputElement).files![0].text());
       return result.ok ? saves.read(result.id) : result.message;
     })).toEqual(expected);
+  });
+  await test.step('check revision order and finished judgments without requesting answers', async () => {
+    expect(await page.evaluate(async id => {
+      const { saves, end, send } = await window.sitting;
+      const duplicate = saves.importAttempt(saves.exportAttempt(id)!);
+      if (!saves.resume(id).ok) throw new Error('Cannot resume the imported file');
+      end();
+      send({ type: 'skipBreak' });
+      end();
+      send({ type: 'exitToHome' });
+      const finished = JSON.parse(saves.exportAttempt(id)!);
+      const result = finished.results;
+      function decide(criterion: string) {
+        const candidate = structuredClone(finished);
+        candidate.revision++;
+        candidate.results.decisions[criterion] = candidate.snapshot.attempt.decisions[criterion] = 1;
+        const decision = saves.importAttempt(JSON.stringify(candidate));
+        return 'replace' in decision ? decision.replace().ok : decision;
+      }
+      return [duplicate, result, decide('A.fake'), decide('A.a-r1'), saves.read(id)?.attempt.decisions];
+    }, id)).toEqual([
+      { ok: false, message: 'attemptRevision' }, { decisions: {} },
+      { ok: false, message: 'attemptInvalid' }, true, { 'A.a-r1': 1 }
+    ]);
   });
   expect(answers).toEqual([]);
 }
