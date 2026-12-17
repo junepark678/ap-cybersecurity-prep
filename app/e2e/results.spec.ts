@@ -369,7 +369,18 @@ test.describe('self-scoring', () => {
     const work = page.locator('.PartScoring__work');
     for (const viewport of [{ width: 1280, height: 800 }, { width: 960, height: 540 }]) {
       await page.setViewportSize(viewport);
-      for (const item of await page.locator('.ScoringSources__source').all()) await expectInside(item, work);
+      // The sticky work column scrolls vertically. Every source must be reachable
+      // and must fit horizontally even when it is taller than the column.
+      const column = await measure(work);
+      for (const item of await page.locator('.ScoringSources__source').all()) {
+        await item.scrollIntoViewIfNeeded();
+        await expect(item).toBeInViewport();
+        const box = await measure(item);
+        expect(box.x).toBeGreaterThanOrEqual(column.x - 1);
+        expect(box.x + box.width).toBeLessThanOrEqual(column.x + column.width + 1);
+      }
+      await source.locator('.ReviewNotes').scrollIntoViewIfNeeded();
+      await expect(source.locator('.ReviewNotes')).toBeInViewport();
       await expectInside(source.locator('.ReviewNotes'), source);
       await expectNoHorizontalOverflow(page);
     }
