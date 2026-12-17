@@ -792,7 +792,7 @@ slots:
     unit: "4"
     topic: "4.4"
     lo: 4.4.D
-    ek: [4.4.D.5]
+    ek: [4.4.D.2]
     skill: 3.D
     ai_support: none
     stimulus_type: message-document
@@ -800,14 +800,14 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: explain, concept: offline-evidence-limit, evidence_kind: message-body, direction: consequence}
+    fingerprint: {task_shape: explain, concept: suspicious-origin-predating-reported-exposure, evidence_kind: message-body, direction: consequence}
     calibration_anchor: none
     cluster: A3.10
   - number: 54  # recognition
     unit: "4"
     topic: "4.2"
     lo: 4.2.A
-    ek: [4.2.A.6]
+    ek: [4.2.A.4]
     skill: 2.A
     ai_support: none
     stimulus_type: message-document
@@ -815,7 +815,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: B
-    fingerprint: {task_shape: explain, concept: cross-account-hash-separation, evidence_kind: policy-clause, direction: consequence}
+    fingerprint: {task_shape: explain, concept: deprecated-digest-collision-weakness, evidence_kind: policy-clause, direction: consequence}
     calibration_anchor: none
     cluster: A3.10
   - number: 55  # judgment
@@ -932,7 +932,7 @@ frq:
       skill: 3.D
       lo: [3.5.E]
       source_refs: [S1]
-      fingerprint: {task_shape: locate, concept: lookalike-broadcast, evidence_kind: log-line, direction: inverse}
+      fingerprint: {task_shape: locate, concept: persistent-impersonation-signal-across-scans, evidence_kind: event-sequence, direction: inverse}
     - part: A
       sub: iii
       verb: Describe
