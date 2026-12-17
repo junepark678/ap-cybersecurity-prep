@@ -1,0 +1,830 @@
+schema_version: 1
+exam: exam-3
+title: Render workstation cel-forge
+device: animation-render-workstation
+sources:
+- id: S1
+  title: Approved render workflow for cel-forge
+  kind: table
+  blocks:
+  - type: paragraph
+    text: Celgrove Studio, an animation production company, keeps the workstation cel-forge in its render suite. The studio's workflow sheet sets these rules for it.
+  - type: table
+    columns:
+    - Item
+    - Rule
+    rows:
+    - - Workstation
+      - cel-forge (10.53.2.15) runs the nightly render batch. Its main user is the render lead, Lina Roe (account lroe).
+    - - Software installation
+      - Only studio IT (account celops) installs software on cel-forge, and only versions on the approved list, taken from the studio repository. Other staff may not add programs or plug-ins.
+    - - Approved list
+      - framestack-renderer 5.2 (render engine); inkwash-brushes 1.2 (brush presets only; starts no services or processes)
+    - - Malware scanning
+      - avscan compares the files in /home, /opt and /srv with its signature database every night at 02:00. The database is updated weekly.
+    - - Render script
+      - The owner, lroe, starts the script /opt/celrender/render.sh directly as an executable program for the nightly batch. Members of group render read the script to review it; they do not edit or run it.
+    - - Delivery
+      - Finished frames leave cel-forge only by SFTP (TCP port 22) to the file server frame-nas (10.53.4.20).
+    - - Outbound transfers
+      - No other file transfer may leave cel-forge. The host firewall must block FTP (TCP port 21) to every destination.
+    row_numbers: true
+- id: S2
+  title: Script folder listing for /opt/celrender
+  kind: table
+  blocks:
+  - type: table
+    caption: Long listing of /opt/celrender, taken on Mar 5.
+    columns:
+    - Mode
+    - Owner
+    - Group
+    - Bytes
+    - Modified
+    - File
+    rows:
+    - - '-rw-r-----'
+      - lroe
+      - render
+      - '2148'
+      - Mar 4 17:05
+      - render.sh
+    - - '-rw-rw-r--'
+      - lroe
+      - render
+      - '312'
+      - Mar 4 17:02
+      - timings.txt
+    - - '-rw-r--r--'
+      - lroe
+      - render
+      - '90416'
+      - Mar 4 01:12
+      - track.log
+    row_numbers: true
+- id: S3
+  title: Installation and process history on cel-forge
+  kind: log
+  blocks:
+  - type: log
+    caption: System log entries for software installations, scans and background processes.
+    rows:
+    - n: 1
+      text: 'Mar  2 08:41:05 cel-forge pkgsys[1874]: celops installed framestack-renderer 5.2 from the studio repository'
+    - n: 2
+      text: 'Mar  2 08:41:09 cel-forge pkgsys[1874]: celops installed inkwash-brushes 1.2 from the studio repository'
+    - n: 3
+      text: 'Mar  4 02:00:00 cel-forge avscan[2010]: nightly scan of /home /opt /srv finished: 0 signature matches'
+    - n: 4
+      text: 'Mar  4 13:22:47 cel-forge pkgsys[2295]: lroe installed inkwash-brushes 1.4 from a downloaded archive'
+    - n: 5
+      text: 'Mar  4 13:22:52 cel-forge systemd[1]: Started inkwash-sync background service for user lroe'
+    - n: 6
+      text: 'Mar  4 13:23:10 cel-forge inkwash-sync[2301]: watching /srv/renders for new files'
+    - n: 7
+      text: 'Mar  5 02:00:00 cel-forge avscan[2388]: nightly scan of /home /opt /srv finished: 0 signature matches'
+    - n: 8
+      text: 'Mar  5 21:47:30 cel-forge inkwash-sync[2301]: sending /srv/renders/frames.bin to 203.0.113.121'
+- id: S4
+  title: Sign-in results on cel-forge
+  kind: log
+  blocks:
+  - type: log
+    caption: Authentication log for the workstation's remote sign-in service, with one entry from the studio's sign-in audit tool.
+    rows:
+    - n: 1
+      text: 'Mar  5 17:58:02 cel-forge sshd[4012]: Failed password for tdel from 10.53.1.31 port 52210 ssh2'
+    - n: 2
+      text: 'Mar  5 17:58:09 cel-forge sshd[4012]: Accepted password for tdel from 10.53.1.31 port 52210 ssh2'
+    - n: 3
+      text: 'Mar  5 21:04:10 cel-forge sshd[4301]: Failed password for asorrel from 10.53.8.61 port 41002 ssh2'
+    - n: 4
+      text: 'Mar  5 21:04:11 cel-forge sshd[4303]: Failed password for bsung from 10.53.8.61 port 41004 ssh2'
+    - n: 5
+      text: 'Mar  5 21:04:12 cel-forge sshd[4305]: Failed password for celops from 10.53.8.61 port 41006 ssh2'
+    - n: 6
+      text: 'Mar  5 21:04:13 cel-forge sshd[4307]: Failed password for lroe from 10.53.8.61 port 41008 ssh2'
+    - n: 7
+      text: 'Mar  5 21:04:14 cel-forge sshd[4309]: Failed password for mcole from 10.53.8.61 port 41010 ssh2'
+    - n: 8
+      text: 'Mar  5 21:04:15 cel-forge sshd[4311]: Failed password for mnoll from 10.53.8.61 port 41012 ssh2'
+    - n: 9
+      text: 'Mar  5 21:04:16 cel-forge sshd[4313]: Failed password for nkern from 10.53.8.61 port 41014 ssh2'
+    - n: 10
+      text: 'Mar  5 21:04:17 cel-forge sshd[4315]: Failed password for rpal from 10.53.8.61 port 41016 ssh2'
+    - n: 11
+      text: 'Mar  5 21:04:18 cel-forge sshd[4317]: Failed password for tdel from 10.53.8.61 port 41018 ssh2'
+    - n: 12
+      text: 'Mar  5 21:04:25 cel-forge authwatch[4320]: the 9 failed sign-ins from 10.53.8.61 between 21:04:10 and 21:04:18 each submitted the same candidate password (value not stored)'
+- id: S5
+  title: Host firewall rules on cel-forge
+  kind: table
+  blocks:
+  - type: table
+    caption: Rules are checked from rule 1 downward, and the first rule that matches a packet decides it. cel-forge is 10.53.2.15.
+    columns:
+    - Rule
+    - Action
+    - Direction
+    - Protocol
+    - Port
+    - Source
+    - Destination
+    rows:
+    - - '1'
+      - Allow
+      - Inbound
+      - TCP
+      - '22'
+      - 10.53.0.0/16
+      - 10.53.2.15
+    - - '2'
+      - Allow
+      - Outbound
+      - TCP
+      - '22'
+      - 10.53.2.15
+      - 10.53.4.20
+    - - '3'
+      - Deny
+      - Inbound
+      - TCP
+      - '21'
+      - ALL
+      - ALL
+    - - '4'
+      - Allow
+      - Outbound
+      - ALL
+      - ALL
+      - 10.53.2.15
+      - ALL
+    - - '5'
+      - Deny
+      - Inbound
+      - ALL
+      - ALL
+      - ALL
+      - ALL
+    row_numbers: true
+- id: S6
+  title: Transfer decisions on cel-forge
+  kind: log
+  blocks:
+  - type: log
+    caption: Host firewall log entries for file-transfer connections.
+    rows:
+    - n: 1
+      text: 'Mar  3 01:10:52 cel-forge kernel: [UFW ALLOW] IN= OUT=eth0 SRC=10.53.2.15 DST=10.53.4.20 PROTO=TCP PORT=22'
+    - n: 2
+      text: 'Mar  4 01:12:40 cel-forge kernel: [UFW ALLOW] IN= OUT=eth0 SRC=10.53.2.15 DST=10.53.4.20 PROTO=TCP PORT=22'
+    - n: 3
+      text: 'Mar  5 21:03:58 cel-forge kernel: [UFW BLOCK] IN=eth0 OUT= SRC=10.53.8.61 DST=10.53.2.15 PROTO=TCP PORT=21'
+    - n: 4
+      text: 'Mar  5 21:47:31 cel-forge kernel: [UFW ALLOW] IN= OUT=eth0 SRC=10.53.2.15 DST=203.0.113.121 PROTO=TCP PORT=21'
+parts:
+- part: A
+  sub: i
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: Studio IT concludes that staff outside IT may not add any program or plug-in to cel-forge. Identify the row of S1 that supports this conclusion, and state which software that row lets studio IT install.
+  points: 1
+  skill: 2.A
+  lo:
+  - 4.3.A
+  evidence_rows:
+  - source: S1
+    row: 2
+  model_response:
+  - type: paragraph
+    text: S1 row 2. Only studio IT, using the account celops, may install software on cel-forge, and only versions on the approved list taken from the studio repository. Other staff may not add programs or plug-ins, which keeps unreviewed software off the workstation.
+  earn_rules:
+  - id: a-i-boundary
+    text: Identifies S1 row 2 (by number, or by quoting or closely paraphrasing it) and states that studio IT may install only versions on the approved list or only software from the studio repository (either limit earns).
+    points: 1
+  no_earn_rules:
+  - id: a-i-list-only
+    text: Cites S1 row 3 alone. Row 3 lists approved versions but does not say who may install software.
+  - id: a-i-no-row
+    text: Restates only that staff outside IT may not install, or states the limit without locating it in S1 row 2.
+  earn_examples:
+  - 'Row 2: only celops installs, and only listed versions from the studio repository.'
+  - S1 row 2. Studio IT may put on cel-forge only the approved-list versions from the studio repository.
+  no_earn_examples:
+  - Row 3, because inkwash-brushes 1.4 is not on the approved list.
+  - Row 2, because only IT may install software.
+  notes: Row 2 alone sets who may install and what. Row 3 is the list that row 2 refers to. A response that names rows 2 and 3 together earns the point when it states the row 2 limit on which versions IT may install.
+  fingerprint:
+    task_shape: locate
+    concept: installation-approval-boundary
+    evidence_kind: policy-clause
+    direction: inverse
+  verification:
+    kind: none
+    hook: none
+- part: A
+  sub: ii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: S3 row 4 records an installation on cel-forge. Compare that installation with the installation rules in S1, and explain what following those rules would have changed in the events that S3 records afterward.
+  points: 1
+  skill: 2.C
+  lo:
+  - 4.3.A
+  evidence_rows:
+  - source: S1
+    row: 2
+  - source: S1
+    row: 3
+  - source: S3
+    row: 4
+  - source: S3
+    row: 5
+  - source: S3
+    row: 6
+  - source: S3
+    row: 8
+  model_response:
+  - type: paragraph
+    text: S3 row 4 falls outside S1 rows 2 and 3 in three ways. lroe installed the package, not celops. Version 1.4 is not the approved version 1.2. It came from a downloaded archive, not the studio repository. Had the rules been followed, the package would never have been installed. The inkwash-sync service that started in S3 row 5 would not have run, and frames.bin would not have been sent out in S3 row 8.
+  earn_rules:
+  - id: a-ii-impact
+    text: 'Names at least one specific way S3 row 4 falls outside S1 rows 2 and 3 (installed by lroe rather than celops; version 1.4 rather than the approved 1.2; from a downloaded archive rather than the studio repository) and explains a consequence: the package would not have been on cel-forge, so a later event it caused in S3 (row 5, 6 or 8) would not have occurred.'
+    points: 1
+  no_earn_rules:
+  - id: a-ii-no-effect
+    text: Lists how the installation breaks S1 but gives no effect on any later S3 event.
+  - id: a-ii-generic
+    text: Gives only a general benefit, such as a safer computer, that is not tied to a later S3 event.
+  earn_examples:
+  - lroe installed version 1.4 from a download, but only celops may install and only 1.2 is approved. Following S1 would have kept the package off cel-forge, so the background service in row 5 would never have started.
+  no_earn_examples:
+  - Row 4 is not allowed because only IT can install software.
+  - Following the rules would have made cel-forge more secure.
+  notes: Credit does not depend on A(i) or on naming the malware type, which C(i) scores. Any of S3 rows 5, 6 or 8 is an acceptable consequence. The response need not single out the first row of the process, which C(ii) scores.
+  fingerprint:
+    task_shape: compare
+    concept: unapproved-plugin-impact
+    evidence_kind: event-sequence
+    direction: consequence
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: Determine which kind of password attack S4 records. Support your answer with the pattern of the sign-in attempts and with the finding in S4 row 12. Both kinds of support are required.
+  points: 1
+  skill: 3.D
+  lo:
+  - 4.4.D
+  - 4.2.B
+  evidence_rows:
+  - source: S4
+    row: 3
+  - source: S4
+    row: 4
+  - source: S4
+    row: 5
+  - source: S4
+    row: 6
+  - source: S4
+    row: 7
+  - source: S4
+    row: 8
+  - source: S4
+    row: 9
+  - source: S4
+    row: 10
+  - source: S4
+    row: 11
+  - source: S4
+    row: 12
+  model_response:
+  - type: paragraph
+    text: Password spraying. S4 rows 3–11 show nine failed sign-ins from one address, 10.53.8.61, each for a different account, within nine seconds (21:04:10 to 21:04:18). No account is tried twice. S4 row 12 confirms that every one of those attempts submitted the same candidate password. One common password tried across many accounts is spraying, not many guesses against a single account.
+  earn_rules:
+  - id: b-i-spraying
+    text: 'Determines password spraying and supports it with both: (a) the pattern in S4 rows 3–11 (many different accounts, about one attempt each, from one address within seconds) and (b) the finding in S4 row 12 that the attempts used one identical password.'
+    points: 1
+  no_earn_rules:
+  - id: b-i-one-support
+    text: Names password spraying with only one of the two kinds of support.
+  - id: b-i-other-attack
+    text: Names credential stuffing, a dictionary attack, brute force or an offline attack. No stolen or default credential pairs appear, each account is tried only once, and every attempt reaches the sign-in service.
+  earn_examples:
+  - 'Password spraying: 10.53.8.61 failed once on each of nine accounts in under ten seconds (S4 rows 3–11), and S4 row 12 says they all used the same password.'
+  no_earn_examples:
+  - Password spraying, because many accounts were tried from one address in S4 rows 3–11.
+  - Brute force, because there were nine failures in nine seconds.
+  notes: S4 rows 1–2 are a routine mistyped password followed by a successful sign-in and are not part of the attack. S4 row 12 records no password and does not name the attack.
+  fingerprint:
+    task_shape: infer
+    concept: password-spraying
+    evidence_kind: event-sequence
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: ii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: Describe a way of monitoring the sign-in records of cel-forge that would flag activity like the failed sign-ins from 10.53.8.61 while it is happening. Explain why your approach suits this activity better than an alert on repeated failures for one account.
+  points: 1
+  skill: 3.B
+  lo:
+  - 4.4.A
+  evidence_rows:
+  - source: S4
+    row: 3
+  - source: S4
+    row: 6
+  - source: S4
+    row: 11
+  model_response:
+  - type: paragraph
+    text: Count failed sign-ins for each source address across all accounts over a short window, and alert when one address fails on several different accounts, for example five accounts within one minute. In S4 each account fails only once (rows 3–11), so an alert that waits for repeated failures on one account would never fire. The count for 10.53.8.61 reaches nine different accounts in nine seconds.
+  earn_rules:
+  - id: b-ii-cross-account
+    text: Describes a monitor that groups failed sign-ins by source address, or across accounts, within a short window and alerts on many different accounts, and explains that each account in S4 rows 3–11 fails only once, so a per-account threshold would not trigger.
+    points: 1
+  no_earn_rules:
+  - id: b-ii-per-account
+    text: Proposes account lockout or a failure threshold for each account.
+  - id: b-ii-unrelated
+    text: Proposes monitoring unrelated to the sign-in pattern, such as malware scanning, or a later periodic review that would not flag the activity while it happens.
+  earn_examples:
+  - Alert when one address fails sign-ins for five or more different usernames within a minute. Here every username failed once, so counting failures per account would miss it.
+  no_earn_examples:
+  - Lock each account after three failed sign-ins.
+  - Review the authentication log every week.
+  notes: A response may add a response step, such as blocking the address after the alert, but must describe the cross-account detection and why per-account counting misses it.
+  fingerprint:
+    task_shape: choose
+    concept: multi-account-activity-monitor
+    evidence_kind: log-line
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: Determine which type of malware the package installed in S3 row 4 most likely is. Support your answer by matching what S1 says about that package with what S3 shows it doing.
+  points: 1
+  skill: 3.D
+  lo:
+  - 4.4.A
+  evidence_rows:
+  - source: S1
+    row: 3
+  - source: S3
+    row: 4
+  - source: S3
+    row: 5
+  - source: S3
+    row: 6
+  - source: S3
+    row: 8
+  model_response:
+  - type: paragraph
+    text: A trojan. The package carries the name of an approved plug-in, inkwash-brushes (S1 row 3), so it looks like safe, approved software. S1 row 3 says that brush pack holds brush presets only and starts no services or processes. Yet in S3 the package started a background service (row 5) that watched the render folder (row 6) and sent frames.bin to an outside address (row 8). Hidden behavior inside software that looks safe is what makes it a trojan. Nothing shows it spreading by itself, encrypting files or recording keystrokes.
+  earn_rules:
+  - id: c-i-trojan
+    text: Determines trojan and supports it by matching S1 with S3. The package posed as approved software (the inkwash-brushes name in S1 row 3) while doing something S1 says that software does not do (a service, watching files or sending files in S3 rows 5, 6 or 8).
+    points: 1
+  no_earn_rules:
+  - id: c-i-one-source
+    text: Names a trojan with support from only one source.
+  - id: c-i-other-type
+    text: Names a worm, virus, ransomware, spyware or a keylogger. Nothing in S3 shows the program spreading by itself, attaching to other files, encrypting files, reporting user activity or capturing keystrokes; the deciding evidence is the disguise as an approved plug-in.
+  earn_examples:
+  - A trojan. It was disguised as the approved inkwash-brushes plug-in in S1 row 3, but S3 rows 5–8 show it running a hidden service that sent frames.bin out.
+  no_earn_examples:
+  - A trojan, because it sent a file to 203.0.113.121 in S3 row 8.
+  - A worm, because it sent frames.bin over the network.
+  notes: A response that calls the program a remote access trojan still classifies it as a trojan and earns the point when the S1 and S3 match is given.
+  fingerprint:
+    task_shape: classify
+    concept: trojan
+    evidence_kind: cross-source-match
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: ii
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: An analyst concludes that a new background process started on cel-forge after the installation in S3 row 4. Identify the S3 row that first records this process, and explain, using S3 alone, why the process is unexpected.
+  points: 1
+  skill: 3.D
+  lo:
+  - 4.4.A
+  evidence_rows:
+  - source: S3
+    row: 2
+  - source: S3
+    row: 4
+  - source: S3
+    row: 5
+  model_response:
+  - type: paragraph
+    text: S3 row 5, where the inkwash-sync background service starts for lroe five seconds after the row 4 installation. It is unexpected because installing the same brush pack from the studio repository in S3 row 2 (version 1.2) started no process at all. A pack of brush presets has no reason to run a background service, and this one goes on to watch /srv/renders in S3 row 6.
+  earn_rules:
+  - id: c-ii-process-row
+    text: 'Identifies S3 row 5 and explains from S3 why the process is unexpected: for example, the S3 row 2 installation of the same brush pack started no process, the service began seconds after the row 4 installation, or a brush pack has no need to watch render files (S3 row 6).'
+    points: 1
+  no_earn_rules:
+  - id: c-ii-later-row
+    text: Names S3 row 6 or row 8 as the first record of the process.
+  - id: c-ii-no-reason
+    text: Names S3 row 5 without a reason the process is unexpected.
+  earn_examples:
+  - S3 row 5. inkwash-sync starts right after the 1.4 installation, but when celops installed 1.2 in S3 row 2 nothing started.
+  no_earn_examples:
+  - S3 row 8, where it sends frames.bin.
+  - S3 row 5 shows that a service started.
+  notes: S3 row 5 is the first row that names the process. A response that names row 5 and uses row 6 or row 8 as its reason earns the point.
+  fingerprint:
+    task_shape: locate
+    concept: unexpected-background-process
+    evidence_kind: log-line
+    direction: inverse
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: iii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: 'S1 sets two separate safeguards for software on cel-forge: a rule on what may be installed, and nightly malware scanning. Using the evidence in S3, explain why the studio needs both. Describe one gap that each safeguard covers and the other does not.'
+  points: 1
+  skill: 2.B
+  lo:
+  - 4.3.A
+  - 4.3.B
+  evidence_rows:
+  - source: S1
+    row: 2
+  - source: S1
+    row: 4
+  - source: S3
+    row: 4
+  - source: S3
+    row: 7
+  model_response:
+  - type: paragraph
+    text: Scanning alone did not catch this package. The nightly scan after it was installed found 0 signature matches (S3 row 7), because the database held no signature for it. The installation rule covers that gap, since it keeps any unlisted program off cel-forge whether or not a signature exists. The installation rule cannot cover the opposite gap. It does not check a malicious file that reaches cel-forge without being installed, or an approved program that later turns out to be malicious. Scanning covers those, because every night it compares each file in /home, /opt and /srv with known signatures, however the file arrived.
+  earn_rules:
+  - id: c-iii-two-gaps
+    text: 'Explains both gaps: (a) the installation rule stops unlisted software even when no signature matches it, supported by the 0-match scan after the installation (S3 row 7); and (b) scanning catches known malicious files that the installation rule does not check, such as a file that arrives without an installation or an approved program later found to be malicious.'
+    points: 1
+  no_earn_rules:
+  - id: c-iii-one-gap
+    text: Explains the gap covered by only one of the two safeguards.
+  - id: c-iii-response
+    text: Describes quarantining or removing the package instead of comparing what the two safeguards cover.
+  earn_examples:
+  - The 02:00 scan on Mar 5 (S3 row 7) found nothing after the plug-in went in, so only the installation rule would have stopped it. That rule never looks at files copied in some other way or at an approved program that later turns bad, and the nightly signature scan does.
+  no_earn_examples:
+  - Scanning finds malware and the installation rule stops people installing things, so both help.
+  - The scan should quarantine inkwash-sync.
+  notes: S3 row 3 is a scan from before the installation and shows no gap. A response that says the scan after the installation missed the package earns support (a) without giving the row number.
+  fingerprint:
+    task_shape: explain
+    concept: approval-plus-scanning
+    evidence_kind: policy-clause
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: D
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: The nightly render batch on Mar 5 did not start because lroe could not run render.sh. Determine which permission is missing and for which class, and justify your answer from S1 and S2.
+  points: 1
+  skill: 2.C
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - source: S1
+    row: 5
+  - source: S2
+    row: 1
+  model_response:
+  - type: paragraph
+    text: Execute is missing for the owner. S2 row 1 shows that lroe owns the script render.sh and that its mode is -rw-r-----. The owner triplet rw- lets lroe read and change the file but has no x. S1 row 5 says lroe starts the script directly as an executable program, which needs the execute permission.
+  earn_rules:
+  - id: d-i-owner-execute
+    text: Determines that the owner (lroe) lacks execute, and justifies it with the owner triplet rw- in S2 row 1 (no x) and the fact that lroe, the owner, must run the script directly as a program (S1 row 5).
+    points: 1
+  no_earn_rules:
+  - id: d-i-wrong-class
+    text: Names execute but for the group, for others or for all classes.
+  - id: d-i-wrong-right
+    text: Names read or write as the missing permission.
+  earn_examples:
+  - lroe owns the file render.sh (S2 row 1) and the owner bits are rw-, so the owner has no execute right. S1 row 5 needs it because lroe runs the script as a program.
+  no_earn_examples:
+  - Group render needs execute so the batch can run.
+  - The file is missing x.
+  notes: The listing in S2 row 1 shows the owner and the starting mode. A response that gives the owner triplet as rw- or the octal mode as 640 supports the claim.
+  fingerprint:
+    task_shape: justify
+    concept: missing-script-right
+    evidence_kind: permission-bits
+    direction: inverse
+  verification:
+    kind: none
+    hook: none
+- part: D
+  sub: ii
+  verb: Write
+  prompt:
+  - type: paragraph
+    text: Write one chmod command that makes /opt/celrender/render.sh meet S1 row 5 while leaving every other permission bit of the file unchanged.
+  points: 1
+  skill: 2.D
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - source: S1
+    row: 5
+  - source: S2
+    row: 1
+  model_response:
+  - type: code
+    variant: terminal
+    text: chmod u+x /opt/celrender/render.sh
+  - type: paragraph
+    text: The mode changes from -rw-r----- (640) to -rwxr----- (740). The numeric form chmod 740 /opt/celrender/render.sh gives the same result.
+  earn_rules:
+  - id: d-ii-command
+    text: Writes a valid chmod command on the file render.sh that adds execute for the owner only, such as chmod u+x render.sh or chmod 740 render.sh, with or without the /opt/celrender/ path.
+    points: 1
+  no_earn_rules:
+  - id: d-ii-too-broad
+    text: Grants execute to the group or to others, as chmod +x render.sh or chmod a+x render.sh (each gives 751) or chmod 750 render.sh does.
+  - id: d-ii-other-bits
+    text: Changes another bit or names no file, as chmod 700 render.sh (removes group read), chmod 744 render.sh (adds read for others) or chmod u+x with no file does.
+  earn_examples:
+  - - code: chmod u+x render.sh
+  - - code: chmod 740 /opt/celrender/render.sh
+  no_earn_examples:
+  - - code: chmod +x render.sh
+  - - code: chmod 755 render.sh
+  notes: The starting mode is 640 (-rw-r-----, S2 row 1). Both u+x and 740 give -rwxr-----. Accept either form. Under the default umask 022, chmod +x adds execute for all three classes (751), which lets group render run the script against S1 row 5.
+  fingerprint:
+    task_shape: construct
+    concept: grant-owner-execute
+    evidence_kind: cross-source-match
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: D
+  sub: iii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: Suppose the script render.sh is repaired by the smallest permission change that lets lroe run it. Using S2, describe what members of group render can and cannot do with the script after the repair, and how this compares with what they could do before it.
+  points: 1
+  skill: 2.C
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - source: S2
+    row: 1
+  model_response:
+  - type: paragraph
+    text: The group triplet in S2 row 1 is r--. The smallest repair adds execute for the owner only, so the group triplet stays r--. Before and after the repair, members of group render can read (view) the script but cannot change it or run it. Their access is unchanged.
+  earn_rules:
+  - id: d-iii-group-unchanged
+    text: States that the rights of group render stay r-- (read only, so members can view the script but cannot change or run it) and that these rights are the same before and after the repair.
+    points: 1
+  no_earn_rules:
+  - id: d-iii-group-changes
+    text: States that group members gain execute or write, or lose read.
+  - id: d-iii-wrong-class
+    text: Describes the rights of the owner or of others instead of the group.
+  earn_examples:
+  - The group bits stay r--, so render group members could only read the script before and can still only read it after. They still cannot edit or run it.
+  no_earn_examples:
+  - Group members can now run render.sh.
+  - The group has r--.
+  notes: The prompt fixes the repair as the smallest change that lets lroe run the script, so this criterion does not depend on the command written in D(ii). A response need not say which bit the repair adds, which D(i) scores.
+  fingerprint:
+    task_shape: compare
+    concept: unchanged-group-rights
+    evidence_kind: permission-bits
+    direction: consequence
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: i
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: The studio meant the host firewall on cel-forge to stop FTP transfers leaving the workstation, yet S6 row 4 records one that was allowed. Using S5 and S6, identify the S5 rule that was meant to stop such transfers and the setting in that rule that let this transfer through. Cite S6 evidence for your answer.
+  points: 1
+  skill: 2.C
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - source: S5
+    row: 3
+  - source: S5
+    row: 4
+  - source: S6
+    row: 3
+  - source: S6
+    row: 4
+  model_response:
+  - type: paragraph
+    text: Rule 3 (Deny, TCP, port 21) is the FTP block, but its direction is set to Inbound. The transfer in S6 row 4 is outbound (OUT=eth0, SRC=10.53.2.15), so rule 3 never matches it, and the packet falls through to rule 4, which allows all outbound traffic from cel-forge. S6 row 3 shows rule 3 blocking an inbound FTP connection from 10.53.8.61 instead.
+  earn_rules:
+  - id: e-i-direction
+    text: Identifies rule 3 and its direction setting (Inbound where Outbound is needed) as what let the transfer through, citing S6 row 3 or S6 row 4 as evidence.
+    points: 1
+  no_earn_rules:
+  - id: e-i-rule-four
+    text: Identifies rule 4 as the failed rule, or proposes removing rule 4, without naming the direction of rule 3.
+  - id: e-i-other-field
+    text: Names rule 3 but blames its port, protocol, source or destination.
+  earn_examples:
+  - Rule 3 is set to Inbound, so the outbound FTP upload in S6 row 4 skips it and rule 4 allows it. S6 row 3 shows rule 3 blocking only incoming FTP.
+  no_earn_examples:
+  - Rule 4 allows all outbound traffic, so rule 4 let the transfer through.
+  - Rule 3 should use port 22.
+  notes: Rule 4 is the rule that decided S6 row 4, but the prompt asks for the rule meant to stop the transfer and the setting that failed. A response that names the direction of rule 3 and also mentions rule 4 earns the point.
+  fingerprint:
+    task_shape: trace
+    concept: reversed-filter-direction
+    evidence_kind: log-line
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: ii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: Using S1 and S6, explain how enforcing the outbound restriction in S1 row 7 would have changed the outcome of the transfer in S6 row 4, and why that lowers the risk to the studio.
+  points: 1
+  skill: 2.A
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - source: S1
+    row: 6
+  - source: S1
+    row: 7
+  - source: S6
+    row: 4
+  model_response:
+  - type: paragraph
+    text: S6 row 4 is an FTP connection (TCP port 21) from cel-forge to 203.0.113.121, an address that S1 row 6 does not allow as a delivery destination. Had S1 row 7 been enforced, the host firewall would have denied the connection, the upload would have failed, and the studio's render files would not have left the workstation. An outbound restriction limits data loss even when unwanted software is already running on the host, because the data still cannot reach an outside destination.
+  earn_rules:
+  - id: e-ii-loss-limited
+    text: Explains that the transfer in S6 row 4 would have been denied at cel-forge, and that this keeps studio data from leaving for an outside destination, limiting data loss.
+    points: 1
+  no_earn_rules:
+  - id: e-ii-no-why
+    text: States that the transfer would be blocked without saying why that lowers risk.
+  - id: e-ii-inbound
+    text: Explains inbound protection, such as keeping outsiders from connecting in, instead of the outbound loss of data.
+  earn_examples:
+  - Blocking outbound FTP would have stopped the 21:47 upload to 203.0.113.121, so the render files could not be sent out of the studio.
+  no_earn_examples:
+  - It would block the FTP connection.
+  - It would stop attackers from getting into cel-forge.
+  notes: Credit does not depend on E(i) or on identifying the software that made the transfer.
+  fingerprint:
+    task_shape: explain
+    concept: export-limiting-effect
+    evidence_kind: event-sequence
+    direction: consequence
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: iii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: Describe a rule entry, using the columns of S5, that would enforce the FTP restriction in S1 row 7, and state where in S5 it must be placed to take effect.
+  points: 1
+  skill: 2.D
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - source: S1
+    row: 7
+  - source: S5
+    row: 3
+  - source: S5
+    row: 4
+  model_response:
+  - type: paragraph
+    text: 'Action Deny, Direction Outbound, Protocol TCP, Port 21, Source 10.53.2.15, Destination ALL. It must sit above rule 4, for example by correcting rule 3 or by inserting it as a new rule before rule 4. The first matching rule decides, and rule 4 allows all outbound traffic from cel-forge, so a deny placed after rule 4 would never be reached.'
+  earn_rules:
+  - id: e-iii-entry
+    text: Gives Action Deny, Direction Outbound, Protocol TCP and Port 21, with a source covering cel-forge (10.53.2.15 or ALL) and destination ALL, and places the entry before rule 4.
+    points: 1
+  no_earn_rules:
+  - id: e-iii-incomplete
+    text: Leaves the direction Inbound, omits the protocol or port, blocks all outbound traffic, or limits the destination to 203.0.113.121 only.
+  - id: e-iii-placement
+    text: Places the entry after rule 4 or at the end of the table, or gives no placement.
+  earn_examples:
+  - 'Change rule 3 to: Deny, Outbound, TCP, 21, source 10.53.2.15, destination ALL. It already sits above rule 4.'
+  - 'Insert a new rule before rule 4: Deny, Outbound, TCP, 21, ALL, ALL.'
+  no_earn_examples:
+  - 'Add rule 6: Deny, Outbound, TCP, 21, 10.53.2.15, ALL.'
+  - 'Before rule 4, add: Deny, Outbound, ALL, ALL, 10.53.2.15, ALL.'
+  notes: Credit does not depend on E(i). Destination 203.0.113.121 alone does not meet S1 row 7, which covers every destination. Blocking all outbound traffic would also stop the deliveries that S1 row 6 requires.
+  fingerprint:
+    task_shape: document
+    concept: outbound-protocol-constraint
+    evidence_kind: config-setting
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: iv
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: Using S1, S5 and S6, determine whether blocking FTP as S1 row 7 requires would affect render deliveries like the one in S6 row 2, and identify the S5 rule that decides such a delivery.
+  points: 1
+  skill: 2.C
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - source: S1
+    row: 6
+  - source: S5
+    row: 2
+  - source: S6
+    row: 2
+  model_response:
+  - type: paragraph
+    text: Render deliveries are unaffected and are still allowed. The delivery in S6 row 2 is outbound TCP port 22 from 10.53.2.15 to frame-nas at 10.53.4.20, as S1 row 6 requires. Rule 2 (Allow, Outbound, TCP, 22, 10.53.2.15 to 10.53.4.20) is the first rule that matches it, and an FTP block covers only port 21, so it cannot match this traffic.
+  earn_rules:
+  - id: e-iv-delivery
+    text: Determines that the delivery is still allowed and identifies rule 2 as the rule that decides it.
+    points: 1
+  no_earn_rules:
+  - id: e-iv-blocked
+    text: States that the delivery would be blocked, for example because SFTP is also a file transfer.
+  - id: e-iv-wrong-rule
+    text: Names rule 4 or any rule other than rule 2 as the deciding rule.
+  earn_examples:
+  - Still allowed. Rule 2 (Allow Outbound TCP 22 to 10.53.4.20) matches first, and the FTP block covers only port 21.
+  no_earn_examples:
+  - Allowed by rule 4.
+  - Blocked, because S1 row 7 bans other file transfers.
+  notes: The script check evaluates the delivery against S5 as printed. Any FTP block that S1 row 7 calls for matches only port 21, so wherever it is placed, the verdict and the deciding rule for this delivery are the same before and after the correction.
+  fingerprint:
+    task_shape: apply-rule
+    concept: unaffected-render-traffic
+    evidence_kind: table-row
+    direction: consequence
+  verification:
+    kind: computed
+    hook: frq.firewall-verdict
+    criterion: e-iv-delivery
+    source: S5
+    packet: Outbound TCP port 22 from 10.53.2.15 to 10.53.4.20
+    expect: allow
+assessed_lo:
+- 4.3.A
+- 4.4.D
+- 4.2.B
+- 4.4.A
+- 4.3.B
+- 5.2.D
+- 4.3.D
+assessed_skills:
+- 2.A
+- 2.C
+- 3.D
+- 3.B
+- 2.B
+- 2.D
