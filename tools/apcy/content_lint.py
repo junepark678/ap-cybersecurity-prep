@@ -25,9 +25,12 @@ from apcy.content_artifacts import (
     DNS_NAME,
     Artifact,
     IPAddress,
+    IPNetwork,
+    Lexicon,
     harvest,
     normalize_dns,
     normalize_name,
+    normalize_org,
 )
 from apcy.content_text import (
     CODE,
@@ -53,6 +56,8 @@ DENYLIST = "registry/real-orgs-denylist.txt"
 ABSOLUTE_WORDS = "registry/absolute-words.txt"
 PRODUCTION_WORDS = "registry/production-words.txt"
 FILE_EXTENSIONS = "registry/file-extensions.txt"
+TLD_EXTENSIONS = "registry/tld-extensions.txt"
+COURSE_PHRASES = "registry/course-phrases.txt"
 
 CATEGORIES = (
     "organizations",
@@ -110,8 +115,18 @@ def read_words(root: Path, relative: str) -> list[str]:
     return words
 
 
-def load_extensions(root: Path) -> frozenset[str]:
-    return frozenset(word.casefold().lstrip(".") for word in read_words(root, FILE_EXTENSIONS))
+def _extensions(root: Path, relative: str) -> frozenset[str]:
+    return frozenset(word.casefold().lstrip(".") for word in read_words(root, relative))
+
+
+def load_lexicon(root: Path, registry: Registry | None) -> Lexicon:
+    """The word lists the harvest reads: file extensions, those that are also real top-level
+    domains, and the file names the registry lists."""
+    return Lexicon(
+        _extensions(root, FILE_EXTENSIONS),
+        _extensions(root, TLD_EXTENSIONS),
+        frozenset(registry.by_category.get("file_names", {})) if registry else frozenset(),
+    )
 
 
 def report(errors: list[str]) -> int:
@@ -128,6 +143,14 @@ def where(path: str, token: str, message: str, field_path: str) -> str:
 
 def in_allowed_nets(address: IPAddress) -> bool:
     return any(address in network for network in ALLOWED_NETS)
+
+
+def network_allowed(network: IPNetwork) -> bool:
+    """The whole network, not just its first address, lies inside one allowed range."""
+    return any(
+        allowed.version == network.version and network.subnet_of(allowed)  # type: ignore[arg-type]
+        for allowed in ALLOWED_NETS
+    )
 
 
 def in_reserved_domain(name: str) -> bool:
@@ -211,6 +234,8 @@ class Registry:
     def _key(category: str, raw: str) -> str:
         if category in ("hostnames", "domains"):
             return normalize_dns(scan_text(raw))
+        if category == "organizations":
+            return normalize_org(raw)
         return normalize_name(raw)
 
     def _dns_conflicts(self, entries: dict[str, tuple[str, str]], errors: list[str]) -> None:
@@ -234,6 +259,20 @@ class Registry:
             if any(address in network for network in networks):
                 return namespace
         return None
+
+    def network_owner(self, network: IPNetwork) -> str | None:
+        """The namespace one of whose blocks wholly contains the network."""
+        for namespace, networks in self.blocks.items():
+            if any(
+                block.version == network.version and network.subnet_of(block)  # type: ignore[arg-type]
+                for block in networks
+            ):
+                return namespace
+        return None
+
+    def hostname_owner(self, name: str) -> str | None:
+        """A single-label host is owned only by a registered hostname, never by a domain."""
+        return self.hostnames.get(name)
 
     def dns_owner(self, name: str) -> str | None:
         if name in self.hostnames:
@@ -283,6 +322,7 @@ def load_registry(root: Path, errors: list[str]) -> Registry | None:
 
 CATEGORY_NAMES = {
     "address": "address",
+    "network": "network",
     "dns": "domain",
     "hostname": "hostname",
     "username": "username",
@@ -294,7 +334,11 @@ CATEGORY_NAMES = {
 def owner_of(registry: Registry, artifact: Artifact) -> str | None:
     if artifact.kind == "address" and artifact.address is not None:
         return registry.address_owner(artifact.address)
-    if artifact.kind in ("dns", "hostname"):
+    if artifact.kind == "network" and artifact.network is not None:
+        return registry.network_owner(artifact.network)
+    if artifact.kind == "hostname":
+        return registry.hostname_owner(artifact.key)
+    if artifact.kind == "dns":
         return registry.dns_owner(artifact.key)
     if artifact.kind == "username":
         return registry.owner("usernames", artifact.key)
@@ -325,14 +369,14 @@ def leak_patterns(registry: Registry) -> list[Leak]:
         groups: dict[tuple[str, bool], list[str]] = {}
         for category in ("organizations", "people", "hostnames", "usernames"):
             for raw in categories[category]:
-                key = normalize_name(raw)
+                key = normalize_org(raw) if category == "organizations" else normalize_name(raw)
                 if len(key) < 3 or (category == "hostnames" and "." in key):
                     continue
                 plain = key.isalpha() and category in ("hostnames", "usernames")
                 groups.setdefault((category, plain), []).append(key)
         for (category, plain), keys in groups.items():
             body = "|".join(
-                r"\s+".join(re.escape(word) for word in key.split())
+                r"[\s,]+".join(re.escape(word) for word in key.split())
                 for key in sorted(set(keys), key=len, reverse=True)
             )
             pattern = re.compile(rf"(?<![\w-])(?:{body})(?![\w-])", re.IGNORECASE)
@@ -355,12 +399,11 @@ def check_registry(root: Path | None = None) -> int:
     if registry is None:
         return report(errors)
     try:
-        extensions = load_extensions(root)
-        denied = Denylist(read_words(root, DENYLIST))
+        lexicon = load_lexicon(root, registry)
+        denied = load_denylist(root)
     except ConfigError as exc:
         errors.append(str(exc))
         return report(errors)
-    file_names = frozenset(registry.by_category.get("file_names", {}))
     for namespace, categories in registry.values.items():
         for category, entries in categories.items():
             for raw in entries:
@@ -378,7 +421,7 @@ def check_registry(root: Path | None = None) -> int:
             errors.append(f"{relative}: no namespace {item.namespace} in {REGISTRY}")
             continue
         for segment in content_segments(item.kind, data):
-            for artifact in harvest(segment.text, segment.ctx, extensions, file_names):
+            for artifact in harvest(segment.text, segment.ctx, lexicon, segment.file_field):
                 errors.extend(
                     ownership_errors(registry, item.namespace, artifact, relative, segment)
                 )
@@ -413,7 +456,12 @@ def ownership_errors(
             return []
     elif owner == namespace:
         return []
-    if owner is None:
+    if owner is None and artifact.kind == "network":
+        message = (
+            f"{name} is not registered in {namespace}: it must lie wholly inside one registered "
+            f"address block"
+        )
+    elif owner is None:
         message = f"{name} is not registered in {namespace}"
     else:
         message = f"{name} belongs to namespace {owner}, not {namespace}"
@@ -426,21 +474,37 @@ def ownership_errors(
 class Denylist:
     """Real organization, agency and product names, matched inside prose."""
 
-    def __init__(self, names: list[str]) -> None:
+    def __init__(self, names: list[str], course_phrases: list[str] | None = None) -> None:
+        self.pattern, self.count = self._compile(names)
+        self.course = self._compile(course_phrases)[0] if course_phrases else None
+
+    @staticmethod
+    def _compile(names: list[str]) -> tuple[re.Pattern[str], int]:
         parts = []
         for name in sorted({scan_text(name).casefold() for name in names}, key=len, reverse=True):
             words = [re.escape(word) for word in re.split(r"[\s-]+", name) if word]
             if words:
                 parts.append(r"[\s-]+".join(words))
-        self.pattern = re.compile(rf"(?<!\w)(?:{'|'.join(parts)})(?!\w)", re.IGNORECASE)
-        self.count = len(parts)
+        pattern = re.compile(rf"(?<!\w)(?:{'|'.join(parts) or '(?!)'})(?!\w)", re.IGNORECASE)
+        return pattern, len(parts)
+
+    def _cleared(self, text: str) -> str:
+        """The text with the course phrases blanked out: `padding oracle` is a cryptographic term
+        and not the company, while `Oracle` on its own is still the company."""
+        if self.course is None:
+            return text
+        return self.course.sub(lambda match: " " * len(match.group(0)), text)
 
     def search(self, text: str) -> str | None:
-        match = self.pattern.search(text)
+        match = self.pattern.search(self._cleared(text))
         return match.group(0) if match else None
 
     def findall(self, text: str) -> list[str]:
-        return [match.group(0) for match in self.pattern.finditer(text)]
+        return [match.group(0) for match in self.pattern.finditer(self._cleared(text))]
+
+
+def load_denylist(root: Path) -> Denylist:
+    return Denylist(read_words(root, DENYLIST), read_words(root, COURSE_PHRASES))
 
 
 def safety_errors(artifact: Artifact, relative: str, segment: Segment) -> list[str]:
@@ -450,6 +514,16 @@ def safety_errors(artifact: Artifact, relative: str, segment: Segment) -> list[s
         if not in_allowed_nets(artifact.address):
             return [
                 where(relative, artifact.token, "address is outside reserved ranges", segment.field)
+            ]
+    elif artifact.kind == "network" and artifact.network is not None:
+        if not network_allowed(artifact.network):
+            return [
+                where(
+                    relative,
+                    artifact.token,
+                    "network is not wholly inside the reserved ranges",
+                    segment.field,
+                )
             ]
     elif artifact.kind == "dns" or (artifact.kind == "hostname" and artifact.url):
         if not in_reserved_domain(artifact.key):
@@ -462,18 +536,17 @@ def safety_errors(artifact: Artifact, relative: str, segment: Segment) -> list[s
 def safety(root: Path | None = None) -> int:
     root = root or Path(".")
     errors: list[str] = []
-    try:
-        extensions = load_extensions(root)
-        denied = Denylist(read_words(root, DENYLIST))
-    except ConfigError as exc:
-        return report([str(exc)])
     registry_errors: list[str] = []
     registry = load_registry(root, registry_errors)
-    file_names = frozenset(registry.by_category.get("file_names", {})) if registry else frozenset()
+    try:
+        lexicon = load_lexicon(root, registry)
+        denied = load_denylist(root)
+    except ConfigError as exc:
+        return report([str(exc)])
     for item, data in load_content(content_files(root), root, errors):
         relative = posix(item.path, root)
         for segment in content_segments(item.kind, data):
-            for artifact in harvest(segment.text, segment.ctx, extensions, file_names):
+            for artifact in harvest(segment.text, segment.ctx, lexicon, segment.file_field):
                 errors.extend(safety_errors(artifact, relative, segment))
             for name in denied.findall(scan_text(segment.text)):
                 errors.append(
@@ -541,6 +614,14 @@ def style(root: Path | None = None) -> int:
         for field_path, text in all_strings(data):
             for problem in broken_text(text):
                 errors.append(f"{relative}: {field_path}: text contains {problem}")
+        # Inline runs are separate strings above; a reader sees them as one text, so a UTF-8
+        # sequence split across runs (["Ã", {"em": "©"}]) is read on the rendered text too.
+        for segment in content_segments(item.kind, data):
+            sequence = mojibake(segment.text)
+            if sequence:
+                errors.append(
+                    f"{relative}: {segment.field}: text contains mojibake sequence {sequence!r}"
+                )
         if item.kind == "item" and isinstance(data, dict):
             check_item(data, item.exam_dir, relative, absolutes, production, errors, longest_keys)
     for exam_dir, flags in sorted(longest_keys.items()):

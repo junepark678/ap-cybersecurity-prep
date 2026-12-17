@@ -1,0 +1,12 @@
+# File extensions (from file-extensions.txt) that are also real top-level domains. A bare dotted name
+# ending in one of these (bank.sh, news.zip) is a domain unless the text puts a file there: a file
+# verb or path before it (open backup.zip, ./run.sh, /etc/app.key), a file noun after it, or a
+# table column that lists files. A name with www as its first label and two more labels
+# (www.bank.sh) is a host whatever surrounds it. One extension per line, without the dot.
+md
+py
+sh
+zip
+key
+pub
+service

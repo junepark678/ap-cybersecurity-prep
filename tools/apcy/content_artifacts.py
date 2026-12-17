@@ -1,51 +1,133 @@
 """Harvest scenario artifacts from rendered text, one category at a time.
 
-Categories: `address` (IPv4 and IPv6, including bracketed URL hosts), `dns` (a dotted DNS name from
-a URL authority, an email domain or a bare token), `hostname` (a single-label name), `username`,
+Categories: `address` (IPv4 and IPv6, including bracketed URL hosts and packet-style `.port`
+suffixes), `network` (an address with a prefix length or netmask), `dns` (a dotted DNS name from a
+URL authority, an email domain or a bare token), `hostname` (a single-label name), `username`,
 `organization` and `file` (a file name). Anything that looks like an address or host but does not
 parse is an `invalid` artifact so that it cannot slip through as plain text.
+
+The harvest reads text the way the writer meant it, one construct at a time, and masks what it has
+read so that no later pass reads it twice: URLs (authority only, following the WHATWG rule that
+userinfo ends at the last `@`), emails, `key=value` pairs, syslog and `Host:` lines, IPv6 and IPv4
+literals, then bare dotted names. A bare dotted name is read in its context: a field name, a module
+path or a call is code and not a host; a name whose last label cannot be a top-level domain
+(`802.1X`, `sha256`) is not a host; a name is a file name only where the text puts a file (a file
+verb or a path before it, a file column), or where its extension cannot be a top-level domain.
 """
 
 from __future__ import annotations
 
 import ipaddress
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from apcy.content_text import CODE, LOG, scan_text
 
 IPAddress = ipaddress.IPv4Address | ipaddress.IPv6Address
-Kind = Literal["address", "dns", "hostname", "username", "organization", "file", "invalid"]
+IPNetwork = ipaddress.IPv4Network | ipaddress.IPv6Network
+Kind = Literal[
+    "address", "network", "dns", "hostname", "username", "organization", "file", "invalid"
+]
 
 LABEL = r"[A-Za-z0-9_](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?"
 DNS_NAME = re.compile(rf"^{LABEL}(?:\.{LABEL})*$")
-URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://([^\s/?#\\\"'<>`(),;|{}]*)")
+TLD = re.compile(r"[a-z]{2,63}|xn--[a-z0-9-]*[a-z0-9]")  # a top-level domain is letters only
+URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://([^\s/?#\\\"'<>`]*)")
 EMAIL = re.compile(
     rf"(?<![\w.%+-])([A-Za-z0-9_][A-Za-z0-9._%+-]*)@(\[[0-9A-Fa-f:.%]+\]|{LABEL}(?:\.{LABEL})*)"
 )
-IPV4 = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d{1,3}){3})(?![\w]|\.\w)")
-IPV6 = re.compile(
-    r"(?<![\w:.])(?=[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*:)([0-9A-Fa-f:.]+(?:%[0-9A-Za-z._-]+)?)(?![\w:])"
+HOST_NAME = re.compile(r"[A-Za-z0-9_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_])?")
+PORT = re.compile(r":\d*")
+IPV4_TEXT = re.compile(r"(\d{1,3}(?:\.\d{1,3}){3})(?:\.(\d{1,5}))?")
+IPV4 = re.compile(
+    r"(?<![\w.])(\d{1,3}(?:\.\d{1,3}){3})"
+    r"(?:/(\d{1,3}(?:\.\d{1,3}){0,3})|\.(\d{1,5}))?(?![\w]|\.\w)"
 )
-BARE_DOMAIN = re.compile(rf"(?<![\w.@%+-])((?:{LABEL}\.)+{LABEL})(?![\w-]|\.\w)")
-SYSLOG = re.compile(
-    r"^\s*(?:\d{4}-\d\d-\d\d[T ][\d:.]+(?:Z|[+-]\d\d:?\d\d)?|[A-Z][a-z]{2}\s+\d{1,2}\s+[\d:]{8})"
-    r"\s+(\S+)\s+[^\s:]+:"
+V6_TOKEN = re.compile(r"(?<![\w:.])[\w:][\w:.%/-]*")
+V6_RUN = re.compile(r"[0-9A-Fa-f:.]+(?:%[\w.-]+)?(?:/\d{1,3})?")
+V6_LABEL = re.compile(r"[A-Za-z_][\w-]*")
+HEX = frozenset("0123456789abcdefABCDEF")
+BARE_DOMAIN = re.compile(rf"(?<![\w.%+-])((?:{LABEL}\.)+{LABEL})(?![\w-]|\.\w)")
+LOCALHOST = re.compile(r"(?<![\w.@-])localhost(?![\w-]|\.\w)", re.IGNORECASE)
+
+TIMESTAMP = re.compile(
+    r"^[ \t]*(?:\d{4}-\d\d-\d\d[T ][\d:.,]+(?:Z|[+-]\d\d:?\d\d)?|[A-Z][a-z]{2}[ \t]+\d{1,2}[ \t]+"
+    r"[\d:]{8})(?=[ \t])"
 )
+LEVELS = frozenset(
+    "info debug warn warning error err fatal critical crit notice alert emerg trace severe verbose"
+    .split()
+)  # fmt: skip
 HOST_KEY = re.compile(
-    r"\b(?:src_host|dst_host|hostname|host|workstation|computer_name)\s*=\s*[\"']?([^\s\"',;]+)",
+    r"(?<![\w-])(?:src_host|dst_host|hostname|host|workstation|computer_name)\s*=\s*[\"']?"
+    r"([^\s\"'`,;]+)",
     re.IGNORECASE,
 )
-HOST_HEADER = re.compile(r"^\s*host:[ \t]*([^\s:/]+)", re.IGNORECASE | re.MULTILINE)
+HOST_HEADER = re.compile(r"^[ \t]*host:[ \t]*(\S+)", re.IGNORECASE | re.MULTILINE)
+NAME = r"[A-Za-z0-9_](?:[\w.-]*[A-Za-z0-9_])?"
 USER_KEY = re.compile(
-    r"\b(?:username|user|login|account)\s*=\s*[\"']?([A-Za-z0-9_][\w.-]*)", re.IGNORECASE
+    rf"(?<![\w-])(?:username|user_name|user|login|account|usr)\s*=\s*[\"']?({NAME})(?![\w(])",
+    re.IGNORECASE,
 )
-USER_AUTH = re.compile(
-    r"(?:\b(?:Failed|Accepted)\s+\w+\s+for\s+(?:invalid\s+user\s+)?|\binvalid\s+user\s+"
-    r"|\bsession\s+(?:opened|closed)\s+for\s+user\s+)([A-Za-z0-9_][\w.-]*)"
+SSH_METHOD = (
+    r"(?:password|publickey|keyboard-interactive(?:/pam)?|none|hostbased|gssapi-with-mic"
+    r"|gssapi-keyex)"
 )
-ORG_SUFFIX = re.compile(r"\b((?:[A-Z][\w&'-]*\s+){1,3}(?:Inc|Corp|Corporation|LLC|Ltd|GmbH|PLC))\b")
+# sshd names the peer by address or dotted host, so "invalid user input from the keyboard" is prose.
+FROM_ADDRESS = (
+    r"\s+from\s+(?:\d{1,3}(?:\.\d{1,3}){3}\b|\[|[0-9A-Fa-f]*:[0-9A-Fa-f:.]*:|[\w-]+(?:\.[\w-]+)+)"
+)
+USER_AUTH = (
+    re.compile(
+        rf"\b(?:Failed|Accepted)\s+{SSH_METHOD}\s+for\s+(?:invalid\s+user\s+)?({NAME})(?={FROM_ADDRESS})"
+    ),
+    re.compile(
+        rf"\b(?:[Ii]nvalid|[Aa]uthenticating)\s+user\s+({NAME})"
+        rf"(?={FROM_ADDRESS}|\s+(?:\d{{1,3}}\.){{3}}\d{{1,3}}\b)"
+    ),
+    re.compile(
+        rf"\bsession\s+(?:opened|closed)\s+for\s+user\s+({NAME})(?=\s*\(uid=|\s+by\s|[ \t]*$)",
+        re.MULTILINE,
+    ),
+)
+ORG_WORD = r"[A-Z][\w&'’-]*"
+ORG_JOIN = r"(?:of|and|for|the|&)"
+ORG = re.compile(
+    rf"(?<![\w&'’-])((?:{ORG_WORD}(?:\s+|\s+{ORG_JOIN}\s+)){{0,7}}{ORG_WORD}),?"
+    r"\s+(?:Inc|Corp|Corporation|LLC|LLP|Ltd|GmbH|Plc|plc)\b\.?"
+)
+ORG_FILLER = frozenset("the a an this that these those our your their its my".split())
+
+# File context. A word before a dotted name that says "this is a file", the words that may sit
+# between it and the name, and the nouns that follow a file name.
+FILE_CUES = frozenset(
+    """
+    open opens opened opening read reads reading download downloads downloaded downloading upload
+    uploads uploaded attach attached attaches attaching save saves saved export exports exported
+    copy copies copied edit edits edited run runs ran running execute executes executed extract
+    extracts extracted unzip unpack decompress compress decrypt decrypts decrypted encrypt encrypted
+    load loads loaded parse parsed source sourced append appended delete deleted remove removed
+    rename renamed move moved
+    file files filename filenames attachment attachments script scripts document documents archive
+    archives folder directory path
+    cat less more head tail nano vi vim emacs rm cp mv ls touch chmod chown tar zip gzip gunzip
+    bzip2 xz bash sh zsh python python3 perl ruby node php type del ren notepad strings stat wc
+    md5sum sha1sum sha256sum shasum diff hexdump xxd tee
+    > >> < -f -o --file --output --input --config
+    """.split()
+)
+FILE_GLUE = frozenset(
+    "the a an this that these those your our their its my and or nor not both either named "
+    "called".split()
+)
+FILE_NOUNS_AFTER = re.compile(
+    r"\s+(?:file|script|archive|attachment|document|binary|bundle|package)\b", re.IGNORECASE
+)
+LS_LINE = re.compile(r"[ \t]*[-dlcbps][-rwxsStT]{9}[ \t.+@]")
+WORD_PUNCT = ",;:()[]{}\"'`"
+FIELD_OPERATOR = re.compile(r"\s*(?:==?|!=|<=|>=|:=|=~|~=)")
+CODE_OPERATOR = re.compile(r"\s+(?:contains|matches|eq|ne|in)\b")
 
 
 @dataclass(frozen=True)
@@ -55,6 +137,16 @@ class Artifact:
     token: str  # the value as written
     address: IPAddress | None = None
     url: bool = False  # the name is the host of a URL
+    network: IPNetwork | None = None
+
+
+@dataclass(frozen=True)
+class Lexicon:
+    """The word lists the harvest needs."""
+
+    extensions: frozenset[str] = field(default_factory=frozenset)  # file extensions
+    domain_extensions: frozenset[str] = field(default_factory=frozenset)  # also real TLDs
+    files: frozenset[str] = field(default_factory=frozenset)  # registered file names
 
 
 def normalize_dns(name: str) -> str:
@@ -64,6 +156,13 @@ def normalize_dns(name: str) -> str:
 
 def normalize_name(name: str) -> str:
     return " ".join(scan_text(name).casefold().split())
+
+
+def normalize_org(name: str) -> str:
+    """An organization name without the punctuation of its legal form: `Lakeview, Inc.` is
+    `lakeview inc`."""
+    text = scan_text(name).casefold().replace(",", " ").replace(".", "")
+    return " ".join(text.split())
 
 
 def parse_address(text: str) -> IPAddress | None:
@@ -81,117 +180,311 @@ def _address(text: str, token: str) -> Artifact:
     return Artifact("address", str(address), token, address)
 
 
-def _host(name: str, token: str, url: bool = False) -> Artifact | None:
-    """A host written as a name: address, dotted DNS name or single-label hostname."""
-    name = name.strip().rstrip(".,;:)")
-    if not name:
-        return None
-    if name.startswith("[") and name.endswith("]"):
-        return _address(name[1:-1], token)
-    if re.fullmatch(r"\d+(?:\.\d+){3}", name):
-        return _address(name, token)
-    dns = normalize_dns(name)
-    if not dns:
-        return None
-    if "." in dns:
-        return Artifact("dns", dns, token, url=url)
-    return Artifact("hostname", dns, token, url=url)
+def _network(text: str, token: str) -> Artifact:
+    try:
+        network = ipaddress.ip_network(text.split("%", 1)[0], strict=False)
+    except ValueError:
+        return Artifact("invalid", token, token)
+    return Artifact("network", str(network), token, network=network)
 
 
-def _authority(authority: str) -> list[Artifact]:
-    found: list[Artifact] = []
-    userinfo, _, host = authority.rpartition("@")
-    if userinfo:
-        user = userinfo.split(":", 1)[0]
-        if user:
-            found.append(Artifact("username", normalize_name(user), user))
-    if host.startswith("["):
-        end = host.find("]")
-        host = host[: end + 1] if end != -1 else host
-    elif host.count(":") == 1:
-        name, _, port = host.partition(":")
-        host = name if port.isdigit() or not port else host
-    elif host.count(":") > 1:
-        host = f"[{host}]"  # an unbracketed IPv6 literal in a URL host
-    artifact = _host(host, host, True)
-    if artifact is not None:
-        found.append(artifact)
-    return found
+def _quad(address: str, port: str | None, token: str) -> Artifact:
+    """A dotted quad with the packet-style `.port` some tools append (`8.8.8.8.53`)."""
+    if port is not None and int(port) > 65535:
+        return Artifact("invalid", token, token)
+    return _address(address, token)
+
+
+# -- IPv6 ------------------------------------------------------------------------------------
+
+
+def _v6_address(text: str) -> ipaddress.IPv6Address | None:
+    address = parse_address(text)
+    if isinstance(address, ipaddress.IPv6Address) and ":" in text:
+        return address
+    return None
+
+
+def _v6_reading(text: str) -> tuple[Artifact, int] | None:
+    """The longest IPv6 address, network or address with `.port` that text starts with."""
+    run = V6_RUN.match(text)
+    if run is None:
+        return None
+    found = run.group(0)
+    body, slash, length = found.partition("/")
+    if slash:
+        host = body.split("%", 1)[0]
+        if _v6_address(host) is None:
+            return None
+        try:
+            network = ipaddress.ip_network(f"{host}/{length}", strict=False)
+        except ValueError:
+            return Artifact("invalid", found, found), len(found)
+        return Artifact("network", str(network), found, network=network), len(found)
+    while body:
+        address = _v6_address(body)
+        if address is not None:
+            return Artifact("address", str(address), body, address), len(body)
+        port = re.fullmatch(r"(.+)\.(\d{1,5})", body)
+        if port is not None:
+            address = _v6_address(port.group(1))
+            if address is not None:
+                return _quad_v6(address, port.group(2), body), len(body)
+        if body[-1] not in ".:":
+            return None
+        body = body[:-1]
+    return None
+
+
+def _quad_v6(address: ipaddress.IPv6Address, port: str, token: str) -> Artifact:
+    if int(port) > 65535:
+        return Artifact("invalid", token, token)
+    return Artifact("address", str(address), token, address)
+
+
+def _v6_in_token(token: str) -> tuple[int, Artifact, int] | None:
+    """An IPv6 literal inside one token, possibly after field labels (`src:2001:db8::5`).
+
+    The whole token is tried first. A leading `label:` is skipped only when the label cannot itself
+    be an IPv6 group (it has a letter beyond a-f), so `fe80::1` and `dead:beef::1` stay whole.
+    """
+    offsets = [0]
+    position = 0
+    while True:
+        label, colon, _ = token[position:].partition(":")
+        if not colon or not V6_LABEL.fullmatch(label) or set(label) <= HEX:
+            break
+        position += len(label) + 1
+        offsets.append(position)
+    for offset in offsets:
+        reading = _v6_reading(token[offset:])
+        if reading is not None:
+            return offset, reading[0], reading[1]
+    return None
+
+
+# -- hosts -----------------------------------------------------------------------------------
+
+
+def parse_host(text: str, url: bool = False) -> tuple[Artifact | None, int]:
+    """The host at the start of text, with its optional port, and how many characters it covers.
+
+    A host is a bracketed address, an IPv6 or IPv4 literal (an IPv4 literal may carry a packet-style
+    `.port`), a dotted DNS name or a single-label hostname. Whatever follows (sentence punctuation,
+    a `;`, the rest of a URL) is not part of the host.
+    """
+    if text.startswith("["):
+        end = text.find("]")
+        if end == -1:
+            return Artifact("invalid", text, text), len(text)
+        used = end + 1
+        port = PORT.match(text, used)
+        return _address(text[1:end], text[:used]), port.end() if port else used
+    if text.count(":") >= 2:
+        reading = _v6_reading(text)
+        if reading is not None:
+            return reading
+    name = HOST_NAME.match(text)
+    if name is None:
+        return None, 0
+    value = name.group(0)
+    used = name.end()
+    port = PORT.match(text, used)
+    if port:
+        used = port.end()
+    quad = IPV4_TEXT.fullmatch(value)
+    if quad is not None:
+        return _quad(quad.group(1), quad.group(2), value), used
+    if re.fullmatch(r"\d+(?:\.\d+){3}", value):
+        return _address(value, value), used
+    dns = normalize_dns(value)
+    kind: Kind = "dns" if "." in dns else "hostname"
+    return Artifact(kind, dns, value, url=url), used
 
 
 def _mask(text: str, start: int, end: int) -> str:
     return text[:start] + " " * (end - start) + text[end:]
 
 
-def _ipv6_candidate(text: str) -> tuple[IPAddress | None, str]:
-    candidate = text
-    while candidate:
-        address = parse_address(candidate)
-        if address is not None and address.version == 6:
-            return address, candidate
-        if candidate[-1] not in ".:":
-            break
-        candidate = candidate[:-1]
-    return None, text
+# -- dotted names ----------------------------------------------------------------------------
+
+
+def _code_name(text: str, start: int, end: int, ctx: str) -> bool:
+    """A dotted name that is code, not a host: a field, a module path, a call."""
+    after = text[end : end + 40]
+    before = text[max(0, start - 40) : start]
+    if FIELD_OPERATOR.match(after):
+        return True
+    if re.search(r"\bimport\s+$", before):
+        return True
+    if re.search(r"\bfrom\s+$", before) and re.match(r"\s+import\b", after):
+        return True
+    if ctx in (CODE, LOG) and (after.startswith("(") or CODE_OPERATOR.match(after)):
+        return True
+    return False
+
+
+def _file_cue(text: str, start: int, end: int, lexicon: Lexicon) -> bool:
+    """The text puts a file here: a path before the name, a file verb, noun or command just before
+    it (list glue and flags may sit between), or a file noun just after it."""
+    if start and text[start - 1] in "/\\":
+        return True
+    line_start = text.rfind("\n", 0, start) + 1
+    if LS_LINE.match(text, line_start):
+        return True
+    if FILE_NOUNS_AFTER.match(text, end):
+        return True
+    for word in reversed(text[line_start:start].split()[-16:]):
+        stripped = word.strip(WORD_PUNCT).casefold()
+        if not stripped or stripped in FILE_GLUE:
+            continue
+        if stripped in FILE_CUES:
+            return True
+        if stripped.startswith("-"):
+            continue  # a flag; only the cue flags above decide
+        if "." in stripped and stripped.rsplit(".", 1)[1].rstrip(".") in lexicon.extensions:
+            continue  # an earlier file in the same list
+        return False
+    return False
+
+
+def _dotted(
+    match: re.Match[str], text: str, ctx: str, lexicon: Lexicon, file_field: bool
+) -> Artifact | None:
+    token = match.group(1)
+    start, end = match.span(1)
+    name = normalize_dns(token)
+    labels = name.split(".")
+    last = labels[-1]
+    known = last in lexicon.extensions
+    registered = name in lexicon.files
+    if _code_name(text, start, end, ctx):
+        return None
+    if TLD.fullmatch(last) is None:
+        # Cannot be a domain (802.1X, sha256, v2.0.1): a file name only if it is a known one.
+        return Artifact("file", name, token) if known or registered else None
+    if known and last not in lexicon.domain_extensions:
+        return Artifact("file", name, token)
+    if known or registered:
+        host_shaped = labels[0] == "www" and len(labels) >= 3
+        if not host_shaped and (file_field or _file_cue(text, start, end, lexicon)):
+            return Artifact("file", name, token)
+    return Artifact("dns", name, token)
+
+
+# -- the harvest -----------------------------------------------------------------------------
+
+
+def _syslog_hosts(work: str) -> list[tuple[int, str]]:
+    """Hosts of `timestamp [level] host program[pid]: message` lines, with their offsets."""
+    found: list[tuple[int, str]] = []
+    for line in re.finditer(r"^.*$", work, re.MULTILINE):
+        stamp = TIMESTAMP.match(line.group(0))
+        if stamp is None:
+            continue
+        tokens = [
+            (match.group(0), line.start() + stamp.end() + match.start())
+            for match in re.finditer(r"\S+", line.group(0)[stamp.end() :])
+        ]
+        skip = 0
+        while skip < len(tokens) and tokens[skip][0].strip("[]:").casefold() in LEVELS:
+            skip += 1
+        if skip + 1 >= len(tokens):
+            continue
+        host, offset = tokens[skip]
+        program = tokens[skip + 1][0]
+        if not host.endswith(":") and re.fullmatch(r"[^\s:]+:", program):
+            found.append((offset, host))
+    return found
 
 
 def harvest(
-    raw: str, ctx: str, extensions: frozenset[str], files: frozenset[str]
+    raw: str, ctx: str, lexicon: Lexicon | None = None, file_field: bool = False
 ) -> list[Artifact]:
     """Every artifact one piece of rendered text mentions, by category."""
+    lexicon = lexicon or Lexicon()
     text = scan_text(raw)
     found: list[Artifact] = []
     work = text
 
+    def take(host: Artifact | None, start: int, used: int) -> None:
+        nonlocal work
+        if host is not None:
+            found.append(host)
+            work = _mask(work, start, start + used)
+
     for match in list(URL.finditer(work)):
-        found.extend(_authority(match.group(1)))
-        work = _mask(work, match.start(), match.end())
+        run = match.group(1)
+        at = run.rfind("@")  # userinfo ends at the last @, whatever it contains
+        base = match.start(1) + at + 1
+        if at != -1:
+            user = run[:at].split(":", 1)[0]
+            if user:
+                found.append(Artifact("username", normalize_name(user), user))
+        host, used = parse_host(run[at + 1 :], True)
+        if host is not None:
+            found.append(host)
+        work = _mask(work, match.start(), base + used)
 
     for match in list(EMAIL.finditer(work)):
         found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
-        host = _host(match.group(2), match.group(2))
+        host, _ = parse_host(match.group(2))
         if host is not None:
             found.append(host)
         work = _mask(work, match.start(), match.end())
 
-    for match in list(IPV6.finditer(work)):
-        address, candidate = _ipv6_candidate(match.group(1))
-        if address is None:
-            continue
-        found.append(Artifact("address", str(address), candidate, address))
-        work = _mask(work, match.start(), match.start() + len(candidate))
+    for match in list(HOST_KEY.finditer(text)):
+        start = match.start(1)
+        if work[start] != " ":  # not already read as part of a URL or an email
+            host, used = parse_host(match.group(1))
+            take(host, start, used)
+    for match in list(USER_KEY.finditer(text)):
+        start = match.start(1)
+        if work[start] != " ":
+            found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
+            work = _mask(work, start, match.end(1))
+
+    for offset, token in _syslog_hosts(work):
+        host, used = parse_host(token)
+        if used == len(token):
+            take(host, offset, used)
+    if ctx in (LOG, CODE):
+        for match in list(HOST_HEADER.finditer(work)):
+            host, used = parse_host(match.group(1))
+            take(host, match.start(1), used)
+
+    for match in list(V6_TOKEN.finditer(work)):
+        token = match.group(0)
+        located = _v6_in_token(token) if token.count(":") >= 2 else None
+        if located is not None:
+            offset, artifact, used = located
+            take(artifact, match.start() + offset, used)
 
     for match in list(IPV4.finditer(work)):
-        found.append(_address(match.group(1), match.group(1)))
-        work = _mask(work, match.start(), match.end())
+        quad, cidr, port = match.groups()
+        if cidr is not None:
+            artifact = _network(f"{quad}/{cidr}", match.group(0))
+        else:
+            artifact = _quad(quad, port, match.group(0))
+        take(artifact, match.start(), match.end() - match.start())
 
     for match in BARE_DOMAIN.finditer(work):
-        token = match.group(1)
-        name = normalize_dns(token)
-        last = name.rsplit(".", 1)[1]
-        if len(last) < 2 or not any(char.isalpha() for char in last):
-            continue
-        if last in extensions or name in files:
-            found.append(Artifact("file", name, token))
-        else:
-            found.append(Artifact("dns", name, token))
+        artifact = _dotted(match, text, ctx, lexicon, file_field)
+        if artifact is not None:
+            found.append(artifact)
+    for match in LOCALHOST.finditer(work):
+        found.append(Artifact("hostname", "localhost", match.group(0)))
 
-    contexts = []
-    if ctx == LOG:
-        contexts.append(SYSLOG)
-    if ctx in (LOG, CODE):
-        contexts.append(HOST_HEADER)
-    contexts.append(HOST_KEY)
-    for pattern in contexts:
-        for match in pattern.finditer(text):
-            artifact = _host(match.group(1), match.group(1))
-            if artifact is not None and artifact.kind in ("hostname", "dns"):
-                found.append(artifact)
-    for pattern in (USER_KEY, USER_AUTH):
+    for pattern in USER_AUTH:
         for match in pattern.finditer(text):
             found.append(Artifact("username", normalize_name(match.group(1)), match.group(1)))
-    for match in ORG_SUFFIX.finditer(text):
-        found.append(Artifact("organization", normalize_name(match.group(1)), match.group(1)))
+    for match in ORG.finditer(text):
+        words = match.group(1).split()
+        while words and words[0].casefold() in ORG_FILLER:
+            words.pop(0)
+        if words:
+            token = match.group(0)
+            found.append(Artifact("organization", normalize_org(token), token))
 
     unique: dict[tuple[str, str, bool], Artifact] = {}
     for artifact in found:

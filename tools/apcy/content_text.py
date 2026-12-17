@@ -11,6 +11,7 @@ as text.
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -22,6 +23,9 @@ from apcy.yamlio import LoadError, load_yaml
 PROSE = "prose"
 CODE = "code"
 LOG = "log"
+FILE_COLUMN = re.compile(
+    r"\b(?:files?|file\s*names?|paths?|attachments?|documents?|scripts?)\b", re.IGNORECASE
+)
 
 
 @dataclass(frozen=True)
@@ -32,6 +36,7 @@ class Segment:
     text: str
     ctx: str = PROSE  # prose, code (code blocks) or log (log rows)
     visible: bool = True  # False for text that is read aloud but not drawn (figure alt text)
+    file_field: bool = False  # a table cell under a column that lists files
 
 
 @dataclass(frozen=True)
@@ -182,12 +187,19 @@ def block_segments(blocks: Any, field: str) -> Iterator[Segment]:
         elif kind == "table":
             if "caption" in block:
                 yield Segment(f"{here}.caption", inline(block["caption"]))
-            for number, cell in enumerate(block.get("columns") or []):
+            columns = block.get("columns")
+            columns = columns if isinstance(columns, list) else []
+            for number, cell in enumerate(columns):
                 yield Segment(f"{here}.columns[{number}]", inline(cell))
             for row_number, row in enumerate(block.get("rows") or []):
                 cells = row if isinstance(row, list) else [row]
                 for number, cell in enumerate(cells):
-                    yield Segment(f"{here}.rows[{row_number}][{number}]", inline(cell))
+                    listed = number < len(columns) and bool(
+                        FILE_COLUMN.search(inline(columns[number]))
+                    )
+                    yield Segment(
+                        f"{here}.rows[{row_number}][{number}]", inline(cell), file_field=listed
+                    )
         elif kind == "figure":
             if "caption" in block:
                 yield Segment(f"{here}.caption", inline(block["caption"]))

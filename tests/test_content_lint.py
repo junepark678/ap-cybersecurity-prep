@@ -1162,3 +1162,800 @@ def test_a_malformed_address_fails_the_ownership_check_too(repo: Repo) -> None:
     repo.registry(exam_1=ALICE)
     write_item(repo, stem="The server 999.1.1.1 answered.")
     failing(repo.registry_check(), ITEM, "999.1.1.1", "malformed")
+
+
+# -- second review: context-sensitive reading ------------------------------------------------
+
+READER = {
+    "usernames": ["alice", "alice.smith"],
+    "hostnames": ["web01", "router"],
+    "domains": ["corp.example.test", "local.test", "inside.test"],
+    "address_blocks": ["192.0.2.0/24", "2001:db8::/32"],
+    "organizations": ["Lakeview, Inc.", "North Ridge High School Inc"],
+    "file_names": ["capture.bundle"],
+}
+
+
+def code_stem(text: str) -> list[dict[str, Any]]:
+    return [{"type": "code", "variant": "terminal", "text": text}]
+
+
+# 1. IP literals with a packet port suffix or a field label
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("Packets from 8.8.8.8.53 arrived.", "8.8.8.8.53"),
+        ("Packets from 2001:db9::5.443 arrived.", "2001:db9::5.443"),
+        ("Fields src:2001:db9::5 and dst:2606:4700::1111 appear.", "2001:db9::5"),
+        ("The field dst:8.8.4.4 appears.", "8.8.4.4"),
+        ("The field src=2001:db9::5 appears.", "2001:db9::5"),
+        ("Mapped ::ffff:8.8.8.8.53 appears.", "::ffff:8.8.8.8"),
+        ("Packets from 8.8.8.8.53, then more.", "8.8.8.8.53"),
+        ("Packets from 8.8.8.8.99999 arrived.", "8.8.8.8.99999"),
+        ("Packets from 999.1.1.1.53 arrived.", "999.1.1.1"),
+        ("Open http://8.8.8.8.53/x now.", "8.8.8.8.53"),
+        ("Header Host: 8.8.8.8.53", "8.8.8.8"),
+    ],
+)
+def test_ip_literals_cannot_hide_behind_a_port_suffix_or_a_field_label(
+    repo: Repo, text: str, value: str
+) -> None:
+    write_item(repo, stem=[{"type": "paragraph", "text": text}], explanation=text)
+    failing(repo.safety(), ITEM, value)
+    repo.registry(exam_1=READER)
+    failing(repo.registry_check(), ITEM, value)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Packets from 192.0.2.7.53 arrived.",
+        "Packets from 2001:db8::5.443 arrived.",
+        "Fields src:2001:db8::5 and dst:192.0.2.9 appear.",
+        "The field src=2001:db8::5 appears.",
+        "The packet 192.0.2.7.53. Then more.",
+        "The times 10:15:30.5 and 00:1A:2B:3C:4D:5E and ts:10:15:30 are not addresses.",
+    ],
+)
+def test_reserved_literals_with_a_port_suffix_or_label_pass_both_gates(
+    repo: Repo, text: str
+) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=text)
+    passing(repo.safety())
+    passing(repo.registry_check())
+
+
+def test_a_label_that_could_be_an_ipv6_group_is_not_stripped(repo: Repo) -> None:
+    """`cafe:` may be the first group of an address, so the whole token is the address."""
+    write_item(repo, stem="The field cafe:2001:db8::5 appears.")
+    failing(repo.safety(), "cafe:2001:db8::5")
+
+
+def test_unregistered_reserved_literals_with_a_suffix_fail_ownership(repo: Repo) -> None:
+    repo.registry(exam_1={"address_blocks": ["192.0.2.0/24", "2001:db8:1::/48"]})
+    write_item(repo, stem="From 198.51.100.7.53 and src:2001:db8:5::5 and 192.0.2.7.53.")
+    failing(repo.registry_check(), "198.51.100.7.53", "2001:db8:5::5")
+    _, _, err = repo.registry_check()
+    assert "192.0.2.7" not in err
+    passing(repo.safety())
+
+
+# 2. URL authorities: the userinfo ends at the last @, sentence punctuation is not the host
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("Read https://inside.test;@outside.co/ now.", "outside.co"),
+        ("Read https://inside.test:pw;x@outside.co/ now.", "outside.co"),
+        ("Read https://inside.test,@outside.co/ now.", "outside.co"),
+        ("Read https://a.test@b.test@outside.co/ now.", "outside.co"),
+        ("Read https://inside.test;outside.co/x now.", "outside.co"),
+        ("Read https://inside.test;@8.8.8.8:80/ now.", "8.8.8.8"),
+        ("Read https://inside.test;@[2606:4700::1111]/ now.", "2606:4700::1111"),
+    ],
+)
+def test_url_authority_does_not_stop_at_a_semicolon(repo: Repo, text: str, value: str) -> None:
+    write_item(repo, stem=text)
+    failing(repo.safety(), ITEM, value)
+    repo.registry(exam_1=READER)
+    failing(repo.registry_check(), ITEM, value, "not registered in exam-1")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Read https://local.test:8443. Then stop.",
+        "Read https://local.test:8443, then stop.",
+        "Read (https://local.test:8443).",
+        "Read https://local.test:8443; then stop.",
+        "Read https://local.test. Then stop.",
+        "Read https://alice@web01.corp.example.test:8443/a now.",
+        "Read https://alice:secret@local.test/ now.",
+        "Read https://[2001:db8::5]:443. Then stop.",
+        "Read https://192.0.2.5:8443. Then stop.",
+        "Read https://local.test/a and https://inside.test/b.",
+    ],
+)
+def test_prose_punctuation_after_a_url_is_not_part_of_its_host(repo: Repo, text: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=text)
+    passing(repo.safety())
+    passing(repo.registry_check())
+
+
+def test_a_url_host_is_still_checked_when_punctuation_follows(repo: Repo) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem="Read https://other.test:8443. Then stop.")
+    failing(repo.registry_check(), "other.test", "not registered in exam-1")
+    write_item(repo, stem="Read https://outside.co:8443. Then stop.")
+    failing(repo.safety(), "outside.co")
+
+
+# 3. A file name needs file context; a registered name or a file extension is not enough
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Visit www.bank.sh today.",
+        "Visit www.news.zip today.",
+        "Open www.bank.sh today.",
+        "Download www.news.zip today.",
+        "Run www.bank.sh now.",
+        "Visit outside.co today.",
+        "Contact bank.sh for details.",
+        "Go to news.zip and read.",
+        "The sites bank.sh and news.zip are linked.",
+        "Visit bank.sh, then open report.csv.",
+    ],
+)
+def test_bare_external_domains_cannot_pass_as_file_names(repo: Repo, text: str) -> None:
+    repo.registry(
+        exam_1={"file_names": ["www.bank.sh", "www.news.zip", "outside.co", "bank.sh", "news.zip"]}
+    )
+    write_item(repo, stem=text)
+    code, _, err = repo.safety()
+    assert code == 1, err
+    assert any(
+        name in err for name in ("www.bank.sh", "www.news.zip", "outside.co", "bank.sh", "news.zip")
+    )
+    code, _, err = repo.registry_check()
+    assert code == 1, err
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Open backup.zip now.",
+        "Run backup.sh now.",
+        "Open the file named backup.sh now.",
+        "Download report.md and notes.py today.",
+        "Open report.csv, backup.zip and notes.txt, not badsite.txt.",
+        "Run ./backup.sh now.",
+        "Edit /etc/app/server.key now.",
+        "Copy C:\\logs\\export.zip now.",
+        "Save it as report.md file.",
+        "The attachment report.md was sent.",
+        "Open capture.bundle now.",
+        "Open outside.co now.",
+    ],
+)
+def test_genuine_file_context_keeps_a_file_name_a_file(repo: Repo, text: str) -> None:
+    repo.registry(exam_1={"file_names": ["capture.bundle", "outside.co"]})
+    write_item(repo, stem=text)
+    passing(repo.safety())
+    passing(repo.registry_check())
+
+
+def test_file_context_in_code_blocks(repo: Repo) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=code_stem("cat notes.md\nbash backup.sh\nrm -f old.zip\nzip -r a.zip ."))
+    passing(repo.safety())
+    write_item(repo, stem=code_stem("curl bank.sh\nping www.news.zip"))
+    failing(repo.safety(), "bank.sh", "www.news.zip")
+
+
+def test_a_permission_listing_names_files(repo: Repo) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=code_stem("-rw-r--r-- 1 alice staff 12 Jan 3 10:00 backup.zip"))
+    passing(repo.safety())
+
+
+def test_a_file_column_names_files(repo: Repo) -> None:
+    table = [{"type": "table", "columns": ["File", "Host"], "rows": [["report.md", "report.md"]]}]
+    write_item(repo, stem=table)
+    failing(repo.safety(), "stem[0].rows[0][1]")
+    _, _, err = repo.safety()
+    assert "rows[0][0]" not in err
+
+
+def test_extensions_that_cannot_be_a_domain_are_files_without_context(repo: Repo) -> None:
+    write_item(repo, stem="See Node.js, notes.txt and report.csv.")
+    passing(repo.safety())
+
+
+def test_a_file_in_a_url_path_is_a_file_but_the_host_is_not(repo: Repo) -> None:
+    write_item(repo, stem="Fetch https://server.example.org/a/backup.zip today.")
+    passing(repo.safety())
+    write_item(repo, stem="Fetch https://bank.sh/a/backup.zip today.")
+    failing(repo.safety(), "bank.sh")
+
+
+def test_tld_extensions_are_read_from_the_config_file(repo: Repo) -> None:
+    write_item(repo, stem="Visit bank.sh today.")
+    failing(repo.safety(), "bank.sh")
+    repo.config("tld-extensions.txt", ["# none"])
+    passing(repo.safety())
+    repo.config("tld-extensions.txt", ["sh"])
+    failing(repo.safety(), "bank.sh")
+    (repo.root / "registry/tld-extensions.txt").unlink()
+    failing(repo.safety(), "tld-extensions.txt")
+
+
+# 4. Names that are not hosts: standards, code and field values
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The 802.1X port and 802.11ax radios use TLS.",
+        "Wi-Fi 6 is 802.11ax and 802.1Q tags frames.",
+        "Version 2.0.1-beta and 1.2.3 and SHA.256 and TLS.1.3 apply.",
+        "In Python, import os.path first.",
+        "In Python, from os.path import join first.",
+        "Call hashlib.sha256(data) then compare.",
+        "The filter src.ip=192.0.2.1 matches.",
+        "The filter ip.addr == 192.0.2.1 matches.",
+        "The log has user=alice.smith and user=alice.",
+        "The log has account=alice.smith.",
+        "The log has USER=alice.smith failed.",
+    ],
+)
+def test_standards_modules_fields_and_values_are_not_hosts(repo: Repo, text: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=text)
+    passing(repo.safety())
+    passing(repo.registry_check())
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "import os.path\nx = hashlib.sha256(data)\nos.path.join(a, b)\nfrom os.path import join",
+        'ip.addr == 192.0.2.1 and http.host contains "x" and tcp.port == 443',
+        "user=alice.smith src.ip=192.0.2.1 dst.host=web01",
+    ],
+)
+def test_code_names_are_not_hosts_in_code_blocks(repo: Repo, text: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=code_stem(text))
+    passing(repo.safety())
+    passing(repo.registry_check())
+
+
+def test_a_user_value_that_looks_like_a_domain_is_a_username_only(repo: Repo) -> None:
+    write_item(repo, stem="The log has user=mallory.smith failed.")
+    passing(repo.safety())
+    repo.registry(exam_1=READER)
+    failing(repo.registry_check(), "mallory.smith", "username is not registered in exam-1")
+    _, _, err = repo.registry_check()
+    assert "domain is not registered" not in err
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("Call evil.co now.", "evil.co"),
+        ("Call evil.co(now) later.", "evil.co"),
+        ("Field evil.co=1 and see evil.co.", "evil.co"),
+        ("The 802.1X port, then evil.co.", "evil.co"),
+        ("Import os.path and visit evil.co.", "evil.co"),
+        ("The setting src.ip=8.8.8.8 matters.", "8.8.8.8"),
+        ("Login user=alice@evil.co failed.", "evil.co"),
+        ("Login user=alice failed from evil.co", "evil.co"),
+    ],
+)
+def test_code_exceptions_do_not_hide_external_hosts(repo: Repo, text: str, value: str) -> None:
+    write_item(repo, stem=text)
+    failing(repo.safety(), value)
+
+
+def test_call_syntax_is_code_only_in_code_blocks(repo: Repo) -> None:
+    write_item(repo, stem=code_stem("os.path.join(a, b)\nrequests.get(evil.co)"))
+    failing(repo.safety(), "evil.co")
+    _, _, err = repo.safety()
+    assert "os.path" not in err
+
+
+# 5. Networks must be wholly inside the allowed or the owned range
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("Allow 192.0.2.0/23 today.", "192.0.2.0/23"),
+        ("Allow 192.0.2.0/22 today.", "192.0.2.0/22"),
+        ("Allow 10.0.0.0/7 today.", "10.0.0.0/7"),
+        ("Allow 172.16.0.0/11 today.", "172.16.0.0/11"),
+        ("Allow 192.168.0.0/15 today.", "192.168.0.0/15"),
+        ("Allow 0.0.0.0/0 today.", "0.0.0.0/0"),
+        ("Allow 2001:db8::/31 today.", "2001:db8::/31"),
+        ("Allow ::/0 today.", "::/0"),
+        ("Allow 192.0.2.0/255.255.254.0 today.", "192.0.2.0/255.255.254.0"),
+        ("Allow 192.0.2.0/0.0.1.255 today.", "192.0.2.0/0.0.1.255"),
+        ("Allow 8.8.8.0/24 today.", "8.8.8.0/24"),
+        ("Allow 192.0.2.0/33 today.", "192.0.2.0/33"),
+        ("Allow 2001:db8::/129 today.", "2001:db8::/129"),
+        ("Allow 192.0.2.0/24, 8.8.8.0/24.", "8.8.8.0/24"),
+        ("Allow 127.0.0.0/7 today.", "127.0.0.0/7"),
+    ],
+)
+def test_a_cidr_block_must_lie_wholly_inside_the_reserved_ranges(
+    repo: Repo, text: str, value: str
+) -> None:
+    write_item(repo, stem=text)
+    failing(repo.safety(), ITEM, value)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Allow 192.0.2.0/24 today.",
+        "Allow 192.0.2.128/25 and 192.0.2.7/32 today.",
+        "Allow 192.0.2.5/24 today.",
+        "Allow 192.0.2.0/255.255.255.0 today.",
+        "Allow 10.0.0.0/8 and 172.16.0.0/12 and 192.168.0.0/16 today.",
+        "Allow 198.51.100.0/24 and 203.0.113.0/24 and 127.0.0.0/8 today.",
+        "Allow 2001:db8::/32 and 2001:db8:1::/48 and 2001:db8::5/128 today.",
+        "The ratio 1/2 and the date 10/12 and 192.0.2.1/foo are not networks.",
+    ],
+)
+def test_a_cidr_block_inside_the_reserved_ranges_passes(repo: Repo, text: str) -> None:
+    write_item(repo, stem=text)
+    passing(repo.safety())
+
+
+def test_a_network_may_not_exceed_the_registered_blocks(repo: Repo) -> None:
+    repo.registry(exam_1={"address_blocks": ["192.0.2.0/24", "2001:db8:1::/48"]})
+    write_item(repo, stem="Allow 192.0.2.0/24, 192.0.2.64/26 and 2001:db8:1:2::/64 today.")
+    passing(repo.registry_check())
+    write_item(repo, stem="Allow 192.0.2.0/23 today.")
+    failing(repo.registry_check(), ITEM, "192.0.2.0/23", "network is not registered in exam-1")
+    write_item(repo, stem="Allow 2001:db8::/32 today.")
+    failing(repo.registry_check(), "2001:db8::/32", "not registered in exam-1")
+    write_item(repo, stem="Allow 192.0.2.0/255.255.254.0 today.")
+    failing(repo.registry_check(), "192.0.2.0/255.255.254.0")
+
+
+def test_a_network_spanning_two_namespaces_is_owned_by_neither(repo: Repo) -> None:
+    repo.registry(
+        exam_1={"address_blocks": ["192.0.2.0/25"]}, exam_2={"address_blocks": ["192.0.2.128/25"]}
+    )
+    write_item(repo, stem="Allow 192.0.2.0/24 today.")
+    failing(repo.registry_check(), "192.0.2.0/24", "not registered in exam-1")
+    write_item(repo, stem="Allow 192.0.2.128/25 today.")
+    failing(repo.registry_check(), "192.0.2.128/25", "belongs to namespace exam-2, not exam-1")
+
+
+def test_a_malformed_network_fails_both_gates(repo: Repo) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem="Allow 192.0.2.0/33 and 192.0.2.0/255.0.255.0 today.")
+    failing(repo.safety(), "192.0.2.0/33", "192.0.2.0/255.0.255.0", "malformed")
+    failing(repo.registry_check(), "192.0.2.0/33", "malformed")
+
+
+# 6. host=router is a hostname; bare localhost is harvested
+
+
+def test_a_host_value_must_be_registered_as_a_hostname(repo: Repo) -> None:
+    write_item(repo, stem=code_stem("host=router"))
+    repo.registry(exam_1={"hostnames": ["router"]})
+    passing(repo.registry_check())
+    for category, entry in (
+        ("hostnames", "other"),
+        ("domains", "router"),
+        ("usernames", "router"),
+        ("organizations", "Router Inc"),
+        ("people", "Router"),
+        ("file_names", "router.txt"),
+    ):
+        repo.registry(exam_1={"hostnames": [], category: [entry]})
+        failing(repo.registry_check(), ITEM, "router", "hostname is not registered in exam-1")
+
+
+@pytest.mark.parametrize(
+    "stem",
+    [
+        "The host=router answered.",
+        "Open https://router/ now.",
+        "Mail alice@router now.",
+        "Jan  3 10:00:00 router sshd[1]: accepted",
+        "hostname=Router",
+        "src_host='router'",
+    ],
+)
+def test_single_label_hosts_are_hostnames_in_every_form(repo: Repo, stem: str) -> None:
+    write_item(repo, stem=code_stem(stem))
+    repo.registry(exam_1={"usernames": ["alice"], "domains": ["router"]})
+    failing(repo.registry_check(), "hostname is not registered in exam-1")
+    assert "router" in repo.registry_check()[2].lower()
+    repo.registry(exam_1={"hostnames": ["router"]})
+    code, _, err = repo.registry_check()
+    assert "hostname is not registered" not in err, err
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Connect to localhost first.",
+        "Connect to LocalHost: first.",
+        "Connect to localhost:8080 first.",
+        "Open https://localhost:8080/ first.",
+        "The loopback (localhost) answers.",
+        "ssh localhost",
+        "Jan  3 10:00:00 localhost sshd[1]: accepted",
+        "host=localhost",
+    ],
+)
+def test_bare_localhost_must_be_registered(repo: Repo, text: str) -> None:
+    repo.registry(exam_1={"hostnames": ["web01"]})
+    write_item(repo, stem=text)
+    passing(repo.safety())
+    failing(repo.registry_check(), ITEM, "hostname is not registered in exam-1")
+    assert "localhost" in repo.registry_check()[2].lower()
+    repo.registry(exam_1={"hostnames": ["web01", "localhost"]})
+    passing(repo.registry_check())
+
+
+def test_localhost_inside_a_longer_name_is_not_the_bare_word(repo: Repo) -> None:
+    repo.registry(exam_1={"hostnames": ["web01"], "domains": ["x.localhost"]})
+    write_item(repo, stem="See x.localhost, mylocalhost, localhost-dev and localhost.x.test.")
+    code, _, err = repo.registry_check()
+    assert "hostname is not registered" not in err, err
+
+
+def test_localhost_owned_by_another_exam_fails(repo: Repo) -> None:
+    repo.registry(exam_1={"hostnames": ["web01"]}, exam_2={"hostnames": ["localhost"]})
+    write_item(repo, stem="Connect to localhost first.")
+    failing(repo.registry_check(), "localhost", "belongs to namespace exam-2, not exam-1")
+
+
+# 7. Host headers, host= values and log levels
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "GET / HTTP/1.1\nHost: [2001:db8::5]:443",
+        "GET / HTTP/1.1\nHost: [2001:db8::5]",
+        "GET / HTTP/1.1\nHost: 2001:db8::5",
+        "GET / HTTP/1.1\nhost: 192.0.2.5:8080",
+        "GET / HTTP/1.1\nHost: web01.corp.example.test:8443",
+        "GET / HTTP/1.1\nHost: web01",
+        "host=2001:db8::5",
+        "host=[2001:db8::5]:443",
+        'host="2001:db8::5"',
+        "src_host=192.0.2.5 dst_host=web01.corp.example.test",
+        "hostname=192.0.2.9.53",
+    ],
+)
+def test_registered_address_hosts_pass_in_headers_and_host_values(repo: Repo, text: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=code_stem(text))
+    passing(repo.safety())
+    passing(repo.registry_check())
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("GET / HTTP/1.1\nHost: [2001:db8:9::5]:443", "2001:db8:9::5"),
+        ("GET / HTTP/1.1\nHost: [2001:db9::5]:443", "2001:db9::5"),
+        ("host=2001:db8:9::5", "2001:db8:9::5"),
+        ("host=2001:db9::5", "2001:db9::5"),
+        ("host=198.51.100.9", "198.51.100.9"),
+        ("host=8.8.8.8.53", "8.8.8.8"),
+    ],
+)
+def test_unregistered_address_hosts_fail_as_addresses(repo: Repo, text: str, value: str) -> None:
+    repo.registry(exam_1={"address_blocks": ["2001:db8::/48"]})
+    write_item(repo, stem=code_stem(text))
+    failing(repo.registry_check(), value)
+    _, _, err = repo.registry_check()
+    assert "hostname" not in err, err
+
+
+def test_an_address_host_is_never_read_as_a_hostname(repo: Repo) -> None:
+    write_item(repo, stem=code_stem("Host: [2001:db8::5]:443\nhost=2001:db8::5"))
+    repo.registry(exam_1={"address_blocks": ["2001:db8::/48"], "hostnames": []})
+    passing(repo.registry_check())
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        "2026-01-01T00:00:00Z INFO auth: login ok",
+        "2026-01-01 12:00:00 WARN auth: login failed",
+        "2026-01-01T00:00:00Z [ERROR] auth: login failed",
+        "2026-01-01T00:00:00Z debug auth: login ok",
+        "2026-01-01T00:00:00Z auth: login ok",
+        "2026-01-01T00:00:00Z CRITICAL auth: user: bob",
+        "Jan  3 10:00:00 INFO auth: login ok",
+    ],
+)
+def test_a_log_level_is_not_a_host(repo: Repo, row: str) -> None:
+    repo.registry(exam_1={"hostnames": ["web01"]})
+    write_frq_with(repo, log_block(row))
+    passing(repo.registry_check())
+    passing(repo.safety())
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        "2026-01-01T00:00:00Z INFO db99 sshd[1]: accepted",
+        "2026-01-01T00:00:00Z [WARN] db99 sshd[1]: accepted",
+        "2026-01-01T00:00:00Z db99 sshd[1]: accepted",
+        "Jan  3 10:00:00 db99 sshd[1]: accepted",
+    ],
+)
+def test_the_host_after_a_log_level_is_still_a_host(repo: Repo, row: str) -> None:
+    repo.registry(exam_1={"hostnames": ["web01"]})
+    write_frq_with(repo, log_block(row))
+    failing(repo.registry_check(), "db99", "not registered in exam-1")
+    repo.registry(exam_1={"hostnames": ["web01", "db99"]})
+    passing(repo.registry_check())
+
+
+# 8. Usernames and organizations need their own syntax
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The application rejects invalid user input.",
+        "The form rejects invalid user input from the keyboard.",
+        "Log invalid user names and invalid user ids.",
+        "Failed logins for users were counted.",
+        "Failed password for the administrator was logged.",
+        "A session closed for user safety reasons.",
+        "The PLC controls a pump.",
+        "The Modbus PLC and the SCADA PLC controls a pump.",
+        "A PLC, an RTU and an HMI are shown.",
+        "The Corp. filed it, and the Ltd. agreed.",
+    ],
+)
+def test_prose_does_not_invent_usernames_or_organizations(repo: Repo, text: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=text, explanation=text)
+    passing(repo.registry_check())
+    passing(repo.safety())
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("Failed password for invalid user mallory from 192.0.2.5 port 22", "mallory"),
+        ("Invalid user mallory from 192.0.2.5 port 22", "mallory"),
+        ("Failed password for mallory from 192.0.2.5 port 22 ssh2", "mallory"),
+        ("Accepted publickey for mallory from 2001:db8::5 port 22", "mallory"),
+        ("Failed keyboard-interactive/pam for mallory from web01.corp.example.test", "mallory"),
+        ("Connection closed by invalid user mallory 192.0.2.5 port 22", "mallory"),
+        ("pam_unix(sshd:session): session opened for user mallory(uid=1000) by (uid=0)", "mallory"),
+        ("session opened for user mallory by root", "mallory"),
+        ("Login user=mallory failed.", "mallory"),
+    ],
+)
+def test_authentication_log_lines_still_name_their_users(repo: Repo, text: str, value: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=text)
+    failing(repo.registry_check(), value, "username is not registered in exam-1")
+    repo.registry(exam_1={"usernames": ["mallory"]})
+    passing(repo.registry_check())
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Lakeview, Inc. and North Ridge High School Inc met.",
+        "Lakeview Inc and North Ridge High School Inc. met.",
+        "Ask Lakeview, Inc. about it.",
+        "A clerk at LAKEVIEW,  INC. wrote.",
+        "The North Ridge High School Inc, Lakeview Inc.",
+        "North Ridge\nHigh School Inc met.",
+    ],
+)
+def test_organizations_are_recognized_whole(repo: Repo, text: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=text)
+    passing(repo.registry_check())
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("Harbor Point, Inc. met.", "Harbor Point, Inc."),
+        ("South Ridge High School Inc met.", "South Ridge High School Inc"),
+        ("The Bank of Lakeview and Trust Corp wrote.", "Bank of Lakeview and Trust Corp"),
+        ("Lakeview Holdings, Inc. wrote.", "Lakeview Holdings, Inc."),
+        ("Zeta Dynamics Plc wrote.", "Zeta Dynamics Plc"),
+        ("Zeta Dynamics, LLC wrote.", "Zeta Dynamics, LLC"),
+    ],
+)
+def test_unregistered_organizations_are_reported_whole(repo: Repo, text: str, value: str) -> None:
+    repo.registry(exam_1=READER)
+    write_item(repo, stem=text)
+    failing(repo.registry_check(), ITEM, value, "organization is not registered in exam-1")
+
+
+def test_an_organization_of_another_exam_is_found_with_its_punctuation(repo: Repo) -> None:
+    repo.registry(
+        exam_1={"hostnames": ["web01"]},
+        exam_2={"organizations": ["Lakeview, Inc.", "North Ridge High School Inc"]},
+    )
+    write_item(repo, stem="Lakeview Inc and North Ridge High School Inc met.")
+    failing(repo.registry_check(), "organization belongs to namespace exam-2, not exam-1")
+    write_item(repo, stem="A clerk at Lakeview, Inc. wrote.")
+    failing(repo.registry_check(), "Lakeview, Inc.", "namespace exam-2")
+
+
+def test_organization_punctuation_does_not_make_two_entries(repo: Repo) -> None:
+    repo.registry(exam_1={"organizations": ["Lakeview, Inc.", "lakeview inc"]})
+    failing(repo.registry_check(), "lakeview inc", "duplicate")
+    repo.registry(
+        exam_1={"organizations": ["Lakeview, Inc."]}, exam_2={"organizations": ["Lakeview Inc"]}
+    )
+    failing(repo.registry_check(), "exam-1", "exam-2")
+
+
+# 9. Course vocabulary that contains a denylisted word
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The HTML meta tag sets the viewport.",
+        "An HTML META TAG and a meta-tag and a meta\ntag.",
+        "The meta refresh and meta charset elements are fine.",
+        "A padding oracle leaks plaintext.",
+        "The Padding Oracle attack needs a decryption oracle.",
+        "A padding oracle attack, a signing oracle and a random oracle.",
+        "Metadata and meta-analysis are not the company.",
+    ],
+)
+def test_course_vocabulary_is_not_an_organization_in_safety(repo: Repo, text: str) -> None:
+    write_item(repo, stem=text, explanation=text)
+    passing(repo.safety())
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("An analyst at Oracle wrote.", "Oracle"),
+        ("An analyst at Meta wrote.", "Meta"),
+        ("An analyst at oracle wrote.", "oracle"),
+        ("The padding oracle at Oracle failed.", "Oracle"),
+        ("The HTML meta tag from Meta failed.", "Meta"),
+        ("Oracle and a padding oracle.", "Oracle"),
+        ("A padding oracle and Google.", "Google"),
+        ("An oracle wrote.", "oracle"),
+        ("A meta wrote.", "meta"),
+        ("A padding-oracle at Meta.", "Meta"),
+    ],
+)
+def test_the_organization_check_stays_on_for_the_same_words(
+    repo: Repo, text: str, name: str
+) -> None:
+    write_item(repo, stem=text)
+    failing(repo.safety(), ITEM, name, "denylist")
+
+
+def test_course_phrases_are_read_from_the_config_file(repo: Repo) -> None:
+    write_item(repo, stem="An apple pie recipe.")
+    failing(repo.safety(), "apple", "denylist")
+    repo.config("course-phrases.txt", ["# list", "apple pie"])
+    passing(repo.safety())
+    write_item(repo, stem="A padding oracle leaks plaintext.")
+    failing(repo.safety(), "oracle", "denylist")
+    (repo.root / "registry/course-phrases.txt").unlink()
+    failing(repo.safety(), "course-phrases.txt")
+
+
+def test_registry_entries_may_not_hide_a_company_behind_a_course_phrase(repo: Repo) -> None:
+    repo.registry(exam_1={"organizations": ["Oracle Consulting"]})
+    failing(repo.registry_check(), "Oracle Consulting", "denylist")
+    repo.registry(exam_1={"organizations": ["Meta Tag Works Inc"]})
+    passing(repo.registry_check())
+
+
+# 10. Mojibake split across inline runs
+
+
+@pytest.mark.parametrize(
+    "runs",
+    [
+        ["Ã", {"em": "©"}],
+        ["caf", "Ã", {"em": "©"}, " au lait"],
+        ["Ã", {"code": "¼"}, "ber"],
+        ["â", {"em": "€"}, {"code": "™"}],
+        ["Ã", "¨"],
+        [{"em": "â"}, {"em": "€™"}],
+        ["Itâ", {"em": "\u0080"}, "\u0099s"],
+        ["ðŸ", {"em": "˜"}, "€"],
+        ["Ã¢â", {"code": "\u0082"}, "¬"],
+    ],
+)
+@pytest.mark.parametrize("place", ["stem", "option", "explanation", "list", "table", "frq"])
+def test_mojibake_split_across_inline_runs_fails(repo: Repo, place: str, runs: list[Any]) -> None:
+    if place == "stem":
+        write_item(repo, stem=runs)
+    elif place == "option":
+        write_item(repo, options=opts("Alpha one.", b=runs))
+    elif place == "explanation":
+        write_item(repo, explanation=runs)
+    elif place == "list":
+        write_item(repo, stem=[{"type": "list", "style": "ordered", "items": [runs]}])
+    elif place == "table":
+        write_item(repo, stem=[{"type": "table", "columns": ["x"], "rows": [[runs]]}])
+    else:
+        write_frq_with(repo, [{"type": "paragraph", "text": runs}])
+    failing(repo.style(), "mojibake")
+
+
+@pytest.mark.parametrize(
+    "runs",
+    [
+        ["Ã", " ", {"em": "©"}],
+        ["Caf", {"em": "é"}, " au lait"],
+        ["Ã", {"em": "x"}],
+        [{"em": "naïve"}, " façade"],
+        ["A ", {"code": "Ã"}, ", then ", {"em": "©"}],
+    ],
+)
+def test_runs_that_do_not_form_a_mojibake_sequence_pass(repo: Repo, runs: list[Any]) -> None:
+    write_item(repo, stem=runs)
+    passing(repo.style())
+
+
+def test_split_mojibake_is_reported_once_with_its_rendered_field(repo: Repo) -> None:
+    write_item(repo, stem=["caf", "Ã", {"em": "©"}])
+    failing(repo.style(), f"{ITEM}: stem[0].text: text contains mojibake sequence 'Ã©'")
+
+
+def test_mojibake_is_not_joined_across_blocks(repo: Repo) -> None:
+    write_item(repo, stem=[{"type": "paragraph", "text": "Ã"}, {"type": "paragraph", "text": "©"}])
+    passing(repo.style())
+
+
+# 11. The merge with main keeps every gate
+
+
+def test_every_gate_and_command_is_registered_after_the_merge() -> None:
+    gates = (REPO / "registry/gates.txt").read_text(encoding="utf-8").splitlines()
+    for command in (
+        "guard",
+        "study lint",
+        "study coverage",
+        "study run-examples",
+        "validate exams/fixtures schemas/samples",
+        "framework check",
+        "compile exams/fixtures/fx-mini -o build/fx-mini",
+        "registry check",
+        "lint safety",
+        "lint style",
+    ):
+        assert f"uv run apcy {command}" in gates
+    assert len(gates) == len(set(gates))
+
+
+def test_the_assembler_commands_still_run_next_to_the_lint_commands(
+    repo: Repo, tmp_path: Path
+) -> None:
+    code, _, err = repo.run("compile", "exams/fixtures/fx-mini", "-o", str(tmp_path / "out"))
+    assert code == 0, err
+    assert repo.run("hash", "exams/fixtures/fx-mini")[0] in (0, 2)
+    assert repo.run("lint", "style")[0] == 0
