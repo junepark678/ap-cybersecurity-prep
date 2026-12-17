@@ -72,6 +72,39 @@ def licence_quote(stem: str) -> LicenceQuote:
     )
 
 
+def integrity_cost(stem: str) -> tuple[int, int]:
+    """Price the critical files locally and with a plan covering the oven settings."""
+    counts = {"two": 2, "three": 3, "four": 4, "five": 5}
+    match = re.fullmatch(
+        rf"{_NAME} uses ({'|'.join(counts)}) recipe files and one oven settings file\. "
+        r"An error in any of them can spoil a batch\. Menu files affect just the display\. "
+        r"A (\S+) monthly plan checks only the oven settings and menus for changes\. "
+        r"Local digest checks cost (\S+) per file monthly, with or without the plan\. "
+        r"With a (\S+) monthly budget, the bakery chose local checks alone\. "
+        r"Which cost comparison best justifies that choice for monitoring files "
+        r"critical to production\?",
+        stem,
+    )
+    if not match:
+        raise ValueError("give the recipe count, plan coverage, local rate and monthly budget")
+    recipes = counts[match[1]]
+    plan, rate, budget = map(_dollars, match.groups()[1:])
+    local = (recipes + 1) * rate
+    supplemented = plan + recipes * rate
+    if local > budget or local >= supplemented:
+        raise ValueError("local checks alone must be affordable and cheaper for full coverage")
+    return local, supplemented
+
+
+def integrity_claim(text: str) -> tuple[int, int]:
+    match = re.fullmatch(
+        r"Coverage costs (\S+) with local checks alone and (\S+) with the plan", text
+    )
+    if not match:
+        raise ValueError("give both monthly coverage costs")
+    return _dollars(match[1]), _dollars(match[2])
+
+
 @dataclass(frozen=True)
 class Broadcast:
     cpu_reserve: int

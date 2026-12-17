@@ -63,6 +63,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
 | `hashes.displayed-equal` / `hashes.displayed-differ` | rows `file - digest`; options name two files | the pair whose displayed digests are equal / differ |
 | `hashes.changed-file` | approved and current digest starts for four files with matching remainders | the file whose two printed prefixes differ |
+| `hashes.required-revision` | two approved digest starts per file, the required revision and the current value | the file whose current digest differs from the required revision |
 | `hashes.simulation-table` | four simulated sign-ins, three distinct two-digit salt columns and two-digit results, as in [the synthetic example](../../tests/test_verify_simulation.py) | the sign-in whose displayed value under the saved salt equals the printed verifier |
 | `addresses.in-network` / `addresses.outside-network` | the stem gives a prefix or range as its first inline code run; options hold one IPv4 address each | the address inside / outside |
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
@@ -71,10 +72,13 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.time-origin` | four accepted sign-ins, normal hours and two usual addresses | the event outside normal hours that also came from an unexpected address |
 | `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
 | `logs.url-limit` | one inclusive URL limit and four requests with URL and reply lengths | the request whose URL exceeds the limit |
+| `logs.url-parts` | two byte counts per request ID and one inclusive URL limit | the ID whose combined URL length exceeds the limit |
 | `logs.cookie-only` | four alerts and separate limits for the query, cookie and whole request | the alert whose cookie exceeds its limit while the query and total stay within theirs |
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
 | `logs.decoy-alert` | file openings and alert receipts on the same clock, with a deadline in seconds | the two row numbers and filename for the opening whose alert arrived within the deadline |
+| `logs.decoy-open` | two folders holding identically named files, a planted copy and application actions | an operation that opens the planted copy |
+| `logs.copy-warnings` | a file audit log, the prior digest result and a monitored destination | the prediction matching both the repeat warning rule and the logged copy destination |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
 | `logs.door-duration` | normal opening times for each door and a badge scan log | the door and badge whose opening exceeds that door's maximum |
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
@@ -102,6 +106,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
 | `capacity.licence-cost` | tablet and computer counts, an annual per-device rate and a pack quote | the least expensive purchase covering all devices |
+| `capacity.integrity-cost` | critical file counts, partial plan coverage, a local rate and a monthly budget | both costs for complete coverage of the critical files |
 | `capacity.detector-reserves` | free processor capacity and memory, audio reserves and two detectors' requirements | an accurate recommendation that preserves both reserves |
 | `capacity.console-budget` | a computer count, an annual limit and four monitoring quotes | the affordable central offer leaving the most money and its correct balance |
 | `capacity.console-coverage` | three group sizes, two annual rates per group, one required console group and a budget | the most computers reporting centrally while paying for local alerts elsewhere |
@@ -287,7 +292,7 @@ Check for extra grants as well as lost services.
 
 ### Request sizes
 
-Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with four uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each ID one row and one option, in any order. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.
+Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each of four IDs one option, in any order. Give each ID one row except in `logs.url-parts`. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.
 
 #### `logs.url-limit`
 
@@ -297,6 +302,14 @@ Use a capitalized organization name and a caption like `Exhibit service lengths 
 
 Pair `May 10 08:31:02 gallery web: id=Z2 url=1199 reply=1201` with `The request labeled Z2`. Only the incoming URL length matters. A URL of 1,200 bytes is allowed and one of 1,201 bytes qualifies for investigation, regardless of the reply size.
 
+#### `logs.url-parts`
+
+Caption the log like `Exhibit service URL parts in bytes`. State the inclusive limit
+and explain that both parts share a request ID. Give each ID exactly one row like
+`May 10 08:31:02 gallery web: id=Z2 part=1 bytes=900` and one with `part=2`.
+The hook adds the two sizes by ID even when other requests intervene. Use
+`The request labeled Z2` as in `logs.url-limit`.
+
 #### `logs.cookie-only`
 
 Caption the log `Large request alerts with sizes in bytes`. State all three conditions explicitly.
@@ -304,6 +317,22 @@ Caption the log `Large request alerts with sizes in bytes`. State all three cond
 > An analyst flags a possible buffer overflow attempt because the cookie exceeded its limit while the query and total stayed within theirs. The service allows up to 600 bytes for the query, 1,500 for the cookie and 3,000 for the whole request. Which alert supports the analyst’s specific claim?
 
 Pair `May 10 08:31:00 gallery web: id=N6 query=600 cookie=1501 total=3000` with `N6 with a 1,501-byte cookie and a 3,000-byte total`. The total must cover at least the query plus the cookie. Every option must quote both sizes from its own row, including distractors. Here the query and total meet their limits exactly and the cookie exceeds its limit by one byte. A cookie of exactly 1,500 bytes would fail the test.
+
+### File monitoring alerts
+
+Follow the [synthetic monitoring examples](../../tests/test_verify_monitoring.py)
+for the complete wording. Use one paragraph per stem and option.
+
+- For `logs.decoy-open`, give the project and sample folders the same two distinct
+  filenames. Specify which folder and which file role hold the decoy. Editing or
+  previewing opens the file. Listing its name leaves it closed. Give four distinct
+  actions using the printed names and folders.
+- For `logs.copy-warnings`, print the original-file digest rule followed by one
+  system log. The date and minute in the stem must identify one image copy in an
+  `sshd` audit entry. State that the original `already fails` or `passes` its check
+  before the copy and that copying leaves it unchanged. The repeated digest warning
+  depends on the earlier result. The transfer alert depends on the copy destination
+  in the log. Offer each combination of outcomes once.
 
 ### Physical access logs
 
@@ -503,6 +532,12 @@ For `hashes.algorithm-of-digest`, give one supported algorithm per option. A len
 For `hashes.real-digest`, name the algorithm in prose and put the exact input in one inline code span. In a question asking for the SHA-256 digest of `md5-sum`, the entire seven-character string is the input. Avoid inputs that are themselves algorithm names, since the verifier reserves those spans for the algorithm.
 
 For [`hashes.changed-file`](../../tests/fixtures/verify/changed-file.yaml), use the example's caption and question. State that the remaining characters match for each file. Give four distinct filenames, each with one option. Use the columns `File`, `Approved digest start` and `Current digest start` in any order. Print exactly eight hexadecimal characters per prefix, quoting them to preserve leading zeros. The hook compares the two prefixes in each row, ignoring hex letter case. Different files may share a prefix.
+
+For [`hashes.required-revision`](../../tests/fixtures/verify/required-revision.yaml),
+use the same prefix and filename conventions. Print `File`, `Required revision`,
+`Approved R1`, `Approved R2` and `Current` in any order. State that staff confirmed
+apparent matches with full digests. Each row names its own required revision,
+`R1` or `R2`. A match with the other revision cannot satisfy that requirement.
 
 Digest sizes for MD5, NTHash, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 (the table is `DIGEST_BITS`; the framework index names MD5, SHA-1, SHA-256, SHA-512 and NTHash; add a row when it names another function), real digests of stated inputs, and equality of displayed digests (case ignored, length must agree).
 
@@ -756,6 +791,13 @@ assert not quote.cheapest("Buy licences for the 9 devices")  # 9 × $8 = $72
 ```
 
 #### Detector resources
+
+For [`capacity.integrity-cost`](../../tests/test_verify_monitoring.py), spell out
+two to five recipe files and one oven settings file. The plan covers the oven
+settings and menus. Count a separate local check for each uncovered recipe.
+Quote whole dollars and give four distinct pairs of monthly totals, local checks
+alone first. Local checks alone must fit the budget and cost less than the plan
+with the required additions.
 
 For [`capacity.detector-reserves`](../../tests/fixtures/verify/detector-reserves.yaml), express processor use as a percentage of total capacity from 0% to 100% and memory in MB. Give free resources, audio reserves, peak signature detector use and anomaly detector use in that order. The reserves must fit before either detector runs.
 

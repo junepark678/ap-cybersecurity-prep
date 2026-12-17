@@ -1,10 +1,10 @@
-"""Compare printed digest prefixes and time printed decoy alerts by filename."""
+"""Compare digest prefixes and check file monitoring decisions from printed evidence."""
 
 import re
 
 from apcy.verify.helpers import hashes as hs
 from apcy.verify.helpers import logs as lg
-from apcy.verify.items import LogBlock, ParsedItem, Table
+from apcy.verify.items import LogBlock, ParsedItem, Table, block_text
 from apcy.verify.registry import hook
 
 _FILE = r"[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9][A-Za-z0-9_-]*)+"
@@ -14,11 +14,19 @@ _DIGEST_STEM = re.compile(
     r"Which file shows evidence of a change since approval\?"
 )
 _COLUMNS = ("File", "Approved digest start", "Current digest start")
+_REVISION_STEM = re.compile(
+    r"A release package requires a specific revision of each file\. "
+    r"The table shows the first (?:eight|8) characters of each digest\. "
+    r"Staff confirmed each apparent match using the full digests\. "
+    r"Which current file differs from its required revision\?"
+)
+_REVISION_COLUMNS = ("File", "Required revision", "Approved R1", "Approved R2", "Current")
 
 
-def _question(item: ParsedItem, kind: str) -> str:
-    if len(item.stimulus) != 1 or item.stimulus[0].get("type") != kind:
-        raise ValueError(f"print exactly one {kind} as the stimulus")
+def _question(item: ParsedItem, *kinds: str) -> str:
+    if tuple(block.get("type") for block in item.stimulus) != kinds:
+        expected = " and one ".join(kinds)
+        raise ValueError(f"print exactly one {expected} as stimulus" if kinds else "omit exhibits")
     if len(item.stem) != 1 or item.stem[0].get("type") != "paragraph":
         raise ValueError("print the conditions and question in one paragraph")
     if len(item.options) != 4:
@@ -29,25 +37,32 @@ def _question(item: ParsedItem, kind: str) -> str:
     return " ".join(item.stem_text.split())
 
 
-@hook("hashes.changed-file")
-def changed_file(item: ParsedItem) -> list[bool]:
-    """Compare each file only with its own approved value, with matching suffixes given."""
-    if not _DIGEST_STEM.fullmatch(_question(item, "table")):
-        raise hs.HashError("ask about changes given eight digest characters and matching suffixes")
+def _compare_files(item: ParsedItem, columns: tuple[str, ...], caption: str) -> list[bool]:
     table = Table.from_block(item.stimulus[0])
-    if table.caption != "SHA-256 comparison for a release package":
-        raise hs.HashError("expected a SHA-256 release package comparison")
-    if len(table.columns) != 3 or set(table.columns) != set(_COLUMNS) or len(table.rows) != 4:
-        raise hs.HashError(f"print four rows with columns {', '.join(_COLUMNS)}")
-    indices = [table.columns.index(column) for column in _COLUMNS]
+    if table.caption != caption:
+        raise hs.HashError(f"expected caption {caption!r}")
+    if (
+        len(table.columns) != len(columns)
+        or set(table.columns) != set(columns)
+        or len(table.rows) != 4
+    ):
+        raise hs.HashError(f"print four rows with columns {', '.join(columns)}")
     changed = {}
     for n, row in enumerate(table.rows, 1):
-        if len(row) != 3:
-            raise hs.HashError(f"row {n}: expected a file and two digest starts")
-        name, approved, current = (row[i] for i in indices)
+        if len(row) != len(columns):
+            raise hs.HashError(f"row {n}: expected {len(columns)} cells")
+        digests = dict(zip(table.columns, row, strict=True))
+        name = digests.pop("File")
         if not re.fullmatch(_FILE, name) or name in changed:
             raise hs.HashError(f"row {n}: invalid or repeated filename {name!r}")
-        if not all(re.fullmatch(r"[0-9a-fA-F]{8}", value) for value in (approved, current)):
+        if "Required revision" in digests:
+            revision = digests.pop("Required revision")
+            if revision not in {"R1", "R2"}:
+                raise hs.HashError(f"row {n}: specify R1 or R2")
+            approved, current = digests[f"Approved {revision}"], digests["Current"]
+        else:
+            approved, current = digests["Approved digest start"], digests["Current digest start"]
+        if not all(re.fullmatch(r"[0-9a-fA-F]{8}", value) for value in digests.values()):
             raise hs.HashError(f"row {n}: print eight hexadecimal characters per digest start")
         changed[name] = not hs.digests_equal(approved, current)
 
@@ -57,6 +72,105 @@ def changed_file(item: ParsedItem) -> list[bool]:
             raise hs.HashError(f"option {option.label}: unknown or repeated table filename")
         flags.append(changed.pop(option.text))
     return flags
+
+
+@hook("hashes.changed-file")
+def changed_file(item: ParsedItem) -> list[bool]:
+    """Compare each file only with its own approved value, with matching suffixes given."""
+    if not _DIGEST_STEM.fullmatch(_question(item, "table")):
+        raise hs.HashError("ask about changes given eight digest characters and matching suffixes")
+    return _compare_files(item, _COLUMNS, "SHA-256 comparison for a release package")
+
+
+@hook("hashes.required-revision")
+def required_revision(item: ParsedItem) -> list[bool]:
+    """Use the revision named for this file, even if another approval matches."""
+    if not _REVISION_STEM.fullmatch(_question(item, "table")):
+        raise hs.HashError("ask for the required revision with full digest matches confirmed")
+    return _compare_files(item, _REVISION_COLUMNS, "Release package and SHA-256 digest starts")
+
+
+_DECOY_STEM = re.compile(
+    r"At [A-Z][A-Za-z0-9-]*(?: [A-Z][A-Za-z0-9-]*)*, the project and sample folders each contain "
+    rf"a color chart named ({_FILE}) and a guide named ({_FILE})\. "
+    r"Security staff replaced the (project|sample) (guide|color chart) with a decoy\. "
+    r"The other three files are genuine\. The design app opens a file to edit or preview it "
+    r"but lists its name without opening it\. "
+    r"Which action triggers an alert for opening the decoy\?"
+)
+_DESIGN_ACTION = re.compile(
+    rf"A designer (edits|previews|lists the name of) ({_FILE}) in the (project|sample) folder\."
+)
+
+
+@hook("logs.decoy-open")
+def decoy_open(item: ParsedItem) -> list[bool]:
+    """An open must refer to the planted file in its own folder."""
+    rule = _DECOY_STEM.fullmatch(_question(item))
+    if not rule or rule[1] == rule[2]:
+        raise lg.LogError("name two distinct files, the planted copy and the app's open behavior")
+    chart, guide, folder, role = rule.groups()
+    target = guide if role == "guide" else chart
+    seen = set()
+    flags = []
+    for option in item.options:
+        action = _DESIGN_ACTION.fullmatch(option.text)
+        if not action or action[2] not in {chart, guide} or action.groups() in seen:
+            raise lg.LogError(f"option {option.label}: expected a distinct action on a listed file")
+        seen.add(action.groups())
+        verb, name, location = action.groups()
+        flags.append(verb != "lists the name of" and name == target and location == folder)
+    return flags
+
+
+_COPY_STEM = re.compile(
+    r"In an isolated replay of the ([A-Z][a-z]+ [1-9][0-9]?) log, "
+    r"the original image (already fails|passes) a digest check just before the unauthorized copy\. "
+    r"The copy leaves the original unchanged\. The digest monitor reports each mismatch, "
+    r"including repeats\. A transfer monitor flags only copies to the ([a-z]+)\. "
+    r"Which prediction best describes the alerts when both monitors run "
+    r"just after the (\d\d:\d\d) event\?"
+)
+_PREDICTION = re.compile(
+    r"The digest (warning repeats|monitor stays silent) and the transfer monitor "
+    r"(flags|misses) the copy\."
+)
+
+
+@hook("logs.copy-warnings")
+def copy_warnings(item: ParsedItem) -> list[bool]:
+    """Separate persistent digest status from an alert for the actual copy destination."""
+    rule = _COPY_STEM.fullmatch(_question(item, "paragraph", "log"))
+    if not rule or not block_text(item.stimulus[0]).endswith(
+        "A separate monitor alerts when the digest of an original file "
+        "differs from its approved value."
+    ):
+        raise lg.LogError("state the original digest rule, initial check and copy alert rule")
+    date, status, watched, minute = rule.groups()
+    rows = lg.parse_rows(item.logs()[0].rows, family="system_log")
+    events = [
+        row
+        for row in rows
+        if f"{row.time:%B} {row.time.day}" == date and row.time.strftime("%H:%M") == minute
+    ]
+    if len(events) != 1 or events[0].fields["process"] != "sshd":
+        raise lg.LogError("expected one file audit event at the stated date and time")
+    copy = re.fullmatch(
+        r"file audit user=[\w.-]+ copy [\w.-]+\.(?:png|jpg|jpeg|gif) to ([a-z]+)",
+        events[0].fields["message"],
+    )
+    if not copy:
+        raise lg.LogError("expected an image copy with a destination")
+    outcome = (status == "already fails", copy[1] == watched)
+    claims = []
+    for option in item.options:
+        match = _PREDICTION.fullmatch(option.text)
+        if not match:
+            raise lg.LogError(f"option {option.label}: predict both monitors' responses")
+        claims.append((match[1] == "warning repeats", match[2] == "flags"))
+    if len(set(claims)) != 4:
+        raise lg.LogError("give one option for each pair of monitor outcomes")
+    return [claim == outcome for claim in claims]
 
 
 _SECONDS = "one two three four five six seven eight nine ten eleven twelve".split()

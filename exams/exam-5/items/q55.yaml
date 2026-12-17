@@ -14,47 +14,51 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Goldfinch Bay Bakery chose a local digest comparison for its master recipe file. A
-      change to this file can spoil an entire batch. The bakery can afford a local check on
-      one file, but a service that tracks transfers across the business exceeds its budget.
-      Which reason best justifies the choice?
+      Goldfinch Bay Bakery uses two recipe files and one oven settings file. An error in
+      any of them can spoil a batch. Menu files affect just the display. A $20 monthly
+      plan checks only the oven settings and menus for changes. Local digest checks cost $8
+      per file monthly, with or without the plan. With a $30 monthly budget, the bakery
+      chose local checks alone. Which cost comparison best justifies that choice for
+      monitoring files critical to production?
 options:
   A:
     - type: paragraph
-      text: "It can reveal changes to a critical recipe at an affordable cost."
+      text: "Coverage costs $24 with local checks alone and $36 with the plan."
   B:
     - type: paragraph
-      text: "It can show which employee read the recipe without changing the contents."
+      text: "Coverage costs $24 with local checks alone and $28 with the plan."
   C:
     - type: paragraph
-      text: "It can trace the destinations of recipe copies across the business."
+      text: "Coverage costs $16 with local checks alone and $36 with the plan."
   D:
     - type: paragraph
-      text: "It can reveal changes to related files stored beside the recipe."
+      text: "Coverage costs $16 with local checks alone and $28 with the plan."
 key: A
 option_order: free
 judgment: true
 runner_up:
-  option: D
+  option: B
   why: >-
-    It identifies the right kind of event, but the budget covers a single file and the check
-    covers the master recipe itself.
+    It prices three local checks correctly, but $28 buys the plan and one additional
+    check, leaving a recipe uncovered.
 option_evidence:
-  A: "A digest comparison checks for changes in the real file within the budget."
-  B: "A digest comparison cannot identify a reader."
-  C: "The local comparison does not track where copies travel."
-  D: "The bakery compares the master file and has no check on neighboring files."
+  A: "Three local checks cost $24. The plan plus two recipe checks costs $36."
+  B: "The plan needs two more checks, while $28 includes just one."
+  C: "Two local checks for $16 leave one production file uncovered."
+  D: "Both prices cover just two of the three production files."
 misconception_tags:
-  - digest-as-reader-log
-  - digest-as-transfer-monitor
-  - file-check-as-folder-check
+  - supplement-plan-for-one-recipe
+  - omit-local-oven-check
+  - count-files-by-category
 explanation:
   - type: paragraph
     text: >-
-      An altered recipe can ruin a batch. Comparing the recipe with its trusted digest
-      offers an affordable way to spot a change. The check covers the master file and says
-      nothing about changes to nearby files. The digest cannot name readers or follow copies
-      to their destinations, and the wider transfer service costs too much.
+      An error in either recipe or in the oven settings can spoil a batch. That makes
+      three files critical to production. Local checks cost 3 × $8 = $24. Spending $16 would
+      cover just two files. The plan covers the oven settings but leaves both recipes
+      to check locally. That brings the total to $20 + $16 = $36. At $28, one recipe
+      would still lack coverage. The $30 budget covers the three local checks but falls
+      short of the plan with both additions.
 difficulty: medium
 est_seconds: 75
 calibration_anchor: none
@@ -67,6 +71,6 @@ fingerprint:
 scenario: bakery-recipe-check
 artifacts: []
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: capacity.integrity-cost
 bank: exam
