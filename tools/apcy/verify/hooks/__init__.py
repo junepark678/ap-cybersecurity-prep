@@ -21,4 +21,5 @@ from apcy.verify.hooks import (  # noqa: F401
     policy,
     risk,
     scans,
+    sizes,
 )
