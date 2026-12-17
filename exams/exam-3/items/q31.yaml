@@ -1,0 +1,91 @@
+schema_version: 1
+id: exam-3-q31
+exam: exam-3
+number: 31
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.B"
+ek: ["3.1.B.6"]
+skill_category: 1
+skill: "1.B"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q31-paths.svg"
+      alt: >-
+        An outside tablet has a radio link to an unapproved access point wired to the staff
+        LAN. The staff LAN also connects to office files and the inner side of the perimeter
+        firewall. The Internet is outside that firewall. A separate inner firewall connects
+        the staff LAN to the records LAN, which holds student files.
+      caption: "Highreed Conservatory network. The dashed line is a radio link."
+stem:
+  - type: paragraph
+    text: >-
+      Both firewalls block connections from the outside tablet when the connections pass
+      through them. The office and student file services accept requests that reach them. An
+      investigation confirms that the tablet read office files but could not reach student
+      files.
+  - type: paragraph
+    text: "How does the diagram explain both results?"
+options:
+  A:
+    - type: paragraph
+      text: >-
+        The tablet entered through the perimeter firewall and stopped at the inner firewall.
+  B:
+    - type: paragraph
+      text: >-
+        The access point joined the records LAN and bypassed the inner firewall alone.
+  C:
+    - type: paragraph
+      text: >-
+        The radio link bypassed the perimeter firewall but left the inner firewall in place.
+  D:
+    - type: paragraph
+      text: >-
+        The access point bypassed both firewalls, and the student file service denied the
+        request.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: >-
+    The perimeter firewall would have stopped the tablet before it reached office files.
+  B: >-
+    The access point is attached to the staff LAN on the office side of the inner firewall.
+  C: >-
+    The office path starts inside the perimeter and the path to student files crosses the
+    inner firewall.
+  D: >-
+    The inner firewall still separates the networks, and both services accept requests that
+    arrive.
+misconception_tags:
+  - outside-means-perimeter-entry
+  - wrong-side-of-inner-filter
+  - service-denial-for-network-block
+explanation:
+  - type: paragraph
+    text: >-
+      The unapproved access point connects the tablet to the staff LAN inside the perimeter
+      firewall. Office files are on that LAN. Student files are across the inner firewall,
+      which blocks the connection. Entering through the perimeter would have failed, and a
+      direct connection to the records LAN would have let the request reach the student file
+      service.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: unauthorized-access-point-path
+  evidence_kind: diagram-element
+  direction: forward
+scenario: highreed-connection-review
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

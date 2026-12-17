@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q04
+exam: exam-4
+number: 4
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.A"
+ek: ["3.3.A.1", "3.3.A.2"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Fernpocket Refuge puts its public adoption site in a screened subnet and care records on
+      an internal subnet. Which comparison describes the usual protection and isolation?
+options:
+  A:
+    - type: paragraph
+      text: "The site is more protected, and separation limits the spread of a breach."
+  B:
+    - type: paragraph
+      text: "The site is less protected, and both subnets share local traffic."
+  C:
+    - type: paragraph
+      text: "The site is more protected, and both subnets share local traffic."
+  D:
+    - type: paragraph
+      text: "The site is less protected, and separation limits the spread of a breach."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The boundary helps, but the public zone typically has weaker protection."
+  B: >-
+    The site is less protected, but local traffic is separated by the subnet boundary.
+  C: "This reverses relative protection and overlooks the containment benefit."
+  D: >-
+    The public site needs outside access while the internal subnet limits exposure of the
+    records.
+misconception_tags: ["public-as-most-protected", "weaker-means-shared", "shared-public-and-internal"]
+explanation:
+  - type: paragraph
+    text: >-
+      A screened subnet typically allows more outside access than the internal subnet. This
+      leaves the site less protected than the care records. The two subnets keep local traffic
+      separate, limiting how far a breach of the site can spread.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: public-zone-versus-internal-segment
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: fernpocket-web-zone
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

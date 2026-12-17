@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="240" viewBox="0 0 560 240">
+  <title>Gateway and two devices on a local network</title>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="middle" fill="#162c40">
+    <rect x="10" y="12" width="540" height="84" rx="6" fill="#fdf3dd" stroke="#886025" stroke-width="2"/>
+    <text x="280" y="47.5" font-size="17" fill="#162c40" font-weight="bold">Gateway ARP table</text>
+    <text x="280" y="70.5" font-size="17" fill="#162c40">IP 10.54.8.12     →     MAC address N</text>
+    <path d="M280 96V128M134 152V128H426V152" fill="none" stroke="#36536d" stroke-width="2"/>
+    <circle cx="280" cy="128" r="4" fill="#164f60"/>
+    <rect x="8" y="152" width="252" height="78" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="134" y="185" font-size="16" fill="#162c40" font-weight="bold">Survey tablet</text>
+    <text x="134" y="207" font-size="16" fill="#162c40">10.54.8.12  •  MAC M</text>
+    <rect x="300" y="152" width="252" height="78" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="426" y="185" font-size="16" fill="#162c40" font-weight="bold">Untrusted device</text>
+    <text x="426" y="207" font-size="16" fill="#162c40">10.54.8.41  •  MAC N</text>
+  </g>
+</svg>

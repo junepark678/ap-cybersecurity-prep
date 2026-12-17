@@ -1,0 +1,102 @@
+schema_version: 1
+id: exam-4-q30
+exam: exam-4
+number: 30
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.C"
+ek: ["3.1.C.4"]
+skill_category: 1
+skill: "1.D"
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: log
+      caption: "Lowbell Ferry dispatch exercise"
+      rows:
+        - n: 1
+          text: >-
+            Oct 21 06:46:00 ferry-07 drill: Untrained participant reproduced network overload
+            on first try
+        - n: 2
+          text: "Oct 21 06:46:10 ferry-07 dispatch: Departure clearance unavailable"
+        - n: 3
+          text: "Oct 21 06:50:00 ferry-07 dispatch: Clearance deadline missed"
+        - n: 4
+          text: "Oct 21 06:51:00 ferry-07 dispatch: Service restored"
+        - n: 5
+          text: "Oct 21 06:51:20 ferry-07 audit: Stored manifests unchanged"
+    - type: paragraph
+      text: >-
+        An AI assistant proposed this risk entry for the dispatch network. “Low risk. The
+        interruption was brief and the stored manifests remained intact.”
+stem:
+  - type: paragraph
+    text: >-
+      The exercise used the current network settings and the same access available to any
+      terminal user. Missing the clearance deadline cancels a sailing, a major loss.
+  - type: paragraph
+    text: "Which risk register entry best addresses the AI assessment?"
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Retain low risk. The overload was easy to trigger, but service returned within
+        minutes.
+  B:
+    - type: paragraph
+      text: >-
+        Raise to high risk. An untrained user could change the manifests and cancel a sailing.
+  C:
+    - type: paragraph
+      text: >-
+        Retain low risk. A missed deadline is costly, but repeating the overload takes expert
+        skill.
+  D:
+    - type: paragraph
+      text: >-
+        Raise to high risk. An untrained user could delay clearance long enough to cancel a
+        sailing.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    A correctly records ease and quick restoration but ignores the cancellation that follows a
+    missed deadline.
+option_evidence:
+  A: >-
+    Recovery in row 4 came after the deadline in row 3, so the brief duration still has a
+    serious cost.
+  B: >-
+    The exercise shows lost access and unchanged manifests, with no evidence of edits.
+  C: >-
+    The first row and the stated access conditions show that little skill is needed.
+  D: >-
+    The first row establishes ease and rows 2 through 4 show that the outage spans the
+    cancellation deadline.
+misconception_tags: ["duration-as-impact", "availability-as-integrity", "simulation-as-expert-only"]
+explanation:
+  - type: paragraph
+    text: >-
+      The AI assessment overlooks the deadline. Clearance was unavailable at 06:50 and
+      returned a minute too late. Losing a sailing is a major consequence, and a user without
+      special training can cause it. The risk to service availability is high. The unchanged
+      manifests give no evidence of tampering, and a short outage can still be costly.
+difficulty: hard
+est_seconds: 106
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: service-interruption-risk
+  evidence_kind: log-line
+  direction: consequence
+scenario: lowbell-departure-review
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam
