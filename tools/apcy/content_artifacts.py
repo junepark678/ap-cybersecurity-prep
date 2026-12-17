@@ -450,6 +450,17 @@ def _syslog_hosts(work: str) -> list[tuple[int, str]]:
             continue
         host, offset = tokens[skip]
         program = tokens[skip + 1][0]
+        # A calibrated ARP record has no syslog host before its event label.
+        if (
+            host == "ARP"
+            and program == "Reply:"
+            and re.fullmatch(
+                r"ARP Reply: (?:[0-9]{1,3}\.){3}[0-9]{1,3} is-at "
+                r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}",
+                work[offset : line.end()].strip(),
+            )
+        ):
+            continue
         if not host.endswith(":") and re.fullmatch(r"[^\s:]+:", program):
             found.append((offset, host))
     return found

@@ -100,3 +100,28 @@ def test_inline_user_checks(tmp_path, guide, capsys, command, prefix):
 def test_code_only_names_in_surrounding_prose_do_not_leak(tmp_path, guide):
     guide.write_text("The admin can run `id mvale` here.")
     assert check_registry(tmp_path) == 0
+
+
+def test_references_use_study_namespace_and_reject_external_hosts(tmp_path, guide, capsys):
+    ref = tmp_path / "study/reference/logs.md"
+    ref.parent.mkdir()
+    ref.write_text("Read the record from `host=desk-01` at Pinecross Library.")
+    assert check_registry(tmp_path) == safety(tmp_path) == 0
+    ref.write_text("Read the record from `host=outside.co`.")
+    for gate in (check_registry, safety):
+        assert gate(tmp_path) == 1
+        assert "study/reference/logs.md" in capsys.readouterr().err
+
+
+def test_arp_reply_has_no_syslog_host_but_still_checks_address(tmp_path, guide, capsys):
+    def write(address):
+        guide.write_text(
+            f"Read `2026-05-06 11:07:10 ARP Reply: {address} is-at 02:4e:27:13:6a:33`."
+        )
+
+    write("10.42.5.31")
+    assert check_registry(tmp_path) == safety(tmp_path) == 0
+    write("8.8.8.8")
+    for gate in (check_registry, safety):
+        assert gate(tmp_path) == 1
+        assert "8.8.8.8" in capsys.readouterr().err
