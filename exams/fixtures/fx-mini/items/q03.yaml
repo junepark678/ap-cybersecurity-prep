@@ -71,6 +71,6 @@ scenario: fixture-scenario
 artifacts:
 - log
 verification:
-  kind: computed
-  hook: fixture.log-line
+  kind: none
+  hook: none
 bank: exam

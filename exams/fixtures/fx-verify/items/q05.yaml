@@ -1,0 +1,63 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q05
+exam: fx-verify
+number: 5
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.1
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'A script has mode 754. The command '
+  - code: chmod g-x,o=x run.sh
+  - ' is run. What is the mode afterwards?'
+options:
+  A:
+  - type: paragraph
+    text: '751'
+  B:
+  - type: paragraph
+    text: '744'
+  C:
+  - type: paragraph
+    text: '741'
+  D:
+  - type: paragraph
+    text: '761'
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: group loses x and others are set to x alone.'
+  D: 'Placeholder: a distractor the printed material rules out.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 5. Option C is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: translate
+  concept: placeholder-octal-after-chmod
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: computed
+  hook: permissions.chmod-result
+bank: exam

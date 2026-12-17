@@ -1,0 +1,63 @@
+# Placeholder fixture content. Invented wording; not exam material.
+schema_version: 1
+id: fx-verify-q06
+exam: fx-verify
+number: 6
+set_id: null
+unit: '3'
+topic: '3.4'
+lo: 3.4.B
+ek:
+- 3.4.B.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text:
+  - 'Which address is inside '
+  - code: 198.51.100.64/26
+  - '?'
+options:
+  A:
+  - type: paragraph
+    text: 198.51.100.63
+  B:
+  - type: paragraph
+    text: 198.51.100.128
+  C:
+  - type: paragraph
+    text: 198.51.101.70
+  D:
+  - type: paragraph
+    text: 198.51.100.127
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Placeholder: a distractor the printed material rules out.'
+  B: 'Placeholder: a distractor the printed material rules out.'
+  C: 'Placeholder: a distractor the printed material rules out.'
+  D: 'Placeholder: the last address of the /26.'
+misconception_tags:
+- placeholder-misconception
+explanation:
+- type: paragraph
+  text: Placeholder explanation for question 6. Option D is keyed.
+difficulty: medium
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: placeholder-prefix-membership
+  evidence_kind: none
+  direction: forward
+scenario: fixture-scenario
+artifacts: []
+verification:
+  kind: computed
+  hook: addresses.in-network
+bank: exam

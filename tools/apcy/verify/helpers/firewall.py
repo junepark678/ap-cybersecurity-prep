@@ -1,0 +1,289 @@
+"""Ordered firewall rule tables with first-match semantics."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+from apcy.verify.helpers.addresses import Address, AddressSpec, parse_address
+
+
+class FirewallError(ValueError):
+    """A rule, a rule table or a packet that cannot be read or evaluated."""
+
+
+ANY_DIRECTION = "any"
+DIRECTIONS = ("inbound", "outbound")
+ACTIONS = ("allow", "deny")
+
+
+@dataclass(frozen=True)
+class PortSpec:
+    """ALL, one port or an inclusive range."""
+
+    low: int
+    high: int
+    wildcard: bool = False
+
+    @classmethod
+    def parse(cls, text: str) -> PortSpec:
+        raw = text.strip()
+        if raw.upper() == "ALL":
+            return cls(0, 65535, True)
+        match = re.fullmatch(r"(\d+)(?:\s*[-–]\s*(\d+))?", raw)
+        if not match:
+            raise FirewallError(f"not a port or port range: {text!r}")
+        low = int(match[1])
+        high = int(match[2]) if match[2] else low
+        if low > high or high > 65535:
+            raise FirewallError(f"invalid port range: {text!r}")
+        return cls(low, high)
+
+    def contains(self, port: int | None) -> bool:
+        """A wildcard matches every packet, even one with no port (ICMP)."""
+        if self.wildcard:
+            return True
+        return port is not None and self.low <= port <= self.high
+
+    def covers(self, other: PortSpec) -> bool:
+        if self.wildcard:
+            return True
+        return not other.wildcard and self.low <= other.low and other.high <= self.high
+
+
+@dataclass(frozen=True)
+class Packet:
+    """A packet as the question describes it. `port` is the destination port."""
+
+    direction: str
+    protocol: str
+    port: int | None
+    source: Address
+    destination: Address | None = None
+
+
+def make_packet(
+    direction: str,
+    protocol: str,
+    port: int | str | None,
+    source: str,
+    destination: str | None = None,
+) -> Packet:
+    word = direction.strip().lower()
+    if word not in DIRECTIONS:
+        raise FirewallError(f"direction must be Inbound or Outbound, got {direction!r}")
+    number = int(port) if port is not None else None
+    return Packet(
+        word,
+        protocol.strip().upper(),
+        number,
+        parse_address(source),
+        parse_address(destination) if destination else None,
+    )
+
+
+@dataclass(frozen=True)
+class Rule:
+    number: int
+    action: str
+    direction: str
+    protocol: str
+    port: PortSpec
+    source: AddressSpec
+    destination: AddressSpec
+
+    def matches(self, packet: Packet) -> bool:
+        if self.direction != ANY_DIRECTION and self.direction != packet.direction:
+            return False
+        if self.protocol != "ALL" and self.protocol != packet.protocol:
+            return False
+        if not self.port.contains(packet.port):
+            return False
+        if not self.source.contains(packet.source):
+            return False
+        if self.destination.kind != "all":
+            if packet.destination is None:
+                raise FirewallError(
+                    f"rule {self.number} constrains the destination but the packet gives none"
+                )
+            if not self.destination.contains(packet.destination):
+                return False
+        return True
+
+    def covers(self, other: Rule) -> bool:
+        """Every packet that `other` matches is also matched by this rule."""
+        return (
+            (self.direction == ANY_DIRECTION or self.direction == other.direction)
+            and (self.protocol == "ALL" or self.protocol == other.protocol)
+            and self.port.covers(other.port)
+            and self.source.covers(other.source)
+            and self.destination.covers(other.destination)
+        )
+
+
+def make_rule(
+    number: int | str,
+    action: str,
+    direction: str,
+    protocol: str,
+    port: str | int,
+    source: str,
+    destination: str = "ALL",
+) -> Rule:
+    verb = action.strip().lower()
+    if verb not in ACTIONS:
+        raise FirewallError(f"action must be Allow or Deny, got {action!r}")
+    way = direction.strip().lower()
+    if way == "all":
+        way = ANY_DIRECTION
+    if way not in (*DIRECTIONS, ANY_DIRECTION):
+        raise FirewallError(f"direction must be Inbound or Outbound, got {direction!r}")
+    return Rule(
+        int(number),
+        verb,
+        way,
+        protocol.strip().upper(),
+        PortSpec.parse(str(port)),
+        AddressSpec.parse(source),
+        AddressSpec.parse(destination),
+    )
+
+
+@dataclass(frozen=True)
+class Verdict:
+    action: str
+    rule: Rule | None  # None for the implicit final decision
+    implicit: bool
+
+    @property
+    def allowed(self) -> bool:
+        return self.action == "allow"
+
+
+def evaluate(rules: Sequence[Rule], packet: Packet, default: str = "deny") -> Verdict:
+    """First matching rule wins, in the order given. With no match the implicit `default` applies.
+
+    An explicit final rule (for example Deny, ALL, ALL, ALL) is just a rule that matches
+    everything; the implicit decision is reported with `implicit=True` and `rule=None`.
+    """
+    if default not in ACTIONS:
+        raise FirewallError(f"default must be allow or deny, got {default!r}")
+    for rule in rules:
+        if rule.matches(packet):
+            return Verdict(rule.action, rule, False)
+    return Verdict(default, None, True)
+
+
+def shadowed_rules(rules: Sequence[Rule]) -> dict[int, int]:
+    """Rules that can never fire: rule number -> number of the first earlier rule that covers it."""
+    found: dict[int, int] = {}
+    for index, rule in enumerate(rules):
+        for earlier in rules[:index]:
+            if earlier.covers(rule):
+                found[rule.number] = earlier.number
+                break
+    return found
+
+
+_COLUMN_ALIASES = {
+    "rule": "rule",
+    "rule #": "rule",
+    "rule number": "rule",
+    "#": "rule",
+    "no": "rule",
+    "no.": "rule",
+    "action": "action",
+    "direction": "direction",
+    "protocol": "protocol",
+    "port": "port",
+    "source": "source",
+    "source address": "source",
+    "src": "source",
+    "destination": "destination",
+    "destination address": "destination",
+    "dest": "destination",
+    "dst": "destination",
+}
+_REQUIRED = ("rule", "action", "direction", "protocol", "port", "source")
+
+
+def parse_rule_table(columns: Sequence[str], rows: Sequence[Sequence[str]]) -> list[Rule]:
+    """Rules from a table with a header row. Column order is free; the names are not.
+
+    Needs rule, action, direction, protocol, port and source columns; destination is optional.
+    Rule numbers must strictly increase, so the printed order is unambiguous.
+    """
+    index: dict[str, int] = {}
+    for position, name in enumerate(columns):
+        canonical = _COLUMN_ALIASES.get(name.strip().lower())
+        if canonical and canonical not in index:
+            index[canonical] = position
+    missing = [name for name in _REQUIRED if name not in index]
+    if missing:
+        raise FirewallError(f"rule table lacks column(s): {', '.join(missing)}")
+    rules = []
+    for row in rows:
+        cells = {name: row[position].strip() for name, position in index.items()}
+        rules.append(
+            make_rule(
+                cells["rule"],
+                cells["action"],
+                cells["direction"],
+                cells["protocol"],
+                cells["port"],
+                cells["source"],
+                cells.get("destination", "ALL") or "ALL",
+            )
+        )
+    numbers = [rule.number for rule in rules]
+    if numbers != sorted(set(numbers)):
+        raise FirewallError(f"rule numbers must strictly increase, got {numbers}")
+    return rules
+
+
+_RULE_LINE = re.compile(
+    r"^\s*(\d+)\s+(allow|deny)\s+(inbound|outbound)\s+(\S+)\s+(\d+(?:-\d+)?|ALL)\s+(.+?)\s*$",
+    re.IGNORECASE,
+)
+
+
+def parse_rule_lines(text: str) -> list[Rule]:
+    """Rules written one per line as `12 Allow Outbound UDP 123 198.51.100.0 - 198.51.100.63`."""
+    rules = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        match = _RULE_LINE.match(line)
+        if not match:
+            raise FirewallError(f"not a rule line: {line!r}")
+        rules.append(make_rule(*match.groups()))
+    numbers = [rule.number for rule in rules]
+    if numbers != sorted(set(numbers)):
+        raise FirewallError(f"rule numbers must strictly increase, got {numbers}")
+    return rules
+
+
+_PACKET = re.compile(
+    r"\b(inbound|outbound)\b\s+([A-Za-z][\w-]*)\s+(?:(?:port\s+)?(\d+)\s+)?from\s+"
+    r"([0-9a-fA-F:.]+)(?:\s+to\s+([0-9a-fA-F:.]+))?",
+    re.IGNORECASE,
+)
+
+
+def parse_packet(text: str) -> Packet:
+    """A packet written `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]`.
+
+    The port may be left out (ICMP). The words `port` and the destination are optional.
+    """
+    match = _PACKET.search(text)
+    if not match:
+        raise FirewallError(f"not a packet description: {text!r}")
+    direction, protocol, port, source, destination = match.groups()
+    return make_packet(
+        direction,
+        protocol,
+        port,
+        source.rstrip(".,"),
+        destination.rstrip(".,") if destination else None,
+    )

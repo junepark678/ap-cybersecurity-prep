@@ -1,0 +1,1819 @@
+{
+  "answers": {
+    "alignment": [
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.B.1"
+        ],
+        "lo": "3.4.B",
+        "number": 1,
+        "skill": "2.C",
+        "skill_category": 2,
+        "topic": "3.4",
+        "unit": "3"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.B.1"
+        ],
+        "lo": "3.4.B",
+        "number": 2,
+        "skill": "2.C",
+        "skill_category": 2,
+        "topic": "3.4",
+        "unit": "3"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.B.1"
+        ],
+        "lo": "3.4.B",
+        "number": 3,
+        "skill": "2.C",
+        "skill_category": 2,
+        "topic": "3.4",
+        "unit": "3"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "5.2.D.1"
+        ],
+        "lo": "5.2.D",
+        "number": 4,
+        "skill": "2.D",
+        "skill_category": 2,
+        "topic": "5.2",
+        "unit": "5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "5.2.D.1"
+        ],
+        "lo": "5.2.D",
+        "number": 5,
+        "skill": "2.D",
+        "skill_category": 2,
+        "topic": "5.2",
+        "unit": "5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.B.2"
+        ],
+        "lo": "3.4.B",
+        "number": 6,
+        "skill": "2.C",
+        "skill_category": 2,
+        "topic": "3.4",
+        "unit": "3"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.4.B.2"
+        ],
+        "lo": "3.4.B",
+        "number": 7,
+        "skill": "2.C",
+        "skill_category": 2,
+        "topic": "3.4",
+        "unit": "3"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "4.2.A.1"
+        ],
+        "lo": "4.2.A",
+        "number": 8,
+        "skill": "1.A",
+        "skill_category": 1,
+        "topic": "4.2",
+        "unit": "4"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "4.2.A.1"
+        ],
+        "lo": "4.2.A",
+        "number": 9,
+        "skill": "1.A",
+        "skill_category": 1,
+        "topic": "4.2",
+        "unit": "4"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "4.2.A.1"
+        ],
+        "lo": "4.2.A",
+        "number": 10,
+        "skill": "1.A",
+        "skill_category": 1,
+        "topic": "4.2",
+        "unit": "4"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "4.2.A.1"
+        ],
+        "lo": "4.2.A",
+        "number": 11,
+        "skill": "1.A",
+        "skill_category": 1,
+        "topic": "4.2",
+        "unit": "4"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "5.6.E.1"
+        ],
+        "lo": "5.6.E",
+        "number": 12,
+        "skill": "3.D",
+        "skill_category": 3,
+        "topic": "5.6",
+        "unit": "5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "3.5.E.1"
+        ],
+        "lo": "3.5.E",
+        "number": 13,
+        "skill": "3.D",
+        "skill_category": 3,
+        "topic": "3.5",
+        "unit": "3"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "5.6.E.1"
+        ],
+        "lo": "5.6.E",
+        "number": 14,
+        "skill": "3.D",
+        "skill_category": 3,
+        "topic": "5.6",
+        "unit": "5"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "4.2.C.1"
+        ],
+        "lo": "4.2.C",
+        "number": 15,
+        "skill": "2.B",
+        "skill_category": 2,
+        "topic": "4.2",
+        "unit": "4"
+      },
+      {
+        "difficulty": "medium",
+        "ek": [
+          "4.2.C.1"
+        ],
+        "lo": "4.2.C",
+        "number": 16,
+        "skill": "2.B",
+        "skill_category": 2,
+        "topic": "4.2",
+        "unit": "4"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "1.1.A.1"
+        ],
+        "lo": "1.1.A",
+        "number": 17,
+        "skill": "1.A",
+        "skill_category": 1,
+        "topic": "1.1",
+        "unit": "1"
+      },
+      {
+        "difficulty": "easy",
+        "ek": [
+          "1.1.A.1"
+        ],
+        "lo": "1.1.A",
+        "number": 18,
+        "skill": "1.A",
+        "skill_category": 1,
+        "topic": "1.1",
+        "unit": "1"
+      }
+    ],
+    "explanations": [
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 1. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 1,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: rule 5 matches at the top of its range.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 2. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 2,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: the source is outside rule 1's prefix, so the explicit final deny decides.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 3. Option D is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 3,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: the destination misses rule 2."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 4. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 4,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: owner gains x, group gains w and others are set to r.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 5. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 5,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: group loses x and others are set to x alone.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 6. Option D is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 6,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: the last address of the /26."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 7. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 7,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: one past the end of the range.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 8. Option D is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 8,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: 40 hexadecimal characters is 160 bits."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 9. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 9,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: 64 hexadecimal characters is 256 bits.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 10. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 10,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: the digest of exactly those three characters.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 11. Option D is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 11,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: the two displayed digests are identical."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 12. Option B is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 12,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: rows 2, 4 and 5 match inside the window.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 13. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 13,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: three blocked rows against two for the runner-up.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 14. Option D is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 14,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: root has three failed rows."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 15. Option D is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 15,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: the receiver decrypts with the receiver's private key."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 16. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 16,
+        "option_evidence": {
+          "A": "Placeholder: 2 to the power 10.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 17. Option A is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 17,
+        "option_evidence": {
+          "A": "Placeholder: the printed material decides it.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: a distractor the printed material rules out.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      },
+      {
+        "explanation": [
+          {
+            "text": "Placeholder explanation for question 18. Option C is keyed.",
+            "type": "paragraph"
+          }
+        ],
+        "number": 18,
+        "option_evidence": {
+          "A": "Placeholder: a distractor the printed material rules out.",
+          "B": "Placeholder: a distractor the printed material rules out.",
+          "C": "Placeholder: the printed material decides it.",
+          "D": "Placeholder: a distractor the printed material rules out."
+        }
+      }
+    ],
+    "keys": [
+      {
+        "key": "B",
+        "number": 1
+      },
+      {
+        "key": "C",
+        "number": 2
+      },
+      {
+        "key": "D",
+        "number": 3
+      },
+      {
+        "key": "C",
+        "number": 4
+      },
+      {
+        "key": "C",
+        "number": 5
+      },
+      {
+        "key": "D",
+        "number": 6
+      },
+      {
+        "key": "C",
+        "number": 7
+      },
+      {
+        "key": "D",
+        "number": 8
+      },
+      {
+        "key": "B",
+        "number": 9
+      },
+      {
+        "key": "C",
+        "number": 10
+      },
+      {
+        "key": "D",
+        "number": 11
+      },
+      {
+        "key": "B",
+        "number": 12
+      },
+      {
+        "key": "C",
+        "number": 13
+      },
+      {
+        "key": "D",
+        "number": 14
+      },
+      {
+        "key": "D",
+        "number": 15
+      },
+      {
+        "key": "A",
+        "number": 16
+      },
+      {
+        "key": "A",
+        "number": 17
+      },
+      {
+        "key": "C",
+        "number": 18
+      }
+    ],
+    "scoring": {
+      "assessed_lo": [
+        "1.1.A",
+        "2.1.C"
+      ],
+      "assessed_skills": [
+        "1.A",
+        "2.A"
+      ],
+      "parts": [
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "a-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part A."
+            },
+            {
+              "id": "a-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part A."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 2,
+              "source": "S1"
+            },
+            {
+              "row": 3,
+              "source": "S1"
+            }
+          ],
+          "lo": [
+            "1.1.A"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part A.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "a-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "A",
+          "points": 2,
+          "skill": "1.A",
+          "sub": null
+        },
+        {
+          "earn_examples": [
+            [
+              "Placeholder earning response with ",
+              {
+                "code": "code-run"
+              },
+              "."
+            ]
+          ],
+          "earn_rules": [
+            {
+              "id": "b-r1",
+              "points": 1,
+              "text": "Placeholder criterion 1 for part B."
+            },
+            {
+              "id": "b-r2",
+              "points": 1,
+              "text": "Placeholder criterion 2 for part B."
+            }
+          ],
+          "evidence_rows": [
+            {
+              "row": 1,
+              "source": "S2"
+            }
+          ],
+          "lo": [
+            "2.1.C"
+          ],
+          "model_response": [
+            {
+              "text": "Placeholder model response for part B.",
+              "type": "paragraph"
+            }
+          ],
+          "no_earn_examples": [
+            "Placeholder non-earning response."
+          ],
+          "no_earn_rules": [
+            {
+              "id": "b-n1",
+              "text": "Placeholder restating of the prompt."
+            }
+          ],
+          "notes": null,
+          "part": "B",
+          "points": 2,
+          "skill": "2.A",
+          "sub": null
+        }
+      ]
+    }
+  },
+  "break_minutes": 10,
+  "exam": "fx-verify",
+  "exam_hash": "958923bf79e67563e66fcdd373b2227e56ddace4ba7c7e02247547eeddbd0cc0",
+  "schema_version": 1,
+  "section1": {
+    "directions": [
+      {
+        "text": "Placeholder directions for Section I.",
+        "type": "paragraph"
+      },
+      {
+        "items": [
+          "Choose the single best answer.",
+          "Use the sources shown with a question."
+        ],
+        "style": "unordered",
+        "type": "list"
+      }
+    ],
+    "minutes": 30,
+    "questions": [
+      {
+        "id": "fx-verify-q01",
+        "layout": "single",
+        "number": 1,
+        "options": {
+          "A": [
+            {
+              "text": "Inbound TCP port 443 from 192.0.2.9",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Inbound UDP port 1000 from 203.0.113.63",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Inbound UDP port 1100 from 203.0.113.64",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Inbound TCP port 22 from 203.0.113.5",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Which of the following packets does the rule table allow?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "caption": "Placeholder rule table.",
+              "columns": [
+                "Rule",
+                "Action",
+                "Direction",
+                "Protocol",
+                "Port",
+                "Source"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Allow",
+                  "Inbound",
+                  "TCP",
+                  "22",
+                  "198.51.100.0/24"
+                ],
+                [
+                  "2",
+                  "Deny",
+                  "Inbound",
+                  "TCP",
+                  "ALL",
+                  "ALL"
+                ],
+                [
+                  "3",
+                  "Allow",
+                  "Inbound",
+                  "TCP",
+                  "443",
+                  "ALL"
+                ],
+                [
+                  "4",
+                  "Allow",
+                  "Outbound",
+                  "UDP",
+                  "53",
+                  "ALL"
+                ],
+                [
+                  "5",
+                  "Allow",
+                  "Inbound",
+                  "UDP",
+                  "1000-1100",
+                  "203.0.113.0 - 203.0.113.63"
+                ]
+              ],
+              "type": "table"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-verify-q02",
+        "layout": "split",
+        "number": 2,
+        "options": {
+          "A": [
+            {
+              "text": "Rule 1",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Rule 2",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Rule 3",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "No rule: implicit deny",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "A packet arrives: Inbound TCP port 22 from 203.0.113.9 to 192.0.2.10.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Which rule decides what happens to it?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-verify-s01"
+        }
+      },
+      {
+        "id": "fx-verify-q03",
+        "layout": "split",
+        "number": 3,
+        "options": {
+          "A": [
+            {
+              "text": "Inbound TCP port 80 from 203.0.113.9 to 192.0.2.80",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Inbound TCP port 22 from 198.51.100.200 to 192.0.2.10",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Inbound TCP port 80 from 198.51.100.4 to 192.0.2.80",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Inbound TCP port 80 from 203.0.113.9 to 192.0.2.81",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Which of the following packets is blocked?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "ref": "fx-verify-s01"
+        }
+      },
+      {
+        "id": "fx-verify-q04",
+        "layout": "single",
+        "number": 4,
+        "options": {
+          "A": [
+            {
+              "text": "rwxrwxr--",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "rw-rw-r--",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "rwxrw-r--",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "rwxr--r--",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "A file is listed as follows.",
+            "type": "paragraph"
+          },
+          {
+            "text": "-rw-r----- 1 owner staff 120 Jan 1 00:00 notes.txt",
+            "type": "code"
+          },
+          {
+            "text": [
+              "After ",
+              {
+                "code": "chmod u+x,g+w,o=r notes.txt"
+              },
+              ", which permission string does the file show?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q05",
+        "layout": "single",
+        "number": 5,
+        "options": {
+          "A": [
+            {
+              "text": "751",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "744",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "741",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "761",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "A script has mode 754. The command ",
+              {
+                "code": "chmod g-x,o=x run.sh"
+              },
+              " is run. What is the mode afterwards?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q06",
+        "layout": "single",
+        "number": 6,
+        "options": {
+          "A": [
+            {
+              "text": "198.51.100.63",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "198.51.100.128",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "198.51.101.70",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "198.51.100.127",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "Which address is inside ",
+              {
+                "code": "198.51.100.64/26"
+              },
+              "?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q07",
+        "layout": "single",
+        "number": 7,
+        "options": {
+          "A": [
+            {
+              "text": "203.0.113.16",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "203.0.113.31",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "203.0.113.32",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "203.0.113.20",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "Which address is NOT inside ",
+              {
+                "code": "203.0.113.16 - 203.0.113.31"
+              },
+              "?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q08",
+        "layout": "single",
+        "number": 8,
+        "options": {
+          "A": [
+            {
+              "text": "MD5",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "SHA-256",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "SHA-512",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "SHA-1",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "A tool prints this digest.",
+            "type": "paragraph"
+          },
+          {
+            "text": "51cff3c1f0bc59f6187e7040cc12a4e9b1eca7aa",
+            "type": "code"
+          },
+          {
+            "text": "Which hash function could have produced a digest of this length?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q09",
+        "layout": "single",
+        "number": 9,
+        "options": {
+          "A": [
+            {
+              "text": "0cc175b9c0f1b6a831c399e269772661",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "86f7e437faa5a7fce15d1ddcb9eaeaea377667b8",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "1f40fc92da241694750979ee6cf582f2d5d7d28e18335de05abc54d0560e0f5302860c652bf08d560252aa5e74210546f369fbbbce8c12cfc7957b2652fe9a75",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Which string could be a SHA-256 digest?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q10",
+        "layout": "single",
+        "number": 10,
+        "options": {
+          "A": [
+            {
+              "text": "a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "What is the SHA-256 digest of the text ",
+              {
+                "code": "abc"
+              },
+              "?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q11",
+        "layout": "single",
+        "number": 11,
+        "options": {
+          "A": [
+            {
+              "text": "site-map.csv and visitors.csv",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "visitors.csv and exhibits.csv",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "site-map-copy.csv and exhibits.csv",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "site-map.csv and site-map-copy.csv",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Which two files show the same digest?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "text": "site-map.csv - f97c5d29941bfb1b2fdab0874906ab82\nvisitors.csv - b8a9f715dbb64fd5c56e7783c6820a61\nsite-map-copy.csv - f97c5d29941bfb1b2fdab0874906ab82\nexhibits.csv - 35d6d33467aae9a2e3dccb4b6b027878\nexhibits-old.csv - 35d6d33467aae9a2e3dccb4b6b027870",
+              "type": "code"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-verify-q12",
+        "layout": "single",
+        "number": 12,
+        "options": {
+          "A": [
+            {
+              "text": "2",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "3",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "4",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "5",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "How many rows contain ",
+              {
+                "code": "Failed password"
+              },
+              " between 18:47:10 and 18:47:30, ends included?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "caption": "Placeholder authentication log.",
+              "rows": [
+                {
+                  "n": 1,
+                  "text": "Feb 17 18:47:00 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4022 ssh2"
+                },
+                {
+                  "n": 2,
+                  "text": "Feb 17 18:47:10 gallery sshd[6184]: Failed password for admin from 203.0.113.9 port 4023 ssh2"
+                },
+                {
+                  "n": 3,
+                  "text": "Feb 17 18:47:12 gallery sshd[6190]: Accepted password for kiosk from 198.51.100.7 port 5000 ssh2"
+                },
+                {
+                  "n": 4,
+                  "text": "Feb 17 18:47:20 gallery sshd[6184]: Failed password for invalid user guest from 203.0.113.9 port 4024 ssh2"
+                },
+                {
+                  "n": 5,
+                  "text": "Feb 17 18:47:30 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4025 ssh2"
+                },
+                {
+                  "n": 6,
+                  "text": "Feb 17 18:47:31 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4026 ssh2"
+                },
+                {
+                  "n": 7,
+                  "text": "Feb 17 18:47:45 gallery sshd[6201]: Failed password for admin from 198.51.100.7 port 5001 ssh2"
+                }
+              ],
+              "type": "log"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-verify-q13",
+        "layout": "single",
+        "number": 13,
+        "options": {
+          "A": [
+            {
+              "text": "198.51.100.44",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "192.0.2.200",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "203.0.113.9",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "192.0.2.90",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "Which source address appears in the most rows containing ",
+              {
+                "code": "[UFW BLOCK]"
+              },
+              "?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "caption": "Placeholder firewall log.",
+              "rows": [
+                {
+                  "n": 1,
+                  "text": "Feb 17 18:47:01 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.90 PROTO=UDP PORT=5353"
+                },
+                {
+                  "n": 2,
+                  "text": "Feb 17 18:47:02 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=203.0.113.9 DST=192.0.2.90 PROTO=TCP PORT=22"
+                },
+                {
+                  "n": 3,
+                  "text": "Feb 17 18:47:03 gallery kernel: [UFW ALLOW] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.80 PROTO=TCP PORT=80"
+                },
+                {
+                  "n": 4,
+                  "text": "Feb 17 18:47:04 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=203.0.113.9 DST=192.0.2.90 PROTO=TCP PORT=23"
+                },
+                {
+                  "n": 5,
+                  "text": "Feb 17 18:47:05 gallery kernel: [UFW ALLOW] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.80 PROTO=TCP PORT=443"
+                },
+                {
+                  "n": 6,
+                  "text": "Feb 17 18:47:06 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=203.0.113.9 DST=192.0.2.90 PROTO=TCP PORT=25"
+                },
+                {
+                  "n": 7,
+                  "text": "Feb 17 18:47:07 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=198.51.100.44 DST=192.0.2.90 PROTO=UDP PORT=123"
+                },
+                {
+                  "n": 8,
+                  "text": "Feb 17 18:47:08 gallery kernel: [UFW BLOCK] IN=eth2 OUT= SRC=192.0.2.200 DST=192.0.2.90 PROTO=UDP PORT=53"
+                }
+              ],
+              "type": "log"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-verify-q14",
+        "layout": "single",
+        "number": 14,
+        "options": {
+          "A": [
+            {
+              "text": "admin",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "guest",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "kiosk",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "root",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": [
+              "Which account has the most rows containing ",
+              {
+                "code": "Failed password"
+              },
+              "?"
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": {
+          "blocks": [
+            {
+              "caption": "Placeholder authentication log.",
+              "rows": [
+                {
+                  "n": 1,
+                  "text": "Feb 17 18:47:00 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4022 ssh2"
+                },
+                {
+                  "n": 2,
+                  "text": "Feb 17 18:47:10 gallery sshd[6184]: Failed password for admin from 203.0.113.9 port 4023 ssh2"
+                },
+                {
+                  "n": 3,
+                  "text": "Feb 17 18:47:12 gallery sshd[6190]: Accepted password for kiosk from 198.51.100.7 port 5000 ssh2"
+                },
+                {
+                  "n": 4,
+                  "text": "Feb 17 18:47:20 gallery sshd[6184]: Failed password for invalid user guest from 203.0.113.9 port 4024 ssh2"
+                },
+                {
+                  "n": 5,
+                  "text": "Feb 17 18:47:30 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4025 ssh2"
+                },
+                {
+                  "n": 6,
+                  "text": "Feb 17 18:47:31 gallery sshd[6184]: Failed password for root from 203.0.113.9 port 4026 ssh2"
+                },
+                {
+                  "n": 7,
+                  "text": "Feb 17 18:47:45 gallery sshd[6201]: Failed password for admin from 198.51.100.7 port 5001 ssh2"
+                }
+              ],
+              "type": "log"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fx-verify-q15",
+        "layout": "single",
+        "number": 15,
+        "options": {
+          "A": [
+            {
+              "text": "Alice's public key",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Alice's private key",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Bob's public key",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Bob's private key",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Alice sends a confidential message to Bob using public-key (asymmetric) encryption. Which key does Bob use to decrypt the message?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q16",
+        "layout": "single",
+        "number": 16,
+        "options": {
+          "A": [
+            {
+              "text": "1,024",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "512",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "1,000",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "2^20",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "How many different keys are possible with a 10-bit key?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q17",
+        "layout": "single",
+        "number": 17,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder statement one.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder statement two.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder statement three.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder statement four.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Which placeholder statement best describes the placeholder concept?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      },
+      {
+        "id": "fx-verify-q18",
+        "layout": "single",
+        "number": 18,
+        "options": {
+          "A": [
+            {
+              "text": "Placeholder reason one.",
+              "type": "paragraph"
+            }
+          ],
+          "B": [
+            {
+              "text": "Placeholder reason two.",
+              "type": "paragraph"
+            }
+          ],
+          "C": [
+            {
+              "text": "Placeholder reason three.",
+              "type": "paragraph"
+            }
+          ],
+          "D": [
+            {
+              "text": "Placeholder reason four.",
+              "type": "paragraph"
+            }
+          ]
+        },
+        "stem": [
+          {
+            "text": "Which placeholder reason best explains the placeholder control?",
+            "type": "paragraph"
+          }
+        ],
+        "stimulus": null
+      }
+    ],
+    "stimuli": [
+      {
+        "blocks": [
+          {
+            "caption": "Placeholder host rule table.",
+            "columns": [
+              "Rule",
+              "Action",
+              "Direction",
+              "Protocol",
+              "Port",
+              "Source",
+              "Destination"
+            ],
+            "rows": [
+              [
+                "1",
+                "Allow",
+                "Inbound",
+                "TCP",
+                "22",
+                "198.51.100.0/24",
+                "192.0.2.10"
+              ],
+              [
+                "2",
+                "Allow",
+                "Inbound",
+                "TCP",
+                "80",
+                "ALL",
+                "192.0.2.80"
+              ],
+              [
+                "3",
+                "Deny",
+                "ALL",
+                "ALL",
+                "ALL",
+                "ALL",
+                "ALL"
+              ]
+            ],
+            "type": "table"
+          }
+        ],
+        "id": "fx-verify-s01",
+        "kind": "table",
+        "title": "Placeholder host rule table"
+      }
+    ]
+  },
+  "section2": {
+    "directions": [
+      {
+        "text": "Placeholder directions for Section II. Read each source before you respond.",
+        "type": "paragraph"
+      }
+    ],
+    "minutes": 10,
+    "parts": [
+      {
+        "part": "A",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt for part A.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Identify"
+      },
+      {
+        "part": "B",
+        "points": 2,
+        "prompt": [
+          {
+            "text": "Placeholder prompt for part B.",
+            "type": "paragraph"
+          }
+        ],
+        "sub": null,
+        "verb": "Describe"
+      }
+    ],
+    "sources": [
+      {
+        "blocks": [
+          {
+            "caption": "Placeholder log source.",
+            "rows": [
+              {
+                "n": 1,
+                "text": "2026-01-01T00:00:00Z host-a fixture-daemon[1]: placeholder event 1"
+              },
+              {
+                "n": 2,
+                "text": "2026-01-01T00:00:01Z host-a fixture-daemon[1]: placeholder event 2"
+              },
+              {
+                "n": 3,
+                "text": "2026-01-01T00:00:02Z host-a fixture-daemon[1]: placeholder event 3"
+              },
+              {
+                "n": 4,
+                "text": "2026-01-01T00:00:03Z host-a fixture-daemon[1]: placeholder event 4"
+              }
+            ],
+            "type": "log"
+          }
+        ],
+        "id": "S1",
+        "kind": "log",
+        "title": "Placeholder log"
+      },
+      {
+        "blocks": [
+          {
+            "columns": [
+              "id",
+              "value"
+            ],
+            "row_numbers": true,
+            "rows": [
+              [
+                "a",
+                "1"
+              ],
+              [
+                "b",
+                "2"
+              ],
+              [
+                "c",
+                "3"
+              ]
+            ],
+            "type": "table"
+          }
+        ],
+        "id": "S2",
+        "kind": "table",
+        "title": "Placeholder table"
+      },
+      {
+        "blocks": [
+          {
+            "body": [
+              {
+                "text": "Placeholder message body.",
+                "type": "paragraph"
+              }
+            ],
+            "headers": [
+              {
+                "name": "From",
+                "value": "fixture@example.invalid"
+              },
+              {
+                "name": "Subject",
+                "value": "Placeholder"
+              }
+            ],
+            "type": "message"
+          }
+        ],
+        "id": "S3",
+        "kind": "message",
+        "title": "Placeholder message"
+      }
+    ]
+  },
+  "title": "Fixture exam, computed keys"
+}
