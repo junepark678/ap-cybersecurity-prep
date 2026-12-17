@@ -1,0 +1,23 @@
+{
+  "bundle": {
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/share/doc/practice-exam/copyright": "../scripts/native-inventory-linux/gst-plugin-tauri.txt"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/share/doc/practice-exam/copyright": "../scripts/native-inventory-linux/appimage-notices.txt",
+          "/usr/share/doc/practice-exam/SOURCES.json": "../scripts/native-inventory-linux/appimage-review.json",
+          "/usr/share/common-licenses/GPL-2": "/usr/share/common-licenses/GPL-2",
+          "/usr/share/common-licenses/GPL-3": "/usr/share/common-licenses/GPL-3",
+          "/usr/share/common-licenses/LGPL-2": "/usr/share/common-licenses/LGPL-2",
+          "/usr/share/common-licenses/LGPL-2.1": "/usr/share/common-licenses/LGPL-2.1",
+          "/usr/share/common-licenses/LGPL-3": "/usr/share/common-licenses/LGPL-3",
+          "/usr/share/common-licenses/Apache-2.0": "/usr/share/common-licenses/Apache-2.0"
+        }
+      }
+    }
+  }
+}
