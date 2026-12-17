@@ -87,6 +87,18 @@ export function readCatalogue(value: unknown): CatalogueReading {
   return problems.length ? { ok: false, problems } : { ok: true, exams };
 }
 
+// A released form is exams/exam-N (exams/README layout); fixtures keep their own names.
+const RELEASED_FORM = /^exam-([1-9][0-9]*)$/;
+
+/**
+ * The name a student sees for an exam (R14): a released form is "Practice Exam N" by its number, whatever its package
+ * calls itself, and a development fixture keeps its fixture title.
+ */
+export function formTitle(entry: Pick<CatalogueEntry, 'id' | 'title'>): string {
+  const released = RELEASED_FORM.exec(entry.id);
+  return released ? t('practiceExamTitle', { number: Number(released[1]) }) : entry.title;
+}
+
 /** The one sentence a person reads for the first problem: where it is and what is wrong. */
 export function describeCatalogueProblem(problem: Problem): string {
   return t('catalogueInvalid', { path: problem.path, reason: problem.reason });

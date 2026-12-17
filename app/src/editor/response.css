@@ -1,0 +1,33 @@
+@layer components {
+  /*
+   * Response text, in the editor and read-only (DEC-57): the reading face with whitespace kept as typed. Indent levels
+   * are drawn from a data attribute because the page policy allows no inline style (ADR 0001 section 1).
+   */
+  .ResponseText {
+    font-family: var(--font-reading); font-size: var(--type-reading); line-height: var(--line-stem); color: var(--colour-ink);
+    white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font-variant-ligatures: none; font-feature-settings: "liga" 0;
+    tab-size: 4;
+  }
+  .ResponseText p { margin: 0; }
+  .ResponseText p[data-indent="1"] { padding-left: calc(1 * var(--editor-indent)); }
+  .ResponseText p[data-indent="2"] { padding-left: calc(2 * var(--editor-indent)); }
+  .ResponseText p[data-indent="3"] { padding-left: calc(3 * var(--editor-indent)); }
+  .ResponseText p[data-indent="4"] { padding-left: calc(4 * var(--editor-indent)); }
+  .ResponseText p[data-indent="5"] { padding-left: calc(5 * var(--editor-indent)); }
+  .ResponseText p[data-indent="6"] { padding-left: calc(6 * var(--editor-indent)); }
+  .ResponseText p[data-indent="7"] { padding-left: calc(7 * var(--editor-indent)); }
+  .ResponseText p[data-indent="8"] { padding-left: calc(8 * var(--editor-indent)); }
+  .ResponseText strong { font-weight: var(--weight-bold); }
+  .ResponseText em { font-style: italic; }
+  .ResponseText u { text-decoration: underline; }
+  /* Raised and lowered text without stretching the line (UI-KEY-15). */
+  .ResponseText sup, .ResponseText sub { position: relative; vertical-align: baseline; font-size: 0.75em; line-height: 0; }
+  .ResponseText sup { top: -0.5em; }
+  .ResponseText sub { top: 0.25em; }
+
+  /* What ProseMirror needs from any style sheet (written for this schema): its trailing break and hidden selection. */
+  .ResponseEditor__text { outline-offset: 0; }
+  .ResponseEditor__text .ProseMirror-hideselection *::selection { background: transparent; }
+  .ResponseEditor__text .ProseMirror-hideselection { caret-color: transparent; }
+  .ResponseEditor__text[contenteditable="false"] { cursor: default; }
+}

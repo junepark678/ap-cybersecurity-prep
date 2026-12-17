@@ -19,9 +19,15 @@ export interface FrameModel {
    * Section II until B3.4 draws its parts pill (DEC-59).
    */
   position: { number: number; total: number; label: string } | null;
+  /** A review page (S4, S9): its Next is the early-end control, never a move (DEC-25, DEC-46). */
+  review: boolean;
   /** Back is drawn only where there is a previous destination (UI-FOOT-06, DEC-13): never on question 1. */
   back: boolean;
-  /** Next on every question; on the last one the engine opens the review page (UI-FOOT-04, T08). */
+  /**
+   * Next on every question; on the last one the engine opens the review page (UI-FOOT-04, T08). On the review page
+   * Next opens the early-end confirmation (S5, #91), so it is drawn only where the practice options allow that:
+   * Practice mode on, or untimed (DEC-25, B3.1). A strict timed sitting has no review Next until expiry.
+   */
   next: boolean;
 }
 
@@ -37,11 +43,14 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
   if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review')) return null;
   const id = phase.section;
   const base = { section: id, title: TITLES[id], timer: timerModel(attempt.sections[id]), studentName: attempt.studentName };
-  if (phase.kind === 'review') return { ...base, position: null, back: true, next: false };
-  if (id === 'II') return { ...base, position: null, back: phase.index > 0, next: true };
+  if (phase.kind === 'review') {
+    const { timing, allowEarlyEnd } = attempt.options;
+    return { ...base, position: null, review: true, back: true, next: id === 'I' && (timing === 'untimed' || allowEarlyEnd) };
+  }
+  if (id === 'II') return { ...base, position: null, review: false, back: phase.index > 0, next: true };
   const total = questions.section1.questions.length;
   const number = phase.index + 1;
-  return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, back: phase.index > 0, next: true };
+  return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, review: false, back: phase.index > 0, next: true };
 }
 
 /**

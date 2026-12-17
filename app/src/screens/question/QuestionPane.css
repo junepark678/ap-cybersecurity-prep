@@ -10,8 +10,15 @@
     padding: var(--column-top) 0 var(--column-bottom);
   }
 
+  /* DEC-32: keep the question centred with space for Undo and its focus ring even when the mode is off.
+     The stimulus has no outer controls and keeps the ordinary column gutters. */
+  .QuestionColumn {
+    max-width: calc(100% - 2 * var(--choice-control-reserve));
+    container-type: inline-size;
+  }
+
   /*
-   * The stimulus pane of the split layout (#79, DEC-38): its column follows the same width rule inside the left pane.
+   * The stimulus pane of the split layout (#79, DEC-38).
    * The set label is our own: a line of interface text as tall as the question bar beside it, with a hairline under
    * it, so it reads as a caption for the material and not as a second question bar (DEC-38 keeps the bar on the right).
    */
@@ -29,7 +36,7 @@
   .QuestionPane { min-width: 0; }
 
   /* UI-QBAR-01, UI-QBAR-02: the full column width, 30 px, light grey; number box, mark, then the toggle at the end. */
-  .QuestionBar { display: flex; align-items: center; height: var(--bar-height); background: var(--colour-bar); }
+  .QuestionBar { display: flex; align-items: center; min-height: var(--bar-height); background: var(--colour-bar); }
   /* UI-QBAR-03: 26 x 30 px, flush left and top, square, near-black, a bold white numeral of about 18 px, centred. */
   .QuestionBar__number {
     display: flex; align-items: center; justify-content: center; flex: none;
@@ -43,6 +50,15 @@
   /* UI-QBAR-06: 28 x 26 px at the right end of the bar, 9 px in. */
   .QuestionBar__eliminator { display: flex; margin-left: auto; margin-right: var(--eliminator-inset); }
 
+  /* At the 70% divider limit the column can be as narrow as 140 px. Wrap the label between the number
+     and the toggle and tighten the spacing around the badge to leave more room for words (DEC-32, DEC-39). */
+  @container (width < 224px) {
+    .QuestionBar__mark { margin-inline: 4px; }
+    .QuestionBar__mark .TextButton { padding-inline: 0; gap: 4px; white-space: normal; overflow-wrap: anywhere; }
+    .QuestionBar__eliminator { margin-right: 4px; }
+    .Choices { --badge-inset: 6px; --choice-text-inset: 38px; --choice-text-end: 6px; }
+  }
+
   /* UI-QBAR-09: our rule along the bottom of the bar, 1 px under its last row. */
   .QuestionPane > .Separator { margin-top: 1px; }
 
@@ -51,7 +67,23 @@
   .QuestionPane__stimulus + .QuestionPane__stem { margin-top: var(--block-gap); }
 
   /* UI-QCOL-04: 21 px from the last stem line to the first choice; UI-CHOICE-04: 15 px between choices. */
-  .Choices { display: flex; flex-direction: column; gap: var(--choice-gap); margin-top: var(--stem-to-choices); }
+  .Choices {
+    position: relative; display: grid; grid-auto-flow: column; grid-template: repeat(4, auto) / minmax(0, 1fr) 0;
+    row-gap: var(--choice-gap); margin-top: var(--stem-to-choices);
+  }
+  /* The four radio rows and their separate buttons share grid tracks. The second column takes no space,
+     so the buttons sit in the reserved gutter without changing a choice's width or wrapping. */
+  .Choices__group { display: contents; }
+  .ChoiceControl { align-self: center; justify-self: start; margin-left: var(--choice-control-gap); }
+  /* Show the quote on keyboard focus. Returning focus after a pointer dismissal leaves the passage clickable. */
+  .Choices__highlight {
+    grid-column: 1; z-index: 2;
+    position: absolute; top: 8px; left: var(--choice-text-inset); max-width: calc(100% - var(--choice-text-inset) - 8px);
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 6px 10px; border-radius: var(--focus-radius);
+    background: var(--colour-ink); color: var(--colour-page); font: var(--type-control)/20px var(--font-ui);
+  }
+  .Choices__highlight::before { content: attr(aria-label); }
+  .Choices__highlight:not(:focus-visible) { opacity: 0; pointer-events: none; }
 
   /*
    * UI-CHOICE-01 to UI-CHOICE-03: 664 x 49 px (border box), 1 px #464646 border, white, 8 px corners. DEC-32: long
@@ -87,4 +119,23 @@
 
   /* DEC-34 and DEC-10: the ring around the whole box on keyboard focus, following its corners. */
   .Choice:focus-visible { outline-offset: 0; }
+
+  /*
+   * The option eliminator (#83). A row is exactly its box: the strike line and the outer control are placed outside it
+   * and take no room, so turning the mode on or off, striking or restoring never moves or resizes a box (UI-ELM-01).
+   */
+  .ChoiceRow { position: relative; }
+
+  /* UI-CHOICE-09, UI-ELM-03: an eliminated box keeps its size and fill; its border, badge and text turn light grey. */
+  .Choice--eliminated { border-color: var(--colour-eliminated); }
+  .Choice--eliminated .Choice__badge { border-color: var(--colour-eliminated); color: var(--colour-eliminated); }
+  .Choice--eliminated .Choice__text .Blocks, .Choice--eliminated .Choice__text .Blocks * { color: var(--colour-eliminated); }
+
+  /* UI-CHOICE-09: a thin near-black line across the middle of the row, from just left of the box to just right of it.
+     It lets every press through to the box, which restores and selects the choice (DEC-35). */
+  .ChoiceRow__strike {
+    position: absolute; z-index: 1; top: calc(50% - var(--strike-thickness) / 2);
+    left: calc(-1 * var(--strike-overhang)); right: calc(-1 * var(--strike-overhang));
+    height: var(--strike-thickness); background: var(--colour-ink); pointer-events: none;
+  }
 }

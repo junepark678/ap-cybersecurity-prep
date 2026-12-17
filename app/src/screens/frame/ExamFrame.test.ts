@@ -67,11 +67,41 @@ describe('the exam frame (#76)', () => {
     expect(nodes(draw(at(0))).filter(node => String(node.props?.class ?? '').includes('Icon--battery'))).toEqual([]);
   });
 
-  it('shows the engine digits and the name, and no pill or Next on the review page (DEC-22, DEC-46)', () => {
+  it('shows the engine digits and the name, and no pill on the review page (DEC-22, DEC-46)', () => {
     const tree = draw(at(0));
     expect(words(byClass(tree, 'Timer__digits'))).toEqual(['90:00']);
     expect(words(byClass(tree, 'ExamFrame__name'))).toEqual(['Robin']);
-    expect(buttons(draw(at('review'))).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back]);
+    expect(buttons(draw(at('review'))).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back, text.next]);
+    expect(buttons(draw({ ...at('review'), next: false })).map(label)).toEqual([text.directions, text.hideTimer, text.annotate, text.more, text.back]);
+  });
+
+  it('opens the early-end confirmation from review Next and sends no command for it; Back goes to the last question (DEC-25, DEC-46)', () => {
+    const sent: Command[] = [];
+    let opened = 0;
+    const tree = draw(at('review'), { onCommand: command => { sent.push(command); }, controls: { onEndSection: () => { opened += 1; } } });
+    const next = buttons(tree).find(button => label(button) === text.next)!;
+    expect(next.props['aria-haspopup']).toBe('dialog');
+    for (const button of buttons(tree)) if ([text.back, text.next].includes(label(button) as never)) button.props.onClick(new Event('click'));
+    expect(sent).toEqual([{ type: 'back' }]);
+    expect(opened).toBe(1);
+    // Without a handler review Next is drawn but inert: it never ends the section on its own.
+    const inert = draw(at('review'), { onCommand: command => { sent.push(command); } });
+    buttons(inert).find(button => label(button) === text.next)!.props.onClick(new Event('click'));
+    expect(sent).toEqual([{ type: 'back' }]);
+    // On a question Next is an ordinary move and opens nothing.
+    expect(buttons(draw(at(1))).find(button => label(button) === text.next)!.props['aria-haspopup']).toBeUndefined();
+  });
+
+  it('sends Section II Next as an ordinary move even without a centre pill (#91)', () => {
+    const session = harness();
+    session.start('II');
+    const sent: Command[] = [];
+    let opened = 0;
+    const tree = draw(frameModel(session.engine.getState(), full.pack)!, { onCommand: command => { sent.push(command); }, controls: { onEndSection: () => { opened += 1; } } });
+    const next = buttons(tree).find(button => label(button) === text.next)!;
+    expect(next.props['aria-haspopup']).toBeUndefined();
+    next.props.onClick(new Event('click'));
+    expect([sent, opened]).toEqual([[{ type: 'next' }], 0]);
   });
 
   it('flips the chevrons and the open states the controls report', () => {

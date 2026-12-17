@@ -16,9 +16,16 @@ import { exerciseStorage } from './support/storage.ts';
 const TITLE = 'Practice Exam';
 const HEADING = 'Available practice exams';
 
+/** The window opens on home (#90): its title, then the list of exams. */
 async function boot(page: Page, appUrl: string) {
   await page.goto(appUrl);
-  await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: TITLE })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: HEADING })).toBeVisible();
+}
+/** Choose on an exam's home card loads its questions through the app's own loader and opens setup. */
+async function choose(page: Page, entry: { id: string }) {
+  await page.locator(`[data-exam="${entry.id}"]`).getByRole('button', { name: /^Choose\b/ }).click();
+  await expect(page.getByRole('button', { name: 'Begin', exact: true })).toBeVisible();
 }
 const requestsOf = (page: Page) => {
   const urls: string[] = [];
@@ -34,7 +41,7 @@ test.describe('offline subset', () => {
       await page.setViewportSize(viewport);
       await boot(page, appUrl);
       await expect(page).toHaveTitle(TITLE);
-      await expect(page.getByRole('listitem')).toHaveCount(2);
+      await expect(page.locator('.ExamCard')).toHaveCount(2);
       await shot(`boot-${viewport.width}x${viewport.height}`);
     }
     await expect(page.getByRole('alert')).toHaveCount(0);
@@ -71,16 +78,16 @@ test.describe('offline subset', () => {
     expect(dist.map(entry => ({ id: entry.id, title: entry.title, hash: entry.hash, count: entry.question_count })))
       .toEqual(fixtures.map(fixture => ({ id: fixture.id, title: fixture.title, hash: fixture.hash, count: fixture.questionCount })));
     await boot(page, appUrl);
-    const items = page.locator('.ExamList__item');
+    const items = page.locator('.ExamCard');
     await expect(items).toHaveCount(fixtures.length);
     for (const [index, fixture] of fixtures.entries()) {
-      await expect(items.nth(index).getByRole('heading', { level: 2 })).toHaveText(fixture.title);
-      await expect(items.nth(index).locator('p')).toHaveText(`${fixture.questionCount} questions`);
+      await expect(items.nth(index).getByRole('heading', { level: 3 })).toHaveText(fixture.title);
+      await expect(items.nth(index).locator('.ExamCard__meta')).toHaveText(`${fixture.questionCount} multiple-choice questions and a written section`);
+      await expect(items.nth(index).locator('.ExamCard__status')).toHaveText('Not started');
     }
   });
 
   test('3 one exam\'s questions load on demand', { tag: '@file' }, async ({ page, appUrl }) => {
-    test.info().annotations.push({ type: 'limitation', description: 'The app has no exam-selection UI yet, so the page loads the questions script by a harness-injected script tag. This verifies the built payload and the on-demand ordering, not the app loader (covered by the loader unit tests).' });
     const requested = requestsOf(page);
     await boot(page, appUrl);
     const [entry] = readDistCatalogue();
@@ -88,7 +95,8 @@ test.describe('offline subset', () => {
     expect(scriptsFor(requested, 'questions'), 'no questions script is requested at boot').toEqual([]);
     expect(await dataKeys(page)).toEqual(['catalog']);
 
-    await page.addScriptTag({ url: new URL(entry.questions, page.url()).href });
+    // Choose on home (#90) has the app's loader inject the one questions script.
+    await choose(page, entry);
     const envelope = await page.evaluate((key) => (window as unknown as { APCY_DATA: Record<string, unknown> }).APCY_DATA[key], `${entry.id}/questions`) as {
       kind: string; exam_id: string; exam_hash: string; schema_version: number; payload: { section1: { questions: { id: string }[] } } & Record<string, unknown>;
     };
@@ -100,13 +108,13 @@ test.describe('offline subset', () => {
   });
 
   test('4 answers are not loaded before results', { tag: '@file' }, async ({ page, appUrl }) => {
-    test.info().annotations.push({ type: 'limitation', description: 'The app has no results view yet. This asserts that nothing in the current app, including a questions load, requests or registers answer data.' });
+    test.info().annotations.push({ type: 'limitation', description: 'Results has no screen yet; home opens it only for a finished attempt (home.spec.ts). This asserts that boot, Choose and setup request or register no answer data.' });
     const requested = requestsOf(page);
     await boot(page, appUrl);
     expect(scriptsFor(requested, 'answers')).toEqual([]);
     expect(await dataKeys(page)).not.toContain('fx-mini/answers');
     const [entry] = readDistCatalogue();
-    await page.addScriptTag({ url: new URL(entry.questions, page.url()).href });
+    await choose(page, entry);
     expect(scriptsFor(requested, 'answers'), 'loading questions does not load answers').toEqual([]);
     const keys = await dataKeys(page);
     expect(keys.filter(key => key.endsWith('/answers'))).toEqual([]);
@@ -172,8 +180,8 @@ test.describe('offline subset', () => {
     await boot(page, appUrl);
     expect(await violations(), "first boot").toEqual([]);
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
-    await page.addScriptTag({ url: new URL(readDistCatalogue()[0].questions, page.url()).href });
+    await expect(page.getByRole('heading', { level: 2, name: HEADING })).toBeVisible();
+    await choose(page, readDistCatalogue()[0]);
     guard.assertNoAttempts();
     expect(await violations(), 'the app raised no policy violation while booting').toEqual([]);
   });

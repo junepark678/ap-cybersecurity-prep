@@ -69,7 +69,9 @@ Base revision: `{{BASE_REVISION}}`. You own only: {{OWNED_PATHS}}
    reserved for other slots or criteria out of your answer basis and options.
    Check each set member with its neighbors covered. For risk judgments in
    2.2.C, 3.1.C, 4.1.D and 5.1.C, require supporting evidence or reasoning
-   for the rating. A bare choice of tier is insufficient.
+   for the rating. A bare choice of tier is insufficient. Vary the task
+   across slots by asking for a missing field, a justification or a ranking.
+   Read the batch checks in `docs/drafting/README.md` for your form.
 6. The framework index sections for your slots:
 
 {{INDEX_SECTIONS}}

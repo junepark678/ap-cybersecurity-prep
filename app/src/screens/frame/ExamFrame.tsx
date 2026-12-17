@@ -22,7 +22,10 @@ export interface FrameControls {
   onMore: () => void;
   /** B1.5: the question navigator (UI-FOOT-03). */
   navigatorOpen: boolean;
+  questionButton: (button: HTMLButtonElement | null) => void;
   onNavigator: () => void;
+  /** B3.3: review Next opens the early-end confirmation (S5, DEC-25). */
+  onEndSection: () => void;
 }
 
 export interface ExamFrameProps {
@@ -46,6 +49,12 @@ export interface ExamFrameProps {
   moreMenu?: ComponentChildren;
   /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
+  modalOpen?: boolean;
+  /**
+   * The annotation sheet is open (B2.4): it covers the whole footer (UI-ANN-17), so the footer leaves the Tab order
+   * and the pointer path while it is. The content band ends at the top of the sheet.
+   */
+  sheetOpen?: boolean;
 }
 
 /**
@@ -58,25 +67,25 @@ export interface ExamFrameProps {
  * device readout). Footer (UI-FOOT-01): the student's name, the question pill on the page axis, and Back and Next.
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer.
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false, sheetOpen = false }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
-  // Inert removes the dimmed bands from focus and accessibility navigation.
+  // Inert removes the dimmed or covered bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
-  const dimmed = {
-    'aria-hidden': directionsOpen || undefined,
-    ref: (band: HTMLElement | null) => { band?.toggleAttribute('inert', directionsOpen); },
-    onClickCapture: directionsOpen ? (event: MouseEvent) => {
+  const blocked = (inactive: boolean) => ({
+    'aria-hidden': inactive || undefined,
+    ref: (band: HTMLElement | null) => { band?.toggleAttribute('inert', inactive); },
+    onClickCapture: inactive ? (event: MouseEvent) => {
       event.preventDefault();
       event.stopPropagation();
     } : undefined,
-  };
-  return <div class="ExamFrame" data-section={model.section}>
-    {onDismissWindowNotice && <div class="ExamFrame__notice">
+  });
+  return <div class={sheetOpen ? 'ExamFrame ExamFrame--sheet' : 'ExamFrame'} data-section={model.section}>
+    {onDismissWindowNotice && <div {...blocked(modalOpen)} class="ExamFrame__notice">
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
     <div class="ExamFrame__body">
-    <header class="ExamFrame__header" aria-label={text.examHeader}>
+    <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
           <h1 class="ExamFrame__title">{model.title}</h1>
@@ -89,8 +98,9 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
-          <span class="ExamFrame__tool ExamFrame__tool--annotate">
-            <ToolButton icon="pencil" muted={annotateMuted} onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
+          {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
+          <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
+            <ToolButton icon="pencil" muted={annotateMuted} expanded={sheetOpen} aria-haspopup="dialog" onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
           </span>
           <span class="ExamFrame__tool ExamFrame__tool--more">
             <PopoverAnchor>
@@ -103,10 +113,10 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main {...dimmed} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
+    <main {...blocked(directionsOpen || modalOpen)} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent}>{children}</main>
 
-    <footer {...dimmed} class="ExamFrame__footer" aria-label={text.examFooter}>
+    <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter}>
       <Separator placement="band" />
       <div class="ExamFrame__foot">
         <div class="ExamFrame__zone ExamFrame__zone--left">
@@ -114,13 +124,21 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--centre">
           {model.position ? <PopoverAnchor>
-            <Pill variant="dark" size="question" iconAfter={navigatorOpen ? 'chevron-down' : 'chevron-up'} aria-expanded={navigatorOpen} aria-haspopup="dialog" onClick={controls.onNavigator}>{model.position.label}</Pill>
+            <Pill variant="dark" size="question" buttonRef={controls.questionButton} iconAfter={navigatorOpen ? 'chevron-down' : 'chevron-up'} aria-expanded={navigatorOpen} aria-haspopup="dialog" onClick={controls.onNavigator}>{model.position.label}</Pill>
             {navigatorPopover}
           </PopoverAnchor> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
           {model.back ? <Pill variant="primary" size="nav" onClick={() => onCommand({ type: 'back' })}>{text.back}</Pill> : null}
-          {model.next ? <Pill variant="primary" size="nav" onClick={() => onCommand({ type: 'next' })}>{text.next}</Pill> : null}
+          {/* On the review page Next never ends the section by itself: it opens the early-end confirmation (B3.3,
+              DEC-25), and only that dialog's End Section sends the confirmed command. */}
+          {model.next ? <Pill variant="primary" size="nav" aria-haspopup={model.review ? 'dialog' : undefined}
+            onClick={event => {
+              if (!model.review) return onCommand({ type: 'next' });
+              // WebKit does not focus a pointer-activated button. Give the dialog a return target.
+              (event.currentTarget as HTMLButtonElement | null)?.focus({ preventScroll: true });
+              controls.onEndSection?.();
+            }}>{text.next}</Pill> : null}
         </div>
       </div>
     </footer>

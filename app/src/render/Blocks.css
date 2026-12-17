@@ -33,6 +33,15 @@
   .Blocks__mark--pink { background-color: var(--colour-highlight-pink); --mark-edge: var(--colour-highlight-pink-edge); }
   .Blocks__mark--underline { box-shadow: inset 0 calc(-1 * var(--highlight-underline)) 0 var(--colour-ink); }
   .Blocks__mark--editing { background-color: var(--colour-highlight-editing); }
+  /* Coincident starts share the painted text. Keep the extra stop inside the gutter even at the end of a line. */
+  .Blocks__starts { position: relative; }
+  .Blocks__extra {
+    position: absolute; left: 0; top: 0; z-index: 1; width: 28px; text-align: center;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border-radius: var(--focus-radius);
+    background: var(--colour-ink); color: var(--colour-page); font: var(--type-control)/20px var(--font-ui);
+  }
+  .Blocks__extra::before { content: attr(data-apcy-start); }
+  .Blocks__extra:not(:focus) { opacity: 0; pointer-events: none; }
   .Blocks__chip {
     padding: 0 var(--chip-pad);
     background: var(--colour-chip);

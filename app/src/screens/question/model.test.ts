@@ -25,7 +25,10 @@ describe('the question model (#78)', () => {
     h.send({ type: 'selectOption', question: 4, option: 'C' });
     h.send({ type: 'setMarked', question: 4, marked: true });
     const model = questionModel(h.engine.getState(), full.pack)!;
-    expect(model).toMatchObject({ exam: full.pack.exam, index: 3, selected: 'C', marked: true, eliminatorMode: false, layout: 'single', stimulus: null, dividerRatio: 0.5 });
+    expect(model).toMatchObject({
+      exam: full.pack.exam, index: 3, selected: 'C', marked: true, eliminatorMode: false, eliminated: [],
+      layout: 'single', stimulus: null, dividerRatio: 0.5,
+    });
     expect(model.question).toBe(full.pack.section1.questions[3]);
   });
 
@@ -52,6 +55,71 @@ describe('the question model (#78)', () => {
     const again = harness();
     expect(again.engine.restore(h.engine.snapshot()).ok).toBe(true);
     expect(questionModel(again.engine.getState(), full.pack)!.selected).toBe('D');
+  });
+
+  it('reads this question’s struck choices in A to D order, whatever order they were struck in (#83)', () => {
+    const h = harness();
+    h.start();
+    const model = () => questionModel(h.engine.getState(), full.pack)!;
+    expect(model().eliminated).toEqual([]);
+    h.send({ type: 'setEliminated', question: 1, option: 'D', eliminated: true });
+    h.send({ type: 'setEliminated', question: 1, option: 'B', eliminated: true });
+    expect(model().eliminated).toEqual(['B', 'D']);
+    h.send({ type: 'setEliminated', question: 1, option: 'D', eliminated: false });
+    expect(model().eliminated).toEqual(['B']);
+  });
+
+  it('keeps the eliminator mode across questions and each question’s strikes and mark to itself, through a restore (UI-QBAR-07, DEC-36, DEC-37)', () => {
+    const h = harness();
+    h.start();
+    const model = () => questionModel(h.engine.getState(), full.pack)!;
+    h.send({ type: 'setPref', key: 'eliminatorMode', value: true });
+    h.send({ type: 'setEliminated', question: 1, option: 'B', eliminated: true });
+    h.send({ type: 'next' });
+    expect(model()).toMatchObject({ index: 1, eliminatorMode: true, eliminated: [], marked: false });
+    h.send({ type: 'setMarked', question: 2, marked: true });
+    h.send({ type: 'back' });
+    expect(model()).toMatchObject({ index: 0, eliminatorMode: true, eliminated: ['B'], marked: false });
+    const again = harness();
+    expect(again.engine.restore(h.engine.snapshot()).ok).toBe(true);
+    expect(questionModel(again.engine.getState(), full.pack)).toMatchObject({ index: 0, eliminatorMode: true, eliminated: ['B'] });
+    again.send({ type: 'goToQuestion', index: 1 });
+    expect(questionModel(again.engine.getState(), full.pack)).toMatchObject({ marked: true, eliminated: [] });
+  });
+
+  it('turning the mode off keeps the strikes; it starts off and ends with Section I (DEC-36)', () => {
+    const h = harness();
+    h.start();
+    const model = () => questionModel(h.engine.getState(), full.pack)!;
+    expect(model().eliminatorMode).toBe(false);
+    h.send({ type: 'setPref', key: 'eliminatorMode', value: true });
+    h.send({ type: 'setEliminated', question: 1, option: 'A', eliminated: true });
+    h.send({ type: 'setPref', key: 'eliminatorMode', value: false });
+    expect(model()).toMatchObject({ eliminatorMode: false, eliminated: ['A'] });
+    h.send({ type: 'setPref', key: 'eliminatorMode', value: true });
+    h.end();
+    h.send({ type: 'skipBreak' });
+    expect(h.attempt().prefs.eliminatorMode).toBe(false);
+    expect(questionModel(h.engine.getState(), full.pack), 'Section II draws no question bar').toBeNull();
+  });
+
+  it('choosing a struck choice restores and selects it; striking the selected choice clears it (DEC-35)', () => {
+    const h = harness();
+    h.start();
+    const model = () => questionModel(h.engine.getState(), full.pack)!;
+    h.send({ type: 'setEliminated', question: 1, option: 'B', eliminated: true });
+    h.send(choiceCommand(h.attempt(), 1, 'B'));
+    expect(model()).toMatchObject({ selected: 'B', eliminated: [] });
+    h.send({ type: 'setEliminated', question: 1, option: 'B', eliminated: true });
+    expect(model()).toMatchObject({ selected: null, eliminated: ['B'] });
+    // Striking another choice, or Undo, leaves the answer alone; all four may be struck.
+    h.send(choiceCommand(h.attempt(), 1, 'C'));
+    for (const option of ['A', 'B', 'D'] as const) h.send({ type: 'setEliminated', question: 1, option, eliminated: true });
+    h.send({ type: 'setEliminated', question: 1, option: 'B', eliminated: false });
+    expect(model()).toMatchObject({ selected: 'C', eliminated: ['A', 'D'] });
+    h.send({ type: 'setEliminated', question: 1, option: 'C', eliminated: true });
+    h.send({ type: 'setEliminated', question: 1, option: 'B', eliminated: true });
+    expect(model()).toMatchObject({ selected: null, eliminated: ['A', 'B', 'C', 'D'] });
   });
 
   it('resolves an inline stimulus to its question’s scope and a shared one to the set’s scope, title and span (DEC-51)', () => {

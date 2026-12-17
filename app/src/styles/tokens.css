@@ -30,7 +30,9 @@
     --colour-outline-pressed: #eeeeee;                         /* DEC-11, DEC-34 */
     --colour-disabled-fill: #e6e6e6;                           /* DEC-11, UI-DLG-06 */
     --colour-disabled-ink: #767676;                            /* DEC-11, UI-DLG-06 */
-    --colour-tool-muted: #777777;                              /* UI-ANN-18 */
+    --colour-tool-muted: #767676;                              /* UI-ANN-18 */
+    --colour-tool-muted-hover: #6c6c6c;                        /* DEC-11, UI-ANN-18 (own design) */
+    --colour-tool-muted-pressed: #636363;                      /* DEC-11, UI-ANN-18 (own design) */
     --colour-break: #111111;                                   /* UI-BRK-02 */
     --colour-unscheduled-break: #1c1c1c;                       /* UI-UBK-03 */
     --colour-completion: #1b2264;                              /* UI-END-02 */
@@ -127,6 +129,10 @@
     --badge-inset: 13px;                                       /* UI-CHOICE-05 */
     --choice-text-inset: 58px;                                 /* UI-CHOICE-05 */
     --choice-text-end: 16px;                                   /* UI-CHOICE-01, DEC-32 (own design) */
+    --choice-control-gap: 12px;                                /* UI-ELM-02, UI-CHOICE-09 (own design) */
+    --choice-control-reserve: 64px;                            /* DEC-32, UI-ELM-02 (own design) */
+    --strike-thickness: 1px;                                   /* UI-CHOICE-09, UI-ELM-03 (own design) */
+    --strike-overhang: 6px;                                    /* UI-CHOICE-09 (own design) */
     --column-bottom: 56px;                                     /* UI-QCOL-06, DEC-32 (own design) */
     --foot-axis: 38px;                                         /* UI-FOOT-01 */
     --name-inset: 33px;                                        /* UI-FOOT-02 */
@@ -186,11 +192,26 @@
     --grip-width: 6px;                                         /* DEC-39 */
     --grip-height: 36px;                                       /* DEC-39 */
     --editor-min-height: 132px;                                /* DEC-56 */
+    --editor-border-width: 1px;                                /* UI-FRQ-07 (own design) */
+    --colour-editor-border: #8a8a8a;                           /* UI-FRQ-07 (own design) */
+    --editor-padding: 12px;                                    /* UI-FRQ-07 (own design) */
+    --editor-indent: 32px;                                     /* UI-FRQ-04, DEC-57 (own design) */
+    --editor-tool: 32px;                                       /* UI-FRQ-04 (own design) */
+    --editor-tool-icon: 18px;                                  /* UI-FRQ-04 (own design) */
+    --editor-toolbar-gap: 2px;                                 /* UI-FRQ-05 (own design) */
+    --colour-editor-caption: #5c5c5c;                          /* UI-FRQ-06 (own design) */
+    --type-editor-caption: 12px;                               /* UI-FRQ-06 (own design) */
+    --symbol-cell: 32px;                                       /* UI-FRQ-08 (own design) */
+    --symbol-columns: 10;                                      /* UI-FRQ-08 (own design) */
     --line-reader-band: 66px;                                  /* DEC-53, UI-LNR-03 */
     --line-reader-step: 22px;                                  /* DEC-53 */
     --break-box-width: 274px;                                  /* UI-UBK-05 */
     --break-box-height: 143px;                                 /* UI-UBK-05 */
     --break-box-left: 18vw;                                    /* UI-UBK-06 */
+    --type-break-clock: 64px;                                  /* UI-BRK-03, UI-UBK-04 (own design) */
+    --type-break-heading: 28px;                                /* UI-BRK-04 (own design) */
+    --break-group-gap: clamp(40px, 6vw, 120px);                /* UI-BRK-03, UI-BRK-04 (own design) */
+    --break-group-width: 600px;                                /* UI-BRK-04 (own design) */
     --type-code: 14px;                                         /* UI-TYPE-03, DEC-06 (own design) */
     --line-code: 22px;                                         /* UI-TYPE-09, DEC-41 (own design) */
     --type-table: 14px;                                        /* UI-SPLIT-08, DEC-41 (own design) */

@@ -5,5 +5,5 @@ export function focusables(root: HTMLElement): HTMLElement[] {
 }
 
 /** Keyboard names by key and, where an engine reports the key as Unidentified, by physical code (ADR 0002 section 5). */
-export const isKey = (event: KeyboardEvent, name: 'Escape' | 'Tab' | 'ArrowDown' | 'ArrowUp' | 'Home' | 'End'): boolean =>
+export const isKey = (event: KeyboardEvent, name: 'Escape' | 'Tab' | 'ArrowDown' | 'ArrowUp' | 'ArrowLeft' | 'ArrowRight' | 'Home' | 'End'): boolean =>
   event.key === name || event.code === name;

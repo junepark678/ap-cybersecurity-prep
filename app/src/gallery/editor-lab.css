@@ -1,0 +1,20 @@
+/* The response-editor lab's own layout (development only). The editor inside it uses only its own styles. */
+@layer screens {
+  .Lab { min-width: 0; padding-bottom: 64px; }
+  .Lab__masthead, .Lab__body { padding: 0 32px; }
+  .Lab__masthead { padding-top: 28px; padding-bottom: 20px; }
+  .Lab__eyebrow { margin: 0 0 6px; color: var(--colour-accent); font-size: 12px; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .Lab__title { margin: 0; font-size: 28px; font-weight: var(--weight-medium); }
+  .Lab__intro { max-width: 860px; margin: 10px 0 0; font-family: var(--font-reading); font-size: 15px; line-height: 21px; }
+  .Lab__status { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 16px 0 0; font-size: 14px; }
+  .Lab__status div { display: flex; gap: 8px; }
+  .Lab__status dt { color: #4a4a4a; }
+  .Lab__status dd { margin: 0; font-family: var(--font-code); }
+  /* Two equal panes, as Section II opens (DEC-54): the boxes on the left, the stored responses on the right. */
+  .Lab__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .Lab__editors { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .Lab__stored { min-width: 0; padding: 20px 24px; border: 1px solid #dcdcdc; border-radius: var(--radius-popup); }
+  .Lab__heading { margin: 0 0 12px; font-size: 18px; font-weight: var(--weight-medium); }
+  .Lab__subheading { margin: 16px 0 6px; font-size: 14px; font-weight: var(--weight-bold); color: #4a4a4a; }
+  .Lab__loading { padding: 32px; }
+}

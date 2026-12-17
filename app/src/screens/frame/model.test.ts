@@ -20,13 +20,13 @@ describe('the frame model (#76)', () => {
     two.start('II');
     const model = frameModel(two.engine.getState(), full.pack)!;
     expect(model).toEqual({
-      section: 'II', title: 'Section II', studentName: 'Robin', position: null, back: false, next: true,
+      section: 'II', title: 'Section II', studentName: 'Robin', position: null, review: false, back: false, next: true,
       timer: { remainingSeconds: full.pack.section2.minutes * 60, hidden: false, warning: false, noticeOpen: false },
     });
     two.send({ type: 'next' });
     expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ back: true, next: true });
     two.send({ type: 'openReview' });
-    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ section: 'II', position: null, back: true, next: false });
+    expect(frameModel(two.engine.getState(), full.pack)).toMatchObject({ section: 'II', position: null, review: true, back: true, next: false });
   });
 
   it('shows question 1 without Back, with the title, name and the engine time', () => {
@@ -36,7 +36,7 @@ describe('the frame model (#76)', () => {
     expect(model).toEqual({
       section: 'I', title: 'Section I', studentName: 'Robin',
       timer: { remainingSeconds: full.pack.section1.minutes * 60, hidden: false, warning: false, noticeOpen: false },
-      position: { number: 1, total: 60, label: 'Question 1 of 60' }, back: false, next: true,
+      position: { number: 1, total: 60, label: 'Question 1 of 60' }, review: false, back: false, next: true,
     });
   });
 
@@ -51,13 +51,21 @@ describe('the frame model (#76)', () => {
     expect(frameModel(h.engine.getState(), full.pack)).toMatchObject({ position: { label: 'Question 60 of 60' }, back: true, next: true });
   });
 
-  it('frames the review page with Back, no centre pill and no Next (DEC-46)', () => {
-    const h = harness();
-    h.start();
-    h.send({ type: 'goToQuestion', index: 59 });
-    h.send({ type: 'next' });
-    expect(h.phase()).toEqual({ kind: 'review', section: 'I' });
-    expect(frameModel(h.engine.getState(), full.pack)).toMatchObject({ position: null, back: true, next: false });
+  it('frames the review page with Back and no centre pill; Next follows the practice options (DEC-46, DEC-25)', () => {
+    const review = (options?: Parameters<ReturnType<typeof harness>['start']>[1]) => {
+      const h = harness();
+      h.start('I', options);
+      h.send({ type: 'goToQuestion', index: 59 });
+      h.send({ type: 'next' });
+      expect(h.phase()).toEqual({ kind: 'review', section: 'I' });
+      return frameModel(h.engine.getState(), full.pack);
+    };
+    // Practice mode on (the default): review Next offers the confirmed early end.
+    expect(review()).toMatchObject({ position: null, back: true, next: true });
+    // A strict timed sitting has no review Next until expiry; untimed always allows a confirmed end.
+    expect(review({ timing: 'standard', allowEarlyEnd: false, breakMinutes: 10, clockOnExit: 'runs' })).toMatchObject({ position: null, back: true, next: false });
+    expect(review({ timing: 'extended', extendedMinutes: { I: 120, II: 75 }, allowEarlyEnd: false, breakMinutes: 10, clockOnExit: 'runs' })).toMatchObject({ next: false });
+    expect(review({ timing: 'untimed', allowEarlyEnd: true, breakMinutes: 10, clockOnExit: 'runs' })).toMatchObject({ next: true });
   });
 
   it('counts the package it is given and reads the remaining time on every tick', () => {

@@ -1,0 +1,11 @@
+@layer screens {
+  /* B0.6's read-only window notice (#90): above everything in the sitting, centred under the header rule. */
+  .ReadOnlyNotice { position: fixed; top: calc(var(--header-height) + 12px); left: 0; right: 0; z-index: 30; margin: 0 auto;
+    display: flex; align-items: center; gap: 16px; width: min(720px, calc(100vw - 32px)); padding: 12px 16px;
+    border: 1px solid var(--colour-ink); border-radius: var(--radius-popup); background: var(--colour-page); box-shadow: var(--shadow-popup);
+    font-family: var(--font-ui); font-size: var(--type-control); line-height: 20px; }
+  .ReadOnlyNotice__text { flex: 1; min-width: 0; max-height: 50vh; overflow: auto; }
+  .ReadOnlyNotice__text p { margin: 0; }
+  .ReadOnlyNotice .TextButton { white-space: normal; overflow-wrap: anywhere; }
+  .Interim .ReadOnlyNotice { position: static; width: 100%; }
+}
