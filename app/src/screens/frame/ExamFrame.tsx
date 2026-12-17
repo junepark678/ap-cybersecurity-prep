@@ -1,21 +1,45 @@
 import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
-import { Pill, PopoverAnchor, revealIn, Separator, TextButton, ToolButton } from '../../components';
+import { Pill, PopoverAnchor, revealIn, revealWithRing, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
 import type { FrameModel } from './model';
 import { Timer } from './Timer';
 import './ExamFrame.css';
 
+/** Whether `element` shows the keyboard focus ring (DEC-10); an engine without `:focus-visible` counts every focus. */
+function ringShown(element: Element): boolean {
+  try { return element.matches(':focus-visible'); } catch { return true; }
+}
+
 /**
  * Below the 960 × 540 floor the frame keeps that size and scrolls as a whole (DEC-02, ADR 0001 section 13). A control
- * that takes focus there is brought wholly into the window, as far as it fits, so its focus ring shows (DEC-10); the
- * engines' own focus scrolling stops once any part of it shows. Only the frame scrolls here: a pane or the content
- * band brings what it holds into its own view as before. Above the floor the frame does not scroll and nothing moves.
+ * that takes focus there is brought wholly into the window, as far as it fits (DEC-10); the engines' own focus
+ * scrolling stops once any part of it shows. A control that takes keyboard focus is brought into view with the whole
+ * of its outward ring, in its pane or the content band as well as in the frame, so no scroll edge cuts the ring off.
+ * A pointer focus moves only the frame, and leaves a pane alone under the pointer. Above the floor the frame does not
+ * scroll.
  */
 function revealFocus(event: FocusEvent) {
   const frame = event.currentTarget as HTMLElement;
-  if (!(event.target instanceof Element) || (frame.scrollWidth <= frame.clientWidth && frame.scrollHeight <= frame.clientHeight)) return;
+  if (!(event.target instanceof Element)) return;
+  if (ringShown(event.target)) { revealWithRing(event.target, frame); return; }
+  if (frame.scrollWidth <= frame.clientWidth && frame.scrollHeight <= frame.clientHeight) return;
   revealIn(frame, event.target.getBoundingClientRect());
+}
+
+/**
+ * When the window changes size (the host zooms in, DEC-02, or the window shrinks below the floor), the control that
+ * has keyboard focus is brought back into view with its ring, as if it had just taken focus. A ref callback, the same
+ * function on every render, so the frame stays free of hooks and state; its cleanup ends the observer with the frame.
+ */
+function watchResize(frame: HTMLDivElement | null): (() => void) | undefined {
+  if (!frame || typeof ResizeObserver === 'undefined') return undefined;
+  const observer = new ResizeObserver(() => {
+    const focused = document.activeElement;
+    if (focused && focused !== frame && frame.contains(focused) && ringShown(focused)) revealWithRing(focused, frame);
+  });
+  observer.observe(frame);
+  return () => observer.disconnect();
 }
 
 /** Hands an element to a ref given as a callback or an object. */
@@ -96,7 +120,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       event.stopPropagation();
     } : undefined,
   };
-  return <div class="ExamFrame" data-section={model.section} onFocusIn={revealFocus}>
+  return <div class="ExamFrame" ref={watchResize} data-section={model.section} onFocusIn={revealFocus}>
     {onDismissWindowNotice && <div class="ExamFrame__notice">
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>

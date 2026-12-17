@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { revealIn, revealShift } from './reveal';
+import { inflate, revealIn, revealShift, ringExtent } from './reveal';
 
 describe('bringing a box into a scrolled view (DEC-02 floor, DEC-10, DEC-53)', () => {
   it('scrolls only as far as it takes, and shows the start of a box longer than the view', () => {
@@ -18,5 +18,20 @@ describe('bringing a box into a scrolled view (DEC-02 floor, DEC-10, DEC-53)', (
     expect([container.scrollLeft, container.scrollTop]).toEqual([23, 40]);
     revealIn(container, { left: 10, top: 480, width: 300, height: 60 });
     expect([container.scrollLeft, container.scrollTop]).toEqual([23, 68]);
+    revealIn(container, { left: 900, top: 600, width: 20, height: 20 }, { x: false, y: true });
+    expect([container.scrollLeft, container.scrollTop], 'an axis left out does not move').toEqual([23, 176]);
+    // A ring 2.67 px wide at 150%, or a box at a fractional x: the shift is rounded out to whole px, as WebKit keeps them.
+    revealIn(container, { left: 851.98, top: -2.67, width: 3, height: 30 });
+    expect([container.scrollLeft, container.scrollTop], 'whole px, away from zero').toEqual([25, 173]);
+  });
+
+  it('measures the outward reach of the focus ring and grows the box by it (DEC-10)', () => {
+    expect(ringExtent({ outlineStyle: 'solid', outlineWidth: '3px', outlineOffset: '0px' }), 'the 3 px ring').toBe(3);
+    expect(ringExtent({ outlineStyle: 'solid', outlineWidth: '3px', outlineOffset: '2px' })).toBe(5);
+    expect(ringExtent({ outlineStyle: 'solid', outlineWidth: '3px', outlineOffset: '-3px' }), 'drawn inside a scroll region').toBe(0);
+    expect(ringExtent({ outlineStyle: 'none', outlineWidth: '3px', outlineOffset: '0px' })).toBe(0);
+    expect(inflate({ left: 521, top: 346, width: 76, height: 38 }, 3)).toEqual({ left: 518, top: 343, width: 82, height: 44 });
+    // Next flush with the bottom of a 384 px window: its ring's lower 3 px need a 3 px scroll.
+    expect(revealShift(343, 44, 0, 384)).toBe(3);
   });
 });

@@ -50,8 +50,22 @@ function revealBand(pane: HTMLElement, top: number, band: number) {
   }
 }
 
-/** Where a pane made active by the pointer starts its band: the pointer's client y. A new object for each activation. */
-export type ReaderStart = { readonly y: number };
+/**
+ * How a pane made active starts its band, a new object for each activation: on the pointer's client y, or, when an Up
+ * or Down pressed with focus in the pane made it active, centred and then moved one step that way at once.
+ */
+export type ReaderStart = { readonly y: number } | { readonly step: -1 | 1 };
+
+/**
+ * The direction a key press moves the band of `pane`, or 0 when the band leaves it alone: Up or Down with no
+ * modifier, not already handled, no modal dialog open, and not pressed in a field, tab, divider, dialog or other
+ * control that uses the arrow keys (DEC-53). A pane that is not the active one asks this before taking the band back.
+ */
+export function readerDirection(event: KeyboardEvent, pane: HTMLElement): -1 | 0 | 1 {
+  const direction = isKey(event, 'ArrowUp') ? -1 : isKey(event, 'ArrowDown') ? 1 : 0;
+  if (!direction || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return 0;
+  return modalOpen() || usesArrows(event.target, pane) ? 0 : direction;
+}
 
 export interface LineReaderOptions {
   /**
@@ -60,8 +74,9 @@ export interface LineReaderOptions {
    */
   identity?: unknown;
   /**
-   * Given when the pointer made this pane the active one: the band starts on the pointer rather than centred. Only a
-   * new object counts; one seen before (for instance while the reader was off) leaves the band centred.
+   * Given when the pointer, or an Up or Down pressed in it, made this pane the active one: the band starts on the
+   * pointer, or centred and moved one step, rather than centred. Only a new object counts; one seen before (for
+   * instance while the reader was off) leaves the band centred.
    */
   start?: ReaderStart | null;
 }
@@ -94,25 +109,28 @@ export function useLineReader(pane: RefObject<HTMLElement | null>, on: boolean, 
     seen.current = start;
     if (!on || !element) { move(null); return undefined; }
     const metrics = (): ReaderMetrics => ({ paneHeight: element.getBoundingClientRect().height, band: tokenPx(element, '--line-reader-band', 66) });
+    const stepFrom = (top: number, direction: -1 | 1) => {
+      const size = metrics();
+      const step = stepBand(top, direction, tokenPx(element, '--line-reader-step', 22), size,
+        { scrollTop: element.scrollTop, scrollMax: element.scrollHeight - element.clientHeight });
+      if (step.scrollBy) element.scrollTop += step.scrollBy;
+      move(step.top);
+      revealBand(element, step.top, size.band);
+    };
     const size = metrics();
-    move(fresh ? pointerTop(start.y - element.getBoundingClientRect().top, size)
-      : current.current !== null ? clampTop(current.current, size) : centredTop(size));
+    if (fresh && 'step' in start) stepFrom(centredTop(size), start.step);
+    else if (fresh && 'y' in start) move(pointerTop(start.y - element.getBoundingClientRect().top, size));
+    else move(current.current !== null ? clampTop(current.current, size) : centredTop(size));
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return; // touch layouts are not supported (ADR 0001 section 13)
       move(pointerTop(event.clientY - element.getBoundingClientRect().top, metrics()));
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      const direction = isKey(event, 'ArrowUp') ? -1 : isKey(event, 'ArrowDown') ? 1 : 0;
-      if (!direction || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (modalOpen() || usesArrows(event.target, element)) return;
+      const direction = readerDirection(event, element);
+      if (!direction) return;
       event.preventDefault();
-      const size = metrics();
-      const step = stepBand(current.current ?? centredTop(size), direction, tokenPx(element, '--line-reader-step', 22), size,
-        { scrollTop: element.scrollTop, scrollMax: element.scrollHeight - element.clientHeight });
-      if (step.scrollBy) element.scrollTop += step.scrollBy;
-      move(step.top);
-      revealBand(element, step.top, size.band);
+      stepFrom(current.current ?? centredTop(metrics()), direction);
     };
     const resize = new ResizeObserver(() => { if (current.current !== null) move(clampTop(current.current, metrics())); });
     element.addEventListener('pointermove', onPointerMove);

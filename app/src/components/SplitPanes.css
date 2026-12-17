@@ -11,7 +11,9 @@
   .SplitPanes__pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   /* The stage holds a pane's scroll region and, laid exactly over it, that pane's line reader mask (#88, DEC-53). */
   .SplitPanes__stage { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-  .SplitPanes__scroll { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-gutter: stable; }
+  /* Each scroll region stacks on its own, so what it pins with a z-index (a table's sticky row numbers, DEC-41) stays
+     under the pane's line reader mask and is dimmed with the rest outside the band (DEC-53). */
+  .SplitPanes__scroll { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-gutter: stable; isolation: isolate; }
   /* DEC-10: a scroll region takes the ring on keyboard focus, drawn inside its edges. */
   .SplitPanes__scroll:focus-visible, .SplitPanes__divider:focus-visible {
     outline-offset: calc(-1 * var(--focus-width)); border-radius: var(--focus-radius);

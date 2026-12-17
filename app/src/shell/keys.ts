@@ -12,8 +12,9 @@ import { useEffect, useRef } from 'preact/hooks';
  *   so) from a typing field, where native editing wins. A key that runs nothing is left alone: its default is
  *   prevented only when a shortcut handles it. Zoom keys are never handled, so the host zooms (DEC-02).
  * - The fallback for every shortcut: Control + comma on any platform, released, then one unmodified key matched by
- *   physical code. The prefix keeps selection, caret and focus. Escape, focus leaving the window or a change of
- *   screen cancels it; a second key that names no available shortcut is consumed and does nothing.
+ *   physical code. The prefix keeps selection, caret and focus. Escape, focus loss (focus moving to another element
+ *   or leaving the window) or a change of screen cancels it; a second key that names no available shortcut is
+ *   consumed and does nothing. The second key is consumed until it is released, its repeats included.
  */
 export type Platform = 'mac' | 'standard';
 
@@ -90,16 +91,35 @@ const consume = (event: KeyEventLike) => { event.preventDefault(); event.stopPro
 
 /**
  * A dispatcher over a live list of shortcuts. `keydown` returns whether it handled the event (and then has prevented
- * its default and stopped it); `cancel` drops an armed prefix.
+ * its default and stopped it); `keyup` does the same for the release of a key it consumed; `cancel` drops an armed
+ * prefix, and `release` also forgets a held second key (focus left the window, so its release may never arrive).
+ *
+ * The key that follows the prefix is consumed as a physical key: its press, every repeat while it is held, and its
+ * release, so a held Escape, Enter or Space never reaches a control, a panel or the line reader after the first press
+ * was taken as the second key.
  */
 export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], environment: KeyEnvironment) {
   let armed = false;
+  /** The physical code of the prefix's second key while it is still held down. */
+  let held: string | null = null;
   const runnable = (shortcut: Shortcut, target: EventTarget | null) =>
     (shortcut.inEditable || !environment.editable(target)) && shortcut.available();
   return {
     get armed() { return armed; },
+    get held() { return held; },
     cancel() { armed = false; },
+    release() { armed = false; held = null; },
+    keyup(event: KeyEventLike): boolean {
+      if (held === null || event.code !== held) return false;
+      held = null;
+      consume(event);
+      return true;
+    },
     keydown(event: KeyEventLike): boolean {
+      if (held !== null && event.code === held) {
+        consume(event);
+        return true;
+      }
       if (event.isComposing || event.keyCode === 229 || event.getModifierState?.('AltGraph')) return false;
       if (environment.modalOpen()) { armed = false; return false; }
       if (armed) {
@@ -109,6 +129,7 @@ export function createKeyDispatcher(shortcuts: () => readonly Shortcut[], enviro
           return true;
         }
         armed = false;
+        held = event.code || null;
         consume(event);
         const plain = !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
         const shortcut = plain ? shortcuts().find(item => item.fallback === event.code) : undefined;
@@ -156,12 +177,22 @@ export function useShortcuts(shortcuts: readonly Shortcut[], screen: string): vo
     });
     dispatcher.current = keys;
     const onKeyDown = (event: KeyboardEvent) => { keys.keydown(event); };
-    const onBlur = () => keys.cancel();
+    const onKeyUp = (event: KeyboardEvent) => { keys.keyup(event); };
+    const onBlur = () => keys.release();
+    // DEC-64: focus loss cancels, inside the window too: focus moving to another control (a click on Directions,
+    // a panel taking focus) drops the armed prefix, so the next key acts where focus now is.
+    const onFocusMove = () => keys.cancel();
     window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('keyup', onKeyUp, true);
     window.addEventListener('blur', onBlur);
+    document.addEventListener('focusin', onFocusMove, true);
+    document.addEventListener('focusout', onFocusMove, true);
     return () => {
       window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('keyup', onKeyUp, true);
       window.removeEventListener('blur', onBlur);
+      document.removeEventListener('focusin', onFocusMove, true);
+      document.removeEventListener('focusout', onFocusMove, true);
       dispatcher.current = null;
     };
   }, []);

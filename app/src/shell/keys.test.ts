@@ -145,9 +145,57 @@ describe('the shell key dispatcher (ADR 0002 section 5, DEC-64)', () => {
     const { keys, runs, state } = setup();
     keys.keydown(ctrl(',', 'Comma'));
     expect(keys.keydown(press({ key: 'l', code: 'KeyL', target: FIELD }))).toBe(true);
+    expect(keys.keyup(press({ key: 'l', code: 'KeyL' }))).toBe(true);
     state.available = false;
     keys.keydown(ctrl(',', 'Comma'));
     expect(keys.keydown(press({ key: 'l', code: 'KeyL' }))).toBe(true);
     expect(runs).toEqual([]);
+  });
+
+  it('consumes the physical second key through its release, repeats included, and nothing after it', () => {
+    for (const [key, code] of [['Escape', 'Escape'], ['Enter', 'Enter'], [' ', 'Space'], ['ArrowDown', 'ArrowDown'], ['d', 'KeyD'], ['l', 'KeyL']]) {
+      const { keys, runs } = setup();
+      keys.keydown(ctrl(',', 'Comma'));
+      keys.keyup(ctrl(',', 'Comma'));
+      const first = press({ key, code });
+      expect(keys.keydown(first), `${code} first`).toBe(true);
+      expect(keys.held).toBe(code);
+      for (const repeat of [press({ key, code, repeat: true }), press({ key, code, repeat: true, ctrlKey: true, altKey: true, shiftKey: true })]) {
+        expect(keys.keydown(repeat), `${code} repeat`).toBe(true);
+        expect([repeat.prevented, repeat.stopped]).toEqual([true, true]);
+      }
+      const other = press({ key: 'Tab', code: 'Tab' });
+      expect(keys.keydown(other), 'another key while it is held goes on').toBe(false);
+      expect(other.prevented).toBe(false);
+      const up = press({ key, code });
+      expect(keys.keyup(up), `${code} release`).toBe(true);
+      expect([up.prevented, up.stopped, keys.held]).toEqual([true, true, null]);
+      const again = press({ key, code });
+      expect(keys.keydown(again), `${code} pressed again after release`).toBe(false);
+      expect(again.prevented).toBe(false);
+      expect(keys.keyup(press({ key, code }))).toBe(false);
+      expect(runs).toEqual(code === 'KeyL' ? ['line reader'] : []);
+    }
+  });
+
+  it('forgets a held second key when focus leaves the window, and a release it did not consume is left alone', () => {
+    const { keys } = setup();
+    expect(keys.keyup(press({ key: 'Enter', code: 'Enter' }))).toBe(false);
+    keys.keydown(ctrl(',', 'Comma'));
+    keys.keydown(press({ key: 'Enter', code: 'Enter' }));
+    keys.release();
+    expect([keys.held, keys.armed]).toEqual([null, false]);
+    const fresh = press({ key: 'Enter', code: 'Enter' });
+    expect(keys.keydown(fresh)).toBe(false);
+    expect(fresh.prevented).toBe(false);
+  });
+
+  it('cancel() drops the prefix but keeps consuming a second key still held', () => {
+    const { keys } = setup();
+    keys.keydown(ctrl(',', 'Comma'));
+    keys.keydown(press({ key: 'Escape', code: 'Escape' }));
+    keys.cancel();
+    expect(keys.keydown(press({ key: 'Escape', code: 'Escape', repeat: true }))).toBe(true);
+    expect(keys.keyup(press({ key: 'Escape', code: 'Escape' }))).toBe(true);
   });
 });

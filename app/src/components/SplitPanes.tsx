@@ -1,7 +1,7 @@
 import type { ComponentChildren, Ref } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 import { t, text } from '../text/catalogue';
-import { LineReaderMask, useLineReader, type ReaderStart } from './LineReader';
+import { LineReaderMask, readerDirection, useLineReader, type ReaderStart } from './LineReader';
 import { classes } from './state';
 import { clampRatio, keyRatio, percentOf, pointerRatio, SPLIT_RATIO } from './split';
 import './SplitPanes.css';
@@ -54,6 +54,11 @@ export interface SplitLayoutProps extends SplitContent {
    * `start` is the pointer's client y, or null for focus.
    */
   onActivate?: (side: SplitSide, start: ReaderStart | null) => void;
+  /**
+   * A key pressed with focus in a pane's scroll region and not handled inside it: the pane that holds focus takes the
+   * band back for Up and Down even when the pointer last made the other pane active (DEC-53).
+   */
+  onPaneKeyDown?: (side: SplitSide, event: KeyboardEvent) => void;
 }
 
 /** The key a handler reads: by name, or by physical code where an engine reports Unidentified (ADR 0002 section 5). */
@@ -69,14 +74,15 @@ const keyName = (event: KeyboardEvent) => (event.key === 'Unidentified' ? event.
  */
 export function SplitLayout({ left, right, leftKey, rightKey, leftLabel, rightLabel, leftHeader, ratio, dragging = false, id = 'split',
   onDividerKeyDown, onDividerPointerDown, onDividerPointerMove, onDividerPointerUp, onDividerDoubleClick, rootRef, dividerRef,
-  leftScrollRef, rightScrollRef, leftReader = null, rightReader = null, onActivate }: SplitLayoutProps) {
+  leftScrollRef, rightScrollRef, leftReader = null, rightReader = null, onActivate, onPaneKeyDown }: SplitLayoutProps) {
   const share = clampRatio(ratio);
   const percent = percentOf(share);
   // The stage is laid exactly over the scroll region, so a pane's mask covers its reading text and nothing else: not
   // the left pane's fixed header, the divider, or the header and footer bands (DEC-53).
   const stage = (side: SplitSide, scroll: ComponentChildren, reader: number | null) => <div class="SplitPanes__stage"
     onPointerMove={onActivate && (event => { if (event.pointerType !== 'touch') onActivate(side, { y: event.clientY }); })}
-    onFocusIn={onActivate && (() => onActivate(side, null))}>
+    onFocusIn={onActivate && (() => onActivate(side, null))}
+    onKeyDown={onPaneKeyDown && (event => onPaneKeyDown(side, event))}>
     {scroll}
     {reader === null ? null : <LineReaderMask top={reader} />}
   </div>;
@@ -151,8 +157,19 @@ export function SplitPanes({ ratio, onRatio, lineReader = false, ...content }: S
     setLive(null);
     if (current.ratio !== ratio) onRatio(current.ratio);
   };
+  // Up or Down with focus in the pane the pointer has left: that pane takes the band back and the key moves it at
+  // once, as it would have had the pane stayed active, rather than scrolling the pane natively (DEC-53).
+  const paneKeyDown = (side: SplitSide, event: KeyboardEvent) => {
+    const pane = side === 'left' ? leftScroll.current : rightScroll.current;
+    if (!lineReader || active.side === side || !pane) return;
+    const direction = readerDirection(event, pane);
+    if (!direction) return;
+    event.preventDefault();
+    setActive({ side, start: { step: direction } });
+  };
   return <SplitLayout {...content} ratio={shown} dragging={live !== null} rootRef={root} dividerRef={divider}
     leftScrollRef={leftScroll} rightScrollRef={rightScroll} leftReader={leftReader} rightReader={rightReader} onActivate={activate}
+    onPaneKeyDown={paneKeyDown}
     onDividerKeyDown={event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const next = keyRatio(keyName(event), ratio);

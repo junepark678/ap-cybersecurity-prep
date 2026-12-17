@@ -5,7 +5,8 @@
 [Line reader](../../app/src/components/LineReader.tsx) · [geometry](../../app/src/components/line-reader.ts) ·
 [switch](../../app/src/shell/reader.ts) · [key dispatcher](../../app/src/shell/keys.ts) ·
 [split panes](../../app/src/components/SplitPanes.tsx) ·
-[browser tests](../../app/e2e/reader.spec.ts) · [split browser tests](../../app/e2e/reader-split.spec.ts)
+[browser tests](../../app/e2e/reader.spec.ts) · [split browser tests](../../app/e2e/reader-split.spec.ts) ·
+[focus and prefix regressions](../../app/e2e/reader-focus.spec.ts)
 
 This follows [DEC-02, DEC-03, DEC-53 and DEC-64](../../specs/ui/decisions.md),
 [ADR 0001 §§12–13](../decisions/0001-exam-app-architecture.md) and
@@ -77,8 +78,18 @@ Below the floor, focus brings a control wholly into the window. The engines
 stop scrolling once any part of a focused element shows, which left
 Annotate half outside an 853 px window, and a pane outside a 640 px window
 once the frame had scrolled sideways. The frame therefore scrolls itself
-on `focusin`, only when it overflows and only as far as needed (DEC-10).
-A band moved by Up or Down is kept in the window the same way.
+on `focusin`, only as far as needed (DEC-10). For keyboard focus
+(`:focus-visible`) it also scrolls every box around the control, pane and
+content band included, far enough to show the whole outward 3 px ring, not
+just the control's border box. A pointer focus moves only the frame, so a
+pane never shifts under a click. Scroll shifts are rounded to whole pixels,
+because WebKit drops the fraction and would leave part of a 2.67 px ring at
+150% outside. When the window shrinks or zooms, a `ResizeObserver` on the
+frame brings the control that has keyboard focus, and its ring, back into
+view. Before this change, shrinking 1280×768 to 640×384 left a focused Next
+277 px outside the window. A band moved by Up or Down is kept in the window
+the same way. `app/e2e/reader-focus.spec.ts` walks every Tab and arrow stop
+at 640×384 and checks each ring against every box that clips it.
 `app/e2e/reader-split.spec.ts` repeats the zoom sizes on a real item set:
 the mask covers the stimulus pane exactly and stays off the header, footer
 and divider. At every size, each Tab stop is in the window, and every stop
@@ -113,7 +124,14 @@ outside a reading pane is clear of the mask.
   handles: a shortcut it runs, the prefix, and the key after the prefix. So
   Escape after the prefix cancels the prefix without also closing Directions
   or the navigator. The directions and timer chords pressed after the prefix
-  are consumed. Holding the prefix or a chord acts once. B2.6 (#87) adds the
+  are consumed. Holding the prefix or a chord acts once. The key after the
+  prefix is consumed as a physical key, by `code`, from its press through
+  every repeat to its release. A held Escape, Enter, Space or Down therefore
+  never closes a panel, presses a button or moves the band. Focus moving to
+  another element (`focusin` or `focusout` anywhere in the document)
+  cancels an armed prefix, as leaving the window does. For example, a click
+  on Directions after the prefix cancels it. Leaving the window also forgets
+  a held second key, since its release may never arrive. B2.6 (#87) adds the
   rest of the shortcut table, the directions and timer fallbacks among them,
   to the same list.
 
@@ -136,6 +154,15 @@ stops drawing the band-level mask while a split question is open.
 - A pane made active by the pointer starts its band on the pointer.
 - A pane made active by focus, or switched on by the shortcut, starts its
   band centred.
+- Up or Down pressed with focus in a pane that the pointer has left takes
+  the band back to that pane. The band starts centred there and the same
+  key moves it one 22 px step at once, so the pane never scrolls natively.
+  The pane's stage handles the key as it bubbles, after every listener
+  inside the pane, and `readerDirection` applies the same field, control
+  and dialog rules as the active pane.
+- Each scroll region has `isolation: isolate`. Anything it pins with a
+  z-index, such as a table's sticky row numbers (DEC-41), therefore stays
+  under the mask and is dimmed outside the band like its row.
 - A scroll region is keyed by what it shows. `identity` moves the reader to
   the new element and keeps the band's place.
 - The split stays mounted across a set, so the band stays in the pane, and
