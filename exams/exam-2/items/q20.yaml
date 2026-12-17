@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-2-q20
+exam: exam-2
+number: 20
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.A
+ek: [5.3.A.3]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Oatspire Radio compares two key lengths for the same symmetric cipher and recording. Each possible key of a given length is equally likely. At a fixed testing rate, how does the larger keyspace affect the average time to guess the key?"
+options:
+  A:
+    - type: paragraph
+      text: "It stays the same because the cipher is unchanged."
+  B:
+    - type: paragraph
+      text: "It falls because more keys can unlock a recording."
+  C:
+    - type: paragraph
+      text: "It stays the same because the file size is fixed."
+  D:
+    - type: paragraph
+      text: "It rises because there are more possible keys."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The cipher stays the same, but the two key lengths give different numbers of possibilities."
+  B: "More candidates do not mean more correct keys for a particular recording."
+  C: "The comparison fixes the testing rate, so file size does not decide the result."
+  D: "A larger set of equally likely possibilities increases the expected search time."
+misconception_tags:
+  - algorithm-fixes-effort
+  - larger-space-more-valid-keys
+  - file-size-fixes-effort
+explanation:
+  - type: paragraph
+    text: "The keyspace counts possible keys. With an equally likely choice from a larger set and the same testing rate, finding the chosen key takes longer on average. The unchanged cipher and recording size do not fix the number of possibilities, and extra possibilities are not extra ways to unlock that recording."
+difficulty: medium
+est_seconds: 56
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: shared-key-search-effort
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: radio-recording-keyspace
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

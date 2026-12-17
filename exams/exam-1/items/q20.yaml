@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-1-q20
+exam: exam-1
+number: 20
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.A
+ek: [5.2.A.2]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Needlethorn Labs sends test results to a dashboard. An observer could intercept the transmission. Staff also share the dashboard, but trainees should see just their assigned results. Which pair of safeguards best addresses both exposures?"
+options:
+  A:
+    - type: paragraph
+      text: "Encrypt the connection and limit edits by assignment."
+  B:
+    - type: paragraph
+      text: "Limit dashboard views and lock the server cabinet."
+  C:
+    - type: paragraph
+      text: "Encrypt stored results and restrict who may edit them."
+  D:
+    - type: paragraph
+      text: "Encrypt the connection and limit views by assignment."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "It covers interception and uses the assignment list, but restricting edits leaves viewing unrestricted."
+option_evidence:
+  A: "Connection encryption protects the transfer, but limiting edits leaves the other results visible."
+  B: "Limiting views protects the dashboard, but a locked cabinet leaves the transmission exposed."
+  C: "Storage and edit controls leave the transmission and unauthorized viewing unaddressed."
+  D: "Encryption protects data in transit and view permissions restrict data in use."
+misconception_tags:
+  - stored-encryption-covers-display
+  - cabinet-protects-transit
+  - edit-limit-hides-results
+explanation:
+  - type: paragraph
+    text: "An observer who intercepts an encrypted transmission cannot read the results without the key. Once the dashboard displays them, view permissions determine which records trainees see. Encrypting stored files or locking a cabinet protects storage. Restricting edits still lets a trainee read another assignment."
+difficulty: medium
+est_seconds: 66
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: lifecycle-protection-pair
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: lab-result-transfer
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

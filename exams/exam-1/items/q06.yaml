@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-1-q06
+exam: exam-1
+number: 6
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.4]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        OpenSSL recovery worksheet
+        Tool            openssl enc
+        Cipher          AES-128-CBC
+        Encrypted file  seal.bin
+        Recovered file  folios.pdf
+        Operation flag  ___
+stem:
+  - type: paragraph
+    text: "Barrowmere Archives has the original password. Which flag should the technician record for the operation that restores the readable document?"
+options:
+  A:
+    - type: paragraph
+      text: "Enter -e in the blank field."
+  B:
+    - type: paragraph
+      text: "Enter -out in the blank field."
+  C:
+    - type: paragraph
+      text: "Enter -in in the blank field."
+  D:
+    - type: paragraph
+      text: "Enter -d in the blank field."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The -e option encrypts the input again."
+  B: "The -out option names the destination without choosing how to transform the data."
+  C: "The -in option identifies the source without selecting the recovery operation."
+  D: "The input is encrypted, so the required operation is -d."
+misconception_tags:
+  - encrypt-again
+  - output-as-operation
+  - input-as-operation
+explanation:
+  - type: paragraph
+    text: "Recovering the document calls for decryption, selected by -d. Using -e would encrypt the input again. The -in and -out options tell the program where to read and write. Neither selects the operation."
+difficulty: medium
+est_seconds: 57
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: select-file-decryption-operation
+  evidence_kind: command-output
+  direction: remedy
+scenario: archive-copy-recovery
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

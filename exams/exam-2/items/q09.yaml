@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-2-q09
+exam: exam-2
+number: 9
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.B
+ek: [5.1.B.5, 5.1.B.6]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Bulletin activity and browser reports"
+      rows:
+        - n: 1
+          text: "May 14 11:02:07 oat-cast board[52]: user=koren saved comment 38 in bulletin 17"
+        - n: 2
+          text: "May 14 11:02:18 oat-cast board[52]: user=koren previewed comment 39 in bulletin 17"
+        - n: 3
+          text: "May 14 11:05:33 oat-cast board[52]: user=jbenet opened bulletin from menu"
+        - n: 4
+          text: "May 14 11:05:34 oat-cast board[52]: sent saved version of bulletin 17 to user=jbenet"
+        - n: 5
+          text: "May 14 11:05:35 oat-cast browser: user=jbenet reported unexpected JavaScript execution in bulletin"
+stem:
+  - type: paragraph
+    text: "An investigation links the unexpected script to one of the comments. Previews are private and expire when closed. The menu sends no comment text. Which sequence explains how the script ran?"
+options:
+  A:
+    - type: paragraph
+      text: "The preview of comment 39 supplied code to the next reader’s browser."
+  B:
+    - type: paragraph
+      text: "The menu request carried the script back to the site for reflection."
+  C:
+    - type: paragraph
+      text: "The server ran comment 38 when saving it and sent a finished result."
+  D:
+    - type: paragraph
+      text: "The page included saved comment 38, which ran as code in the browser."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Comment 39 stayed in a private preview and never appears in the delivered bulletin."
+  B: "The reader used a menu request that carried no comment text."
+  C: "Saving records content. The later browser report concerns script execution on the page."
+  D: "The site saved comment 38 and included it in the page sent to a different reader."
+misconception_tags:
+  - preview-as-publication
+  - reflected-request-without-text
+  - server-as-script-host
+explanation:
+  - type: paragraph
+    text: "The site delivered the saved version of bulletin 17 to jbenet. That version included comment 38. Comment 39 stayed in a private preview. In stored cross-site scripting, the visitor’s browser runs the embedded script when it displays the page. The menu request supplied no script to reflect, and server-side processing alone would not explain the browser report."
+difficulty: hard
+est_seconds: 98
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: persistent-script-effect
+  evidence_kind: log-line
+  direction: forward
+scenario: broadcast-comment-history
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
