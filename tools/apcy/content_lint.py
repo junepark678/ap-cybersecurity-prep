@@ -17,9 +17,12 @@ import ipaddress
 import re
 import sys
 import unicodedata
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 from apcy.content_artifacts import (
     DNS_NAME,
@@ -35,6 +38,7 @@ from apcy.content_artifacts import (
 from apcy.content_text import (
     CODE,
     LOG,
+    ContentFile,
     Segment,
     all_strings,
     block_segments,
@@ -49,6 +53,7 @@ from apcy.content_text import (
     visible_length,
 )
 from apcy.schemas import schema_errors
+from apcy.study import guide_artifacts, guide_files
 from apcy.yamlio import LoadError, load_yaml
 
 REGISTRY = "registry/scenarios.yaml"
@@ -391,6 +396,19 @@ LEAK_NAMES = {
 }
 
 
+def scenario_content(root: Path, errors: list[str]) -> Iterator[tuple[ContentFile, list[Segment]]]:
+    for item, data in load_content(content_files(root), root, errors):
+        yield item, content_segments(item.kind, data)
+    guides = root / "study/guides"
+    for path in guide_files(guides):
+        try:
+            segments = list(guide_artifacts(path))
+        except (OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
+            errors.append(f"{posix(path, root)}: {exc}")
+            continue
+        yield ContentFile("study", guides, "guide", path), segments
+
+
 def check_registry(root: Path | None = None) -> int:
     root = root or Path(".")
     errors: list[str] = []
@@ -413,24 +431,30 @@ def check_registry(root: Path | None = None) -> int:
                         f"organization is on the real-org denylist ({hit})"
                     )
     leaks = leak_patterns(registry)
-    files = content_files(root)
-    for item, data in load_content(files, root, errors):
+    for item, segments in scenario_content(root, errors):
         relative = posix(item.path, root)
         if item.namespace not in registry.values:
             errors.append(f"{relative}: no namespace {item.namespace} in {REGISTRY}")
             continue
-        for segment in content_segments(item.kind, data):
-            for artifact in harvest(segment.text, segment.ctx, lexicon, segment.file_field):
+        for segment in segments:
+            for artifact in harvest(
+                segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
+            ):
                 errors.extend(
                     ownership_errors(registry, item.namespace, artifact, relative, segment)
                 )
             text = scan_text(segment.text)
             for leak in leaks:
-                if leak.namespace == item.namespace or (
-                    leak.code_only and segment.ctx not in (CODE, LOG)
-                ):
+                if leak.namespace == item.namespace:
                     continue
-                for match in leak.pattern.finditer(text):
+                regions = ((0, len(text)),)
+                if leak.code_only and segment.ctx not in (CODE, LOG):
+                    regions = segment.inline_code
+                for match in (
+                    hit
+                    for left, right in regions
+                    for hit in leak.pattern.finditer(text[left:right])
+                ):
                     errors.append(
                         where(
                             relative,
@@ -542,10 +566,12 @@ def safety(root: Path | None = None) -> int:
         denied = load_denylist(root)
     except ConfigError as exc:
         return report([str(exc)])
-    for item, data in load_content(content_files(root), root, errors):
+    for item, segments in scenario_content(root, errors):
         relative = posix(item.path, root)
-        for segment in content_segments(item.kind, data):
-            for artifact in harvest(segment.text, segment.ctx, lexicon, segment.file_field):
+        for segment in segments:
+            for artifact in harvest(
+                segment.text, segment.ctx, lexicon, segment.file_field, segment.inline_code
+            ):
                 errors.extend(safety_errors(artifact, relative, segment))
             for name in denied.findall(scan_text(segment.text)):
                 errors.append(

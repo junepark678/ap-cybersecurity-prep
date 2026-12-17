@@ -38,6 +38,7 @@ class Segment:
     ctx: str = PROSE  # prose, code (code blocks), log (log rows) or header (message headers)
     visible: bool = True  # False for text that is read aloud but not drawn (figure alt text)
     file_field: bool = False  # a table cell under a column that lists files
+    inline_code: tuple[tuple[int, int], ...] = ()  # offsets in normalized text
 
 
 @dataclass(frozen=True)
