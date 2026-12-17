@@ -4,7 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const forbiddenName = /(?:\.py|\.pyc|\.pyo|\.pyd|\.pyw|\.pyz|\.whl|\.egg|\.dist-info|\.egg-info)$/i;
-const forbiddenExact = /^(?:__pycache__|site-packages|dist-packages|pyvenv\.cfg|pyproject\.toml|uv\.lock|requirements[^/]*\.txt|pythonw?|libpython[^/]*|pip[^/]*)$/i;
+const forbiddenExact = /^(?:__pycache__|site-packages|dist-packages|pyvenv\.cfg|pyproject\.toml|uv\.lock|requirements[^/]*\.txt)$/i;
+const forbiddenPrefix = /^(?:python|libpython|pip)/i;
 const pythonShebang = /^#![^\r\n]*\bpython(?:\d+(?:\.\d+)*)?(?:w)?(?:\s|$)/i;
 const metadataPatterns = [
   /(?:^|[\s"'])python(?:\d+(?:\.\d+)*)?(?:-?\s*(?:>=|==|<=|~=|!=|>|<)\s*[\w.*+!-]+)?(?:\s*(?:[,;\]\}"']|$))/im,
@@ -37,7 +38,7 @@ async function scan(root) {
     names.sort();
     for (const name of names) {
       const rel = relative ? `${relative}/${name}` : name;
-      if (forbiddenName.test(name) || forbiddenExact.test(name)) violations.push(`${rel}: forbidden path`);
+      if (forbiddenName.test(name) || forbiddenExact.test(name) || forbiddenPrefix.test(name)) violations.push(`${rel}: forbidden path`);
       const full = path.join(dir, name);
       let info;
       try {
