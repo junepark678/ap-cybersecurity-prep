@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-labelledby="t d">
+  <title id="t">The six attack phases used in Unit 2</title>
+  <desc id="d">Six numbered boxes left to right: 1 reconnaissance, 2 initial access, 3 persistence, 4 lateral movement, 5 taking action, 6 evading detection. A dashed arc over the row shows that an attack may skip phases.</desc>
+  <rect width="960" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <path d="M 245 90 C 330 40, 470 40, 555 90" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <text x="400" y="30" font-size="14" fill="#9b2c2c">an attack may skip phases</text>
+    <g font-size="15" fill="#1a202c">
+      <rect x="20" y="95" width="130" height="80" rx="10" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="85" y="125" font-weight="bold">1</text>
+      <text x="85" y="150">Reconnaissance</text>
+      <rect x="175" y="95" width="130" height="80" rx="10" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="240" y="125" font-weight="bold">2</text>
+      <text x="240" y="150">Initial access</text>
+      <rect x="330" y="95" width="130" height="80" rx="10" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="395" y="125" font-weight="bold">3</text>
+      <text x="395" y="150">Persistence</text>
+      <rect x="485" y="95" width="130" height="80" rx="10" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="550" y="125" font-weight="bold">4</text>
+      <text x="550" y="150" font-size="14">Lateral movement</text>
+      <rect x="640" y="95" width="130" height="80" rx="10" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="705" y="125" font-weight="bold">5</text>
+      <text x="705" y="150">Taking action</text>
+      <rect x="795" y="95" width="145" height="80" rx="10" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="867" y="125" font-weight="bold">6</text>
+      <text x="867" y="150">Evading detection</text>
+    </g>
+    <g stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)">
+      <line x1="150" y1="135" x2="173" y2="135"/>
+      <line x1="305" y1="135" x2="328" y2="135"/>
+      <line x1="460" y1="135" x2="483" y2="135"/>
+      <line x1="615" y1="135" x2="638" y2="135"/>
+      <line x1="770" y1="135" x2="793" y2="135"/>
+    </g>
+    <g font-size="12.5" fill="#4a5568">
+      <text x="85" y="200">learn about</text>
+      <text x="85" y="216">the target</text>
+      <text x="240" y="200">first foothold</text>
+      <text x="240" y="216">on a machine</text>
+      <text x="395" y="200">stay in without</text>
+      <text x="395" y="216">breaking in again</text>
+      <text x="550" y="200">pivot to accounts with</text>
+      <text x="550" y="216">wider permissions</text>
+      <text x="705" y="200">take, disrupt</text>
+      <text x="705" y="216">or destroy</text>
+      <text x="867" y="200">erase the traces</text>
+      <text x="867" y="216">left behind</text>
+    </g>
+  </g>
+</svg>

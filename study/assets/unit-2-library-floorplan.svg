@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" role="img" aria-labelledby="t d">
+  <title id="t">Pinecross Library: one placement of detective controls</title>
+  <desc id="d">A floor plan of a fictional one-storey library. The front entrance on the south side opens into a lobby with the circulation desk. A large public reading room fills the middle. Along the north wall are a staff workroom behind door D2, a server closet behind door D3, a local-history archive behind door D5 and a rear loading door D4. Cameras cover the front entrance, the rear door and the server closet door. Motion sensors sit inside the server closet and the archive, not in the reading room. A stationary guard post is in the lobby and a patrol route circles the outside of the building.</desc>
+  <rect width="920" height="600" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <!-- exterior patrol route -->
+    <rect x="30" y="30" width="660" height="520" rx="24" fill="none" stroke="#805ad5" stroke-width="2.5" stroke-dasharray="10 7"/>
+    <text x="360" y="22" font-size="13" fill="#805ad5" text-anchor="middle">patrol route (perimeter and parking area)</text>
+    <!-- building shell -->
+    <rect x="70" y="70" width="580" height="440" fill="#fafafa" stroke="#1a202c" stroke-width="4"/>
+    <!-- north rooms -->
+    <g stroke="#1a202c" stroke-width="2.5" fill="#f1f5f9">
+      <rect x="70" y="70" width="190" height="130"/>
+      <rect x="260" y="70" width="110" height="130"/>
+      <rect x="370" y="70" width="150" height="130"/>
+      <rect x="520" y="70" width="130" height="130"/>
+    </g>
+    <!-- lobby -->
+    <rect x="250" y="410" width="220" height="100" fill="#f1f5f9" stroke="#1a202c" stroke-width="2.5"/>
+    <!-- door gaps -->
+    <g stroke="#ffffff" stroke-width="6">
+      <line x1="140" y1="200" x2="180" y2="200"/>
+      <line x1="295" y1="200" x2="330" y2="200"/>
+      <line x1="430" y1="200" x2="465" y2="200"/>
+      <line x1="560" y1="70" x2="605" y2="70"/>
+      <line x1="335" y1="510" x2="385" y2="510"/>
+      <line x1="335" y1="410" x2="385" y2="410"/>
+    </g>
+    <g font-size="14" fill="#1a202c" text-anchor="middle">
+      <text x="165" y="125">Staff workroom</text>
+      <text x="315" y="120">Server</text>
+      <text x="315" y="137">closet</text>
+      <text x="445" y="120">Local-history</text>
+      <text x="445" y="137">archive</text>
+      <text x="585" y="125">Loading area</text>
+      <text x="360" y="300" font-size="16">Public reading room</text>
+      <text x="360" y="320" font-size="12.5" fill="#4a5568">(busy all day)</text>
+      <text x="360" y="445">Lobby</text>
+      <text x="360" y="463" font-size="12.5" fill="#4a5568">circulation desk, desk-01</text>
+      <text x="360" y="540" font-size="13">Front entrance</text>
+    </g>
+    <g font-size="12" fill="#2d3748" text-anchor="middle" font-weight="bold">
+      <text x="160" y="218">D2</text>
+      <text x="312" y="218">D3</text>
+      <text x="447" y="218">D5</text>
+      <text x="582" y="62">D4</text>
+      <text x="300" y="530">D1</text>
+    </g>
+    <!-- cameras -->
+    <g fill="#c53030" stroke="#ffffff" stroke-width="1.5">
+      <circle cx="290" cy="425" r="11"/>
+      <circle cx="625" cy="90" r="11"/>
+      <circle cx="350" cy="225" r="11"/>
+    </g>
+    <g font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">
+      <text x="290" y="429">C</text>
+      <text x="625" y="94">C</text>
+      <text x="350" y="229">C</text>
+    </g>
+    <!-- motion sensors -->
+    <g fill="#2b6cb0">
+      <path d="M 300 160 l 12 -20 l 12 20 z"/>
+      <path d="M 470 175 l 12 -20 l 12 20 z"/>
+    </g>
+    <!-- stationary guard -->
+    <rect x="420" y="425" width="22" height="22" fill="#2f855a"/>
+    <text x="431" y="441" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">G</text>
+    <!-- legend -->
+    <g font-size="13.5" fill="#1a202c">
+      <text x="715" y="90" font-weight="bold">Key</text>
+      <circle cx="727" cy="122" r="10" fill="#c53030"/>
+      <text x="727" y="126" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
+      <text x="746" y="127">camera</text>
+      <path d="M 717 170 l 10 -17 l 10 17 z" fill="#2b6cb0"/>
+      <text x="746" y="167">motion sensor</text>
+      <rect x="717" y="190" width="20" height="20" fill="#2f855a"/>
+      <text x="727" y="205" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">G</text>
+      <text x="746" y="205">stationary guard</text>
+      <line x1="715" y1="240" x2="740" y2="240" stroke="#805ad5" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <text x="746" y="245">patrol route</text>
+      <text x="715" y="285" font-weight="bold">Doors</text>
+      <text x="715" y="308">D1 front entrance</text>
+      <text x="715" y="328">D2 staff workroom</text>
+      <text x="715" y="348">D3 server closet</text>
+      <text x="715" y="368">D4 rear loading door</text>
+      <text x="715" y="388">D5 archive</text>
+      <text x="715" y="420" font-size="12" fill="#4a5568">D2, D3 and D5 have</text>
+      <text x="715" y="436" font-size="12" fill="#4a5568">badge locks with</text>
+      <text x="715" y="452" font-size="12" fill="#4a5568">door-open sensors.</text>
+    </g>
+  </g>
+</svg>
