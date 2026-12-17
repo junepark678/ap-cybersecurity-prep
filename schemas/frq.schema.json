@@ -45,6 +45,47 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "part_verification": {
+      "description": "kind none: judgment only. kind computed: a script in `apcy frq check` recomputes one criterion of the part from a source; the arguments depend on the hook (see docs/contracts.md).",
+      "type": "object",
+      "required": ["kind", "hook"],
+      "properties": {
+        "kind": { "enum": ["none", "computed"] },
+        "hook": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$" },
+        "criterion": { "$ref": "common.schema.json#/$defs/kebab" },
+        "source": { "$ref": "common.schema.json#/$defs/source_id" },
+        "packet": { "$ref": "common.schema.json#/$defs/text" },
+        "file": { "$ref": "common.schema.json#/$defs/text" },
+        "command": { "$ref": "common.schema.json#/$defs/text" },
+        "expect": { "$ref": "common.schema.json#/$defs/text" }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "none" } } },
+          "then": {
+            "properties": { "hook": { "const": "none" } },
+            "not": {
+              "anyOf": [
+                { "required": ["criterion"] },
+                { "required": ["source"] },
+                { "required": ["packet"] },
+                { "required": ["file"] },
+                { "required": ["command"] },
+                { "required": ["expect"] }
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "computed" } } },
+          "then": {
+            "properties": { "hook": { "not": { "const": "none" } } },
+            "required": ["criterion", "source", "expect"]
+          }
+        }
+      ]
+    },
     "earn_rule": {
       "type": "object",
       "required": ["id", "text", "points"],
@@ -96,7 +137,7 @@
         "no_earn_examples": { "type": "array", "items": { "$ref": "blocks.schema.json#/$defs/inline" } },
         "notes": { "type": ["string", "null"] },
         "fingerprint": { "$ref": "common.schema.json#/$defs/fingerprint" },
-        "verification": { "$ref": "common.schema.json#/$defs/verification" }
+        "verification": { "$ref": "#/$defs/part_verification" }
       },
       "additionalProperties": false
     }

@@ -1,0 +1,506 @@
+from __future__ import annotations
+
+import copy
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+from apcy.frq import FRQ_HOOKS, check_file, frq_problems
+from apcy.yamlio import load_yaml
+
+FIXTURE = Path("exams/fixtures/fx-full/frq.yaml")
+ALL_FIXTURES = sorted(Path("exams/fixtures").glob("*/frq.yaml"))
+
+RULE_COLUMNS = ["rule", "action", "direction", "protocol", "port", "source"]
+LISTING = "-rw-r--r-- 1 user group 12 Jan 1 00:00 fixture.conf"
+
+
+@pytest.fixture
+def frq() -> dict[str, Any]:
+    return copy.deepcopy(load_yaml(FIXTURE))
+
+
+def messages(frq: dict[str, Any], *, partial: bool = False) -> list[str]:
+    problems, _ = frq_problems(frq, partial=partial)
+    return [f"{field}: {message}" for field, message in problems]
+
+
+def add_rule_table(frq: dict[str, Any], rows: list[list[str]]) -> None:
+    frq["sources"].append(
+        {
+            "id": "S7",
+            "title": "Placeholder firewall rules",
+            "kind": "table",
+            "blocks": [{"type": "table", "columns": RULE_COLUMNS, "rows": rows}],
+        }
+    )
+
+
+def add_listing(frq: dict[str, Any], text: str = LISTING) -> None:
+    frq["sources"].append(
+        {
+            "id": "S7",
+            "title": "Placeholder permission listing",
+            "kind": "mixed",
+            "blocks": [{"type": "code", "variant": "terminal", "text": text}],
+        }
+    )
+
+
+def verify(frq: dict[str, Any], **fields: Any) -> None:
+    frq["parts"][0]["verification"] = {"kind": "computed", "criterion": "a-r1", **fields}
+
+
+def test_fx_full_frq_passes() -> None:
+    assert messages(load_yaml(FIXTURE)) == []
+
+
+def test_check_reports_criterion_counts() -> None:
+    errors, script_verified, judgment_only = check_file(FIXTURE)
+    assert errors == []
+    assert (script_verified, judgment_only) == (0, 14)
+
+
+@pytest.mark.parametrize("path", ALL_FIXTURES, ids=lambda p: p.parent.name)
+def test_every_fixture_frq_passes_check_file(path: Path) -> None:
+    assert check_file(path)[0] == []
+
+
+def test_partial_fixtures_are_exempt_only_at_their_fixture_path(tmp_path: Path) -> None:
+    for name in ("fx-mini", "fx-verify"):
+        copy_path = tmp_path / "exams" / name / "frq.yaml"
+        copy_path.parent.mkdir(parents=True)
+        shutil.copy(Path("exams/fixtures") / name / "frq.yaml", copy_path)
+        errors = check_file(copy_path)[0]
+        assert any("criteria total 4; expected 14" in error for error in errors), name
+        assert any("categories 2 or 3" in error for error in errors), name
+        assert any("part letters must be exactly A-E" in error for error in errors), name
+
+
+def test_partial_fixture_still_gets_the_other_checks() -> None:
+    mini = copy.deepcopy(load_yaml(Path("exams/fixtures/fx-mini/frq.yaml")))
+    mini["parts"][0]["no_earn_rules"].clear()
+    mini["parts"][0]["no_earn_examples"].clear()
+    assert any("no-earn" in error for error in messages(mini, partial=True))
+
+
+def test_seeded_total_of_13_names_parts(frq: dict[str, Any]) -> None:
+    frq["parts"][-1]["earn_rules"][-1]["points"] = 0
+    assert any(e.startswith("parts: criteria total 13") for e in messages(frq))
+
+
+def test_earn_rule_worth_two_names_part_and_field(frq: dict[str, Any]) -> None:
+    frq["parts"][1]["earn_rules"][0]["points"] = 2
+    assert any("parts[1]" in e and "earn_rules[0].points" in e for e in messages(frq))
+
+
+def test_missing_part_letter_is_reported(frq: dict[str, Any]) -> None:
+    frq["parts"] = [part for part in frq["parts"] if part["part"] != "D"]
+    assert any("part letters must be exactly A-E" in e for e in messages(frq))
+
+
+def test_nonexistent_evidence_row_is_reported(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["evidence_rows"][0]["row"] = 99
+    assert any("parts[0] (A).evidence_rows[0]" in e and "row 99" in e for e in messages(frq))
+
+
+def test_backwards_timestamp_is_reported(frq: dict[str, Any]) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][2]["text"] = (
+        "2026-01-01T00:00:30Z host-b fixture-daemon[2]: placeholder entry"
+    )
+    assert any("timestamp decreases" in e and "rows[2]" in e for e in messages(frq))
+
+
+def test_mixed_timestamp_zones_are_reported_not_a_crash(frq: dict[str, Any]) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][1]["text"] = (
+        "2026-01-01T00:02:00 host-b fixture-daemon[2]: placeholder entry"
+    )
+    assert any("zone differs" in e and "rows[1]" in e for e in messages(frq))
+
+
+@pytest.mark.parametrize("suffix", [" port=70000", " dport 70000", " DPT=70000", " port=0"])
+def test_invalid_port_is_reported(frq: dict[str, Any], suffix: str) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][0]["text"] += suffix
+    assert any("is outside 1-65535" in e and "rows[0]" in e for e in messages(frq))
+
+
+def test_valid_port_and_clock_time_are_not_reported(frq: dict[str, Any]) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][0]["text"] += " port=443 at 10:15:03"
+    assert messages(frq) == []
+
+
+@pytest.mark.parametrize("address", ["999.0.0.1", "10.0.0.256", "2001:db8::1::2"])
+def test_invalid_address_is_reported(frq: dict[str, Any], address: str) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][0]["text"] += f" {address}"
+    assert any("invalid address" in e and address in e for e in messages(frq))
+
+
+def test_valid_ipv6_address_is_accepted(frq: dict[str, Any]) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][0]["text"] += " 2001:db8::1"
+    assert messages(frq) == []
+
+
+def test_row_outside_every_log_family_is_reported(frq: dict[str, Any]) -> None:
+    frq["sources"][0]["blocks"][0]["rows"][0]["text"] = "2026-01-01T00:01:00Z nothing recognisable"
+    assert any("log-family pattern" in e and "rows[0]" in e for e in messages(frq))
+
+
+def test_category_one_skill_is_reported(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["skill"] = "1.A"
+    assert any("parts[0] (A).skill" in e for e in messages(frq))
+
+
+def test_category_one_in_assessed_skills_is_reported(frq: dict[str, Any]) -> None:
+    frq["assessed_skills"].append("1.A")
+    assert any(e.startswith("assessed_skills[") and "1.A" in e for e in messages(frq))
+
+
+def test_verb_outside_allowed_set_is_reported(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["verb"] = "Propose"
+    assert any("parts[0] (A).verb" in e for e in messages(frq))
+
+
+def test_missing_no_earn_rule_and_example_is_reported(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["no_earn_rules"].clear()
+    frq["parts"][0]["no_earn_examples"].clear()
+    assert any("parts[0] (A).no_earn_rules" in e and "at least two" in e for e in messages(frq))
+
+
+def test_missing_model_response_is_reported(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["model_response"] = []
+    assert any("parts[0] (A).model_response" in e for e in messages(frq))
+
+
+def test_response_citing_row_12_of_a_six_row_source_fails(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["model_response"][0]["text"] = "The event is in row 12 of S1."
+    assert any("model_response" in e and "row 12" in e and "S1" in e for e in messages(frq))
+
+
+def test_response_citing_an_existing_row_passes(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["model_response"][0]["text"] = "The event is in row 6 of S1."
+    assert messages(frq) == []
+
+
+def test_every_row_of_a_list_is_checked(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["model_response"][0]["text"] = "See rows 2, 3 and 11 of S1."
+    found = messages(frq)
+    assert any("row 11" in e for e in found)
+    assert not any("row 2 " in e or "row 3 " in e for e in found)
+
+
+def test_example_and_note_citations_are_checked(frq: dict[str, Any]) -> None:
+    frq["parts"][0]["earn_examples"] = ["The event appears in row 12 of S1.", "Another example."]
+    frq["parts"][0]["notes"] = "Scorers may accept row 13 of S1."
+    found = messages(frq)
+    assert any("earn_examples" in e and "row 12" in e for e in found)
+    assert any(".notes" in e and "row 13" in e for e in found)
+
+
+# --- firewall verification -------------------------------------------------------------------
+
+
+def test_firewall_verdict_that_matches_the_table_is_script_verified(frq: dict[str, Any]) -> None:
+    add_rule_table(frq, [["1", "Allow", "Inbound", "TCP", "443", "10.0.0.1"]])
+    verify(
+        frq,
+        hook="frq.firewall-verdict",
+        source="S7",
+        packet="Inbound TCP port 443 from 10.0.0.1",
+        expect="allow",
+    )
+    problems, verified = frq_problems(frq)
+    assert problems == []
+    assert verified == 1
+
+
+def test_firewall_verdict_that_contradicts_the_table_fails(frq: dict[str, Any]) -> None:
+    add_rule_table(frq, [["1", "Allow", "Inbound", "TCP", "443", "10.0.0.1"]])
+    verify(
+        frq,
+        hook="frq.firewall-verdict",
+        source="S7",
+        packet="Inbound TCP port 443 from 10.0.0.1",
+        expect="deny",
+    )
+    problems, verified = frq_problems(frq)
+    assert verified == 0
+    assert any(
+        field == "parts[0] (A).verification" and "table gives allow (rule 1)" in message
+        for field, message in problems
+    )
+
+
+def test_firewall_implicit_deny_is_the_verdict_for_an_unmatched_packet(frq: dict[str, Any]) -> None:
+    add_rule_table(frq, [["1", "Allow", "Inbound", "TCP", "443", "10.0.0.1"]])
+    verify(
+        frq,
+        hook="frq.firewall-verdict",
+        source="S7",
+        packet="Inbound TCP port 22 from 10.0.0.1",
+        expect="allow",
+    )
+    assert any("implicit final decision" in e for e in messages(frq))
+
+
+def test_unreadable_firewall_rule_table_is_reported(frq: dict[str, Any]) -> None:
+    add_rule_table(frq, [["1", "Permit", "Inbound", "TCP", "443", "10.0.0.1"]])
+    assert any("sources[6]" in e and "firewall rule table" in e for e in messages(frq))
+
+
+def test_firewall_verification_needs_a_rule_table_and_a_readable_packet(
+    frq: dict[str, Any],
+) -> None:
+    verify(frq, hook="frq.firewall-verdict", source="S2", packet="x", expect="allow")
+    assert any("no firewall rule table" in e for e in messages(frq))
+    add_rule_table(frq, [["1", "Allow", "Inbound", "TCP", "443", "10.0.0.1"]])
+    verify(frq, hook="frq.firewall-verdict", source="S7", packet="some packet", expect="allow")
+    assert any("cannot recompute the firewall verdict" in e for e in messages(frq))
+    verify(
+        frq,
+        hook="frq.firewall-verdict",
+        source="S7",
+        packet="Inbound TCP port 443 from 10.0.0.1",
+        expect="maybe",
+    )
+    assert any("expect must be" in e for e in messages(frq))
+
+
+# --- permission verification and Write commands ------------------------------------------------
+
+
+def test_chmod_result_that_matches_the_listing_is_script_verified(frq: dict[str, Any]) -> None:
+    add_listing(frq)
+    verify(
+        frq,
+        hook="frq.chmod-result",
+        source="S7",
+        file="fixture.conf",
+        command="chmod 600 fixture.conf",
+        expect="rw-------",
+    )
+    problems, verified = frq_problems(frq)
+    assert (problems, verified) == ([], 1)
+
+
+def test_chmod_that_does_not_give_the_stated_result_fails(frq: dict[str, Any]) -> None:
+    add_listing(frq)
+    verify(
+        frq,
+        hook="frq.chmod-result",
+        source="S7",
+        file="fixture.conf",
+        command="chmod 600 fixture.conf",
+        expect="rw-r--r--",
+    )
+    problems, verified = frq_problems(frq)
+    assert verified == 0
+    assert any(
+        field == "parts[0] (A).verification" and "gives rw-------" in message
+        for field, message in problems
+    )
+
+
+def test_symbolic_chmod_is_computed_by_the_helper(frq: dict[str, Any]) -> None:
+    add_listing(frq)
+    verify(
+        frq,
+        hook="frq.chmod-result",
+        source="S7",
+        file="fixture.conf",
+        command="chmod -R g+w,o-r fixture.conf",
+        expect="rw-rw----",
+    )
+    assert messages(frq) == []
+
+
+def test_chmod_verification_must_name_a_listed_file_and_command(frq: dict[str, Any]) -> None:
+    add_listing(frq)
+    verify(
+        frq,
+        hook="frq.chmod-result",
+        source="S7",
+        file="other.conf",
+        command="chmod 600 other.conf",
+        expect="rw-------",
+    )
+    assert any("exactly once" in e for e in messages(frq))
+    verify(
+        frq,
+        hook="frq.chmod-result",
+        source="S7",
+        file="fixture.conf",
+        command="chmod 600 other.conf",
+        expect="rw-------",
+    )
+    assert any("does not name file" in e for e in messages(frq))
+    verify(
+        frq,
+        hook="frq.chmod-result",
+        source="S7",
+        file="fixture.conf",
+        command="chmod fixture.conf",
+        expect="rw-------",
+    )
+    assert any("cannot recompute the chmod result" in e for e in messages(frq))
+
+
+def test_permission_source_line_that_does_not_parse_is_reported(frq: dict[str, Any]) -> None:
+    add_listing(frq, "not-a-mode fixture.conf")
+    assert any("permission listing does not parse" in e for e in messages(frq))
+
+
+def test_blank_lines_in_a_permission_source_are_ignored(frq: dict[str, Any]) -> None:
+    add_listing(frq, f"\n{LISTING}\n\n")
+    assert messages(frq) == []
+
+
+def test_write_part_without_a_chmod_command_is_reported(frq: dict[str, Any]) -> None:
+    frq["parts"][-1]["model_response"][0]["text"] = "Make the file private."
+    assert any("parts[5] (E).model_response" in e and "chmod command" in e for e in messages(frq))
+
+
+@pytest.mark.parametrize("mode", ["invalid", "999", "u+q"])
+def test_write_command_mode_is_parsed_by_helper(frq: dict[str, Any], mode: str) -> None:
+    frq["parts"][-1]["model_response"][0]["text"] = f"Run `chmod {mode} fixture.conf`."
+    assert any("chmod command does not parse" in e for e in messages(frq))
+
+
+@pytest.mark.parametrize(
+    "command",
+    ["chmod -R 755 fixture.dir", "chmod -- -w fixture.conf", "chmod u=rw,g=r,o= fixture.conf"],
+)
+def test_write_command_with_flags_or_symbolic_mode_is_accepted(
+    frq: dict[str, Any], command: str
+) -> None:
+    frq["parts"][-1]["model_response"][0]["text"] = f"Run `{command}`."
+    assert messages(frq) == []
+
+
+def test_every_chmod_command_in_a_write_response_is_parsed(frq: dict[str, Any]) -> None:
+    frq["parts"][-1]["model_response"][0]["text"] = "Run `chmod 640 a.conf`, then `chmod zz b`."
+    assert any("chmod command does not parse" in e for e in messages(frq))
+
+
+# --- invented verification hooks ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "hook",
+    [
+        "firewall.packet-allowed",  # an item hook: the item runner never reads FRQ parts
+        "permissions.chmod-result",
+        "frq.invented-hook",
+        "totally-made-up",
+    ],
+)
+def test_computed_part_with_an_unsupported_hook_fails_and_is_not_counted(
+    frq: dict[str, Any], hook: str
+) -> None:
+    verify(frq, hook=hook, source="S1", expect="allow")
+    problems, verified = frq_problems(frq)
+    assert verified == 0
+    assert any(
+        field == "parts[0] (A).verification.hook" and "not an FRQ verification hook" in message
+        for field, message in problems
+    )
+
+
+def test_unsupported_hook_is_rejected_by_check_file_and_not_reported_as_passing(
+    tmp_path: Path,
+) -> None:
+    record = copy.deepcopy(load_yaml(FIXTURE))
+    verify(record, hook="made.up-hook", source="S1", expect="x")
+    path = tmp_path / "exams" / "exam-1" / "frq.yaml"
+    path.parent.mkdir(parents=True)
+    path.write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
+    errors, verified, _ = check_file(path)
+    assert verified == 0
+    assert any("parts[0] (A).verification.hook" in error for error in errors)
+
+
+def test_computed_part_must_name_a_criterion_and_source_of_the_record(frq: dict[str, Any]) -> None:
+    add_listing(frq)
+    verify(frq, hook="frq.chmod-result", source="S7", file="fixture.conf", expect="rw-------")
+    frq["parts"][0]["verification"]["criterion"] = "no-such-rule"
+    frq["parts"][0]["verification"]["command"] = "chmod 600 fixture.conf"
+    assert any("verification.criterion" in e and "no-such-rule" in e for e in messages(frq))
+    frq["parts"][0]["verification"]["criterion"] = "a-r1"
+    frq["parts"][0]["verification"]["source"] = "S9"
+    assert any("verification.source" in e and "S9" in e for e in messages(frq))
+
+
+def test_same_criterion_verified_twice_counts_once(frq: dict[str, Any]) -> None:
+    add_listing(frq)
+    verify(
+        frq,
+        hook="frq.chmod-result",
+        source="S7",
+        file="fixture.conf",
+        command="chmod 600 fixture.conf",
+        expect="rw-------",
+    )
+    assert frq_problems(frq)[1] == 1
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [{"criterion": "a-r1"}, {"packet": "x"}, {"source": "S1"}],
+)
+def test_schema_rejects_arguments_on_a_judgment_only_part(
+    tmp_path: Path, extra: dict[str, str]
+) -> None:
+    record = copy.deepcopy(load_yaml(FIXTURE))
+    record["parts"][0]["verification"].update(extra)
+    path = tmp_path / "frq.yaml"
+    path.write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
+    assert check_file(path)[0]
+
+
+def test_schema_requires_arguments_on_a_computed_part(tmp_path: Path) -> None:
+    record = copy.deepcopy(load_yaml(FIXTURE))
+    record["parts"][0]["verification"] = {"kind": "computed", "hook": "frq.chmod-result"}
+    path = tmp_path / "frq.yaml"
+    path.write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
+    assert any("verification" in error for error in check_file(path)[0])
+
+
+def test_supported_hooks_are_the_documented_pair() -> None:
+    assert FRQ_HOOKS == ("frq.firewall-verdict", "frq.chmod-result")
+
+
+# --- the commands ------------------------------------------------------------------------------
+
+
+def run_apcy(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-m", "apcy.cli", *args], capture_output=True, text=True, check=False
+    )
+
+
+def test_frq_check_command_reports_counts_and_exit_status() -> None:
+    result = run_apcy("frq", "check", str(FIXTURE))
+    assert result.returncode == 0, result.stderr
+    assert "0 script-verified, 14 judgment-only" in result.stdout
+
+
+def test_frq_gate_covers_every_fixture_frq_and_fails_on_a_seeded_defect(tmp_path: Path) -> None:
+    result = run_apcy("frq", "gate")
+    assert result.returncode == 0, result.stderr
+    for path in ALL_FIXTURES:
+        assert f"{path}: FRQ passes" in result.stdout
+    seeded = copy.deepcopy(load_yaml(FIXTURE))
+    seeded["parts"][0]["verb"] = "Propose"
+    path = tmp_path / "frq.yaml"
+    path.write_text(yaml.safe_dump(seeded, sort_keys=False), encoding="utf-8")
+    failed = run_apcy("frq", "check", str(path))
+    assert failed.returncode == 1
+    assert "parts[0] (A).verb" in failed.stderr
+
+
+def test_gate_is_registered_in_make_check() -> None:
+    lines = Path("registry/gates.txt").read_text(encoding="utf-8").splitlines()
+    assert lines.count("uv run apcy frq gate") == 1

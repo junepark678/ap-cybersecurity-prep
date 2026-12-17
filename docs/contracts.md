@@ -165,7 +165,16 @@ Per part:
 | `no_earn_examples` | yes | Inline texts that do not. |
 | `notes` | no | Scorer note or `null`. |
 | `fingerprint` | yes | As for items. |
-| `verification` | no | As for items. |
+| `verification` | no | `kind` and `hook` as for items, with the FRQ hooks and arguments below. |
+
+FRQ verification. `kind: none` (hook `none`, no other field) marks a part for judgment only. `kind: computed` names one criterion of the part that `apcy frq check` recomputes from a source; `criterion` (an earn rule id of the part), `source` and `expect` are required, and the hook must be one of:
+
+| Hook | Other fields | Recomputes |
+|---|---|---|
+| `frq.firewall-verdict` | `packet` (`Inbound TCP port 443 from 10.0.0.1`) | The verdict of the source's firewall rule table for the packet (`expect`: `allow` or `deny`). |
+| `frq.chmod-result` | `file`, `command` (`chmod 600 fixture.conf`) | The mode after the command on the source's listing line for `file` (`expect`: nine letters or octal). |
+
+Any other hook name, including an item hook such as `permissions.chmod-result`, fails the check and is not counted as script-verified. `apcy frq check` prints how many criteria were script-verified (a passing hook per criterion) and how many are judgment-only.
 
 ## Exam package
 

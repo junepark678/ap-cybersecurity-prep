@@ -9,6 +9,8 @@ from apcy.assemble import main as assemble_main
 from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.content_lint import check_registry, lint_main
 from apcy.framework import main as framework_main
+from apcy.frq import gate_main as frq_gate_main
+from apcy.frq import main as frq_main
 from apcy.guard import main as guard_main
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
@@ -49,6 +51,12 @@ def main() -> None:
     blueprint.add_argument("rest", nargs=argparse.REMAINDER)
     keys = subparsers.add_parser("keys", help="answer-key rules on drafted exams")
     keys.add_argument("rest", nargs=argparse.REMAINDER)
+    frq = subparsers.add_parser("frq", help="free-response checks")
+    frq_sub = frq.add_subparsers(dest="frq_command", required=True)
+    frq_check = frq_sub.add_parser("check", help="check one FRQ record")
+    frq_check.add_argument("path", type=Path)
+    frq_gate = frq_sub.add_parser("gate", help="check every FRQ record under exams/")
+    frq_gate.set_defaults(frq_gate=True)
     arguments = parser.parse_args()
     if arguments.command == "guard":
         raise SystemExit(guard_main())
@@ -79,6 +87,10 @@ def main() -> None:
         raise SystemExit(lint_main(arguments.args))
     if arguments.command == "dupes":
         raise SystemExit(dupes.main(arguments))
+    if arguments.command == "frq":
+        if arguments.frq_command == "gate":
+            raise SystemExit(frq_gate_main([]))
+        raise SystemExit(frq_main([str(arguments.path)]))
 
 
 if __name__ == "__main__":

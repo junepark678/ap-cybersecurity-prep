@@ -249,4 +249,4 @@ A failure prints `<file>: verification: <item id>: <message>` and exits 1; the c
 
 ## Scope
 
-FRQ consistency (earn rules, evidence rows) is not checked here (A0.10). Conceptual correctness belongs to reviewers. The computed items are the ones where a script can say more than a reviewer's eye.
+`apcy verify` never runs an FRQ part. FRQ consistency (earn rules, evidence rows, the two FRQ hooks `frq.firewall-verdict` and `frq.chmod-result`) is checked by `apcy frq check` (A0.10); an item hook name in an FRQ part's `verification` fails there. Conceptual correctness belongs to reviewers. The computed items are the ones where a script can say more than a reviewer's eye.

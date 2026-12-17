@@ -137,7 +137,7 @@ parts:
   - type: paragraph
     text: Placeholder prompt A.
   points: 2
-  skill: 1.A
+  skill: 3.C
   lo:
   - 1.1.A
   evidence_rows:
@@ -180,7 +180,7 @@ parts:
   - type: paragraph
     text: Placeholder prompt B(i).
   points: 2
-  skill: 1.B
+  skill: 3.D
   lo:
   - 1.2.B
   evidence_rows:
@@ -257,7 +257,7 @@ parts:
     hook: none
 - part: C
   sub: null
-  verb: Justify
+  verb: Explain
   prompt:
   - type: paragraph
     text: Placeholder prompt C.
@@ -347,7 +347,7 @@ parts:
     hook: none
 - part: E
   sub: null
-  verb: Propose
+  verb: Write
   prompt:
   - type: paragraph
     text: Placeholder prompt E.
@@ -360,7 +360,7 @@ parts:
     row: 6
   model_response:
   - type: paragraph
-    text: Placeholder model response for part E.
+    text: 'Run `chmod 640 fixture.conf` to set the fixture permissions.'
   earn_rules:
   - id: e-r1
     text: Placeholder criterion 1 for part E.
@@ -394,8 +394,8 @@ assessed_lo:
 - 4.2.B
 - 5.3.A
 assessed_skills:
-- 1.A
-- 1.B
+- 3.C
+- 3.D
 - 2.A
 - 2.B
 - 3.A
