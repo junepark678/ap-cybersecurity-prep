@@ -1,0 +1,33 @@
+id: synthetic-q02
+number: 2
+stimulus:
+  blocks:
+    - type: table
+      caption: Larch Market risk register
+      columns: [Field, Entry]
+      rows:
+        - [Findings, "Faults are rare. A single fault could halt orders for a month."]
+        - [Asset, "Order system valued at $81,000"]
+        - [Overall risk, Moderate]
+        - [Weakness, No spare equipment]
+        - [Threat, Equipment failure]
+stem:
+  - type: paragraph
+    text: >-
+      The market rates rare events as low likelihood and interruptions longer than
+      a week as high severity. Which addition completes the risk register?
+options:
+  A:
+    - type: paragraph
+      text: High severity and low likelihood
+  B:
+    - type: paragraph
+      text: High severity and moderate overall risk
+  C:
+    - type: paragraph
+      text: Moderate severity and low likelihood
+  D:
+    - type: paragraph
+      text: Moderate overall risk and low likelihood
+key: A
+verification: {kind: computed, hook: risk.register-completion}

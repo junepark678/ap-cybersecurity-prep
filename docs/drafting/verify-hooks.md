@@ -51,6 +51,8 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
+| `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
+| `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -227,6 +229,50 @@ expected = outages.annual_loss(
 assert expected == (4, 1600)
 assert outages.annual_entry("Four outages a year with $1,600 in combined annual losses") == expected
 assert outages.annual_entry("Four outages a year with $1,600 in equipment replacement costs") is None
+```
+
+### risk
+
+For `risk.register-completion`, use one stimulus table with Field and Entry columns in either order. Give each of the five fields below once, in any order. The caption is optional. Use “Risk register” or a capitalized organization name followed by “risk register”. Asset, Threat and Weakness supply context. Overall risk is already recorded. If you also supply a Likelihood or Severity row, its rating must agree with the rules and only the other rating is missing.
+
+Follow the stem and Findings patterns below. Use a single word for the group that rates events, the event and the interrupted service. Form the plural event by adding “s”. Either rule can come first. Choose rare, uncommon, occasional, common or frequent for the event frequency and low, moderate or high for each rating. Both rules must apply to the findings. Give a positive duration in hours, days, weeks or months using digits, one through twelve, or “a” or “an”. The interruption must strictly exceed the threshold. A month could be 28 to 31 days, so a month exceeds a week but may equal four weeks.
+
+Print each option as one rating or two distinct field ratings joined by “and”, in either order. Including an already recorded field makes the addition incorrect even when its value agrees.
+
+```python
+from apcy.verify.helpers import risk
+
+missing = risk.missing_ratings(
+    "The market rates rare events as low likelihood and interruptions longer than "
+    "a week as high severity. Which addition completes the risk register?",
+    ["Field", "Entry"],
+    [
+        ["Asset", "Order system"],
+        ["Threat", "Equipment failure"],
+        ["Weakness", "No spare equipment"],
+        ["Findings", "Faults are rare. A single fault could halt orders for a month."],
+        ["Overall risk", "Moderate"],
+    ],
+)
+assert risk.addition("High severity and low likelihood") == missing
+assert risk.addition("Moderate overall risk and high severity") != missing
+```
+
+For `risk.upload-avoidance`, put the entire scenario and question in stem paragraphs as shown below. Use a capitalized organization name and either “optional photo uploads” or “optional guest photo uploads”. Write whole dollars with a dollar sign and optional thousands separators. Quote both implementation and upkeep for next year, even when one is zero.
+
+Start each plan with one of these actions. “Remove the upload feature” and “Disable the upload feature” stop uploads. “Keep the upload feature” and “Screen incoming photos” allow uploads. “Replace the site with one lacking uploads” keeps online reservations, as does a replacement “without uploads” or “with uploads”. “Replace the site with phone reservations” ends online reservations. Every qualifying plan counts, so two affordable plans that meet both requirements make the question ambiguous.
+
+```python
+from apcy.verify.helpers import risk
+
+loss = risk.expected_loss(
+    "Seabird Rentals must keep online reservations. It expects to lose $5,800 next year "
+    "from attacks through its site's optional photo uploads. The quoted costs cover next year. "
+    "Which plan best meets the requirement and provides cost-effective risk avoidance?"
+)
+assert risk.plan("Remove the upload feature for $2,400 plus $1,850 in upkeep.").qualifies(loss)
+assert not risk.plan("Disable the upload feature for $800 plus $5,000 in upkeep.").qualifies(loss)
+assert not risk.plan("Screen incoming photos for $150 plus $450 in upkeep.").qualifies(loss)
 ```
 
 ## Writing a hook of your own
