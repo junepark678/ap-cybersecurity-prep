@@ -16,12 +16,24 @@ const shipped: string[] = [];
 
 const SINKS = /\b(dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML|document\.write|srcdoc|createContextualFragment|DOMParser|setHTML(?:Unsafe)?)\b|\beval\s*\(|\bnew\s+Function\b/;
 
-/** The file without its comment lines, which may name a sink to say it is forbidden. */
-const code = (source: string): string => source.split('\n').filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line)).join('\n');
+/**
+ * The file without its comment lines, which may name a sink to say it is forbidden, and without the one import of
+ * ProseMirror's schema parser (#93): it reads DOM nodes into the response schema and never parses a string. It must be
+ * imported under the alias `SchemaParser`, so any other use of the name, the browser's string parser included, still
+ * fails below.
+ */
+const SCHEMA_PARSER = /\bDOMParser as SchemaParser\b(?=[^\n]*from 'prosemirror-model')/;
+const code = (source: string): string => source.split('\n').filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line))
+  .map((line) => line.replace(SCHEMA_PARSER, 'SchemaParser')).join('\n');
 
 describe('no HTML sinks in shipped code', () => {
   it('detects unsafe HTML setters', () => {
     expect('node.setHTMLUnsafe(value)').toMatch(SINKS);
+  });
+  it('exempts only the aliased import of ProseMirror\'s schema parser', () => {
+    expect(code("import { DOMParser as SchemaParser } from 'prosemirror-model';")).not.toMatch(SINKS);
+    expect(code("import { DOMParser } from 'prosemirror-model';")).toMatch(SINKS);
+    expect(code('new DOMParser().parseFromString(text, "text/html")')).toMatch(SINKS);
   });
   it('finds the source files it is meant to check', () => {
     expect(shipped.map((path) => path.slice(root.length))).toEqual(expect.arrayContaining(['shell/app.tsx', 'main.tsx', 'content/loader.ts', 'content/exam-catalogue.ts', 'text/catalogue.ts', 'components/Dialog.tsx', 'gallery/Gallery.tsx',
