@@ -1,0 +1,77 @@
+schema_version: 1
+id: drill-5-4-q03
+exam: drill-5-4
+number: 3
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.B
+ek: [5.4.B.1, 5.4.B.2, 5.4.B.3, 5.4.B.5]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Candidate settings"
+      columns: ["Setting","Algorithm","Key length"]
+      rows:
+        - ["1","AES","128 bits"]
+        - ["2","AES","256 bits"]
+        - ["3","RSA","2048 bits"]
+        - ["4","RSA","4096 bits"]
+stem:
+  - type: paragraph
+    text: >-
+      A report ranks the settings by protection against key guessing, using the printed bit counts
+      alone. Which comparison can the report justify?
+options:
+  A:
+    - type: paragraph
+      text: "Setting 3 is stronger than setting 2."
+  B:
+    - type: paragraph
+      text: "Setting 4 is stronger than setting 2."
+  C:
+    - type: paragraph
+      text: "Setting 4 is stronger than setting 3."
+  D:
+    - type: paragraph
+      text: "Setting 1 is stronger than setting 2."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A 2048-bit RSA key and a 256-bit AES key use different algorithms, so the counts cannot rank them."
+  B: "Even the largest number in the table cannot establish how RSA compares with AES."
+  C: "Both settings use RSA and setting 4 has the longer key."
+  D: "Within AES, setting 1 has the shorter key."
+misconception_tags: [cross-family-ranking, largest-number-wins, reversed-length-order]
+explanation:
+  - type: paragraph
+    text: >-
+      Compare keys within each algorithm. Among the RSA settings, 4 has the longer key and
+      provides stronger protection. Among the AES settings, 2 has the longer key. The bit counts
+      alone cannot rank either RSA setting against AES.
+  - type: paragraph
+    text: >-
+      For AES, each extra key bit doubles the number of possible values. With a uniformly chosen
+      key and distinct guesses, the average search covers about half those values. Halving the
+      bit count would shrink the search space far more.
+difficulty: medium
+est_seconds: 69
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: comparable-key-lengths
+  evidence_kind: table-row
+  direction: forward
+scenario: key-length-claims
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

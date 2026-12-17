@@ -1,0 +1,73 @@
+schema_version: 1
+id: drill-5-1-q03
+exam: drill-5-1
+number: 3
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.C
+ek: [5.1.C.1, 5.1.C.2]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Kitewater College access review"
+      body:
+        - type: paragraph
+          text: >-
+            A public search page returns highly sensitive student records to visitors without
+            signing in. The page is widely used and further exposure is very likely. Visitors can
+            read records but cannot edit them, delete them or affect staff access.
+stem:
+  - type: paragraph
+    text: >-
+      Which entry records both the risk rating and the security property directly threatened by
+      this finding?
+options:
+  A:
+    - type: paragraph
+      text: "Low risk to integrity because visitors could edit names"
+  B:
+    - type: paragraph
+      text: "Moderate risk to availability because files might disappear"
+  C:
+    - type: paragraph
+      text: "High risk to integrity because the records are sensitive"
+  D:
+    - type: paragraph
+      text: "High risk to confidentiality from public access to records"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The exposed view permits reading, and the data are highly sensitive."
+  B: "The view cannot remove files or deny access to staff."
+  C: "The rating reflects the severity, but the view permits no edits."
+  D: "Likely disclosure of highly sensitive records supports high confidentiality risk."
+misconception_tags: [read-as-alteration, disclosure-as-outage, sensitivity-implies-integrity]
+explanation:
+  - type: paragraph
+    text: >-
+      The report establishes a likely disclosure of highly sensitive information. That warrants a
+      high risk rating for confidentiality. Integrity would be at stake if someone could change
+      records, and availability would be at stake if staff lost access. The exposed view allows
+      neither action.
+difficulty: medium
+est_seconds: 66
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: likely-disclosure
+  evidence_kind: incident-finding
+  direction: forward
+scenario: accessible-student-records
+artifacts: [excerpt]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: reasoning

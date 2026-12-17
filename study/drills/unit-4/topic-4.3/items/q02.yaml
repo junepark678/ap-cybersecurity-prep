@@ -1,0 +1,74 @@
+schema_version: 1
+id: drill-4-3-q02
+exam: drill-4-3
+number: 2
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.B
+ek: [4.3.B.1, 4.3.B.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Signature scanner history for one unchanged file at the same location"
+      columns: ["Time","Event"]
+      rows:
+        - ["08:00","Scan completed without a match"]
+        - ["09:10","Signature database updated"]
+        - ["09:30","Scan reported a match"]
+        - ["09:31","File moved to quarantine"]
+stem:
+  - type: paragraph
+    text: "Which change explains why the second scan identified the file as suspicious?"
+options:
+  A:
+    - type: paragraph
+      text: "The scanner found a new version of the file on disk."
+  B:
+    - type: paragraph
+      text: "The second scan examined a location the earlier scan skipped."
+  C:
+    - type: paragraph
+      text: "The scanner gained a pattern that matched the file."
+  D:
+    - type: paragraph
+      text: "The file had already been isolated before the second scan."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The report confirms that the contents stayed the same."
+  B: "Both scans examined the same file in the same location."
+  C: "The database update supplied a new pattern for the later scan."
+  D: "Isolation followed the second result."
+misconception_tags: [changed-file, skipped-scan, quarantine-before-detection]
+explanation:
+  - type: paragraph
+    text: >-
+      Both scans examined the same file in the same place. What changed was the scanner’s list
+      of known malware patterns. The 09:10 update supplied a signature that matched the file at
+      09:30.
+  - type: paragraph
+    text: >-
+      Quarantine isolates a suspicious file to limit harm. The scanner moved the file at 09:31,
+      after it had already detected the match.
+difficulty: medium
+est_seconds: 49
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: new-signature-match
+  evidence_kind: event-sequence
+  direction: forward
+scenario: changed-scan-result
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: drill
+review_note: application
