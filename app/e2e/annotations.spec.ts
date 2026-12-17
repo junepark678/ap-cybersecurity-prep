@@ -55,6 +55,7 @@ test('mouse selection across log rows survives rewrap and a remount at 200% zoom
     expect(end).toBeGreaterThan(original.indexOf((await rows.nth(2).textContent())!));
     await page.locator('#paint-selection').click();
     await expect.poll(() => painted(log)).toBe(expected);
+    expect(await page.evaluate(() => document.getSelection()!.isCollapsed)).toBe(true);
   });
   await checkRequirement('DEC-41', async () => {
     await expect(log.locator('.Log__n mark')).toHaveCount(0);
@@ -126,6 +127,7 @@ test('the selected repetition and an overlap survive remount at 200% and indepen
   });
   await checkRequirement('DEC-48', () => expect(root.locator('mark')).toHaveCSS('background-color', 'rgb(194, 226, 249)'));
   await checkRequirement('DEC-49', async () => {
+    expect(await page.evaluate(() => document.getSelection()!.isCollapsed)).toBe(true);
     const edge = await root.locator('mark').evaluate(element => getComputedStyle(element).boxShadow);
     expect(edge).toContain('inset');
     expect(edge).toContain('-2px');

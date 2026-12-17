@@ -123,7 +123,10 @@ export function BlockGallery({ catalogue }: { catalogue: unknown }) {
     const change = action === 'add'
       ? saveAnnotation(store, { anchor, style: hit ? { colour: 'blue', underline: true } : defaultStyle, note: '' })
       : hit && removeAnnotation(store, anchor.scope, hit.order);
-    if (change) setStores({ ...stores, [exam]: { ...store, [change.scope]: change.payload } });
+    if (!change) return;
+    // The native selection would otherwise obscure the saved fill and underline.
+    document.getSelection()?.removeAllRanges();
+    setStores({ ...stores, [exam]: { ...store, [change.scope]: change.payload } });
   }
   const blockCount = scopes.reduce((sum, scope) => sum + scope.blocks.length, 0);
   // The scope list is drawn only once every run is in place, so tests can wait on its attribute.
