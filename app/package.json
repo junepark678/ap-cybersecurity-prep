@@ -10,8 +10,8 @@
     "lint": "eslint src scripts eslint-rules",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "node scripts/build.mjs",
-    "check": "pnpm gen && pnpm lint && pnpm type-check && pnpm test && pnpm build"
+    "build": "pnpm gen && node scripts/build.mjs",
+    "check": "pnpm gen && pnpm lint && pnpm type-check && pnpm test && node scripts/build.mjs"
   },
   "dependencies": { "ajv": "^8.20.0", "preact": "^11.3.0" },
   "devDependencies": {
