@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { annotationsFor, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation, selectionAnchor, type AnnotationStore } from '../annotations';
 import { Separator } from '../components';
 import { readCatalogue } from '../content/exam-catalogue';
 import { createExamDataLoader } from '../content/loader';
@@ -50,7 +51,7 @@ function Toggle<T extends string>({ label, options, value, onChange, id }: { lab
   </div>;
 }
 
-function SelectionPanel() {
+function SelectionPanel({ annotate }: { annotate: (action: 'add' | 'remove') => void }) {
   const [selected, setSelected] = useState<Selected>(null);
   const [scope, setScope] = useState('');
   const [start, setStart] = useState('0');
@@ -80,14 +81,16 @@ function SelectionPanel() {
       <label class="BlockGallery__field"><span>{text.startField}</span><input id="select-start" type="number" value={start} onInput={(event) => setStart(event.currentTarget.value)} /></label>
       <label class="BlockGallery__field"><span>{text.endField}</span><input id="select-end" type="number" value={end} onInput={(event) => setEnd(event.currentTarget.value)} /></label>
       <button type="button" class="BlockGallery__choice" id="select-offsets" onClick={select}>{text.selectOffsets}</button>
+      <button type="button" class="BlockGallery__choice" id="paint-selection" onMouseDown={event => event.preventDefault()} onClick={() => annotate('add')}>{text.paintSelection}</button>
+      <button type="button" class="BlockGallery__choice" id="remove-highlight" onMouseDown={event => event.preventDefault()} onClick={() => annotate('remove')}>{text.removeHighlight}</button>
     </div>
   </section>;
 }
 
-function ScopeCard({ scope, exam }: { scope: GalleryScope; exam: string }) {
+function ScopeCard({ scope, exam, store }: { scope: GalleryScope; exam: string; store: AnnotationStore }) {
   return <section class="BlockGallery__scope" aria-label={scope.label} data-scope-id={scope.id}>
     <h3 class="BlockGallery__scopeLabel">{scope.label}</h3>
-    <Blocks blocks={scope.blocks} scope={scope.id} exam={exam} variant={scope.variant} />
+    <Blocks blocks={scope.blocks} scope={scope.id} exam={exam} variant={scope.variant} annotations={scope.annotationKey ? annotationsFor(store, scope.annotationKey) : undefined} />
   </section>;
 }
 
@@ -109,6 +112,22 @@ export function BlockGallery({ catalogue }: { catalogue: unknown }) {
   }, [reading, content]);
   // Hostile samples point at a figure of fx-full; everything else at its own exam.
   const exam = content === 'hostile' ? 'fx-full' : content;
+  // Development exercise for the range model. Switching fixtures unmounts the passage but keeps each exam's marks.
+  const [stores, setStores] = useState<Record<string, AnnotationStore>>({});
+  const store = stores[exam] ?? {};
+  function annotate(action: 'add' | 'remove') {
+    const anchor = selectionAnchor(document.getSelection());
+    if (!anchor) return;
+    const hit = firstOverlap(store, anchor);
+    // Make the boundary between overlapping records visible in the gallery.
+    const change = action === 'add'
+      ? saveAnnotation(store, { anchor, style: hit ? { colour: 'blue', underline: true } : defaultStyle, note: '' })
+      : hit && removeAnnotation(store, anchor.scope, hit.order);
+    if (!change) return;
+    // The native selection would otherwise obscure the saved fill and underline.
+    document.getSelection()?.removeAllRanges();
+    setStores({ ...stores, [exam]: { ...store, [change.scope]: change.payload } });
+  }
   const blockCount = scopes.reduce((sum, scope) => sum + scope.blocks.length, 0);
   // The scope list is drawn only once every run is in place, so tests can wait on its attribute.
   const ready = reading.state === 'ready' || content === 'hostile';
@@ -121,14 +140,14 @@ export function BlockGallery({ catalogue }: { catalogue: unknown }) {
         <Toggle id="content-toggle" label={text.sourceLabel} options={CONTENT} value={content} onChange={setContent} />
         <Toggle id="width-toggle" label={text.widthLabel} options={WIDTHS} value={width} onChange={setWidth} />
       </div>
-      <SelectionPanel />
+      <SelectionPanel annotate={annotate} />
     </header>
     <Separator placement="band" />
     {reading.state === 'failed' ? <p role="alert">{bt('failed', { reason: reading.reason })}</p> : null}
     {!ready ? <p class="BlockGallery__status">{text.loading}</p> : <div class={`BlockGallery__stage BlockGallery__stage--${width}`} id="stage" data-width={width} data-content={content} data-ready={ready}>
       <div class="BlockGallery__pane" id="pane">
         <p class="BlockGallery__count" id="block-count" data-blocks={blockCount} data-scopes={scopes.length}>{bt('blockCount', { count: blockCount, scopes: scopes.length })}</p>
-        {scopes.map((scope) => <ScopeCard key={scope.id} scope={scope} exam={exam} />)}
+        {scopes.map((scope) => <ScopeCard key={scope.id} scope={scope} exam={exam} store={store} />)}
       </div>
       {width === 'half' ? <div class="BlockGallery__divider" aria-hidden="true" /> : null}
       {width === 'half' ? <div class="BlockGallery__pane BlockGallery__pane--other" aria-hidden="true" /> : null}

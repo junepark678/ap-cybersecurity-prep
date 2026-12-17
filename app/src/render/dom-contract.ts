@@ -10,12 +10,20 @@
 // text, so a selection never starts or ends inside it and no offset counts it.
 
 export const SCOPE_ATTRIBUTE = 'data-apcy-scope';
+/** Opt-in storage key. Several views of the same passage can have different DOM ids and the same key. */
+export const ANNOTATIONS_ATTRIBUTE = 'data-apcy-annotations';
 export const BLOCK_ATTRIBUTE = 'data-apcy-block';
 export const OFFSET_ATTRIBUTE = 'data-apcy-o';
 
 export interface DomRun { element: Element; text: Text; start: number; end: number }
 export interface TextPoint { node: Text; offset: number }
 export interface OffsetRange { start: number; end: number }
+
+/** Half-open UTF-16 scope offsets, plus the block paths of the first and last included characters. */
+export interface Anchor extends OffsetRange { scope: string; startBlock: string; endBlock: string }
+export interface HighlightStyle { colour: 'yellow' | 'blue' | 'pink'; underline: boolean }
+export interface Highlight { anchor: Anchor; style: HighlightStyle; order: number }
+export interface AnnotationLayer { scope: string; records: readonly Highlight[] }
 
 const TEXT_NODE = 3;
 
@@ -78,8 +86,7 @@ export function pointAt(scope: Element, offset: number, bias: 'start' | 'end' = 
 }
 
 /** The offsets a DOM range covers within a scope; null if it covers no text of the scope. */
-export function rangeOffsets(scope: Element, range: AbstractRange): OffsetRange | null {
-  const runs = runsOf(scope);
+export function rangeOffsets(scope: Element, range: AbstractRange, runs = runsOf(scope)): OffsetRange | null {
   const start = offsetAt(scope, range.startContainer, range.startOffset, 'start', runs);
   const end = offsetAt(scope, range.endContainer, range.endOffset, 'end', runs);
   if (start === null || end === null || end <= start) return null;

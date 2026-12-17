@@ -36,6 +36,16 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they are loaded only when a future results view requests them and are not secret.
 
+## Annotation anchors (#84)
+
+Pass `annotations={annotationsFor(attempt.annotations, key)}` to `Blocks` for reading content. The existing `scope` prop identifies a DOM instance. The storage key follows the passage across views. Use `annotationScope.stem(number)`, `.choice(number, letter)` and `.inlineStimulus(number)` for question content, `.stimulus(ref)` for a shared set, `.source(id)` for either source view and `.prompt(part, sub)` for a prompt. Omit the prop on directions, explanations and other read-only content.
+
+- Call `selectionAnchor(document.getSelection())` before moving focus to a sheet. It accepts one nonblank range within one opted-in instance. It rejects a drag between a stem and a choice in either direction, other cross-scope selections and selections in editors or notes (DEC-47, DEC-53). The plain anchor holds the storage key, the block paths of the first and last included characters and half-open UTF-16 offsets into the whole scope. `restoreAnchor(scopeElement, anchor)` returns a fresh DOM range or null.
+- Use `firstOverlap(store, anchor)` to find the earliest saved record to edit (DEC-50). Dispatch the command returned by `saveAnnotation(store, { anchor, style, note })` for a new record, include its existing `order` to edit, or use `removeAnnotation(store, scope, order)`. Here `store` is the whole attempt's `annotations`. A null result means no valid change. Notes allow 250 UTF-16 units and an attempt allows 400 records across both sections. Only send changes on Save or Delete.
+- Preact splits affected runs on the fresh render plan. Each `mark[data-apcy-mark]` lists all covering orders separated by spaces. The earliest record supplies the visible style where they overlap. Removing a record redraws the remaining coverage. This uses the same text runs on both engines.
+
+The development block gallery exercises painting and removal without the sheet. Run `pnpm exec vitest run src/annotations` for selection, snapshot and limit tests. After building, `pnpm exec playwright test annotations.spec.ts` exercises mouse selection, reflow and remounts at 200% effective zoom (640×384) in Chromium and WebKit.
+
 ## Browser tests
 
 `pnpm build`, then `pnpm exec playwright test` runs the three projects of ADR 0002 section 7 against `dist/`: `chromium-http` and `webkit-http` run the whole suite over a static server on a free loopback port, and `chromium-file` runs only the eight specs tagged `@file`, from a copy of `dist/` in a directory whose name has a space and a non-ASCII character, with every non-`file:` request aborted and recorded. Install the browsers once with `pnpm exec playwright install chromium webkit` (Playwright 1.66.0).
