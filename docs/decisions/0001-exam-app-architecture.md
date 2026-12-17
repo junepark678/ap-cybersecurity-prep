@@ -76,14 +76,14 @@ File template, exactly:
 
 **Ruling.** `localStorage`, behind the adapter interface of B0.5. Keys: `apcy:v1:index` and `apcy:v1:attempt:<attempt-id>`. When storage is unavailable the sitting runs in memory and the home and setup screens say so.
 
-**Reason.** Writes are synchronous, so a flush on `pagehide` completes; the spike shows it available and durable from `file://` in Chromium.
+**Reason (amended by [0002 §4](0002-tauri-desktop-shell.md#4-storage)).** The browser spike found synchronous storage available from `file://` in Chromium. Disk commit can follow later. A `pagehide` flush is best effort.
 
 - The capability probe wraps the property access itself. `localStorage` can be `null`, can throw on access, or can throw on write.
 - Chromium gives all local files one shared storage area (spike). The app therefore touches only keys with its own prefix, never calls `clear()`, and treats two copies of the app in different folders as one app; the exam-hash check covers a mismatch.
 - Budgets are warning thresholds, not limits, in UTF-16 code units as stored: 400,000 per attempt record and 2,500,000 for all app records, about half the measured quota of 5.24 million. Crossing either shows a notice advising export of completed attempts. Never truncate a response or silently delete an attempt to enforce a budget.
 - An oversized or failing write never loses an edit: the latest state stays in memory, the save indicator shows `failed`, export remains available, and the write is retried. A formatted-response stress case (20,000 characters alternating marks, the worst case for `ResponseDoc` size) is part of the B0.6 tests.
 - Caps that make the record budget hold: 20,000 characters per response part, 400 annotations per attempt, 250 characters per note. A1.9 may set a lower response limit.
-- Durable changes are coalesced to at most one ordinary write per 250 ms. Section transitions, exit, `pagehide` and visibility loss force a flush; current editor input is committed before a response locks or the screen changes.
+- Durable changes are coalesced to at most one ordinary write per 250 ms. Phase changes, exit and visibility loss force a flush. Commit editor input before a response locks or the screen changes. The durability bound includes the web engine's commit delay in addition to the 250 ms window.
 - Records carry monotonically increasing revisions and a per-window writer id; a superseded window becomes read-only (B0.6 owns the rule and documents any residual race).
 - A failed write leaves earlier records readable (spike), keeps the latest state in memory, retries on the next eligible event, and reports `failed`.
 - Attempt ids come from `crypto.getRandomValues`.

@@ -1,12 +1,6 @@
 import type { AnswersData, Attempt, Decision, QuestionPackage, Results, Tally } from './types';
 import { option, ruleId } from './validation';
-
-type Part = AnswersData['scoring']['parts'][number];
-
-// Rule ids are unique only within a (part, subpart) pair.
-export function criterionId(part: Pick<Part, 'part' | 'sub'>, rule: string): string {
-  return [part.part, part.sub, rule].filter(Boolean).join('.');
-}
+import { criterionId } from './criterion';
 
 export function withScores(results: Results, criteria: Record<string, Decision>): Results {
   const values = Object.values(criteria);

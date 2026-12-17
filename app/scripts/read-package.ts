@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { validateExamPackageShape } from '../src/content/generated/validators.js';
 import { figureSources, semanticProblems } from '../src/content/semantic.ts';
 import { findDuplicateKey } from '../src/content/strict-json.ts';
+import { criterionId } from '../src/engine/criterion.ts';
 
 // Inspect raw JSON and external files before splitting a package into classic scripts.
 export async function readPackage(file: string, expectedId?: string) {
@@ -23,4 +24,19 @@ export async function readPackage(file: string, expectedId?: string) {
     if (!(await lstat(path)).isFile()) throw new Error(`${path}: expected a regular figure file`);
   }
   return pack;
+}
+
+// #96 supplies the release manifest. Derive import metadata from exactly
+// the validated packages that the build splits into the two exam scripts.
+export async function installedExams(release = false) {
+  const ids = release ? [] : ['fx-mini', 'fx-full'];
+  const packages = await Promise.all(ids.map(id => readPackage(
+    resolve(import.meta.dirname, '../../exams/fixtures', id, 'package.json'), id)));
+  const criteria = Object.fromEntries(packages.map(pack => [
+    pack.exam + ':' + pack.exam_hash,
+    pack.answers.scoring.parts.flatMap(part => part.earn_rules
+      .filter(rule => rule.points === 1)
+      .map(rule => criterionId(part, rule.id)))
+  ]));
+  return { packages, define: { __ATTEMPT_CRITERIA__: JSON.stringify(criteria) } };
 }
