@@ -115,7 +115,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       <Separator placement="band" />
     </header>
 
-    <main {...blocked(directionsOpen || modalOpen)} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
+    <main {...blocked(directionsOpen || modalOpen || (navigatorOpen && model.section === 'II'))} class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent}>{children}</main>
 
     <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter}>

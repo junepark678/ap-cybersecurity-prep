@@ -1,0 +1,66 @@
+@layer screens {
+  /*
+   * The Section II workspace (#92, S8). DEC-54: the split layout of B1.4 fills the content band; each pane scrolls on
+   * its own and the page never does. DEC-38: each pane centres a column up to 664 px wide.
+   */
+  .Workspace { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+
+  /*
+   * DEC-55: the tab strip is fixed above the left scroll region, outside it. One row; when the pane is narrower than
+   * the tabs the strip scrolls sideways and keeps the selected tab in view.
+   */
+  .SourceTabs {
+    display: flex; flex: none; align-items: stretch; gap: 0; padding: 0 12px; overflow-x: auto; overflow-y: hidden;
+    border-bottom: 1px solid var(--colour-rule); scrollbar-width: thin;
+    /* The local covers slide off the edge shadows when more tabs are available. */
+    background:
+      linear-gradient(to right, var(--colour-page) 60%, transparent) left / 20px 100% no-repeat local,
+      linear-gradient(to left, var(--colour-page) 60%, transparent) right / 20px 100% no-repeat local,
+      linear-gradient(to right, rgb(0 0 0 / 18%), transparent) left / 10px 100% no-repeat scroll,
+      linear-gradient(to left, rgb(0 0 0 / 18%), transparent) right / 10px 100% no-repeat scroll,
+      var(--colour-page);
+  }
+  .SourceTab {
+    position: relative; flex: none; height: 44px; margin: 0; padding: 0 14px; border: 0; background: transparent;
+    font-family: var(--font-ui); font-size: var(--type-control); font-weight: var(--weight-regular); line-height: 20px;
+    color: var(--colour-ink); white-space: nowrap; cursor: pointer;
+  }
+  /* DEC-11: a text control's hover and press fills. */
+  .SourceTab:hover { background: var(--colour-hover); }
+  .SourceTab:active { background: var(--colour-pressed); }
+  /* The selected tab: bold label over a 3 px accent bar along the strip's lower edge (our design). */
+  .SourceTab[aria-selected="true"] { font-weight: var(--weight-bold); }
+  .SourceTab[aria-selected="true"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--colour-accent);
+  }
+  /* DEC-10: the ring, drawn inside so the strip's overflow does not clip it. */
+  .SourceTab:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+
+  .SourcesColumn, .PartsColumn {
+    width: min(var(--column-width), calc(100% - 2 * var(--column-gutter)));
+    margin: 0 auto;
+    padding: 24px 0 var(--column-bottom);
+  }
+
+  /* One source: its number and title, then its blocks; under All Sources they stack in package order. */
+  .SourceBlock + .SourceBlock { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--colour-rule); }
+  .SourceBlock__title {
+    margin: 0; font-family: var(--font-ui); font-size: var(--type-section-title); font-weight: var(--weight-bold);
+    line-height: 24px; color: var(--colour-ink);
+  }
+  .SourceBlock__blocks { margin-top: 12px; }
+
+  /* The right pane: the directions lead (DEC-20) inside the column, then the parts A to E. */
+  .PartsColumn .DirectionsLead { width: auto; padding: 0; }
+  .PartSection { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--colour-rule); }
+  .PartSection__heading {
+    margin: 0; font-family: var(--font-ui); font-size: var(--type-section-title); font-weight: var(--weight-bold);
+    line-height: 24px; color: var(--colour-ink);
+  }
+  .PartSection__prompt { margin-top: 12px; }
+  /* A subpart's label sits in a narrow gutter beside its prompt. */
+  .PartSection__prompt--sub { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; }
+  .PartSection__sub { font-family: var(--font-reading); font-size: var(--type-reading); line-height: var(--line-stem); }
+  .PartSection__blocks { min-width: 0; }
+  .PartSection__response { margin-top: 20px; }
+}
