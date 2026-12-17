@@ -29,6 +29,7 @@ The reference viewport is stated once: 1920 by 1080 CSS px at device scale 1. Th
 | CAP-ANN | Annotation sheet open under a single-column question | 1920 x 1080 |
 | CAP-NAVIGATOR | Question navigator open; a resting highlight in the text | 1913 x 951 |
 | CAP-MORE | More menu open, one row hovered | 1902 x 945 |
+| CAP-REFERENCE | Reference panel open beside a single-column question | 1908 x 953 |
 | CAP-UBM | Unscheduled-break confirmation over a dimmed question | 1903 x 948 |
 | CAP-UBS | Unscheduled-break screen | 1904 x 947 |
 | CAP-BRK | Scheduled break screen (small) | 477 x 358 |
@@ -70,7 +71,7 @@ States are numbered; each row gives the event that causes each transition. "Prac
 
 | State | Screen | Entered by | Transitions (event → next state) |
 |---|---|---|---|
-| S0 | Our home screen (UI-FLOW-11) | App start; return from S10; Exit confirmed | Choose a practice exam → S1 |
+| S0 | Our home screen (UI-FLOW-11, UI-FLOW-36) | App start; return from S10; Exit confirmed | Choose a practice exam → S1; re-entering an unfinished attempt is open (UI-FLOW-34) |
 | S1 | Our setup screen (UI-FLOW-12) | From S0 | Begin → S2 if a Section I intro is used, else S3 |
 | S2 | Section I intro, optional and unverified (UI-FLOW-30) | From S1 | Start control → S3 |
 | S3 | Section I question view (UI-FLOW-13) | From S1, S2, S4 | Next or Back or question-menu jump → S3 (another question); Next on last question → S4; Section I clock 0:00 → S6 |
@@ -78,13 +79,13 @@ States are numbered; each row gives the event that causes each transition. "Prac
 | S5 | Early-end confirmation, over S4, S9 or S8 (UI-FLOW-15, UI-DLG-09) | Practice only. Next on S4; the early-end control on S9 when a Section II review page exists; the early-end control on S8 when it does not | Return control, close, Escape → back to the screen beneath; Confirm (after box checked) → S6 from S4, S10 from S8 or S9 |
 | S6 | Scheduled break (UI-FLOW-16, UI-BRK-01 to UI-BRK-09) | Section I ended by clock or by S5 | Skip control → S8 at once; resume control after 0:00 → S8 at once |
 | S7 | Retired. Once an optional Section II intro; no longer used (UI-FLOW-17) | Never | None; nothing lies between S6 and S8 |
-| S8 | Section II working view (UI-FLOW-17, section 9) | From S6 | Forward from the last part → S9 if it exists (UI-FLOW-18); Section II clock 0:00 → S10; practice-only early end → S5 only when there is no S9 |
+| S8 | Section II working view (UI-FLOW-17, section 9) | From S6 | Forward from the last part → S9 if it exists, an ordinary move that does not end the section (UI-FLOW-18); Section II clock 0:00 → S10; practice-only early end, a separate action → S5 only when there is no S9 (early-end control: UI-FRQ-21) |
 | S9 | Section II review page, only if it exists (UI-FLOW-18, UI-FLOW-31) | From S8 | Back → S8; Next (practice only) → S5; clock 0:00 → S10 |
 | S10 | Completion screen (UI-FLOW-19, UI-END-01 to UI-END-05) | Section II ended by clock or by S5 | Return control → S0 |
 
 The places where early end is allowed are the same in S5, S8, S9, UI-FLOW-15 and UI-DEV-02: S4; S9 when it exists; S8 when S9 does not exist. No other screen offers it.
 
-Overlays, available from S3, S4, S8 and S9 and never from S6 (the break screen has no More menu):
+Overlays, never available from S6 (the break screen has no More menu). O1 is documented for the Section I states S3 and S4; whether it is also offered from S8 and S9 is open (UI-UBK-11). O2 is available from S3, S4, S8 and S9:
 
 - O1 Unscheduled break (UI-FLOW-20, UI-UBK-01 to UI-UBK-14): More menu entry → confirmation dialog → full-screen break → Resume Testing → the same screen and position. The clock never stops. If the clock hits zero during O1 the student goes on to S6 (after Section I) or S10 (after Section II) (UI-FLOW-21).
 - O2 Exit (UI-EXT-01 to UI-EXT-04): More menu entry → confirmation (our design) → S0 with the attempt resumable; the section clock is absolute and keeps running (UI-TIMER-21).
@@ -121,15 +122,15 @@ Layout of the reference screen (UI-BRK-01 to UI-BRK-04):
 - Full-bleed dark background with no header or footer band; background about #111111 (UI-BRK-02, measured on a small capture). The student's name sits at the bottom left.
 - Left-centre: a thin white-outlined box. A short caption, in our own words, names the remaining break time and sits above a very large countdown starting at 10:00 (UI-BRK-03).
 - Right: a two-line heading; one sentence saying a resume control will appear; a lead-in line; a numbered list of five conduct rules. Write our own heading, sentence and rules, or omit the list. Never reproduce the reference rules (UI-BRK-04).
-- After 0:00 a yellow pill labelled Resume Testing Now appears (UI-BRK-05). No proctor action is needed (UI-BRK-06).
+- After 0:00 a control labelled Resume Testing Now appears, and activating it starts Section II (UI-BRK-05). The break capture shows only the running countdown, so the control's place and look are not observed; our design is a yellow pill below the conduct list. No proctor action is needed (UI-BRK-06).
 
 Our additions (UI-BRK-07, UI-BRK-08): a skip control, labelled Skip Break (our label), visible from the first moment of the break and activated with a single click and no confirmation. It starts Section II at once: S8 opens and the Section II clock starts with it, with no screen in between. The skip control is replaced by the resume control when the countdown reaches zero, and the resume control behaves the same way. Whether the digits stay at 0:00 or vanish after 0:00 is undecided (UI-BRK-09).
 
 ### 5.2 Completion screen (S10)
 
-Full-bleed navy background, about #1b2264 (UI-END-02, measured on a small capture), with decoration of our own choosing; a help link at top left, a return-home link at top right; a white card centred (UI-END-01). Card: heading announcing completion, one line saying the answers were submitted, an illustration, three short guidance lines, one yellow pill labelled Return to Homepage (UI-END-03, UI-END-04). Write our own heading, lines and illustration; our three lines concern saving and results, not proctors. The pill saves the attempt and opens S0.
+A thin white strip along the top carries a help link at the left and a return-home link at the right; whether we keep them is open (UI-END-01, UI-END-06). Below it the background is full-bleed navy, about #1b2264 (UI-END-02, measured on a small capture), with decoration of our own choosing. A heading announcing completion and one line saying the answers were submitted sit centred above a white card (UI-END-03). The card holds an illustration at the left and three short guidance groups at the right. One yellow pill labelled Return to Homepage sits below the card, outside it (UI-END-04). Write our own heading, lines and illustration, and draw any rule inside the card ourselves; our three groups concern saving and results, not proctors. The pill saves the attempt and opens S0. Whether the reference's offline submission screens have an equivalent here is open (UI-FLOW-35).
 
-The review page's introductory paragraph and its legend wording are described by purpose only: one short paragraph inviting a last pass over skipped and marked questions; write our own (UI-END-05).
+The review page's introductory paragraph and the navigator legend captions are static explanatory text, described by purpose only and never recorded: one short paragraph inviting a last pass over skipped and marked questions; write our own (UI-END-05).
 
 ## 6. Confirmation dialog pattern
 
@@ -137,7 +138,7 @@ One pattern serves the unscheduled break, the early section end and exit (UI-DLG
 
 - A white panel centred horizontally and vertically over the page. Measured on the unscheduled-break dialog: 900 x 251 px (UI-DLG-02, UI-DLG-03), left and right margins differing by at most 10 px (UI-DLG-11), top edge at about 38 percent of the viewport height (UI-DLG-04).
 - The page behind is dimmed by a flat scrim: a white area reads about #323232 under it, which is white at roughly 80 percent black (UI-DLG-05).
-- Content top to bottom: title row with a close control at the right; one or two body lines; an optional acknowledgment checkbox with one sentence of label; a right-aligned button row (UI-DLG-01).
+- Content top to bottom: title row with a close control at the right; body lines; an optional acknowledgment checkbox with one sentence of label; a right-aligned button row (UI-DLG-01). The order of checkbox and body depends on the variant: the unscheduled-break dialog puts the checkbox before its single body line; the move-on dialog puts its two body paragraphs before the checkbox. Our own dialogs follow the move-on order (UI-DLG-08).
 - Buttons: a secondary pill (white, thin dark outline) on the left, primary pill on the right. With an acknowledgment checkbox present the primary pill is disabled (light grey fill, grey text) until the box is checked (UI-DLG-06).
 - The move-on variant puts a status icon of our own design, in red, beside the title and uses a blue text link, labelled Return to section, in place of the secondary pill; its primary pill is labelled Next (UI-DLG-07, UI-DLG-12, UI-DLG-13).
 - Our focus rules (our design): focus moves into the dialog on open, Escape and the close control act as the return control, focus goes back to the opener on close (UI-DLG-08). Hover and pressed styles are undecided (UI-DLG-10).
@@ -151,18 +152,18 @@ Each tool lists how it is opened, its controls, its states, what persists, and i
 
 Opened by the Hide or Show pill (UI-TIMER-11). States: digits shown, digits hidden, five-minute (cannot hide). Persists: not recorded. Shortcut: UI-KEY-05.
 
-### 7.2 Annotate (UI-ANN-01 to UI-ANN-23)
+### 7.2 Annotate (UI-ANN-01 to UI-ANN-26)
 
 | Item | Detail |
 |---|---|
-| Opened by | Select text in a question or stimulus; the header button labelled Annotate becomes active; activating it highlights the selection and opens the bottom sheet (UI-ANN-01). The header button shows an active underline bar while the sheet is open (UI-ANN-18). The button's icon is our own design and stands for highlighting and note-taking. |
-| Controls | A highlight-colour swatch; an underline-style button; a multiline notes box; Save; Cancel; CLOSE in the title bar (UI-ANN-06, UI-ANN-07, UI-ANN-09, UI-ANN-21, UI-ANN-22). Whether CLOSE keeps unsaved text is unverified (UI-ANN-24). |
-| Functions on a saved highlight | Change its colour, add or remove an underline, write or edit a note, delete it (UI-ANN-14). A Delete control is expected; its label and placement are unverified (UI-ANN-19). |
+| Opened by | Select text in a question or stimulus; the header button labelled Annotate becomes active; activating it highlights the selection and opens the bottom sheet (UI-ANN-01). That the button is inactive without a selection is unverified. In the captured sheet-open frame the button's icon and label read mid-grey and no underline bar sits under it; the bar belongs to the open reference panel and the open More menu (UI-ANN-18). The button's icon is our own design and stands for highlighting and note-taking. |
+| Controls | A highlight-colour swatch (UI-ANN-25); an underline button (UI-ANN-26); a multiline notes box; Save; Cancel; CLOSE in the title bar (UI-ANN-06, UI-ANN-07, UI-ANN-09, UI-ANN-21, UI-ANN-22). Whether CLOSE keeps unsaved text is unverified (UI-ANN-24). |
+| Functions on a saved highlight | Change its colour, add or remove an underline, write or edit a note, delete it (UI-ANN-14). A control for deleting is needed; its label and placement are our own choice, made in A1.9 (UI-ANN-19). |
 | States | No selection (button inactive); selection made; sheet open (new); highlight saved; sheet open (editing a saved one). |
 | Persists | A highlight and its note belong to the question where they were made and stay when the student leaves and returns within the section; notes do not show on other questions. This is unverified, from third-party reporting and our expectation (UI-ANN-20). Whether hovering or focusing a saved highlight reopens it is also unverified (UI-ANN-16). |
 | Shortcut | Ctrl+H (UI-KEY-07). |
 
-Measurements (all CAP-ANN): sheet height 300 px (UI-ANN-02), title bar 44 px (UI-ANN-03) in #201b20 (UI-ANN-04), body #f5f5f5 (UI-ANN-05), notes box 747 x 138 px (UI-ANN-08), Save pill 80 x 40 px (UI-ANN-09) in #006abd with a white bold label (UI-ANN-10), shared left inset of 168 px (UI-ANN-11). The sheet is full width and anchored to the bottom; the page behind is not dimmed (UI-ANN-17). The title bar shows at the left a bold lead-in naming the action followed by the selected text in quotes, and at the right the CLOSE control; write our own lead-in wording (UI-ANN-06). The colour swatch is filled #fae698, measured (UI-ANN-12); the highlight being edited is #fbcb38, measured (UI-ANN-13). The resting highlight in the text is inferred to use the swatch colour and is unverified (UI-ANN-23); a thin line runs under a highlight, and we draw our own line style. Colour palette and underline choices are unknown (UI-ANN-15).
+Measurements (all CAP-ANN): sheet height 300 px (UI-ANN-02), title bar 44 px (UI-ANN-03) in #201b20 (UI-ANN-04), body #f5f5f5 (UI-ANN-05), notes box 747 x 138 px (UI-ANN-08), Save pill 80 x 40 px (UI-ANN-09) in #006abd with a white bold label (UI-ANN-10), shared left inset of 168 px (UI-ANN-11). The sheet is full width and anchored to the bottom, so it covers the footer; the page behind is not dimmed (UI-ANN-17). The title bar shows at the left a bold lead-in naming the action followed by the selected text in quotes, and at the right the CLOSE control; write our own lead-in wording (UI-ANN-06). The colour swatch is filled #fae698, measured (UI-ANN-12); the highlight being edited is #fbcb38, measured (UI-ANN-13). The resting highlight in the text is inferred to use the swatch colour and is unverified (UI-ANN-23); a thin line runs under a highlight, and we draw our own line style. Colour palette and underline choices are unknown (UI-ANN-15).
 
 ### 7.3 Option eliminator (UI-ELM-01 to UI-ELM-07)
 
@@ -182,7 +183,7 @@ That eliminating or restoring never selects or clears an answer by itself is unv
 |---|---|
 | Opened by | The control with the label Mark for Review at the left of the question bar, or the shortcut (UI-MRK-01). Its icon is our own design and stands for marking a question to come back to. |
 | Controls | One toggle; no confirmation (UI-MRK-03). |
-| States | Unmarked: icon in neutral dark ink, regular label. Marked: icon in red, bold label. The marked red is #ab2335 with a tolerance of 6, sampled on CAP-RED (UI-MRK-02). |
+| States | Unmarked: icon in neutral dark ink, regular label. Marked: icon in red, bold label. The marked red is #ab2335 with a tolerance of 16, sampled on CAP-RED (UI-MRK-02). |
 | Persists | The mark is shown in the question menu and on the review page. That it lasts for the rest of the section and does not carry into the next one is unverified, third-party reporting (UI-MRK-05). |
 | Shortcut | Ctrl+Alt+V, plus Alt+P on Windows (UI-KEY-06). |
 
@@ -212,7 +213,7 @@ The tool's documented purpose is to help the student keep focus while reading (U
 
 Limits, step and whether header and footer scale with content are unknown (UI-ZM-02).
 
-### 7.7 More menu (UI-MORE-01 to UI-MORE-09)
+### 7.7 More menu (UI-MORE-01 to UI-MORE-11)
 
 | Item | Detail |
 |---|---|
@@ -222,7 +223,7 @@ Limits, step and whether header and footer scale with content are unknown (UI-ZM
 | Persists | Nothing. |
 | Shortcut | F1 opens the shortcut list; Ctrl+Alt+H opens help (UI-KEY-13). |
 
-The panel opens directly under the control, aligned to the right window edge, with a soft shadow and no visible border (UI-MORE-03). Rows are 56 px tall (UI-MORE-04, CAP-MORE). Entries: Help opens an in-app help view in our own words (UI-MORE-06); Shortcuts opens the table in section 8 (UI-MORE-07); Unscheduled Break and Exit the Exam are described below. Whether our app keeps the Assistive Technology row, drops it or shows it as a stub is not decided: it is an unknown with options for A1.9, and the row may be reinstated (UI-MORE-08). Reference and Calculator controls are not shown (UI-MORE-09).
+The panel opens directly under the control, with a soft shadow and no visible border. Its right edge is 30 px inside the window's right edge, level with the right end of the More control's underline bar (UI-MORE-03). Rows are 56 px tall (UI-MORE-04, CAP-MORE). Entries: Help opens a help view of our own inside the app, in our own words (UI-MORE-06); Shortcuts opens the table in section 8 (UI-MORE-07); how the help view and the list are closed, and the return to the screen beneath, are open (UI-MORE-11); the Unscheduled Break row and the Exit the Exam row are described below. Whether our app keeps the Assistive Technology row, drops it or shows it as a stub is not decided: it is an unknown with options for A1.9, and the row may be reinstated (UI-MORE-08). Reference and Calculator controls are not shown (UI-MORE-09). If a reference panel is enabled (UI-HEAD-13), its conditional controls and placement are in UI-MORE-10.
 
 ### 7.8 Unscheduled break (UI-UBK-01 to UI-UBK-14)
 
@@ -234,7 +235,7 @@ The panel opens directly under the control, aligned to the right window edge, wi
 | Persists | Only the section clock, which keeps running throughout; the student returns to the same question (UI-UBK-09). |
 | Shortcut | None documented. |
 
-Step 1 is the confirmation pattern of section 6: a title warning that testing time will be lost, one checkbox sentence for the acknowledgment, one short line asking laptop users not to close the device (UI-UBK-02). Write our own text.
+Step 1 is the confirmation pattern of section 6: a title warning that testing time will be lost, one checkbox sentence for the acknowledgment, then one short line asking laptop users not to close the device; in this variant the checkbox comes before the body line (UI-UBK-02). Write our own text. Cancel, and Resume Testing on the break screen, return to the screen the break was opened from, a question or the review page.
 
 Step 2 is a full-screen dark screen, #1c1c1c (UI-UBK-03). The left box is outlined thinly in white, 274 x 143 px with its left edge at about 18 percent of the width (UI-UBK-05, UI-UBK-06); inside it a short caption in our own words, naming the time left in the section, sits above a very large live countdown of the section clock (UI-UBK-04). The right group has a heading, two bullet points, and a yellow Resume Testing pill, 146 x 44 px (UI-UBK-07, UI-UBK-08) with fill #ffd832 (UI-UBK-12). The two bullets carry the laptop warning and the rule that the next stage follows if time runs out; write our own. If the clock reaches zero here, see UI-FLOW-21 and UI-UBK-10. Whether Section II has the same tool is unknown (UI-UBK-11).
 
@@ -248,7 +249,7 @@ Step 2 is a full-screen dark screen, #1c1c1c (UI-UBK-03). The left box is outlin
 | Persists | Answers are saved as the student works (documented); our app also keeps marks, eliminations and annotations with the attempt (UI-EXT-03). The section clock keeps running. |
 | Shortcut | None documented. |
 
-What follows the entry in the reference is not documented (UI-EXT-02). Our candidates are listed in the Unknowns. If the attempt stays resumable, the resume rule of section 3.4 applies (UI-EXT-04).
+What follows the entry in the reference is not documented (UI-EXT-02). If a confirmation follows, it uses the dialog pattern of section 6 with controls and labels of our own (UI-EXT-05). Our candidates are listed in the Unknowns. If the attempt stays resumable, the resume rule of section 3.4 applies (UI-EXT-04).
 
 ## 8. Keyboard shortcuts
 
@@ -276,7 +277,7 @@ Windows and Chromebook share a column; Mac is separate. Digits 1 to 5 map to cho
 | Response editor: focus the toolbar | Alt+F10 | Opt+F10 | UI-KEY-18 |
 | Pause timer (accommodation only; not built) | Ctrl+Alt+P | Cmd+Opt+P | UI-KEY-20 |
 
-Notes. The Annotate row is listed inconsistently in the published sources; confirm it in a live capture (UI-KEY-07). The insert-symbols row is unverified: the published list gives the Windows form and the Mac form is assumed to be the Command equivalent (UI-KEY-17). The other Mac editor keys are Command equivalents (UI-KEY-14). Calculator and reference-sheet shortcuts are omitted because those tools are not shown (UI-MORE-09, UI-FRQ-18). For multi-select items the reference uses the space bar to choose; Section I specifics belong to the A1.5 spec.
+Notes. The Annotate row is listed inconsistently in the published sources; confirm it in a live capture (UI-KEY-07). The insert-symbols row is unverified: the published list gives the Windows form and the Mac form is assumed to be the Command equivalent (UI-KEY-17). The other Mac editor keys are Command equivalents (UI-KEY-14). Cut, copy and paste are listed as editor commands without a published chord; their keyboard path is open (UI-KEY-21). Calculator and reference-sheet shortcuts are omitted because those tools are not shown (UI-MORE-09, UI-FRQ-18). For multi-select items the reference uses the space bar to choose; Section I specifics belong to the A1.5 spec.
 
 ## 9. Section II (typed response)
 
@@ -309,6 +310,7 @@ The layout of Section II is not publicly documented. Nothing in this subsection 
 | Code-style toggle | (a) none; (b) one extra toolbar function | UI-FRQ-20 |
 | Review page | (a) a page listing parts; (b) none (unverified inference) | UI-FLOW-31, UI-FLOW-18 |
 | Mark for review | (a) none; (b) one mark for the question | UI-MRK-04 |
+| Part-to-part movement, footer contents, early-end control label and place on S8 | (a) move through the response boxes, footer with name and early-end control; (b) parts menu in the footer with the early-end control beside it | UI-FRQ-21 |
 
 ## 10. Deviations
 
@@ -336,18 +338,21 @@ Required by the issue:
 Other unknowns and unverified items:
 
 - Section II review page: UI-FLOW-18 (state), UI-FLOW-31 (unverified). Directions or start screens: UI-FLOW-30. Standard-timing forward control: UI-FLOW-32. Reference Section II clock start: UI-FLOW-33.
+- Re-entering an unfinished attempt from S0: UI-FLOW-34. Offline submission screens: UI-FLOW-35. Controls of S0 and S1: UI-FLOW-36. How practice mode is set: UI-FLOW-37.
+- Completion screen header links: UI-END-06.
+- Section II working view: part-to-part movement, footer contents and the early-end control: UI-FRQ-21.
 - Break after 0:00: UI-BRK-09.
 - Dialog hover and pressed states: UI-DLG-10.
-- Annotate palette and underline choices: UI-ANN-15; reopening saved highlights: UI-ANN-16; Delete control: UI-ANN-19; persistence of highlights: UI-ANN-20; resting highlight fill: UI-ANN-23.
+- Annotate palette and underline choices: UI-ANN-15; reopening saved highlights: UI-ANN-16; Delete control: UI-ANN-19; persistence of highlights: UI-ANN-20; resting highlight fill: UI-ANN-23; unsaved text on CLOSE: UI-ANN-24; colour and underline controls: UI-ANN-25, UI-ANN-26.
 - Eliminated-choice interactions: UI-ELM-04, UI-ELM-05; mode survival: UI-ELM-06; elimination persistence: UI-ELM-07.
 - Mark in Section II: UI-MRK-04; mark persistence: UI-MRK-05.
 - Line reader appearance: UI-LNR-03; pointer tracking: UI-LNR-04.
 - Zoom limits: UI-ZM-02; zoom persistence as a practice decision: UI-ZM-03.
-- Assistive Technology row: UI-MORE-08. Reference or calculator tools: UI-MORE-09, UI-FRQ-18.
-- Unscheduled break in Section II: UI-UBK-11. Exit follow-up: UI-EXT-02.
+- Assistive Technology row: UI-MORE-08. Reference or calculator tools: UI-MORE-09, UI-FRQ-18; conditional reference panel controls: UI-MORE-10. Help and shortcut-list dismissal: UI-MORE-11.
+- Unscheduled break in Section II: UI-UBK-11. Exit follow-up: UI-EXT-02; exit confirmation controls: UI-EXT-05.
 - Hidden-timer appearance: UI-TIMER-12.
 - Word count and spell-check: UI-FRQ-10, UI-FRQ-11. Autosave timing: UI-FRQ-19. Code toggle: UI-FRQ-20.
-- Insert-symbols Mac shortcut: UI-KEY-17. Browser-safe fallbacks for reserved shortcuts: UI-KEY-19.
+- Insert-symbols Mac shortcut: UI-KEY-17. Cut, copy and paste chords: UI-KEY-21. Browser-safe fallbacks for reserved shortcuts: UI-KEY-19.
 - Practice-build label differences: UI-UNK-02.
 - One capture of the real Section II, if one can ever be taken, would settle most of section 9.2.
 
@@ -357,20 +362,20 @@ The full candidate lists live in `requirements-flow.yaml` under each id's `optio
 
 Every requirement id in `requirements-flow.yaml`, by area.
 
-- FLOW: UI-FLOW-01 to UI-FLOW-21, UI-FLOW-30 to UI-FLOW-33.
+- FLOW: UI-FLOW-01 to UI-FLOW-21, UI-FLOW-30 to UI-FLOW-37.
 - TIMER: UI-TIMER-10 to UI-TIMER-22.
 - BRK: UI-BRK-01 to UI-BRK-09.
-- END: UI-END-01 to UI-END-05.
+- END: UI-END-01 to UI-END-06.
 - DLG: UI-DLG-01 to UI-DLG-14.
-- ANN: UI-ANN-01 to UI-ANN-23.
+- ANN: UI-ANN-01 to UI-ANN-26.
 - ELM: UI-ELM-01 to UI-ELM-07.
 - MRK: UI-MRK-01 to UI-MRK-05.
 - LNR: UI-LNR-01 to UI-LNR-04.
 - ZM: UI-ZM-01 to UI-ZM-03.
-- MORE: UI-MORE-01 to UI-MORE-09.
+- MORE: UI-MORE-01 to UI-MORE-11.
 - UBK: UI-UBK-01 to UI-UBK-14.
-- EXT: UI-EXT-01 to UI-EXT-04.
-- KEY: UI-KEY-01 to UI-KEY-20.
-- FRQ: UI-FRQ-01 to UI-FRQ-20.
+- EXT: UI-EXT-01 to UI-EXT-05.
+- KEY: UI-KEY-01 to UI-KEY-21.
+- FRQ: UI-FRQ-01 to UI-FRQ-21.
 - DEV: UI-DEV-01 to UI-DEV-03.
 - UNK: UI-UNK-01, UI-UNK-02.

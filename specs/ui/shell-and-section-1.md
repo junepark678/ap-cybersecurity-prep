@@ -43,7 +43,11 @@ rows, line reader) and Section II. Those belong to the flow and tools specs.
 
 Three horizontal bands: a header, a content band and a footer (UI-FRAME-01).
 The page is plain white, edge to edge (UI-FRAME-02). Header and footer are
-fixed; only the content band scrolls (UI-FRAME-05). The footer, measured from
+fixed; only the content band scrolls (UI-FRAME-05). Overlays differ in what
+they leave in view: the navigator popup and the directions panel leave header
+and footer visible (the directions dim covers the footer, not the header); the
+annotation sheet is full width and covers the footer; the reference panel
+covers the right part of the footer. The footer, measured from
 the top of its separator, is 75 px tall (UI-FRAME-03). The reference capture
 puts the header separator 104 px from its top, but that number includes an
 operating-system title strip that a web page does not have (UI-FRAME-04, open
@@ -81,9 +85,11 @@ Three zones across the full width (UI-HEAD-01).
 - **Centre.** The timer digits with the Hide pill beneath
   (UI-HEAD-05, UI-HEAD-06). The centre axis is that of the question column.
 - **Right.** Tool buttons, each an icon over a label, left to right
-  Reference, Annotate, More (UI-HEAD-07 to UI-HEAD-10). The open tool shows a
-  2 px dark underline beneath its label. Whether the Reference button belongs
-  to this exam at all is unknown (UI-HEAD-13).
+  Reference, Annotate, More (UI-HEAD-07 to UI-HEAD-10). The open Reference
+  tool and the open More menu show a 2 px dark underline beneath the label; in
+  the captured frame with the annotation sheet open, Annotate reads mid-grey
+  and has no underline (UI-HEAD-09). Whether the Reference button belongs to
+  this exam at all is unknown (UI-HEAD-13).
 
 Controls and what they do:
 
@@ -102,7 +108,7 @@ Shortcuts for these controls are recorded in the YAML.
 One clock per section, counting down from the start of the section, per
 student (UI-TIMER-01). The digits are minutes and seconds; how a value over an
 hour is written is open (UI-TIMER-02). Digits are near-black (UI-TIMER-03) and
-turn red when five minutes remain (UI-TIMER-04, exact red open in
+turn red when five minutes remain (UI-TIMER-04; the red is about #c0213e,
 UI-TIMER-05). From five minutes on the clock cannot be hidden and a
 dismissible message appears (UI-TIMER-06); its text and placement are open
 (UI-TIMER-07, write our own). Hiding does not pause (UI-TIMER-08). A pause
@@ -125,9 +131,10 @@ UI-QBAR-02).
   in the navigator and on the review page (UI-QBAR-04, UI-QBAR-05).
 - Option Eliminator toggle: a 28 by 26 px square icon button at the right end,
   9 px inset, own-design icon (function: eliminate choices). Off: thin dark-grey
-  border. On: solid blue-violet (about #4356a6) with a white icon
+  border and white interior. On: solid blue-violet (about #4356a6) with a white icon
   (UI-QBAR-06). Elimination is remembered per question (UI-QBAR-07).
-- Answer and marked state are saved at once (UI-QBAR-08).
+- Answers are saved on the device as they change (UI-QBAR-08). When marks are
+  written and how long they last are unverified (UI-QBAR-10).
 
 **Answer choices** (UI-CHOICE-01): full-width boxes, 664 by 49 px, 1 px border
 (#464646), white fill, 8 px radius (UI-CHOICE-02, UI-CHOICE-03), 15 px apart
@@ -137,14 +144,15 @@ the reading face, or the code face on a chip for code (UI-CHOICE-12).
 Activating a choice selects it and clears the previous one. The selected
 appearance, hover, clear-by-second-click, multi-select and interaction with
 eliminated choices are unknown (UI-CHOICE-06 to UI-CHOICE-08,
-UI-CHOICE-10, UI-CHOICE-11).
+UI-CHOICE-10, UI-CHOICE-11). Any selected, hover or pressed look is our own
+design, with no value taken from a capture.
 
 **Elimination mode** (UI-CHOICE-09): while on, each row has a control outside
 the box on the right. Not eliminated: an own-design eliminate icon button.
-Eliminated: border, badge and text turn light grey (about #bfbcbc), a 2 px
+Eliminated: border, badge and text turn light grey (about #bfbcbc), a thin
 near-black line crosses the row and the right control becomes the underlined
-text Undo, which restores the choice. Elimination never changes the selected
-answer.
+text Undo, which restores the choice. The effect of eliminating or restoring on
+the selected answer is unverified (UI-ELM-04).
 
 ## 6. Split layout with a stimulus (UI-SPLIT)
 
@@ -162,31 +170,36 @@ Three zones whose centre line is 38 px below the footer separator (UI-FOOT-01).
 
 | Zone | Control | Label | Activation |
 |---|---|---|---|
-| Left | Student name | the student's name (run time) | none; identifies the student on every screen (UI-FOOT-02) |
+| Left | Student name field | none; the student's name, supplied at run time | none; identifies the student on every screen (UI-FOOT-02) |
 | Centre | Question pill | Question N of M with a chevron | Opens or closes the navigator (UI-FOOT-03) |
 | Right | Next | Next | Next question; from the last question goes to the review page (UI-FOOT-04, UI-FOOT-05) |
 | Right, left of Next | Back | Back | Previous question; absent on question 1 (UI-FOOT-06) |
 
 The question pill is black, 154 by 37 px, and centred on the page axis
 (UI-FOOT-03, UI-FOOT-07); its chevron points up when the navigator is closed
-and down when open. Next is a solid blue (#006abd) 74 by 38 px pill with its
-right edge 44 px from the window edge. Movement between questions inside the
+and down when open. Next is a solid blue (#006abd) 76 by 38 px pill with its
+right edge 43 px from the window edge. Movement between questions inside the
 section is free until the clock ends (UI-FOOT-08).
 
 ## 8. Question navigator (UI-NAV)
 
-Opens above the question pill, centred, resting on the footer separator, with a
-caret toward the pill (UI-NAV-01). White, about 492 by 296 px for 17 questions,
+Opens above the question pill, centred, a few pixels (4 px) above the footer
+separator, with a caret toward the pill (UI-NAV-01). White, about 492 by 296 px for 17 questions,
 radius about 8 px, soft shadow (UI-NAV-02). Rows from top to bottom:
 
 1. Title "Section I Questions" and an icon-only Close at the right (UI-NAV-03,
    UI-NAV-04).
-2. A legend of Current, Unanswered, For Review, each with its icon
-   (UI-NAV-06); hairline dividers frame it (UI-NAV-05).
+2. A legend row of three entries, each an own-design icon with a short caption
+   of our own, standing for the open question, a question with no answer and a
+   marked question (UI-NAV-06). The captions are static explanatory text, not
+   operating labels, and are not recorded. Hairline dividers frame the row
+   (UI-NAV-05).
 3. A grid of numbered cells, ten per row (UI-NAV-07): 29 by 29 px, dashed 1 px
-   border, bold blue number. Current is marked by an own-design marker above the
-   cell and an underlined number. Marked-for-review shows a red marker
-   (UI-NAV-08, about #bf2b3f). The answered look is unknown (UI-NAV-09).
+   border, bold blue number. The open question is marked by an own-design marker above the
+   cell and an underlined number. A marked cell shows a red in-cell
+   indicator: the red is measured on the legend icon (13 by 15 px, about
+   #bf2b3f, UI-NAV-13), while the indicator's own size and placement are our
+   design, chosen in A1.9 (UI-NAV-08). The answered look is unknown (UI-NAV-09).
 4. A pill labelled Go to Review Page (UI-NAV-10).
 
 Choosing a cell jumps to that question and closes the popup; the close
@@ -198,8 +211,9 @@ questions and set grouping is open (UI-NAV-12).
 Reached by Next on the last question or by Go to Review Page; header and
 footer stay (UI-REVIEW-01). A centred title "Check Your Work" (UI-REVIEW-02),
 a short guidance paragraph (purpose and length only; write our own,
-UI-REVIEW-03), then a white rounded card holding a heading, a legend
-(Unanswered, For Review) and the full question grid (UI-REVIEW-04). Each cell
+UI-REVIEW-03), then a white rounded card holding a heading, a legend of two
+entries (captions of our own, as in UI-NAV-06) and the full question grid
+(UI-REVIEW-04). Each cell
 opens its question (UI-REVIEW-05). What the Next control does for a
 standard-time student, and the footer pill's presence, are open
 (UI-REVIEW-06, UI-REVIEW-07). The rules for leaving a timed section belong to
@@ -210,18 +224,19 @@ the flow spec.
 A white panel 862 by 593 px drops from the Directions control, its left edge 38
 px from the window edge, with an upward caret (UI-DIR-01). While it is open
 the content band and footer are dimmed to about #b3b3b3 (UI-DIR-02); the header
-is not dimmed. The body is a lead paragraph plus four short paragraphs set in
-the reading face at about 16 px on a 24 px line pitch (UI-DIR-03, write our
-own). The scrolling text area carries the focus ring (UI-DIR-05). A yellow
-pill labelled Close (about #ffd832, 84 by 39 px) at the bottom right closes the
+is not dimmed. The body is a bold two-line lead paragraph plus five body
+blocks (one, one, one, three and three lines) set in the reading face at about
+16 px on a 24 px line pitch (UI-DIR-03, write our own). The scrolling text
+area carries the focus ring (UI-DIR-05). A yellow pill labelled Close (about #ffd832, 84 by 39 px) at the bottom right closes the
 panel (UI-DIR-04). Whether a directions screen precedes the first question, and
 how the panel can be dismissed, are unknown (UI-DIR-06, UI-DIR-07).
 
 ## 11. Focus indication (UI-FOCUS)
 
-A 3 px purple-blue outline (about #6a6fab) with a small radius around the
-focused control or region (UI-FOCUS-01); one capture shows a lighter tint
-(UI-FOCUS-02). F6 and Shift+F6 cycle between header, content and footer
+A 3 px purple-blue outline with a small radius around the focused control or
+region. Over the undimmed page it reads about #9095d1, which is the ring colour
+(UI-FOCUS-01); seen through the directions scrim it reads about #6a6fab, its
+dimmed appearance and not a second tint (UI-FOCUS-02). F6 and Shift+F6 cycle between header, content and footer
 (UI-FOCUS-03). Whether the ring shows for pointer presses (UI-FOCUS-04) and
 hover appearances (UI-FOCUS-05) are unknown.
 
@@ -252,27 +267,27 @@ inside otherwise measured controls.
 | UI-HEAD-12 | unknown | Annotate button label on this exam | Annotate; Highlights and Notes |
 | UI-HEAD-13 | unknown | Whether Reference (and a calculator) exist for this exam | Omit both; or show Reference with own content |
 | UI-TIMER-02 | unknown | Digit format over 60 minutes | 80:00; or 1:20:00 |
-| UI-TIMER-05 | unverified | Exact red of the digits | #c0213e; #cb4846; #b82e3f |
 | UI-TIMER-07 | unknown | Five-minute message text, position, styling | Toast under the timer; or modal banner |
 | UI-TIMER-08 | unverified | Hide does not pause | Cosmetic only |
 | UI-QCOL-06 | unverified | Whether the question bar scrolls away | Scrolls with content; or sticky |
 | UI-QCOL-07 | unknown | Column behaviour under 664 px plus margins | Shrink with 32 px padding; or horizontal scroll |
 | UI-QBAR-07 | unverified | Whether eliminator mode is global or per question | Global mode, per-question marks; or per question |
-| UI-CHOICE-06 | unknown | Selected-choice appearance | 2 px blue border and filled badge; tinted box; dark badge |
-| UI-CHOICE-07 | unknown | Choice hover and pressed | None; #f5f5f5 fill; darker border |
+| UI-QBAR-10 | unverified | When marks are written; whether they carry into the next section | Written at once and cleared at the next section; or kept for the attempt |
+| UI-CHOICE-06 | unknown | Selected-choice appearance (own design, no captured value) | Heavier accent-blue border and filled badge; tinted box; dark badge |
+| UI-CHOICE-07 | unknown | Choice hover and pressed (own design) | None; very light grey fill; darker border |
 | UI-CHOICE-08 | unknown | Second press on the selected choice | Clears; or nothing |
 | UI-CHOICE-10 | unknown | Selecting an eliminated choice or eliminating the selected one | Restore and clear; or refuse |
 | UI-CHOICE-11 | unknown | Two-answer questions and their look | Single-select only; or same boxes with a count prompt |
 | UI-SPLIT-02 | unverified | Stimulus left, question right | As stated; or stacked on narrow windows |
-| UI-SPLIT-03 | unknown | Pane proportions | Equal halves; or about 48 to 52 |
+| UI-SPLIT-03 | unknown | Pane proportions (own design) | Equal halves; or a wider stimulus pane |
 | UI-SPLIT-04 | unknown | Split-pane divider look and draggability | Fixed thin neutral rule; or draggable with grip (unverified, third-party) |
 | UI-SPLIT-05 | unverified | Independent pane scrolling | Independent; or whole band |
 | UI-SPLIT-06 | unknown | Whether the question bar spans both panes | Question pane only; or both |
 | UI-SPLIT-07 | unverified | Stimulus stays across a set | Same, scroll kept; or reset |
 | UI-SPLIT-08 | unknown | Rendering of tables and logs in the stimulus | Bordered tables; logs in code face with line numbers |
 | UI-SPLIT-09 | unverified | Annotation works on the stimulus | Both panes; or question only |
-| UI-NAV-08 | unverified | In-cell marker placement | Top-right corner overlap; or replacing the current-question marker position |
-| UI-NAV-09 | unknown | Navigator answered-cell colour | Solid #006abd; or indigo about #3a4fa8 |
+| UI-NAV-08 | unknown | In-cell marker size and placement (own design) | Lower-left corner; centred on the lower edge; or in the current-question marker position above the cell |
+| UI-NAV-09 | unknown | Navigator answered-cell colour (own design) | Solid #006abd; or an own dark indigo |
 | UI-NAV-11 | unverified | Outside press closes the popup | Both; or close control and pill only |
 | UI-NAV-12 | unknown | Popup growth for 60 questions; set grouping | Grow per row; or scroll; or label sets |
 | UI-REVIEW-02 | unverified | Title size and weight | 28 px regular; or 24 px medium |
@@ -284,7 +299,7 @@ inside otherwise measured controls.
 | UI-DIR-06 | unknown | Whether a directions screen precedes question 1 | Full screen with a primary button; panel opens itself; nothing opens |
 | UI-DIR-07 | unknown | How the panel is dismissed; whether header stays operable | Close and toggle only; or scrim and Escape too |
 | UI-FOCUS-04 | unknown | Ring on pointer press | Focus-visible only; or any focus |
-| UI-FOCUS-05 | unknown | Hover appearance across controls | #f0f0f0 fill and underline; or no change |
+| UI-FOCUS-05 | unknown | Hover appearance across controls | #eeeeee fill and underline; or no change |
 
 State-level unknowns inside measured controls (appearance or behaviour of that
 state is not captured, options as in the matching requirement above where one
@@ -292,10 +307,11 @@ exists, otherwise use the ring of UI-FOCUS-01 and no hover change):
 
 | Requirement | States |
 |---|---|
-| UI-HEAD-04 | hover |
-| UI-HEAD-06 | timer-hidden (unverified), after-five-minutes |
+| UI-HEAD-04 | hover, keyboard-focus (unverified) |
+| UI-HEAD-06 | timer-hidden (unverified), after-five-minutes, keyboard-focus (unverified) |
+| UI-HEAD-08 | keyboard-focus (unverified) |
 | UI-HEAD-09 | needs-selection |
-| UI-QBAR-04 | hover |
+| UI-QBAR-04 | hover, keyboard-focus (unverified) |
 | UI-QBAR-06 | keyboard-focus |
 | UI-CHOICE-01 | selected, hover, keyboard-focus |
 | UI-CHOICE-09 | keyboard-focus |
