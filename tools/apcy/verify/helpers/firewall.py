@@ -313,26 +313,41 @@ def parse_rule_lines(text: str) -> list[Rule]:
     return rules
 
 
-_PACKET = re.compile(
+_PACKET_BODY = (
     r"\b(inbound|outbound)\b\s+([A-Za-z][\w-]*)\s+(?:(?:port\s+)?(\d+)\s+)?from\s+"
-    r"([0-9a-fA-F:.]+)(?:\s+to\s+([0-9a-fA-F:.]+))?",
-    re.IGNORECASE,
+    r"(\S+)(?:\s+to\s+(\d\S*|[0-9a-fA-F]*:\S*))?"
 )
+_PACKET_SEARCH = re.compile(_PACKET_BODY, re.IGNORECASE)
+_PACKET_WHOLE = re.compile(rf"\s*{_PACKET_BODY}\.?\s*", re.IGNORECASE)
+_TRAILING_PUNCTUATION = ".,;!?)\"'"
 
 
-def parse_packet(text: str) -> Packet:
+def parse_packet(text: str, *, whole: bool = False) -> Packet:
     """A packet written `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]`.
 
-    The port may be left out (ICMP). The words `port` and the destination are optional.
+    The port may be left out (ICMP). The words `port` and the destination are optional. An
+    address is read exactly: `198.51.100.7x` is an error, never `198.51.100.7`.
+
+    With `whole=True` the text is nothing but the packet (an answer option): a final full stop is
+    allowed, any other word or character before or after it is an error. Otherwise the packet is
+    found inside prose (a stem), and the text must hold exactly one packet.
     """
-    match = _PACKET.search(text)
-    if not match:
-        raise FirewallError(f"not a packet description: {text!r}")
+    if whole:
+        match = _PACKET_WHOLE.fullmatch(text)
+        if not match:
+            raise FirewallError(f"not a packet description: {text!r}")
+    else:
+        found = list(_PACKET_SEARCH.finditer(text))
+        if not found:
+            raise FirewallError(f"not a packet description: {text!r}")
+        if len(found) > 1:
+            raise FirewallError(f"more than one packet is described in {text!r}; describe one")
+        match = found[0]
     direction, protocol, port, source, destination = match.groups()
     return make_packet(
         direction,
         protocol,
         port,
-        source.rstrip(".,"),
-        destination.rstrip(".,") if destination else None,
+        source.rstrip(_TRAILING_PUNCTUATION),
+        destination.rstrip(_TRAILING_PUNCTUATION) if destination else None,
     )
