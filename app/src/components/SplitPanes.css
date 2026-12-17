@@ -9,6 +9,8 @@
     width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden;
   }
   .SplitPanes__pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  /* The stage holds a pane's scroll region and, laid exactly over it, that pane's line reader mask (#88, DEC-53). */
+  .SplitPanes__stage { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
   .SplitPanes__scroll { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-gutter: stable; }
   /* DEC-10: a scroll region takes the ring on keyboard focus, drawn inside its edges. */
   .SplitPanes__scroll:focus-visible, .SplitPanes__divider:focus-visible {

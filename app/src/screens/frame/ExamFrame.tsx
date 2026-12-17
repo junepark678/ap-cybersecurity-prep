@@ -1,10 +1,22 @@
 import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
-import { Pill, PopoverAnchor, Separator, TextButton, ToolButton } from '../../components';
+import { Pill, PopoverAnchor, revealIn, Separator, TextButton, ToolButton } from '../../components';
 import { text } from '../../text/catalogue';
 import type { FrameModel } from './model';
 import { Timer } from './Timer';
 import './ExamFrame.css';
+
+/**
+ * Below the 960 × 540 floor the frame keeps that size and scrolls as a whole (DEC-02, ADR 0001 section 13). A control
+ * that takes focus there is brought wholly into the window, as far as it fits, so its focus ring shows (DEC-10); the
+ * engines' own focus scrolling stops once any part of it shows. Only the frame scrolls here: a pane or the content
+ * band brings what it holds into its own view as before. Above the floor the frame does not scroll and nothing moves.
+ */
+function revealFocus(event: FocusEvent) {
+  const frame = event.currentTarget as HTMLElement;
+  if (!(event.target instanceof Element) || (frame.scrollWidth <= frame.clientWidth && frame.scrollHeight <= frame.clientHeight)) return;
+  revealIn(frame, event.target.getBoundingClientRect());
+}
 
 /** Hands an element to a ref given as a callback or an object. */
 function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
@@ -84,7 +96,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       event.stopPropagation();
     } : undefined,
   };
-  return <div class="ExamFrame" data-section={model.section}>
+  return <div class="ExamFrame" data-section={model.section} onFocusIn={revealFocus}>
     {onDismissWindowNotice && <div class="ExamFrame__notice">
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>

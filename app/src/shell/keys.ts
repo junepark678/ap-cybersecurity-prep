@@ -137,9 +137,12 @@ export function isEditable(target: EventTarget | null): boolean {
 }
 
 /**
- * Installs the dispatcher on the document for as long as the calling component is mounted. `shortcuts` is read at
- * each key press, so it may close over fresh state; `screen` names the current screen, and a change of it cancels an
- * armed prefix (DEC-64).
+ * Installs the dispatcher for as long as the calling component is mounted. It listens on the window in the capture
+ * phase, the first place a key press reaches, so a key it consumes (a shortcut it runs, the prefix, or the key after
+ * the prefix) reaches no other listener: Escape after the prefix cancels the prefix and does not also close the
+ * directions panel or the navigator, and no other chord acts as the prefix's second key. A key it does not handle
+ * goes on untouched. `shortcuts` is read at each key press, so it may close over fresh state; `screen` names the
+ * current screen, and a change of it cancels an armed prefix (DEC-64).
  */
 export function useShortcuts(shortcuts: readonly Shortcut[], screen: string): void {
   const latest = useRef(shortcuts);
@@ -154,10 +157,10 @@ export function useShortcuts(shortcuts: readonly Shortcut[], screen: string): vo
     dispatcher.current = keys;
     const onKeyDown = (event: KeyboardEvent) => { keys.keydown(event); };
     const onBlur = () => keys.cancel();
-    document.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('blur', onBlur);
     return () => {
-      document.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('blur', onBlur);
       dispatcher.current = null;
     };

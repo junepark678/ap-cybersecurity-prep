@@ -74,8 +74,9 @@ function useTimeUp(engine: Engine, model: FrameModel | null): FrameModel | null 
  * frame (#76) with the section timer (#82). Section I questions use the question pane (#78).
  * Any other phase is not drawn by this build yet. A polite live region, always present, says the time-up message.
  *
- * The line reader (#88) dims the content band, which is the single column's one reading pane, and its shortcut is
- * registered with the shell's key dispatcher.
+ * The line reader (#88) dims the content band, which is the single column's one reading pane; a split question's
+ * panes are dimmed by the split layout instead, so the band's own mask is off there. Its shortcut is registered with
+ * the shell's key dispatcher.
  */
 export function SittingScreen({ questions, warningOnRestore = false }: { questions: QuestionPackage; warningOnRestore?: boolean }) {
   const engine = useEngine();
@@ -97,7 +98,8 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
     }
   };
   const content = useRef<HTMLElement>(null);
-  const reader = useLineReader(content, useEngineState(lineReaderShown) && !split);
+  const lineReader = useEngineState(lineReaderShown);
+  const reader = useLineReader(content, lineReader && !split);
   const shortcuts = useMemo(() => [lineReaderShortcut(engine)], [engine]);
   useShortcuts(shortcuts, useEngineState(screenKey));
   // Mount the live region empty before inserting a newly due warning.
@@ -118,7 +120,7 @@ export function SittingScreen({ questions, warningOnRestore = false }: { questio
       directionsPanel={directions.open ? <DirectionsPanel section={visible.section} title={visible.title}
         exam={questions.exam} blocks={blocks} onClose={directions.close} /> : null}
       overlay={directions.open ? <DirectionsScrim onPress={directions.close} /> : null}>
-      {visible.position ? <QuestionScreen questions={questions} /> : visible.section === 'I' ? <ReviewPage questions={questions}
+      {visible.position ? <QuestionScreen questions={questions} lineReader={lineReader} /> : visible.section === 'I' ? <ReviewPage questions={questions}
         onChoose={index => { returningFromReview.current = true; dispatch({ type: 'goToQuestion', index }); }} /> : null}
       {visible.section === 'II' ? <DirectionsLead exam={questions.exam} blocks={blocks}>
         <p class="DirectionsLead__pending">{text.partsPending}</p>

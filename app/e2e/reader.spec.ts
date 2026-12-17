@@ -348,7 +348,7 @@ async function openZoomed(browser: Browser, appUrl: string, host: Viewport, zoom
 
 const controls = (page: Page): [string, Locator, 'head' | 'foot'][] => [
   ['title', page.locator('.ExamFrame__title'), 'head'], ['Directions', page.locator('.ExamFrame__head .TextButton'), 'head'],
-  ['timer', page.locator('.ExamFrame__digits'), 'head'], ['Hide', page.locator('.ExamFrame__head .Pill'), 'head'],
+  ['timer', page.locator('.Timer__digits'), 'head'], ['Hide', page.locator('.Timer > .Pill'), 'head'],
   ['Annotate', page.locator('.ExamFrame__tool--annotate .ToolButton'), 'head'], ['More', page.locator('.ExamFrame__tool--more .ToolButton'), 'head'],
   ['name', page.locator('.ExamFrame__name'), 'foot'], ['question pill', page.locator('.ExamFrame__foot .Pill--question'), 'foot'],
   ['Back', page.getByRole('button', { name: 'Back', exact: true }), 'foot'], ['Next', page.getByRole('button', { name: 'Next', exact: true }), 'foot'],
