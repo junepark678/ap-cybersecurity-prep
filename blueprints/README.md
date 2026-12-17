@@ -136,6 +136,16 @@ level of defensive evidence, with no working malicious input.
 
 ### Distinct decisions across sections
 
+- Exam 1 Q10 asks which sign-in succeeds for one account. Show the saved
+  verifier, its salt and candidate digest outputs. Require students to select
+  the run using that account's saved salt before comparing its digest with
+  the verifier. Never ask students to infer whether two accounts use the
+  same password. Exam 5 B(iii) owns that cross-account comparison.
+- Exam 5 Q50 narrows an existing appliance rule. The source is already
+  correct and must keep access to one service. Choose the destination port
+  and protocol that remove unintended access to other services. Exam 5
+  C(ii) instead adds a missing exception for an authorized source ahead
+  of a default deny.
 - Exam 1 Q54 asks what happens to a confirmed malicious file after removal.
   E(iv) asks how quarantine isolates a file that remains on the device.
 - Exam 1 Q58 combines the supplied monitoring duties of two data classes.
