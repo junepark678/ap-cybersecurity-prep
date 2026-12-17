@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-3-q13
+exam: exam-3
+number: 13
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.A"
+ek: ["3.3.A.1"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q13-links.svg"
+      alt: >-
+        The Internet and segment T connect to the public side of the outer firewall. Segment K
+        branches from the link joining the two firewalls. Segments R and M branch off the
+        inner firewall on the private network.
+      caption: "Firline Sports network connections"
+stem:
+  - type: paragraph
+    text: >-
+      Firline Sports has removed the service names from its network map. A technician traces
+      the connections from the Internet and the private network. Which location is the
+      screened subnet?
+options:
+  A:
+    - type: paragraph
+      text: "Segment K on the top center branch"
+  B:
+    - type: paragraph
+      text: "Segment M on the lower right branch"
+  C:
+    - type: paragraph
+      text: "Segment R on the upper right branch"
+  D:
+    - type: paragraph
+      text: "Segment T on the lower left branch"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: >-
+    An Internet path to K passes the outer firewall, and a private path to K passes the inner
+    firewall.
+  B: "M shares the private side of the inner firewall with R."
+  C: "R can reach M without crossing the inner firewall."
+  D: "The Internet has a path to T before reaching the outer firewall."
+misconception_tags: ["inner-branch-as-dmz", "upper-branch-as-dmz", "public-edge-as-dmz"]
+explanation:
+  - type: paragraph
+    text: >-
+      Trace the path from each side to K. Internet traffic crosses the outer firewall, while
+      traffic from the private network crosses the inner firewall. That puts K in the screened
+      zone. T is outside both firewalls. R and M are inside both.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: screened-zone-between-public-and-private-networks
+  evidence_kind: diagram-element
+  direction: inverse
+scenario: firline-two-firewalls
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

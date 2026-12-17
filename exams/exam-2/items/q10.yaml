@@ -1,0 +1,94 @@
+schema_version: 1
+id: exam-2-q10
+exam: exam-2
+number: 10
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.C"
+ek: ["3.1.C.1", "3.1.C.4"]
+skill_category: 1
+skill: "1.D"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Cinderbay Kilns network review"
+      row_numbers: true
+      columns: ["Traffic", "Status", "Test result", "Use on arrival"]
+      rows:
+        - - "Firing instructions"
+          - "In use"
+          - "A novice can change a message in transit"
+          - "Kiln runs the received settings"
+        - - "Firing instructions"
+          - Proposed
+          - "Changes are rejected"
+          - "Kiln waits for a valid message"
+        - ["Batch summaries", "In use", "A novice can read a copy", "Staff post totals publicly"]
+stem:
+  - type: paragraph
+    text: >-
+      A wrong firing temperature ruins a full batch, a major loss. An analyst is documenting
+      the current risk to the integrity of firing instructions.
+  - type: paragraph
+    text: "Which risk register entry best reflects the test results?"
+options:
+  A:
+    - type: paragraph
+      text: >-
+        High risk. Little skill is needed to alter settings that can ruin a full kiln batch.
+  B:
+    - type: paragraph
+      text: >-
+        Low risk. A novice can make changes, but the kiln waits for valid instructions.
+  C:
+    - type: paragraph
+      text: >-
+        High risk. A novice can read batch summaries and learn confidential production totals.
+  D:
+    - type: paragraph
+      text: >-
+        Low risk. A novice can read the settings, but changing them takes expert skill.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    B gets the skill level right but credits the current kiln with the proposed safeguard in
+    row 2.
+option_evidence:
+  A: >-
+    Row 1 combines easy alteration with use of the altered settings and a major loss.
+  B: "Rejection applies to row 2, which is proposed."
+  C: >-
+    Row 3 concerns reading public totals, a different operation on a different message.
+  D: >-
+    Row 1 shows a novice changing the message. The reading test in row 3 covers summaries.
+misconception_tags:
+  - future-control-as-active
+  - confidentiality-for-integrity
+  - complexity-as-protection
+explanation:
+  - type: paragraph
+    text: >-
+      Use the first row. A novice can change the message in transit, and the kiln acts on what
+      it receives. That makes serious damage easy to cause, so the integrity risk is high.
+      Rejection is still a proposal. Reading public totals concerns a different message and
+      would not change the temperature. The test also rules out a need for expert skill.
+difficulty: hard
+est_seconds: 98
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: traffic-integrity-rating
+  evidence_kind: table-row
+  direction: forward
+scenario: cinderbay-firing-orders
+artifacts: ["table"]
+verification:
+  kind: none
+  hook: none
+bank: exam

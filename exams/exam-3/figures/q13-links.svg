@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="554" height="330" viewBox="0 0 554 330">
+  <title>Network connections at Firline Sports</title>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="middle" fill="#162c40">
+    <rect x="350" y="8" width="194" height="314" rx="6" fill="#f5f8fb" stroke="#36536d" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="447" y="36" font-size="16" fill="#162c40" font-weight="bold">Private network</text>
+    <path d="M70 73V164H152M70 164V259M202 164H300M251 164V73M350 164H445V116M445 164V214" fill="none" stroke="#36536d" stroke-width="2"/>
+    <circle cx="70" cy="164" r="4" fill="#164f60"/>
+    <circle cx="251" cy="164" r="4" fill="#164f60"/>
+    <circle cx="445" cy="164" r="4" fill="#164f60"/>
+    <rect x="8" y="21" width="124" height="52" rx="6" fill="#fff" stroke="#36536d" stroke-width="2"/>
+    <text x="70" y="52" font-size="16" fill="#162c40">Internet</text>
+    <rect x="8" y="259" width="124" height="52" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="70" y="290" font-size="16" fill="#162c40" font-weight="bold">Segment T</text>
+    <rect x="132" y="130" width="100" height="68" rx="6" fill="#fdf3dd" stroke="#886025" stroke-width="2"/>
+    <text x="182" y="158" font-size="16" fill="#162c40" font-weight="bold">Outer</text>
+    <text x="182" y="180" font-size="16" fill="#162c40">firewall</text>
+    <rect x="187" y="21" width="128" height="52" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="251" y="52" font-size="16" fill="#162c40" font-weight="bold">Segment K</text>
+    <rect x="270" y="130" width="100" height="68" rx="6" fill="#fdf3dd" stroke="#886025" stroke-width="2"/>
+    <text x="320" y="158" font-size="16" fill="#162c40" font-weight="bold">Inner</text>
+    <text x="320" y="180" font-size="16" fill="#162c40">firewall</text>
+    <rect x="381" y="64" width="128" height="52" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="445" y="95" font-size="16" fill="#162c40" font-weight="bold">Segment R</text>
+    <rect x="381" y="214" width="128" height="52" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="445" y="245" font-size="16" fill="#162c40" font-weight="bold">Segment M</text>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-1-q38
+exam: exam-1
+number: 38
+set_id: null
+unit: "3"
+topic: "3.2"
+lo: "3.2.B"
+ek: ["3.2.B.3"]
+skill_category: 2
+skill: "2.D"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Needlethorn Labs is retiring WEP in the fiber lab. Its policy requires the strongest
+      wireless encryption available on the replacement access point. Which change should the
+      technician apply and record?
+options:
+  A:
+    - type: paragraph
+      text: "Enable WPA3 on the lab access point."
+  B:
+    - type: paragraph
+      text: "Enable original WPA for the lab network."
+  C:
+    - type: paragraph
+      text: "Keep WEP and replace the network key."
+  D:
+    - type: paragraph
+      text: "Keep WEP and require a user login."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "WPA3 is the strongest encryption choice listed."
+  B: "Original WPA is weak even though it came after WEP."
+  C: "A key change leaves the weak protocol in place."
+  D: "Login checks control admission while leaving WEP active."
+misconception_tags: ["newer-means-strongest", "rotation-as-upgrade", "login-as-encryption"]
+explanation:
+  - type: paragraph
+    text: >-
+      WPA3 gives the strongest protection here against someone reading captured wireless
+      frames. Original WPA and WEP have known weaknesses. Changing a WEP key or checking a
+      user’s identity leaves the network on WEP.
+difficulty: easy
+est_seconds: 38
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: wireless-encryption-upgrade
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: needlethorn-radio-upgrade
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-3-q33
+exam: exam-3
+number: 33
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.B"
+ek: ["3.3.B.1", "3.3.B.2"]
+skill_category: 2
+skill: "2.C"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Thorncap Costume Hire moved its checkout tablets and wardrobe displays into separate,
+      isolated subnets. A faulty tablet still fills the checkout subnet with local traffic.
+      What effect does the separation have during this incident?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        It restores normal checkout traffic as the displays take on the excess load.
+  B:
+    - type: paragraph
+      text: >-
+        It protects the other tablets by confining the traffic to the faulty device.
+  C:
+    - type: paragraph
+      text: "It slows both groups because the two subnets share the local traffic."
+  D:
+    - type: paragraph
+      text: "It protects the displays while other checkout tablets can still slow down."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The isolated display subnet cannot take overflow traffic from checkout."
+  B: >-
+    The boundary surrounds the entire checkout group, including the other tablets.
+  C: "The scenario states that the subnets are isolated."
+  D: >-
+    The fault fills the checkout subnet, and its traffic stays out of the display subnet.
+misconception_tags: ["segmentation-as-load-sharing", "isolation-per-device", "shared-local-traffic"]
+explanation:
+  - type: paragraph
+    text: >-
+      Isolation keeps the excess traffic inside the checkout subnet. Other tablets share that
+      subnet, so they may still slow down. The displays neither receive the excess traffic nor
+      absorb it to speed up checkout. Separating the groups does not isolate each tablet from
+      its peers.
+difficulty: medium
+est_seconds: 52
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: restricted-cross-zone-impact
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: thorncap-local-outage
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

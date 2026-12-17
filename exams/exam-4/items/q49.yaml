@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-4-q49
+exam: exam-4
+number: 49
+set_id: null
+unit: "3"
+topic: "3.2"
+lo: "3.2.A"
+ek: ["3.2.A.4"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Spindlevale Camping separates its router, switch, wireless and remote access policies.
+      Which requirement belongs in the wireless security policy?
+options:
+  A:
+    - type: paragraph
+      text: "Disable unused management services on the site routers."
+  B:
+    - type: paragraph
+      text: "Require central authentication for wired switch administrators."
+  C:
+    - type: paragraph
+      text: "Set the minimum AES key length for traffic at access points."
+  D:
+    - type: paragraph
+      text: "List the staff roles permitted to open a remote VPN tunnel."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The management services are configured on routers."
+  B: "The clause governs how administrators sign in to wired switches."
+  C: >-
+    The wireless policy can set an AES key length for traffic carried by access points.
+  D: "The role list governs remote VPN connections."
+misconception_tags: ["router-policy-scope", "switch-policy-scope", "vpn-policy-scope"]
+explanation:
+  - type: paragraph
+    text: >-
+      A wireless policy can set an AES key length for traffic between access points and their
+      clients. The other requirements govern router services, switch administration and
+      eligibility for remote VPN connections.
+difficulty: easy
+est_seconds: 36
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: wireless-policy-scope
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: spindlevale-policy-index
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

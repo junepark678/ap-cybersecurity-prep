@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-3-q48
+exam: exam-3
+number: 48
+set_id: null
+unit: "3"
+topic: "3.2"
+lo: "3.2.A"
+ek: ["3.2.A.3"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Glassmoth Editions limits which employees may connect to the internal network through an
+      encrypted tunnel from home. The same policy specifies how those employees authenticate
+      for that connection. Which policy is this?
+options:
+  A:
+    - type: paragraph
+      text: "Router security policy"
+  B:
+    - type: paragraph
+      text: "Switch security policy"
+  C:
+    - type: paragraph
+      text: "VPN remote access policy"
+  D:
+    - type: paragraph
+      text: "Wireless security policy"
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: >-
+    The rules concern employees using a tunnel. A router policy governs the device itself.
+  B: "The rules do not define a switch configuration."
+  C: >-
+    Eligibility and authentication for remote tunnel access fall under the VPN policy.
+  D: >-
+    The rules apply to remote users regardless of how their home devices connect.
+misconception_tags: ["router-as-remote-service", "switch-as-remote-service", "home-as-wireless"]
+explanation:
+  - type: paragraph
+    text: >-
+      A virtual private network (VPN) policy can specify who may use the remote tunnel and how
+      they sign in. Router and switch policies cover the configuration of those devices. A
+      wireless policy covers radio connections, and working from home does not imply a
+      particular kind of local connection.
+difficulty: easy
+est_seconds: 32
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: remote-tunnel-policy
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: glassmoth-remote-policy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

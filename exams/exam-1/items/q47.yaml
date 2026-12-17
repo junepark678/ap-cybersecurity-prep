@@ -1,0 +1,85 @@
+schema_version: 1
+id: exam-1-q47
+exam: exam-1
+number: 47
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.B"
+ek: ["3.3.B.2", "3.3.B.3"]
+skill_category: 2
+skill: "2.B"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q47-groups.svg"
+      alt: >-
+        Intake and review desks require staff login and must exchange files. Test rigs require
+        staff login and must keep traffic local. Visitor displays require no login and must
+        keep traffic local.
+      caption: "Access and traffic requirements at Needlethorn Labs"
+stem:
+  - type: paragraph
+    text: >-
+      The lab has three subnets. Each allows free communication within its boundary and uses
+      one login rule. The subnets cannot exchange traffic. “Keep traffic local” means traffic
+      must stay within that group.
+  - type: paragraph
+    text: >-
+      Which plan best meets the requirements? Each lists the pair to combine and the groups
+      requiring login.
+options:
+  A:
+    - type: paragraph
+      text: "Group the desks together. Require login on the desks and displays."
+  B:
+    - type: paragraph
+      text: "Group the desks together. Require login on both desks and the rigs."
+  C:
+    - type: paragraph
+      text: "Group intake with the rigs. Require login on that group and review."
+  D:
+    - type: paragraph
+      text: "Group review with the rigs. Require login on intake and the displays."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    A preserves the required traffic boundaries but assigns staff login to displays instead of
+    rigs.
+option_evidence:
+  A: >-
+    The desks can exchange files, but displays would require login and rigs would lack it.
+  B: >-
+    The desks can exchange files, the rigs and displays each stand alone, and staff logins
+    cover desks and rigs.
+  C: "Intake loses contact with review and shares a subnet with the rigs."
+  D: >-
+    Review loses contact with intake, the rigs share its subnet, and the displays require
+    login.
+misconception_tags: ["access-rule-reversal", "common-login-as-grouping", "separation-without-workflow"]
+explanation:
+  - type: paragraph
+    text: >-
+      Put the two desks together so they can exchange files. Giving the rigs and displays
+      their own subnets keeps each group’s traffic local. Require staff login on the desks and
+      rigs, leaving the displays open. Requiring login on displays misapplies the rule, and
+      pairing either desk with the rigs breaks the file exchange.
+difficulty: hard
+est_seconds: 96
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: isolation-and-zone-policy
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: needlethorn-access-groups
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

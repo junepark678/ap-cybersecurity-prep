@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q21
+exam: exam-5
+number: 21
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.B"
+ek: ["3.3.B.3"]
+skill_category: 2
+skill: "2.B"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Slatebird Design has separate network zones for clients and designers. Both groups sign
+      in. Clients need to use personal devices to view samples. Designers must use company
+      devices for private plans. Each plan lists the groups subject to each check. Which plan
+      best meets these requirements?
+options:
+  A:
+    - type: paragraph
+      text: "Check both groups’ logins and require company devices for both groups."
+  B:
+    - type: paragraph
+      text: "Check designers’ logins and require company devices for designers."
+  C:
+    - type: paragraph
+      text: "Check both groups’ logins and require company devices for clients."
+  D:
+    - type: paragraph
+      text: "Check both groups’ logins and require company devices for designers."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    B provides both safeguards for the design zone but omits the client login check.
+option_evidence:
+  A: >-
+    Applying the company device rule in both zones prevents clients from using their own
+    devices.
+  B: "The designers have both controls, but clients also need to sign in."
+  C: >-
+    This applies the company device rule to clients who need to use personal devices.
+  D: >-
+    Both groups sign in, and the design zone can enforce its additional company device rule.
+misconception_tags: ["uniform-device-policy", "missing-client-login", "reversed-device-policy"]
+explanation:
+  - type: paragraph
+    text: >-
+      Use a login check in each zone and limit the design zone to company devices. Checking
+      just designer logins leaves out the client sign-in. A company device restriction in the
+      client zone would keep clients from using their own equipment, whether it applied there
+      alone or in both zones.
+difficulty: medium
+est_seconds: 71
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: distinct-zone-safeguards
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: slatebird-zone-policies
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
