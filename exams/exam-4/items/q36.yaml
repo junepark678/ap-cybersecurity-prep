@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-4-q36
+exam: exam-4
+number: 36
+set_id: exam-4-s03
+unit: '2'
+topic: '2.4'
+lo: 2.4.B
+ek:
+- 2.4.B.4
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: Which assignment of the two guards best meets the requirements in row 10?
+options:
+  A:
+  - type: paragraph
+    text: Both guards patrol the fence and parking lot together on a fixed hourly route
+  B:
+  - type: paragraph
+    text: Both guards stay at the entrance lobby and watch the fence on its cameras
+  C:
+  - type: paragraph
+    text: One guard holds a fixed post on the fence while the other walks the dome's halls
+  D:
+  - type: paragraph
+    text: One guard stays at the entrance lobby while the other patrols the fence at varied times
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: B satisfies the lobby requirement, but row 10 also asks for in-person perimeter checks at unpredictable
+    times, which only a patrol provides.
+option_evidence:
+  A: Nobody stays at the lobby, and a fixed hourly route is predictable, which breaks both requirements.
+  B: The lobby is covered, but nobody checks the fence and parking lot in person at unpredictable times.
+  C: A fixed post covers one point of a 1.6 km fence, and nobody holds the lobby, the choke point where
+    traffic funnels.
+  D: A stationary guard covers the single entrance lobby at all times, and a patrolling guard checks the
+    perimeter and parking lot at times an intruder cannot predict.
+misconception_tags:
+- patrol-at-chokepoint
+- stationary-on-perimeter
+- predictable-patrol
+explanation:
+- type: paragraph
+  text: D is correct. Stationary guards give continuous cover at a choke point where traffic funnels,
+    such as a single entrance lobby. Patrolling guards suit perimeters and outdoor areas, and varied timing
+    keeps an intruder guessing. Row 10 asks for exactly that pairing.
+- type: paragraph
+  text: A leaves the lobby empty and patrols on a schedule an intruder could learn. B leaves the perimeter
+    without in-person checks. C swaps the roles, fixing a guard on the fence and leaving the lobby unattended.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: guard-coverage-plan
+  evidence_kind: table-row
+  direction: remedy
+scenario: blueheath-overnight-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

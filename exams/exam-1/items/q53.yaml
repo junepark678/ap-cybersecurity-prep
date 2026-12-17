@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-1-q53
+exam: exam-1
+number: 53
+set_id: exam-1-s05
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.3
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  ref: exam-1-s05
+stem:
+- type: paragraph
+  text: The image matched its approved digest just before the unauthorized copy at 08:09. Which prediction
+    best describes the next check of the unchanged original?
+options:
+  A:
+  - type: paragraph
+    text: An alert because the image reached another device
+  B:
+  - type: paragraph
+    text: No alert because the image contents stayed the same
+  C:
+  - type: paragraph
+    text: An alert because a different user read the image
+  D:
+  - type: paragraph
+    text: No alert because the earlier move approved the copy
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The predicted silence is right, but a move to the archive does not authorize a later transfer.
+option_evidence:
+  A: The destination of a copy does not affect the original digest.
+  B: The copied image retains the same contents at the source.
+  C: Reader identity is absent from the content comparison.
+  D: Archiving an image does not grant permission to copy it.
+misconception_tags:
+- transfer-as-digest-change
+- reader-as-digest-input
+- relocation-as-approval
+explanation:
+- type: paragraph
+  text: Copying can disclose the image without changing a single byte at the source. The digest monitor
+    has no change to report. Neither the destination nor the reader affects the original content,
+    and an earlier move says nothing about permission to copy.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: unchanged-copy-blind-spot
+  evidence_kind: alert-detail
+  direction: consequence
+scenario: brightquay-dye-runs
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

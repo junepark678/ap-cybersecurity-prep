@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-3-q34
+exam: exam-3
+number: 34
+set_id: exam-3-s03
+unit: '2'
+topic: '2.4'
+lo: 2.4.C
+ek:
+- 2.4.C.1
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-3-s03
+stem:
+- type: paragraph
+  text: Which route follows the visitor in the striped coat from entry to exit?
+options:
+  A:
+  - type: paragraph
+    text: Front door, wardrobe, fitting room, side exit
+  B:
+  - type: paragraph
+    text: Side door, fitting room, wardrobe, front exit
+  C:
+  - type: paragraph
+    text: Front door, fitting room, wardrobe, side exit
+  D:
+  - type: paragraph
+    text: Side door, wardrobe, fitting room, front exit
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The striped visitor left the fitting room for the wardrobe.
+  B: The side entrance and front exit belong to the other visitor.
+  C: Rows 2, 5 and 7 put the striped coat at each stage in this order.
+  D: This is the path of the plain coat.
+misconception_tags:
+- reverses-interior-movement
+- mixes-entry-and-exit
+- tracks-plain-coat
+explanation:
+- type: paragraph
+  text: Follow the striped coat across rows 2, 5 and 7. Its wearer came in at the front, went from
+    the fitting room to the wardrobe and left by the side exit. The reverse interior movement, side
+    entry and front exit belong to the plain coat.
+difficulty: hard
+est_seconds: 86
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: camera-route-reconstruction
+  evidence_kind: event-sequence
+  direction: forward
+scenario: wardrobe-access
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

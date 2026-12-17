@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q34
+exam: exam-4
+number: 34
+set_id: exam-4-s03
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.7
+- 2.3.B.8
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: Which backup power plan best covers the needs in rows 5 to 7 within the budget in row 8?
+options:
+  A:
+  - type: paragraph
+    text: A UPS for the telescope computer and the generator for the dome, $8,400 in total
+  B:
+  - type: paragraph
+    text: A separate UPS each for the computer, the shutter motor and the heaters, $2,700 in total
+  C:
+  - type: paragraph
+    text: The generator for the whole site, heaters included, $16,000 in total
+  D:
+  - type: paragraph
+    text: The generator for the dome on its own, $7,500 in total
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The dome generator covers long outages and fits the budget, but its 15-second start exceeds the
+    computer's 2-second limit.
+option_evidence:
+  A: The UPS covers the 15-second generator start so the computer never drops for over 2 seconds, and
+    the dome generator runs the computer and shutter motor for days; $900 + $7,500 = $8,400.
+  B: A UPS supplies up to 1 kW for 30 minutes, which cannot run the 6 kW shutter motor or the 9 kW heaters
+    through a long outage.
+  C: It covers the needs but costs $16,000, well over the $9,000 budget, mostly to keep comfort-only heaters
+    running.
+  D: The generator takes 15 seconds to start, longer than the 2-second drop the computer can survive,
+    so the night's observations are lost.
+misconception_tags:
+- ups-scale-overestimated
+- generator-start-delay-ignored
+- budget-ignored
+explanation:
+- type: paragraph
+  text: A is correct. A UPS supplies stored power to one device when mains power fails, and a generator
+    can feed a building or a set of critical devices. Mitigations are ranked by weighing severity against
+    cost. The computer needs power within 2 seconds, which a UPS gives; the shutter motor needs power
+    for as long as an outage lasts, which the dome generator gives. Together they cost $8,400, within
+    the $9,000 budget.
+- type: paragraph
+  text: B stretches UPS units past their scale. C covers comfort-only heaters at nearly twice the budget.
+    D leaves the computer without power while the generator starts.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: standby-power-coverage
+  evidence_kind: table-row
+  direction: remedy
+scenario: blueheath-overnight-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

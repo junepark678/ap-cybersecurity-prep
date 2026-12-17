@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q45
+exam: exam-5
+number: 45
+set_id: exam-5-s04
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.1
+- 5.2.D.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: Which assessment of a write request for counts.csv agrees with the listed permissions and
+    group membership?
+options:
+  A:
+  - type: paragraph
+    text: Grant oglen access through the group rights.
+  B:
+  - type: paragraph
+    text: Grant tnovik access through group rights.
+  C:
+  - type: paragraph
+    text: Deny ejin access as a nonmember of the group.
+  D:
+  - type: paragraph
+    text: Grant sirie access through the rights of others.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The group list excludes oglen.
+  B: The middle triplet permits writing and shifttech includes tnovik.
+  C: The file owner ejin has owner rights and is absent from the group list.
+  D: The account sirie falls under the final read permission.
+misconception_tags:
+- outsider-as-member
+- ignores-owner-permissions
+- other-read-as-write
+explanation:
+- type: paragraph
+  text: The middle triplet grants shifttech read and write access. Of the four applicants, tnovik
+    belongs to that group. The owner ejin can write through the owner permissions. Both oglen and
+    sirie have the read access shown in the last triplet.
+difficulty: medium
+est_seconds: 57
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: authorized-writer-class
+  evidence_kind: command-output
+  direction: inverse
+scenario: workshop-file-monitor
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

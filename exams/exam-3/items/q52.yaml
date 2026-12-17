@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q52
+exam: exam-3
+number: 52
+set_id: exam-3-s05
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.2
+- 3.1.C.5
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: An analyst records a high likelihood of obtaining the information in the scanner report and
+    rates the risk moderate. Which justification fits both entries?
+options:
+  A:
+  - type: paragraph
+    text: Repeated access exposed private files but left equipment online.
+  B:
+  - type: paragraph
+    text: Access rarely succeeded and revealed installed device models.
+  C:
+  - type: paragraph
+    text: Repeated requests let visitors change settings but left files intact.
+  D:
+  - type: paragraph
+    text: Repeated access identified equipment without disrupting it.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: The scanner obtained no files.
+  B: Repeated successful queries support high likelihood.
+  C: The test produced no configuration changes.
+  D: Visitors consistently learned about devices, the limited exposure that warrants a moderate rating.
+misconception_tags:
+- adds-private-records
+- confuses-limited-impact-with-rarity
+- adds-write-impact
+explanation:
+- type: paragraph
+  text: Repeated successful queries support the likelihood entry. Learning what equipment is present
+    helps someone study the network, a moderate risk here. The test showed no private file access,
+    changes to settings or interruption. Calling access rare conflicts with the test results.
+difficulty: hard
+est_seconds: 83
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: scanner-disclosure-record
+  evidence_kind: table-row
+  direction: inverse
+scenario: highreed-wireless
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
