@@ -267,11 +267,11 @@ def option_texts(item: dict[str, Any]) -> dict[str, str]:
     return {letter: blocks_text(options.get(letter)).strip() for letter in K.OPTION_LETTERS}
 
 
-_BARE_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*(?:\.\d+)*|\.\d+)(?:\s*[A-Za-z%]{1,8})?")
+_BARE_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*(?:\.\d+)*|\.\d+)(?:\s*[A-Za-z%]+)?")
 
 
 def all_numeric(item: dict[str, Any]) -> bool:
-    """True when every option is only a number, optionally followed by a short unit."""
+    """True when every option is only a number, optionally followed by a unit."""
     texts = option_texts(item)
     return all(_BARE_NUMBER.fullmatch(text) for text in texts.values())
 

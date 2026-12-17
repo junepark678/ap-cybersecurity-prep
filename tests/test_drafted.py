@@ -802,13 +802,16 @@ def test_numeric_order_preserves_run_boundaries_and_exact_values() -> None:
     assert "mixed units" in str(natural_order_violations("q", units, "natural-numeric")[0])
 
 
+@pytest.mark.parametrize("unit", ["", " milliseconds"])
 def test_alpha_cannot_hide_numeric_options(
-    tmp_path: Path, blueprints: list[dict[str, Any]]
+    tmp_path: Path, blueprints: list[dict[str, Any]], unit: str
 ) -> None:
     bp = blueprints[0]
     number = slot_where(bp, option_order="alpha")["number"]
     exam = write_exam(tmp_path, bp)
-    edit_item(exam, number, lambda d: d.update(make_item(["1", "10", "2", "3"])))
+    edit_item(
+        exam, number, lambda d: d.update(make_item([n + unit for n in ["10", "100", "20", "30"]]))
+    )
     draft = load_drafted(exam)
     for found in (conform(draft, bp, False)[0], keys_check([(draft, bp)], False)[0]):
         assert any(v.rule == "natural order" and "natural-numeric" in str(v) for v in found)
