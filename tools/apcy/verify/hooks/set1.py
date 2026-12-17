@@ -3,6 +3,7 @@
 import re
 from ipaddress import IPv4Address
 
+from apcy.verify.helpers import firewall as fw
 from apcy.verify.items import ParsedItem
 from apcy.verify.registry import hook
 
@@ -30,7 +31,10 @@ def _percent(value: str) -> int:
 def reviewed_misses(item: ParsedItem) -> list[bool]:
     """Compare the entire set of missed attacks with each assessment."""
     cutoffs = re.findall(r"raises an alert when a score is (\d+%) or higher", item.stimulus_text)
-    if len(cutoffs) != 1 or f"the {cutoffs[0]} alert cutoff" not in item.stem_text:
+    if len(cutoffs) != 1 or item.stem_text != (
+        f"A manager asks whether the {cutoffs[0]} alert cutoff is letting attacks go unnoticed. "
+        "Taking the staff review results as correct, which assessment does the table best support?"
+    ):
         raise ValueError("expected one consistent inclusive cutoff")
     cutoff = _percent(cutoffs[0])
     missed, alerts, benign = set(), [], set()
@@ -62,7 +66,8 @@ def reviewed_misses(item: ParsedItem) -> list[bool]:
             text,
         ):
             score = match[1]
-            answers.append(not missed and score in benign and cutoff <= _percent(score) < 100)
+            value = _percent(score)
+            answers.append(not missed and score in benign and cutoff <= value < 100)
         elif match := re.fullmatch(
             r"Yes\. Exactly one confirmed attack, (ev-\d+), scored "
             r"below the cutoff and raised no alert\.",
@@ -74,9 +79,8 @@ def reviewed_misses(item: ParsedItem) -> list[bool]:
             r"below (\d+%) and raised no alert\.",
             text,
         ):
-            answers.append(
-                len(missed) == 2 and missed == {match[1], match[2]} and match[3] == cutoffs[0]
-            )
+            value = _percent(match[3])
+            answers.append(len(missed) == 2 and missed == {match[1], match[2]} and value == cutoff)
         else:
             raise ValueError("unsupported assessment")
     return answers
@@ -84,6 +88,11 @@ def reviewed_misses(item: ParsedItem) -> list[bool]:
 
 @hook("firewall.unfiltered-route")
 def unfiltered_route(item: ParsedItem) -> list[bool]:
+    if item.stem_text != (
+        "An incoming flood interrupts catalog access without encountering a traffic limit. "
+        "Which path to the catalog explains the disruption?"
+    ):
+        raise ValueError("expected an unfiltered path question")
     if "A firewall at either end of a route limits incoming floods." not in item.stimulus_text:
         raise ValueError("missing flood policy")
     routes = {}
@@ -117,7 +126,12 @@ def _endpoint(protocol: str, port: str) -> tuple[str, int]:
 
 @hook("firewall.service-addition")
 def service_addition(item: ParsedItem) -> list[bool]:
-    source = re.search(r"accept new image deliveries from ([0-9.]+)\. ", item.stem_text)
+    source = re.fullmatch(
+        r"The archive will accept new image deliveries from ([0-9.]+)\. Which addition to the "
+        r"main firewall best meets that requirement while preserving the restrictions on other "
+        r"services\?",
+        item.stem_text,
+    )
     if (
         not source
         or "Ports are destination ports. Unmatched traffic is denied." not in item.stimulus_text
@@ -153,3 +167,66 @@ def service_addition(item: ParsedItem) -> list[bool]:
         endpoint, host = _endpoint(match[2], match[3]), IPv4Address(match[4])
         answers.append(match[1] == "Inbound" and host == address and endpoint == target)
     return answers
+
+
+@hook("firewall.outbound-request")
+def outbound_request(item: ParsedItem) -> list[bool]:
+    source = re.fullmatch(
+        r"Which packet does the main firewall allow for an outbound service request "
+        r"from ([0-9.]+)\?",
+        item.stem_text,
+    )
+    if (
+        not source
+        or "Ports are destination ports. Unmatched traffic is denied." not in item.stimulus_text
+    ):
+        raise ValueError("expected an outbound request and default deny")
+    address = IPv4Address(source[1])
+    columns = "Rule|Action|Direction|Protocol|Port|Source"
+    rules = fw.parse_rule_table(tuple(columns.split("|")), _rows(item, columns))
+    packets = [fw.parse_packet(option.text, whole=True) for option in item.options]
+    return [
+        packet.direction == "outbound"
+        and packet.source == address
+        and fw.evaluate(rules, packet).action == "allow"
+        for packet in packets
+    ]
+
+
+@hook("logs.image-move")
+def image_move(item: ParsedItem) -> list[bool]:
+    logs = item.logs()
+    if len(logs) != 1 or item.stem_text != (
+        "Which account does the audit log associate with the move operation on the image?"
+    ):
+        raise ValueError("expected one image move audit log")
+    images = set()
+    actors = set()
+    for _, line in logs[0].rows:
+        if re.fullmatch(r"\w{3} +\d+ \d\d:\d\d:\d\d [\w.-]+ batch: .+", line):
+            continue
+        audit = re.fullmatch(
+            r"\w{3} +\d+ \d\d:\d\d:\d\d [\w.-]+ sshd\[\d+\]: file audit "
+            r"user=([\w.-]+) (open|edit|restore|move|copy) ([\w.-]+)(.*)",
+            line,
+        )
+        if not audit:
+            raise ValueError("invalid file audit entry")
+        user, operation, filename, detail = audit.groups()
+        if operation in {"move", "copy"}:
+            valid = re.fullmatch(r" to [\w.-]+", detail)
+        elif operation in {"edit", "restore"}:
+            valid = re.fullmatch(r" revision=\d+ role=[\w-]+", detail)
+        else:
+            valid = detail == ""
+        if not valid:
+            raise ValueError("invalid audit operation details")
+        if filename.lower().endswith((".png", ".jpg", ".jpeg", ".gif")):
+            images.add(filename)
+            if operation == "move":
+                actors.add(user)
+    if len(images) != 1 or len(actors) != 1:
+        raise ValueError("expected one image and one account moving it")
+    if any(not re.fullmatch(r"[\w.-]+", option.text) for option in item.options):
+        raise ValueError("expected account names")
+    return [option.text in actors for option in item.options]
