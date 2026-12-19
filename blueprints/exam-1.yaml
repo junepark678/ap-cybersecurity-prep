@@ -134,7 +134,7 @@ slots:
     set_id: null
     difficulty: hard
     option_order: free
-    planned_key: D
+    planned_key: A
     fingerprint: {task_shape: evaluate, concept: sensitive-record-loss, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.8
@@ -209,7 +209,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: D
+    planned_key: C
     fingerprint: {task_shape: choose, concept: per-device-licence-coverage, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.7
@@ -240,7 +240,7 @@ slots:
     set_id: exam-1-s01
     difficulty: easy
     option_order: alpha
-    planned_key: A
+    planned_key: C
     fingerprint: {task_shape: classify, concept: authority-claim, evidence_kind: message-body, direction: forward}
     calibration_anchor: none
     cluster: A3.10
@@ -436,7 +436,7 @@ slots:
     set_id: null
     difficulty: hard
     option_order: free
-    planned_key: C
+    planned_key: A
     fingerprint: {task_shape: evaluate, concept: restricted-role-bundle, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.8
@@ -512,7 +512,7 @@ slots:
     set_id: exam-1-s03
     difficulty: hard
     option_order: free
-    planned_key: C
+    planned_key: D
     fingerprint: {task_shape: choose, concept: scoped-inbound-exception, evidence_kind: config-setting, direction: remedy}
     calibration_anchor: none
     cluster: A3.11
@@ -557,7 +557,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: C
+    planned_key: B
     fingerprint: {task_shape: evaluate, concept: pre-access-identity-checks-under-recall-and-copying-constraints, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.6
@@ -708,7 +708,7 @@ slots:
     set_id: null
     difficulty: hard
     option_order: free
-    planned_key: B
+    planned_key: D
     fingerprint: {task_shape: choose, concept: isolation-and-zone-policy, evidence_kind: diagram-element, direction: remedy}
     calibration_anchor: none
     cluster: A3.4
@@ -738,7 +738,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: A
+    planned_key: C
     fingerprint: {task_shape: trace, concept: single-power-dependency, evidence_kind: diagram-element, direction: consequence}
     calibration_anchor: none
     cluster: A3.3

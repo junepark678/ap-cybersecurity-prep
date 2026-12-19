@@ -17,26 +17,26 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Common role reads routes. Guides edit attendance. Planners edit routes."
+      text: "Common role reads routes. Guides add attendance. Planners edit routes."
   B:
     - type: paragraph
       text: "Common role adds attendance. Guides read routes. Planners edit routes."
   C:
     - type: paragraph
-      text: "Common role reads routes. Guides add attendance. Planners edit routes."
+      text: "Common role reads routes. Guides edit attendance. Planners edit routes."
   D:
     - type: paragraph
       text: "Common role edits routes. Guides add attendance. Planners read routes."
-key: C
+key: A
 option_order: free
 judgment: true
 runner_up:
-  option: A
+  option: C
   why: "It gives the right route access to both jobs, but attendance editing includes reading earlier entries. The separate entry permission covers a guide’s duty."
 option_evidence:
-  A: "Attendance editing lets guides read past entries beyond their duties."
+  A: "Both need route reading, and just the specified jobs get entry and revision rights."
   B: "The common grant lets planners add attendance entries."
-  C: "Both need route reading, and just the specified jobs get entry and revision rights."
+  C: "Attendance editing lets guides read past entries beyond their duties."
   D: "Guides inherit the right to change routes through the common role."
 misconception_tags:
   - grant-attendance-history

@@ -456,19 +456,19 @@ All allocations below are R6 assumptions. Counts include set members.
 
 | Key positions differing | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
-| exam-1 | — | 46 | 44 | 45 | 49 |
+| exam-1 | — | 46 | 47 | 44 | 46 |
 | exam-2 | 46 | — | 44 | 46 | 47 |
-| exam-3 | 44 | 44 | — | 47 | 50 |
-| exam-4 | 45 | 46 | 47 | — | 50 |
-| exam-5 | 49 | 47 | 50 | 50 | — |
+| exam-3 | 47 | 44 | — | 47 | 50 |
+| exam-4 | 44 | 46 | 47 | — | 50 |
+| exam-5 | 46 | 47 | 50 | 50 | — |
 
 | Planned keys by question | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
-| 1–10 | CDBCDDABDB | ACAACCBCDA | DAACBDDCDA | CABDCCCDCB | DBCBBCDBBC |
-| 11–20 | DAADBADBBD | DABACBDDAD | DDABABCCCB | BABBCABDCC | ADDACADBDC |
-| 21–30 | BCADCDADCA | CCBBCBBAAD | CAADADCBAC | BBADADBABD | DDCBACDCAA |
-| 31–40 | CABCCBCACC | CADCBCABDC | CBDCBBCADD | CBDAADBDBC | ACBDDCAADA |
-| 41–50 | AADABABDAB | DABDBBDADD | BDCCACBCDB | BCAADDCACA | CBDABCDBCA |
+| 1–10 | CDBCDDABAB | ACAACCBCDA | DAACBDDCDA | CABDCCCDCB | DBCBBCDBBC |
+| 11–20 | DAACBCDBBD | DABACBDDAD | DDABABCCCB | BABBCABDCC | ADDACADBDC |
+| 21–30 | BCADCDADAA | CCBBCBBAAD | CAADADCBAC | BBADADBABD | DDCBACDCAA |
+| 31–40 | CABDCBBACC | CADCBCABDC | CBDCBBCADD | CBDAADBDBC | ACBDDCAADA |
+| 41–50 | AADABADDCB | DABDBBDADD | BDCCACBCDB | BCAADDCACA | CBDABCDBCA |
 | 51–60 | CDBBDCACBC | DCACCABBBD | BDAABDBAAB | DDDBACDACA | ABBAABCBCD |
 
 | Set · positions and skills | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |

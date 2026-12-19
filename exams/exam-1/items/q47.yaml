@@ -35,14 +35,14 @@ options:
       text: "Group the desks together. Require login on the desks and displays."
   B:
     - type: paragraph
-      text: "Group the desks together. Require login on both desks and the rigs."
+      text: "Group review with the rigs. Require login on intake and the displays."
   C:
     - type: paragraph
       text: "Group intake with the rigs. Require login on that group and review."
   D:
     - type: paragraph
-      text: "Group review with the rigs. Require login on intake and the displays."
-key: B
+      text: "Group the desks together. Require login on both desks and the rigs."
+key: D
 option_order: free
 judgment: true
 runner_up:
@@ -54,12 +54,12 @@ option_evidence:
   A: >-
     The desks can exchange files, but displays would require login and rigs would lack it.
   B: >-
-    The desks can exchange files, the rigs and displays each stand alone, and staff logins
-    cover desks and rigs.
-  C: "Intake loses contact with review and shares a subnet with the rigs."
-  D: >-
     Review loses contact with intake, the rigs share its subnet, and the displays require
     login.
+  C: "Intake loses contact with review and shares a subnet with the rigs."
+  D: >-
+    The desks can exchange files, the rigs and displays each stand alone, and staff logins
+    cover desks and rigs.
 misconception_tags: ["access-rule-reversal", "common-login-as-grouping", "separation-without-workflow"]
 explanation:
   - type: paragraph
