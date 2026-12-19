@@ -25,42 +25,43 @@ stem:
   - type: paragraph
     text: >-
       In the dye loft, the tablet should run color matching. Label printing is optional. Remote
-      support and file sharing should be inactive. Which entry shows an unexpected active
-      service?
+      support and file sharing should be inactive. Which entry gives the technician a reason
+      to investigate a possible intrusion, and what does it show?
 options:
   A:
     - type: paragraph
-      text: "Color matching is running."
+      text: "Remote support shows that a prohibited service is active."
   B:
     - type: paragraph
-      text: "Label printing is stopped."
+      text: "File sharing shows that someone copied files from the tablet."
   C:
     - type: paragraph
-      text: "Remote support is stopped."
+      text: "Remote support shows that someone connected to the tablet."
   D:
     - type: paragraph
-      text: "File sharing is running."
+      text: "File sharing shows that a prohibited service is active."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The running color matching service is required."
-  B: "The optional print service is stopped."
-  C: "Remote support is inactive as required."
-  D: "File sharing is running even though the tablet should keep it inactive."
+  A: "Remote support is listed as stopped, so it meets the restriction."
+  B: "The file sharing entry gives the service state but no record of a transfer."
+  C: "The remote support entry gives no connection history. The service is currently stopped."
+  D: "File sharing is running despite the restriction. This unexpected service is a host-based indicator."
 misconception_tags:
-  - required-service-as-indicator
-  - optional-service-stopped
   - installed-means-active
+  - service-availability-as-file-transfer
+  - service-status-as-session-history
 explanation:
   - type: paragraph
     text: >-
-      File sharing is running despite the restriction. Color matching is supposed to run, and
-      an optional print service may be stopped. Remote support appears in the list but is
-      stopped, as required.
+      File sharing is running on a tablet where it should be off. This unexpected service
+      could indicate an unauthorized change. Remote support is stopped as required.
+      The display shows current service states. A technician would need activity records
+      to tell whether anyone connected or copied files.
 difficulty: easy
-est_seconds: 42
+est_seconds: 55
 calibration_anchor: none
 novelty: original
 fingerprint:

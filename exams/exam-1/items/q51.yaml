@@ -16,7 +16,8 @@ stimulus:
 stem:
 - type: paragraph
   text: Workers could edit weave.csv on 10 of the last 100 shifts and omitted a dye quantity on 8.
-    With access and checks unchanged, which assessment of next shift’s risk is most defensible?
+    Workers will have edit access next shift. With the same checks in place, which assessment
+    of next shift’s risk is most defensible?
 options:
   A:
   - type: paragraph
