@@ -51,23 +51,19 @@ option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Defeated: row 3 is an alert from leaf-edge, which row 1 shows running inline in prevent mode, and
+  A: 'Row 3 is an alert from leaf-edge, which row 1 shows running inline in prevent mode, and
     it blocks the source.'
-  B: 'Defeated: row 4 records packets dropped by leaf-edge, an intervention, not a report alone.'
-  C: 'Defeated: row 5 is an alert without a block, but it comes from leaf-edge, the inline prevention
+  B: 'Row 4 records packets dropped by leaf-edge, an intervention, not a report alone.'
+  C: 'Row 5 is an alert without a block, but it comes from leaf-edge, the inline prevention
     sensor, so it does not show a NIDS.'
-  D: 'Supported: row 7 is an alert from kit-scan, which row 2 shows in detect-only mode on a copy of traffic,
+  D: 'Row 7 is an alert from kit-scan, which row 2 shows in detect-only mode on a copy of traffic,
     with response=report-only.'
 misconception_tags: [no-block-means-nids, drop-is-report, prevention-alert-is-detection-only]
 explanation:
 - type: paragraph
-  text: D is correct. A NIDS analyzes traffic and raises an alert when it concludes that malicious activity
-    is underway; it takes no countermeasure. Row 2 shows kit-scan running in detect-only mode on a copy
-    of the traffic, and row 7 is its alert with an explicit report-only response.
-- type: paragraph
-  text: Rows 3 and 4 show leaf-edge blocking a source and dropping packets, which is intrusion prevention.
-    Row 5 is an alert with no block, but it comes from the same inline prevention sensor, so the missing
-    block alone does not make it a NIDS record.
+  text: A network intrusion detection system (NIDS) monitors traffic and reports suspicious
+    activity. Row 2 places kit-scan in detect-only mode on a copy of the traffic. Row 7
+    shows that sensor reporting an alert without intervening.
 difficulty: easy
 est_seconds: 55
 calibration_anchor: none

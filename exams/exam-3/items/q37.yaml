@@ -16,17 +16,17 @@ stimulus:
       caption: "File inventory comparisons using SHA-256"
       rows:
         - n: 1
-          text: "Sep 11 08:42:20 plume-mix audit: check=H2 file=cue.txt against=own-baseline result=equal"
+          text: "Sep 11 08:42:20 plume-mix audit: check=H2 file=mix.txt against=own-baseline result=equal"
         - n: 2
-          text: "Sep 18 08:42:21 plume-mix audit: check=M6 file=timings.txt against=own-baseline result=different"
+          text: "Sep 18 08:42:21 plume-mix audit: check=M6 file=beats.txt against=own-baseline result=different"
         - n: 3
-          text: "Sep 18 08:42:22 plume-mix audit: check=K9 file=cue.txt against=own-baseline result=different"
+          text: "Sep 18 08:42:22 plume-mix audit: check=K9 file=mix.txt against=own-baseline result=different"
         - n: 4
-          text: "Sep 18 08:42:23 plume-mix audit: check=B4 file=cue.txt against=dialog.csv result=different"
+          text: "Sep 18 08:42:23 plume-mix audit: check=B4 file=mix.txt against=takes.csv result=different"
 stem:
   - type: paragraph
     text: >-
-      An engineer suspects a change to cue.txt since its approval. Each baseline is the
+      An engineer suspects a change to mix.txt since its approval. Each baseline is the
       trusted digest saved when that file was approved. Which comparison gives the engineer
       evidence for this suspicion?
 options:
@@ -47,9 +47,9 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The first check found cue.txt unchanged from its approved version at that time."
+  A: "The first check found mix.txt unchanged from its approved version at that time."
   B: "The second row checks a different file against its own baseline."
-  C: "The third row reports a mismatch with the approved digest of cue.txt."
+  C: "The third row reports a mismatch with the approved digest of mix.txt."
   D: "The fourth row compares the cue file to another current file."
 misconception_tags:
   - baseline-match-as-change
@@ -58,11 +58,11 @@ misconception_tags:
 explanation:
   - type: paragraph
     text: >-
-      Check K9 in row 3 compares cue.txt with the digest saved for that file at approval.
+      Check K9 in row 3 compares mix.txt with the digest saved for that file at approval.
       The mismatch signals a change without revealing who made it or why. The match a week earlier
-      in row 1 describes cue.txt at that earlier check. Row 2 reports a change to
-      timings.txt. Row 4 shows that cue.txt differs from dialog.csv, which says nothing
-      about whether cue.txt still matches its own approved contents.
+      in row 1 describes mix.txt at that earlier check. Row 2 reports a change to
+      beats.txt. Row 4 shows that mix.txt differs from takes.csv, which says nothing
+      about whether mix.txt still matches its own approved contents.
 difficulty: medium
 est_seconds: 66
 calibration_anchor: none

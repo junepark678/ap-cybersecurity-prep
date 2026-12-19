@@ -17,47 +17,47 @@ stimulus:
       rows:
         - n: 1
           text: >-
-            Jun 12 14:22:01 plume-mix netwatch: Broadcast ICMP requests list tone-desk as
+            Jun 12 14:22:01 plume-mix netwatch: Broadcast ICMP requests list mix-desk as
             sender
         - n: 2
           text: >-
-            Jun 12 14:22:02 plume-mix netwatch: Burst of ICMP requests addressed to tone-desk
+            Jun 12 14:22:02 plume-mix netwatch: Burst of ICMP requests addressed to mix-desk
         - n: 3
           text: >-
-            Jun 12 14:22:02 plume-mix netwatch: Burst of ICMP replies addressed to tone-desk
+            Jun 12 14:22:02 plume-mix netwatch: Burst of ICMP replies addressed to mix-desk
         - n: 4
-          text: "Jun 12 14:22:03 plume-mix netwatch: Link to tone-desk at capacity"
+          text: "Jun 12 14:22:03 plume-mix netwatch: Link to mix-desk at capacity"
         - n: 5
-          text: "Jun 12 14:22:04 plume-mix netwatch: Audio transfers to tone-desk time out"
+          text: "Jun 12 14:22:04 plume-mix netwatch: Audio transfers to mix-desk time out"
 stem:
   - type: paragraph
     text: >-
-      A separate check confirms that tone-desk sent no requests. Staff suspect a smurf
+      A separate check confirms that mix-desk sent no requests. Staff suspect a smurf
       attack. Which explanation for the timeouts fits that diagnosis?
 options:
   A:
     - type: paragraph
-      text: "The burst in row 2 used up the outgoing capacity at tone-desk."
+      text: "The burst in row 2 used up the outgoing capacity at mix-desk."
   B:
     - type: paragraph
-      text: "The burst in row 3 used up the outgoing capacity at tone-desk."
+      text: "The burst in row 3 used up the outgoing capacity at mix-desk."
   C:
     - type: paragraph
-      text: "The burst in row 2 used up the incoming capacity at tone-desk."
+      text: "The burst in row 2 used up the incoming capacity at mix-desk."
   D:
     - type: paragraph
-      text: "The burst in row 3 used up the incoming capacity at tone-desk."
+      text: "The burst in row 3 used up the incoming capacity at mix-desk."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
   A: >-
-    Despite the sender listed in row 1, tone-desk sent no requests. The requests in
+    Despite the sender listed in row 1, mix-desk sent no requests. The requests in
     row 2 are addressed to it.
-  B: "The replies in row 3 travel toward tone-desk, using incoming capacity."
+  B: "The replies in row 3 travel toward mix-desk, using incoming capacity."
   C: >-
-    The requests in row 2 go directly to tone-desk. Devices answering the broadcast
+    The requests in row 2 go directly to mix-desk. Devices answering the broadcast
     in row 1 would send replies.
   D: >-
     The replies in row 3 converge on the falsely named sender in row 1. This fits the
@@ -67,8 +67,8 @@ explanation:
   - type: paragraph
     text: >-
       In a smurf attack, many devices answer broadcast requests by sending replies to
-      the address listed as the sender. Row 1 names tone-desk even though it sent no
-      requests. Both bursts travel toward tone-desk, but row 2 shows direct requests.
+      the address listed as the sender. Row 1 names mix-desk even though it sent no
+      requests. Both bursts travel toward mix-desk, but row 2 shows direct requests.
       The replies in row 3 are the traffic the broadcast would trigger. They could fill
       the incoming link in row 4 and crowd out the audio transfers in row 5.
 difficulty: medium
