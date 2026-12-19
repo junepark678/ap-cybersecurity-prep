@@ -15,60 +15,59 @@ stimulus:
     - type: paragraph
       text: >-
         At Barrowmere Archives, staff must enter the catalog before they can open
-        a deed. Assistants need access to public deeds. Archivists need access
-        to both types of deeds and are the sole authorized readers of sealed
-        deeds. Each person holds one role.
+        a deed. Both assistants and archivists need access to public deeds.
+        Archivists also need exclusive access to sealed deeds. Each person holds
+        one role. An AI tool proposes two plans and recommends plan G.
     - type: table
       caption: "Roles granted each permission"
-      columns: ["Permission", "Current setting", "AI proposal"]
+      columns: ["Permission", "Current setting", "Plan G", "Plan H"]
       rows:
-        - ["Enter catalog", "Both roles", "Archivists"]
-        - ["Open public deeds", "Both roles", "Both roles"]
-        - ["Open sealed deeds", "Both roles", "Archivists"]
+        - ["Enter catalog", "Both roles", "Both roles", "Archivists"]
+        - ["Open public deeds", "Both roles", "Both roles", "Both roles"]
+        - ["Open sealed deeds", "Both roles", "Archivists", "Archivists"]
 stem:
   - type: paragraph
     text: >-
-      Which response to the AI proposal best protects sealed deeds while preserving
-      required access?
+      Which choice of plan and review schedule best protects sealed deeds while
+      preserving required access?
 options:
   A:
     - type: paragraph
-      text: "Have a security technician approve the proposal because both roles retain the public deed permission."
+      text: "Deploy plan H after a security technician tests both roles in a copy of the catalog."
   B:
     - type: paragraph
-      text: "Apply the proposal and then have a security technician restore catalog entry for assistants."
+      text: "Deploy plan G for one shift, then have a security technician test both roles in the catalog."
   C:
     - type: paragraph
-      text: "Have a security technician retain catalog entry for both roles and approve the other settings."
+      text: "Deploy plan G after a security technician tests both roles in a copy of the catalog."
   D:
     - type: paragraph
-      text: "Have a security technician reject the proposal and preserve both roles’ current permissions."
+      text: "Deploy plan H for one shift, then have a security technician test both roles in the catalog."
 key: C
 option_order: free
 judgment: true
 runner_up:
   option: B
   why: >-
-    Restoring entry would eventually repair the access loss, but applying the
-    unreviewed settings first interrupts authorized work.
+    Plan G gives both roles the required access, but even a one-shift rollout
+    puts the AI settings into use before the security technician checks them.
 option_evidence:
-  A: "The public deed setting is useless to assistants if they cannot enter the catalog."
-  B: "Applying the proposal before the technician checks it cuts off assistants until the repair."
-  C: "Retaining entry lets assistants reach public deeds and leaves the proposed restriction on sealed deeds in place."
-  D: "Keeping the existing settings leaves assistants able to enter the catalog and open sealed deeds."
+  A: "Plan H leaves assistants on the public deed list but blocks their entry to the catalog."
+  B: "Plan G has the right permissions, but staff would use them for a shift before the technician checks them."
+  C: "The technician checks plan G before use. Both roles can reach public deeds, and archivists alone can open sealed deeds."
+  D: "Plan H cuts off assistants from public deeds for the shift before the technician checks it."
 misconception_tags:
   - ignore-prerequisite-permission
-  - defer-human-check-until-deployment
-  - preserve-excess-permissions-for-continuity
+  - treat-live-shift-as-predeployment-test
+  - assume-tighter-restrictions-preserve-required-access
 explanation:
   - type: paragraph
     text: >-
-      A security technician should check the AI settings before they take effect.
-      Assistants need two permissions to read public deeds. The proposal keeps their
-      right to open those deeds but takes away catalog entry. Keeping entry for both
-      roles and restricting sealed deeds to archivists meets both requirements.
-      Restoring entry after deployment would leave a gap in service. Leaving the
-      current settings in place would still expose sealed deeds to assistants.
+      Follow each role through the catalog. Under plan G, both roles can enter
+      and open public deeds, but only archivists can open sealed deeds. Plan H
+      blocks assistants at the entrance even though they still appear on the
+      public deed list. The AI recommendation is sound. A security technician
+      needs to check it before staff use it, even for a single shift.
 difficulty: hard
 est_seconds: 95
 calibration_anchor: none

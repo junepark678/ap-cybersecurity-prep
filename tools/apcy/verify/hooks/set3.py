@@ -3,7 +3,7 @@
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from itertools import pairwise
 
 from apcy.verify.helpers import logs, permissions
@@ -281,13 +281,128 @@ def visitor_route(item: ParsedItem) -> list[bool]:
     return flags
 
 
+def _excerpt(item: ParsedItem, title: str, pattern: str) -> re.Match[str]:
+    matches = [block for block in item.stimulus if block.get("title") == title]
+    if len(matches) != 1:
+        raise ValueError(f"expected one {title} excerpt")
+    body = matches[0]["body"]
+    if len(body) != 1 or body[0]["type"] != "paragraph":
+        raise ValueError(f"expected one paragraph in {title}")
+    return _read(pattern, inline_text(body[0]["text"]), title)
+
+
+@hook("policy.disclosed-code")
+def disclosed_code(item: ParsedItem) -> list[bool]:
+    _question(
+        item,
+        r"In the rehearsal account incident, what did sharing the code enable the outsider to do\?",
+        "excerpt",
+        "excerpt",
+        "excerpt",
+    )
+    first, second, shared = _excerpt(
+        item,
+        "Rehearsal account",
+        r"An outsider knew a teacher's password and tried to sign in as the teacher to "
+        r"the ([a-z]+ [a-z]+) and the ([a-z]+ [a-z]+)\. Each service sent a separate "
+        r"sign-in code\. The teacher shared the current ([a-z]+) code with the outsider\.",
+    ).groups()
+    services = {name.split()[-1]: name for name in (first, second)}
+    if len(services) != 2 or shared not in services:
+        raise ValueError("the shared code must identify one service")
+    pattern = (
+        r"Complete the sign-in to the ([a-z]+ [a-z]+) as the teacher"
+        r"|Reset the teacher's password for the ([a-z]+ [a-z]+)"
+        r"|Complete both sign-ins as the teacher with the shared code"
+    )
+    answers = []
+    for claim in _choices(item, pattern, "a sign-in or password reset"):
+        service = claim[1] or claim[2]
+        if service and service not in services.values():
+            raise ValueError(f"unknown service in {claim[0]!r}")
+        answers.append(claim[1] == services[shared])
+    return answers
+
+
+_CLOCK = r"([0-2][0-9]:[0-5][0-9])"
+
+
+@hook("policy.login-trial")
+def login_trial(item: ParsedItem) -> list[bool]:
+    submitted = _question(
+        item,
+        rf"At {_CLOCK} the outsider submitted the password and shared code on the tablet\. "
+        r"Which assessment of the outsider's access best fits the policy trial\?",
+        "excerpt",
+        "excerpt",
+        "excerpt",
+    )[1]
+    opened, teacher, outsider, start, issued, observed, closed, edited = _excerpt(
+        item,
+        "Policy trial",
+        rf"In a separate test at {_CLOCK}, a teacher opened session ({_NUMBER}) and an outsider "
+        rf"with the password opened session ({_NUMBER})\. At {_CLOCK} the service added phone "
+        rf"approval to the password requirement for new logins\. At {_CLOCK} it issued a "
+        rf"two-minute code for the outsider's tablet login\. The teacher shared it\. At {_CLOCK} "
+        rf"the service closed session ({_NUMBER}) and accepted an edit from session ({_NUMBER})\.",
+    ).groups()
+    if teacher == outsider or {teacher, outsider} != {closed, edited} or submitted != observed:
+        raise ValueError("expected separate session outcomes at the time of the login attempt")
+    times = [datetime.strptime(t, "%H:%M") for t in (opened, start, issued, submitted)]
+    if any(a >= b for a, b in pairwise(times)):
+        raise ValueError("expected sessions, policy change, code issue and attempt in that order")
+    elapsed = times[-1] - times[-2]
+    if elapsed == timedelta(minutes=2):
+        raise ValueError("avoid the ambiguous minute of expiry")
+    outcome = (elapsed < timedelta(minutes=2), edited == outsider)
+    pattern = (
+        r"The tablet login (failed|succeeded) and the outsider's earlier session "
+        r"(was closed|remained usable)\."
+    )
+    return [
+        (m[1] == "succeeded", m[2] == "remained usable") == outcome
+        for m in _choices(item, pattern, "the login and earlier session outcomes")
+    ]
+
+
+@hook("policy.reference-type")
+def reference_type(item: ParsedItem) -> list[bool]:
+    _question(
+        item,
+        r"Under the order policy, which submission lets an attacker pass the check and send "
+        r"a value of the wrong type to the index\?",
+        "excerpt",
+        "excerpt",
+        "excerpt",
+        "excerpt",
+    )
+    limit, strict, partial = _excerpt(
+        item,
+        "Order policy",
+        rf"Page references must be whole numbers from 1 through ({_NUMBER})\. "
+        r"The (form|importer) requires one to three digits with no other characters\. "
+        r"The (form|importer) accepts three characters if the first and last are digits\. "
+        r"Both paths send accepted references unchanged to the index\.",
+    ).groups()
+    if strict == partial or int(limit) > 999:
+        raise ValueError("expected two different checks and a page limit of at most three digits")
+    pattern = r"Submit ([A-Za-z0-9]+) through the (form|importer)\."
+    answers = []
+    for value, path in (m.groups() for m in _choices(item, pattern, "a reference and path")):
+        digits = value.isdecimal()
+        if path == strict:
+            accepted = len(value) <= 3 and digits
+        else:
+            accepted = len(value) == 3 and value[0].isdecimal() and value[-1].isdecimal()
+        # A number outside the page range still has the required type.
+        answers.append(accepted and not digits)
+    return answers
+
+
 _NETWORK = r"[A-Z][a-z]+ [0-9]{2}"
 
 
-def _wireless(
-    item: ParsedItem, pattern: str
-) -> tuple[str, str, dict[str, str], dict[str, tuple[bool, str]]]:
-    _question(item, pattern, "paragraph", "table", "table", "table")
+def _wireless(item: ParsedItem) -> tuple[str, str, dict[str, str], dict[str, tuple[bool, str]]]:
     name, genuine = _read(
         rf"{_ORG} uses the network name “({_NETWORK})” for staff\. Technicians confirmed "
         rf"that radio ({_NUMBER}) in the survey is the staff access point\. The proposed "
@@ -330,13 +445,18 @@ def _wireless(
     return name, genuine, radios, profiles
 
 
+def _inventory_question(item: ParsedItem, pattern: str) -> re.Match[str]:
+    return _question(item, pattern, "paragraph", "table", "table", "table")
+
+
 @hook("policy.wireless-profile")
 def wireless_profile(item: ParsedItem) -> list[bool]:
-    _, _, _, profiles = _wireless(
+    _inventory_question(
         item,
         r"Which replacement profile best meets both goals of making the network harder to "
         r"discover and giving intercepted traffic the strongest protection listed\?",
     )
+    _, _, _, profiles = _wireless(item)
     pattern = rf"Profile ({_NUMBER}) with beacons (enabled|disabled)"
     flags = []
     for claim in _choices(item, pattern, "a profile and its beacon setting"):
@@ -349,14 +469,42 @@ def wireless_profile(item: ParsedItem) -> list[bool]:
     return flags
 
 
+@hook("policy.profile-comparison")
+def profile_comparison(item: ParsedItem) -> list[bool]:
+    pair = _inventory_question(
+        item,
+        rf"A technician must choose between profiles ({_NUMBER}) and ({_NUMBER})\. "
+        r"The goal is to make the network harder to discover\. Which entry best records "
+        r"the choice and compares how the profiles protect intercepted frames\?",
+    ).groups()
+    _, _, _, profiles = _wireless(item)
+    if not set(pair) <= profiles.keys() or len({profiles[p][0] for p in pair}) != 2:
+        raise ValueError("expected two known profiles with different beacon settings")
+    hidden, visible = sorted(pair, key=lambda p: profiles[p][0])
+    if profiles[hidden][1] != "WPA3":
+        raise ValueError("the less visible profile must use WPA3 to compare equal or stronger")
+    equal = profiles[hidden][1] == profiles[visible][1]
+    pattern = (
+        rf"Install profile ({_NUMBER})\. (It gives intercepted frames stronger protection"
+        r"|Both profiles give intercepted frames equal protection)\."
+    )
+    answers = []
+    for claim in _choices(item, pattern, "a profile and a protection comparison"):
+        if claim[1] not in pair:
+            raise ValueError(f"profile outside the comparison in {claim[0]!r}")
+        answers.append(claim[1] == hidden and claim[2].startswith("Both") == equal)
+    return answers
+
+
 @hook("policy.network-lookalike")
 def network_lookalike(item: ParsedItem) -> list[bool]:
     """Support a single adjacent swap, with clearly unrelated names on the other radios."""
-    name, genuine, radios, _ = _wireless(
+    _inventory_question(
         item,
         r"Which broadcast in the survey warrants investigation as a possible evil twin of "
         r"the staff network\?",
     )
+    name, genuine, radios, _ = _wireless(item)
     swaps = {name[:i] + b + a + name[i + 2 :] for i, (a, b) in enumerate(pairwise(name)) if a != b}
     staff_pairs = set(pairwise(name.split()[0].lower()))
     matches = set()

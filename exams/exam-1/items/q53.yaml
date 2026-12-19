@@ -15,43 +15,46 @@ stimulus:
   ref: exam-1-s05
 stem:
 - type: paragraph
-  text: The image matched its approved digest just before the unauthorized copy at 08:09. Which prediction
-    best describes the next check of the unchanged original?
+  text: In an isolated replay of the June 18 log, the original image already fails a digest check
+    just before the unauthorized copy. The copy leaves the original unchanged. The digest monitor
+    reports each mismatch, including repeats. A transfer monitor flags only copies to the archive.
+    Which prediction best describes the alerts when both monitors run just after the 08:09 event?
 options:
   A:
   - type: paragraph
-    text: An alert because the image reached another device
+    text: The digest warning repeats and the transfer monitor flags the copy.
   B:
   - type: paragraph
-    text: No alert because the image contents stayed the same
+    text: The digest warning repeats and the transfer monitor misses the copy.
   C:
   - type: paragraph
-    text: An alert because a different user read the image
+    text: The digest monitor stays silent and the transfer monitor flags the copy.
   D:
   - type: paragraph
-    text: No alert because the earlier move approved the copy
+    text: The digest monitor stays silent and the transfer monitor misses the copy.
 key: B
 option_order: free
 judgment: true
 runner_up:
   option: D
-  why: The predicted silence is right, but a move to the archive does not authorize a later transfer.
+  why: The copy escapes detection, but the original still fails its check and the monitor reports repeats.
 option_evidence:
-  A: The destination of a copy does not affect the original digest.
-  B: The copied image retains the same contents at the source.
-  C: Reader identity is absent from the content comparison.
-  D: Archiving an image does not grant permission to copy it.
+  A: The warning repeats, but the destination in row 9 is the workstation.
+  B: The earlier mismatch persists and the copy misses the archive destination rule.
+  C: The original still fails its check and row 9 records a copy to the workstation.
+  D: The transfer monitor misses the copy, but the digest monitor reports the unresolved mismatch.
 misconception_tags:
-- transfer-as-digest-change
-- reader-as-digest-input
-- relocation-as-approval
+- earlier-location-as-copy-destination
+- reversed-monitor-coverage
+- unchanged-as-approved
 explanation:
 - type: paragraph
-  text: Copying can disclose the image without changing a single byte at the source. The digest monitor
-    has no change to report. Neither the destination nor the reader affects the original content,
-    and an earlier move says nothing about permission to copy.
+  text: The original failed its check before the copy and still fails afterward. Its repeated warning
+    gives no evidence of the disclosure. Row 9 records a copy to the workstation. The transfer
+    monitor looks for copies going to the archive, so the log contains a copy that neither
+    monitor flags.
 difficulty: medium
-est_seconds: 62
+est_seconds: 73
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -63,6 +66,6 @@ scenario: brightquay-dye-runs
 artifacts:
 - log
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.copy-warnings
 bank: exam

@@ -1,4 +1,4 @@
-"""Annual outage frequency and loss recipe."""
+"""Outage costs and service dependencies."""
 
 from __future__ import annotations
 
@@ -39,4 +39,38 @@ def annual_loss(item: ParsedItem) -> list[bool]:
         except ValueError as error:
             raise ValueError(f"option {option.label}: {error}") from error
         flags.append(entry == expected)
+    return flags
+
+
+@hook("outages.subnet-services")
+def subnet_services(item: ParsedItem) -> list[bool]:
+    """A permitted request still needs a reachable server on the far end."""
+    question = re.fullmatch(
+        r"(?:[A-Z][A-Za-z]* )+has separate checkout and wardrobe subnets\. "
+        r"Only label requests and replies can cross between them\. "
+        r"A desk on the wardrobe subnet uses a server on the (checkout|wardrobe) subnet "
+        r"to create labels "
+        r"and a server on the (checkout|wardrobe) subnet to reprint saved labels\. "
+        r"A compromised till floods the checkout subnet with unrelated traffic, "
+        r"cutting off devices there\. "
+        r"What can the wardrobe desk do during the flood\?",
+        item.stem_text,
+    )
+    if item.stimulus or len(item.stem) != 1 or item.stem[0]["type"] != "paragraph" or not question:
+        raise ValueError("describe both server locations and the checkout outage in one stem")
+    available = tuple(subnet != "checkout" for subnet in question.groups())
+    outcomes = {
+        "It can create labels and reprint saved labels.": (True, True),
+        "It can create labels but cannot reprint saved labels.": (True, False),
+        "It can neither create labels nor reprint saved labels.": (False, False),
+        "It can reprint saved labels but cannot create labels.": (False, True),
+    }
+    flags = []
+    for option in item.options:
+        outcome = outcomes.pop(option.text, None)
+        if outcome is None or len(option.blocks) != 1 or option.blocks[0]["type"] != "paragraph":
+            raise ValueError(f"option {option.label}: expected a distinct pair of service outcomes")
+        flags.append(outcome == available)
+    if outcomes:
+        raise ValueError("print all four pairs of service outcomes")
     return flags

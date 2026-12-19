@@ -16,38 +16,40 @@ stimulus:
   ref: exam-5-s04
 stem:
 - type: paragraph
-  text: Four applicants request write access to counts.csv. Which approval cites the permissions
-    that actually authorize the write?
+  text: Both members of shifttech request write access to counts.csv. The owner uses the
+    owner permissions even when listed in the group. Which approval cites the permissions
+    that authorize the write?
 options:
   A:
   - type: paragraph
-    text: Approve reames under the owner permissions.
+    text: Approve tnovik under the owner permissions.
   B:
   - type: paragraph
-    text: Approve tnovik under the group permissions.
+    text: Approve ejin under the owner permissions.
   C:
   - type: paragraph
     text: Approve ejin under the group permissions.
   D:
   - type: paragraph
-    text: Approve sirie under the permissions for others.
+    text: Approve tnovik under the group permissions.
 key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: The account reames belongs to shifttech but does not own counts.csv.
-  B: The middle triplet permits writing and shifttech includes tnovik.
-  C: The file owner ejin has owner rights and is absent from the group list.
-  D: The account sirie falls under the final read permission.
+  A: The listing names ejin as the owner, so tnovik cannot use the owner permissions.
+  B: The first triplet grants write access to ejin as the owner despite the group restriction.
+  C: The group entry does not govern the owner and grants read access alone.
+  D: The middle triplet governs tnovik and lacks the write bit.
 misconception_tags:
 - member-as-owner
-- ignores-owner-permissions
-- other-read-as-write
+- group-overrides-owner
+- group-read-as-write
 explanation:
 - type: paragraph
-  text: The middle triplet grants write access to shifttech members, including tnovik and reames.
-    The account reames cannot claim owner rights. The owner ejin uses the first triplet and is
-    outside the group. The last triplet lets sirie read the file but gives no write access.
+  text: The listing names ejin as the owner. The first triplet, rw-, lets ejin change the
+    file even though ejin also belongs to shifttech. The group entry supplies no write
+    access. It gives tnovik read access through r--, and tnovik cannot use the owner's
+    permissions.
 difficulty: medium
 est_seconds: 62
 calibration_anchor: none

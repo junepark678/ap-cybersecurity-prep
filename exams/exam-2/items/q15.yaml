@@ -23,7 +23,7 @@ stem:
   - type: paragraph
     text: >-
       Reedmarsh Storage can add a gate that deters trespassers but allows groups through, and a
-      turnstile that admits one person per badge scan. Which plan best protects the property
+      badge-operated turnstile. Which plan best protects the property
       boundary and prevents extra people from entering the annex on one scan, even if they start
       inside the grounds?
 options:

@@ -1,0 +1,32 @@
+id: synthetic-q05
+number: 5
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/example.svg
+      caption: Oak Bay · outbound routes to two internet links
+      alt: >-
+        The ticket booth reaches P through an internal firewall.
+        The loading dock reaches R through an internal firewall.
+        The solid route from P passes firewall F8 to the radio link.
+        The solid route from R passes firewall F3 to the satellite link.
+        The dashed route from P joins the satellite route after F3.
+        The dashed route from R joins the radio route before F8.
+stem:
+  - type: paragraph
+    text: >-
+      Each junction uses its solid route unless that internet link fails. It then uses
+      its dashed route. The internal firewalls check local traffic and do not apply the
+      internet restrictions. During tests of one outage at a time, which outbound route
+      should an administrator record as bypassing the internet firewalls?
+options:
+  A:
+    - {type: paragraph, text: Loading dock during a radio outage}
+  B:
+    - {type: paragraph, text: Ticket booth during a satellite outage}
+  C:
+    - {type: paragraph, text: Ticket booth during a radio outage}
+  D:
+    - {type: paragraph, text: Loading dock during a satellite outage}
+key: C
+verification: {kind: computed, hook: figures.egress-outage}

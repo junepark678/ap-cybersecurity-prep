@@ -23,9 +23,9 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      Spiralfin Hatchery wants a supplier to be able to encrypt a new notice for the
-      hatchery. Which file should the technician list in the handoff record as the public
-      key from this run?
+      A technician at Spiralfin Hatchery is labeling the files from a completed job.
+      The filenames describe an older project. Which file should the technician record
+      as the exported public key used in the last step?
 options:
   A:
     - type: paragraph

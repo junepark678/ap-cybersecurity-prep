@@ -36,20 +36,35 @@ def licence_cost(item: ParsedItem) -> list[bool]:
     return _choices(item, capacity.licence_quote(_stem(item)).cheapest)
 
 
+@hook("capacity.integrity-cost")
+def integrity_cost(item: ParsedItem) -> list[bool]:
+    """Check both totals for complete monitoring of the production files."""
+    costs = capacity.integrity_cost(_stem(item))
+    claims = _choices(item, capacity.integrity_claim)
+    if len(set(claims)) != 4:
+        raise ValueError("print four distinct cost comparisons")
+    return [claim == costs for claim in claims]
+
+
 @hook("capacity.detector-reserves")
 def detector_reserves(item: ParsedItem) -> list[bool]:
     """Check each recommendation's resource claims and both audio reserves."""
     return _choices(item, capacity.broadcast(_stem(item)).assessment)
 
 
-@hook("capacity.console-budget")
-def console_budget(item: ParsedItem) -> list[bool]:
-    """Match the best central quote and its actual unspent balance."""
+def _price_table(item: ParsedItem, caption: str) -> Table:
     if len(item.stimulus) != 1 or item.stimulus[0].get("type") != "table":
         raise ValueError("print one table of annual monitoring quotes")
     table = Table.from_block(item.stimulus[0])
-    if table.caption != "Annual endpoint monitoring quotes":
-        raise ValueError("caption the table 'Annual endpoint monitoring quotes'")
+    if table.caption != caption:
+        raise ValueError(f"caption the table '{caption}'")
+    return table
+
+
+@hook("capacity.console-budget")
+def console_budget(item: ParsedItem) -> list[bool]:
+    """Match the best central quote and its actual unspent balance."""
+    table = _price_table(item, "Annual endpoint monitoring quotes")
     offers, best = capacity.console_budget(_stem(item, quotes=True), table.columns, table.rows)
     claims = _choices(item, capacity.offer_claim)
     for option, (name, _) in zip(item.options, claims, strict=True):
@@ -57,6 +72,20 @@ def console_budget(item: ParsedItem) -> list[bool]:
             raise ValueError(f"option {option.label}: unknown or repeated offer {name}")
         offers.remove(name)
     return [claim == best for claim in claims]
+
+
+@hook("capacity.console-coverage")
+def console_coverage(item: ParsedItem) -> list[bool]:
+    """Maximize central coverage while paying for monitoring on the remaining devices."""
+    table = _price_table(item, "Annual monitoring prices per computer")
+    names, best = capacity.console_coverage(_stem(item, quotes=True), table.columns, table.rows)
+    choices = _choices(item, capacity.console_groups)
+    seen = set()
+    for option, groups in zip(item.options, choices, strict=True):
+        if not groups <= names or groups in seen:
+            raise ValueError(f"option {option.label}: unknown group or repeated assignment")
+        seen.add(groups)
+    return [groups == best for groups in choices]
 
 
 @hook("capacity.unsent-orders")

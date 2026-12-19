@@ -14,39 +14,54 @@ stimulus:
   blocks:
     - type: figure
       src: "figures/q12-routes.svg"
-      alt: "The packing station reaches junction X through firewall F1. The parts counter connects directly to X. The component cage reaches junction Y through firewall F3. X and Y are connected directly. X reaches the main internet link through firewall F2. Y connects directly to the backup internet link."
-      caption: "Tallyfern Supply · outbound routes and installed firewalls"
+      alt: >-
+        The packing station reaches X through an internal firewall.
+        The parts counter reaches Y through an internal firewall.
+        The solid route from X passes firewall F1 to the fiber link.
+        The solid route from Y passes firewall F2 to the cable link.
+        The dashed route from X joins the cable route before F2.
+        The dashed route from Y joins the fiber route after F1.
+      caption: "Tallyfern Supply · outbound routes to two internet links"
 stem:
   - type: paragraph
-    text: "An administrator is documenting gaps in outbound filtering. Traffic uses the indicated junctions in order. Which route should be recorded as reaching the internet without passing through a firewall?"
+    text: >-
+      Each junction uses its solid route unless that internet link fails. It then uses
+      its dashed route. The internal firewalls check local traffic and do not apply the
+      internet restrictions. During tests of one outage at a time, which outbound route
+      should an administrator record as bypassing the internet firewalls?
 options:
   A:
     - type: paragraph
-      text: "Packing station through X and Y to the backup link"
+      text: "Packing station during a fiber outage"
   B:
     - type: paragraph
-      text: "Parts counter through X to the main link"
+      text: "Parts counter during a fiber outage"
   C:
     - type: paragraph
-      text: "Component cage through Y to the backup link"
+      text: "Packing station during a cable outage"
   D:
     - type: paragraph
-      text: "Parts counter through X and Y to the backup link"
+      text: "Parts counter during a cable outage"
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Traffic from the packing station passes F1 before it reaches X."
-  B: "The main path from X passes F2."
-  C: "Traffic leaving the cage has already crossed F3 before reaching Y."
-  D: "The counter connects to X directly, and neither the link to Y nor the backup exit has a filter."
-misconception_tags: ["ignore-first-filter","overlook-main-filter","ignore-cage-filter"]
+  A: "When fiber fails, X joins the cable route before F2, which still checks the traffic."
+  B: "The cable link is working, so Y keeps the parts counter on the route through F2."
+  C: "The fiber link is working, so X keeps the packing station on the route through F1."
+  D: "When cable fails, Y joins the fiber route beyond F1. The counter bypasses both internet firewalls."
+misconception_tags: ["overlook-downstream-filter","switch-on-unrelated-outage","reverse-normal-links"]
 explanation:
   - type: paragraph
-    text: "Trace the whole path, including the first link. From the parts counter, the path to X, across to Y and out the backup link has no firewall. Packing traffic encounters F1, the main exit has F2 and the component cage connects through F3. Sharing an exit does not give the routes identical protection."
+    text: >-
+      Follow the parts counter to Y. A cable outage sends its traffic onto the fiber
+      route beyond F1. It has passed an internal firewall, but neither internet firewall
+      checks it. In a fiber outage, the counter stays on cable and the packing station
+      joins that route before F2, so F2 checks both. In a cable outage, the packing
+      station still goes through F1.
 difficulty: hard
-est_seconds: 87
+est_seconds: 94
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -57,6 +72,6 @@ fingerprint:
 scenario: supply-exit-audit
 artifacts: ["figure"]
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: figures.egress-outage
 bank: exam

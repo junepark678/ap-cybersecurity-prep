@@ -49,6 +49,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `firewall.packet-allowed` | a rule table; options are packets `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]` (protocol TCP, UDP or ICMP; port 0-65535) | the packet the table lets through |
 | `firewall.packet-denied` | as above | the packet that is blocked (implicit final deny included) |
 | `firewall.matching-rule` | one packet and a rule table. Use `Rule 4`, `4`, `Implicit deny` or `No rule: implicit deny`. An implicit allow is a readable distractor. | first matching rule, or implicit deny when no rule matches |
+| `firewall.overlapping-rules` | a six-column network ACL with inclusive ranges and one TCP or UDP packet, as in [the example](../../tests/test_verify_set5.py). Use `Rule 2 decides. Rule 4 also matches.` | exactly two rules match the packet and the option names both with the deciding rule first |
 | `firewall.uncovered-service` | one terminal listing of listeners, inbound rules and the default | the externally bound service whose port no rule covers and whose traffic the default admits |
 | `firewall.revoke-ftp` | three outbound Allow actions and the FTP and web ports | the edit that removes FTP to the web server and preserves every other connection |
 | `firewall.local-acl` | a host inventory with paths, a local ACL and two clients with different requirements | the device and added rule that stop one client while preserving access for the other |
@@ -62,18 +63,23 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
 | `hashes.displayed-equal` / `hashes.displayed-differ` | rows `file - digest`; options name two files | the pair whose displayed digests are equal / differ |
 | `hashes.changed-file` | approved and current digest starts for four files with matching remainders | the file whose two printed prefixes differ |
+| `hashes.required-revision` | two approved digest starts per file, the required revision and the current value | the file whose current digest differs from the required revision |
 | `hashes.simulation-table` | four simulated sign-ins, three distinct two-digit salt columns and two-digit results, as in [the synthetic example](../../tests/test_verify_simulation.py) | the sign-in whose displayed value under the saved salt equals the printed verifier |
 | `addresses.in-network` / `addresses.outside-network` | the stem gives a prefix or range as its first inline code run; options hold one IPv4 address each | the address inside / outside |
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
 | `logs.time-origin` | four accepted sign-ins, normal hours and two usual addresses | the event outside normal hours that also came from an unexpected address |
+| `logs.bid-requests` | one approved project and four requests for bids or public summaries | the two unauthorized requests and how many returned a bid |
 | `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
 | `logs.url-limit` | one inclusive URL limit and four requests with URL and reply lengths | the request whose URL exceeds the limit |
+| `logs.url-parts` | two byte counts per request ID and one inclusive URL limit | the ID whose combined URL length exceeds the limit |
 | `logs.cookie-only` | four alerts and separate limits for the query, cookie and whole request | the alert whose cookie exceeds its limit while the query and total stay within theirs |
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
 | `logs.decoy-alert` | file openings and alert receipts on the same clock, with a deadline in seconds | the two row numbers and filename for the opening whose alert arrived within the deadline |
+| `logs.decoy-open` | two folders holding identically named files, a planted copy and application actions | an operation that opens the planted copy |
+| `logs.copy-warnings` | a file audit log, the prior digest result and a monitored destination | the prediction matching both the repeat warning rule and the logged copy destination |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
 | `logs.door-duration` | normal opening times for each door and a badge scan log | the door and badge whose opening exceeds that door's maximum |
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
@@ -82,28 +88,40 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers and how many can change departures |
 | `logs.notice-origin` | a publication time and a notice journal | the account, time and submission that supplied the exact published revision |
 | `logs.visitor-route` | a named coat and a timeline of badge scans, camera sightings and interviews | the entry, two rooms in order and exit seen for that coat |
+| `logs.radio-evidence` | two controller report times, zone counts and the status of a frequency scan | the zone with no connected devices at both times and the need for a scan |
+| `logs.radio-test` | a test notice, two wireless transfers and a separate wired transfer | the two transfers using the affected frequencies |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
 | `keys.midpoint-length` | a [classroom midpoint estimate](../../tests/test_verify_midpoint.py) gives half a binary keyspace as a positive power of two, with distinct lengths in bits as options | the bit length whose keyspace is twice the printed count |
 | `policy.lockout-threshold` | a lockout profiles table, an account class and a duration | the failed sign-in count for that class and duration |
 | `policy.password-configuration` | current settings and a change to the minimum and required character types | the exact new minimum and required types, with no extra requirements |
 | `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
+| `policy.length-compliance` | a required minimum and one acceptance per computer | whether each acceptance disproves compliance or leaves it unresolved |
 | `policy.guard-coverage` | entrance and inspection requirements for two guards | the post and patrol that cover each location in person at the required times |
 | `policy.wireless-profile` | replacement settings listing beacon broadcasts and protection by profile | the profile with broadcasts off and WPA3 protection |
+| `policy.profile-comparison` | two candidate profiles from the wireless inventory | the less discoverable profile with an accurate comparison of frame protection |
+| `policy.disclosed-code` | two services with separate sign-in codes, one shared | the pending sign-in for the service that sent the disclosed code |
+| `policy.login-trial` | two earlier sessions, a new approval requirement, a code lifetime and subsequent activity | the outcome of a new login and whether the outsider's earlier session still works |
+| `policy.reference-type` | an order policy with separate form and import checks | an accepted reference containing a letter where a whole number is required |
 | `policy.network-lookalike` | the confirmed staff radio and name, plus a single survey of broadcasts | the radio advertising a near copy of that name under the restricted convention below |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
 | `capacity.licence-cost` | tablet and computer counts, an annual per-device rate and a pack quote | the least expensive purchase covering all devices |
+| `capacity.integrity-cost` | critical file counts, partial plan coverage, a local rate and a monthly budget | both costs for complete coverage of the critical files |
 | `capacity.detector-reserves` | free processor capacity and memory, audio reserves and two detectors' requirements | an accurate recommendation that preserves both reserves |
 | `capacity.console-budget` | a computer count, an annual limit and four monitoring quotes | the affordable central offer leaving the most money and its correct balance |
+| `capacity.console-coverage` | three group sizes, two annual rates per group, one required console group and a budget | the most computers reporting centrally while paying for local alerts elsewhere |
 | `capacity.unsent-orders` | one possible intervention and four transfers of equally valuable, disjoint orders | the computer with the most orders still unsent |
 | `capacity.backup-power` | an outage duration, device loads, interruption limits, quotes and budget | the affordable plan that powers both critical devices in time and for long enough |
 | `capacity.transfer-coverage` | ownership of three files, a budget, a subscription price per owner and four plans | the affordable plan that monitors transfers of the most files |
 | `scans.alert-deadline` | two scan trials under light and heavy loads, the requested method and load, and an alert deadline from scan start | the trial for that method and its exact margin after scan and delivery |
 | `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
+| `figures.motion-change` | two detector fields, studio doorways and hourly traffic on two hall paths | the direction of the change in routine alerts and any doorway that loses coverage |
+| `figures.vestibule-post` | a lane window and three windows along a shared route through two opaque doors | the window between the closed doors |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
 | `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
+| `figures.egress-outage` | two origins with internal firewalls, solid internet routes and dashed backups | the origin and single outage that divert traffic past the other exit’s firewall |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -113,6 +131,53 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 - **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+### Shared controller log
+
+Use the [synthetic controller examples](../../tests/test_verify_radio.py) for the wording.
+Map three zone identifiers to distinct names. Give one dated log with paired five-minute
+summaries for two zones, then a test notice for the third. Keep the model review separate.
+
+- For `logs.radio-evidence`, state that no frequency scan ran that day. Each device total
+  must be positive and equal the connected and failed counts combined. Ask about two
+  different report times. Repeating the observation cannot establish the cause.
+- For `logs.radio-test`, name the notice row and site. Name distinct transfers in each
+  direction on the wireless link and one over a cable. Each choice accounts for all three.
+
+### Shared account bulletin and order policy
+
+Use the [synthetic excerpts](../../tests/test_verify_set3.py) for the wording. Each recipe
+reads one titled paragraph independently of the other excerpts.
+
+- For `policy.disclosed-code`, identify two services by two-word names with different
+  final words. Identify the shared sign-in code by that last word.
+- For `policy.login-trial`, use one day and a two-minute code. At the time of submission,
+  show one earlier session closing and an accepted edit from the other. Avoid testing the
+  minute of expiry because the printed times omit seconds.
+- For `policy.reference-type`, assign the full digit check to one path and the first
+  and last digit checks to the other. Use letters and digits in the choices. A whole
+  number beyond the page limit still has the required type.
+
+### Network monitoring and segmentation
+
+Use the [synthetic examples](../../tests/test_verify_network.py) for the wording,
+captions and option formats. Print the stem and each option in one paragraph.
+Each log uses one collector, one day, consecutive row numbers from 1 and
+nondecreasing timestamps. Use whole numbers without leading zeros.
+
+| Hook | Printed evidence | Decision |
+|---|---|---|
+| `logs.case-queue` | Two successive batches with record totals, normal and malicious pattern counts and case updates | Compare changes in malicious labels and new cases separately. Subtract updates from malicious labels within each batch before comparing cases. |
+| `logs.switch-surge` | Frame totals and distinct sources on two ports a minute apart, followed by new and approved table counts per port | Match the increase in sources and the unapproved entries on the same port. Earlier devices can go quiet, so the increase can be smaller than the new entry count. |
+| `logs.alert-response` | NIDS and NIPS alerts, a source block and the precise delay in seconds | Find the unique alert at that delay before the block of the same source. Either sensor may report it. The NIPS enforces the block. |
+| `figures.screened-paths` | One diagram and four segment names. Give three Yes/No values per segment in the alternative text | Require access from the internet and the private network and deny connections initiated back into the private network. |
+| `outages.subnet-services` | A stem giving the subnets of the servers used to create and reprint labels, plus an outage on the checkout subnet | Check each service separately. A permitted request still needs a reachable server. |
+
+For the switch, both ports gain sources and learn approved addresses. Give
+one port an unexplained burst. The hook checks the counts. A human checks
+whether the scale and timing plausibly suggest flooding. For the figure,
+compare the rendered paths with the alternative text in the order above.
+The hook reads the alternative text and cannot detect an SVG mismatch.
 
 ### Shared file, camera and wireless exhibits
 
@@ -126,9 +191,10 @@ Use the [synthetic questions and exhibits](../../tests/test_verify_set3.py) as w
 
 **Camera records.** For `logs.visitor-route`, use one host and date with consecutively numbered rows in strictly increasing time order. Each of two distinct coats enters through a scanned door, appears in both rooms and leaves through a recorded door. The recipe reads the coat from the question and follows its camera events. The interviews identify badge holders by door. Judging their awareness and explaining a physical safeguard remain separate tasks.
 
-**Wireless inventory.** Separate observed radios, proposed profiles and the scanner report into three tables. Use distinct positive numbers within each of the first two tables. Offer each relevant number once.
+**Wireless inventory.** Separate observed radios, proposed profiles and the scanner report into three tables. Use distinct positive numbers within each of the first two tables. Offer each relevant number once for single-profile selection and radio identification.
 
 - For `policy.wireless-profile`, repeat each profile’s actual beacon setting in its option. Use `Yes` or `No` in the table and choose among `WPA3`, `WEP` and `Original WPA`. Exactly one profile must meet both goals.
+- For `policy.profile-comparison`, name two profiles with different beacon settings. The one with broadcasts off uses WPA3. Each option names one candidate and claims equal or stronger protection compared with the other. Hold encryption constant to test what changing the beacon setting does.
 - For `policy.network-lookalike`, use a capitalized word and two digits separated by a space. Confirm the genuine transmitter independently in the exhibit. This recipe supports a single adjacent swap in a second name. Distinct unrelated words must share no two-letter sequence with the staff word, ignoring case. Repeated names, multiple swaps on different radios and other potentially similar spellings require review. This narrow convention checks the spelling evidence. It cannot establish malicious intent.
 
 ### Host policies and sign-in history
@@ -158,6 +224,15 @@ Give the server's default and numbered inbound rules. The recipe treats HTTPS, T
 Follow the [sign-in example](../../tests/fixtures/verify/time-origin.yaml). Use the same account in the question, caption and four uniquely numbered accepted-password events. Keep the events on one host and one date. Give an increasing, inclusive normal window in `HH:MM` and two distinct expected addresses. For example, an end of `16:30` includes `16:30:00` and excludes `16:30:01`.
 
 Give each event one option. “First” and “last” use the earliest and latest timestamps for the named address, regardless of row order. “Morning” means 06:00 to just before noon and “afternoon” means noon to just before 18:00. Each description must identify one event unambiguously. An unexpected address during normal hours and a usual address after hours each satisfy only half of the warning.
+
+#### `logs.bid-requests`
+
+Follow the [project requests](../../tests/fixtures/verify/bid-requests.yaml).
+Print four numbered events in chronological order for one account on one host
+and date. The account can read any summary and bids for one stated project.
+Include two bid requests for distinct unapproved projects. Count both requests
+even if denied, then count deliveries among just those two. Each choice names
+two distinct rows and a count of zero, one or two deliveries.
 
 ### Alert cutoff replays
 
@@ -193,6 +268,7 @@ consistent wherever they recur. Unsupported wording, extra blocks and duplicate 
 | `hashes.review-deadline` | Find the earliest check after a persistent edit. Compare the report time and signed margin with the deadline. |
 | `permissions.writer-class` | Determine which permission triplet applies to each applicant. Both the claimed class and its write bit must support the approval. |
 | `firewall.restrict-service` | Apply each proposed edit and evaluate an inbound packet for each listed service. Exactly the requested service must remain accessible. |
+| `firewall.restrict-sources` | Edit both numbered allowances. Evaluate every listed service separately for each source and compare the resulting access to both requirements. |
 | `capacity.installation-shortfall` | Find the single device below either minimum. Match its number and the complete set of insufficient resources. |
 
 **Switch log.** Use one dated, numbered log from one host with strictly increasing times.
@@ -208,18 +284,28 @@ A later return to the starting digest leaves the earliest mismatch unchanged. Fo
 file, list ordered report times bracketing the edit and an explicit deadline. Use `on time`
 for zero margin, otherwise whole minutes early or late. Finish with a regular file listing
 and its group's complete roster. Owner permissions take precedence over membership.
+For four applicants, give one claim per account. For the two-member form, include the
+owner in the roster, state how ownership affects the check and give each member one
+claim under owner permissions and one under group permissions.
 
 **Equipment tables.** Give four devices. Keep the three captions and column orders shown in the examples.
-The two endpoints in the introduction must have distinct inventory addresses. Use whole MB
+Every endpoint in the introduction must have a distinct inventory address. Use whole MB
 and percentages from 0 to 100. Equality meets a minimum. Each service needs a distinct name
-and a unique TCP or UDP destination port and protocol combination. Print the station’s broad
-inbound allow followed by a numbered denial covering the host. Options change one or both of
-the port and protocol fields. A retained wildcard can make an additional edit valid, so check
-both shared ports and shared protocols when designing distractors.
+and a unique TCP or UDP destination port and protocol combination. Print a broad inbound
+allow for each source followed by a numbered denial covering the host.
+
+In the one-source form, options change one or both of the port and protocol fields.
+In the two-source form, give the packing station one service and the service desk two
+different services. Begin the question with “This host denies inbound traffic unless
+an Allow rule matches.” This states the local policy without teaching rule order in
+the shared introduction. Each option supplies a
+protocol and destination port for each Allow rule in either order. Match by rule
+number and source address. Use `both protocols` or `any port` to retain that wildcard.
+Check for extra grants as well as lost services.
 
 ### Request sizes
 
-Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with four uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each ID one row and one option, in any order. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.
+Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each of four IDs one option, in any order. Give each ID one row except in `logs.url-parts`. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.
 
 #### `logs.url-limit`
 
@@ -229,6 +315,14 @@ Use a capitalized organization name and a caption like `Exhibit service lengths 
 
 Pair `May 10 08:31:02 gallery web: id=Z2 url=1199 reply=1201` with `The request labeled Z2`. Only the incoming URL length matters. A URL of 1,200 bytes is allowed and one of 1,201 bytes qualifies for investigation, regardless of the reply size.
 
+#### `logs.url-parts`
+
+Caption the log like `Exhibit service URL parts in bytes`. State the inclusive limit
+and explain that both parts share a request ID. Give each ID exactly one row like
+`May 10 08:31:02 gallery web: id=Z2 part=1 bytes=900` and one with `part=2`.
+The hook adds the two sizes by ID even when other requests intervene. Use
+`The request labeled Z2` as in `logs.url-limit`.
+
 #### `logs.cookie-only`
 
 Caption the log `Large request alerts with sizes in bytes`. State all three conditions explicitly.
@@ -236,6 +330,22 @@ Caption the log `Large request alerts with sizes in bytes`. State all three cond
 > An analyst flags a possible buffer overflow attempt because the cookie exceeded its limit while the query and total stayed within theirs. The service allows up to 600 bytes for the query, 1,500 for the cookie and 3,000 for the whole request. Which alert supports the analyst’s specific claim?
 
 Pair `May 10 08:31:00 gallery web: id=N6 query=600 cookie=1501 total=3000` with `N6 with a 1,501-byte cookie and a 3,000-byte total`. The total must cover at least the query plus the cookie. Every option must quote both sizes from its own row, including distractors. Here the query and total meet their limits exactly and the cookie exceeds its limit by one byte. A cookie of exactly 1,500 bytes would fail the test.
+
+### File monitoring alerts
+
+Follow the [synthetic monitoring examples](../../tests/test_verify_monitoring.py)
+for the complete wording. Use one paragraph per stem and option.
+
+- For `logs.decoy-open`, give the project and sample folders the same two distinct
+  filenames. Specify which folder and which file role hold the decoy. Editing or
+  previewing opens the file. Listing its name leaves it closed. Give four distinct
+  actions using the printed names and folders.
+- For `logs.copy-warnings`, print the original-file digest rule followed by one
+  system log. The date and minute in the stem must identify one image copy in an
+  `sshd` audit entry. State that the original `already fails` or `passes` its check
+  before the copy and that copying leaves it unchanged. The repeated digest warning
+  depends on the earlier result. The transfer alert depends on the copy destination
+  in the log. Offer each combination of outcomes once.
 
 ### Physical access logs
 
@@ -436,6 +546,12 @@ For `hashes.real-digest`, name the algorithm in prose and put the exact input in
 
 For [`hashes.changed-file`](../../tests/fixtures/verify/changed-file.yaml), use the example's caption and question. State that the remaining characters match for each file. Give four distinct filenames, each with one option. Use the columns `File`, `Approved digest start` and `Current digest start` in any order. Print exactly eight hexadecimal characters per prefix, quoting them to preserve leading zeros. The hook compares the two prefixes in each row, ignoring hex letter case. Different files may share a prefix.
 
+For [`hashes.required-revision`](../../tests/fixtures/verify/required-revision.yaml),
+use the same prefix and filename conventions. Print `File`, `Required revision`,
+`Approved R1`, `Approved R2` and `Current` in any order. State that staff confirmed
+apparent matches with full digests. Each row names its own required revision,
+`R1` or `R2`. A match with the other revision cannot satisfy that requirement.
+
 Digest sizes for MD5, NTHash, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 (the table is `DIGEST_BITS`; the framework index names MD5, SHA-1, SHA-256, SHA-512 and NTHash; add a row when it names another function), real digests of stated inputs, and equality of displayed digests (case ignored, length must agree).
 
 ```python
@@ -596,6 +712,14 @@ For `policy.minimum-length`, put the [length observations](../../tests/fixtures/
 
 Give two distinct passing lengths in either order. Both must exceed the rejected length, and the shorter must be exactly one character above it. Print each option as `The minimum password length is 8 characters.` or use `maximum` for a distractor. Acceptance of 10 alone provides no upper bound. A gap between the rejection and the first acceptance leaves the minimum unresolved.
 
+#### Minimum length compliance
+
+Follow the [two-computer example](../../tests/fixtures/verify/policy-compliance.yaml)
+for `policy.length-compliance`. Give a minimum of at least two characters and
+one accepted length per computer. An acceptance below the minimum disproves
+compliance. An acceptance at or above the minimum leaves enforcement unknown.
+State both results in each option, front computer first.
+
 ### outages
 
 For `outages.annual-loss`, use one stimulus table with the columns and four measures shown below, in any row order. Print a positive integer for the yearly count and whole dollar amounts with a dollar sign and optional thousands separators. The sorter replacement value describes the asset. Only extra wages and late delivery refunds recur with each outage.
@@ -689,6 +813,13 @@ assert not quote.cheapest("Buy licences for the 9 devices")  # 9 × $8 = $72
 
 #### Detector resources
 
+For [`capacity.integrity-cost`](../../tests/test_verify_monitoring.py), spell out
+two to five recipe files and one oven settings file. The plan covers the oven
+settings and menus. Count a separate local check for each uncovered recipe.
+Quote whole dollars and give four distinct pairs of monthly totals, local checks
+alone first. Local checks alone must fit the budget and cost less than the plan
+with the required additions.
+
 For [`capacity.detector-reserves`](../../tests/fixtures/verify/detector-reserves.yaml), express processor use as a percentage of total capacity from 0% to 100% and memory in MB. Give free resources, audio reserves, peak signature detector use and anomaly detector use in that order. The reserves must fit before either detector runs.
 
 Start an individual recommendation with `Use signature matching` or `Use anomaly analysis`. Continue with `because it leaves 13% and 320 MB` or `because it leaves 250 MB for audio`, substituting the amounts left after subtracting detector use from free capacity. Both remaining amounts must meet or exceed their reserves even if the option only cites memory. Every stated amount must be correct for the option to qualify.
@@ -700,6 +831,20 @@ The “either” recommendation requires both methods to fit after reserving res
 For [`capacity.console-budget`](../../tests/fixtures/verify/console-budget.yaml), caption one table `Annual endpoint monitoring quotes`. Give four distinct single-letter offers in uppercase. Use the columns `Offer`, `Per device`, `Fixed fee` and `Alert location` in any order. Each row must specify `Individual devices` or `Central console`. Give each offer one option like `Offer P, leaving $40 unspent`.
 
 Multiply the per-device rate by the computer count and add the fixed fee once. Only central offers at or below the annual limit qualify. The verifier ranks these offers before checking the claimed balances. A wrong balance on a distractor is allowed. A wrong balance on the best offer leaves no answer, and a tie for best fails even if only one balance is correct.
+
+#### Console coverage by group
+
+Follow the [console coverage example](../../tests/fixtures/verify/console-coverage.yaml).
+Give three groups distinct one- or two-word names, positive computer counts
+and annual prices in whole dollars per computer for each plan. Keep the caption
+and column names as shown. Rows and columns can appear in any order. Name the
+group that requires console alerts in the stem. Each option names one group
+alone or a pair in either order. All remaining groups use local alerts.
+
+The verifier prices every assignment, including those absent from the options.
+It counts computers reporting to the console among assignments that cover the
+required group and fit the budget. Equal maximum counts fail even if the costs
+differ. If the best assignment is absent, no option qualifies.
 
 #### Unsent orders
 
@@ -747,6 +892,15 @@ Use one figure as the entire stimulus. Its caption sets the scope and its `alt` 
 
 The hooks read text only. **Compare the rendered SVG with the description by hand** whenever either changes. Check every label, dot, shaded boundary, height, connecting line and storage period. A passing hook cannot detect a line that moved in the drawing alone.
 
+#### Outbound routes during an outage
+
+Follow the [two-link example](../../tests/fixtures/verify/egress-outage.yaml). Describe
+each two-word origin and its junction, the solid route to its normal link through a
+numbered firewall, and the dashed route to the other link. Say whether that route
+joins before or after the other link’s firewall. Give one choice for each origin
+and failed link. The junction switches routes only when its own link fails. Draw
+connections and crossings distinctly and check the direction of each arrow.
+
 #### Camera placement
 
 Follow the [camera placement example](../../tests/fixtures/verify/camera-placement.yaml). Ask for both lab doors and give the reach above the surface directly beneath the camera. After `Four views show two doorway dots each.`, describe each location in any order. Name each wall or beam with one word and give it one option such as `On the north wall`.
@@ -754,6 +908,27 @@ Follow the [camera placement example](../../tests/fixtures/verify/camera-placeme
 > At the north wall, both dots are inside the shaded view, the mount is 3.6 m high and a 1.5 m platform is beneath it.
 
 You can shorten the coverage to `both are inside`, or describe both outside or the left or right dot outside. Give positive heights in metres. A clear floor adds zero. Here the clearance is 2.1 m. A reach of 2.1 m makes the camera reachable. At 2.0 m both this wall and the clear-floor front beam in the example qualify, so verification fails.
+
+#### Motion detector coverage
+
+Follow the [motion example](../../tests/fixtures/verify/motion-change.yaml).
+In the description give hourly pass counts for two named paths and one
+sentence per field. Use distinct positive counts and a different path in each
+field. The current field covers both doors. The proposed field covers both,
+the east door or the west door. Each pass creates one routine alert. Each
+choice states whether alerts increase or decrease and identifies the lost
+door or says both doors still trigger alerts. Check the dots and path arrows
+against the shading in both panels.
+
+#### Guard at an access control vestibule
+
+Follow the [guard post example](../../tests/fixtures/verify/vestibule-post.yaml).
+Describe the window on the separate approach and the junction. List the three
+remaining windows and both doors in the order a person encounters them. Use
+one word to name each window, with one option per window. A post can see the
+occupied vestibule with the doors shut if its window comes after the outer
+door and before the inner door. Confirm that the rendered route, doors and
+windows follow that order.
 
 #### Outlet strip
 

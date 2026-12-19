@@ -14,41 +14,43 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Slatebird Design uses colors.png and steps.pdf for real projects. The same folder
-      contains binmap.txt, a fictitious price list that no routine job uses. A monitor
-      alerts when someone opens a decoy file. Which event triggers the alert?
+      At Slatebird Design, the project and sample folders each contain a color chart
+      named colors.png and a guide named steps.pdf. Security staff replaced the sample
+      guide with a decoy. The other three files are genuine. The design app opens a file
+      to edit or preview it but lists its name without opening it. Which action triggers
+      an alert for opening the decoy?
 options:
   A:
     - type: paragraph
-      text: "A designer replaces colors.png with a revised image."
+      text: "A designer edits colors.png in the sample folder."
   B:
     - type: paragraph
-      text: "A designer opens steps.pdf to review the project."
+      text: "A designer previews steps.pdf in the project folder."
   C:
     - type: paragraph
-      text: "A designer opens binmap.txt to look up a price."
+      text: "A designer previews steps.pdf in the sample folder."
   D:
     - type: paragraph
-      text: "A designer lists binmap.txt in a directory view."
+      text: "A designer lists the name of steps.pdf in the sample folder."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The image replacement affects a working file."
-  B: "The document open concerns a real project."
-  C: "The price lookup opens the monitored decoy."
-  D: "The directory view lists the price file without opening its contents."
+  A: "The chart in the sample folder is genuine."
+  B: "The project guide has the same name as the decoy but is genuine."
+  C: "Previewing the sample guide opens the planted file."
+  D: "Listing the name of the sample guide does not open the file."
 misconception_tags:
-  - working-file-replacement
-  - generic-open-as-decoy
+  - whole-folder-as-decoy
+  - same-name-as-same-file
   - directory-listing-as-open
 explanation:
   - type: paragraph
     text: >-
-      The fictitious price list serves as the decoy. Looking up a price opens the file,
-      while listing its name does not. The image replacement and document review both
-      involve real project files.
+      The decoy is steps.pdf in the sample folder. A preview opens that file, so it
+      triggers the alert. Listing the name leaves the file closed. The project folder
+      holds a different steps.pdf, and the color chart in the sample folder is genuine.
 difficulty: medium
 est_seconds: 55
 calibration_anchor: none
@@ -61,6 +63,6 @@ fingerprint:
 scenario: sample-library-honeypot
 artifacts: []
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: logs.decoy-open
 bank: exam

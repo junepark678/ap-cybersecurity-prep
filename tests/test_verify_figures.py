@@ -10,7 +10,9 @@ from apcy.verify.items import OPTION_LABELS, parse_item
 from apcy.yamlio import load_yaml
 
 Record = dict[str, Any]
-PLACEMENT, POWER, VIDEO = RECIPES = ("camera-placement", "strip-outage", "live-replay")
+PLACEMENT, POWER, VIDEO = "camera-placement", "strip-outage", "live-replay"
+EGRESS, MOTION, POST = "egress-outage", "motion-change", "vestibule-post"
+RECIPES = (PLACEMENT, POWER, VIDEO, EGRESS, MOTION, POST)
 
 
 def record(recipe: str) -> Record:
@@ -57,6 +59,50 @@ def test_evidence_order_and_resolved_figure(recipe: str) -> None:
     for order in permutations(sentences):
         block["alt"] = ". ".join([*intro, *order]) + "."
         assert runner.check_item(item, {"shared": {"blocks": [block]}}) == (runner.VERIFIED, "")
+
+
+def test_motion_change_compares_rates_and_checks_which_door_was_lost() -> None:
+    item = record(MOTION)
+    block = figure(item)
+    replace(block, "alt", "36 passes", "9 passes")
+    fails(item, "selects D")
+    replace(block, "alt", "the west door", "both doors")
+    fails(item, "selects A")
+    replace(block, "alt", "9 passes", "13 passes")
+    fails(item, "selects B")
+    replace(block, "alt", "proposed field covers both doors", "proposed field covers the east door")
+    fails(item, "no option satisfies")
+    replace(item["options"]["D"][0], "text", "decrease", "increase")
+    replace(item["options"]["D"][0], "text", "east door", "west door")
+    fails(item, "selects D")
+
+
+def test_motion_field_follows_the_path_name_independently_of_the_rate() -> None:
+    item = record(MOTION)
+    block = figure(item)
+    replace(block, "alt", "and the eastbound path", "and the northbound path")
+    fails(item, "two paths")
+    replace(block, "alt", "and the westbound path", "and the eastbound path")
+    replace(block, "alt", "and the northbound path", "and the westbound path")
+    fails(item, "selects D")
+
+
+def test_closed_doors_bound_the_visible_posts() -> None:
+    item = record(POST)
+    block = figure(item)
+    inside = "the north window, the locked inner door"
+    outside = "the locked inner door, the north window"
+    replace(block, "alt", inside, outside)
+    fails(item, "no option satisfies")
+    replace(
+        block,
+        "alt",
+        "the west window, the locked outer door",
+        "the locked outer door, the west window",
+    )
+    fails(item, "selects D")
+    replace(block, "alt", outside, inside)
+    fails(item, "not unique: options B, D")
 
 
 def test_reach_boundary_and_ambiguity() -> None:
@@ -161,6 +207,23 @@ def test_retention_and_boarding_ramp_alias() -> None:
     assert runner.check_item(item, {}) == (runner.VERIFIED, "")
 
 
+def test_backup_merge_and_primary_link_both_determine_egress() -> None:
+    item = record(EGRESS)
+    block = figure(item)
+    replace(block, "alt", "after F3", "before F3")
+    fails(item, "no option satisfies")
+    replace(block, "alt", "before F8", "after F8")
+    fails(item, "selects D")
+    replace(block, "alt", "before F3", "after F3")
+    fails(item, "not unique: options C, D")
+    replace(block, "alt", "after F8", "before F8")
+    # Change the originating junctions while keeping both exits in place.
+    replace(block, "alt", "reaches P", "reaches T")
+    replace(block, "alt", "reaches R", "reaches P")
+    replace(block, "alt", "reaches T", "reaches R")
+    fails(item, "selects A")
+
+
 @pytest.mark.parametrize("recipe", RECIPES)
 def test_missing_or_extra_evidence_fails(recipe: str) -> None:
     item = record(recipe)
@@ -196,6 +259,13 @@ def test_missing_or_extra_evidence_fails(recipe: str) -> None:
         (VIDEO, "throughout", "after"),
         (VIDEO, "could also", "could never"),
         (VIDEO, "replay", "ignore"),
+        (EGRESS, "one outage", "two outages"),
+        (EGRESS, "do not apply", "apply"),
+        (EGRESS, "bypassing", "passing through"),
+        (MOTION, "Each pass", "Each second pass"),
+        (MOTION, "bypasses", "uses"),
+        (POST, "closed", "open"),
+        (POST, "opaque", "transparent"),
     ],
 )
 def test_rule_changes_are_findings(recipe: str, old: str, new: str) -> None:
@@ -230,7 +300,31 @@ def test_rule_changes_are_findings(recipe: str, old: str, new: str) -> None:
         (VIDEO, "three days", "0 days"),
         (VIDEO, "three days", "three hours"),
         (VIDEO, "for three days.", "for three days. The recorder keeps video for 5 days."),
+        (EGRESS, "reaches R", "reaches P"),
+        (EGRESS, "after F3", "after F8"),
+        (EGRESS, "after F3", "beside F3"),
+        (EGRESS, "to the satellite link", "to the radio link"),
+        (EGRESS, "radio route before F8", "satellite route before F3"),
+        (EGRESS, "solid route from R", "solid route from P"),
+        (EGRESS, "dashed route from P", "dashed route from T"),
+        (EGRESS, "through an internal firewall", "without a firewall"),
         (VIDEO, "The recorder keeps video for three days.", ""),
+        (MOTION, "36 passes", "12 passes"),
+        (MOTION, "36 passes", "-1 passes"),
+        (MOTION, "per hour", "per day"),
+        (MOTION, "current field", "proposed field"),
+        (MOTION, "both doors", "the east door"),
+        (MOTION, "eastbound path carries", "westbound path carries"),
+        (POST, "the north window", "the west window"),
+        (POST, "the north window", "the freight window"),
+        (POST, "locked inner door", "unlocked inner door"),
+        (POST, "locked outer door", "locked inner door"),
+        (POST, "the west window, ", ""),
+        (
+            POST,
+            "locked outer door, the north window, the locked inner door",
+            "locked inner door, the north window, the locked outer door",
+        ),
     ],
 )
 def test_bad_description_fails(recipe: str, old: str, new: str) -> None:
@@ -252,6 +346,12 @@ def test_bad_description_fails(recipe: str, old: str, new: str) -> None:
         (VIDEO, "At the ramp and pier"),
         (VIDEO, "In the parking lot"),
         (VIDEO, "IN THE WAITING AREA"),
+        (EGRESS, "Loading dock during a satellite outage"),
+        (EGRESS, "Ticket booth during a fiber outage"),
+        (MOTION, "Routine alerts increase, and entries through the east door can go undetected."),
+        (MOTION, "Routine alerts decrease, and entries through a door can go undetected."),
+        (POST, "At the freight window"),
+        (POST, "At the south window"),
     ],
 )
 def test_unknown_or_duplicate_distractors_name_the_option(recipe: str, invalid: str) -> None:

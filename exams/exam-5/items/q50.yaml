@@ -15,45 +15,47 @@ stimulus:
   ref: exam-5-s05
 stem:
 - type: paragraph
-  text: Which edit to rule 1 best preserves the packing station’s access to the temperature
-    reading service while blocking its access to the other listed services?
+  text: This host denies inbound traffic unless an Allow rule matches.
+    The packing station needs temperature readings. The service desk needs temperature
+    adjustment and diagnostics. Which port and protocol settings for the two Allow rules
+    best limit each source to its required services among those listed?
 options:
   A:
   - type: paragraph
-    text: Set the port to 8120 and the protocol to TCP.
+    text: Use both protocols on port 8121 for rule 1 and TCP on port 8120 for rule 2.
   B:
   - type: paragraph
-    text: Set the port to 8120 and the protocol to UDP.
+    text: Use both protocols on port 8121 for rule 1 and TCP on any port for rule 2.
   C:
   - type: paragraph
-    text: Keep the port setting and set the protocol to TCP.
+    text: Use UDP on port 8121 for rule 1 and TCP on port 8120 for rule 2.
   D:
   - type: paragraph
-    text: Set the port to 8120 and keep the protocol setting.
+    text: Use TCP on port 8120 for rule 1 and both protocols on port 8121 for rule 2.
 key: A
 option_order: free
 judgment: true
 runner_up:
-  option: D
-  why: Keeping the reading port preserves access, but the wildcard still permits adjustment traffic
-    on that port.
+  option: C
+  why: These settings block unwanted access but cut off the service desk’s diagnostics.
 option_evidence:
-  A: This pair admits readings and leaves the other services to the denial.
-  B: UDP on 8120 permits adjustments instead.
-  C: Keeping the wildcard port admits both readings and maintenance over TCP.
-  D: A wildcard protocol also admits adjustments on 8120.
+  A: Rule 1 preserves both services on 8121 for the desk. Rule 2 limits the station to readings.
+  B: TCP on any port also gives the station diagnostics on 8121 and maintenance on 8122.
+  C: The desk loses diagnostics because UDP excludes the TCP service on 8121.
+  D: This gives the desk the station’s access and the station the desk’s access.
 misconception_tags:
-- permits-adjustment
-- transport-without-port
-- port-without-transport
+- station-keeps-diagnostics
+- desk-loses-diagnostics
+- reversed-source-rules
 explanation:
 - type: paragraph
-  text: Readings use TCP port 8120. Leaving the protocol unrestricted also lets the station
-    adjust temperatures over UDP. Choosing UDP alone loses the readings. Allowing TCP on any
-    port leaves maintenance open on 8121. With both fields restricted to the reading service,
-    rule 2 blocks adjustments and maintenance.
+  text: Match the sources to their rules. The service desk at 10.55.7.22 needs both UDP
+    for adjustment and TCP for diagnostics on port 8121. Restricting rule 1 to UDP would
+    lose diagnostics. The packing station at 10.55.7.21 needs TCP on port 8120 under rule 2.
+    Allowing TCP on any port would also admit diagnostics and maintenance. Swapping the settings
+    gives each source the other’s services. Rule 3 denies the remaining traffic.
 difficulty: hard
-est_seconds: 87
+est_seconds: 100
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -66,5 +68,5 @@ artifacts:
 - table
 verification:
   kind: computed
-  hook: firewall.restrict-service
+  hook: firewall.restrict-sources
 bank: exam

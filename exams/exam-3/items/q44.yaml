@@ -15,39 +15,41 @@ stimulus:
   ref: exam-3-s04
 stem:
 - type: paragraph
-  text: Which path lets an unexpected string reach the index builder without the type check required
-    by the order policy?
+  text: Under the order policy, which submission lets an attacker pass the check and send
+    a value of the wrong type to the index?
 options:
   A:
   - type: paragraph
-    text: A new reference moves from the number check to the index builder.
+    text: Submit 2B4 through the form.
   B:
   - type: paragraph
-    text: An imported reference moves from indexing to the length check.
+    text: Submit 24B through the importer.
   C:
   - type: paragraph
-    text: An imported reference moves from the text field into indexing.
+    text: Submit 2B4 through the importer.
   D:
   - type: paragraph
-    text: A new reference moves from the entry field to the number check.
+    text: Submit 284 through the form.
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: New references reach indexing after a whole-number check.
-  B: The length check examines the completed index, not the incoming reference.
-  C: The import path takes editable text into indexing without a whole-number check.
-  D: This path delivers the value to the check before any calculation.
+  A: The form requires digits in each position and rejects the B.
+  B: The importer checks the last character, so a final B prevents acceptance.
+  C: The importer checks the 2 and the 4 but skips the B between them. The index receives
+    a string where a whole number is required.
+  D: The form accepts 284. It exceeds 250 but still has the required type.
 misconception_tags:
-- checked-path-as-bypass
-- output-as-input-check
-- check-as-exposure
+- both-paths-skip-middle
+- importer-checks-first-alone
+- range-error-as-type-error
 explanation:
 - type: paragraph
-  text: Imported references enter the index builder as unchecked text. Measuring the completed
-    index cannot prevent a bad page reference from reaching the builder. New references go
-    through a whole-number check before the builder receives them.
+  text: The importer checks the ends of a three-character reference. In 2B4 both ends are
+    digits, so the unchecked B reaches the index. In 24B the last character fails the check.
+    The form rejects 2B4 because it checks each character. It accepts 284, which exceeds the
+    page limit but is still a whole number.
 difficulty: medium
 est_seconds: 61
 calibration_anchor: none
@@ -61,6 +63,6 @@ scenario: glassmoth-triage
 artifacts:
 - excerpt
 verification:
-  kind: none
-  hook: none
+  kind: computed
+  hook: policy.reference-type
 bank: exam

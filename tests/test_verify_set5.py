@@ -1,4 +1,4 @@
-"""Exercise the shared evidence recipes with synthetic printed records only."""
+"""Exercise the shared evidence and overlapping ACL recipes with synthetic printed records."""
 
 from copy import deepcopy
 from dataclasses import replace
@@ -182,12 +182,54 @@ def writer(output=OUTPUT):
     )
 
 
+def member_writer(output=OUTPUT):
+    return printed(
+        terminal(output),
+        "Both members of team request write access to budget.txt. The owner uses the "
+        "owner permissions even when listed in the group. Which approval cites the "
+        "permissions that authorize the write?",
+        (
+            "Approve pat under the owner permissions.",
+            "Approve pat under the group permissions.",
+            "Approve lee under the group permissions.",
+            "Approve lee under the owner permissions.",
+        ),
+    )
+
+
 SERVICE = "firewall.restrict-service"
+SOURCES = "firewall.restrict-sources"
+OVERLAP = "firewall.overlapping-rules"
 RESOURCES = "capacity.installation-shortfall"
 
 
 def table(caption, columns, rows):
     return {"type": "table", "caption": caption, "columns": columns.split("|"), "rows": rows}
+
+
+def overlap():
+    acl = table(
+        "Bird Club · network access control list (ranges include both endpoints)",
+        "Rule|Action|Direction|Protocol|Port|Source",
+        [
+            ["2", "Deny", "Outbound", "UDP", "67", "192.0.2.6 - 192.0.2.11"],
+            ["4", "Allow", "Outbound", "UDP", "67", "192.0.2.11 - 192.0.2.18"],
+            ["7", "Deny", "Outbound", "UDP", "67", "192.0.2.12 - 192.0.2.19"],
+            ["8", "Allow", "Inbound", "UDP", "67", "192.0.2.11"],
+        ],
+    )
+    return printed(
+        (acl,),
+        "A firewall receives an outbound UDP packet from 192.0.2.11 on destination port 67. "
+        "Which entry identifies the rule that decides the outcome and the other rule "
+        "whose traffic criteria also match this packet?",
+        (
+            "Rule 4 decides. Rule 8 also matches.",
+            "Rule 4 decides. Rule 2 also matches.",
+            "Rule 2 decides. Rule 4 also matches.",
+            "Rule 4 decides. Rule 7 also matches.",
+        ),
+    )
 
 
 def equipment():
@@ -238,6 +280,48 @@ def service():
     )
 
 
+def paired_equipment():
+    _, devices, services, rules = equipment()
+    services["rows"] = [
+        ["Reset", "TCP", "9004"],
+        ["Status", "UDP", "9003"],
+        ["Change", "UDP", "9004"],
+        ["Archive", "UDP", "6200"],
+    ]
+    rules["rows"].insert(1, ["6", "Allow", "192.0.2.10", "192.0.2.9", "Inbound", "ALL", "ALL"])
+    intro = paragraph(
+        "Bird Club is reviewing its equipment. The packing station at 192.0.2.8 "
+        "and the service desk at 192.0.2.10 use the services at 192.0.2.9. "
+        "A proposed local detector needs at least 33 MB of free memory and at least 9% "
+        "spare processing capacity."
+    )
+    return intro, devices, services, rules
+
+
+def sources():
+    return printed(
+        paired_equipment(),
+        "This host denies inbound traffic unless an Allow rule matches. "
+        "The packing station needs status. The service desk needs change and reset. "
+        "Which port and protocol settings for the two Allow rules best limit each source "
+        "to its required services among those listed?",
+        (
+            "Use UDP on any port for rule 5 and both protocols on port 9004 for rule 6.",
+            "Use TCP on any port for rule 6 and UDP on port 9003 for rule 5.",
+            "Use UDP on port 9003 for rule 5 and both protocols on port 9004 for rule 6.",
+            "Use both protocols on port 9004 for rule 5 and UDP on port 9003 for rule 6.",
+        ),
+    )
+
+
+def test_restrict_sources_requires_the_printed_host_policy():
+    item = sources()
+    for policy in ("", "This host allows all inbound traffic. "):
+        stem = policy + item.stem_text.split(". ", 1)[1]
+        changed = replace(item, stem=(paragraph(stem),))
+        assert "could not evaluate" in runner.check_hook(changed, SOURCES, "C")
+
+
 def resources():
     return printed(
         equipment(),
@@ -258,7 +342,10 @@ CASES = [
     (WINDOW, window, "B"),
     (DEADLINE, deadline, "C"),
     (WRITER, writer, "A"),
+    (WRITER, member_writer, "C"),
     (SERVICE, service, "D"),
+    (SOURCES, sources, "C"),
+    (OVERLAP, overlap, "C"),
     (RESOURCES, resources, "B"),
 ]
 
@@ -296,6 +383,14 @@ def test_new_printed_facts_change_the_selected_option():
     new_service.stimulus[2]["rows"][1][1] = "TCP"
     new_capacity = resources()
     new_capacity.stimulus[1]["rows"][2][3] = "32 MB"
+    swapped_sources = sources()
+    station, desk, _ = swapped_sources.stimulus[3]["rows"]
+    station[2], desk[2] = desk[2], station[2]
+    changed_service = sources()
+    changed_service.stimulus[2]["rows"][2][1:] = ["TCP", "9005"]
+    new_direction = overlap()
+    rows = new_direction.stimulus[0]["rows"]
+    rows[0][2], rows[3][2] = rows[3][2], rows[0][2]
     cases = [
         (PEER, peer((8, "kiosk", "display")), "B", "D"),
         (PEER, peer((4, "LAN 4", "LAN 7")), "B", "A"),
@@ -322,12 +417,77 @@ def test_new_printed_facts_change_the_selected_option():
         (DEADLINE, deadline(OUTPUT.replace("11:51", "11:44")), "C", "B"),
         (WRITER, writer(OUTPUT.replace("-r--rw-r--", "-r--r--rw-")), "A", "B"),
         (WRITER, writer(OUTPUT.replace("pat team", "lee team")), "A", "D"),
+        (WRITER, member_writer(OUTPUT.replace("pat team", "lee team")), "C", "B"),
+        (WRITER, member_writer(OUTPUT.replace("-r--rw-r--", "-rw-r-----")), "C", "A"),
         (SERVICE, new_service, "D", "C"),
+        (SOURCES, swapped_sources, "C", "D"),
+        (SOURCES, changed_service, "C", "B"),
+        (OVERLAP, new_direction, "C", "A"),
+        (
+            OVERLAP,
+            replace(overlap(), stem=(paragraph(overlap().stem_text.replace(".11", ".12")),)),
+            "C",
+            "D",
+        ),
         (RESOURCES, new_capacity, "B", "C"),
     ]
     for hook, item, old, new in cases:
         assert "wrong key letter" in runner.check_hook(item, hook, old)
         assert runner.check_hook(item, hook, new) is None
+
+
+def test_pair_requires_both_members_and_their_actual_classes():
+    both = member_writer(OUTPUT.replace("-r--rw-r--", "-rw-rw-r--"))
+    assert "not unique: options A, C" in runner.check_hook(both, WRITER, "C")
+    neither = member_writer(OUTPUT.replace("-r--rw-r--", "-r--r--rw-"))
+    assert "no option" in runner.check_hook(neither, WRITER, "C")
+    for item in (
+        member_writer(OUTPUT.replace("pat team", "kim team")),
+        member_writer(OUTPUT.replace("lee, pat", "lee, pat, sam")),
+        member_writer(OUTPUT.replace("team", "crew")),
+        edit_option(member_writer(), 0, "Approve kim under the owner permissions."),
+    ):
+        assert "could not evaluate" in runner.check_hook(item, WRITER, "C")
+
+
+def test_overlapping_rules_require_exactly_two_distinct_matches():
+    one, three = overlap(), overlap()
+    one.stimulus[0]["rows"][0][4] = "68"
+    three.stimulus[0]["rows"][2][-1] = "192.0.2.10 - 192.0.2.19"
+    for item in (one, three):
+        assert "exactly two" in runner.check_hook(item, OVERLAP, "C")
+    for bad in ("Rule 4 decides. Rule 4 also matches.", "Rule 1 decides. Rule 2 also matches."):
+        assert "could not evaluate" in runner.check_hook(
+            edit_option(overlap(), 0, bad), OVERLAP, "C"
+        )
+    missing = edit_option(overlap(), 2, "Rule 2 decides. Rule 7 also matches.")
+    assert "no option" in runner.check_hook(missing, OVERLAP, "C")
+
+
+def test_paired_rules_require_an_exact_service_set_for_each_source():
+    # The station still gets status when the desk loses change.
+    item = sources()
+    item.stimulus[2]["rows"][2][2] = "9006"
+    assert "no option" in runner.check_hook(item, SOURCES, "C")
+    # One edit expressed in two different orders is still a duplicate.
+    repeated = edit_option(
+        sources(), 1, "Use both protocols on port 9004 for rule 6 and UDP on port 9003 for rule 5."
+    )
+    assert "duplicate pair" in runner.check_hook(repeated, SOURCES, "C")
+    for old, new in (("rule 5", "rule 6"), ("rule 6", "rule 9"), ("9004", "70000")):
+        bad = edit_option(sources(), 0, sources().options[0].text.replace(old, new))
+        assert "could not evaluate" in runner.check_hook(bad, SOURCES, "C")
+    for row, field, value in ((0, 2, "192.0.2.10"), (1, 1, "Deny"), (2, 6, "UDP")):
+        bad = sources()
+        bad.stimulus[3]["rows"][row][field] = value
+        assert "could not evaluate" in runner.check_hook(bad, SOURCES, "C")
+
+
+def test_independent_resource_decision_accepts_both_source_tables():
+    item = replace(resources(), stimulus=paired_equipment())
+    assert runner.check_hook(item, RESOURCES, "B") is None
+    item.stimulus[1]["rows"][2][3] = "32 MB"
+    assert "selects C" in runner.check_hook(item, RESOURCES, "B")
 
 
 @pytest.mark.parametrize(
