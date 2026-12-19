@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timedelta
-from ipaddress import IPv4Address, IPv4Network
+from ipaddress import IPv4Address, IPv4Network, summarize_address_range
 from itertools import combinations, pairwise
 from pathlib import Path
 
@@ -155,6 +155,20 @@ def check_firewall(record, inventory, prompts, models, hook):
     assert not any(networks[a].overlaps(networks[b]) for a, b in combinations((1, 3, 4, 5, 6), 2))
     assert "pump controller" in inventory[5][2], "pump"
     assert str(networks[5]) == "10.52.30.0/24" and str(networks[5]) in models["Diii"], "pump"
+    # D(iii) reads the controller's network from the map. Each labelled area must
+    # carry the range of the one inventory network that serves it.
+    site_map = block(record, "S1", "code")["text"]
+    labels = re.findall(r"\| ([A-Z][A-Z ]*?)  ([\d.]+/\d+) ", site_map)
+    assert labels == [
+        ("NORTH BLOCK", str(networks[1])),
+        ("BARREL STORE", str(networks[4])),
+        ("SOUTH BLOCK", str(networks[1])),
+        ("RIDGE PUMP HOUSE", str(networks[5])),
+    ], "map range"
+    (pump_area,) = [line for line in site_map.splitlines() if "RIDGE PUMP HOUSE" in line]
+    assert "pump controller" in pump_area and "ridge pump house" in inventory[5][3], "pump"
+    assert "grove-ap" in inventory[4][2] and "grove-ap" in site_map, "map range"
+    assert "S1 map" in prompts["Diii"] and "area that holds the pump controller" in prompts["Diii"]
     host = inventory[2][1]
     maintenance, site = networks[3], networks[16]
     assert "All addresses in the maintenance range" in inventory[8][1]
@@ -399,6 +413,9 @@ def test_exam_2_evidence(record):
         ("S1", 3, 1, "10.52.8.15", "10.52.8.16", "endpoints"),
         ("S1", 5, 2, "pump controller", "sensor", "pump"),
         ("S1", 11, 1, "forward no", "forward all", "isolation"),
+        ("S1", 0, "text", "10.52.30.0/24", "10.52.31.0/24", "map range"),
+        ("S1", 0, "text", "SOUTH BLOCK  10.52.40.0/24", "SOUTH BLOCK  10.52.30.0/24", "map range"),
+        ("S1", 0, "text", "controller, tank", "relay, tank", "pump"),
         ("S2", 4, "text", "station 09", "station 03", "station"),
         ("S2", 5, "text", "12 more", "11 more", "lost links"),
         ("S2", 5, "text", "09:02:14", "09:02:15", "loss interval"),
@@ -443,6 +460,33 @@ def test_exam_2_rejects_inconsistent_evidence(
     target[column] = target[column].replace(original, replacement)
     with pytest.raises(AssertionError, match=failure):
         replay(changed)
+
+
+def test_pump_range_is_the_controller_network_not_the_allocation(record):
+    part = next(p for p in record["parts"] if p["part"] + p["sub"] == "Diii")
+    inventory = rows(record, "S1")
+    pump = IPv4Network(inventory[5][1].split()[0])
+    site = IPv4Network(fields(r"allocation ([\d.]+/\d+) covers", inventory[16][1])[0])
+    assert pump.subnet_of(site) and pump != site
+
+    def ranges(text):
+        found = {IPv4Network(n) for n in re.findall(r"\d+\.\d+\.\d+\.\d+/\d+", text)}
+        for lo, hi in re.findall(r"(\d+\.\d+\.\d+\.\d+) through (\d+\.\d+\.\d+\.\d+)", text):
+            (net,) = summarize_address_range(IPv4Address(lo), IPv4Address(hi))
+            found.add(net)
+        return found
+
+    # Every credited response gives the controller's own network, with or without
+    # the containing allocation. The allocation alone does not earn.
+    assert all(pump in ranges(inline_text(e)) for e in part["earn_examples"])
+    assert any(site in ranges(inline_text(e)) for e in part["earn_examples"])
+    parent = [e for e in part["no_earn_examples"] if ranges(inline_text(e)) == {site}]
+    assert len(parent) == 1 and "subnetting" in parent[0].lower()
+    (rule,) = [r["text"] for r in part["no_earn_rules"] if r["id"] == "diii-range"]
+    assert str(site) in rule and str(pump) in rule and "S1 row 16" in rule
+    assert "not a larger range that also contains it" in part["notes"]
+    # The prompt must not hand over a creditable method term.
+    assert not re.search(r"segment|subnet", blocks_text(part["prompt"]), re.I)
 
 
 def test_extent_credit_survives_a_wrong_location(record):

@@ -13,19 +13,21 @@ sources:
       sensor sends the gateway a moisture reading every ten minutes. The gateway
       applies a correction for that sensor before it sends watering instructions
       to the ridge pump house. A missing reading leaves a gap in the daily log.
-      The crew checks for gaps before changing the watering schedule.
+      The crew checks for gaps before changing the watering schedule. On the
+      map, an address range beside an area's name is the network that serves
+      all of that area's equipment.
   - type: code
     text: |2-
                          Public road
       +-------------------------------+------------------------------+
-      | NORTH BLOCK                   | BARREL STORE                 |
+      | NORTH BLOCK  10.52.40.0/24    | BARREL STORE  10.52.60.0/24  |
       | soil sensors NB-01 to NB-14   | grove-ap (staff Wi-Fi)       |
       +-------------------------------+------------------------------+
-      | SOUTH BLOCK                   | ORCHARD IRRIGATION SHED      |
+      | SOUTH BLOCK  10.52.40.0/24    | ORCHARD IRRIGATION SHED      |
       | soil sensors SB-01 to SB-12   | dew-hub, harvest-ws,         |
       |                               | shed-edge (internet router)  |
       +-------------------------------+------------------------------+
-      | RIDGE PUMP HOUSE     pump controller, tank-probe             |
+      | RIDGE PUMP HOUSE  10.52.30.0/24  pump controller, tank-probe |
       +--------------------------------------------------------------+
   - type: table
     caption: Network inventory on 9 September. Address ranges include both endpoints.
@@ -798,8 +800,9 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Identify the IP address range that includes the pump controller in S1. Name or describe the
-      method of dividing IP address space that separates the control devices from the sensors.
+      Using the S1 map, identify the IP address range of the network in the area that holds
+      the pump controller. Name or describe the method of dividing IP address space that
+      separates the control devices from the sensors.
   points: 1
   skill: 2.A
   lo:
@@ -811,19 +814,22 @@ parts:
   model_response:
   - type: paragraph
     text: >-
-      The pump controller is in 10.52.30.0/24 (S1 row 5). Subnetting gives the control devices an
-      address range of their own, distinct from the sensors' range in S1 row 1.
+      The S1 map places the pump controller in the ridge pump house, whose network is
+      10.52.30.0/24 (S1 row 5 agrees). Subnetting gives the control devices an address range of
+      their own, distinct from the sensors' 10.52.40.0/24 in S1 row 1.
   earn_rules:
   - id: diii-subnet
     text: >-
-      Identifies 10.52.30.0/24 or its equivalent endpoints and names or describes subnetting.
-      Accept network segmentation paired with this range as recognition of the IP division
-      specified in the question.
+      Identifies 10.52.30.0/24 or its equivalent endpoints as the range of the pump controller's
+      network and names or describes subnetting. Accept network segmentation paired with this
+      range as recognition of the IP division specified in the question.
     points: 1
   no_earn_rules:
   - id: diii-range
     text: >-
-      Gives the wrong range or omits it.
+      Gives the wrong range or omits it. The internal allocation 10.52.0.0/16 in S1 row 16
+      contains every internal network, so giving it without 10.52.30.0/24 does not identify the
+      pump controller's network.
   - id: diii-method
     text: >-
       Gives only the range or describes only cabling, a switch or a VLAN. None states how IP
@@ -837,15 +843,19 @@ parts:
   - "10.52.30.0/24, network segmentation."
   - "10.52.30.0 through 10.52.30.255. Network segmentation gives the pumps a different block of IP addresses from the sensors."
   - "10.52.30.0/24. They have their own switch and form a separate IP network."
+  - "Inside the 10.52.0.0/16 allocation, the pump house network is the subnet 10.52.30.0/24, apart from the sensors."
   no_earn_examples:
   - "10.52.30.0/24, physically separated by a dedicated switch and cable."
   - "The pump controller uses the screened subnet at 203.0.113.96/28."
   - "10.52.30.0/24, a VLAN."
+  - "The controller is within 10.52.0.0/16. Subnetting partitions this allocation into separate /24 networks for the sensors and controls."
   notes: >-
-    Score independently of D(ii). Accept an explanation in terms of a separate IP network
-    even without the technical term. A physical explanation alone does not answer the IP
-    question. Additional correct hardware details are fine. A dedicated switch alone neither
-    establishes nor rules out a VLAN.
+    Score independently of D(ii). The question asks for the network the map shows in the pump
+    controller's area, not a larger range that also contains it. Mentioning 10.52.0.0/16 as
+    context does not cost the point when the response also gives 10.52.30.0/24. Accept an
+    explanation in terms of a separate IP network even without the technical term. A physical
+    explanation alone does not answer the IP question. Additional correct hardware details are
+    fine. A dedicated switch alone neither establishes nor rules out a VLAN.
   fingerprint:
     task_shape: locate
     concept: separated-control-segment
