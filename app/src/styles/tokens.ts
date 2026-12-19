@@ -253,7 +253,7 @@ export const TOKENS: Token[] = [
 
   // ----------------------------------------------------------------------------------- content blocks (#77)
   { name: '--type-code', value: px(14), ids: ['UI-TYPE-03', 'DEC-06'], note: 'Code, terminal and log text and inline code chips', own: true },
-  { name: '--line-code', value: px(22), ids: ['UI-TYPE-09', 'DEC-41'], note: 'Code and log line pitch: the stem pitch, so wrapped rows keep the reading rhythm', own: true },
+  { name: '--line-code', value: px(22), ids: ['UI-TYPE-09', 'DEC-41'], note: 'Code and log lines match the stem pitch and Line Reader step', own: true },
   { name: '--type-table', value: px(14), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table cells and headers (interface face)', own: true },
   { name: '--line-table', value: px(20), ids: ['UI-SPLIT-08', 'DEC-41'], note: 'Table line pitch', own: true },
   { name: '--type-caption', value: px(14), ids: ['UI-SPLIT-08'], note: 'Block captions and message header names (interface face)', own: true },

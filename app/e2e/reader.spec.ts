@@ -1,6 +1,6 @@
 import type { Browser, Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { checkRequirement, expectBox, measure, pressCode, type Box, type Modifier } from './harness.ts';
+import { checkRequirement, expectBox, expectNoHorizontalOverflow, measure, pressCode, type Box, type Modifier } from './harness.ts';
 import { decodePng } from './support/png.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import { platformOf } from '../src/shell/keys.ts';
@@ -213,7 +213,7 @@ test.describe('line reader (UI-LNR-01, DEC-53)', () => {
     });
   });
 
-  test('works over a log and keeps its row numbers clear in the band', { tag: ['@DEC-53', '@DEC-41'] }, async ({ page, appUrl, shot }) => {
+  test('works over a log and keeps its row numbers clear in the band', { tag: ['@DEC-53', '@DEC-41', '@UI-SPLIT-08'] }, async ({ page, appUrl, shot }) => {
     const v = await openQuestion(page, appUrl, SHELL, { index: LOG });
     const rows = page.locator('.QuestionPane__stimulus .Log__row');
     await expect(rows).toHaveCount(5);
@@ -231,22 +231,47 @@ test.describe('line reader (UI-LNR-01, DEC-53)', () => {
       expect(near(await pixel(page, last.x + 2, last.y + 11), dimmed(CHIP)), 'row 5 gutter is dimmed').toBe(true);
     });
     await shot('log-on', 'viewport');
-    // The band over a wrapped row: row 2's number stays on its first line, inside the band.
+    // A focused log takes Left and Right. Up and Down still belong to the reader.
+    const box = page.locator('.QuestionPane__stimulus .Log__rows');
+    await expect(box).toHaveAttribute('tabindex', '0');
+    await box.press('ArrowRight');
+    await expect.poll(() => box.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
+    const bandTop = (await measure(v.band)).y;
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(async () => (await measure(v.band)).y - bandTop).toBeCloseTo(22, 0);
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => box.evaluate(node => node.scrollLeft)).toBe(0);
+    // The 200-character record on Q5 stays on one line through the full horizontal range.
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 960, height: 540 }]) {
+      await page.setViewportSize(viewport);
+      await box.evaluate(node => { node.scrollLeft = 0; });
+      const text = rows.nth(1).locator('.Log__text');
+      const before = await measure(text);
+      const number = await measure(gutter(1));
+      await checkRequirement('UI-SPLIT-08', async () => {
+        const travel = await box.evaluate(node => { node.scrollLeft = node.scrollWidth; return node.scrollLeft; });
+        expect(travel).toBeGreaterThan(0);
+        expect(before.x - (await measure(text)).x).toBeCloseTo(travel, 0);
+        expect(await measure(gutter(1))).toEqual(number);
+        expect(await v.content.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+        await expectNoHorizontalOverflow(page);
+      });
+      await shot(`log-scrolled-${name(viewport)}`, 'viewport');
+    }
     const second = await measure(gutter(1));
     await page.mouse.move(second.x + second.width + 200, second.y + 11);
     await checkRequirement('DEC-41', async () => {
       await expect.poll(async () => (await measure(v.band)).y <= second.y).toBe(true);
-      // The number is drawn on the first line box of its row: the gutter's top plus its padding, one line high.
       const line = await gutter(1).evaluate(element => {
         const style = getComputedStyle(element);
         return { y: element.getBoundingClientRect().y + Number.parseFloat(style.paddingTop), height: Number.parseFloat(style.lineHeight) };
       });
       const [band, row] = [await measure(v.band), await measure(rows.nth(1))];
-      expect(row.height, 'row 2 wraps over several lines').toBeGreaterThan(2 * line.height);
+      expect(row.height, 'row 2 occupies one line').toBe(line.height);
       expect(line.y >= band.y && line.y + line.height <= bottom(band), 'its number sits inside the band').toBe(true);
       expect(near(await pixel(page, second.x + 2, line.y + line.height / 2), CHIP), 'on a clear gutter').toBe(true);
     });
-    await shot('log-wrapped-row-on', 'viewport');
+    await shot('log-scrolled-row-on', 'viewport');
   });
 
   test('the fallback sequence toggles it and nothing acts behind a modal or from a typing field', { tag: ['@DEC-64', '@UI-KEY-19', '@UI-KEY-11'] }, async ({ page, appUrl }) => {
