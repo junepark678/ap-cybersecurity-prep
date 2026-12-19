@@ -113,6 +113,14 @@ web_stamp() {
 verify_web() {
   local revision stamp
   revision=$(git -C "$ROOT" rev-parse HEAD)
+  # Know each file's type before reading it: a FIFO or a device would block the read.
+  local file
+  for file in "$CACHE/web/success" "$CACHE/web/SHA256SUMS" "$CACHE/src/REVISION"; do
+    if [ -e "$file" ] && ! [ -f "$file" ]; then
+      echo "web stage output contains a link or special file" >&2
+      return 1
+    fi
+  done
   if ! [ -f "$CACHE/web/success" ] ||
     ! [ "$(cat "$CACHE/src/REVISION")" = "$revision" ] ||
     ! stamp=$(web_stamp "$revision") ||
@@ -124,11 +132,11 @@ verify_web() {
   # manifest exactly as web.sh writes it and refuse links, special files and unlisted files.
   (
     cd "$CACHE/web"
-    sha256sum --strict -c SHA256SUMS >/dev/null
     if [ -n "$(find dist-dev dist-release icons release-data.json ! -type d ! -type f -print -quit)" ]; then
       echo "web stage output contains a link or special file" >&2
       exit 1
     fi
+    sha256sum --strict -c SHA256SUMS >/dev/null
     { find dist-dev dist-release icons -type f -print0 | LC_ALL=C sort -z | xargs -0r sha256sum && sha256sum release-data.json; } \
       | cmp -s - SHA256SUMS || { echo "web stage output has files its manifest does not list" >&2; exit 1; }
   )
