@@ -113,9 +113,34 @@ context menu inside the box is the webview's native editing menu and outside the
 |---|---|---|---|---|---|
 | Chromium 160.0.8195.19 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | works with clipboard-read granted | not cancelled by the page | `e2e/editor.spec.ts` |
 | WebKit 27.2 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | refused, with notice | not cancelled by the page | `e2e/editor.spec.ts` |
-| WebKitGTK (Tauri, Linux) | pending | pending | pending | pending | B0.7 desktop smoke |
+| WebKitGTK 2.50.6 (Tauri, Linux X11) | work once each | work once each | works for the editor's own copies, refused with notice for an independent GTK owner | native editing menu | Linux development runs below |
 | WebView2 (Tauri, Windows) | pending | pending | pending | pending | B0.7 desktop smoke |
 | WKWebView (Tauri, macOS) | pending, including Edit menu shortcuts and undo exactly once | pending | pending | pending | B0.8 checklist |
 
-Playwright's WebKit is not desktop evidence (ADR 0002 section 7). The three desktop rows stay open until the desktop
-smoke and the macOS checklist record them.
+Playwright's WebKit covers browser behaviour only (ADR 0002 section 7).
+
+### Linux development runs
+
+The native checks used synthetic Section II answers in Tauri 2.13.1 on Debian 12 with WebKitGTK 2.50.6,
+a private Xvfb display, XTEST input and a separate GTK clipboard owner. The clipboard and shortcut fixes
+were exercised in separate development builds based on `42e39f9`.
+
+- **Cut and paste.** After Select All and Cut, Ctrl+V, native Paste, toolbar Paste and Ctrl+comma then W
+  each restored `A  B` with both ordinary spaces and indent level 1. One undo removed the paste, a second
+  restored the cut text, and two redos followed by refresh and Resume kept the original formatting.
+  Both bold paragraphs in a two-paragraph answer kept their indents. Pasting part of a bold line into
+  another paragraph kept the destination indent and left the surrounding text plain.
+- **External clipboard.** When toolbar Paste could not read the independent owner's content, the selection
+  stayed intact. Ctrl+V inserted the rich text once and cleared the notice. Native Paste and Ctrl+V
+  retained the five supported marks and stripped links and images. Paste As Plain Text used the unmarked
+  plain alternative.
+- **Native menu and history.** Cut, Copy, Paste, Delete and Select All acted on the response. Right-click
+  opened no menu on source code, the Bold icon, the autosave caption or the response label. On the
+  original build, twenty separate edits survived twenty undos and twenty redos in order.
+- **Script shortcuts.** Ctrl+Shift+Plus and Ctrl+Shift+Minus applied superscript and subscript without
+  changing the viewport, including when held. One undo removed the mark. Ctrl+comma then P or S also
+  worked. Ordinary zoom and reset still worked in the box, and Ctrl+Shift+Plus still zoomed with focus
+  on the toolbar (see [reading aids](reading-aids.md)).
+
+Refresh and Resume used the same profile. These runs did not cover process restarts, packaged builds,
+Wayland, physical keyboards, other layouts, desktop clipboard managers, Windows or macOS.
