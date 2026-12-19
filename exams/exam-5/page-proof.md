@@ -51,3 +51,13 @@ separate.
 
 A4 `SHA256SUMS` digest for the individual build at `99ed1e2` is
 `e119b21850eb642c893ff49ae47525baa716abd0f0d05fe617c243cc13b095b0`.
+
+## Later change (batch round 1)
+
+On 2026-12-20, issue #53 revised Q32 for the first batch review. The
+container render of `4282517` passed all render checks. Page counts are
+unchanged: Section I 21 and explanations 16. Compared with the render at
+`9628c80`, the changed pages are Section I 12 and explanations 9. Q32 keeps
+its log, the AI assessment and all four choices on Section I 12. Inspection
+at 60 dpi found no overflow or clipping. Current page hashes are in
+`build/exam-5/pdf/pages.json`.

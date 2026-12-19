@@ -36,3 +36,14 @@ separate.
 
 A4 `SHA256SUMS` digest for the individual build at `99ed1e2` is
 `0951a2beb7e3838fd872fcfb8bf709afe6fb9f210d0cc70336a9eee64e1013a7`.
+
+## Later change (batch round 1)
+
+On 2026-12-20, issue #53 revised Q15 and Q53 for the first batch review.
+The container render of `4282517` passed all render checks. Page counts are
+unchanged: Section I 22 and explanations 15. Compared with the render at
+`9628c80`, the changed pages are Section I 5 and 19 and explanations 4
+and 13. Q15 and its four-row rule table stay together on Section I 5. Q53
+stays on page 19 after the Q50–52 set closes. Inspection at 60 dpi found no
+overflow, clipping or stranded set member. Current page hashes are in
+`build/exam-3/pdf/pages.json`.
