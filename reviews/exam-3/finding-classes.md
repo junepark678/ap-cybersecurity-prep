@@ -1,6 +1,6 @@
 # Exam 3 review checks
 
-The Astra reports for [round 1](astra-r1.md) and [round 2](astra-r2.md)
+The Astra reports for [round 1](astra-r1.md), [round 2](astra-r2.md) and [round 3](astra-r3.md)
 give the evidence and deductions.
 The [ledger](ledger.yaml) records the status of each finding.
 
