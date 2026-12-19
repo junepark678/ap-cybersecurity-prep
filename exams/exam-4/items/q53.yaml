@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q53
+exam: exam-4
+number: 53
+set_id: exam-4-s05
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-4-s05
+stem:
+- type: paragraph
+  text: Which conclusion about the 11 May sign-in is best supported by the notice?
+options:
+  A:
+  - type: paragraph
+    text: Possible password theft, with the 14 May verifier file exposure as its likely source.
+  B:
+  - type: paragraph
+    text: Routine access, since it came before the exposure and so could not have involved any stolen
+      password.
+  C:
+  - type: paragraph
+    text: Routine access, and the 14 May exposure explains why the account used a new address.
+  D:
+  - type: paragraph
+    text: Possible password theft by some other route, since the unfamiliar sign-in came before the exposure.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: A rightly treats the unfamiliar origin as a warning sign, but the file was taken on 14 May, three
+    days after the sign-in, so that exposure cannot explain it.
+option_evidence:
+  A: The suspicion is right, but the sign-in on 11 May predates the 14 May exposure, so the exposure cannot
+    be its cause.
+  B: The timing is read correctly, but a password can be stolen in other ways, and a successful sign-in
+    from a never-seen address remains a warning sign.
+  C: The sign-in is unusual, not routine, and an exposure three days later cannot explain an earlier event.
+  D: A successful sign-in from an address never seen for this account signals a possible stolen password,
+    and its date rules out the 14 May exposure as the source.
+misconception_tags:
+- later-exposure-taken-as-cause
+- timing-taken-as-clearance
+- unusual-origin-dismissed
+explanation:
+- type: paragraph
+  text: D is correct. A sign-in from an unexpected place or IP address, or at an unusual time, can signal
+    a stolen password. The 03:40 sign-in on 11 May came from an address never seen for this account, so
+    it warrants suspicion. Because the verifier file was not taken until 14 May, that exposure cannot
+    be how the password was obtained, so any theft came by another route.
+- type: paragraph
+  text: A gets the suspicion right but the cause wrong. B gets the timing right but dismisses the warning
+    sign. C gets both wrong.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: suspicious-origin-predating-reported-exposure
+  evidence_kind: message-body
+  direction: consequence
+scenario: blueheath-password-incident
+artifacts:
+- message
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: Demand application. A and B each reach one of the two required conclusions. Offline guessing
+  and its visibility are not mentioned (B(ii)).

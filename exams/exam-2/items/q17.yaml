@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-2-q17
+exam: exam-2
+number: 17
+set_id: exam-2-s01
+unit: '2'
+topic: '2.1'
+lo: 2.1.B
+ek:
+- 2.1.B.3
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-2-s01
+stem:
+- type: paragraph
+  text: What makes the editor an insider threat in the recording incident?
+options:
+  A:
+  - type: paragraph
+    text: The editor entered with credentials taken from another worker.
+  B:
+  - type: paragraph
+    text: The editor arranged for a buyer to gain access to the station.
+  C:
+  - type: paragraph
+    text: The editor expected money in return for an unreleased interview.
+  D:
+  - type: paragraph
+    text: The editor misused access granted for work on recordings.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The editor already had permission to retrieve recordings.
+  B: Selling a recording does not establish that the buyer entered station systems.
+  C: Financial gain can motivate someone outside the station as well.
+  D: The station granted retrieval rights before the editor misused them.
+misconception_tags:
+- stolen-login-assumed
+- buyer-as-intruder
+- motive-over-access
+explanation:
+- type: paragraph
+  text: The editor could retrieve interviews as part of the job. That authorized access makes
+    this an insider incident. Money explains a motive that outsiders can share. The bulletin
+    gives no evidence of borrowed credentials or of station access for the buyer.
+difficulty: easy
+est_seconds: 51
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: authorized-insider-status
+  evidence_kind: message-body
+  direction: forward
+scenario: oatspire-media
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

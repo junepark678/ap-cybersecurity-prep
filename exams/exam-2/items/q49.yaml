@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-2-q49
+exam: exam-2
+number: 49
+set_id: exam-2-s05
+unit: '5'
+topic: '5.1'
+lo: 5.1.C
+ek:
+- 5.1.C.3
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-2-s05
+stem:
+- type: paragraph
+  text: Which risk entry correctly documents the likelihood, impact and overall risk of exposing
+    the addresses under the current permissions?
+options:
+  A:
+  - type: paragraph
+    text: Low likelihood and moderate impact give low risk because outsiders cannot connect.
+  B:
+  - type: paragraph
+    text: Moderate likelihood and severe impact give high risk because the file is restricted.
+  C:
+  - type: paragraph
+    text: High likelihood and moderate impact give high risk because six clerks have access.
+  D:
+  - type: paragraph
+    text: Moderate likelihood and moderate impact give moderate risk from excess read rights.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The assessment counts occasional access by the six clerks despite the external restriction.
+  B: The label does not override the moderate harm assigned to unwanted contact.
+  C: The number of clerks does not make monthly opportunities daily.
+  D: Unnecessary internal access exposes private data with the stated moderate likelihood and
+    harm.
+misconception_tags:
+- outsider-only-risk
+- classification-as-rating
+- staff-count-as-frequency
+explanation:
+- type: paragraph
+  text: Monthly use creates moderate likelihood even with six clerks. Unwanted visits can
+    disrupt personal life without lasting injury, so the impact is moderate. Together these
+    give moderate risk. Blocking outsiders leaves internal exposure in place, and the restricted
+    label alone does not establish severe harm.
+difficulty: hard
+est_seconds: 77
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: restricted-data-risk
+  evidence_kind: message-body
+  direction: forward
+scenario: reedmarsh-storage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

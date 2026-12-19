@@ -1,0 +1,34 @@
+schema_version: 1
+id: exam-4-s05
+exam: exam-4
+title: Blueheath Observatory password incident notice
+kind: message
+blocks:
+- type: message
+  headers:
+  - name: From
+    value: Blueheath Observatory IT
+  - name: To
+    value: All observatory staff
+  - name: Subject
+    value: Password incident notice and policy changes
+  body:
+  - type: paragraph
+    text: 'Confirmed exposure: on 14 May at 02:10, a copy of the password verifier file was taken from
+      the old file server.'
+  - type: paragraph
+    text: 'Sign-in history for account phan (Petra Han):'
+  - type: list
+    style: unordered
+    items:
+    - 'Usual sign-ins: 10.54.8.21 (observatory) on weekdays and 172.23.4.9 (home) at weekends.'
+    - '11 May, 03:40: successful sign-in from 203.0.113.141, an address never before seen for this account.'
+  - type: paragraph
+    text: 'Policy changes:'
+  - type: list
+    style: ordered
+    items:
+    - Password verifiers will no longer be computed with MD5 or SHA-1.
+    - Telescope control passwords for the mountain dome were found written on a card in the night observation
+      post. From now on these passwords are held in encrypted storage, can be retrieved by the four night
+      observers alone, and each retrieval is recorded.

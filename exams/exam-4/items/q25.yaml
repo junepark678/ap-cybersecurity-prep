@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-4-q25
+exam: exam-4
+number: 25
+set_id: exam-4-s02
+unit: '1'
+topic: '1.4'
+lo: 1.4.B
+ek:
+- 1.4.B.4
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-4-s02
+stem:
+- type: paragraph
+  text: Which pair of checks best tests the AI summary against independent evidence of both
+    the planned and observed intake hours?
+options:
+  A:
+  - type: paragraph
+    text: Compare the signed schedule with the observer's dated record of attendance.
+  B:
+  - type: paragraph
+    text: Compare the two chat responses with one another for the dates.
+  C:
+  - type: paragraph
+    text: Compare the signed schedule with the news feed for the dates.
+  D:
+  - type: paragraph
+    text: Compare the observer's record with a chat response for the dates.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: The schedule establishes the plan but the feed recycles the very claim being checked.
+option_evidence:
+  A: The signed plan and a separate firsthand record cover both questions without relying on
+    generated text.
+  B: Agreement between two repetitions of the summary provides no independent record.
+  C: The schedule establishes the plan but the feed recycles the very claim being checked.
+  D: The observation documents actual hours while a chat response cannot independently establish
+    the plan.
+misconception_tags:
+- repetition-as-confirmation
+- copied-feed-as-source
+- machine-agreement-as-proof
+explanation:
+- type: paragraph
+  text: A signed schedule establishes planned hours and the observer recorded actual hours.
+    Each is independent of the AI output. The news feed republishes that output, and both chat
+    services repeat it. Pairing any of those copies with one original leaves part of the claim
+    unchecked.
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: independent-checks
+  evidence_kind: message-body
+  direction: remedy
+scenario: fernpocket-advisory
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

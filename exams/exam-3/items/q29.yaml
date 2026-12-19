@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q29
+exam: exam-3
+number: 29
+set_id: exam-3-s02
+unit: '2'
+topic: '2.1'
+lo: 2.1.A
+ek:
+- 2.1.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: Which observation supports a finding of pretexting in the call review?
+options:
+  A:
+  - type: paragraph
+    text: The caller invented a repair request to justify the call.
+  B:
+  - type: paragraph
+    text: The caller knew when the school had scheduled rehearsals.
+  C:
+  - type: paragraph
+    text: The caller greeted staff in the same way the school does.
+  D:
+  - type: paragraph
+    text: The caller left a number where staff could return the call.
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The fabricated ticket gives the approach a plausible justification.
+  B: Knowledge of the schedule does not supply a false reason for calling.
+  C: A familiar greeting can build trust without inventing a situation.
+  D: A callback number offers a way to reconnect without explaining the approach.
+misconception_tags:
+- background-knowledge
+- familiar-language
+- contact-details
+explanation:
+- type: paragraph
+  text: The invented ticket makes an unsolicited offer sound like a response to a real problem.
+    That false reason is the pretext. Knowing a schedule, using a customary greeting and leaving
+    a callback number can make a call sound credible without supplying a fabricated reason.
+difficulty: easy
+est_seconds: 39
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: fabricated-support-role
+  evidence_kind: message-body
+  direction: inverse
+scenario: highreed-approval
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q27
+exam: exam-4
+number: 27
+set_id: exam-4-s02
+unit: '2'
+topic: '2.1'
+lo: 2.1.B
+ek:
+- 2.1.B.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-4-s02
+stem:
+- type: paragraph
+  text: Which finding supports classifying the group as hacktivists on the basis of motive?
+options:
+  A:
+  - type: paragraph
+    text: The group replaced content on the refuge website.
+  B:
+  - type: paragraph
+    text: The group opposed keeping wild birds in captivity.
+  C:
+  - type: paragraph
+    text: The banner attracted an audience in several countries.
+  D:
+  - type: paragraph
+    text: The affected site returned to service before nightfall.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: A website change describes the act without explaining its purpose.
+  B: The group says it acted in protest over the treatment of birds.
+  C: The audience's location says nothing about the group's cause.
+  D: Restoration time describes the response to the incident.
+misconception_tags:
+- method-as-motive
+- audience-as-motive
+- duration-as-motive
+explanation:
+- type: paragraph
+  text: Hacktivists use an intrusion to advance a cause. The group tied its action to opposition
+    to captivity. The change to the site describes a method, international readership describes
+    reach, and restoration by evening describes recovery.
+difficulty: easy
+est_seconds: 41
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: cause-driven-motive
+  evidence_kind: message-body
+  direction: inverse
+scenario: fernpocket-advisory
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

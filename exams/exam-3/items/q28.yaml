@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-3-q28
+exam: exam-3
+number: 28
+set_id: exam-3-s02
+unit: '1'
+topic: '1.2'
+lo: 1.2.C
+ek:
+- 1.2.C.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: If the outsider cannot get another code, which assessment best describes what the policy
+    trial changes?
+options:
+  A:
+  - type: paragraph
+    text: It blocks another login and ends the existing session because the shared code has
+      expired.
+  B:
+  - type: paragraph
+    text: It blocks another login while leaving the existing session available to the outsider.
+  C:
+  - type: paragraph
+    text: It allows another login because the old session already satisfied the phone check.
+  D:
+  - type: paragraph
+    text: It allows another login with the known password until the existing session ends.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The code requirement affects new logins, but the policy explicitly leaves prior sessions
+    open.
+option_evidence:
+  A: The code requirement affects new logins, but the policy explicitly leaves prior sessions
+    open.
+  B: The old code has expired, so the password is insufficient for another login. The open session
+    remains usable.
+  C: The earlier session predates the new check, and each new login requires fresh proof.
+  D: The rule applies to each new login regardless of whether the outsider still has an open
+    session.
+misconception_tags:
+- expiry-closes-session
+- prior-proof-persists
+- open-session-exempts-login
+explanation:
+- type: paragraph
+  text: The password once sufficed. Now a new login requires a fresh code too, and the previously
+    shared code has expired. The outsider can still use the existing session because the change
+    leaves it open. That session began before the added check and provides no exemption for
+    another login.
+difficulty: hard
+est_seconds: 80
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: code-sharing-residual-risk
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: highreed-approval
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

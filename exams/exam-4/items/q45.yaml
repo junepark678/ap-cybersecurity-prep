@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-4-q45
+exam: exam-4
+number: 45
+set_id: exam-4-s04
+unit: '1'
+topic: '1.3'
+lo: 1.3.C
+ek:
+- 1.3.C.1
+- 1.3.C.2
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-4-s04
+stem:
+- type: paragraph
+  text: A traveler needs a public timetable now and can send a confidential passenger list later.
+    Neither file has its own encryption. Which plan best meets the travel policy?
+options:
+  A:
+  - type: paragraph
+    text: Check the timetable on the stronger signal and send the list there too.
+  B:
+  - type: paragraph
+    text: Check the timetable on the posted network and send the list there too.
+  C:
+  - type: paragraph
+    text: Use the stronger signal for the timetable and wait for protection to send the list.
+  D:
+  - type: paragraph
+    text: Use the posted network for the timetable and wait for protection to send the list.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: The posted name is right, but that open connection is unsuitable for the passenger list.
+option_evidence:
+  A: The stronger signal has a different name from the one posted and its protection is unconfirmed.
+  B: The posted name is right, but that open connection is unsuitable for the passenger list.
+  C: Deferring the list protects it, but the other name fails the required identity check.
+  D: The posted name matches for the public task and the private task waits for protection.
+misconception_tags:
+- stronger-signal-is-trusted
+- ignores-sensitivity
+- defers-list-skips-name
+explanation:
+- type: paragraph
+  text: The network name should match the posted name exactly. Signal strength cannot establish
+    that identity. A public timetable can travel over the open network, but a passenger list
+    calls for protection against nearby listeners. Sending both over either unprotected or unconfirmed
+    service puts private data at risk.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: trusted-name-and-data-sensitivity
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: lowbell-travel
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam
