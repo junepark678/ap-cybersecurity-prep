@@ -15,8 +15,9 @@ blocks:
   title: Replacement switches
   body:
   - type: paragraph
-    text: Enable port security on each active bench connection and disable spare ports. Record
-      both changes. After the move, the east bench is in use and the west bench is spare.
+    text: After the move, the east bench needs a live connection for its assigned computer.
+      Keep unapproved devices off that connection. Disable unused ports, including the one
+      at the spare west bench.
 - type: excerpt
   title: Shared cycle workshop
   body:
