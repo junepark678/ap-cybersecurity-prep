@@ -18,6 +18,7 @@ import path from 'node:path';
 import { deflateSync } from 'node:zlib';
 import { decodePng } from '/smoke/png.mjs';
 import { WebDriverClient } from '/smoke/webdriver.mjs';
+import { awaitExport, list as listDownloads } from './export-check.mjs';
 
 const env = process.env;
 const APPIMAGE = env.APPIMAGE_FILE;
@@ -391,33 +392,22 @@ async function firstSession(client) {
   const stored = await client.execute(`localStorage.setItem('apcy-matrix:token', arguments[0]); return localStorage.getItem('apcy-matrix:token');`, [token]);
   check('storage: localStorage accepts a write', stored === token);
 
-  // Export: the shell's download hook saves a marked own-origin blob into Downloads.
-  const before = existsSync(downloads) ? readdirSync(downloads) : [];
+  // Export: the shell's download hook saves a marked own-origin blob into Downloads. Its staging
+  // directory comes and goes while Downloads is read; export-check.mjs allows for that (#308).
+  const before = listDownloads(downloads);
   const payload = JSON.stringify({ matrix: token });
   await client.execute(`const blob = new Blob([arguments[0]], { type: 'application/json' });
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob) + '#attempt-export';
     link.download = 'ignored-name.json'; document.body.append(link); link.click(); link.remove();`, [payload]);
-  const fresh = () => (existsSync(downloads) ? readdirSync(downloads) : [])
-    .filter((name) => !before.includes(name) && statSync(path.join(downloads, name)).isFile());
-  let waitError;
-  const saved = await waitFor('the export file', () => {
-    const match = fresh().filter((name) => readFileSync(path.join(downloads, name), 'utf8') === payload);
-    return match.length ? match : null;
-  }, 20_000).catch(error => { waitError = error.message; return null; });
-  // On a mismatch the bytes that did arrive are the evidence, so keep them.
-  const seen = (existsSync(downloads) ? readdirSync(downloads) : []).map((name) => {
-    const file = path.join(downloads, name);
-    const stat = statSync(file);
-    if (!stat.isFile()) return `${name}/ (${readdirSync(file).join(', ')})`;
-    const bytes = readFileSync(file);
-    if (!saved) {
-      const folder = path.join(OUT, 'export-miss');
-      mkdirSync(folder, { recursive: true });
-      writeFileSync(path.join(folder, name), bytes);
-    }
-    return `${name} (${stat.size} bytes, links ${stat.nlink}${saved ? '' : ', starts ' + JSON.stringify(bytes.subarray(0, 64).toString('latin1'))})`;
-  });
-  check('export: a file with the exported bytes appears in Downloads', Boolean(saved), { downloads, saved, expected: saved ? undefined : payload, waitError, seen });
+  const exported = await awaitExport({ dir: downloads, before, payload });
+  if (!exported.pass) {
+    // On a miss the bytes that did arrive are the evidence, so keep them.
+    const folder = path.join(OUT, 'export-miss');
+    mkdirSync(folder, { recursive: true });
+    for (const entry of exported.entries) if (entry.kind === 'file') writeFileSync(path.join(folder, entry.name), entry.bytes);
+  }
+  check('export: exactly one file with the exported bytes appears in Downloads, never with other bytes, and nothing is left behind',
+    exported.pass, { downloads, payload, ...exported.detail });
   await sleep(2000);   // let the engine commit localStorage before the close
 }
 
