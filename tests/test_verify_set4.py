@@ -154,6 +154,64 @@ def test_all_option_orders_and_stale_keys(name, order):
     assert "wrong key letter" in runner.check_hook(item, name, "ABCD"[(expected + 1) % 4])
 
 
+RISK_STEM = (
+    "Suppose an attacker altered the stored text of notice 3, revision 2. Each display "
+    "of that revision gives the attacker an independent one-in-four chance to act with the "
+    "viewer's permissions. Across the logged views, which assessment best describes the chance "
+    "of at least one success against each viewer and the potential impact on departures?"
+)
+RISK_OPTIONS = (
+    "Success is equally likely against both viewers. Two exposed accounts can change departures.",
+    "Success is more likely against eli. Two exposed accounts can change departures.",
+    "Success is equally likely against both viewers. One exposed account can change departures.",
+    "Success is more likely against eli. One exposed account can change departures.",
+)
+TWO_VIEWERS = tuple(event for event in EVENTS if "user=joe" not in event)
+
+
+def viewer_risk(events=TWO_VIEWERS, options=RISK_OPTIONS, stem=RISK_STEM):
+    return sample(EXPOSURE, events=events, stem=stem, options=options)
+
+
+def test_risk_permutations_and_stale_keys():
+    # The repeated viewer here is a reader, while the one-time viewer is a dispatcher.
+    for order in permutations(RISK_OPTIONS):
+        item = viewer_risk(options=order)
+        assert registry.lookup(EXPOSURE)(item) == [text == RISK_OPTIONS[3] for text in order]
+        assert runner.check_hook(item, EXPOSURE, "ABCD"[order.index(RISK_OPTIONS[3])]) is None
+        stale = "ABCD"[order.index(RISK_OPTIONS[2])]
+        assert "wrong key letter" in runner.check_hook(item, EXPOSURE, stale)
+
+
+@pytest.mark.parametrize(
+    "repeat,promote,key", [(False, False, "C"), (True, True, "B"), (False, True, "A")]
+)
+def test_repeat_displays_and_viewer_rights_change_risk_independently(repeat, promote, key):
+    events = [
+        event.replace("eli reader", "eli dispatcher") if promote else event
+        for event in TWO_VIEWERS
+        if repeat or "10:11:14" not in event
+    ]
+    item = viewer_risk(events)
+    assert runner.check_hook(item, EXPOSURE, key) is None
+    assert "wrong key letter" in runner.check_hook(item, EXPOSURE, "D")
+
+
+def test_viewer_risk_rejects_changed_assumptions_and_unsupported_claims():
+    for item in (
+        viewer_risk(events=EVENTS),
+        viewer_risk(stem=RISK_STEM.replace("independent", "overall")),
+        viewer_risk(stem=RISK_STEM.replace("revision 2", "revision 1")),
+        viewer_risk(options=[*RISK_OPTIONS[:3], RISK_OPTIONS[3].replace("eli", "ren")]),
+        viewer_risk(options=[*RISK_OPTIONS[:3], RISK_OPTIONS[3] + " Per view."]),
+        viewer_risk(options=[*RISK_OPTIONS[:3], RISK_OPTIONS[2]]),
+    ):
+        with pytest.raises(ValueError):
+            registry.lookup(EXPOSURE)(item)
+    events = [event.replace("ty dispatcher", "ty reader") for event in TWO_VIEWERS]
+    assert "no option" in runner.check_hook(viewer_risk(events), EXPOSURE, "D")
+
+
 @pytest.mark.parametrize("name", KEYS)
 def test_extra_conditions_duplicates_and_bad_distractors(name):
     read = registry.lookup(name)

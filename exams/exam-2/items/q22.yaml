@@ -14,51 +14,46 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: A field laptop, harvest-ws, is stolen from Dewbasket Orchards' barrel store. Its drive is not
-    encrypted. It holds stockroom.pdf, which lists supplier contracts with their bank account details.
-    The laptop needs a sign-in password that the thief does not know, and the orchard keeps a backup copy
-    of each file at its main office. What is the most likely consequence of the theft?
+  text: A thief steals harvest-ws, a field laptop at Dewbasket Orchards. The thief routinely removes
+    drives to read supplier contracts and does not know the laptop’s sign-in password. The drive and
+    its files are unencrypted. The file stockroom.pdf holds supplier contracts with bank details.
+    The orchard has a current, working copy of that file at its main office. Which outcome for the
+    contracts is most likely?
 options:
   A:
   - type: paragraph
-    text: The files stay unreadable, because the sign-in password protects the data on the drive
+    text: Disclosure is unlikely, and the orchard can keep using the contracts.
   B:
   - type: paragraph
-    text: The main harm is to integrity, because the thief may change the contracts on the drive
+    text: Disclosure is likely, and the orchard loses access to the contracts.
   C:
   - type: paragraph
-    text: The thief can read stockroom.pdf from the drive directly, exposing the bank details
+    text: Disclosure is likely, and the orchard can keep using the contracts.
   D:
   - type: paragraph
-    text: The main harm is to availability, because the orchard loses its copy of stockroom.pdf
+    text: Disclosure is unlikely, and the orchard loses access to the contracts.
 key: C
 option_order: free
 judgment: true
 runner_up:
   option: A
-  why: The sign-in password controls who uses the laptop, but the stem says the drive is not encrypted,
-    so reading the drive directly bypasses the password.
+  why: The office copy preserves access, but the laptop’s sign-in does not protect the unencrypted
+    drive against the thief’s usual method.
 option_evidence:
-  A: The stem says the drive is not encrypted, so its files can be read without going through the laptop's
-    sign-in.
-  B: Changes to the thief's copy do not alter the orchard's records, and the stem gives the backup at
-    the main office; disclosure is the direct harm.
-  C: An unencrypted drive exposes readable files to anyone with access to it, and stockroom.pdf holds
-    bank details.
-  D: The stem says the orchard keeps a backup of each file at its main office, so the copy is not lost.
+  A: The office copy remains usable, but the thief routinely reads removed drives.
+  B: Direct reading is likely to expose bank details, but a current working copy survives.
+  C: The thief can read the unencrypted drive directly, and the orchard retains a usable copy.
+  D: The sign-in does not encrypt the files, and the stolen copy was not the last one.
 misconception_tags:
 - sign-in-password-as-encryption
-- theft-judged-as-tampering
 - backup-ignored
+- sign-in-as-encryption-and-backup-ignored
 explanation:
 - type: paragraph
-  text: Access to a drive exposes readable files when the stored data is not encrypted. The thief can
-    read the drive directly, without the laptop's sign-in, so the bank details in stockroom.pdf are exposed.
-    This is a loss of confidentiality, and it is the most likely consequence.
-- type: paragraph
-  text: A sign-in password does not encrypt the files on the drive, so option A fails. The backup at the
-    main office limits the availability harm in option D, and changing a stolen copy does not damage the
-    orchard's own records, as option B suggests.
+  text: The thief usually reads the drive outside the laptop. A sign-in password cannot keep
+    unencrypted files private in that situation, so the suppliers’ bank details are likely to
+    be exposed. That loss of confidentiality matters even though the orchard can still use the
+    contracts. The current office copy preserves access but cannot protect the stolen copy.
 difficulty: medium
 est_seconds: 75
 calibration_anchor: none
@@ -74,4 +69,5 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: judgment. The printed backup and the unencrypted drive decide among the three properties.'
+review_note: 'Demand: judgment. Weigh the likelihood of disclosure against the extent of the loss
+  given the usable office copy.'

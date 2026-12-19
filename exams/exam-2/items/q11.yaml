@@ -13,33 +13,39 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Russetwheel Repair places a network intrusion prevention system (NIPS) directly in the path to a workshop server. It detects an attack from one address. How can the NIPS itself immediately limit further traffic from that source?"
+    text: >-
+      Russetwheel Repair places a network intrusion prevention system (NIPS) in the path
+      to a workshop server. Which statement describes the equipment needed to detect
+      an attack and block packets from its source?
 options:
   A:
     - type: paragraph
-      text: "Send a warning containing the source address."
+      text: "The NIPS can detect the attack but needs a firewall to drop the packets."
   B:
     - type: paragraph
-      text: "Record the packets arriving from that address."
+      text: "The NIPS needs a separate detector but can drop the packets itself."
   C:
     - type: paragraph
-      text: "Raise the priority of alerts about that address."
+      text: "The NIPS needs a separate detector and a firewall to drop the packets."
   D:
     - type: paragraph
-      text: "Drop packets arriving from that address."
+      text: "The NIPS can detect the attack and drop the packets before delivery."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "A warning informs staff while traffic continues."
-  B: "Saving packets preserves evidence without restricting delivery."
-  C: "Alert priority changes the order of review, with no effect on forwarding."
-  D: "The inline device can block the identified source before its packets reach the server."
-misconception_tags: ["warning-as-control","recording-as-control","priority-as-block"]
+  A: "The NIPS sits in the traffic path and can enforce a block itself."
+  B: "The NIPS can analyze traffic for attacks without a separate detector."
+  C: "The NIPS can both analyze the packets and act on what it finds."
+  D: "The inline NIPS can identify attack traffic and stop packets from its source."
+misconception_tags: ["reporting-without-enforcement","blocking-without-detection","both-functions-outsourced"]
 explanation:
   - type: paragraph
-    text: "An inline NIPS can drop packets from the source as they arrive. Sending a warning or raising its priority can help staff respond. Recording the packets helps an investigation. Those three actions by themselves leave delivery unchanged."
+    text: >-
+      A NIPS analyzes network traffic for signs of an attack. In the path to the server,
+      it can discard packets from the identified address as they arrive. It needs
+      neither a separate detector to identify the attack nor a firewall to enforce the block.
 difficulty: easy
 est_seconds: 38
 calibration_anchor: none

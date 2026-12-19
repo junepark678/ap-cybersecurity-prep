@@ -14,38 +14,43 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Russetwheel Repair divides its workshop computers into two networks that share the same
-      physical switches. Which term describes this logical separation?
+      Two work groups at Russetwheel Repair share the same physical switches. The switches
+      keep each group’s workshop computers on a separate network. Which arrangement does
+      this describe?
 options:
   A:
     - type: paragraph
-      text: "A screened subnet for Internet services"
+      text: "A screened subnet for each work group"
   B:
     - type: paragraph
-      text: "A private tunnel for remote employees"
+      text: "A VPN tunnel for each work group"
   C:
     - type: paragraph
-      text: "A virtual LAN (VLAN) for each work group"
+      text: "A VLAN for each work group"
   D:
     - type: paragraph
-      text: "A dedicated physical switch for each group"
+      text: "A dedicated switch for each work group"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The groups share switches, and no public service zone is described."
+  A: >-
+    A screened subnet isolates public services at the network boundary. The switches here
+    separate two internal groups.
   B: >-
-    The computers are grouped locally. The scenario describes no remote connection.
+    A VPN tunnel protects a connection across another network. The workshop needs separate
+    groups on the same switches.
   C: "A VLAN is a logical division of devices on shared switches."
   D: "Separate hardware contradicts the shared switches."
 misconception_tags: ["dmz-as-any-segment", "tunnel-as-logical-lan", "physical-switch-per-group"]
 explanation:
   - type: paragraph
     text: >-
-      A virtual LAN (VLAN) is a logical group of devices on shared switches. A screened subnet
-      separates public services, a private tunnel connects remote users, and dedicated
-      switches would separate the groups physically.
+      A virtual LAN (VLAN) lets the workshop group computers into separate networks on
+      shared switches. A screened subnet sits between public and internal networks to
+      isolate public services. A VPN tunnel can connect remote users securely. Dedicated
+      switches would give each group its own hardware.
 difficulty: easy
 est_seconds: 34
 calibration_anchor: none

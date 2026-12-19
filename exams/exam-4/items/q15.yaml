@@ -13,7 +13,7 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "At Fernpocket Refuge, an automated tool reconstructs which incoming connections were refused at the network boundary overnight. Which source would contain the original decisions?"
+    text: "At Fernpocket Refuge, an automated tool reconstructs which incoming connections were refused at the network boundary overnight. Which source would the tool use to identify those connections?"
 options:
   A:
     - type: paragraph

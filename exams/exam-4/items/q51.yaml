@@ -14,52 +14,61 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Fernpocket Refuge still rates tampering with incubator controls at aviary intake as
-      high risk. A temperature change could kill hatchlings. A new lock secures the room
-      when the door latches. Visitors wait outside daily.
+      At Fernpocket Refuge’s aviary intake, two rooms are reserved for staff.
+      Each has a temperature dial that anyone inside can turn. The north dial changes the
+      reading on a training display disconnected from the incubators. The south
+      dial can raise incubator temperatures beyond what hatchlings can survive.
   - type: paragraph
     text: >-
-      Which finding best supports keeping the likelihood of unauthorized access high in
-      the risk register?
+      Delivery carts hold both doors open twice daily. In repeated tests, inspectors
+      posing as visitors reached both dials unchallenged during morning deliveries.
+      During afternoon deliveries, guards stopped them at both doors.
+  - type: paragraph
+    text: >-
+      Which risk register note best justifies keeping the high rating for visitor
+      tampering during deliveries?
 options:
   A:
     - type: paragraph
-      text: "Visitors often try the door handle while the room is empty, but the latch holds."
+      text: "Morning attempts to reach the north dial are likely to succeed. Turning it up could kill hatchlings."
   B:
     - type: paragraph
-      text: "Staff hold the door open during deliveries and check each person entering the room."
+      text: "Afternoon attempts to reach the north dial are likely to succeed. Turning it up could kill hatchlings."
   C:
     - type: paragraph
-      text: "The door often swings shut slowly while a guard waits for the latch to catch."
+      text: "Afternoon attempts to reach the south dial are likely to succeed. Turning it up could kill hatchlings."
   D:
     - type: paragraph
-      text: "During visiting hours, a cart often keeps the door ajar while staff work elsewhere."
+      text: "Morning attempts to reach the south dial are likely to succeed. Turning it up could kill hatchlings."
 key: D
 option_order: free
 judgment: true
 runner_up:
   option: C
   why: >-
-    The delay leaves the door open, but the guard stays until it latches. The cart leaves
-    the same opening without anyone watching.
+    The south dial poses a real danger, and both doors stand open during both
+    deliveries. Guards stopped the inspectors in the afternoon. The morning tests
+    show how easily visitors could reach the same dial without interference.
 option_evidence:
-  A: "The failed attempts show interest in the room, but the lock keeps visitors out."
-  B: "Staff still control entry during the deliveries."
-  C: "The guard covers the interval before the lock engages."
-  D: "The cart prevents the lock from engaging while visitors are nearby and staff are away."
+  A: "Inspectors reached the north dial in the morning, but it changes a disconnected training display."
+  B: "Guards blocked afternoon entry, and the north dial cannot change incubator temperatures."
+  C: "The south dial can overheat the incubators, but guards stopped afternoon attempts at the door."
+  D: "Inspectors repeatedly reached the south dial unchallenged in the morning and could have raised the heat enough to kill hatchlings."
 misconception_tags:
-  - attempts-as-entry
+  - training-display-as-live-control
+  - overlooks-guard-and-disconnected-display
   - open-door-as-uncontrolled
-  - overlooks-temporary-guard
 explanation:
   - type: paragraph
     text: >-
-      The cart keeps the door from latching, so the new lock cannot protect the incubator
-      controls while staff are away. Visitors regularly have a chance to get in and harm
-      the hatchlings. Trying a locked handle does not give them access. Staff check arrivals
-      during deliveries, and a guard watches the slow door until it locks.
+      Inspectors repeatedly reached the south dial during morning deliveries.
+      A visitor making the same attempt would likely succeed. Turning up that dial
+      could kill hatchlings. Likely access and severe harm together support the high rating.
+      The north dial was just as easy to reach in the morning, but it cannot change
+      the heat in the incubators. In the afternoon, guards blocked access to both
+      dials even with the doors open.
 difficulty: medium
-est_seconds: 67
+est_seconds: 78
 calibration_anchor: none
 novelty: original
 fingerprint:

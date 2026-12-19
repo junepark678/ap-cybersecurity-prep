@@ -13,7 +13,7 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Lowbell Ferry compares signature and anomaly detection on the same network. Both flag a test event, but the anomaly alert trails the signature alert by much longer on the second run. Equipment, settings and traffic mix stay fixed. Which change in load would explain the wider gap?"
+    text: "Lowbell Ferry compares signature and anomaly detection on the same network. Both flag a test event, but the anomaly alert trails the signature alert by much longer on the second run. Equipment, settings and traffic mix stay fixed. Which traffic pattern would explain the wider gap?"
 options:
   A:
     - type: paragraph

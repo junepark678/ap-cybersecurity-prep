@@ -16,42 +16,42 @@ stem:
     text: >-
       Before leaving a workstation at Russetwheel Repair, employees put printed estimates
       bearing customers’ addresses in a locked drawer. Which workstation policy does this
-      practice illustrate?
+      practice illustrate, and which exposure does it reduce?
 options:
   A:
     - type: paragraph
-      text: "Clean desk policy"
+      text: "Clean desk — passersby reading private details on unattended paperwork"
   B:
     - type: paragraph
-      text: "Device locking policy"
+      text: "Clean desk — someone using an unattended computer that is still signed in"
   C:
     - type: paragraph
-      text: "Screen privacy policy"
+      text: "Device locking — passersby reading private details on unattended paperwork"
   D:
     - type: paragraph
-      text: "Surge protection policy"
+      text: "Device locking — someone using an unattended computer that is still signed in"
 key: A
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Putting away printed estimates keeps customer details off an unattended desk."
-  B: "The drawer contains paper estimates. The action does not lock a device."
-  C: "A screen filter limits viewing of a display and leaves loose papers visible."
-  D: "Putting paper away has no effect on voltage changes."
+  A: "Putting the printed estimates away keeps customer addresses out of view of anyone passing the unattended desk, which is the aim of a clean desk policy."
+  B: "Clean desk is the right policy, but the drawer holds paper. Storing papers does nothing to stop use of a signed-in computer."
+  C: "The papers are what the practice protects, but locking a drawer of paper is not device locking, which applies to computers left unattended."
+  D: "Device locking does stop use of an unattended computer, but this practice stores paper estimates and locks no device."
 misconception_tags:
   - drawer-lock-as-device-lock
-  - screen-filter-for-paper
-  - power-control-for-privacy
+  - paper-control-for-device-exposure
 explanation:
   - type: paragraph
     text: >-
       A clean desk policy keeps sensitive papers out of sight when employees step away. Here the
-      locked drawer protects printed addresses. Device locking limits use of an unattended
-      device, screen privacy limits what others see on the display, and surge protection
-      addresses electrical damage.
+      locked drawer stops anyone passing the unattended workstation from reading the customers’
+      printed addresses (A). The drawer is locked, but no device is, so this is not device
+      locking. Device locking stops someone from using a computer left signed in, an exposure
+      that putting papers away does not reduce.
 difficulty: easy
-est_seconds: 36
+est_seconds: 45
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -63,3 +63,4 @@ scenario: repair-estimate-storage
 artifacts: []
 verification: {kind: none, hook: none}
 bank: exam
+review_note: "Recognition with the pilot Q27 standard for 2.A (#263): the options cross the policy (clean desk or device locking) with the exposure it reduces (papers read by passersby or use of a signed-in computer) in a full two-by-two, so naming the policy alone earns no credit."

@@ -14,44 +14,41 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: Whiteplume Acoustics drafts a document that lists which job roles may connect to the internal
-    network from home, requires those users to sign in with multifactor authentication, and forbids split
-    tunneling while they are connected. Which policy is this document?
+  text: Whiteplume Acoustics restricts connections from home to the internal network to staff
+    in approved roles. It also requires multifactor authentication. An employee outside those
+    roles completes both sign-in steps. Which policy applies, and what happens to the request?
 options:
   A:
   - type: paragraph
-    text: Router security policy
+    text: Router security policy — deny access based on the employee’s role
   B:
   - type: paragraph
-    text: Switch security policy
+    text: Router security policy — grant access based on the successful sign-in
   C:
   - type: paragraph
-    text: VPN policy
+    text: VPN policy — deny access based on the employee’s role
   D:
   - type: paragraph
-    text: Wireless security policy
+    text: VPN policy — grant access based on the successful sign-in
 key: C
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: A router security policy sets router configuration, such as banning local accounts and unneeded services;
-    it does not govern remote staff connections.
-  B: A switch security policy covers switch accounts, port security and MAC filtering, not remote access.
-  C: Allowed roles for remote connection, required authentication and a ban on split tunneling are VPN
-    policy requirements.
-  D: A wireless security policy covers wireless authentication, encryption and beacon frames, not connections
-    from home.
+  A: A router policy governs device settings. The role restriction applies to remote users.
+  B: This assigns remote access to a router policy and overlooks the role restriction.
+  C: The VPN policy limits remote access to approved roles even after a successful sign-in.
+  D: The employee meets the authentication requirement but lacks an approved role.
 misconception_tags:
 - remote-access-as-router-policy
-- authentication-implies-switch-policy
-- home-connection-as-wireless
+- router-login-as-remote-permission
+- authentication-as-authorization
 explanation:
 - type: paragraph
-  text: A VPN policy sets the minimum requirements for employees who reach the internal network remotely.
-    It can state which roles may use the VPN, how they authenticate (for example with MFA) and that split
-    tunneling is not allowed. Router and switch policies set baselines for those devices, and a wireless
-    policy covers the organization's wireless networks.
+  text: A VPN policy can specify who may connect to the internal network from home and how they
+    sign in. The sign-in establishes identity. Checking the role keeps employees who lack permission
+    from using that connection even if they can prove their identity. A router security policy
+    governs the router’s configuration.
 difficulty: easy
 est_seconds: 40
 calibration_anchor: none
@@ -67,5 +64,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. Split tunneling is recognized as a VPN policy item only (3.2.A.3 recognition
-  limit).'
+review_note: 'Demand: recognition. Classify the policy and recognize the access limit that still applies after authentication.'

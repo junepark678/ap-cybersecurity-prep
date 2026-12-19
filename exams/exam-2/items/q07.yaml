@@ -14,55 +14,70 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Two equally motivated groups each have one chance to exploit the same complex flaw at
-      Spiralfin Hatchery. The smaller group has exploited similar flaws. The larger group
-      has handled only simple flaws.
+      Two equally motivated groups each have one chance to exploit the same complex flaw in
+      Spiralfin Hatchery’s online ordering service. The smaller group has exploited similar
+      flaws. The larger group has handled only simple flaws.
   - type: paragraph
     text: >-
-      Which judgment about success is best supported?
+      If either attack succeeds, orders stop until a backup server takes over five minutes
+      later, and no data is lost. Repairing the main server would take the rest of the shift.
+  - type: paragraph
+    text: >-
+      Which assessment of the likelihood of success and the resulting disruption is best
+      supported?
 options:
   A:
     - type: paragraph
       text: >-
-        The groups have equal chances because the flaw is the same.
+        The smaller group is likelier to succeed given its experience, and orders would stop
+        for the rest of the shift.
   B:
     - type: paragraph
       text: >-
-        The smaller group has an edge because its skills fit the task.
+        The smaller group is likelier to succeed given its experience, and orders would stop
+        for five minutes.
   C:
     - type: paragraph
       text: >-
-        The larger group has an edge because it has more members.
+        The larger group is likelier to succeed given its headcount, and orders would stop for
+        five minutes.
   D:
     - type: paragraph
       text: >-
-        The groups have equal chances because they are equally motivated.
+        The larger group is likelier to succeed given its headcount, and orders would stop for
+        the rest of the shift.
 key: B
 option_order: free
 judgment: true
 runner_up:
   option: C
   why: >-
-    A larger team could bring more people to the task, but each group gets one attempt. The
-    smaller group has demonstrated the skills this flaw requires.
+    It reads the backup correctly, but a larger team gets no extra attempts. The smaller group
+    has demonstrated the skill this complex flaw requires.
 option_evidence:
-  A: "Facing the same flaw fixes the difficulty but leaves a difference in experience."
-  B: "The smaller group has already succeeded against flaws of comparable complexity."
-  C: "The larger group gets no extra attempts, and its experience is limited to simpler problems."
-  D: "Motivation is equal, but the ability to handle a complex flaw differs."
+  A: "The smaller group has the matching experience, but the backup restores orders after five minutes."
+  B: "The smaller group has handled flaws this complex, and the backup limits the stop to five minutes."
+  C: "The larger group gets no extra attempts, and its experience is limited to simpler flaws."
+  D: "Headcount adds no attempts, and the shift-long repair does not keep orders stopped."
 misconception_tags:
-  - equal-difficulty-equal-success
   - headcount-as-capability
-  - motivation-as-capability
+  - repair-time-as-downtime
 explanation:
   - type: paragraph
     text: >-
-      The smaller group has already handled work of this difficulty. That experience makes
-      success more likely. The groups face the same flaw and are equally motivated, yet
-      their skills differ. Having more members gives the larger group no additional attempts
-      and provides little evidence that it can handle the harder task.
+      Likelihood depends on whether the probable attackers can handle the exploit. Both groups
+      face the same complex flaw with equal motivation and one attempt each, so the deciding
+      difference is skill. The smaller group has already exploited similar flaws, which makes
+      its success more likely. More members give the larger group no additional attempts and
+      little evidence that it can handle the harder task.
+  - type: paragraph
+    text: >-
+      The disruption is measured by how long orders stop, not by how long the repair takes.
+      The backup server resumes orders after five minutes and no data is lost, so a successful
+      attack causes a brief interruption even though the main server stays down for the rest
+      of the shift.
 difficulty: medium
-est_seconds: 65
+est_seconds: 80
 calibration_anchor: none
 novelty: original
 fingerprint:

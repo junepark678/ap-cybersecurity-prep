@@ -16,40 +16,41 @@ stimulus:
   ref: exam-2-s02
 stem:
 - type: paragraph
-  text: Which account shows signs of rapid online password guessing in the intervals starting
-    at or after 08:15:00 and before 08:17:00?
+  text: Consider the intervals starting at or after 08:15:00 and before 08:17:00.
+    Which entry pairs an unusual failure rate with a threat that could explain it?
 options:
   A:
   - type: paragraph
-    text: mivo at 08:15:00
+    text: icorso at 08:16:00 — someone trying passwords to gain access
   B:
   - type: paragraph
-    text: otern at 08:15:30
+    text: otern at 08:15:30 — someone trying passwords to gain access
   C:
   - type: paragraph
-    text: icorso at 08:16:00
+    text: icorso at 08:16:00 — someone using an existing session to gain access
   D:
   - type: paragraph
-    text: nleto at 08:16:30
+    text: otern at 08:15:30 — someone using an existing session to gain access
 key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: Two failures fall within the usual range.
-  B: Seventeen failures reach the live service in one interval, well above the usual three.
-  C: Three failures reach the usual upper limit without exceeding it.
-  D: The final interval shows a single failure.
+  A: Three failures for icorso reach the usual upper limit without exceeding it.
+  B: Seventeen failures in 30 seconds suggest repeated guesses against otern's live sign-in.
+  C: The rate for icorso is normal and an existing session would not explain password failures.
+  D: The burst for otern reflects sign-in attempts, not activity in a session already opened.
 misconception_tags:
-- earliest-as-burst
 - treats-limit-as-excess
-- recent-as-dense
+- ordinary-failures-as-session-misuse
+- attempted-login-as-session-use
 explanation:
 - type: paragraph
-  text: The service recorded 17 failures for otern in half a minute. That many attempts against a
-    live sign-in service in such a short time suggest online guessing. The other accounts had two,
-    three and one failure respectively, all within the usual range.
+  text: The service recorded 17 failed sign-in attempts for otern in 30 seconds. The usual limit is
+    three, which is exactly what icorso recorded. The burst suggests online guessing against
+    otern's account. A correct guess could let someone sign in as otern. Simply using an
+    existing session would not explain repeated failures at the password check.
 difficulty: medium
-est_seconds: 61
+est_seconds: 71
 calibration_anchor: none
 novelty: original
 fingerprint:

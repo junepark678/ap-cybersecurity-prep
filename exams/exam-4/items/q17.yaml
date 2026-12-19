@@ -15,45 +15,48 @@ stimulus:
   ref: exam-4-s01
 stem:
 - type: paragraph
-  text: Suppose viewing notice 8, revision 2, lets an attacker act
-    with the viewer's permissions. Which assessment best describes the potential
-    impact on accounts in this log?
+  text: Suppose an attacker altered the stored text of notice 8, revision 2. Each display
+    of that revision gives the attacker an independent one-in-four chance to act with the
+    viewer's permissions. Across the logged views, which assessment best describes the chance
+    of at least one success against each viewer and the potential impact on departures?
 options:
   A:
   - type: paragraph
-    text: 3 accounts at risk, including 2 with permission to change departures
+    text: Success is more likely against phan. Two exposed accounts can change departures.
   B:
   - type: paragraph
-    text: 2 accounts at risk, including 1 with permission to change departures
+    text: Success is more likely against phan. One exposed account can change departures.
   C:
   - type: paragraph
-    text: 3 accounts at risk, including 1 with permission to change departures
+    text: Success is equally likely against both viewers. One exposed account can change departures.
   D:
   - type: paragraph
-    text: 2 accounts at risk, including 2 with permission to change departures
+    text: Success is equally likely against both viewers. Two exposed accounts can change departures.
 key: B
 option_order: free
 judgment: true
 runner_up:
   option: A
-  why: Counting each affected view separately counts the same dispatcher twice.
+  why: The second view increases phan's risk, but both views belong to one dispatcher.
 option_evidence:
-  A: Two of the three affected views belong to the same dispatcher.
-  B: The affected views belong to kfoss and phan, and phan can change departures.
-  C: The other reader, tbain, viewed revision 1 of notice 8.
-  D: The account kfoss has reader rights.
+  A: The two dispatcher views belong to the same account.
+  B: Rows 7 and 9 give two chances against phan, the sole exposed dispatcher. Row 6 gives one against kfoss.
+  C: The chance per view is the same, but phan viewed the affected revision twice.
+  D: The number of chances differs, and kfoss has reader rights.
 misconception_tags:
 - views-as-distinct-accounts
-- ignores-revision-number
+- per-view-as-per-account-chance
 - reader-as-dispatcher
 explanation:
 - type: paragraph
-  text: Stored code could run in a later viewer's browser. Rows 6, 7 and 9 show kfoss and phan
-    opening the affected revision. Both dispatcher views belong to phan, so just one exposed
-    account could change departures. The other dispatcher opened notice 9, and tbain opened an
-    older revision. A view establishes possible exposure without proving that a departure changed.
+  text: Stored code could run in a later viewer's browser. The reader kfoss opened notice 8,
+    revision 2, once (row 6). The dispatcher phan opened it twice (rows 7 and 9). Each view
+    carries the same chance of success, but a second view gives the attacker another chance
+    if the first fails. That puts phan at greater risk. Both dispatcher views expose one account
+    with permission to change departures. The other dispatcher viewed notice 9. The log does
+    not show that a departure changed.
 difficulty: hard
-est_seconds: 90
+est_seconds: 99
 calibration_anchor: none
 novelty: original
 fingerprint:

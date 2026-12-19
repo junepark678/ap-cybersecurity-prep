@@ -15,8 +15,8 @@ stem:
   - type: paragraph
     text: >-
       After a defense changes, an adversary writes a new program to target a publicly
-      known weakness. Which assessment of the adversary’s skill fits the Unit 1
-      categories?
+      known weakness. Under the two skill categories, low-skilled and high-skilled, which
+      assessment of the adversary fits?
 options:
   A:
     - type: paragraph
@@ -63,3 +63,4 @@ scenario: custom-tool-revision
 artifacts: []
 verification: {kind: none, hook: none}
 bank: exam
+review_note: "The stem names the two skill categories instead of a course unit (#261). The key is unchanged under the other unit's description of an unskilled attacker who runs other people's tools, because this adversary writes a new program."

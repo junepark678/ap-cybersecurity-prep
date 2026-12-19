@@ -15,8 +15,9 @@ stimulus:
   ref: exam-2-s04
 stem:
 - type: paragraph
-  text: Which entry best documents the risk of the known network crash at the nursery, weighing both
-    the likelihood of disruption and the harm it could cause?
+  text: The hatchery rates a flaw as high risk if an attacker could plausibly cause an outage
+    and that outage could disrupt an essential operation. It rates the risk as moderate if just one
+    condition holds. Which entry best documents the nursery's risk from the network flaw?
 options:
   A:
   - type: paragraph
@@ -34,11 +35,11 @@ key: C
 option_order: free
 judgment: true
 runner_up:
-  option: D
-  why: It recognizes the potential loss, but the service is exposed to hostile traffic even without
-    a reported crash.
+  option: A
+  why: The alarm does monitor circulation without controlling it. Losing that warning still disrupts
+    an essential operation because staff would miss the chance to save the stock.
 option_evidence:
-  A: Staff rely on the alarm to respond to a circulation failure in time.
+  A: The distinction between monitoring and control is accurate, but timely detection is essential.
   B: Hostile traffic indicates exposure but does not show that the alarm has failed.
   C: Public access and repeated hostile traffic expose OS 5, and the tank alarm is essential.
   D: Public access and repeated hostile traffic show exposure despite the lack of reported crashes.
@@ -51,7 +52,7 @@ explanation:
   text: The public service runs on OS 5 and already receives hostile traffic. That makes a crash
     plausible even without a past report. The traffic alone cannot tell us whether a crash has
     occurred. The alarm does not control circulation, but losing it could keep staff from spotting
-    a problem in time to save the stock. That threat to an essential operation warrants a high rating.
+    a problem in time to save the stock. Both conditions for a high rating hold.
 difficulty: hard
 est_seconds: 91
 calibration_anchor: none

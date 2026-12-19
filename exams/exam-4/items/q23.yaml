@@ -22,7 +22,7 @@ stimulus:
         - ["Service","Records remain readable throughout."]
 stem:
   - type: paragraph
-    text: "The team records a result in most trials as likely and one shift of rework as moderate impact. Which entry captures the risk to the delivery records?"
+    text: "The team rates an event as likely if it occurs in more than half the trials and unlikely otherwise. Rework under one shift has low impact. One or more shifts count as moderate. Which risk entry fits the delivery records?"
 options:
   A:
     - type: paragraph
@@ -35,7 +35,7 @@ options:
       text: "Unlikely, moderate integrity loss from incorrect zones"
   D:
     - type: paragraph
-      text: "Likely, low confidentiality loss from visible records"
+      text: "Likely, low integrity loss from incorrect zones"
 key: A
 option_order: free
 judgment: false
@@ -44,14 +44,14 @@ option_evidence:
   A: "Eight trials left altered records, and correcting the results takes one shift."
   B: "The delayed deliveries follow wrong values while the records remain available."
   C: "The eight successful changes outnumber the two unsuccessful attempts."
-  D: "The worksheet establishes unauthorized alteration and a full shift of rework, not a minor disclosure."
+  D: "The change affects integrity, but a full shift reaches the moderate threshold."
 misconception_tags:
   - shipping-delay-as-outage
   - count-unsuccessful-trials
-  - visible-records-as-disclosure
+  - excludes-threshold-from-moderate
 explanation:
   - type: paragraph
-    text: "Eight of ten trials produced lasting changes, so the team records the event as likely. Wrong delivery zones compromise integrity, and one shift of rework meets the moderate threshold. A shipping delay does not mean staff lost access to the records. The worksheet gives no evidence that outsiders read private records."
+    text: "Eight lasting changes in ten trials put the event above the halfway mark, so it is likely. A full shift of rework meets the threshold for moderate impact. The wrong zones damage the integrity of the records. Orders may be delayed, but staff still have access to the records."
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none
