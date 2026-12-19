@@ -41,7 +41,7 @@ misconception_tags:
   - resistance-as-randomness
 explanation:
   - type: paragraph
-    text: "A digest of n bits has 2^n possible values. Once distinct inputs outnumber those values, at least two share a digest. Collision resistance concerns how hard it is to find a pair. Counting bits understates the possibilities, repeating an input adds no distinct record, and the same input still gives the same output."
+    text: "A digest of n bits has 2 to the power n possible values. Once distinct inputs outnumber those values, at least two share a digest. Collision resistance concerns how hard it is to find a pair. Counting bits understates the possibilities, repeating an input adds no distinct record, and the same input still gives the same output."
 difficulty: medium
 est_seconds: 62
 calibration_anchor: none

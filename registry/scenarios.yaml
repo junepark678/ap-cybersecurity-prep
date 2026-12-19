@@ -47,7 +47,7 @@ namespaces:
     settings: [parts counter, tooling floor, bakery loading door, color sample library, courier sorting hub, craft classroom, packing station, component cage]
     people: [Ravi Eames, Eva Jin, Dara Neal, Omar Glen, Lilah Perri, Sam Irie, Tess Novik, Benno Yu]
     usernames: [reames, ejin, dneal, oglen, lperri, sirie, tnovik, byu, bayops, stockclerk, floorlead, shifttech]
-    hostnames: [tally-bay, fern-dock, tool-06, proof-box, slate-ws, mint-sort, parcel-mon, bench-ap, part-scan, bin-tablet, craft-fw, lace-kiosk]
+    hostnames: [tally-bay, fern-dock, tool-06, proof-box, slate-ws, mint-sort, parcel-mon, bench-ap, part-scan, bin-tablet, craft-fw, lace-kiosk, mint-scan, mint-pad, mint-kiosk, mint-ws, lace-sensor]
     domains: [tallyfern.test, northspool.test, goldfinchbay.test, slatebird.test, rivermint.test, bricklace.test]
     address_blocks: [10.55.0.0/16, 172.24.0.0/16, 203.0.113.160/27]
     file_names: [counts.csv, binmap.txt, parcels.log, joinery.sh, colors.png, steps.pdf, bench.key, orders.csv, racks.bin, flour.txt]

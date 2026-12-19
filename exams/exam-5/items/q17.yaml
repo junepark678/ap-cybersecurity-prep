@@ -41,10 +41,10 @@ key: D
 option_order: free
 judgment: true
 runner_up:
-  option: A
+  option: C
   why: >-
-    This accounts for the limited office exposure but overlooks what a visitor can still
-    read on the lobby tablet without a remote connection.
+    C gives both ratings correctly but predicts a halt to deliveries. The flaw can exhaust
+    the printing budget without interrupting deliveries.
 option_evidence:
   A: "The saved pay records on the lobby tablet remain accessible in person."
   B: "The office tablet displayed the records without retaining a copy and has lost its server connection."

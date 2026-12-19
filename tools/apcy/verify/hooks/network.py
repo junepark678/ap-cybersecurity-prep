@@ -237,16 +237,23 @@ def switch_surge(item: ParsedItem) -> list[bool]:
 
 @hook("logs.alert-response")
 def alert_response(item: ParsedItem) -> list[bool]:
-    """Identify the alert by source and elapsed time, then check the enforcement role."""
+    """Match time and source, requiring a NIPS alert when the blocker acted on its own."""
+    own_alert = "its own alert" in item.stem_text
+    prompt = (
+        r"One system acted on its own alert about source (?P<source>[A-Z]) by blocking "
+        rf"that source exactly (?P<delay>{_POS}) seconds later\. Which alert prompted the block\?"
+        if own_alert
+        else rf"One of these systems blocked a source exactly (?P<delay>{_POS}) seconds "
+        r"after the alert that triggered the block\. Which alert and response "
+        r"explain why packets from source (?P<source>[A-Z]) stopped arriving\?"
+    )
     question, rows = _question(
         item,
         r"A network intrusion detection system \(NIDS\) and a network intrusion prevention "
-        r"system \(NIPS\) both alert staff\. One of these systems blocked a source exactly "
-        rf"({_POS}) seconds after the alert that triggered the block\. Which alert and response "
-        r"explain why packets from source ([A-Z]) stopped arriving\?",
+        r"system \(NIPS\) both alert staff\. " + prompt,
         rf"{_ORG}· combined alert and response log",
     )
-    delay, source = question.groups()
+    source = question["source"]
     alerts = {}
     blocks = []
     for row in rows:
@@ -263,17 +270,22 @@ def alert_response(item: ParsedItem) -> list[bool]:
             raise ValueError(f"unknown event in row {row.number}")
     if len(blocks) != 1 or {sensor for sensor, _, _ in alerts.values()} != {"NIDS", "NIPS"}:
         raise ValueError("expected one block of the named source and alerts from both sensors")
-    trigger = blocks[0] - timedelta(seconds=int(delay))
-    matches = [n for n, (_, src, time) in alerts.items() if src == source and time == trigger]
+    trigger = blocks[0] - timedelta(seconds=int(question["delay"]))
+    # In the older paired claims the alert and the block can come from different systems.
+    matches = [
+        n
+        for n, (sensor, src, time) in alerts.items()
+        if src == source and time == trigger and (not own_alert or sensor == "NIPS")
+    ]
     if len(matches) != 1:
-        raise ValueError("expected one triggering alert with matching time and source")
-    options = _choices(
-        item, rf"The (NIDS|NIPS) alert in row ({_POS}) led to a block by the (NIDS|NIPS)\."
-    )
+        raise ValueError("expected one eligible alert with matching time and source")
+    claim = rf"The (NIDS|NIPS) alert in row ({_POS})"
+    if not own_alert:
+        claim += r" led to a block by the (?P<blocker>NIDS|NIPS)\."
     flags = []
-    for option in options:
-        sensor, number, blocker = option.groups()
+    for option in _choices(item, claim):
+        sensor, number = option[1], option[2]
         if number not in alerts or alerts[number][0] != sensor:
             raise ValueError(f"option cites the wrong alert or sensor in {option[0]!r}")
-        flags.append(number == matches[0] and blocker == "NIPS")
+        flags.append(number == matches[0] and (own_alert or option["blocker"] == "NIPS"))
     return flags
