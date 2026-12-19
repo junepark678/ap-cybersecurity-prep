@@ -1,6 +1,6 @@
 # Practice Exam 1 print proof
 
-Pilot inspection at 150 dpi. The final render used 90623d5. All seven A4
+Pilot inspection at 150 dpi. The first layout proof used 90623d5. All seven A4
 documents passed both render checks. The two later changes to the draft gate
 and verification code leave the printed material unchanged. No item, option,
 source, scoring rule or key was edited during layout. No manual break was needed.
@@ -27,6 +27,20 @@ A final adjustment to 88 monospaced characters changed Section I pages 1, 8
 and 18 and Section II pages 1 and 5. Reinspection confirmed the eight failure
 counts on I 8 each stay on their own record line. Row numbers, arrows, filenames
 and addresses remain legible. Physical prints and student timing remain untested.
+
+## Cross-exam revisions
+
+The render at `e64431c` passed the render checks and checksum verification.
+Of 65 images, 58 matched the previous proof byte for byte. A fresh inspection
+of the following seven images against the records found no clipping, missing
+text, row misalignment or misleading line breaks.
+
+| Pages | Checks |
+| --- | --- |
+| Section I 2 | Eight numbered entries for Q4 and all four options fit. |
+| Section I 8–9 | The controller log, score rows, Q24 and Q25 stay legible across the continuation. |
+| Section I 18 | The file activity and revised monitoring decision remain readable. |
+| Explanations 1, 6, 13 | The explanations for Q4, Q24–25 and Q53 agree with the new evidence and answer letters. |
 
 ## Answer cues
 
