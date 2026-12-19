@@ -1,9 +1,9 @@
 # Native desktop verification record · #133
 
-**Open at `42e39f9` (2026-12-19).** No Windows host or real Mac was
-available for this record. No new native runs, captures or upgrade results
-are attached. The [clean upgrade trial](clean-upgrade.md) still needs its
-first run. The macOS checklist also belongs at the #99 gate.
+**Open as of 2026-12-19.** The Linux development runs below cover export,
+import, restart and saved highlights. Windows and macOS verification and
+the first [clean upgrade trial](clean-upgrade.md) remain outstanding.
+The macOS checklist also belongs at the #99 gate.
 
 This record covers B0.8 in [ADR 0002 §§3–5, 7 and 12–13](../decisions/0002-tauri-desktop-shell.md).
 It changes no shipping decision, including the
@@ -13,6 +13,8 @@ Browser runs, unit tests and source inspection cannot qualify a native backend.
 
 | Evidence available in the repository | What it establishes |
 |---|---|
+| [Linux export and restart at `4ad89f4`](#linux-development-evidence-for-133) | All 46 stock checks passed. A separate logging build recorded the download callbacks. |
+| [Linux saved highlights with `92d2779`](#linux-saved-highlight-focus-for-99) | Focus and click checks in the development webview at 100% and 200% zoom. |
 | [Linux development smoke at `1af5cdc`](../../app/desktop-smoke/README.md#evidence-of-the-linux-run) | WebKitGTK 2.50.6, 46 passes including trusted drops, blob navigation, shell downloads, file input and Home export/delete/relaunch/import/Resume. Historical evidence for that binary. No per-callback URL trace or candidate run here. |
 | [Windows installed launch at `fdb4270`](../../app/scripts/desktop-ci/windows-inventory.md#decisions-and-remaining-evidence) | WebView2 158.0.4370.61, expected HTTPS origin, title and empty-catalogue error. This was a fresh NSIS install. The record supplies no upgrade, development smoke or streak result. |
 
@@ -325,6 +327,23 @@ during that download. The stock run did not log callback URLs.
 | Stock executable before and after the run | `feb360e7ad7445dbe174c927d5360253f800cfaa06548b895f8ac3e7f17ac9ef` |
 | Stock smoke report | `760a2589176b8e155fbf879c3b30a3d3b9c676f938d97bff25ac034c77ca4b73` |
 | Logging build | `9c25dd767371f8dade75507179aea42d35a9ef09c0fb779b73a836b3d7b420fe` |
+
+### Linux saved highlight focus for #99
+
+On 2026-12-19 the offline development build used desktop `dc217f8` with
+`app/src` and `app/e2e` from `92d2779`. Its executable SHA-256 was
+`0781f8a66469e7fcaf5695e6db373c1c2464366573d3fc914cce3b6d88923740`.
+
+At 960×540 and 1280×768, scroll the Source 1 log to the right edge and
+press Tab to return to the saved “026-0” highlight. The WebKitGTK
+captures showed all 390 expected focus pixels at 100% zoom and all
+1,608 in each of four captures at 200%. Across the log and table
+probes, all 39 clicks opened the intended highlight and focused Notes.
+
+For highlights wider than the visible area, the check covered the leading
+edge. At 200% the outer frame can scroll the row number out of view.
+The oversized table probe constrained the table width for diagnosis.
+One startup timed out and succeeded on an unchanged retry.
 
 ## Remaining ADR §12 boundaries
 
