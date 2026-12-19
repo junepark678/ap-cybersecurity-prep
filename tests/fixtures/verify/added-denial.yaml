@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-2-q54
+exam: exam-2
+number: 54
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.B"
+ek: ["3.4.B.2"]
+skill_category: 2
+skill: "2.C"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Reedmarsh Storage · outbound rules with an added denial"
+      columns: ["Rule","Action","Direction","Protocol","Port","Source"]
+      rows:
+        - ["1","Deny","Outbound","UDP","53","10.52.8.20 - 10.52.8.22"]
+        - ["2","Allow","Outbound","UDP","53","10.52.8.16 - 10.52.8.23"]
+        - ["3","Deny","Outbound","UDP","53","10.52.8.16 - 10.52.8.31"]
+        - ["4","Allow","Outbound","UDP","53","10.52.8.24 - 10.52.8.35"]
+stem:
+  - type: paragraph
+    text: >-
+      An administrator inserted rule 3 to block outbound UDP requests on port 53
+      from the cold storage annex. Source ranges include both endpoints.
+      Which packet can still pass through the firewall?
+options:
+  A:
+    - type: paragraph
+      text: "Outbound UDP port 53 from 10.52.8.24"
+  B:
+    - type: paragraph
+      text: "Outbound UDP port 53 from 10.52.8.20"
+  C:
+    - type: paragraph
+      text: "Outbound UDP port 53 from 10.52.8.23"
+  D:
+    - type: paragraph
+      text: "Outbound UDP port 53 from 10.52.8.31"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Rule 3 denies .24 before the permit starting at .24 can apply."
+  B: "Rule 1 denies .20 at its lower endpoint before rule 2 can allow it."
+  C: "Rule 2 allows .23 at its upper endpoint before the new denial applies."
+  D: "Rule 3 includes .31 at its upper endpoint and takes precedence over rule 4."
+misconception_tags: ["later-permit-wins","overlook-earlier-denial","later-permit-overrides-earlier-denial"]
+explanation:
+  - type: paragraph
+    text: >-
+      The firewall stops at the first matching rule. Rule 1 blocks 10.52.8.20
+      but ends at .22. Rule 2 allows .23, so the new rule cannot block that request.
+      Both .24 and .31 fall outside rule 2 and inside rule 3. The firewall denies
+      those requests before it reaches the permit in rule 4.
+difficulty: hard
+est_seconds: 86
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: shadowed-outbound-deny
+  evidence_kind: config-setting
+  direction: consequence
+scenario: annex-outbound-change
+artifacts: ["table"]
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: exam

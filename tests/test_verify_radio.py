@@ -152,3 +152,23 @@ def test_wrong_or_missing_evidence_fails_even_for_a_distractor(recipe, source, o
     target["text"] = target["text"].replace(old, new)
     status, message = runner.check_item(record, sources)
     assert status == runner.FAILED and "ValueError" in message, message
+
+
+def test_notice_after_other_controller_events_names_its_zone_in_the_introduction():
+    record, sources = sample(TEST)
+    blocks = sources["park"]["blocks"]
+    blocks[0] = paragraph(
+        "Sample Park's wireless controller north-2 logs networks its access points hear. "
+        "In the log, zone=mill is the old mill."
+    )
+    for row in blocks[1]["rows"][:-1]:
+        row["text"] = "Jul 7 10:05:00 north-2 wlc[8]: unmanaged network heard: ssid=Park-Staf"
+    assert runner.check_item(record, sources) == (runner.VERIFIED, "")
+    blocks[0]["text"] = blocks[0]["text"].replace("zone=mill is the old mill", "zone=mill")
+    assert "zone identifiers" in runner.check_item(record, sources)[1]
+    evidence, evidence_sources = sample(EVIDENCE)
+    evidence_sources["park"]["blocks"][0] = blocks[0] | {
+        "text": "Sample Park's wireless controller north-2 logs networks. "
+        "zone=lake is the lake pier, zone=mill is the old mill and zone=gate is the front gate."
+    }
+    assert "no frequency scan" in runner.check_item(evidence, evidence_sources)[1]

@@ -61,3 +61,44 @@ unchanged: Section I 21 and explanations 16. Compared with the render at
 its log, the AI assessment and all four choices on Section I 12. Inspection
 at 60 dpi found no overflow or clipping. Current page hashes are in
 `build/exam-5/pdf/pages.json`.
+
+## Later change (batch round 2)
+
+On 2026-12-20, issue #53 revised Q08, Q29, Q30 and Q32 for the second
+batch review. The container render of `2b8432f` passed all render checks. Page
+counts are unchanged: Section I 21 and explanations 16. Compared with the
+page inventory of the last recorded review, the changed pages are Section
+I 3, 11 and 12 and explanations 3 and 9. Q08 keeps its camera log and
+choices on Section I 3, Q29 and Q30 share page 11, and Q32 keeps its log,
+the AI assessment and all four choices on page 12. Inspection at 60 dpi
+found no overflow or clipping. Current page hashes are in
+`build/exam-5/pdf/pages.json`.
+
+## Later change (Astra round 8 fixes)
+
+On 2026-12-20, issue #53 revised Q08, Q29, Q30 and Q32 for the Astra
+round 8 findings. The container render of `eb2cf81` passed all render
+checks with no overfull boxes. Page counts are unchanged: Section I 21 and
+explanations 16. Compared with the page inventory of the Astra round 8
+review, the changed pages are Section I 3–6 and 11 and explanations 3 and
+9. Q08's camera log no longer wraps a row, so Q09 now fits on page 3 and
+the breaks on pages 4–6 move. Q10–11, Q12–13 and Q14–15 now share pages
+4, 5 and 6, and page 7 onward is unchanged. No question or exhibit is split
+across pages. Q29 and Q30 still share page 11. Inspection at 60 dpi found
+no overflow or clipping. Current page hashes are in
+`build/exam-5/pdf/pages.json`.
+
+## Later change (batch-astra-r3-01)
+
+On 2026-12-20, issue #53 rewrote Q03 for batch finding `batch-astra-r3-01`
+and reworded Q08 for Fable round 4 finding `fable-r4-01`. The container
+render of `7fcbf7b` passed all render checks with no overfull boxes. Page
+counts are unchanged: Section I 21 and explanations 16. Compared with a
+render of the base `0b131a4`, the changed pages are Section I 1 and 3 and
+explanations 1–3. Q03's redrawn figure, stem and all four choices stay on
+Section I 1, and Q08 keeps its camera log and choices on page 3. The
+explanation for Q03 is longer, so Q04 moves to explanations page 2 and Q07
+to page 3. Explanations page 4 onward is unchanged. No question or exhibit
+is split across pages.
+Inspection at 100 dpi found no overflow or clipping. Current page hashes
+are in `build/exam-5/pdf/pages.json`.

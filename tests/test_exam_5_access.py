@@ -13,6 +13,28 @@ def record(number):
     return load_yaml(Path(f"exams/exam-5/items/q{number:02}.yaml"))
 
 
+def breach_drill():
+    """The earlier Q8 drill, kept to test the piggybacking and tailgating report form."""
+    return load_yaml(Path("tests/fixtures/verify/breach-drill.yaml"))
+
+
+def discarded_papers():
+    """The round 2 Q8, kept to test the closed-zone form with its paper and code actions."""
+    return load_yaml(Path("tests/fixtures/verify/discarded-papers.yaml"))
+
+
+# Number 0 is the breach drill and -8 the discarded-papers fixture. Others are live records.
+def load(number):
+    return {0: breach_drill, -8: discarded_papers}.get(number, lambda: record(number))()
+
+
+# The live Q8 and the discarded-papers fixture share the closed-zone stem and window.
+CLOSED_ZONE = {
+    8: ("person switches off panel breakers", "person smashes a ticket machine", "C"),
+    -8: ("person searches discarded papers", "person watches a door code being entered", "C"),
+}
+
+
 def exhibit(item):
     return item["stimulus"]["blocks"][0]
 
@@ -27,9 +49,9 @@ def fails(item, reason):
     assert status == runner.FAILED and reason in message, message
 
 
-@pytest.mark.parametrize("number,answer", [(8, "B"), (12, "A"), (16, "A")])
+@pytest.mark.parametrize("number,answer", [(8, "B"), (12, "A"), (16, "A"), (0, "B"), (-8, "B")])
 def test_access_permutations_and_stale_keys(number, answer):
-    item = record(number)
+    item = load(number)
     assert item["key"] == answer
     assert runner.check_item(item, {}) == (runner.VERIFIED, "")
     original = item["options"]
@@ -52,7 +74,7 @@ def test_access_permutations_and_stale_keys(number, answer):
 
 @pytest.mark.parametrize("stamp", ["19:07:04", "19:07:10", "19:07:16"])
 def test_attack_needs_two_entries_on_one_approval_even_at_the_window_edges(stamp):
-    item = record(8)
+    item = breach_drill()
     ceiling = exhibit(item)["rows"][2]
     edit(ceiling, "19:07:14", stamp)
     edit(ceiling, "out=1", "out=2")
@@ -65,7 +87,7 @@ def test_attack_needs_two_entries_on_one_approval_even_at_the_window_edges(stamp
 
 
 def test_camera_report_binds_zone_window_and_approvals_to_one_opening():
-    item = record(8)
+    item = breach_drill()
     stem = item["stem"][0]
     edit(stem, "east zone", "west zone")
     fails(item, "selects A")
@@ -84,7 +106,7 @@ def test_camera_report_binds_zone_window_and_approvals_to_one_opening():
     [("Two seconds before", "Four seconds after"), ("19:07:10", "19:07:16")],
 )
 def test_moving_the_deception_to_the_ceiling_clip_changes_the_attack(old, new):
-    item = record(8)
+    item = breach_drill()
     edit(item["stem"][0], old, new)
     fails(item, "selects C")
     item["key"] = "C"
@@ -95,13 +117,13 @@ def test_moving_the_deception_to_the_ceiling_clip_changes_the_attack(old, new):
     "index,old,new", [(0, "19:07:04", "19:07:08"), (1, "19:07:08", "19:07:09")]
 )
 def test_assisted_opening_must_be_identifiable_even_outside_the_reported_zone(index, old, new):
-    item = record(8)
+    item = breach_drill()
     edit(exhibit(item)["rows"][index], old, new)
     fails(item, "exactly one opening")
 
 
 def test_legacy_camera_report_still_classifies_approvals_without_an_attack_account():
-    item = record(8)
+    item = breach_drill()
     item["stem"][0]["text"] = (
         "A guard confirmed that two people entered the east zone together no more than five "
         "seconds before or after the 19:07:10 motion alert. Each entrant needs a separate "
@@ -227,19 +249,29 @@ def test_guard_view_changes_with_the_positions_of_both_doors():
 @pytest.mark.parametrize(
     "number,field,old,new",
     [
-        (8, "stem", "admits one person", "admits two people"),
-        (8, "stem", "unnoticed", "with permission"),
-        (8, "stem", "tricked", "failed to trick"),
-        (8, "stem", "Two seconds", "One seconds"),
+        (0, "stem", "admits one person", "admits two people"),
+        (0, "stem", "unnoticed", "with permission"),
+        (0, "stem", "tricked", "failed to trick"),
+        (0, "stem", "Two seconds", "One seconds"),
+        (0, "caption", "synchronized", "unrelated"),
+        (0, "row", "out=0", "out=-1"),
+        (0, "row", "approvals=2", "approvals=2 or 3"),
+        (0, "row", "shelf", "ceiling"),
+        (0, "A", "wall", "unknown"),
+        (0, "A", "wall", "ceiling"),
+        (0, "C", "piggybacking", "card cloning"),
+        (0, "C", "supports", "contradicts"),
+        (0, "D", "supports the report and indicates", "shows"),
+        (8, "stem", "closed to everyone", "open to staff"),
+        (8, "stem", "genuine breach", "possible breach"),
+        (8, "stem", "yard zone", "yard area"),
         (8, "caption", "synchronized", "unrelated"),
-        (8, "row", "out=0", "out=-1"),
-        (8, "row", "approvals=2", "approvals=2 or 3"),
-        (8, "row", "shelf", "ceiling"),
-        (8, "A", "wall", "unknown"),
-        (8, "A", "wall", "ceiling"),
-        (8, "C", "piggybacking", "card cloning"),
-        (8, "C", "supports", "contradicts"),
-        (8, "D", "supports the report and indicates", "shows"),
+        (8, "row", "animal crosses", "animal crosses twice"),
+        (8, "B", "power being cut", "tailgating"),
+        (8, "B", "confirms a breach", "suggests a breach"),
+        (8, "C", "equipment being destroyed", "card cloning"),
+        (-8, "stem", "closed to everyone", "open to staff"),
+        (-8, "B", "dumpster diving", "tailgating"),
         (12, "stem", "single link outage", "double outage"),
         (12, "stem", "solid line", "dashed line"),
         (12, "alt", "before F2", "before F1"),
@@ -258,7 +290,7 @@ def test_guard_view_changes_with_the_positions_of_both_doors():
     ],
 )
 def test_unrecognized_premises_and_malformed_distractors_fail_closed(number, field, old, new):
-    item = record(number)
+    item = load(number)
     block = exhibit(item)
     if field == "stem":
         edit(item["stem"][0], old, new)
@@ -272,16 +304,86 @@ def test_unrecognized_premises_and_malformed_distractors_fail_closed(number, fie
 
 
 def test_worker_account_requires_an_extra_entrant_even_outside_reported_zone():
-    item = record(8)
+    item = breach_drill()
     edit(exhibit(item)["rows"][1], "approvals=1", "approvals=2")
     fails(item, "extra entrant")
 
 
 def test_camera_report_cannot_imply_a_breach_at_a_fully_approved_opening():
-    item = record(8)
+    item = breach_drill()
     edit(
         item["stem"][0],
         "Every other extra entrant followed a badge",
         "At each other opening, a second person followed the badge",
     )
     fails(item, "expected one direction")
+
+
+@pytest.mark.parametrize("number", [8, -8])
+@pytest.mark.parametrize("stamp", ["19:07:04", "19:07:16"])
+def test_closed_zone_breach_counts_a_person_at_the_window_edges(number, stamp):
+    item = load(number)
+    edit(exhibit(item)["rows"][2], "19:07:14", stamp)
+    edit(exhibit(item)["rows"][0], "19:07:04", "19:07:15")
+    assert runner.check_item(item, {}) == (runner.VERIFIED, "")
+    edit(item["stem"][0], "six seconds", "3 seconds")
+    fails(item, "no option satisfies")
+
+
+@pytest.mark.parametrize("number", [8, -8])
+def test_closed_zone_needs_a_person_in_the_alerted_zone(number):
+    item = load(number)
+    key_action, _, _ = CLOSED_ZONE[number]
+    _, lot, yard = exhibit(item)["rows"]
+    edit(yard, key_action, "animal crosses")
+    fails(item, "no option satisfies")
+    edit(lot, "lot zone", "yard zone")
+    fails(item, "selects A")
+    edit(yard, "animal crosses", key_action)
+    fails(item, "not unique: options A, B")
+
+
+@pytest.mark.parametrize("number", [8, -8])
+def test_closed_zone_attack_follows_the_recorded_action(number):
+    item = load(number)
+    key_action, lot_action, swapped = CLOSED_ZONE[number]
+    edit(exhibit(item)["rows"][2], key_action, lot_action)
+    fails(item, f"selects {swapped}")
+    edit(exhibit(item)["rows"][0], "animal crosses", key_action)
+    fails(item, "not unique: options C, D")
+
+
+def test_breaker_tampering_cuts_power_and_never_destroys_equipment():
+    item = record(8)
+    assert item["key"] == "B"
+    for label, finding in [("B", "power being cut"), ("C", "equipment being destroyed")]:
+        assert finding in item["options"][label][0]["text"]
+    # Neither our own labels nor another attack's name describes the live clip.
+    for label in "ABCD":
+        text = item["options"][label][0]["text"]
+        assert "power disruption" not in text and "physical destruction" not in text
+    edit(item["options"]["B"][0], "power being cut", "dumpster diving")
+    fails(item, "no option satisfies")
+    edit(item["options"]["B"][0], "dumpster diving", "power disruption")
+    fails(item, "could not evaluate")
+
+
+@pytest.mark.parametrize(
+    "old,new,reason",
+    [
+        ("person switches off panel breakers", "person enters", "distinct camera, zone and action"),
+        ("person switches off panel breakers", "person cuts the cables", "distinct camera, zone"),
+        ("shed, yard", "lamp, yard", "distinct camera, zone and action"),
+    ],
+)
+def test_closed_zone_rows_must_name_one_camera_and_a_known_action(old, new, reason):
+    item = record(8)
+    edit(exhibit(item)["rows"][2], old, new)
+    fails(item, reason)
+
+
+@pytest.mark.parametrize("number,lot", [(8, "booth"), (-8, "gate")])
+def test_closed_zone_options_must_cover_every_clip(number, lot):
+    item = load(number)
+    edit(item["options"]["D"][0], "lamp clip", f"{lot} clip")
+    fails(item, "missing options for camera clips")

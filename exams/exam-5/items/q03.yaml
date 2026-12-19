@@ -15,55 +15,64 @@ stimulus:
     - type: figure
       src: "figures/q03-subnets.svg"
       alt: >-
-        Before the change, classroom tablets and office computers share one IP subnet.
-        Afterward, the tablets occupy subnet G and the computers occupy subnet H. Traffic
-        between G and H is blocked.
-      caption: "Bricklace Workshops network change"
+        Two plans each place 24 devices in three subnets, with traffic blocked between
+        subnets. Plan 1 has three subnets of 8 devices each. Plan 2 has two subnets of 4
+        devices each and one subnet of 16 devices.
+      caption: "Bricklace Workshops subnet plans"
 stem:
   - type: paragraph
     text: >-
-      A classroom tablet is compromised after the change. How does the new design limit the
-      scope of a breach that spreads through local network traffic?
+      Any one of the 24 devices could be compromised. Which plan allows fewer other devices to
+      be reached through local network traffic in the worst case, and why?
 options:
   A:
     - type: paragraph
-      text: "It separates each classroom tablet from the other tablets."
+      text: "Plan 2, because two of its subnets hold 4 devices each."
   B:
     - type: paragraph
-      text: "It removes the original compromise from the classroom tablet."
+      text: "Both equally, because each plan uses three subnets for its devices."
   C:
     - type: paragraph
-      text: "It confines the breach to devices in the classroom subnet."
+      text: "Plan 1, because its largest subnet holds 8 devices rather than 16."
   D:
     - type: paragraph
-      text: "It protects traffic on both subnets by encrypting it."
+      text: "Plan 2, because blocking separates its 16-device subnet from the other subnets."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The tablets still share G."
-  B: "A network boundary does not repair the affected tablet."
+  A: >-
+    The small subnets limit a compromise that starts in them, but a device in Plan 2's
+    16-device subnet could reach 15 others.
+  B: >-
+    The subnet counts match, but the largest subnet sets the worst case: 7 other devices in
+    Plan 1 and 15 in Plan 2.
   C: >-
-    The blocked boundary keeps local traffic in G away from the office group in H.
-  D: "The diagram shows separation without an encryption change."
-misconception_tags: ["subnet-per-tablet", "containment-as-recovery", "segmentation-as-encryption"]
+    No Plan 1 subnet holds more than 8 devices, so one compromise could reach at most 7
+    others, against 15 in Plan 2.
+  D: >-
+    Plan 1's subnets are separated the same way. Inside the 16-device subnet, one compromise
+    could still reach 15 others.
+misconception_tags: ["smallest-subnet-as-limit", "subnet-count-as-containment", "large-group-as-protected"]
 explanation:
   - type: paragraph
     text: >-
-      With traffic blocked between G and H, a breach spreading through the classroom network
-      stays in G. Other tablets in that group remain exposed. Subnetting does not clean the
-      original tablet or encrypt the traffic.
+      Blocking traffic between subnets keeps a breach that spreads through local traffic
+      inside the compromised device's subnet. The largest subnet therefore sets the worst case.
+      In Plan 1 no subnet holds more than 8 devices, so one compromise could reach at most 7
+      others. In Plan 2 a compromise in the 16-device subnet could reach 15 others. Both plans
+      use three subnets, and Plan 2's two small subnets do not lower its worst case.
 difficulty: easy
-est_seconds: 42
+est_seconds: 48
 calibration_anchor: none
 novelty: original
 fingerprint:
-  task_shape: explain
-  concept: subnet-breach-containment
+  task_shape: compare
+  concept: largest-subnet-sets-breach-reach
   evidence_kind: diagram-element
   direction: consequence
-scenario: bricklace-subnets
+scenario: bricklace-subnet-plans
 artifacts: ["figure"]
 verification:
   kind: none

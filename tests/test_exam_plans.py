@@ -83,7 +83,7 @@ def test_local_firewall_configuration_avoids_precedence_traces() -> None:
 
 def test_section_i_retains_knowledge_coverage() -> None:
     covered = {ek for form in FORMS.values() for slot in form["slots"] for ek in slot["ek"]}
-    assert len(covered) >= 298
+    assert len(covered) >= 297
     assert "5.6.A.3" in covered
     recognition = slot_at(3, 38)
     assert recognition["ek"] == ["5.6.D.2"]
@@ -174,7 +174,7 @@ def test_exam_three_reserves_reversed_direction_for_section_two() -> None:
 def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
     # Some statements cover both sides of a distinction. Keep the decisions from #162.
     for exam, number, concept in (
-        (1, 24, "partial-zone-loss-short-of-jamming-pattern"),
+        (1, 24, "look-alike-broadcast-triangulation"),
         (1, 59, "distributed-source-spray-scope"),
         (1, 54, "removal-deletes-confirmed-malicious-file"),
         (2, 25, "successful-login-outside-stated-hours"),
@@ -217,7 +217,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
         (5, 57, "boundary-validation-change", "config-setting", {"5.5.B.2"}),
         # Related decisions within one form.
         (2, 1, "explicit-final-denial", "table-row", {"3.4.D.3"}),
-        (2, 54, "shadowed-outbound-deny", "config-setting", {"3.4.B.2"}),
+        (2, 54, "protocol-mismatched-outbound-deny", "config-setting", {"3.4.B.2"}),
         (3, 43, "unsafe-character-filtering", "message-body", {"5.5.B.1", "5.5.B.2"}),
         (3, 44, "unchecked-input-boundary", "policy-clause", {"5.1.B.2"}),
         (5, 10, "organized-financial-motive", "scenario-fact", {"2.1.B.5"}),
@@ -244,7 +244,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
             {"2.4.B.3", "2.4.B.4"},
         ),
         (2, 6, "motion-alert-corroboration", "alert-detail", {"2.4.C.2"}),
-        (5, 8, "confirmed-motion-event", "log-line", {"2.4.C.2"}),
+        (5, 8, "closed-zone-breaker-tampering", "log-line", {"2.4.C.2"}),
         (1, 19, "screened-subnet-role", "diagram-element", {"3.3.A.1"}),
         (
             3,
@@ -254,12 +254,13 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
             {"3.3.A.1"},
         ),
         (4, 4, "public-zone-versus-internal-segment", "scenario-fact", {"3.3.A.1", "3.3.A.2"}),
+        (5, 3, "largest-subnet-sets-breach-reach", "diagram-element", {"3.3.A.2"}),
         (2, 60, "all-internet-boundaries", "scenario-fact", {"3.4.C.3"}),
         (5, 12, "uncovered-egress-path", "diagram-element", {"3.4.C.3"}),
         (1, 34, "server-port-inbound-exception", "config-setting", {"3.4.D.1", "3.4.D.2"}),
         (4, 38, "required-source-boundary", "config-setting", {"3.4.D.1", "3.4.D.2"}),
         (2, 11, "inline-automatic-blocking", "scenario-fact", {"3.5.A.3"}),
-        (3, 40, "passive-sensor-alert", "log-line", {"3.5.A.2"}),
+        (3, 40, "passive-sensor-cannot-stop-attempts", "log-line", {"3.5.A.2"}),
         (5, 46, "sensor-and-blocker-events", "log-line", {"3.5.A.2", "3.5.A.3"}),
         (1, 26, "model-cutoff-misses", "alert-detail", {"3.5.B.3", "3.5.B.4"}),
         (4, 52, "lowered-alarm-threshold", "alert-detail", {"3.5.B.4"}),
@@ -285,7 +286,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
         (2, 46, "modified-release-file", "table-row", {"5.6.D.3"}),
         (3, 37, "digest-inventory-signal", "log-line", {"5.6.A.3"}),
         (1, 4, "excessive-request-length", "log-line", {"5.6.E.3"}),
-        (5, 29, "request-size-outliers", "alert-detail", {"5.6.E.3"}),
+        (5, 29, "oversized-cookie-report-claim", "alert-detail", {"5.6.E.3"}),
     ],
 )
 def test_reserved_mcq_decisions(

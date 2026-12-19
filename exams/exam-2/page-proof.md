@@ -35,3 +35,14 @@ separate.
 
 A4 `SHA256SUMS` digest for the individual build at `99ed1e2` is
 `be01756c5027fbcef392bfed8a48069c7cb56f9c66c89af3f2eb5ec4b7486e8a`.
+
+## Later change (batch round 2)
+
+On 2026-12-20, issue #53 revised Q54 for the second batch review. The
+container render of `2b8432f` passed all render checks. Page counts are
+unchanged: Section I 20 and explanations 15. Compared with the page
+inventory of the last recorded review, the changed pages are Section I 19
+and 20 and explanation 14. Q54 keeps its five-row rule table, stem and
+choices together on Section I 19, and Q57 opens page 20. Inspection at
+60 dpi found no overflow, clipping or stranded set member. Current page
+hashes are in `build/exam-2/pdf/pages.json`.
