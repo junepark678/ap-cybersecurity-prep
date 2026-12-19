@@ -18,14 +18,15 @@
 
   /*
    * DEC-24 and UI-TIMER-18: the five-minute notice, white, centred under the timer on the page axis, its top 8 px below
-   * the header rule, at most 320 px wide, with a 1 px red border and 8 px corners. It overlaps the content band
-   * without blocking it. The live region is an empty static box (never `display: contents`, which drops it from the
-   * accessibility tree in some engines); the notice is placed against the header row, the nearest positioned box.
+   * the header rule, at most 320 px wide, with a 1 px red border and 8 px corners. The live region stays mounted
+   * for announcements. Its height includes both gaps around the notice and falls to zero on dismissal.
    */
-  .Timer__live { width: 0; height: 0; }
-  .Timer__notice {
+  .Timer__live {
     position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
-    top: calc(var(--header-height) + var(--sep-thickness) + var(--timer-notice-offset));
+    top: calc(var(--header-height) + var(--sep-thickness));
+  }
+  .Timer__notice {
+    margin-block: var(--timer-notice-offset);
     display: flex; align-items: flex-start; gap: 8px;
     width: max-content; max-width: var(--timer-notice-width); padding: 10px 8px 10px 14px;
     border: var(--timer-notice-border) solid var(--colour-timer-warning); border-radius: var(--timer-notice-radius);

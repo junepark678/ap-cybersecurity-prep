@@ -24,6 +24,14 @@
   .ExamFrame__zone { min-width: 0; }
 
   /* ----------------------------------------------------------------------------------------------- header */
+  /* Keep the header rule fixed. Its grid row reserves the live region's height outside the scrollable band,
+     so both the panes and the single-column reader mask start clear of the notice (DEC-24). */
+  .ExamFrame__header { margin-bottom: var(--timer-notice-space, 0px); }
+  /* Both popups cap their height against the header. Include the reserved space in that calculation only,
+     and start Directions below it so the notice's Close button stays reachable at 960 × 540. */
+  .ExamFrame__body:has(.Timer__notice) { --panel-header-height: calc(var(--header-height) + var(--timer-notice-space, 0px)); }
+  .ExamFrame__body:has(.Timer__notice) :is(.DirectionsPanel, .Navigator) { --header-height: var(--panel-header-height); }
+  .ExamFrame__body .DirectionsPanel { margin-top: var(--timer-notice-space, 0px); }
   .ExamFrame__head { height: var(--header-height); }
   /* Left zone (UI-HEAD-02, UI-HEAD-03, UI-HEAD-04): the title's 22 px line centred 56 px above the rule, starting
      32 px in; Directions' 24 px box centred 24 px above the rule, its label also starting 32 px in. */
