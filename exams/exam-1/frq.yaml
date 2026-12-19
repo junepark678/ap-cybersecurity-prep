@@ -794,7 +794,7 @@ parts:
           notice that supports your classification.
     points: 1
     skill: 3.D
-    lo: [4.4.A]
+    lo: [4.1.B, 4.4.A]
     evidence_rows:
       - {source: S6, row: 5}
       - {source: S6, row: 7}
@@ -1017,5 +1017,5 @@ parts:
       direction: remedy
     verification: {kind: none, hook: none}
 
-assessed_lo: [1.2.B, 4.2.C, 4.2.D, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D, 5.6.B]
+assessed_lo: [1.2.B, 4.1.B, 4.2.C, 4.2.D, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D, 5.6.B]
 assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
