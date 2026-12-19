@@ -163,15 +163,17 @@ _CLOSED_ZONE = re.compile(
     rf"a motion detector in the ({_NAME}) zone{_LOCATION} alerted at "
     r"([0-9]{2}:[0-9]{2}:[0-9]{2})\. the zone is closed to everyone at that hour\. "
     r"staff check the clips within ([a-z]+|[1-9][0-9]*) (seconds?) of the alert\. "
-    r"which clip confirms a genuine breach, and what attack does it show\?"
+    r"which clip confirms a genuine breach, and what does it show\?"
 )
-# Only a person's recorded action names an attack. Other movement is no breach.
+# Only a person's recorded action confirms a breach. Other movement is no breach. Power
+# cutting and equipment destruction are described, not named, because the framework gives
+# them no attack names.
 _CLIP_ATTACKS = {
     "person searches discarded papers": "dumpster diving",
     "person watches a door code being entered": "shoulder surfing",
-    # Tampering with breakers cuts electricity. Smashing equipment destroys hardware.
-    "person switches off panel breakers": "power disruption",
-    "person smashes a ticket machine": "physical destruction",
+    # Tampering with breakers cuts power. Smashing equipment destroys it.
+    "person switches off panel breakers": "power being cut",
+    "person smashes a ticket machine": "equipment being destroyed",
 }
 _CLIP_EVENT = re.compile(
     rf"({_NAME}), ({_NAME}) zone, (animal crosses|"
@@ -273,7 +275,7 @@ def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
 
 
 def _closed_zone_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
-    """Confirm the alert with a person's action in the closed zone and name the attack."""
+    """Confirm the alert with a person's action in the closed zone and state what it shows."""
     zone, clock, amount, unit = report.groups()
     rows = _rows(item, "camera")
     alert, window = _alert_window(rows, clock, amount, unit)
@@ -311,7 +313,8 @@ def _closed_zone_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]
 @hook("logs.camera-clip")
 def camera_clip(item: ParsedItem) -> list[bool]:
     """Match a confirmed movement and, when counts are printed, assess authorization. In a
-    zone closed at the alert time, confirm a breach from a person's action and name the attack."""
+    zone closed at the alert time, confirm a breach from a person's action and state what it
+    shows."""
     stem = _stem(item)
     if report := _CLOSED_ZONE.fullmatch(stem):
         return _closed_zone_findings(item, report)

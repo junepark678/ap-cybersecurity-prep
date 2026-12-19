@@ -26,7 +26,7 @@ stem:
     text: >-
       A motion detector in the yard zone of the color sample library alerted at 19:07:10.
       The zone is closed to everyone at that hour. Staff check the clips within six seconds
-      of the alert. Which clip confirms a genuine breach, and what attack does it show?
+      of the alert. Which clip confirms a genuine breach, and what does it show?
 options:
   A:
     - type: paragraph

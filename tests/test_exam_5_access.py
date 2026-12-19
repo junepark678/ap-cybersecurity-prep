@@ -267,9 +267,9 @@ def test_guard_view_changes_with_the_positions_of_both_doors():
         (8, "stem", "yard zone", "yard area"),
         (8, "caption", "synchronized", "unrelated"),
         (8, "row", "animal crosses", "animal crosses twice"),
-        (8, "B", "power disruption", "tailgating"),
+        (8, "B", "power being cut", "tailgating"),
         (8, "B", "confirms a breach", "suggests a breach"),
-        (8, "C", "physical destruction", "card cloning"),
+        (8, "C", "equipment being destroyed", "card cloning"),
         (-8, "stem", "closed to everyone", "open to staff"),
         (-8, "B", "dumpster diving", "tailgating"),
         (12, "stem", "single link outage", "double outage"),
@@ -353,14 +353,19 @@ def test_closed_zone_attack_follows_the_recorded_action(number):
     fails(item, "not unique: options C, D")
 
 
-def test_breaker_tampering_is_power_disruption_and_never_destruction():
+def test_breaker_tampering_cuts_power_and_never_destroys_equipment():
     item = record(8)
     assert item["key"] == "B"
-    for label, attack in [("B", "power disruption"), ("C", "physical destruction")]:
-        assert attack in item["options"][label][0]["text"]
-    # Naming the other new attack for the live clip leaves no satisfying option.
-    edit(item["options"]["B"][0], "power disruption", "dumpster diving")
+    for label, finding in [("B", "power being cut"), ("C", "equipment being destroyed")]:
+        assert finding in item["options"][label][0]["text"]
+    # Neither our own labels nor another attack's name describes the live clip.
+    for label in "ABCD":
+        text = item["options"][label][0]["text"]
+        assert "power disruption" not in text and "physical destruction" not in text
+    edit(item["options"]["B"][0], "power being cut", "dumpster diving")
     fails(item, "no option satisfies")
+    edit(item["options"]["B"][0], "dumpster diving", "power disruption")
+    fails(item, "could not evaluate")
 
 
 @pytest.mark.parametrize(
