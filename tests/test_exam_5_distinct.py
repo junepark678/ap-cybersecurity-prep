@@ -83,11 +83,48 @@ def test_q30_controls_move_the_unused_rule(cells, label):
         ({"r5": {5: "10.55.3.39 - 10.55.3.57"}}, "exactly one rule that decides no packet"),
         # Rule 3 also covers rule 6.
         ({"r3": {5: "10.55.3.18 - 10.55.3.38"}}, "exactly one earlier rule"),
+        # Rule 4 covers rule 6, but rules 3 and 1 win on .37 and .38 respectively.
+        (
+            {
+                "r1": {3: "TCP"},
+                "r4": {5: "10.55.3.37 - 10.55.3.57"},
+                "r6": {5: "10.55.3.37 - 10.55.3.38"},
+            },
+            "covering rule must match every packet first",
+        ),
     ],
 )
 def test_q30_requires_one_unused_rule_with_one_cover(cells, reason):
     status, message = check(acl(**cells))
     assert status == runner.FAILED and reason in message, message
+
+
+@pytest.mark.parametrize("port", ["443", "0 - 65535"])
+def test_q30_rejects_icmp_rules_with_numeric_ports(port):
+    item = acl(r4={3: "ICMP", 4: "ALL"}, r6={3: "ICMP", 4: port})
+    status, message = check(item)
+    assert status == runner.FAILED and "ICMP-only rules require a wildcard port" in message
+
+
+@pytest.mark.parametrize("protocol", ["TCP", "UDP", "ICMP"])
+def test_q30_covers_wildcard_ports_by_protocol(protocol):
+    other_protocol = "UDP" if protocol == "TCP" else "TCP"
+    cover_port = "ALL" if protocol == "ICMP" else "0 - 65535"
+    item = acl(
+        r1={3: other_protocol},
+        r4={3: protocol, 4: cover_port},
+        r6={3: protocol, 4: "ALL"},
+        r7={3: other_protocol},
+    )
+    selects(item, "A")
+
+
+def test_q46_own_alert_accepts_the_nips_row_with_a_simultaneous_nids_alert():
+    item = record(46)
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    assert any("13:50:03" in row["text"] and "NIDS: alert source=P" in row["text"] for row in rows)
+    assert item["options"]["C"][0]["text"] == "The NIPS alert in row 3"
+    selects(item, "C")
 
 
 def listing(mode):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from ipaddress import IPv4Address, IPv6Address
 
 from apcy.verify.helpers import firewall as fw
@@ -155,9 +156,8 @@ def _cuts(low: int, high: int, bounds: list[tuple[int, int]]) -> list[int]:
     return sorted(points)
 
 
-def _decides_some(rules: list[fw.Rule], index: int) -> bool:
-    """Exactly whether some packet reaches rules[index] before any earlier rule matches it."""
-    rule, earlier = rules[index], rules[:index]
+def _packet_partitions(rule: fw.Rule, earlier: list[fw.Rule]) -> Iterator[fw.Packet]:
+    """One packet from each part of the rule's traffic with identical earlier matches."""
     directions = fw.DIRECTIONS if rule.direction == fw.ANY_DIRECTION else (rule.direction,)
     protocols = fw.PROTOCOLS if rule.protocol == "ALL" else (rule.protocol,)
     sources = _cuts(
@@ -182,24 +182,40 @@ def _decides_some(rules: list[fw.Rule], index: int) -> bool:
             for port in ports:
                 for address in addresses:
                     packet = fw.Packet(direction, protocol, port, address)
-                    if rule.matches(packet) and not any(o.matches(packet) for o in earlier):
-                        return True
-    return False
+                    if rule.matches(packet):
+                        yield packet
+
+
+def _decides_some(rules: list[fw.Rule], index: int) -> bool:
+    rule, earlier = rules[index], rules[:index]
+    packets = _packet_partitions(rule, earlier)
+    return any(fw.evaluate(earlier, packet).implicit for packet in packets)
 
 
 def _dead_rule(item: ParsedItem, rules: list[fw.Rule]) -> list[bool]:
-    """Name the one rule that decides no packet and an earlier rule that matches all its traffic.
+    """Name the one rule that decides no packet and the rule that wins on all its traffic.
     Each option reads `Rule 6, because rule 4 matches its traffic first.`"""
     if any(rule.source.kind != "all" and rule.source.version != 4 for rule in rules):
         raise fw.FirewallError("expected IPv4 sources")
+    if any(rule.protocol == "ICMP" and not rule.port.wildcard for rule in rules):
+        raise fw.FirewallError("ICMP-only rules require a wildcard port")
     dead = [rule for index, rule in enumerate(rules) if not _decides_some(rules, index)]
     if len(dead) != 1:
         raise fw.FirewallError("expected exactly one rule that decides no packet")
     (target,) = dead
     position = {rule.number: index for index, rule in enumerate(rules)}
-    covering = [rule.number for rule in rules[: position[target.number]] if rule.covers(target)]
+    earlier = rules[: position[target.number]]
+    covering = {rule.number for rule in earlier}
+    winners = set()
+    for packet in _packet_partitions(target, earlier):
+        matches = [rule.number for rule in earlier if rule.matches(packet)]
+        covering.intersection_update(matches)
+        winners.add(matches[0])  # The target is unreachable, so an earlier rule must match.
     if len(covering) != 1:
         raise fw.FirewallError("expected exactly one earlier rule that covers the unused rule")
+    if winners != covering:
+        raise fw.FirewallError("the covering rule must match every packet first")
+    (covering_number,) = covering
     choices = []
     for option in item.options:
         pair = re.fullmatch(
@@ -216,7 +232,7 @@ def _dead_rule(item: ParsedItem, rules: list[fw.Rule]) -> list[bool]:
         ):
             raise fw.FirewallError(f"option {option.label}: unknown or repeated rule pair")
         choices.append((claimed, cover))
-    return [pair == (target.number, covering[0]) for pair in choices]
+    return [pair == (target.number, covering_number) for pair in choices]
 
 
 _DEAD_RULE = (
@@ -229,7 +245,7 @@ _DEAD_RULE = (
 def overlapping_rules(item: ParsedItem) -> list[bool]:
     """Report both matching rule numbers in decision order, independent of address specificity.
     With the `_DEAD_RULE` stem, instead name the one rule that no packet reaches and the earlier
-    rule that matches all of its traffic."""
+    rule that matches all of its traffic first."""
     if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "table":
         raise fw.FirewallError("expected one network ACL")
     if len(item.stem) != 1 or item.stem[0]["type"] != "paragraph":
