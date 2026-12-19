@@ -1,4 +1,4 @@
 # Clean launch host: Debian 12, no GTK, no WebKitGTK (#132 launch matrix).
 FROM docker.io/library/debian@sha256:33fc44453a598baa52b37ff6508fda79efcf6a2accca7c211eb59251ced5c300
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      xvfb xdotool x11-utils x11-apps dbus strace procps ca-certificates && rm -rf /var/lib/apt/lists/*
+      xvfb xdotool x11-utils x11-apps dbus strace procps ca-certificates libatomic1 && rm -rf /var/lib/apt/lists/*

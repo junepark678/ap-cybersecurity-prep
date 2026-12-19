@@ -1,4 +1,4 @@
 # Clean launch host: Fedora 45, no GTK, no WebKitGTK (#132 launch matrix).
 FROM registry.fedoraproject.org/fedora@sha256:16145613663a5e031a1c63d18496399a5a3479833d306c039d8f8c337cae66e3
-RUN dnf install -y --setopt=install_weak_deps=False xorg-x11-server-Xvfb xdotool xprop xwininfo xwd dbus-daemon strace procps-ng \
+RUN dnf install -y --setopt=install_weak_deps=False xorg-x11-server-Xvfb xdotool xprop xwininfo xwd dbus-daemon strace procps-ng libatomic \
     && dnf clean all
