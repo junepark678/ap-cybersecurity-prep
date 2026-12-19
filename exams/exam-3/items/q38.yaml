@@ -32,10 +32,10 @@ options:
     text: The check is valid. The mismatch shows that music.txt changed after the baseline.
   C:
   - type: paragraph
-    text: The check is not valid yet. Rerunning it in PowerShell gives SHA-256.
+    text: The check is not valid yet. Rerunning shasum in PowerShell gives SHA-256.
   D:
   - type: paragraph
-    text: The check is not valid yet. Rerunning it with md5sum gives SHA-256.
+    text: The check is not valid yet. Rerunning the check with md5sum gives SHA-256.
 key: A
 option_order: free
 judgment: false
