@@ -487,6 +487,11 @@ test.describe('the Section II workspace (#92, S8)', () => {
         await v.left.hover();
         await page.mouse.wheel(0, 400);
         await expect.poll(async () => (await scrollOf(v.left)).top).toBeGreaterThan(0);
+        // WebKit's smooth scroll can pause mid-way, so wait for the full 400 px (or the end of the pane) first.
+        await expect.poll(async () => {
+          const left = await scrollOf(v.left);
+          return left.top - Math.min(400, left.height - left.client);
+        }).toBe(0);
         const leftAt = await settled(v.left);
         expect((await scrollOf(v.right)).top, `right pane after scrolling the left at ${name(viewport)}`).toBe(0);
         await v.right.hover();
