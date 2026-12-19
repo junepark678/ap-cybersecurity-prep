@@ -48,7 +48,7 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Guesses against the copy are made away from the service. A sign-in can only be a later use of a recovered password."
+  A: "The service records a sign-in. Any guesses against the copy would happen elsewhere."
   B: "Guesses against stolen hashes leave no sign-in record."
   C: "A recovered password is used by signing in, and this success follows the copy."
   D: "A success does not show how the password was obtained."
