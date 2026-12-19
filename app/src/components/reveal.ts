@@ -68,7 +68,13 @@ export function revealWithRing(element: Element, outer: HTMLElement): void {
       const view = node.getBoundingClientRect();
       const keepCaret = element.matches('[contenteditable="true"]') && rect.height > node.clientHeight &&
         rect.top < view.bottom && rect.bottom > view.top;
-      revealIn(node, inflate(rect, ring), { x, y: y && !keepCaret });
+      const box = inflate(rect, ring);
+      // The log's scroll padding includes the sticky number column and the ring.
+      // Native focus scrolling can ignore it. Keep the right edge unchanged.
+      const extraLeft = x ? Math.max(0, (Number.parseFloat(style.scrollPaddingLeft) || 0) - ring) : 0;
+      box.left -= extraLeft;
+      box.width += extraLeft;
+      revealIn(node, box, { x, y: y && !keepCaret });
     }
     if (node === outer) break;
   }

@@ -792,6 +792,17 @@ test.describe('the Section II workspace (#92, S8)', () => {
       await expect(mark).toBeFocused();
       const gutter = await measure(log.locator('.Log__n').first());
       await expect.poll(async () => (await measure(mark)).x - gutter.x - gutter.width).toBeGreaterThanOrEqual(3);
+      // WebKitGTK can leave the ring flush with the scrollport, underneath the sticky number.
+      // Recreate that position without relying on the engine's own focus scrolling.
+      await log.focus();
+      await mark.evaluate(node => {
+        const scroller = node.closest<HTMLElement>('.Log__rows')!;
+        scroller.scrollLeft += node.getBoundingClientRect().left - scroller.getBoundingClientRect().left - scroller.clientLeft - 3;
+      });
+      expect((await measure(mark)).x).toBeLessThan(gutter.x + gutter.width);
+      await mark.evaluate(node => node.focus({ preventScroll: true }));
+      await expect(mark).toBeFocused();
+      await expect.poll(async () => (await measure(mark)).x - gutter.x - gutter.width).toBeGreaterThanOrEqual(3);
     });
   });
 
