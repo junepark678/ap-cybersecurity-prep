@@ -293,6 +293,39 @@ If a non-download document replaces the UI, require platform policy-layer
 interception below `on_navigation` or an amended export decision and a
 passing rerun before shipment. Preserve the real export requirement.
 
+### Linux development evidence for #133
+
+On 2026-12-19, the [Linux smoke procedure](../../app/desktop-smoke/README.md#running-it-linux)
+passed 46 of 46 checks on `4ad89f458964b2921f289b1e547e47b4ddb69687`.
+The run used a fresh profile, synthetic fixtures, WebKitGTK 2.50.6,
+Tauri 2.13.1 and Xvfb on Debian 12.15 in an offline container. The
+report validator accepted the single unfiltered run. The installed
+candidate and upgrade rows above still need separate runs.
+
+| Development evidence | Observation |
+|---|---|
+| Navigation | All 48 blob actions and 12 additional trusted blob drops preserved the page and timer. External navigation, popup and drop checks passed. |
+| Download | The shell chose a fresh name on both saves, preserved both payloads and refused the unmarked, foreign and malformed cases. |
+| File input | The original file and a copy named `attempt ü 1.json` yielded the same content. |
+| Home | One 1,685-byte export matched the saved envelope. After deleting the original and relaunching, import restored the snapshot under a new record ID. Resume showed B and the review mark on question 1. |
+
+A supplemental run with the same executable checked a second restart.
+The imported revision was 4. Resume saved revision 5, and the complete
+stored record at revision 5 matched after restart. A second Resume
+restored the same answer and mark.
+
+A separate logging build traced one ordinary Home export. The page
+appended `#attempt-export` to the object URL. Navigation, the download
+request and successful completion each received the same marked URL
+once. No blob URI was observed at the WebKitGTK response-policy hook
+during that download. The stock run did not log callback URLs.
+
+| Record | SHA-256 |
+|---|---|
+| Stock executable before and after the run | `feb360e7ad7445dbe174c927d5360253f800cfaa06548b895f8ac3e7f17ac9ef` |
+| Stock smoke report | `760a2589176b8e155fbf879c3b30a3d3b9c676f938d97bff25ac034c77ca4b73` |
+| Logging build | `9c25dd767371f8dade75507179aea42d35a9ef09c0fb779b73a836b3d7b420fe` |
+
 ## Remaining ADR §12 boundaries
 
 - **Deferred until the next Tauri version pair exists.** Record the version
