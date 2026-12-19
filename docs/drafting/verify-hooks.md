@@ -122,7 +122,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `figures.vestibule-post` | a lane window and three windows along a shared route through two opaque doors | the window between the closed doors |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
 | `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
-| `figures.egress-outage` | two origins with internal firewalls, solid internet routes and dashed backups | the origin and single outage that divert traffic past the other exit’s firewall |
+| `figures.egress-outage` | two origins with internal firewalls, solid internet routes and dashed backups | the origin and outage that bypass filtering, plus firewall placement for work orders |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -831,6 +831,11 @@ Quote whole dollars and give four distinct pairs of monthly totals, local checks
 alone first. Local checks alone must fit the budget and cost less than the plan
 with the required additions.
 
+For compact costs, give the order in the question as `(without the plan, then with it)`.
+Write all four choices as pairs such as `($16, $28)`, with one space after the
+comma and no final period. The hook checks the labels and computes the totals.
+The [numeric order check](../contracts.md) checks the sequence of pairs.
+
 For [`capacity.detector-reserves`](../../tests/fixtures/verify/detector-reserves.yaml), express processor use as a percentage of total capacity from 0% to 100% and memory in MB. Give free resources, audio reserves, peak signature detector use and anomaly detector use in that order. The reserves must fit before either detector runs.
 
 Start an individual recommendation with `Use signature matching` or `Use anomaly analysis`. Continue with `because it leaves 13% and 320 MB` or `because it leaves 250 MB for audio`, substituting the amounts left after subtracting detector use from free capacity. Both remaining amounts must meet or exceed their reserves even if the option only cites memory. Every stated amount must be correct for the option to qualify.
@@ -908,9 +913,16 @@ The hooks read text only. **Compare the rendered SVG with the description by han
 Follow the [two-link example](../../tests/fixtures/verify/egress-outage.yaml). Describe
 each two-word origin and its junction, the solid route to its normal link through a
 numbered firewall, and the dashed route to the other link. Say whether that route
-joins before or after the other link’s firewall. Give one choice for each origin
+joins before or after the other link’s firewall. For route-only questions, give one choice for each origin
 and failed link. The junction switches routes only when its own link fails. Draw
 connections and crossings distinctly and check the direction of each arrow.
+
+For work orders the stem selects one format for all four choices. The same origin
+and outage can appear twice if the placements differ. Use the full form
+`Parts counter during a cable outage. Install on the fiber route just after the merge`
+or the compact form `Parts counter (cable outage), just after the fiber merge`.
+A correct order identifies a backup route that bypasses both firewalls and
+places the new firewall on the receiving solid route after the backup joins it.
 
 #### Camera placement
 
