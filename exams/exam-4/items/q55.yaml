@@ -27,7 +27,7 @@ options:
       post, with the key held by the duty observer.
   C:
   - type: paragraph
-    text: Dome control passwords are kept in a secure password manager shared with the whole observatory
+    text: Dome control passwords are kept in an encrypted password manager shared with the whole observatory
       staff, so that anyone can cover a night shift.
   D:
   - type: paragraph
