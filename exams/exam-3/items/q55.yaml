@@ -69,7 +69,7 @@ explanation:
       board, which updates the public schedule with no remaining check, so teams could arrive
       at the wrong time. Changes from the board to official scores still need separate
       approval, and player files still require a staff sign-in. Touching the display bypasses
-      neither check, so the league standings stay correct.
+      neither check, so an edit from the display alone cannot alter the standings.
 difficulty: hard
 est_seconds: 105
 calibration_anchor: none

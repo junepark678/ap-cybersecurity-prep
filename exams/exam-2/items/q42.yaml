@@ -34,18 +34,18 @@ option_order: free
 judgment: true
 runner_up:
   option: B
-  why: "B correctly calls the remaining low rating residual risk that Reedmarsh accepts, but the stem says a successful intruder would still reach the same 40,000 files, so the controls lowered likelihood without lowering impact."
+  why: "B correctly calls the remaining low rating residual risk that Reedmarsh accepts, but the stem says a successful intruder would still reach all 40,000 files, so the controls lowered likelihood without lowering impact."
 option_evidence:
-  A: "Lockout and a second factor make getting in harder (likelihood down); the stem keeps the same 40,000 files exposed after entry (impact unchanged); the low rating matches the level the owners tolerate."
-  B: "The stem states the same 40,000 files would be exposed if an intruder got in, so impact did not fall."
+  A: "Lockout and a second factor make getting in harder (likelihood down); the stem keeps all 40,000 files exposed after entry (impact unchanged); the low rating matches the level the owners tolerate."
+  B: "The stem states all 40,000 files would be exposed if an intruder got in, so impact did not fall."
   C: "The record still rates the risk low, not absent; controls reduce risk but cannot remove it, so exposure remains."
-  D: "The stem keeps the same 40,000 files exposed after entry, so impact did not fall, and the record still rates the risk low, so exposure remains."
+  D: "The stem keeps all 40,000 files exposed after entry, so impact did not fall, and the record still rates the risk low, so exposure remains."
 misconception_tags:
 - mitigation-always-lowers-impact
 - controls-remove-all-risk
 explanation:
 - type: paragraph
-  text: "Mitigation deploys security controls to lower a risk's likelihood or its impact. Account lockout and a second sign-in factor make it harder for an outsider to get into reed-store, so likelihood fell. The stem says a successful intruder would still reach the same 40,000 files, so impact did not change. Security can never be perfect, so some risk remains after mitigation. That remaining risk is residual risk, and here it sits at low, the level the owners have said they will tolerate, so Reedmarsh is accepting it (A)."
+  text: "Mitigation deploys security controls to lower a risk's likelihood or its impact. Account lockout and a second sign-in factor make it harder for an outsider to get into reed-store, so likelihood fell. The stem says a successful intruder would still reach all 40,000 files, so impact did not change. Security can never be perfect, so some risk remains after mitigation. That remaining risk is residual risk, and here it sits at low, the level the owners have said they will tolerate, so Reedmarsh is accepting it (A)."
 - type: paragraph
   text: "B claims impact fell, which the stem contradicts. C treats the controls as removing all exposure, but the record still rates a low risk and no control gives absolute security. D makes both mistakes: impact did not fall, and the controls did not remove all exposure."
 difficulty: hard
