@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-3-q46
+exam: exam-3
+number: 46
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.C
+ek: [2.1.C.4, 2.1.C.5]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: Events attributed to one intruder
+      rows:
+        - n: 1
+          text: "Oct 16 11:20:10 rig-02 system: Restart complete"
+        - n: 2
+          text: "Oct 16 11:20:15 rig-02 monitor: Remote control resumed without a new login"
+        - n: 3
+          text: "Oct 16 11:21:04 frame-nas access: Session opened from rig-02 for user=riglead"
+        - n: 4
+          text: "Oct 16 11:21:06 frame-nas access: Project write access granted to user=riglead"
+stem:
+  - type: paragraph
+    text: >-
+      The intruder began with read-only access on rig-02 and no access to frame-nas. Which
+      phases do the return of remote control and the gain of write access illustrate?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Persistence on rig-02 and reconnaissance on frame-nas
+  B:
+    - type: paragraph
+      text: >-
+        Lateral movement on rig-02 and persistence on frame-nas
+  C:
+    - type: paragraph
+      text: >-
+        Persistence on rig-02 and lateral movement on frame-nas
+  D:
+    - type: paragraph
+      text: >-
+        Initial access on rig-02 and lateral movement on frame-nas
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Rows 3 and 4 show access to another machine with write privileges, beyond gathering information."
+  B: "Control resumes on the original machine. The subsequent session reaches another machine with wider rights."
+  C: "The intruder retains control after the restart and then gains write access on a second machine."
+  D: "The intruder already had access to rig-02 before it restarted."
+misconception_tags:
+  - new-privileges-as-reconnaissance
+  - persistence-movement-reversal
+  - resumed-control-as-initial-access
+explanation:
+  - type: paragraph
+    text: >-
+      Remote control resumes on rig-02 after the restart without a fresh login. Keeping a
+      foothold like this is persistence. The intruder already had access there. The session
+      from rig-02 to frame-nas reaches another machine and gains write privileges. That step
+      is lateral movement and goes beyond gathering information.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: persistence-versus-movement
+  evidence_kind: event-sequence
+  direction: forward
+scenario: celgrove-project-access
+artifacts: [log]
+verification: {kind: none, hook: none}
+bank: exam

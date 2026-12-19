@@ -1,0 +1,32 @@
+id: synthetic-q01
+number: 1
+stimulus:
+  blocks:
+    - type: table
+      caption: Alder Freight estimates for attacks that halt sorting
+      columns: [Measure, Estimate]
+      rows:
+        - [Expected outages per year, "4"]
+        - [Extra wages per outage, "$275"]
+        - [Late delivery refunds per outage, "$125"]
+        - [Sorter replacement value, "$1,600"]
+stem:
+  - type: paragraph
+    text: >-
+      Which entry records both the expected frequency and the total annual cost of sorting
+      delays to Alder Freight?
+options:
+  A:
+    - type: paragraph
+      text: Four outages a year with $1,600 in equipment replacement costs
+  B:
+    - type: paragraph
+      text: One outage a year with $1,600 in combined annual losses
+  C:
+    - type: paragraph
+      text: Four outages a year with $400 in combined annual losses
+  D:
+    - type: paragraph
+      text: Four outages a year with $1,600 in combined annual losses
+key: D
+verification: {kind: computed, hook: outages.annual-loss}

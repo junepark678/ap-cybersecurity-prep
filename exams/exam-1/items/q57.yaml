@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-1-q57
+exam: exam-1
+number: 57
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek: [2.1.D.3, 2.1.D.7]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: Barrowmere Archives risk register
+      columns: ["Field", "Entry"]
+      rows:
+        - ["Asset", "Deed index valued at $45,000"]
+        - ["Threat", "A visitor changes an entry"]
+        - ["Weakness", "The public terminal allows edits"]
+        - ["Findings", "Edits are rare. A single edit could halt searches for a month."]
+        - ["Overall risk", "Moderate"]
+stem:
+  - type: paragraph
+    text: >-
+      The archives rate interruptions longer than a week as high severity and rare events as
+      low likelihood. Which addition completes the risk register?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Low likelihood and high severity
+  B:
+    - type: paragraph
+      text: >-
+        Moderate overall risk and high severity
+  C:
+    - type: paragraph
+      text: >-
+        Low likelihood and moderate severity
+  D:
+    - type: paragraph
+      text: >-
+        Low likelihood and moderate overall risk
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Rare edits meet the low likelihood rule, and a month of lost searches exceeds the high severity threshold."
+  B: "The register already gives the overall risk. This entry leaves likelihood unrated."
+  C: "A month without searches exceeds a week, which puts severity in the high category."
+  D: "Repeating the overall rating alongside the likelihood leaves out the severity of a month of lost searches."
+misconception_tags:
+  - missing-likelihood-rating
+  - overall-rating-as-severity
+  - missing-severity-rating
+explanation:
+  - type: paragraph
+    text: >-
+      Rate the chance of an edit separately from its consequences. Edits are rare, so their
+      likelihood is low. Losing a month of searches would exceed the one-week threshold for
+      high severity. The register already gives the overall risk as moderate. Repeating
+      that rating leaves one component missing, and assigning it to severity understates
+      the damage.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: risk-register-completeness
+  evidence_kind: table-row
+  direction: forward
+scenario: barrowmere-index-edits
+artifacts: [table]
+verification: {kind: computed, hook: risk.register-completion}
+bank: exam

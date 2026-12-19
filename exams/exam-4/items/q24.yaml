@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-4-q24
+exam: exam-4
+number: 24
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek: [2.1.D.1, 2.1.D.2]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A publishing error lets an outsider post false departure times under the name of
+      Lowbell Ferry. An analyst concludes that the incident harmed the ferry’s reputation.
+      Which observation directly shows that harm?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        A guest account could change the timetable.
+  B:
+    - type: paragraph
+      text: >-
+        Departure times differed from the official schedule.
+  C:
+    - type: paragraph
+      text: >-
+        Extra staff handled requests for refunds.
+  D:
+    - type: paragraph
+      text: >-
+        Passengers lost trust in future notices.
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The guest account reveals the publishing weakness."
+  B: "The mismatch shows that the posted information is inaccurate."
+  C: "Refund work shows an operational burden but gives no reason for the requests."
+  D: "Passengers losing trust directly shows damage to the ferry's standing with the public."
+misconception_tags:
+  - weakness-as-asset-loss
+  - inaccurate-data-as-reputation
+  - operational-burden-as-reputation
+explanation:
+  - type: paragraph
+    text: >-
+      Reputation depends on what passengers believe about the ferry. Losing their trust is
+      direct evidence of harm to that asset. The guest account explains how the outsider
+      could post an incorrect time. The wrong times show damage to the timetable, and
+      handling refunds creates extra work. Neither observation tells you whether passengers
+      still trust the notices.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: threatened-intangible-asset
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: lowbell-false-departures
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

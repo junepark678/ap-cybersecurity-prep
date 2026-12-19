@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-3-q24
+exam: exam-3
+number: 24
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.G
+ek: [2.1.G.2]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Visitors touring Glassmoth Editions could read drafts on screens left idle for several
+      minutes. Editors could also send draft attachments to outsiders by mistake.
+  - type: paragraph
+    text: >-
+      Which pair best addresses both risks while allowing tours and internal email
+      attachments?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Lock idle screens after a minute and check visitor badges.
+  B:
+    - type: paragraph
+      text: >-
+        Limit draft emails to staff and check visitor badges at the door.
+  C:
+    - type: paragraph
+      text: >-
+        Lock idle screens after a minute and disable email attachments.
+  D:
+    - type: paragraph
+      text: >-
+        Lock idle screens after a minute and limit draft emails to staff.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    Disabling attachments would stop drafts from reaching outsiders, but it would also
+    prevent editors from sending attachments to coworkers.
+option_evidence:
+  A: "A locked screen hides idle work, but a badge check leaves misaddressed email unblocked."
+  B: "A visitor who passes the badge check can still read an unattended screen."
+  C: "Disabling attachments would also prevent the internal sharing that editors need."
+  D: "The lock hides drafts during prolonged inactivity, and the delivery restriction lets editors send attachments internally."
+misconception_tags:
+  - entry-check-as-email-control
+  - authorized-visitor-as-authorized-reader
+  - overbroad-attachment-ban
+explanation:
+  - type: paragraph
+    text: >-
+      The lock hides the draft after a minute of inactivity. Restricting delivery to staff
+      keeps drafts inside the company even if an editor mistypes an address. A badge check
+      still lets visitors see unattended screens and has no effect on email. Disabling
+      attachments would also block the sharing that editors need.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: complementary-controls
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: glassmoth-manuscript-disclosure
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam
