@@ -1,7 +1,7 @@
 # Exam 2 review checks
 
 The Astra reports for [round 1](astra-r1.md), [round 2](astra-r2.md) and [round 3](astra-r3.md)
-give the evidence and deductions.
+and the [first Opus review](opus-r1.md) give the evidence and deductions.
 The [ledger](ledger.yaml) records the status of each finding.
 
 | Finding | Location | Observation |
@@ -23,3 +23,11 @@ The [ledger](ledger.yaml) records the status of each finding.
 | astra-r1-15 | frq | D(iii) asks for a containing range but credits only the pump-control subnet. |
 | astra-r2-01 | exam-2-q31 | The misconception label misses the difference between triggered and missed alerts. |
 | astra-r2-02 | exam-2-q31 | Lack of training does not establish lack of experience. |
+| opus-r1-01 | exam-2-q26 | Following session IDs does not require explaining how monitoring reveals an attack. |
+| opus-r1-02 | exam-2-q21 | Seventeen items repeat a two-by-two set of choices, including three consecutive items. |
+| opus-r1-03 | exam-2-q39 | Only one of the seventeen items with that pattern is keyed D. |
+| opus-r1-04 | frq | The S1 site map prints with a code label. |
+| opus-r1-05 | exam-2-q42 | The explanation repeats the reasons for rejecting B through D. |
+| opus-r1-06 | exam-2-q59 | Symbolic permission tokens read as sentence fragments in body type. |
+| opus-r1-07 | exam-2-q60 | The orchard network description differs from the one in Section II. |
+| opus-r1-08 | exam-2 | The linked page proof gives the original page count for Section I. |
