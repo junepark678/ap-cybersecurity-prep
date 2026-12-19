@@ -15,41 +15,43 @@ stimulus:
   ref: exam-1-s05
 stem:
 - type: paragraph
-  text: Which assessment best describes the operational harm the records support from the folder permissions?
+  text: Workers could edit weave.csv on 10 of the last 100 shifts and omitted a dye quantity on 8.
+    With access and checks unchanged, which assessment of next shift’s risk is most defensible?
 options:
   A:
   - type: paragraph
-    text: The move to the archive delayed two batches until the image returned.
+    text: Another omission is unlikely (8 in 100 shifts) and would delay batch starts.
   B:
   - type: paragraph
-    text: The edit spoiled two batches before the lead restored the file.
+    text: Another omission is likely (8 in 10 shifts) and would spoil the affected batches.
   C:
   - type: paragraph
-    text: The edit delayed two batches until the earlier revision returned.
+    text: Another omission is likely (8 in 10 shifts) and would delay batch starts.
   D:
   - type: paragraph
-    text: The restore stopped a running batch and left two more waiting.
+    text: Another omission is unlikely (8 in 100 shifts) and would spoil the affected batches.
 key: C
 option_order: free
 judgment: true
 runner_up:
-  option: B
-  why: The edit did affect two batches, but the controller held them before starting them. No product
-    loss is recorded.
+  option: A
+  why: The delay fits rows 5 and 8, but 8 in 100 counts 90 shifts when workers could not edit the
+    file. Next shift they still can.
 option_evidence:
-  A: The hold preceded the image move, and the controller named the missing quantity.
-  B: Both batches were held before starting, with no damage reported.
-  C: The worker saved revision 7, the controller held two batches, and both started after restoration.
-  D: The restore preceded the successful starts and no running batch stopped.
+  A: The hold delayed starts, but 90 of the 100 shifts lacked worker edit access.
+  B: The rate fits the 10 comparable shifts, but the controller held the batches before dyeing.
+  C: Omissions occurred on 8 of 10 shifts with worker access. Rows 5 and 8 show delayed starts.
+  D: The rate counts shifts without worker access, and both batches started after the restore.
 misconception_tags:
-- image-move-as-cause
-- hold-as-destruction
-- recovery-as-cause
+- counts-shifts-without-write-access
+- hold-as-spoilage
+- overcounts-exposure-and-assumes-spoilage
 explanation:
 - type: paragraph
-  text: The folder let a worker save a revision with a missing dye quantity. Two batches waited until
-    the lead restored revision 6. A delay is documented, but spoilage and a stopped running batch
-    are not. The image moved after the hold began.
+  text: Restoring revision 6 left worker access unchanged. Omissions occurred on 8 of 10 shifts
+    with that access, so a repeat is likely. Including the other 90 understates the chance.
+    The controller held two batches on revision 7 and started both after the restore, a delay
+    without spoilage.
 difficulty: hard
 est_seconds: 91
 calibration_anchor: none
