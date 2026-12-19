@@ -296,7 +296,9 @@ allow for each source followed by a numbered denial covering the host.
 
 In the one-source form, options change one or both of the port and protocol fields.
 In the two-source form, give the packing station one service and the service desk two
-different services. Omit rule priority from the introduction. Each option supplies a
+different services. Begin the question with “This host denies inbound traffic unless
+an Allow rule matches.” This states the local policy without teaching rule order in
+the shared introduction. Each option supplies a
 protocol and destination port for each Allow rule in either order. Match by rule
 number and source address. Use `both protocols` or `any port` to retain that wildcard.
 Check for extra grants as well as lost services.

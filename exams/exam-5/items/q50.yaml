@@ -15,7 +15,8 @@ stimulus:
   ref: exam-5-s05
 stem:
 - type: paragraph
-  text: The packing station needs temperature readings. The service desk needs temperature
+  text: This host denies inbound traffic unless an Allow rule matches.
+    The packing station needs temperature readings. The service desk needs temperature
     adjustment and diagnostics. Which port and protocol settings for the two Allow rules
     best limit each source to its required services among those listed?
 options:
