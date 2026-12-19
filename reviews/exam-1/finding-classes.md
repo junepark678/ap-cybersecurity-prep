@@ -35,3 +35,10 @@ records the evidence. The [ledger](ledger.yaml) tracks resolution separately.
 | Finding | Pilot question | Check on each subsequent form |
 | --- | --- | --- |
 | astra-r4-01 | 48 | Cover the exhibit and try to solve from the choices alone. Require the assigned interpretation of evidence, including the limits of what a status display can establish. |
+
+## [Fable round 1](fable-r1.md)
+
+| Finding | Pilot part | Check on each subsequent form |
+| --- | --- | --- |
+| fable-r1-01 | E(i) | Trace each scored classification to its own knowledge statement. Include the objective for the classification as well as the objective for interpreting the exhibit. |
+| fable-r1-02 | A(i), A(ii) | Try to earn each adjacent point while missing the other. Check whether a single misread fact necessarily costs both points. |
