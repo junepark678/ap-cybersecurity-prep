@@ -6,7 +6,7 @@
 //
 // Row numbers of logs and tables, message header colons and figure images are not runs: they are drawn by CSS or are
 // not text, so they can be neither selected nor counted (DEC-41).
-import type { BlockKind, ContentBlock, FlowBlock, Inline } from '../content/types';
+import type { BlockKind, Code, ContentBlock, FlowBlock, Inline } from '../content/types';
 import type { Highlight } from './dom-contract';
 
 export type RunKind = 'text' | 'em' | 'code';
@@ -22,7 +22,7 @@ interface Planned<K extends string> {
 }
 export interface PlannedParagraph extends Planned<'paragraph'> { text: Run[] }
 export interface PlannedList extends Planned<'list'> { style: 'ordered' | 'unordered'; items: Run[][] }
-export interface PlannedCode extends Planned<'code'> { variant: 'code' | 'terminal'; lang?: string; text: Run }
+export interface PlannedCode extends Planned<'code'> { variant: NonNullable<Code['variant']>; lang?: string; text: Run }
 export interface PlannedLog extends Planned<'log'> { caption?: Run[]; rows: { n: number; text: Run }[]; digits: number }
 export interface PlannedTable extends Planned<'table'> {
   caption?: Run[];

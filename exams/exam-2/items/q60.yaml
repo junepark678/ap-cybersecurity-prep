@@ -13,7 +13,7 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Dewbasket Orchards has two independent internet connections, an office line and a backup radio link at the ridge pump house. A private cable joins the sites. The shed connects to the office through a local switch. Which pair of firewall locations best protects the network during both normal operation and a switch to backup service?"
+    text: "Dewbasket Orchards runs a second orchard with two independent internet connections, an office line and a backup radio link at the ridge pump house. A private cable joins the sites. The shed connects to the office through a local switch. Which pair of firewall locations best protects the network during both normal operation and a switch to backup service?"
 options:
   A:
     - type: paragraph

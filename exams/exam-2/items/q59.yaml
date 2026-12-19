@@ -45,24 +45,22 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: a selects owner, group and others, so the owner pumptech would also lose x.
-  B: 'go selects the group and others and -x removes only their execute bits, giving -rwxr--r--: the owner
-    keeps rwx and both other classes keep read.'
-  C: -rx removes read as well as execute from the group and others, but the stem says they keep read access.
-  D: o selects others alone, so the group pondshift keeps r-x including execute permission.
+  A: The class selector a includes the owner, so pumptech would also lose execute permission.
+  B: The selector go targets the group and others. Removing only execute permission leaves both classes able to read the file.
+  C: The change -rx takes away read permission as well as execute permission from the group and others.
+  D: The selector o targets only others, so the group pondshift could still execute the file.
 misconception_tags:
 - all-class-removal
 - extra-permission-removed
 - class-left-out
 explanation:
 - type: paragraph
-  text: 'In symbolic mode, u, g, o and a select owner, group, others and all, and a minus removes the
-    listed permissions from the selected classes. The listing shows rwxr-xr-x. To reserve execute permission
-    for the owner while the group and others keep read, remove x from g and o: chmod go-x pump.sh,
-    which gives rwxr--r--.'
-- type: paragraph
-  text: Option A also removes the owner's execute. Option C removes read from the group and others. Option
-    D leaves execute for the group.
+  text:
+  - "The listing shows that all three classes can execute the file. The command "
+  - code: chmod go-x pump.sh
+  - " removes execute permission from the group and others while preserving the owner's permissions. The resulting mode is "
+  - code: "-rwxr--r--"
+  - "."
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none
