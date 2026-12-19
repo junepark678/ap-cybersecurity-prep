@@ -1,4 +1,4 @@
-"""Check printed host policy exercises using only their tables, transcript or sign-in log."""
+"""Check printed host policy exercises using only their tables, transcript or logs."""
 
 import re
 from collections.abc import Callable
@@ -368,3 +368,69 @@ def time_origin(item: ParsedItem) -> list[bool]:
         source not in expected and not low <= clock <= high
         for source, clock in _choices(item, event)
     ]
+
+
+_BID_ALERT = re.compile(
+    rf"The account ({_HOST}) may read any public summary but has approval to read confidential "
+    r"bids for project ([1-9][0-9]*) alone\. A monitor flagged two attempts to obtain bids "
+    r"without approval\. Which rows support the alert, and how many of those bids did the "
+    r"system send\?"
+)
+_BID_OUTCOMES = {"no bids": 0, "one bid": 1, "two bids": 2}
+
+
+@hook("logs.bid-requests")
+def bid_requests(item: ParsedItem) -> list[bool]:
+    """Find unapproved bid requests before counting the bids actually sent."""
+    policy = _BID_ALERT.fullmatch(_stem(item, "log"))
+    if not policy:
+        raise ValueError("state the account, approved project and two-attempt bid alert")
+    account, approved = policy.groups()
+    (log,) = item.logs()
+    if log.caption != f"Project requests from {account}":
+        raise ValueError("caption the project requests with the account from the question")
+    numbers = [n for n, _ in log.rows]
+    if numbers != [1, 2, 3, 4]:
+        raise ValueError("print four project requests numbered 1 through 4")
+    rows = lg.parse_rows(log.rows, family="system_log")
+    if len({(r.time.date(), r.fields["host"]) for r in rows}) != 1 or not re.fullmatch(
+        _HOST, rows[0].fields["host"]
+    ):
+        raise ValueError("print requests from one host on one day")
+    if any(a.time > b.time for a, b in zip(rows, rows[1:])):
+        raise ValueError("print requests in chronological order")
+
+    attempts = {}
+    for row in rows:
+        request = re.fullmatch(
+            rf"user={re.escape(account)} project=([1-9][0-9]*) read=(bid|summary) "
+            r"result=(sent|denied)",
+            row.fields["message"],
+        )
+        if (
+            not request
+            or row.fields["process"] != "access"
+            or row.fields["pid"]
+            or row.text[0].isdigit()
+        ):
+            raise ValueError(f"row {row.number}: expected a request and result for {account}")
+        project, document, result = request.groups()
+        if document == "bid" and project != approved:
+            attempts[row.number] = (project, result)
+    if len(attempts) != 2 or len({project for project, _ in attempts.values()}) != 2:
+        raise ValueError("the alert needs two unapproved bid requests for distinct projects")
+    sent = sum(result == "sent" for _, result in attempts.values())
+
+    def finding(text: str) -> tuple[frozenset[int], int]:
+        claim = re.fullmatch(
+            r"Rows ([1-9]) and ([1-9]) show (no bids|one bid|two bids) sent\.", text
+        )
+        if not claim:
+            raise ValueError("expected a row pair and a count of bids sent")
+        pair = frozenset((int(claim[1]), int(claim[2])))
+        if len(pair) != 2 or not pair.issubset(numbers):
+            raise ValueError("name two distinct log rows and a count of bids sent")
+        return pair, _BID_OUTCOMES[claim[3]]
+
+    expected = frozenset(attempts), sent
+    return [answer == expected for answer in _choices(item, finding)]
