@@ -56,17 +56,10 @@ misconception_tags:
 - change-log-as-retrieval-record
 explanation:
 - type: paragraph
-  text: A is correct. A password policy can recommend a secure password manager in place of written passwords.
+  text: A password policy can recommend a secure password manager in place of written passwords.
     Here the manager holds the dome passwords encrypted, each of the four night observers has a separate
     sign-in, and the manager logs each password viewed, so the revision meets all three requirements
     in the notice and the card is gone.
-- type: paragraph
-  text: C is the closest choice. A printed backup would help if the manager were unavailable, but it puts
-    the passwords back on paper outside encrypted storage, where they can be read without a record. That
-    undoes the reason for moving to a password manager.
-- type: paragraph
-  text: B is wrong because a folder that only some accounts can open still holds the document unencrypted.
-    D is wrong because recording changes alone leaves each retrieval of a password unrecorded.
 difficulty: hard
 est_seconds: 100
 calibration_anchor: none

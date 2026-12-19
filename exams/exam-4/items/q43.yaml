@@ -49,9 +49,6 @@ explanation:
   text: Discretionary access control leaves the owner of an object free to decide what access other subjects
     get. Luca owns passage.pdf, so his grant to Ana takes effect on his say. Administrators, or super
     users, can still override settings that other subjects have made.
-- type: paragraph
-  text: Option B describes mandatory access control, option C role-based access control, and option D
-    rule-based access control.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none

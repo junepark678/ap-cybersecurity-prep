@@ -26,7 +26,7 @@ options:
       text: "Disable coworkers’ accounts on the separate server."
   D:
     - type: paragraph
-      text: "Change the clerk’s personal password on the separate server."
+      text: "Remove coworkers’ access to the ticket files."
 key: B
 option_order: free
 judgment: false
@@ -35,14 +35,14 @@ option_evidence:
   A: "The clerk’s password controls access to that individual account."
   B: "The intruder inherits administrator control over accounts on the ticket computer."
   C: "The clerk has ordinary user rights on the server, without authority over other accounts."
-  D: "A change to the clerk’s server password leaves coworkers’ credentials intact."
+  D: "Denying access to files does not prevent users from signing in."
 misconception_tags:
   - personal-password-as-shared-credential
   - local-privilege-as-server-privilege
-  - server-password-as-shared-credential
+  - file-permission-as-login-control
 explanation:
   - type: paragraph
-    text: "The intruder gains the clerk’s administrator rights on the ticket computer. Those rights let the intruder change system settings there, including disabling other accounts so their owners cannot sign in. Ordinary server access gives no such control over coworkers’ accounts. On either machine, changing the clerk’s own password affects that account alone."
+    text: "The intruder gains the clerk’s administrator rights on the ticket computer. Those rights let the intruder change system settings there, including disabling other accounts so their owners cannot sign in. Ordinary server access gives no such control over coworkers’ accounts. Changing a file permission limits what a user can open after signing in."
 difficulty: easy
 est_seconds: 42
 calibration_anchor: none

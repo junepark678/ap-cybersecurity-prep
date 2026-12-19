@@ -61,9 +61,10 @@ misconception_tags:
 - ignored-failed-attempt-evidence
 explanation:
 - type: paragraph
-  text: Password spraying tries one commonly used password across many accounts. Because every account gives the same access, a successful guess would do the same harm wherever it lands, so the risk turns on how likely the guess is to work. The audit places the whole campaign in rows 1 to 4, where the password was tried against sarlen, ealto, kfoss and tbain before row 5 blocked the source. It failed for three of them and opened kfoss, which has since been changed. The four accounts the campaign did not reach, phan, lreed, asorel and ldemir, could still use that common password, so they carry the greatest risk if the guess returns from another address.
-- type: paragraph
-  text: The old password no longer gives access to kfoss. If another round reaches the gateway, the four untested accounts could still accept it. The failed attempts show the password does not open sarlen, ealto or tbain, so those accounts are less exposed to this guess, and treating all seven alike ignores that evidence.
+  text: Password spraying tries one common password across many accounts. All eight accounts give
+    the same access, so the harm would be the same. Rows 1 to 4 show three failed attempts and
+    one success on kfoss before the block. The password on kfoss has since changed. The four
+    untested accounts could still accept the guess if it comes from another address.
 difficulty: medium
 est_seconds: 86
 calibration_anchor: none

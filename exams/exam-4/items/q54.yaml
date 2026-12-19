@@ -52,15 +52,9 @@ misconception_tags:
 - collision-confused-with-size
 explanation:
 - type: paragraph
-  text: B is correct. MD5 and SHA-1 are deprecated for secure use because efficient methods exist to cause
+  text: MD5 and SHA-1 are deprecated for secure use because efficient methods exist to cause
     collisions, that is, to make different inputs that produce the same digest. When such inputs can be
     made on demand, a matching digest can no longer be trusted to mean the input was the expected one.
-- type: paragraph
-  text: A is wrong because every hash algorithm gives digests of one fixed length, so some different inputs
-    share a digest under the algorithms that remain suitable as well. What sets MD5 and SHA-1 apart is
-    that such inputs can be produced efficiently. C is wrong because each hash algorithm produces a
-    fixed-length digest. D is wrong because a digest has the same small length whatever the input, and
-    the problem with these algorithms is collisions, not size.
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none

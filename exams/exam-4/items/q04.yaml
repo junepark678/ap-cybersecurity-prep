@@ -19,29 +19,29 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "The site is more protected, and separation limits the spread of a breach."
+      text: "The public site gets tighter protection because it faces the internet."
   B:
     - type: paragraph
-      text: "The site is less protected, and both subnets share local traffic."
+      text: "The public site shares local traffic with the care records to simplify access."
   C:
     - type: paragraph
-      text: "The site is more protected, and both subnets share local traffic."
+      text: "The two subnets give outsiders equal access because both belong to the refuge."
   D:
     - type: paragraph
-      text: "The site is less protected, and separation limits the spread of a breach."
+      text: "The site allows more outside access, but separation helps contain a breach."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The boundary helps, but the public zone typically has weaker protection."
+  A: "A public service typically permits more outside access than an internal service."
   B: >-
-    The site is less protected, but local traffic is separated by the subnet boundary.
-  C: "This reverses relative protection and overlooks the containment benefit."
+    The subnet boundary keeps local traffic separate.
+  C: "Common ownership does not give outsiders the same access to both subnets."
   D: >-
     The public site needs outside access while the internal subnet limits exposure of the
     records.
-misconception_tags: ["public-as-most-protected", "weaker-means-shared", "shared-public-and-internal"]
+misconception_tags: ["public-as-most-protected", "shared-public-and-internal", "same-owner-same-access"]
 explanation:
   - type: paragraph
     text: >-

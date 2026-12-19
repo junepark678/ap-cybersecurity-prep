@@ -31,7 +31,7 @@ options:
       text: "Device L, which could easily be carried off or misplaced with its notes"
   D:
     - type: paragraph
-      text: "Device L, which would stop working during a camp power cut"
+      text: "Device N, which could be stolen along with its instrument"
 key: A
 option_order: free
 judgment: false
@@ -39,14 +39,14 @@ option_evidence:
   A: "K is small and battery powered like a phone or tablet, and that portability lets it leave the camp and go missing with the notes."
   B: "K runs on a battery, so a camp power cut would not stop it."
   C: "L's 35 cm screen and hinged keyboard make it a notebook, a personal computer rather than a handheld."
-  D: "L is a notebook, and its battery would keep it running through a camp power cut."
+  D: "N is built into the instrument. Losing the whole instrument is a risk to an embedded device."
 misconception_tags:
-  - battery-means-handheld
   - assumes-wall-power-dependence
-  - overlooks-portable-loss
+  - battery-means-handheld
+  - small-panel-as-handheld
 explanation:
   - type: paragraph
-    text: "A handheld computer, such as a phone or tablet, is smaller than a personal computer and runs on a battery. K fits that form, and a device small enough to carry everywhere can easily be left behind or taken with the field notes on it. L also has a battery, but its larger screen and hinged keyboard make it a notebook. Because both devices run on batteries, a camp power cut would not stop either one."
+    text: "A handheld computer, such as a phone or tablet, is smaller than a personal computer and runs on a battery. K fits that form, and a device small enough to carry everywhere can easily be left behind or taken with the field notes on it. L also has a battery, but its larger screen and hinged keyboard make it a notebook. N is built into an instrument."
 difficulty: easy
 est_seconds: 58
 calibration_anchor: none
