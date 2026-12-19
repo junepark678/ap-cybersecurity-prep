@@ -224,31 +224,36 @@ def replay(record, say=print):
 
     # Replay the author's repair. Exact equality and ALL are the only predicates.
     # Each named value and one catch-all represent every possible input for each field.
-    rule, old, field, value = groups(
-        r"In Rule (\d+), replace (\w+) in the (\w+) column with ([\d.]+)\.",
+    (refused,) = groups(r"Refuse ([\d.]+) on that service", policy[6])
+    check("open to every source" in policy[6], "S2 open service")
+    moved, above = groups(
+        r"Move Rule (\d+) above Rule (\d+) and keep the other rules in their order\.",
         blocks_text(parts["Dii"]["model_response"]),
     )
     fixed = deepcopy(rules)
-    edit = next(r for r in fixed if r["Rule"] == rule)
-    check(field == "Source" and edit[field] == old and value == desk, "D(ii) edit")
-    edit[field] = value
+    rule = next(r for r in fixed if r["Rule"] == moved)
+    check(
+        (rule["Action"], rule["Source"], rule["Port"]) == ("Deny", refused, service), "D(ii) rule"
+    )
+    fixed.remove(rule)
+    fixed.insert(next(i for i, r in enumerate(fixed) if r["Rule"] == above), rule)
     axes = []
     for col, known in [
-        ("Source", {printer, desk}),
+        ("Source", {printer, desk, refused}),
         ("Protocol", {"TCP", "UDP"}),
         ("Port", {service}),
     ]:
         axes.append(known | {r[col] for r in fixed if r[col] != "ALL"} | {"other"})
-    allowed = set()
+    allowed, sources = set(), axes[0]
     for packet in product(*axes):
         hits = matches(fixed, *packet)
         check(hits, "no terminal rule")
         if hits[0][1] == "Allow":
             allowed.add(packet)
-    check(allowed == {(s, "TCP", service) for s in (printer, desk)}, "D(ii) coverage")
+    check(allowed == {(s, "TCP", service) for s in sources - {refused}}, "D(ii) coverage")
     changed = [i for i, pkt in packets.items() if matches(fixed, *pkt)[0][1] != original[i][1]]
-    check(changed == [4] and matches(fixed, *packets[4])[0] == ("30", "Deny"), "D(ii) replay")
-    say(f"D(ii)  Only {sorted(allowed)} pass. Changed verdicts in S4 {changed}.")
+    check(changed == [4] and matches(fixed, *packets[4])[0] == (moved, "Deny"), "D(ii) replay")
+    say(f"D(ii)  All but {refused} pass on TCP {service}. Changed verdicts in S4 {changed}.")
     # Start afresh from S3. The existing D(iii) hook covers only the original TCP decision.
     after, port = groups(
         r"immediately after Rule (\d+) denying inbound traffic to port (\d+) "
@@ -350,10 +355,11 @@ def self_test(record):
         ("S6", "log", 7, "36", "35"),
         ("S6", "log", 8, "06:43:21", "06:43:22"),
         ("S2", "table", 9, "3 hours", "7 hours"),
+        ("S2", "table", 6, "Refuse 10.51.6.49", "Refuse 10.51.6.48"),
     ]
     bad = [corrupted(*args) for args in cases]
     for part, key, before, after in (
-        ("ii", "model_response", "10.51.6.52", "10.51.6.17"),
+        ("ii", "model_response", "Move Rule 30 above Rule 20", "Move Rule 40 above Rule 20"),
         ("iii", "prompt", "after Rule 10", "after Rule 40"),
     ):
         changed = deepcopy(record)

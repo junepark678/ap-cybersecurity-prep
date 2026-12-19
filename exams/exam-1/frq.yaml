@@ -84,8 +84,10 @@ sources:
           - - Service access
             - >-
               The printer (10.51.6.17) and the dispatch desk (10.51.6.52) must both
-              reach the server on TCP port 631. No other source may reach that service.
-              Keep all other inbound ports and protocols closed.
+              reach the server on TCP port 631. Staff add other print devices to the
+              station network without notice, so that service stays open to every source
+              except one the operator refuses. Refuse 10.51.6.49 on that service while the
+              investigation continues. Keep all other inbound ports and protocols closed.
           - - Ticket jobs
             - >-
               Restricted. Each job includes a passenger name and travel details. Once
@@ -673,38 +675,42 @@ parts:
     model_response:
       - type: paragraph
         text: >-
-          In Rule 20, replace ALL in the Source column with 10.51.6.52. Keep the other
-          rules in place. Rule 10 admits the printer and the revised Rule 20 admits the
-          desk on TCP 631. Rules 30 and 40 deny everything else (S2 row 6, S3 rows 1–4).
+          Move Rule 30 above Rule 20 and keep the other rules in their order. Requests from
+          10.51.6.49 to TCP 631 now meet the denial before the general allow. Rules 10 and 20
+          still admit the printer, the desk and any other source on TCP 631, and Rule 40
+          still closes all other inbound traffic (S2 row 6, S3 rows 1–4).
     earn_rules:
-      - id: limit-source
+      - id: refusal-first
         points: 1
         text: >-
-          Describes an implementable ordered change that limits the allow to the required
-          service and sources. Accounts for both the printer and desk reaching TCP 631
-          and all remaining inbound traffic being denied.
+          Describes an implementable ordered change that puts the denial for 10.51.6.49 ahead
+          of the general TCP 631 allow and keeps that allow for other sources. Accounts for
+          the printer and desk still reaching TCP 631, 10.51.6.49 being refused, and all
+          other inbound traffic being denied.
     no_earn_rules:
-      - id: incomplete-limit-source
+      - id: incomplete-refusal-first
         text: >-
-          A vague instruction to tighten the rules, loss of either required client, or a
-          remaining path for prohibited traffic fails the policy.
+          A vague instruction to tighten the rules, narrowing the general allow to named
+          clients, loss of either required client, or a remaining path for 10.51.6.49 to
+          TCP 631 fails the policy.
     earn_examples:
       - >-
-        Keep 10 for the printer. Make 10.51.6.52 the only source in 20 for the desk.
-        Leave both denials below them to catch everything else.
+        Put Rule 30 first. Then .49 is refused on TCP 631 while the printer, the desk and
+        other station devices still pass under 10 and 20. Rule 40 blocks the rest.
       - >-
-        Replace 20 with an inbound TCP 631 allow from the desk to press-elm followed by a
-        deny for all remaining inbound traffic. The earlier printer permit stays.
+        Add an inbound TCP 631 deny for 10.51.6.49 directly above Rule 20 and delete the old
+        Rule 30. Rules 10 and 20 still admit every other source, and Rule 40 stays last.
     no_earn_examples:
-      - "Move Rule 30 above Rule 20 to block 10.51.6.49 while keeping both clients."
       - >-
-        Remove Rule 20. The printer still has Rule 10 and the rest of the traffic is
-        blocked.
+        In Rule 20, replace ALL with 10.51.6.52. Rule 10 admits the printer, Rule 20 the desk,
+        and both denials catch everything else.
+      - >-
+        Remove Rule 20. Rule 30 now refuses 10.51.6.49 and Rule 10 still admits the printer.
     notes: >-
       Judge the final rules independently of D(i). Accept an equivalent ordered rule set
-      or a complete table that shows the coverage directly. A device name suffices if S2
-      supplies a unique address. Blocking just one unauthorized address leaves other
-      sources able to connect.
+      or a complete table that shows the coverage directly. The denial may also go above
+      Rule 10, which never matches 10.51.6.49. Narrowing Rule 20 to named clients closes
+      the service to other sources that S2 row 6 keeps open.
     fingerprint:
       task_shape: document
       concept: bound-the-general-allow
