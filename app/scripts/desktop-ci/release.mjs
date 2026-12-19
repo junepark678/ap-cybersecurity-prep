@@ -57,7 +57,7 @@ export async function checkCatalogue(dist, ids, { packages, figures }) {
 }
 
 // Tauri embeds Brotli streams. Match their decoded bytes to the verified files
-// and their encoded bytes to the installed executable, including each Mac slice.
+// and their encoded bytes to the installed executable.
 export function checkEmbedded(native, build, hashes) {
   const binary = readFileSync(native);
   const embedded = new Set();
@@ -87,8 +87,8 @@ export function expectedPage(catalogue) {
   return { title: text.windowTitle, catalogue, items, lines, alerts: items.length ? 0 : 1 };
 }
 
-export function checkPage(page, platform, expected) {
-  assert.equal(page.origin, platform === 'win32' ? 'https://tauri.localhost' : 'tauri://localhost');
+export function checkPage(page, expected) {
+  assert.equal(page.origin, 'tauri://localhost');
   assert.equal(page.title, expected.title);
   assert.deepEqual(page.catalogue, expected.catalogue);
   assert.deepEqual(page.items, expected.items, 'wrong release cards or order');
@@ -113,7 +113,7 @@ function readPage() {
   };
 }
 
-export async function verifyWindow(client, format, evidence, platform, expected) {
+export async function verifyWindow(client, format, evidence, expected) {
   const deadline = Date.now() + 15_000;
   let page, png, painted;
   do {
@@ -128,15 +128,11 @@ export async function verifyWindow(client, format, evidence, platform, expected)
   } while (Date.now() < deadline);
   writeFileSync(join(evidence, format + '-window.png'), png);
   writeFileSync(join(evidence, format + '-page.json'), JSON.stringify(page, null, 2) + '\n');
-  checkPage(page, platform, expected);
+  checkPage(page, expected);
   assert.ok(painted, 'blank release window');
 }
 
 export async function launch(application, format, evidence, expected) {
-  if (process.platform === 'win32') {
-    const { launchWindows } = await import('./windows-session.mjs');
-    return launchWindows(application, evidence, client => verifyWindow(client, format, evidence, 'win32', expected));
-  }
   const { startDriver } = await import('../../desktop-smoke/driver.mjs');
   const { which } = await import('../../desktop-smoke/harness.mjs');
   const { createProfile, RELEASE_IDENTIFIER } = await import('../../desktop-smoke/profile.mjs');
@@ -153,7 +149,7 @@ export async function launch(application, format, evidence, expected) {
     });
     const { client } = driver;
     await client.newSession({ browserName: 'wry', 'tauri:options': { application } });
-    await verifyWindow(client, format, evidence, process.platform, expected);
+    await verifyWindow(client, format, evidence, expected);
     await client.deleteSession();
   } finally {
     await driver?.stop();

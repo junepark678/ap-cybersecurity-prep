@@ -9,11 +9,12 @@
 // apart, and writes the Rust notices to append to THIRD-PARTY-LICENSES.txt.
 // Any unreviewed or unsupported licence, or anything it cannot classify, fails.
 
+import { binaryType } from './native-binary.mjs';
 import { lstat, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { binaryType, inspectBundle, installDifferences } from './native-inventory-bundle.mjs';
+import { inspectBundle, installDifferences } from './native-inventory-bundle.mjs';
 import { cargoMetadata, classify, parseLock, shellPackage } from './native-inventory-cargo.mjs';
 import { checkSiblings, evaluateCrate, renderNotices } from './native-inventory-crates.mjs';
 import { FORMATS, loadPolicy, sha256 } from './native-inventory-policy.mjs';
@@ -57,10 +58,11 @@ export function checkContract(inventory) {
   if (problems.length) fail(problems);
 }
 
-async function fileRecord(file, keepBytes = false) {
+async function fileRecord(file) {
+  if (!(await lstat(file)).isFile()) throw new Error('expected a regular file: ' + file);
   const bytes = await readFile(file);
   const hash = sha256(bytes);
-  return { name: path.basename(file), hash, sha256: hash, type: binaryType(bytes), bytes: keepBytes ? bytes : undefined };
+  return { name: path.basename(file), hash, sha256: hash, type: binaryType(bytes) };
 }
 
 // The crate half shared by the notices command (before bundling) and the full inventory (after): locked metadata for
@@ -133,7 +135,7 @@ const crateRecords = (graph, evaluated) => ({
   firstParty: [...graph.firstParty.values()].sort(compare).map(pkg => ({ name: pkg.name, version: pkg.version })),
 });
 
-// options: the resolveCrates options plus { format, native, bundle, payload, installed, control, expectNotices (text) }
+// options: the resolveCrates options plus { format, native, bundle, payload, installed, expectNotices (text) }
 export async function buildInventory(options) {
   if (!options.native) throw new Error('the compiled native binary is required (--native)');
   const problems = [];
@@ -169,16 +171,14 @@ export async function buildInventory(options) {
   ]);
 
   const native = await fileRecord(options.native);
-  if (!native.type) problems.push('native file has no ELF, Mach-O or PE signature: ' + native.name);
+  if (native.type !== 'ELF') problems.push('native file has no ELF signature: ' + native.name);
   inventory.inputs.native = { name: native.name, sha256: native.sha256 };
   inventory.binaries[native.hash] = 'cargo:' + shell.name + '@' + shell.version;
   if (options.format) {
     if (!FORMATS.includes(options.format)) throw new Error('unknown bundle format ' + options.format);
-    const nsis = options.format === 'nsis';
-    if (nsis && options.bundle && !(await lstat(options.bundle)).isFile()) throw new Error('expected a regular NSIS installer');
-    const bundle = options.bundle ? await fileRecord(options.bundle, nsis) : null;
+    const bundle = options.bundle ? await fileRecord(options.bundle) : null;
     if (bundle) inventory.inputs.bundle = { name: bundle.name, sha256: bundle.sha256 };
-    const trees = { payload: options.payload, installed: options.installed, control: options.control };
+    const trees = { payload: options.payload, installed: options.installed };
     if (!options.payload || !options.installed) problems.push('both --payload and --installed trees are required with a bundle format');
     const result = await inspectBundle({
       policy, policyDir, format: options.format, shell, native, bundle,
@@ -187,10 +187,6 @@ export async function buildInventory(options) {
     for (const [hash, name] of result.binaries) inventory.binaries[hash] = name;
     for (const item of result.components) names.add(item.name);
     inventory.components = result.components.map(({ package: _package, ...item }) => item);
-    if (result.uninstaller) {
-      inventory.inputs.uninstaller = result.uninstaller;
-      if (sha256(await readFile(options.bundle)) !== bundle.hash) problems.push('NSIS installer changed during inspection');
-    }
     inventory.osProvided = result.osProvided;
     inventory.differences = installDifferences({ policy, format: options.format, files: result.files, problems });
   }
@@ -204,7 +200,7 @@ export async function buildInventory(options) {
 const usage = [
   'node scripts/native-inventory.mjs --manifest CARGO_TOML --target TRIPLE [--target TRIPLE ...] --native FILE',
   '    [--package NAME] [--feature NAME ...] [--no-default-features] [--policy FILE]',
-  '    [--format deb|appimage|nsis|dmg|zip --bundle FILE --payload DIR --installed DIR [--control DIR]]',
+  '    [--format appimage --bundle FILE --payload DIR --installed DIR]',
   '    [--output INVENTORY_JSON] [--notices RUST_NOTICES_TXT] [--expect-notices RUST_NOTICES_TXT]',
   'Before bundling, emit the Rust notices with: node scripts/native-inventory-rust-notices.mjs --help',
 ].join('\n');
@@ -216,7 +212,7 @@ async function main() {
       manifest: { type: 'string' }, target: { type: 'string', multiple: true }, package: { type: 'string' },
       feature: { type: 'string', multiple: true }, 'no-default-features': { type: 'boolean' },
       policy: { type: 'string' }, native: { type: 'string' }, bundle: { type: 'string' }, format: { type: 'string' },
-      payload: { type: 'string' }, installed: { type: 'string' }, control: { type: 'string' },
+      payload: { type: 'string' }, installed: { type: 'string' },
       output: { type: 'string' }, notices: { type: 'string' }, 'expect-notices': { type: 'string' },
     },
   });
@@ -229,7 +225,7 @@ async function main() {
     manifest: resolve(values.manifest), targets: values.target, package: values.package,
     features: values.feature, noDefaultFeatures: values['no-default-features'],
     format: values.format, native: resolve(values.native), bundle: resolve(values.bundle),
-    payload: resolve(values.payload), installed: resolve(values.installed), control: resolve(values.control),
+    payload: resolve(values.payload), installed: resolve(values.installed),
     expectNotices: values['expect-notices'] ? await readFile(resolve(values['expect-notices']), 'utf8') : undefined,
   });
   const json = JSON.stringify(inventory, null, 2) + '\n';

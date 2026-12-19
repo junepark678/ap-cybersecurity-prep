@@ -1,14 +1,9 @@
 # Check a release bundle
 
-Run **Actions → Release → Run workflow** on the commit to check. The
-[workflow](../.github/workflows/release.yml) only runs on manual dispatch.
-It has read access to repository contents and Actions runs. It uploads
-verification artifacts and never publishes a release or changes approvals.
-
 ## Fixture rehearsal
 
-Keep **mode** set to `fixture` and leave **desktop_run_id** empty. The job
-uses the [pinned print environment](pdf.md) to render and check the seven
+The optional [Release fixture workflow](../.github/workflows/release.yml)
+runs on manual dispatch. The rehearsal uses the [pinned print environment](pdf.md) to render and check the seven
 A4 PDFs for `fx-full` and all 136 study booklets. Each target gets a fresh
 output mount. The resulting directories are `$PROOFS/fx-full/pdf` and
 `$PROOFS/study/pdf`. Fixture mode needs no tracker variable or installers.
@@ -49,50 +44,35 @@ release directory from the disposable checkout before running the guard again.
 
 ## Final mode
 
-1. Use a reviewed commit on the repository's default branch. The repository
-   variable `APCY_SWEEP_CANDIDATES` must hold the same tracker JSON used by
-   the app sweep. It maps exactly `exam-1` through `exam-5` to five distinct
-   64-character lowercase hexadecimal hashes. Never derive this input from
-   the local build.
-2. Find a completed, successful **Desktop** run from a push or manual dispatch
-   on that branch at that exact commit. Copy its numeric run ID from
-   `/actions/runs/<id>`. Enter it as **desktop_run_id** and select **final**.
-   A different commit, fork, pull request, workflow or branch fails the check.
-3. The job checks the workflow ID and path, repository IDs, commit and run
-   result before downloading. It fetches three artifacts by exact name into
-   separate directories under `$DESKTOP` and checks that the same attempt
-   is still successful afterward. Missing or expired artifacts stop the job.
+Run locally on Linux from a reviewed default-branch commit. Use the same
+tracker JSON as the app sweep in `APCY_SWEEP_CANDIDATES`. It maps
+`exam-1` through `exam-5` to five distinct lowercase SHA-256 values.
+Take the hashes from the tracker.
 
-| Desktop artifact | Installer formats |
-| --- | --- |
-| `desktop-<sha>-Linux-x86_64` | deb and AppImage |
-| `desktop-<sha>-macOS-universal` | dmg and the verified `Practice Exam.app.zip` |
-| `desktop-<sha>-Windows-x86_64` | NSIS |
-
-The desktop directories must include the original checksums, notices, native
-inventories, scan reports and launch evidence. Each embedded catalogue must
-match the five approved exam hashes. The release check verifies the supplied
-files against those reports. Native extraction and installation run in Desktop.
-
-The workflow renders `exam-1` through `exam-5` and the study collection,
-then runs both commands with the tracker variable in their environment.
+Follow the [desktop packaging guide](../app/scripts/desktop-ci/README.md)
+at that commit. Put the verified AppImage, checksums, notices, inventory,
+scan report and launch evidence in the single directory
+`$DESKTOP/desktop-<sha>-Linux-x86_64/`. The release checker requires the
+embedded catalogue to match all five approved hashes. Export `PROOFS`
+as in the fixture rehearsal and run the final checks:
 
 ```bash
+MODE=final bash .github/release-render.sh
 uv run apcy release build --proofs "$PROOFS" --final --desktop "$DESKTOP"
 uv run apcy release check build/release.zip --proofs "$PROOFS" --final
 ```
 
 The release commands enforce the final content, ledger, notice, installer
-and archive checks. A successful Desktop run alone cannot clear those gates.
+and archive checks.
 A failed final check never falls back to fixture mode.
 
 ## Read the evidence
 
 Open the run's **Artifacts** section. The job attempts to upload
-`release-evidence-<mode>-<sha>-<attempt>` even on failure. Start with
+`release-evidence-fixture-<sha>-<attempt>` even on failure. Start with
 `release-check.log` for the build and check output and step outcomes.
 For a print failure, inspect `render-check.log`, the available PDFs, reports
 and 150 dpi page images in `proofs/`. For a failure before rendering, see
-the failed step's Actions log. The separate `release-<mode>-<sha>-<attempt>`
+the failed step's Actions log. The separate `release-fixture-<sha>-<attempt>`
 artifact contains only `build/release.zip` and requires a successful check.
 Both artifacts have a 14-day retention period.

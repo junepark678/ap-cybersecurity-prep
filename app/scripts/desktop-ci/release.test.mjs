@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
 import { brotliCompressSync } from 'node:zlib';
 import { fakePng } from '../../desktop-smoke/fake-app.mjs';
 import { text } from '../../src/text/catalogue.ts';
@@ -129,44 +127,22 @@ for (const selected of [[], ids]) {
       text.filesHeading, text.filesLead, text.importAttempt,
     ] : ['Available practice exams', 'The exam catalogue could not be loaded.',
       'The exam catalogue is invalid at exams: the value is outside the allowed size or range.'];
-    for (const [platform, origin] of [['linux', 'tauri://localhost'], ['win32', 'https://tauri.localhost']]) {
-      const page = { title: 'Practice Exam', origin, items: selected, catalogue, lines, alerts: selected.length ? 0 : 1 };
-      checkPage(page, platform, expected);
-      const defects = [
-        { title: 'wrong' }, { origin: 'http://localhost' }, { catalogue: null }, { items: ['fx-mini'] },
-        { catalogue: { schema_version: 2, exams: [] } }, { lines: [] }, { lines: lines.slice(0, -1) },
-        { lines: [...lines, 'Development fixtures'] }, { alerts: 1 - page.alerts },
-      ];
-      if (selected.length) defects.push(
-        { items: selected.toReversed() }, { catalogue: { ...catalogue, exams: catalogue.exams.toReversed() } },
-        { catalogue: { ...catalogue, exams: catalogue.exams.map(e => ({ ...e, hash: 'a'.repeat(64) })) } },
-        { lines: lines.with(5, 'Practice Exam 1') }, { lines: lines.with(6, '8 questions') },
-        { lines: lines.with(7, 'Loading') }, { lines: lines.with(8, 'Completed') },
-      );
-      for (const defect of defects) assert.throws(() => checkPage({ ...page, ...defect }, platform, expected));
-    }
+    const page = { title: 'Practice Exam', origin: 'tauri://localhost', items: selected, catalogue, lines, alerts: selected.length ? 0 : 1 };
+    checkPage(page, expected);
+    const defects = [
+      { title: 'wrong' }, { origin: 'http://localhost' }, { catalogue: null }, { items: ['fx-mini'] },
+      { catalogue: { schema_version: 2, exams: [] } }, { lines: [] }, { lines: lines.slice(0, -1) },
+      { lines: [...lines, 'Development fixtures'] }, { alerts: 1 - page.alerts },
+    ];
+    if (selected.length) defects.push(
+      { items: selected.toReversed() }, { catalogue: { ...catalogue, exams: catalogue.exams.toReversed() } },
+      { catalogue: { ...catalogue, exams: catalogue.exams.map(e => ({ ...e, hash: 'a'.repeat(64) })) } },
+      { lines: lines.with(5, 'Practice Exam 1') }, { lines: lines.with(6, '8 questions') },
+      { lines: lines.with(7, 'Loading') }, { lines: lines.with(8, 'Completed') },
+    );
+    for (const defect of defects) assert.throws(() => checkPage({ ...page, ...defect }, expected));
   });
 }
-
-test('Mac text evidence requires the entire ordered list, including every count and action', {
-  skip: process.platform !== 'darwin',
-}, context => {
-  const { root, catalogue } = fixture(context, ['exam-3', 'exam-1', 'exam-4', 'exam-2', 'exam-5']);
-  const probe = join(root, 'match');
-  const source = fileURLToPath(new URL('./mac-launch.swift', import.meta.url));
-  execFileSync('xcrun', ['swiftc', '-D', 'TEST_MATCHER', source, '-o', probe]);
-  const check = (lines, samples, expected) => {
-    const input = JSON.stringify(samples.map(sample => sample.join('\n')));
-    const output = execFileSync(probe, [root, 'test', ...lines], { input, encoding: 'utf8' });
-    assert.deepEqual(output.trim().split('\n'), expected.map(String));
-  };
-  const { lines } = expectedPage(catalogue);
-  check(lines, [lines, lines.with(6, lines[7]).with(7, lines[6]), [], lines.slice(0, 17),
-    lines.with(5, lines[9]).with(9, lines[5]), lines.with(6, '8 questions'), lines.with(7, ''),
-    [...lines, ...lines.slice(5, 9)]], [true, true, false, false, false, false, false, false]);
-  const empty = expectedPage({ schema_version: 1, exams: [] }).lines;
-  check(empty, [empty, [], empty.slice(0, 2), lines], [true, false, false, false]);
-});
 
 test('wait for the first paint and fail a persistently blank release despite a complete DOM', async context => {
   const { root, catalogue } = fixture(context, ids);
@@ -178,11 +154,11 @@ test('wait for the first paint and fail a persistently blank release despite a c
     execute: async () => ({ ...expected, origin: 'tauri://localhost' }),
     screenshot: async () => frames.shift() ?? blank,
   };
-  await verifyWindow(client, 'deb', root, 'linux', expected);
-  assert.deepEqual(readFileSync(join(root, 'deb-window.png')), painted);
+  await verifyWindow(client, 'appimage', root, expected);
+  assert.deepEqual(readFileSync(join(root, 'appimage-window.png')), painted);
   let now = Date.now();
   context.mock.method(Date, 'now', () => now += 16_000);
-  await assert.rejects(verifyWindow(client, 'appimage', root, 'linux', expected), /blank release window/);
+  await assert.rejects(verifyWindow(client, 'appimage', root, expected), /blank release window/);
   assert.deepEqual(readFileSync(join(root, 'appimage-window.png')), blank);
 });
 

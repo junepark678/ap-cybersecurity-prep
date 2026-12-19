@@ -16,16 +16,12 @@ const copyright = 'usr/share/doc/practice-exam/copyright';
 const index = 'usr/share/doc/practice-exam/SOURCES.json';
 const reader = 'usr/share/doc/practice-exam/COMMON-LICENSES.txt';
 const readerBytes = await read('appimage-common-licenses.txt');
-const plugin = 'usr/lib/Practice Exam/gstreamer-1.0/libgsttauriasset.so';
-
 // Snapshot the hashes walkTree would see without storing third-party binaries.
-function trees(format) {
+function trees() {
   const table = {};
-  for (const item of record.components.filter(item => item.formats.includes(format))) Object.assign(table, item.files);
-  if (format === 'appimage') {
-    for (const item of [...review.ubuntu, review.gtk]) Object.assign(table, item.files);
-    Object.assign(table, review.commonLicences, { [index]: sha256(sources), [reader]: sha256(readerBytes) });
-  }
+  for (const item of record.components) Object.assign(table, item.files);
+  for (const item of [...review.ubuntu, review.gtk]) Object.assign(table, item.files);
+  Object.assign(table, review.commonLicences, { [index]: sha256(sources), [reader]: sha256(readerBytes) });
   const tree = () => new Map(Object.entries(table).map(([name, hash]) => [name, { hash }]));
   return { payload: tree(), installed: tree() };
 }
@@ -34,7 +30,6 @@ test('the Linux overlay adds only the pinned notices, licence texts and indexes'
   const config = JSON.parse(await read('../../src-tauri/tauri.linux.conf.json'));
   const from = '../scripts/native-inventory-linux/';
   assert.deepEqual(config, { bundle: { linux: {
-    deb: { files: { ['/' + copyright]: from + 'gst-plugin-tauri.txt' } },
     appimage: { files: {
       ['/' + copyright]: from + 'appimage-notices.txt', ['/' + index]: from + 'appimage-review.json',
       ['/' + reader]: from + 'appimage-common-licenses.txt',
@@ -48,9 +43,7 @@ test('the Linux overlay adds only the pinned notices, licence texts and indexes'
     assert.match(bytes.toString(), /Permission is hereby granted/);
     assert.match(item.source, /^https:\/\/github\.com\/.+\/[0-9a-f]{40}(?:\/|$)/);
   }
-  const pluginNotice = (await read('gst-plugin-tauri.txt')).toString();
-  assert.ok(pluginNotice.includes(record.components.find(item => item.name === 'gst-plugin-tauri').files[plugin]));
-  assert.equal(pluginNotice.match(/^https:\/\/static\.crates\.io\/.+\.crate\nSHA-256 [0-9a-f]{64}$/gm)?.length, 32);
+
 });
 
 test('the reader lists the regular Jammy files separately from Jammy aliases and Pango spellings', () => {
@@ -67,7 +60,7 @@ test('the reader lists the regular Jammy files separately from Jammy aliases and
 
 test('both AppImage trees reject altered reader mappings, missing texts and links replacing regular files', async () => {
   const policy = await loadPolicy(defaultPolicy);
-  const files = trees('appimage');
+  const files = trees();
   const changed = readerBytes.toString().replace('GPL-2.0', 'GPL-3.0');
   const missing = 'usr/share/common-licenses/GFDL-1.2';
   const linked = 'usr/share/common-licenses/MPL-1.1';
@@ -79,7 +72,7 @@ test('both AppImage trees reject altered reader mappings, missing texts and link
     tree.set(altered, { hash: sha256('edited') });
   }
   const problems = [];
-  await loadLinuxPolicy(policy, 'appimage', files, problems);
+  await loadLinuxPolicy(policy, files, problems);
   for (const root of ['payload', 'installed']) {
     for (const path of [reader, missing, linked, altered]) {
       const prefix = root + '/' + path + ': expected SHA-256';
@@ -101,27 +94,6 @@ test('Jammy supplemental notices retain the original package members byte for by
     const start = offset + heading.length;
     assert.equal(sha256(notice.subarray(start, start + size)), hash, pkg);
   }
-});
-
-test('deb pins its plugin in both trees and gets only GTK and WebKitGTK from Depends', async () => {
-  const policy = await loadPolicy(defaultPolicy);
-  const files = trees('deb');
-  const problems = [];
-  const result = await loadLinuxPolicy(policy, 'deb', files, problems);
-  assert.deepEqual(problems, []);
-  assert.deepEqual(result.policy.osProvided.filter(item => item.formats.includes('deb')).map(item => item.package),
-    ['libwebkit2gtk-4.1-0', 'libgtk-3-0']);
-  const components = result.policy.components.filter(item => item.formats.includes('deb'));
-  assert.deepEqual(components.map(item => item.files), [[plugin]]);
-  assert.deepEqual(components[0].copyright.map(item => item.root), ['payload', 'installed']);
-  assert.equal(result.pending.size, 0);
-
-  files.payload.set(plugin, { hash: sha256('changed') });
-  files.installed.delete(plugin);
-  await loadLinuxPolicy(policy, 'deb', files, problems);
-  assert.equal(problems.length, 2);
-  assert.match(problems[0], /payload\/.*libgsttauriasset\.so: expected SHA-256/);
-  assert.match(problems[1], /installed\/.*libgsttauriasset\.so: .*no file/);
 });
 
 test('pending records never hide mutations or unexpected files in the default inventory', async t => {
@@ -149,9 +121,9 @@ test('pending records never hide mutations or unexpected files in the default in
 
 test('exact Jammy evidence remains pending and cannot approve any library or the runtime', async () => {
   const policy = await loadPolicy(defaultPolicy);
-  const files = trees('appimage');
+  const files = trees();
   const problems = [];
-  const { policy: checked, pending } = await loadLinuxPolicy(policy, 'appimage', files, problems);
+  const { policy: checked, pending } = await loadLinuxPolicy(policy, files, problems);
   assert.equal(problems.length, 1);
   assert.match(problems[0], /pending review.*libfuse.*94 Ubuntu/);
   assert.deepEqual(checked.components.filter(item => item.formats.includes('appimage')).map(item => item.files),
@@ -178,7 +150,7 @@ test('exact Jammy evidence remains pending and cannot approve any library or the
   files.installed.delete('usr/lib/libapcy-webkit-paths.so');
   files.installed.set('AppRun', { hash: sha256('changed wrapper') });
   const changed = [];
-  await loadLinuxPolicy(policy, 'appimage', files, changed);
+  await loadLinuxPolicy(policy, files, changed);
   for (const name of [index, 'LGPL-2.1', 'libgdk_pixbuf-2.0.so.0', 'libapcy-webkit-paths.so', 'AppRun']) {
     assert.ok(changed.some(message => message.includes(name + ': expected SHA-256')), name);
   }
@@ -217,10 +189,10 @@ test('matching changes to launcher evidence in both packaged indexes fail the so
     const copy = structuredClone(review);
     alter(copy.launcher);
     const hash = sha256(JSON.stringify(copy, null, 2) + '\n');
-    const files = trees('appimage');
+    const files = trees();
     for (const tree of Object.values(files)) tree.set(index, { hash });
     const problems = [];
-    await loadLinuxPolicy(policy, 'appimage', files, problems);
+    await loadLinuxPolicy(policy, files, problems);
     for (const root of ['payload', 'installed']) {
       assert.ok(problems.some(message => message.includes(root + '/' + index + ': expected SHA-256')), root);
     }

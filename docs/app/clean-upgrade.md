@@ -1,9 +1,8 @@
 # Clean desktop upgrade trial
 
-Run before each release and on any Tauri version change. Record one trial per
-platform and package route in the [native verification record](native-verification.md).
-For #133 the Windows per-user NSIS upgrade is required. Start with a clean
-user **once**. Keep that user's profile throughout the upgrade.
+Run the Linux AppImage trial before each release and on any Tauri version
+change. Start with a clean account and keep its profile throughout the
+upgrade. Record the result in the [native verification record](native-verification.md).
 
 **Not run at `42e39f9`.** [The release list](../../exams/released.yaml) is empty.
 There is no form on which to start a release attempt. A successful launch of
@@ -17,8 +16,8 @@ the upgrade question.
    those already exist. Never clear a user's data to prepare a test. Keep
    the installer pair, private evidence and backups outside the app, its
    data directory and the checkout. Use only synthetic work.
-2. Take the previous release and the newer candidate for the **same** OS,
-   architecture, package type and install scope. For a first release, use
+2. Take the previous release and the newer candidate for the same Linux
+   architecture and launch method. For a first release, use
    an earlier versioned installer with a common playable form. Record where
    both came from, their versions, commits, Tauri versions from
    [Cargo.lock](../../app/src-tauri/Cargo.lock), filenames and SHA-256 hashes.
@@ -33,34 +32,22 @@ the upgrade question.
    `pnpm desktop:dev-build` (unbundled, separate `.dev` identifier).
 3. Check [tauri.conf.json](../../app/src-tauri/tauri.conf.json) at both commits against
    [ADR 0002 §4](../decisions/0002-tauri-desktop-shell.md#4-storage).
-   Require identifier `dev.apcyprep.practice`, `useHttpsScheme: true`, no
-   `dataDirectory` or `profileIdentifier`, and persistent storage. For a
-   Tauri bump also attach the old and new native origin and
-   `storage.roundtrip` results, or equivalent direct Mac observations.
+   Require the identifier `dev.apcyprep.practice`, the origin
+   `tauri://localhost` and the same persistent storage path for both images.
+   With default XDG paths the local-storage file is
+   `~/.local/share/dev.apcyprep.practice/localstorage/tauri_localhost_0.localstorage`.
+   For a Tauri bump also attach both `storage.roundtrip` results.
 
-For local packages follow [the release build instructions](../../app/README.md#packaging-and-verification)
-at each commit. From `app/`, `pnpm desktop:build` produces
-`src-tauri/target/release/bundle/{nsis/*.exe,deb/*.deb,appimage/*.AppImage}`
-on the respective hosts. For macOS look under
-`src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg`.
-Preserve the first installer before building the second.
+From `app/`, the [release build](../../app/README.md#packaging-and-verification)
+writes to `src-tauri/target/release/bundle/appimage/`. Preserve the first
+AppImage before building the second. Run the executable old image first.
+Close it, replace it at the same path and run the candidate.
 
-| Route | Install old, then repeat with new at the same destination | Expected origin and data location to check on both launches |
-|---|---|---|
-| Windows NSIS | Run the per-user installer, then its upgrade path over that install. Record prompts, target and exit status. Launch the installed `practice-exam.exe` each time. | `https://tauri.localhost` · `%LOCALAPPDATA%\dev.apcyprep.practice\EBWebView\` |
-| macOS universal DMG | Copy `Practice Exam.app` from the mounted image to Applications, eject and launch the installed copy. Replace the whole closed app for the upgrade. | `tauri://localhost` · `~/Library/WebKit/dev.apcyprep.practice/WebsiteData/` |
-| Linux deb | Install then upgrade the same package with the system package manager in the test VM. Launch `/usr/bin/practice-exam` under the same desktop session with D-Bus. | `tauri://localhost` · `~/.local/share/dev.apcyprep.practice/localstorage/tauri_localhost_0.localstorage` with default XDG paths |
-| Linux AppImage | In a separate clean trial, run the executable image, then replace the closed image at the same path and run it again. | Same origin and default location as the deb |
-
-These are expected paths. Record the directory actually created and reused,
-including any subprofile, using a redacted filesystem or process trace.
-Capture the running binary's path and hash and the observed origin on each
-side. Use a read-only native observation of `self.origin` or the active
-storage origin. The same-binary `evidence/nsis-page.json`, `deb-page.json`
-or `appimage-page.json` can corroborate it. Mark any unobserved field
-missing. The [installer tests](../../app/scripts/desktop-ci/install.mjs)
-use fresh destinations and the [NSIS session probe](../../app/scripts/desktop-ci/windows-session.mjs)
-refuses an existing profile. Neither runs the in-place trial.
+Capture the running binary's path, hash and origin on each side. Record the
+profile directory created and reused. The corresponding
+`evidence/appimage-page.json` can corroborate the origin. The normal
+release launch check uses a fresh profile, so use the same profile
+throughout this trial.
 
 ## Run the trial
 

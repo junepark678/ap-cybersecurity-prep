@@ -3,7 +3,6 @@
 import hashlib
 import json
 import os
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -11,14 +10,8 @@ from apcy.release_desktop import desktop_files
 
 COMMIT = "0123456789" * 4
 LINUX = f"desktop-{COMMIT}-Linux-x86_64"
-MAC = f"desktop-{COMMIT}-macOS-universal"
-WINDOWS = f"desktop-{COMMIT}-Windows-x86_64"
 NOTICES = "THIRD-PARTY-LICENSES.txt"
-DEB = "Practice Exam_0.1.0_amd64.deb"
 IMAGE = "Practice Exam_0.1.0_amd64.AppImage"
-DMG = "Practice Exam_0.1.0_universal.dmg"
-ZIP = "Practice Exam.app.zip"
-NSIS = "Practice Exam_0.1.0_x64-setup.exe"
 PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c02"
     "0000000b4944415478da6364f80f00010501012718e3660000000049454e44ae426082"
@@ -46,77 +39,24 @@ def checksums(folder: Path) -> None:
     sums.write_bytes("".join(rows).encode())
 
 
-def package(folder: Path, kind: str, name: str, targets: list, rust: bytes, expected: dict):
+def package(folder: Path, rust: bytes, expected: dict):
     """Produce distinct inventory and scan records from the same synthetic trees."""
     evidence = folder / "evidence"
-    mac = kind in {"dmg", "zip"}
-    windows = kind == "nsis"
-    binary_type = "Mach-O" if mac else "PE" if windows else "ELF"
-    binary = b"synthetic native for " + binary_type.encode()
-    native_path = "Contents/MacOS/practice-exam" if mac else "usr/bin/practice-exam"
-    if windows:
-        native_path = "practice-exam.exe"
+    binary = b"synthetic ELF"
+    native_path = "usr/bin/practice-exam"
     native = {"name": Path(native_path).name, "sha256": digest(binary)}
     notices = (folder / NOTICES).read_bytes()
-    notice_path = "Contents/Resources/" if mac else "" if windows else "usr/lib/Practice Exam/"
-    content = {native_path: binary, notice_path + NOTICES: notices}
-    bundle = folder / name
-    if mac:
-        content["Contents/Info.plist"] = b"<plist/>"
-        if kind == "dmg":
-            bundle.write_bytes(b"synthetic image" + b"koly" + bytes(508))
-        else:
-            with zipfile.ZipFile(bundle, "w") as archive:
-                for key, value in content.items():
-                    archive.writestr("Practice Exam.app/" + key, value)
-        for phase in ("launch", "blank", "relaunch"):
-            (evidence / f"{kind}-{phase}.png").write_bytes(PNG)
-            text = b"" if phase == "blank" else b"Practice Exam"
-            (evidence / f"{kind}-{phase}.txt").write_bytes(text)
-            if phase != "blank":
-                (evidence / f"{kind}-{phase}-ax.txt").write_bytes(text)
-                (evidence / f"{kind}-{phase}-window.txt").write_text(
-                    f"{phase} Practice Exam, pid 100, synthetic window"
-                )
-    else:
-        (evidence / f"{kind}-driver.log").write_bytes(b"")
-        (evidence / f"{kind}-window.png").write_bytes(PNG)
-        origin = "https://tauri.localhost" if windows else "tauri://localhost"
-        write(evidence / f"{kind}-page.json", {**expected, "origin": origin})
-        if windows:
-            bundle.write_bytes(b"MZ synthetic \xef\xbe\xad\xdeNullsoftInst")
-            content["uninstall.exe"] = b"mock uninstaller"
-            write(
-                evidence / "nsis-session.json",
-                {
-                    "application": "practice-exam.exe",
-                    "errors": [],
-                    "phases": [
-                        {"name": phase}
-                        for phase in (
-                            "preflight",
-                            "driver",
-                            "launch",
-                            "listener",
-                            "ownership",
-                            "webview",
-                            "session",
-                            "window",
-                            "teardown",
-                        )
-                    ],
-                },
-            )
-        elif kind == "appimage":
-            bundle.write_bytes(b"\x7fELF\x02\x01\x01\x00AI\x02 synthetic image")
-            content["AppRun"] = b"#!/bin/sh\n"
-            write(evidence / "appimage-provenance.json", {"output": record(bundle)["sha256"]})
-            (evidence / "bundler-tools.sha256").write_bytes(
-                (digest(b"tool") + "  linuxdeploy-plugin-appimage-x86_64.AppImage\n").encode()
-            )
-        else:
-            bundle.write_bytes(b"!<arch>\ndebian-binary synthetic deb")
-            content["usr/lib/Practice Exam/plugin.so"] = b"mock plugin"
+    notice_path = "usr/lib/Practice Exam/"
+    content = {native_path: binary, notice_path + NOTICES: notices, "AppRun": b"#!/bin/sh\n"}
+    bundle = folder / IMAGE
+    bundle.write_bytes(b"\x7fELF\x02\x01\x01\x00AI\x02 synthetic image")
+    (evidence / "appimage-driver.log").write_bytes(b"")
+    (evidence / "appimage-window.png").write_bytes(PNG)
+    write(evidence / "appimage-page.json", {**expected, "origin": "tauri://localhost"})
+    write(evidence / "appimage-provenance.json", {"output": record(bundle)["sha256"]})
+    (evidence / "bundler-tools.sha256").write_bytes(
+        (digest(b"tool") + "  linuxdeploy-plugin-appimage-x86_64.AppImage\n").encode()
+    )
 
     inputs = {
         "bundle": record(bundle),
@@ -126,11 +66,10 @@ def package(folder: Path, kind: str, name: str, targets: list, rust: bytes, expe
         "policy": digest(b"policy"),
     }
     installed = {path: digest(data) for path, data in content.items()}
-    prefix = "Practice Exam.app/" if mac else ""
-    files = {prefix + path: sha for path, sha in installed.items()}
+    files = installed.copy()
     trees = {"payload": files, "installed": installed}
     scan = {
-        "kind": kind,
+        "kind": "appimage",
         "bundle": inputs["bundle"],
         "native": native,
         "installed": installed,
@@ -138,40 +77,13 @@ def package(folder: Path, kind: str, name: str, targets: list, rust: bytes, expe
         "differences": [],
     }
     owners = {native["sha256"]: "cargo:practice-exam@0.1.0"}
-    if kind == "dmg":
-        files["Applications"] = "link:" + digest(b"/Applications")
-    if kind == "deb":
-        scan["control"] = {"control": digest(b"Package: practice-exam")}
-        owners[digest(b"mock plugin")] = "library:plugin"
-    if windows:
-        scan["nsis"] = {"name": "installer.nsi", "sha256": digest(b"script")}
-        nested = {"$PLUGINSDIR/System.dll": digest(b"inner")}
-        inputs["uninstaller"] = {
-            "name": "uninstall.exe",
-            "sha256": installed["uninstall.exe"],
-            "files": nested,
-        }
-        trees.update({"payload/uninstall.exe!": nested, "installed/uninstall.exe!": nested})
-        temporary = "$TEMP/MicrosoftEdgeWebview2Setup.exe"
-        files[temporary] = digest(b"temp")
-        scan["differences"].append(
-            {
-                "path": temporary,
-                "extracted": files[temporary],
-                "installed": None,
-                "reason": "used at install time",
-            }
-        )
-        for component in [digest(b"inner"), digest(b"temp"), installed["uninstall.exe"]]:
-            owners[component] = "installer:test"
-    locations = {"native": native["sha256"]}
-    if kind in {"appimage", "nsis"}:
-        locations["launcher"] = inputs["bundle"]["sha256"]
-        owners[locations["launcher"]] = "launcher:" + kind
+    launcher = inputs["bundle"]["sha256"]
+    locations = {"native": native["sha256"], "launcher": launcher}
+    owners[launcher] = "launcher:appimage"
     for root, tree in trees.items():
         locations.update({root + "/" + path: sha for path, sha in tree.items() if sha in owners})
     scan["binaries"] = {
-        path: {"sha256": sha, "type": binary_type, "imports": []} for path, sha in locations.items()
+        path: {"sha256": sha, "type": "ELF", "imports": []} for path, sha in locations.items()
     }
 
     shell = {"name": "practice-exam", "version": "0.1.0"}
@@ -207,9 +119,9 @@ def package(folder: Path, kind: str, name: str, targets: list, rust: bytes, expe
     inventory = {
         "schema": 1,
         "generator": "native-inventory",
-        "format": kind,
+        "format": "appimage",
         "shell": shell,
-        "targets": [{"target": target, "runtime": 1, "buildOnly": 0} for target in targets],
+        "targets": [{"target": "x86_64-unknown-linux-gnu", "runtime": 1, "buildOnly": 0}],
         "runtime": sorted({*owners.values(), crate["id"]}),
         "binaries": owners,
         "crates": {"runtime": [crate], "buildOnly": [], "firstParty": [shell]},
@@ -218,49 +130,43 @@ def package(folder: Path, kind: str, name: str, targets: list, rust: bytes, expe
         "inputs": inputs,
         "differences": scan["differences"],
     }
-    path = folder / f"{kind}-inventory.json"
+    path = folder / "appimage-inventory.json"
     write(path, inventory)
-    write(folder / f"{kind}-verification.json", {**scan, "inventory": record(path)})
+    write(folder / "appimage-verification.json", {**scan, "inventory": record(path)})
 
 
 @pytest.fixture
 def desktop(tmp_path: Path) -> Path:
     root = tmp_path / "desktop"
-    for suffix, targets, formats in (
-        (LINUX, ["x86_64-unknown-linux-gnu"], {"deb": DEB, "appimage": IMAGE}),
-        (MAC, ["aarch64-apple-darwin", "x86_64-apple-darwin"], {"dmg": DMG, "zip": ZIP}),
-        (WINDOWS, ["x86_64-pc-windows-msvc"], {"nsis": NSIS}),
-    ):
-        folder = root / suffix
-        (folder / "evidence").mkdir(parents=True)
-        rust = b"RUST CRATES LINKED INTO THE DESKTOP SHELL\nexample 1\n" + suffix.encode() + b"\n"
-        (folder / NOTICES).write_bytes(b"Third-party software included in app.js.\nweb\n" + rust)
-        catalogue = {"schema_version": 1, "exams": []}
-        expected = {
-            "title": "Practice Exam",
+    folder = root / LINUX
+    (folder / "evidence").mkdir(parents=True)
+    rust = b"RUST CRATES LINKED INTO THE DESKTOP SHELL\nexample 1\n"
+    (folder / NOTICES).write_bytes(b"Third-party software included in app.js.\nweb\n" + rust)
+    catalogue = {"schema_version": 1, "exams": []}
+    expected = {
+        "title": "Practice Exam",
+        "catalogue": catalogue,
+        "items": [],
+        "alerts": 1,
+        "lines": ["No exams installed"],
+    }
+    write(folder / "evidence/expected-page.json", expected)
+    package(folder, rust, expected)
+    write(
+        folder / "verification.json",
+        {
+            "commit": COMMIT,
+            "targets": ["x86_64-unknown-linux-gnu"],
+            "formats": ["appimage"],
+            "verified": ["appimage-verification.json"],
             "catalogue": catalogue,
-            "items": [],
-            "alerts": 1,
-            "lines": ["No exams installed"],
-        }
-        write(folder / "evidence/expected-page.json", expected)
-        for kind, name in formats.items():
-            package(folder, kind, name, targets, rust, expected)
-        write(
-            folder / "verification.json",
-            {
-                "commit": COMMIT,
-                "targets": targets,
-                "formats": list(formats),
-                "verified": [f"{kind}-verification.json" for kind in formats],
-                "catalogue": catalogue,
-                "embeddedAssets": {
-                    "app.js": digest(rust),
-                    "exams/catalog.js": digest(b"catalogue"),
-                },
+            "embeddedAssets": {
+                "app.js": digest(rust),
+                "exams/catalog.js": digest(b"catalogue"),
             },
-        )
-        checksums(folder)
+        },
+    )
+    checksums(folder)
     return root
 
 
@@ -273,12 +179,13 @@ def test_complete_read_only_desktop(desktop: Path):
 
     before = snapshot()
     expected = sorted(p for p in before if p.is_file())
-    assert len(expected) == 59
+    assert len(expected) == 12
     assert desktop_files(desktop, COMMIT) == expected
     assert snapshot() == before
 
 
-def test_populated_catalogue_and_zoom_evidence(desktop: Path):
+def test_populated_catalogue_and_launch_evidence(desktop: Path):
+    folder = desktop / LINUX
     exam = {
         "id": "exam-2",
         "order": 0,
@@ -289,29 +196,32 @@ def test_populated_catalogue_and_zoom_evidence(desktop: Path):
         "answers": "exams/exam-2.answers.js",
     }
     catalogue = {"schema_version": 1, "exams": [exam]}
-    for folder in desktop.iterdir():
-        path = folder / "verification.json"
-        data = json.loads(path.read_bytes())
-        data["catalogue"] = catalogue
-        for asset in (exam["questions"], exam["answers"], "exams/exam-2/figures/test.svg"):
-            data["embeddedAssets"][asset] = digest(asset.encode())
-        write(path, data)
-        for page in (folder / "evidence").glob("*-page.json"):
-            write(
-                page,
-                {
-                    **json.loads(page.read_bytes()),
-                    "catalogue": catalogue,
-                    "items": ["exam-2"],
-                    "alerts": 0,
-                    "lines": ["Choose"],
-                },
-            )
-        if folder.name == MAC:
-            (folder / "evidence/dmg-launch-zoom-1.png").write_bytes(PNG)
-            (folder / "evidence/dmg-launch-zoom-1.txt").write_bytes(b"Choose")
-        checksums(folder)
-    assert desktop / MAC / "evidence/dmg-launch-zoom-1.png" in desktop_files(desktop, COMMIT)
+    path = folder / "verification.json"
+    data = json.loads(path.read_bytes())
+    data["catalogue"] = catalogue
+    for asset in (exam["questions"], exam["answers"], "exams/exam-2/figures/test.svg"):
+        data["embeddedAssets"][asset] = digest(asset.encode())
+    write(path, data)
+    evidence = folder / "evidence"
+    for page in (evidence / "expected-page.json", evidence / "appimage-page.json"):
+        write(
+            page,
+            {
+                **json.loads(page.read_bytes()),
+                "catalogue": catalogue,
+                "items": ["exam-2"],
+                "alerts": 0,
+                "lines": ["Choose"],
+            },
+        )
+    checksums(folder)
+    assert evidence / "appimage-page.json" in desktop_files(desktop, COMMIT)
+
+
+def test_rejects_other_artifact_directory(desktop: Path):
+    (desktop / f"desktop-{COMMIT}-Windows-x86_64").mkdir()
+    with pytest.raises(ValueError, match="unexpected"):
+        desktop_files(desktop, COMMIT)
 
 
 @pytest.mark.parametrize("commit", ["a" * 40, COMMIT[:7], "../" + COMMIT, "", COMMIT + "\n"])
@@ -323,16 +233,8 @@ def test_wrong_commit(desktop: Path, commit: str):
 @pytest.mark.parametrize(
     "path",
     [
-        f"{LINUX}/{DEB}",
         f"{LINUX}/{IMAGE}",
-        f"{MAC}/{ZIP}",
-        f"{MAC}/{DMG}",
-        f"{WINDOWS}/{NSIS}",
-        f"{MAC}/verification.json",
-        f"{WINDOWS}/nsis-inventory.json",
         f"{LINUX}/{NOTICES}",
-        f"{MAC}/zip-verification.json",
-        f"{WINDOWS}/evidence/nsis-driver.log",
         f"{LINUX}/SHA256SUMS",
     ],
 )
@@ -349,11 +251,8 @@ def test_missing_file(desktop: Path, path: str):
     "path",
     [
         "extra.txt",
-        f"{MAC}/Other.app.zip",
         f"{LINUX}/evidence/.hidden",
-        f"{WINDOWS}/evidence/nsis-components-unverified.json",
         f"{LINUX}/evidence/deb-unverified.json",
-        f"{MAC}/evidence/zip-launch-zoom-2.png",
         f"{LINUX}/practice-exam_0.1.0_amd64.deb",
     ],
 )
@@ -366,12 +265,12 @@ def test_even_checksummed_extras_fail(desktop: Path, path: str):
 
 
 def test_diagnostic_directory_cannot_replace_artifact(desktop: Path):
-    (desktop / WINDOWS).rename(desktop / WINDOWS.replace("desktop-", "desktop-diagnostics-"))
+    (desktop / LINUX).rename(desktop / LINUX.replace("desktop-", "desktop-diagnostics-"))
     with pytest.raises(ValueError):
         desktop_files(desktop, COMMIT)
 
 
-@pytest.mark.parametrize("relative", ["", LINUX, f"{MAC}/evidence", f"{WINDOWS}/{NSIS}"])
+@pytest.mark.parametrize("relative", ["", LINUX, f"{LINUX}/evidence", f"{LINUX}/{IMAGE}"])
 def test_links_to_valid_input_rejected(desktop: Path, relative: str):
     path = desktop / relative
     external = path.rename(desktop.parent / "other")
@@ -382,7 +281,7 @@ def test_links_to_valid_input_rejected(desktop: Path, relative: str):
 
 @pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="needs a FIFO")
 def test_reject_special_file_before_read(desktop: Path):
-    path = desktop / LINUX / "evidence/deb-driver.log"
+    path = desktop / LINUX / "evidence/appimage-driver.log"
     path.unlink()
     os.mkfifo(path)
     with pytest.raises(ValueError, match="regular file"):
@@ -401,29 +300,33 @@ def test_checksum_is_complete_and_exact(desktop: Path, bad: str):
     elif bad == "omission":
         sums.write_bytes(data.split(b"\n", 1)[1])
     else:
-        (folder / "evidence/deb-driver.log").write_bytes(b"tampered")
+        (folder / "evidence/appimage-driver.log").write_bytes(b"tampered")
     with pytest.raises(ValueError, match="SHA256SUMS"):
         desktop_files(desktop, COMMIT)
 
 
-@pytest.mark.parametrize("name", [DEB, NOTICES, "deb-inventory.json", "deb-verification.json"])
+@pytest.mark.parametrize(
+    "name", [IMAGE, NOTICES, "appimage-inventory.json", "appimage-verification.json"]
+)
 def test_rehashed_tampering(desktop: Path, name: str):
     folder = desktop / LINUX
     path = folder / name
-    if name == "deb-verification.json":
+    if name == "appimage-verification.json":
         scan = json.loads(path.read_bytes())
-        scan["bundle"]["name"] = "other.deb"
+        scan["bundle"]["name"] = "other.AppImage"
         write(path, scan)
     else:
-        path.write_bytes(path.read_bytes() + (b"!" if name == DEB else b" "))
+        path.write_bytes(path.read_bytes() + (b"!" if name == IMAGE else b" "))
+    if name == IMAGE:
+        write(folder / "evidence/appimage-provenance.json", {"output": record(path)["sha256"]})
     checksums(folder)
     with pytest.raises(ValueError, match="inputs"):
         desktop_files(desktop, COMMIT)
 
 
 def test_reject_inspection_renamed_as_verification(desktop: Path):
-    folder = desktop / WINDOWS
-    path = folder / "nsis-verification.json"
+    folder = desktop / LINUX
+    path = folder / "appimage-verification.json"
     inspection = json.loads(path.read_bytes())
     del inspection["inventory"], inspection["differences"]
     inspection["payload"] = inspection["files"]
@@ -435,7 +338,7 @@ def test_reject_inspection_renamed_as_verification(desktop: Path):
 
 @pytest.mark.parametrize("broken", [b'{"commit":"a","commit":"b"}', b"NaN", b"{", b"[]", b"\xff"])
 def test_strict_json(desktop: Path, broken: bytes):
-    folder = desktop / MAC
+    folder = desktop / LINUX
     (folder / "verification.json").write_bytes(broken)
     checksums(folder)
     with pytest.raises(ValueError):
@@ -445,41 +348,34 @@ def test_strict_json(desktop: Path, broken: bytes):
 @pytest.mark.parametrize(
     ("os_name", "name", "keys", "replacement"),
     [
-        (MAC, "verification", "verified", ["dmg-verification.json"] * 2),
-        (MAC, "verification", "targets", ["aarch64-apple-darwin"]),
-        (LINUX, "verification", "formats", ["deb"]),
+        (LINUX, "verification", "formats", ["appimage", "deb"]),
+        (LINUX, "verification", "targets", ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]),
+        (LINUX, "verification", "verified", ["appimage-verification.json"] * 2),
+        (LINUX, "verification", "catalogue/exams", [{"id": "fx-mini"}]),
+        (LINUX, "evidence/appimage-page", "origin", "https://tauri.localhost"),
+        (LINUX, "appimage-verification", "binaries/launcher/sha256", "b" * 64),
         (LINUX, "verification", "commit", "a" * 40),
-        (LINUX, "verification", "embeddedAssets/exams~1catalog.js", "a" * 64),
-        (WINDOWS, "verification", "catalogue/exams", [{"id": "fx-mini"}]),
-        (WINDOWS, "nsis-verification", "nsis/name", "missing.nsi"),
-        (WINDOWS, "nsis-verification", "binaries/launcher/sha256", "b" * 64),
-        (WINDOWS, "nsis-verification", "differences", []),
-        (WINDOWS, "nsis-verification", "kind", "deb"),
-        (WINDOWS, "nsis-verification", "status", "unverified"),
-        (LINUX, "deb-verification", "control", {}),
-        (LINUX, "deb-verification", "binaries/native/type", "PE"),
-        (LINUX, "deb-verification", "binaries/native/imports", ["libpython3.so"]),
-        (LINUX, "deb-verification", "installed/extra", "a" * 64),
-        (LINUX, "deb-verification", "binaries/payload~1usr~1bin~1practice-exam/sha256", "a" * 64),
-        (LINUX, "deb-inventory", "osProvided", [{"name": "python3", "formats": ["deb"]}]),
-        (LINUX, "deb-verification", "native/sha256", "a" * 64),
-        (LINUX, "deb-inventory", "generator", "native-inventory-rust-notices"),
-        (LINUX, "deb-inventory", "inputs/cargoLock", "a" * 64),
-        (LINUX, "deb-inventory", "inputs/policy", None),
-        (LINUX, "deb-inventory", "inputs/notices", "a" * 64),
-        (LINUX, "deb-inventory", "components/0/approval", None),
-        (LINUX, "deb-inventory", "crates/runtime/0/approval", "pending"),
-        (LINUX, "deb-inventory", "crates/runtime/0/notice", []),
-        (LINUX, "deb-inventory", "binaries", {}),
-        (LINUX, "deb-inventory", "runtime", ["cargo:practice-exam@0.1.0"]),
-        (MAC, "dmg-inventory", "targets", []),
-        (MAC, "zip-inventory", "inputs/bundle/name", "other.zip"),
-        (WINDOWS, "nsis-inventory", "inputs/uninstaller/sha256", "c" * 64),
-        (WINDOWS, "evidence/nsis-session", "errors", ["launch failed"]),
-        (WINDOWS, "evidence/nsis-session", "phases", [{"name": "teardown"}]),
-        (LINUX, "deb-verification", "differences", {}),
-        (MAC, "zip-verification", "binaries/native/imports", None),
-        (WINDOWS, "evidence/nsis-page", "origin", "tauri://localhost"),
+        (LINUX, "appimage-verification", "control", {}),
+        (LINUX, "appimage-verification", "binaries/native/type", "PE"),
+        (LINUX, "appimage-verification", "binaries/native/imports", ["libpython3.so"]),
+        (LINUX, "appimage-verification", "installed/extra", "a" * 64),
+        (
+            LINUX,
+            "appimage-verification",
+            "binaries/payload~1usr~1bin~1practice-exam/sha256",
+            "a" * 64,
+        ),
+        (LINUX, "appimage-inventory", "osProvided", [{"name": "python3", "formats": ["deb"]}]),
+        (LINUX, "appimage-verification", "native/sha256", "a" * 64),
+        (LINUX, "appimage-inventory", "generator", "native-inventory-rust-notices"),
+        (LINUX, "appimage-inventory", "inputs/policy", None),
+        (LINUX, "appimage-inventory", "inputs/notices", "a" * 64),
+        (LINUX, "appimage-inventory", "components/0/approval", None),
+        (LINUX, "appimage-inventory", "crates/runtime/0/approval", "pending"),
+        (LINUX, "appimage-inventory", "crates/runtime/0/notice", []),
+        (LINUX, "appimage-inventory", "binaries", {}),
+        (LINUX, "appimage-inventory", "runtime", ["cargo:practice-exam@0.1.0"]),
+        (LINUX, "appimage-verification", "differences", {}),
         (LINUX, "evidence/appimage-provenance", "output", "0" * 64),
     ],
 )
@@ -501,45 +397,20 @@ def test_inconsistent_records(desktop: Path, os_name: str, name: str, keys: str,
         desktop_files(desktop, COMMIT)
 
 
-@pytest.mark.parametrize(
-    ("os_name", "kind", "file"),
-    [
-        (LINUX, "deb", DEB),
-        (LINUX, "appimage", IMAGE),
-        (MAC, "dmg", DMG),
-        (MAC, "zip", ZIP),
-        (WINDOWS, "nsis", NSIS),
-    ],
-)
-def test_package_signature(desktop: Path, os_name: str, kind: str, file: str):
-    folder = desktop / os_name
-    (folder / file).write_bytes(b"these bytes are not an installer")
-    if kind == "appimage":
-        write(
-            folder / "evidence/appimage-provenance.json",
-            {"output": record(folder / file)["sha256"]},
-        )
+def test_package_signature(desktop: Path):
+    folder = desktop / LINUX
+    path = folder / IMAGE
+    path.write_bytes(b"these bytes are not an AppImage")
+    write(folder / "evidence/appimage-provenance.json", {"output": record(path)["sha256"]})
     checksums(folder)
     with pytest.raises(ValueError, match="signature"):
-        desktop_files(desktop, COMMIT)
-
-
-def test_zip_must_contain_the_dmg_app(desktop: Path):
-    folder = desktop / MAC
-    path = folder / "zip-verification.json"
-    scan = json.loads(path.read_bytes())
-    scan["files"]["Practice Exam.app/Contents/Info.plist"] = digest(b"different plist")
-    scan["installed"]["Contents/Info.plist"] = digest(b"different plist")
-    write(path, scan)
-    checksums(folder)
-    with pytest.raises(ValueError, match="DMG and archived app differ"):
         desktop_files(desktop, COMMIT)
 
 
 @pytest.mark.parametrize("extra", ["../outside", "other.pyc", "pkg/libpython.so", "unexpected.dll"])
 def test_unaccounted_payload_even_if_installed(desktop: Path, extra: str):
     folder = desktop / LINUX
-    path = folder / "deb-verification.json"
+    path = folder / "appimage-verification.json"
     scan = json.loads(path.read_bytes())
     scan["files"][extra] = scan["installed"][extra] = digest(b"extra")
     write(path, scan)
@@ -549,7 +420,7 @@ def test_unaccounted_payload_even_if_installed(desktop: Path, extra: str):
 
 
 def test_combined_notice_checked_independently_of_rust_suffix(desktop: Path):
-    folder = desktop / WINDOWS
+    folder = desktop / LINUX
     path = folder / NOTICES
     path.write_bytes(path.read_bytes().replace(b"web", b"different web text"))
     checksums(folder)

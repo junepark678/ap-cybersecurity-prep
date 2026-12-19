@@ -2,14 +2,13 @@
 
 [ADR 0002 section 8](../../../docs/decisions/0002-tauri-desktop-shell.md#8-build-and-ci)
 permits unmodified LGPL system libraries in the AppImage with their copyright
-files. The deb passes the inventory described here. **The AppImage remains
-blocked.** The allowlist decisions in [policy.json](policy.json) use the
+files. **AppImage distribution remains blocked pending review.** The allowlist decisions in [policy.json](policy.json) use the
 project's MIT tier. No legal sign-off is recorded.
 
 ## How the checks work
 
 The [Linux-only Tauri overlay](../../src-tauri/tauri.linux.conf.json) places the
-format's notice at `usr/share/doc/practice-exam/copyright`. This is additional
+AppImage notice at `usr/share/doc/practice-exam/copyright`. This is additional
 to the web and Rust notices checked by desktop CI. The AppImage also gets
 `SOURCES.json` and [COMMON-LICENSES.txt](appimage-common-licenses.txt) in
 the same directory. Both indexes must match the checked-in bytes. The
@@ -23,12 +22,12 @@ no symlinks and leaves absolute references in package notices unchanged.
 The mappings locate texts without selecting a version for any component.
 
 The [bundle inventory](../native-inventory-bundle.mjs) reads the Linux policy
-alongside the default policy only for deb and AppImage. A custom policy in a
+alongside the default AppImage policy. A custom policy in a
 different directory supplies its own components. Each Linux component names
 exact paths and SHA-256 values. Both the extraction and the clean installation
 must have every matching file and the pinned notice. The main policy still
 controls licence eligibility. Unknown binaries, unmatched copyright files,
-unreviewed deb dependencies and unexplained tree differences remain errors.
+and unexplained tree differences remain errors.
 
 [appimage-review.json](appimage-review.json) is the packaged source index and
 pending review record. An exact match groups repeated findings under a failing
@@ -37,30 +36,6 @@ Changing the status to `approved` is invalid. The launcher also fails the
 independent requirement for a reviewed installer runtime. The scanner still
 opens each package separately. A failed inventory produces diagnostic evidence
 only, never an uploadable installer.
-
-## deb
-
-The amd64 control file names `libwebkit2gtk-4.1-0` and `libgtk-3-0` in
-`Depends`. They stay outside the runtime inventory. The sole extra ELF is
-`usr/lib/Practice Exam/gstreamer-1.0/libgsttauriasset.so`. The CLI 2.13.1
-lockfile pins [tauri-bundler 2.11.1](https://static.crates.io/crates/tauri-bundler/tauri-bundler-2.11.1.crate)
-at SHA-256 `baa88c347158626827516c91a6435d02f8d0fed820c5a2d8b9020dd7ee12722d`.
-Its [plugin directory](https://github.com/tauri-apps/tauri/tree/e8a798648533627cda58889c09ec970a47e56dc8/crates/tauri-bundler/src/bundle/linux/gst-plugin)
-identifies the [upstream release](https://github.com/tauri-apps/tauri-gstreamer-plugin/releases/tag/gst-plugin-tauri-v0.0.2).
-The x86_64 asset, embedded plugin and deb payload matched byte for byte.
-
-The [tagged manifest](https://github.com/tauri-apps/tauri-gstreamer-plugin/blob/17eb91d8402ed0286ed0be6a086acad8e10e6c15/Cargo.toml)
-offers MIT or Apache-2.0. [The packaged notice](gst-plugin-tauri.txt) includes
-the MIT text, source commit and the notices and source archive checksums of
-32 Linux runtime dependencies. The upstream lockfile (SHA-256
-`550165167cf55d722d8aaac7aa56a9c3ea666ff987dc1f54c2b610d6801c32fe`)
-still says 0.0.1 for the root package. In a disposable source copy only that
-root version was aligned with the 0.0.2 manifest. Running
-`cargo metadata --locked --format-version 1 --filter-platform x86_64-unknown-linux-gnu`
-and the repository's `classify` and `evaluateCrate` on this graph found 32
-MIT options with texts and 29 build-only dependencies. These are the tag's
-dependency pins. The prebuilt release has no independent build attestation.
-The application lockfile was untouched.
 
 ## AppImage decisions still needed
 
@@ -142,9 +117,8 @@ For a fresh review, compare the runtime's extraction with an independent
    must fail, including when both trees have the same mutation.
 
 The local rootless Ubuntu 22.04.5 run used WebKitGTK 2.50.4 and the workflow's
-package list on `cf0dc54` plus this change. Both installers launched with
-the empty catalogue and matching notices. The deb passed inventory, independent
-scanning and report hash verification. AppImage inspection stayed unverified.
+package list on `cf0dc54` plus this change. The AppImage launched with the empty catalogue and matching notices.
+Its inventory stayed unverified.
 The hosted runner may have additional packages or different versions.
 Reconcile all differences before extending the policy.
 

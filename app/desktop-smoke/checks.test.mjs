@@ -161,17 +161,6 @@ test('Linux drops the sentinel and all four blob cases, including the actual pag
   assert.equal(ctx.fake.dropLog, null);
 });
 
-test('Windows leaves external drops and the isolated Home roundtrip manual', async () => {
-  const ctx = makeFake();
-  ctx.platform = 'win32';
-  const manual = [...DROPS, ROUNDTRIP];
-  const results = await selected(ctx, manual);
-  assert.deepEqual(results.filter((result) => result.status === 'gap').map((result) => result.id), manual);
-  assert.deepEqual(ctx.fake.droppedUrls, []);
-  assert.equal(ctx.fake.downloads.size, 0);
-  assert.equal(ctx.fake.storage.size, 0);
-  assert.equal(ctx.fake.launch, 1);
-});
 
 test('the Home roundtrip runs alone, through a fresh launch with the original removed', async () => {
   const ctx = makeFake();

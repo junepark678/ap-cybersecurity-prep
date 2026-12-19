@@ -103,7 +103,6 @@ jobs:
         run: node --test desktop-smoke/*.test.mjs
       - &linux
         name: Install WebKitGTK, WebDriver and packaging tools
-        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -121,14 +120,12 @@ jobs:
           export PATH="$(llvm-config --bindir):$PATH"
           node --test scripts/check-*.test.mjs scripts/native-inventory*.test.mjs
           pnpm desktop:check-locks
-      - &dev
-        run: pnpm desktop:dev-build
+      - run: pnpm desktop:dev-build
       - name: Test shell hooks and scan the development executable
         run: |
           cargo test --locked --release --manifest-path src-tauri/Cargo.toml
           node scripts/check-no-python.mjs --native src-tauri/target/release/practice-exam
       - &driver-cache
-        if: runner.os != 'macOS'
         id: driver
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -136,10 +133,9 @@ jobs:
           key: tauri-driver-${{ runner.os }}-${{ runner.arch }}-${{ env.TAURI_DRIVER_VERSION }}
       - &driver-install
         name: Install the test driver
-        if: runner.os != 'macOS' && steps.driver.outputs.cache-hit != 'true'
+        if: steps.driver.outputs.cache-hit != 'true'
         run: cargo install --locked --root "$RUNNER_TEMP/desktop-driver" --version "=$TAURI_DRIVER_VERSION" tauri-driver
       - &driver-path
-        if: runner.os != 'macOS'
         run: echo "$RUNNER_TEMP/desktop-driver/bin" >> "$GITHUB_PATH"
       - name: Smoke the development build with WebKitGTK
         run: |
@@ -148,45 +144,13 @@ jobs:
             node desktop-smoke/smoke.mjs --report "$RUNNER_TEMP/smoke/report.json" \
             --artifacts-dir "$RUNNER_TEMP/smoke" 2>&1 | tee "$RUNNER_TEMP/smoke/smoke.log"
           node scripts/desktop-ci/check-smoke.mjs "$RUNNER_TEMP/smoke/report.json"
-      - &smoke-evidence
-        if: always()
+      - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: desktop-smoke-${{ github.sha }}-${{ runner.os }}-${{ runner.arch }}
           path: ${{ runner.temp }}/smoke/
           if-no-files-found: error
           retention-days: 14
-
-  desktop-smoke-windows:
-    if: github.event_name == 'push'
-    runs-on: windows-latest
-    # Remove after ten consecutive successful Windows smoke runs on main (ADR 0002 §7).
-    continue-on-error: true
-    timeout-minutes: 50
-    steps:
-      - *checkout
-      - *pnpm
-      - *node
-      - *pins
-      - *store
-      - *rust
-      - *install
-      - *dev
-      - *driver-cache
-      - *driver-install
-      - *driver-path
-      - &edge
-        name: Match msedgedriver to the installed Evergreen WebView2
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: ./scripts/desktop-ci/edge-driver.ps1
-      - name: Smoke the development build with WebView2 on a fresh runner
-        run: |
-          mkdir -p "$RUNNER_TEMP/smoke"
-          node desktop-smoke/smoke.mjs --shared-profile --app src-tauri/target/release/practice-exam.exe \
-            --report "$RUNNER_TEMP/smoke/report.json" --artifacts-dir "$RUNNER_TEMP/smoke" \
-            2>&1 | tee "$RUNNER_TEMP/smoke/smoke.log"
-      - *smoke-evidence
 
   release-inputs:
     needs: changes
@@ -233,10 +197,6 @@ jobs:
         include:
           - os: ubuntu-22.04
             arch: x86_64
-          - os: macos-latest
-            arch: universal
-          - os: windows-latest
-            arch: x86_64
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -248,7 +208,6 @@ jobs:
       - *rust
       - *linux
       - name: Install the Jammy libatomic and copyright owner used by the AppImage
-        if: runner.os == 'Linux'
         run: |
           # The runner may retain an older GCC build that has left the signed indexes.
           sudo apt-get install -y --no-install-recommends --no-remove \
@@ -263,9 +222,6 @@ jobs:
           name: ${{ needs.release-inputs.outputs.artifact }}
           path: build
       - *tests
-      - name: Type-check the macOS launch probe
-        if: runner.os == 'macOS'
-        run: xcrun swiftc -typecheck scripts/desktop-ci/mac-launch.swift
       - name: Cache Tauri bundler downloads
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -280,46 +236,23 @@ jobs:
         run: |
           # linuxdeploy copies this entire loader directory, including the
           # hosted runner's static development archive. Keep the runtime .so.
-          if [[ "$RUNNER_OS" == Linux ]]; then
-            archive=/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/io-wmf.a
-            if [[ -f "$archive" ]]; then
-              saved=$(mktemp -d)
-              sudo mv -- "$archive" "$saved/io-wmf.a"
-              trap 'sudo mv -- "$saved/io-wmf.a" "$archive"' EXIT
-            fi
+          archive=/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/io-wmf.a
+          if [[ -f "$archive" ]]; then
+            saved=$(mktemp -d)
+            sudo mv -- "$archive" "$saved/io-wmf.a"
+            trap 'sudo mv -- "$saved/io-wmf.a" "$archive"' EXIT
           fi
           pnpm desktop:build
       - name: Record downloaded tool hashes including the continuous AppImage tooling
-        if: ${{ !cancelled() && runner.os == 'Linux' && steps.package.outcome != 'skipped' }}
+        if: ${{ !cancelled() && steps.package.outcome != 'skipped' }}
         run: node scripts/desktop-ci/bundles.mjs tools
       # These tools are for installed-app testing only. They never enter the build.
       - *driver-cache
       - *driver-install
       - *driver-path
-      - *edge
-      - name: Locate the PE inspector and NSIS extractor
-        if: runner.os == 'Windows'
-        shell: pwsh
+      - name: Check contents, inventory and release launch
         run: |
-          foreach ($tool in 'LLVM\bin\llvm-readobj.exe', '7-Zip\7z.exe') {
-            $file = Get-Item (Join-Path $env:ProgramFiles $tool) -ErrorAction Stop
-            $file.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-          }
-      - name: Check contents, inventory, installed trees and actual release launches
-        run: |
-          if [[ "$RUNNER_OS" == Linux ]]; then
-            xvfb-run -a -s '-screen 0 1920x1080x24' dbus-run-session -- node scripts/desktop-ci/bundles.mjs verify
-          else
-            node scripts/desktop-ci/bundles.mjs verify
-          fi
-      - name: Retain Windows component diagnostics outside the package upload
-        if: failure() && runner.os == 'Windows'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: desktop-nsis-diagnostics-${{ github.sha }}-${{ matrix.arch }}
-          path: ${{ runner.temp }}/nsis-components-unverified.json
-          if-no-files-found: warn
-          retention-days: 14
+          xvfb-run -a -s '-screen 0 1920x1080x24' dbus-run-session -- node scripts/desktop-ci/bundles.mjs verify
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:

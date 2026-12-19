@@ -10,16 +10,9 @@ use tauri::Url;
 /// confers no trust.
 pub const EXPORT_FRAGMENT: &str = "attempt-export";
 
-/// The URL the window is created with (`WebviewUrl::App("index.html")`, which
-/// Tauri simplifies to the origin root): `tauri://localhost/` on Linux and
-/// macOS, `https://tauri.localhost/` on Windows with `useHttpsScheme`.
-pub fn entry_url(https: bool) -> Url {
-    let text = match (cfg!(windows), https) {
-        (false, _) => "tauri://localhost/",
-        (true, true) => "https://tauri.localhost/",
-        (true, false) => "http://tauri.localhost/",
-    };
-    Url::parse(text).expect("static entry URL")
+/// Tauri simplifies the embedded index.html URL to the origin root.
+pub fn entry_url() -> Url {
+    Url::parse("tauri://localhost/").expect("the app entry URL is valid")
 }
 
 /// Canonical lowercase 8-4-4-4-12 hexadecimal, the shape of `crypto.randomUUID()`.

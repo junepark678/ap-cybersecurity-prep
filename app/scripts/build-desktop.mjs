@@ -1,4 +1,4 @@
-// Invoke the pinned CLI from the app root on every platform, including Windows.
+// Invoke the pinned CLI from the app root.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -16,7 +16,6 @@ else {
   // No updater needs Tauri's bundle-type patch. AppImage tooling can still
   // rewrite the ELF search path, so scan the executable from each payload.
   args.push('--no-binary-patching');
-  if (process.platform === 'darwin') args.push('--target', 'universal-apple-darwin');
 }
 const result = spawnSync(process.execPath, [cli, ...args, '--', '--locked'], {
   stdio: 'inherit', env: { ...process.env, RUSTUP_TOOLCHAIN: toolchain },

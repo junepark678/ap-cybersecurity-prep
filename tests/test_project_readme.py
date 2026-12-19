@@ -122,7 +122,7 @@ def test_limitations_and_platform_help():
     ):
         assert phrase in limitations
     headings = [h.text for h in parse_guide(README).headings]
-    for topic in ("Gatekeeper", "SmartScreen", "WebView2", "AppImage", "DMA-BUF"):
+    for topic in ("Linux", "AppImage", "DMA-BUF"):
         assert any(topic in heading for heading in headings)
     assert "WEBKIT_DISABLE_DMABUF_RENDERER=1" in text
 

@@ -9,7 +9,7 @@ import { crc32, inflateRawSync } from 'node:zlib';
 import { checkDependency, checkName, checkText, decodeText } from './check-no-python-files.mjs';
 
 const MiB = 1024 * 1024;
-const installer = /\.(?:appimage|deb|dmg|exe|nsis|app\.zip)$/i;
+const installer = /^desktop\/[^/]+\/[^/]+\.appimage$/i;
 
 function requireScan(ok, message) {
   if (!ok) throw new Error(message);

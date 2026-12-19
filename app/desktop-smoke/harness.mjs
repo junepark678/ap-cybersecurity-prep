@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 import { checkpoint, EXPORT_NAME } from './checks.mjs';
-import { findWindowsApp, killLeftovers, launchSecond, startDriver } from './driver.mjs';
-import { appFoldersIn, assertIsolated, createProfile, createSharedProfile, realDataRoot, DEV_IDENTIFIER, RELEASE_IDENTIFIER } from './profile.mjs';
+import { killLeftovers, launchSecond, startDriver } from './driver.mjs';
+import { appFoldersIn, assertIsolated, createProfile, realDataRoot, DEV_IDENTIFIER, RELEASE_IDENTIFIER } from './profile.mjs';
 import { externalSockets, listeningSockets, processesWithToken } from './procfs.mjs';
 import * as probes from './probes.mjs';
 import { startSentinel } from './sentinel.mjs';
@@ -34,8 +34,7 @@ const KEY_NAMES = {
 
 export async function which(tool) {
   try {
-    const { stdout } =
-      process.platform === 'win32' ? await run('where', [tool]) : await run('sh', ['-c', `command -v ${tool}`]);
+    const { stdout } = await run('sh', ['-c', 'command -v "$1"', 'sh', tool]);
     return stdout.split(/\r?\n/)[0].trim() || null;
   } catch {
     return null;
@@ -74,7 +73,7 @@ function makePage(getClient) {
   return page;
 }
 
-/** A shared Downloads folder can change independently of the smoke, even after verification. */
+/** Confirm that the expected export remains the same file. */
 export function trackDownloads(dir) {
   const smokeId = randomUUID();
   const existing = new Set(readdirSync(dir));
@@ -103,8 +102,6 @@ export function trackDownloads(dir) {
       owned.set(name, { identity, text });
       return true;
     },
-    // Shared paths can be replaced even after an identity check. Never unlink them.
-    verifiedNames: () => [...owned.keys()],
   };
 }
 
@@ -122,27 +119,24 @@ export function trackDownloads(dir) {
 export async function createHarness(config) {
   const platform = process.platform;
   const identifier = config.identifier ?? DEV_IDENTIFIER;
-  const linux = platform === 'linux';
-  const profile = linux
-    ? createProfile({ identifier, token: config.token, platform })
-    : createSharedProfile({ identifier, token: config.token, acknowledged: Boolean(config.sharedProfile), resetDevData: Boolean(config.resetDevProfile) });
+  const profile = createProfile({ identifier, token: config.token, platform });
   assertIsolated(profile);
-  const realBefore = linux ? appFoldersIn(realDataRoot()) : [];
+  const realBefore = appFoldersIn(realDataRoot());
   const downloads = trackDownloads(profile.downloads);
-  const inbox = linux ? join(profile.root, 'inbox') : profile.inbox;
+  const inbox = join(profile.root, 'inbox');
   mkdirSync(inbox, { recursive: true });
   const appReal = realpathSync(config.appPath);
 
   const sentinel = await startSentinel();
-  const xdotool = platform === 'linux' && process.env.DISPLAY ? await which('xdotool') : null;
-  const state = { driver: null, client: null, launches: 0, windowsAppPid: null };
+  const xdotool = process.env.DISPLAY ? await which('xdotool') : null;
+  const state = { driver: null, client: null, launches: 0 };
 
   const ctx = {
     platform,
     options: {
       title: 'Practice Exam',
-      expectedOrigin: platform === 'win32' ? 'https://tauri.localhost' : 'tauri://localhost',
-      entryUrl: platform === 'win32' ? 'https://tauri.localhost/' : 'tauri://localhost/',
+      expectedOrigin: 'tauri://localhost',
+      entryUrl: 'tauri://localhost/',
       killLossMs: config.killLossMs ?? 1500,
     },
     sleep,
@@ -180,25 +174,14 @@ export async function createHarness(config) {
     });
     state.client = state.driver.client;
     await state.client.newSession({ browserName: 'wry', 'tauri:options': { application: config.appPath } }, { timeoutMs: 90_000 });
-    if (!linux) state.windowsAppPid = await findWindowsApp(state.driver, appReal);
     await state.client.setTimeouts({ script: 120_000, pageLoad: 60_000, implicit: 0 });
     await prepare();
   }
 
-  // Windows teardown targets only the spawned driver tree. The observed app PID is
-  // for waiting and reporting only, never a reason to kill an orphan or a reused PID.
   function appIsRunning() {
-    if (linux) return processesWithToken(config.token).some((entry) => entry.exe === appReal);
-    if (!state.windowsAppPid) return false;
-    try {
-      process.kill(state.windowsAppPid, 0);
-      return true;
-    } catch (error) {
-      if (error.code !== 'ESRCH') return true;
-      state.windowsAppPid = null;
-      return false;
-    }
+    return processesWithToken(config.token).some((entry) => entry.exe === appReal);
   }
+
   async function waitForNoApp(timeoutMs = 8000) {
     const end = Date.now() + timeoutMs;
     while (Date.now() < end) {
@@ -239,7 +222,7 @@ export async function createHarness(config) {
     screenshot: () => state.client.screenshot(),
   };
 
-  const appProcesses = () => (linux ? processesWithToken(config.token) : []);
+  const appProcesses = () => processesWithToken(config.token);
   const mainProcesses = () => appProcesses().filter((entry) => entry.exe === appReal);
 
   async function windowIds() {
@@ -255,8 +238,8 @@ export async function createHarness(config) {
 
   ctx.app = {
     mainProcesses,
-    canCheckInstances: () => linux,
-    canKill: () => linux,
+    canCheckInstances: () => true,
+    canKill: () => true,
     canSendOsKeys: () => xdotool !== null,
     async nativeTitle() {
       if (!xdotool) return null;
@@ -284,10 +267,10 @@ export async function createHarness(config) {
       await run(xdotool, ['key', '--clearmodifiers', spec]);
     },
     async externalSockets() {
-      return linux ? externalSockets(appProcesses().map((entry) => entry.pid)) : null;
+      return externalSockets(appProcesses().map((entry) => entry.pid));
     },
     async driverListeners() {
-      return linux ? listeningSockets(appProcesses().map((entry) => entry.pid)) : null;
+      return listeningSockets(appProcesses().map((entry) => entry.pid));
     },
     secondLaunch: () => launchSecond({ appPath: config.appPath, env: profile.env }),
   };
@@ -356,7 +339,6 @@ export async function createHarness(config) {
     },
     /** Files outside Downloads and the webview's own folders: a hostile name must never produce one. */
     async strays() {
-      if (!linux) return [];
       const own = [profile.downloads, join(profile.home, '.local'), join(profile.home, '.cache'), join(profile.home, '.config'), profile.runtime, profile.logs, inbox];
       return walk(profile.root).filter((file) => !own.some((dir) => file.startsWith(`${dir}/`)));
     },
@@ -364,7 +346,6 @@ export async function createHarness(config) {
 
   ctx.profile = {
     async facts() {
-      if (!linux) return null;
       const folder = profile.dataFolder;
       let bytes = 0;
       let fileExists = false;
@@ -410,12 +391,10 @@ export async function createHarness(config) {
       } catch (error) {
         report.closeError = String(error);
       }
-      const exited = await waitForNoApp(5000);
-      if (linux) report.leftovers = await killLeftovers(config.token);
-      else if (!exited) report.leftovers.push({ pid: state.windowsAppPid, exe: appReal });
+      await waitForNoApp(5000);
+      report.leftovers = await killLeftovers(config.token);
       await sentinel.close();
       report.realProfileChanges = appFoldersIn(realDataRoot()).filter((name) => !realBefore.includes(name));
-      if (profile.shared) report.verifiedSharedExports = downloads.verifiedNames();
       if (!keepProfile) {
         profile.cleanup();
         try {

@@ -50,42 +50,16 @@ PDFs, or start in the `pdf/` folder if you already have them.
 
 ## Open Practice Exam offline
 
-This checkout includes the [desktop shell source](app/src-tauri/) and
-[native verification record](docs/app/native-verification.md). No installer
-is cleared for distribution. The static `dist/` folder is for development
-and tests only. The following instructions apply
-when you have a [desktop build](docs/decisions/0002-tauri-desktop-shell.md)
-with exams included. Install from a trusted source before going offline.
+The Practice Exam desktop app is Linux-only and ships as an AppImage.
+Distribution approval is pending. The static web build supports development
+and tests. [Desktop build instructions](app/README.md#desktop-builds) ·
+[Native verification](docs/app/native-verification.md)
 
-### macOS Gatekeeper
+### Open the AppImage
 
-Open the disk image, drag **Practice Exam** to Applications and open it there.
-The planned build is ad-hoc signed and not notarized. Gatekeeper may block
-first launch. If you trust the file and your device policy allows it, look
-for **Open Anyway** in System Settings → Privacy & Security. Intel Macs remain
-untested.
-
-### Windows SmartScreen
-
-Open the `.exe` installer. SmartScreen may warn about an unknown publisher
-because the installer is unsigned. Check the file's origin before continuing.
-If you trust it and your device permits it, select **More info** and then
-**Run anyway**. Open **Practice Exam** from Start after installation.
-
-### Windows WebView2
-
-Windows 11 includes the WebView2 runtime. The installer's bootstrapper
-downloads and installs WebView2 only if it is missing. Only that step needs
-a network connection. The app uses the exam files on your device.
-
-### Linux AppImage and Debian package
-
-In the AppImage file's properties, allow it to run as a program, then open
-it. It includes WebKitGTK, so it runs on hosts without WebKitGTK installed.
-Alternatively, open the `.deb` in your package manager and install
-`libwebkit2gtk-4.1-0` and `libgtk-3-0` with it. Open **Practice Exam** from
-the applications menu. Use a single window, especially on systems without
-a D-Bus session bus, where another instance can start.
+In the AppImage file's properties, allow it to run as a program, then open it.
+It includes WebKitGTK. Run it in a desktop session with D-Bus so the shell
+can enforce a single instance.
 
 ### Linux DMA-BUF workaround
 

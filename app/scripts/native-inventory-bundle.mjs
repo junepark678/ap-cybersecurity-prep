@@ -9,31 +9,10 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { elect } from './native-inventory-licence.mjs';
 import { parsePolicy, sha256 } from './native-inventory-policy.mjs';
-import { readNsis } from './native-inventory-nsis.mjs';
+import { archiveType } from './native-archive.mjs';
+import { binaryType } from './native-binary.mjs';
 
-export function binaryType(bytes) {
-  const magic = bytes.subarray(0, 4).toString('hex');
-  if (magic === '7f454c46') return 'ELF';
-  if (/^(?:feedfac[ef]|c[ef]faedfe|cafebab[ef]|b[ef]bafeca)$/.test(magic)) return 'Mach-O';
-  if (magic.startsWith('4d5a')) return 'PE';
-  return null;
-}
-
-function archiveKind(bytes) {
-  const magic = bytes.subarray(0, 4).toString('hex');
-  if (binaryType(bytes) === 'ELF' && bytes.toString('latin1', 8, 11) === 'AI\x02') return 'appimage';
-  if (bytes.toString('latin1', 0, 21) === '!<arch>\ndebian-binary') return 'deb';
-  if (bytes.length >= 512 && bytes.subarray(-512, -508).toString() === 'koly') return 'dmg';
-  if (binaryType(bytes) === 'PE' && bytes.includes(Buffer.from('\xef\xbe\xad\xdeNullsoftInst', 'latin1'))) return 'nsis';
-  if (magic === '504b0304' || magic === '504b0506') return 'zip';
-  if (magic.startsWith('1f8b')) return 'gzip';
-  if (bytes.toString('latin1', 257, 262) === 'ustar') return 'tar';
-  return null;
-}
 const archiveName = /\.(?:zip|tar|gz|7z|rar|cab|deb|dmg|msi|appimage|xz|bz2|zst|tgz)$/i;
-const UNINSTALLER = 'uninstall.exe';
-const MEMBER_PREFIX = UNINSTALLER + '!/';
-
 export function globToRegExp(glob) {
   let source = '';
   for (let i = 0; i < glob.length; i++) {
@@ -50,7 +29,7 @@ export function globToRegExp(glob) {
 
 // Walks without following links, like an installer would not. Returns
 // name -> { hash, type } for regular files and 'link:<hash of target>' entries.
-export async function walkTree(root, problems, label, uninstallerHash) {
+export async function walkTree(root, problems, label) {
   const files = new Map();
   if (!(await lstat(root)).isDirectory()) throw new Error(label + ': input must be a real directory');
   async function descend(dir, prefix) {
@@ -70,51 +49,25 @@ export async function walkTree(root, problems, label, uninstallerHash) {
         const bytes = await readFile(file);
         const hash = sha256(bytes);
         files.set(name, { hash, type: binaryType(bytes) });
-        checkNested(label + '/' + name, bytes, problems, name === UNINSTALLER && hash === uninstallerHash);
+        checkNested(label + '/' + name, bytes, problems);
       } else {
         problems.push(label + ': ' + name + ' is not a regular file or link');
       }
     }
   }
   await descend(root, '');
-  if (uninstallerHash && files.get(UNINSTALLER)?.hash !== uninstallerHash) {
-    problems.push(label + '/uninstall.exe: missing or different from the NSIS installer');
-  }
   if (!files.size) throw new Error(label + ': empty tree');
   return files;
 }
 
-// Re-extract the installer independently of --payload, then open its generated
-// uninstaller. A third archive level has no exception to checkNested.
-async function inspectNsis(bundle, problems) {
-  if (!bundle || archiveKind(bundle.bytes) !== 'nsis') throw new Error('nsis needs an NSIS installer (--bundle)');
-  let uninstaller;
-  let files;
-  const payload = await readNsis(bundle.bytes, false, async root => {
-    const file = path.join(root, UNINSTALLER);
-    if (!(await lstat(file)).isFile()) throw new Error('expected regular NSIS uninstall.exe');
-    const bytes = await readFile(file);
-    if (archiveKind(bytes) !== 'nsis') throw new Error('uninstall.exe is not an NSIS archive');
-    files = await readNsis(bytes, true, dir => walkTree(dir, problems, 'payload/uninstall.exe!'));
-    uninstaller = {
-      name: UNINSTALLER, sha256: sha256(bytes),
-      files: Object.fromEntries([...files].map(([member, entry]) => [member, entry.hash])),
-    };
-    return walkTree(root, problems, 'bundle', uninstaller.sha256);
-  });
-  return { payload, files, uninstaller };
-}
-
 // A gzip member is opened (documentation is routinely compressed); every other
 // archive needs extracting first because its binaries would otherwise be invisible.
-function checkNested(location, bytes, problems, inspectedUninstaller) {
-  const kind = archiveKind(bytes);
-  // Only the exact copy opened recursively from this installer qualifies.
-  if (kind === 'nsis' && inspectedUninstaller) return;
+function checkNested(location, bytes, problems) {
+  const kind = archiveType(bytes);
   if (kind === 'gzip') {
     try {
       const inner = gunzipSync(bytes, { maxOutputLength: 512 * 1024 * 1024 });
-      if (binaryType(inner) || archiveKind(inner)) problems.push(location + ': compressed binary or archive');
+      if (binaryType(inner) || archiveType(inner)) problems.push(location + ': compressed binary or archive');
     } catch {
       problems.push(location + ': unreadable gzip');
     }
@@ -123,20 +76,6 @@ function checkNested(location, bytes, problems, inspectedUninstaller) {
   } else if (archiveName.test(location)) {
     problems.push(location + ': unreadable or unsupported archive');
   }
-}
-
-export function debDependencies(controlText) {
-  const names = new Set();
-  const unfolded = controlText.replace(/\r?\n[ \t]+/g, ' ');
-  for (const line of unfolded.split(/\r?\n/)) {
-    const match = /^(Depends|Pre-Depends|Recommends|Suggests):\s*(.*)$/i.exec(line);
-    if (!match) continue;
-    for (const alternative of match[2].split(/[,|]/)) {
-      const name = alternative.replace(/\([^)]*\)|\[[^\]]*\]|<[^>]*>/g, '').trim().split(/\s+/)[0].replace(/:[\w-]+$/, '');
-      if (name) names.add(name);
-    }
-  }
-  return names;
 }
 
 const COPYRIGHT_FILE = /(?:^|\/)share\/(?:doc\/[^/]+\/copyright|licenses\/.+)$/;
@@ -160,14 +99,14 @@ function checkPins(pins, files, problems) {
   }
 }
 
-export async function loadLinuxPolicy(policy, format, files, problems) {
+export async function loadLinuxPolicy(policy, files, problems) {
   const record = JSON.parse(await readFile(new URL('policy.json', linuxDir)));
   if (Object.keys(record).sort().join() !== 'components,osProvided') throw new Error('invalid Linux policy keys');
   const components = record.components.map(item => {
     if (!item.source?.startsWith('https://') || item.optional || item.copyright.some(proof => 'root' in proof)) {
       throw new Error(item.id + ': Linux reviews require a source URL, required files and packaged copyright');
     }
-    if (item.formats.includes(format)) checkPins(item.files, files, problems);
+    checkPins(item.files, files, problems);
     return {
       ...item, files: Object.keys(item.files),
       copyright: item.copyright.flatMap(proof => [proof, { ...proof, root: 'installed' }]),
@@ -180,7 +119,7 @@ export async function loadLinuxPolicy(policy, format, files, problems) {
     components: [...policy.components, ...components],
     osProvided: [...policy.osProvided, ...record.osProvided],
   });
-  const pending = format === 'appimage' ? await pendingAppImage(files, problems) : new Map();
+  const pending = await pendingAppImage(files, problems);
   return { policy: checked, pending };
 }
 
@@ -226,24 +165,12 @@ async function evidenceFile(item, trees, policyDir, files) {
 // copyright files beside them. Returns the pieces of the inventory they own.
 export async function inspectBundle({ policy, policyDir, format, shell, native, bundle, trees, problems }) {
   const files = {};
-  const nsis = format === 'nsis' ? await inspectNsis(bundle, problems) : null;
   for (const [name, dir] of Object.entries(trees)) {
-    const hash = name === 'payload' || name === 'installed' ? nsis?.uninstaller.sha256 : undefined;
-    if (dir) files[name] = await walkTree(dir, problems, name, hash);
-  }
-  if (nsis) {
-    const payload = files.payload ?? new Map();
-    for (const name of new Set([...nsis.payload.keys(), ...payload.keys()])) {
-      if (nsis.payload.get(name)?.hash !== payload.get(name)?.hash) {
-        problems.push('payload/' + name + ': differs from the NSIS installer');
-      }
-    }
-    // Members are not standalone files in the installation diff.
-    files.uninstaller = nsis.files;
+    if (dir) files[name] = await walkTree(dir, problems, name);
   }
   let pending = new Map();
-  if (policyDir === import.meta.dirname && ['deb', 'appimage'].includes(format)) {
-    ({ policy, pending } = await loadLinuxPolicy(policy, format, files, problems));
+  if (policyDir === import.meta.dirname) {
+    ({ policy, pending } = await loadLinuxPolicy(policy, files, problems));
   }
   const rootName = 'cargo:' + shell.name + '@' + shell.version;
   const binaries = new Map([[native.hash, rootName]]);
@@ -255,21 +182,16 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
   };
   const forFormat = policy.components.filter(item => item.formats.includes(format));
   const compiled = forFormat.filter(item => item.kind !== 'launcher').map(item => ({
-    // An existing ** glob in the outer tree cannot approve archive members.
-    item, patterns: item.files.map(glob => ({
-      nested: format === 'nsis' && glob.startsWith(MEMBER_PREFIX), pattern: globToRegExp(glob),
-    })), matched: new Set(),
+    item, patterns: item.files.map(globToRegExp), matched: new Set(),
   }));
   const claimed = new Set();
   const used = new Map();
   const nameOf = item => item.kind + ':' + item.name + (item.version ? '@' + item.version : '');
 
   for (const [treeName, tree] of Object.entries(files)) {
-    const nested = treeName === 'uninstaller';
-    for (const [member, entry] of tree) {
-      const name = nested ? MEMBER_PREFIX + member : member;
-      const location = (nested ? 'payload' : treeName) + '/' + name;
-      const owners = compiled.filter(candidate => candidate.patterns.some(rule => rule.nested === nested && rule.pattern.test(name)));
+    for (const [name, entry] of tree) {
+      const location = treeName + '/' + name;
+      const owners = compiled.filter(candidate => candidate.patterns.some(pattern => pattern.test(name)));
       if (owners.length > 1) problems.push(location + ': claimed by more than one component: ' +
         owners.map(owner => owner.item.id).join(', '));
       for (const owner of owners) {
@@ -280,12 +202,7 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
           /^(?:apprun-hooks|usr\/lib\/girepository-1\.0|usr\/share\/glib-2\.0\/schemas)\//.test(name)) {
         problems.push('unreviewed AppImage hook or data file ' + treeName + '/' + name);
       }
-      if (nested && /\.(?:dll|exe)$/i.test(name) && entry.type !== 'PE') problems.push('invalid NSIS binary ' + location);
-      if (!entry.type) {
-        if (nested && !owners.length) problems.push('unreviewed member ' + name);
-        continue;
-      }
-      if (entry.hash === native.hash && !nested && !(nsis && name === UNINSTALLER)) continue;
+      if (!entry.type || entry.hash === native.hash) continue;
       if (owners.length === 1) claim(entry.hash, nameOf(owners[0].item), location);
       else if (!owners.length && pending.get(name) !== entry.hash) problems.push('unreviewed binary ' + location + ' ' + entry.hash);
     }
@@ -353,42 +270,16 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
   }
 
   const provided = policy.osProvided.filter(item => item.formats.includes(format));
-  if (format === 'deb') {
-    if (!trees.control) {
-      problems.push('deb needs the extracted control directory (--control)');
-    } else {
-      const control = await readFile(path.join(trees.control, 'control'), 'utf8').catch(() => null);
-      if (control === null) {
-        problems.push('control directory has no control file');
-      } else {
-        const depends = debDependencies(control);
-        const known = new Set([...provided.map(item => item.package).filter(Boolean), ...components.map(item => item.package)]);
-        for (const name of depends) if (!known.has(name)) problems.push('unreviewed deb dependency ' + name);
-        for (const item of provided) if (item.package && !depends.has(item.package)) {
-          problems.push('os-provided ' + item.name + ' is not a dependency of the package (' + item.package + ')');
-        }
-      }
-    }
-  }
-  return { binaries, components, osProvided: provided.map(item => ({ ...item })), files, uninstaller: nsis?.uninstaller };
+  return { binaries, components, osProvided: provided.map(item => ({ ...item })), files };
 }
 
 // Extracted payload against the installed tree, as an installer leaves them.
 export function installDifferences({ policy, format, files, problems }) {
   if (!files.payload || !files.installed) return [];
   const table = tree => Object.fromEntries([...tree].map(([name, entry]) => [name, entry.hash]));
-  let before = table(files.payload);
+  const before = table(files.payload);
   const after = table(files.installed);
-  if (format === 'zip' || format === 'dmg') {
-    const plists = Object.keys(before).filter(name => /^[^/]+\.app\/Contents\/Info\.plist$/.test(name));
-    if (plists.length !== 1) {
-      problems.push('expected one .app with Info.plist in the payload');
-      return [];
-    }
-    const prefix = plists[0].split('/')[0] + '/';
-    before = Object.fromEntries(Object.entries(before)
-      .filter(([name]) => name.startsWith(prefix)).map(([name, hash]) => [name.slice(prefix.length), hash]));
-  }
+
   const reasons = policy.installDifferences.filter(item => item.formats.includes(format))
     .map(item => ({ pattern: globToRegExp(item.path), reason: item.reason }));
   const differences = [];

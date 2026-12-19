@@ -35,8 +35,6 @@ export const OPTIONS = {
   'kill-loss-ms': { type: 'string' },
   'fail-on-gap': { type: 'boolean' },
   'keep-profile': { type: 'boolean' },
-  'shared-profile': { type: 'boolean' },
-  'reset-dev-profile': { type: 'boolean' },
   list: { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
 };
@@ -55,9 +53,6 @@ export const USAGE = `usage: node desktop-smoke/smoke.mjs [options]
   --kill-loss-ms <n>           most write time a forced kill may lose (default 1500)
   --fail-on-gap                treat a gap as a failure
   --keep-profile               keep the temporary profile folder
-  --shared-profile             Windows only: run against the development identifier's own folders
-                               (known folders cannot be redirected); a throwaway runner is assumed
-  --reset-dev-profile          Windows only: delete an existing development data folder before the run
   --list                       print the check ids and exit
 `;
 
@@ -83,13 +78,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     return 0;
   }
 
-  if (process.platform !== 'linux' && process.platform !== 'win32') {
-    fail(`there is no tauri-driver on ${process.platform}; the macOS launch check lives in the desktop-bundle job`);
-  }
-  const linux = process.platform === 'linux';
-  if (!linux && !values['shared-profile']) {
-    fail('Windows cannot redirect its profile: pass --shared-profile to run against the development identifier\'s own folders on a throwaway runner');
-  }
+  if (process.platform !== 'linux') fail('desktop smoke requires Linux');
 
   const identifier = values.identifier ?? DEV_IDENTIFIER;
   if (identifier !== DEV_IDENTIFIER) fail(`refusing identifier ${identifier}: the smoke runs the development build (${DEV_IDENTIFIER}) only`);
@@ -107,12 +96,12 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
 
   const driverBin = values['tauri-driver'] ?? env.APCY_SMOKE_TAURI_DRIVER ?? (await which('tauri-driver'));
   if (!driverBin) fail('tauri-driver is not on PATH (cargo install tauri-driver --locked --version 2.2.0)');
-  const nativeDriver = values['native-driver'] ?? env.APCY_SMOKE_NATIVE_DRIVER ?? (await which(linux ? 'WebKitWebDriver' : 'msedgedriver'));
+  const nativeDriver = values['native-driver'] ?? env.APCY_SMOKE_NATIVE_DRIVER ?? (await which('WebKitWebDriver'));
   if (!nativeDriver) {
-    fail(linux ? 'WebKitWebDriver is not on PATH (Debian and Ubuntu: apt install webkit2gtk-driver)' : 'msedgedriver is not on PATH (use the version that matches the installed WebView2 runtime)');
+    fail('WebKitWebDriver is not on PATH (Debian and Ubuntu: apt install webkit2gtk-driver)');
   }
-  if (linux && !env.DISPLAY) fail('DISPLAY is not set: run under xvfb-run -a');
-  if (linux && !env.DBUS_SESSION_BUS_ADDRESS) fail('no D-Bus session bus: run under dbus-run-session; the single-instance guard is inert without one');
+  if (!env.DISPLAY) fail('DISPLAY is not set: run under xvfb-run -a');
+  if (!env.DBUS_SESSION_BUS_ADDRESS) fail('no D-Bus session bus: run under dbus-run-session; the single-instance guard is inert without one');
 
   const timeoutMs = Number(values['timeout-ms'] ?? env.APCY_SMOKE_TIMEOUT_MS ?? 420_000);
   const killLossMs = Number(values['kill-loss-ms'] ?? 1500);
@@ -129,8 +118,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     token: randomUUID(),
     identifier,
     killLossMs,
-    sharedProfile: Boolean(values['shared-profile']),
-    resetDevProfile: Boolean(values['reset-dev-profile']),
     logDir: artifacts ? resolve(artifacts) : undefined,
   });
 

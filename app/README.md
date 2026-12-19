@@ -115,7 +115,7 @@ The `app-sweep-<commit>` artifact contains `sweep/form-1.md` through `sweep/form
 - The switch is the attempt's `lineReader` preference (`src/shell/reader.ts`). It starts off for each attempt, is kept through navigation and sections, and survives a reload. The single column draws the mask over the frame's content band through `ExamFrame`'s `contentRef` and `contentOverlay`, under the header, footer and panels. A split question's mask is drawn by `SplitPanes` (its `lineReader` property) over the active pane's scroll region alone, never over the divider or a pane's fixed header. The active pane is the one last pointed at or focused, the stimulus pane until then, and it is kept across the set. The gallery's "Line reader" section shows two stand-alone panes.
 - `src/shell/keys.ts` is the shell's key dispatcher. It listens on the window in the capture phase, ahead of every other key listener, and matches exact modifiers. It does nothing during IME composition, with AltGraph held, behind an `aria-modal` dialog, or from a typing field, and it supports the DEC-64 fallback, Control + comma then a key. A held prefix or chord acts once. A key it handles (a shortcut, the prefix, the key after the prefix) reaches no other listener, so Escape after the prefix only cancels it. The key after the prefix stays consumed, repeats included, until it is released. Focus moving to another element cancels an armed prefix. It never handles zoom keys, nor the keys the response editor owns.
 - The keymap (#87) is generated: `pnpm keymap` (`scripts/keymap.mjs`) reads the shortcut table of `specs/ui/flow-tools-section-2.md` section 8, the clipboard chords of DEC-63, the fallback table of DEC-64 and the chords ADR 0002 section 5 says no app can receive, and writes the committed `src/shell/hooks/keymap.generated.ts`: each action with its owner (shell, editor or host), its Windows-and-Linux and Mac chords by physical key, and its fallback key, plus the rows of More → Shortcuts. `node scripts/keymap.mjs --check` (the first step of `pnpm check`, and `keymap.test.ts`) fails when the specs and the file disagree, and the generator fails on any spec row it cannot place. `src/shell/sitting-keys.ts` binds each shell action to what its control on screen does, available exactly where that control is live (footer actions need an uncovered footer, question tools an uncovered content band, nothing changes a read-only sitting). In a typing field, the timer, region cycling and available navigation commands can run. The annotation sheet disables navigation. AltGraph and dead keys stay with the field. Behind a modal only the dialog's own shortcut runs (F1 closes Shortcuts, the help chord closes Help). F6 and Shift+F6 cycle the frame's `data-region` bands (`src/shell/regions.ts`; the annotation sheet stands in for the footer it covers). After Control + comma, a key naming a response-editor function goes to the focused editor as an `apcy-editor-command` event; the editor lab installs the same dispatcher. `e2e/keys.spec.ts` presses every binding on both platform styles, and each fallback, and checks the guards, the regions and the list.
-- Zoom is the host's page zoom (DEC-02). [docs/app/reading-aids.md](../docs/app/reading-aids.md) records the Linux WebKitGTK zoom steps and range and the measurements still needed on Windows and macOS. `e2e/reader.spec.ts` checks 80%, 125%, 150% and 200% of a 1920×1080 and a 1280×768 window as effective CSS viewports at the matching device scale, in both browsers. Below the 960×540 floor the frame brings a focused control wholly into the window (`ExamFrame`, DEC-10), and the line reader keeps a band moved by the keyboard in it. Keyboard focus brings the whole outward ring into view in every box that scrolls the control (`revealWithRing`), and again when the window shrinks. `e2e/reader-focus.spec.ts` covers the focus and prefix regressions found on #88. `e2e/reader-split.spec.ts` checks the line reader on fx-full's first item set: the active pane, pointer and focus, keys, panels, typing fields, modal dialogs, chords and the same zoom sizes, in both browsers. `e2e/reader-more.spec.ts` turns the switch through More > Assistive Technology, Ctrl+L and the fallback with the real panel, the Exit dialog and the annotation sheet open. It checks that the mask stays under the panel, the dialogs, the timer's notice and the frame's controls, and that it ends at the top of the sheet. It also checks that focus keeps its whole ring in view across panes and as the window shrinks. Every reader spec reopens its seeded sitting from Home, on each load and reload.
+- Zoom is the host's page zoom (DEC-02). [docs/app/reading-aids.md](../docs/app/reading-aids.md) records the Linux WebKitGTK zoom steps and range. `e2e/reader.spec.ts` checks 80%, 125%, 150% and 200% of a 1920×1080 and a 1280×768 window as effective CSS viewports at the matching device scale, in both browsers. Below the 960×540 floor the frame brings a focused control wholly into the window (`ExamFrame`, DEC-10), and the line reader keeps a band moved by the keyboard in it. Keyboard focus brings the whole outward ring into view in every box that scrolls the control (`revealWithRing`), and again when the window shrinks. `e2e/reader-focus.spec.ts` covers the focus and prefix regressions found on #88. `e2e/reader-split.spec.ts` checks the line reader on fx-full's first item set: the active pane, pointer and focus, keys, panels, typing fields, modal dialogs, chords and the same zoom sizes, in both browsers. `e2e/reader-more.spec.ts` turns the switch through More > Assistive Technology, Ctrl+L and the fallback with the real panel, the Exit dialog and the annotation sheet open. It checks that the mask stays under the panel, the dialogs, the timer's notice and the frame's controls, and that it ends at the top of the sheet. It also checks that focus keeps its whole ring in view across panes and as the window shrinks. Every reader spec reopens its seeded sitting from Home, on each load and reload.
 
 Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they load on demand for Results and are not secret.
 
@@ -207,7 +207,10 @@ Seeded failures: `APCY_E2E_SEED_FAILURE=<project>` makes the named project fail 
 
 ## Desktop builds
 
-Run these commands from `app/` with Node 26.15.0, pnpm 12.29.0 and rustup. Install the native build prerequisites for the platform. Linux needs a C/C++ toolchain, pkg-config, WebKitGTK 4.1 and GTK 3 development files, librsvg, Ayatana AppIndicator and patchelf. Windows needs MSVC and WebView2. macOS needs Xcode command-line tools and both Rust targets for the universal build.
+The desktop app is Linux-only and ships as an AppImage. Run these commands
+from `app/` with Node 26.15.0, pnpm 12.29.0 and rustup. The current build
+uses Ubuntu 22.04 and needs a C/C++ toolchain, pkg-config, WebKitGTK 4.1 and
+GTK 3 development files, librsvg, Ayatana AppIndicator and patchelf.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -216,7 +219,7 @@ pnpm desktop:dev-build
 pnpm desktop:check-locks
 ```
 
-The development build embeds both fixtures in `src-tauri/target/release/practice-exam` (`.exe` on Windows). Its profile is `dev.apcyprep.practice.dev`. Run Linux tests inside a D-Bus session so the single-instance guard works. The build reads Rust 1.100.1 from `src-tauri/rust-toolchain.toml` and generates the platform icons from `src/assets/own/app-icon.svg`. Keep the generated icons, schemas and Cargo output out of git.
+The development build embeds both fixtures in `src-tauri/target/release/practice-exam`. Its profile is `dev.apcyprep.practice.dev`. Run Linux tests inside a D-Bus session so the single-instance guard works. The build reads Rust 1.100.1 from `src-tauri/rust-toolchain.toml` and generates the platform icons from `src/assets/own/app-icon.svg`. Keep the generated icons, schemas and Cargo output out of git.
 
 `pnpm test:desktop` runs the config, release-content, no-Python, [native inventory](scripts/native-inventory.md) and [WebDriver harness](desktop-smoke/README.md) tests. Run `xvfb-run -a dbus-run-session -- pnpm desktop:smoke` on Linux after the development build to exercise the actual application. Some tests require platform tools and report a skip when absent. `pnpm desktop:check-locks` seeds both lockfiles in a temporary copy. It runs both frozen installs and checks for Cargo's specific rejection of drift through both Tauri invocations. Run `cargo test --locked --release` from `src-tauri/` after building the assets and icons to test the navigation and export rules.
 
@@ -224,11 +227,16 @@ The development build embeds both fixtures in `src-tauri/target/release/practice
 
 `pnpm build:release` cleans `dist/` and uses the [release manifest and compiler checks](#release-exam-packaging-96). The current empty list displays a catalogue error. Run `pnpm build` to restore the development catalogue.
 
-`pnpm desktop:build` rebuilds release content, rejects fixtures, gallery files and source maps, checks the desktop config and web assets, then invokes the pinned Tauri CLI. It produces Linux deb and AppImage bundles, an ad-hoc signed universal macOS DMG, or a per-user Windows NSIS installer under the release target's `bundle/` folder. The release profile is `dev.apcyprep.practice`.
+`pnpm desktop:build` rebuilds release content, rejects fixtures, gallery files and source maps, checks the desktop config and web assets, then invokes the pinned Tauri CLI. It produces the AppImage under
+`src-tauri/target/release/bundle/appimage/`. The release profile is
+`dev.apcyprep.practice`.
 
 For distribution, set `APCY_RUST_NOTICES` to the independent inventory's Rust notices file outside `dist/` before running `pnpm desktop:build`. The build appends it to the web notices in `THIRD-PARTY-LICENSES.txt` and includes that file as an installer resource. Without this input the build is for local packaging tests only. Compare the embedded notices with the approved final inventory before publishing.
 
-Scan the standalone executable and each final artifact in an isolated job. Use the **packaged executable** for each bundle scan. Linuxdeploy can change the AppImage executable's library search path, and signing can change the macOS executable. The clean installed tree must come from the same installer. Supply the generated NSIS script with `--nsis` on Windows. Use a separate report path for each artifact.
+Scan the standalone executable and the final AppImage. Use the executable
+from the package for the bundle scan because linuxdeploy can change its
+library search path. Extract a second tree with the same AppImage's runtime
+for the installed-tree comparison.
 
 ```sh
 node scripts/check-no-python.mjs --native "$BUILD_BINARY"
@@ -237,6 +245,13 @@ node scripts/check-no-python.mjs --native "$PACKAGED_BINARY" --bundle "$BUNDLE" 
 node scripts/check-no-python.mjs --verify "$REPORT" --native "$PACKAGED_BINARY" --bundle "$BUNDLE"
 ```
 
-The scanner needs readelf, dpkg-deb, unsquashfs and bsdtar on Linux, otool, plutil, hdiutil and ditto on macOS, and 7z and llvm-readobj on Windows. The inventory must provide runtime names, binary SHA-256 hashes mapped to components, and reasons and exact hashes for any installation differences. An installer build alone does not establish licence approval or verify the installed tree.
+The scanner uses `readelf`, `unsquashfs` and `bsdtar`. The inventory
+supplies runtime names, SHA-256 hashes mapped to components, and reasons and
+exact hashes for installation differences. See the local verification
+commands and pending AppImage licence reviews in the
+[desktop packaging guide](scripts/desktop-ci/README.md).
 
-Before shipping, run the [ADR 0002](../docs/decisions/0002-tauri-desktop-shell.md) smoke and blob navigation cases on each platform. The extra response policy that blocks blob documents currently covers WebKitGTK. WebView2 and WKWebView still require platform verification.
+Before shipping, run the [Linux smoke and blob navigation cases](desktop-smoke/README.md)
+and verify the installed AppImage. If the window is blank on an NVIDIA or
+Wayland setup, the user can set `WEBKIT_DISABLE_DMABUF_RENDERER=1` for one
+launch. The app leaves that setting to the user.

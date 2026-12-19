@@ -9,7 +9,7 @@
 
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
-import { basename, isAbsolute, join, relative, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 
 import { TOKEN_VAR } from './procfs.mjs';
 
@@ -103,12 +103,6 @@ export function createProfile({ identifier, token, base = tmpdir(), platform = p
 /** Throws unless the profile is what the smoke promises: fresh, temporary, and not the real one. */
 export function assertIsolated(profile, { realHome = homedir(), realData = realDataRoot() } = {}) {
   const problems = [];
-  if (profile.shared) {
-    if (profile.identifier !== DEV_IDENTIFIER) problems.push('the data folder is not the development identifier\'s');
-    if (basename(profile.dataFolder) !== DEV_IDENTIFIER) problems.push('the data folder name is not the development identifier');
-    if (problems.length) throw new Error(`profile is not isolated: ${problems.join('; ')}`);
-    return true;
-  }
   if (resolve(profile.home) === resolve(realHome)) problems.push('profile HOME is the real home');
   if (resolve(profile.data) === resolve(realData)) problems.push('profile data root is the real data root');
   if (profile.env.HOME !== profile.home) problems.push('HOME is not redirected');
@@ -117,53 +111,4 @@ export function assertIsolated(profile, { realHome = homedir(), realData = realD
   if (profile.identifier === RELEASE_IDENTIFIER) problems.push('the release identifier is in use');
   if (problems.length) throw new Error(`profile is not isolated: ${problems.join('; ')}`);
   return true;
-}
-
-/**
- * Windows: the webview data folder and Downloads come from known-folder APIs that no
- * environment variable redirects, so the profile cannot be moved to a temporary folder. The
- * run instead uses the development identifier's own folder under LOCALAPPDATA, which is
- * separate from the release identifier's. The run leaves all files in the user's
- * Downloads folder untouched during teardown. The caller must acknowledge the shared
- * profile. Existing development data requires an explicit reset. Teardown removes only
- * the temporary profile and the development data. Use a throwaway CI runner.
- */
-export function createSharedProfile({ identifier, token, inherit = process.env, base = tmpdir(), acknowledged = false, resetDevData = false }) {
-  if (identifier !== DEV_IDENTIFIER) {
-    throw new Error(`refusing identifier ${identifier}: the smoke runs the development build (${DEV_IDENTIFIER}) only`);
-  }
-  if (!acknowledged) {
-    throw new Error('this platform cannot redirect its profile; pass --shared-profile to run against the development identifier\'s own folders');
-  }
-  const localAppData = inherit.LOCALAPPDATA;
-  const userProfile = inherit.USERPROFILE;
-  if (!localAppData || !userProfile) throw new Error('LOCALAPPDATA and USERPROFILE must be set');
-  const root = mkdtempSync(join(resolve(base), 'apcy-smoke-'));
-  const dirs = { root, inbox: join(root, 'inbox'), logs: join(root, 'logs') };
-  for (const dir of [dirs.inbox, dirs.logs]) mkdirSync(dir, { recursive: true });
-  const dataFolder = join(localAppData, identifier);
-  if (basename(dataFolder) !== DEV_IDENTIFIER) throw new Error('the data folder is not the development identifier\'s');
-  if (existsSync(dataFolder)) {
-    if (!resetDevData) {
-      rmSync(root, { recursive: true, force: true });
-      throw new Error(`${dataFolder} already holds data; pass --reset-dev-profile to delete it before the run`);
-    }
-    rmSync(dataFolder, { recursive: true, force: true });
-  }
-  return {
-    ...dirs,
-    shared: true,
-    identifier,
-    token,
-    env: { ...inherit, [TOKEN_VAR]: token },
-    home: userProfile,
-    data: localAppData,
-    downloads: join(userProfile, 'Downloads'),
-    dataFolder,
-    localStorageFile: null,
-    cleanup() {
-      rmSync(root, { recursive: true, force: true });
-      if (basename(dataFolder) === DEV_IDENTIFIER) rmSync(dataFolder, { recursive: true, force: true });
-    },
-  };
 }

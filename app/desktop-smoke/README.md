@@ -5,8 +5,7 @@ The smoke drives the real development build of the Tauri shell through
 the origin, the window, the policy as it behaves in the webview, the navigation
 guard, the download hook, the Home export/import flow, storage across a
 relaunch, single instance and a forced kill. The client is our own W3C WebDriver code over `fetch`
-(`webdriver.mjs`) with no npm dependencies. The release bundles get a launch-and-list check only,
-elsewhere.
+(`webdriver.mjs`) with no npm dependencies. The release AppImage gets its own launch and content check.
 
 It runs against a build of the development `dist/` (the fixtures) with the
 `.dev` identifier, in a profile created for the run, bound to loopback, with a
@@ -73,19 +72,6 @@ appears, and that no app folder appeared in the real data root. `tauri-driver`
 and every process it starts carry a run token in their environment, so teardown
 finds and ends anything left, and says so.
 
-Windows cannot redirect its known folders. `--shared-profile` acknowledges that the
-run uses the development identifier's own folder under `%LOCALAPPDATA%` and the
-user's Downloads. An existing development folder stops the run unless
-`--reset-dev-profile` is given. Use a throwaway runner.
-
-On Windows, PowerShell and `Get-CimInstance` must identify one app with the
-development binary's full path under the driver PID. The harness stops only
-the trees it spawned, waits for the observed app PID and reports any survivor.
-The harness leaves every shared Downloads file untouched. The teardown report
-lists synthetic exports verified during the run under `verifiedSharedExports`.
-A path can be replaced after verification, so that list does not establish
-current ownership.
-
 ## What it asserts
 
 Each line is a check id (`--list`). `pass`, `fail`, `gap` (cannot be asserted in
@@ -93,7 +79,7 @@ this build or on this platform, with the reason) and `skip` are the outcomes.
 
 | Group | Checks |
 |---|---|
-| Identity | document and native window title `Practice Exam`; `self.origin` and URL are `tauri://localhost` (`https://tauri.localhost` on Windows); `isSecureContext`; no `__TAURI__` global |
+| Identity | document and native window title `Practice Exam`; `self.origin` and URL are `tauri://localhost`; `isSecureContext`; no `__TAURI__` global |
 | Window | inner size 1280x768 at pixel ratio 1, light scheme only; a resize to 600x400 is clamped to 960x540 and restores; a screenshot is a rendered page, not a blank view |
 | Catalogue | both fixtures listed and rendered with 8 and 60 questions; their question scripts load on demand with those counts and the answers stay unloaded; a missing data script registers no key |
 | Policy | `eval`, `new Function`, string timers, inline script, inline handler, inline style attribute and inline style element refused, CSSOM styling allowed; fetch, XHR, WebSocket, external script, stylesheet, image, data image refused; `base-uri`, `form-action`, frames, data and external fonts refused; each refusal reported under its directive; on Linux each is reported twice (policy in config and in the meta tag) |
@@ -251,9 +237,3 @@ and two were gaps in about 102 s. The cached development binary's SHA-256 was
   the `/proc` socket check carry the evidence.
 - **Violations before the first probe.** The violation log starts when the first
   probe of a launch runs, so a violation during page load is not seen.
-- **Windows** has unit tests but has not been run. The Home roundtrip stays
-  manual because the profile and Downloads are shared. `nav.drop` and `blob.drop`
-  remain gaps until native drops are verified in B0.8. Process inspection,
-  the kill test, native title, OS-level keys, socket checks and `storage.location`
-  also have platform limitations.
-- **macOS** has no `tauri-driver`; its launch check is in the bundle job.

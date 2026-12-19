@@ -18,12 +18,10 @@ export function archiveType(bytes) {
 }
 
 export function bundleType(file, bytes) {
-  const ext = path.extname(file).toLowerCase().slice(1);
-  const kind = ext === 'exe' ? 'nsis' : ext;
-  if (!['deb', 'appimage', 'zip', 'dmg', 'nsis'].includes(kind) || archiveType(bytes) !== kind) {
+  if (path.extname(file).toLowerCase() !== '.appimage' || archiveType(bytes) !== 'appimage') {
     throw new Error('unsupported or invalid bundle: ' + file);
   }
-  return kind;
+  return 'appimage';
 }
 
 // Type 2 AppImages carry a SquashFS v4 superblock after the ELF launcher.
@@ -39,8 +37,7 @@ function squashOffset(bytes) {
 }
 
 function inspectMembers(file) {
-  const tar = process.platform === 'linux' ? 'bsdtar' : 'tar';
-  const members = run(tar, ['-tf', file]).stdout.trimEnd().split(/\r?\n/);
+  const members = run('bsdtar', ['-tf', file]).stdout.trimEnd().split(/\r?\n/);
   const seen = new Set();
   for (const member of members) {
     if (!member || path.win32.isAbsolute(member) || /[\\:]|(?:^|\/)\.\.(?:\/|$)/.test(member)) {
@@ -51,30 +48,16 @@ function inspectMembers(file) {
     if (seen.has(key)) throw new Error('duplicate archive member: ' + member);
     seen.add(key);
   }
-  return tar;
 }
 
 export async function withPayload(file, bytes, kind, visit) {
   const temp = await mkdtemp(path.join(tmpdir(), 'bundle-scan-'));
   const root = path.join(temp, 'files');
-  const control = path.join(temp, 'control');
-  let mounted = false;
   try {
     await mkdir(root);
     switch (kind) {
-      case 'deb':
-        run('dpkg-deb', ['-e', file, control]);
-        run('dpkg-deb', ['-x', file, root]);
-        break;
       case 'appimage':
         run('unsquashfs', ['-strict-errors', '-no-progress', '-f', '-offset', squashOffset(bytes), '-d', root, file]);
-        break;
-      case 'nsis':
-        run('7z', ['x', '-y', '-o' + root, file]);
-        break;
-      case 'dmg':
-        run('hdiutil', ['attach', '-readonly', '-nobrowse', '-mountpoint', root, file]);
-        mounted = true;
         break;
       case 'gzip': {
         const name = path.basename(file).replace(/\.gz$/i, '') || 'payload';
@@ -85,17 +68,15 @@ export async function withPayload(file, bytes, kind, visit) {
       }
       case 'tar':
       case 'zip': {
-        const tar = inspectMembers(file);
-        if (kind === 'zip' && process.platform === 'darwin') run('ditto', ['-x', '-k', file, root]);
-        else run(tar, ['-xf', file, '-C', root]);
+        inspectMembers(file);
+        run('bsdtar', ['-xf', file, '-C', root]);
         break;
       }
       default:
         throw new Error('unsupported archive: ' + file);
     }
-    return await visit(root, kind === 'deb' ? control : undefined);
+    return await visit(root);
   } finally {
-    if (mounted) run('hdiutil', ['detach', root]);
     await rm(temp, { recursive: true, force: true });
   }
 }

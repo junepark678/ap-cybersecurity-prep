@@ -7,8 +7,8 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { checkText, sha256 } from './check-no-python-files.mjs';
-import { checkRuntime, inspectBinary, run } from './native-binary.mjs';
-import { compareTrees, knownResource, reconcile, scanNative } from './native-scan.mjs';
+import { checkRuntime, run } from './native-binary.mjs';
+import { compareTrees, knownResource, reconcile } from './native-scan.mjs';
 
 const cli = fileURLToPath(new URL('./check-no-python.mjs', import.meta.url));
 const available = (...tools) => tools.every(tool => !spawnSync(tool, ['--version']).error);
@@ -25,13 +25,13 @@ test('rejects native signatures and frozen runtimes under unrelated names', asyn
   const file = (await workspace(t))('tool');
   for (const marker of ['Py_BytesMain', 'libpython3.12.so.1.0', 'python312.dll', 'Python.framework',
     'PyInstaller', '_MEIPASS', '__nuitka', 'PyInit_site']) {
-    await writeFile(file, Buffer.concat([Buffer.from('MZ'), Buffer.from(marker, 'utf16le')]));
+    await writeFile(file, Buffer.concat([Buffer.from([0x7f, 0x45, 0x4c, 0x46]), Buffer.from(marker, 'utf16le')]));
     const result = cliRun('--native', file);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /Python binary signature/, marker);
   }
   await writeFile(file, Buffer.from([0xff, 0xfe, 0x00]));
-  assert.match(cliRun('--native', file).stderr, /missing native binary signature/);
+  assert.match(cliRun('--native', file).stderr, /expected an ELF binary/);
   await writeFile(file, '\x7fELF');
   assert.equal(cliRun('--native', file).status, 1);
 });
@@ -40,14 +40,10 @@ test('the AppImage launcher filename alone never exempts a binary from inspectio
   assert.throws(() => checkRuntime('/tmp/AppRun.wrapped', Buffer.from('PYTHONHOME=%s/usr/')), /Python binary signature/);
 });
 
-test('checks folded control fields, scripts and NSIS actions without matching prose', () => {
-  for (const field of ['Depends', 'Pre-Depends', 'Suggests', 'Recommends']) {
-    assert.throws(() => checkText('control', field + ': abc,\n libpython3.12-stdlib | xyz'), /dependency/);
+test('checks AppImage launchers and scripts without matching prose', () => {
+  for (const name of ['AppRun', 'apprun-hooks/gtk.sh']) {
+    assert.throws(() => checkText(name, 'exec python3 file'), /Python launcher/);
   }
-  for (const name of ['preinst', 'postinst', 'prerm', 'postrm', 'AppRun', 'setup.nsi', 'extra.nsh']) {
-    assert.throws(() => checkText(name, 'ExecWait "$INSTDIR\\Python3.exe file"'), /launcher|installer/);
-  }
-  checkText('control', 'Description: compares Python and Java\nDepends: libc6');
   checkText('manual.txt', 'Python is a programming language.');
 });
 
@@ -62,8 +58,8 @@ test('requires resolved runtime names and exact provenance for every binary', ()
 });
 
 test('installation differences need a reason and exact before and after hashes', () => {
-  const change = { path: 'uninstall.exe', extracted: null, installed: 'hash', reason: 'generated on install' };
-  const after = { 'uninstall.exe': 'hash' };
+  const change = { path: 'example', extracted: null, installed: 'hash', reason: 'generated on install' };
+  const after = { 'example': 'hash' };
   compareTrees({}, after, [change]);
   assert.throws(() => compareTrees({}, after), /unexplained/);
   assert.throws(() => compareTrees({}, after, [{ ...change, reason: '' }]), /unexplained/);
@@ -91,49 +87,6 @@ test('rejects an actual ELF NEEDED dependency on libpython', { skip: !linux || !
   assert.match(cliRun('--native', dir('shell')).stderr, /Python binary signature/);
 });
 
-test('inspects the PE delay import table, including an unreferenced-at-startup Python DLL', {
-  skip: !linux || !available('clang', 'lld-link', 'llvm-readobj'),
-}, async t => {
-  const dir = await workspace(t);
-  const compile = (file, input) => run('clang',
-    ['-target', 'x86_64-pc-windows-msvc', '-c', '-x', 'c', '-', '-o', dir(file)], { input });
-  compile('library.obj', '__declspec(dllexport) void greet(void) {}');
-  compile('app.obj', '__declspec(dllimport) void greet(void); void* __delayLoadHelper2(void){return 0;} int main(void){greet();return 0;}');
-  for (const dll of ['test.dll', 'python312.dll']) {
-    run('lld-link', ['/dll', '/noentry', '/out:' + dll, '/implib:test.lib', 'library.obj'], { cwd: dir() });
-    run('lld-link', ['/entry:main', '/subsystem:console', '/delayload:' + dll, '/out:app.exe', 'app.obj', 'test.lib'], { cwd: dir() });
-    const app = dir('app.exe');
-    const bytes = await readFile(app);
-    assert.match(run('llvm-readobj', ['--coff-imports', app]).stdout, /DelayImport \{/);
-    if (dll === 'test.dll') assert.deepEqual(inspectBinary(app, bytes).imports, [dll]);
-    else assert.throws(() => inspectBinary(app, bytes), /Python binary signature/);
-  }
-});
-
-test('inspects a cross-linked universal Mach-O and an archived .app', {
-  skip: !linux || !available('clang', 'ld64.lld', 'llvm-objdump', 'llvm-lipo', 'bsdtar'),
-}, async t => {
-  const dir = await workspace(t);
-  const compile = (target, file) => run('clang',
-    ['-target', target, '-fuse-ld=lld', '-nostdlib', '-x', 'c', '-', '-o', dir(file)],
-    { input: 'int main(void){return 0;}' });
-  compile('x86_64-apple-macos13', 'intel');
-  compile('arm64-apple-macos13', 'arm');
-  run('llvm-lipo', ['-create', dir('intel'), dir('arm'), '-output', dir('universal')]);
-  const mac = await readFile(dir('universal'));
-  assert.equal(inspectBinary(dir('universal'), mac).type, 'Mach-O');
-  const app = dir('Practice.app');
-  await mkdir(path.join(app, 'Contents', 'MacOS'), { recursive: true });
-  await copyFile(dir('universal'), path.join(app, 'Contents', 'MacOS', 'Practice'));
-  await writeFile(path.join(app, 'Contents', 'Info.plist'), '<plist/>');
-  run('bsdtar', ['-cf', dir('archive.zip'), '--format', 'zip', '-C', dir(), 'Practice.app']);
-  await writeFile(dir('inventory.json'), JSON.stringify({ runtime: ['shell'], binaries: { [sha256(mac)]: 'shell' } }));
-  const result = await scanNative({
-    native: dir('universal'), installed: app, bundle: dir('archive.zip'), inventory: dir('inventory.json'),
-  });
-  assert.equal(result.kind, 'zip');
-});
-
 test('scans ELF launcher, real SquashFS, nested archives and installed tree, then verifies final artifacts', {
   skip: !linux || !available('readelf', 'unsquashfs', 'mksquashfs', 'bsdtar'),
 }, async t => {
@@ -145,10 +98,10 @@ test('scans ELF launcher, real SquashFS, nested archives and installed tree, the
   const report = dir('report.json');
   const args = ['--native', native, '--bundle', bundle];
   const scan = () => cliRun(...args, '--installed', installed, '--inventory', inventory, '--report', report);
-  await mkdir(installed);
+  await mkdir(dir("AppDir", "usr", "bin"), { recursive: true });
   await copyFile('/bin/true', native);
-  await copyFile(native, dir('AppDir', 'shell'));
-  await symlink('shell', dir('AppDir', 'AppRun'));
+  await copyFile(native, dir('AppDir', 'usr', 'bin', 'practice-exam'));
+  await symlink('usr/bin/practice-exam', dir('AppDir', 'AppRun'));
   const typeDir = dir('AppDir', 'usr', 'lib', 'girepository-1.0');
   await mkdir(typeDir, { recursive: true });
   const typelib = path.join(typeDir, 'Example.typelib');
@@ -195,34 +148,8 @@ test('scans ELF launcher, real SquashFS, nested archives and installed tree, the
   assert.match(scan().stderr, /cache\.PYC: forbidden path/);
 });
 
-test('deb data and control trees are both required', { skip: !linux || !available('dpkg-deb', 'readelf') }, async t => {
-  const dir = await workspace(t);
-  const native = dir('app');
-  const bundle = dir('sample.deb');
-  const inventory = dir('inventory.json');
-  const installed = dir('installed');
-  await mkdir(dir('pkg', 'DEBIAN'), { recursive: true });
-  await mkdir(dir('pkg', 'usr', 'bin'), { recursive: true });
-  await copyFile('/bin/true', native);
-  await copyFile(native, dir('pkg', 'usr', 'bin', 'app'));
-  await writeFile(inventory, JSON.stringify({ runtime: ['app'], binaries: { [sha256(await readFile(native))]: 'app' } }));
-  for (const dep of ['libc6', 'python3']) {
-    await writeFile(dir('pkg', 'DEBIAN', 'control'), [
-      'Package: sample', 'Version: 1.0', 'Section: utils', 'Priority: optional', 'Architecture: amd64',
-      'Maintainer: Example <test@example.org>', 'Description: Sample', 'Depends: ' + dep, '',
-    ].join('\n'));
-    run('dpkg-deb', ['--build', dir('pkg'), bundle]);
-    run('dpkg-deb', ['-x', bundle, installed]);
-    const scan = scanNative({ native, bundle, inventory, installed });
-    if (dep === 'libc6') assert.equal((await scan).kind, 'deb');
-    else await assert.rejects(scan, /dependency/);
-  }
-});
-
-
-test('the wizard resource does not allow arbitrary bitmaps or static archives', () => {
+test('unrecognized bitmap and static archive data are rejected', () => {
   const image = Buffer.from('BM\0\0other bitmap');
-  assert.equal(knownResource('$PLUGINSDIR/modern-wizard.bmp', image), false);
   assert.equal(knownResource('other.bmp', image), false);
   assert.equal(knownResource('io-wmf.a', Buffer.from('!<arch>\n')), false);
 });

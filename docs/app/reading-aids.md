@@ -37,13 +37,11 @@ On Linux the first zoom key produced two `connect-src` reports for Tauri's
 `set_webview_zoom` IPC URL, one per policy. Zoom took effect, and the
 remaining steps and resets produced no further reports in that run.
 
-### Steps and range per platform
+### Zoom steps and range
 
 | Host | Steps and range | Status |
 |---|---|---|
 | Linux shell (WebKitGTK) | 20 percentage point steps from 20% to 1000% | Measured all 50 levels and Ctrl+0 from both limits in a Linux development build |
-| macOS shell (WKWebView) | 20 percentage point steps from 20% to 1000% per the source cited in ADR 0002 §3 | Not measured here. The B0.8 (#133) checklist measures it |
-| Windows shell (WebView2) | WebView2's own steps | Not measured. B0.8 (#133) measures it and also checks that the keys survive `browserAcceleratorKeys: false` |
 | Browser build | The browser's own steps | Not measurable from a page. Playwright cannot press browser zoom |
 
 ### Linux native focus check

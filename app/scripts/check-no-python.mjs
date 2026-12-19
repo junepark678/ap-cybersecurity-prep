@@ -9,7 +9,7 @@ const usage = [
   'node scripts/check-no-python.mjs [dist-directory]',
   'node scripts/check-no-python.mjs --release ZIP | --pdf FILE ...',
   'node scripts/check-no-python.mjs --native FILE',
-  'node scripts/check-no-python.mjs --native FILE --bundle FILE --installed DIR --inventory FILE [--nsis SCRIPT] [--report FILE]',
+  'node scripts/check-no-python.mjs --native FILE --bundle FILE --installed DIR --inventory FILE [--report FILE]',
   'node scripts/check-no-python.mjs --verify REPORT --native FILE --bundle FILE',
 ].join('\n');
 
@@ -18,7 +18,7 @@ try {
     const { scanRelease } = await import('./check-no-python-release.mjs');
     console.log('check-no-python: ' + scanRelease(process.argv.slice(2)));
   } else {
-    const names = ['native', 'bundle', 'installed', 'inventory', 'nsis', 'report', 'verify'];
+    const names = ['native', 'bundle', 'installed', 'inventory', 'report', 'verify'];
     const { values, positionals, tokens } = parseArgs({
       options: Object.fromEntries(names.map(name => [name, { type: 'string' }])),
       allowPositionals: true, tokens: true,

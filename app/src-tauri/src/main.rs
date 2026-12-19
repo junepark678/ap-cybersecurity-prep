@@ -1,6 +1,5 @@
 // The window, its two hooks and the single-instance guard (ADR 0002 section 3).
 // The page calls no Tauri API; guard.rs checks URLs and export.rs handles downloads.
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod export;
 mod guard;
@@ -26,7 +25,7 @@ fn main() {
                 .first()
                 .ok_or("no window in tauri.conf.json")?
                 .clone();
-            let entry = guard::entry_url(config.use_https_scheme);
+            let entry = guard::entry_url();
             let download_entry = entry.clone();
             let exports = export::Exports::default();
             let window = WebviewWindowBuilder::from_config(app.handle(), &config)?

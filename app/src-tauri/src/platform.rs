@@ -4,12 +4,10 @@
 //! `<a download>` export reaches the download hook. The same URL opened as a
 //! document (a link without `download`, `location.href`) would then replace the
 //! exam page, so the response is refused here, where the engine tells a
-//! document load from a download. Only WebKitGTK is implemented and verified;
-//! WebView2 and WKWebView still need their own check (B0.8).
+//! document load from a download. WebKitGTK supplies this response policy.
 
 use tauri::WebviewWindow;
 
-#[cfg(target_os = "linux")]
 pub fn refuse_blob_documents(window: &WebviewWindow) {
     use webkit2gtk::{
         glib::prelude::Cast, PolicyDecisionExt, PolicyDecisionType, ResponsePolicyDecision,
@@ -32,6 +30,3 @@ pub fn refuse_blob_documents(window: &WebviewWindow) {
         });
     });
 }
-
-#[cfg(not(target_os = "linux"))]
-pub fn refuse_blob_documents(_window: &WebviewWindow) {}

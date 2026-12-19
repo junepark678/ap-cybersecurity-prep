@@ -15,7 +15,7 @@ const metadataPatterns = [
   /(?:^|[\s"'])(?:pip|setuptools|virtualenv)\s*(?:[<>=!~]|$)/im,
   /["'](?:libpython|python|pip|pyo3|cpython)[\w.-]*["']\s*:/i,
 ];
-const launcher = /(?:^|\/)(?:AppRun[^/]*|preinst|postinst|prerm|postrm|config|.*\.(?:sh|bash|nsi|nsh|cmd|bat|ps1|desktop|service))$/i;
+const launcher = /(?:^|\/)(?:AppRun[^/]*|config|.*\.(?:sh|bash|desktop|service))$/i;
 
 export function checkName(name) {
   for (const part of name.split(/[\\/]/)) {
@@ -48,11 +48,6 @@ export function checkText(name, text) {
   if (metadata.test(name) && metadataPatterns.some(pattern => pattern.test(text))) {
     throw new Error(name + ': Python runtime/dependency metadata');
   }
-  if (/(?:^|\/)control$/i.test(name)) {
-    for (const line of text.replace(/\r?\n[ \t]+/g, ' ').split(/\r?\n/)) {
-      if (/^(?:Depends|Pre-Depends|Recommends|Suggests):/i.test(line)) checkDependency(line);
-    }
-  }
   if (launcher.test(name) || firstLine.startsWith('#!')) {
     const commands = text.replace(/\\\r?\n/g, '').replace(/^\s*[#;].*$/gm, '');
     if (pythonCommand.test(commands) || /libpython|python\d*\.dll|python\.framework|\bpy\.exe\b/i.test(commands)) {
@@ -77,7 +72,7 @@ export async function readRegular(file) {
 
 // Do not follow links during traversal. Native bundles may use internal aliases.
 // Hash the link text as well so an installed alias cannot silently change targets.
-export async function walk(root, visit, { native = false, dmg = false, directory } = {}) {
+export async function walk(root, visit, { native = false, directory } = {}) {
   if (!(await lstat(root)).isDirectory()) throw new Error('input must be a real directory: ' + root);
   const base = await realpath(root);
   const manifest = Object.create(null);
@@ -95,11 +90,9 @@ export async function walk(root, visit, { native = false, dmg = false, directory
         if (!native) throw new Error('symlink is not allowed in dist: ' + name);
         const target = await readlink(file);
         checkName(target);
-        if (!(dmg && name === 'Applications' && target === '/Applications')) {
-          const rel = path.relative(base, await realpath(file));
-          if (path.isAbsolute(target) || path.isAbsolute(rel) || rel.split(path.sep)[0] === '..') {
-            throw new Error('external symlink: ' + name);
-          }
+        const rel = path.relative(base, await realpath(file));
+        if (path.isAbsolute(target) || path.isAbsolute(rel) || rel.split(path.sep)[0] === '..') {
+          throw new Error('external symlink: ' + name);
         }
         manifest[name] = 'link:' + sha256(target);
       } else {

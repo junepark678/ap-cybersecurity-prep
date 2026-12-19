@@ -485,7 +485,6 @@ add('nav.popup', 'a popup and a new-window link are denied', async (ctx, a) => {
 
 // A helper exit alone cannot distinguish hovering from delivering the URL.
 async function dropVector(ctx, a, label, href) {
-  if (ctx.platform !== 'linux') throw new Gap('external drag source is Linux/X11 only; verify native drops manually on Windows (B0.8)');
   await ctx.page.installDropRecorder();
   let log;
   try {
@@ -707,7 +706,6 @@ async function waitForApp(ctx, selector) {
 }
 
 add('app.export-import', 'Home exports, deletes and reimports a sitting with its answer and review mark', async (ctx, a) => {
-  if (ctx.platform !== 'linux') throw new Gap('the app roundtrip requires an isolated profile and Downloads; verify manually on Windows');
 
   const view = (selector) => waitForApp(ctx, selector);
   const click = async (selector) => {
@@ -832,7 +830,7 @@ add('storage.roundtrip', 'storage survives a close and a relaunch', async (ctx, 
 
 add('storage.location', 'storage lives in the development identifier folder of the isolated profile', async (ctx, a) => {
   const facts = await ctx.profile.facts();
-  if (facts === null) throw new Gap('the data folder layout is checked on Linux only (the Windows and macOS locations are B0.8)');
+  if (facts === null) throw new Gap('the WebKitGTK storage layout was unavailable');
   a.ok(facts.devFolderExists, `${facts.devFolder} exists in the profile`);
   a.ok(facts.localStorageFileExists, `${facts.localStorageFile} exists`);
   a.ok(facts.localStorageBytes > 0, 'the localstorage file holds data');
@@ -862,7 +860,7 @@ for (const mode of ['sigterm', 'sigkill-app', 'sigkill-tree']) {
     'sigkill-tree': 'SIGKILL of the app and its web helper processes',
   };
   add(`kill.${mode}`, `forced termination: ${titles[mode]}; the store opens with earlier records intact`, async (ctx, a) => {
-    if (!ctx.app.canKill()) throw new Gap('the kill test needs process control (Linux only here; the Windows kill test is B0.8)');
+    if (!ctx.app.canKill()) throw new Gap('the kill test needs process control');
     const intervalMs = 100;
     await ctx.page.storageClear('apcy:smoke:kill');
     await ctx.page.startKillWriter(intervalMs);

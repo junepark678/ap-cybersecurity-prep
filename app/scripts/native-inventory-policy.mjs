@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseExpression } from './native-inventory-licence.mjs';
 
-export const FORMATS = ['deb', 'appimage', 'nsis', 'dmg', 'zip'];
+export const FORMATS = ['appimage'];
 export const COMPONENT_KINDS = ['library', 'installer', 'launcher'];
 const SHA256 = /^[0-9a-f]{64}$/;
 const LICENCE_ID = /^[A-Za-z0-9][A-Za-z0-9.-]*$/;

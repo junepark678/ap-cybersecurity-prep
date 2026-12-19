@@ -71,12 +71,12 @@ test('the real app folder passes once the page and catalogue exist', { skip: !ex
 
 // [name, seed, text the report must contain]
 const seeds = [
+  ['an additional bundle target', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => c.bundle.targets.push('deb')), 'AppImage must be the only bundle target'],
+  ['platform bundle options in the base config', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.bundle.windows = {})), 'only the reviewed Linux overlay'],
   ['a floating CLI', (r) => editJson(r, 'package.json', (p) => (p.devDependencies['@tauri-apps/cli'] = '^2.13.1')), 'pin @tauri-apps/cli'],
   ['another pnpm version', (r) => editJson(r, 'package.json', (p) => (p.packageManager = 'pnpm@12.28.0')), 'pin pnpm'],
   ['another Node version', (r) => edit(r, '.node-version', () => '26.14.0'), 'pin Node'],
   ['a different identifier', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.identifier = 'dev.apcyprep.other')), 'identifier must be dev.apcyprep.practice'],
-  ['useHttpsScheme false', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].useHttpsScheme = false)), 'useHttpsScheme'],
-  ['useHttpsScheme absent (Tauri defaults it to false)', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => delete c.app.windows[0].useHttpsScheme), 'useHttpsScheme'],
   ['a dataDirectory', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].dataDirectory = 'data')), 'dataDirectory is forbidden'],
   ['a profileIdentifier', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].profileIdentifier = Array(16).fill(1))), 'profileIdentifier is forbidden'],
   ['a dataStoreIdentifier', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].dataStoreIdentifier = Array(16).fill(1))), 'dataStoreIdentifier is forbidden'],
@@ -96,7 +96,6 @@ const seeds = [
   ['no catalogue title', (r) => edit(r, 'src/text/catalogue.ts', (t) => t.replace('windowTitle', 'otherTitle')), 'no windowTitle entry'],
   ['an index.html title that differs', (r) => edit(r, 'index.html', (t) => t.replace('<title>Practice Exam</title>', '<title>Mock Exam</title>')), '<title>'],
   ['devtools on', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].devtools = true)), 'devtools must be false'],
-  ['browser accelerator keys on', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].browserAcceleratorKeys = true)), 'browserAcceleratorKeys'],
   ['zoom hotkeys off', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].zoomHotkeysEnabled = false)), 'zoomHotkeysEnabled'],
   ['a smaller minimum width', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.app.windows[0].minWidth = 800)), 'minWidth'],
   ['a window created from config at startup', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => delete c.app.windows[0].create), 'create'],
@@ -110,7 +109,6 @@ const seeds = [
   ['a different dev identifier', (r) => editJson(r, 'src-tauri/tauri.dev.conf.json', (c) => (c.identifier = 'dev.apcyprep.practice')), 'identifier must be dev.apcyprep.practice.dev'],
   ['a dev overlay with no suffix', (r) => editJson(r, 'src-tauri/tauri.dev.conf.json', (c) => (c.productName = 'Practice Exam')), 'plus a suffix'],
   ['a dev overlay that sets more than two keys', (r) => editJson(r, 'src-tauri/tauri.dev.conf.json', (c) => (c.build = { devUrl: 'http://localhost:1' })), 'only identifier and productName'],
-  ['a dev overlay that turns HTTPS off', (r) => editJson(r, 'src-tauri/tauri.dev.conf.json', (c) => (c.app = { windows: [{ useHttpsScheme: false }] })), 'merged dev configuration'],
   ['the devtools cargo feature', (r) => edit(r, 'src-tauri/Cargo.toml', (t) => t.replace('features = [] }\ntauri-plugin', 'features = ["devtools"] }\ntauri-plugin')), 'devtools feature'],
   ['a second plugin', (r) => edit(r, 'src-tauri/Cargo.toml', (t) => t.replace('tauri-plugin-single-instance = "=2.5.5"', 'tauri-plugin-single-instance = "=2.5.5"\ntauri-plugin-fs = "2"')), '[dependencies] must hold exactly'],
   ['a second Linux-only dependency', (r) => edit(r, 'src-tauri/Cargo.toml', (t) => t.replace('webkit2gtk = "=3.1.0"', 'webkit2gtk = "=3.1.0"\nreqwest = "0.12"')), 'must hold exactly [webkit2gtk]'],
@@ -189,7 +187,7 @@ test('Linux packaging requires reviewed notice paths and tolerates CRLF checkout
   const original = readFileSync(path, 'utf8');
   writeFileSync(path, original.replace(/\r?\n/g, '\r\n'));
   assert.deepEqual(checkDesktopConfig({ appDir: root }).errors, []);
-  for (const source of ['gst-plugin-tauri.txt', 'appimage-common-licenses.txt', '/usr/share/common-licenses/GPL-1']) {
+  for (const source of ['appimage-common-licenses.txt', '/usr/share/common-licenses/GPL-1']) {
     writeFileSync(path, original.replace(source, 'different.txt'));
     assert.ok(checkDesktopConfig({ appDir: root }).errors.some(error => error.includes('notice mappings')), source);
   }

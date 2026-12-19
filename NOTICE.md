@@ -60,10 +60,10 @@ with the Reserved Font Name “Source”.
 | Source Sans 3 | 3.052 | `SourceSans3-Regular.otf`, `SourceSans3-Bold.otf` | 2023 Adobe | OFL-1.1 |
 | Source Serif 4 | 4.005 | `SourceSerif4-Regular.otf`, `SourceSerif4-RegularIt.otf`, `SourceSerif4-Semibold.otf` | 2014–2023 Adobe | OFL-1.1 |
 
-## Desktop packages
+## Linux AppImage
 
-Issue #132 tracks the separate native inventory for Rust crates, bundled
-libraries and installer components described in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
+The desktop app is Linux-only and ships as an AppImage. Issue #132 tracks the native
+inventory for its Rust crates, bundled libraries and launcher described in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
 The web build can append supplied Rust notices to the full text. This index
-does not establish what a particular desktop package contains or grant
+does not establish what a particular AppImage contains or grant
 distribution approval.

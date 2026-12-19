@@ -1,47 +1,6 @@
 {
-  "osProvided": [
-    {
-      "name": "WebKitGTK 4.1",
-      "package": "libwebkit2gtk-4.1-0",
-      "formats": [
-        "deb"
-      ],
-      "provider": "distribution package",
-      "basis": "ADR 0002 section 8 and the amd64 deb Depends field"
-    },
-    {
-      "name": "GTK 3",
-      "package": "libgtk-3-0",
-      "formats": [
-        "deb"
-      ],
-      "provider": "distribution package",
-      "basis": "ADR 0002 section 8 and the amd64 deb Depends field"
-    }
-  ],
+  "osProvided": [],
   "components": [
-    {
-      "id": "gst-plugin-tauri-x86_64",
-      "name": "gst-plugin-tauri",
-      "version": "0.0.2",
-      "kind": "library",
-      "formats": [
-        "deb"
-      ],
-      "licences": "MIT OR Apache-2.0",
-      "approval": "MIT allowlist in ADR 0001 section 7. The x86_64 release asset matches the plugin in tauri-bundler 2.11.1.",
-      "unmodified": true,
-      "source": "https://github.com/tauri-apps/tauri-gstreamer-plugin/tree/17eb91d8402ed0286ed0be6a086acad8e10e6c15",
-      "files": {
-        "usr/lib/Practice Exam/gstreamer-1.0/libgsttauriasset.so": "7e94585bd146e20022df4fee574f10967840bae9ded3b5099a13b182cdb0d2f8"
-      },
-      "copyright": [
-        {
-          "path": "usr/share/doc/practice-exam/copyright",
-          "sha256": "11c662cce4b6e0a54f7318fcf0b7a0eeaade3a33946f88eeae273c17ad8dc02b"
-        }
-      ]
-    },
     {
       "id": "appimagekit-apprun",
       "name": "AppImageKit",

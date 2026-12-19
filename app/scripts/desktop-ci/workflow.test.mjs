@@ -9,7 +9,7 @@ import test from 'node:test';
 import { parse } from 'yaml';
 
 const workflow = parse(readFileSync(new URL('../../../.github/workflows/desktop.yml', import.meta.url), 'utf8'));
-const { changes, 'desktop-smoke': linux, 'desktop-smoke-windows': windows,
+const { changes, 'desktop-smoke': linux,
   'release-inputs': inputs, 'desktop-bundle': bundle } = workflow.jobs;
 const commands = job => job.steps.map(step => step.run).filter(Boolean).join('\n');
 
@@ -17,7 +17,6 @@ test('only the Jammy bundle installs both GCC owners at the AppImage manifest ve
   const review = JSON.parse(readFileSync(new URL('../native-inventory-linux/appimage-review.json', import.meta.url), 'utf8'));
   const gcc = review.ubuntu.find(entry => entry.name === 'gcc-12');
   const step = bundle.steps.find(step => step.run?.includes('libatomic1:amd64='));
-  assert.equal(step.if, "runner.os == 'Linux'");
   assert.ok(step.run.includes('sudo apt-get install'));
   assert.ok(step.run.includes('--no-remove'));
   for (const pkg of gcc.packages) {
@@ -36,7 +35,7 @@ test('ADR 0002 triggers, required jobs and matrix', () => {
     push: { branches: ['main', 'cand/**'] }, workflow_dispatch: null,
   });
   assert.equal(changes.if, "github.event_name == 'pull_request'");
-  assert.equal(windows.if, "github.event_name == 'push'");
+  assert.deepEqual(Object.keys(workflow.jobs), ['changes', 'desktop-smoke', 'release-inputs', 'desktop-bundle']);
   for (const job of [linux, inputs]) {
     assert.equal(job.needs, 'changes');
     assert.match(job.if, /!cancelled\(\)/); // Push and dispatch skip the PR-only changes job.
@@ -48,12 +47,9 @@ test('ADR 0002 triggers, required jobs and matrix', () => {
   assert.match(bundle.if, /!cancelled\(\) && needs.release-inputs.result == 'success'/);
   assert.ok(!bundle['continue-on-error']);
   assert.equal(linux['runs-on'], 'ubuntu-24.04');
-  assert.equal(windows['runs-on'], 'windows-latest');
-  assert.equal(windows['continue-on-error'], true);
   assert.equal(bundle.strategy['fail-fast'], false);
   assert.deepEqual(bundle.strategy.matrix.include, [
-    { os: 'ubuntu-22.04', arch: 'x86_64' }, { os: 'macos-latest', arch: 'universal' },
-    { os: 'windows-latest', arch: 'x86_64' },
+    { os: 'ubuntu-22.04', arch: 'x86_64' },
   ]);
 });
 
@@ -187,20 +183,16 @@ test('render prep skips Docker for an empty list and requires both outputs for e
 });
 
 test('run real smoke and gate upload on successful package verification', () => {
-  for (const job of [linux, windows]) {
-    assert.match(commands(job), /pnpm desktop:dev-build[\s\S]+node desktop-smoke\/smoke.mjs/);
-    assert.match(commands(job), /--report .*--artifacts-dir|--report .*\n +--artifacts-dir/);
-    assert.equal(job.steps.at(-1).if, 'always()');
-  }
+  assert.match(commands(linux), /pnpm desktop:dev-build[\s\S]+node desktop-smoke\/smoke.mjs/);
+  assert.match(commands(linux), /--report .*--artifacts-dir|--report .*\n +--artifacts-dir/);
+  assert.equal(linux.steps.at(-1).if, 'always()');
   assert.match(commands(linux), /xvfb-run .*dbus-run-session/);
-  assert.match(commands(windows), /edge-driver.ps1[\s\S]+--shared-profile/);
   assert.match(commands(bundle), /bundles.mjs notices[\s\S]+pnpm desktop:build[\s\S]+bundles.mjs tools[\s\S]+bundles.mjs verify/);
-  const [nsis, diagnostics, upload] = bundle.steps.slice(-3);
-  assert.equal(nsis.if, "failure() && runner.os == 'Windows'");
-  assert.equal(nsis.with.path, '${{ runner.temp }}/nsis-components-unverified.json');
+  const [diagnostics, upload] = bundle.steps.slice(-2);
   assert.equal(upload.with.path, '${{ runner.temp }}/desktop/');
-  const producer = readFileSync(new URL('./bundles.mjs', import.meta.url), 'utf8');
-  assert.match(producer, /windowsEvidence\(\{[^}]*diagnostics: RUNNER_TEMP,/);
+  const config = JSON.parse(readFileSync(new URL('../../src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
+  assert.deepEqual(config.bundle.targets, ['appimage']);
+  assert.match(commands(bundle), /xvfb-run .*dbus-run-session.*bundles\.mjs verify/);
   assert.equal(diagnostics.if, 'failure()');
   assert.match(diagnostics.with.path, /desktop\/evidence\/$/);
   assert.ok(upload.uses.startsWith('actions/upload-artifact@'));
@@ -216,7 +208,6 @@ test('Linux requires the GTK drops, shell probes and Home roundtrip in one full 
   const run = smoke.indexOf('--report ' + output);
   assert.ok(run !== -1 && smoke.indexOf('node scripts/desktop-ci/check-smoke.mjs ' + output) > run);
   assert.doesNotMatch(smoke, /--only/);
-  assert.doesNotMatch(commands(windows), /check-smoke\.mjs/);
   const dir = mkdtempSync(join(tmpdir(), 'desktop-report-'));
   context.after(() => rmSync(dir, { recursive: true, force: true }));
   const report = join(dir, 'report.json');

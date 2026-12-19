@@ -4,11 +4,10 @@
 // own group) and then by token: any process that still carries the run token in
 // its environment after the group is gone is a leak, and is killed and reported.
 
-import { execFile, spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { createServer } from 'node:net';
-import { join, win32 } from 'node:path';
-import { promisify } from 'node:util';
+import { join } from 'node:path';
 
 import { WebDriverClient } from './webdriver.mjs';
 import { processesWithToken, listeningSockets } from './procfs.mjs';
@@ -27,53 +26,9 @@ export function freePort() {
   });
 }
 
-/** `taskkill` arguments that end a process and everything it started. */
-export function windowsKillArgs(pid) {
-  if (!Number.isSafeInteger(pid) || pid < 1) throw new Error('missing driver PID');
-  return ['/PID', String(pid), '/T', '/F'];
-}
-
-/** Match a single development app below our live driver, across any native driver in between. */
-export function windowsAppPid(rows, driverPid, appPath) {
-  const byPid = new Map(rows.map((row) => [row.ProcessId, row]));
-  const wanted = win32.normalize(appPath).toLowerCase();
-  const matches = rows.filter((row) => {
-    if (!row.ExecutablePath || win32.normalize(row.ExecutablePath).toLowerCase() !== wanted) return false;
-    const seen = new Set();
-    while (row && !seen.has(row.ProcessId)) {
-      if (row.ProcessId === driverPid) return true;
-      seen.add(row.ProcessId);
-      row = byPid.get(row.ParentProcessId);
-    }
-    return false;
-  });
-  const pid = matches[0]?.ProcessId;
-  if (matches.length !== 1 || !Number.isSafeInteger(pid) || pid < 1) {
-    throw new Error(`expected one development app under driver PID ${driverPid}, found ${matches.length}`);
-  }
-  return pid;
-}
-
-export async function findWindowsApp(driver, appPath) {
-  const command = `
-    $ErrorActionPreference = 'Stop'
-    [Console]::OutputEncoding = [Text.Encoding]::UTF8
-    Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,ExecutablePath | ConvertTo-Json -Compress`;
-  const { stdout } = await promisify(execFile)('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], {
-    windowsHide: true, timeout: 10_000,
-  });
-  if (driver.exited()) throw new Error('the driver exited during process inspection');
-  return windowsAppPid(JSON.parse(stdout), driver.pid, appPath);
-}
-
 function signalGroup(child, signal) {
   const { pid } = child;
   if (!pid) return false;
-  if (process.platform === 'win32') {
-    // Never target a PID after the child exited. It may have been reused.
-    if (child.exitCode !== null || child.signalCode !== null) return false;
-    return spawnSync('taskkill', windowsKillArgs(pid), { stdio: 'ignore', windowsHide: true }).status === 0;
-  }
   try {
     process.kill(-pid, signal);
     return true;
@@ -101,7 +56,7 @@ export async function startDriver({ driverBin, nativeDriver, env, logDir, label 
   const nativePort = await freePort();
   const args = ['--port', String(port), '--native-port', String(nativePort)];
   if (nativeDriver) args.push('--native-driver', nativeDriver);
-  const child = spawn(driverBin, args, { env, detached: true, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(driverBin, args, { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
   const output = [];
   const sink = logDir ? createWriteStream(join(logDir, `${label}.log`), { flags: 'a' }) : null;
   const capture = (chunk) => {
@@ -185,7 +140,7 @@ export async function killLeftovers(token, { graceMs = 2000 } = {}) {
 export function launchSecond({ appPath, env, timeoutMs = 15_000 }) {
   return new Promise((resolve) => {
     const started = Date.now();
-    const child = spawn(appPath, [], { env, detached: true, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+    const child = spawn(appPath, [], { env, detached: true, stdio: ['ignore', 'ignore', 'pipe'] });
     let stderr = '';
     child.stderr.on('data', (chunk) => {
       stderr += String(chunk);

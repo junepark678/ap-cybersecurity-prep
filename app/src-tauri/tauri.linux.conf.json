@@ -1,11 +1,6 @@
 {
   "bundle": {
     "linux": {
-      "deb": {
-        "files": {
-          "/usr/share/doc/practice-exam/copyright": "../scripts/native-inventory-linux/gst-plugin-tauri.txt"
-        }
-      },
       "appimage": {
         "files": {
           "/usr/share/doc/practice-exam/copyright": "../scripts/native-inventory-linux/appimage-notices.txt",

@@ -48,28 +48,11 @@ function inspect(tool, args, file) {
 
 export function inspectBinary(file, bytes) {
   const type = binaryType(bytes);
-  if (!type) throw new Error(file + ': missing native binary signature');
+  if (type !== 'ELF') throw new Error(file + ': expected an ELF binary');
   checkRuntime(file, bytes);
-  let imports;
-  if (type === 'ELF') {
-    const elf = inspect('readelf', ['--wide', '--file-header', '--dynamic', '--symbols'], file);
-    if (!/Type:\s+(?:EXEC|DYN)\b/.test(elf)) throw new Error('invalid ELF executable: ' + file);
-    imports = [...elf.matchAll(/\(NEEDED\).*?\[([^\]]+)\]/g)].map(match => match[1]);
-  } else if (type === 'Mach-O') {
-    const mach = process.platform === 'darwin'
-      ? inspect('otool', ['-arch', 'all', '-l'], file)
-      : inspect('llvm-objdump', ['--macho', '--arch=all', '--private-headers'], file);
-    if (!mach.includes('LC_SEGMENT')) throw new Error('invalid Mach-O: ' + file);
-    imports = [...mach.matchAll(/^\s*name (.+?) \(offset \d+\)/gm)].map(match => match[1]);
-  } else {
-    // llvm-readobj reports both Import and DelayImport blocks with --coff-imports.
-    const pe = inspect('llvm-readobj', ['--file-headers', '--coff-imports'], file);
-    if (!pe.includes('ImageOptionalHeader') ||
-        (/DelayImportDescriptorRVA: 0x[1-9A-F]/i.test(pe) && !pe.includes('DelayImport {'))) {
-      throw new Error('incomplete PE import inspection: ' + file);
-    }
-    imports = [...pe.matchAll(/(?:Delay)?Import \{\s+Name: (.+)/g)].map(match => match[1].trim());
-  }
+  const elf = inspect('readelf', ['--wide', '--file-header', '--dynamic', '--symbols'], file);
+  if (!/Type:\s+(?:EXEC|DYN)\b/.test(elf)) throw new Error('invalid ELF executable: ' + file);
+  const imports = [...elf.matchAll(/\(NEEDED\).*?\[([^\]]+)\]/g)].map(match => match[1]);
   for (const dependency of imports) checkDependency(dependency);
   return { type, imports: [...new Set(imports)].sort() };
 }

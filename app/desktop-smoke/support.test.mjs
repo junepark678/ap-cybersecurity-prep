@@ -11,9 +11,8 @@ import { deflateSync } from 'node:zlib';
 import { Assertions, Gap, formatResults, runChecks, summarise } from './kit.mjs';
 import { contentStats, decodePng } from './png.mjs';
 import * as probes from './probes.mjs';
-import { DEV_IDENTIFIER, RELEASE_IDENTIFIER, appFoldersIn, assertIsolated, createProfile, createSharedProfile, isInside } from './profile.mjs';
-import { windowsAppPid, windowsKillArgs } from './driver.mjs';
-import { createHarness, trackDownloads } from './harness.mjs';
+import { DEV_IDENTIFIER, RELEASE_IDENTIFIER, appFoldersIn, assertIsolated, createProfile, isInside } from './profile.mjs';
+import { trackDownloads } from './harness.mjs';
 import { TOKEN_VAR, decodeAddress, externalSockets, isLoopbackAddress, listeningSockets, parseNetTable, processesWithToken } from './procfs.mjs';
 
 const scratch = (t) => {
@@ -355,87 +354,7 @@ test('probes never write an inline style attribute or an inline script in markup
   }
 });
 
-// -- the Windows profile (its logic only: nothing here runs a Windows program) ------------------------
-
-test('the shared profile needs consent, the development identifier and an empty data folder', (t) => {
-  const localAppData = scratch(t);
-  const userProfile = scratch(t);
-  const inherit = { LOCALAPPDATA: localAppData, USERPROFILE: userProfile, PATH: 'x' };
-  const base = { identifier: DEV_IDENTIFIER, token: 'tok', inherit };
-  assert.throws(() => createSharedProfile({ ...base, acknowledged: false }), /--shared-profile/);
-  assert.throws(() => createSharedProfile({ ...base, identifier: RELEASE_IDENTIFIER, acknowledged: true }), /development build/);
-  assert.throws(() => createSharedProfile({ ...base, inherit: { PATH: 'x' }, acknowledged: true }), /LOCALAPPDATA/);
-
-  const profile = createSharedProfile({ ...base, acknowledged: true });
-  assert.equal(profile.shared, true);
-  assert.equal(profile.dataFolder, join(localAppData, DEV_IDENTIFIER));
-  assert.equal(profile.downloads, join(userProfile, 'Downloads'));
-  assert.equal(profile.env[TOKEN_VAR], 'tok');
-  assert.equal(profile.env.PATH, 'x');
-  assertIsolated(profile);
-  assert.throws(() => assertIsolated({ ...profile, dataFolder: join(localAppData, RELEASE_IDENTIFIER) }), /not isolated/);
-  profile.cleanup();
-  assert.throws(() => statSync(profile.root));
-
-  // Existing data in the development folder is never deleted unless the caller says so.
-  mkdirSync(join(localAppData, DEV_IDENTIFIER, 'EBWebView'), { recursive: true });
-  writeFileSync(join(localAppData, DEV_IDENTIFIER, 'EBWebView', 'keep'), 'x');
-  assert.throws(() => createSharedProfile({ ...base, acknowledged: true }), /already holds data/);
-  assert.equal(statSync(join(localAppData, DEV_IDENTIFIER, 'EBWebView', 'keep')).isFile(), true);
-  const reset = createSharedProfile({ ...base, acknowledged: true, resetDevData: true });
-  assert.throws(() => statSync(join(localAppData, DEV_IDENTIFIER)));
-  reset.cleanup();
-  // The release identifier's folder is never touched.
-  mkdirSync(join(localAppData, RELEASE_IDENTIFIER));
-  const again = createSharedProfile({ ...base, acknowledged: true });
-  again.cleanup();
-  assert.equal(statSync(join(localAppData, RELEASE_IDENTIFIER)).isDirectory(), true);
-});
-
-test('Windows tracks only the development app under this driver, even with a same-name release running', () => {
-  const dev = 'C:/build/dev/practice-exam.exe';
-  const driver = { ProcessId: 100, ParentProcessId: 1, ExecutablePath: 'C:/tools/tauri-driver.exe' };
-  const native = { ProcessId: 101, ParentProcessId: 100, ExecutablePath: 'C:/tools/msedgedriver.exe' };
-  const app = { ProcessId: 102, ParentProcessId: 101, ExecutablePath: dev };
-  const release = { ProcessId: 200, ParentProcessId: 1, ExecutablePath: 'C:/Program Files/Practice Exam/practice-exam.exe' };
-  const otherDev = { ProcessId: 201, ParentProcessId: 1, ExecutablePath: dev };
-  const rows = [release, otherDev, driver, native, app];
-  assert.equal(windowsAppPid(rows, driver.ProcessId, dev.toUpperCase()), app.ProcessId);
-  assert.deepEqual(windowsKillArgs(driver.ProcessId), ['/PID', '100', '/T', '/F']);
-  assert.throws(() => windowsKillArgs(undefined), /missing driver PID/);
-  const withoutApp = rows.slice(0, -1);
-  assert.throws(() => windowsAppPid(withoutApp, driver.ProcessId, dev), /found 0/);
-  assert.throws(() => windowsAppPid([...withoutApp, { ...release, ParentProcessId: native.ProcessId }], driver.ProcessId, dev), /found 0/);
-  assert.throws(() => windowsAppPid([...rows, { ...app, ProcessId: 103 }], driver.ProcessId, dev), /found 2/);
-  assert.throws(() => windowsAppPid(rows.filter((row) => row !== native), driver.ProcessId, dev), /found 0/);
-});
-
-test('Windows teardown before a session never targets a running release or a new release export', { skip: process.platform !== 'linux' }, async (t) => {
-  const root = scratch(t);
-  const downloads = join(root, 'Downloads');
-  const appPath = join(root, 'practice-exam.exe');
-  mkdirSync(downloads);
-  writeFileSync(appPath, 'development binary');
-  // Simulate the shared Windows profile and process tools without running taskkill.
-  writeFileSync(join(root, 'tasklist'), `#!/bin/sh
-echo '"practice-exam.exe","200"'
-`, { mode: 0o755 });
-  const calls = join(root, 'taskkill.log');
-  writeFileSync(join(root, 'taskkill'), `#!/bin/sh
-echo "$@" >> "$USERPROFILE/taskkill.log"
-`, { mode: 0o755 });
-  t.mock.property(process, 'env', { ...process.env, LOCALAPPDATA: root, USERPROFILE: root, PATH: root });
-  t.mock.property(process, 'platform', 'win32');
-  const harness = await createHarness({ appPath, sharedProfile: true, token: 'test' });
-  const release = join(downloads, 'practice-attempt-20261217-110000.json');
-  writeFileSync(release, 'release export');
-  const report = await harness.stop();
-  assert.deepEqual(report.leftovers, []);
-  assert.equal(existsSync(calls), false);
-  assert.equal(readFileSync(release, 'utf8'), 'release export');
-});
-
-test('shared Downloads reports verified names and leaves every file untouched', (t) => {
+test('export tracking checks only files with the expected run token', (t) => {
   const dir = scratch(t);
   const file = (index) => `practice-attempt-20261217-10000${index}.json`;
   const save = (index, text) => writeFileSync(join(dir, file(index)), text);
@@ -450,13 +369,12 @@ test('shared Downloads reports verified names and leaves every file untouched', 
   assert.equal(downloads.verifyExport(file(2), readFileSync(join(dir, file(2)), 'utf8')), false);
   save(3, text); // Even an exact copy is not ours unless explicitly verified.
   save(4, 'unrelated release export');
-  assert.deepEqual(downloads.verifiedNames(), [file(1)]);
   assert.equal(readFileSync(join(dir, file(1)), 'utf8'), text);
   assert.equal(readFileSync(join(dir, file(0)), 'utf8'), 'earlier release export');
   assert.deepEqual(downloads.list().map((item) => item.name), [file(1), file(2), file(3), file(4)]);
 });
 
-test('shared Downloads reporting leaves modified or replaced exports alone, even a replacement with identical bytes', (t) => {
+test('export tracking detects replacement with identical bytes', (t) => {
   const dir = scratch(t);
   const downloads = trackDownloads(dir);
   const text = JSON.stringify({ smokeId: downloads.smokeId });
@@ -471,7 +389,6 @@ test('shared Downloads reporting leaves modified or replaced exports alone, even
   writeFileSync(replaced, text);
   rmSync(missing);
   assert.equal(downloads.verifyExport(names[1], text), false);
-  assert.deepEqual(downloads.verifiedNames(), names);
   assert.equal(readFileSync(modified, 'utf8'), 'x'.repeat(text.length));
   assert.equal(readFileSync(replaced, 'utf8'), text);
   assert.equal(readFileSync(join(dir, 'moved.json'), 'utf8'), text);

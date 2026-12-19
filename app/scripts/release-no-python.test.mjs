@@ -101,8 +101,8 @@ test('reads the shipped closure, repeated PDFs and inert installer bytes without
     ['study/guide.pdf', guide], ['study/nested.PDF', nested], ['MANIFEST.json', '{"title":"Python"}'],
     ['desktop/README.md', 'Python is used only by validators.'],
     ['desktop/inventory.json', '{"runtime":["libgtk-3-0"]}'],
-    ['desktop/Linux/evidence/deb-window.png', Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex')],
-    ...['deb', 'AppImage', 'dmg', 'exe', 'app.zip'].map(ext => ['desktop/app.' + ext, Buffer.from([0, 255, 1])]),
+    ['desktop/Linux/evidence/appimage-window.png', Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex')],
+    ['desktop/Linux/Practice.AppImage', Buffer.from([0, 255, 1])],
   ];
   const archive = zip(entries);
   write('clean.zip', archive);
@@ -111,7 +111,7 @@ test('reads the shipped closure, repeated PDFs and inert installer bytes without
   const before = readdirSync(work);
   const result = run('--pdf', 'a.pdf', '--release', 'clean.zip', '--pdf', 'b.pdf');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /11 ZIP members, 5 PDFs, 2 attachments/);
+  assert.match(result.stdout, /7 ZIP members, 5 PDFs, 2 attachments/);
   assert.deepEqual(readdirSync(work), before);
   assert.deepEqual(readFileSync(path.join(work, 'clean.zip')), archive);
 });
@@ -119,7 +119,7 @@ test('reads the shipped closure, repeated PDFs and inert installer bytes without
 for (const [name, content, pattern] of [
   ['cache.PYC', 'fixture', /cache\.PYC: forbidden path/],
   ['package.json', '{"dependencies":{"python":"^3.12"}}', /runtime\/dependency metadata/],
-  ['control', 'Package: sample\nDepends: libc6,\n python3.12\n', /runtime\/dependency metadata/],
+  ['runtime.toml', 'requires-python = ">=3.12"\n', /runtime\/dependency metadata/],
   ['blob', Buffer.from('\x7fELF\0libpython3.12.so.1.0\0'), /runtime signature/],
   ['bytecode', Buffer.from('cb0d0d0a000000000000000000000000e3', 'hex'), /Python bytecode/],
   ['launch', '#!/usr/bin/env python3\n', /Python shebang/],
@@ -156,7 +156,7 @@ test('rejects forbidden ZIP paths, metadata, launchers and opaque sidecars', () 
     ['README.md', '#!/usr/bin/python3\n', /Python shebang/],
     ['readme.txt', Buffer.from('MZ\0python312.dll'), /runtime signature/],
     ['sidecar.txt', Buffer.from([0, 255]), /opaque payload/],
-    ['desktop/Linux/evidence/deb-window.png', Buffer.from([0, 255]), /opaque payload/],
+    ['desktop/Linux/evidence/appimage-window.png', Buffer.from([0, 255]), /opaque payload/],
     ['../outside', 'x', /unsafe ZIP/],
     ['/absolute', 'x', /unsafe ZIP/],
   ]) reject(pattern, '--release', write('bad.zip', zip([[name, data]])));
