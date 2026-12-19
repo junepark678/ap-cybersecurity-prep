@@ -332,7 +332,11 @@ The checker reports a question with no slot and skips its key. Every key must be
 
 A `natural-numeric` slot requires strictly ascending values from A to D. Each option can contain one unambiguous number, with the same unit across all four options. Accepted forms include plain numbers, leading decimals such as `.9`, thousands groups of three and dotted addresses or versions compared part by part. Signs and stray commas fail.
 
-Multiple numbers are allowed only when all four options match the same complete format below. Compare the first field numerically, then the second when the first fields tie. Equal pairs fail even if the wording differs.
+Multiple numbers are allowed only when all four options match the same complete packet or pair format.
+
+For packets such as `Inbound TCP port 443 from 10.53.6.40 to 10.53.7.5`, keep the direction (`Inbound` or `Outbound`), protocol (`TCP` or `UDP`), port and destination identical. Use a decimal port from 0 through 65535 without leading zeros and two dotted-decimal IPv4 addresses. Compare only the sources, numerically from the first octet through the fourth. Repeated sources, missing fields and extra text fail.
+
+For the pairs below, compare the first field numerically, then the second when the first fields tie. Equal pairs fail even if the wording differs.
 
 | Option format | First field | Second field |
 | --- | --- | --- |
