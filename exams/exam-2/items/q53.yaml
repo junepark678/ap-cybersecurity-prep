@@ -20,13 +20,13 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Clean desk — passersby reading customer papers left on an unattended desk"
+      text: "Clean desk — passersby reading private details on unattended paperwork"
   B:
     - type: paragraph
       text: "Clean desk — someone using an unattended computer that is still signed in"
   C:
     - type: paragraph
-      text: "Device locking — passersby reading customer papers left on an unattended desk"
+      text: "Device locking — passersby reading private details on unattended paperwork"
   D:
     - type: paragraph
       text: "Device locking — someone using an unattended computer that is still signed in"

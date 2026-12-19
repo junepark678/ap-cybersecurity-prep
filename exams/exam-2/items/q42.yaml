@@ -15,20 +15,20 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: "Reedmarsh Storage keeps 40,000 scanned client files on reed-store. Its risk record rated outside access to reed-store as moderate. Reedmarsh then added account lockout and a second sign-in factor, and the record now rates the risk as low. If an intruder still got in, the same 40,000 files would be exposed. Reedmarsh's owners have stated that they will tolerate a risk rated low. Which statement best describes what the change accomplished?"
+  text: "Reedmarsh Storage keeps 40,000 scanned client files on reed-store. Its risk record rated outside access to reed-store as moderate. Reedmarsh then added account lockout and a second sign-in factor, and the record now rates the risk as low. A successful intruder could still read all 40,000 files. Reedmarsh's owners have stated that they will tolerate a risk rated low. Which statement best describes what the change accomplished?"
 options:
   A:
   - type: paragraph
-    text: Likelihood fell and impact stayed the same; the low rating left is residual risk Reedmarsh accepts
+    text: Likelihood fell and impact was unchanged; Reedmarsh accepts the residual risk
   B:
   - type: paragraph
-    text: Likelihood and impact both fell; the low rating left is residual risk Reedmarsh accepts
+    text: Likelihood and impact both fell; Reedmarsh accepts the residual risk
   C:
   - type: paragraph
-    text: Likelihood fell and impact stayed the same; the controls left no remaining exposure for Reedmarsh to accept
+    text: Likelihood fell and impact was unchanged; the controls eliminated all exposure
   D:
   - type: paragraph
-    text: Likelihood and impact both fell; the controls left no remaining exposure for Reedmarsh to accept
+    text: Likelihood and impact both fell; the controls eliminated all exposure
 key: A
 option_order: free
 judgment: true
