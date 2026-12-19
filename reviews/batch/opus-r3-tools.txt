@@ -1,0 +1,344 @@
+# Opus batch round 3 raw tool output (issue #53), commit 8447f62a44eb34537b8057687ac4ba3f3023a3e3
+
+## render (container): render-container.sh . 1 2 3 4 5 -> render check: 0 failure(s) for each exam
+
+## build hashes
+exam-1 exam_hash 7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c frq_hash 1eed74a47d2015a66d2466a0a9a89bd3e66572365c7adc62aabe072c91da426d
+exam-2 exam_hash 14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477 frq_hash 914727d928bb467b41002e6b2714d140756df405b2a7772c839f955da147e570
+exam-3 exam_hash 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff frq_hash 58e39514a8a6c7afedaaa1296134c577770ca3351fc06f8db7c5bf84b57d3f61
+exam-4 exam_hash 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0 frq_hash 7fc91b8c15c007df84e46e7274bd367ae2ac9f4bea0229145e1a740bb108be8a
+exam-5 exam_hash 381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3 frq_hash 73d6d47bc6edef66d63e0ae2e1e34a5ae034b5f4112a6fe2ace470e7b5bb94a1
+
+## uv run apcy council status exam-1
+{
+  "exam": "exam-1",
+  "exam_hash": "7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c",
+  "cleared": false,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 8,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 4,
+      "satisfied": false,
+      "missing_items": [
+        "exam-1-q24",
+        "exam-1-q25",
+        "exam-1-q26"
+      ],
+      "whole_exam_due": true,
+      "whole_exam_criteria_due": [
+        "5",
+        "7",
+        "8",
+        "9"
+      ],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+## uv run apcy council status exam-2
+{
+  "exam": "exam-2",
+  "exam_hash": "14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 5,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 2,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+## uv run apcy council status exam-3
+{
+  "exam": "exam-3",
+  "exam_hash": "2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 4,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+## uv run apcy council status exam-4
+{
+  "exam": "exam-4",
+  "exam_hash": "544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 4,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 3,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+## uv run apcy council status exam-5
+{
+  "exam": "exam-5",
+  "exam_hash": "381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 10,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 5,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+## uv run apcy validate exams/exam-1
+apcy validate: ok (1 target(s))
+  exams/exam-1
+exit 0
+
+## uv run apcy validate exams/exam-2
+apcy validate: ok (1 target(s))
+  exams/exam-2
+exit 0
+
+## uv run apcy validate exams/exam-3
+apcy validate: ok (1 target(s))
+  exams/exam-3
+exit 0
+
+## uv run apcy validate exams/exam-4
+apcy validate: ok (1 target(s))
+  exams/exam-4
+exit 0
+
+## uv run apcy validate exams/exam-5
+apcy validate: ok (1 target(s))
+  exams/exam-5
+exit 0
+
+## uv run apcy verify exams/exam-1
+apcy verify: ok (21 script-verified, 39 conceptual)
+  exams/exam-1: 21 script-verified, 39 conceptual
+conceptual in exam-1 (not script-verified): q01-q03, q05, q06, q09, q11, q13, q15-q22, q24, q27-q29, q31, q37-q48, q51, q54, q56, q58-q60
+exit 0
+
+## uv run apcy verify exams/exam-2
+apcy verify: ok (14 script-verified, 46 conceptual)
+  exams/exam-2: 14 script-verified, 46 conceptual
+conceptual in exam-2 (not script-verified): q01-q05, q07-q15, q17-q22, q27-q36, q38, q40, q42-q45, q47-q51, q53, q55, q57, q58, q60
+exit 0
+
+## uv run apcy verify exams/exam-3
+apcy verify: ok (15 script-verified, 45 conceptual)
+  exams/exam-3: 15 script-verified, 45 conceptual
+conceptual in exam-3 (not script-verified): q01-q12, q16-q18, q22-q26, q29-q31, q35-q38, q40-q43, q45-q49, q52-q60
+exit 0
+
+## uv run apcy verify exams/exam-4
+apcy verify: ok (11 script-verified, 49 conceptual)
+  exams/exam-4: 11 script-verified, 49 conceptual
+conceptual in exam-4 (not script-verified): q02-q04, q06-q10, q12-q16, q19-q33, q35, q37-q46, q48, q49, q51, q53-q59
+exit 0
+
+## uv run apcy verify exams/exam-5
+apcy verify: ok (21 script-verified, 39 conceptual)
+  exams/exam-5: 21 script-verified, 39 conceptual
+conceptual in exam-5 (not script-verified): q02-q06, q09, q10, q13-q15, q17-q25, q27, q29, q31, q32, q34-q39, q42, q47-q49, q52, q53, q56-q58, q60
+exit 0
+
+
+## uv run apcy dupes exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy dupes: 300 items, 70 FRQ parts; 0 failing, 0 waived, 0 reported, 0 leak candidates (2.0s)
+  report: build/dupes.md, build/leaks.md
+exit 0
+
+## uv run apcy keys check --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy keys check: ok (5 exam(s))
+exit 0
+
+## uv run apcy blueprint conform --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy blueprint conform: ok (5 exam(s))
+exit 0
+
+## uv run apcy council check
+apcy council check: ok (6 ledgers)
+exit 0
+
+## uv run python -m pytest -q tests/test_exam_plans.py tests/test_blueprint_freeze.py
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 0.67s
+
+## batch metrics (script over item records; reading load via tools/apcy/drafted.py)
+## key grid distances (positions differing of 60; rule >=40)
+ e1-e2: 46
+ e1-e3: 47
+ e1-e4: 44
+ e1-e5: 46
+ e2-e3: 44
+ e2-e4: 44
+ e2-e5: 46
+ e3-e4: 44
+ e3-e5: 45
+ e4-e5: 51
+## mean difficulty index (rule within 0.1 of batch mean)
+ e1: 1.983 (diff -0.017)
+ e2: 2.000 (diff +0.000)
+ e3: 1.983 (diff -0.017)
+ e4: 2.017 (diff +0.017)
+ e5: 2.017 (diff +0.017)
+ batch mean 2.000
+## LO coverage (items + FRQ parts)
+ LOs in index: 79  below 2: []
+## same-LO MCQ pairs differing in fewer than 2 of task_shape/evidence_kind/direction
+ count 0
+ exam-1: reading load 6029 words (-3.11% of mean 6222); timing 3996 s
+ exam-2: reading load 6196 words (-0.42% of mean 6222); timing 3976 s
+ exam-3: reading load 6218 words (-0.07% of mean 6222); timing 4007 s
+ exam-4: reading load 6448 words (+3.63% of mean 6222); timing 4048 s
+ exam-5: reading load 6221 words (-0.02% of mean 6222); timing 4041 s
+
+## set layouts and FRQ source mapping (script over records)
+exam-1 sets: s01 Q15-17 excerpt [1.1.B 2.1.A 1.4.B]; s02 Q24-26 mixed [3.5.E 1.3.B 3.5.B]; s03 Q32-34 table [3.1.B 3.4.B 3.4.D]; s04 Q40-43 excerpt [2.2.C 2.3.B 2.4.A 2.1.G]; s05 Q51-53 log [5.1.A 5.6.A 5.6.C]
+exam-2 sets: s01 Q17-19 excerpt [2.1.B 4.3.A 2.2.B]; s02 Q23-26 log [1.2.A 4.2.D 4.4.D 4.4.A]; s03 Q31-33 excerpt [1.5.A 3.2.A 3.1.B]; s04 Q39-41 table [4.1.C 4.1.D 4.3.C]; s05 Q48-50 excerpt [5.2.A 5.1.C 5.6.B]
+exam-3 sets: s01 Q19-21 mixed [5.2.D 5.1.A 5.6.B]; s02 Q27-29 excerpt [1.1.C 1.2.C 2.1.A]; s03 Q34-36 log [2.4.C 2.2.A 2.3.B]; s04 Q42-45 excerpt [1.5.B 5.5.B 5.1.B 5.6.C]; s05 Q50-52 table [3.2.B 3.5.E 3.1.C]
+exam-4 sets: s01 Q16-18 log [5.6.E 5.1.B 5.6.A]; s02 Q25-27 excerpt [1.4.B 1.4.A 2.1.B]; s03 Q33-36 table [2.2.B 2.3.B 2.1.F 2.4.B]; s04 Q44-46 excerpt [1.3.B 1.3.C 3.1.B]; s05 Q53-55 message [4.4.D 4.2.A 4.3.A]
+exam-5 sets: s01 Q18-20 excerpt [1.5.A 5.1.B 5.5.A]; s02 Q26-28 log [3.1.B 3.5.E 3.5.C]; s03 Q35-38 excerpt [1.1.C 1.2.C 4.2.B 2.1.A]; s04 Q43-45 mixed [5.6.D 5.6.C 5.2.D]; s05 Q49-51 table [4.1.A 4.3.D 4.4.B]
+exam-1 FRQ device=station-print-server sources=S1:log S2:table S3:table S4:log S5:table S6:log split=[2, 2, 3, 3, 4]
+   parts->sources(evidence rows): A:S1+S2(log/table) B:S1+S2(log/table) C:S2+S5(table) D:S2+S3+S4(log/table) E:S2+S6(log/table)
+exam-2 FRQ device=orchard-sensor-gateway sources=S1:mixed S2:log S3:table S4:log S5:table S6:table split=[2, 2, 3, 3, 4]
+   parts->sources(evidence rows): A:S1+S2(log/mixed) B:S1+S3(mixed/table) C:S4+S5(log/table) D:S1(mixed) E:S1+S6(mixed/table)
+exam-3 FRQ device=animation-render-workstation sources=S1:table S2:table S3:log S4:log S5:table S6:log split=[2, 2, 3, 3, 4]
+   parts->sources(evidence rows): A:S1+S3(log/table) B:S4(log) C:S1+S3(log/table) D:S1+S2(table) E:S1+S5+S6(log/table)
+exam-4 FRQ device=field-survey-laptop sources=S1:log S2:table S3:table S4:table S5:log S6:table split=[3, 4, 2, 2, 3]
+   parts->sources(evidence rows): A:S1+S2(log/table) B:S4(table) C:S3(table) D:S3(table) E:S5+S6(log/table)
+exam-5 FRQ device=stockroom-database-host sources=S1:table S2:log S3:table S4:table S5:table S6:log split=[4, 3, 2, 3, 2]
+   parts->sources(evidence rows): A:S1+S2(log/table) B:S3(table) C:S1+S5+S6(log/table) D:S1+S4(table) E:S1+S4(table)
+
+## uv run apcy registry check
+content lint passed
+
+## uv run apcy council check (after appending the Opus round 3 batch entry)
+apcy council check: ok (6 ledgers)
