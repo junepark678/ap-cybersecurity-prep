@@ -81,3 +81,16 @@ and Q59. Section I 8 still opens the Q24–26 set with its log and table, and
 page 12 continues the Q32–34 set under its header. Inspection at 60 dpi
 found no overflow, clipping or stranded set member. The other pages match
 the earlier render. Current page hashes are in `build/exam-1/pdf/pages.json`.
+
+## Later change (batch round 2)
+
+On 2026-12-20, issue #53 revised Q22, Q24 and source rows 4 and 6 of the
+Q24–26 set for the second batch review. The container render of `2b8432f`
+passed all render checks. Page counts are unchanged: Section I 20, Section
+II 19, explanations 15 and scoring guidelines 7. Compared with the page
+inventory of the last recorded review, the changed pages are Section I 7
+and 8 and explanations 5 and 6. Q22 keeps its stem and four choices on
+Section I 7. Section I 8 still opens the Q24–26 set with its log and table,
+and Q25 and Q26 continue on page 9 under the set header. Inspection at
+60 dpi found no overflow, clipping or stranded set member. Current page
+hashes are in `build/exam-1/pdf/pages.json`.

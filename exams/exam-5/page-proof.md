@@ -61,3 +61,15 @@ unchanged: Section I 21 and explanations 16. Compared with the render at
 its log, the AI assessment and all four choices on Section I 12. Inspection
 at 60 dpi found no overflow or clipping. Current page hashes are in
 `build/exam-5/pdf/pages.json`.
+
+## Later change (batch round 2)
+
+On 2026-12-20, issue #53 revised Q08, Q29, Q30 and Q32 for the second
+batch review. The container render of `2b8432f` passed all render checks. Page
+counts are unchanged: Section I 21 and explanations 16. Compared with the
+page inventory of the last recorded review, the changed pages are Section
+I 3, 11 and 12 and explanations 3 and 9. Q08 keeps its camera log and
+choices on Section I 3, Q29 and Q30 share page 11, and Q32 keeps its log,
+the AI assessment and all four choices on page 12. Inspection at 60 dpi
+found no overflow or clipping. Current page hashes are in
+`build/exam-5/pdf/pages.json`.

@@ -47,3 +47,14 @@ and 13. Q15 and its four-row rule table stay together on Section I 5. Q53
 stays on page 19 after the Q50–52 set closes. Inspection at 60 dpi found no
 overflow, clipping or stranded set member. Current page hashes are in
 `build/exam-3/pdf/pages.json`.
+
+## Later change (batch round 2)
+
+On 2026-12-20, issue #53 revised Q25, Q38, Q40 and Q56 for the second
+batch review. The container render of `2b8432f` passed all render checks. Page
+counts are unchanged: Section I 22 and explanations 15. Compared with the
+page inventory of the last recorded review, the changed pages are Section
+I 7, 13, 14 and 20 and explanations 6, 9, 10 and 14. Each revised question
+keeps its log, terminal or stem with all four choices on one page.
+Inspection at 60 dpi found no overflow, clipping or stranded set member.
+Current page hashes are in `build/exam-3/pdf/pages.json`.
