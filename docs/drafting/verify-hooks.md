@@ -136,10 +136,11 @@ A **question** the recipe cannot read (no rule table, no inline code run where o
 ### Shared controller log
 
 Use the [synthetic controller examples](../../tests/test_verify_radio.py) for the wording.
-Map three zone identifiers to distinct names. Give one dated log with paired five-minute
-summaries for two zones, then a test notice for the third. Keep the model review separate.
+Name the controller in the introduction and map each zone identifier to a distinct name.
+End one dated log with a test notice for a named zone. Keep the model review separate.
 
-- For `logs.radio-evidence`, state that no frequency scan ran that day. Each device total
+- For `logs.radio-evidence`, map three zones, give paired five-minute summaries for two
+  of them and state that no frequency scan ran that day. Each device total
   must be positive and equal the connected and failed counts combined. Ask about two
   different report times. Repeating the observation cannot establish the cause.
 - For `logs.radio-test`, name the notice row and site. Name distinct transfers in each

@@ -1,4 +1,4 @@
-"""Read the paired controller summaries and the separate test notice."""
+"""Read a dated controller log that ends with a separate test notice."""
 
 import re
 from datetime import datetime, timedelta
@@ -8,11 +8,11 @@ from apcy.verify.helpers import logs
 from apcy.verify.items import ParsedItem, inline_text
 from apcy.verify.registry import hook
 
-_ZONE = r"zone=([a-z-]+) is the ([a-z ]+)"
+_ZONE = r"zone=([a-z-]+) is the ([a-z ]+?)"
 _CLOCK = r"((?:[01][0-9]|2[0-3]):[0-5][0-9])"
 
 
-def _controller(item: ParsedItem) -> tuple[dict[str, str], str, list[logs.LogRow]]:
+def _controller(item: ParsedItem) -> tuple[str, dict[str, str], str, list[logs.LogRow]]:
     if [b["type"] for b in item.stimulus] != ["paragraph", "log", "paragraph", "table"]:
         raise ValueError("expected the controller introduction, log and separate review")
     if (
@@ -23,24 +23,21 @@ def _controller(item: ParsedItem) -> tuple[dict[str, str], str, list[logs.LogRow
         or len({o.text for o in item.options}) != 4
     ):
         raise ValueError("expected one question and four distinct answers in single paragraphs")
-    intro = re.fullmatch(
-        r"[A-Za-z ]+'s wireless controller ([a-z0-9-]+) writes a summary for each zone every "
-        r"five minutes: how many devices tried to use the zone's access points, how many stayed "
-        rf"connected and how many failed\. {_ZONE}, {_ZONE} and {_ZONE}\. "
-        r"No scan of the wireless frequencies was run on ([0-9]+ [A-Z][a-z]+)\.",
-        inline_text(item.stimulus[0]["text"]),
-    )
-    if not intro:
-        raise ValueError("expected three named zones and a dated statement of no frequency scan")
-    host, z1, name1, z2, name2, z3, name3, date = intro.groups()
-    names = {z1: name1, z2: name2, z3: name3}
-    if len(names) != 3 or len(set(names.values())) != 3:
-        raise ValueError("expected distinct zone identifiers and names")
     (block,) = item.logs()
-    if block.caption != f"{host} controller log, {date}" or [n for n, _ in block.rows] != list(
-        range(1, len(block.rows) + 1)
-    ):
+    caption = re.fullmatch(r"([a-z0-9-]+) controller log, ([0-9]+ [A-Z][a-z]+)", block.caption)
+    if not caption or [n for n, _ in block.rows] != list(range(1, len(block.rows) + 1)):
         raise ValueError("check the controller caption and row numbers")
+    host, date = caption.groups()
+    intro = inline_text(item.stimulus[0]["text"])
+    zones = re.findall(rf"{_ZONE}(?=, | and |\.)", intro)
+    names = dict(zones)
+    if (
+        f"wireless controller {host} " not in intro
+        or not zones
+        or len(names) != len(zones)
+        or len(set(names.values())) != len(zones)
+    ):
+        raise ValueError("expected the named controller and distinct zone identifiers and names")
     rows = logs.parse_rows(block.rows, family="system_log")
     day = datetime.strptime(f"2000 {date}", "%Y %d %B").date()
     if (
@@ -51,7 +48,7 @@ def _controller(item: ParsedItem) -> tuple[dict[str, str], str, list[logs.LogRow
         )
         or any(a.time > b.time for a, b in pairwise(rows))
     ):
-        raise ValueError("expected summaries and a notice from one controller in time order")
+        raise ValueError("expected events and a notice from one controller in time order")
     notice = re.fullmatch(
         rf"notice: approved interference test in zone=([a-z-]+) from {_CLOCK} to {_CLOCK}, "
         r"run by [a-z0-9_-]+; a test emitter will flood the zone's wireless frequencies "
@@ -65,7 +62,7 @@ def _controller(item: ParsedItem) -> tuple[dict[str, str], str, list[logs.LogRow
     ):
         raise ValueError("expected a separate, upcoming wireless interference test")
     site = names.pop(notice[1])
-    return names, site, rows
+    return intro, names, site, rows
 
 
 @hook("logs.radio-evidence")
@@ -78,7 +75,16 @@ def radio_evidence(item: ParsedItem) -> list[bool]:
     )
     if not question or question[1] >= question[2]:
         raise ValueError("expected two distinct summary times in order")
-    names, _, rows = _controller(item)
+    intro, names, _, rows = _controller(item)
+    summary = re.fullmatch(
+        r"[A-Za-z ]+'s wireless controller ([a-z0-9-]+) writes a summary for each zone every "
+        r"five minutes: how many devices tried to use the zone's access points, how many stayed "
+        rf"connected and how many failed\. {_ZONE}, {_ZONE} and {_ZONE}\. "
+        r"No scan of the wireless frequencies was run on ([0-9]+ [A-Z][a-z]+)\.",
+        intro,
+    )
+    if not summary or len(names) != 2 or summary[8] != rows[0].time.strftime("%-d %B"):
+        raise ValueError("expected three named zones and a dated statement of no frequency scan")
     summaries: dict[str, dict[str, bool]] = {}
     for row in rows[:-1]:
         m = re.fullmatch(
@@ -116,7 +122,7 @@ def radio_evidence(item: ParsedItem) -> list[bool]:
 
 @hook("logs.radio-test")
 def radio_test(item: ParsedItem) -> list[bool]:
-    _, site, rows = _controller(item)
+    _, _, site, rows = _controller(item)
     question = re.fullmatch(
         r"In the ([a-z ]+), a tablet sends ([a-z ]+) to the wireless access point and receives "
         r"([a-z ]+) from it\. A desktop sends ([a-z ]+) over a separate cable\. Which transfers "
