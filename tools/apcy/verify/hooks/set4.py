@@ -152,7 +152,7 @@ def _viewer_risk(item: ParsedItem) -> list[bool]:
     question = _question(
         item,
         "log",
-        rf"Suppose an attacker saved malicious instructions in notice ({_POS}), revision "
+        rf"Suppose an attacker altered the stored text of notice ({_POS}), revision "
         rf"({_POS})\. Each display of that revision gives the attacker an independent "
         r"one-in-four chance to act with the viewer's permissions\. Across the "
         r"logged views, which assessment best describes the chance of at least one success "

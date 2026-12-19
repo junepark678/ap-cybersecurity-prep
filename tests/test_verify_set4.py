@@ -155,7 +155,7 @@ def test_all_option_orders_and_stale_keys(name, order):
 
 
 RISK_STEM = (
-    "Suppose an attacker saved malicious instructions in notice 3, revision 2. Each display "
+    "Suppose an attacker altered the stored text of notice 3, revision 2. Each display "
     "of that revision gives the attacker an independent one-in-four chance to act with the "
     "viewer's permissions. Across the logged views, which assessment best describes the chance "
     "of at least one success against each viewer and the potential impact on departures?"
