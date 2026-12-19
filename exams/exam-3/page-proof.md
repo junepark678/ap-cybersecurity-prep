@@ -58,3 +58,14 @@ I 7, 13, 14 and 20 and explanations 6, 9, 10 and 14. Each revised question
 keeps its log, terminal or stem with all four choices on one page.
 Inspection at 60 dpi found no overflow, clipping or stranded set member.
 Current page hashes are in `build/exam-3/pdf/pages.json`.
+
+## Later change (Astra round 10 and Opus round 6 fixes)
+
+On 2026-12-20, commits 7e18309 and 1b974f1 under issue #53 rewrote Q56's
+options and changed Q38's choices C and D, its evidence for C and its
+explanation. The container render of `1b974f1` passed all render checks.
+Page counts are unchanged: Section I 22 and explanations 15. Q56's longer
+explanation moved Q58 onto explanations page 15, so the changed pages since
+the batch round 2 render are Section I 13 and 20 and explanations 9, 14 and
+15. Q38 and Q56 each keep their exhibit or stem and all four choices on one
+page. Inspection at 70 dpi found no overflow or clipping.
