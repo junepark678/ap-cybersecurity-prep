@@ -1,0 +1,1008 @@
+schema_version: 1
+exam: exam-4
+title: Field survey laptop cairn-kit
+device: field-survey-laptop
+sources:
+- id: S1
+  title: Wireless scans recorded by cairn-kit
+  kind: log
+  blocks:
+  - type: paragraph
+    text: >-
+      Cairnpath Survey maps terrain from a summit field camp. Survey lead Sol Arlen collects
+      bearings on the field survey laptop cairn-kit (10.54.20.15) and sends the results to
+      headquarters. The team moves every few days, taking the camp's single Cairnpath-Field
+      radio with it. All six sources use local time in September.
+  - type: paragraph
+    text: >-
+      On Sep 14 the crew finished setting up at 07:00. The laptop stayed on the same desk
+      through the evening. It scanned at setup, during the midday equipment check, when
+      the last survey party returned and after the crew packed the instruments away.
+      A scan records broadcasts in range, whether or not the laptop joined a network.
+  - type: log
+    caption: >-
+      Each scan is a snapshot. The ssid field gives the network name. Each radio keeps
+      its own identifier across scans, even if it changes channels.
+    rows:
+    - n: 1
+      text: 'Sep 14 07:02:10 cairn-kit wlscan[811]: scan=1 ssid=Cairnpath-Field radio=02:54:c1:00:0a:01 channel=1 signal=-48dBm'
+    - n: 2
+      text: 'Sep 14 07:02:10 cairn-kit wlscan[811]: scan=1 ssid=Spindlevale-Visitors radio=02:7e:33:41:90:12 channel=11 signal=-79dBm'
+    - n: 3
+      text: 'Sep 14 13:02:10 cairn-kit wlscan[811]: scan=2 ssid=Cairnpath-Field radio=02:54:c1:00:0a:01 channel=6 signal=-49dBm'
+    - n: 4
+      text: 'Sep 14 13:02:10 cairn-kit wlscan[811]: scan=2 ssid=Cairnpath-Field radio=02:b3:5e:72:1d:44 channel=11 signal=-58dBm'
+    - n: 5
+      text: 'Sep 14 13:02:10 cairn-kit wlscan[811]: scan=2 ssid=Spindlevale-Visitors radio=02:7e:33:41:90:12 channel=11 signal=-80dBm'
+    - n: 6
+      text: 'Sep 14 19:02:10 cairn-kit wlscan[811]: scan=3 ssid=Cairnpath-Field radio=02:54:c1:00:0a:01 channel=6 signal=-50dBm'
+    - n: 7
+      text: 'Sep 14 19:02:10 cairn-kit wlscan[811]: scan=3 ssid=Cairnpath-Field radio=02:b3:5e:72:1d:44 channel=1 signal=-55dBm'
+    - n: 8
+      text: 'Sep 14 19:02:10 cairn-kit wlscan[811]: scan=3 ssid=Spindlevale-Visitors radio=02:7e:33:41:90:12 channel=11 signal=-78dBm'
+    - n: 9
+      text: 'Sep 14 21:02:10 cairn-kit wlscan[811]: scan=4 ssid=Cairnpath-Field radio=02:54:c1:00:0a:01 channel=6 signal=-48dBm'
+    - n: 10
+      text: 'Sep 14 21:02:10 cairn-kit wlscan[811]: scan=4 ssid=Spindlevale-Visitors radio=02:7e:33:41:90:12 channel=11 signal=-80dBm'
+- id: S2
+  title: Approved access points and known nearby networks
+  kind: table
+  blocks:
+  - type: paragraph
+    text: >-
+      Before departure, two technicians checked the identifiers on the equipment against
+      the dispatch register. The mast radio selects its channel automatically. The crew
+      installed no replacement or spare during this stay. The register below includes
+      one nearby service so staff can recognize it from the camp.
+  - type: table
+    caption: Wireless networks recorded by Cairnpath Survey for the summit field camp
+    columns:
+    - Network name
+    - Radio identifier
+    - Location
+    - Status
+    rows:
+    - - Cairnpath-Field
+      - '02:54:c1:00:0a:01'
+      - Equipment mast, summit field camp
+      - Approved (Cairnpath Survey)
+    - - Cairnpath-Base
+      - '02:54:c1:00:0b:07'
+      - Trailhead office, out of radio range of the camp
+      - Approved (Cairnpath Survey)
+    - - Spindlevale-Visitors
+      - '02:7e:33:41:90:12'
+      - Spindlevale Camping visitor wireless lounge, below the camp
+      - Known nearby network for visitors only
+    row_numbers: true
+- id: S3
+  title: Working folder, accounts and key custody notice
+  kind: table
+  blocks:
+  - type: paragraph
+    text: >-
+      On Sep 19 the crew checked the working folder before handing over the laptop.
+      The numbered index follows the terminal listing line for line. All six local
+      accounts can reach the folder. Only the standard permission bits shown here
+      govern their access to the files.
+  - type: code
+    variant: terminal
+    text: |-
+      -rw-r--r-- 1 sarlen fieldops  1704 Sep 10 09:12 survey.key
+      -rw-rw-r-- 1 sarlen fieldops 48210 Sep 14 18:05 bearings.csv
+      -rw-r----- 1 kfoss  fieldops   920 Sep 13 16:44 camps.csv
+  - type: table
+    caption: File index for the listing on cairn-kit
+    columns: [File, Use]
+    rows:
+    - [survey.key, Key for incoming assignments]
+    - [bearings.csv, Measurements entered by the field team]
+    - [camps.csv, Proposed sites for the next move]
+    row_numbers: true
+  - type: table
+    caption: Local accounts on cairn-kit
+    columns:
+    - Account
+    - Local assignment
+    - Member of group fieldops
+    rows:
+    - - sarlen
+      - Sol Arlen, survey lead
+      - 'Yes'
+    - - kfoss
+      - Kenji Foss, site checks
+      - 'Yes'
+    - - ealto
+      - Instrument readings
+      - 'Yes'
+    - - phan
+      - Travel arrangements
+      - 'No'
+    - - lreed
+      - Supply requests
+      - 'No'
+    - - camptech
+      - Shared camp technician account
+      - 'No'
+    row_numbers: true
+    first_row: 4
+  - type: table
+    caption: Cairnpath Survey key custody notice for the file survey.key
+    columns:
+    - Clause
+    - Text
+    rows:
+    - - Purpose
+      - 'Cairnpath Survey HQ encrypts each day''s route assignments for the summit field camp with the camp''s public key. The file survey.key holds the matching private key on cairn-kit. The assignment sheets are accessible to the crew only in encrypted form.'
+    - - Custodian
+      - >-
+        Sol Arlen (sarlen) is the sole key custodian. Only the custodian may access
+        the file survey.key. The job requires exactly read and write permission to use
+        the key and replace its contents when a new key is issued.
+    - - Custody review
+      - >-
+        At handover, record the subject allowed access, the object, the permitted
+        operations and the reason for limiting access to those duties.
+    - - Next shift
+      - >-
+        Kenji Foss (kfoss) will take the laptop to check bearings against the site
+        list. Sol Arlen will continue to open assignments and maintain the key.
+        No one else has key duties.
+    row_numbers: true
+    first_row: 10
+- id: S4
+  title: Password incident findings for cairn-kit
+  kind: table
+  blocks:
+  - type: table
+    caption: Findings confirmed by the Cairnpath Survey incident team
+    columns:
+    - Date
+    - Finding
+    rows:
+    - - Sep 16
+      - >-
+        An unauthorized person copied the password verifier file for all 6 local
+        accounts from an unencrypted Sep 9 backup at the trailhead office. The
+        backup covered account settings only. It contained no survey files.
+    - - Sep 16
+      - >-
+        Each entry holds the SHA-256 digest of the password. No salt was used
+        in hashing or stored with the digest. The six account names and digests
+        still matched those on the laptop when the team checked the backup.
+    - - Sep 16
+      - >-
+        The laptop requires at least 6 characters, with no character classes
+        required. It locks an account after 5 failed sign-ins.
+    - - Sep 18
+      - >-
+        Investigators recovered a complete record of guesses against the copied file. Every candidate
+        came from a published word list. The record identifies the edition used
+        and shows the first and last comparisons for each account.
+    - - Sep 18
+      - >-
+        On Sep 17 from 01:10 to 04:55, equipment outside Cairnpath Survey computed
+        each candidate digest during the run and compared it with the copied
+        digests. The record shows no use of a precomputed table.
+    - - Sep 18
+      - >-
+        Matches for sarlen, kfoss and camptech were single lowercase words of
+        6 to 8 letters. No matches for ealto, phan or lreed. In a separate check,
+        the team compared the full list from that edition with all six verifiers
+        and confirmed the same three matches and no others.
+    - - Sep 18
+      - >-
+        The authentication log covers Sep 12 through Sep 18 without gaps. It shows
+        no failed sign-ins and no lockouts. Staff checked the successful sign-ins
+        against the shift sheets and accounted for each one.
+    - - Sep 19
+      - >-
+        Teo Bain proposed four changes for new passwords. (a) Hash each password
+        with its own fresh random salt and store that salt with the digest.
+        (b) Raise the minimum length from 6 to 14 characters.
+        (c) Lower the lockout threshold from 5 to 3 failed sign-ins.
+        (d) Require a new password every 90 days.
+    row_numbers: true
+- id: S5
+  title: Outbound firewall events on cairn-kit
+  kind: log
+  blocks:
+  - type: paragraph
+    text: >-
+      On Sep 15 the laptop used the camp mast radio. The upload client tried to
+      send the previous day's survey at 08:02 and retried twice in the next three
+      minutes. A technician also checked the clock and looked up the address of
+      the upload server. The firewall excerpt includes unrelated traffic.
+  - type: log
+    caption: >-
+      OUT identifies the outgoing interface. SRC and DST give the source and
+      destination addresses. PORT is the destination port.
+    rows:
+    - n: 1
+      text: 'Sep 15 08:02:11 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.1 PROTO=UDP PORT=53'
+    - n: 2
+      text: 'Sep 15 08:02:12 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.146 PROTO=TCP PORT=443'
+    - n: 3
+      text: 'Sep 15 08:02:20 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.1 PROTO=UDP PORT=123'
+    - n: 4
+      text: 'Sep 15 08:03:12 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.146 PROTO=TCP PORT=443'
+    - n: 5
+      text: 'Sep 15 08:05:12 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.146 PROTO=TCP PORT=443'
+    - n: 6
+      text: 'Sep 15 08:11:40 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.150 PROTO=TCP PORT=21'
+    - n: 7
+      text: 'Sep 15 08:20:05 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.1 PROTO=UDP PORT=53'
+    - n: 8
+      text: 'Sep 15 08:20:12 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.2 PROTO=UDP PORT=123'
+    - n: 9
+      text: 'Sep 15 08:21:00 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.1 PROTO=UDP PORT=123'
+- id: S6
+  title: Outbound rules and required services for cairn-kit
+  kind: table
+  blocks:
+  - type: table
+    caption: 'Outbound rule table loaded on cairn-kit on Sep 14. Rules are checked in order and the first matching rule applies.'
+    columns:
+    - Rule
+    - Action
+    - Source
+    - Destination
+    - Direction
+    - Port
+    - Protocol
+    rows:
+    - - '1'
+      - Allow
+      - 10.54.20.15
+      - 10.54.0.1
+      - Outbound
+      - '53'
+      - UDP
+    - - '2'
+      - Allow
+      - 10.54.20.15
+      - 203.0.113.146
+      - Outbound
+      - '4443'
+      - TCP
+    - - '3'
+      - Allow
+      - 10.54.20.15
+      - 10.54.0.1
+      - Outbound
+      - '123'
+      - UDP
+    - - '4'
+      - Deny
+      - ALL
+      - ALL
+      - Outbound
+      - ALL
+      - ALL
+    row_numbers: true
+  - type: table
+    caption: Outbound services cairn-kit requires
+    columns:
+    - Service
+    - Destination
+    - Protocol
+    - Port
+    rows:
+    - - Name resolution
+      - 10.54.0.1
+      - UDP
+      - '53'
+    - - Time synchronization
+      - 10.54.0.1
+      - UDP
+      - '123'
+    - - Survey upload to the HQ upload server
+      - 203.0.113.146
+      - TCP
+      - '443'
+    row_numbers: true
+    first_row: 5
+  - type: paragraph
+    text: >-
+      Only the three services listed above are authorized. Each permission must
+      be limited to the laptop's source address 10.54.20.15 and the listed
+      destination, protocol and port. All other outbound traffic must be denied.
+parts:
+- part: A
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: 'Compare the broadcasts in S1 with the register in S2. Determine which attack the team should suspect, identify the radio involved by its full identifier and explain the discrepancy. Cite one supporting row from each source.'
+  points: 1
+  skill: 3.D
+  lo:
+  - 3.5.E
+  evidence_rows:
+  - source: S1
+    row: 4
+  - source: S1
+    row: 7
+  - source: S2
+    row: 1
+  model_response:
+  - type: paragraph
+    text: 'I suspect an evil twin. Radio 02:b3:5e:72:1d:44 broadcasts Cairnpath-Field in S1 row 4. S2 row 1 approves only 02:54:c1:00:0a:01 for that name.'
+  earn_rules:
+  - id: a-i-evil-twin
+    text: 'Identifies a possible evil twin or equivalent impersonation by 02:b3:5e:72:1d:44. Cites S1 row 4 or 7 for the camp name and S2 row 1 to show that only a different radio is approved for it.'
+    points: 1
+  no_earn_rules:
+  - id: a-i-neighbor
+    text: 'Names the visitor network or the approved mast radio as the suspected twin.'
+  - id: a-i-other
+    text: 'Gives a different attack, omits the suspect identifier or fails to support the mismatch with a row from each source.'
+  earn_examples:
+  - 'Suspected evil twin. S1 row 7 shows 02:b3:5e:72:1d:44 using Cairnpath-Field without the approval reserved to the mast radio in S2 row 1.'
+  - 'Radio 02:b3:5e:72:1d:44 may be impersonating the camp network in S1 row 4. Its ID differs from the one registered for that name in S2 row 1.'
+  no_earn_examples:
+  - 'The visitor service is an evil twin because staff cannot use it.'
+  - 'An evil twin is nearby because the camp name appears on different channels.'
+  notes: 'Score each subpart independently. An error or omission elsewhere costs no credit here. Accept a qualified suspicion or the attack name. The broadcasts do not establish intent. No timing comparison is required in A(i).'
+  fingerprint:
+    task_shape: compare
+    concept: evil-twin
+    evidence_kind: cross-source-match
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: A
+  sub: ii
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: 'The camp uses one radio for Cairnpath-Field. Using S1 alone, identify the repeated observation that calls for investigation. Give both scan times or both pairs of row numbers. Contrast the observation with a single radio changing channels.'
+  points: 1
+  skill: 3.D
+  lo:
+  - 3.5.E
+  evidence_rows:
+  - source: S1
+    row: 1
+  - source: S1
+    row: 3
+  - source: S1
+    row: 4
+  - source: S1
+    row: 6
+  - source: S1
+    row: 7
+  model_response:
+  - type: paragraph
+    text: 'At 13:02 and 19:02 two different radio IDs advertise Cairnpath-Field simultaneously. In S1 rows 1 and 3 the same ID moves from channel 1 to 6. One radio changing channels keeps its ID.'
+  earn_rules:
+  - id: a-ii-concurrent
+    text: 'Identifies two distinct IDs broadcasting the camp name together at both 13:02 and 19:02 (or S1 rows 3–4 and 6–7) and contrasts this with one ID persisting across a channel change.'
+    points: 1
+  no_earn_rules:
+  - id: a-ii-channel
+    text: 'Reports only a channel change, or omits the distinction between a change of channel and simultaneous different IDs.'
+  - id: a-ii-single
+    text: 'Gives only one observation, scan numbers without times or row pairs, or a change in signal strength alone.'
+  earn_examples:
+  - 'S1 rows 3 and 4, then rows 6 and 7, each show two IDs at once for Cairnpath-Field. A channel switch would leave one ID.'
+  - 'At 13:02:10 and again at 19:02:10 the camp name has two IDs in one snapshot. A channel change like the one in S1 rows 1 and 3 keeps the ID the same.'
+  no_earn_examples:
+  - 'At 13:02 two radios use the name. One changing channels would keep its ID.'
+  - 'S1 rows 1 and 3 show the mast switching from channel 1 to channel 6.'
+  notes: 'Use only the observation and contrast. A(i), approval, the full IDs and a conclusion about intent are unnecessary.'
+  fingerprint:
+    task_shape: locate
+    concept: persistent-impersonation-signal-across-scans
+    evidence_kind: event-sequence
+    direction: inverse
+  verification:
+    kind: none
+    hook: none
+- part: A
+  sub: iii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: 'A broadcast might begin after setup and end before the crew packs up. Describe a plan using S1 and S2 to detect such a broadcast at each new site. Specify when to repeat the checks during the stay and what to compare each time.'
+  points: 1
+  skill: 3.B
+  lo:
+  - 3.5.E
+  evidence_rows:
+  - source: S1
+    row: 1
+  - source: S1
+    row: 3
+  - source: S1
+    row: 4
+  - source: S1
+    row: 6
+  - source: S1
+    row: 7
+  - source: S1
+    row: 9
+  - source: S2
+    row: 1
+  model_response:
+  - type: paragraph
+    text: 'Scan every hour while the crew is at each site. Flag any radio advertising Cairnpath-Field whose identifier differs from the approved one in S2 row 1.'
+  earn_rules:
+  - id: a-iii-repeat
+    text: 'Schedules repeated radio scans during occupancy at each site, including checks between arrival and departure, and compares IDs broadcasting the camp name with its approved ID in S2 each time.'
+    points: 1
+  no_earn_rules:
+  - id: a-iii-once
+    text: 'Checks only upon arrival at each site, only at the endpoints of the stay or only in response to complaints.'
+  - id: a-iii-wrong-evidence
+    text: 'Omits the comparison of observed name and identifier with S2. Locating a known transmitter alone cannot detect a new one.'
+  earn_examples:
+  - 'At setup and every two hours until departure, check each ID using the camp name against S2.'
+  - 'Every morning, midday and evening at each site, compare the scanned Cairnpath-Field name and ID pairs with the register and report mismatches.'
+  no_earn_examples:
+  - 'When we arrive at each new site, scan once and compare all camp radio IDs with S2.'
+  - 'Scan hourly throughout each stay and record the strongest signal.'
+  notes: 'Score the plan even if A(i) or A(ii) is missing. Continuous comparison also earns. No particular interval, location search or shutdown is required.'
+  fingerprint:
+    task_shape: choose
+    concept: repeated-radio-surveys
+    evidence_kind: table-row
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: 'Determine the most specific type of password attack supported by S4. Cite the row showing how the guesses were selected and the row showing where and how they were tested. Connect each finding to your answer.'
+  points: 1
+  skill: 3.D
+  lo:
+  - 4.4.D
+  - 4.2.B
+  evidence_rows:
+  - source: S4
+    row: 1
+  - source: S4
+    row: 4
+  - source: S4
+    row: 5
+  model_response:
+  - type: paragraph
+    text: 'This was an offline dictionary attack. Every guess came from a published word list (S4 row 4). Outside equipment computed candidate digests during the run and checked them against the copy (S4 row 5).'
+  earn_rules:
+  - id: b-i-offline-dictionary
+    text: 'Identifies offline dictionary guessing or its equivalent. Uses S4 row 4 for word-list selection and row 5 for comparison of freshly computed digests against the copy away from the sign-in service.'
+    points: 1
+  no_earn_rules:
+  - id: b-i-other-offline
+    text: 'Claims exhaustive brute force or lookup of precomputed matches despite the recorded word list and calculations during the run.'
+  - id: b-i-online
+    text: 'Claims online trials or fails to cite and connect both findings. A copy alone or a quiet log cannot establish the method.'
+  earn_examples:
+  - 'Offline dictionary attack. S4 row 4 limits guesses to list words. Row 5 shows hashes calculated on other equipment and tested against the stolen file.'
+  - 'The dictionary was the published list in row 4. Each guess was hashed off the laptop and compared with the copied digests during the test in row 5.'
+  no_earn_examples:
+  - 'This was an offline dictionary attack because a file was copied in S4 row 1.'
+  - 'It was a rainbow table lookup because the attacker had the digests in S4 row 5.'
+  notes: 'Judge the two cited findings independently of B(ii). Equivalent descriptions earn without a technical label. No discussion of lockout is needed.'
+  fingerprint:
+    task_shape: infer
+    concept: offline-dictionary-attack
+    evidence_kind: incident-finding
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: ii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: 'S4 row 7 shows no failed sign-ins and no lockout on cairn-kit, yet three passwords were matched (S4 row 6). Explain why cairn-kit''s authentication log holds no trace of the guesses.'
+  points: 1
+  skill: 3.D
+  lo:
+  - 4.4.D
+  evidence_rows:
+  - source: S4
+    row: 1
+  - source: S4
+    row: 3
+  - source: S4
+    row: 5
+  - source: S4
+    row: 6
+  - source: S4
+    row: 7
+  model_response:
+  - type: paragraph
+    text: 'Outside equipment checked guesses against the copied digests (S4 row 5). No request reached the laptop''s sign-in service, so there was no attempt for that service to record.'
+  earn_rules:
+  - id: b-ii-not-at-service
+    text: 'Explains that the guesses were compared with the copied digests away from cairn-kit, so they did not reach its sign-in service and could not be recorded in its authentication log.'
+    points: 1
+  no_earn_rules:
+  - id: b-ii-tampering
+    text: 'Claims the attacker erased, edited or disabled the log, or kept below the lockout threshold. Nothing in S4 supports this, and failed attempts at the sign-in would still be recorded.'
+  - id: b-ii-restate
+    text: 'Restates that there were no failed sign-ins, or says the guesses succeeded at the first attempt, without explaining where the guesses were checked.'
+  earn_examples:
+  - 'The attacker compared hashes on another machine using the copy. The laptop never received the guesses to log them.'
+  - 'Only attempts submitted to the laptop reach that log. The comparisons in S4 row 5 took place entirely on outside equipment against the copied file.'
+  no_earn_examples:
+  - 'The attacker deleted the failed sign-in entries after the run.'
+  - 'The attacker tried fewer than 5 passwords per account, so the lockout never triggered.'
+  notes: 'This point is scored independently of the attack named in B(i).'
+  fingerprint:
+    task_shape: justify
+    concept: absence-of-login-attempts
+    evidence_kind: incident-finding
+    direction: consequence
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: iii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: 'The team can adopt just two of the four proposals in S4 row 8 this week. Choose the pair that directly addresses the weaknesses in S4 rows 2, 3 and 6. Describe how each proposal addresses a specific finding.'
+  points: 1
+  skill: 2.B
+  lo:
+  - 4.2.A
+  - 4.2.D
+  evidence_rows:
+  - source: S4
+    row: 2
+  - source: S4
+    row: 3
+  - source: S4
+    row: 6
+  - source: S4
+    row: 8
+  model_response:
+  - type: paragraph
+    text: 'Choose (a) to include a fresh random salt in each password hash, replacing the unsalted calculation in S4 row 2. Choose (b) because a 14-character minimum rules out the 6 to 8 letter passwords matched in S4 row 6.'
+  earn_rules:
+  - id: b-iii-salt-length
+    text: 'Selects (a) to hash each password with its own fresh random salt because the stored digests are unsalted, and (b) to raise the minimum to 14 because the current minimum admits short passwords like those matched. Accept a clear reference to each proposal for its details.'
+    points: 1
+  no_earn_rules:
+  - id: b-iii-lockout
+    text: 'Chooses lockout or periodic changes in place of either safeguard. Neither changes the digest calculation or excludes the short passwords.'
+  - id: b-iii-expiry-or-unlinked
+    text: 'Omits either link to the findings or merely stores a salt without including it in the hash.'
+  earn_examples:
+  - 'Adopt (a) to replace the unsalted hashes with individually salted ones. Use (b) so the short words recovered in this incident are too short to qualify.'
+  - 'Use a fresh random salt in each hash to fix the omission in row 2. Require 14 characters so the six-character minimum can no longer admit the short matches.'
+  no_earn_examples:
+  - 'Use (a) and (c) so users get locked out sooner.'
+  - 'Adopt (a) and (b) because they are the strongest options.'
+  notes: 'Judge the two links without requiring B(i) or B(ii). No relative ordering or comparison between accounts is needed. Salting alone does not exclude word-list guesses.'
+  fingerprint:
+    task_shape: prioritize
+    concept: salt-and-length-controls
+    evidence_kind: crypto-parameter
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: B
+  sub: iv
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: 'Consider the original settings in S4. Explain how the laptop can check a password at sign-in without keeping a readable copy. Use the results in S4 row 6 to explain why copying the file did not directly reveal all six passwords.'
+  points: 1
+  skill: 2.A
+  lo:
+  - 4.2.A
+  evidence_rows:
+  - source: S4
+    row: 1
+  - source: S4
+    row: 2
+  - source: S4
+    row: 4
+  - source: S4
+    row: 5
+  - source: S4
+    row: 6
+  model_response:
+  - type: paragraph
+    text: 'The laptop hashes the typed password with SHA-256 and checks for equality with the saved digest. It need not retain the password. The stolen entries contain only digests, so the list revealed matches for three accounts and left the other three unmatched in this run.'
+  earn_rules:
+  - id: b-iv-verifier
+    text: 'Explains hashing the submitted password and comparing it with the stored digest, then connects the absence of readable passwords in the copy to the need for matching guesses and the three unmatched entries.'
+    points: 1
+  no_earn_rules:
+  - id: b-iv-encryption
+    text: 'Treats digests as readable or decryptable passwords, or concludes the three unmatched accounts are safe.'
+  - id: b-iv-half
+    text: 'Omits the sign-in comparison or its connection to the limited disclosure in this run, or attributes the result to a salt.'
+  earn_examples:
+  - 'Compare the hash of the entry with the account hash. The file stores no plain passwords. Without a matching word the list gave no password for three accounts.'
+  - 'Hash what the user types and accept a digest match. A copy exposes digests only, so the three passwords absent from the list were not recovered in this test.'
+  no_earn_examples:
+  - 'Decrypt the stored password to see if it matches the typed one.'
+  - 'The laptop compares the hash of the entry with the stored hash. The three unmatched accounts are now safe.'
+  notes: 'Use the original configuration regardless of B(iii). Score independently of the attack label. No reset recommendation is required.'
+  fingerprint:
+    task_shape: explain
+    concept: stored-verifier-purpose
+    evidence_kind: crypto-parameter
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: i
+  verb: Determine
+  prompt:
+  - type: paragraph
+    text: 'Using S3, determine which local accounts besides sarlen can currently read the file survey.key. Name the accounts, give the permission class that grants each one access and compare this access with the custody notice.'
+  points: 1
+  skill: 2.C
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - source: S3
+    row: 1
+  - source: S3
+    row: 4
+  - source: S3
+    row: 5
+  - source: S3
+    row: 6
+  - source: S3
+    row: 7
+  - source: S3
+    row: 8
+  - source: S3
+    row: 9
+  - source: S3
+    row: 11
+  model_response:
+  - type: paragraph
+    text: 'The group read bit covers kfoss and ealto. The others read bit covers phan, lreed and camptech. All five can read the key despite S3 row 11 reserving it to sarlen.'
+  earn_rules:
+  - id: c-i-readers
+    text: 'Names kfoss and ealto through the group class and phan, lreed and camptech through others, and recognizes that all five exceed the notice.'
+    points: 1
+  no_earn_rules:
+  - id: c-i-one-class
+    text: 'Names the readers of only one class, or names the accounts without the class that grants each one read access.'
+  - id: c-i-owner-only
+    text: 'Says no other account can read survey.key because sarlen owns it, or says the group or others can write to it.'
+  earn_examples:
+  - 'The fieldops group gives kfoss and ealto read access. The others class gives phan, lreed and camptech the same. Only sarlen should have it.'
+  - 'Group readers kfoss and ealto and other readers phan, lreed and camptech all have unauthorized access.'
+  no_earn_examples:
+  - 'kfoss and ealto can read it because they are in fieldops.'
+  - 'Nobody else, because the file survey.key is owned by sarlen.'
+  notes: 'Assess the listing as printed, independently of any command or handover answer. The owner uses the owner bits even though sarlen belongs to fieldops.'
+  fingerprint:
+    task_shape: compare
+    concept: excess-private-key-readers
+    evidence_kind: access-matrix
+    direction: forward
+  verification:
+    kind: none
+    hook: none
+- part: C
+  sub: ii
+  verb: Write
+  prompt:
+  - type: paragraph
+    text: 'Write one chmod command that applies the access required by S3 row 11 to the key file in the working folder. Assume you are the owner and are in that folder. Leave every other file unchanged.'
+  points: 1
+  skill: 2.D
+  lo:
+  - 5.2.D
+  evidence_rows:
+  - source: S3
+    row: 1
+  - source: S3
+    row: 11
+  model_response:
+  - type: code
+    variant: terminal
+    text: chmod 600 survey.key
+  earn_rules:
+  - id: c-ii-command
+    text: 'Gives one valid chmod command targeting only the file survey.key that yields rw------- (600) from the listed mode.'
+    points: 1
+  no_earn_rules:
+  - id: c-ii-wrong-mode
+    text: 'A command whose result is not rw-------, such as chmod 400 survey.key (removes the owner''s write), chmod 700 survey.key (adds execute) or chmod o-r survey.key (the group can still read).'
+  - id: c-ii-invalid
+    text: 'A command that affects another file, omits the file name or uses invalid chmod syntax.'
+  earn_examples:
+  - - code: chmod go-r survey.key
+  - - code: chmod u=rw,go= survey.key
+  no_earn_examples:
+  - - code: chmod 640 survey.key
+  - - code: chmod 600
+  notes: 'Credit is independent of C(i). Numeric and symbolic forms earn equally when they give the required access without affecting other files.'
+  fingerprint:
+    task_shape: construct
+    concept: owner-only-key-file
+    evidence_kind: access-matrix
+    direction: remedy
+  verification:
+    kind: computed
+    hook: frq.chmod-result
+    criterion: c-ii-command
+    source: S3
+    file: survey.key
+    command: chmod 600 survey.key
+    expect: '600'
+- part: D
+  sub: i
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: 'Use the custody notice in S3 to explain why letting any account other than the custodian read survey.key would undermine the protection of the route assignments that HQ sends to the camp.'
+  points: 1
+  skill: 2.A
+  lo:
+  - 5.4.A
+  evidence_rows:
+  - source: S3
+    row: 10
+  - source: S3
+    row: 11
+  model_response:
+  - type: paragraph
+    text: 'HQ encrypts routes with the camp''s public key. Another reader could use the matching private key in the file survey.key to decrypt any of those assignments they obtain.'
+  earn_rules:
+  - id: d-i-decrypt
+    text: 'Explains that the file survey.key holds the private key matching the public key HQ encrypts with, so any other reader could decrypt the route assignments and they would lose their confidentiality.'
+    points: 1
+  no_earn_rules:
+  - id: d-i-wrong-key
+    text: 'Describes only sending or encrypting new assignments without explaining how another reader could decrypt incoming routes, or treats the file survey.key as HQ''s key or as the public key.'
+  - id: d-i-no-consequence
+    text: 'Says only that sharing breaks the notice, or that the file could be changed or deleted, without the decryption consequence for the assignments.'
+  earn_examples:
+  - 'The private key in the file survey.key unlocks routes encrypted with the camp public key. A second reader could learn the routes.'
+  - 'Anyone who gets the private half of the camp pair could recover the assignments HQ encrypted for the camp.'
+  no_earn_examples:
+  - 'Another reader could use the file survey.key to send fake route assignments to HQ.'
+  - 'Only Sol Arlen is the custodian, so other people reading it break the rules.'
+  notes: 'Award independently of C. The answer must connect access to the matching key with reading encrypted assignments. Naming particular accounts or recommending replacement is unnecessary.'
+  fingerprint:
+    task_shape: explain
+    concept: protected-recipient-secret
+    evidence_kind: policy-clause
+    direction: consequence
+  verification:
+    kind: none
+    hook: none
+- part: D
+  sub: ii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: 'Kenji Foss will take the laptop for the next shift. Describe the key custody review entry that should apply at handover. Give all four items required by S3 row 12 and use the duties of both people to justify the access you record.'
+  points: 1
+  skill: 2.D
+  lo:
+  - 5.2.C
+  evidence_rows:
+  - source: S3
+    row: 10
+  - source: S3
+    row: 11
+  - source: S3
+    row: 12
+  - source: S3
+    row: 13
+  model_response:
+  - type: paragraph
+    text: 'Only sarlen may read and write the file survey.key. Sol uses and replaces the key. Kenji needs the measurements and site list for his checks, so taking the laptop gives him no need for the key.'
+  earn_rules:
+  - id: d-ii-entry
+    text: 'Records sarlen alone as subject, the file survey.key as object and read and write as the only operations. Justifies the limit by contrasting Sol''s key duties with Kenji''s work on the survey data.'
+    points: 1
+  no_earn_rules:
+  - id: d-ii-wrong-values
+    text: 'Transfers key rights with the laptop, gives the wrong operations or omits a required item.'
+  - id: d-ii-wrong-reason
+    text: 'Gives a label such as least privilege without applying it to both assignments.'
+  earn_examples:
+  - 'Only Sol Arlen has read and write access to the file survey.key. Sol opens routes and maintains the key. Kenji checks data files and needs no key rights.'
+  - 'Record sarlen alone for reading and writing the file survey.key. The custodian still needs the key to use and update it. Checking bearings gives kfoss no reason to see it.'
+  no_earn_examples:
+  - 'Give kfoss read permission on the file survey.key because he has the laptop.'
+  - 'Record only sarlen for read and write on the file survey.key because of least privilege.'
+  notes: 'Judge the intended access at handover independently of C and D(i). Accept the person''s name or the account. The four items may be in prose.'
+  fingerprint:
+    task_shape: document
+    concept: custody-review-record
+    evidence_kind: access-matrix
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: i
+  verb: Identify
+  prompt:
+  - type: paragraph
+    text: 'Identify one blocked survey upload by its S5 row number. Identify the S6 rule intended to allow it. Give both the configured port number and the required port number.'
+  points: 1
+  skill: 2.C
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - source: S5
+    row: 2
+  - source: S5
+    row: 4
+  - source: S5
+    row: 5
+  - source: S6
+    row: 2
+  - source: S6
+    row: 7
+  model_response:
+  - type: paragraph
+    text: 'S5 row 4 records a blocked upload. S6 rule 2 allows TCP 4443 to 203.0.113.146, but the service in S6 row 7 requires TCP 443.'
+  earn_rules:
+  - id: e-i-port
+    text: 'Cites at least one of S5 rows 2, 4 or 5 as a blocked upload and identifies rule 2 as allowing 4443 where 443 is required.'
+    points: 1
+  no_earn_rules:
+  - id: e-i-deny
+    text: 'Names the final deny as the faulty rule or omits either port.'
+  - id: e-i-other
+    text: 'Omits a supporting S5 row or cites an unrelated packet as the upload.'
+  earn_examples:
+  - 'S5 row 5 was blocked. S6 rule 2 lists 4443 instead of the required 443.'
+  - 'The upload in S5 row 2 uses TCP 443. The intended permission in S6 row 2 has an extra 4, giving port 4443.'
+  no_earn_examples:
+  - 'S5 row 4 was blocked by rule 4, so rule 4 is wrong.'
+  - 'S5 row 6 is the failed upload because the rule uses the wrong address.'
+  notes: 'Score the diagnosis independently of any repair. One correct upload row suffices. The packet check confirms denial under the printed table.'
+  fingerprint:
+    task_shape: locate
+    concept: incorrect-service-port
+    evidence_kind: cross-source-match
+    direction: forward
+  verification:
+    kind: computed
+    hook: frq.firewall-verdict
+    criterion: e-i-port
+    source: S6
+    packet: Outbound TCP port 443 from 10.54.20.15 to 203.0.113.146
+    expect: deny
+- part: E
+  sub: ii
+  verb: Describe
+  prompt:
+  - type: paragraph
+    text: 'Describe a repair to S6 that permits the required survey upload, removes the incorrect permission and preserves the other required services. Keep all unlisted traffic blocked. Specify the action, source, destination, direction, port, protocol and position of the corrected rule, explicitly or by reference to unchanged fields.'
+  points: 1
+  skill: 2.D
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - source: S6
+    row: 1
+  - source: S6
+    row: 2
+  - source: S6
+    row: 3
+  - source: S6
+    row: 4
+  - source: S6
+    row: 5
+  - source: S6
+    row: 6
+  - source: S6
+    row: 7
+  model_response:
+  - type: paragraph
+    text: 'In rule 2, replace port 4443 with 443. Keep all other fields and the rule order unchanged.'
+  earn_rules:
+  - id: e-ii-rule
+    text: 'Replaces rule 2 or removes its incorrect permission and puts an equivalent allow before the final deny. The upload must be limited to outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Preserve both required UDP services and deny everything else, including TCP 4443.'
+    points: 1
+  no_earn_rules:
+  - id: e-ii-broad
+    text: 'Leaves the 4443 permission in place, broadens a field such as source to ALL or opens any unlisted service.'
+  - id: e-ii-position
+    text: 'Puts the upload allow after the final deny, loses another required service or leaves the rule or its placement unspecified.'
+  earn_examples:
+  - 'Change only the port in rule 2 to 443.'
+  - 'Delete rule 2 and insert an allow immediately before the final deny for outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Keep the other rules.'
+  no_earn_examples:
+  - 'Insert an allow between rules 3 and 4 for outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Leave the existing rules intact.'
+  - 'Replace rule 2 with an allow for outbound TCP 443 from ALL sources to 203.0.113.146.'
+  - 'Delete rule 2 and add the required upload allow after rule 4.'
+  notes: 'Judge the resulting policy independently of E(i). The closing paragraph of S6 limits all three services. A port-only edit by reference retains the source, destination, protocol, action, direction and position. Adding the correct allow alone leaves an unauthorized service open.'
+  fingerprint:
+    task_shape: construct
+    concept: approved-destination-service
+    evidence_kind: table-row
+    direction: remedy
+  verification:
+    kind: none
+    hook: none
+- part: E
+  sub: iii
+  verb: Explain
+  prompt:
+  - type: paragraph
+    text: 'Starting with the printed S6 table, suppose the upload rule is corrected in place to match the required service exactly. All other rules and their order stay the same. Explain what happens to the connection in S5 row 6. Identify the deciding rule and explain why it applies first.'
+  points: 1
+  skill: 2.C
+  lo:
+  - 4.3.D
+  evidence_rows:
+  - source: S5
+    row: 6
+  - source: S6
+    row: 1
+  - source: S6
+    row: 2
+  - source: S6
+    row: 3
+  - source: S6
+    row: 4
+  - source: S6
+    row: 7
+  model_response:
+  - type: paragraph
+    text: 'S5 row 6 is still blocked. TCP 21 to 203.0.113.150 matches neither UDP rule nor the corrected upload to 203.0.113.146 on TCP 443. Rule 4 is the first match and denies it.'
+  earn_rules:
+  - id: e-iii-still-denied
+    text: 'Predicts denial and identifies rule 4 or the final deny as the first match because the connection in S5 row 6 falls outside every allow, including the corrected upload.'
+    points: 1
+  no_earn_rules:
+  - id: e-iii-allowed
+    text: 'Says the connection would be allowed, for example because the change opens the HQ servers or outbound TCP in general.'
+  - id: e-iii-no-reason
+    text: 'Says it would be denied without a reason based on the rules, or because rule 2 still uses port 4443.'
+  earn_examples:
+  - 'Blocked by rule 4. The other two services use UDP and the corrected TCP permission covers 443, so none allows port 21.'
+  - 'The final deny still blocks it. No allow, even after the edit, has 203.0.113.150 as its destination.'
+  no_earn_examples:
+  - 'Allowed because the repair enables outbound TCP.'
+  - 'Denied by rule 4 because the upload rule still uses port 4443.'
+  notes: 'Ignore the student''s E(i) and E(ii). Use the stated in-place correction. The packet check confirms the original denial. S6 authorizes only the listed services, and the correction still excludes this packet.'
+  fingerprint:
+    task_shape: predict
+    concept: unrelated-service-rejection
+    evidence_kind: table-row
+    direction: consequence
+  verification:
+    kind: computed
+    hook: frq.firewall-verdict
+    criterion: e-iii-still-denied
+    source: S6
+    packet: Outbound TCP port 21 from 10.54.20.15 to 203.0.113.150
+    expect: deny
+assessed_lo:
+- 3.5.E
+- 4.4.D
+- 4.2.B
+- 4.2.A
+- 4.2.D
+- 5.2.D
+- 5.4.A
+- 5.2.C
+- 4.3.D
+assessed_skills:
+- 3.D
+- 3.B
+- 2.B
+- 2.A
+- 2.C
+- 2.D
