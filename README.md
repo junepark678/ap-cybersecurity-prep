@@ -7,7 +7,8 @@ reference sheets, glossary and extra practice sets. Keep the `study/` folder
 together to use its Markdown files and diagrams offline.
 
 **For a full practice sitting, [print the pilot](#print-the-pilot).**
-Only `exam-1` has a print manifest. It is a draft you can build locally.
+The print instructions use `exam-1`. Each draft with a print manifest has
+build instructions in its own README.
 The [release catalogue](exams/released.yaml) is empty, so there is no released
 exam to start in the app. The [development app](app/README.md) uses test
 fixtures to exercise timing, review, written responses and local saves.
