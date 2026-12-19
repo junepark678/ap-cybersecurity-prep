@@ -15,14 +15,14 @@ def _stem(item: ParsedItem, *, quotes: bool = False) -> str:
     return " ".join(item.stem_text.split())
 
 
-def _choices[T](item: ParsedItem, read: Callable[[str], T]) -> list[T]:
+def _choices[T](item: ParsedItem, read: Callable[[str], T], *, exact: bool = False) -> list[T]:
     if len(item.options) != 4:
         raise ValueError("print four options")
     choices = []
     for option in item.options:
         if len(option.blocks) != 1 or option.blocks[0].get("type") != "paragraph":
             raise ValueError(f"option {option.label}: expected one paragraph")
-        text = " ".join(option.text.split()).removesuffix(".")
+        text = option.text.strip() if exact else " ".join(option.text.split()).removesuffix(".")
         try:
             choices.append(read(text))
         except ValueError as error:
@@ -42,7 +42,9 @@ def integrity_cost(item: ParsedItem) -> list[bool]:
     stem = _stem(item)
     costs = capacity.integrity_cost(stem)
     paired = stem.endswith(capacity.PAIRED_COST_QUESTION)
-    claims = _choices(item, lambda text: capacity.integrity_claim(text, paired=paired))
+    claims = _choices(
+        item, lambda text: capacity.integrity_claim(text, paired=paired), exact=paired
+    )
     if len(set(claims)) != 4:
         raise ValueError("print four distinct cost comparisons")
     return [claim == costs for claim in claims]
