@@ -1,0 +1,90 @@
+name: Verify hosted Core CI
+
+on:
+  workflow_run:
+    workflows: [Core CI]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish successful checks for the current PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json
+          import os
+          import subprocess
+
+          def api(path, **fields):
+              args = ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}"]
+              for key, value in fields.items():
+                  args.extend(["-f", f"{key}={value}"])
+              return json.loads(subprocess.check_output(args))
+
+          def publish(event, request, trusted_sha):
+              repo = event["repository"]["id"]
+              run = event["workflow_run"]
+              path = ".github/workflows/ci.yml"
+              if (run["event"] != "pull_request" or run["status"] != "completed"
+                      or run["name"] != "Core CI" or run["path"] != path
+                      or (run["head_repository"] or {}).get("id") != repo
+                      or len(run["pull_requests"]) != 1):
+                  return
+              pr, = run["pull_requests"]
+              sha = pr["head"]["sha"]
+              if (pr["head"]["repo"]["id"] != repo or pr["base"]["repo"]["id"] != repo
+                      or sha != run["head_sha"]
+                      or run["workflow_id"] != request("actions/workflows/ci.yml")["id"]):
+                  return
+
+              # A PR can edit a workflow without changing its path, ID or job names.
+              def workflow_blob(ref):
+                  return request(f"contents/{path}?ref={ref}")["sha"]
+
+              trusted = workflow_blob(trusted_sha)
+              if workflow_blob(sha) != trusted or workflow_blob(pr["base"]["sha"]) != trusted:
+                  return
+
+              run_id, attempt = run["id"], run["run_attempt"]
+              endpoint = f"actions/runs/{run_id}"
+              page = request(f"{endpoint}/attempts/{attempt}/jobs?per_page=100")
+              jobs = page["jobs"]
+              if page["total_count"] != len(jobs):
+                  return
+              latest = request(endpoint)
+              current = request(f"pulls/{pr['number']}")
+              if (latest["run_attempt"] != attempt or latest["status"] != "completed"
+                      or current["state"] != "open" or current["head"]["sha"] != sha
+                      or current["head"]["repo"]["id"] != repo
+                      or current["base"]["ref"] != pr["base"]["ref"]):
+                  return
+
+              for name in ("content", "guard"):
+                  matches = [job for job in jobs if job["name"] == name]
+                  if len(matches) != 1:
+                      continue
+                  job, = matches
+                  if (job["run_id"] == run_id and job["run_attempt"] == attempt
+                          and job["head_sha"] == sha and job["status"] == "completed"
+                          and job["conclusion"] == "success"):
+                      request(f"statuses/{sha}", state="success", context=f"verified-{name}",
+                              description=f"GitHub Actions · Core CI / {name}",
+                              target_url=f"{run['html_url']}/attempts/{attempt}")
+
+          if __name__ == "__main__":
+              with open(os.environ["GITHUB_EVENT_PATH"]) as stream:
+                  publish(json.load(stream), api, os.environ["GITHUB_SHA"])
