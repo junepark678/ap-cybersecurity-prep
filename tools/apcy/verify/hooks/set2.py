@@ -171,11 +171,18 @@ def _history(item: ParsedItem) -> _History:
 @hook("logs.guessing-burst")
 def guessing_burst(item: ParsedItem) -> list[bool]:
     history = _history(item)
-    question = _stem(
-        item,
-        r"Which account shows signs of rapid online password guessing in the intervals starting "
-        rf"at or after ({_CLOCK}) and before ({_CLOCK})\?",
-    )
+    assess_threat = item.stem_text.startswith("Consider ")
+    span = rf"intervals starting at or after ({_CLOCK}) and before ({_CLOCK})"
+    if assess_threat:
+        question = _stem(
+            item,
+            rf"Consider the {span}\. Which entry pairs an unusual failure rate "
+            r"with a threat that could explain it\?",
+        )
+    else:
+        question = _stem(
+            item, rf"Which account shows signs of rapid online password guessing in the {span}\?"
+        )
     start, stop = _clock(question[1]), _clock(question[2])
     windows = {
         event: count for event, count in history.failures.items() if start <= event[1] < stop
@@ -195,6 +202,22 @@ def guessing_burst(item: ParsedItem) -> list[bool]:
         return event
 
     bursts = [event for event, count in windows.items() if count > history.usual_limit]
+    if assess_threat:
+
+        def finding(text: str) -> tuple[tuple[str, int], str]:
+            claim = _match(
+                rf"({_USER} at {_CLOCK}) — someone (trying passwords|using an existing session) "
+                r"to gain access",
+                text,
+                "failure interval and threat",
+            )
+            return interval(claim[1]), claim[2]
+
+        choices = _choices(item, finding)
+        if len({event for event, _ in choices}) != 2:
+            raise ValueError("pair each of two intervals with both threats")
+        # These are failed password checks at sign-in. Session activity skips that check.
+        return _select(choices, [(event, "trying passwords") for event in bursts], "burst")
     return _select(_choices(item, interval), bursts, "burst above the usual limit")
 
 

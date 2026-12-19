@@ -15,37 +15,38 @@ stimulus:
   ref: exam-4-s01
 stem:
 - type: paragraph
-  text: Which report of the AI alert at 09:06 is supported by the logged indicator?
+  text: Which threat does the AI alert at 09:06 give staff reason to investigate?
 options:
   A:
   - type: paragraph
-    text: Possible cross-site scripting based on submitted markup
+    text: An attempt to run code in a reader's browser
   B:
   - type: paragraph
-    text: Possible password guessing based on repeated access attempts
+    text: An attempt to sign in by guessing a password
   C:
   - type: paragraph
-    text: Possible file tampering based on changes to a published revision
+    text: An attempt to alter a query sent to a database
   D:
   - type: paragraph
-    text: Possible misuse of privileges based on a change to departures
+    text: An attempt to give a reader dispatcher privileges
 key: A
 option_order: free
 judgment: false
 option_evidence:
   A: The alert identifies script tags where the form expects plain text.
   B: The alert contains no failed authentication attempts.
-  C: It reports a field in a submission, with no change to a published revision.
-  D: The alert names no departure change.
+  C: The alert identifies browser markup, with no sign of a database command.
+  D: The alert describes input in a notice field and gives no evidence of a role change.
 misconception_tags:
 - views-as-failed-logins
-- save-as-unauthorized-change
-- permission-as-action
+- script-tags-as-database-commands
+- reader-as-promoted-account
 explanation:
 - type: paragraph
-  text: Script tags in a plain text field suggest an attempt at cross-site scripting. The alert does
-    not establish that anything ran. It reports neither failed logins, edits to a published notice
-    nor changes to departures.
+  text: The AI flagged unexpected script tags in a field meant for plain text. They suggest
+    cross-site scripting, an attempt to run code in a visitor's browser. The alert for submission
+    70 gives no evidence that the code ran. It reports no failed logins, database commands or
+    changes to account privileges.
 difficulty: medium
 est_seconds: 64
 calibration_anchor: none

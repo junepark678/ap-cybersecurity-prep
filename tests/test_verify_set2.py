@@ -167,6 +167,53 @@ def test_all_permutations_and_stale_keys(hook):
         assert "wrong key letter" in runner.check_hook(item, hook, wrong)
 
 
+BURST_QUESTION = (
+    "Consider the intervals starting at or after 08:10:00 and before 08:11:20. "
+    "Which entry pairs an unusual failure rate with a threat that could explain it?"
+)
+FINDINGS = (
+    "lee at 08:11:00 — someone using an existing session to gain access",
+    "paz at 08:10:40 — someone trying passwords to gain access",
+    "lee at 08:11:00 — someone trying passwords to gain access",
+    "paz at 08:10:40 — someone using an existing session to gain access",
+)
+
+
+def test_burst_requires_the_interval_and_threat():
+    # Lee's larger burst starting at the excluded upper bound is irrelevant.
+    for order in permutations(FINDINGS):
+        item = sample(BURST, stem=BURST_QUESTION, choices=order)
+        assert registry.lookup(BURST)(item) == [text == FINDINGS[2] for text in order]
+        assert runner.check_hook(item, BURST, "ABCD"[order.index(FINDINGS[2])]) is None
+        stale = "ABCD"[order.index(FINDINGS[0])]
+        assert "wrong key letter" in runner.check_hook(item, BURST, stale)
+
+    events = EVENTS.replace("failures=13", "failures=4").replace("paz failures=4", "paz failures=5")
+    moved = sample(BURST, stem=BURST_QUESTION, choices=FINDINGS, events=events)
+    assert runner.check_hook(moved, BURST, "B") is None
+    assert "wrong key letter" in runner.check_hook(moved, BURST, "C")
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"intro": INTRO.replace("at most 4", "at most 13")},
+        {"intro": INTRO.replace("at most 4", "at most 3")},
+        {"intro": INTRO.replace("20-second", "30-second")},
+        {"stem": BURST_QUESTION.replace("before", "through")},
+        {"choices": [FINDINGS[0].replace("lee", "jan"), *FINDINGS[1:]]},
+        {"choices": [FINDINGS[0].replace("11:00", "11:20"), *FINDINGS[1:]]},
+        {"choices": [FINDINGS[0].replace("existing", "new"), *FINDINGS[1:]]},
+        {"choices": [FINDINGS[1], *FINDINGS[1:]]},
+        {"choices": [FINDINGS[0].replace("lee at 08:11:00", "jan at 08:10:20"), *FINDINGS[1:]]},
+    ],
+)
+def test_burst_finding_rejects_ambiguous_evidence_or_unpaired_threats(changes):
+    args = {"stem": BURST_QUESTION, "choices": FINDINGS} | changes
+    with pytest.raises(ValueError):
+        registry.lookup(BURST)(sample(BURST, **args))
+
+
 @pytest.mark.parametrize("hook", CASES)
 def test_malformed_distractor_duplicate_choice_and_extra_conditions(hook):
     stem, options, key = CASES[hook]
