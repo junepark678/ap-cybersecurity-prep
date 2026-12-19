@@ -218,8 +218,8 @@ parts:
       - type: paragraph
         text: >-
           Explain how blocking the installation for job 28 would have protected the
-          original drawings. Compare what S1 says should happen to them during a
-          preview with what the installed package caused in S3.
+          original drawings from the change recorded in S3. Compare what S1 says
+          should happen to the originals during a preview with that change.
     points: 1
     skill: 2.C
     lo: [4.3.A]

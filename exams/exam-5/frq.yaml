@@ -287,9 +287,8 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Identify two different suspicious marks or words that follow complete part numbers
-      in rejected S2 entries. Give the row for each and use S1 to show where the valid
-      part number ends.
+      Identify two different suspicious marks or words in rejected S2 entries.
+      Give the row for each and use S1 to show where the valid part number ends.
   points: 1
   skill: 3.D
   lo:
@@ -1002,8 +1001,8 @@ parts:
     Role-based access control. A user assigned the stock lead profile gets the right to correct
     quantities.
   - >-
-    It is role-based access control because changing a worker's profile changes which operations
-    the worker inherits.
+    It is role-based access control because each user receives the full set of
+    operations assigned to one job profile.
   no_earn_examples:
   - >-
     Discretionary access control because a stock lead can change quantities.
@@ -1029,7 +1028,8 @@ parts:
       Explain how transferring bayops to the same job as floorlead would affect access.
       Use S1 to compare the ability to correct quantities in the application before and
       after the transfer. Use the roster for orders.csv in S4 to explain whether the
-      transfer alone would change direct editing rights. Assume S4 stays as shown.
+      transfer alone would change direct editing rights. Assume the transfer
+      changes no host account or group setting.
   points: 1
   skill: 2.C
   lo:
@@ -1079,6 +1079,8 @@ parts:
     Compare the effect of the transfer alone. Credit unchanged editing rights supported
     by the stock roster even after an incorrect file diagnosis. No file class, permission
     bits, command, initial write verdict or access control model name is required.
+    Saying only that S4 is unchanged is insufficient. The response must connect
+    direct editing rights to the host roster independently of the job profile.
   fingerprint:
     task_shape: compare
     concept: application-versus-file-authority
