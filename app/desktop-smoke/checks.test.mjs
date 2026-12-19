@@ -1,5 +1,5 @@
-// Every check, against a stand-in app: the unmodified stand-in passes them all (except the
-// documented gaps), and each mutation of it must make the check that guards that property
+// Every check, against a stand-in app: the unmodified Linux stand-in passes them all,
+// and each mutation of it must make the check that guards that property
 // fail. Together the mutations cover every check, so no assertion is untested in the negative.
 // Run with `node --test desktop-smoke/`.
 
@@ -10,7 +10,7 @@ import { checks } from './checks.mjs';
 import { makeFake, SENTINEL } from './fake-app.mjs';
 import { runChecks } from './kit.mjs';
 
-const GOLDEN_GAPS = ['app.export-import'];
+const ROUNDTRIP = 'app.export-import';
 const DROPS = ['nav.drop', 'blob.drop'];
 
 async function run(mutation) {
@@ -23,20 +23,20 @@ const statuses = (results, status) => Object.values(results).filter((result) => 
 const BAD_FACE = { status: 'loaded', declared: [{ family: 'Body', src: 'url(fonts/body.woff2)', weight: '400', style: 'normal' }], faces: [{ family: 'Body', status: 'loaded', weight: '400', style: 'normal' }], sources: [], bodyFamily: 'Body' };
 const withFace = (patch) => ({ fonts: { ...BAD_FACE, ...patch } });
 
-test('the unmodified stand-in passes every check and leaves only the documented gaps', async () => {
+test('the unmodified Linux stand-in passes every check without gaps', async () => {
   const results = await run({});
   assert.deepEqual(statuses(results, 'fail'), [], JSON.stringify(Object.values(results).filter((r) => r.status === 'fail'), null, 1));
-  assert.deepEqual(statuses(results, 'gap'), GOLDEN_GAPS);
+  assert.deepEqual(statuses(results, 'gap'), []);
   assert.equal(Object.keys(results).length, checks.length);
   for (const id of ['csp.violations', 'zoom.ipc-violation', 'kill.sigkill-tree', 'blob.own-marked', 'export.no-overwrite']) assert.equal(results[id].status, 'pass', id);
 });
 
-test('with a face declared, an app control pair and no OS-key tool, the gaps move accordingly', async () => {
-  const results = await run({ ...withFace({}), selectors: true, noOsKeys: true });
+test('without an OS-key tool only the OS-key check is a gap', async () => {
+  const results = await run({ ...withFace({}), noOsKeys: true });
   assert.deepEqual(statuses(results, 'fail'), []);
   assert.deepEqual(statuses(results, 'gap'), ['keys.os-level']);
   assert.equal(results['fonts.loaded'].status, 'pass');
-  assert.equal(results['app.export-import'].status, 'pass');
+  assert.equal(results[ROUNDTRIP].status, 'pass');
 });
 
 const NAVIGATION = ['nav.external', 'blob.own-marked', 'blob.unmarked', 'blob.other-origin', 'blob.non-uuid'];
@@ -161,13 +161,116 @@ test('Linux drops the sentinel and all four blob cases, including the actual pag
   assert.equal(ctx.fake.dropLog, null);
 });
 
-test('Windows reports both external drops as gaps without invoking the Linux helper', async () => {
+test('Windows leaves external drops and the isolated Home roundtrip manual', async () => {
   const ctx = makeFake();
   ctx.platform = 'win32';
-  const results = await runChecks(checks, ctx, { only: DROPS });
-  assert.deepEqual(results.filter((result) => result.status === 'gap').map((result) => result.id), DROPS);
+  const manual = [...DROPS, ROUNDTRIP];
+  const results = await selected(ctx, manual);
+  assert.deepEqual(results.filter((result) => result.status === 'gap').map((result) => result.id), manual);
   assert.deepEqual(ctx.fake.droppedUrls, []);
+  assert.equal(ctx.fake.downloads.size, 0);
+  assert.equal(ctx.fake.storage.size, 0);
+  assert.equal(ctx.fake.launch, 1);
 });
+
+test('the Home roundtrip runs alone, through a fresh launch with the original removed', async () => {
+  const ctx = makeFake();
+  const [result] = await selected(ctx, [ROUNDTRIP]);
+  assert.equal(result.status, 'pass', result.detail);
+  assert.equal(ctx.fake.launch, 2);
+  assert.equal(ctx.fake.downloads.size, 1);
+  const [filename] = ctx.fake.downloads.keys();
+  assert.ok(ctx.notes[0].includes(filename));
+  assert.match(ctx.notes[0], /fx-mini attempt [a-f0-9]{32}, revision 4, deleted, reimported and resumed/);
+});
+
+test('a missing Home input or a no-op upload fails even on a live page', async () => {
+  const input = '.Home input.Home__file[type="file"]';
+  for (const missing of [true, false]) {
+    const ctx = makeFake({ missingControl: missing ? input : undefined });
+    const send = ctx.drive.sendKeysTo;
+    ctx.drive.sendKeysTo = async (selector, text) => {
+      if (selector !== input) await send(selector, text);
+    };
+    const [result] = await selected(ctx, [ROUNDTRIP]);
+    assert.equal(result.status, 'fail');
+    assert.match(result.detail, missing ? /timed out.*Home__file/ : /timed out.*home-outcome/);
+    assert.equal(ctx.fake.alive, true);
+  }
+});
+
+// Change one observation at a time, even when the other evidence still looks right.
+const changeJson = (source, edit) => (_, state) => {
+  const [key, text] = state[source].entries().next().value;
+  const value = JSON.parse(text);
+  edit(value);
+  state[source].set(key, JSON.stringify(value));
+};
+const record = (edit) => changeJson('storage', edit);
+const file = (edit) => changeJson('downloads', edit);
+const strayRow = (ui) => ui.rows.push({ id: 'old' });
+const strayRecord = (_, state) => state.storage.set('apcy:v1:attempt:old', '{}');
+const extraFile = (_, state) => state.downloads.set('extra.json', '{}');
+const wrongDialog = (ui) => { ui.dialog[1] = 'Another attempt'; };
+const wrongName = (ui) => { ui.rows[0].student = 'Other'; };
+const wrongNotice = (ui) => { ui.notice = 'Refused'; };
+for (const [name, stage, change, reason] of [
+  ['existing Home row', 'initial', strayRow, /Home starts empty/],
+  ['hidden existing record', 'initial', strayRecord, /no pre-existing attempts/],
+  ['unselected choice', 'entered', ui => { ui.work.selected = []; }, /work entered/],
+  ['no review mark', 'entered', ui => { ui.work.marked = 'false'; }, /work entered/],
+  ['empty ID', 'exited', ui => { ui.rows[0].id = ''; }, /new attempt ID/],
+  ['wrong student', 'exited', wrongName, /one Home row/],
+  ['missing original record ID', 'exited', record(r => { delete r.recordId; }), /original storage record ID/],
+  ['missing revision', 'exited', record(r => { delete r.revision; }), /saved revision/],
+  ['different stored ID', 'exited', record(r => { r.snapshot.attempt.id = 'other'; }), /saved identity/],
+  ['different stored exam', 'exited', record(r => { r.snapshot.attempt.examId = 'fx-full'; }), /saved identity/],
+  ['wrong saved answer', 'exited', record(r => { r.snapshot.attempt.questions[1].selected = 'C'; }), /saved answer and mark/],
+  ['lost saved mark', 'exited', record(r => { r.snapshot.attempt.questions[1].marked = false; }), /saved answer and mark/],
+  ['wrong export target', 'export', wrongDialog, /export confirmation/],
+  ['early download', 'export', extraFile, /no download before confirmation/],
+  ['two downloads', 'downloaded', extraFile, /files saved by the confirmed export/],
+  ['malformed JSON', 'downloaded', (_, s) => s.downloads.set(s.downloads.keys().next().value, '{'), /SyntaxError/],
+  ['wrong format', 'downloaded', file(f => { f.format = 'other'; }), /attempt envelope/],
+  ['wrong version', 'downloaded', file(f => { f.version++; }), /attempt envelope/],
+  ['wrong revision', 'downloaded', file(f => { f.revision++; }), /attempt envelope/],
+  ['wrong exam', 'downloaded', file(f => { f.examId = 'fx-full'; }), /attempt envelope/],
+  ['wrong exam hash', 'downloaded', file(f => { f.examHash = '0'.repeat(64); }), /attempt envelope/],
+  ['wrong exported ID', 'downloaded', file(f => { f.snapshot.attempt.id = 'other'; }), /attempt envelope/],
+  ['wrong exported student', 'downloaded', file(f => { f.snapshot.attempt.studentName = 'Other'; }), /attempt envelope/],
+  ['lost exported answer', 'downloaded', file(f => { f.snapshot.attempt.questions[1].selected = null; }), /attempt envelope/],
+  ['lost exported mark', 'downloaded', file(f => { f.snapshot.attempt.questions[1].marked = false; }), /attempt envelope/],
+  ['wrong delete target', 'delete', wrongDialog, /delete confirmation/],
+  ['failed deletion', 'deleted', wrongNotice, /Home reports deletion/],
+  ['row remains', 'deleted', strayRow, /Home removed/],
+  ['record remains', 'deleted', strayRecord, /deletion removed/],
+  ['row returns', 'reopened', strayRow, /empty after relaunch/],
+  ['record returns', 'reopened', strayRecord, /empty before import/],
+  ['import refused', 'imported', wrongNotice, /Home reports a saved import/],
+  ['wrong imported name', 'imported', wrongName, /Home restored/],
+  ['wrong displayed ID', 'imported', ui => { ui.rows[0].displayedId = 'other'; }, /Home restored/],
+  ['duplicate imported row', 'imported', strayRow, /Home restored/],
+  ['extra record', 'imported', strayRecord, /only the exported attempt/],
+  ['no saved record', 'imported', (_, s) => s.storage.clear(), /only the exported attempt/],
+  ['missing imported record ID', 'imported', record(r => { delete r.recordId; }), /imported storage record ID/],
+  ['reused record', 'imported', record(r => { r.recordId = '1'.repeat(32); }), /new storage record/],
+  ['changed revision', 'imported', record(r => { r.revision++; }), /restored revision/],
+  ['wrong restored ID', 'imported', record(r => { r.snapshot.attempt.id = 'other'; }), /restored snapshot/],
+  ['changed work', 'imported', record(r => { r.snapshot.attempt.questions[1].selected = 'A'; }), /restored snapshot/],
+  ['wrong resumed student', 'resumed', ui => { ui.work.student = 'Other'; }, /Resume shows/],
+  ['lost resumed answer', 'resumed', ui => { ui.work.selected = []; }, /Resume shows/],
+  ['lost resumed mark', 'resumed', ui => { ui.work.marked = 'false'; }, /Resume shows/],
+  ['page replaced', 'imported', (_, s) => { s.alive = false; }, /page survives/],
+  ['page reloaded', 'imported', (_, s) => { s.token = 'other'; }, /page survives/],
+]) {
+  test(`Home roundtrip detects ${name} at ${stage}`, async () => {
+    const ctx = makeFake({ sitting: (at, ui, state) => { if (at === stage) change(ui, state); } });
+    const [result] = await selected(ctx, [ROUNDTRIP]);
+    assert.equal(result.status, 'fail');
+    assert.match(result.detail, reason);
+    assert.deepEqual(ctx.notes, []);
+  });
+}
 
 test('without /proc the process-based checks end as gaps, never as passes', async () => {
   const results = await run({ noProcfs: true });
@@ -264,13 +367,12 @@ const MUTANTS = [
   ['typed state cleared by a drop', { clearOnDrop: true }, DROPS],
   ['timer stops at drop after ticking during the drag', { stopAtDrop: true }, DROPS],
   ['a drop saves a file', { downloadOnDrop: true }, DROPS],
-  ['export has no download hook', { exportNoHook: true }, ['export.download', 'export.no-overwrite']],
+  ['export has no download hook', { exportNoHook: true }, ['export.download', 'export.no-overwrite', ROUNDTRIP]],
   ['export overwrites', { exportOverwrite: true }, ['export.no-overwrite']],
-  ['export takes the name from content', { exportNameFromContent: true }, ['export.download']],
+  ['export takes the name from content', { exportNameFromContent: true }, ['export.download', ROUNDTRIP]],
   ['export bytes differ', { exportCorrupt: true }, ['export.download']],
   ['export writes outside Downloads', { exportEscapes: true }, ['export.download']],
   ['export accepts any blob', { exportAcceptAll: true }, ['export.rejected-urls']],
-  ["the app's export is dead", { selectors: true, exportNoHook: true }, ['app.export-import']],
   ['import mangles the file', { importMangles: true }, ['import.file-input']],
   ['storage lost across a relaunch', { storageLost: true }, ['storage.roundtrip']],
   ['no data folder', { noDataFolder: true }, ['storage.location']],

@@ -144,8 +144,6 @@ export async function createHarness(config) {
       expectedOrigin: platform === 'win32' ? 'https://tauri.localhost' : 'tauri://localhost',
       entryUrl: platform === 'win32' ? 'https://tauri.localhost/' : 'tauri://localhost/',
       killLossMs: config.killLossMs ?? 1500,
-      appExportSelector: config.appExportSelector ?? null,
-      appImportSelector: config.appImportSelector ?? null,
     },
     sleep,
     now: () => Date.now(),

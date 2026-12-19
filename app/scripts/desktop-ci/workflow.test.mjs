@@ -204,21 +204,35 @@ test('run real smoke and gate upload on successful package verification', () => 
   assert.match(upload.with.name, /github.sha.*runner.os.*matrix.arch/);
 });
 
-test('Linux requires the external drop probes and their GTK build dependencies', context => {
+test('Linux requires the GTK drops, shell probes and Home roundtrip in one full run', context => {
   for (const pkg of ['libgtk-3-dev', 'libx11-dev', 'libxtst-dev']) assert.ok(commands(linux).includes(pkg));
+  const smoke = linux.steps.find(step => step.run?.includes('node desktop-smoke/smoke.mjs')).run;
+  const output = '"$RUNNER_TEMP/smoke/report.json"';
+  const run = smoke.indexOf('--report ' + output);
+  assert.ok(run !== -1 && smoke.indexOf('node scripts/desktop-ci/check-smoke.mjs ' + output) > run);
+  assert.doesNotMatch(smoke, /--only/);
+  assert.doesNotMatch(commands(windows), /check-smoke\.mjs/);
   const dir = mkdtempSync(join(tmpdir(), 'desktop-report-'));
   context.after(() => rmSync(dir, { recursive: true, force: true }));
   const report = join(dir, 'report.json');
   const checker = fileURLToPath(new URL('./check-smoke.mjs', import.meta.url));
-  const check = gap => {
-    const results = checks.map(({ id }) => ({
-      id, status: ['app.export-import', gap].includes(id) ? 'gap' : 'pass',
-    }));
-    writeFileSync(report, JSON.stringify({ platform: 'linux', options: { only: null }, results }));
+  const passed = checks.map(({ id }) => ({ id, status: 'pass' }));
+  const check = (results, only = null, platform = 'linux') => {
+    writeFileSync(report, JSON.stringify({ platform, options: { only }, results }));
     execFileSync(process.execPath, [checker, report], { stdio: 'pipe' });
   };
-  check();
-  for (const probe of ['nav.drop', 'blob.drop', 'fonts.loaded']) assert.throws(() => check(probe), new RegExp(probe));
+  check(passed);
+  const app = 'app.export-import';
+  for (const probe of ['nav.drop', 'blob.drop', 'fonts.loaded', 'export.download', 'import.file-input', app]) {
+    const incomplete = passed.filter(row => row.id !== probe);
+    assert.throws(() => check(incomplete), new RegExp('missing check ' + probe));
+    for (const status of ['gap', 'skip', 'fail']) {
+      assert.throws(() => check([...incomplete, { id: probe, status }]), new RegExp(probe));
+    }
+  }
+  assert.throws(() => check([...passed, { id: app, status: 'pass' }]), /duplicate check app\.export-import/);
+  assert.throws(() => check(passed, [app]), /app\.export-import/);
+  assert.throws(() => check(passed, null, 'win32'), /win32/);
 });
 
 test('Linux omits the static loader archive only during packaging', { skip: process.platform !== 'linux' }, context => {

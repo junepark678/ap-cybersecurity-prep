@@ -49,6 +49,14 @@ test('an unknown option is a usage error', () => {
   assert.match(result.stderr, /desktop-smoke: /);
 });
 
+test('selector overrides cannot substitute other controls for the Home roundtrip', () => {
+  for (const flag of ['--app-export-selector', '--app-import-selector']) {
+    const result = smoke([flag, '#other', '--list']);
+    assert.equal(result.status, 2);
+    assert.ok(result.stderr.includes(flag));
+  }
+});
+
 test('the release identifier is refused', { skip: process.platform !== 'linux' }, () => {
   const result = smoke(['--identifier', 'dev.apcyprep.practice']);
   assert.equal(result.status, 2);

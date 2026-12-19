@@ -33,8 +33,6 @@ export const OPTIONS = {
   'artifacts-dir': { type: 'string' },
   only: { type: 'string' },
   'kill-loss-ms': { type: 'string' },
-  'app-export-selector': { type: 'string' },
-  'app-import-selector': { type: 'string' },
   'fail-on-gap': { type: 'boolean' },
   'keep-profile': { type: 'boolean' },
   'shared-profile': { type: 'boolean' },
@@ -55,8 +53,6 @@ export const USAGE = `usage: node desktop-smoke/smoke.mjs [options]
   --artifacts-dir <dir>        keep driver logs and the first screenshot here (APCY_SMOKE_ARTIFACTS)
   --only <ids>                 comma-separated check ids or id prefixes, e.g. csp,blob.own-marked
   --kill-loss-ms <n>           most write time a forced kill may lose (default 1500)
-  --app-export-selector <css>  the app's own export control (APCY_SMOKE_APP_EXPORT_SELECTOR)
-  --app-import-selector <css>  the app's own import file input (APCY_SMOKE_APP_IMPORT_SELECTOR)
   --fail-on-gap                treat a gap as a failure
   --keep-profile               keep the temporary profile folder
   --shared-profile             Windows only: run against the development identifier's own folders
@@ -136,8 +132,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     sharedProfile: Boolean(values['shared-profile']),
     resetDevProfile: Boolean(values['reset-dev-profile']),
     logDir: artifacts ? resolve(artifacts) : undefined,
-    appExportSelector: values['app-export-selector'] ?? env.APCY_SMOKE_APP_EXPORT_SELECTOR,
-    appImportSelector: values['app-import-selector'] ?? env.APCY_SMOKE_APP_IMPORT_SELECTOR,
   });
 
   let stopped = null;
