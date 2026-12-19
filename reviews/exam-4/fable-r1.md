@@ -90,7 +90,7 @@ FRQ (`frq`, hash `7fc91b8c15c0`), scored on my saved response:
 
 | Part | Verb | Points before guidelines | Points after guidelines | Verdict | Findings |
 |---|---|---|---|---|---|
-| A(i) | Identify | 1/1 | 1/1 | `agree` | - |
+| A(i) | Determine | 1/1 | 1/1 | `agree` | - |
 | A(ii) | Identify | 1/1 | 1/1 | `agree` | - |
 | A(iii) | Describe | 1/1 | 1/1 | `agree` | - |
 | B(i) | Determine | 1/1 | 1/1 | `agree` | - |
