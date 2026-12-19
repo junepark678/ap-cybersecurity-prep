@@ -7,7 +7,7 @@ reference sheets, glossary and extra practice sets. Keep the `study/` folder
 together to use its Markdown files and diagrams offline.
 
 **For a full practice sitting, [print the pilot](#print-the-pilot).**
-The other exam drafts lack the manifests needed to build complete papers.
+Only `exam-1` has a print manifest. It is a draft you can build locally.
 The [release catalogue](exams/released.yaml) is empty, so there is no released
 exam to start in the app. The [development app](app/README.md) uses test
 fixtures to exercise timing, review, written responses and local saves.
@@ -19,6 +19,7 @@ fixtures to exercise timing, review, written responses and local saves.
 | Material | Count |
 | --- | ---: |
 | Unit guides | 5 |
+| Topic drill items | 85 |
 | Drill worksheets (24 topic + 100 generated) | 124 |
 | Multiple-choice exam items | 300 |
 | Free-response questions (FRQs) | 5 |
@@ -27,9 +28,11 @@ fixtures to exercise timing, review, written responses and local saves.
 
 <!-- readme-counts:end -->
 
-Exam counts include drafts and exclude test fixtures and study drills.
-Each drill counts once, with its answer sheet. Exam source files contain
-answers, so leave them closed until you finish.
+Topic drill items are individual questions on the topic worksheets. Generated
+worksheets provide separate practice. Each worksheet has an answer sheet,
+which does not count as another worksheet. Exam counts include drafts and
+exclude test fixtures and study drills. Exam source files contain answers,
+so leave them closed until you finish.
 
 ## Print the pilot
 
@@ -68,9 +71,9 @@ If you trust it and your device permits it, select **More info** and then
 
 ### Windows WebView2
 
-Windows 11 includes the WebView2 runtime. If it is missing, the installer's
-bootstrapper needs a network connection to download and install it. Once
-installed, the app uses the exam files on your device.
+Windows 11 includes the WebView2 runtime. The installer's bootstrapper
+downloads and installs WebView2 only if it is missing. Only that step needs
+a network connection. The app uses the exam files on your device.
 
 ### Linux AppImage and Debian package
 
@@ -115,7 +118,7 @@ Use **Import an attempt file** with the same exam version to bring it back.
   **Skip Break** immediately, even with Practice mode off.
 - **Early finish.** Practice mode starts on and lets you end a section early
   after confirming on the review screen. Turn it off for timed sections that
-  run to expiry.
+  run to expiry. Untimed sittings always allow an early finish.
 - **Answer visibility.** The app loads answers at Results, but the answer
   data ships in the static files. Anyone inspecting those files can read it.
 
@@ -176,6 +179,6 @@ separately from the default suite because they invoke that suite themselves.
 
 This project is not affiliated with or endorsed by College Board.
 See the [clean-room protocol](docs/clean-room/protocol.md) for how we develop
-the material and `NOTICE.md` for third-party notices.
+the material and [NOTICE.md](NOTICE.md) for third-party notices.
 
 All rights reserved.

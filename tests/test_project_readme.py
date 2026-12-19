@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from apcy.release_final import _notices
 from apcy.study import _link_errors, parse_guide
 from apcy.yamlio import load_yaml
 from readme_counts import END, START, refresh
@@ -22,6 +23,7 @@ def test_links_and_command_examples():
     assert not guide.errors
     assert not _link_errors(guide)
     assert "docs/clean-room/protocol.md" in guide.destinations
+    assert "NOTICE.md" in guide.destinations
     assert [(block.info, block.content) for block in guide.fences] == [
         ("bash", script) for script in COMMANDS.values()
     ]
@@ -34,6 +36,8 @@ def test_current_inventory_and_availability():
     assert sorted((ROOT / "exams").glob("exam-*/manifest.yaml")) == [
         ROOT / "exams/exam-1/manifest.yaml"
     ]
+    if (ROOT / "app/src-tauri").exists():
+        assert "no desktop installer or desktop shell" not in README.read_text(encoding="utf-8")
 
 
 def test_generate_and_reject_stale_counts(tmp_path):
@@ -70,15 +74,21 @@ def test_generate_and_reject_stale_counts(tmp_path):
     assert generated.startswith(f"Intro\n{START}\n")
     assert generated.endswith(f"{END}\nOutro\n")
     assert "| Unit guides | 1 |" in generated
+    assert "| Topic drill items | 1 |" in generated
     assert "| Drill worksheets (1 topic + 1 generated) | 2 |" in generated
     assert "| Multiple-choice exam items | 2 |" in generated
     assert "| Free-response questions (FRQs) | 1 |" in generated
     assert "| Exam forms with a print manifest | 1 |" in generated
     assert "| Forms in the release catalogue | 1 |" in generated
     assert run("--check") == 0
-    (tmp_path / "exams/exam-1/items/q03.yaml").touch()
+    (tmp_path / "study/drills/unit-1/topic-1.1/items/q02.yaml").touch()
     assert run("--check") == 1
     assert readme.read_text(encoding="utf-8") == generated
+    assert run() == 0
+    assert "| Topic drill items | 2 |" in readme.read_text(encoding="utf-8")
+    assert run("--check") == 0
+    (tmp_path / "exams/exam-1/items/q03.yaml").touch()
+    assert run("--check") == 1
     assert run() == 0
     assert "| Multiple-choice exam items | 3 |" in readme.read_text(encoding="utf-8")
     assert run("--check") == 0
@@ -114,14 +124,10 @@ def test_limitations_and_platform_help():
 
 
 def test_project_notices_and_no_root_licence():
+    # Apply the final release rule to visible Markdown and root filenames.
+    _notices(ROOT)
     text = README.read_text(encoding="utf-8")
     assert "All rights reserved." in text
     assert "not affiliated with or endorsed by College Board." in text
     assert text.casefold().count("college board") == 1
-    assert "NOTICE.md" in text
     assert not re.search(r"score prediction|predicts? your score|legally cleared", text, re.I)
-    assert not [
-        path.name
-        for path in ROOT.iterdir()
-        if path.name.split(".")[0].casefold() in {"license", "licence", "copying"}
-    ]

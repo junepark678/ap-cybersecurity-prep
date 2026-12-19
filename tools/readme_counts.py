@@ -31,6 +31,7 @@ def inventory(root: Path) -> str:
     frqs = sum((form / "frq.yaml").is_file() for form in forms)
     manifests = sum((form / "manifest.yaml").is_file() for form in forms)
     guides = count(study, "guides/unit-[0-9]*.md")
+    drill_items = count(study, "drills/unit-*/topic-*/items/q[0-9][0-9].yaml")
     topics = count(study, "drills/unit-*/topic-*/worksheet.md")
     generated = sum(
         sheet.is_file()
@@ -40,6 +41,7 @@ def inventory(root: Path) -> str:
     return f"""| Material | Count |
 | --- | ---: |
 | Unit guides | {guides} |
+| Topic drill items | {drill_items} |
 | Drill worksheets ({topics} topic + {generated} generated) | {topics + generated} |
 | Multiple-choice exam items | {items} |
 | Free-response questions (FRQs) | {frqs} |
