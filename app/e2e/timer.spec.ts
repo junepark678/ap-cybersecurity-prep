@@ -10,7 +10,7 @@ import { t, text } from '../src/text/catalogue.ts';
 /**
  * The section timer of #82 in the built app, over HTTP in both browsers. Every measured or decided value comes from
  * specs/ui through the requirement helpers, so each assertion carries its requirement id. Geometry is asserted at the
- * 1909×951 shell reference viewport at device scale 1.
+ * 1909×951 shell viewport at device scale 1, plus the three notice clearance sizes of #226.
  *
  * Time is Playwright's installed clock. The page loads with the clock running, then `pauseAt` stops it; from there
  * `observe` sets an exact instant and fires the ticker's own `pageshow` path, so the engine reads the deadline at
@@ -71,9 +71,9 @@ async function afterEffects(page: Page) {
 }
 
 /** Opens a sitting with the page clock running from `start`, then pauses it at `pause`. */
-async function openAt(page: Page, appUrl: string, start: number, pause: number, section: Section = 'I') {
+async function openAt(page: Page, appUrl: string, start: number, pause: number, section: Section = 'I', index = 0) {
   await recordAnnouncements(page);
-  await seedSitting(page, sittingRecord({ section }), start, 'installed');
+  await seedSitting(page, sittingRecord({ section, index }), start, 'installed');
   await page.goto(appUrl);
   // Home lists the stored sitting; only Resume reopens it (#90, DEC-29).
   await resumeFromHome(page);
@@ -146,6 +146,157 @@ async function expectTimerGeometry(page: Page) {
   });
   await checkRequirement('UI-HEAD-02', () => expect(Math.abs(rule.y - centreY(clock) - 56), 'timer centre line 56 px above the rule').toBeLessThanOrEqual(requirement('UI-HEAD-02').tolerance!));
 }
+
+test.describe('five-minute notice clearance (#226)', { tag: '@DEC-24' }, () => {
+  // The first question, the first shared stimulus (question 10), and Part B scrolled to its heading.
+  for (const viewport of [{ width: 1366, height: 768 }, { width: 1280, height: 768 }, { width: 960, height: 540 }]) {
+    for (const [layout, section, index] of [['single', 'I', 0], ['split', 'I', 9], ['workspace', 'II', 1]] as const) {
+      const name = `${layout}-${viewport.width}x${viewport.height}`;
+      test(`${name} keeps controls and headings clear until keyboard dismissal`, async ({ page, appUrl, shot }) => {
+        await page.setViewportSize(viewport);
+        const deadline = DEADLINE[section];
+        const f = await openAt(page, appUrl, deadline - 310_000, deadline - 301_000, section, index);
+        const content = page.locator('.ExamFrame__content');
+        const footer = page.locator('.ExamFrame__footer');
+        const workspace = section === 'II';
+        const label = page.locator(workspace ? '#part-B-heading' : '.QuestionBar__number');
+        const control = workspace ? page.getByRole('tab', { name: /^Source 3:/ }) : page.getByRole('button', { name: text.markForReview });
+        const geometry = async () => ({
+          band: await measure(content), footer: await measure(footer), label: await measure(label), control: await measure(control),
+        });
+        await expect(page.locator('.SplitPanes')).toHaveCount(layout === 'single' ? 0 : 1);
+        await control.focus();
+        if (workspace) await control.evaluate(tab => tab.scrollIntoView({ block: 'nearest', inline: 'end' }));
+        const before = await geometry();
+        await observe(page, deadline - 300_000);
+        await expect(f.notice).toBeVisible();
+        const notice = await measure(f.notice);
+        const bottom = notice.y + notice.height;
+        await expect.poll(async () => (await measure(content)).y).toBeGreaterThanOrEqual(bottom);
+        await expect(control).toBeFocused();
+        const open = await geometry();
+        await checkRequirement('DEC-24', async () => {
+          const rule = await measure(f.rule);
+          expect(centreX(notice)).toBe(viewport.width / 2);
+          expect(Math.abs(centreX(notice) - centreX(await measure(f.clock)))).toBeLessThanOrEqual(0.5);
+          expect(notice.y - rule.y - rule.height).toBe(8);
+          expect(notice.width).toBeLessThanOrEqual(320);
+          for (const box of [open.band, open.control, open.label]) expect(box.y).toBeGreaterThanOrEqual(bottom);
+          expect(open.footer).toEqual(before.footer);
+          expect(open.band.y + open.band.height).toBe(open.footer.y);
+        });
+        await shot(`notice-${name}`, 'viewport');
+
+        // Hit the previously covered edge directly. A centred click on Mark for Review already worked.
+        const x = open.control.x + (workspace ? open.control.width - 4 : 4);
+        const y = workspace ? centreY(open.control) : open.control.y + 4;
+        await page.mouse.click(x, y);
+        await expect(control).toHaveAttribute(workspace ? 'aria-selected' : 'aria-pressed', 'true');
+        await expect(f.notice).toBeVisible();
+        await pressCode(page, 'KeyT', ['Control', 'Alt']);
+        await expect(f.notice).toHaveCount(0);
+        await expect.poll(() => measure(content)).toEqual(before.band);
+        const after = await geometry();
+        expect(after.footer).toEqual(before.footer);
+        expect(after.label).toEqual(before.label);
+        expect(after.control.y).toBe(before.control.y);
+        await settle(page);
+        expect((await storedRecord(page))!.attempt!.sections[section].timer).toEqual({ mode: 'deadline', deadline });
+        await test.info().attach('notice-geometry', {
+          body: JSON.stringify({ name, before, notice, open, click: { x, y }, after }), contentType: 'application/json',
+        });
+      });
+    }
+  }
+
+  // Cover a selection the shorter pane would clip, one still in view and one the student has scrolled away from.
+  for (const [inset, select] of [[12, true], [12, false], [120, true], [-160, true]] as const) {
+    test(`a deep response ${select ? 'selection' : 'caret'} at ${inset}px from the pane bottom survives the warning`, async ({ page, appUrl }) => {
+      await page.setViewportSize({ width: 960, height: 540 });
+      const f = await openAt(page, appUrl, DEADLINE.II - 310_000, DEADLINE.II - 301_000, 'II');
+      const field = page.locator('#part-A-box');
+      const left = page.locator('.SplitPanes__scroll--left');
+      const right = page.locator('.SplitPanes__scroll--right');
+      const draft = 'Long answer. '.repeat(120);
+      await field.click();
+      await page.keyboard.insertText(draft + 'abc');
+      await page.keyboard.press(select ? 'Shift+ArrowLeft' : 'ArrowLeft');
+      // Let the editor finish its own scroll after typing before placing the selection relative to the pane.
+      await page.clock.runFor(300);
+      await left.evaluate(pane => { pane.scrollTop = 100; });
+      await right.evaluate((pane, gap) => {
+        const rect = getSelection()!.getRangeAt(0).getBoundingClientRect();
+        pane.scrollTop += rect.bottom - pane.getBoundingClientRect().bottom + gap;
+      }, inset);
+      const position = () => right.evaluate(pane => {
+        const selection = getSelection()!;
+        const rect = selection.getRangeAt(0).getBoundingClientRect();
+        return { text: selection.toString(), gap: pane.getBoundingClientRect().bottom - rect.bottom, top: pane.scrollTop };
+      });
+      const before = await position();
+      const height = await right.evaluate(pane => pane.clientHeight);
+      expect(Math.abs(before.gap - inset)).toBeLessThanOrEqual(1);
+      await observe(page, DEADLINE.II - 300_000);
+      await expect(f.notice).toBeVisible();
+      await expect(field).toBeFocused();
+      await expect.poll(() => right.evaluate(pane => pane.clientHeight)).toBeLessThan(height);
+      const open = await position();
+      expect(open.text).toBe(select ? 'c' : '');
+      if (inset > 0) expect(open.gap).toBeGreaterThanOrEqual(0);
+      if (inset === 12) expect(open.gap).toBeLessThanOrEqual(1);
+      else expect(open.top).toBe(before.top);
+      await f.close.click();
+      await expect(f.notice).toHaveCount(0);
+      await expect(field).toBeFocused();
+      await expect.poll(() => right.evaluate(pane => pane.clientHeight)).toBe(height);
+      expect(await position()).toMatchObject({ text: open.text, top: open.top });
+      expect(await left.evaluate(pane => pane.scrollTop)).toBe(100);
+      await page.keyboard.type('d');
+      await expect(field).toHaveText(draft + (select ? 'abd' : 'abdc'));
+    });
+  }
+
+  test('the line reader follows the content band when the notice opens and closes', async ({ page, appUrl }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const f = await openAt(page, appUrl, DEADLINE.I - 310_000, DEADLINE.I - 301_000);
+    const content = page.locator('.ExamFrame__content');
+    const mask = page.locator('.ExamFrame__contentOverlay');
+    const before = await measure(content);
+    await pressCode(page, 'KeyL', ['Control']);
+    await expect(mask).toBeVisible();
+    await observe(page, DEADLINE.I - 300_000);
+    await expect(f.notice).toBeVisible();
+    const open = await measure(content);
+    expect(open.height).toBeLessThan(before.height);
+    expect(await measure(mask)).toEqual(open);
+    await f.close.click();
+    await expect(f.notice).toHaveCount(0);
+    expect(await measure(mask)).toEqual(before);
+    expect(errors).toEqual([]);
+  });
+
+  test('header and footer panels clear the notice', async ({ page, appUrl }) => {
+    await page.setViewportSize({ width: 960, height: 540 });
+    const f = await openAt(page, appUrl, DEADLINE.I - 310_000, DEADLINE.I - 301_000, 'I', 9);
+    await observe(page, DEADLINE.I - 300_000);
+    await expect(f.notice).toBeVisible();
+    const notice = await measure(f.notice);
+    await page.locator('.ExamFrame__foot .ExamFrame__zone--centre button').click();
+    await expect(page.locator('.Navigator')).toBeVisible();
+    const navigator = await measure(page.locator('.Navigator__popover'));
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: text.directions, exact: true }).click();
+    await expect(page.locator('.DirectionsPanel')).toBeVisible();
+    const directions = await measure(page.locator('.DirectionsPanel'));
+    expect(navigator.y).toBeGreaterThanOrEqual(notice.y + notice.height);
+    expect(directions.y).toBeGreaterThanOrEqual(notice.y + notice.height);
+    expect(directions.y + directions.height).toBeLessThanOrEqual((await measure(page.locator('.ExamFrame__footer'))).y);
+    await f.close.click();
+    await expect(f.notice).toHaveCount(0);
+    await expect(page.locator('.DirectionsPanel')).toBeVisible();
+  });
+});
 
 test.describe('Section I timer', () => {
   test('normal: DEC-22 digits at the measured type size, colour and pill size', {
@@ -329,6 +480,8 @@ test.describe('Section I timer', () => {
       expect(await announcements(page)).toEqual([text.fiveMinuteNotice]);
       await reloadAt(page, deadline - 285_000);
       await expect(f.notice).toBeVisible();
+      const restored = await measure(f.notice);
+      expect((await measure(page.locator('.ExamFrame__content'))).y).toBeGreaterThanOrEqual(restored.y + restored.height);
       expect(await announcements(page)).toEqual([]);
       await f.close.focus();
       await pressCode(page, 'KeyT', ['Control', 'Alt']);
