@@ -105,19 +105,45 @@ def integrity_claim(text: str) -> tuple[int, int]:
     return _dollars(match[1]), _dollars(match[2])
 
 
+def _reserve_claims(text: str) -> dict[str, tuple[bool, bool]]:
+    """Read one (processor, memory) assessment for each detector."""
+    claims = {}
+    for clause in text.split(". "):
+        match = re.fullmatch(
+            r"(Signature matching|Anomaly analysis) meets "
+            r"(?:both reserves|one reserve \((processor|memory)\))",
+            clause,
+        )
+        if not match or match[1].lower() in claims:
+            raise ValueError("name each detector once and state which reserves it meets")
+        claims[match[1].lower()] = {
+            None: (True, True),
+            "processor": (True, False),
+            "memory": (False, True),
+        }[match[2]]
+    if len(claims) != 2:
+        raise ValueError("assess both detectors")
+    return claims
+
+
 @dataclass(frozen=True)
 class Broadcast:
     cpu_reserve: int
     memory_reserve: int
     free_memory: int
     remaining: dict[str, tuple[int, int]]
+    paired: bool = False
 
     def assessment(self, text: str) -> bool:
-        """Require both reserves, even when a recommendation cites only memory."""
-        fits = {
-            method: cpu >= self.cpu_reserve and mb >= self.memory_reserve
+        """Check each reserve independently, including any implied shortfall."""
+        met = {
+            method: (cpu >= self.cpu_reserve, mb >= self.memory_reserve)
             for method, (cpu, mb) in self.remaining.items()
         }
+        if self.paired:
+            return _reserve_claims(text) == met
+
+        fits = {method: all(reserves) for method, reserves in met.items()}
         if text == "Use either method because each fits in the free capacity":
             return all(fits.values())
         neither = re.fullmatch(
@@ -147,14 +173,16 @@ def broadcast(stem: str) -> Broadcast:
         rf"({_COUNT}) MB of memory free\. Audio needs ({_PERCENT})% of total processor "
         rf"capacity and ({_COUNT}) MB kept in reserve\. A signature detector uses "
         rf"({_PERCENT})% and ({_COUNT}) MB at peak\. An anomaly detector uses "
-        rf"({_PERCENT})% and ({_COUNT}) MB\. Which assessment best preserves both reserves "
-        r"while monitoring locally\?",
+        rf"({_PERCENT})% and ({_COUNT}) MB(?:"
+        r"\. Which assessment best preserves both reserves while monitoring locally\?"
+        r"|(?P<paired> at peak\. Which assessment best identifies the detectors suitable "
+        r"for local monitoring if run one at a time\?))",
         stem,
     )
     if not match:
         raise ValueError("give free capacity, audio reserves and both detectors' CPU and MB use")
     cpu, mb, audio_cpu, audio_mb, sig_cpu, sig_mb, anomaly_cpu, anomaly_mb = map(
-        int, match.groups()
+        int, match.groups()[:-1]
     )
     if audio_cpu > cpu or audio_mb > mb:
         raise ValueError("the audio reserves exceed the free capacity before monitoring")
@@ -162,7 +190,7 @@ def broadcast(stem: str) -> Broadcast:
         "signature matching": (cpu - sig_cpu, mb - sig_mb),
         "anomaly analysis": (cpu - anomaly_cpu, mb - anomaly_mb),
     }
-    return Broadcast(audio_cpu, audio_mb, mb, remaining)
+    return Broadcast(audio_cpu, audio_mb, mb, remaining, paired=match["paired"] is not None)
 
 
 def console_budget(

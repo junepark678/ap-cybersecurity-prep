@@ -10,10 +10,11 @@ from apcy.yamlio import load_yaml
 
 LICENCES = "licence-cost"
 RESERVES = "detector-reserves"
+PAIRS = "detector-pairs"
 QUOTES = "console-budget"
 COVERAGE = "console-coverage"
 ORDERS = "unsent-orders"
-RECIPES = (LICENCES, RESERVES, QUOTES, COVERAGE, ORDERS)
+RECIPES = (LICENCES, RESERVES, PAIRS, QUOTES, COVERAGE, ORDERS)
 
 
 def record(recipe):
@@ -75,6 +76,9 @@ def test_reject_extra_evidence_and_unreadable_distractors(recipe):
         (RESERVES, "250 MB", "751 MB"),
         (RESERVES, "500 MB", "500 GB"),
         (RESERVES, "both reserves", "memory only"),
+        (PAIRS, "31%", "101%"),
+        (PAIRS, "500 MB", "500 GB"),
+        (PAIRS, "one at a time", "together"),
         (QUOTES, "$1,000", "$1,00"),
         (QUOTES, "once", "per computer"),
         (QUOTES, "one console", "separate consoles"),
@@ -150,6 +154,63 @@ def test_neither_requires_a_memory_threshold_that_excludes_both():
     selects(item, "A")
     change(item, "stem", "430 MB", "400 MB")
     fails(item, "no option satisfies")
+
+
+@pytest.mark.parametrize(
+    "old, new, key",
+    [
+        ("45%", "46%", "C"),
+        ("700 MB", "701 MB", "D"),
+        ("15%", "14%", "C"),
+        ("200 MB", "199 MB", "D"),
+        ("30%", "31%", None),
+        ("501 MB", "500 MB", "D"),
+        ("31%", "30%", "C"),
+        ("500 MB", "501 MB", None),
+    ],
+)
+def test_paired_assessment_uses_each_quantity_at_the_boundary(old, new, key):
+    # Signature meets CPU exactly and misses memory by one. Anomaly is the reverse.
+    item = record(PAIRS)
+    change(item, "stem", old, new)
+    if key:
+        selects(item, key)
+    else:
+        fails(item, "no option satisfies")
+
+
+def test_paired_assessment_requires_both_claims_and_a_unique_match():
+    item = record(PAIRS)
+    change(item, "stem", "501 MB", "500 MB")
+    change(item, "stem", "31%", "30%")
+    selects(item, "B")
+    change(item, "C", "one reserve (processor)", "both reserves")
+    fails(item, "not unique: options B, C")
+    item = record(PAIRS)
+    change(item, "A", "(memory)", "(processor)")
+    fails(item, "no option satisfies")
+
+
+@pytest.mark.parametrize(
+    "old, new",
+    [
+        ("Signature matching", "Anomaly analysis"),
+        ("one reserve (processor)", "one reserve (disk)"),
+        (". Signature matching meets one reserve (processor)", ""),
+        ("both reserves", "one reserve"),
+    ],
+)
+def test_paired_assessment_rejects_incomplete_or_invalid_distractors(old, new):
+    item = record(PAIRS)
+    change(item, "C", old, new)
+    fails(item, "option C")
+
+
+@pytest.mark.parametrize("target, source", [(PAIRS, RESERVES), (RESERVES, PAIRS)])
+def test_detector_question_determines_which_claims_are_required(target, source):
+    item = record(target)
+    item["options"]["B"] = record(source)["options"]["B"]
+    fails(item, "option B")
 
 
 @pytest.mark.parametrize("recipe", [QUOTES, COVERAGE])
