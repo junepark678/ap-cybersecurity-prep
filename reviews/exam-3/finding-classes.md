@@ -1,9 +1,10 @@
 # Exam 3 review checks
 
-The [Astra round 1 report](astra-r1.md) gives the evidence and deductions.
+The Astra reports for [round 1](astra-r1.md) and [round 2](astra-r2.md)
+give the evidence and deductions.
 The [ledger](ledger.yaml) records the status of each finding.
 
-| Finding | Location | Round 1 observation |
+| Finding | Location | Observation |
 | --- | --- | --- |
 | astra-r1-01 | exam-3-q21 | My blind choice A missed the printed two-owner subscription plan. |
 | astra-r1-02 | frq | My E(i) and E(ii) answers misidentified the export row. |
