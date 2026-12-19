@@ -23,6 +23,12 @@ Page 14 resumes the set with Q37–38, separates Q39 with a divider and
 ends with Q40. A break before Q41 keeps Q41 and Q42 together on page 15.
 The next continuation correctly carries Q51 onto page 19.
 
+Later change (Fable round 1, fable-r1-01): the break before Q37 was
+removed, so `layout.yaml` now breaks only before Q41. The whole Q35–38
+set fits on page 13, and Q39–40 follow on page 14 with no continuation
+header. The image hashes below belong to the historical proof above, not
+to the current build. Current page hashes are in `build/exam-5/pdf/pages.json`.
+
 The affected images in the qualification output are
 `images/section-i-13.png`, `images/section-i-14.png` and
 `images/section-i-15.png`. Regenerate them with the [print commands](README.md).

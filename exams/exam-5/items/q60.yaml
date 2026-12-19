@@ -68,7 +68,7 @@ runner_up: null
 option_evidence:
   A: The subject is the one making the request (byu) and the object is what is acted on (steps.pdf); this
     record swaps them.
-  B: The stem says byu asked to edit, not read, and rule 2 covers students.
+  B: Benno Yu asked to edit, not read, and rule 2 covers students.
   C: Rule 1 gives instructors edit on steps.pdf, so the role has the right; the time condition is what
     fails.
   D: byu requests edit on steps.pdf; 19:30 is outside rule 1's 08:00–18:00, rule 2 does not cover him,
