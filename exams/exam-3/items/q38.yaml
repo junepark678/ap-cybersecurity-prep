@@ -26,10 +26,8 @@ stimulus:
       8a93474a6415ab9488f489c0796602b7f183455b9aba6beeee898581ff925731  cue.txt
 stem:
 - type: paragraph
-  text: Aki Sorrel at Highreed Conservatory works in the Zsh shell shown. Aki reports that the digest
-    recorded for cue.txt is its SHA-256 digest.
-- type: paragraph
-  text: Which digest in the output supports Aki's report?
+  text: Aki Sorrel at Highreed Conservatory collects file digests in Zsh for an integrity monitor.
+    The monitor checks cue.txt using SHA-256. Which result should Aki supply for this check?
 options:
   A:
   - type: paragraph
@@ -60,8 +58,8 @@ misconception_tags:
 - any-digest-command-is-sha256
 explanation:
 - type: paragraph
-  text: In the Zsh shell, a SHA-256 digest is computed with shasum and the -a 256 option. In Bash the
-    equivalent command is sha256sum, and in PowerShell it is Get-FileHash with -Algorithm SHA256.
+  text: For the monitor to detect a change, the new digest needs to cover the same file and use
+    the same algorithm as the saved digest. In Zsh, shasum with the -a 256 option computes SHA-256.
 - type: paragraph
   text: The last command, shasum -a 256 cue.txt, printed the digest beginning 8a93474a, so option A
     is correct. Option B also comes from shasum -a 256, but for timings.txt. Option C comes from shasum

@@ -16,13 +16,13 @@ stimulus:
       caption: "File inventory comparisons using SHA-256"
       rows:
         - n: 1
-          text: "Sep 18 08:42:20 plume-mix audit: check=H2 file=cue.txt against=timings.txt result=different"
+          text: "Sep 18 08:42:20 plume-mix audit: check=H2 file=cue.txt against=own-baseline result=equal"
         - n: 2
           text: "Sep 18 08:42:21 plume-mix audit: check=M6 file=timings.txt against=own-baseline result=different"
         - n: 3
           text: "Sep 18 08:42:22 plume-mix audit: check=K9 file=cue.txt against=own-baseline result=different"
         - n: 4
-          text: "Sep 18 08:42:23 plume-mix audit: check=B4 file=cue.txt against=dialog.csv result=equal"
+          text: "Sep 18 08:42:23 plume-mix audit: check=B4 file=cue.txt against=dialog.csv result=different"
 stem:
   - type: paragraph
     text: >-
@@ -47,21 +47,22 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The first row compares separate files rather than two versions of cue.txt."
+  A: "The first check found cue.txt unchanged from its approved version at that time."
   B: "The second row checks a different file against its own baseline."
   C: "The third row reports a mismatch with the approved digest of cue.txt."
   D: "The fourth row compares the cue file to another current file."
 misconception_tags:
-  - different-files-as-versions
+  - baseline-match-as-change
   - wrong-baseline-owner
-  - current-match-as-approval
+  - different-files-as-versions
 explanation:
   - type: paragraph
     text: >-
       Check K9 in row 3 compares cue.txt with the digest saved for that file at approval.
-      The difference signals a change without revealing who made it or why. Row 2 gives a
-      similar signal for timings.txt. Rows 1 and 4 compare cue.txt with other files, so
-      neither tells how cue.txt compares with its approved contents.
+      The mismatch signals a change without revealing who made it or why. The earlier
+      match in row 1 describes cue.txt at that earlier check. Row 2 reports a change to
+      timings.txt. Row 4 shows that cue.txt differs from dialog.csv, which says nothing
+      about whether cue.txt still matches its own approved contents.
 difficulty: medium
 est_seconds: 66
 calibration_anchor: none

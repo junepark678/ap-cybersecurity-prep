@@ -33,52 +33,50 @@ stimulus:
         result=allowed'
 stem:
 - type: paragraph
-  text: Rivermint Dispatch's parcels.log on mint-sort lists each delivery's customer name, home address
-    and building door code. Its mode lets any account on the server read it. Dara Neal (dneal) owns the
-    file, and Lilah Perri (lperri) works in the dispatch group. The maintenance account shifttech has
-    no duties involving deliveries. Which assessment of rows 3 and 4 is best supported?
+  text: Rivermint Dispatch keeps public route totals in the first 500 bytes of parcels.log on mint-sort.
+    The rest of the file lists customer addresses and door codes. The maintenance account shifttech
+    needs the totals but has no delivery duties. Rows 3 and 4 show its nightly report job.
+- type: paragraph
+  text: Tonight the job will request as many bytes as it read in row 4, starting at the beginning
+    of the file. Permissions and file layout are unchanged. Which risk assessment for tonight’s run
+    is best supported?
 options:
   A:
   - type: paragraph
-    text: 'Little concern: the file''s mode allowed the read, so no access control was broken'
+    text: Another successful read is unlikely and would expose private delivery details.
   B:
   - type: paragraph
-    text: 'Integrity loss: an account outside dispatch opened the file and may have altered it'
+    text: Another successful read is likely and would reveal just the public route totals.
   C:
   - type: paragraph
-    text: 'Serious confidentiality loss: an account with no need read the addresses and door codes'
+    text: Another successful read is likely and would expose private delivery details.
   D:
   - type: paragraph
-    text: 'Availability loss: dispatch staff could not use the file while shifttech was reading it'
+    text: Another successful read is unlikely and would reveal just the public route totals.
 key: C
 option_order: free
 judgment: true
 runner_up:
-  option: A
-  why: The mode did allow the read, but that overbroad permission is the weakness; an account with no
-    delivery duties still read customer addresses and door codes.
+  option: B
+  why: The permission supports another read, but the job reads far beyond the 500 bytes needed for totals.
 option_evidence:
-  A: Row 3 shows result=allowed only because the others class can read; the stem says shifttech has no
-    delivery duties, so the read exposes data it should not see.
-  B: Row 4 records bytes_written=0, so the file was read, not changed.
-  C: Rows 3 and 4 show shifttech reading 48,210 bytes through the others class, and the stem says the
-    file holds addresses and door codes that the account has no need for.
-  D: Row 5 shows dneal reading the file normally the next morning, and nothing in the log shows dispatch
-    staff being refused.
+  A: The private records are in reach, and row 3 shows the others class already allows this account to read.
+  B: The job needs public totals, but row 4 records 48,210 bytes read.
+  C: The same permission allowed the read, and 48,210 bytes extend into the private delivery records.
+  D: The previous request succeeded and the byte count exceeds the length of the public section.
 misconception_tags:
-- permitted-means-authorized
-- read-mistaken-for-change
-- read-mistaken-for-outage
+- job-duties-as-access-control
+- intended-read-as-actual-read
+- assumes-denial-and-limited-read
 explanation:
 - type: paragraph
-  text: Overbroad permissions can expose files for reading. Here the others class can read parcels.log,
-    and rows 3 and 4 show shifttech, an account with no delivery duties, reading 48,210 bytes of it late
-    in the evening. Customer names, home addresses and door codes were exposed, which is a serious loss
-    of confidentiality.
+  text: Row 3 shows that the others class allowed shifttech to read the file. The same account
+    will try again with unchanged permissions, so another successful read is likely. The account’s
+    duties do not limit what the system lets it read.
 - type: paragraph
-  text: The permission allowed the read (option A), but that permission is the weakness, not evidence
-    of safety. Row 4 shows nothing was written (option B), and row 5 shows the owner using the file normally
-    afterwards (option D).
+  text: Row 4 reports 48,210 bytes read. A read that long from the start crosses the 500-byte
+    boundary into addresses and door codes. Exposing those details to a maintenance account is
+    a serious loss of confidentiality even though the job needs just the public totals.
 difficulty: medium
 est_seconds: 85
 calibration_anchor: formats.system_log
@@ -95,6 +93,5 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: judgment. Rows follow the system_log grammar with the row prefix supplied by n.
-  The decision is the property lost and its seriousness; the permission class appears only as evidence
-  of how the read was allowed, leaving class identification to Exam 3 Q20.'
+review_note: 'Demand: judgment. Assess the chance of another allowed read and the disclosure
+  given the length of that read. Class identification belongs to Exam 3 Q20.'

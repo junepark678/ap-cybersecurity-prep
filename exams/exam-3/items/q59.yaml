@@ -13,11 +13,11 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Thorncap Costume Hire wants a saved design to stay unreadable to someone who copies the disk. How does AES protect the file?"
+    text: "Thorncap Costume Hire stores designs on disk. How does AES protect a saved design if someone copies the disk?"
 options:
   A:
     - type: paragraph
-      text: "It encrypts the file with a symmetric key."
+      text: "It hides the contents with symmetric encryption."
   B:
     - type: paragraph
       text: "It compares the file with a trusted digest."

@@ -13,36 +13,36 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Spindlevale Camping keeps a register of visitors’ names, dates of birth and home addresses. The register contains no billing or medical details. Which category describes the collected fields?"
+    text: "Spindlevale Camping keeps visitors’ names, birth dates and home addresses in a register. Staff need to publish the visitor count. Which entry classifies the data correctly and protects visitors’ privacy?"
 options:
   A:
     - type: paragraph
-      text: "Equipment identifiers"
+      text: "Payment card information — post a total without the entries."
   B:
     - type: paragraph
-      text: "Payment card information"
+      text: "Payment card information — post the entries with the total."
   C:
     - type: paragraph
-      text: "Personally identifiable information"
+      text: "Personally identifiable information — post a total without the entries."
   D:
     - type: paragraph
-      text: "Protected health information"
+      text: "Personally identifiable information — post the entries with the total."
 key: C
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The listed fields describe people and omit equipment details."
-  B: "The register has no payment details."
-  C: "Names, birth dates and addresses can identify individual visitors."
-  D: "The register describes no medical care or condition."
+  A: "A total suffices, but the register contains no card payment details."
+  B: "The fields are unrelated to processing card payments, and publishing them exposes visitors."
+  C: "The fields identify people, and a count can be published without disclosing those fields."
+  D: "This classifies the data correctly but releases names, birth dates and addresses."
 misconception_tags:
-  - people-as-devices
-  - address-as-card-record
-  - birth-date-as-health-record
+  - address-as-payment-record
+  - payment-label-and-identifying-release
+  - classification-without-protection
 explanation:
   - type: paragraph
-    text: "These fields can identify individual visitors, so they are personally identifiable information. The register contains no equipment numbers. An address alone does not make this a payment card record, and a birth date alone does not make it a health record."
+    text: "Names, birth dates and addresses can identify individual visitors. That makes the entries personally identifiable information. A name and address can appear in a payment record, but the register contains no card details. A total answers the public question without revealing who visited. Including the entries would expose those identities."
 difficulty: easy
 est_seconds: 39
 calibration_anchor: none
