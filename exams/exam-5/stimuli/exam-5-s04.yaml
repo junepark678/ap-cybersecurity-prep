@@ -26,5 +26,5 @@ blocks:
     steps.pdf   scheduled digest reports at 08:00, 09:00, 10:00
                 confirmed edit 09:05, report due 09:20
 
-    -rw-r----- 1 ejin shifttech 820 Oct 12 07:50 counts.csv
+    -r--rw---- 1 ejin shifttech 820 Oct 12 07:50 counts.csv
     shifttech members: tnovik, ejin
