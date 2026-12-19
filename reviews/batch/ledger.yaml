@@ -50,3 +50,54 @@ rounds:
     item: 5.6.B
     summary: Exam 1 E(iii) and exam 4 q12 prioritize files whose corruption can halt service over easily replaced material.
   report: reviews/batch/astra-r1.md
+- stage: astra
+  reviewer_model: gpt-6.3-astra
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 75cbff9f99fc1f0e53c06440d33d49a4928993b1cfd959b22d9712c72dac4693
+  - exam: exam-2
+    exam_hash: 2b7f15794d9012e05d16890c027bb057a6ae11fe26d55c263e34dcdeff50e8c4
+  - exam: exam-3
+    exam_hash: ac8bf098d127fdd6af6d70f05de87d2b9997ffc842b14f8ded36fe840d88959e
+  - exam: exam-4
+    exam_hash: 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0
+  - exam: exam-5
+    exam_hash: e27151380172f18f0224881077fd11ec88749f31ff3e4aa01a847c382cdb7c54
+  scores:
+    diversity: 100
+    overall: 100
+  findings:
+  - id: batch-astra-r1-01
+    status: fixed
+    item: exam-1 and exam-2
+    summary: Exam 1 now requires precedence for a one-host denial while Exam 2 requires a smaller permitted range.
+  - id: batch-astra-r1-02
+    status: fixed
+    item: 3.5.E
+    summary: Exam 1 Q24 tests a partial outage in a specified hall. Exam 2 A diagnoses total loss and asks for a field test.
+  - id: batch-astra-r1-03
+    status: fixed
+    item: exam-2 and exam-3
+    summary: Exam 3 Q15 uses disjoint blocks and interior addresses. Exam 2 Q54 depends on precedence at range edges.
+  - id: batch-astra-r1-04
+    status: fixed
+    item: exam-1 and exam-3
+    summary: Exam 1 Q34 varies direction and port with TCP fixed. Only Exam 3 E(iii) requires protecting same-port UDP status.
+  - id: batch-astra-r1-05
+    status: fixed
+    item: 4.4.D
+    summary: Exam 1 Q59 keeps four sources under review. Exam 3 B(ii) needs a per-source trigger that excludes retries.
+  - id: batch-astra-r1-06
+    status: fixed
+    item: 4.4.D
+    summary: Exam 5 Q32 now weighs a later successful sign-in. Exam 4 B(ii) explains why guesses left no record.
+  - id: batch-astra-r1-07
+    status: fixed
+    item: 4.1.B
+    summary: Exam 3 Q53 classifies a date trigger and concealed control. Exam 1 E(i) uses an extortion notice.
+  - id: batch-astra-r1-08
+    status: fixed
+    item: 5.6.B
+    summary: Exam 4 Q12 holds outages equal and tests access-code sensitivity. Exam 1 E(iii) requires a budgeted integrity alert after damage.
+  report: reviews/batch/astra-r2.md
