@@ -457,7 +457,7 @@ parts:
   verb: Determine
   prompt:
   - type: paragraph
-    text: 'Determine the kind of password guessing supported by S4 from how the candidates were chosen and checked. Cite the row showing how the guesses were selected and the row showing how each guess was checked. Connect each finding to your answer.'
+    text: 'Determine the kind of password guessing supported by S4. Cite the row showing how the candidates were selected and the row showing when the candidate digests were computed relative to the guessing session. Connect each finding to your answer.'
   points: 1
   skill: 3.D
   lo:
@@ -487,7 +487,7 @@ parts:
   no_earn_examples:
   - 'This was an offline dictionary attack because a file was copied in S4 row 1.'
   - 'It was a rainbow table lookup because the attacker had the digests in S4 row 5.'
-  notes: 'Judge the two cited findings independently of B(ii). B(ii) alone scores where the guesses were compared. Credit the word-list and computation findings even if the response calls the guessing online or places the comparisons at the sign-in service. Equivalent descriptions earn without a technical label. No discussion of lockout is needed.'
+  notes: 'Judge the two cited findings independently of B(ii). A comparison with copied digests alone does not establish when the candidate digests were computed. B(ii) alone scores where the guesses were compared. Credit the word-list and computation findings even if the response calls the guessing online or places the comparisons at the sign-in service. Equivalent descriptions earn without a technical label. No discussion of lockout is needed.'
   fingerprint:
     task_shape: infer
     concept: offline-dictionary-attack

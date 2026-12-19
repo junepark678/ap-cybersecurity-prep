@@ -109,6 +109,9 @@ def radio(exam):
 
 
 def incident(exam):
+    prompt = blocks_text(part(exam, "Bi")["prompt"])
+    assert "how the candidates were selected" in prompt
+    assert "when the candidate digests were computed relative to the guessing session" in prompt
     (findings,) = blocks(exam, "S4", "table")
     dates, text = zip(*findings["rows"], strict=True)
     copy, storage, policy, candidates, run, outcomes, log, changes = text
