@@ -98,6 +98,9 @@ def installation(record, policy, parts):
     assert owner == parent == "preview[513]" and parent in blocks_text(parts["Cii"]["prompt"])
     assert (thumbs, spool) == ("thumbs[516]", "spool[518]")
     assert msg[12] == f"{spool} replaced 14 originals with low-resolution copies"
+    assert "build" not in blocks_text(parts["Aii"]["prompt"]).casefold()
+    assert cited(parts["Aii"], "S1") == [2]
+    assert {9, 11, 12} <= set(cited(parts["Aii"], "S3"))
     assert "14 originals" in blocks_text(parts["Aii"]["model_response"])
     assert msg[13].startswith(thumbs) and msg[13].endswith("exited")
     assert msg[14] == f"{parent} exited" and msg[17] == f"{spool} exited"
@@ -192,7 +195,8 @@ def launch(record, policy, parts):
     assert [r[0] for r in table if "Direct launch failed" in r[2]] == [filename]
     assert filename == "render.sh" and account == "celops"
     start = files[filename]
-    assert start.octal == "640" and not start.owner.execute
+    assert start.octal == "640"
+    assert not any(c.execute for c in (start.owner, start.group, start.others))
     target = start.bits | 0o100
 
     def apply(command):
@@ -205,6 +209,12 @@ def launch(record, policy, parts):
     result = apply(model)
     assert result.bits == target == 0o740
     assert start.group.letters == result.group.letters == "r--"
+    # Misclassifying celops breaks the repair alone. Neither the original lack of
+    # execute bits nor the group's read/write comparison depends on that choice.
+    mistaken = apply("chmod g+x render.sh")
+    assert mistaken.group.execute and not mistaken.owner.execute
+    assert (mistaken.group.read, mistaken.group.write) == (True, False)
+    assert not apply("chmod 700 render.sh").group.read
     assert result.others == start.others
     assert "r--" in blocks_text(parts["Diii"]["model_response"])
     assert all(apply(example) == result for example in write["earn_examples"])
