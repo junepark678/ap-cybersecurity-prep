@@ -3,11 +3,23 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from typing import Any
+
+from apcy.content_text import inline
 
 type Record = dict[str, Any]
 type Inline = str | list[str | dict[str, str]]
+
+
+def _chunks(content: str) -> Iterable[str | None]:
+    """Mark discretionary breaks in long runs, including plain-text digests."""
+    for i, part in enumerate(re.split(r"(\S{32,})", content)):
+        step = 8 if i % 2 else len(part) or 1
+        for offset in range(0, len(part), step):
+            if offset:
+                yield None
+            yield part[offset : offset + step]
 
 
 def text(value: Inline) -> list[Record]:
@@ -16,21 +28,45 @@ def text(value: Inline) -> list[Record]:
         if isinstance(run, dict) and "em" in run:
             result.append({"t": "Emph", "c": text(run["em"])})
             continue
-        # Give TeX break points inside long tokens, including plain-text digests.
         # Only the discretionary break is raw. Pandoc still escapes every chunk.
         code = isinstance(run, dict)
         content = run["code"] if code else " ".join(run.splitlines())
-        for i, part in enumerate(re.split(r"(\S{32,})", content)):
-            step = 8 if i % 2 else len(part) or 1
-            for offset in range(0, len(part), step):
-                if offset:
-                    result.append({"t": "RawInline", "c": ["latex", r"\literalbreak{}"]})
-                chunk = part[offset : offset + step]
-                if code:
-                    result.append({"t": "Code", "c": [["", [], []], chunk]})
-                else:
-                    result.append({"t": "Str", "c": chunk})
+        for chunk in _chunks(content):
+            if chunk is None:
+                result.append({"t": "RawInline", "c": ["latex", r"\literalbreak{}"]})
+            elif code:
+                result.append({"t": "Code", "c": [["", [], []], chunk]})
+            else:
+                result.append({"t": "Str", "c": chunk})
     return result
+
+
+def _longest_token(cell: Inline) -> int:
+    # Styling changes do not separate adjacent runs. Only whitespace and actual
+    # discretionary breaks within a run give TeX a place to wrap.
+    runs = [cell] if isinstance(cell, str) else cell
+    value = "".join(chunk or " " for run in runs for chunk in _chunks(inline([run])))
+    return max(map(len, value.split()), default=0)
+
+
+def _numbered_weights(weights: list[int], columns: list[tuple[Inline, ...]]) -> Sequence[float]:
+    """Protect the generated Row header and short identifiers in crowded grids."""
+    total = sum(weights)
+    shares = [100 * weight / total for weight in weights]
+    # On A4, 5.5% leaves about 21 pt after padding for the 19 pt bold header.
+    if shares[0] >= 5.5:
+        return weights
+    # Estimate one percentage point per character plus a small allowance.
+    minimum = [5.5, *(max(map(_longest_token, col)) + 0.5 for col in columns[1:])]
+    slack = [share - floor for share, floor in zip(shares, minimum, strict=True)]
+    needed = sum(-space for space in slack if space < 0)
+    donor = slack.index(max(slack))
+    # Limit reflow to one donor. If it cannot cover every deficit, leave the
+    # original grid to preflight instead of squeezing other columns.
+    if slack[donor] < needed:
+        return weights
+    shares[donor] -= needed
+    return [max(share, floor) for share, floor in zip(shares, minimum, strict=True)]
 
 
 class Document:
@@ -54,19 +90,19 @@ class Document:
             "blocks": [{"t": "Plain", "c": self.inlines}],
         }
 
-    def grid(self, header: list[Inline], rows: Iterable[list[Inline]]) -> None:
-        def width(cell: Inline) -> int:
-            if isinstance(cell, str):
-                return len(cell)
-            return sum(len(s if isinstance(s, str) else next(iter(s.values()))) for s in cell)
-
+    def grid(
+        self, header: list[Inline], rows: Iterable[list[Inline]], *, numbered: bool = False
+    ) -> None:
         data = [header, *rows]
-        weights = [2 + min(36, max(map(width, column))) for column in zip(*data, strict=True)]
-        self.grid_rows(weights, ([text(cell) for cell in row] for row in data))
+        columns = list(zip(*data, strict=True))
+        weights = [2 + min(36, max(len(inline(cell)) for cell in col)) for col in columns]
+        widths = _numbered_weights(weights, columns) if numbered else weights
+        self.grid_rows(widths, ([text(cell) for cell in row] for row in data))
 
-    def grid_rows(self, weights: list[int], rows: Iterable[list[list[Record]]]) -> None:
+    def grid_rows(self, weights: Sequence[float], rows: Iterable[list[list[Record]]]) -> None:
         """Lay out a table of Pandoc inlines, including any links or emphasis in a cell."""
-        columns = "".join(f"L{{{weight / sum(weights):.6f}}}" for weight in weights)
+        total = sum(weights)
+        columns = "".join(f"L{{{weight / total:.6f}}}" for weight in weights)
         self.line(r"\begin{grid}{" + columns + "}")
         for index, row in enumerate(rows):
             if index % 2 == 0:
@@ -129,7 +165,11 @@ class Document:
                 self.line(r"\capline{TABLE}{", text(block.get("caption", "")), "}")
                 if block.get("row_numbers"):
                     rows = enumerate(block["rows"], block.get("first_row", 1))
-                    self.grid(["Row", *block["columns"]], ([str(n), *row] for n, row in rows))
+                    self.grid(
+                        ["Row", *block["columns"]],
+                        ([str(n), *row] for n, row in rows),
+                        numbered=True,
+                    )
                 else:
                     self.grid(block["columns"], block["rows"])
             elif kind == "figure":

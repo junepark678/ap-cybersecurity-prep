@@ -80,6 +80,49 @@ def test_literal_breaks_do_not_interpolate_record_text_into_latex():
         )
 
 
+def grid_widths(columns, row, *, numbered=True):
+    doc = Document("Demo", "Evidence")
+    doc.blocks([{"type": "table", "columns": columns, "rows": [row], "row_numbers": numbered}])
+    (declaration,) = [
+        node["c"][1]
+        for node in doc.inlines
+        if node["t"] == "RawInline" and node["c"][1].startswith(r"\begin{grid}")
+    ]
+    return [float(value) for value in re.findall(r"L\{([\d.]+)\}", declaration)]
+
+
+def test_numbered_grid_protects_header_and_tokens_across_inline_runs():
+    # The first token is in the header. The second spans runs. The digest
+    # already breaks every eight characters, so its column can give up space.
+    columns = [["North", {"em": "wind"}, "-Guest-East"], "ID", "Notes", "Digest"]
+    row = ["A", ["02:18:", {"code": "20:41"}, ":20:12"], "workstation " * 4, [{"code": "a" * 64}]]
+    widths = grid_widths(columns, row)
+    assert widths == [0.055, 0.205, 0.175, 0.311475, 0.253525]
+    assert sum(widths) == pytest.approx(1)
+
+
+def test_only_crowded_generated_row_columns_are_adjusted():
+    # An authored Row header with the same data must retain the original proportions.
+    row = ["1", "x" * 20, "y" * 17, "short " * 6, "text " * 8]
+    widths = grid_widths(["Row", "Name", "ID", "From", "To"], row, numbered=False)
+    assert widths == [0.040984, 0.180328, 0.155738, 0.311475, 0.311475]
+    assert grid_widths(["Name", "ID"], row[1:3]) == [0.108696, 0.478261, 0.413043]
+
+
+@pytest.mark.parametrize(
+    ("row", "weights"),
+    [
+        # Infeasible even if every column were resized.
+        (["a" * 31] * 3 + ["b" * 20], [5, 33, 33, 33, 22]),
+        # Enough room in aggregate, but neither prose column can cover the deficit alone.
+        (["a" * 31] * 2 + ["b" * 15 + " text" * 5] * 2, [5, 33, 33, 38, 38]),
+    ],
+)
+def test_numbered_grid_keeps_original_weights_when_no_donor_can_cover_deficit(row, weights):
+    widths = grid_widths(["A", "B", "C", "D"], row)
+    assert widths == [round(w / sum(weights), 6) for w in weights]
+
+
 def test_exam_3_q03_public_text_and_private_evidence():
     item = load_yaml(Path("exams/exam-3/items/q03.yaml"))
     scoring = {"assessed_lo": [], "assessed_skills": [], "parts": []}
@@ -193,6 +236,54 @@ def extracted(path: Path) -> list[str]:
         .removesuffix("\f")
         .split("\f")
     )
+
+
+@pytest.mark.parametrize("paper", ["a4", "letter"])
+def test_crowded_numbered_tables_in_print(proofs, tmp_path, paper):
+    doc = Document("Site records", "Evidence")
+    doc.blocks(
+        [
+            {
+                "type": "table",
+                "row_numbers": True,
+                "columns": ["Network", "Radio ID", "Location", "Access"],
+                "rows": [
+                    [
+                        "Redwillow-Guest-East",
+                        "02:18:20:41:20:12",
+                        "Maintenance depot beyond the east gate",
+                        "Open to visiting staff during the week",
+                    ]
+                ],
+            },
+            {
+                "type": "table",
+                "row_numbers": True,
+                "first_row": 7,
+                "columns": ["Address", "Request", "Status", "Next step"],
+                "rows": [
+                    [
+                        "nleon@greenfield.test",
+                        "Room pass and desk number",
+                        "archived by ops",
+                        "File a copy with the front desk before departure",
+                    ]
+                ],
+            },
+        ]
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(tmp_path, set(), work)
+    typeset("tables", doc, work, tmp_path, paper, version)
+    log = (tmp_path / "tables.log").read_text()
+    check_log(log)
+    assert "Overfull" not in log
+    (page,) = extracted(tmp_path / "tables.pdf")
+    flat = " ".join(page.split())
+    assert "Row Network" in flat and "Row Address" in flat
+    assert "1 Redwillow-Guest-East 02:18:20:41:20:12" in flat
+    assert "7 nleon@greenfield.test" in flat
 
 
 def hashes(output: Path) -> dict:
