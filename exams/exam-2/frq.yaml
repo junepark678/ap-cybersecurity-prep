@@ -302,8 +302,10 @@ parts:
   - "Jamming because station 03 lost its link."
   notes: >-
     Score independently of A(ii). A report showing the entire zone offline suffices.
-    Timing, the other zone and the self-test are optional support. The pattern suggests
-    an attack without establishing intent.
+    Score the extent of the loss here and its location only in A(ii). Credit cited rows or
+    counts that show every sensor in one area losing its link even if the response names the
+    wrong zone or block. Timing, the other zone and the self-test are optional support. The
+    pattern suggests an attack without establishing intent.
   fingerprint:
     task_shape: classify
     concept: wireless-jamming

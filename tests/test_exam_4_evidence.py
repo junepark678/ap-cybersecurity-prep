@@ -218,6 +218,24 @@ def firewall(exam):
     required = [(host, dst, proto, port) for _, dst, proto, port in services["rows"]]
     upload = required[2]
     assert upload == (host, "203.0.113.146", "TCP", "443"), "upload service"
+    # E(i) asks for the rule meant for the upload and the one field that misses it.
+    misses = {
+        r[0]: [
+            name
+            for name, want, have in zip(
+                ("source", "destination", "protocol", "port"),
+                upload,
+                (r[2], r[3], r[6], r[5]),
+                strict=True,
+            )
+            if have not in ("ALL", want)
+        ]
+        for r in rules
+        if r[1] == "Allow"
+    }
+    near = [number for number, fields in misses.items() if len(fields) == 1]
+    assert near == ["2"] and misses["2"] == ["port"], "intended rule"
+    assert "rule 2" in model(exam, "Ei") and "port field" in model(exam, "Ei")
     packets, times = {}, {}
     for n, time, message in events(exam, "S5", "15"):
         verdict, src, dst, proto, port = re.fullmatch(
@@ -308,6 +326,7 @@ def test_exam_4_evidence(exam):
         (firewall, "S5", "log", 4, "BLOCK", "ALLOW", "logged verdict"),
         (firewall, "S5", "log", 6, "PORT=21", "PORT=22", "hook packet"),
         (firewall, "S6", "table", 2, "10.54.20.15", "ALL", "authorized services"),
+        (firewall, "S6", "table", 2, "203.0.113.146", "203.0.113.147", "intended rule"),
         (firewall, "S6", "table", 7, "443", "4443", "upload service"),
         (firewall, "Eii", "model_response", 1, "with 443", "with 4443", "repair"),
         (firewall, "Eii", "earn_examples", 2, "Delete rule 2", "Keep rule 2", "stale permission"),

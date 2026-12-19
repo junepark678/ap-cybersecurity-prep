@@ -457,7 +457,7 @@ parts:
   verb: Determine
   prompt:
   - type: paragraph
-    text: 'Determine the most specific type of password attack supported by S4. Cite the row showing how the guesses were selected and the row showing where and how they were tested. Connect each finding to your answer.'
+    text: 'Determine the kind of password guessing supported by S4 from how the candidates were chosen and checked. Cite the row showing how the guesses were selected and the row showing how each guess was checked. Connect each finding to your answer.'
   points: 1
   skill: 3.D
   lo:
@@ -472,23 +472,23 @@ parts:
     row: 5
   model_response:
   - type: paragraph
-    text: 'This was an offline dictionary attack. Every guess came from a published word list (S4 row 4). Outside equipment computed candidate digests during the run and checked them against the copy (S4 row 5).'
+    text: 'This was a dictionary attack. Every guess came from a published word list rather than from every possible password (S4 row 4). Outside equipment computed each candidate digest during the run and compared it with the copied digests, so no precomputed table was used (S4 row 5).'
   earn_rules:
-  - id: b-i-offline-dictionary
-    text: 'Identifies offline dictionary guessing or its equivalent. Uses S4 row 4 for word-list selection and row 5 for comparison of freshly computed digests against the copy away from the sign-in service.'
+  - id: b-i-word-list
+    text: 'Identifies dictionary (word-list) guessing or its equivalent. Uses S4 row 4 to show that every candidate came from a word list and row 5 to show that each candidate digest was computed during the run instead of being taken from a precomputed table.'
     points: 1
   no_earn_rules:
-  - id: b-i-other-offline
+  - id: b-i-other-method
     text: 'Claims exhaustive brute force or lookup of precomputed matches despite the recorded word list and calculations during the run.'
-  - id: b-i-online
-    text: 'Claims online trials or fails to cite and connect both findings. A copy alone or a quiet log cannot establish the method.'
+  - id: b-i-unlinked
+    text: 'Fails to cite and connect both findings. A copy alone or a quiet log cannot show how the guesses were chosen or checked.'
   earn_examples:
-  - 'Offline dictionary attack. S4 row 4 limits guesses to list words. Row 5 shows hashes calculated on other equipment and tested against the stolen file.'
-  - 'The dictionary was the published list in row 4. Each guess was hashed off the laptop and compared with the copied digests during the test in row 5.'
+  - 'Dictionary attack. S4 row 4 limits guesses to list words. Row 5 shows a hash calculated for each guess during the run and tested against the stolen digests.'
+  - 'The guesses were drawn from the published list in row 4. Row 5 shows each one hashed as the run went on rather than looked up in a ready-made table.'
   no_earn_examples:
   - 'This was an offline dictionary attack because a file was copied in S4 row 1.'
   - 'It was a rainbow table lookup because the attacker had the digests in S4 row 5.'
-  notes: 'Judge the two cited findings independently of B(ii). Equivalent descriptions earn without a technical label. No discussion of lockout is needed.'
+  notes: 'Judge the two cited findings independently of B(ii). B(ii) alone scores where the guesses were compared. Credit the word-list and computation findings even if the response calls the guessing online or places the comparisons at the sign-in service. Equivalent descriptions earn without a technical label. No discussion of lockout is needed.'
   fingerprint:
     task_shape: infer
     concept: offline-dictionary-attack
@@ -536,7 +536,7 @@ parts:
   no_earn_examples:
   - 'The attacker deleted the failed sign-in entries after the run.'
   - 'The attacker tried fewer than 5 passwords per account, so the lockout never triggered.'
-  notes: 'This point is scored independently of the attack named in B(i).'
+  notes: 'This point alone scores where the guesses were compared. Score it independently of the kind of guessing named in B(i).'
   fingerprint:
     task_shape: justify
     concept: absence-of-login-attempts
@@ -835,7 +835,7 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: 'Identify one blocked survey upload by its S5 row number. Identify the S6 rule intended to allow it. Give both the configured port number and the required port number.'
+    text: 'Identify one blocked survey upload by its S5 row number. Identify the S6 rule intended to allow it and the field in that rule that keeps the upload from matching it.'
   points: 1
   skill: 2.C
   lo:
@@ -850,26 +850,26 @@ parts:
   - source: S6
     row: 2
   - source: S6
-    row: 7
+    row: 4
   model_response:
   - type: paragraph
-    text: 'S5 row 4 records a blocked upload. S6 rule 2 allows TCP 4443 to 203.0.113.146, but the service in S6 row 7 requires TCP 443.'
+    text: 'S5 row 4 records a blocked upload to 203.0.113.146 on TCP 443. S6 rule 2 is the allow for that server, but its port field lists 4443, so the upload falls through to the final deny in rule 4.'
   earn_rules:
   - id: e-i-port
-    text: 'Cites at least one of S5 rows 2, 4 or 5 as a blocked upload and identifies rule 2 as allowing 4443 where 443 is required.'
+    text: 'Cites at least one of S5 rows 2, 4 or 5 as a blocked upload, identifies rule 2 as the rule intended to allow it and names the port as the field that does not match the upload.'
     points: 1
   no_earn_rules:
   - id: e-i-deny
-    text: 'Names the final deny as the faulty rule or omits either port.'
+    text: 'Names the final deny as the rule intended for the upload, or names a field other than the port.'
   - id: e-i-other
     text: 'Omits a supporting S5 row or cites an unrelated packet as the upload.'
   earn_examples:
-  - 'S5 row 5 was blocked. S6 rule 2 lists 4443 instead of the required 443.'
-  - 'The upload in S5 row 2 uses TCP 443. The intended permission in S6 row 2 has an extra 4, giving port 4443.'
+  - 'S5 row 5 was blocked. S6 rule 2 was meant to allow it, but the port in that rule is wrong.'
+  - 'The upload in S5 row 2 uses TCP 443. Rule 2 matches its source, destination and protocol, but its port, 4443, does not.'
   no_earn_examples:
   - 'S5 row 4 was blocked by rule 4, so rule 4 is wrong.'
   - 'S5 row 6 is the failed upload because the rule uses the wrong address.'
-  notes: 'Score the diagnosis independently of any repair. One correct upload row suffices. The packet check confirms denial under the printed table.'
+  notes: 'Score the diagnosis independently of any repair. One correct upload row suffices. E(ii) alone scores the port values. Credit the row, rule and field even if the response gives the two port numbers in the wrong roles. The packet check confirms denial under the printed table.'
   fingerprint:
     task_shape: locate
     concept: incorrect-service-port
