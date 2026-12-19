@@ -89,7 +89,10 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
             <span class="Results__attempt">{t('resultsAttempt', { id: attempt.id })}</span>
           </p>
         </div>
-        <div class="Results__actions">
+        <div class="Results__actions" onKeyDown={event => {
+          // Continue here can restore focus to Print or Home before Enter is released.
+          if (event.key === 'Enter' && event.repeat) event.preventDefault();
+        }}>
           <Pill variant="secondary" size="nav" onClick={() => (onPrint ?? (() => window.print()))()}>{text.resultsPrint}</Pill>
           <Pill variant="primary" size="nav" onClick={onHome}>{text.resultsHome}</Pill>
         </div>
