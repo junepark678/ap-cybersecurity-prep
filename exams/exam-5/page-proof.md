@@ -87,3 +87,18 @@ the breaks on pages 4–6 move. Q10–11, Q12–13 and Q14–15 now share pages
 across pages. Q29 and Q30 still share page 11. Inspection at 60 dpi found
 no overflow or clipping. Current page hashes are in
 `build/exam-5/pdf/pages.json`.
+
+## Later change (batch-astra-r3-01)
+
+On 2026-12-20, issue #53 rewrote Q03 for batch finding `batch-astra-r3-01`
+and reworded Q08 for Fable round 4 finding `fable-r4-01`. The container
+render of `7fcbf7b` passed all render checks with no overfull boxes. Page
+counts are unchanged: Section I 21 and explanations 16. Compared with a
+render of the base `0b131a4`, the changed pages are Section I 1 and 3 and
+explanations 1–3. Q03's redrawn figure, stem and all four choices stay on
+Section I 1, and Q08 keeps its camera log and choices on page 3. The
+explanation for Q03 is longer, so Q04 moves to explanations page 2 and Q07
+to page 3. Explanations page 4 onward is unchanged. No question or exhibit
+is split across pages.
+Inspection at 100 dpi found no overflow or clipping. Current page hashes
+are in `build/exam-5/pdf/pages.json`.
