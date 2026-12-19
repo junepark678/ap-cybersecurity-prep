@@ -14,8 +14,6 @@ webkit2gtk-4.1-dev
 gtk+3.0-dev
 librsvg
 adwaita-icon-theme
-hicolor-icon-theme
-shared-mime-info
 font-dejavu
 # --- optional graphics variant B (bundled Mesa llvmpipe)
 mesa-dri-gallium

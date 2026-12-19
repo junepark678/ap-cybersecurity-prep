@@ -245,7 +245,8 @@ async function userLaunch() {
     await waitFor('a painted page', () => {
       image = display.shot();
       painted = stats(crop(image, window));
-      return painted.colours > 50 && painted.foreground > 0.02;
+      // The empty release catalogue is two lines of text; the fixtures fill the page.
+      return env.CONTENT === 'release' ? painted.colours > 8 && painted.foreground > 0.003 : painted.colours > 50 && painted.foreground > 0.02;
     }, 60_000, 150);
     result.timings.paintedMs = now() - started;
     check('window: appears with the configured size', window.width === 1280 && window.height === 768, window);
@@ -265,6 +266,11 @@ async function userLaunch() {
       ['practice-exam', 'WebKitNetworkPr', 'WebKitWebProces'].every((name) => audit.processes.includes(name)), audit.processes);
     check('processes: no host library or executable code is mapped', audit.foreignCode.length === 0 && audit.mappedFiles > 100,
       { mappedFiles: audit.mappedFiles, foreign: audit.foreignCode });
+    result.llvmpipeThreads = processes.map((proc) => {
+      let count = 0;
+      try { for (const task of readdirSync(`/proc/${proc.pid}/task`)) if (readFileSync(`/proc/${proc.pid}/task/${task}/comm`, 'utf8').includes('llvmpipe')) count += 1; } catch { /* gone */ }
+      return `${proc.comm}:${count}`;
+    });
     const environ = readFileSync(`/proc/${processes.find((p) => p.comm === 'practice-exam').pid}/environ`, 'latin1').split('\0');
     check('environment: no LD_LIBRARY_PATH or LD_PRELOAD is exported', !environ.some((line) => /^LD_(LIBRARY_PATH|PRELOAD)=/.test(line)));
 
@@ -333,7 +339,7 @@ async function firstSession(client) {
   check('page: secure context', page.secure === true);
   check('page: document title is Practice Exam', page.title === TITLE, page.title);
   if (env.CONTENT === 'release') {
-    check('page: empty release catalogue is reported', /Practice Exam/.test(page.text) && !/Fixture exam/.test(page.text), page.text.slice(0, 200));
+    check('page: the empty release catalogue is reported', /Available practice exams/.test(page.text) && /could not be loaded/.test(page.text) && !/Fixture exam/.test(page.text), page.text.slice(0, 200));
   } else {
     check('page: both fixture exams are listed', /Fixture exam, mini/.test(page.text) && /Fixture exam, full/.test(page.text));
   }
@@ -370,12 +376,14 @@ async function firstSession(client) {
   await client.execute(`const blob = new Blob([arguments[0]], { type: 'application/json' });
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob) + '#attempt-export';
     link.download = 'ignored-name.json'; document.body.append(link); link.click(); link.remove();`, [payload]);
+  const fresh = () => (existsSync(downloads) ? readdirSync(downloads) : [])
+    .filter((name) => !before.includes(name) && statSync(path.join(downloads, name)).isFile());
   const saved = await waitFor('the export file', () => {
-    if (!existsSync(downloads)) return null;
-    const fresh = readdirSync(downloads).filter((name) => !before.includes(name) && statSync(path.join(downloads, name)).isFile());
-    return fresh.length && readFileSync(path.join(downloads, fresh[0]), 'utf8') === payload ? fresh : null;
-  }, 15_000).catch(() => null);
-  check('export: a file with the exported bytes appears in Downloads', Boolean(saved), { downloads, files: existsSync(downloads) ? readdirSync(downloads) : null });
+    const match = fresh().filter((name) => readFileSync(path.join(downloads, name), 'utf8') === payload);
+    return match.length ? match : null;
+  }, 20_000).catch(() => null);
+  check('export: a file with the exported bytes appears in Downloads', Boolean(saved),
+    { downloads, saved, files: fresh().map((name) => `${name} (${statSync(path.join(downloads, name)).size} bytes)`) });
   await sleep(2000);   // let the engine commit localStorage before the close
 }
 

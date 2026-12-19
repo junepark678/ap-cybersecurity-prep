@@ -23,7 +23,6 @@ generated_owner() {
   case $1 in
     /usr/lib/gdk-pixbuf-2.0/*/loaders.cache) echo gdk-pixbuf ;;
     /usr/lib/gtk-3.0/*/immodules.cache) echo gtk+3.0 ;;
-    /usr/share/mime/*) echo shared-mime-info ;;
     /usr/share/icons/Adwaita/icon-theme.cache) echo adwaita-icon-theme ;;
     *) return 1 ;;
   esac

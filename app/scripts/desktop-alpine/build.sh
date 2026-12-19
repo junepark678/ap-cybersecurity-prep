@@ -122,10 +122,8 @@ glib-compile-schemas --strict --targetdir="$WORK/schemas" "$WORK/schemas"
 ship "$WORK/schemas/gschemas.compiled" usr/share/glib-2.0/schemas/gschemas.compiled
 sed -i "s|\t$WORK/schemas/gschemas.compiled\$|\tbuilt|" "$R/files.tsv"   # compiled here from gtk+3.0's XML
 shiptree /usr/share/icons/Adwaita usr/share/icons/Adwaita
-ship /usr/share/icons/hicolor/index.theme usr/share/icons/hicolor/index.theme
-for f in mime.cache globs2 magic aliases subclasses icons generic-icons types XMLnamespaces; do
-  [ -e "/usr/share/mime/$f" ] && ship "/usr/share/mime/$f" "usr/share/mime/$f"
-done
+# No shared-mime-info and no hicolor index: both are GPL data the app does not
+# need (the host's copies are found through XDG_DATA_DIRS when present).
 shiptree /usr/share/X11/locale usr/share/X11/locale
 for f in DejaVuSans.ttf DejaVuSans-Bold.ttf DejaVuSans-Oblique.ttf DejaVuSansMono.ttf DejaVuSerif.ttf; do
   ship "/usr/share/fonts/dejavu/$f" "usr/share/fonts/dejavu/$f"
