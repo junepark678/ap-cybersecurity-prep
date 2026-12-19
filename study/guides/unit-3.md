@@ -421,7 +421,7 @@ Use the original preview table for questions 1–3.
 ### Check yourself [coverage: LO-3.4.A, EK-3.4.A.3, LO-3.4.C, EK-3.4.C.3, LO-3.4.D, EK-3.4.D.1, EK-3.4.D.2, EK-3.4.D.3]
 
 1. A new inbound TCP request from `10.42.30.14` uses source port 22 and destination port 80. Which row decides it, and why?
-2. Mira proposes swapping rows 1 and 2 while leaving rows 3 and 4 in place. Could that change the outcome for any request? Use the port column to explain.
+2. Mira proposes swapping rows 1 and 2 while leaving rows 3 and 4 in place. A colleague says this could change a decision because one row denies and the other allows. Give an example that proves the claim or use the source addresses to rule it out.
 3. Write a rule allowing the desk at `10.42.20.14` to administer the preview server by SSH as well. Where could it go?
 4. Which firewall feature establishes that a packet belongs to an approved exchange?
 5. A staff desk requests a page from a public website. The internet firewall records one ingress event and one egress event for the exchange. Which entry describes the request and which describes the reply?
@@ -429,7 +429,7 @@ Use the original preview table for questions 1–3.
 **Answers**
 
 1. Row 4 denies it. The visitor address misses both the loaner and staff range. Row 2 requires destination port 22 and the designated administrator address.
-2. No. Row 1 requires destination port 80 and row 2 requires destination port 22. No request can match both, so swapping them leaves the same rule in charge of each decision.
+2. A different decision would require a request that matches both rows. Row 1 applies only to the loaner at `10.42.20.27` and row 2 only to the administrator at `10.42.20.9`. One request has a single source address, so the swap cannot change a decision.
 3. `Allow inbound TCP port 22 from 10.42.20.14;` can go anywhere before row 4, for example just after row 2. None of the first three rows matches that source and destination port together.
 4. Stateful filtering checks connection records to recognize the exchange. A next-generation firewall with that feature can do this too.
 5. The request is egress because it leaves the library for the public internet. The reply is ingress because it crosses back into the library.

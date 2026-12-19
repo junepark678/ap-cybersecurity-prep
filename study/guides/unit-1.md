@@ -133,10 +133,10 @@ explaining why this message deserves attention.
 2. A notice reads “You’ll lose your place if you leave this line.” Give the
    strongest Unit 1 pressure label. What extra wording would establish a short
    deadline too?
-3. Mira sent her password to someone posing as library staff. The library
-   finds a sign-in attempt she didn’t make. Its record says “Password accepted.
-   Code expired. Access denied.” Which secret did someone use successfully?
-   How far did that person get?
+3. A caller knows Mira’s booking time and asks for her password to keep
+   the booking. Mira opens the library calendar herself and sees that time
+   beside her name on a public list. What does the calendar confirm?
+   Why does the caller’s knowledge carry little weight?
 4. A friend says, “I could only use that code once, so it was fine to share it.”
    Which use of the code has the friend overlooked?
 
@@ -148,10 +148,10 @@ explaining why this message deserves attention.
 2. **Intimidation.** Losing a place is the threatened consequence. A phrase
    such as “within the next minute” would add urgency. If you picked urgency,
    try finding a time limit in the original words.
-3. **The password worked.** Someone passed the first check with Mira’s
-   password. The expired code stopped this attempt before the account opened.
-   If you read only “Access denied,” you might miss why Mira still needs
-   to change the exposed password.
+3. **The booking time is correct.** Anyone who can read the public list
+   can repeat Mira’s name and time. Those details give her no reason to
+   trust the caller with her password. She can check the request with the
+   library using a number she already knows.
 4. **Someone else could use it first.** A single successful use may be enough
    to finish a sign-in. Ask who started the sign-in before using any code.
 
