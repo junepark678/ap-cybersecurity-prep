@@ -1,11 +1,11 @@
 import { baseKeymap, chainCommands, splitBlockAs, toggleMark } from 'prosemirror-commands';
 import { closeHistory, history, redo, redoDepth, undo, undoDepth } from 'prosemirror-history';
 import { keydownHandler, keymap } from 'prosemirror-keymap';
-import type { MarkType, Node as PMNode, Slice } from 'prosemirror-model';
+import { Slice, type MarkType, type Node as PMNode } from 'prosemirror-model';
 import { EditorState, Plugin, TextSelection, type Command, type Transaction } from 'prosemirror-state';
 import { EditorView } from 'prosemirror-view';
 import type { Mark, ResponseDoc } from '../contracts/session';
-import { clipboardParser, ignoreSliceMetadata, parsePlainText, splitLines } from './clipboard';
+import { clipboardParser, clipboardSerializer, ignoreSliceMetadata, parsePlainText, splitLines } from './clipboard';
 import { cleanText, docLength, fromResponseDoc, toResponseDoc } from './convert';
 import { MAX_INDENT, MAX_LENGTH, schema } from './schema';
 
@@ -71,6 +71,7 @@ export interface ResponseEditorHandle {
 }
 
 const MARK_ACTIONS: readonly Mark[] = ['bold', 'italic', 'underline', 'superscript', 'subscript'];
+const emptyDoc = fromResponseDoc(null);
 
 function markActive(state: EditorState, type: MarkType): boolean {
   const { from, to, empty, $from } = state.selection;
@@ -197,10 +198,16 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
       }
       return handled;
     },
-    clipboardParser,
+    clipboardParser, clipboardSerializer,
     transformPastedHTML: ignoreSliceMetadata,
     clipboardTextParser: (text, $context) => parsePlainText(text, $context),
-    transformPasted: (slice: Slice) => splitLines(slice),
+    transformPasted(slice, view) {
+      const lines = splitLines(slice);
+      // After Select All and Cut, an open slice would merge into the empty paragraph and lose its indent.
+      // Replace that placeholder as a block. In an existing answer the first line still joins the text at the caret.
+      if (lines.content.firstChild?.attrs.indent && view.state.doc.eq(emptyDoc)) return new Slice(lines.content, 0, 0);
+      return lines;
+    },
     handlePaste(view, event, slice) {
       // A discarded image or empty paragraph would otherwise replace the selection with nothing.
       const text = slice.content.textBetween(0, slice.content.size);
@@ -213,6 +220,9 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     },
     dispatchTransaction(tr: Transaction) {
       const before = view.state;
+      // A quick Cut followed by Paste must still undo one command at a time.
+      const action = tr.getMeta('uiEvent');
+      if (action === 'cut' || action === 'paste') closeHistory(tr);
       view.updateState(view.state.apply(tr));
       if (view.state.doc !== before.doc) options.onChange?.(toResponseDoc(view.state.doc));
       notify();

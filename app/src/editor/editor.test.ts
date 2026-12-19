@@ -4,7 +4,7 @@ import { DOMSerializer } from 'prosemirror-model';
 import { h, render } from 'preact';
 import type { ResponseDoc } from '../contracts/session';
 import { harness } from '../testing/session-support';
-import { clipboardParser, parsePlainText, splitLines } from './clipboard';
+import { clipboardParser, clipboardSerializer, parsePlainText, splitLines } from './clipboard';
 import { createResponseEditor, EDITOR_SHORTCUT_EVENT, SHORTCUTS, type ResponseEditorHandle } from './controller';
 import { emptyResponse, fromResponseDoc, responseLength, responseText, toResponseDoc } from './convert';
 import { ResponseView } from './ResponseView';
@@ -129,6 +129,19 @@ describe('paste keeps only text, the five marks and paragraphs', () => {
     expect(box.querySelector('strong em u')?.textContent).toBe(' SSH');
     expect(box.querySelectorAll('[style]')).toHaveLength(0);
     expect(parseHtml(new XMLSerializer().serializeToString(box).replace(/^<div[^>]*>|<\/div>$/g, ''), true)).toEqual(formatted);
+  });
+
+  it('protects ordinary spaces from WebKit clipboard normalization on every copied paragraph', () => {
+    const doc = fromResponseDoc({ v: 1, paragraphs: [
+      { indent: 0, runs: [{ text: 'A  B', marks: [] }] },
+      { indent: 2, runs: [{ text: 'C   D', marks: ['bold'] }] }
+    ] });
+    const copy = clipboardSerializer.serializeFragment(doc.content, { document });
+    expect(Array.from(copy.querySelectorAll('p'), p => [p.style.whiteSpace, p.textContent])).toEqual([
+      ['pre-wrap', 'A  B'], ['pre-wrap', 'C   D']
+    ]);
+    expect(copy.querySelector('p[data-indent="2"] strong')?.textContent).toBe('C   D');
+    expect(DOMSerializer.fromSchema(schema).serializeFragment(doc.content, { document }).querySelector('[style]')).toBeNull();
   });
 });
 

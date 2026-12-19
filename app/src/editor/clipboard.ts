@@ -1,5 +1,5 @@
 // ProseMirror's schema parser reads DOM nodes into the schema; it is not the browser's string-to-markup parser.
-import { DOMParser as SchemaParser, Fragment, Slice, type Node as PMNode, type ParseOptions, type ResolvedPos } from 'prosemirror-model';
+import { DOMParser as SchemaParser, DOMSerializer, Fragment, Slice, type Node as PMNode, type ParseOptions, type ResolvedPos } from 'prosemirror-model';
 import { cleanText } from './convert';
 import { schema } from './schema';
 
@@ -12,6 +12,14 @@ import { schema } from './schema';
  * - Plain text keeps every line, blank ones included, as its own paragraph.
  */
 const SEPARATOR = '\u2028';
+
+// WebKitGTK collapses spaces when preparing the HTML for asynchronous clipboard reads. Give the detached
+// clipboard paragraphs the same whitespace handling as the editor. Paste still strips all style attributes.
+const serializer = DOMSerializer.fromSchema(schema);
+export const clipboardSerializer = new DOMSerializer({
+  ...serializer.nodes,
+  paragraph: node => ['p', { 'data-indent': node.attrs.indent || null, style: 'white-space: pre-wrap' }, 0]
+}, serializer.marks);
 
 /**
  * ProseMirror reads data-pm-slice before calling the schema parser. Foreign open depths, wrappers and JSON

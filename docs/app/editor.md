@@ -38,6 +38,10 @@ The results view (B3.7) draws a stored response with `<ResponseView doc={attempt
   blank ones included. Control characters other than tab are removed.
   Paste ignores ProseMirror's structural clipboard metadata. If the HTML yields no usable text, the editor tries
   the plain-text version. With neither format usable, the selection stays intact.
+  Pasting into the default empty answer replaces its placeholder paragraph so the first copied indent survives.
+  Pasting within text keeps the destination paragraph's indent. Cut and Paste each start a separate undo step.
+  Copied HTML uses `white-space: pre-wrap` on the clipboard so WebKitGTK keeps ordinary spaces when the toolbar
+  reads it. The editor strips that style on paste.
   The page policy (`style-src 'self'`) leaves `element.style` empty even in ProseMirror's detached parsing document,
   so style attributes are read as text before parsing ([`clipboard.ts`](../../app/src/editor/clipboard.ts)).
 - **Limit.** 20,000 characters per part, counting one per paragraph break, as the engine counts (ADR 0001 section 5,
