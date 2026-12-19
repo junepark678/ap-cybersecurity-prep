@@ -428,9 +428,10 @@ The review terminal at `10.42.4.31` may request edited clips from the desk. Mira
 | --- | --- |
 | In a few seconds, one source contacts 26 accounts. A detector confirms a single common guess across them. | Password spraying. The spread across accounts and the common guess fit together. Unusual source addresses could also warrant review. |
 | Several devices report attempts from one address in rapid succession. Their warnings specifically identify factory credentials. | Credential stuffing under the course definition. A factory username alone would leave the password unknown. The warning identifies the pair. |
-| A copy of the password records is confirmed stolen. No new attempts appear in the service log. | Offline comparisons would be invisible here. Treat the passwords for **every account in the copy** as exposed and require resets for all of them. |
 
-There is no universal count or time cutoff for the first two patterns. Speed alone cannot tell you which credentials were involved. A confirmed database loss calls for action even when a quiet log tells you nothing about use of the copy.
+There is no universal count or time cutoff for either pattern. Speed alone cannot tell you which credentials were involved.
+
+**Responding to exposure.** If a password hash database is breached, treat every password in it as exposed and require a reset for each affected account. Offline comparisons happen away from the service, beyond the reach of its authentication log. A reset invalidates the old password for future sign-ins. An open session may continue until it expires or someone ends it, so check the session records separately.
 
 **Key terms**
 
@@ -447,7 +448,7 @@ There is no universal count or time cutoff for the first two patterns. Speed alo
 2. Someone attributes the late session entirely to a leaked password. Which recorded detail leaves a gap in that explanation?
 3. Suppose rows 3–5 instead concerned three different identities. Without evidence of the values tried, what could you suspect and what would remain uncertain?
 4. If an approved evening recording session triggers an unusual-hours alert, how would you classify the alert after verifying the activity was legitimate?
-5. Only one account in a stolen set of 38 password records shows unusual sign-ins. How many passwords require replacement, and why?
+5. Suppose the desk records a password reset for Mira at 20:08. Can you mark session 64 closed at that time? Use the afternoon session to describe the evidence you would look for.
 
 **Answers and feedback**
 
@@ -455,4 +456,4 @@ There is no universal count or time cutoff for the first two patterns. Speed alo
 2. Row 6 records both checks passing. The token requirement leaves a second piece of evidence to explain. A log of success cannot establish who held the token.
 3. The same origin reaching multiple identities quickly could suggest spraying. Without evidence of a common guess or stolen or default pairs, the entries cannot reliably distinguish spraying from stuffing.
 4. A false positive for suspected intrusion. The detector correctly noticed the unusual hour, but the activity was legitimate.
-5. All 38. The copied records permit comparisons that leave no sign-in entries. Resetting only the visibly affected account would leave the other 37 old secrets usable.
+5. No. The reset confirms a password change. Row 2 explicitly records the end of session 52. Look for a similar entry naming session 64 and use its timestamp as the closing time.
