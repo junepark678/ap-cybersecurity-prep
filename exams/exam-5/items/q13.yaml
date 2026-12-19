@@ -57,8 +57,7 @@ option_evidence:
   B: lace-kiosk's install failed (row 4), and slate-ws lacks the flawed service (row 5).
   C: Row 5 shows slate-ws does not have the label-scan service, so it has no exposure to this flaw.
   D: Rows 2-3 show the fix installed on part-scan and bin-tablet. Row 4 shows it failed on lace-kiosk,
-    which the run did not mark not-needed as it did slate-ws in row 5, so the flawed service remains
-    installed there.
+    with no recorded exemption like the one for slate-ws in row 5. Treat the kiosk as exposed.
 misconception_tags:
 - run-completion-means-coverage
 - not-needed-means-exposed
@@ -67,8 +66,8 @@ explanation:
 - type: paragraph
   text: A patch fixes a known flaw only where it is installed. Rows 2 and 3 show UP-27 installed on part-scan
     and bin-tablet, so they are no longer exposed. Row 4 shows the install failed on lace-kiosk. Unlike
-    slate-ws in row 5, lace-kiosk was not reported as lacking the service, so its flawed copy of label-scan
-    remains in place whether or not the service is running. Row 5 shows the label-scan service is not
+    slate-ws in row 5, lace-kiosk has no recorded exemption. The safest assessment from this run
+    is that the kiosk remains exposed. Row 5 shows the label-scan service is not
     installed on slate-ws, so the flaw does not apply to it. D is best supported.
 - type: paragraph
   text: A treats the completed run as full coverage. B counts lace-kiosk as protected even though its

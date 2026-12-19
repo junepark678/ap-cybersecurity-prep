@@ -31,7 +31,7 @@ stimulus:
       text: 'Oct  6 10:05:22 slate-ws procmon[88]: user=dneal opened colors.png in palette viewer'
 stem:
 - type: paragraph
-  text: Analysts at Slatebird Design concluded that a trojan arrived on slate-ws inside a downloaded program. Which row establishes that conclusion, rather than only raising suspicion?
+  text: Workstation policy permits commands only from the local console. Analysts at Slatebird Design concluded that a trojan arrived on slate-ws inside a downloaded program. Which row establishes that conclusion, rather than only raising suspicion?
 options:
   A:
   - type: paragraph
@@ -51,7 +51,7 @@ judgment: false
 runner_up: null
 option_evidence:
   A: Row 1 shows a download from a file-sharing site, which raises suspicion but does not show anything hidden in the program.
-  B: Row 3 ties a service to the viewer's setup, keeps it off the program list and lets an outside host send it commands.
+  B: Row 3 ties a service to the viewer's setup, keeps it off the program list and lets an outside host send it commands in violation of the local-only rule.
   C: Row 4 records a routine driver change by the scheduled system update, unrelated to the downloaded viewer.
   D: Row 6 shows a user opening an image in the viewer, ordinary use that reveals nothing hidden.
 misconception_tags:
@@ -60,7 +60,7 @@ misconception_tags:
 - file-opening-means-virus
 explanation:
 - type: paragraph
-  text: A trojan hides inside software that seems useful, and malware can give an unauthorized party access. Row 3 shows the viewer's setup installing a service that does not appear in the program list and that takes commands from an outside host. The useful program therefore carried a concealed component that lets someone outside Slatebird Design control slate-ws.
+  text: A trojan hides inside software that seems useful, and malware can give an unauthorized party access. Row 3 shows the viewer's setup installing a service that does not appear in the program list and that takes commands from an outside host. That violates the rule limiting commands to the local console. The useful program therefore carried a concealed component that lets someone outside Slatebird Design control slate-ws.
 - type: paragraph
   text: Downloading from a file-sharing site in row 1 is a reason for suspicion, but a download alone does not show hidden malware. The driver update in row 4 comes from the scheduled system update, and opening an image in row 6 is ordinary use of the viewer.
 difficulty: easy

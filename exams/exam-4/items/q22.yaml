@@ -23,7 +23,7 @@ options:
       text: "It flags a large share, because it alerts on files it does not recognize."
   B:
     - type: paragraph
-      text: "It flags a small share, because few legitimate files match a signature."
+      text: "It flags a small share, because few legitimate files contain a known malware pattern."
   C:
     - type: paragraph
       text: "It flags a large share, because legitimate files often resemble malware."
