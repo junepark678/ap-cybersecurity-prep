@@ -15,17 +15,13 @@ stimulus:
     - type: paragraph
       text: >-
         Investigators confirmed that an intruder copied the password hashes for Rivermint
-        Dispatch at 09:10. The complete authentication log for the service from 09:00 through
+        Dispatch at 09:10. The complete authentication log for the service from 09:10 through
         09:30 is shown.
     - type: log
       rows:
         - n: 1
-          text: "Nov 15 09:04:00 parcel-mon auth: Failed password for lperri from 10.55.3.4"
-        - n: 2
-          text: "Nov 15 09:06:00 parcel-mon auth: Accepted password for lperri from 10.55.3.4"
-        - n: 3
           text: "Nov 15 09:18:00 parcel-mon auth: Accepted password for sirie from 10.55.3.7"
-        - n: 4
+        - n: 2
           text: "Nov 15 09:24:00 parcel-mon auth: Session ended for sirie"
     - type: paragraph
       text: >-
@@ -37,7 +33,7 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "The 09:04 failure could be a guess made against the copied hashes."
+      text: "The 09:18 sign-in could be a guess made against the copied hashes."
   B:
     - type: paragraph
       text: "Each guess against the copied hashes would appear as a failed sign-in."
@@ -52,12 +48,12 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The failure came six minutes before the copy."
+  A: "Guesses against the copy are made away from the service. A sign-in can only be a later use of a recovered password."
   B: "Guesses against stolen hashes leave no sign-in record."
   C: "A recovered password is used by signing in, and this success follows the copy."
   D: "A success does not show how the password was obtained."
 misconception_tags:
-  - pre-exposure-attribution
+  - sign-in-as-offline-guess
   - offline-guesses-logged
   - success-proves-recovery
 explanation:
@@ -65,10 +61,10 @@ explanation:
     text: >-
       Guesses against the copied hashes never reach the sign-in log, but a password recovered
       from the copy must still be used by signing in. The 09:18 success follows the 09:10 copy,
-      so it could be such a use, though nothing in the row proves it. The 09:04 failure came
-      before the copy.
+      so it could be such a use, though nothing in the row proves it. The sign-in itself is
+      not a guess against the copy, because those guesses are made elsewhere.
 difficulty: hard
-est_seconds: 96
+est_seconds: 90
 calibration_anchor: none
 novelty: original
 fingerprint:
