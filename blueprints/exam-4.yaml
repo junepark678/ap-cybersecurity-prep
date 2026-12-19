@@ -632,7 +632,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: C
+    planned_key: D
     fingerprint: {task_shape: infer, concept: firmware-configuration-risk, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.6
@@ -678,7 +678,7 @@ slots:
     set_id: exam-4-s04
     difficulty: medium
     option_order: free
-    planned_key: D
+    planned_key: C
     fingerprint: {task_shape: choose, concept: trusted-name-and-data-sensitivity, evidence_kind: policy-clause, direction: remedy}
     calibration_anchor: none
     cluster: A3.10

@@ -23,18 +23,18 @@ options:
       text: "A change to the startup settings could grant a remote observer a local session."
   C:
     - type: paragraph
-      text: "A privileged recovery option could weaken the account check protecting the files."
+      text: "A privileged recovery option could cause the computer to publish its files online."
   D:
     - type: paragraph
-      text: "A privileged recovery option could cause the computer to publish its files online."
-key: C
+      text: "A privileged recovery option could weaken the account check protecting the files."
+key: D
 option_order: free
 judgment: false
 option_evidence:
   A: "Access to settings does not disclose the password itself."
   B: "The described access requires a person at the keyboard."
-  C: "UEFI settings govern privileged startup choices that can undermine normal account checks."
-  D: "No setting for publishing or sharing data is described."
+  C: "No setting for publishing or sharing data is described."
+  D: "UEFI settings govern privileged startup choices that can undermine normal account checks."
 misconception_tags:
   - equates-bypass-with-disclosure
   - assumes-remote-control
