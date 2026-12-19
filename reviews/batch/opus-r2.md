@@ -135,11 +135,108 @@ I masked names, numbers and option order, then compared each pair's decision and
 | Pair | Decision and evidence compared | Judgment |
 |---|---|---|
 | e1 Q22 vs e5 Q39 (3.1.A.2) | e1 Q22: given only the flood of frames with many source addresses, pick the mechanism and gain (table fills, switch broadcasts, laptop receives frames) over ARP poisoning, MAC spoofing and denial of service. e5 Q39 states the mechanism in the stem and asks for the change in capture likelihood and what a captured report would reveal (wage totals, not bank details on disk). | Distinct. Q22 tells the mechanism apart from confusable attacks. Q39 is a 1.C likelihood and impact judgment with the mechanism given. No deduction. |
-| e1 Q24 vs e2 FRQ A(i) (3.5.E.2) | Both give per-zone wireless controller counts and turn on the same criterion: every device in one area fails. e2 FRQ A(i) applies it to a zone that lost all 14 links and names jamming. e1 Q24 applies it to a hall where most devices stayed connected and says no. | Same decision from the same kind of evidence. Only the numbers flip the conclusion. Finding batch-opus-r2-01. |
-| e2 Q54 vs e1 FRQ D(iii) and e3 FRQ E(iii) | e2 Q54: a deny meant for UDP port 53 was written as TCP, so a UDP request inside the range falls through to a later UDP allow. e3 FRQ E(iii): choose TCP rather than ALL for a deny so that same-port UDP status traffic falls through to its UDP allow. e1 FRQ D(iii): a TCP-only allow misses the printer's same-port UDP request, which falls to the inserted deny. | e2 Q54 and e3 E(iii) turn on the same fact read from the same rule-table fields: a TCP rule does not match same-port UDP, which reaches the later UDP allow. e1 D(iii) uses the mirror case. This is the same stimulus trick in three exams. Finding batch-opus-r2-02. |
+| e1 Q24 vs e2 FRQ A(i) (3.5.E.2) | Both give per-zone wireless controller counts and turn on the same criterion: every device in one area fails. e2 FRQ A(i) applies it to a zone that lost all 14 links and names jamming. e1 Q24 applies it to a hall where most devices stayed connected and says no. | Same decision from the same kind of evidence. Only the numbers flip the conclusion. Pre-read: a finding. After reading round 1, I recorded it under the open batch-opus-r1-05, the same pair, with no new id. See Findings. |
+| e2 Q54 vs e1 FRQ D(iii) and e3 FRQ E(iii) | e2 Q54: a deny meant for UDP port 53 was written as TCP, so a UDP request inside the range falls through to a later UDP allow. e3 FRQ E(iii): choose TCP rather than ALL for a deny so that same-port UDP status traffic falls through to its UDP allow. e1 FRQ D(iii): a TCP-only allow misses the printer's same-port UDP request, which falls to the inserted deny. | e2 Q54 and e3 E(iii) turn on the same fact read from the same rule-table fields: a TCP rule does not match same-port UDP, which reaches the later UDP allow. e1 D(iii) uses the mirror case. This is the same stimulus trick in three exams. Pre-read: a finding at −2. After checking Astra round 3's argument against the items, I revised this to no deduction. See "Rulings after reading the history". |
 | e1 Q33 vs e2 Q54 (3.4.B) | e1 Q33: a direct lookup of the one allow that matches an outbound request (direction, port, protocol). e2 Q54: first-match tracing over overlapping ranges with a protocol defect. | Distinct decisions. No deduction. |
 | e3 Q40 vs e2 Q11 (3.5.A) | e2 Q11: recall that an inline NIPS both detects and drops, with no stimulus. e3 Q40: find the log row (passive mode) that explains why a sensor did not stop continuing attempts. | Converse facts about the same EK pair, with different evidence and tasks. No deduction. I also checked e5 Q46 (attribute a block to the NIPS alert by source and timing). It is related but asks a different decision. |
 | e5 Q08 vs e2 Q06 (2.4.C.2) | Both use a camera log around a motion alert. e2 Q06 turns on an escort rule and the order of events: the staff member left before the visitor entered. e5 Q08 filters clips by zone and the six-second window, rejects an animal and classifies the activity (breakers switched off). | Same EK, as the EK requires a camera check of a motion alert. The deciding facts differ: e2 decides permission, e5 tells genuine from nuisance by zone and time. No deduction. |
 | e5 Q08 vs e1 Q18 and e1 Q49 | e1 Q18: dumpster diving from a scenario. e1 Q49: trace which services lose their sole power source. e5 Q08 now names no attack label, and "power being cut" only describes the clip. | Distinct. No deduction. |
 | e3 set s02 vs e5 set s03 | Both are excerpt sets of short titled notes about an account-compromise incident plus a social engineering note. LO order: e3 1.1.C, 1.2.C, 2.1.A. e5 1.1.C, 1.2.C, 4.2.B, 2.1.A. Item decisions: e3 Q27 likelihood vs impact across two services, Q28 MFA timing in a policy trial, Q29 pretexting evidence. e5 Q35 direct loss from a phishing page, Q36 enrollment choice, Q37 likelihood and extent of harm, Q38 urgency vs scarcity. | No item-level repeat. At set level the layout matches: the same stimulus kind and structure, the same topic family, and the same LO run with one LO inserted. I rule on this under batch-opus-r1-09 after reading the dispute. |
 | Other pairs I checked | e5 Q30 vs e1 FRQ D(i)/(ii) (shadowing: whole-table redundancy vs one packet's verdict and a reorder). e2 Q52 vs e5 Q51 (resource fit: per-detector arithmetic vs device shortfall). e1 Q45 vs e5 Q28 (baseline: clean window vs rate within tolerance). e2 FRQ D(ii) vs e5 Q03 (flood reach before and after a split vs worst-case reach across two plans). e3 Q38 vs e4 Q57 (SHA-1 default output vs choosing the PowerShell utility and file). e1 Q04 vs e5 Q29 (summing URL parts vs what a report may claim). e3 Q25 vs e1 FRQ A(i). e4 Q14 vs e2 FRQ C(i). e2 Q45 vs e5 Q59. e1 Q19 vs e3 Q13. | Each pair shares a topic or EK but differs in the deciding fact or evidence. No deduction. |
+
+The pre-read judgments above are unchanged from commit `d70542f`, apart from the two notes on later outcomes.
+
+## P5 gate
+
+| Exam | `exam_hash` at this build | Ledger | `council status`: astra | `council status`: opus | `council status`: fable |
+|---|---|---|---|---|---|
+| exam-1 | `0fff4b87…96dfbd` | matches astra r10, opus r7, fable r4 | 10 rounds, satisfied | 7 rounds, satisfied | 4 rounds, satisfied (cleared) |
+| exam-2 | `14efd829…f12477` | matches astra r7, opus r5, fable r2 | 7 rounds, satisfied | 5 rounds, satisfied | 2 rounds, satisfied (cleared) |
+| exam-3 | `2652418e…80acff` | matches astra r12, opus r7, fable r4 | 12 rounds, satisfied | 7 rounds, satisfied | 4 rounds, satisfied (cleared) |
+| exam-4 | `544ffa83…8641d0` | matches astra r7, opus r4, fable r3 | 7 rounds, satisfied | 4 rounds, satisfied | 3 rounds, satisfied (cleared) |
+| exam-5 | `381479eb…1101a3` | matches astra r10, opus r6 | 10 rounds, satisfied | 6 rounds, satisfied | **not satisfied**: 4 rounds, latest on the old hash `9657ea8c…`; missing q03 and q08; `fable-r4-01` unresolved; C2 and Overall 99; whole-exam criteria 5, 7, 8 and 9 due |
+
+All five exams were compiled and rendered in the TeX container, with 0 render failures. Every `exam_hash` equals the one in its exam ledger. The Opus stage, and the Astra stage before it, have cleared all five exams at these hashes. Astra batch round 4 (`reviews/batch/ledger.yaml`) is on the same five pairs with diversity 100. P5 is met for this Opus batch round. Exam 5's Fable round 5 is not in the ledger at this commit. That blocks the Fable batch stage, not this one.
+
+## Scores
+
+| Score | Value | Findings that lowered it |
+|---|---:|---|
+| diversity | **99** | batch-opus-r1-05 (−1) |
+| overall | **99** | Equal to diversity (P19) |
+
+## Findings
+
+No new finding this round. A batch finding carries no criterion (P19).
+
+### Earlier Opus findings
+
+| ID | Round 1 | Status now | Reason (checked against the records at this commit) |
+|---|---|---|---|
+| batch-opus-r1-01 | −2 | **fixed** | e5 Q29 now asks what a report may claim. A, B and C all say "buffer overflow", so the length-over-limit step no longer picks the key. The key turns on the normal reply leaving the outcome unknown. e1 Q04 still locates the long request by joining two log parts. Different decisions. |
+| batch-opus-r1-02 | −3 | **fixed** | e3 Q56 judges a manager's labelling claim from two-year totals with no spending ceiling, and nothing is chosen. e4 Q10 still justifies anomaly detection under a $7,000 cap. The shared ladder and cut point are gone. |
+| batch-opus-r1-03 | −1 | **fixed** | e5 Q32's log holds only the 09:18 sign-in and 09:24 session end, both after the 09:10 copy. No option is ruled out by a pre-copy time. The options differ on what a later success can show. |
+| batch-opus-r1-04 | −3 | **fixed** | e5 Q08 has no badge counts and no piggybacking/tailgating pair. It confirms a closed-zone motion alert from the in-window, in-zone human clip (breakers switched off) against an animal clip and an out-of-zone clip. e3 Q35 keeps the awareness contrast alone. |
+| batch-opus-r1-05 | −2 | **open, −1** | See below. |
+| batch-opus-r1-06 | −3 | **fixed** | The narrow deny buried under a broad allow is now only in e1 FRQ D. e2 Q54's inserted deny has the wrong protocol and sits above the allows. e5 Q30's rule 6 is a deny made redundant by an earlier, wider deny with the same action, so it has no policy consequence, and the student must prove full range containment. The new protocol pairing is judged below. |
+| batch-opus-r1-07 | −2 | **fixed** | e3 Q25's failures arrive in pairs about five minutes apart under a 3-in-5-minutes lockout. The key turns on pacing to avoid the lockout. e2 Q23 still flags a rate against a stated normal. |
+| batch-opus-r1-08 | −2 | **fixed** | e3 Q38 fixes the file and asks whether a `shasum` (SHA-1 by default) result can be compared with a SHA-256 baseline. e4 Q57 still crosses utility and file. The shared option grid is gone. |
+| batch-opus-r1-09 | −1 | **withdrawn** (dispute ruled under P27 and P28) | See below. |
+| batch-opus-r1-10 | −2 | **fixed** | e1 Q22 has no counts. It asks for the mechanism and gain from a stem-only description, against ARP poisoning, MAC spoofing and denial of service. e2 Q16 still infers flooding from per-port counts net of an approved test. Detection and mechanism are different decisions. |
+| batch-opus-r1-11 | −2 | **fixed** | e3 Q40 has one passive sensor and asks which row explains why failures continued. There are no paired NIDS and NIPS alerts. e5 Q46 keeps the paired design, which is now in one exam only. |
+
+#### batch-opus-r1-05 · exam-1 and exam-2 · 3.5.E
+
+**Open · Minor · −1** (reduced from −2). **Cells:** P20 row 3.5.E, exam 1 Q24 (set s02) and exam 2 FRQ A(i).
+
+**Finding.** Both cells ask the same decision from the same kind of evidence. The evidence is a wireless controller's per-zone counts of linked and failed devices. The decision is whether the extent of link loss meets the jamming indicator: every device in one area fails (EK 3.5.E.2). e1 Q24's key D, "No. Most of the hall's devices stayed connected in both reports," is the negation of what A(i)'s earn rule credits, which is identifying jamming "with evidence of the extent of the link failures" (all 14 zone-41 links lost while zone 42 keeps 12 of 12). With names and numbers masked, the item and the FRQ part apply the same test, and only the numbers flip the answer. P20 counts two cells in one row with the same decision as a finding.
+
+**What changed.** The fix replaced the staff-lounge rows (now 9/9 and 8/8 connected), so exam 1's exhibit no longer shows a zero-link zone next to an intact one. That removes the exhibit trick, which was half of my round 1 rationale, so I reduce the deduction to −1. The decision itself is unchanged. The fix summary says so too: the jamming rule "stays in q24's key reasoning, because it is the EK."
+
+**Verified.** `exams/exam-1/items/q24.yaml` (stem, options, key D), `exams/exam-1/stimuli/exam-1-s02.yaml` rows 1–8, `exams/exam-2/frq.yaml` S2 rows 1–14 and part A(i) (prompt, earn and no-earn rules), and `blueprints/exam-1.yaml` slot 24 (`ek: [3.5.E.2]`, frozen).
+
+**Candidate fix.** The cheaper side is exam 1 Q24, but its blueprint slot pins EK 3.5.E.2, which holds nothing but this indicator and the noise scan. Exam 2 A(i) and A(ii) already test both. Two options:
+
+1. **Cheaper:** change slot 24's EK to 3.5.E.3 (ARP poisoning seen as an ARP message advertising a MAC already present elsewhere) or 3.5.E.6 (ICMP requests surging to the broadcast address). Neither is the stated basis of any key in the batch, so the change also widens EK coverage. Keep the per-zone summaries that q25's `logs.radio-test` hook needs. For 3.5.E.3, add one triage-table event in which a device's ARP message advertises the registered ticket scanner's MAC address, and ask which event shows the ARP-poisoning tell. Check that q26's cutoff key (ev-43, ev-46) still holds.
+2. **Costlier:** narrow exam 2 A(i) to the confirmation half of the EK and leave the indicator to exam 1.
+
+Either option changes a frozen blueprint slot or an FRQ part. If the drafter judges that structural, the P27 route used for batch-opus-r1-09 is open, and the orchestrator rules.
+
+#### batch-opus-r1-09 · exam-3 s02 and exam-5 s03 · ruling on the dispute
+
+**Withdrawn.** I read the entry in `reviews/batch/disputes.md` and checked it against this build. The dispute's evidence is accurate:
+
+- **No item repeats.** e3 Q27 (likelihood against privacy impact across two services), Q28 (new login against a continuing session in the policy trial) and Q29 (the invented ticket as pretext) share no decision with e5 Q35 (direct loss from the phishing page), Q36 (enrollment choice), Q37 (4.2.B likelihood and extent) or Q38 (urgency once scarcity is removed).
+- **My round 1 rationale was partly wrong.** I wrote that both sets "open with a likelihood or harm judgment." e5 opens with a 1.B trace (Q35), and its likelihood item comes third (Q37, pinned to 4.2.B.1).
+- **What remains is not a set layout.** The excerpt-vignette kind is shared by nine sets across the batch, so it does not single out this pair. I listed every set's LO order at this commit, and most sets are not in ascending order. The common 1.1.C → 1.2.C → 2.1.A subsequence is therefore real, but an ordered run of three LOs, with a fourth inserted in exam 5, carries no reusable decision or evidence. It is not a matching set layout under P21.
+
+I withdraw on that substance. The cost of changing frozen slots, the dispute's other argument, played no part in the ruling. I added nothing under the dispute entry, because P28 asks for a reason there only when a finding is kept as disputed.
+
+### Rulings after reading the history
+
+- **e2 Q54 against e3 FRQ E(iii) and e1 FRQ D(iii), protocol field.** Before reading, I counted this as a reused trick at −2. Exam 2's Fable round 2 raised it for the batch stage, and Astra round 3 judged it no deduction. I checked the items again. In Q54, the protocol mismatch only shows that some UDP request can pass. The key is then picked from three UDP options (B .20, C .25, D .30) by rule 1's exclusion of .20 and by rule 3's range ending at .27, which sends .30 to rule 5. That ordered-range work is absent from E(iii), where the scored decision is choosing TCP over ALL to preserve a required service, and from D(iii), where the scored decision is whether each logged verdict changes. The cells also sit in different P20 rows (3.4.B against 4.3.D). The shared part is the 3.4.B.3 matching criterion: a rule's protocol must match. That is a fact any ACL item uses, not a decision. I record no deduction. A note for the drafter: every single-field defect in a 3.4.B.2 item now echoes one of the five FRQ failure modes (order, source range, direction, port, missing allow). A further Q54 rewrite should not be needed, and it would not have a clean target.
+- **Other stages' batch findings.** These are observations only. Astra keeps the formal status.
+
+| ID | What I see at this commit |
+|---|---|
+| batch-astra-r1-01 | Fixed. e1 FRQ D(ii) reorders a specific deny above a general allow. e2 FRQ B(ii) narrows a source range. |
+| batch-astra-r1-02 | The zone-selection and noise-test overlap with e1 Q24 is gone. The shared indicator decision remains, and I keep it under batch-opus-r1-05 rather than counting it twice. |
+| batch-astra-r1-03 | Fixed. e2 Q54's key is an interior address (.25). e3 Q15 reconstructs a source among disjoint ranges. |
+| batch-astra-r1-04 | Fixed. Every e1 Q34 option is TCP, so the status-protocol contrast lives only in e3 E(iii). |
+| batch-astra-r1-05 | Fixed. e1 Q59 rejects narrowing an alert to one source. e3 B(ii) designs a per-source trigger that excludes one user's retries. |
+| batch-astra-r1-06 | Fixed. e5 Q32 supplies the offline premise in the AI note and scores what a later success can show. e4 B(ii) explains the silent log. |
+| batch-astra-r1-07 | Fixed. e1 E(i) needs the payment demand. e3 Q53 contrasts a date trigger with concealed control. |
+| batch-astra-r1-08 | Fixed. e4 Q12 holds impact and cost equal so sensitivity decides. e1 E(iii) weighs damage, dependence and review time. |
+| batch-astra-r3-01 | Fixed. My pre-read comparison of e2 D(ii) and e5 Q03 also found the before-and-after split gone (worst-case reach across two already-isolated plans). |
+
+## Coverage
+
+- **Read in full:** every item record (300) and FRQ record (70 parts) at this commit, extracted to the P20 table. I also read the full stem, options and stimulus of every cell in the pair judgments, including Exam 3 s02, Exam 5 s03 and their items, the Exam 1 s02 rows, Exam 2 FRQ S1 and S2 and part A, Exam 3 FRQ S1, S5 and S6, and Exam 1 FRQ S3 and S4. I also read `docs/drafting/review-brief.md` (all of it), the batch rules in `blueprint-rules.md`, `blueprints/exam-1.yaml` slot 24, and the EK statements for 2.4.C, 3.1.A, 3.4.B, 3.5.A and 3.5.E.
+- **Read after saving the tables:** `opus-r1.md` (findings), `disputes.md`, the `astra-r3.md` and `astra-r4.md` findings and comparisons, the batch fix r2 summary, and the batch-relevant passages of the per-exam reports for this cycle (Exam 1 Astra r10, Opus r7, Fable r4; Exam 2 Astra r7, Opus r5, Fable r2; Exam 3 Astra r10–r12, Opus r6–r7; Exam 5 Astra r8–r9, Opus r5).
+- **Skimmed, not read in full:** `astra-r1.md`, `astra-r2.md` and `opus-r1-tables.md`. I took their findings from the statuses and evidence in Astra rounds 3 and 4 and in the ledger, and checked each against the records. I skimmed the first batch fix summary (`53-batch-fixes-summary.md`), the Astra round 1 fixes, through its finding table.
+- **Not done (light verification):** `make check`. No per-item solving. This is a batch diversity round, and every exam's item correctness is covered by its own ledger. I inspected no rendered pages, because the batch score has no presentation criterion.
+- **Tool output:** `reviews/batch/opus-r2-tools.txt`. `validate`, `verify`, `dupes`, `keys check --complete`, `blueprint conform --complete`, `blueprint check`, `frq gate` and `council check` all exited 0. The two pytest files gave 120 passed.
+
+## Ledger entry
+
+Appended to `reviews/batch/ledger.yaml` as an Opus round with the five pairs above, `diversity: 99`, `overall: 99`, and the eleven round 1 findings with the statuses listed under Findings.

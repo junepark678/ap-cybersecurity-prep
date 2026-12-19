@@ -119,3 +119,7 @@ exam-3: reading load is 6,218 words
 exam-4: reading load is 6,448 words
 exam-5: reading load is 6,221 words
 mean 6,212.6 words; ±8% band 5,716–6,710
+
+$ uv run apcy council check   (after appending the Opus batch round 2 ledger entry)
+apcy council check: ok (6 ledgers)
+exit=0
