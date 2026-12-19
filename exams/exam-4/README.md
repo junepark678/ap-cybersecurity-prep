@@ -3,8 +3,9 @@
 Allow 80 minutes for Section I, a 10-minute break and 50 minutes for Section II.
 The unit counts, number and sizes of shared sets, stimulus mix and difficulty
 split are project assumptions under ruling R6. Timing estimates have not been
-validated in a student trial. See the [A4 page proof](page-proof.md).
-Council review remains separate.
+validated in a student trial. The [A4 assembly proof](page-proof.md) records
+the original build reproduced at `99ed1e2`. See the [council reports](../../reviews/exam-4/)
+for page checks on later revisions.
 
 ## Section I counts and record hashes
 
