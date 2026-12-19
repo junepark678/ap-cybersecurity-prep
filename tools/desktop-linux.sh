@@ -208,7 +208,7 @@ step_matrix() {
       say "matrix: $name"
       run --network=none "${extra[@]}" -v "$CACHE/out:/in:ro" -v "$CACHE/out/kit:/kit:ro" -v "$ROOT/app/desktop-smoke:/smoke:ro" \
         -v "$HERE/matrix:/matrix:ro" -v "$INPUTS/tools/node:/node/bin/node:ro" -v "$out:/out" \
-        -v "$CACHE/web:/web:ro" -v "$CACHE/src/app:/source/app:ro" -e EXPECTED_RELEASE=/web/release-data.json -e DISTRO="$host" -e CONTENT="$content" \
+        -v "$CACHE/web:/web:ro" -v "$CACHE/src/app:/source/app:ro" -v "$CACHE/src/exams:/source/exams:ro" -e EXPECTED_RELEASE=/web/release-data.json -e DISTRO="$host" -e CONTENT="$content" \
         -e PRACTICE_EXAM_RENDERER="${RENDERER:-}" -e APPIMAGE_FILE="/in/Practice_Exam-$content-x86_64.AppImage" \
         "$image" bash "/matrix/$script" > "$out/log.txt" 2>&1 || { failed=1; tail -5 "$out/log.txt"; }
       runs+=("$name")
