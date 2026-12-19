@@ -23,13 +23,13 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Correct. R is the hybrid bid, and it also costs the least in the first year."
+      text: "Correct. R is the hybrid bid at $8,000, and Q is the anomaly bid at $7,000."
   B:
     - type: paragraph
-      text: "Wrong. P is the hybrid bid, because it costs the most in the first year."
+      text: "Wrong. R is the signature bid at $5,000, and Q is the anomaly bid at $7,000."
   C:
     - type: paragraph
-      text: "Wrong. R is the signature bid, because its setup charge is the lowest."
+      text: "Correct. R is the hybrid bid at $9,000, and Q is the anomaly bid at $10,500."
   D:
     - type: paragraph
       text: "Wrong. R is the anomaly bid at $9,000, and Q is the hybrid bid at $10,500."
@@ -38,22 +38,23 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "R's annual fee is the highest, but its $9,000 two-year total is below Q's $10,500."
-  B: "P costs $7,500 in the first year, the most, but its $8,000 two-year total is the lowest."
-  C: "R's setup charge is the lowest, but its $9,000 total is above P's $8,000."
+  A: "$8,000 and $7,000 count only the annual fees. With setup, R totals $9,000 and Q $10,500, so R is not the costliest."
+  B: "$5,000 and $7,000 cover only the first year. Over two years R totals $9,000 and Q $10,500, both above P's $8,000."
+  C: "The totals are right, but hybrid detection costs the most, so the $10,500 bid is hybrid and R's $9,000 bid is not."
   D: "Two-year totals are P $8,000, R $9,000 and Q $10,500. Hybrid costs the most, then anomaly, then signature."
 misconception_tags:
   - rank-by-annual-fee
   - rank-by-first-year-cost
-  - rank-by-setup-charge
+  - anomaly-costs-more-than-hybrid
 explanation:
   - type: paragraph
     text: >-
       Add the setup charge and two annual fees for each bid. P costs $8,000, R costs $9,000
       and Q costs $10,500. Signature detection is cheapest, anomaly detection needs costlier
       hardware, and hybrid detection combines both and costs the most. So P is the signature
-      bid, R the anomaly bid and Q the hybrid bid. Ranking by the annual fee, the setup charge
-      or the first year alone leaves out part of what each method costs to adopt.
+      bid, R the anomaly bid and Q the hybrid bid. Counting only the annual fees or only the
+      first year leaves out part of what each method costs to adopt, and correct totals still
+      need the ranking: hybrid detection, not anomaly detection, is the costliest.
 difficulty: hard
 est_seconds: 92
 calibration_anchor: none

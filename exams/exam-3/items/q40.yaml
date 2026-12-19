@@ -77,6 +77,6 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'demand: application. Decision: locate the record of a NIDS alert with explicit reporting-only
-  behavior; sensor modes are given in rows 1-2 because a missing block alone cannot identify a NIDS (3.5.A.2).
-  Row numbers ascend, and the key lands at D by choosing row 7 as the latest listed record.'
+review_note: 'demand: application. Decision: work back from attempts that continue after the alert to the
+  row that explains them; row 6 records the sensor receiving a copy of the traffic, so it can alert but
+  not block (3.5.A.2). Choices are rows 1, 2, 3 and 6 in ascending order, and the key is D, row 6.'
