@@ -43,6 +43,21 @@ text, row misalignment or misleading line breaks.
 | Section I 18 | The file activity and revised monitoring decision remain readable. |
 | Explanations 1, 6, 13 | The explanations for Q4, Q24–25 and Q53 agree with the new evidence and answer letters. |
 
+The next render at `d3605e8` passed both render checks and checksum verification.
+The record changes affected seven more images. The remaining 58 matched the
+`e64431c` render byte for byte. A second independent inspection checked the
+following pages at 150 dpi.
+
+| Pages | Checks |
+| --- | --- |
+| Section I 12–13 | Q36 names and choices match. The four headers and three permission rows for Q39 align. |
+| Section I 20 | All ten Q59 log rows keep the correct account, address and port together. |
+| Explanations 9–10 | Q36 maps the participants correctly. Q39 tests both catalog entry and review timing. |
+| Explanations 14–15 | The Q59 address pattern and Q60 terminal evidence match the printed questions. |
+
+Section I page 13 and explanations page 15 have short final lines. The text
+remains legible within its choice and no clipping was found.
+
 ## Answer cues
 
 The duplicate report flagged the word “authority” in Q16 and Q56. The first
