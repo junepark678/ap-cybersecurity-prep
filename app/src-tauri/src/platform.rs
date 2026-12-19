@@ -8,9 +8,11 @@
 //!
 //! It also presets GTK's print dialog so that a printed summary is staged in
 //! Downloads and published there once printing has finished (#307), and says
-//! where the file was kept if it could not be published.
+//! where a printed summary or an export was kept if it could not be published.
 
-use tauri::{Manager, WebviewWindow};
+use std::path::Path;
+
+use tauri::{Manager, Runtime, Webview, WebviewWindow};
 
 pub fn refuse_blob_documents(window: &WebviewWindow) {
     use webkit2gtk::{
@@ -88,7 +90,7 @@ pub fn print_to_downloads(window: &WebviewWindow) {
                     Err(unpublished) => {
                         eprintln!("Could not save the printed summary: {unpublished}");
                         if let Some(folder) = &unpublished.kept {
-                            tell_kept(&view, folder);
+                            tell_kept(&view, "The printed summary", folder);
                         }
                     }
                 }
@@ -99,9 +101,18 @@ pub fn print_to_downloads(window: &WebviewWindow) {
     });
 }
 
+/// The print dialog's message for an attempt export that finished but could
+/// not be published (export.rs). The webview runs it on the GTK main thread.
+pub fn tell_export_kept<R: Runtime>(webview: &Webview<R>, folder: &Path) {
+    let folder = folder.to_owned();
+    let _ = webview.with_webview(move |webview| {
+        tell_kept(&webview.inner(), "The exported attempt", &folder);
+    });
+}
+
 /// A modal message, over the app window, naming the folder that still holds
-/// a printed summary the shell could not save to Downloads.
-fn tell_kept(view: &webkit2gtk::WebView, folder: &std::path::Path) {
+/// a file (`what`) the shell could not save to Downloads.
+fn tell_kept(view: &webkit2gtk::WebView, what: &str, folder: &Path) {
     use gtk::prelude::*;
     let parent = view
         .toplevel()
@@ -111,7 +122,7 @@ fn tell_kept(view: &webkit2gtk::WebView, folder: &std::path::Path) {
         gtk::DialogFlags::MODAL | gtk::DialogFlags::DESTROY_WITH_PARENT,
         gtk::MessageType::Error,
         gtk::ButtonsType::Close,
-        "The printed summary could not be saved in Downloads",
+        &format!("{what} could not be saved in Downloads"),
     );
     dialog.set_secondary_text(Some(&format!(
         "It is kept in this hidden folder:\n{}",

@@ -62,7 +62,15 @@ pub struct Exports {
 }
 
 impl Exports {
-    pub fn handle(&self, event: DownloadEvent<'_>, entry: &Url, dir: Option<PathBuf>) -> bool {
+    /// `tell_kept` is given the stage of a finished export that could not be
+    /// published, so that the user can be told where it is.
+    pub fn handle(
+        &self,
+        event: DownloadEvent<'_>,
+        entry: &Url,
+        dir: Option<PathBuf>,
+        tell_kept: impl Fn(&Path),
+    ) -> bool {
         match event {
             DownloadEvent::Requested { url, destination } if is_attempt_export(&url, entry) => {
                 let Some(dir) = dir else { return false };
@@ -89,8 +97,11 @@ impl Exports {
                 }
                 drop(pending);
                 for stage in ready {
-                    if let Err(kept) = stage.publish() {
-                        eprintln!("Could not save attempt export: {kept}");
+                    if let Err(unpublished) = stage.publish() {
+                        eprintln!("Could not save attempt export: {unpublished}");
+                        if let Some(folder) = &unpublished.kept {
+                            tell_kept(folder);
+                        }
                     }
                 }
                 true
@@ -233,27 +244,46 @@ impl Stage {
 
     /// Links the staged `file` to the first free `{stem}[-N][.{extension}]` in
     /// Downloads and returns that path; the stage is then removed. The staged
-    /// name must be a regular file. If it is one and cannot be published, or
-    /// the directories were replaced, the stage is kept as it is.
+    /// name must be a regular file. The stage is removed after a failure only
+    /// if the name was found to be missing or not a regular file, and the
+    /// directories are the ones created. Otherwise it is kept as it is.
     pub fn publish_as(
         self,
         file: &str,
         stem: &str,
         extension: Option<&str>,
     ) -> Result<PathBuf, Unpublished> {
-        let error = match self.link(file, stem, extension) {
+        // Whether the staged name is a regular file: unknown until it is read.
+        let mut regular = None;
+        let error = match self.link(file, stem, extension, &mut regular) {
             Ok(target) => return Ok(target),
             Err(error) => error,
         };
-        let finished = fs::symlink_metadata(self.staged(file)).is_ok_and(|m| m.is_file());
-        let kept = (finished || self.downloads().is_err()).then(|| self.keep());
+        let kept = (regular != Some(false) || self.downloads().is_err()).then(|| self.keep());
         Err(Unpublished { error, kept })
     }
 
-    fn link(&self, file: &str, stem: &str, extension: Option<&str>) -> io::Result<PathBuf> {
+    /// Records in `regular` what the staged name was found to be before
+    /// linking, so that a failure never needs to read it again.
+    fn link(
+        &self,
+        file: &str,
+        stem: &str,
+        extension: Option<&str>,
+        regular: &mut Option<bool>,
+    ) -> io::Result<PathBuf> {
         let downloads = self.downloads()?;
         let source = self.staged(file);
-        if !fs::symlink_metadata(&source)?.is_file() {
+        let metadata = match staged_metadata(&source) {
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                *regular = Some(false);
+                return Err(error);
+            }
+            // Any other error leaves it unknown, so the stage is kept.
+            result => result?,
+        };
+        *regular = Some(metadata.is_file());
+        if !metadata.is_file() {
             return Err(io::ErrorKind::InvalidData.into());
         }
         for name in numbered_names(stem, extension) {
@@ -273,6 +303,26 @@ impl Stage {
         self.keep = true;
         self.directory.clone()
     }
+}
+
+/// The staged file's metadata, without following a symlink.
+fn staged_metadata(path: &Path) -> io::Result<fs::Metadata> {
+    #[cfg(test)]
+    if let Some((allowed, code)) = LOOKUP_FAILURE.get() {
+        if allowed == 0 {
+            return Err(io::Error::from_raw_os_error(code));
+        }
+        LOOKUP_FAILURE.set(Some((allowed - 1, code)));
+    }
+    fs::symlink_metadata(path)
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Tests only: once this many more staged-file lookups on this thread have
+    /// succeeded, the rest fail with this OS error.
+    pub static LOOKUP_FAILURE: std::cell::Cell<Option<(u32, i32)>> =
+        const { std::cell::Cell::new(None) };
 }
 
 /// A staged file that was not published.

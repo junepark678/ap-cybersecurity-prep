@@ -92,6 +92,7 @@ impl Job {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::export::LOOKUP_FAILURE;
     use std::hash::{BuildHasher, RandomState};
     use std::thread;
 
@@ -409,10 +410,32 @@ mod tests {
             eprintln!("skipped: an unwritable Downloads is still writable here");
             return;
         }
+        // The PDF can be read before the link fails, but not after it.
+        LOOKUP_FAILURE.set(Some((1, EIO)));
         let result = job.publish();
+        LOOKUP_FAILURE.set(None);
         fs::set_permissions(&d.0, fs::Permissions::from_mode(0o700)).unwrap();
         let unpublished = result.unwrap_err();
         assert_eq!(unpublished.error.kind(), io::ErrorKind::PermissionDenied);
+        assert_eq!(unpublished.kept.as_deref(), staged.parent());
+        assert_eq!(fs::read(&staged).unwrap(), PDF);
+        assert_eq!(d.names().len(), 1, "only the stage");
+    }
+
+    /// Linux's EIO: a read error that says nothing about the file.
+    const EIO: i32 = 5;
+
+    #[test]
+    fn a_pdf_that_cannot_be_read_before_publishing_is_kept() {
+        let d = Dir::new();
+        let job = Job::create(&d.0, STAMP).unwrap();
+        d.print(&job);
+        let staged = job.output();
+        LOOKUP_FAILURE.set(Some((0, EIO)));
+        let result = job.publish();
+        LOOKUP_FAILURE.set(None);
+        let unpublished = result.unwrap_err();
+        assert_eq!(unpublished.error.raw_os_error(), Some(EIO));
         assert_eq!(unpublished.kept.as_deref(), staged.parent());
         assert_eq!(fs::read(&staged).unwrap(), PDF);
         assert_eq!(d.names().len(), 1, "only the stage");

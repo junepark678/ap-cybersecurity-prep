@@ -1,4 +1,5 @@
 use super::*;
+use std::cell::RefCell;
 use std::sync::Barrier;
 use std::thread;
 
@@ -9,6 +10,8 @@ struct Fixture {
     entry: Url,
     blob: Url,
     exports: Exports,
+    /// Every stage `handle` reported as kept.
+    kept: RefCell<Vec<PathBuf>>,
 }
 
 impl Fixture {
@@ -24,7 +27,13 @@ impl Fixture {
             )
             .unwrap(),
             exports: Exports::default(),
+            kept: RefCell::default(),
         }
+    }
+
+    fn handle(&self, event: DownloadEvent<'_>, dir: Option<PathBuf>) -> bool {
+        let tell = |folder: &Path| self.kept.borrow_mut().push(folder.to_owned());
+        self.exports.handle(event, &self.entry, dir, tell)
     }
 
     fn request(&self) -> PathBuf {
@@ -33,9 +42,7 @@ impl Fixture {
             url: self.blob.clone(),
             destination: &mut path,
         };
-        assert!(self
-            .exports
-            .handle(event, &self.entry, Some(self.dir.clone())));
+        assert!(self.handle(event, Some(self.dir.clone())));
         assert_eq!(path.parent().unwrap().parent(), Some(self.dir.as_path()));
         assert!(!path.try_exists().unwrap());
         path
@@ -49,7 +56,7 @@ impl Fixture {
         };
         // The originally assigned directory must suffice even if the OS
         // no longer supplies a Downloads path.
-        assert!(self.exports.handle(event, &self.entry, None));
+        assert!(self.handle(event, None));
     }
 
     fn files(&self) -> Vec<PathBuf> {
@@ -85,7 +92,7 @@ fn denied_requests_leave_no_staging_area_or_destination() {
             url,
             destination: &mut destination,
         };
-        assert!(!f.exports.handle(event, &f.entry, dir));
+        assert!(!f.handle(event, dir));
         assert_eq!(destination, Path::new("untouched"));
     }
     assert!(f.files().is_empty());
@@ -212,7 +219,7 @@ fn unrelated_completion_cannot_publish_and_shutdown_discards_partial_bytes() {
         path: Some(staged.clone()),
         success: true,
     };
-    assert!(!f.exports.handle(event, &f.entry, None));
+    assert!(!f.handle(event, None));
     assert!(staged.is_file());
     f.exports = Exports::default();
     assert!(f.files().is_empty());
@@ -329,8 +336,37 @@ fn a_finished_export_that_cannot_be_published_is_kept() {
         eprintln!("skipped: an unwritable Downloads is still writable here");
         return;
     }
+    // The file can be read before the link fails, but not after it.
+    LOOKUP_FAILURE.set(Some((1, EIO)));
     f.finish(Some(staged.clone()), true);
+    LOOKUP_FAILURE.set(None);
     fs::set_permissions(&f.dir, fs::Permissions::from_mode(0o700)).unwrap();
     assert_eq!(fs::read_to_string(&staged).unwrap(), "complete");
     assert_eq!(f.files(), [staged.parent().unwrap()]);
+    assert_eq!(*f.kept.borrow(), [staged.parent().unwrap()]);
+}
+
+/// Linux's EIO: a read error that says nothing about the file.
+const EIO: i32 = 5;
+
+#[test]
+fn an_export_that_cannot_be_read_before_publishing_is_kept_and_reported() {
+    let f = Fixture::new();
+    let staged = f.request();
+    fs::write(&staged, "complete").unwrap();
+    LOOKUP_FAILURE.set(Some((0, EIO)));
+    f.finish(Some(staged.clone()), true);
+    LOOKUP_FAILURE.set(None);
+    assert_eq!(fs::read_to_string(&staged).unwrap(), "complete");
+    assert_eq!(f.files(), [staged.parent().unwrap()]);
+    assert_eq!(*f.kept.borrow(), [staged.parent().unwrap()]);
+}
+
+#[test]
+fn only_a_missing_export_is_cleaned_up_and_nothing_reported() {
+    let f = Fixture::new();
+    let missing = f.request();
+    f.finish(Some(missing), true);
+    assert!(f.files().is_empty());
+    assert!(f.kept.borrow().is_empty());
 }

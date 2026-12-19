@@ -33,7 +33,10 @@ fn main() {
             let window = WebviewWindowBuilder::from_config(app.handle(), &config)?
                 .on_navigation(move |url| guard::allows_navigation(url, &entry))
                 .on_download(move |webview, event| {
-                    exports.handle(event, &download_entry, export::downloads(&webview))
+                    let dir = export::downloads(&webview);
+                    exports.handle(event, &download_entry, dir, |folder| {
+                        platform::tell_export_kept(&webview, folder)
+                    })
                 })
                 .on_new_window(|_url, _features| NewWindowResponse::Deny)
                 .build()?;
