@@ -25,6 +25,22 @@ describe('bringing a box into a scrolled view (DEC-02 floor, DEC-10, DEC-53)', (
     expect([container.scrollLeft, container.scrollTop], 'whole px, away from zero').toEqual([25, 173]);
   });
 
+  it('keeps the start of an oversized ring visible from either direction at a fractional offset', () => {
+    const container = {
+      clientLeft: 1, clientTop: 0, clientWidth: 200, clientHeight: 80, scrollLeft: 0, scrollTop: 0,
+      getBoundingClientRect: () => ({ left: 32, top: 0 }),
+    } as unknown as HTMLElement;
+    const box = { left: 33 + 51.08, top: 10, width: 250, height: 22 };
+    const reveal = () => revealIn(container, { ...box, left: box.left - container.scrollLeft });
+    reveal();
+    expect(container.scrollLeft, 'rounding up would hide 0.92 px of the ring').toBe(51);
+    reveal();
+    expect(container.scrollLeft, 'already at the first visible pixel').toBe(51);
+    container.scrollLeft = 120;
+    reveal();
+    expect(container.scrollLeft, 'back from the far end').toBe(51);
+  });
+
   it('measures the outward reach of the focus ring and grows the box by it (DEC-10)', () => {
     expect(ringExtent({ outlineStyle: 'solid', outlineWidth: '3px', outlineOffset: '0px' }), 'the 3 px ring').toBe(3);
     expect(ringExtent({ outlineStyle: 'solid', outlineWidth: '3px', outlineOffset: '2px' })).toBe(5);

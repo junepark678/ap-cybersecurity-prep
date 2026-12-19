@@ -83,6 +83,18 @@ describe('rendered text', () => {
     for (const node of numbers) expect(textOf(node.props.children)).toBe('');
     expect(textOf(tree)).toBe('xycvw');
   });
+
+  it('reserves the widest row number on the scroll region of numbered tables only', () => {
+    const tree = render([
+      { type: 'table', columns: ['c'], rows: [['a'], ['b']], row_numbers: true, first_row: 99 },
+      { type: 'table', columns: ['c'], rows: [['a']] },
+    ]);
+    const [numbered, plain] = elements(tree).filter(node => node.props.role === 'region');
+    expect(numbered.props.class).toContain('Table__scroll--numbered');
+    expect(numbered.props.style['--blocks-digits']).toBe('3');
+    expect(plain.props.class).not.toContain('Table__scroll--numbered');
+    expect(plain.props.style?.['--blocks-digits']).toBeUndefined();
+  });
 });
 
 describe('untrusted content', () => {

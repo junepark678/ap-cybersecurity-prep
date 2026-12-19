@@ -17,18 +17,21 @@ export function revealShift(start: number, size: number, viewStart: number, view
 type ClientBox = { left: number; top: number; width: number; height: number };
 
 /**
- * A shift rounded away from zero to whole px: WebKit keeps scroll offsets in whole px and drops the fraction, which
- * would leave the last fraction of a px of the box, or of its ring at a fractional zoom, outside the view.
+ * WebKit keeps whole-pixel scroll offsets. Round out to reveal the requested edge. When a box is too large,
+ * that edge is its start even on a forward scroll: rounding up would put part of its ring behind the gutter.
  */
-const whole = (shift: number) => (shift > 0 ? Math.ceil(shift - 0.001) : shift < 0 ? Math.floor(shift + 0.001) : 0);
+function wholeShift(start: number, size: number, viewStart: number, viewSize: number): number {
+  const shift = revealShift(start, size, viewStart, viewStart + viewSize);
+  return shift > 0 && size < viewSize ? Math.ceil(shift - 0.001) : Math.floor(shift + 0.001);
+}
 
 /** Scrolls `container`, and nothing inside or around it, so that `box` (client px) lies inside its visible part. */
 export function revealIn(container: HTMLElement, box: ClientBox, axes: { x: boolean; y: boolean } = { x: true, y: true }): void {
   const view = container.getBoundingClientRect();
   const left = view.left + container.clientLeft;
   const top = view.top + container.clientTop;
-  const x = axes.x ? whole(revealShift(box.left, box.width, left, left + container.clientWidth)) : 0;
-  const y = axes.y ? whole(revealShift(box.top, box.height, top, top + container.clientHeight)) : 0;
+  const x = axes.x ? wholeShift(box.left, box.width, left, container.clientWidth) : 0;
+  const y = axes.y ? wholeShift(box.top, box.height, top, container.clientHeight) : 0;
   if (x) container.scrollLeft += x;
   if (y) container.scrollTop += y;
 }
@@ -68,7 +71,20 @@ export function revealWithRing(element: Element, outer: HTMLElement): void {
       const view = node.getBoundingClientRect();
       const keepCaret = element.matches('[contenteditable="true"]') && rect.height > node.clientHeight &&
         rect.top < view.bottom && rect.bottom > view.top;
-      revealIn(node, inflate(rect, ring), { x, y: y && !keepCaret });
+      const box = inflate(rect, ring);
+      // Logs and numbered tables include the sticky number column and the ring in scroll padding.
+      // Native focus scrolling can ignore it. Keep the right edge unchanged.
+      const leftPadding = Number.parseFloat(style.scrollPaddingLeft) || 0;
+      const extraLeft = x ? Math.max(0, leftPadding - ring) : 0;
+      box.left -= extraLeft;
+      box.width += extraLeft;
+      revealIn(node, box, { x, y: y && !keepCaret });
+      // At native zoom WebKit can move the box half a pixel less than requested.
+      // Correct only an actual shortfall, so oversized marks keep their visible width.
+      if (extraLeft && node.scrollLeft > 0) {
+        const gap = element.getBoundingClientRect().left - view.left - node.clientLeft;
+        if (gap < leftPadding) node.scrollLeft -= Math.ceil(leftPadding - gap);
+      }
     }
     if (node === outer) break;
   }

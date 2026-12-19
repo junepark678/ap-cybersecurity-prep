@@ -116,6 +116,13 @@
 
   /* Tables: a bordered grid with a styled header row; a wide table scrolls inside its own box. */
   .Table__scroll { border: 1px solid var(--colour-rule); }
+  .Table__scroll--numbered {
+    /* Measure ch in the number cells' face and include their right border. */
+    font-family: var(--font-code);
+    font-size: var(--type-table);
+    --table-gutter: calc(var(--blocks-digits) * 1ch + 2 * var(--cell-pad-x) + 1px);
+    scroll-padding-left: calc(var(--table-gutter) + var(--focus-width));
+  }
   .Table__table {
     width: max-content;
     min-width: 100%;
@@ -144,8 +151,8 @@
     left: 0;
     z-index: 1;
     /* As narrow as its digits; a table stretched to its box gives the extra width to the content columns. */
-    width: calc(var(--blocks-digits, 1) * 1ch + 2 * var(--cell-pad-x));
-    min-width: calc(var(--blocks-digits, 1) * 1ch + 2 * var(--cell-pad-x));
+    width: var(--table-gutter);
+    min-width: var(--table-gutter);
     background: var(--colour-page);
     color: var(--colour-gutter);
     font-family: var(--font-code);

@@ -3,6 +3,7 @@ import { EDITOR_FUNCTIONS, EditorToolbar, type EditorFunction, type ToolState } 
 import { Icon } from './Icon';
 import { SymbolPicker } from './SymbolPicker';
 import { classes } from './state';
+import { revealIn } from './reveal';
 import { text, t } from '../text/catalogue';
 import './ResponseEditor.css';
 
@@ -97,7 +98,7 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
   const symbolsButton = useRef<HTMLButtonElement>(null);
   const handle = useRef<EditorHandle | null>(null);
   const [status, setStatus] = useState<ReturnType<EditorHandle['status']> | null>(null);
-  const [picker, setPicker] = useState<{ left: number; top: number } | null>(null);
+  const [picker, setPicker] = useState<HTMLButtonElement | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
   const [active, setActive] = useState<EditorFunction>('bold');
   const ids = { label: `${id}-label`, caption: `${id}-caption`, notice: `${id}-notice`, box: `${id}-box` };
@@ -108,15 +109,31 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     button?.focus();
   };
   const openPicker = () => {
-    const button = symbolsButton.current, base = root.current;
-    if (!button || !base || !handle.current?.status().editable) return;
+    const button = symbolsButton.current;
+    if (!button || !handle.current?.status().editable) return;
     button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    const at = button.getBoundingClientRect(), origin = base.getBoundingClientRect();
-    setPicker({ left: at.left - origin.left, top: at.bottom - origin.top });
+    setPicker(button);
   };
-  const closePicker = (refocus: boolean) => {
+  const closePicker = () => {
     setPicker(null);
-    if (refocus) handle.current?.focus();
+    const editor = handle.current;
+    if (!editor) return;
+    editor.focus();
+    // Opening at the toolbar can take a long response's selection off screen. ProseMirror restores
+    // the selection without scrolling, so reveal it (or its moving end) without editing the range.
+    const pane = editor.dom.closest<HTMLElement>('.SplitPanes__scroll');
+    const selection = window.getSelection();
+    if (!pane || !selection?.rangeCount || !selection.focusNode || !editor.dom.contains(selection.focusNode)) return;
+    const range = selection.getRangeAt(0).cloneRange();
+    const frame = pane.closest<HTMLElement>('.ExamFrame');
+    if (range.getBoundingClientRect().height > Math.min(pane.clientHeight, frame?.clientHeight ?? Infinity)) {
+      range.setStart(selection.focusNode, selection.focusOffset);
+      range.collapse(true);
+    }
+    const rect = range.getBoundingClientRect();
+    if (!rect.height) return;
+    revealIn(pane, rect, { x: false, y: true });
+    if (frame) revealIn(frame, range.getBoundingClientRect());
   };
   const onRequest = useRef<EditorEvents['onRequest']>(() => undefined);
   onRequest.current = request => (request === 'symbols' ? openPicker() : focusToolbar());
@@ -153,7 +170,7 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
     const editor = handle.current;
     if (!editor) return;
     if (fn === 'toolbar') { focusToolbar(); return; }
-    if (fn === 'symbols') { if (picker) closePicker(true); else openPicker(); return; }
+    if (fn === 'symbols') { if (picker) closePicker(); else openPicker(); return; }
     setNotice(previous => previous?.kind === 'clipboard' ? null : previous);
     if (fn === 'cut' || fn === 'copy' || fn === 'paste') {
       const outcome = await editor.clipboard(fn);
@@ -213,9 +230,9 @@ export function ResponseEditor({ id, label, mount, saveStatus = null, platform =
         if (via === 'pointer') handle.current?.focus();
         void perform(fn);
       }} onEscape={() => handle.current?.focus()} />
-    {picker ? <div class="ResponseEditor__picker" style={{ left: `${picker.left}px`, top: `${picker.top}px` }}>
-      <SymbolPicker onDismiss={() => closePicker(true)}
-        onChoose={char => { handle.current?.insertText(char); closePicker(true); }} />
+    {picker ? <div class="ResponseEditor__picker">
+      <SymbolPicker anchor={picker} onDismiss={closePicker}
+        onChoose={char => { handle.current?.insertText(char); closePicker(); }} />
     </div> : null}
     <div ref={host} class="ResponseEditor__box" />
     <p class="ResponseEditor__notice" id={ids.notice} role="status">{noticeText}</p>

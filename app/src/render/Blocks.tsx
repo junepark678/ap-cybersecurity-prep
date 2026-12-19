@@ -84,11 +84,12 @@ function LogBlock({ block, context }: RendererProps<'log'>) {
  */
 function TableBlock({ block, context }: RendererProps<'table'>) {
   const captionId = block.caption ? elementId(context, block, 'caption') : undefined;
-  const gutter = { '--blocks-digits': String(block.digits) } satisfies CSSProperties;
+  const gutter: CSSProperties | undefined = block.numbered ? { '--blocks-digits': String(block.digits) } : undefined;
   return <figure class="Table" {...blockAttributes(block)}>
     <Caption runs={block.caption} id={captionId} />
-    <div class="Table__scroll Blocks__scroll" role="region" tabIndex={0} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockTable}>
-      <table class={`Table__table${block.numbered ? ' Table__table--numbered' : ''}`} style={gutter} aria-labelledby={captionId}>
+    <div class={`Table__scroll Blocks__scroll${block.numbered ? ' Table__scroll--numbered' : ''}`} style={gutter}
+      role="region" tabIndex={0} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockTable}>
+      <table class="Table__table" aria-labelledby={captionId}>
         <thead><tr>
           {block.numbered ? <th class="Table__n" scope={COLUMN_HEADER} aria-label={text.blockRowNumber} /> : null}
           {block.columns.map((runs) => <th class="Table__head" scope={COLUMN_HEADER} key={runs[0].start}><Runs runs={runs} /></th>)}
