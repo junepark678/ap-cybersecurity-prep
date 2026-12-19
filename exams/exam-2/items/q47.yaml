@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-2-q47
+exam: exam-2
+number: 47
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.C
+ek: [3.5.C.3]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Reedmarsh Storage keeps clients'' paper records in a cold storage annex. A small network controls
+    the annex''s temperature and humidity, and it is the company''s most critical service: if it fails,
+    records that cannot be replaced are damaged. The company is choosing a detection approach for this
+    network.'
+- type: paragraph
+  text: Which approach fits a network this critical?
+options:
+  A:
+  - type: paragraph
+    text: Signature-based detection on its own
+  B:
+  - type: paragraph
+    text: Anomaly-based detection on its own
+  C:
+  - type: paragraph
+    text: Signature detection with daily rule updates
+  D:
+  - type: paragraph
+    text: Hybrid signature-and-anomaly detection
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: signature-based detection alone suits high traffic volume; the stem''s deciding fact is
+    criticality.'
+  B: 'Defeated: anomaly-based detection alone suits consistent traffic or novel threats on a limited budget;
+    the stem stresses criticality.'
+  C: Daily updates improve coverage of known patterns without adding anomaly detection.
+  D: 'Supported: the annex network is described as the most critical service, and high criticality points
+    to hybrid detection.'
+misconception_tags: [volume-rule-misapplied, budget-rule-misapplied, updates-as-second-method]
+explanation:
+- type: paragraph
+  text: D is correct. Hybrid detection combines signature-based and anomaly-based methods. It is the likely
+    choice where a network is more sensitive or critical, meaning its data or services matter more. Its
+    drawbacks are higher cost and more alerts, which a critical service justifies.
+- type: paragraph
+  text: Signature-based detection alone is favored by high traffic volume, and anomaly-based detection
+    alone by consistent traffic or by likely novel attacks when hybrid costs too much. Daily rule updates
+    keep signatures current but do not add a second way of spotting unusual activity.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: hybrid-monitoring-for-critical-service
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: e2-reedmarsh-annex-monitoring
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: recognition. Decision: recognize that high criticality points to hybrid detection
+  (3.5.C.3), and nothing more, per the README reservation for Q47.'

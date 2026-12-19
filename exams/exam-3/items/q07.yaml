@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-3-q07
+exam: exam-3
+number: 7
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.C"
+ek: ["3.5.C.1"]
+skill_category: 3
+skill: "3.B"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "At Firline Sports, network traffic surges during finals. The team needs the faster of two methods to keep up at peak volume. It also needs to spot patterns published that morning. Which plan best meets both needs?"
+options:
+  A:
+    - type: paragraph
+      text: "Run anomaly checks using a baseline updated each morning."
+  B:
+    - type: paragraph
+      text: "Run signature checks using the previous evening’s list."
+  C:
+    - type: paragraph
+      text: "Run anomaly checks using a baseline from last season’s finals."
+  D:
+    - type: paragraph
+      text: "Run signature checks after loading the morning’s updates."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "The evening list supports fast checks, but the morning’s newly published patterns arrived after that list was made."
+option_evidence:
+  A: "A fresh baseline does not remove the slower method’s disadvantage at peak volume."
+  B: "The evening list omits the morning’s new indicators."
+  C: "A similar event may supply a useful baseline, but this method still takes more time."
+  D: "Signature matching is faster at high volume and the new list includes that morning’s patterns."
+misconception_tags: ["fresh-baseline-as-signature","stale-indicators","representative-but-slow"]
+explanation:
+  - type: paragraph
+    text: "Signature checks are faster than anomaly checks on a busy link. Loading the morning’s indicators gives the fast method the patterns it needs. Yesterday’s list lacks the new entries. Both anomaly plans use the slower method, even if a prior final provides a useful baseline."
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: peak-traffic-monitor-with-current-signatures
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: league-final-network
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290">
+  <title>Links between three segments and the internet</title>
+  <rect width="720" height="290" fill="#fff"/>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#142f45">
+  <path d="M195 45 H310 V145 H195 M310 95 H571 M195 245 H502 V95" fill="none" stroke="#354859" stroke-width="3"/>
+  <rect x="10" y="21" width="185" height="48" rx="7" fill="#edf4f7" stroke="#30536b" stroke-width="1.8"/>
+  <text x="102.5" y="51">Fitting room</text>
+  <rect x="10" y="121" width="185" height="48" rx="7" fill="#edf4f7" stroke="#30536b" stroke-width="1.8"/>
+  <text x="102.5" y="151">Wardrobe entrance</text>
+  <rect x="10" y="221" width="185" height="48" rx="7" fill="#edf4f7" stroke="#30536b" stroke-width="1.8"/>
+  <text x="102.5" y="251">Accounts</text>
+  <rect x="571" y="71" width="139" height="48" rx="7" fill="#edf4f7" stroke="#30536b" stroke-width="1.8"/>
+  <text x="640.5" y="101">Internet</text>
+  <circle cx="249" cy="45" r="19" fill="#fff" stroke="#1b455e" stroke-width="2.5"/>
+  <text x="249" y="51" font-weight="bold">P</text>
+  <circle cx="249" cy="145" r="19" fill="#fff" stroke="#1b455e" stroke-width="2.5"/>
+  <text x="249" y="151" font-weight="bold">Q</text>
+  <circle cx="405" cy="245" r="19" fill="#fff" stroke="#1b455e" stroke-width="2.5"/>
+  <text x="405" y="251" font-weight="bold">R</text>
+  <circle cx="405" cy="95" r="19" fill="#fff" stroke="#1b455e" stroke-width="2.5"/>
+  <text x="405" y="101" font-weight="bold">S</text>
+  <circle cx="540" cy="95" r="19" fill="#fff" stroke="#1b455e" stroke-width="2.5"/>
+  <text x="540" y="101" font-weight="bold">T</text>
+  <circle cx="310" cy="95" r="6" fill="#142f45"/>
+  <circle cx="502" cy="95" r="6" fill="#142f45"/>
+  </g>
+</svg>

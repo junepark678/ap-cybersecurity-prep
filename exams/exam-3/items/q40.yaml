@@ -1,0 +1,88 @@
+schema_version: 1
+id: exam-3-q40
+exam: exam-3
+number: 40
+set_id: null
+unit: '3'
+topic: '3.5'
+lo: 3.5.A
+ek: [3.5.A.2]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: log
+    rows:
+    - n: 1
+      text: 'May 12 19:40:02 leaf-edge ids[221]: started mode=inline-prevent'
+    - n: 2
+      text: 'May 12 19:40:05 kit-scan ids[118]: started mode=detect-only (receives a copy of court network traffic)'
+    - n: 3
+      text: 'May 12 19:52:31 leaf-edge ids[221]: alert sig=scan-sweep src=203.0.113.118 action=block-source'
+    - n: 4
+      text: 'May 12 19:52:31 leaf-edge ids[221]: dropped 214 packets from src=203.0.113.118'
+    - n: 5
+      text: 'May 12 19:58:10 leaf-edge ids[221]: alert sig=outdated-browser src=10.53.9.40 severity=low action=log'
+    - n: 6
+      text: 'May 12 20:03:44 kit-scan ids[118]: heartbeat ok'
+    - n: 7
+      text: 'May 12 20:05:12 kit-scan ids[118]: alert sig=repeated-sign-in-failures src=203.0.113.121 response=report-only'
+    caption: Sensor log for the Firline Sports indoor playing court network
+stem:
+- type: paragraph
+  text: An analyst concludes that a network intrusion detection system (NIDS) on the court network reported
+    an attack attempt and took no countermeasure against it. Which row supports this conclusion?
+options:
+  A:
+  - type: paragraph
+    text: Row 3
+  B:
+  - type: paragraph
+    text: Row 4
+  C:
+  - type: paragraph
+    text: Row 5
+  D:
+  - type: paragraph
+    text: Row 7
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: 'Defeated: row 3 is an alert from leaf-edge, which row 1 shows running inline in prevent mode, and
+    it blocks the source.'
+  B: 'Defeated: row 4 records packets dropped by leaf-edge, an intervention, not a report alone.'
+  C: 'Defeated: row 5 is an alert without a block, but it comes from leaf-edge, the inline prevention
+    sensor, so it does not show a NIDS.'
+  D: 'Supported: row 7 is an alert from kit-scan, which row 2 shows in detect-only mode on a copy of traffic,
+    with response=report-only.'
+misconception_tags: [no-block-means-nids, drop-is-report, prevention-alert-is-detection-only]
+explanation:
+- type: paragraph
+  text: D is correct. A NIDS analyzes traffic and raises an alert when it concludes that malicious activity
+    is underway; it takes no countermeasure. Row 2 shows kit-scan running in detect-only mode on a copy
+    of the traffic, and row 7 is its alert with an explicit report-only response.
+- type: paragraph
+  text: Rows 3 and 4 show leaf-edge blocking a source and dropping packets, which is intrusion prevention.
+    Row 5 is an alert with no block, but it comes from the same inline prevention sensor, so the missing
+    block alone does not make it a NIDS record.
+difficulty: easy
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: passive-sensor-alert
+  evidence_kind: log-line
+  direction: inverse
+scenario: e3-firline-sensor-modes
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'demand: application. Decision: locate the record of a NIDS alert with explicit reporting-only
+  behavior; sensor modes are given in rows 1-2 because a missing block alone cannot identify a NIDS (3.5.A.2).
+  Row numbers ascend, and the key lands at D by choosing row 7 as the latest listed record.'

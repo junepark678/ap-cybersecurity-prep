@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-1-q45
+exam: exam-1
+number: 45
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.C"
+ek: ["3.5.C.2"]
+skill_category: 3
+skill: "3.B"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Brightquay Textiles · captures with equally steady traffic"
+      columns: ["Capture","Time","Work in progress"]
+      rows:
+        - ["P","07:00–08:00","Dyeing and packing"]
+        - ["Q","09:30–10:30","Dyeing and packing"]
+        - ["R","10:30–11:00","Packing"]
+        - ["S","11:00–12:00","Dyeing and packing"]
+stem:
+  - type: paragraph
+    text: "The dye loft needs an anomaly detector for shifts when both operations run. Investigators confirmed a compromise from 07:50 until repairs began at 09:00. They certified the network clean before 07:50 and from 10:15 onward. Which capture is the best baseline?"
+options:
+  A:
+    - type: paragraph
+      text: "Capture P, using the first hour recorded"
+  B:
+    - type: paragraph
+      text: "Capture S, using the hour before noon"
+  C:
+    - type: paragraph
+      text: "Capture Q, using the hour spanning recovery"
+  D:
+    - type: paragraph
+      text: "Capture R, using the packing interval"
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: "Q includes both jobs, but investigators did not certify the network clean for the first 45 minutes of that capture."
+option_evidence:
+  A: "The final ten minutes overlap the confirmed compromise."
+  B: "Both normal operations run throughout an interval fully inside the certified clean period."
+  C: "The first 45 minutes lack confirmation of clean operation."
+  D: "Only packing ran, so one of the two expected kinds of activity is missing."
+misconception_tags: ["partial-compromise-ignored","recovery-as-clean","incomplete-workload"]
+explanation:
+  - type: paragraph
+    text: "A baseline should represent normal work on a clean network throughout the capture. S includes both jobs after 10:15. P includes ten minutes of compromise. Q begins before the network was certified clean, and R leaves out dyeing."
+difficulty: hard
+est_seconds: 92
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: clean-traffic-baseline
+  evidence_kind: table-row
+  direction: remedy
+scenario: dye-loft-capture
+artifacts: ["table"]
+verification:
+  kind: none
+  hook: none
+bank: exam

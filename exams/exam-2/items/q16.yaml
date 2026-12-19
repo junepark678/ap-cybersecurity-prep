@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q16
+exam: exam-2
+number: 16
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.E"
+ek: ["3.5.E.4"]
+skill_category: 3
+skill: "3.D"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Fish nursery switch · one-minute frame counts and address table update"
+      rows:
+        - {"n":1,"text":"Aug 14 09:01:00 pond-fs frames: port 3 total 6400 distinct sources 2"}
+        - {"n":2,"text":"Aug 14 09:01:00 pond-fs frames: port 6 total 130 distinct sources 2"}
+        - {"n":3,"text":"Aug 14 09:02:00 pond-fs frames: port 3 total 8900 distinct sources 2"}
+        - {"n":4,"text":"Aug 14 09:02:00 pond-fs frames: port 6 total 5400 distinct sources 5100"}
+        - {"n":5,"text":"Aug 14 09:02:01 pond-fs table: port 3 learned 0 new addresses, port 6 learned 5098"}
+stem:
+  - type: paragraph
+    text: "Each port normally serves two devices. Sources are Ethernet media access control (MAC) addresses. Which sequence supports a suspected MAC flooding attack?"
+options:
+  A:
+    - type: paragraph
+      text: "Port 3 carries the most frames and keeps two sources."
+  B:
+    - type: paragraph
+      text: "Port 6 gains thousands of sources and matching table entries."
+  C:
+    - type: paragraph
+      text: "Port 6 starts at two sources and carries fewer frames than port 3."
+  D:
+    - type: paragraph
+      text: "Port 3 carries more frames as the switch gains thousands of entries."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Volume rises on port 3, but its two sources are normal."
+  B: "Port 6 jumps from two sources to 5,100, and the switch learns 5,098 new addresses there."
+  C: "The low first count and relative frame volume omit the rise in source diversity."
+  D: "The final record attributes the new entries to port 6, not to the busy port 3."
+misconception_tags: ["volume-without-diversity","relative-volume-only","wrong-port-correlation"]
+explanation:
+  - type: paragraph
+    text: "Look for many different hardware addresses arriving in a burst on the same port that gains table entries. Port 6 goes from 2 sources to 5,100 and gains 5,098 entries. Its smaller frame total compared with port 3 does not rule out flooding. Port 3 stays at two sources and gains no entries despite its heavy traffic."
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: switch-address-surge
+  evidence_kind: event-sequence
+  direction: forward
+scenario: nursery-switch-burst
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

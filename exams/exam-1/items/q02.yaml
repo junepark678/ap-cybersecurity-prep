@@ -1,0 +1,57 @@
+schema_version: 1
+id: exam-1-q02
+exam: exam-1
+number: 2
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.D"
+ek: ["3.5.D.3"]
+skill_category: 3
+skill: "3.C"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "At Barrowmere Archives, an anomaly detector repeatedly flags routine transfers. After weeks of investigating false alarms, the same team receives a warning about an actual intrusion. What risk does alert fatigue pose?"
+options:
+  A:
+    - type: paragraph
+      text: "Analysts may spend longer checking each familiar warning."
+  B:
+    - type: paragraph
+      text: "Analysts may mistake a routine transfer for a new intrusion."
+  C:
+    - type: paragraph
+      text: "Analysts may lower the score needed to issue a warning."
+  D:
+    - type: paragraph
+      text: "Analysts may dismiss the real warning without checking it."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "More time on familiar warnings suggests extra scrutiny despite fatigue."
+  B: "This describes treating routine work as hostile, while the new event is a genuine intrusion."
+  C: "The history concerns how staff handle warnings, with no change to detector settings."
+  D: "Repeated unproductive investigations can lead staff to discount the genuine warning."
+misconception_tags: ["fatigue-as-vigilance","false-positive-reversal","human-response-as-tuning"]
+explanation:
+  - type: paragraph
+    text: "Repeated false alarms can teach people to expect another harmless event. They may dismiss the genuine warning before checking it. Spending longer on familiar warnings would mean greater scrutiny. Mistaking routine work for an intrusion reverses the error here, and changing the alert setting is a separate decision."
+difficulty: medium
+est_seconds: 48
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: investigation-fatigue
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: archive-alert-queue
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
