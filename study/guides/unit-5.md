@@ -1085,12 +1085,13 @@ alone cannot establish who was holding the tablet. An approved overnight
 project might explain part of the activity. Check the work schedule and
 transfer records before deciding what happened.
 
-If a decoy alert arrives at 02:14, a responder might have time to hold the
-export. Automated log analysis could also flag the unusual combination in
-row 2 within seconds. Staff reading the log over breakfast can reconstruct
-the sequence, but they have lost the opportunity to stop that particular
-move. Both methods can miss events that were never logged or whose
-records are incomplete. Reviewers can also overlook a recorded clue.
+A real-time alert can prompt staff to check the account as soon as the
+decoy opens. Automated log analysis could also flag the unusual combination
+in row 2 within seconds. During a scheduled review the next morning, an
+analyst can trace the account's activity before and after the alert and
+compare it with approved work. Both methods can miss events that were
+never logged or whose records are incomplete. Reviewers can also overlook
+a recorded clue.
 
 ### Choose monitoring for the harm you care about [coverage: LO-5.6.B, EK-5.6.B.1, EK-5.6.B.2, EK-5.6.B.3, LO-5.6.C, EK-5.6.C.2, EK-5.6.C.3]
 
@@ -1255,8 +1256,9 @@ clue, possible mechanism, observed result and next evidence needed.
 
 1. The release files have unchanged hashes after row 2 of the overnight
    log. What evidence of disclosure remains, and why did the hashes miss it?
-2. A decoy alerts at 02:14. An analyst reads the same event at 08:30.
-   What opportunity differs between those two moments?
+2. The morning reviewer finds approval for Mira to catalog new recordings
+   overnight at `desk-01` in the library. Which clue in row 2 does that
+   explain? Give two reasons to keep investigating.
 3. A colleague says the new shelf digest proves someone maliciously moved
    a collection. Which two conclusions go beyond the evidence?
 4. Compare application rows A and E. Which gives stronger grounds to
@@ -1269,8 +1271,9 @@ clue, possible mechanism, observed result and next evidence needed.
 1. The audit log records an off-site copy using an unusual device and time.
    Copying can leave every source byte intact. Investigate the destination
    and whether the copy was authorized.
-2. The early alert gives a responder a chance to intervene before the
-   02:16 move. Later analysis can reconstruct it and guide follow-up.
+2. The shift explains the hour. The copy came from an off-site tablet
+   even though the assignment specified a library workstation. Copying
+   old release forms also falls outside the approved cataloging task.
 3. The digest shows changed file bytes. It establishes neither malicious
    intent nor physical movement of books. Check the edit approval and shelf.
 4. A combines a quote and query vocabulary where only digits belong.
