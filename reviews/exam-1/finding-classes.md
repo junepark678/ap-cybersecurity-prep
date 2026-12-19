@@ -22,3 +22,10 @@ records the evidence. The [ledger](ledger.yaml) tracks resolution separately.
 | astra-r2-01 (withdrawn) | 51 | When the estimate depends on a condition, check that the current condition identifies which observations to count. |
 | astra-r2-02 | 37 | Keep comparisons relative in the option notes when the evidence only ranks alternatives. |
 | astra-r2-03 | 44 | Check claims of exclusive function against the stated facts. Distinguish a missing fact from evidence that it is false. |
+
+## [Opus round 1](opus-r1.md)
+
+| Finding | Pilot question | Check on each subsequent form |
+| --- | --- | --- |
+| opus-r1-01 | 51 | When the estimate depends on a condition, check that the current condition identifies which observations to count. |
+| opus-r1-02 | 48 | Check whether an adjective in the prompt rules out distractors without reading the exhibit. |
