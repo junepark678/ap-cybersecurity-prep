@@ -156,7 +156,7 @@ _BREACH_REPORT = re.compile(
     r"within ([a-z]+|[1-9][0-9]*) (seconds?) of the ([0-9]{2}:[0-9]{2}:[0-9]{2}) motion "
     r"alert\. each badge approval admits one person\. ([a-z]+|[1-9][0-9]*) (seconds?) "
     r"(before|after) the alert, a fake courier tricked a worker into holding the door\. "
-    r"at each other opening, a second person followed the badge holder in unnoticed\. "
+    r"every other extra entrant followed a badge holder in unnoticed\. "
     r"which finding supports the report and identifies the attack\?"
 )
 _SECONDS = dict(zip("one two three four five six seven eight nine ten".split(), range(1, 11)))
@@ -221,6 +221,8 @@ def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
             raise lg.LogError(f"row {row.number}: expected a distinct camera and three counts")
         camera, location, entries, approvals = clip.groups()
         cameras.add(camera)
+        if row.time == assisted_at and int(entries) <= int(approvals):
+            raise lg.LogError("the assisted opening must have an extra entrant")
         if location != zone or abs(row.time - alert) > window or int(entries) != 2:
             continue
         # An exit changes occupancy but cannot authorize someone else's entry.

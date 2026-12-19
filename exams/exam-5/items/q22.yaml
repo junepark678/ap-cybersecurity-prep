@@ -16,7 +16,7 @@ stem:
     text: >-
       Analysts have time to review just a sample of millions of daily network events.
       They suspect that sampling hid signs of data theft involving many small
-      uploads to one site. Which finding from an AI monitoring tool supports
+      uploads to one site. Which finding from automated monitoring supports
       their suspicion?
 options:
   A:

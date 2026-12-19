@@ -235,3 +235,19 @@ def test_unrecognized_premises_and_malformed_distractors_fail_closed(number, fie
     else:
         edit(block, old, new, field)
     fails(item, "could not evaluate")
+
+
+def test_worker_account_requires_an_extra_entrant_even_outside_reported_zone():
+    item = record(8)
+    edit(exhibit(item)["rows"][1], "approvals=1", "approvals=2")
+    fails(item, "extra entrant")
+
+
+def test_camera_report_cannot_imply_a_breach_at_a_fully_approved_opening():
+    item = record(8)
+    edit(
+        item["stem"][0],
+        "Every other extra entrant followed a badge",
+        "At each other opening, a second person followed the badge",
+    )
+    fails(item, "expected one direction")
