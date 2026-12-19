@@ -16,7 +16,8 @@ stimulus:
   ref: exam-3-s03
 stem:
 - type: paragraph
-  text: Which pair of entry methods matches the badge holders’ accounts?
+  text: Distinguish the entry methods by whether the badge holder knowingly helped the
+    visitor or was unaware of the visitor. Which pair matches the two interviews?
 options:
   A:
   - type: paragraph
@@ -35,7 +36,7 @@ option_order: free
 judgment: false
 option_evidence:
   A: The front badge holder knowingly helped the visitor.
-  B: The front visitor obtained help while the side visitor slipped in unnoticed.
+  B: Row 11 shows deliberate help after a false claim. Row 12 shows an unnoticed follower.
   C: This swaps the two accounts of awareness.
   D: The side badge holder did not know about the second entrant.
 misconception_tags:
@@ -44,9 +45,10 @@ misconception_tags:
 - ignores-unnoticed-entry
 explanation:
 - type: paragraph
-  text: The front badge holder was deceived into helping, which makes the entry piggybacking. The
-    side visitor followed unnoticed, which makes it tailgating. The badge counts look alike, but the
-    two accounts of awareness differ.
+  text: In row 11 the front badge holder believed the delivery story and deliberately held
+    the door for the visitor. That is piggybacking. In row 12 the side badge holder did
+    not notice the visitor following. That is tailgating. The badge counts alone cannot
+    tell you who knew about the second person.
 difficulty: easy
 est_seconds: 43
 calibration_anchor: none

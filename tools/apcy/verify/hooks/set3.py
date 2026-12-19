@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from itertools import pairwise
 
 from apcy.verify.helpers import logs, permissions
-from apcy.verify.items import ParsedItem, inline_text
+from apcy.verify.items import Option, ParsedItem, inline_text
 from apcy.verify.registry import hook
 
 _ORG = r"[A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)*"
@@ -31,7 +31,7 @@ def _question(item: ParsedItem, pattern: str, *blocks: str) -> re.Match[str]:
     return _read(pattern, item.stem_text, "the complete question and its conditions")
 
 
-def _choices(item: ParsedItem, pattern: str, expected: str) -> Iterator[re.Match[str]]:
+def _options(item: ParsedItem) -> Iterator[Option]:
     if len(item.options) != 4:
         raise ValueError("expected four choices")
     seen = set()
@@ -41,7 +41,22 @@ def _choices(item: ParsedItem, pattern: str, expected: str) -> Iterator[re.Match
         if option.text in seen:
             raise ValueError(f"option {option.label}: duplicate choice")
         seen.add(option.text)
+        yield option
+
+
+def _choices(item: ParsedItem, pattern: str, expected: str) -> Iterator[re.Match[str]]:
+    for option in _options(item):
         yield _read(pattern, option.text, f"option {option.label} to give {expected}")
+
+
+def _pairings(item: ParsedItem, claims: dict[str, bool]) -> list[bool]:
+    """Require all four combinations so neither fact alone selects the answer."""
+    flags = []
+    for option in _options(item):
+        if option.text not in claims:
+            raise ValueError(f"option {option.label}: unsupported pairing {option.text!r}")
+        flags.append(claims[option.text])
+    return flags
 
 
 @dataclass(frozen=True)
@@ -200,7 +215,9 @@ _INTERVIEW = (
 )
 
 
-def _routes(item: ParsedItem, coats: set[str]) -> dict[str, list[str]]:
+def _routes(
+    item: ParsedItem, coats: set[str]
+) -> tuple[dict[str, list[str]], dict[tuple[str, str], str]]:
     (block,) = item.logs()
     if block.caption or [n for n, _ in block.rows] != list(range(1, len(block.rows) + 1)):
         raise ValueError("expected consecutively numbered door, camera and interview rows")
@@ -212,6 +229,7 @@ def _routes(item: ParsedItem, coats: set[str]) -> dict[str, list[str]]:
 
     doors, entries, interviews = set(), set(), set()
     paths = {coat: [] for coat in coats}
+    sightings = {}
     for row in rows:
         process, message = row.fields["process"], row.fields["message"]
         _read(r"[a-z][a-z0-9-]*", row.fields["host"], "a simple host name")
@@ -232,6 +250,7 @@ def _routes(item: ParsedItem, coats: set[str]) -> dict[str, list[str]]:
                 path.append(entry)
             elif room and len(path) in (1, 2) and room not in path:
                 path.append(room)
+                sightings[room, row.clock.isoformat()] = coat
             elif exit_door and len(path) == 3 and exit_door in doors:
                 path.append(exit_door)
             else:
@@ -245,17 +264,23 @@ def _routes(item: ParsedItem, coats: set[str]) -> dict[str, list[str]]:
             raise ValueError(f"unexpected process {process}")
     if doors != interviews or any(len(path) != 4 for path in paths.values()):
         raise ValueError("expected an entry, two room sightings and an exit for both visitors")
-    return paths
+    return paths, sightings
 
 
 @hook("logs.visitor-route")
 def visitor_route(item: ParsedItem) -> list[bool]:
-    target = _question(
+    clock = r"[0-9]{2}:[0-9]{2}:[0-9]{2}"
+    question = _question(
         item,
-        r"Which route follows the visitor in the ([a-z]+) coat from entry to exit\?",
+        r"Which route follows the visitor in the (?P<coat>[a-z]+) coat from entry to exit\?"
+        rf"|At (?P<search>{clock}) the (?P<room>{_ROOM}) camera shows a visitor searching "
+        rf"the trash for customer records\. At (?P<watch>{clock}) it shows a visitor watching "
+        r"a clerk type a password\. Which attack and route match the visitor in the "
+        r"(?P<target>[a-z]+) coat\?",
         "paragraph",
         "log",
-    )[1]
+    )
+    target = question["coat"] or question["target"]
     descriptions = _read(
         rf"{_ORG} matched its door records with camera footage\. Two visitors entered without "
         r"permission\. One wore a ([a-z]+) coat and the other a ([a-z]+) coat\. Neither changed "
@@ -266,11 +291,25 @@ def visitor_route(item: ParsedItem) -> list[bool]:
     coats = set(descriptions.groups())
     if len(coats) != 2 or target not in coats:
         raise ValueError("name one of two distinguishable coats")
-    paths = _routes(item, coats)
+    paths, sightings = _routes(item, coats)
     doors = {path[0] for path in paths.values()}
     rooms = {room for path in paths.values() for room in path[1:3]}
     if len(rooms) != 2:
         raise ValueError("the cameras must cover the same two rooms")
+    if question["room"]:
+        attacks = {
+            "Dumpster diving": sightings.get((question["room"], question["search"])),
+            "Shoulder surfing": sightings.get((question["room"], question["watch"])),
+        }
+        if set(attacks.values()) != coats:
+            raise ValueError("match each observation to a different visitor in the named room")
+        claims = {}
+        for coat, (entry, first, second, end) in paths.items():
+            route = f"{entry} door, {first}, {second}, {end} exit"
+            for attack, observed in attacks.items():
+                claims[f"{attack} ({route})"] = observed == target == coat
+        return _pairings(item, claims)
+
     pattern = rf"([A-Z][a-z]+) door, ({_ROOM}), ({_ROOM}), ([a-z]+) exit"
     flags = []
     for route in _choices(item, pattern, "entry door, two rooms and exit"):
@@ -293,9 +332,13 @@ def _excerpt(item: ParsedItem, title: str, pattern: str) -> re.Match[str]:
 
 @hook("policy.disclosed-code")
 def disclosed_code(item: ParsedItem) -> list[bool]:
-    _question(
+    question = _question(
         item,
-        r"In the rehearsal account incident, what did sharing the code enable the outsider to do\?",
+        r"In the rehearsal account incident, (?:what did sharing the code enable the outsider "
+        r"to do\?|each service requires the password and its own code\. The (?P<public>[a-z]+) "
+        r"lists public concert dates and the (?P<private>[a-z]+) lists students’ private phone "
+        r"numbers\. After the disclosure, which service faces a higher chance of unauthorized "
+        r"sign-in, and where would reading these records cause greater harm to privacy\?)",
         "excerpt",
         "excerpt",
         "excerpt",
@@ -310,6 +353,18 @@ def disclosed_code(item: ParsedItem) -> list[bool]:
     services = {name.split()[-1]: name for name in (first, second)}
     if len(services) != 2 or shared not in services:
         raise ValueError("the shared code must identify one service")
+    if question["private"]:
+        if {question["public"], question["private"]} != services.keys():
+            raise ValueError("assign the public and private records to the two named services")
+        claims = {
+            f"{likely.capitalize()} for likelihood, {impact} for impact": (
+                likely == shared and impact == question["private"]
+            )
+            for likely in services
+            for impact in services
+        }
+        return _pairings(item, claims)
+
     pattern = (
         r"Complete the sign-in to the ([a-z]+ [a-z]+) as the teacher"
         r"|Reset the teacher's password for the ([a-z]+ [a-z]+)"
