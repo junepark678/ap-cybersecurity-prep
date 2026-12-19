@@ -85,7 +85,14 @@ function isTextFile(name, bytes) {
 
 const [arg] = process.argv.slice(2);
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
-if (process.argv.length > 3) {
+if (/^--(?:release|pdf)(?:=|$)/.test(arg)) {
+  try {
+    const { scanRelease } = await import('./check-no-python-release.mjs');
+    console.log('check-no-python: ' + scanRelease(process.argv.slice(2)));
+  } catch (error) {
+    fail(error.message);
+  }
+} else if (process.argv.length > 3) {
   fail('usage: node scripts/check-no-python.mjs [dist-directory]');
 } else {
   try {
