@@ -31,10 +31,10 @@ key: A
 option_order: free
 judgment: false
 option_evidence:
-  A: "A date triggers deletion in the first case, and the second controls the operating system while concealing itself."
+  A: "A date triggers the first. The second hides itself while controlling the system."
   B: "This reverses the trigger and the concealed control."
   C: "The first program waits for a date, with no evidence of self-propagation."
-  D: "The second program hides itself and takes control, with no report of tracking or reporting user activity."
+  D: "The second hides itself and takes control. Nothing reports user activity."
 misconception_tags:
   - reverses-trigger-and-concealment
   - damage-as-spread

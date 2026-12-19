@@ -52,10 +52,10 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The failure predates the confirmed copy by six minutes, and guesses against a copy never reach this log."
-  B: "Guesses made against stolen hashes happen away from the service and leave no sign-in record."
-  C: "The guessing stays invisible, but a password recovered from the copy is used by signing in, which this log records. The 09:18 success follows the 09:10 copy."
-  D: "An ordinary success does not show how the password was obtained, so recovery from the copy stays unconfirmed."
+  A: "The failure came six minutes before the copy."
+  B: "Guesses against stolen hashes leave no sign-in record."
+  C: "A recovered password is used by signing in, and this success follows the copy."
+  D: "A success does not show how the password was obtained."
 misconception_tags:
   - pre-exposure-attribution
   - offline-guesses-logged
@@ -63,11 +63,10 @@ misconception_tags:
 explanation:
   - type: paragraph
     text: >-
-      The AI is right that guesses made against the copied hashes never appear in the sign-in
-      log. It goes too far in concluding that the log cannot matter. Anyone who recovers a
-      password from the copy must still sign in to use it, and the log records sign-ins. The
-      09:18 success comes after the 09:10 copy, so it could be such a use, though nothing in
-      the row proves it. The 09:04 failure came before the copy.
+      Guesses against the copied hashes never reach the sign-in log, but a password recovered
+      from the copy must still be used by signing in. The 09:18 success follows the 09:10 copy,
+      so it could be such a use, though nothing in the row proves it. The 09:04 failure came
+      before the copy.
 difficulty: hard
 est_seconds: 96
 calibration_anchor: none
