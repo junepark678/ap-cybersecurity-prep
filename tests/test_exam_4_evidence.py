@@ -238,6 +238,11 @@ def firewall(exam):
     }
     near = [number for number, fields in misses.items() if len(fields) == 1]
     assert near == ["2"] and misses["2"] == ["port"], "intended rule"
+    # The service row, not the blocked packets, says which flow rule 2 was meant for.
+    named = dict(enumerate(services["rows"], services["first_row"]))
+    intent = [n for n, row in named.items() if row[0].startswith("Survey upload")]
+    assert intent == [7] and tuple(named[7][1:]) == upload[1:], "upload evidence"
+    assert cited(exam, "Ei", "S6") == [int(near[0]), int(rules[-1][0]), *intent], "upload evidence"
     assert "rule 2" in model(exam, "Ei") and "port field" in model(exam, "Ei")
     packets, times = {}, {}
     for n, time, message in events(exam, "S5", "15"):
@@ -331,6 +336,7 @@ def test_exam_4_evidence(exam):
         (firewall, "S6", "table", 2, "10.54.20.15", "ALL", "authorized services"),
         (firewall, "S6", "table", 2, "203.0.113.146", "203.0.113.147", "intended rule"),
         (firewall, "S6", "table", 7, "443", "4443", "upload service"),
+        (firewall, "S6", "table", 7, "Survey upload", "Report upload", "upload evidence"),
         (firewall, "Eii", "model_response", 1, "with 443", "with 4443", "repair"),
         (firewall, "Eii", "earn_examples", 2, "Delete rule 2", "Keep rule 2", "stale permission"),
         (firewall, "Eiii", "prompt", 1, "row 6", "row 8", "unrelated packet"),
