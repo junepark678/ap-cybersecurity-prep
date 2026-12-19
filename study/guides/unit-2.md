@@ -429,7 +429,7 @@ Mira has $350 to put the plan into practice this month. The library already has 
 
 The cheapest purchase would crowd out one of the first two. The reasoning depends on the consequences and the quoted coverage. If the generator did not serve the desk, the same UPS would buy only eight minutes and the decision would need another look.
 
-### Check yourself [coverage: LO-2.3.A, EK-2.3.A.1, EK-2.3.A.2, LO-2.3.B, EK-2.3.B.4, EK-2.3.B.5, EK-2.3.B.6, EK-2.3.B.7, EK-2.3.B.8]
+### Check yourself [coverage: LO-2.3.A, EK-2.3.A.1, EK-2.3.A.2, LO-2.3.B, EK-2.3.B.4, EK-2.3.B.6, EK-2.3.B.7, EK-2.3.B.8]
 
 1. A relief worker asks to use Mira's badge while waiting for a replacement. What should Mira do?
 2. A worker locks the screen at lunch but leaves a completed change form facing up. Which rule still needs attention?
