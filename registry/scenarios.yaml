@@ -14,7 +14,7 @@ namespaces:
   exam-2:
     organizations: [Dewbasket Orchards, Spiralfin Hatchery, Russetwheel Repair, Cinderbay Kilns, Reedmarsh Storage, Oatspire Radio]
     sectors: [fruit growing, aquaculture, cycle maintenance, ceramics, records storage, community broadcasting]
-    settings: [orchard irrigation shed, fish nursery, shared cycle workshop, glaze studio, cold storage annex, local broadcast booth, barrel store, ridge pump house]
+    settings: [orchard irrigation shed, fish nursery, shared cycle workshop, glaze studio, cold storage annex, local broadcast booth, barrel store, ridge pump house, packing barn, hilltop well house, grading hut]
     people: [Owen Tern, Nia Leto, Rina Weiss, Arturo Beck, Maris Ivo, Kai Oren, Jules Benet, Ina Corso]
     usernames: [otern, nleto, rweiss, abeck, mivo, koren, jbenet, icorso, dewops, pumptech, pondshift, kilnlead]
     hostnames: [dew-hub, grove-ap, rainpost, pond-fs, kiln-log, pedal-04, shed-edge, harvest-ws, tank-probe, oat-cast, repair-tab, reed-store]
