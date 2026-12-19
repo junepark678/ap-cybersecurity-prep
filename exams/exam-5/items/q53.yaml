@@ -14,42 +14,43 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      A craft instructor uses fictional student details when asking a chatbot to draft
-      a class reminder. How does this precaution protect the students’ privacy?
+      A craft instructor plans to use a chatbot to format a class contact sheet.
+      Which practice protects students’ phone numbers from appearing in later
+      replies to other users, and why?
 options:
   A:
     - type: paragraph
-      text: "It prevents other users from submitting a similar request to the chatbot."
+      text: "Use initials so the chatbot receives phone numbers without students’ full names."
   B:
     - type: paragraph
-      text: "It leaves real student information out of potential training data."
+      text: "Fill in numbers offline after formatting so the chatbot receives blank phone fields."
   C:
     - type: paragraph
-      text: "It removes earlier copies of student information from the chatbot."
+      text: "Delete the chat after formatting so the numbers disappear from the instructor’s chat history."
   D:
     - type: paragraph
-      text: "It restricts access to the instructor’s past conversations."
+      text: "Format entries separately so the chatbot receives one phone number per conversation."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Changing the details in one request does not limit what other users can ask."
-  B: "Fictional examples leave real information out of a prompt that could become training material."
-  C: "Replacing details in this prompt cannot erase information previously supplied."
-  D: "The instructor changes the content of a new request without changing access to earlier chats."
+  A: "Initials obscure names but leave the phone numbers in the submitted sheet."
+  B: "Adding numbers offline after formatting keeps them out of any training based on this request."
+  C: "Removing the chat from the instructor’s history gives no assurance about training on the submitted numbers."
+  D: "Each separate conversation still supplies a real phone number that the chatbot could learn."
 misconception_tags:
-  - fictional-data-restricts-other-users
-  - new-prompt-erases-old-input
-  - substitution-controls-chat-access
+  - name-masking-as-number-protection
+  - history-deletion-as-training-exclusion
+  - separate-chats-as-disclosure-prevention
 explanation:
   - type: paragraph
     text: >-
-      Some chatbots train on user prompts. Private details supplied in a prompt could
-      later surface in a response to someone else. Fictional examples keep the
-      students’ real information out of that training material. They do not limit
-      other users’ questions, erase earlier submissions or change who can see previous
-      conversations.
+      Some chatbots learn from what users submit. A phone number learned this
+      way could surface in a later reply. Filling in the numbers offline after
+      formatting keeps them out of the training material. Using initials or
+      sending one entry at a time still exposes each number. Clearing the chat
+      history does not establish that the service excluded the numbers from training.
 difficulty: easy
 est_seconds: 45
 calibration_anchor: none
