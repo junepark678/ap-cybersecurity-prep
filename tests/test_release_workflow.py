@@ -32,6 +32,9 @@ def test_read_only_dispatch_and_evidence():
     assert all(re.search(r"@[a-f0-9]{40}$", step["uses"]) for step in actions)
     assert actions[0]["with"]["persist-credentials"] is False
     assert actions[1]["with"]["node-version-file"] == "app/.node-version"
+    assert STEPS["scanner"]["run"] == "node --test app/scripts/release-no-python.test.mjs"
+    assert "if" not in STEPS["scanner"]
+    assert JOB["steps"].index(STEPS["scanner"]) < JOB["steps"].index(STEPS["check"])
     assert STEPS["desktop"]["if"] == "inputs.mode == 'final'"
     assert STEPS["desktop"]["env"]["APCY_SWEEP_CANDIDATES"] == "${{ vars.APCY_SWEEP_CANDIDATES }}"
     assert "vars.APCY_SWEEP_CANDIDATES" in STEPS["check"]["env"]["APCY_SWEEP_CANDIDATES"]

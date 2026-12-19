@@ -12,16 +12,21 @@ uses the [pinned print environment](pdf.md) to render and check the seven
 A4 PDFs for `fx-full` and all 136 study booklets. Each target gets a fresh
 output mount. The resulting directories are `$PROOFS/fx-full/pdf` and
 `$PROOFS/study/pdf`. Fixture mode needs no tracker variable or installers.
+It repeats the seven fixture PDFs and their exam hash in each of five slots.
+The manifest records `final: false` and lists 172 PDFs including the combined
+answer key. The ZIP has 173 members including `MANIFEST.json` itself.
 
 To reproduce the rehearsal, start in a clean disposable checkout on Linux
 with Docker, uv 0.11.29, Python 3.12, the Node version in `app/.node-version`,
-`qpdf`, `poppler-utils` and `libarchive-tools`. Use Bash from the repository root.
+`qpdf` 11 or newer, `poppler-utils` and `prlimit` from `util-linux`. Use Bash
+from the repository root.
 
 ```bash
 set -euo pipefail
 export UV_LOCKED=1
 uv sync --locked
 uv run apcy guard
+node --test app/scripts/release-no-python.test.mjs
 mkdir -p "$HOME/.cache"
 work=$(mktemp -d "$HOME/.cache/apcy-release.XXXXXXXX")
 export PROOFS="$work/proofs"
@@ -34,7 +39,10 @@ git status --porcelain
 
 Keep `build/release/`, `build/release.zip` and the original proofs together
 for repeat checks. The checker compares the archive with the staged files
-and reports the counts it verified. Git status should be empty. The clean-room
+and reports the counts it verified. With `--proofs`, it also compares the
+exam and study PDFs byte for byte with the qualified originals. Both commands
+run the Node scanner on the ZIP, including each PDF's actions, decoded streams
+and nested attachments. Git status should be empty. The clean-room
 guard also inspects ignored files, including generated PDFs. Run it before
 building and keep the proof tree outside the checkout. Remove the generated
 release directory from the disposable checkout before running the guard again.
@@ -58,8 +66,13 @@ release directory from the disposable checkout before running the guard again.
 | Desktop artifact | Installer formats |
 | --- | --- |
 | `desktop-<sha>-Linux-x86_64` | deb and AppImage |
-| `desktop-<sha>-macOS-universal` | dmg |
+| `desktop-<sha>-macOS-universal` | dmg and the verified `Practice Exam.app.zip` |
 | `desktop-<sha>-Windows-x86_64` | NSIS |
+
+The desktop directories must include the original checksums, notices, native
+inventories, scan reports and launch evidence. Each embedded catalogue must
+match the five approved exam hashes. The release check verifies the supplied
+files against those reports. Native extraction and installation run in Desktop.
 
 The workflow renders `exam-1` through `exam-5` and the study collection,
 then runs both commands with the tracker variable in their environment.

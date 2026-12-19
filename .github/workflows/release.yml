@@ -40,9 +40,12 @@ jobs:
       - name: Install the locked compiler and archive inspection tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qpdf poppler-utils libarchive-tools
+          sudo apt-get install -y --no-install-recommends qpdf poppler-utils util-linux
           uv sync --locked
           uv run apcy guard
+      - name: Test the release scanner on clean and rejected PDFs and archives
+        id: scanner
+        run: node --test app/scripts/release-no-python.test.mjs
       - name: Require tracker candidates and fetch verified Desktop artifacts
         id: desktop
         if: inputs.mode == 'final'
@@ -143,7 +146,7 @@ jobs:
       - name: Record the result even if an earlier step failed
         if: always()
         run: |
-          echo "$GITHUB_SHA desktop=${{ steps.desktop.outcome }} render=${{ steps.render.outcome }} check=${{ steps.check.outcome }}" >> "$RUNNER_TEMP/release-check.log"
+          echo "$GITHUB_SHA scanner=${{ steps.scanner.outcome }} desktop=${{ steps.desktop.outcome }} render=${{ steps.render.outcome }} check=${{ steps.check.outcome }}" >> "$RUNNER_TEMP/release-check.log"
       - name: Upload check log and print evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
