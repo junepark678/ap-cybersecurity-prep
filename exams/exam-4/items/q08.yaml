@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q08
+exam: exam-4
+number: 8
+set_id: null
+unit: "1"
+topic: "1.2"
+lo: 1.2.B
+ek: [1.2.B.2]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      In a training exercise, the first few password guesses for one account contain
+      unusual nicknames for three pets belonging to the user. Which research source
+      explains why those terms appear together so early?
+options:
+  A:
+    - type: paragraph
+      text: "A collection of passwords chosen frequently across unrelated accounts"
+  B:
+    - type: paragraph
+      text: "A list of words taken from workplace product descriptions"
+  C:
+    - type: paragraph
+      text: "A list of standard passwords supplied with workplace devices"
+  D:
+    - type: paragraph
+      text: "A collection of personal details drawn from social media posts"
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Frequently used passwords do not account for the unusual nicknames of three pets belonging to one person."
+  B: "Product descriptions lack the connection to the owner’s pets that the early guesses share."
+  C: "Device defaults do not explain the personal terms in the opening guesses."
+  D: "The holder’s posts could link the distinctive pet names to that person, explaining their early appearance."
+misconception_tags:
+  - population-frequency-explains-personal-cluster
+  - workplace-research-explains-personal-cluster
+  - default-passwords-explain-nicknames
+explanation:
+  - type: paragraph
+    text: >-
+      The unusual nicknames share a connection to this particular person. Someone who
+      read the owner’s posts could collect those details and give them priority when
+      guessing. Common passwords, product descriptions and device defaults provide no
+      similar reason for those specific nicknames to appear together early.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: dictionary-guess-source
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: pet-nickname-findings
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

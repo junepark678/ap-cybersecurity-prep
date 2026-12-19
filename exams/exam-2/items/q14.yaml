@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-2-q14
+exam: exam-2
+number: 14
+set_id: null
+unit: "1"
+topic: "1.1"
+lo: 1.1.A
+ek: [1.1.A.1]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: message
+      headers:
+        - {name: From, value: "Workshop coordinator"}
+        - {name: To, value: "Repair technician"}
+        - {name: Subject, value: "Weekend contact sheet"}
+      body:
+        - type: paragraph
+          text: >-
+            I have your work number on the new sheet, but I left two spaces blank.
+            Could you reply with the number you use at home and the address where
+            you want a spare set of tools delivered? I’ll fill those in for you.
+stem:
+  - type: paragraph
+    text: >-
+      An impostor sent this message to a technician at Russetwheel Repair. What action
+      does the impostor want the technician to take?
+options:
+  A:
+    - type: paragraph
+      text: "Give the sender private contact information"
+  B:
+    - type: paragraph
+      text: "Open an attached copy of a contact list"
+  C:
+    - type: paragraph
+      text: "Follow a link to a false delivery form"
+  D:
+    - type: paragraph
+      text: "Send a set of tools to an unfamiliar address"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The sender asks the technician to supply a home phone number and delivery address directly."
+  B: "The sender offers to fill in the sheet and gives no attachment to open."
+  C: "The request calls for a reply and contains no link to a form."
+  D: "The technician would receive the tools. The sender asks for a delivery address."
+misconception_tags:
+  - mentioned-sheet-implies-attachment
+  - address-request-implies-web-form
+  - reverse-delivery-direction
+explanation:
+  - type: paragraph
+    text: >-
+      The request for a home number and an address is elicitation. The impostor wants
+      the technician to reveal private information directly. The sender mentions a
+      contact sheet without attaching it and provides no link. The tools are supposed
+      to go to the technician, who is asked to send details.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: information-elicitation
+  evidence_kind: message-body
+  direction: forward
+scenario: workshop-contact-update
+artifacts: [message]
+verification: {kind: none, hook: none}
+bank: exam

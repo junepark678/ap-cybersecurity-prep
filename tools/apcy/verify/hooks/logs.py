@@ -14,10 +14,10 @@ words such as `three` are findings, not silent misses.
 from __future__ import annotations
 
 import re
-from datetime import time, timedelta, timezone, tzinfo
+from datetime import date, time, timedelta, timezone, tzinfo
 
 from apcy.verify.helpers import logs as lg
-from apcy.verify.items import ParsedItem
+from apcy.verify.items import LogBlock, ParsedItem
 from apcy.verify.registry import hook
 
 _CLOCK = r"(\d{2}:\d{2}:\d{2})"
@@ -292,4 +292,186 @@ def row_containing(item: ParsedItem) -> list[bool]:
         text = re.sub(r"(?i)^row\s+", "", option.text.strip()).removesuffix(".")
         number = _whole_number(option.label, text)
         flags.append(number is not None and number in found)
+    return flags
+
+
+_DEVICE = r"[a-z0-9]+(?:[._-][a-z0-9]+)*"
+_DEVICE_STEM = re.compile(
+    r"The times and number of failures are typical for ([A-Z][a-z]+(?:[-' ][A-Z][a-z]+)*)\. "
+    rf"(?:She recognizes|He recognizes|They recognize) ({_DEVICE}) and ({_DEVICE}) "
+    r"but no other devices\. Which two attempts warrant investigation for possible "
+    r"password guessing\?"
+)
+_FAILURE = re.compile(
+    rf"Failed password for ([a-z_][a-z0-9_]*(?:[.-][a-z0-9_]+)*) device=({_DEVICE})"
+)
+_ATTEMPT = r"(morning|afternoon) of ([A-Z][a-z]+) ([0-9]{1,2})"
+_PAIR = re.compile(rf"The {_ATTEMPT} and the {_ATTEMPT}\.?")
+
+
+def _device_attempts(log: LogBlock) -> dict[tuple[date, str], str]:
+    """Index each failure by its printed day and period, independent of row order."""
+    numbers = {n for n, _ in log.rows if type(n) is int and n > 0}
+    if len(log.rows) != 4 or len(numbers) != 4:
+        raise lg.LogError("print four uniquely numbered failed sign-ins")
+    attempts = {}
+    accounts = set()
+    for row in lg.parse_rows(log.rows):
+        if row.family != "auth_log" or row.fields["process"] != "login" or row.fields["pid"]:
+            raise lg.LogError(f"row {row.number} must be a login authentication record")
+        # The helper also accepts inline row numbers. Here the block already numbers each row.
+        if row.text[0].isdigit() or not row.text.isprintable():
+            raise lg.LogError(f"row {row.number} must be one line starting with the month")
+        match = _FAILURE.fullmatch(row.fields["message"])
+        if not match or not re.fullmatch(_DEVICE, row.fields["host"]):
+            raise lg.LogError(
+                f"row {row.number} must show a host and Failed password for USER device=ID"
+            )
+        accounts.add((row.fields["host"], match[1]))
+        if not 6 <= row.time.hour < 18:
+            raise lg.LogError(f"row {row.number} is outside morning and afternoon hours")
+        slot = row.time.date(), "morning" if row.time.hour < 12 else "afternoon"
+        if slot in attempts:
+            raise lg.LogError(f"row {row.number} repeats a date and period")
+        attempts[slot] = match[2]
+    if len(accounts) != 1 or len({day for day, _ in attempts}) != 2:
+        raise lg.LogError("print failures for one host and account on exactly two dates")
+    return attempts
+
+
+@hook("logs.unrecognized-device-pair")
+def unrecognized_device_pair(item: ParsedItem) -> list[bool]:
+    """Find the two failures on devices outside the person's printed list."""
+    if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "log" or len(item.stem) != 1:
+        raise lg.LogError("print one log and one paragraph describing the known devices")
+    stem = _DEVICE_STEM.fullmatch(item.stem_text)
+    if item.stem[0]["type"] != "paragraph" or not stem:
+        raise lg.LogError("state typical failures, two recognized devices and no other conditions")
+    log = item.logs()[0]
+    if log.caption != f"Failed sign-ins for {stem[1]}":
+        raise lg.LogError("the failed sign-ins caption must name the person in the stem")
+    attempts = _device_attempts(log)
+    known = {stem[2], stem[3]}
+    unknown = {slot for slot, device in attempts.items() if device not in known}
+    if len(known) != 2 or not known.issubset(attempts.values()) or len(unknown) != 2:
+        raise lg.LogError("show both distinct recognized devices and two unrecognized attempts")
+    if len({day for day, _ in unknown}) != 2:
+        raise lg.LogError("show one unrecognized attempt on each date")
+
+    # Only dates validated by the syslog parser can identify a printed attempt.
+    dates = {(day.strftime(fmt), day.day): day for day, _ in attempts for fmt in ("%B", "%b")}
+    if len(item.options) != 4:
+        raise lg.LogError("print exactly four options")
+    pairs = []
+    for option in item.options:
+        match = _PAIR.fullmatch(option.text)
+        if not match or len(option.blocks) != 1 or option.blocks[0]["type"] != "paragraph":
+            raise lg.LogError(f"option {option.label} must name two dated mornings or afternoons")
+        first = dates.get((match[2], int(match[3])))
+        second = dates.get((match[5], int(match[6])))
+        if first is None or second is None or first == second:
+            raise lg.LogError(f"option {option.label} must name each printed date once")
+        pair = {(first, match[1]), (second, match[4])}
+        if pair in pairs:
+            raise lg.LogError(f"option {option.label} duplicates another pair of attempts")
+        pairs.append(pair)
+    return [pair == unknown for pair in pairs]
+
+
+_ALERT_STEM = re.compile(
+    r"(?:An analyst|The team) wants faster intervention "
+    r"(?:without losing|while keeping) staff notifications\. "
+    r"If the monitor flags the transfer at the same time, "
+    r"which assessment best describes the effect of the AI proposal\?"
+)
+_TRANSFER_EVENTS = {
+    ("export", "Transfer started"): "start",
+    ("monitor", "AI flagged transfer and alerted staff"): "detection",
+    ("export", "Analyst paused transfer"): "pause",
+}
+_PROPOSAL_PREFIX = "AI proposes "
+
+
+def _transfer_effect(log: LogBlock) -> tuple[dict[str, bool], bool]:
+    """Evaluate the timing claims and staff notification independently."""
+    numbers = {n for n, _ in log.rows if type(n) is int and n > 0}
+    if len(log.rows) != 4 or len(numbers) != 4:
+        raise lg.LogError("print four uniquely numbered transfer events")
+    rows = lg.parse_rows(log.rows)
+    times = {}
+    proposal = ""
+    for row in rows:
+        if row.family != "system_log" or row.text[0].isdigit() or not row.text.isprintable():
+            raise lg.LogError(f"row {row.number} must be one system log line starting with a month")
+        process, message = row.fields["process"], row.fields["message"]
+        event = _TRANSFER_EVENTS.get((process, message))
+        if process == "monitor" and message.startswith(_PROPOSAL_PREFIX):
+            event = "proposal"
+            proposal = message.removeprefix(_PROPOSAL_PREFIX)
+        if event is None:
+            raise lg.LogError(
+                f"row {row.number} must show the start, flag and alert, analyst pause or proposal"
+            )
+        if event in times:
+            raise lg.LogError(f"row {row.number} repeats the {event} event")
+        times[event] = row.time
+
+    if len({(row.fields["host"], row.time.date()) for row in rows}) != 1:
+        raise lg.LogError("print one transfer on one host and date")
+    start, detection, pause = times["start"], times["detection"], times["pause"]
+    if not start < detection < pause < times["proposal"]:
+        raise lg.LogError("show distinct times in order: start, detection, analyst pause, proposal")
+
+    # The proposal's own timestamp is when it was recorded, not when it would intervene.
+    trigger, _, alert = proposal.partition(", ")
+    stop = {
+        "automatic pause at transfer start": start,
+        "automatic pause at detection": detection,
+        "manual pause by staff": pause,
+    }.get(trigger)
+    if stop is None or alert not in ("no alert", "retain the alert"):
+        raise lg.LogError(
+            "specify one pause action followed by ', no alert' or ', retain the alert'"
+        )
+    return {
+        "The transfer stops at its start": stop == start,
+        "The wait after detection ends": stop == detection,
+        "The wait for staff action remains": stop == pause,
+    }, alert == "retain the alert"
+
+
+@hook("logs.alert-timing")
+def alert_timing(item: ParsedItem) -> list[bool]:
+    """Which assessment describes both the proposed intervention and the fate of the alert?"""
+    if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "log" or len(item.stem) != 1:
+        raise lg.LogError("print one transfer log and one paragraph asking about the proposal")
+    if item.stem[0]["type"] != "paragraph" or not _ALERT_STEM.fullmatch(item.stem_text):
+        raise lg.LogError(
+            "ask about the proposal with faster intervention, required staff notifications "
+            "and unchanged detection time"
+        )
+    log = item.logs()[0]
+    if log.caption not in ("", "Export monitor in alert mode", "Transfer monitor in alert mode"):
+        raise lg.LogError("use an alert-mode transfer log caption or omit it")
+    timing, retains_alert = _transfer_effect(log)
+    if len(item.options) != 4:
+        raise lg.LogError("print exactly four assessments")
+    seen = set()
+    flags = []
+    for option in item.options:
+        claim, _, alert = option.text.removesuffix(".").partition(" and staff ")
+        if (
+            len(option.blocks) != 1
+            or option.blocks[0]["type"] != "paragraph"
+            or claim not in timing
+            or alert not in ("keep the alert", "lose the alert")
+        ):
+            raise lg.LogError(
+                f"option {option.label} must state one pause timing and whether staff "
+                "keep or lose the alert"
+            )
+        if (claim, alert) in seen:
+            raise lg.LogError(f"option {option.label} duplicates another assessment")
+        seen.add((claim, alert))
+        flags.append(timing[claim] and (alert == "keep the alert") == retains_alert)
     return flags

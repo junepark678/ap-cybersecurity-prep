@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q11
+exam: exam-3
+number: 11
+set_id: null
+unit: "1"
+topic: "1.1"
+lo: 1.1.A
+ek: [1.1.A.2]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      One caller says a costume request needs approval within a minute. Another says a
+      refusal will lead to a formal complaint. Using the Unit 1 terms for pressure
+      tactics, how do the calls compare?
+options:
+  A:
+    - type: paragraph
+      text: "Both use intimidation by describing a penalty for refusal."
+  B:
+    - type: paragraph
+      text: "The first uses intimidation and the second uses urgency."
+  C:
+    - type: paragraph
+      text: "Both use urgency by limiting the time available to decide."
+  D:
+    - type: paragraph
+      text: "The first uses urgency and the second uses intimidation."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The first caller gives a time limit without threatening a penalty."
+  B: "The first caller limits time, while the second threatens a complaint for refusing."
+  C: "The second caller gives no deadline for the decision."
+  D: "The minute to decide signals urgency and the threatened complaint signals intimidation."
+misconception_tags:
+  - deadline-implies-threat
+  - reverse-pressure-tactics
+  - penalty-implies-deadline
+explanation:
+  - type: paragraph
+    text: >-
+      The first caller uses urgency by allowing just a minute for approval. The second
+      uses intimidation by threatening a complaint if the person refuses. Swapping the
+      labels misses that difference. The first caller specifies no penalty, and the
+      second sets no time limit.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: deadline-versus-threat
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: wardrobe-pressure-tactics
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam
