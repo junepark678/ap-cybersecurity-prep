@@ -52,19 +52,19 @@ option_evidence:
   A: >-
     ARP poisoning would change an IP-to-MAC association. The changed record here pairs a name
     with an IP address.
-  B: "Staff reached a sign-in page at the wrong address. The problem is redirection."
+  B: "Staff reached a page at an address different from the approved one. Access was redirected."
   C: >-
     The browser used the address supplied by the unauthorized name record in row 2.
-  D: "There is no burst of different Ethernet source addresses."
+  D: "The log shows a changed name record and gives no evidence of a surge in MAC addresses."
 misconception_tags: ["address-layer-confusion", "redirection-as-outage", "redirection-as-flooding"]
 explanation:
   - type: paragraph
     text: >-
-      Row 2 shows a false address for the station’s name. The browser used that address in row
-      3, so staff entered their passwords at an unauthorized site that could collect them.
-      This is DNS poisoning. ARP poisoning changes a local
-      hardware address mapping. Denial of service disrupts access, and MAC flooding overwhelms
-      a switch with claimed addresses.
+      The browser in row 3 followed the unauthorized name record in row 2. That sent staff
+      to a page at an address different from the one approved in row 1. The page could
+      collect the passwords they entered. This is DNS poisoning. ARP poisoning changes a
+      local hardware address mapping. Denial of service disrupts access, and MAC flooding
+      overwhelms a switch with claimed addresses.
 difficulty: easy
 est_seconds: 48
 calibration_anchor: none

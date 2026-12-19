@@ -15,43 +15,44 @@ stem:
 - type: paragraph
   text: 'Reedmarsh Storage keeps clients'' paper records in a cold storage annex. A small network controls
     the annex''s temperature and humidity. If it fails, the company loses records that cannot
-    be replaced. Management can pay for extra monitoring and has staff to review additional alerts.'
+    be replaced.'
 - type: paragraph
   text: Which detection approach fits the risk to the annex?
 options:
   A:
   - type: paragraph
-    text: Signature-based detection on its own
+    text: Signature detection with a library of known attack patterns
   B:
   - type: paragraph
-    text: Anomaly-based detection on its own
+    text: Anomaly detection with a baseline of normal traffic
   C:
   - type: paragraph
     text: Signature detection with daily rule updates
   D:
   - type: paragraph
-    text: Hybrid signature-and-anomaly detection
+    text: Hybrid detection with signature and anomaly checks
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Defeated: signature-based detection alone suits high traffic volume; the stem''s deciding fact is
-    criticality.'
-  B: 'Defeated: anomaly-based detection alone suits consistent traffic or novel threats on a limited budget;
-    the stem stresses criticality.'
+  A: Signature checks are fast on busy networks but can miss unfamiliar activity that puts
+    the records at risk.
+  B: Anomaly detection suits steady traffic or new threats when hybrid costs too much. The
+    risk of losing irreplaceable records favors retaining signature checks as well.
   C: Daily updates improve coverage of known patterns without adding anomaly detection.
   D: The risk of losing irreplaceable records justifies the cost and extra alerts of hybrid detection.
 misconception_tags: [volume-rule-misapplied, budget-rule-misapplied, updates-as-second-method]
 explanation:
 - type: paragraph
-  text: Losing the climate controls could destroy irreplaceable records. For a service this critical,
-    hybrid detection checks for both known attack patterns and unusual activity. Reedmarsh Storage
-    can cover the added cost and handle the extra alerts.
+  text: Losing the climate controls could destroy irreplaceable records. For a service this
+    critical, the benefit of checking for both known attack patterns and unusual activity
+    justifies the higher cost and extra alerts of hybrid detection.
 - type: paragraph
-  text: Signature-based detection alone is favored by high traffic volume, and anomaly-based detection
-    alone by consistent traffic or by likely novel attacks when hybrid costs too much. Daily rule updates
-    keep signatures current but do not add a second way of spotting unusual activity.
+  text: Signature checks are fast on busy networks. Even with daily updates, they can miss
+    an attack with no known pattern. Anomaly checks work well with steady traffic and can
+    help spot new threats when hybrid detection costs too much. Used alone, they lack
+    the direct check for known attack patterns.
 difficulty: easy
 est_seconds: 45
 calibration_anchor: none

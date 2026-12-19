@@ -14,9 +14,10 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Slatebird Design has separate network zones for clients and designers. Both groups sign
-      in. Clients need to use personal devices to view samples. Designers must use company
-      devices for private plans. Each plan lists the groups subject to each check. Which plan
+      Slatebird Design has separate network zones for clients and designers. The firm needs
+      to establish the identity of anyone entering either zone. Clients need to view samples
+      on their own phones. Designers work with private plans that may be opened only on
+      equipment issued by the firm. Each plan lists all its access checks. Which plan
       best meets these requirements?
 options:
   A:
@@ -42,18 +43,21 @@ option_evidence:
   A: >-
     Applying the company device rule in both zones prevents clients from using their own
     devices.
-  B: "The designers have both controls, but clients also need to sign in."
+  B: "The design zone has both safeguards, but the client zone has no identity check."
   C: >-
-    Clients would face a company device restriction in place of the required login check.
+    Requiring company devices for clients rules out their phones and leaves their identities
+    unchecked.
   D: >-
-    Both groups sign in, and the design zone can enforce its additional company device rule.
+    Logins establish identity in each zone. The device restriction protects private plans
+    while clients can still use their phones.
 misconception_tags: ["uniform-device-policy", "missing-client-login", "device-check-in-place-of-login"]
 explanation:
   - type: paragraph
     text: >-
-      Use a login check in each zone and limit the design zone to company devices. Checking
-      just designer logins leaves out the client sign-in. Requiring company devices in both
-      zones would keep clients from using their own equipment, even if they could sign in.
+      A login check identifies the person entering a zone. Checking just the designers
+      leaves clients unidentified. The design zone also needs a device check to keep
+      private plans on company equipment. Extending that check to the client zone would
+      prevent clients from viewing samples on their own phones.
 difficulty: medium
 est_seconds: 71
 calibration_anchor: none

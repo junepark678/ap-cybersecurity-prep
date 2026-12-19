@@ -16,9 +16,10 @@ stem:
     text: >-
       At Goldfinch Bay Bakery a switch normally sends wage reports directly between two
       computers. The reports contain unencrypted wage totals. Bank details stay on disk.
-      A third computer listens on another port. If MAC flooding puts the switch into
-      broadcast mode, how does the chance of capturing a report there change, and what
-      private data could the listener read from it?
+      A third computer listens on another port. MAC flooding fills the switch’s address
+      table, displacing the entry for the receiving computer. How does the chance of
+      capturing a report on the third computer change, and what private data could
+      the listener read from it?
 options:
   A:
     - type: paragraph
@@ -37,10 +38,10 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Broadcasting sends copies to the listening port, increasing the chance of capture."
+  A: "An overwhelmed switch can broadcast copies to the listening port, making capture more likely."
   B: "Bank details stay on disk and do not appear in this exchange."
   C: "This overlooks the additional copies and includes data that never crosses the switch."
-  D: "Broadcasting puts the reports within reach of the listener. Their wage totals are readable."
+  D: "The switch can broadcast the reports to the listener, exposing the unencrypted wage totals."
 misconception_tags:
   - unchanged-frame-delivery
   - network-capture-as-disk-access
@@ -48,10 +49,11 @@ misconception_tags:
 explanation:
   - type: paragraph
     text: >-
-      Normally the switch sends the reports to the intended computer. In broadcast mode
-      it also sends copies to the listening port, making capture more likely. Anyone who
-      captures a report can read the unencrypted wages. The bank details stay on disk,
-      so capturing the report cannot reveal them.
+      The switch normally uses its address table to send a report to the intended port.
+      With the receiver’s entry gone, the switch can broadcast the report because it
+      no longer knows which port to use. A copy can then reach the listening computer,
+      making capture more likely. The listener can read the unencrypted wage totals.
+      The bank details stay on disk and never cross the switch in the report.
 difficulty: medium
 est_seconds: 58
 calibration_anchor: none

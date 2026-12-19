@@ -20,22 +20,22 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Set a minimum AES key length for traffic through staff VPN tunnels."
+      text: "Set a minimum AES key length for staff VPN tunnels."
   B:
     - type: paragraph
-      text: "Require central authentication for staff opening VPN tunnels."
+      text: "Require central authentication for staff VPN tunnels."
   C:
     - type: paragraph
-      text: "Set a minimum AES key length for traffic between guests and access points."
+      text: "Set a minimum AES key length for guest connections to access points."
   D:
     - type: paragraph
-      text: "Require central authentication for guests joining through access points."
+      text: "Require central authentication for guest connections to access points."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The encryption requirement covers remote staff connections, leaving guest traffic out."
+  A: "The encryption requirement covers staff tunnels, leaving guest connections out."
   B: "The sign-in requirement covers staff using a VPN."
   C: "AES encryption on the guest link protects the contents of intercepted traffic."
   D: "Guest authentication checks who can join. This clause sets no requirement to encrypt traffic."
