@@ -38,7 +38,7 @@ pub fn prepare_downloads(downloads: &Path) -> io::Result<()> {
 
 /// The public names to try in turn: `{stem}.{extension}`, then
 /// `{stem}-2.{extension}`, `{stem}-3.{extension}`, and so on.
-pub fn numbered_names<'a>(stem: &'a str, extension: &'a str) -> impl Iterator<Item = String> + 'a {
+fn numbered_names<'a>(stem: &'a str, extension: &'a str) -> impl Iterator<Item = String> + 'a {
     (1..=u32::MAX).map(move |number| {
         if number == 1 {
             format!("{stem}.{extension}")
@@ -128,30 +128,60 @@ impl Pending {
     }
 }
 
-struct Stage {
+/// A private `.practice-{kind}-<nonce>/` directory inside Downloads, so that a
+/// hard link can publish what the engine wrote there. Only `files` are ever
+/// published or removed from it.
+pub struct Stage {
     directory: PathBuf,
-    stamp: String,
+    stem: String,
+    files: Vec<String>,
 }
 
 impl Stage {
+    /// An export's stage: the engine writes `attempt.json`, published as
+    /// `practice-attempt-{stamp}[-N].json`.
     fn create(downloads: &Path, stamp: String) -> io::Result<Self> {
+        Self::new(
+            downloads,
+            "export",
+            format!("practice-attempt-{stamp}"),
+            vec!["attempt.json".into()],
+        )
+    }
+
+    pub fn new(downloads: &Path, kind: &str, stem: String, files: Vec<String>) -> io::Result<Self> {
+        assert!(
+            !files.is_empty(),
+            "a stage names the file the engine writes"
+        );
         prepare_downloads(downloads)?;
         // Exclusive mkdir reserves the destination even across processes.
         // The random suffix only reduces collisions with leftovers.
-        let nonce = RandomState::new().hash_one(&stamp);
-        let directory = downloads.join(format!(".practice-export-{nonce:016x}"));
+        let nonce = RandomState::new().hash_one(&stem);
+        let directory = downloads.join(format!(".practice-{kind}-{nonce:016x}"));
         let mut builder = fs::DirBuilder::new();
         #[cfg(unix)]
         std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
         builder.recursive(false).create(&directory)?;
-        Ok(Self { directory, stamp })
+        Ok(Self {
+            directory,
+            stem,
+            files,
+        })
     }
 
-    fn path(&self) -> PathBuf {
-        self.directory.join("attempt.json")
+    /// Where the engine is told to write: the first of `files`.
+    pub fn path(&self) -> PathBuf {
+        self.staged(&self.files[0])
     }
 
-    fn downloads(&self) -> io::Result<&Path> {
+    /// One of `files` inside the stage.
+    pub fn staged(&self, file: &str) -> PathBuf {
+        self.directory.join(file)
+    }
+
+    /// Downloads, if it and the stage are still real directories.
+    pub fn downloads(&self) -> io::Result<&Path> {
         let downloads = self.directory.parent().expect("stage inside Downloads");
         if !fs::symlink_metadata(downloads)?.is_dir()
             || !fs::symlink_metadata(&self.directory)?.is_dir()
@@ -162,18 +192,28 @@ impl Stage {
     }
 
     fn publish(&self) -> io::Result<()> {
+        self.publish_as(&self.files[0], "json").map(drop)
+    }
+
+    /// Links the staged `file` to the first free `{stem}[-N].{extension}` in
+    /// Downloads and returns that path. The staged name must be a regular file.
+    pub fn publish_as(&self, file: &str, extension: &str) -> io::Result<PathBuf> {
+        assert!(
+            self.files.iter().any(|f| f == file),
+            "only staged names are published"
+        );
         let downloads = self.downloads()?;
-        let source = self.path();
+        let source = self.staged(file);
         if !fs::symlink_metadata(&source)?.is_file() {
             return Err(io::ErrorKind::InvalidData.into());
         }
-        let stem = format!("practice-attempt-{}", self.stamp);
-        for name in numbered_names(&stem, "json") {
+        for name in numbered_names(&self.stem, extension) {
             // link creates a name atomically or fails, even for a dangling
             // destination symlink. Never fall back to a replacing rename.
-            match fs::hard_link(&source, downloads.join(name)) {
+            let target = downloads.join(name);
+            match fs::hard_link(&source, &target) {
                 Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
-                result => return result,
+                result => return result.map(|()| target),
             }
         }
         Err(io::ErrorKind::AlreadyExists.into())
@@ -184,7 +224,9 @@ impl Drop for Stage {
     fn drop(&mut self) {
         // Also covers cancellation and errors. Only remove our own names.
         if self.downloads().is_ok() {
-            let _ = fs::remove_file(self.path());
+            for file in &self.files {
+                let _ = fs::remove_file(self.staged(file));
+            }
             let _ = fs::remove_dir(&self.directory);
         }
     }

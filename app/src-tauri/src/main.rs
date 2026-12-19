@@ -1,6 +1,6 @@
 // The window, its two hooks and the single-instance guard (ADR 0002 section 3).
 // The page calls no Tauri API; guard.rs checks URLs, export.rs handles downloads
-// and print.rs names the PDF that "Print summary" saves by default.
+// and print.rs stages and publishes the PDF that "Print summary" saves by default.
 
 mod export;
 mod guard;
