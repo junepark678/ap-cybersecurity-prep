@@ -1,0 +1,133 @@
+"""Fast checks for the front page. The full command runs live under tools/."""
+
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from apcy.release_final import _notices
+from apcy.study import _link_errors, parse_guide
+from apcy.yamlio import load_yaml
+from readme_counts import END, START, refresh
+from verify_readme_commands import COMMANDS
+
+ROOT = Path(__file__).resolve().parents[1]
+README = ROOT / "README.md"
+SCRIPT = ROOT / "tools/readme_counts.py"
+
+
+def test_links_and_command_examples():
+    guide = parse_guide(README)
+    assert not guide.errors
+    assert not _link_errors(guide)
+    assert "docs/clean-room/protocol.md" in guide.destinations
+    assert "NOTICE.md" in guide.destinations
+    assert [(block.info, block.content) for block in guide.fences] == [
+        ("bash", script) for script in COMMANDS.values()
+    ]
+
+
+def test_current_inventory_and_availability():
+    subprocess.run([sys.executable, SCRIPT, "--check"], cwd=ROOT, check=True)
+    # Revisit the availability and print instructions as soon as this changes.
+    assert load_yaml(ROOT / "exams/released.yaml")["exams"] == []
+    assert sorted((ROOT / "exams").glob("exam-*/manifest.yaml")) == [
+        ROOT / "exams/exam-1/manifest.yaml"
+    ]
+    if (ROOT / "app/src-tauri").exists():
+        assert "no desktop installer or desktop shell" not in README.read_text(encoding="utf-8")
+
+
+def test_generate_and_reject_stale_counts(tmp_path):
+    script = tmp_path / "tools/readme_counts.py"
+    script.parent.mkdir()
+    shutil.copyfile(SCRIPT, script)
+    readme = tmp_path / "README.md"
+    readme.write_text(f"Intro\n{START}\n{END}\nOutro\n", encoding="utf-8")
+    for name in (
+        "exams/exam-1/items/q01.yaml",
+        "exams/exam-1/manifest.yaml",
+        "exams/exam-2/items/q02.yaml",  # A draft without a manifest still counts.
+        "exams/exam-2/frq.yaml",
+        "exams/fixtures/fx-full/items/q01.yaml",
+        "exams/fixtures/fx-full/frq.yaml",
+        "study/guides/README.md",
+        "study/guides/unit-1.md",
+        "study/drills/unit-1/topic-1.1/items/q01.yaml",
+        "study/drills/unit-1/topic-1.1/worksheet.md",
+        "study/drills/unit-1/topic-1.1/answers.md",
+        "study/drills/generated/example/seed-158-12.md",
+        "study/drills/generated/example/seed-158-12-answers.md",
+    ):
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.touch()
+    (tmp_path / "exams/released.yaml").write_text("exams: [exam-1]\n", encoding="utf-8")
+
+    def run(*args):
+        return subprocess.run([sys.executable, script, *args], cwd=tmp_path).returncode
+
+    assert run() == 0
+    generated = readme.read_text(encoding="utf-8")
+    assert generated.startswith(f"Intro\n{START}\n")
+    assert generated.endswith(f"{END}\nOutro\n")
+    assert "| Unit guides | 1 |" in generated
+    assert "| Topic drill items | 1 |" in generated
+    assert "| Drill worksheets (1 topic + 1 generated) | 2 |" in generated
+    assert "| Multiple-choice exam items | 2 |" in generated
+    assert "| Free-response questions (FRQs) | 1 |" in generated
+    assert "| Exam forms with a print manifest | 1 |" in generated
+    assert "| Forms in the release catalogue | 1 |" in generated
+    assert run("--check") == 0
+    (tmp_path / "study/drills/unit-1/topic-1.1/items/q02.yaml").touch()
+    assert run("--check") == 1
+    assert readme.read_text(encoding="utf-8") == generated
+    assert run() == 0
+    assert "| Topic drill items | 2 |" in readme.read_text(encoding="utf-8")
+    assert run("--check") == 0
+    (tmp_path / "exams/exam-1/items/q03.yaml").touch()
+    assert run("--check") == 1
+    assert run() == 0
+    assert "| Multiple-choice exam items | 3 |" in readme.read_text(encoding="utf-8")
+    assert run("--check") == 0
+
+
+@pytest.mark.parametrize("markers", ["", END + START, START + END + END, START + START + END])
+def test_ambiguous_markers_never_overwrite_prose(tmp_path, markers):
+    path = tmp_path / "README.md"
+    path.write_text(markers, encoding="utf-8")
+    with pytest.raises(ValueError, match="markers"):
+        refresh(tmp_path, check=False)
+    assert path.read_text(encoding="utf-8") == markers
+
+
+def test_limitations_and_platform_help():
+    text = " ".join(README.read_text(encoding="utf-8").split())
+    limitations = text.split("## Limitations ")[1].split(" ## ")[0]
+    for phrase in (
+        "small published sample",
+        "assumptions (R6)",
+        "Unit weights",
+        "no official cut scores",
+        "undocumented",
+        "Skip Break",
+        "end a section early",
+        "answer data ships in the static files",
+    ):
+        assert phrase in limitations
+    headings = [h.text for h in parse_guide(README).headings]
+    for topic in ("Gatekeeper", "SmartScreen", "WebView2", "AppImage", "DMA-BUF"):
+        assert any(topic in heading for heading in headings)
+    assert "WEBKIT_DISABLE_DMABUF_RENDERER=1" in text
+
+
+def test_project_notices_and_no_root_licence():
+    # Apply the final release rule to visible Markdown and root filenames.
+    _notices(ROOT)
+    text = README.read_text(encoding="utf-8")
+    assert "All rights reserved." in text
+    assert "not affiliated with or endorsed by College Board." in text
+    assert text.casefold().count("college board") == 1
+    assert not re.search(r"score prediction|predicts? your score|legally cleared", text, re.I)
