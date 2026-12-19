@@ -159,6 +159,22 @@ _BREACH_REPORT = re.compile(
     r"every other extra entrant followed a badge holder in unnoticed\. "
     r"which finding supports the report and identifies the attack\?"
 )
+_CLOSED_ZONE = re.compile(
+    rf"a motion detector in the ({_NAME}) zone{_LOCATION} alerted at "
+    r"([0-9]{2}:[0-9]{2}:[0-9]{2})\. the zone is closed to everyone at that hour\. "
+    r"staff check the clips within ([a-z]+|[1-9][0-9]*) (seconds?) of the alert\. "
+    r"which clip confirms a genuine breach, and what attack does it show\?"
+)
+# Only a person's recorded action names an attack. Other movement is no breach.
+_CLIP_ATTACKS = {
+    "person searches discarded papers": "dumpster diving",
+    "person watches a door code being entered": "shoulder surfing",
+}
+_CLIP_EVENT = re.compile(
+    rf"({_NAME}), ({_NAME}) zone, (animal crosses|"
+    + "|".join(re.escape(action) for action in _CLIP_ATTACKS)
+    + ")"
+)
 _SECONDS = dict(zip("one two three four five six seven eight nine ten".split(), range(1, 11)))
 
 
@@ -253,10 +269,49 @@ def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
     return flags
 
 
+def _closed_zone_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
+    """Confirm the alert with a person's action in the closed zone and name the attack."""
+    zone, clock, amount, unit = report.groups()
+    rows = _rows(item, "camera")
+    alert, window = _alert_window(rows, clock, amount, unit)
+    cameras = set()
+    findings = set()
+    for row in rows:
+        clip = _CLIP_EVENT.fullmatch(row.fields["message"].lower())
+        if not clip or clip[1] in cameras:
+            raise lg.LogError(f"row {row.number}: expected a distinct camera, zone and action")
+        camera, location, action = clip.groups()
+        cameras.add(camera)
+        if location == zone and abs(row.time - alert) <= window and action in _CLIP_ATTACKS:
+            findings.add((camera, _CLIP_ATTACKS[action]))
+
+    pattern = (
+        rf"the ({_NAME}) clip confirms a breach and shows "
+        rf"({'|'.join(sorted(set(_CLIP_ATTACKS.values())))})"
+    )
+    flags = []
+    seen = set()
+    for label, text in _claims(item):
+        claim = re.fullmatch(pattern, text)
+        if not claim or claim[1] not in cameras:
+            raise lg.LogError(f"option {label}: expected an attack finding for a printed clip")
+        finding = claim.groups()
+        if finding in seen:
+            raise lg.LogError(f"option {label} repeats a camera finding")
+        seen.add(finding)
+        flags.append(finding in findings)
+    if cameras != {camera for camera, _ in seen}:
+        raise lg.LogError("missing options for camera clips")
+    return flags
+
+
 @hook("logs.camera-clip")
 def camera_clip(item: ParsedItem) -> list[bool]:
-    """Match a confirmed movement and, when counts are printed, assess authorization."""
+    """Match a confirmed movement and, when counts are printed, assess authorization. In a
+    zone closed at the alert time, confirm a breach from a person's action and name the attack."""
     stem = _stem(item)
+    if report := _CLOSED_ZONE.fullmatch(stem):
+        return _closed_zone_findings(item, report)
     if report := _CAMERA_REPORT.fullmatch(stem) or _BREACH_REPORT.fullmatch(stem):
         return _entry_findings(item, report)
     rule = _CAMERA_RULE.fullmatch(stem)
