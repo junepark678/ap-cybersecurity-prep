@@ -705,6 +705,31 @@ test.describe('saving, windows and the way home', () => {
     await shot('storage-unavailable', 'viewport');
   });
 
+  for (const action of [text.resultsPrint, text.resultsHome]) {
+    test(`holding Enter on Continue here cannot activate the restored ${action} button`, async ({ page, appUrl }) => {
+      await seedAndOpen(page, appUrl);
+      await page.evaluate(() => {
+        window.print = () => { document.body.dataset.printed = 'yes'; };
+      });
+      const button = page.getByRole('button', { name: action, exact: true });
+      await button.focus();
+      const other = await page.context().newPage();
+      await openResults(other, appUrl);
+      await page.bringToFront();
+      await expect(page.getByRole('button', { name: text.continueHere })).toBeFocused();
+      await page.keyboard.down('Enter');
+      await expect(button).toBeFocused();
+      await page.keyboard.down('Enter');
+      await page.keyboard.up('Enter');
+      await expect(button).toBeFocused();
+      await expect(page.locator('body')).not.toHaveAttribute('data-printed', 'yes');
+      await page.keyboard.press('Enter');
+      if (action === text.resultsPrint) await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');
+      else await expect(page.locator('.Results')).toHaveCount(0);
+      await other.close();
+    });
+  }
+
   test('a superseded window shows the judgments read-only until Continue here takes the attempt back', async ({ page, appUrl, shot }) => {
     await seedAndOpen(page, appUrl);
     await scoringTab(page);
