@@ -362,7 +362,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: infer, concept: geographic-limits-of-radio-interference-evidence, evidence_kind: log-line, direction: forward}
+    fingerprint: {task_shape: infer, concept: partial-zone-loss-short-of-jamming-pattern, evidence_kind: log-line, direction: forward}
     calibration_anchor: none
     cluster: A3.11
   - number: 25  # recognition
@@ -513,7 +513,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: choose, concept: scoped-inbound-exception, evidence_kind: config-setting, direction: remedy}
+    fingerprint: {task_shape: choose, concept: server-port-inbound-exception, evidence_kind: config-setting, direction: remedy}
     calibration_anchor: none
     cluster: A3.11
   - number: 35  # application
@@ -890,7 +890,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: B
-    fingerprint: {task_shape: infer, concept: account-group-scope-of-rapid-attempt-alert, evidence_kind: log-line, direction: forward}
+    fingerprint: {task_shape: infer, concept: distributed-source-spray-scope, evidence_kind: log-line, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 60  # application
@@ -981,7 +981,7 @@ frq:
       skill: 2.D
       lo: [4.3.D]
       source_refs: [S2, S3]
-      fingerprint: {task_shape: document, concept: bound-the-general-allow, evidence_kind: table-row, direction: remedy}
+      fingerprint: {task_shape: document, concept: reorder-shadowed-host-denial, evidence_kind: table-row, direction: remedy}
     - part: D
       sub: iii
       verb: Explain

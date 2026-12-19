@@ -468,7 +468,9 @@ def test_exam_3_packet_sources_ascend_in_letter_order() -> None:
     assert slot_where(bp, number=15)["option_order"] == "natural-numeric"
     assert (item["option_order"], item["key"]) == ("fixed", "A")
     packets = [parse_packet(blocks_text(item["options"][k]), whole=True) for k in "ABCD"]
-    assert [p.source.packed[-1] for p in packets] == [40, 58, 85, 100]
+    sources = [p.source for p in packets]
+    assert [str(a) for a in sources] == ["10.53.6.57", "10.53.6.74", "10.53.6.126", "10.53.8.91"]
+    assert sources == sorted(sources)
 
 
 def test_exam_3_keys_check_rejects_swapped_packet_distractors(

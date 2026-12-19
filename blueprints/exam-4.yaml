@@ -180,7 +180,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: compare, concept: closer-monitoring-for-critical-data, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: compare, concept: closer-monitoring-for-sensitive-data, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.9
   - number: 13  # recognition

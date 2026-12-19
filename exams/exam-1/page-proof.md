@@ -67,3 +67,17 @@ comparison found no direct answer in the 60 multiple-choice records.
 
 The cross-exam review is still open. Repeat these checks on any revised pages
 and refresh the record hashes before submitting the pilot to council.
+
+## Later change (batch round 1)
+
+On 2026-12-20, issue #53 revised Q24, Q34, Q59 and Section II S2 row 6
+and D(ii) for the first batch review. The container render of the same
+content as `4282517` passed all render checks. Page counts are unchanged:
+Section I 20, Section II 19, explanations 15 and scoring guidelines 7.
+Compared with the render at `9628c80`, the changed pages are Section I 8,
+12 and 20, Section II 2, scoring guidelines 5 and explanations 6 and 8–15.
+The explanation pages changed through reflow after the edits to Q24, Q34
+and Q59. Section I 8 still opens the Q24–26 set with its log and table, and
+page 12 continues the Q32–34 set under its header. Inspection at 60 dpi
+found no overflow, clipping or stranded set member. The other pages match
+the earlier render. Current page hashes are in `build/exam-1/pdf/pages.json`.

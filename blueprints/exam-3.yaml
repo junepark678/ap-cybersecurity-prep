@@ -800,7 +800,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: compare, concept: conditional-trigger-versus-encryption, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: compare, concept: conditional-trigger-versus-concealed-control, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.6
   - number: 54  # recognition

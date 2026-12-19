@@ -174,8 +174,8 @@ def test_exam_three_reserves_reversed_direction_for_section_two() -> None:
 def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
     # Some statements cover both sides of a distinction. Keep the decisions from #162.
     for exam, number, concept in (
-        (1, 24, "geographic-limits-of-radio-interference-evidence"),
-        (1, 59, "account-group-scope-of-rapid-attempt-alert"),
+        (1, 24, "partial-zone-loss-short-of-jamming-pattern"),
+        (1, 59, "distributed-source-spray-scope"),
         (1, 54, "removal-deletes-confirmed-malicious-file"),
         (2, 25, "successful-login-outside-stated-hours"),
         (3, 51, "deceptive-network-name"),
@@ -256,7 +256,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
         (4, 4, "public-zone-versus-internal-segment", "scenario-fact", {"3.3.A.1", "3.3.A.2"}),
         (2, 60, "all-internet-boundaries", "scenario-fact", {"3.4.C.3"}),
         (5, 12, "uncovered-egress-path", "diagram-element", {"3.4.C.3"}),
-        (1, 34, "scoped-inbound-exception", "config-setting", {"3.4.D.1", "3.4.D.2"}),
+        (1, 34, "server-port-inbound-exception", "config-setting", {"3.4.D.1", "3.4.D.2"}),
         (4, 38, "required-source-boundary", "config-setting", {"3.4.D.1", "3.4.D.2"}),
         (2, 11, "inline-automatic-blocking", "scenario-fact", {"3.5.A.3"}),
         (3, 40, "passive-sensor-alert", "log-line", {"3.5.A.2"}),

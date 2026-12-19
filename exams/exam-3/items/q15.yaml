@@ -16,40 +16,39 @@ stimulus:
       caption: "Highreed Conservatory · requests to the music library"
       columns: ["Rule","Action","Direction","Protocol","Port","Source"]
       rows:
-        - ["1","Deny","Inbound","TCP","443","10.53.6.16 - 10.53.6.39"]
-        - ["2","Allow","Inbound","TCP","443","10.53.6.40 - 10.53.6.57"]
-        - ["3","Deny","Inbound","TCP","443","10.53.6.58 - 10.53.6.85"]
-        - ["4","Allow","Inbound","TCP","443","10.53.6.86 - 10.53.6.99"]
-        - ["5","Deny","Inbound","TCP","443","10.53.6.100 - 10.53.6.119"]
+        - ["1","Deny","Inbound","TCP","443","10.53.6.110 - 10.53.6.139"]
+        - ["2","Allow","Inbound","TCP","443","10.53.6.50 - 10.53.6.69"]
+        - ["3","Deny","Inbound","TCP","443","10.53.6.16 - 10.53.6.39"]
+        - ["4","Allow","Inbound","TCP","443","10.53.6.80 - 10.53.6.99"]
 stem:
   - type: paragraph
-    text: "The firewall recorded an allowed request to the library at 10.53.7.5 but lost the source field. The ranges include both endpoints. Which packet could have produced that verdict?"
+    text: "The firewall recorded an allowed request to the library at 10.53.7.5 but lost the source field. The ranges include both endpoints, and a request that matches no rule is denied. Which packet could have produced that verdict?"
 options:
   A:
     - type: paragraph
-      text: "Inbound TCP port 443 from 10.53.6.40 to 10.53.7.5"
+      text: "Inbound TCP port 443 from 10.53.6.57 to 10.53.7.5"
   B:
     - type: paragraph
-      text: "Inbound TCP port 443 from 10.53.6.58 to 10.53.7.5"
+      text: "Inbound TCP port 443 from 10.53.6.74 to 10.53.7.5"
   C:
     - type: paragraph
-      text: "Inbound TCP port 443 from 10.53.6.85 to 10.53.7.5"
+      text: "Inbound TCP port 443 from 10.53.6.126 to 10.53.7.5"
   D:
     - type: paragraph
-      text: "Inbound TCP port 443 from 10.53.6.100 to 10.53.7.5"
+      text: "Inbound TCP port 443 from 10.53.8.91 to 10.53.7.5"
 key: A
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The final octet 40 is the first permitted value in rule 2."
-  B: "58 begins the denied block in rule 3, just above the end of rule 2."
-  C: "85 ends the denied block in rule 3, just below the start of rule 4."
-  D: "100 begins the denied block in rule 5, immediately beyond rule 4."
-misconception_tags: ["extend-first-permit","round-up-lower-bound","extend-second-permit"]
+  A: "Rule 2 allows the block that holds 10.53.6.57."
+  B: "No rule covers 10.53.6.74, so the request is denied."
+  C: "Rule 1 denies the block that holds 10.53.6.126."
+  D: "No rule covers 10.53.8.91. Only its final number fits rule 4."
+misconception_tags: ["unlisted-gap-between-permits","ignores-action-column","final-number-only"]
 explanation:
   - type: paragraph
-    text: "The service, direction and destination agree in every case. Read the action beside each source range. Rule 2 allows 10.53.6.40 at its lower boundary. Rule 3 denies .58 and .85, and rule 5 denies .100. Each of those three falls just outside a permitted range."
+    text: "Find the block that holds each source and read its action. Rule 2 allows 10.53.6.57. No rule covers 10.53.6.74, so the default denial applies even with permitted blocks on either side. Rule 1 denies 10.53.6.126. Every rule lists 10.53.6 addresses, so 10.53.8.91 matches nothing and is denied."
 difficulty: hard
 est_seconds: 95
 calibration_anchor: none

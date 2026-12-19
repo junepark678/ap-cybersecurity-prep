@@ -29,51 +29,51 @@ stimulus:
           text: "Nov 15 09:24:00 parcel-mon auth: Session ended for sirie"
     - type: paragraph
       text: >-
-        AI assessment — No failed sign-ins followed the exposure, so nobody tried to guess
-        passwords after the copy was taken.
+        AI assessment — Guessing against copied hashes happens away from the service, so this
+        log cannot hold any evidence connected to the copy. Stop reviewing it.
 stem:
   - type: paragraph
     text: "Which finding justifies revising the AI assessment?"
 options:
   A:
     - type: paragraph
-      text: "The 09:04 failure is evidence of a guess against the copied hashes."
+      text: "The 09:04 failure could be a guess made against the copied hashes."
   B:
     - type: paragraph
-      text: "The 09:18 success indicates someone guessed a password offline."
+      text: "Each guess against the copied hashes would appear as a failed sign-in."
   C:
     - type: paragraph
-      text: "The log through 09:30 leaves offline guessing unresolved."
+      text: "The 09:18 sign-in could be using a password recovered from the copy."
   D:
     - type: paragraph
-      text: "The gap in failures after 09:10 is evidence that guesses shifted offline."
+      text: "The 09:18 sign-in shows that a password was recovered from the copy."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The failure predates the confirmed copy by six minutes."
-  B: "A successful sign-in gives no evidence of how the password was obtained."
-  C: "The service log covers a limited time and cannot observe activity away from the service."
-  D: "A lack of failures does not establish that anyone used the exposed hashes."
+  A: "The failure came six minutes before the copy."
+  B: "Guesses against stolen hashes leave no sign-in record."
+  C: "A recovered password is used by signing in, and this success follows the copy."
+  D: "A success does not show how the password was obtained."
 misconception_tags:
   - pre-exposure-attribution
-  - success-proves-guess
-  - absence-as-proof
+  - offline-guesses-logged
+  - success-proves-recovery
 explanation:
   - type: paragraph
     text: >-
-      The log shows no sign-in failures between 09:10 and 09:30. It says nothing about later
-      times or guesses made away from the service against the copied hashes. The 09:04 failure
-      came too early, and the 09:18 success does not reveal how the password was obtained.
-      Offline guessing remains possible but unconfirmed.
+      Guesses against the copied hashes never reach the sign-in log, but a password recovered
+      from the copy must still be used by signing in. The 09:18 success follows the 09:10 copy,
+      so it could be such a use, though nothing in the row proves it. The 09:04 failure came
+      before the copy.
 difficulty: hard
 est_seconds: 96
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: justify
-  concept: limits-of-ai-all-clear-after-hash-exposure
+  concept: logged-use-after-hash-exposure
   evidence_kind: alert-detail
   direction: forward
 scenario: dispatch-alert-coverage

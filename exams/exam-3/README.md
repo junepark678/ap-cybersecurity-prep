@@ -10,7 +10,7 @@ for page checks on later revisions.
 ## Section I counts and record hashes
 
 Section I has 60 questions, including 16 questions in 5 shared sets.
-The reading load is 6,119 words. Estimated answering time is 4,016 seconds.
+The reading load is 6,132 words. Estimated answering time is 4,019 seconds.
 
 | Group | Count by value |
 | --- | --- |
@@ -24,7 +24,7 @@ The reading load is 6,119 words. Estimated answering time is 4,016 seconds.
 
 | Record | SHA-256 |
 | --- | --- |
-| Exam | `2ce681aba86bdfab164a1e7c9a59a7e3068afd85952c0c75efe3e40a7827b169` |
+| Exam | `ac8bf098d127fdd6af6d70f05de87d2b9997ffc842b14f8ded36fe840d88959e` |
 | Manifest | `9e2d04a35fd4afef8c36a3ffcca1802d85c269ad5e508c995f4f812507b8e3ed` |
 | FRQ | `58e39514a8a6c7afedaaa1296134c577770ca3351fc06f8db7c5bf84b57d3f61` |
 
