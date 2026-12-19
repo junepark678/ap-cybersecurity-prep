@@ -36,7 +36,7 @@ runner_up:
 option_evidence:
   A: "The light is isolated and recovers at the switch."
   B: "Supervision bears on the chance of tampering, not its effect."
-  C: "A switch restores the light immediately."
+  C: "The switch restores the light immediately, so the panel does not need replacing."
   D: "The panel stores no rental records and has no other connections."
 misconception_tags:
   - likelihood-in-impact-field
