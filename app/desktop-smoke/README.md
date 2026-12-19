@@ -3,8 +3,8 @@
 The smoke drives the real development build of the Tauri shell through
 `tauri-driver` and asserts what the shell adds to the page (ADR 0002 section 7):
 the origin, the window, the policy as it behaves in the webview, the navigation
-guard, the download hook, storage across a relaunch, single instance and a
-forced kill. The client is our own W3C WebDriver code over `fetch`
+guard, the download hook, the Home export/import flow, storage across a
+relaunch, single instance and a forced kill. The client is our own W3C WebDriver code over `fetch`
 (`webdriver.mjs`) with no npm dependencies. The release bundles get a launch-and-list check only,
 elsewhere.
 
@@ -21,8 +21,9 @@ session bus:
 ```sh
 cd app
 pnpm desktop:dev-build          # pnpm build, then tauri build --no-bundle with the dev overlay
-xvfb-run -a dbus-run-session -- \
+xvfb-run -a -s '-screen 0 1920x1080x24' dbus-run-session -- \
   node desktop-smoke/smoke.mjs --report smoke-report.json --artifacts-dir smoke-artifacts
+node scripts/desktop-ci/check-smoke.mjs smoke-report.json
 ```
 
 Install `tauri-driver` 2.2.0 on `PATH`. On Debian and Ubuntu the other smoke
@@ -47,7 +48,6 @@ single-instance guard. Only OS keys and the native title use `xdotool`.
 | `--artifacts-dir <dir>` | `APCY_SMOKE_ARTIFACTS` | none; driver logs and a launch screenshot go here |
 | `--only <ids>` | | all; ids or id prefixes, `csp,blob.own-marked` |
 | `--kill-loss-ms <n>` | | 1500 |
-| `--app-export-selector <css>`, `--app-import-selector <css>` | `APCY_SMOKE_APP_EXPORT_SELECTOR`, `APCY_SMOKE_APP_IMPORT_SELECTOR` | none (see gaps) |
 | `--fail-on-gap` | | gaps are listed, not failed |
 | `--keep-profile` | | the profile folder is removed |
 | `--list` | | prints the check ids |
@@ -57,10 +57,10 @@ environment cannot run the smoke (nothing was started). The script refuses to
 run a build that does not embed `dev.apcyprep.practice.dev`, so a release build
 cannot be pointed at real attempts.
 
-For the job in `desktop.yml`: run the command above after `pnpm desktop:dev-build`
-(`package.json` can carry it as `"desktop:smoke": "node desktop-smoke/smoke.mjs"`), and
-upload `smoke-report.json` and `smoke-artifacts/`. The unit tests run with
-`node --test desktop-smoke/` from `app/` (the vitest config only picks up `*.test.ts`).
+The Linux job in `desktop.yml` checks the full report and uploads it with the
+logs and launch screenshot. Every check must pass in the same run. A focused
+`--only` run can help diagnose a failure but cannot qualify the build.
+Run the harness tests from `app/` with `node --test desktop-smoke/*.test.mjs`.
 
 ## What isolation means here
 
@@ -106,10 +106,40 @@ this build or on this platform, with the reason) and `skip` are the outcomes.
 | External drops (Linux) | the sentinel URL and all 12 blob variants reach the page as trusted drops with the exact URL and the default action enabled; the page, typed state, timer, window count, Downloads and sentinel checks hold for each |
 | Export | a marked own-origin blob with a hostile `download` name is saved under `practice-attempt-<stamp>.json` with the exact bytes; a second export never overwrites the first; nothing is written outside Downloads; an unmarked, foreign or non-UUID blob saves nothing |
 | Import | the exported file is read back through a file input, also with a name holding spaces and non-ASCII characters |
+| Home export/import (Linux) | a new sitting survives export, deletion, relaunch and import through Home, including the saved revision, snapshot and work visible on Resume |
 | Storage | values (including 120 000 characters of non-ASCII text) survive a close and a relaunch; the store is in the `.dev` identifier folder of the profile |
 | Instance | a second launch exits 0 at once, the first keeps one window, one main process and its page |
 | Kill | SIGTERM of the app, SIGKILL of the app, SIGKILL of the app and its web helpers, each while a record is written every 100 ms: the store opens, no record below the recovered head is missing, at most `--kill-loss-ms` of writes are lost, and a write after recovery reads back |
 | Teardown | no app, web helper or driver process outlives the run; the profile folder is gone; nothing new in the real data root |
+
+## Home export and import on Linux
+
+Run `--only app.export-import --fail-on-gap` to exercise this flow alone.
+The check uses WebDriver clicks and keystrokes on the app's controls. It reads
+the attempt keys in the temporary profile and never seeds or clears them.
+If the catalogue probe already loaded the question scripts, the harness
+relaunches first so the app can load them itself.
+
+1. Check that Home and the attempt store are empty. Choose `fx-mini`, type
+   a synthetic name in Setup, begin, start Section I, select B on question 1
+   and mark it for review. Confirm Exit the Exam in More.
+2. Match the Home row to the saved attempt, including its ID, student, fixture
+   and catalogue hash. Open Export on that row and verify the named confirmation
+   appears before any download. Confirm and require exactly one new file with
+   the shell's name in the temporary Downloads folder. Parse the file and compare
+   the complete `apcy-attempt` envelope, revision and snapshot with the saved work.
+3. Acknowledge and confirm Delete for that same sitting. Verify its row and
+   record are gone, then relaunch and check again. This discards in-memory state
+   and catches a deletion that failed to reach disk.
+4. Send the downloaded path to Home's own file input. Require a successful
+   saved import, the same row, a new storage record ID and an identical attempt
+   ID, revision and snapshot. Resume must show the same name, selection and
+   review mark on question 1. The report records the filename, size, synthetic
+   attempt ID and revision.
+
+The separate `export.*` and `import.file-input` checks still use a page-built
+blob and file input to test the shell independently. The Home check takes
+no selector overrides.
 
 ## Navigation delivery
 
@@ -148,8 +178,11 @@ the Linux check. The helper is test-only and never enters the app or installers.
 ## Negative tests
 
 `checks.test.mjs` runs every check against a scripted stand-in (`fake-app.mjs`).
-The unmodified stand-in must pass with the documented gaps. Each mutation must
+The unmodified Linux stand-in must pass without gaps. Each mutation must
 fail its corresponding check, and every check must have at least one mutation.
+Home mutations include a premature download, a different confirmation target,
+an altered envelope or snapshot, a surviving record, an ignored upload and a
+Resume screen that disagrees with storage.
 Drop controls include a hover without a drop, a wrong URL, an untrusted or
 cancelled event, lost typed state and a timer that stops at delivery. The client,
 the profile, the `/proc` parsing, the PNG reader and the runner have their own
@@ -179,7 +212,30 @@ intact binary. Offering only `text/uri-list` produced zero drops, appending
 count unchanged after delivery. Each made `nav.drop` fail even though the page
 survived.
 
+Two Home controls used disposable copies of the harness and the unchanged
+`1af5cdc` development executable. Omitting the WebDriver upload timed out
+waiting for Home's outcome. Selecting a file containing `{}` instead made
+Home report an unreadable attempt and left storage empty. Both runs failed
+`app.export-import` and passed all three teardown checks.
+
 ## Evidence of the Linux run
+
+On 2026-12-19 the combined development executable from `1af5cdc` (SHA-256
+`cedb1eca89263cda0cd97208564102aaa65ab3f8e9edffd92e49b54a470ca662`)
+passed all 46 checks in 107.5 seconds with no failures, gaps or skips.
+`check-smoke.mjs` accepted the full report. The rootless Podman run used
+`localhost/apcy-smoke-env:1` with networking disabled, 1 GiB of shared memory,
+a disposable archive mounted at `/work` and the Xvfb and D-Bus command above.
+It ran Debian 12, WebKitGTK and WebKitWebDriver 2.50.6, tauri-driver 2.2.0,
+wry 0.58.2 and Node 26.15.0.
+
+The 29 Home assertions took 4.9 seconds. The app saved
+`practice-attempt-20261219-053131.json` (1,685 bytes), then restored revision 3
+of attempt `7adb4c2f33e26f40becaefccddd87d88` in a new record. Resume showed
+B selected and the review mark set. Teardown removed the profile, found no
+remaining processes and recorded no changes to the real profile.
+
+### Earlier shell run
 
 On 2026-12-17 in a Debian 12 container (WebKitGTK 2.50.6, `WebKitWebDriver` 2.50.6,
 `tauri-driver` 2.2.0, Tauri 2.13.1 with wry 0.58.2, Rust 1.100.1, Node 26.15.0), under
@@ -188,19 +244,16 @@ static app of #71 and the `src-tauri` of B0.7, 44 checks passed, none failed
 and two were gaps in about 102 s. The cached development binary's SHA-256 was
 `0f6b822d6e91542ce09826f596f698824aae8eda1768462b9ebb4800ec6421c1`.
 
-## Gaps (what this build cannot yet show)
+## Limitations
 
-- **The app's own export and import.** The app has no export or import control yet
-  (B0.6, #75). The shell path is covered with a page-built blob and a file input.
-  Pass `--app-export-selector` and `--app-import-selector` to click the app's controls
-  and import the file the export produced; `app.export-import` is a gap without them.
 - **Resource timing.** WebKit does not report custom-scheme loads in resource
   timing, so the page-level traffic check is weak by itself; the sentinel server and
   the `/proc` socket check carry the evidence.
 - **Violations before the first probe.** The violation log starts when the first
   probe of a launch runs, so a violation during page load is not seen.
-- **Windows** has unit tests but has not been run. `nav.drop` and `blob.drop`
-  remain gaps there until native drops are verified in B0.8. Process inspection,
+- **Windows** has unit tests but has not been run. The Home roundtrip stays
+  manual because the profile and Downloads are shared. `nav.drop` and `blob.drop`
+  remain gaps until native drops are verified in B0.8. Process inspection,
   the kill test, native title, OS-level keys, socket checks and `storage.location`
   also have platform limitations.
 - **macOS** has no `tauri-driver`; its launch check is in the bundle job.

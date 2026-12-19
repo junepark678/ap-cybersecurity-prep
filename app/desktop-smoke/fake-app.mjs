@@ -57,6 +57,76 @@ const deepMerge = (base, patch) => {
 const KEY_CODES = { F5: 'F5', F6: 'F6', Tab: 'Tab', r: 'KeyR', t: 'KeyT', d: 'KeyD', 1: 'Digit1', '=': 'Equal', '-': 'Minus', 0: 'Digit0' };
 const MODIFIERS = { Control: 'ctrl', Alt: 'alt', Shift: 'shift', Meta: 'meta' };
 
+/** Script the real controls in order. Resume reads only what the chosen file restored. */
+function fakeSitting(s, exam, saveDownload, mutate) {
+  const id = 'a'.repeat(32);
+  const key = 'apcy:v1:attempt:' + id;
+  const ui = { rows: [] };
+  const show = (stage, patch = {}) => {
+    Object.assign(ui, patch);
+    mutate?.(stage, ui, s);
+  };
+  show('initial');
+  const attempt = { id, examId: exam.id, examHash: exam.hash, questions: { 1: { selected: null, marked: false } } };
+  const record = { revision: 4, recordId: '1'.repeat(32), snapshot: { version: 1, attempt } };
+  const rows = (value) => [{ id: value.id, displayedId: value.id, form: exam.title, student: value.studentName }];
+  const which = () => `${exam.title}, ${attempt.studentName}, attempt ID ${id}.`;
+  const work = (value) => ({
+    student: value.studentName, selected: [value.questions[1].selected], marked: String(value.questions[1].marked),
+  });
+  const action = (label) => `.Home [data-attempt="${id}"] button[aria-label^="${label},"]`;
+  const confirm = '[role="dialog"] .Dialog__actions .Pill--primary';
+  const steps = [
+    ['.Home [data-exam="fx-mini"] button', () => {
+      if (s.registered.includes('fx-mini/questions')) throw new Error('duplicate question registration');
+    }],
+    ['.Setup input[name="studentName"]', (text) => { attempt.studentName = text; }],
+    ['.Setup__actions .Pill--primary'],
+    ['.SectionIntro__actions button'],
+    ['.QuestionPane[data-question="1"] [role="radio"][data-option="B"]', () => { attempt.questions[1].selected = 'B'; }],
+    ['.QuestionPane[data-question="1"] .QuestionBar__mark button', () => {
+      attempt.questions[1].marked = true;
+      show('entered', { work: work(attempt) });
+    }],
+    ['.ExamFrame__tool--more button'],
+    ['.MoreMenu li:last-child [role="menuitem"]'],
+    ['.MoreConfirm--exit .Checkbox'],
+    [confirm, () => {
+      s.storage.set(key, JSON.stringify(record));
+      show('exited', { rows: rows(attempt), work: null });
+    }],
+    [action('Export'), () => show('export', { dialog: ['Export this attempt?', which(), 'Export'] })],
+    [confirm, () => {
+      const file = { format: 'apcy-attempt', version: 1, revision: record.revision, examId: exam.id, examHash: exam.hash, snapshot: record.snapshot };
+      saveDownload(JSON.stringify(file), 'practice-attempt.json');
+      show('downloaded', { dialog: null });
+    }],
+    [action('Delete'), () => show('delete', { dialog: ['Delete this attempt?', which(), 'Delete attempt'] })],
+    ['[role="dialog"] .Checkbox'],
+    [confirm, () => {
+      s.storage.delete(key);
+      show('deleted', { dialog: null, rows: [], notice: 'The attempt was deleted.' });
+    }],
+    ['.Home input.Home__file[type="file"]', (path) => {
+      const { revision, snapshot } = JSON.parse(s.downloads.get(path.split('/').pop()));
+      s.storage.set(key, JSON.stringify({ revision, snapshot, recordId: '2'.repeat(32) }));
+      show('imported', { rows: rows(snapshot.attempt), notice: 'The attempt file was imported.' });
+    }],
+    [action('Resume'), () => show('resumed', { work: work(JSON.parse(s.storage.get(key)).snapshot.attempt) })],
+  ];
+  return {
+    ui,
+    act(selector, text) {
+      const [expected, perform] = steps.shift();
+      if (selector !== expected) throw new Error(`expected ${expected}, got ${selector}`);
+      perform?.(text);
+    },
+    relaunch() {
+      if (ui.notice === 'The attempt was deleted.') show('reopened', { notice: '' });
+    },
+  };
+}
+
 export function makeFake(mutation = {}) {
   const m = mutation;
   const s = {
@@ -87,7 +157,7 @@ export function makeFake(mutation = {}) {
   };
 
   const exams = m.exams ?? [
-    { id: 'fx-mini', title: 'Fixture exam, mini', order: 0, count: 8, questions: 'exams/fx-mini.questions.js', answers: 'exams/fx-mini.answers.js' },
+    { id: 'fx-mini', title: 'Fixture exam, mini', hash: 'b'.repeat(64), order: 0, count: 8, questions: 'exams/fx-mini.questions.js', answers: 'exams/fx-mini.answers.js' },
     { id: 'fx-full', title: 'Fixture exam, full', order: 1, count: 60, questions: 'exams/fx-full.questions.js', answers: 'exams/fx-full.answers.js' },
   ];
   const inner = () => [Math.round(s.size[0] / s.zoom), Math.round(s.size[1] / s.zoom)];
@@ -117,15 +187,19 @@ export function makeFake(mutation = {}) {
     const own = UUID.test(link.href.split('#')[0]);
     const marked = own && link.href.endsWith('#attempt-export');
     const accept = marked || (m.exportAcceptAll && link.href.startsWith('blob:'));
-    if (!accept || m.exportNoHook) return;
+    if (accept) saveDownload(s.blobs.get(link.href.split('#')[0]) ?? '', link.download);
+  }
+
+  function saveDownload(text, downloadName) {
+    if (m.exportNoHook) return;
     s.stamp += m.exportOverwrite ? 0 : 1;
-    const base = m.exportNameFromContent ? link.download.split('/').pop() : `practice-attempt-20261217-1015${String(10 + s.stamp)}.json`;
-    let text = s.blobs.get(link.href.split('#')[0]) ?? '';
+    const base = m.exportNameFromContent ? downloadName.split('/').pop() : `practice-attempt-20261217-1015${String(10 + s.stamp)}.json`;
     if (m.exportCorrupt) text += ' ';
     s.downloads.set(base, text);
     if (m.exportEscapes) s.stray.push('/profile/escape/evil name.sh');
   }
 
+  const sitting = fakeSitting(s, exams[0], saveDownload, m.sitting);
   const base = {
     title: 'Practice Exam',
     tauriGlobal: 'undefined',
@@ -138,6 +212,10 @@ export function makeFake(mutation = {}) {
   };
 
   const page = {
+    async appView(selector) {
+      if (selector === m.missingControl || (selector === '#home-outcome .Notice--action' && !sitting.ui.notice)) return null;
+      return sitting.ui;
+    },
     async identity() {
       return { ...base, origin: ORIGIN, href: s.href, inner: inner(), outer: inner(), lang: 'en', ...m.identity };
     },
@@ -332,7 +410,7 @@ export function makeFake(mutation = {}) {
   const sockets = m.sockets ?? [];
   const ctx = {
     platform: 'linux',
-    options: { title: 'Practice Exam', expectedOrigin: ORIGIN, entryUrl: ENTRY, killLossMs: 1500, appExportSelector: m.selectors ? '#app-export' : null, appImportSelector: m.selectors ? '#app-import' : null },
+    options: { title: 'Practice Exam', expectedOrigin: ORIGIN, entryUrl: ENTRY, killLossMs: 1500 },
     sleep: async (ms) => {
       clock += ms;
     },
@@ -384,22 +462,20 @@ export function makeFake(mutation = {}) {
       },
       handles: async () => Array.from({ length: s.windows }, (_, index) => `w${index}`),
       async clickSelector(selector) {
+        if (!selector.startsWith('#')) return sitting.act(selector);
         if (s.link && selector === `#${s.link.id}`) {
           s.clicks.push({ href: s.link.href, target: s.link.target, trusted: true, prevented: false });
         }
         if (selector === '#apcy-smoke-export') return exportClick();
-        if (selector === '#app-export') {
-          s.link = { href: await page.makeBlobUrl({ text: '{"app":true}' }) + '#attempt-export', download: 'a.json' };
-          return exportClick();
-        }
         if (s.link?.target === '_blank' && m.popup) s.windows += 1;
         navigate(s.link.href);
       },
       async sendKeysTo(selector, path) {
+        if (!selector.startsWith('#')) return sitting.act(selector, path);
         const name = path.split('/').pop();
         const text = s.downloads.get(name) ?? s.inbox.get(name);
-        if (text === undefined && selector !== '#app-import') throw new Error(`no such file ${path}`);
-        s.chosen = { name, text: text ?? '' };
+        if (text === undefined) throw new Error(`no such file ${path}`);
+        s.chosen = { name, text };
       },
       screenshot: async () => fakePng({ blank: Boolean(m.blankView), width: inner()[0], height: inner()[1] }),
     },
@@ -452,6 +528,8 @@ export function makeFake(mutation = {}) {
       async relaunch() {
         s.persisted = m.storageLost ? new Map() : new Map(s.storage);
         s.storage = new Map(s.persisted);
+        s.registered = ['catalog'];
+        sitting.relaunch();
         s.launch += 1;
         s.token = `m${s.launch}`;
         s.ticks = 10;

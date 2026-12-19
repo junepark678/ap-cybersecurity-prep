@@ -18,6 +18,8 @@
 // Probes that need a page prepared by the harness (a marker, a violation log)
 // rely on `ctx.prepare()` having run after every launch.
 
+import { isDeepStrictEqual } from 'node:util';
+
 import { Gap } from './kit.mjs';
 import { contentStats, decodePng } from './png.mjs';
 
@@ -693,25 +695,123 @@ add('import.file-input', 'an exported file is read back through a file input', a
   await ctx.downloads.remove('attempt \u00fc 1.json');
 });
 
-add('app.export-import', "the app's own export and import controls work", async (ctx, a) => {
-  const { appExportSelector: exportSelector, appImportSelector: importSelector } = ctx.options;
-  if (!exportSelector || !importSelector) {
-    throw new Gap(
-      'the app has no export or import control in this build (B0.6, #75); the shell path was checked with a page-built blob and file input. ' +
-        'Pass --app-export-selector and --app-import-selector to run the app\'s own controls.',
-    );
+/** Wait for a screen transition or a completed file read, with implicit WebDriver waits off. */
+async function waitForApp(ctx, selector) {
+  const end = ctx.now() + 8000;
+  while (ctx.now() < end) {
+    const view = await ctx.page.appView(selector);
+    if (view) return view;
+    await ctx.sleep(100);
   }
+  throw new Error(`timed out waiting for the app control ${selector}`);
+}
+
+add('app.export-import', 'Home exports, deletes and reimports a sitting with its answer and review mark', async (ctx, a) => {
+  if (ctx.platform !== 'linux') throw new Gap('the app roundtrip requires an isolated profile and Downloads; verify manually on Windows');
+
+  const view = (selector) => waitForApp(ctx, selector);
+  const click = async (selector) => {
+    await view(selector);
+    await ctx.drive.clickSelector(selector);
+  };
+  const prefix = 'apcy:v1:attempt:';
+  const fileInput = '.Home input.Home__file[type="file"]';
+  const confirm = '[role="dialog"] .Dialog__actions .Pill--primary';
+  const outcome = '#home-outcome .Notice--action';
+  const question = '.QuestionPane[data-question="1"]';
+  const student = `Smoke ${ctx.downloads.smokeId.slice(0, 8)}`;
+  const catalogue = await ctx.page.catalogue();
+  const mini = catalogue.exams.find((exam) => exam.id === 'fx-mini');
+  // The earlier catalogue probe registered questions outside the app's loader. Start clean.
+  if (catalogue.registeredKeys.includes('fx-mini/questions')) await ctx.session.relaunch();
+  a.deepEqual((await view(fileInput)).rows, [], 'Home starts empty');
+  a.deepEqual(await ctx.page.storageKeys(prefix), [], 'no pre-existing attempts');
+  a.done();
+
+  await click('.Home [data-exam="fx-mini"] button');
+  const nameInput = '.Setup input[name="studentName"]';
+  await view(nameInput);
+  await ctx.drive.sendKeysTo(nameInput, student);
+  await click('.Setup__actions .Pill--primary');
+  await click('.SectionIntro__actions button');
+  await click(`${question} [role="radio"][data-option="B"]`);
+  await click(`${question} .QuestionBar__mark button`);
+  const work = { student, selected: ['B'], marked: 'true' };
+  a.ok(isDeepStrictEqual((await view(question)).work, work), 'work entered on question 1');
+  await click('.ExamFrame__tool--more button');
+  await click('.MoreMenu li:last-child [role="menuitem"]');
+  await click('.MoreConfirm--exit .Checkbox');
+  await click(confirm);
+
+  const home = await view('.Home [data-attempt]');
+  const id = home.rows[0]?.id;
+  if (!a.match(id, /^[a-f0-9]{32}$/, 'new attempt ID')) return;
+  const rows = [{ id, displayedId: id, form: mini.title, student }];
+  a.ok(isDeepStrictEqual(home.rows, rows), 'one Home row for the new sitting');
+  const key = prefix + id;
+  const stored = async () => JSON.parse((await ctx.page.storageGet([key]))[key]);
+  const original = await stored();
+  const { revision, snapshot } = original ?? {};
+  const attempt = snapshot?.attempt;
+  a.match(original?.recordId, /^[a-f0-9]{32}$/, 'original storage record ID');
+  a.ok(Number.isSafeInteger(revision) && revision > 0, 'the sitting has a saved revision');
+  a.deepEqual([attempt?.id, attempt?.studentName, attempt?.examId, attempt?.examHash], [id, student, mini.id, mini.hash], 'saved identity');
+  const first = attempt?.questions?.[1];
+  a.deepEqual([first?.selected, first?.marked], ['B', true], 'saved answer and mark');
+  a.done();
+
+  const action = (label) => `.Home [data-attempt="${id}"] button[aria-label^="${label},"]`;
+  const which = `${mini.title}, ${student}, attempt ID ${id}.`;
   const known = (await ctx.downloads.list()).map((file) => file.name);
-  await ctx.drive.clickSelector(exportSelector);
+  await click(action('Export'));
+  a.deepEqual((await view(confirm)).dialog, ['Export this attempt?', which, 'Export'], 'export confirmation names the sitting');
+  await ctx.sleep(SETTLE_MS);
+  a.deepEqual((await ctx.downloads.list()).map((file) => file.name), known, 'no download before confirmation');
+  a.done();
+  await ctx.drive.clickSelector(confirm);
   const fresh = await waitForFile(ctx, known);
-  a.equal(fresh.length, 1, "files saved by the app's export control");
-  if (!fresh[0]) return;
-  a.match(fresh[0].name, EXPORT_NAME, 'saved file name');
-  JSON.parse((await ctx.downloads.read(fresh[0].name)).toString('utf8'));
-  await ctx.drive.sendKeysTo(importSelector, ctx.downloads.pathOf(fresh[0].name));
-  await ctx.sleep(500);
-  const marker = await ctx.page.readMarker();
-  a.equal(marker.alive, true, "the page survives the app's import");
+  if (!a.equal(fresh.length, 1, 'files saved by the confirmed export')) return;
+  const { name, size } = fresh[0];
+  if (!a.match(name, EXPORT_NAME, 'app export file name')) return;
+  const file = JSON.parse((await ctx.downloads.read(name)).toString('utf8'));
+  const expected = { format: 'apcy-attempt', version: 1, revision, examId: mini.id, examHash: mini.hash, snapshot };
+  if (!a.ok(isDeepStrictEqual(file, expected), 'download matches the saved attempt envelope and entire snapshot')) return;
+
+  // Only delete the synthetic sitting just verified above. Drop all in-memory state too.
+  await click(action('Delete'));
+  const checkbox = '[role="dialog"] .Checkbox';
+  if (!a.deepEqual((await view(checkbox)).dialog, ['Delete this attempt?', which, 'Delete attempt'], 'delete confirmation names the sitting')) return;
+  await ctx.drive.clickSelector(checkbox);
+  await click(confirm);
+  const deleted = await view(outcome);
+  a.equal(deleted.notice, 'The attempt was deleted.', 'Home reports deletion');
+  a.deepEqual(deleted.rows, [], 'Home removed the original attempt');
+  a.deepEqual(await ctx.page.storageKeys(prefix), [], 'deletion removed the saved attempt');
+  a.done();
+  await ctx.sleep(1500); // Allow WebKit to commit the deletion before closing.
+  await ctx.session.relaunch();
+  a.deepEqual((await view(fileInput)).rows, [], 'Home is empty after relaunch');
+  a.deepEqual(await ctx.page.storageKeys(prefix), [], 'storage is empty before import');
+  a.done();
+
+  const before = await ctx.page.readMarker();
+  await ctx.drive.sendKeysTo(fileInput, ctx.downloads.pathOf(name));
+  const imported = await view(outcome);
+  a.equal(imported.notice, 'The attempt file was imported.', 'Home reports a saved import');
+  a.ok(isDeepStrictEqual(imported.rows, rows), 'Home restored the exported identity');
+  a.deepEqual(await ctx.page.storageKeys(prefix), [key], 'only the exported attempt was restored');
+  const restored = await stored();
+  a.match(restored?.recordId, /^[a-f0-9]{32}$/, 'imported storage record ID');
+  a.ok(restored?.recordId !== original.recordId, 'import created a new storage record');
+  a.equal(restored?.revision, revision, 'restored revision');
+  a.ok(isDeepStrictEqual(restored?.snapshot, snapshot), 'restored snapshot matches the export');
+  a.done();
+  await click(action('Resume'));
+  a.ok(isDeepStrictEqual((await view(question)).work, work), 'Resume shows the same student, answer and review mark');
+  const after = await ctx.page.readMarker();
+  a.ok(after.alive && after.token === before.token, 'the page survives import and Resume');
+  a.done();
+  ctx.note(`${name} (${size} bytes), fx-mini attempt ${id}, revision ${revision}, deleted, reimported and resumed at question 1 with B selected and marked`);
 });
 
 add('storage.roundtrip', 'storage survives a close and a relaunch', async (ctx, a) => {

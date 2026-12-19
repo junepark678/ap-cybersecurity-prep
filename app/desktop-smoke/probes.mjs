@@ -55,6 +55,7 @@ export function catalogue() {
     exams: exams.map((exam) => ({
       id: exam.id,
       title: exam.title,
+      hash: exam.hash,
       order: exam.order,
       count: exam.question_count,
       questions: exam.questions,
@@ -454,6 +455,32 @@ export function installKeyRecorder() {
 export function takeKeys() {
   const log = window[Symbol.for('apcy.smoke.keys')] ?? [];
   return log.splice(0, log.length);
+}
+
+/** Read the app's own UI once a control is ready. Only WebDriver clicks or types. */
+export function appView(selector) {
+  const target = document.querySelector(selector);
+  if (!target || target.matches(':disabled, [aria-disabled="true"]')) return null;
+  const text = (css, root = document) => root.querySelector(css)?.textContent.trim() ?? null;
+  const question = document.querySelector('.QuestionPane[data-question="1"]');
+  return {
+    rows: [...document.querySelectorAll('.Home [data-attempt]')].map((row) => ({
+      id: row.dataset.attempt,
+      displayedId: text('.Attempt__id', row),
+      form: text('.Attempt__form', row),
+      student: text('.Attempt__name', row),
+    })),
+    notice: text('#home-outcome'),
+    dialog: [
+      text('[role="dialog"] .Dialog__title'), text('[role="dialog"] .Dialog__body p'),
+      text('[role="dialog"] .Dialog__actions .Pill--primary'),
+    ],
+    work: question && {
+      student: text('.ExamFrame__name'),
+      selected: [...question.querySelectorAll('[role="radio"][aria-checked="true"]')].map((option) => option.dataset.option),
+      marked: question.querySelector('.QuestionBar__mark button')?.getAttribute('aria-pressed'),
+    },
+  };
 }
 
 /** Storage round-trip helpers. */

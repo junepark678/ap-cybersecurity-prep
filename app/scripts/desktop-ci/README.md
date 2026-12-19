@@ -17,9 +17,11 @@ since the overall workflow can pass when that job fails.
 ## What the artifacts prove
 
 The smoke jobs record the executable hash, results, gaps, screenshot and logs.
-Linux fails on any skipped check or gap beyond the two documented in the
-[smoke harness](../../desktop-smoke/README.md). Windows uses a fresh hosted
-runner and the development identifier's own data folder.
+Linux requires a single full report with every check passing exactly once.
+This includes the independent shell download and file input probes and the
+[Home export and import flow](../../desktop-smoke/README.md#home-export-and-import-on-linux).
+Windows uses a fresh hosted runner and the development identifier's own data
+folder. Its Home roundtrip remains manual because Downloads is shared.
 
 Bundle jobs derive Rust notices before the release build and check the installed
 licence file against the combined web and Rust notices. The inventory must derive
@@ -99,8 +101,9 @@ blocked promotion on unreviewed components including the GStreamer plugin,
 deb dependencies and AppImage libraries. No approved installer resulted.
 
 The integrated Linux run at smoke revision `23b1fad` passed 44 checks, including
-external GTK drops for the sentinel and all twelve blob variants. CI now requires
-both drop checks. Every declared font face must load. Only application export/import may report a gap.
+external GTK drops for the sentinel and all twelve blob variants. CI requires
+both drop checks, all declared font faces and the app's own `app.export-import`
+check. The Linux report has no gap exceptions.
 
 The [Ubuntu 22.04 Linux inventory review](../native-inventory-linux/README.md)
 records the deb plugin, packaged notices and OS dependencies. The local deb
