@@ -122,8 +122,15 @@ give the missing detail. The certified files and their measured values remain un
 
 ### Behaviour checks for implementation
 
+The [browser review](../../reviews/app/README.md#dispositions) prompted the
+first three checks (F7, F8 and F10). They clarify the practice rulings
+without changing the certified measurements.
+
 | Action | Expected outcome |
 |---|---|
+| Let time expire in a working view and try to edit during the [notice](../../specs/ui/decisions.md#starts-deadlines-and-recovery) | The section is already locked. Timely work survives and late input is rejected. The notice clears automatically after 600 ms in I or 1500 ms in II. The break clock starts at I's deadline. |
+| Clear an answer and mark the question within one [save interval](../../specs/ui/decisions.md#saving-answers-and-marks) | Both changes apply immediately. Check the blank and mark in storage after the 250 ms write window. Repeat with immediate navigation to check the forced flush. |
+| Invoke [Annotate](../../specs/ui/decisions.md#reading-and-annotation) with no selection, then with a pointer or platform selection | First expect the hint. With text selected, use the keyboard to open the sheet, style, add a note, save, reopen, cancel an edit and delete. Record partial keyboard coverage for initiating a new annotation. |
 | Hide at 5:01, cross 5:00 while typing, press the timer shortcut twice | The first press closes the original alert. The second leaves red digits visible and Hide disabled. Focus stays in the response. |
 | Exit Section I and return four minutes after its deadline, then repeat with a twelve-minute delay | S6 reads 6:00 in the first case and waits at 0:00 in the second. Section II has its full time on activation. |
 | Start an unscheduled break on either review page, then resume | Return to that same review page per #20 E-2. If time expired, advance to S6 or S10 instead. |
