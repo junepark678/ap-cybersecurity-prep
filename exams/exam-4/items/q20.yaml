@@ -20,29 +20,29 @@ options:
       text: "Payment card information — post a total without the entries."
   B:
     - type: paragraph
-      text: "Payment card information — post the entries with the total."
+      text: "Payment card information — post the entries without names."
   C:
     - type: paragraph
       text: "Personally identifiable information — post a total without the entries."
   D:
     - type: paragraph
-      text: "Personally identifiable information — post the entries with the total."
+      text: "Personally identifiable information — post the entries without names."
 key: C
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
   A: "A total suffices, but the register contains no card payment details."
-  B: "The fields are unrelated to processing card payments, and publishing them exposes visitors."
+  B: "The register holds no card details, and birth dates with home addresses still identify visitors."
   C: "The fields identify people, and a count can be published without disclosing those fields."
-  D: "This classifies the data correctly but releases names, birth dates and addresses."
+  D: "This classifies the data correctly, but birth dates with home addresses still identify visitors."
 misconception_tags:
   - address-as-payment-record
   - payment-label-and-identifying-release
-  - classification-without-protection
+  - name-removal-as-anonymization
 explanation:
   - type: paragraph
-    text: "Names, birth dates and addresses can identify individual visitors. That makes the entries personally identifiable information. A name and address can appear in a payment record, but the register contains no card details. A total answers the public question without revealing who visited. Including the entries would expose those identities."
+    text: "Names, birth dates and addresses can identify individual visitors. That makes the entries personally identifiable information. A name and address can appear in a payment record, but the register contains no card details. A total answers the public question without revealing who visited. Removing names would still leave birth dates and addresses that can identify visitors."
 difficulty: easy
 est_seconds: 39
 calibration_anchor: none
