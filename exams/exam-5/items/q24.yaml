@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-5-q24
+exam: exam-5
+number: 24
+set_id: null
+unit: "3"
+topic: "3.2"
+lo: "3.2.A"
+ek: ["3.2.A.1"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Rivermint Dispatch router standard"
+      body:
+        - type: paragraph
+          text: >-
+            Routers may not store local user accounts. Send administrative sign-ins to the
+            approved authentication server.
+        - type: paragraph
+          text: "Disable unused services and keep a firewall in place."
+stem:
+  - type: paragraph
+    text: "Why does the standard prohibit local accounts on routers?"
+options:
+  A:
+    - type: paragraph
+      text: "To prevent connections to unused management services"
+  B:
+    - type: paragraph
+      text: "To keep local logins from bypassing the approved server"
+  C:
+    - type: paragraph
+      text: "To let a firewall decide which administrators may sign in"
+  D:
+    - type: paragraph
+      text: "To let staff sign in locally during a server outage"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Disabling unused services is a separate requirement."
+  B: >-
+    Without a router-local account, administrators have to use the approved authentication
+    service.
+  C: >-
+    The policy assigns sign-in checks to the server, while the firewall has a separate role.
+  D: "Local fallback would require the accounts that the policy prohibits."
+misconception_tags: ["service-as-account-control", "firewall-as-authenticator", "local-fallback"]
+explanation:
+  - type: paragraph
+    text: >-
+      A router with local accounts could check a password itself. Removing those accounts
+      makes administrative access depend on the approved server and rules out local fallback
+      during an outage. Disabling unused services limits available connections. The firewall
+      controls traffic and the server checks administrator identities.
+difficulty: easy
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: router-account-policy
+  evidence_kind: policy-clause
+  direction: forward
+scenario: rivermint-router-policy
+artifacts: ["excerpt"]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-1-q19
+exam: exam-1
+number: 19
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.A"
+ek: ["3.3.A.1"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q19-zones.svg"
+      alt: >-
+        Internet visitors connect to a firewall with two zones. Zone X contains a public tour
+        calendar and an online booking site. Zone Y contains staff payroll and guide
+        schedules.
+      caption: "Services at Settlefin Tours"
+stem:
+  - type: paragraph
+    text: "Which description identifies the role of zone X in this network?"
+options:
+  A:
+    - type: paragraph
+      text: "A guest network for visitors to connect their own devices"
+  B:
+    - type: paragraph
+      text: "A screened subnet for services offered to Internet users"
+  C:
+    - type: paragraph
+      text: "A management network for staff to administer the firewall"
+  D:
+    - type: paragraph
+      text: "A private subnet for employees to share internal records"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: >-
+    The diagram places company services in X and shows visitors connecting from the Internet.
+  B: >-
+    The calendar and booking site are public services in a zone apart from payroll.
+  C: "Neither resource in X is a firewall management interface."
+  D: "Payroll and guide schedules belong to Y."
+misconception_tags:
+  - public-site-as-guest-network
+  - service-as-management-interface
+  - swapped-zone-roles
+explanation:
+  - type: paragraph
+    text: >-
+      Visitors use the calendar and booking site over the Internet. A screened subnet, also
+      called a DMZ, separates these services from private records in zone Y. The diagram shows
+      no visitor devices or firewall management tools in X.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: screened-subnet-role
+  evidence_kind: diagram-element
+  direction: forward
+scenario: settlefin-booking
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

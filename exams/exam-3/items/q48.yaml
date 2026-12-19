@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-3-q48
+exam: exam-3
+number: 48
+set_id: null
+unit: '3'
+topic: '3.2'
+lo: 3.2.A
+ek:
+- 3.2.A.3
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Whiteplume Acoustics drafts a document that lists which job roles may connect to the internal
+    network from home, requires those users to sign in with multifactor authentication, and forbids split
+    tunneling while they are connected. Which policy is this document?
+options:
+  A:
+  - type: paragraph
+    text: Router security policy
+  B:
+  - type: paragraph
+    text: Switch security policy
+  C:
+  - type: paragraph
+    text: VPN policy
+  D:
+  - type: paragraph
+    text: Wireless security policy
+key: C
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: A router security policy sets router configuration, such as banning local accounts and unneeded services;
+    it does not govern remote staff connections.
+  B: A switch security policy covers switch accounts, port security and MAC filtering, not remote access.
+  C: Allowed roles for remote connection, required authentication and a ban on split tunneling are VPN
+    policy requirements.
+  D: A wireless security policy covers wireless authentication, encryption and beacon frames, not connections
+    from home.
+misconception_tags:
+- remote-access-as-router-policy
+- authentication-implies-switch-policy
+- home-connection-as-wireless
+explanation:
+- type: paragraph
+  text: A VPN policy sets the minimum requirements for employees who reach the internal network remotely.
+    It can state which roles may use the VPN, how they authenticate (for example with MFA) and that split
+    tunneling is not allowed. Router and switch policies set baselines for those devices, and a wireless
+    policy covers the organization's wireless networks.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: remote-tunnel-policy
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: whiteplume-remote-access
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Split tunneling is recognized as a VPN policy item only (3.2.A.3 recognition
+  limit).'

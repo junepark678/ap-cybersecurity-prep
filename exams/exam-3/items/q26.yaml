@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-3-q26
+exam: exam-3
+number: 26
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.A"
+ek: ["3.1.A.4"]
+skill_category: 1
+skill: "1.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Network monitor at Whiteplume Acoustics"
+      rows:
+        - n: 1
+          text: >-
+            Jun 12 14:22:01 plume-mix netwatch: Broadcast ICMP requests list tone-desk as
+            sender
+        - n: 2
+          text: >-
+            Jun 12 14:22:02 plume-mix netwatch: Many devices send ICMP replies to tone-desk
+        - n: 3
+          text: "Jun 12 14:22:03 plume-mix netwatch: Link to tone-desk at capacity"
+        - n: 4
+          text: "Jun 12 14:22:04 plume-mix netwatch: Audio transfers to tone-desk time out"
+stem:
+  - type: paragraph
+    text: >-
+      Staff conclude that a smurf attack interrupted audio transfers. A separate check confirms
+      that tone-desk sent no requests. Which observed traffic pattern supports their conclusion?
+options:
+  A:
+    - type: paragraph
+      text: "A burst of requests from tone-desk used up its outgoing capacity."
+  B:
+    - type: paragraph
+      text: "A burst of replies from tone-desk crowded out other devices’ traffic."
+  C:
+    - type: paragraph
+      text: "A burst of requests sent directly to tone-desk filled its incoming link."
+  D:
+    - type: paragraph
+      text: "A burst of replies to tone-desk crowded out incoming audio transfers."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The independent check rules out a request burst sent by tone-desk."
+  B: "Row 2 makes tone-desk the destination of the replies."
+  C: >-
+    Row 1 describes broadcast requests, and row 2 shows replies reaching the victim.
+  D: >-
+    Replies from many devices converge on the falsely listed sender just as the link fills and
+    transfers fail.
+misconception_tags: ["trust-reported-sender", "reverse-reply-direction", "direct-request-flood"]
+explanation:
+  - type: paragraph
+    text: >-
+      The requests name tone-desk as the sender even though it sent none. Devices responding
+      to the broadcast directed their replies to tone-desk. Those replies filled the link and
+      disrupted audio transfers. The victim neither sent the burst nor received a flood of
+      direct requests.
+difficulty: medium
+est_seconds: 66
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: broadcast-denial-signal
+  evidence_kind: log-line
+  direction: inverse
+scenario: whiteplume-reply-burst
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

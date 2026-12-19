@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-2-q08
+exam: exam-2
+number: 8
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.A"
+ek: ["3.3.A.3"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Russetwheel Repair divides its workshop computers into two networks that share the same
+      physical switches. Which term describes this logical separation?
+options:
+  A:
+    - type: paragraph
+      text: "A screened subnet for Internet services"
+  B:
+    - type: paragraph
+      text: "A private tunnel for remote employees"
+  C:
+    - type: paragraph
+      text: "A virtual LAN (VLAN) for each work group"
+  D:
+    - type: paragraph
+      text: "A dedicated physical switch for each group"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The groups share switches, and no public service zone is described."
+  B: >-
+    The computers are grouped locally. The scenario describes no remote connection.
+  C: "A VLAN is a logical division of devices on shared switches."
+  D: "Separate hardware contradicts the shared switches."
+misconception_tags: ["dmz-as-any-segment", "tunnel-as-logical-lan", "physical-switch-per-group"]
+explanation:
+  - type: paragraph
+    text: >-
+      A virtual LAN (VLAN) is a logical group of devices on shared switches. A screened subnet
+      separates public services, a private tunnel connects remote users, and dedicated
+      switches would separate the groups physically.
+difficulty: easy
+est_seconds: 34
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: virtual-lan-recognition
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: russetwheel-workgroups
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

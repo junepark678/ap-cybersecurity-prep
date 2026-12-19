@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="244" viewBox="0 0 560 244">
+  <title>Needlethorn Labs access requirements</title>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="middle" fill="#162c40">
+    <rect x="10" y="10" width="198" height="90" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="109" y="49" font-size="16" fill="#162c40" font-weight="bold">Intake desk</text>
+    <text x="109" y="71" font-size="16" fill="#162c40">Staff login</text>
+    <rect x="352" y="10" width="198" height="90" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="451" y="49" font-size="16" fill="#162c40" font-weight="bold">Review desk</text>
+    <text x="451" y="71" font-size="16" fill="#162c40">Staff login</text>
+    <path d="M210 72H350" fill="none" stroke="#36536d" stroke-width="2"/>
+    <path d="M341 67l9 5 -9 5Z" fill="#36536d" stroke="#36536d" stroke-width="1"/>
+    <path d="M220 67l-9 5 9 5Z" fill="#36536d" stroke="#36536d" stroke-width="1"/>
+    <text x="280" y="33" font-size="15" fill="#162c40" font-weight="bold">Required</text>
+    <text x="280" y="53" font-size="15" fill="#162c40">file exchange</text>
+    <rect x="10" y="134" width="248" height="100" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="134" y="167" font-size="16" fill="#162c40" font-weight="bold">Test rigs</text>
+    <text x="134" y="189" font-size="16" fill="#162c40">Staff login</text>
+    <text x="134" y="211" font-size="16" fill="#162c40">Keep traffic local</text>
+    <rect x="302" y="134" width="248" height="100" rx="6" fill="#e7f4f3" stroke="#176668" stroke-width="2"/>
+    <text x="426" y="167" font-size="16" fill="#162c40" font-weight="bold">Visitor displays</text>
+    <text x="426" y="189" font-size="16" fill="#162c40">No login</text>
+    <text x="426" y="211" font-size="16" fill="#162c40">Keep traffic local</text>
+  </g>
+</svg>
