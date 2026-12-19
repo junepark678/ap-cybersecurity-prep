@@ -130,13 +130,34 @@ def test_firewall_must_cover_a_previously_unfiltered_backup():
     fails(item, "not unique: options A, D")
 
 
-def test_firewall_order_needs_the_right_origin_outage_link_and_side_of_the_merge():
+def full_work_order():
     item = record(12)
+    item["stem"][0]["text"] = (
+        "Each junction uses its solid route unless that link fails. It then uses its dashed "
+        "route. Which work order identifies traffic that bypasses both internet firewalls "
+        "during a single link outage and places a new one on a solid line in its path?"
+    )
+    for label, blocks in item["options"].items():
+        if label in "AC":
+            origin, failed, link = "Parts counter", "cable", "fiber"
+        else:
+            origin, failed, link = "Packing station", "fiber", "cable"
+        side = "after" if label in "AD" else "before"
+        blocks[0]["text"] = (
+            f"{origin} during a {failed} outage. Install on the {link} route just {side} the merge."
+        )
+    return item
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_firewall_order_needs_the_right_origin_outage_link_and_side_of_the_merge(legacy):
+    item = full_work_order() if legacy else record(12)
+    assert runner.check_item(item, {}) == (runner.VERIFIED, "")
     options = item["options"]
     for old, new in [
         ("Parts counter", "Packing station"),
-        ("a cable outage", "a fiber outage"),
-        ("fiber route", "cable route"),
+        ("cable outage", "fiber outage"),
+        ("the fiber", "the cable"),
     ]:
         edit(options["A"][0], old, new)
         fails(item, "no option satisfies")
@@ -144,6 +165,16 @@ def test_firewall_order_needs_the_right_origin_outage_link_and_side_of_the_merge
     edit(options["A"][0], "after", "before")
     edit(options["C"][0], "before", "after")
     fails(item, "selects C")
+
+
+def test_work_order_format_must_match_the_stem_even_on_distractors():
+    short, full = record(12), full_work_order()
+    for item, other in [(short, full), (full, short)]:
+        mixed = {**item["options"], "D": other["options"]["D"]}
+        fails(dict(item, options=mixed), "option D")
+        fails(dict(item, options=other["options"]), "option A")
+    edit(full["options"]["D"][0], "cable route", "radio route")
+    fails(full, "option D")
 
 
 @pytest.mark.parametrize("patrol", ["B", "D"])
@@ -212,7 +243,10 @@ def test_guard_view_changes_with_the_positions_of_both_doors():
         (12, "stem", "single link outage", "double outage"),
         (12, "stem", "solid line", "dashed line"),
         (12, "alt", "before F2", "before F1"),
-        (12, "D", "cable route", "radio route"),
+        (12, "D", "cable merge", "radio merge"),
+        (12, "D", "fiber outage", "radio outage"),
+        (12, "D", "just after", "near"),
+        (12, "D", "(fiber outage), ", ""),
         (12, "D", "after", "before"),
         (16, "stem", "without warning", "on a schedule"),
         (16, "stem", "at least", "at most"),

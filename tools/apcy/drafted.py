@@ -303,17 +303,22 @@ def _numeric_order_value(text: str) -> tuple[tuple[Decimal, ...] | None, str, st
             return None, "", "has an invalid report time or minute count"
         return (_clock_minutes(match[1]), Decimal(match[2])), "report time/minutes", ""
 
-    if re.match(r"Coverage costs \S+ with local checks alone and\b", text):
+    # Only the parenthesized pairs get their labels from the stem. Do not mix the two forms.
+    if text.startswith("($"):
+        match = re.fullmatch(rf"\({_DOLLARS}, {_DOLLARS}\)", text)
+        unit = "(local/plan)"
+    elif re.match(r"Coverage costs \S+ with local checks alone and\b", text):
         match = re.fullmatch(
             rf"Coverage costs {_DOLLARS} with local checks alone and {_DOLLARS} with the plan\.",
             text,
         )
-        if not match:
-            return None, "", "has an invalid cost comparison"
-        amounts = tuple(Decimal(amount.replace(",", "")) for amount in match.groups())
-        return amounts, "local/plan", ""
-
-    return parse_option_number(text)
+        unit = "local/plan"
+    else:
+        return parse_option_number(text)
+    if not match:
+        return None, "", "has an invalid cost comparison"
+    amounts = tuple(Decimal(amount.replace(",", "")) for amount in match.groups())
+    return amounts, unit, ""
 
 
 def option_texts(item: dict[str, Any]) -> dict[str, str]:

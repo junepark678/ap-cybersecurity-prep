@@ -26,21 +26,21 @@ stem:
   - type: paragraph
     text: >-
       Each junction uses its solid route unless that link fails. It then uses its dashed
-      route. Which work order identifies traffic that bypasses both internet firewalls
-      during a single link outage and places a new one on a solid line in its path?
+      route. Which work order identifies traffic bypassing both internet firewalls during
+      a single link outage and places a new firewall on a solid line to check it?
 options:
   A:
     - type: paragraph
-      text: "Parts counter during a cable outage. Install on the fiber route just after the merge."
+      text: "Parts counter (cable outage), just after the fiber merge"
   B:
     - type: paragraph
-      text: "Packing station during a fiber outage. Install on the cable route just before the merge."
+      text: "Packing station (fiber outage), just before the cable merge"
   C:
     - type: paragraph
-      text: "Parts counter during a cable outage. Install on the fiber route just before the merge."
+      text: "Parts counter (cable outage), just before the fiber merge"
   D:
     - type: paragraph
-      text: "Packing station during a fiber outage. Install on the cable route just after the merge."
+      text: "Packing station (fiber outage), just after the cable merge"
 key: A
 option_order: free
 judgment: false
