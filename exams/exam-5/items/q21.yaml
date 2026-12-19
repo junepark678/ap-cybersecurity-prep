@@ -14,24 +14,23 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Slatebird Design has separate network zones for clients and designers. The firm needs
-      to establish the identity of anyone entering either zone. Clients need to view samples
-      on their own phones. Designers work with private plans that may be opened only on
-      equipment issued by the firm. Each plan lists all its access checks. Which plan
-      best meets these requirements?
+      Slatebird Design must identify everyone entering its separate client and designer
+      network zones. Clients need to view samples on personal phones. Designers may open
+      private plans only on company-issued devices. Each proposal lists all access checks. Which
+      works best?
 options:
   A:
     - type: paragraph
-      text: "Check both groups’ logins and require company devices for both groups."
+      text: "Check both groups’ logins. Require company devices for both groups."
   B:
     - type: paragraph
-      text: "Check designers’ logins and require company devices for designers."
+      text: "Check designers’ logins. Require company devices for designers."
   C:
     - type: paragraph
-      text: "Check designers’ logins and require company devices for both groups."
+      text: "Check designers’ logins. Require company devices for both groups."
   D:
     - type: paragraph
-      text: "Check both groups’ logins and require company devices for designers."
+      text: "Check both groups’ logins. Require company devices for designers."
 key: D
 option_order: free
 judgment: true
@@ -59,7 +58,7 @@ explanation:
       private plans on company equipment. Extending that check to the client zone would
       prevent clients from viewing samples on their own phones.
 difficulty: medium
-est_seconds: 71
+est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:

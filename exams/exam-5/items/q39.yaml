@@ -15,24 +15,23 @@ stem:
   - type: paragraph
     text: >-
       At Goldfinch Bay Bakery a switch normally sends wage reports directly between two
-      computers. The reports contain unencrypted wage totals. Bank details stay on disk.
-      A third computer listens on another port. Media access control (MAC) flooding fills the switch’s
-      address table, displacing the entry for the receiving computer. How does the chance of
-      capturing a report on the third computer change, and what private data could
-      the listener read from it?
+      computers. The reports contain unencrypted wage totals; bank details stay on disk.
+      A third computer listens on another port. Media access control (MAC) flooding fills the
+      switch’s address table, displacing the receiving computer’s entry. How does the third
+      computer’s chance of capturing a report change, and what could a captured report reveal?
 options:
   A:
     - type: paragraph
-      text: "The chance stays the same. A captured report reveals wage totals but no bank details."
+      text: "The chance stays the same; wage totals but no bank details."
   B:
     - type: paragraph
-      text: "The chance increases. A captured report reveals both wage totals and bank details."
+      text: "The chance increases; both wage totals and bank details."
   C:
     - type: paragraph
-      text: "The chance stays the same. A captured report reveals both wage totals and bank details."
+      text: "The chance stays the same; both wage totals and bank details."
   D:
     - type: paragraph
-      text: "The chance increases. A captured report reveals wage totals but no bank details."
+      text: "The chance increases; wage totals but no bank details."
 key: D
 option_order: free
 judgment: false
@@ -55,7 +54,7 @@ explanation:
       making capture more likely. The listener can read the unencrypted wage totals.
       The bank details stay on disk and never cross the switch in the report.
 difficulty: medium
-est_seconds: 58
+est_seconds: 52
 calibration_anchor: none
 novelty: original
 fingerprint:

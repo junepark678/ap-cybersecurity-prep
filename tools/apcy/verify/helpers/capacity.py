@@ -72,6 +72,12 @@ def licence_quote(stem: str) -> LicenceQuote:
     )
 
 
+PAIRED_COST_QUESTION = (
+    "Which monthly totals (without the plan, then with it) best justify that choice for "
+    "monitoring all files critical to production?"
+)
+
+
 def integrity_cost(stem: str) -> tuple[int, int]:
     """Price the critical files locally and with a plan covering the oven settings."""
     counts = {"two": 2, "three": 3, "four": 4, "five": 5}
@@ -81,8 +87,9 @@ def integrity_cost(stem: str) -> tuple[int, int]:
         r"A (\S+) monthly plan checks only the oven settings and menus for changes\. "
         r"Local digest checks cost (\S+) per file monthly, with or without the plan\. "
         r"With a (\S+) monthly budget, the bakery chose local checks alone\. "
+        rf"(?:{re.escape(PAIRED_COST_QUESTION)}|"
         r"Which cost comparison best justifies that choice for monitoring files "
-        r"critical to production\?",
+        r"critical to production\?)",
         stem,
     )
     if not match:
@@ -96,10 +103,13 @@ def integrity_cost(stem: str) -> tuple[int, int]:
     return local, supplemented
 
 
-def integrity_claim(text: str) -> tuple[int, int]:
-    match = re.fullmatch(
-        r"Coverage costs (\S+) with local checks alone and (\S+) with the plan", text
+def integrity_claim(text: str, *, paired: bool = False) -> tuple[int, int]:
+    pattern = (
+        r"\((\S+), (\S+)\)"
+        if paired
+        else r"Coverage costs (\S+) with local checks alone and (\S+) with the plan"
     )
+    match = re.fullmatch(pattern, text)
     if not match:
         raise ValueError("give both monthly coverage costs")
     return _dollars(match[1]), _dollars(match[2])

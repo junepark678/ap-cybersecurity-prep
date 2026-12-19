@@ -33,26 +33,26 @@ stimulus:
         result=allowed'
 stem:
 - type: paragraph
-  text: Rivermint Dispatch keeps public route totals in the first 500 bytes of parcels.log on mint-sort.
-    The rest of the file lists customer addresses and door codes. The maintenance account shifttech
-    needs the totals but has no delivery duties. Rows 3 and 4 show its nightly report job.
+  text: Rivermint Dispatch’s parcels.log begins with 500 bytes of public route totals followed
+    by customer addresses and door codes. The maintenance account shifttech needs the totals
+    but has no delivery duties.
 - type: paragraph
-  text: Tonight the job will request as many bytes as it read in row 4, starting at the beginning
-    of the file. Permissions and file layout are unchanged. Which risk assessment for tonight’s run
-    is best supported?
+  text: Rows 3–4 show its nightly report job. Tonight it will request as many bytes as it
+    read (row 4), starting at the file’s beginning. Permissions and layout are unchanged.
+    Which assessment of the read is best supported?
 options:
   A:
   - type: paragraph
-    text: Another successful read is unlikely and would expose private delivery details.
+    text: Success is unlikely and would expose private details.
   B:
   - type: paragraph
-    text: Another successful read is likely and would reveal just the public route totals.
+    text: Success is likely and would reveal just public totals.
   C:
   - type: paragraph
-    text: Another successful read is likely and would expose private delivery details.
+    text: Success is likely and would expose private details.
   D:
   - type: paragraph
-    text: Another successful read is unlikely and would reveal just the public route totals.
+    text: Success is unlikely and would reveal just public totals.
 key: C
 option_order: free
 judgment: true
@@ -78,7 +78,7 @@ explanation:
     boundary into addresses and door codes. Exposing those details to a maintenance account is
     a serious loss of confidentiality even though the job needs just the public totals.
 difficulty: medium
-est_seconds: 85
+est_seconds: 79
 calibration_anchor: formats.system_log
 novelty: original
 fingerprint:

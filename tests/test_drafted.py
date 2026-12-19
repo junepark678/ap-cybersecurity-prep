@@ -622,13 +622,15 @@ REPORTS = [
     "The 00:01 report is 1 minute late.",
     "The 23:59 report is 2 minutes late.",
 ]
+COST_PAIRS = [(9, 9), (9, 10), (10, 0), (10, "1,000")]
 COSTS = [
     f"Coverage costs ${local} with local checks alone and ${plan} with the plan."
-    for local, plan in [(9, 9), (9, 10), (10, 0), (10, "1,000")]
+    for local, plan in COST_PAIRS
 ]
+COMPACT_COSTS = [f"(${local}, ${plan})" for local, plan in COST_PAIRS]
 
 
-@pytest.mark.parametrize("options", [SAMPLES, INTERVALS, REPORTS, COSTS])
+@pytest.mark.parametrize("options", [SAMPLES, INTERVALS, REPORTS, COSTS, COMPACT_COSTS])
 def test_numeric_pairs_compare_both_fields_as_numbers(options: list[str]) -> None:
     for order in permutations(options):
         found = natural_order_violations("q", make_item(list(order)), "natural-numeric")
@@ -664,6 +666,14 @@ def test_numeric_pairs_compare_both_fields_as_numbers(options: list[str]) -> Non
         (COSTS, "and $9", "and $1,00"),
         (COSTS, "and $9", "and $9.50"),
         (COSTS, "plan.", "plan plus $1."),
+        (COMPACT_COSTS, "$9", "$-9"),
+        (COMPACT_COSTS, "$9", "$09"),
+        (COMPACT_COSTS, ", $9", ", 9"),
+        (COMPACT_COSTS, ", $9", ", $1,00"),
+        (COMPACT_COSTS, ", $9", ", $9.50"),
+        (COMPACT_COSTS, ", $9", ", $9, $10"),
+        (COMPACT_COSTS, ", $9", ""),
+        (COMPACT_COSTS, ")", ") per file"),
     ],
 )
 def test_invalid_numeric_pair_fields_fail(options: list[str], old: str, new: str) -> None:
@@ -681,6 +691,10 @@ def test_invalid_numeric_pair_fields_fail(options: list[str], old: str, new: str
         [REPORTS[0], REPORTS[0].replace("early", "late"), *REPORTS[2:]],
         [*COSTS[:3], COSTS[2]],
         [*COSTS[:2], COSTS[3], COSTS[3].replace("1,000", "1000")],
+        [*COMPACT_COSTS[:2], COMPACT_COSTS[3], COMPACT_COSTS[3].replace("1,000", "1000")],
+        [COSTS[0], *COMPACT_COSTS[1:]],
+        ["1", *COMPACT_COSTS[1:]],
+        [f"(${n}, )" for n in range(1, 5)],
         ["1", *SAMPLES[1:]],
         [SAMPLES[0], *COSTS[1:]],
         [INTERVALS[0], *REPORTS[1:]],

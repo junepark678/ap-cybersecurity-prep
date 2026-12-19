@@ -18,21 +18,21 @@ stem:
       any of them can spoil a batch. Menu files affect just the display. A $20 monthly
       plan checks only the oven settings and menus for changes. Local digest checks cost $8
       per file monthly, with or without the plan. With a $30 monthly budget, the bakery
-      chose local checks alone. Which cost comparison best justifies that choice for
-      monitoring files critical to production?
+      chose local checks alone. Which monthly totals (without the plan, then with it)
+      best justify that choice for monitoring all files critical to production?
 options:
   A:
     - type: paragraph
-      text: "Coverage costs $16 with local checks alone and $28 with the plan."
+      text: "($16, $28)"
   B:
     - type: paragraph
-      text: "Coverage costs $16 with local checks alone and $36 with the plan."
+      text: "($16, $36)"
   C:
     - type: paragraph
-      text: "Coverage costs $24 with local checks alone and $28 with the plan."
+      text: "($24, $28)"
   D:
     - type: paragraph
-      text: "Coverage costs $24 with local checks alone and $36 with the plan."
+      text: "($24, $36)"
 key: D
 option_order: fixed
 judgment: true

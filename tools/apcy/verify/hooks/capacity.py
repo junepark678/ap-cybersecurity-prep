@@ -39,8 +39,10 @@ def licence_cost(item: ParsedItem) -> list[bool]:
 @hook("capacity.integrity-cost")
 def integrity_cost(item: ParsedItem) -> list[bool]:
     """Check both totals for complete monitoring of the production files."""
-    costs = capacity.integrity_cost(_stem(item))
-    claims = _choices(item, capacity.integrity_claim)
+    stem = _stem(item)
+    costs = capacity.integrity_cost(stem)
+    paired = stem.endswith(capacity.PAIRED_COST_QUESTION)
+    claims = _choices(item, lambda text: capacity.integrity_claim(text, paired=paired))
     if len(set(claims)) != 4:
         raise ValueError("print four distinct cost comparisons")
     return [claim == costs for claim in claims]

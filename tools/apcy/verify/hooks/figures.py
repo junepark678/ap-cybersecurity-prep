@@ -55,12 +55,18 @@ def _locations(item: ParsedItem, choices: dict[str, bool]) -> list[bool]:
 def egress_outage(item: ParsedItem) -> list[bool]:
     """Locate an unchecked flow and, for work orders, require an effective placement."""
     stem = _stem(item)
+    compact_order = (
+        "Each junction uses its solid route unless that link fails. It then uses its dashed "
+        "route. Which work order identifies traffic bypassing both internet firewalls during "
+        "a single link outage and places a new firewall on a solid line to check it?"
+    )
     work_order = (
         "Each junction uses its solid route unless that link fails. It then uses its dashed "
         "route. Which work order identifies traffic that bypasses both internet firewalls "
         "during a single link outage and places a new one on a solid line in its path?"
     )
-    if stem != work_order and stem != (
+    place_firewall = stem in (work_order, compact_order)
+    if not place_firewall and stem != (
         "Each junction uses its solid route unless that internet link fails. It then uses "
         "its dashed route. The internal firewalls check local traffic and do not apply the "
         "internet restrictions. During tests of one outage at a time, which outbound route "
@@ -68,7 +74,10 @@ def egress_outage(item: ParsedItem) -> list[bool]:
     ):
         raise ValueError("ask about internet filtering during one outage at a time")
     alt = _description(item, rf"{_NAME} · outbound routes to two internet links")
-    return _locations(item, figures.egress_outages(alt, place_firewall=stem == work_order))
+    choices = figures.egress_outages(
+        alt, place_firewall=place_firewall, compact=stem == compact_order
+    )
+    return _locations(item, choices)
 
 
 @hook("figures.motion-change")

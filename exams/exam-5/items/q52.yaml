@@ -13,20 +13,20 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Bricklace Workshops rates disclosure of either regulated enrollment file as high impact. Visitors requested the archive 120 times this month and saw just its generic title before access was denied. The current file displayed student details on 15 of 16 requests. Conditions remain unchanged. Which note best justifies a high risk rating based on likely disclosure?"
+    text: "Bricklace Workshops rates disclosure of either regulated enrollment file as high impact. This month, visitors requested the archive 120 times but saw just its generic title before being denied. The current file showed student details on 15 of 16 requests. Conditions are unchanged. Which note best justifies a high risk rating based on likely disclosure?"
 options:
   A:
     - type: paragraph
-      text: "Rate the archive high because it draws more requests than the current file."
+      text: "Rate the archive high because it draws many more requests."
   B:
     - type: paragraph
-      text: "Rate the current file high because routine visits reveal its contents."
+      text: "Rate the current file high because routine visits reveal its records."
   C:
     - type: paragraph
-      text: "Rate both high because even the archive reveals its title to visitors."
+      text: "Rate both high because even the archive shows visitors its title."
   D:
     - type: paragraph
-      text: "Rate both high because each file contains equally sensitive student records."
+      text: "Rate both high because each file holds equally sensitive student records."
 key: B
 option_order: free
 judgment: true

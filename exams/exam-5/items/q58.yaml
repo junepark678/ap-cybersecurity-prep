@@ -25,16 +25,16 @@ stem:
 options:
   A:
   - type: paragraph
-    text: It is a confirmed attack, so the analyst can record it as an intrusion
+    text: It is a confirmed attack, so the analyst can log an intrusion
   B:
   - type: paragraph
-    text: The model puts the chance it is malicious at 84%, so it needs checking
+    text: The model rates it 84% likely malicious, so it needs checking
   C:
   - type: paragraph
-    text: 84% of its packets were malicious and the other 16% were normal
+    text: 84% of its packets were malicious and the rest were normal
   D:
   - type: paragraph
-    text: Its score is below the rule's cutoff, so the alert was raised in error
+    text: Its score is below the rule's cutoff, so the alert is an error
 key: B
 option_order: free
 judgment: false

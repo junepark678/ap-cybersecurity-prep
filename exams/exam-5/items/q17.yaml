@@ -14,29 +14,29 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Rivermint Dispatch disconnected two tablets from its payroll server. A flaw still
-      lets anyone using either tablet copy local files and run up printing charges.
-      Misuse could exhaust a week’s printing budget without interrupting deliveries.
+      Rivermint Dispatch disconnected two tablets from its payroll server. A flaw still lets
+      anyone using either tablet copy local files and exhaust a week’s printing budget without
+      interrupting deliveries.
   - type: paragraph
     text: >-
-      The lobby tablet kept a copy of private pay records. Visitors now use it
-      unsupervised daily. The closely supervised office tablet displayed the same
-      records without saving them. Misuse there is unlikely.
+      The lobby tablet holds private pay records. Visitors use it unsupervised daily. The
+      closely supervised office tablet displayed those records without saving them. Misuse
+      there is unlikely.
   - type: paragraph
-    text: "Which comparison best records the remaining device risks?"
+    text: "Which assessment best compares the remaining risks?"
 options:
   A:
     - type: paragraph
-      text: "Both moderate. Disconnecting the tablets leaves printing charges as the main loss on either one."
+      text: "Both moderate. Disconnection leaves printing costs as the main loss on each tablet."
   B:
     - type: paragraph
-      text: "Both high. Each tablet displayed pay records, so either could still expose those records."
+      text: "Both high. Either tablet could still expose the pay records it displayed."
   C:
     - type: paragraph
       text: "Lobby high and office moderate. Visitors could halt deliveries by exhausting the printing budget."
   D:
     - type: paragraph
-      text: "Lobby high and office moderate. Visitors can copy pay records, while office misuse is unlikely."
+      text: "Lobby high and office moderate. Visitors can copy records, while supervision curbs office misuse."
 key: D
 option_order: free
 judgment: true
@@ -63,7 +63,7 @@ explanation:
       week’s printing budget would be costly, but deliveries could continue. That supports
       a moderate rating for the office tablet.
 difficulty: hard
-est_seconds: 92
+est_seconds: 89
 calibration_anchor: none
 novelty: original
 fingerprint:

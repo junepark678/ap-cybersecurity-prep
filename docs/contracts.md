@@ -344,6 +344,7 @@ For the pairs below, compare the first field numerically, then the second when t
 | `After HH:MM and by HH:MM — interpretation` | Interval start | Interval end |
 | `The HH:MM report is N minutes early.` or the corresponding late report | Report time | Printed minute count, regardless of direction |
 | `Coverage costs $L with local checks alone and $P with the plan.` | Local cost | Plan cost |
+| `($L, $P)` with the cost order stated in the stem | Local cost | Plan cost |
 
 Times use the 24-hour clock from `00:00` through `23:59`. An interval must end after it starts on the same day. Its interpretation must be `approved update to` or `possible tampering with` followed by a filename matching `[a-z][a-z0-9-]*\.[a-z]+`. Sample numbers and minute counts are positive integers without leading zeros. Use `1 minute` and the plural for larger counts. Costs are nonnegative whole dollars without leading zeros, optionally grouped by thousands.
 

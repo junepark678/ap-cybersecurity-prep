@@ -14,31 +14,31 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: Investigators at Northspool Fabrication conclude that an attack on the scheduling system for the tooling floor was carried out for revenge.
+  text: Investigators at Northspool Fabrication conclude that an attack on its tooling scheduler was motivated by revenge.
 - type: paragraph
   text: Which detail from their notes supports that conclusion?
 options:
   A:
   - type: paragraph
-    text: The attacker posted an essay arguing that automated tooling is morally wrong and should be stopped.
+    text: The attacker posted an essay calling automated tooling morally wrong.
   B:
   - type: paragraph
-    text: The attacker shared screenshots of the breach online and asked readers to credit it to a nickname.
+    text: The attacker posted breach screenshots and claimed credit under a nickname.
   C:
   - type: paragraph
-    text: The attacker's messages urged readers to vote for one particular candidate in the next local election.
+    text: The attacker's messages urged votes for one candidate in a local election.
   D:
   - type: paragraph
-    text: The attacker was dismissed from a job at the plant last month and wrote that the firm would regret it.
+    text: Dismissed last month, the attacker wrote that Northspool would regret it.
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
   A: An argument that automation is morally wrong points to beliefs, not to paying back a past wrong.
-  B: Seeking credit under a nickname points to a wish for recognition.
+  B: Claiming credit under a nickname points to a wish for recognition.
   C: Urging votes for a candidate points to a political agenda.
-  D: A dismissal from a job at the plant last month, followed by a warning that the firm would regret it, points to revenge for that dismissal.
+  D: A dismissal last month, followed by a warning that Northspool would regret it, points to revenge for that dismissal.
 misconception_tags:
 - beliefs-read-as-revenge
 - recognition-read-as-revenge
@@ -47,9 +47,9 @@ explanation:
 - type: paragraph
   text: Revenge means striking back over a past wrong. The dismissal gives the attacker a personal grievance. The warning that the firm would regret it supports the investigators’ conclusion that the attacker wanted to retaliate.
 - type: paragraph
-  text: Arguing that automation is morally wrong reflects beliefs. Asking to be credited under a nickname reflects a wish for recognition. Urging votes for a candidate reflects politics.
+  text: Arguing that automation is morally wrong reflects beliefs. Claiming credit under a nickname reflects a wish for recognition. Urging votes for a candidate reflects politics.
 difficulty: easy
-est_seconds: 45
+est_seconds: 39
 calibration_anchor: none
 novelty: original
 fingerprint:

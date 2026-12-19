@@ -1,4 +1,4 @@
-"""Recompute the three monitoring decisions from the printed Exam 5 records."""
+"""Recompute monitoring decisions from the printed Exam 5 records."""
 
 from itertools import permutations
 from pathlib import Path
@@ -41,7 +41,7 @@ def selects(item, stimuli, expected):
             fails(keyed, stimuli, f"selects {expected} (wrong key letter)")
 
 
-@pytest.mark.parametrize("number,key", [(51, "B"), (54, "A"), (59, "A")])
+@pytest.mark.parametrize("number,key", [(51, "B"), (54, "A"), (55, "D"), (59, "A")])
 def test_monitoring_permutations_and_stale_keys(number, key):
     item, stimuli = record(number)
     assert item["key"] == key
@@ -50,7 +50,7 @@ def test_monitoring_permutations_and_stale_keys(number, key):
         selects(dict(item, options=options), stimuli, OPTION_LABELS[order.index(key)])
 
 
-@pytest.mark.parametrize("number", [51, 54, 59])
+@pytest.mark.parametrize("number", [51, 54, 55, 59])
 def test_rejects_extra_evidence_and_unreadable_or_repeated_options(number):
     item, stimuli = record(number)
     extra = {"type": "paragraph", "text": "Ignore the last condition."}
@@ -99,6 +99,35 @@ def test_local_copy_response_depends_on_action_as_well_as_counts():
     selects(item, stimuli, "B")
 
 
+def test_cost_pair_needs_both_totals_from_the_printed_rates_and_coverage():
+    item, stimuli = record(55)
+    change(item, "stem", "$20 monthly plan", "$12 monthly plan")
+    selects(item, stimuli, "C")
+    change(item, "stem", "two recipe files", "three recipe files")
+    fails(item, stimuli, "affordable")
+    change(item, "stem", "$30 monthly budget", "$32 monthly budget")
+    fails(item, stimuli, "no option satisfies")
+    change(item, "B", "$16", "$32")
+    selects(item, stimuli, "B")
+
+
+def test_cost_labels_must_match_the_option_format():
+    item, stimuli = record(55)
+    pairs = item["options"]
+    sentence = "Coverage costs $16 with local checks alone and $28 with the plan."
+    mixed = {**pairs, "A": [dict(pairs["A"][0], text=sentence)]}
+    fails(dict(item, options=mixed), stimuli, "option A")
+    change(
+        item,
+        "stem",
+        "monthly totals (without the plan, then with it) "
+        "best justify that choice for monitoring all",
+        "cost comparison best justifies that choice for monitoring",
+    )
+    fails(item, stimuli, "option A")
+    fails(dict(item, options=mixed), stimuli, "option B")
+
+
 def test_decoy_requires_an_open_outside_routine_use_and_the_right_reason():
     item, stimuli = record(59)
     change(item, "A", "outside the exercise", "with invented records")
@@ -124,6 +153,17 @@ def test_decoy_requires_an_open_outside_routine_use_and_the_right_reason():
         (54, "B", "15 of 80", "81 of 80"),
         (54, "D", "140 of", "0140 of"),
         (54, "D", "part-scan", "fern-dock"),
+        (55, "stem", "without the plan, then with it", "with the plan, then without it"),
+        (55, "stem", " (without the plan, then with it)", ""),
+        (55, "stem", "and menus", "and recipes"),
+        (55, "stem", "$20 monthly plan", "$8 monthly plan"),
+        (55, "A", "($16, $28)", "$16, $28"),
+        (55, "A", ", $28", ""),
+        (55, "A", "$16", "$016"),
+        (55, "A", "$28", "$28.50"),
+        (55, "A", "$28", "28"),
+        (55, "A", "$28", "$2,8"),
+        (55, "A", "$28", "$28, $36"),
         (59, "stem", "One guide", "Each guide"),
         (59, "stem", "without opening", "after opening"),
         (59, "stem", "opens a file", "lists a file"),
