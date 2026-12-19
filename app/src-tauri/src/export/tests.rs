@@ -278,7 +278,59 @@ fn replaced_downloads_symlink_cannot_redirect_publish_or_cleanup() {
     let external = stage.path();
     fs::write(&external, "external").unwrap();
     assert!(stage.publish().is_err());
-    drop(stage);
     assert_eq!(fs::read_to_string(external).unwrap(), "external");
     assert!(Stage::create(&root, STAMP.into()).is_err());
+}
+
+#[test]
+fn downloads_replaced_by_a_real_directory_is_neither_published_from_nor_cleaned() {
+    for publish in [false, true] {
+        let f = Fixture::new();
+        let root = f.dir.join("Downloads");
+        let stage = Stage::create(&root, STAMP.into()).unwrap();
+        fs::write(stage.path(), "original").unwrap();
+        fs::rename(&root, f.dir.join("moved")).unwrap();
+        fs::create_dir_all(&stage.directory).unwrap();
+        fs::write(stage.path(), "replacement").unwrap();
+        let replacement = stage.path();
+        let original = f
+            .dir
+            .join("moved")
+            .join(stage.directory.file_name().unwrap())
+            .join("attempt.json");
+        if publish {
+            assert!(stage.publish().unwrap_err().kept.is_some());
+        } else {
+            drop(stage);
+        }
+        assert_eq!(fs::read_to_string(original).unwrap(), "original");
+        assert_eq!(fs::read_to_string(replacement).unwrap(), "replacement");
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 1);
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn a_finished_export_that_cannot_be_published_is_kept() {
+    use std::os::unix::fs::PermissionsExt;
+    let f = Fixture::new();
+    let staged = f.request();
+    fs::write(&staged, "complete").unwrap();
+    fs::set_permissions(&f.dir, fs::Permissions::from_mode(0o500)).unwrap();
+    let probe = f.dir.join("probe");
+    if fs::write(&probe, "").is_ok() {
+        fs::remove_file(&probe).unwrap();
+        fs::set_permissions(&f.dir, fs::Permissions::from_mode(0o700)).unwrap();
+        // Root writes anyway; desktop-linux.sh test reruns this unprivileged.
+        assert!(
+            std::env::var_os("APCY_UNPRIVILEGED").is_none(),
+            "an unwritable Downloads was still writable"
+        );
+        eprintln!("skipped: an unwritable Downloads is still writable here");
+        return;
+    }
+    f.finish(Some(staged.clone()), true);
+    fs::set_permissions(&f.dir, fs::Permissions::from_mode(0o700)).unwrap();
+    assert_eq!(fs::read_to_string(&staged).unwrap(), "complete");
+    assert_eq!(f.files(), [staged.parent().unwrap()]);
 }

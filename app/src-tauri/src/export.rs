@@ -37,13 +37,21 @@ pub fn prepare_downloads(downloads: &Path) -> io::Result<()> {
 }
 
 /// The public names to try in turn: `{stem}.{extension}`, then
-/// `{stem}-2.{extension}`, `{stem}-3.{extension}`, and so on.
-fn numbered_names<'a>(stem: &'a str, extension: &'a str) -> impl Iterator<Item = String> + 'a {
+/// `{stem}-2.{extension}`, `{stem}-3.{extension}`, and so on. Without an
+/// extension, `{stem}`, `{stem}-2`, and so on.
+fn numbered_names<'a>(
+    stem: &'a str,
+    extension: Option<&'a str>,
+) -> impl Iterator<Item = String> + 'a {
     (1..=u32::MAX).map(move |number| {
-        if number == 1 {
-            format!("{stem}.{extension}")
+        let numbered = if number == 1 {
+            stem.to_owned()
         } else {
-            format!("{stem}-{number}.{extension}")
+            format!("{stem}-{number}")
+        };
+        match extension {
+            Some(extension) => format!("{numbered}.{extension}"),
+            None => numbered,
         }
     })
 }
@@ -81,8 +89,8 @@ impl Exports {
                 }
                 drop(pending);
                 for stage in ready {
-                    if let Err(error) = stage.publish() {
-                        eprintln!("Could not save attempt export: {error}");
+                    if let Err(kept) = stage.publish() {
+                        eprintln!("Could not save attempt export: {kept}");
                     }
                 }
                 true
@@ -128,13 +136,29 @@ impl Pending {
     }
 }
 
+/// A device and inode pair, read without following a symlink.
+type Identity = (u64, u64);
+
+/// The identity of the real directory at `path`; an error for anything else.
+fn directory_identity(path: &Path) -> io::Result<Identity> {
+    use std::os::unix::fs::MetadataExt;
+    let metadata = fs::symlink_metadata(path)?;
+    if !metadata.is_dir() {
+        return Err(io::ErrorKind::NotADirectory.into());
+    }
+    Ok((metadata.dev(), metadata.ino()))
+}
+
 /// A private `.practice-{kind}-<nonce>/` directory inside Downloads, so that a
-/// hard link can publish what the engine wrote there. Only `files` are ever
-/// published or removed from it.
+/// hard link can publish what the engine wrote there. It records which
+/// directories Downloads and the stage were. If either has since been replaced,
+/// nothing is published from it or removed from it.
 pub struct Stage {
     directory: PathBuf,
     stem: String,
     files: Vec<String>,
+    identity: [Identity; 2],
+    keep: bool,
 }
 
 impl Stage {
@@ -155,6 +179,7 @@ impl Stage {
             "a stage names the file the engine writes"
         );
         prepare_downloads(downloads)?;
+        let parent = directory_identity(downloads)?;
         // Exclusive mkdir reserves the destination even across processes.
         // The random suffix only reduces collisions with leftovers.
         let nonce = RandomState::new().hash_one(&stem);
@@ -163,10 +188,13 @@ impl Stage {
         #[cfg(unix)]
         std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
         builder.recursive(false).create(&directory)?;
+        let identity = [parent, directory_identity(&directory)?];
         Ok(Self {
             directory,
             stem,
             files,
+            identity,
+            keep: false,
         })
     }
 
@@ -175,39 +203,60 @@ impl Stage {
         self.staged(&self.files[0])
     }
 
-    /// One of `files` inside the stage.
+    /// A name inside the stage.
     pub fn staged(&self, file: &str) -> PathBuf {
         self.directory.join(file)
     }
 
-    /// Downloads, if it and the stage are still real directories.
+    /// The stage folder itself.
+    pub fn directory(&self) -> &Path {
+        &self.directory
+    }
+
+    /// Downloads, if it and the stage are still the directories created.
     pub fn downloads(&self) -> io::Result<&Path> {
         let downloads = self.directory.parent().expect("stage inside Downloads");
-        if !fs::symlink_metadata(downloads)?.is_dir()
-            || !fs::symlink_metadata(&self.directory)?.is_dir()
+        if [
+            directory_identity(downloads)?,
+            directory_identity(&self.directory)?,
+        ] != self.identity
         {
-            return Err(io::ErrorKind::NotADirectory.into());
+            return Err(io::Error::other("Downloads or its stage was replaced"));
         }
         Ok(downloads)
     }
 
-    fn publish(&self) -> io::Result<()> {
-        self.publish_as(&self.files[0], "json").map(drop)
+    fn publish(self) -> Result<PathBuf, Unpublished> {
+        let (file, stem) = (self.files[0].clone(), self.stem.clone());
+        self.publish_as(&file, &stem, Some("json"))
     }
 
-    /// Links the staged `file` to the first free `{stem}[-N].{extension}` in
-    /// Downloads and returns that path. The staged name must be a regular file.
-    pub fn publish_as(&self, file: &str, extension: &str) -> io::Result<PathBuf> {
-        assert!(
-            self.files.iter().any(|f| f == file),
-            "only staged names are published"
-        );
+    /// Links the staged `file` to the first free `{stem}[-N][.{extension}]` in
+    /// Downloads and returns that path; the stage is then removed. The staged
+    /// name must be a regular file. If it is one and cannot be published, or
+    /// the directories were replaced, the stage is kept as it is.
+    pub fn publish_as(
+        self,
+        file: &str,
+        stem: &str,
+        extension: Option<&str>,
+    ) -> Result<PathBuf, Unpublished> {
+        let error = match self.link(file, stem, extension) {
+            Ok(target) => return Ok(target),
+            Err(error) => error,
+        };
+        let finished = fs::symlink_metadata(self.staged(file)).is_ok_and(|m| m.is_file());
+        let kept = (finished || self.downloads().is_err()).then(|| self.keep());
+        Err(Unpublished { error, kept })
+    }
+
+    fn link(&self, file: &str, stem: &str, extension: Option<&str>) -> io::Result<PathBuf> {
         let downloads = self.downloads()?;
         let source = self.staged(file);
         if !fs::symlink_metadata(&source)?.is_file() {
             return Err(io::ErrorKind::InvalidData.into());
         }
-        for name in numbered_names(&self.stem, extension) {
+        for name in numbered_names(stem, extension) {
             // link creates a name atomically or fails, even for a dangling
             // destination symlink. Never fall back to a replacing rename.
             let target = downloads.join(name);
@@ -218,17 +267,51 @@ impl Stage {
         }
         Err(io::ErrorKind::AlreadyExists.into())
     }
+
+    /// Leaves the stage and everything in it in place, and returns its path.
+    pub fn keep(mut self) -> PathBuf {
+        self.keep = true;
+        self.directory.clone()
+    }
+}
+
+/// A staged file that was not published.
+#[derive(Debug)]
+pub struct Unpublished {
+    pub error: io::Error,
+    /// The stage folder, if it was kept with the file still in it.
+    pub kept: Option<PathBuf>,
+}
+
+impl std::fmt::Display for Unpublished {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.error)?;
+        if let Some(folder) = &self.kept {
+            write!(f, "; it is kept in {}", folder.display())?;
+        }
+        Ok(())
+    }
 }
 
 impl Drop for Stage {
     fn drop(&mut self) {
-        // Also covers cancellation and errors. Only remove our own names.
-        if self.downloads().is_ok() {
-            for file in &self.files {
-                let _ = fs::remove_file(self.staged(file));
-            }
-            let _ = fs::remove_dir(&self.directory);
+        if self.keep {
+            return;
         }
+        // Also covers cancellation and failed writes. The engine writes only
+        // into this private stage, so whatever it left directly in it goes.
+        if let Err(error) = self.downloads() {
+            eprintln!("Left {} in place: {error}", self.directory.display());
+            return;
+        }
+        if let Ok(entries) = fs::read_dir(&self.directory) {
+            for entry in entries.flatten() {
+                if entry.file_type().is_ok_and(|kind| !kind.is_dir()) {
+                    let _ = fs::remove_file(entry.path());
+                }
+            }
+        }
+        let _ = fs::remove_dir(&self.directory);
     }
 }
 

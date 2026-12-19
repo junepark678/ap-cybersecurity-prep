@@ -219,7 +219,15 @@ step_test() {
     gcc -std=c11 -Wall -Wextra -Werror -o /tmp/test-relocate /spike/tests/relocate.c
     /tmp/test-relocate
   '
-  alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release "$BUILD_IMAGE" cargo test --release --locked --offline
+  alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release "$BUILD_IMAGE" sh -ec '
+    cargo test --release --locked --offline
+    # Root writes into a read-only directory anyway, so the publish-failure tests
+    # run once more as nobody, where they must not skip.
+    bin=$(cargo test --release --locked --offline --no-run 2>&1 | sed -n "s/^ *Executable .*(\(.*\))\$/\1/p")
+    su -s /bin/sh nobody -c "APCY_UNPRIVILEGED=1 exec \"\$0\" --exact \
+      print::tests::a_failed_publish_keeps_the_staged_pdf \
+      export::tests::a_finished_export_that_cannot_be_published_is_kept" "$bin"
+  '
 }
 
 step_repro() {

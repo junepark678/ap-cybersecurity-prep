@@ -14,8 +14,11 @@ tauri = { version = "=2.13.1", features = [] }
 tauri-plugin-single-instance = "=2.5.5"
 
 # Already in the tree through tauri; named here only to refuse blob documents
-# below on_navigation (src/platform.rs). Same version as tauri resolves.
+# below on_navigation and to preset printing (src/platform.rs), and gtk only to
+# say where a printed summary that could not be saved was kept. Same versions
+# as tauri resolves.
 [target.'cfg(target_os = "linux")'.dependencies]
+gtk = "=0.19.0"
 webkit2gtk = "=3.1.0"
 
 [features]

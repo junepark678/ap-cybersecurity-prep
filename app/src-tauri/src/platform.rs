@@ -7,7 +7,8 @@
 //! document load from a download. WebKitGTK supplies this response policy.
 //!
 //! It also presets GTK's print dialog so that a printed summary is staged in
-//! Downloads and published there once printing has finished (#307).
+//! Downloads and published there once printing has finished (#307), and says
+//! where the file was kept if it could not be published.
 
 use tauri::{Manager, WebviewWindow};
 
@@ -37,17 +38,18 @@ pub fn refuse_blob_documents(window: &WebviewWindow) {
 /// "Print summary" calls `window.print()`, and WebKitGTK then runs GTK's print
 /// dialog. Left alone, its Print to File writes `output.pdf` into whatever
 /// directory the app was started from. Preselect Print to File, as a PDF in a
-/// private stage inside Downloads, and publish it under a free
-/// `practice-summary-<time>[-N].pdf` once the job has finished (print.rs).
-/// The dialog still opens, modal, and any printer or file GTK offers can be
-/// chosen; the shell never touches a path the user picked.
+/// private stage inside Downloads, and publish whatever single file the job
+/// wrote there under a free name once it has finished (print.rs). The dialog
+/// still opens, modal, and any printer or file GTK offers can be chosen; the
+/// shell never touches a path the user picked outside the stage. A finished
+/// file that cannot be published stays in the stage, and a dialog says where.
 pub fn print_to_downloads(window: &WebviewWindow) {
     use std::cell::RefCell;
     use std::rc::Rc;
     use webkit2gtk::{glib, PrintOperationExt, WebViewExt};
     let app = window.app_handle().clone();
     let _ = window.with_webview(move |webview| {
-        webview.inner().connect_print(move |_, operation| {
+        webview.inner().connect_print(move |view, operation| {
             let stamp = crate::guard::utc_stamp(std::time::SystemTime::now());
             let Some(job) = crate::export::downloads(&app)
                 .and_then(|dir| crate::print::Job::create(&dir, &stamp).ok())
@@ -58,8 +60,7 @@ pub fn print_to_downloads(window: &WebviewWindow) {
             let Ok(uri) = glib::filename_to_uri(job.output(), None) else {
                 return false;
             };
-            // A GtkPrintSettings, through the type webkit2gtk already names:
-            // the shell takes no gtk dependency of its own.
+            // A GtkPrintSettings, through the type webkit2gtk already names.
             let settings = operation.print_settings().unwrap_or_else(glib::Object::new);
             // GTK names its file printer through its own translations.
             settings.set_printer(&glib::dgettext(Some("gtk30"), "Print to File"));
@@ -69,23 +70,54 @@ pub fn print_to_downloads(window: &WebviewWindow) {
 
             // `failed` reports a job that went wrong and `finished` one that
             // ended. Whichever comes first takes the job. A job neither takes,
-            // as on cancel, goes with the operation; each drop removes the stage.
+            // as on cancel, goes with the operation; each drop discards the stage.
             let job = Rc::new(RefCell::new(Some(job)));
             let failed = Rc::clone(&job);
             operation.connect_failed(move |_, error| {
                 eprintln!("Printing failed: {error}");
                 failed.borrow_mut().take();
             });
+            let view = view.clone();
             operation.connect_finished(move |_| {
                 let Some(job) = job.borrow_mut().take() else {
                     return;
                 };
-                if let Err(error) = job.publish() {
-                    eprintln!("Could not save the printed summary: {error}");
+                match job.publish() {
+                    Ok(Some(_)) => {}
+                    Ok(None) => eprintln!("Printed to a printer or a file outside the stage"),
+                    Err(unpublished) => {
+                        eprintln!("Could not save the printed summary: {unpublished}");
+                        if let Some(folder) = &unpublished.kept {
+                            tell_kept(&view, folder);
+                        }
+                    }
                 }
             });
             // Not handled: WebKit goes on to run the dialog with these settings.
             false
         });
     });
+}
+
+/// A modal message, over the app window, naming the folder that still holds
+/// a printed summary the shell could not save to Downloads.
+fn tell_kept(view: &webkit2gtk::WebView, folder: &std::path::Path) {
+    use gtk::prelude::*;
+    let parent = view
+        .toplevel()
+        .and_then(|widget| widget.downcast::<gtk::Window>().ok());
+    let dialog = gtk::MessageDialog::new(
+        parent.as_ref(),
+        gtk::DialogFlags::MODAL | gtk::DialogFlags::DESTROY_WITH_PARENT,
+        gtk::MessageType::Error,
+        gtk::ButtonsType::Close,
+        "The printed summary could not be saved in Downloads",
+    );
+    dialog.set_secondary_text(Some(&format!(
+        "It is kept in this hidden folder:\n{}",
+        folder.display()
+    )));
+    // SAFETY: the dialog is ours and nothing uses it after its response.
+    dialog.connect_response(|dialog, _| unsafe { dialog.destroy() });
+    dialog.show();
 }

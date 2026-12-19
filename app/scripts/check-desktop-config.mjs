@@ -25,6 +25,7 @@ const SHELL_PINS = {
   'tauri-plugin-single-instance': '=2.5.5',
   'tauri-build': '=2.8.1',
   // Linux only, already in the tree through tauri; used by src/platform.rs.
+  gtk: '=0.19.0',
   webkit2gtk: '=3.1.0',
 };
 const TOOLCHAIN = '1.100.1';
@@ -198,7 +199,7 @@ function checkCargo(tauriDir, errors) {
   const dependencySections = [
     ['dependencies', ['tauri', 'tauri-plugin-single-instance']],
     ['build-dependencies', ['tauri-build']],
-    [linuxSection, ['webkit2gtk']],
+    [linuxSection, ['gtk', 'webkit2gtk']],
   ];
   for (const header of sections.keys()) {
     if (/dependencies/.test(header) && !dependencySections.some(([name]) => name === header)) {
