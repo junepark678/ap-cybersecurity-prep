@@ -27,33 +27,33 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Keep MD5 and change the display to binary."
+      text: "Select SHA-1 and set the display to binary."
   B:
     - type: paragraph
-      text: "Select SHA-1 and retain hexadecimal output."
+      text: "Select SHA-1 and set the display to hexadecimal."
   C:
     - type: paragraph
-      text: "Select SHA-256 and keep hexadecimal output."
+      text: "Select SHA-256 and set the display to hexadecimal."
   D:
     - type: paragraph
-      text: "Keep MD5 and store a second copy of its digest."
+      text: "Select SHA-256 and set the display to binary."
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: "Changing the display leaves MD5 in place."
-  B: "SHA-1 is also retired for security use."
-  C: "SHA-256 replaces MD5 and retains the required display."
-  D: "A second copy still uses the retired function."
+  A: "SHA-1 is also retired, and binary output departs from the hexadecimal display in current use."
+  B: "The display matches the current setting, but SHA-1 is also retired for secure use."
+  C: "SHA-256 is offered and not retired, and the report lists hexadecimal as the display in current use."
+  D: "SHA-256 is a suitable function, but the report shows that the display in current use is hexadecimal."
 misconception_tags:
-  - changes-encoding-only
   - substitutes-retired-hash
-  - duplicates-weak-digest
+  - ignores-current-display
+  - retired-hash-with-format-change
 explanation:
   - type: paragraph
-    text: "SHA-256 is the available replacement that meets the security requirement. Both MD5 and SHA-1 have been retired for secure use. Reformatting an MD5 digest or saving it twice leaves the underlying function unchanged."
+    text: "MD5 and SHA-1 are both retired for secure use because collisions can be produced efficiently, so the replacement has to be SHA-256, the remaining function in the list. The report gives hexadecimal as the display in current use, so the record keeps that format. Binary output would change the format, and SHA-1 would swap one retired function for another."
 difficulty: easy
-est_seconds: 46
+est_seconds: 50
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -67,3 +67,4 @@ verification:
   kind: none
   hook: none
 bank: exam
+review_note: 'Demand: application. Revised under #266 (#44): the options cross the function (SHA-1, SHA-256) with the display (hexadecimal, binary), so 4.2.A.4 decides the function and the Current line of the report decides the format. With the report hidden, C and D cannot be separated, and a report listing binary as current would make D the record to enter. The stimulus is unchanged.'

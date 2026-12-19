@@ -14,43 +14,46 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Blueheath Observatory tests a signature-based detector on a large collection of
-      legitimate files. Which result reflects the detector’s usual false-alarm profile?
+      Blueheath Observatory runs a signature-based detector on a large collection of files
+      that are all known to be legitimate. Which prediction about the results, with its
+      reason, fits this kind of detection?
 options:
   A:
     - type: paragraph
-      text: "It flags a large share of the files as threats."
+      text: "It flags a large share, because it alerts on files it does not recognize."
   B:
     - type: paragraph
-      text: "It flags a small share of the files as threats."
+      text: "It flags a small share, because few legitimate files match a signature."
   C:
     - type: paragraph
-      text: "It reports most of the files as unscannable."
+      text: "It flags a large share, because legitimate files often resemble malware."
   D:
     - type: paragraph
-      text: "It leaves a small share of the files unexamined."
+      text: "It flags a small share, because attackers disguise files to evade it."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Frequent alerts on legitimate files would indicate a high false-positive rate."
-  B: "A signature detector typically flags few legitimate files as threats."
-  C: "Files that cannot be scanned give no measure of false positives."
-  D: "Skipped files measure scan coverage rather than incorrect threat reports."
+  A: "Signature-based detection compares files with known malware signatures rather than flagging whatever is unfamiliar."
+  B: "Legitimate files rarely match a stored malware signature, so false positives stay rare."
+  C: "Signature-based detection rarely produces false positives, so legitimate files are seldom flagged."
+  D: "Evasion lets malicious files slip past, but this collection holds only legitimate files."
 misconception_tags:
+  - unfamiliar-as-malicious
   - high-false-positive-expectation
-  - unreadable-as-malicious
-  - skipped-as-false-positive
+  - evasion-as-false-alarm-rate
 explanation:
   - type: paragraph
     text: >-
-      A false alarm here means flagging a legitimate file as malicious. Signature matching
-      tends to produce few such alerts, so a small share flagged fits that pattern. A large
-      share would mean frequent false alarms. Unreadable or skipped files tell you about scan
-      coverage instead.
+      A signature-based detector compares each file with a stored collection of known malware
+      signatures. Legitimate files rarely match one, so this kind of detection produces few
+      false positives, and only a small share of the collection should be flagged. Flagging
+      whatever is unfamiliar describes a different approach, and frequent matches on
+      legitimate files would mean many false alarms. Evasion concerns malicious files that
+      avoid a match, and this collection contains none.
 difficulty: medium
-est_seconds: 52
+est_seconds: 58
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -64,3 +67,4 @@ verification:
   kind: none
   hook: none
 bank: exam
+review_note: 'Demand: recognition. Revised under #267 (#44): the skipped and unscannable options were eliminated by the phrase about false alarms alone and were not credible misconceptions about signature matching. All four options now predict a flagged share with a reason, so the share and the reason must both fit 4.4.C.3. D pairs the right share with the evasion half of that EK, and A describes flagging the unfamiliar.'

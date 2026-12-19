@@ -50,14 +50,15 @@ option_order: free
 judgment: true
 runner_up:
   option: C
-  why: C correctly keeps lace-kiosk exposed, but slate-ws does not run the label-scan service, so it does
-    not have the flaw.
+  why: C correctly keeps lace-kiosk exposed, but row 5 shows the label-scan service is not installed on
+    slate-ws, so the flaw is absent there.
 option_evidence:
   A: Row 4 shows the patch failed on lace-kiosk, so not every client gained the fix.
   B: lace-kiosk's install failed (row 4), and slate-ws lacks the flawed service (row 5).
   C: Row 5 shows slate-ws does not have the label-scan service, so it has no exposure to this flaw.
-  D: Rows 2-3 show the fix installed on part-scan and bin-tablet; row 4 shows it failed on lace-kiosk,
-    which still runs the flawed service.
+  D: Rows 2-3 show the fix installed on part-scan and bin-tablet. Row 4 shows it failed on lace-kiosk,
+    which the run did not mark not-needed as it did slate-ws in row 5, so the flawed service remains
+    installed there.
 misconception_tags:
 - run-completion-means-coverage
 - not-needed-means-exposed
@@ -65,9 +66,10 @@ misconception_tags:
 explanation:
 - type: paragraph
   text: A patch fixes a known flaw only where it is installed. Rows 2 and 3 show UP-27 installed on part-scan
-    and bin-tablet, so they are no longer exposed. Row 4 shows the install failed on lace-kiosk, which
-    therefore still has the flaw. Row 5 shows slate-ws does not run the label-scan service, so the flaw
-    does not apply to it. D is best supported.
+    and bin-tablet, so they are no longer exposed. Row 4 shows the install failed on lace-kiosk. Unlike
+    slate-ws in row 5, lace-kiosk was not reported as lacking the service, so its flawed copy of label-scan
+    remains in place whether or not the service is running. Row 5 shows the label-scan service is not
+    installed on slate-ws, so the flaw does not apply to it. D is best supported.
 - type: paragraph
   text: A treats the completed run as full coverage. B counts lace-kiosk as protected even though its
     install failed. C counts slate-ws as exposed even though it lacks the flawed service.
@@ -88,4 +90,7 @@ verification:
   hook: none
 bank: exam
 review_note: 'Demand: judgment. EK basis 4.3.C.1 (a fix is distributed as an update). Assesses what the
-  update run actually changed (2.C). Host is not the FRQ device.'
+  update run actually changed (2.C). Host is not the FRQ device. Revised under #267 (#44): the rationale
+  no longer claims that lace-kiosk is running the service. Row 4 read against row 5 shows the service is
+  installed there and unpatched; exposure is judged on the installed flaw, not on runtime state. Stem,
+  options and key are unchanged.'

@@ -13,7 +13,7 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "A network outage stops staff throughout the shared cycle workshop from retrieving jobs. Which finding would support the conclusion that a small desktop acted as the job server?"
+    text: "Staff at every bench in the shared cycle workshop lost access to their repair jobs when one small desktop failed. Which finding would show that the desktop was acting as a server and account for the loss at every bench?"
 options:
   A:
     - type: paragraph
@@ -31,19 +31,19 @@ key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: "A local display does not establish a service to other computers."
-  B: "Large storage alone says nothing about network requests."
-  C: "Supplying the list on request explains the shared dependency."
-  D: "Requesting a list is the receiving side of the transaction."
+  A: "A list on its own screen serves one technician, so its failure would not cut off the other benches."
+  B: "Diagrams stored on its own disk give no sign that other computers depended on it for their jobs."
+  C: "Other computers obtained the job list from it, so all of them lost the list when it failed."
+  D: "A computer that requests the list depends on another machine, so its failure would leave the other benches working."
 misconception_tags:
   - local-use-as-service
   - capacity-defines-server
   - reverses-client-and-server
 explanation:
   - type: paragraph
-    text: "A computer acts as a server when it provides a service over a network. Supplying the list to other computers explains why they lost access. A personal display or a large collection of files shows local use or capacity. Requesting a list makes the desktop a client for that request."
+    text: "A computer acts as a server when it provides a service to other computers over a network. If the desktop supplied the job list on request, every bench depended on it, so its failure cut off the whole workshop. A list on one screen or a large store of diagrams shows only local use or capacity, and losing either would affect one bench. Requesting a list makes the desktop a client of another computer, so its failure would not stop the others."
 difficulty: easy
-est_seconds: 42
+est_seconds: 48
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -57,3 +57,4 @@ verification:
   kind: none
   hook: none
 bank: exam
+review_note: 'Demand: recognition. Revised under #266 (#44) to follow the pilot Q44 ruling for 4.1.A with 1.A. The failure of the desktop now cuts off every bench, so each finding is judged by whether the other computers depended on the desktop for a network service (4.1.A.1) and so whether it accounts for the shared loss of service. Options and key C are unchanged.'

@@ -22,7 +22,7 @@ stimulus:
     - n: 2
       text: 'Oct  6 09:12:05 slate-ws procmon[88]: palette viewer started by user=dneal'
     - n: 3
-      text: 'Oct  6 09:12:06 slate-ws procmon[88]: palette viewer setup also created hidden service racks.bin giving an unauthorized party remote control'
+      text: 'Oct  6 09:12:06 slate-ws procmon[88]: palette viewer setup also installed service racks.bin, absent from the program list, accepting commands from an outside host'
     - n: 4
       text: 'Oct  6 09:30:00 slate-ws updater[61]: display driver updated by scheduled system update'
     - n: 5
@@ -35,23 +35,23 @@ stem:
 options:
   A:
   - type: paragraph
-    text: "Row 1 (viewer download)"
+    text: "Row 1 (pkgmgr)"
   B:
   - type: paragraph
-    text: "Row 3 (service creation)"
+    text: "Row 3 (procmon)"
   C:
   - type: paragraph
-    text: "Row 4 (driver update)"
+    text: "Row 4 (updater)"
   D:
   - type: paragraph
-    text: "Row 6 (image opened)"
+    text: "Row 6 (procmon)"
 key: B
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
   A: Row 1 shows a download from a file-sharing site, which raises suspicion but does not show anything hidden in the program.
-  B: Row 3 shows the viewer's setup also creating a hidden service that gives an unauthorized party control.
+  B: Row 3 ties a service to the viewer's setup, keeps it off the program list and lets an outside host send it commands.
   C: Row 4 records a routine driver change by the scheduled system update, unrelated to the downloaded viewer.
   D: Row 6 shows a user opening an image in the viewer, ordinary use that reveals nothing hidden.
 misconception_tags:
@@ -60,11 +60,11 @@ misconception_tags:
 - file-opening-means-virus
 explanation:
 - type: paragraph
-  text: A trojan hides inside software that seems useful. Row 3 links the installation directly to a concealed service that gives an unauthorized party control.
+  text: A trojan hides inside software that seems useful, and malware can give an unauthorized party access. Row 3 shows the viewer's setup installing a service that does not appear in the program list and that takes commands from an outside host. The useful program therefore carried a concealed component that lets someone outside Slatebird Design control slate-ws.
 - type: paragraph
   text: Downloading from a file-sharing site in row 1 is a reason for suspicion, but a download alone does not show hidden malware. The driver update in row 4 comes from the scheduled system update, and opening an image in row 6 is ordinary use of the viewer.
 difficulty: easy
-est_seconds: 55
+est_seconds: 60
 calibration_anchor: formats.system_log
 novelty: original
 fingerprint:
@@ -79,4 +79,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: application. Inverse direction: the conclusion is given and the student locates the row that establishes it, kept distinct from row 1, which only raises suspicion. Key rests on 4.1.B.2 (trojans hide in seemingly safe software) and 4.1.B.1 (malware can give unauthorized access). Options are row numbers in ascending order with the key at B. logs.row-containing does not apply because the stem names no text to find, so the key was recomputed by hand. Rows follow the system_log grammar named by the anchor.'
+review_note: 'Demand: application. Inverse direction: the conclusion is given and the student locates the row that establishes it, kept distinct from row 1, which only raises suspicion. Key rests on 4.1.B.2 (trojans hide in seemingly safe software) and 4.1.B.1 (malware can give unauthorized access). Options are row numbers in ascending order with the key at B. logs.row-containing does not apply because the stem names no text to find, so the key was recomputed by hand. Rows follow the system_log grammar named by the anchor. Revised under #266 (#44): row 3 records observable facts (installed by the viewer setup, absent from the program list, accepting commands from an outside host) instead of stating the conclusion, and each option gives the row number with only its logging process (procmon labels both B and D), so no label describes the event. The student must infer concealed outside control from the installation link. The changed evidence goes to the BC-3 comparison under #53.'
