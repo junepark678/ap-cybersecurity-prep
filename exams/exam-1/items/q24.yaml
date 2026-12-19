@@ -15,50 +15,52 @@ stimulus:
   ref: exam-1-s02
 stem:
 - type: paragraph
-  text: An analyst suspects deliberate radio interference. Which zone shows the characteristic pattern
-    in both the 08:10 and 08:15 reports, and how conclusive is the evidence?
+  text: At 08:10 and 08:15 the platform ticket hall recorded more failed connections than any
+    other zone. Do those two hall reports show the pattern that indicates jamming in the hall?
 options:
   A:
   - type: paragraph
-    text: The platform ticket hall. The two reports confirm the cause.
+    text: Yes. The hall had the highest failure count in both reports.
   B:
   - type: paragraph
-    text: The junction staff lounge. The two reports confirm the cause.
+    text: Yes. The hall's failures continued across two consecutive reports.
   C:
   - type: paragraph
-    text: The platform ticket hall. Confirmation requires a frequency scan for noise.
+    text: No. The hall's failures had subsided by the 08:20 report.
   D:
   - type: paragraph
-    text: The junction staff lounge. Confirmation requires a frequency scan for noise.
+    text: No. Most of the hall's devices stayed connected in both reports.
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Rows 3 and 5 show 50 and 51 connected devices in the hall. The controller counts cannot
-    establish the cause.
-  B: Rows 4 and 6 show complete loss in the lounge, but repeated counts do not measure noise.
-  C: A scan would be needed for confirmation, but most hall devices stayed connected in both reports.
-  D: The lounge lost 9 of 9 connections and then 8 of 8. No frequency scan was run to confirm
-    interference.
+  A: Rows 3 and 5 give the hall the highest failure counts, 14 and 15, but 50 and 51 hall
+    devices stayed connected. A count alone does not show the whole zone losing its connections.
+  B: Repeating a partial loss does not turn it into a zone-wide loss. Rows 3 and 5 both show
+    most hall devices connected.
+  C: The conclusion is right but the reason does not decide it. The lounge also recovered by
+    08:20 (row 8) after losing every device in rows 4 and 6.
+  D: Jamming is indicated when every wireless device in one area fails to connect. Rows 3 and
+    5 show 50 of 64 and then 51 of 66 hall devices connected.
 misconception_tags:
 - largest-count-as-proof
 - repeated-indicator-as-confirmation
-- partial-outage-as-zone-wide-failure
+- recovery-as-exoneration
 explanation:
 - type: paragraph
-  text: Compare failures with the number of devices in each zone. The ticket hall had more
-    failures, but 50 of 64 devices and then 51 of 66 stayed connected. In the staff lounge,
-    9 of 9 devices failed and then 8 of 8 failed. That pattern suggests jamming in the lounge.
-    Seeing it twice still leaves the cause uncertain. Confirmation requires a scan that detects
-    noise on the wireless frequencies, and no scan was run.
+  text: Jamming is indicated when every wireless device in one area fails to connect. The hall
+    had more failures than any other zone, but 50 of its 64 devices and then 51 of 66 stayed
+    connected. That partial loss does not match the pattern, however many reports repeat it.
+    Recovery by 08:20 cannot settle the question either, because the staff lounge also recovered
+    by 08:20 after every one of its devices had failed.
 difficulty: medium
-est_seconds: 70
+est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:
-  task_shape: infer
-  concept: geographic-limits-of-radio-interference-evidence
+  task_shape: classify
+  concept: partial-zone-loss-short-of-jamming-pattern
   evidence_kind: log-line
   direction: forward
 scenario: elmloop-wireless-zones
@@ -66,6 +68,6 @@ artifacts:
 - log
 - table
 verification:
-  kind: computed
-  hook: logs.radio-evidence
+  kind: none
+  hook: none
 bank: exam
