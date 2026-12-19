@@ -1,9 +1,11 @@
 // The window, its two hooks and the single-instance guard (ADR 0002 section 3).
-// The page calls no Tauri API; guard.rs checks URLs and export.rs handles downloads.
+// The page calls no Tauri API; guard.rs checks URLs, export.rs handles downloads
+// and print.rs names the PDF that "Print summary" saves by default.
 
 mod export;
 mod guard;
 mod platform;
+mod print;
 
 use tauri::{webview::NewWindowResponse, Manager, WebviewWindowBuilder};
 
@@ -31,16 +33,12 @@ fn main() {
             let window = WebviewWindowBuilder::from_config(app.handle(), &config)?
                 .on_navigation(move |url| guard::allows_navigation(url, &entry))
                 .on_download(move |webview, event| {
-                    let path = webview.path();
-                    let dir = path
-                        .download_dir()
-                        .ok()
-                        .or_else(|| path.home_dir().ok().map(|home| home.join("Downloads")));
-                    exports.handle(event, &download_entry, dir)
+                    exports.handle(event, &download_entry, export::downloads(&webview))
                 })
                 .on_new_window(|_url, _features| NewWindowResponse::Deny)
                 .build()?;
             platform::refuse_blob_documents(&window);
+            platform::print_to_downloads(&window);
             Ok(())
         })
         .run(tauri::generate_context!())

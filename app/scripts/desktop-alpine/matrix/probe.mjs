@@ -9,15 +9,22 @@
 // origin, catalogue, storage across a relaunch, keys typed at the X server
 // reaching an input, and an export landing in Downloads. Phase D is a user's
 // launch again: a mouse click on the import button must bring up GTK's file
-// chooser, drawn, with the app still running (X11 hosts only).
+// chooser, drawn, with the app still running (X11 hosts only). Phase E seeds a
+// finished attempt through WebDriver, then clicks "Print summary" as a user:
+// GTK's print dialog must be drawn, close on Escape with the page answering
+// again, and, accepted as it opens, print a PDF summary into Downloads (X11
+// hosts, dev content).
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { deflateSync } from 'node:zlib';
 import { decodePng } from '/smoke/png.mjs';
 import { WebDriverClient } from '/smoke/webdriver.mjs';
+import { awaitExport, list as listDownloads } from './export-check.mjs';
+import { judgePrint, pdfPages, SUMMARY_NAME } from './print-check.mjs';
+import { finishedAttempt } from './seed-attempt.mjs';
 
 const env = process.env;
 const APPIMAGE = env.APPIMAGE_FILE;
@@ -393,33 +400,22 @@ async function firstSession(client) {
   const stored = await client.execute(`localStorage.setItem('apcy-matrix:token', arguments[0]); return localStorage.getItem('apcy-matrix:token');`, [token]);
   check('storage: localStorage accepts a write', stored === token);
 
-  // Export: the shell's download hook saves a marked own-origin blob into Downloads.
-  const before = existsSync(downloads) ? readdirSync(downloads) : [];
+  // Export: the shell's download hook saves a marked own-origin blob into Downloads. Its staging
+  // directory comes and goes while Downloads is read; export-check.mjs allows for that (#308).
+  const before = listDownloads(downloads);
   const payload = JSON.stringify({ matrix: token });
   await client.execute(`const blob = new Blob([arguments[0]], { type: 'application/json' });
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob) + '#attempt-export';
     link.download = 'ignored-name.json'; document.body.append(link); link.click(); link.remove();`, [payload]);
-  const fresh = () => (existsSync(downloads) ? readdirSync(downloads) : [])
-    .filter((name) => !before.includes(name) && statSync(path.join(downloads, name)).isFile());
-  let waitError;
-  const saved = await waitFor('the export file', () => {
-    const match = fresh().filter((name) => readFileSync(path.join(downloads, name), 'utf8') === payload);
-    return match.length ? match : null;
-  }, 20_000).catch(error => { waitError = error.message; return null; });
-  // On a mismatch the bytes that did arrive are the evidence, so keep them.
-  const seen = (existsSync(downloads) ? readdirSync(downloads) : []).map((name) => {
-    const file = path.join(downloads, name);
-    const stat = statSync(file);
-    if (!stat.isFile()) return `${name}/ (${readdirSync(file).join(', ')})`;
-    const bytes = readFileSync(file);
-    if (!saved) {
-      const folder = path.join(OUT, 'export-miss');
-      mkdirSync(folder, { recursive: true });
-      writeFileSync(path.join(folder, name), bytes);
-    }
-    return `${name} (${stat.size} bytes, links ${stat.nlink}${saved ? '' : ', starts ' + JSON.stringify(bytes.subarray(0, 64).toString('latin1'))})`;
-  });
-  check('export: a file with the exported bytes appears in Downloads', Boolean(saved), { downloads, saved, expected: saved ? undefined : payload, waitError, seen });
+  const exported = await awaitExport({ dir: downloads, before, payload });
+  if (!exported.pass) {
+    // On a miss the bytes that did arrive are the evidence, so keep them.
+    const folder = path.join(OUT, 'export-miss');
+    mkdirSync(folder, { recursive: true });
+    for (const entry of exported.entries) if (entry.kind === 'file') writeFileSync(path.join(folder, entry.name), entry.bytes);
+  }
+  check('export: exactly one file with the exported bytes appears in Downloads, never with other bytes, and nothing is left behind',
+    exported.pass, { downloads, payload, ...exported.detail });
   await sleep(2000);   // let the engine commit localStorage before the close
 }
 
@@ -486,6 +482,143 @@ async function fileChooser() {
   }
 }
 
+// -- phase E: printing, as a user (#307) ------------------------------------------------------
+// "Print summary" calls window.print(). WebKitGTK answers with GTK's print dialog, run in a nested
+// main loop while the page waits for it, so the page is still until the dialog closes. Under
+// WebDriver no dialog opens at all, so a WebDriver session only seeds a finished attempt and finds
+// the buttons; a user's launch then clicks them. The dialog is judged from its own window: on hosts
+// whose Xvfb offers GLX, GTK draws on a GLX visual that is not the root window's, and `xwd -root`
+// then shows such a window black although the server holds its pixels. That is what made the
+// spike's dialog look unpainted.
+
+let printSpots = null;   // Results on Home, then Print summary and Return to Home on Results
+
+async function seedSession(client) {
+  const attempt = await finishedAttempt();
+  await client.execute(`localStorage.setItem(arguments[0], arguments[1]); setTimeout(() => location.reload(), 0); return true`, [attempt.key, attempt.value]);
+  const centre = `const r = b.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), visible: r.bottom <= innerHeight && r.top >= 0 };`;
+  const find = `const b = [...document.querySelectorAll('[data-attempt="${attempt.id}"] button')].find((x) => /^Results/.test(x.getAttribute('aria-label') ?? x.textContent));`;
+  const results = await waitFor('the seeded attempt on Home', () => client.execute(`scrollTo(0, 0); ${find} if (!b) return null; ${centre}`).catch(() => null), 30_000);
+  await client.execute(`${find} b.click(); return true`);
+  const button = (label) => `const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === '${label}'); if (!b) return null; ${centre}`;
+  const print = await waitFor('Print summary', () => client.execute(button('Print summary')), 15_000);
+  const home = await client.execute(button('Return to Home'));
+  printSpots = { results, print, home };
+  check('print: a finished attempt is seeded and its Results page has Print summary', [results, print, home].every((spot) => spot?.visible), printSpots);
+  await client.execute(button('Return to Home').replace('if (!b) return null;', 'if (!b) return null; b.click();'));
+  await sleep(2000);   // let the engine commit localStorage before the close
+}
+
+function windowShot(id) {
+  const file = path.join(OUT, '.window.xwd');
+  if (run('xwd', ['-id', id, '-silent', '-out', file]).status !== 0) throw new Error('xwd -id failed');
+  return decodeXwd(readFileSync(file));
+}
+function geometry(id) {
+  const shell = run('xdotool', ['getwindowgeometry', '--shell', id]).stdout;
+  const field = (name) => Number(new RegExp(`${name}=(-?\\d+)`).exec(shell)?.[1]);
+  return { x: field('X'), y: field('Y'), width: field('WIDTH'), height: field('HEIGHT') };
+}
+const digest = (image) => createHash('sha256').update(image.data).digest('hex');
+
+async function printDialog() {
+  if (SESSION !== 'x11' || !printSpots) {
+    result.notes.push(printSpots ? 'print dialog not opened: no pointer input on this session' : 'print dialog not opened: no seeded attempt with this content');
+    return;
+  }
+  // Left to itself, GTK's "Print to File" writes output.pdf to the working directory. The shell presets
+  // it to a practice-summary PDF in Downloads instead (#307), so the app runs from an empty directory
+  // that must stay empty.
+  const work = mkdtempSync(path.join(env.TMPDIR ?? '/tmp', 'apcy-print-'));
+  const child = spawn(APPIMAGE, ['--appimage-extract-and-run'], { env, cwd: work, stdio: ['ignore', 'pipe', 'pipe'] });
+  const chunks = [];
+  child.stdout.on('data', (chunk) => chunks.push(chunk));
+  child.stderr.on('data', (chunk) => chunks.push(chunk));
+  const findDialog = () => run('xdotool', ['search', '--onlyvisible', '--name', '^Print$']).stdout.trim().split('\n').filter(Boolean).pop() ?? null;
+  try {
+    const window = await waitFor('the window', () => display.window(), 120_000);
+    await sleep(3000);
+    display.focus(window);
+    const click = (x, y) => run('xdotool', ['mousemove', String(x), String(y), 'click', '1']);
+    let opened = 0;
+    const openDialog = async () => {
+      opened = Date.now();
+      click(window.x + printSpots.results.x, window.y + printSpots.results.y);
+      await sleep(2500);
+      click(window.x + printSpots.print.x, window.y + printSpots.print.y);
+      const dialog = await waitFor('the print dialog', findDialog, 15_000).catch(() => null);
+      await sleep(1500);
+      return dialog;
+    };
+
+    // 1. Open, see it drawn, cancel, and the page answers again. Nothing is saved.
+    const before = listDownloads(downloads);
+    let dialog = await openDialog();
+    check('print: "Print summary" opens GTK\'s print dialog and the app keeps running', Boolean(dialog) && child.exitCode === null,
+      { dialog, exit: child.exitCode, signal: child.signalCode });
+    let drawn = null;
+    if (dialog) {
+      const own = windowShot(dialog);
+      writeFileSync(path.join(OUT, 'screen-e.png'), encodePng(own));
+      drawn = { ...stats(own), size: `${own.width}x${own.height}` };
+      const area = geometry(dialog);
+      const screen = display.shot();
+      area.width = Math.min(area.width, screen.width - area.x);
+      area.height = Math.min(area.height, screen.height - area.y);
+      result.printDialogRootCapture = stats(crop(screen, area));   // recorded, not judged (see above)
+    }
+    check('print: the dialog is drawn (its own window capture)', Boolean(drawn) && drawn.colours > 20 && drawn.foreground > 0.002, drawn);
+    if (dialog) {
+      run('xdotool', ['windowfocus', '--sync', dialog]);
+      run('xdotool', ['key', 'Escape']);
+    }
+    const cancelled = dialog ? await waitFor('the dialog to close', () => !findDialog(), 10_000).then(() => true, () => false) : false;
+    const page = digest(windowShot(window.id));
+    click(window.x + printSpots.home.x, window.y + printSpots.home.y);
+    const answered = await waitFor('the page to change', () => digest(windowShot(window.id)) !== page, 10_000).then(() => true, () => false);
+    const afterCancel = { downloads: listDownloads(downloads).filter((name) => !before.includes(name)), work: readdirSync(work) };
+    check('print: Escape closes the dialog, saves nothing, and the page answers a click again',
+      cancelled && answered && child.exitCode === null && afterCancel.downloads.length === 0 && afterCancel.work.length === 0,
+      { cancelled, answered, exit: child.exitCode, ...afterCancel });
+
+    // 2. Accept the dialog as it opens: no printer or file is picked, only Print is pressed. Print to File
+    //    must be preselected with a practice-summary PDF in Downloads, and that is where the file must land.
+    dialog = await openDialog();
+    let pdf = null;
+    if (dialog) {
+      const area = geometry(dialog);
+      click(area.x + area.width - 55, area.y + area.height - 30);
+      pdf = await waitFor('a practice-summary PDF in Downloads', () => {
+        for (const name of listDownloads(downloads)) {
+          if (before.includes(name) || !SUMMARY_NAME.test(name)) continue;
+          try {
+            const bytes = readFileSync(path.join(downloads, name));
+            if (pdfPages(bytes) > 0) return bytes;
+          } catch { /* still being written */ }
+        }
+        return null;
+      }, 30_000).catch(() => null);
+    }
+    const printed = Date.now();
+    const closedAfterPrint = await waitFor('the dialog to close', () => !findDialog(), 10_000).then(() => true, () => false);
+    const verdict = judgePrint({ before, after: listDownloads(downloads), work: readdirSync(work), pdf, opened, printed });
+    if (pdf && verdict.name) writeFileSync(path.join(OUT, 'print-summary.pdf'), pdf);
+    check('print: accepting the dialog as it opens saves one practice-summary PDF to Downloads, none to the working directory, and the app keeps running',
+      Boolean(dialog) && verdict.ok && closedAfterPrint && child.exitCode === null,
+      { dialog, ...verdict, closedAfterPrint, exit: child.exitCode });
+
+    display.close();
+    const code = await waitGone(child, 20_000);
+    check('print: the app closes normally afterwards', code === 0, { code });
+  } finally {
+    if (child.exitCode === null) child.kill('SIGKILL');
+    for (const proc of appProcesses()) { try { process.kill(proc.pid, 'SIGKILL'); } catch { /* gone */ } }
+    writeFileSync(path.join(OUT, 'app-e.log'), Buffer.concat(chunks));
+    rmSync(work, { recursive: true, force: true });
+    rmSync(path.join(OUT, '.window.xwd'), { force: true });
+  }
+}
+
 // -- main -----------------------------------------------------------------------------------
 
 mkdirSync(OUT, { recursive: true });
@@ -497,6 +630,12 @@ try {
     await driven('first', firstSession);
     await driven('second', secondSession);
     await fileChooser();
+    if (env.CONTENT === 'dev' && SESSION === 'x11') {
+      await driven('third', seedSession);
+      await printDialog();
+    } else {
+      result.notes.push(SESSION === 'x11' ? 'print dialog not opened: no seeded attempt with this content' : 'print dialog not opened: no pointer input on this session');
+    }
   }
   await waitFor('the last processes to end', () => leftovers().length === 0, 5000).catch(() => {});
   check('end: no process is left', leftovers().length === 0, leftovers());

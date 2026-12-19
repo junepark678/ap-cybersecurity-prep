@@ -83,6 +83,7 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | Navigation guard | `on_navigation`, rule below | CSP does not govern navigation; a stray link or drop must not replace the exam |
 | Download hook | `on_download`, rule below | registers a handler for the marked export |
 | WebKitGTK response policy | Refuse blob document responses in the main frame | preserves the exam and lets the download hook handle exports |
+| WebKitGTK print preset (#307) | On `window.print()`, the `print` signal presets GTK's dialog: Print to File, PDF, a free `practice-summary-<UTC time>[-N].pdf` in the export Downloads folder. The modal dialog still opens and any listed printer can be chosen | GTK otherwise writes `output.pdf` into the process's working directory |
 | New windows | `on_new_window` denies; `window.open` returns `null` (spike) | one window only |
 | Single instance | `tauri-plugin-single-instance` 2.5.5, Rust only | two processes on one webview data folder do not share a live view of storage (section 4) |
 | Page zoom | `zoomHotkeysEnabled: true` plus exactly one permission, `core:webview:allow-set-webview-zoom`, window `main` | UI-FRAME-08 requires keyboard zoom; on WebKitGTK Tauri implements it with an injected script that needs this permission |

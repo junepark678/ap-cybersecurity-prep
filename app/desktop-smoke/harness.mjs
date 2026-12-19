@@ -73,10 +73,14 @@ function makePage(getClient) {
   return page;
 }
 
-/** Confirm that the expected export remains the same file. */
-export function trackDownloads(dir) {
+/**
+ * Confirm that the expected export remains the same file. `fs` is replaceable for tests only.
+ * The shell stages each export in a `.practice-export-*` directory inside Downloads and removes it as
+ * soon as the file has its public name, so an entry can vanish between the listing and the lstat (#308).
+ */
+export function trackDownloads(dir, fs = { lstatSync, readdirSync }) {
   const smokeId = randomUUID();
-  const existing = new Set(readdirSync(dir));
+  const existing = new Set(fs.readdirSync(dir));
   const owned = new Map();
 
   function fingerprint(name, text) {
@@ -89,9 +93,12 @@ export function trackDownloads(dir) {
 
   return {
     smokeId,
-    list: () => readdirSync(dir)
+    list: () => fs.readdirSync(dir)
       .filter((name) => !existing.has(name))
-      .map((name) => ({ name, size: lstatSync(join(dir, name)).size }))
+      .flatMap((name) => {
+        const entry = fs.lstatSync(join(dir, name), { throwIfNoEntry: false });
+        return entry ? [{ name, size: entry.size }] : [];
+      })
       .sort((left, right) => left.name.localeCompare(right.name)),
     verifyExport(name, text) {
       if (existing.has(name) || !EXPORT_NAME.test(name) || JSON.parse(text).smokeId !== smokeId) return false;
