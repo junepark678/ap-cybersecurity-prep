@@ -39,8 +39,8 @@ option_evidence:
     devices stayed connected. A count alone does not show the whole zone losing its connections.
   B: Repeating a partial loss does not turn it into a zone-wide loss. Rows 3 and 5 both show
     most hall devices connected.
-  C: The conclusion is right but the reason does not decide it. The lounge also recovered by
-    08:20 (row 8) after losing every device in rows 4 and 6.
+  C: The conclusion is right but the reason does not decide it. A recovery at 08:20 (row 7)
+    cannot show what caused the failures in the two earlier reports.
   D: Jamming is indicated when every wireless device in one area fails to connect. Rows 3 and
     5 show 50 of 64 and then 51 of 66 hall devices connected.
 misconception_tags:
@@ -52,8 +52,8 @@ explanation:
   text: Jamming is indicated when every wireless device in one area fails to connect. The hall
     had more failures than any other zone, but 50 of its 64 devices and then 51 of 66 stayed
     connected. That partial loss does not match the pattern, however many reports repeat it.
-    Recovery by 08:20 cannot settle the question either, because the staff lounge also recovered
-    by 08:20 after every one of its devices had failed.
+    Recovery by 08:20 cannot settle the question either, because interference that stops
+    would also end with devices reconnecting.
 difficulty: medium
 est_seconds: 65
 calibration_anchor: none

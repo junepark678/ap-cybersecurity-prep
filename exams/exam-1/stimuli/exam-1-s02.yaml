@@ -19,11 +19,11 @@ blocks:
   - n: 3
     text: 'Mar 10 08:10:00 hall-radio wlc[312]: zone=ticket-hall devices=64 connected=50 failed=14'
   - n: 4
-    text: 'Mar 10 08:10:00 hall-radio wlc[312]: zone=staff-lounge devices=9 connected=0 failed=9'
+    text: 'Mar 10 08:10:00 hall-radio wlc[312]: zone=staff-lounge devices=9 connected=9 failed=0'
   - n: 5
     text: 'Mar 10 08:15:00 hall-radio wlc[312]: zone=ticket-hall devices=66 connected=51 failed=15'
   - n: 6
-    text: 'Mar 10 08:15:00 hall-radio wlc[312]: zone=staff-lounge devices=8 connected=0 failed=8'
+    text: 'Mar 10 08:15:00 hall-radio wlc[312]: zone=staff-lounge devices=8 connected=8 failed=0'
   - n: 7
     text: 'Mar 10 08:20:00 hall-radio wlc[312]: zone=ticket-hall devices=63 connected=62 failed=1'
   - n: 8
