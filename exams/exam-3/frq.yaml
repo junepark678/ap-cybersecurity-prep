@@ -451,9 +451,9 @@ parts:
     prompt:
       - type: paragraph
         text: >-
-          Identify which background task started by preview[513] handled drawings after that
-          preview closed. Give the task name or process number and cite the S3 entry showing
-          that later work.
+          Identify the type of attack on the drawings after preview[513] closed. Did one
+          of its background tasks expose private data or alter file contents? Give the
+          task name or process number and cite the S3 entry that supports your choice.
     points: 1
     skill: 3.D
     lo: [4.4.A]
@@ -467,34 +467,37 @@ parts:
     model_response:
       - type: paragraph
         text: >-
-          The task was spool, process 518. S3 row 16 shows it copying drawings after
-          preview[513] exited in S3 row 14.
+          This was unauthorized disclosure. S3 row 11 links spool, process 518,
+          to preview[513]. After the preview closed (S3 row 14), spool copied private
+          drawings to a public folder (S3 row 16), exposing them to other users.
     earn_rules:
       - id: locate-process
         points: 1
         text: >-
-          Identifies spool or process 518 and points to S3 row 16 as the evidence of work
-          after the preview closed.
+          Identifies unauthorized disclosure by spool or process 518 and cites the
+          public-folder copy in S3 row 16 as evidence of that attack.
     no_earn_rules:
       - id: locate-process-miss
         text: >-
-          Omits the task or its supporting entry, selects a different process or cites only
-          activity before the preview closed or the task’s exit.
+          Omits or misidentifies the attack, the responsible task or the entry showing
+          the attack after the preview closed.
     earn_examples:
       - >-
-        S3 row 16 shows process 518 copying drawings.
+        Process 518 exposed private data in S3 row 16.
       - >-
-        spool, in the 09:13:03 entry.
+        At 09:13:03 spool made the private drawings visible to other users.
     no_earn_examples:
       - >-
-        spool in S3 row 12.
+        spool, in the 09:13:03 entry.
       - >-
-        Process 518 exited in S3 row 17.
+        Process 518 altered the originals in S3 row 12.
     notes: >-
-      Ignore any classification in C(i). Accept the row number, unique timestamp or an
-      unmistakable reference to the copy into the public folder. Row 12 precedes the exit in
-      row 14. Row 17 shows no handling of drawings. If the response gives both a name
-      and a process number, they must identify the same task.
+      Score independently of the malware diagnosis in C(i). Accept disclosure by name
+      or a statement that others could now see the drawings. A task and citation alone
+      are insufficient. Accept the row number, time or public-folder copy as the citation.
+      Row 12 shows earlier damage. Row 16 shows local exposure without establishing that
+      anyone viewed the files or received them elsewhere. If given together, the task
+      name and number must agree.
     fingerprint: {task_shape: locate, concept: unexpected-background-process, evidence_kind: log-line, direction: inverse}
     verification: {kind: none, hook: none}
 
@@ -717,9 +720,9 @@ parts:
     prompt:
       - type: paragraph
         text: >-
-          Identify the setting in rule 1 of S5 that caused it to miss the legacy export
-          request from cel-forge. Cite the S6 entry showing the mismatch, compare the values
-          and give the deciding rule and its action.
+          Identify the setting in rule 1 of S5 that caused it to miss the TCP request to
+          10.53.8.61 on port 4700. Cite the S6 entry showing the mismatch, compare the
+          values and give the deciding rule and its action.
     points: 1
     skill: 2.C
     lo: [4.3.D]
@@ -732,8 +735,8 @@ parts:
     model_response:
       - type: paragraph
         text: >-
-          Rule 1 is inbound. S6 row 2 shows an outbound TCP request on port 4700. It skips
-          that denial and is allowed by S5 rule 4.
+          S6 row 2 shows the TCP request to 10.53.8.61 on port 4700. It is outbound,
+          while rule 1 applies to inbound traffic. S5 rule 4 allows the request.
     earn_rules:
       - id: trace-miss
         points: 1
