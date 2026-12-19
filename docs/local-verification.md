@@ -1,10 +1,11 @@
 # Local verification for trusted branches
 
-From the repository root, use Python 3.12, Git, make and uv on a trusted machine.
-Run only commits you have reviewed and trust, including their build scripts and
-dependencies. A branch name alone does not establish trust. Never run untrusted
-fork or PR code with this tool. The publisher uses your authenticated GitHub CLI
-account with permission to read the repository and write commit statuses.
+Use Python 3.12, Git, make and uv on a trusted POSIX machine. From the
+repository root, run only commits you have reviewed and trust, including
+their build scripts and dependencies. A branch name alone does not establish
+trust. Never run untrusted fork or PR code with this tool. The publisher uses
+your authenticated GitHub CLI account with permission to read the repository
+and write commit statuses.
 
 ```sh
 # Dry run against HEAD or a specific local revision
@@ -14,27 +15,53 @@ python3.12 tools/verify_local.py "$SHA"
 
 # After pushing a trusted branch, verify again and publish successes
 python3.12 tools/verify_local.py "$SHA" --publish --branch fix/example
+
+# Verify and publish just the missing check
+python3.12 tools/verify_local.py "$SHA" --job guard --publish --branch fix/example
 ```
 
-The default runs both jobs without calling GitHub. Each starts from a separate
-Git archive of the resolved commit, excluding working tree changes. Content runs
+The default runs both jobs. Use `--job content` or `--job guard` to select one.
+Without `--publish` the runner never calls the GitHub API. Content runs
 `make setup` and `make -k check` with pytest JUnit output. Guard runs
-`uv sync --locked` and `uv run apcy guard`. The temporary homes, archives,
-environments and JUnit file are removed on exit. Redirect stdout and stderr to
-retain the commit, commands, output and exit codes. Tests inherit only PATH
-plus a temporary HOME and TMPDIR and the indicated pytest option. This keeps
-publisher environment credentials out of the jobs. It is not a sandbox against
-code reading files or processes under your account.
+`uv sync --locked` and `uv run apcy guard`.
 
-Publication requires both jobs to pass. Before each write the tool checks the
-named branch on github.com/junepark678/ap-cybersecurity-prep against the full
-tested SHA. GitHub's read and write are separate operations. If the branch
+Each job starts in a fresh directory built directly from the resolved commit's
+Git objects. Uncommitted changes, replacement objects, archive attributes
+(`export-ignore` and `export-subst`) and checkout filters cannot change its
+inputs. The runner checks object IDs and types, directory entries, file bytes
+and modes before starting the job. Only directories and regular files with Git
+mode `100644` or `100755` are supported. Symlinks, submodules, unsafe paths and
+any mismatch stop verification before publication.
+
+The temporary homes, source trees, environments and JUnit file are removed on
+exit. Redirect stdout and stderr to retain the commit, commands, output and
+exit codes. Tests inherit only PATH plus a temporary HOME and TMPDIR and the
+indicated pytest option. This keeps publisher environment credentials out of
+the jobs. Code can still read files or processes under your account.
+
+Publication requires every selected job to pass. The default publishes both
+successes only if both pass. A single-job run writes only that job's status.
+Before each write the tool checks the named branch on
+github.com/junepark678/ap-cybersecurity-prep against the full tested SHA.
+GitHub's read and write are separate operations. If the branch
 moves, a status can only land on the tested commit. A mismatch or API error
 stops publication with a nonzero exit. An earlier successful write may remain.
 No failure or pending status replaces another source's success.
 
+## Who can satisfy the checks
+
 Under the either-source policy, both `verified-content` and `verified-guard`
 are required on the exact commit. Each can come from local verification or the
-Core CI observer. Local successes identify their source in the description.
-Branch deletion and force-push protections remain unchanged. This tool does
-not configure rules or workflows.
+Core CI observer. For example, a local guard success can complement a hosted
+content success on the same SHA.
+
+GitHub lets a ruleset require one specific app or accept **any source** for
+each check. Pinning GitHub Actions excludes the operator's GitHub CLI account.
+Accepting both publishers requires trusting **every account, app and workflow
+that can write commit statuses** in this repository. Any of them can supply
+either context. The local status description identifies the intended source
+but cannot enforce that restriction. Limit status write access accordingly.
+
+Neither publisher verifies human approval. Enforce review separately. This
+tool leaves repository rules, branch deletion and force-push protections, and
+workflows unchanged.
