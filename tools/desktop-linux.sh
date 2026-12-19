@@ -132,8 +132,10 @@ verify_web() {
   # manifest exactly as web.sh writes it and refuse links, special files and unlisted files.
   (
     cd "$CACHE/web"
-    if [ -n "$(find dist-dev dist-release icons release-data.json ! -type d ! -type f -print -quit)" ]; then
-      echo "web stage output contains a link or special file" >&2
+    # A scan that could not read every directory may have missed a special file.
+    if ! special=$(find dist-dev dist-release icons release-data.json ! -type d ! -type f -print -quit) ||
+      [ -n "$special" ]; then
+      echo "web stage output contains a link or special file, or could not be scanned" >&2
       exit 1
     fi
     sha256sum --strict -c SHA256SUMS >/dev/null
