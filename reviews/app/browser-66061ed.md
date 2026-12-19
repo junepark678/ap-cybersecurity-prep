@@ -54,6 +54,17 @@ travel before reversing and checks a 22 px vertical step
 (`reader--log-scrolled-960x540.png`). Each engine passed all eight
 [reader focus cases](../../app/e2e/reader-focus.spec.ts).
 
+On `e0b1507`, Fable repeated the 960×540 sample. The response retained
+its full brightness while reading text outside the band fell to 0.698
+of its original brightness. Both engines kept the picker visible and
+the gutter clear across 2,123 measured focus arrivals. The review raised
+two test objections. The Q5 measurement below addresses O1. For O2,
+one WebKit run at 150% of 1280×768 reported no measurable mask after listing it
+during a Tab step. The isolated run passed 12 times per engine.
+The [split reader test](../../app/e2e/reader-split.spec.ts) now measures
+the focused control and masks together during each Tab step. This test
+change followed the run in the table above.
+
 Fable also found hidden picker footers at 960×540 and in Part E, and four
 focus problems beside pinned numbers. On the tree merged in #243, each HTTP engine passed
 all eight [picker cases](../../app/e2e/picker-placement.spec.ts) and five
