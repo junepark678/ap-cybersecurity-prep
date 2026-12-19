@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-1-q14
+exam: exam-1
+number: 14
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.B
+ek: [4.4.B.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Settlefin Tours has 12 guides, 8 shared tablets and 2 desk computers. The same detector
+      costs $9 per device annually or $96 for a 12-device pack. Which purchase best covers the
+      tablets and computers for a year at the lowest cost?
+options:
+  A:
+    - type: paragraph
+      text: "Buy licences for each of the 12 guides."
+  B:
+    - type: paragraph
+      text: "Buy a single pack for up to 12 devices."
+  C:
+    - type: paragraph
+      text: "Buy licences for each of the 8 tablets."
+  D:
+    - type: paragraph
+      text: "Buy licences for the 10 devices."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    The pack covers both kinds of device but costs $6 more than ten individual licences.
+option_evidence:
+  A: "Twelve individual licences cost $108 and count people instead of equipment."
+  B: "The $96 pack has two unused places."
+  C: "Eight licences leave the desk computers uncovered."
+  D: "Eight tablets plus two computers cost 10 × $9 = $90."
+misconception_tags:
+  - licences-per-user
+  - unused-pack-capacity
+  - omitted-workstations
+explanation:
+  - type: paragraph
+    text: >-
+      Each shared tablet needs one licence, regardless of how many guides use it. Including the
+      two computers brings the total to ten, costing $90. The pack costs $96, and buying twelve
+      licences costs $108. Buying eight would leave two devices without protection.
+difficulty: medium
+est_seconds: 68
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: per-device-licence-coverage
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: tour-desk-licences
+artifacts: []
+verification:
+  kind: computed
+  hook: capacity.licence-cost
+bank: exam

@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-3-q01
+exam: exam-3
+number: 1
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.C
+ek: [4.4.C.1]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      In a soundproof mixing room, local playback stutters whenever a new endpoint detector
+      starts analyzing activity. Processor use rises from 55% to 100% during analysis. The same
+      audio plays smoothly between scans, and the computer is disconnected from the network.
+      Which explanation best fits the evidence?
+options:
+  A:
+    - type: paragraph
+      text: "Network delays interrupt the stream of audio data."
+  B:
+    - type: paragraph
+      text: "An alert makes the player reject the recording."
+  C:
+    - type: paragraph
+      text: "Damage to the recording interrupts the same passages."
+  D:
+    - type: paragraph
+      text: "The detector competes with playback for processor time."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    A damaged recording could cause stuttering, but the recording plays smoothly when the
+    detector is idle.
+option_evidence:
+  A: "Playback is local on a disconnected computer."
+  B: "No alert or rejection is reported, and playback continues."
+  C: "The same audio plays smoothly between scans."
+  D: "The processor reaches capacity exactly when analysis and playback coincide."
+misconception_tags:
+  - network-delay-for-local-work
+  - slowdown-as-block
+  - damaged-source-assumption
+explanation:
+  - type: paragraph
+    text: >-
+      The detector uses processor time that playback also needs. At 100% utilization, the
+      player may fall behind. The recording plays smoothly when scanning stops, which argues
+      against damage. Playback uses no network connection, and there is no evidence that an
+      alert caused the player to reject the audio.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: resource-contention
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: mixing-room-playback
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

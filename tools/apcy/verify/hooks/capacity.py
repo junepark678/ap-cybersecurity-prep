@@ -1,0 +1,73 @@
+"""Verify purchases, local monitoring and transfer priorities from printed quantities."""
+
+from collections.abc import Callable
+
+from apcy.verify.helpers import capacity
+from apcy.verify.items import ParsedItem, Table
+from apcy.verify.registry import hook
+
+
+def _stem(item: ParsedItem, *, quotes: bool = False) -> str:
+    if len(item.stem) != 1 or item.stem[0].get("type") != "paragraph":
+        raise ValueError("print the question in one paragraph")
+    if not quotes and item.stimulus:
+        raise ValueError("print all conditions in the stem alone")
+    return " ".join(item.stem_text.split())
+
+
+def _choices[T](item: ParsedItem, read: Callable[[str], T]) -> list[T]:
+    if len(item.options) != 4:
+        raise ValueError("print four options")
+    choices = []
+    for option in item.options:
+        if len(option.blocks) != 1 or option.blocks[0].get("type") != "paragraph":
+            raise ValueError(f"option {option.label}: expected one paragraph")
+        text = " ".join(option.text.split()).removesuffix(".")
+        try:
+            choices.append(read(text))
+        except ValueError as error:
+            raise ValueError(f"option {option.label}: {error}") from error
+    return choices
+
+
+@hook("capacity.licence-cost")
+def licence_cost(item: ParsedItem) -> list[bool]:
+    """Require complete device coverage at the minimum annual price."""
+    return _choices(item, capacity.licence_quote(_stem(item)).cheapest)
+
+
+@hook("capacity.detector-reserves")
+def detector_reserves(item: ParsedItem) -> list[bool]:
+    """Check each recommendation's resource claims and both audio reserves."""
+    return _choices(item, capacity.broadcast(_stem(item)).assessment)
+
+
+@hook("capacity.console-budget")
+def console_budget(item: ParsedItem) -> list[bool]:
+    """Match the best central quote and its actual unspent balance."""
+    if len(item.stimulus) != 1 or item.stimulus[0].get("type") != "table":
+        raise ValueError("print one table of annual monitoring quotes")
+    table = Table.from_block(item.stimulus[0])
+    if table.caption != "Annual endpoint monitoring quotes":
+        raise ValueError("caption the table 'Annual endpoint monitoring quotes'")
+    offers, best = capacity.console_budget(_stem(item, quotes=True), table.columns, table.rows)
+    claims = _choices(item, capacity.offer_claim)
+    for option, (name, _) in zip(item.options, claims, strict=True):
+        if name not in offers:
+            raise ValueError(f"option {option.label}: unknown or repeated offer {name}")
+        offers.remove(name)
+    return [claim == best for claim in claims]
+
+
+@hook("capacity.unsent-orders")
+def unsent_orders(item: ParsedItem) -> list[bool]:
+    """Stopping one transfer protects only its unsent orders."""
+    capacity.check_disclosure(_stem(item))
+    transfers = _choices(item, capacity.unsent_orders)
+    seen = set()
+    for option, (name, _) in zip(item.options, transfers, strict=True):
+        if name in seen:
+            raise ValueError(f"option {option.label}: repeated computer {name}")
+        seen.add(name)
+    most = max(remaining for _, remaining in transfers)
+    return [remaining == most for _, remaining in transfers]

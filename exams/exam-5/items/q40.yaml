@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-5-q40
+exam: exam-5
+number: 40
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.A
+ek: [4.4.A.6]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Access history for oglen on a weekday"
+      rows:
+        - n: 1
+          text: "Jul 22 07:35:00 slate-ws auth: Accepted password for oglen from 10.55.2.6"
+        - n: 2
+          text: "Jul 22 11:10:00 slate-ws auth: Accepted password for oglen from 10.55.2.8"
+        - n: 3
+          text: "Jul 22 17:20:00 slate-ws auth: Accepted password for oglen from 10.55.8.6"
+        - n: 4
+          text: "Jul 22 22:15:00 slate-ws auth: Accepted password for oglen from 10.55.8.6"
+stem:
+  - type: paragraph
+    text: >-
+      Omar Glen (oglen) normally signs in between 08:00 and 18:00 from 10.55.2.6 or 10.55.2.8.
+      A monitor flagged a sign-in for both an unusual time and an unexpected origin. Which
+      event accounts for the warning?
+options:
+  A:
+    - type: paragraph
+      text: "The last sign-in from 10.55.8.6"
+  B:
+    - type: paragraph
+      text: "The morning sign-in from 10.55.2.8"
+  C:
+    - type: paragraph
+      text: "The first sign-in from 10.55.8.6"
+  D:
+    - type: paragraph
+      text: "The morning sign-in from 10.55.2.6"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "At 22:15 both the time and the address 10.55.8.6 are outside the usual pattern."
+  B: "The 11:10 entry has an expected time and address."
+  C: "At 17:20 the address is unusual but the time is routine."
+  D: "At 07:35 the time is unusual but 10.55.2.6 is expected."
+misconception_tags:
+  - ordinary-address-switch
+  - unfamiliar-address-alone
+  - unusual-time-alone
+explanation:
+  - type: paragraph
+    text: >-
+      The last sign-in came from 10.55.8.6 at 22:15, outside both the expected pair of
+      addresses and the normal hours. The first use of that address was still within normal
+      hours. The 07:35 sign-in came early but used a familiar address. At 11:10 both details
+      were routine. The warning warrants investigation without establishing who signed in.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: expected-behavior-indicator
+  evidence_kind: log-line
+  direction: inverse
+scenario: design-studio-baseline
+artifacts: [log]
+verification:
+  kind: computed
+  hook: logs.time-origin
+bank: exam

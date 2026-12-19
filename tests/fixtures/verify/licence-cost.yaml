@@ -1,0 +1,16 @@
+id: sample-licences-q01
+number: 1
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Clear Lake Trips has 14 guides, 6 shared tablets and 3 desk computers. The same
+      detector costs $8 per device annually or $69 for a 10-device pack. Which purchase
+      best covers the tablets and computers for a year at the lowest cost?
+options:
+  A: [{type: paragraph, text: "Buy licences for the 9 devices."}]
+  B: [{type: paragraph, text: "Buy licences for each of the 6 tablets."}]
+  C: [{type: paragraph, text: "Buy a single pack for up to 10 devices."}]
+  D: [{type: paragraph, text: "Buy licences for each of the 14 guides."}]
+key: C
+verification: {kind: computed, hook: capacity.licence-cost}

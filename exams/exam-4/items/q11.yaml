@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-4-q11
+exam: exam-4
+number: 11
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.B
+ek: [4.4.B.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Annual endpoint monitoring quotes"
+      columns: ["Offer", "Per device", "Fixed fee", "Alert location"]
+      rows:
+        - ["J", "$9", "$0", "Individual devices"]
+        - ["K", "$13", "$20", "Central console"]
+        - ["L", "$11", "$80", "Central console"]
+        - ["M", "$15", "$0", "Central console"]
+stem:
+  - type: paragraph
+    text: >-
+      Lowbell Ferry needs alerts from 20 computers in one console. The annual limit is $300.
+      Each fixed fee applies once. Which offer best meets the requirement while leaving the
+      most money for other expenses?
+options:
+  A:
+    - type: paragraph
+      text: "Offer J, leaving $120 unspent"
+  B:
+    - type: paragraph
+      text: "Offer K, leaving $20 unspent"
+  C:
+    - type: paragraph
+      text: "Offer L, leaving $80 unspent"
+  D:
+    - type: paragraph
+      text: "Offer M, leaving $0 unspent"
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: >-
+    M provides the required console within budget, but K frees up another $20.
+option_evidence:
+  A: "J costs $180 but keeps alerts on separate computers."
+  B: "K costs 20 × $13 + $20 = $280 and sends alerts to one console."
+  C: "L uses the remaining $80 for its fixed fee, leaving $0."
+  D: "M costs $300, leaving less than K."
+misconception_tags:
+  - local-alerts-as-central
+  - ignore-fixed-fee
+  - zero-fee-as-cheapest
+explanation:
+  - type: paragraph
+    text: >-
+      Offer J leaves $120 but fails the central alerting requirement. K costs $260 for the
+      devices plus $20, leaving $20. L costs $220 plus an $80 fee, using the full budget. M
+      also costs $300 even though there is no fixed fee.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: central-alerting-budget
+  evidence_kind: table-row
+  direction: forward
+scenario: fleet-alerting-quotes
+artifacts: [table]
+verification:
+  kind: computed
+  hook: capacity.console-budget
+bank: exam

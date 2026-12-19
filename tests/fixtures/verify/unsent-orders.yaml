@@ -1,0 +1,17 @@
+id: sample-orders-q01
+number: 1
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      At Moss Supply, four computers are leaking private orders after an intruder
+      bypassed network controls. Staff can stop one transfer through an endpoint
+      alert before the others finish. Orders have equal value and do not overlap.
+      Which response best limits further disclosure?
+options:
+  A: [{type: paragraph, text: "Stop store-2 with 30 of 110 orders sent."}]
+  B: [{type: paragraph, text: "Stop billing with 180 of 240 orders sent."}]
+  C: [{type: paragraph, text: "Stop front-hall with 2 of 45 orders sent."}]
+  D: [{type: paragraph, text: "Stop post with 51 of 130 orders sent."}]
+key: A
+verification: {kind: computed, hook: capacity.unsent-orders}
