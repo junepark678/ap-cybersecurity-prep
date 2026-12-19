@@ -46,7 +46,7 @@ judgment: false
 runner_up: null
 option_evidence:
   A: "Q8's 1,030-byte cookie is 6 bytes over the limit, which can signal an overflow attempt. A normal reply neither confirms nor rules out its effect."
-  B: "Q9 gets the same normal reply, so the reply does not show that Q8's oversized input was handled safely."
+  B: "Q9 gets the same logged status and reply size, so neither shows that Q8's oversized input was handled safely."
   C: "Forwarding shows only that Q8 reached the application. The log records no effect of the extra bytes."
   D: "The log records the cookie's size, not any script content."
 misconception_tags:
@@ -58,10 +58,10 @@ explanation:
     text: >-
       Q8's cookie is 1,030 bytes, 6 more than the application accepts. Oversized input can
       signal a buffer overflow attempt, so the report should name that suspicion. The log
-      cannot say whether the attempt worked. Q8 received the same normal reply as the ordinary
-      request Q9, so the reply does not show the attempt failed. Forwarding only shows the
-      request arrived. Sizes give no evidence of the script content that would suggest
-      cross-site scripting.
+      cannot say whether the attempt worked. Q8's reply has the same logged status and reply
+      size as the reply to the ordinary request Q9, so the reply does not show the attempt
+      failed. Forwarding only shows the request arrived. Sizes give no evidence of the script
+      content that would suggest cross-site scripting.
 difficulty: hard
 est_seconds: 80
 calibration_anchor: none
