@@ -65,11 +65,13 @@ def package(folder: Path, rust: bytes, expected: dict):
     notice_path = "usr/lib/Practice Exam/"
     content = {native_path: binary, notice_path + NOTICES: notices, "AppRun": b"#!/bin/sh\n"}
     notice = "licenses/test/doc/LICENSE"
+    locked_name, checksum = next(
+        line.split() for line in _APK_LOCK.read_text().splitlines() if line.startswith("aom-libs=")
+    )
+    _, version = locked_name.split("=", 1)
     alpine = (
         "package\tversion\torigin\tlicense\taports_commit\turl\tfiles\tapk_checksum\n"
-        "aom-libs\t3.15.3-r0\taom\tBSD-2-Clause\tcommit\thttps://example.invalid\t1\t"
-        + dict(line.split() for line in _APK_LOCK.read_text().splitlines())["aom-libs=3.15.3-r0"]
-        + "\n"
+        f"aom-libs\t{version}\taom\tBSD-2-Clause\tcommit\thttps://example.invalid\t1\t{checksum}\n"
     ).encode()
     content.update(
         {

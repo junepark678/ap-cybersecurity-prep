@@ -18,6 +18,20 @@ DOC=$A/usr/share/doc/practice-exam
 DB=/lib/apk/db/installed
 mkdir -p "$DOC/licenses" "$DOC/spdx"
 
+# A feature root may already have been copied through the ELF closure.
+# Count each shipped path once and fail if two sources claim the same path.
+awk -F '\t' '
+  $1 in sources {
+    if (sources[$1] != $2) {
+      print "conflicting APK sources for " $1 > "/dev/stderr"
+      exit 1
+    }
+    next
+  }
+  { sources[$1] = $2; print }
+' "$R/files.tsv" > "$R/.unique-files"
+mv "$R/.unique-files" "$R/files.tsv"
+
 # Files created by package triggers have no owner in the database.
 generated_owner() {
   case $1 in
