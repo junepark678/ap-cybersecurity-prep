@@ -30,7 +30,7 @@ options:
     text: The smaller collection already has stronger safeguards than the larger one.
   D:
   - type: paragraph
-    text: The larger collection already has stronger safeguards than the smaller one.
+    text: Both collections require the same safeguards because both are regulated.
 key: A
 option_order: free
 judgment: false
@@ -39,10 +39,11 @@ option_evidence:
   A: The smaller collection has the higher sensitivity mark, so it calls for the stronger protection.
   B: The larger collection has the lower sensitivity mark despite its size.
   C: The high sensitivity mark gives staff a requirement but provides no evidence of implementation.
-  D: The larger collection is marked moderate, and its mark gives no evidence of safeguards in place.
+  D: Both collections are regulated, but the standard assigns different sensitivity marks.
 misconception_tags:
 - volume-over-sensitivity
 - label-as-proof-of-protection
+- uniform-safeguards-for-regulated-data
 explanation:
 - type: paragraph
   text: Staff use a collection's sensitivity mark to choose the storage rules that apply.

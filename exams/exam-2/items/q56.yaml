@@ -53,7 +53,7 @@ explanation:
       Staff can focus on the 22 suspicious patterns. One pattern can span many log
       entries. Row 2 counts the 12 cases opened for follow-up.
 difficulty: medium
-est_seconds: 69
+est_seconds: 60
 calibration_anchor: none
 novelty: original
 fingerprint:

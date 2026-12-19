@@ -58,7 +58,7 @@ explanation:
       highest annual fee but the middle total. It supplies anomaly detection within budget.
       Hybrid detection combines both methods and costs the most, putting Q $1,500 over budget.
 difficulty: hard
-est_seconds: 88
+est_seconds: 95
 calibration_anchor: none
 novelty: original
 fingerprint:

@@ -187,7 +187,8 @@ def _delivery_risk(item: ParsedItem) -> list[bool]:
     question = _question(
         item,
         "log",
-        r"A separate drill compares the stored and reflected forms of a web attack on "
+        r"A separate drill (?:compares|replays only the visits in the log\. It compares) "
+        r"the stored and reflected forms of a web attack on "
         rf"notice ({_POS}), revision ({_POS})\. Viewers follow the attacker's link in "
         rf"rows ({_POS}) and ({_POS}) and use the menu otherwise\. Each exposure gives "
         r"the attacker an independent one-in-four chance to act as the viewer\. Which "
@@ -211,9 +212,15 @@ def _delivery_risk(item: ParsedItem) -> list[bool]:
             raise ValueError(f"row {n}: expected a view of the affected revision")
         reflected[view[1]] += 1
 
+    label = (
+        r"The (reflected|stored) form"
+        if item.stem_text.startswith("A separate drill replays ")
+        else r"Type (I|II)"
+    )
+
     def assessment(text: str) -> tuple[str, str, str, int]:
         claim = _match(
-            rf"Type (I|II) is more likely to compromise ({_USER}) than ({_USER})\. "
+            rf"{label} is more likely to compromise ({_USER}) than ({_USER})\. "
             r"(One exposed account|Two exposed accounts) can change departures\.",
             text,
             "attack type, viewer comparison and privileged account count",
@@ -224,7 +231,7 @@ def _delivery_risk(item: ParsedItem) -> list[bool]:
 
     results = []
     for kind, higher, lower, count in _choices(item, assessment):
-        views = reflected if kind == "I" else stored
+        views = reflected if kind in {"I", "reflected"} else stored
         privileged = sum(journal.roles[user] == journal.privileged for user in views)
         results.append(views[higher] > views[lower] and privileged == count)
     return results

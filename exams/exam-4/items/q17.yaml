@@ -15,7 +15,8 @@ stimulus:
   ref: exam-4-s01
 stem:
 - type: paragraph
-  text: A separate drill compares the stored and reflected forms of a web attack on
+  text: A separate drill replays only the visits in the log. It compares
+    the stored and reflected forms of a web attack on
     notice 8, revision 2. Viewers follow the attacker's link in rows 6 and 7 and use
     the menu otherwise. Each exposure gives the attacker an independent one-in-four
     chance to act as the viewer. Which assessment best describes the chance of at
@@ -23,16 +24,16 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Type II is more likely to compromise phan than kfoss. Two exposed accounts can change departures.
+    text: The stored form is more likely to compromise phan than kfoss. Two exposed accounts can change departures.
   B:
   - type: paragraph
-    text: Type II is more likely to compromise phan than kfoss. One exposed account can change departures.
+    text: The stored form is more likely to compromise phan than kfoss. One exposed account can change departures.
   C:
   - type: paragraph
-    text: Type I is more likely to compromise phan than kfoss. One exposed account can change departures.
+    text: The reflected form is more likely to compromise phan than kfoss. One exposed account can change departures.
   D:
   - type: paragraph
-    text: Type I is more likely to compromise phan than kfoss. Two exposed accounts can change departures.
+    text: The reflected form is more likely to compromise phan than kfoss. Two exposed accounts can change departures.
 key: B
 option_order: free
 judgment: true
@@ -57,7 +58,7 @@ explanation:
     the first fails. Both visits expose the same dispatcher account. The reader kfoss
     cannot change departures, and the other dispatcher viewed notice 9.
 difficulty: hard
-est_seconds: 99
+est_seconds: 110
 calibration_anchor: none
 novelty: original
 fingerprint:

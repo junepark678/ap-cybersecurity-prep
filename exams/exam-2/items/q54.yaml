@@ -48,7 +48,7 @@ option_evidence:
   B: "Rule 1 denies .20 at its lower endpoint before rule 2 can allow it."
   C: "Rule 2 allows .23 at its upper endpoint before the new denial applies."
   D: "Rule 3 includes .31 at its upper endpoint and takes precedence over rule 4."
-misconception_tags: ["later-permit-wins","overlook-earlier-denial","exclude-upper-endpoint"]
+misconception_tags: ["later-permit-wins","overlook-earlier-denial","later-permit-overrides-earlier-denial"]
 explanation:
   - type: paragraph
     text: >-

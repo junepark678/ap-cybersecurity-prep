@@ -14,10 +14,10 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      An intruder has passed the network defenses at Russetwheel Repair and has independent
+      An intruder has passed the network defenses at Russetwheel Repair and has separate
       sessions on two workstations. A detector on one workstation spots an unauthorized
-      program before it can open customer records. Why is it still useful to stop just
-      that program?
+      program before it can open customer records stored only on that workstation.
+      Why is it still useful to stop just that program?
 options:
   A:
     - type: paragraph

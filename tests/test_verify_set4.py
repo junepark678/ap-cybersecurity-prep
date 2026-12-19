@@ -231,11 +231,21 @@ def delivery(events=TWO_VIEWERS, stem=DELIVERY_STEM, options=DELIVERY_OPTIONS):
     return sample(EXPOSURE, events=events, stem=stem, options=options)
 
 
-def test_delivery_permutations_and_stale_keys():
+@pytest.mark.parametrize("named", [False, True])
+def test_delivery_permutations_and_stale_keys(named):
     # Both followed the link once. The second visit by the reader came through the menu.
-    for order in permutations(DELIVERY_OPTIONS):
-        item = delivery(options=order)
-        flags = [text == DELIVERY_OPTIONS[3] for text in order]
+    stem, options = DELIVERY_STEM, DELIVERY_OPTIONS
+    if named:
+        stem = stem.replace("compares", "replays only the visits in the log. It compares")
+        options = tuple(
+            text.replace("Type II", "The stored form").replace("Type I", "The reflected form")
+            for text in options
+        )
+        with pytest.raises(ValueError, match="option A"):
+            registry.lookup(EXPOSURE)(delivery(stem=stem, options=DELIVERY_OPTIONS))
+    for order in permutations(options):
+        item = delivery(stem=stem, options=order)
+        flags = [text == options[3] for text in order]
         assert registry.lookup(EXPOSURE)(item) == flags
         for letter, correct in zip("ABCD", flags, strict=True):
             error = runner.check_hook(item, EXPOSURE, letter)
