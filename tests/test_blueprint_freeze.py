@@ -9,10 +9,10 @@ EXPECTED = {
     "exam-2.yaml": "233b36b5ddc00b9aeafedb107c7a769ee65683fdff9fe5d80e1548d25636ad69",
     "exam-3.yaml": "7e8bcd9ec09dadcf3732ca26500cd0b7bb77c6b78b00b8153b2cdbd52acbf7a7",
     "exam-4.yaml": "cfded8942860d69d805a2cbab2e99c258363a3accdbf06981180f00ffe55aeb0",
-    "exam-5.yaml": "01cbe0e524eab0959a5c881f3d74b4189b9da17e845fc17fabdd91675ce60df0",
+    "exam-5.yaml": "1367688cda1284b86f7718f4351e62789aa4ce5fb36935da6269fedd4a79d252",
     "frq-matrix.yaml": "5fe3a56eb3c17429e9da0472d107e02c385098290ec89b0c41e2f8fb88acba4c",
     "vocab.yaml": "63246d4fea6e1a88837a3826a8b6917e428e5660bf495146b820f85c0a713257",
-    "README.md": "9bed2dda7d5afee48b30b442f9829d61a52132490562edc13cac6c2135ea5e75",
+    "README.md": "b4ded929fa1d0ccfa4c15611f6f2c5c870428e38d155fe2bf21f2ac00ba657d2",
 }
 
 

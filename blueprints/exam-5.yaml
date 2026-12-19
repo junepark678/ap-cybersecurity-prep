@@ -120,7 +120,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: B
-    fingerprint: {task_shape: apply-rule, concept: closed-zone-motion-confirmation, evidence_kind: log-line, direction: inverse}
+    fingerprint: {task_shape: apply-rule, concept: closed-zone-breaker-tampering, evidence_kind: log-line, direction: inverse}
     calibration_anchor: none
     cluster: A3.3
   - number: 9  # judgment
@@ -452,7 +452,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: evaluate, concept: redundant-rule-under-two-way-deny, evidence_kind: config-setting, direction: forward}
+    fingerprint: {task_shape: evaluate, concept: redundant-rule-under-wider-deny, evidence_kind: config-setting, direction: forward}
     calibration_anchor: none
     cluster: A3.5
   - number: 31  # recognition

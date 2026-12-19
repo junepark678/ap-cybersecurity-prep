@@ -244,7 +244,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
             {"2.4.B.3", "2.4.B.4"},
         ),
         (2, 6, "motion-alert-corroboration", "alert-detail", {"2.4.C.2"}),
-        (5, 8, "closed-zone-motion-confirmation", "log-line", {"2.4.C.2"}),
+        (5, 8, "closed-zone-breaker-tampering", "log-line", {"2.4.C.2"}),
         (1, 19, "screened-subnet-role", "diagram-element", {"3.3.A.1"}),
         (
             3,
