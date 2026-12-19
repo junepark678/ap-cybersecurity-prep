@@ -58,7 +58,7 @@ option_evidence:
     raise many false alerts.'
   D: 'Defeated: moving from signature-based to anomaly-based detection raises more false alarms, adding
     workload.'
-misconception_tags: [smallest-segment-first, drop-hybrid-for-workload, anomaly-reduces-alerts]
+misconception_tags: [ignore-missing-signatures, drop-hybrid-for-workload, anomaly-reduces-alerts]
 explanation:
 - type: paragraph
   text: A is correct. The hub generates 310 false alerts per day, more than the other three segments

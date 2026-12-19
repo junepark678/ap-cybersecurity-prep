@@ -16,8 +16,8 @@ stem:
     text: >-
       At Goldfinch Bay Bakery a switch normally sends wage reports directly between two
       computers. The reports contain unencrypted wage totals. Bank details stay on disk.
-      A third computer listens on another port. MAC flooding fills the switch’s address
-      table, displacing the entry for the receiving computer. How does the chance of
+      A third computer listens on another port. media access control (MAC) flooding fills the switch’s
+      address table, displacing the entry for the receiving computer. How does the chance of
       capturing a report on the third computer change, and what private data could
       the listener read from it?
 options:
