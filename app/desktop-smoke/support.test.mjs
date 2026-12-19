@@ -2,7 +2,7 @@
 // reader, the check kit and the in-page probes. Run with `node --test desktop-smoke/`.
 
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -372,6 +372,28 @@ test('export tracking checks only files with the expected run token', (t) => {
   assert.equal(readFileSync(join(dir, file(1)), 'utf8'), text);
   assert.equal(readFileSync(join(dir, file(0)), 'utf8'), 'earlier release export');
   assert.deepEqual(downloads.list().map((item) => item.name), [file(1), file(2), file(3), file(4)]);
+});
+
+test('export tracking skips the staging directory when it vanishes during a listing (#308)', (t) => {
+  const dir = scratch(t);
+  const stage = '.practice-export-abb1046b6ef8656e';
+  const saved = 'practice-attempt-20261219-202835.json';
+  mkdirSync(join(dir, stage));
+  writeFileSync(join(dir, saved), '{}');
+  // The listing still names the staging directory, which the shell removes before the lstat.
+  let listings = 0;
+  const fs = {
+    readdirSync: (path) => (listings++ === 0 ? [] : [stage, saved]),
+    lstatSync: (path, options) => {
+      if (path.endsWith(stage)) {
+        if (options?.throwIfNoEntry === false) return undefined;
+        throw Object.assign(new Error(`ENOENT: no such file or directory, lstat '${path}'`), { code: 'ENOENT' });
+      }
+      return lstatSync(path, options);
+    },
+  };
+  const downloads = trackDownloads(dir, fs);
+  assert.deepEqual(downloads.list(), [{ name: saved, size: 2 }]);
 });
 
 test('export tracking detects replacement with identical bytes', (t) => {

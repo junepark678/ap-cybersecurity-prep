@@ -10,9 +10,43 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::SystemTime;
 
-use tauri::{webview::DownloadEvent, Url};
+use tauri::{webview::DownloadEvent, Manager, Runtime, Url};
 
 use crate::guard::{is_attempt_export, utc_stamp};
+
+/// The user's download directory, or `~/Downloads` when none is configured.
+/// Exports and printed summaries both go here.
+pub fn downloads<R: Runtime>(manager: &impl Manager<R>) -> Option<PathBuf> {
+    let path = manager.path();
+    path.download_dir()
+        .ok()
+        .or_else(|| path.home_dir().ok().map(|home| home.join("Downloads")))
+}
+
+/// Creates `downloads` if needed and refuses anything but a real directory at
+/// an absolute, UTF-8 path (Wry and GTK take the path as a string).
+pub fn prepare_downloads(downloads: &Path) -> io::Result<()> {
+    if !downloads.is_absolute() || downloads.to_str().is_none() {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    fs::create_dir_all(downloads)?;
+    if !fs::symlink_metadata(downloads)?.is_dir() {
+        return Err(io::ErrorKind::NotADirectory.into());
+    }
+    Ok(())
+}
+
+/// The public names to try in turn: `{stem}.{extension}`, then
+/// `{stem}-2.{extension}`, `{stem}-3.{extension}`, and so on.
+pub fn numbered_names<'a>(stem: &'a str, extension: &'a str) -> impl Iterator<Item = String> + 'a {
+    (1..=u32::MAX).map(move |number| {
+        if number == 1 {
+            format!("{stem}.{extension}")
+        } else {
+            format!("{stem}-{number}.{extension}")
+        }
+    })
+}
 
 #[derive(Default)]
 pub struct Exports {
@@ -101,14 +135,7 @@ struct Stage {
 
 impl Stage {
     fn create(downloads: &Path, stamp: String) -> io::Result<Self> {
-        // Wry passes the destination to the engine as a string.
-        if !downloads.is_absolute() || downloads.to_str().is_none() {
-            return Err(io::ErrorKind::InvalidInput.into());
-        }
-        fs::create_dir_all(downloads)?;
-        if !fs::symlink_metadata(downloads)?.is_dir() {
-            return Err(io::ErrorKind::NotADirectory.into());
-        }
+        prepare_downloads(downloads)?;
         // Exclusive mkdir reserves the destination even across processes.
         // The random suffix only reduces collisions with leftovers.
         let nonce = RandomState::new().hash_one(&stamp);
@@ -141,12 +168,7 @@ impl Stage {
             return Err(io::ErrorKind::InvalidData.into());
         }
         let stem = format!("practice-attempt-{}", self.stamp);
-        for number in 1..=u32::MAX {
-            let name = if number == 1 {
-                format!("{stem}.json")
-            } else {
-                format!("{stem}-{number}.json")
-            };
+        for name in numbered_names(&stem, "json") {
             // link creates a name atomically or fails, even for a dangling
             // destination symlink. Never fall back to a replacing rename.
             match fs::hard_link(&source, downloads.join(name)) {
