@@ -43,7 +43,7 @@ options:
       text: "A burst of requests sent directly to tone-desk filled its incoming link."
   D:
     - type: paragraph
-      text: "A burst of replies to tone-desk crowded out incoming audio transfers."
+      text: "A burst of replies sent to tone-desk filled its incoming link."
 key: D
 option_order: free
 judgment: false

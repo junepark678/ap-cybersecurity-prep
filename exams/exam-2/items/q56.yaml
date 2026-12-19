@@ -16,7 +16,7 @@ stimulus:
       caption: "Cinderbay Kilns · AI network monitor, one row per batch"
       rows:
         - {"n":1,"text":"Nov 10 16:00:00 kiln-log model: records=3200000 normal=8912 malicious=18 updates=3"}
-        - {"n":2,"text":"Nov 10 17:00:00 kiln-log model: records=3500000 normal=8905 malicious=22 updates=10"}
+        - {"n":2,"text":"Nov 10 17:00:00 kiln-log model: records=3500000 normal=8917 malicious=22 updates=10"}
 stem:
   - type: paragraph
     text: >-
@@ -43,16 +43,17 @@ runner_up: null
 option_evidence:
   A: "Malicious labels rose from 18 to 22. New cases fell from 18 − 3 = 15 to 22 − 10 = 12."
   B: "Seven more alerts updated open cases, so the four additional alerts did not yield four more cases."
-  C: "Total patterns fell from 8,930 to 8,927. The number labeled malicious rose."
+  C: "Three fewer cases opened, but malicious labels rose from 18 to 22."
   D: "The drop of three applies to new cases and the rise of four to flagged patterns."
-misconception_tags: ["alerts-as-new-cases","total-as-threat-count","reversed-stage-counts"]
+misconception_tags: ["alerts-as-new-cases","new-cases-as-threat-count","reversed-stage-counts"]
 explanation:
   - type: paragraph
     text: >-
-      The AI flagged the patterns it labeled malicious. That count rose from 18 to 22,
-      even as the total number of patterns fell by 3. Subtract the alerts that updated open cases
-      in each batch. The team received 15 new cases in the first batch and 12 in the
-      second. The 7 extra updates more than offset the 4 extra alerts.
+      The AI sorted patterns from millions of records into normal and malicious groups.
+      The malicious labels generated alerts, so the alert count rose from 18 to 22.
+      Subtract the alerts that updated existing cases. That leaves 18 − 3 = 15 new cases
+      in the first batch and 22 − 10 = 12 in the second. The 7 extra updates more than
+      offset the 4 extra alerts.
 difficulty: medium
 est_seconds: 69
 calibration_anchor: none

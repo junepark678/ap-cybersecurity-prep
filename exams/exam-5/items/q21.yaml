@@ -27,7 +27,7 @@ options:
       text: "Check designers’ logins and require company devices for designers."
   C:
     - type: paragraph
-      text: "Check both groups’ logins and require company devices for clients."
+      text: "Check designers’ logins and require company devices for both groups."
   D:
     - type: paragraph
       text: "Check both groups’ logins and require company devices for designers."
@@ -44,17 +44,16 @@ option_evidence:
     devices.
   B: "The designers have both controls, but clients also need to sign in."
   C: >-
-    This applies the company device rule to clients who need to use personal devices.
+    Clients would face a company device restriction in place of the required login check.
   D: >-
     Both groups sign in, and the design zone can enforce its additional company device rule.
-misconception_tags: ["uniform-device-policy", "missing-client-login", "reversed-device-policy"]
+misconception_tags: ["uniform-device-policy", "missing-client-login", "device-check-in-place-of-login"]
 explanation:
   - type: paragraph
     text: >-
       Use a login check in each zone and limit the design zone to company devices. Checking
-      just designer logins leaves out the client sign-in. A company device restriction in the
-      client zone would keep clients from using their own equipment, whether it applied there
-      alone or in both zones.
+      just designer logins leaves out the client sign-in. Requiring company devices in both
+      zones would keep clients from using their own equipment, even if they could sign in.
 difficulty: medium
 est_seconds: 71
 calibration_anchor: none

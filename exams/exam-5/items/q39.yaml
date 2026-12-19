@@ -14,44 +14,44 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      MAC flooding puts a switch at Goldfinch Bay Bakery into broadcast mode. Two computers
-      exchange unencrypted wage totals. Bank details stay on disk. A third computer on the
-      switch records frames during the exchange. What does this capture expose?
+      At Goldfinch Bay Bakery a switch normally sends wage reports directly between two
+      computers. The reports contain unencrypted wage totals. Bank details stay on disk.
+      A third computer listens on another port. If MAC flooding puts the switch into
+      broadcast mode, how does the chance of capturing a report there change, and what
+      private data could the listener read from it?
 options:
   A:
     - type: paragraph
-      text: "Device addresses with neither wage totals nor bank details"
+      text: "The chance stays the same. A captured report reveals wage totals but no bank details."
   B:
     - type: paragraph
-      text: "Device addresses with both wage totals and bank details"
+      text: "The chance increases. A captured report reveals both wage totals and bank details."
   C:
     - type: paragraph
-      text: "Device addresses with bank details but no wage totals"
+      text: "The chance stays the same. A captured report reveals both wage totals and bank details."
   D:
     - type: paragraph
-      text: "Device addresses with wage totals but no bank details"
+      text: "The chance increases. A captured report reveals wage totals but no bank details."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Broadcast frames carry readable wage totals in addition to addresses."
+  A: "Broadcasting sends copies to the listening port, increasing the chance of capture."
   B: "Bank details stay on disk and do not appear in this exchange."
-  C: >-
-    This reverses which data travels through the switch and which stays on disk.
-  D: >-
-    The third computer receives frames containing addresses and unencrypted wage totals. Bank
-    details stay on disk.
+  C: "This overlooks the additional copies and includes data that never crosses the switch."
+  D: "Broadcasting puts the reports within reach of the listener. Their wage totals are readable."
 misconception_tags:
-  - payload-hidden-by-default
+  - unchanged-frame-delivery
   - network-capture-as-disk-access
-  - stored-and-transmitted-reversed
+  - broadcast-as-storage-access
 explanation:
   - type: paragraph
     text: >-
-      In broadcast mode the switch sends copies of the frames to the recording computer as
-      well. The frames reveal device addresses and the wage totals sent without encryption.
-      The bank details stay on disk, so a capture of this exchange cannot reveal them.
+      Normally the switch sends the reports to the intended computer. In broadcast mode
+      it also sends copies to the listening port, making capture more likely. Anyone who
+      captures a report can read the unencrypted wages. The bank details stay on disk,
+      so capturing the report cannot reveal them.
 difficulty: medium
 est_seconds: 58
 calibration_anchor: none

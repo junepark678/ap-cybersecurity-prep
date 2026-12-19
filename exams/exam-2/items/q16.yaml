@@ -47,7 +47,7 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The test accounts for the entire increase on port 3."
+  A: "On port 3, the net gain is 5,900, but all 6,000 new addresses were approved."
   B: "Port 6 gains 4,102 − 102 = 4,000 sources. Its table shows 4,100 − 600 = 3,500 unapproved entries."
   C: "The switch learned 4,100 new addresses, but the number of active sources increased by 4,000."
   D: "The gain on port 3 is 5,900. Subtracting 600 from 6,000 uses the approval count from port 6."
@@ -56,8 +56,8 @@ explanation:
   - type: paragraph
     text: >-
       Check the sudden increase in distinct frame sources against the address table
-      for the same port. The switch learned 6,000 new addresses on port 3 and
-      the test accounts for each one. On port 6 the active source count rose from
+      for the same port. All 6,000 new addresses on port 3 matched the approved list.
+      The table does not say how many came from the test. On port 6 the active source count rose from
       102 to 4,102, a gain of 4,000. The 4,100 new entries exceed that gain
       because some earlier sources went quiet. Just 600 matched the approved list.
       The other 3,500 arriving in a minute suggest MAC flooding.

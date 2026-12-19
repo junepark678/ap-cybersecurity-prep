@@ -29,8 +29,8 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      The page at 203.0.113.105 imitates the station’s sign-in page to collect passwords.
-      Which attack redirected the browser?
+      Staff entered their passwords on the page the browser opened in row 3.
+      Which attack put those passwords at risk?
 options:
   A:
     - type: paragraph
@@ -52,7 +52,7 @@ option_evidence:
   A: >-
     ARP poisoning would change an IP-to-MAC association. The changed record here pairs a name
     with an IP address.
-  B: "The browser reached a working imitation page. The issue is redirection."
+  B: "Staff reached a sign-in page at the wrong address. The problem is redirection."
   C: >-
     The browser used the address supplied by the unauthorized name record in row 2.
   D: "There is no burst of different Ethernet source addresses."
@@ -61,7 +61,8 @@ explanation:
   - type: paragraph
     text: >-
       Row 2 shows a false address for the station’s name. The browser used that address in row
-      3 and reached a fake sign-in page. This is DNS poisoning. ARP poisoning changes a local
+      3, so staff entered their passwords at an unauthorized site that could collect them.
+      This is DNS poisoning. ARP poisoning changes a local
       hardware address mapping. Denial of service disrupts access, and MAC flooding overwhelms
       a switch with claimed addresses.
 difficulty: easy

@@ -14,11 +14,10 @@ stimulus: null
 stem:
 - type: paragraph
   text: 'Reedmarsh Storage keeps clients'' paper records in a cold storage annex. A small network controls
-    the annex''s temperature and humidity, and it is the company''s most critical service: if it fails,
-    records that cannot be replaced are damaged. The company is choosing a detection approach for this
-    network.'
+    the annex''s temperature and humidity. If it fails, the company loses records that cannot
+    be replaced. Management can pay for extra monitoring and has staff to review additional alerts.'
 - type: paragraph
-  text: Which approach fits a network this critical?
+  text: Which detection approach fits the risk to the annex?
 options:
   A:
   - type: paragraph
@@ -42,14 +41,13 @@ option_evidence:
   B: 'Defeated: anomaly-based detection alone suits consistent traffic or novel threats on a limited budget;
     the stem stresses criticality.'
   C: Daily updates improve coverage of known patterns without adding anomaly detection.
-  D: 'Supported: the annex network is described as the most critical service, and high criticality points
-    to hybrid detection.'
+  D: The risk of losing irreplaceable records justifies the cost and extra alerts of hybrid detection.
 misconception_tags: [volume-rule-misapplied, budget-rule-misapplied, updates-as-second-method]
 explanation:
 - type: paragraph
-  text: D is correct. Hybrid detection combines signature-based and anomaly-based methods. It is the likely
-    choice where a network is more sensitive or critical, meaning its data or services matter more. Its
-    drawbacks are higher cost and more alerts, which a critical service justifies.
+  text: Losing the climate controls could destroy irreplaceable records. For a service this critical,
+    hybrid detection checks for both known attack patterns and unusual activity. Reedmarsh Storage
+    can cover the added cost and handle the extra alerts.
 - type: paragraph
   text: Signature-based detection alone is favored by high traffic volume, and anomaly-based detection
     alone by consistent traffic or by likely novel attacks when hybrid costs too much. Daily rule updates

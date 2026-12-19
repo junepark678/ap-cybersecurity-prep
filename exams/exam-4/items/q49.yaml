@@ -14,38 +14,38 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Spindlevale Camping separates its router, switch, wireless and remote access policies.
-      Which requirement belongs in the wireless security policy?
+      Spindlevale Camping keeps separate security policies for staff working from home
+      and for guests using its wireless network. Which requirement belongs in the guest
+      policy to keep a nearby listener from reading traffic?
 options:
   A:
     - type: paragraph
-      text: "Disable unused management services on the site routers."
+      text: "Set a minimum AES key length for traffic through staff VPN tunnels."
   B:
     - type: paragraph
-      text: "Require central authentication for wired switch administrators."
+      text: "Require central authentication for staff opening VPN tunnels."
   C:
     - type: paragraph
-      text: "Set the minimum AES key length for traffic at access points."
+      text: "Set a minimum AES key length for traffic between guests and access points."
   D:
     - type: paragraph
-      text: "List the staff roles permitted to open a remote VPN tunnel."
+      text: "Require central authentication for guests joining through access points."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The management services are configured on routers."
-  B: "The clause governs how administrators sign in to wired switches."
-  C: >-
-    The wireless policy can set an AES key length for traffic carried by access points.
-  D: "The role list governs remote VPN connections."
-misconception_tags: ["router-policy-scope", "switch-policy-scope", "vpn-policy-scope"]
+  A: "The encryption requirement covers remote staff connections, leaving guest traffic out."
+  B: "The sign-in requirement covers staff using a VPN."
+  C: "AES encryption on the guest link protects the contents of intercepted traffic."
+  D: "Guest authentication checks who can join. This clause sets no requirement to encrypt traffic."
+misconception_tags: ["wrong-encryption-scope", "vpn-policy-scope", "authentication-as-encryption"]
 explanation:
   - type: paragraph
     text: >-
-      A wireless policy can set an AES key length for traffic between access points and their
-      clients. The other requirements govern router services, switch administration and
-      eligibility for remote VPN connections.
+      The wireless policy can require AES encryption with a minimum key length to keep
+      intercepted guest traffic unreadable. Checking who joins through an access point
+      controls admission. The VPN requirements cover staff connections from home.
 difficulty: easy
 est_seconds: 36
 calibration_anchor: none
