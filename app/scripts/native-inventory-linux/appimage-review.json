@@ -146,6 +146,24 @@
       }
     },
     {
+      "name": "base-files",
+      "version": "12ubuntu4.7",
+      "packages": [
+        "base-files"
+      ],
+      "licences": "Common licence texts. Review the package copyright and individual texts.",
+      "source": "https://archive.ubuntu.com/ubuntu/pool/main/b/base-files/base-files_12ubuntu4.7.dsc",
+      "sha256": "cb8a669fec06f514fef89be1df6ef2e8b439197a6a962c3e1675be1fbe90dc3e",
+      "files": {
+        "usr/share/common-licenses/GPL-2": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+        "usr/share/common-licenses/GPL-3": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "usr/share/common-licenses/LGPL-2": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+        "usr/share/common-licenses/LGPL-2.1": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+        "usr/share/common-licenses/LGPL-3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+        "usr/share/common-licenses/Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
       "name": "brotli",
       "version": "1.0.9-2ubuntu0.1",
       "packages": [
