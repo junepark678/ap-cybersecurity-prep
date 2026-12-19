@@ -570,10 +570,13 @@ def restrict_sources(item: ParsedItem) -> list[bool]:
 
 @hook("capacity.installation-shortfall")
 def installation_shortfall(item: ParsedItem) -> list[bool]:
-    _stem(
+    question = _stem(
         item,
         r"A technician ruled out one installation of the local detector for lack of resources\. "
-        r"Which finding best explains that decision\?",
+        r"Which finding best explains that decision\?|"
+        r"(?P<trial>The bakery wants to try a less demanding local detector on the one device "
+        r"that falls short of the proposed detector’s requirements\. Given typical resource use, "
+        r"which recommendation is best supported\?)",
     )
     inventory = _inventory(item)
     failures = {
@@ -583,6 +586,25 @@ def installation_shortfall(item: ParsedItem) -> list[bool]:
     }
     if len(failures) != 1:
         raise ValueError("expected exactly one device with insufficient resources")
+    if question["trial"]:
+        choices = _options(
+            item,
+            rf"Device ({_POS}) falls short on (memory|processing capacity) alone, so try "
+            r"(signature matching|anomaly analysis)\.",
+        )
+        devices = {m[1] for m in choices}
+        if (
+            len(devices) != 2
+            or not devices <= inventory.resources.keys()
+            or len({(m[1], m[2]) for m in choices}) != 2
+        ):
+            raise ValueError("compare both methods for one shortfall on each of two devices")
+        # Typical resource demand ranks trials. It cannot guarantee a particular product fits.
+        return [
+            method == "signature matching"
+            and failures.get(device) == (resource == "memory", resource == "processing capacity")
+            for device, resource, method in (choice.groups() for choice in choices)
+        ]
     choices = _options(
         item,
         rf"Device ({_POS}) lacks (?:both memory and processing capacity|"

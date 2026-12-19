@@ -14,43 +14,44 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      At Slatebird Design, the project and sample folders each contain a color chart
-      named colors.png and a guide named steps.pdf. Security staff replaced the sample
-      guide with a decoy. The other three files are genuine. The design app opens a file
-      to edit or preview it but lists its name without opening it. Which action triggers
-      an alert for opening the decoy?
+      At Slatebird Design, the project and sample folders each contain a guide named
+      steps.pdf. Both guides contain invented client records. Designers use the project
+      guide in a training exercise. One guide is a honeypot. The app lists names without opening
+      files. A preview opens a file without changing it. Which action would trigger a
+      typical honeypot alert, and why?
 options:
   A:
     - type: paragraph
-      text: "A designer edits colors.png in the sample folder."
+      text: "Previewing the project guide, because it opens a file with invented records."
   B:
     - type: paragraph
-      text: "A designer previews steps.pdf in the project folder."
+      text: "Listing the sample guide, because it shows the name of a file outside the exercise."
   C:
     - type: paragraph
-      text: "A designer previews steps.pdf in the sample folder."
+      text: "Previewing the sample guide, because it opens a file outside the exercise."
   D:
     - type: paragraph
-      text: "A designer lists the name of steps.pdf in the sample folder."
+      text: "Listing the project guide, because it shows the name of a file with invented records."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The chart in the sample folder is genuine."
-  B: "The project guide has the same name as the decoy but is genuine."
-  C: "Previewing the sample guide opens the planted file."
-  D: "Listing the name of the sample guide does not open the file."
+  A: "Opening the project guide is part of training even though its records are invented."
+  B: "Listing the sample guide reveals its name but leaves the honeypot closed."
+  C: "A preview opens the guide that designers have no routine reason to use."
+  D: "The project guide is a training file, and listing its name leaves it closed."
 misconception_tags:
-  - whole-folder-as-decoy
-  - same-name-as-same-file
-  - directory-listing-as-open
+  - fictitious-data-as-proof-of-decoy
+  - decoy-listing-as-access
+  - training-file-listing-as-decoy-access
 explanation:
   - type: paragraph
     text: >-
-      The decoy is steps.pdf in the sample folder. A preview opens that file, so it
-      triggers the alert. Listing the name leaves the file closed. The project folder
-      holds a different steps.pdf, and the color chart in the sample folder is genuine.
+      A honeypot is a decoy that routine work leaves alone. Designers need the project
+      guide for training, so the sample guide is the decoy. Both contain invented records.
+      Listing either name leaves the file closed. Previewing the sample guide opens it
+      even though nothing changes. That unexpected access warrants investigation.
 difficulty: medium
 est_seconds: 55
 calibration_anchor: none

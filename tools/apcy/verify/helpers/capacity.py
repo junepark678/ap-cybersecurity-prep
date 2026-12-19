@@ -275,6 +275,37 @@ def console_groups(text: str) -> frozenset[str]:
     return frozenset({first, second})
 
 
+_COMPUTER = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
+
+
+def local_copies(stem: str) -> bool:
+    match = re.fullmatch(
+        rf"An intruder bypassed network controls at {_NAME}\. Endpoint alerts show the intruder’s "
+        r"four programs copying private orders from local disks to directly attached drives "
+        r"without further input\. The batches do not overlap\. Staff can take one action before "
+        r"the next order is copied\. Which response would prevent the most orders from reaching "
+        r"the drives\?",
+        stem,
+    )
+    return match is not None
+
+
+def copy_response(text: str) -> tuple[str, int]:
+    """A network disconnection leaves an autonomous local copy running."""
+    match = re.fullmatch(
+        rf"(?:Stop the copy program on ({_COMPUTER})|Disconnect ({_COMPUTER}) from the network) "
+        rf"\(({_COUNT}) of ({_POSITIVE}) orders copied\)",
+        text,
+    )
+    if not match:
+        raise ValueError("expected an endpoint response and local copy counts")
+    stop, disconnect, copied, total = match.groups()
+    remaining = int(total) - int(copied)
+    if remaining <= 0:
+        raise ValueError("expected an unfinished copy")
+    return (stop, remaining) if stop else (disconnect, 0)
+
+
 def check_disclosure(stem: str) -> None:
     if not re.fullmatch(
         rf"At {_NAME}, (?:four|4) computers are leaking private orders after an intruder "
@@ -288,7 +319,7 @@ def check_disclosure(stem: str) -> None:
 
 def unsent_orders(text: str) -> tuple[str, int]:
     match = re.fullmatch(
-        rf"Stop ([a-z][a-z0-9]*(?:-[a-z0-9]+)*) with ({_COUNT}) of ({_POSITIVE}) orders sent",
+        rf"Stop ({_COMPUTER}) with ({_COUNT}) of ({_POSITIVE}) orders sent",
         text,
     )
     if not match:

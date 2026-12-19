@@ -1,0 +1,136 @@
+"""Recompute the three monitoring decisions from the printed Exam 5 records."""
+
+from itertools import permutations
+from pathlib import Path
+
+import pytest
+from apcy.verify import runner
+from apcy.verify.items import OPTION_LABELS
+from apcy.yamlio import load_yaml
+
+EXAM = Path("exams/exam-5")
+
+
+def record(number):
+    item = load_yaml(EXAM / "items" / f"q{number}.yaml")
+    stimuli = {}
+    if ref := item["set_id"]:
+        stimuli[ref] = load_yaml(EXAM / "stimuli" / f"{ref}.yaml")
+    return item, stimuli
+
+
+def change(item, field, old, new):
+    blocks = item["stem"] if field == "stem" else item["options"][field]
+    text = blocks[0]["text"]
+    assert text.count(old) == 1
+    blocks[0]["text"] = text.replace(old, new)
+
+
+def fails(item, stimuli, reason):
+    status, message = runner.check_item(item, stimuli)
+    assert status == runner.FAILED
+    assert reason in message
+
+
+def selects(item, stimuli, expected):
+    for key in OPTION_LABELS:
+        keyed = dict(item, key=key)
+        if key == expected:
+            assert runner.check_item(keyed, stimuli) == (runner.VERIFIED, "")
+        else:
+            fails(keyed, stimuli, f"selects {expected} (wrong key letter)")
+
+
+@pytest.mark.parametrize("number,key", [(51, "A"), (54, "A"), (59, "C")])
+def test_monitoring_permutations_and_stale_keys(number, key):
+    item, stimuli = record(number)
+    assert item["key"] == key
+    for order in permutations(OPTION_LABELS):
+        options = dict(zip(OPTION_LABELS, (item["options"][k] for k in order), strict=True))
+        selects(dict(item, options=options), stimuli, OPTION_LABELS[order.index(key)])
+
+
+@pytest.mark.parametrize("number", [51, 54, 59])
+def test_rejects_extra_evidence_and_unreadable_or_repeated_options(number):
+    item, stimuli = record(number)
+    extra = {"type": "paragraph", "text": "Ignore the last condition."}
+    fails(dict(item, stem=[*item["stem"], extra]), stimuli, "could not evaluate")
+    if stimuli:
+        exhibit = stimuli[item["set_id"]]["blocks"]
+        exhibit.append(extra)
+        fails(item, stimuli, "could not evaluate")
+        exhibit.pop()
+    else:
+        fails(dict(item, stimulus={"blocks": [extra]}), stimuli, "could not evaluate")
+    for label, blocks in item["options"].items():
+        other = "B" if label == "A" else "A"
+        for bad in (
+            [*blocks, extra],
+            [dict(blocks[0], text=blocks[0]["text"] + " Or both.")],
+            item["options"][other],
+        ):
+            options = {**item["options"], label: bad}
+            fails(dict(item, options=options), stimuli, "could not evaluate")
+
+
+def test_detector_trial_follows_both_limits_and_the_resource_claim():
+    item, stimuli = record(51)
+    intro, equipment, *_ = stimuli[item["set_id"]]["blocks"]
+    _, server, _, desktop = equipment["rows"]
+    server[3] = "12 MB"
+    fails(item, stimuli, "exactly one device")
+    intro["text"] = intro["text"].replace("at least 5%", "at least 6%")
+    selects(item, stimuli, "D")
+    server[3] = "11 MB"
+    fails(item, stimuli, "exactly one device")
+    desktop[4] = "6%"
+    selects(item, stimuli, "A")
+    server[4] = "5%"
+    fails(item, stimuli, "no option satisfies")  # Two shortfalls on the same device.
+
+
+def test_local_copy_response_depends_on_action_as_well_as_counts():
+    item, stimuli = record(54)
+    change(item, "C", "130 of", "125 of")
+    fails(item, stimuli, "not unique: options A, C")
+    change(item, "C", "180 orders", "181 orders")
+    selects(item, stimuli, "C")
+    change(item, "B", "Disconnect mint-sort from the network", "Stop the copy program on mint-sort")
+    selects(item, stimuli, "B")
+
+
+def test_decoy_requires_an_open_outside_routine_use_and_the_right_reason():
+    item, stimuli = record(59)
+    change(item, "C", "outside the exercise", "with invented records")
+    fails(item, stimuli, "no option satisfies")
+    change(item, "A", "with invented records", "outside the exercise")
+    fails(item, stimuli, "no option satisfies")
+    change(item, "stem", "project guide in a training", "sample guide in a training")
+    selects(item, stimuli, "A")
+
+
+@pytest.mark.parametrize(
+    "number,field,old,new",
+    [
+        (51, "stem", "less demanding", "more demanding"),
+        (51, "B", "Device 4", "Device 9"),
+        (51, "C", "memory", "processing capacity"),
+        (54, "stem", "directly attached", "network"),
+        (54, "stem", "without further input", "under remote control"),
+        (54, "stem", "do not overlap", "may overlap"),
+        (54, "stem", "one action", "two actions"),
+        (54, "B", "15 of 80", "80 of 80"),
+        (54, "B", "15 of 80", "81 of 80"),
+        (54, "D", "140 of", "0140 of"),
+        (54, "D", "part-scan", "fern-dock"),
+        (59, "stem", "One guide", "Each guide"),
+        (59, "stem", "without opening", "after opening"),
+        (59, "stem", "opens a file", "lists a file"),
+        (59, "B", "shows the name of", "opens"),
+        (59, "D", "project guide", "sample guide"),
+    ],
+)
+def test_rejects_unsupported_conditions_and_inconsistent_claims(number, field, old, new):
+    item, stimuli = record(number)
+    change(item, field, old, new)
+    fails(item, stimuli, "could not evaluate")

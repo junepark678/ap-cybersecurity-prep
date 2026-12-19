@@ -14,47 +14,49 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      At Rivermint Dispatch, four computers are leaking private orders after an intruder
-      bypassed network controls. Staff can stop one transfer through an endpoint alert before
-      the others finish. Orders have equal value and do not overlap. Which response best limits
-      further disclosure?
+      An intruder bypassed network controls at Rivermint Dispatch. Endpoint alerts show
+      the intruder’s four programs copying private orders from local disks to directly
+      attached drives without further input. The batches do not overlap. Staff can take
+      one action before the next order is copied. Which response would prevent the most
+      orders from reaching the drives?
 options:
   A:
     - type: paragraph
-      text: "Stop mint-sort with 15 of 80 orders sent."
+      text: "Stop the copy program on fern-dock (5 of 60 orders copied)."
   B:
     - type: paragraph
-      text: "Stop parcel-mon with 130 of 180 orders sent."
+      text: "Disconnect mint-sort from the network (15 of 80 orders copied)."
   C:
     - type: paragraph
-      text: "Stop fern-dock with 5 of 60 orders sent."
+      text: "Stop the copy program on parcel-mon (130 of 180 orders copied)."
   D:
     - type: paragraph
-      text: "Stop part-scan with 140 of 170 orders sent."
+      text: "Disconnect part-scan from the network (140 of 170 orders copied)."
 key: A
 option_order: free
 judgment: true
 runner_up:
   option: C
   why: >-
-    The smallest loss so far may look attractive, but 55 orders remain there, ten fewer than in
-    the batch of 80.
+    Ending the program on parcel-mon would stop a local copy, but it would protect
+    50 orders compared with 55 on fern-dock.
 option_evidence:
-  A: "Stopping the 80-order batch protects 80 − 15 = 65 orders."
-  B: "The largest batch has 180 − 130 = 50 left."
-  C: "The 60-order batch has 55 left despite its small loss so far."
-  D: "This batch has 30 left and its 140 prior disclosures cannot be prevented."
+  A: "Stopping the program on fern-dock keeps 60 − 5 = 55 orders off the drive."
+  B: "The 65 orders left on mint-sort can still be copied locally after disconnection."
+  C: "Stopping the program on parcel-mon keeps 180 − 130 = 50 orders off the drive."
+  D: "Disconnecting part-scan leaves the local program running with 30 orders left."
 misconception_tags:
-  - total-over-remainder
-  - smallest-prior-loss
-  - largest-prior-loss
+  - network-isolation-for-largest-local-remainder
+  - total-over-preventable-loss
+  - network-isolation-for-largest-prior-loss
 explanation:
   - type: paragraph
     text: >-
-      Stopping a transfer protects orders that have yet to leave the computer. Subtract the
-      orders already sent. That leaves 65 on mint-sort, 50 on parcel-mon, 55 on fern-dock and
-      30 on part-scan. Stopping mint-sort protects the most orders, even though parcel-mon
-      started with the largest batch and fern-dock has lost the fewest.
+      The endpoint alerts reveal programs that staff can still stop after the intruder
+      gets past the network controls. Each program reads a local disk and writes to an
+      attached drive, so disconnecting mint-sort or part-scan leaves the copying underway.
+      Ending the program on fern-dock protects 60 − 5 = 55 orders. Ending the one on
+      parcel-mon protects 180 − 130 = 50, even though that batch started out larger.
 difficulty: hard
 est_seconds: 96
 calibration_anchor: none
