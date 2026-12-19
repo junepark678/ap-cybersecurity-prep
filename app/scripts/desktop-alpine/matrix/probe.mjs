@@ -7,7 +7,9 @@
 // manager's close request. Phases B and C attach WebKitWebDriver (the same
 // WebKitGTK build, from the test kit) for the facts only the page can report:
 // origin, catalogue, storage across a relaunch, keys typed at the X server
-// reaching an input, and an export landing in Downloads.
+// reaching an input, and an export landing in Downloads. Phase D is a user's
+// launch again: a mouse click on the import button must bring up GTK's file
+// chooser, drawn, with the app still running (X11 hosts only).
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
@@ -328,7 +330,15 @@ async function driven(label, body) {
 const token = randomUUID();
 const downloads = path.join(env.HOME, 'Downloads');
 
+let importButton = null;   // where "Import an attempt file" sits once the page is scrolled to its end
+
 async function firstSession(client) {
+  importButton = await client.execute(`const button = document.querySelector('input[type=file]')?.previousElementSibling;
+    if (!button) return null;
+    scrollTo(0, document.documentElement.scrollHeight);
+    const r = button.getBoundingClientRect();
+    scrollTo(0, 0);
+    return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), label: button.textContent.trim() }`);
   const page = await client.execute(`return {
     href: location.href, origin: self.origin, secure: isSecureContext, title: document.title,
     agent: navigator.userAgent, width: innerWidth, height: innerHeight,
@@ -382,8 +392,15 @@ async function firstSession(client) {
     const match = fresh().filter((name) => readFileSync(path.join(downloads, name), 'utf8') === payload);
     return match.length ? match : null;
   }, 20_000).catch(() => null);
-  check('export: a file with the exported bytes appears in Downloads', Boolean(saved),
-    { downloads, saved, files: fresh().map((name) => `${name} (${statSync(path.join(downloads, name)).size} bytes)`) });
+  // On a mismatch the bytes that did arrive are the evidence, so keep them.
+  const seen = (existsSync(downloads) ? readdirSync(downloads) : []).map((name) => {
+    const file = path.join(downloads, name);
+    const stat = statSync(file);
+    if (!stat.isFile()) return `${name}/ (${readdirSync(file).join(', ')})`;
+    const bytes = readFileSync(file);
+    return `${name} (${stat.size} bytes, links ${stat.nlink}${saved ? '' : ', starts ' + JSON.stringify(bytes.subarray(0, 64).toString('latin1'))})`;
+  });
+  check('export: a file with the exported bytes appears in Downloads', Boolean(saved), { downloads, saved, expected: saved ? undefined : payload, seen });
   await sleep(2000);   // let the engine commit localStorage before the close
 }
 
@@ -392,6 +409,62 @@ async function secondSession(client) {
   check('storage: the value survives a relaunch', value === token, { expected: token, value });
   const data = path.join(env.HOME, '.local/share');
   result.dataFolders = existsSync(data) ? readdirSync(data) : [];
+}
+
+// -- phase D: GTK's own dialog, as a user -----------------------------------------------------
+// The import button opens GTK's file chooser. GTK draws its icons through
+// gdk-pixbuf, the MIME database and the bundled image loader programs, and it
+// aborts the whole app when one of them is missing.
+
+async function fileChooser() {
+  if (SESSION !== 'x11' || !importButton) {
+    result.notes.push(importButton ? 'file chooser not opened: no pointer input on this session' : 'file chooser not opened: this page has no import button');
+    return;
+  }
+  const child = spawn(APPIMAGE, ['--appimage-extract-and-run'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  const chunks = [];
+  child.stdout.on('data', (chunk) => chunks.push(chunk));
+  child.stderr.on('data', (chunk) => chunks.push(chunk));
+  try {
+    const window = await waitFor('the window', () => display.window(), 120_000);
+    await sleep(3000);
+    display.focus(window);
+    run('xdotool', ['mousemove', String(window.x + 640), String(window.y + 300)]);
+    run('xdotool', ['key', 'End']);
+    run('xdotool', ['click', '--repeat', '40', '--delay', '5', '5']);
+    await sleep(1200);
+    run('xdotool', ['mousemove', String(window.x + importButton.x), String(window.y + importButton.y), 'click', '1']);
+    const dialog = await waitFor('the file chooser', () => {
+      const found = run('xdotool', ['search', '--name', '^Select File$']).stdout.trim();
+      return found ? found.split('\n').pop() : null;
+    }, 15_000).catch(() => null);
+    await sleep(2500);
+    const alive = child.exitCode === null;
+    check('dialog: the import button opens the file chooser and the app keeps running', Boolean(dialog) && alive,
+      { button: importButton, dialog, alive, exit: child.exitCode, signal: child.signalCode });
+    let drawn = null;
+    if (dialog && alive) {
+      const shell = run('xdotool', ['getwindowgeometry', '--shell', dialog]).stdout;
+      const field = (name) => Number(new RegExp(`${name}=(-?\\d+)`).exec(shell)?.[1]);
+      const image = display.shot();
+      writeFileSync(path.join(OUT, 'screen-d.png'), encodePng(image));
+      const area = { x: Math.max(0, field('X')), y: Math.max(0, field('Y')), width: field('WIDTH'), height: field('HEIGHT') };
+      area.width = Math.min(area.width, image.width - area.x);
+      area.height = Math.min(area.height, image.height - area.y);
+      drawn = stats(crop(image, area));
+      result.imageLoaders = appProcesses().map((proc) => proc.comm).filter((name) => name.startsWith('glycin'));
+    }
+    check('dialog: the file chooser is drawn', Boolean(drawn) && drawn.colours > 20 && drawn.foreground > 0.002, drawn);
+    run('xdotool', ['key', 'Escape']);
+    await sleep(800);
+    display.close();
+    const code = await waitGone(child, 20_000);
+    check('dialog: the app closes normally afterwards', code === 0, { code });
+  } finally {
+    if (child.exitCode === null) child.kill('SIGKILL');
+    for (const proc of appProcesses()) { try { process.kill(proc.pid, 'SIGKILL'); } catch { /* gone */ } }
+    writeFileSync(path.join(OUT, 'app-d.log'), Buffer.concat(chunks));
+  }
 }
 
 // -- main -----------------------------------------------------------------------------------
@@ -403,6 +476,8 @@ try {
   await userLaunch();
   await driven('first', firstSession);
   await driven('second', secondSession);
+  await fileChooser();
+  await waitFor('the last processes to end', () => leftovers().length === 0, 5000).catch(() => {});
   check('end: no process is left', leftovers().length === 0, leftovers());
 } catch (error) {
   failure = error;

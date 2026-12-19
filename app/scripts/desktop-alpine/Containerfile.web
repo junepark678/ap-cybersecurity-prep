@@ -1,0 +1,7 @@
+# Web stage for the Alpine AppImage (#132): the pinned Node and pnpm that build
+# dist/ and the icons. Nothing from this image is shipped except their output.
+ARG NODE=docker.io/library/node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
+FROM ${NODE}
+ARG PNPM=12.29.0
+RUN npm install --global --no-fund --no-audit --no-update-notifier "pnpm@${PNPM}" \
+    && test "$(pnpm --version)" = "${PNPM}"

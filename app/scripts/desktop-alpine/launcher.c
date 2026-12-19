@@ -90,9 +90,10 @@ int main(int argc, char **argv) {
   /* ICU keeps its data in a file beside the libraries on Alpine. */
   own("ICU_DATA", "/usr/share/icu/" ICU_VERSION);
   /* gdk-pixbuf decodes through glycin loader programs. Its bubblewrap sandbox
-   * would look for them in the host's /usr, so they run directly from the
-   * AppDir (libapcy-relocate.so redirects them) on icons and clipboard images. */
-  setenv("GLYCIN_DISABLE_SANDBOX", "1", 1);
+   * binds the host's /usr and looks for the loaders there, so they run
+   * directly from the AppDir instead (libapcy-relocate.so redirects them).
+   * glycin accepts only this exact value and says so once on stderr. */
+  setenv("GLYCIN_DISABLE_SANDBOX", "i-know-the-risks", 1);
   /* Cursor themes: the user's and the host's first, the bundled Adwaita last. */
   const char *cursors = getenv("XCURSOR_PATH");
   if (!cursors || !*cursors) cursors = "~/.local/share/icons:~/.icons:/usr/share/icons:/usr/share/pixmaps";
@@ -124,6 +125,7 @@ int main(int argc, char **argv) {
   setenv("GALLIUM_DRIVER", "llvmpipe", 1);
   own("LIBGL_DRIVERS_PATH", "/usr/lib/dri");
   own("GBM_BACKENDS_PATH", "/usr/lib/gbm");
+  own("DRIRC_CONFIGDIR", "/usr/share/drirc.d");   /* not the host's Mesa defaults */
   setenv("MESA_SHADER_CACHE_DISABLE", "true", 1);
   const char *renderer = getenv("PRACTICE_EXAM_RENDERER");
   if (!renderer || !*renderer) renderer = RENDERER;

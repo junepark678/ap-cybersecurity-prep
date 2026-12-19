@@ -102,6 +102,9 @@ for f in /usr/lib/gtk-3.0/3.0.0/immodules/*.so; do
   root "$f" "${f#/}"
 done
 ship /usr/lib/gtk-3.0/3.0.0/immodules.cache usr/lib/gtk-3.0/3.0.0/immodules.cache
+# Printing: GTK's dialog lists nothing without a backend. "Print to File" needs
+# no further library; CUPS would add libcups, GnuTLS and Avahi (not shipped).
+root /usr/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-file.so usr/lib/gtk-3.0/3.0.0/printbackends/libprintbackend-file.so
 # No GIO module is shipped: the app has no network, proxy or dconf use.
 mkdir -p "$A/usr/lib/gio/modules" "$A/usr/lib/gstreamer-1.0"
 
@@ -111,6 +114,8 @@ mkdir -p "$A/usr/lib/gio/modules" "$A/usr/lib/gstreamer-1.0"
 for n in libEGL.so.1 libGLESv2.so.2 libgbm.so.1; do root "/usr/lib/$n" "usr/lib/$n"; done
 root "$(readlink -f /usr/lib/dri/swrast_dri.so)" usr/lib/dri/swrast_dri.so
 for f in /usr/lib/gbm/*.so; do root "$f" "${f#/}"; done
+# Mesa's option defaults, so the host's /usr/share/drirc.d is never read.
+ship /usr/share/drirc.d/00-mesa-defaults.conf usr/share/drirc.d/00-mesa-defaults.conf
 
 say "data"
 ship "/usr/share/icu/$ICU/$(ls /usr/share/icu/$ICU | grep '\.dat$' | head -1)" \
@@ -122,8 +127,14 @@ glib-compile-schemas --strict --targetdir="$WORK/schemas" "$WORK/schemas"
 ship "$WORK/schemas/gschemas.compiled" usr/share/glib-2.0/schemas/gschemas.compiled
 sed -i "s|\t$WORK/schemas/gschemas.compiled\$|\tbuilt|" "$R/files.tsv"   # compiled here from gtk+3.0's XML
 shiptree /usr/share/icons/Adwaita usr/share/icons/Adwaita
-# No shared-mime-info and no hicolor index: both are GPL data the app does not
-# need (the host's copies are found through XDG_DATA_DIRS when present).
+# MIME database: gdk-pixbuf asks it what an icon file is before it picks a
+# loader, so GTK's dialogs abort without one. shared-mime-info's database is
+# GPL data; ours is compiled from mime.xml and covers what the app needs. A
+# host's own database is still read after it through XDG_DATA_DIRS.
+mkdir -p "$A/usr/share/mime/packages"
+cp /spike/mime.xml "$A/usr/share/mime/packages/practice-exam.xml"
+update-mime-database "$A/usr/share/mime"
+( cd "$A" && find usr/share/mime -type f | LC_ALL=C sort ) | while read -r f; do printf '%s\tbuilt\n' "$f" >> "$R/files.tsv"; done
 shiptree /usr/share/X11/locale usr/share/X11/locale
 for f in DejaVuSans.ttf DejaVuSans-Bold.ttf DejaVuSans-Oblique.ttf DejaVuSansMono.ttf DejaVuSerif.ttf; do
   ship "/usr/share/fonts/dejavu/$f" "usr/share/fonts/dejavu/$f"
