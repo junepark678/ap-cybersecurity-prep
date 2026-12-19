@@ -944,7 +944,7 @@ frq:
       sub: i
       verb: Determine
       skill: 3.D
-      lo: [4.4.D, 4.2.B]
+      lo: [4.2.B]
       source_refs: [S4]
       fingerprint: {task_shape: infer, concept: offline-dictionary-attack, evidence_kind: incident-finding, direction: forward}
     - part: B

@@ -951,7 +951,7 @@ frq:
       sub: i
       verb: Identify
       skill: 3.D
-      lo: [4.4.D, 4.2.B]
+      lo: [4.2.B]
       source_refs: [S3]
       fingerprint: {task_shape: classify, concept: rainbow-table-attack, evidence_kind: crypto-parameter, direction: forward}
     - part: B

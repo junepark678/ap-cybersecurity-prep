@@ -217,14 +217,13 @@ parts:
     prompt:
       - type: paragraph
         text: >-
-          Explain how enforcing the installation rule would have protected the original
-          drawings from the change recorded in S3. Compare the build allowed by S1 with the
-          one installed for job 28 and connect the installation to the change.
+          Explain how blocking the installation for job 28 would have protected the
+          original drawings from the change recorded in S3. Compare what S1 says
+          should happen to the originals during a preview with that change.
     points: 1
     skill: 2.C
     lo: [4.3.A]
     evidence_rows:
-      - {source: S1, row: 1}
       - {source: S1, row: 2}
       - {source: S3, row: 9}
       - {source: S3, row: 10}
@@ -233,38 +232,37 @@ parts:
     model_response:
       - type: paragraph
         text: >-
-          S1 rows 1 and 2 allow only frame preview build 6, which leaves originals intact.
-          Enforcing the list would have stopped build 7 at installation. Its preview could
-          never have started the task that replaced 14 originals with low-resolution copies
-          (S3 rows 9–12).
+          A preview should leave the originals intact (S1 row 2). Blocking the installation
+          would have kept the new preview from starting the task that replaced 14 originals
+          with low-resolution copies (S3 rows 9–12).
     earn_rules:
       - id: protect-originals
         points: 1
         text: >-
-          Contrasts the listed build with the installed, unlisted one and explains that
-          refusing the latter would prevent its task from overwriting or degrading the
-          originals.
+          Contrasts the expected preservation of the originals with the damage in S3
+          and explains how blocking the installation would prevent that damage.
     no_earn_rules:
       - id: protect-originals-miss
         text: >-
-          Gives only the policy violation, omits the comparison, or discusses disclosure
-          without explaining how to prevent the recorded change to the originals.
+          Omits the expected treatment of the originals or fails to link blocking the
+          installation to preventing the overwrite or loss of detail.
     earn_examples:
       - >-
-        Only build 6 qualifies. Rejecting build 7 would have kept its helper from
-        overwriting the full-quality drawings.
+        The originals should stay unchanged. Refusing the package would stop its
+        helper from overwriting them.
       - >-
-        The approved preview leaves the originals alone. If the studio had refused the
-        unlisted replacement, the drawings would have kept their detail.
+        Without that installation the preview could not have reduced the quality of
+        the drawings. They would have kept their original detail as S1 requires.
     no_earn_examples:
       - >-
-        Build 7 broke the installation rule, so the studio should review its list.
+        The package broke the installation rule, so the studio should review its list.
       - >-
-        Allowing only build 6 would keep build 7 from exposing copies in a public folder.
+        The originals should stay intact. Blocking the installation would have kept
+        copies out of the public folder.
     notes: >-
-      Score independently of A(i) and C. Accept a clear contrast without build numbers. No
-      process name, count, malware label or separate discussion of the public folder is
-      needed.
+      Take the block as given even if A(i) accepts the package. Score the contrast
+      and the effect of the block, regardless of the approval decision or malware
+      label. No build number, process name or count is needed.
     fingerprint: {task_shape: compare, concept: unapproved-plugin-impact, evidence_kind: event-sequence, direction: consequence}
     verification: {kind: none, hook: none}
 
@@ -338,7 +336,7 @@ parts:
           interval to check. You may describe the interval in words or numbers.
     points: 1
     skill: 3.B
-    lo: [4.4.A]
+    lo: [4.4.A, 4.4.D]
     evidence_rows:
       - {source: S4, row: 1}
       - {source: S4, row: 2}
@@ -398,7 +396,7 @@ parts:
           connect the package to a harmful action.
     points: 1
     skill: 3.D
-    lo: [4.4.A]
+    lo: [4.1.B, 4.4.A]
     evidence_rows:
       - {source: S1, row: 2}
       - {source: S3, row: 8}
@@ -564,9 +562,9 @@ parts:
     prompt:
       - type: paragraph
         text: >-
-          Determine which missing file permission caused the launch failure. Support your
-          conclusion with the launch account in S1, its relationship to the script and the
-          relevant permission bits in S2.
+          Determine whether the permissions on the script in S2 prevent the direct
+          launch required in S1 for every ordinary user or only some users. Justify
+          your answer using the relevant bit in each permission class.
     points: 1
     skill: 2.C
     lo: [5.2.D]
@@ -576,35 +574,35 @@ parts:
     model_response:
       - type: paragraph
         text: >-
-          The launcher runs directly as celops (S1 row 3), which owns the script (S2 row 1).
-          The owner triplet rw- gives read and write but lacks the execute permission
-          required for a direct launch.
+          No ordinary user can launch the script directly as S1 row 3 requires.
+          In S2 row 1, the owner, group and others triplets (rw-, r-- and ---)
+          all lack execute permission.
     earn_rules:
       - id: diagnose-launch
         points: 1
         text: >-
-          Connects celops as the launch account and file owner to the missing execute bit in
-          its permissions.
+          Explains that direct launch fails for every ordinary user because all
+          three classes lack execute permission on the script.
     no_earn_rules:
       - id: diagnose-launch-miss
         text: >-
-          Names a missing bit without linking it to the launch account and owner bits, or
-          uses another class for celops.
+          Checks only some classes, gives the wrong cause or says that some
+          ordinary user can launch the script directly.
     earn_examples:
       - >-
-        The job runs as celops, the owner. The dash after rw in the first triplet means that
-        account cannot execute the script directly.
+        Nobody can run it directly. All three triplets end with a dash where x would go.
       - >-
-        The launch account celops owns the file. Its 6 gives only read and write, so it
-        lacks execute.
+        The mode is 640. No digit includes the 1 for execute, so the launch fails
+        under any ordinary account.
     no_earn_examples:
       - >-
-        The group needs execute access because the middle triplet is r--.
+        The owner cannot launch it because the first triplet is rw-.
       - >-
-        There is no x anywhere on the file.
+        Anyone with read permission can run the script directly.
     notes: >-
-      Grade the diagnosis by itself. A reading in words or numbers earns the same credit as
-      the letters. No repair command is required.
+      Accept a statement that there is no execute bit anywhere on the script as
+      covering all three classes. Score the scope of the failure even if the
+      response assigns celops to the wrong class or proposes an incorrect repair.
     fingerprint: {task_shape: justify, concept: missing-script-right, evidence_kind: permission-bits, direction: inverse}
     verification: {kind: none, hook: none}
 
@@ -664,9 +662,9 @@ parts:
     prompt:
       - type: paragraph
         text: >-
-          Describe the file permissions of a member of riglead who does not own the script
-          in S2. Compare that member’s ability to read, edit and directly execute it before
-          and after the smallest permission change that lets celops launch it directly.
+          Describe what a nonowner in riglead can do when reviewing the script in S2.
+          Compare that member’s ability to read and edit the file before and after
+          the smallest permission change that lets celops launch it directly.
     points: 1
     skill: 2.C
     lo: [5.2.D]
@@ -675,35 +673,34 @@ parts:
     model_response:
       - type: paragraph
         text: >-
-          The group triplet in S2 row 1 is r--. A nonowner in riglead can read the script
-          but cannot edit or directly execute it. The minimum repair for celops changes only
-          owner access, leaving all three group permissions unchanged.
+          The group triplet in S2 row 1 is r--. A nonowner in riglead can read the
+          script but cannot edit it. The minimum repair leaves both of those
+          permissions unchanged.
     earn_rules:
       - id: compare-group
         points: 1
         text: >-
-          Describes the nonowner group member’s read-only access before and after the
-          minimum repair.
+          Says the nonowner group member can read the script and cannot edit it,
+          both before and after the minimum repair.
     no_earn_rules:
       - id: compare-group-miss
         text: >-
-          Reports just one state, says only that access stays the same or gives the group
-          any new right.
+          Omits either state or fails to describe both read and write access correctly.
     earn_examples:
       - >-
         The group keeps r--, so its members still have read access only.
       - >-
-        A nonowner in riglead can view the file both times. Editing and direct execution
-        remain unavailable.
+        A nonowner in riglead can view the file both times but cannot save edits
+        to it either time.
     no_earn_examples:
       - >-
         The group has r-- in the listing.
       - >-
-        The group goes from read only to read and execute when the launcher is fixed.
+        The group can read the file both times and can edit it after the repair.
     notes: >-
-      Use the minimum repair specified here regardless of the diagnosis or command in
-      D(i–ii). “Still read only” or r-- in both states is enough. The comparison concerns
-      direct execution.
+      Use the minimum repair regardless of the submitted command. “Still read only”
+      suffices. Score only the read and write positions. An error about who gains
+      execute permission does not affect this comparison.
     fingerprint: {task_shape: compare, concept: unchanged-group-rights, evidence_kind: permission-bits, direction: consequence}
     verification:
       kind: computed
@@ -955,5 +952,5 @@ parts:
       packet: Outbound TCP port 4740 from 10.53.8.14 to 10.53.8.61
       expect: allow
 
-assessed_lo: [4.2.B, 4.3.A, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D]
+assessed_lo: [4.1.B, 4.2.B, 4.3.A, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D]
 assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]

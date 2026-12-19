@@ -1,7 +1,7 @@
 """Replay the five stockroom decisions against the printed records without executing commands."""
 
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from ipaddress import ip_address, ip_network
 from pathlib import Path
 
@@ -80,13 +80,64 @@ def timestamps(lines, date):
     return times
 
 
+def reset_policy(facts, part):
+    prompt = blocks_text(part["prompt"])
+    assert "Use the last change date" in prompt
+    assert "whether the usual password policy alone would meet that deadline" in prompt
+    timeline = facts[5]
+    assert "opened the following morning" in timeline
+    assert "between November 30 and December 9" in facts[1] and "December 11" in facts[1]
+    suspension = re.search(r"On December (\d+), staff suspended access", timeline)
+    change = re.search(
+        r"last password change for each account in the stolen file was on November (\d+)", timeline
+    )
+    limit = re.search(r"maximum password age of (\d+) days", timeline)
+    assert suspension and suspension[1] == "9" and change and limit, "missing policy inputs"
+    months = re.findall(r"\b(?:November|December|January|February)\b", timeline)
+    assert months == ["December", "November"], "unexpected date in policy evidence"
+    # S3 gives no year. The interval from November through mid-February spans no leap day.
+    changed = date(2000, 11, int(change[1]))
+    reopening = date(changed.year, 12, int(suspension[1])) + timedelta(days=1)
+    days = int(limit[1])
+    expiry = changed + timedelta(days=days)
+    assert expiry > reopening, "age limit reached by reopening"
+
+    notice = blocks_text(part["model_response"])
+    age = (reopening - changed).days
+    assert f"November {changed.day} change" in notice, "stale last change"
+    assert f"December {reopening.day} reopening" in notice
+    assert f" {age} days" in notice and f" {days}-day limit" in notice, "stale model age"
+    short, scheduled = map(inline_text, part["earn_examples"])
+    assert age < 30 and "Less than a month" in short and f" {days} days" in short
+    assert f" {days} days from November {changed.day} " in scheduled
+    assert expiry.year == reopening.year + 1 and expiry.month == 2
+    assert "expiration in February" in scheduled and "February" in part["notes"], "stale expiry"
+
+
 def events(rows, parts):
     policy = rows["S1"]
     assert "two capital letters, one hyphen and exactly five digits" in policy[1][1]
     assert "update quantities on existing stock rows" in policy[2][1]
+    profiles = policy[3][1]
+    assert "A stock lead can also correct quantities." in profiles
+    assert (
+        "An auditor can look up parts and export the displayed part numbers and quantities."
+        in profiles
+    )
     assert "bayops is an auditor" in policy[4][1]
     assert "stockclerk is a counter clerk" in policy[4][1]
     assert "floorlead is a stock lead" in policy[4][1]
+    assert cited(parts["Eii"], "S1") == {4, 5}
+    assert cited(parts["Eii"], "S4") == {1}
+    # E(i) illustrates assignment. Only E(ii) should reason about a transfer.
+    example = parts["Ei"]["earn_examples"][1]
+    assert "operations assigned to one job profile" in example and "transfer" not in example
+    transfer = blocks_text(parts["Eii"]["prompt"])
+    assert "Use the roster for orders.csv" in transfer
+    assert "changes no host account or group setting" in transfer
+    notes = parts["Eii"]["notes"]
+    assert "Saying only that S4 is unchanged is insufficient" in notes
+    assert "host roster independently of the job profile" in notes
     times = timestamps(rows["S2"], "Dec 14")
     marked, rejected, seen = {}, set(), {}
     for n, line in enumerate(rows["S2"], 1):
@@ -107,6 +158,10 @@ def events(rows, parts):
     assert rejected == {2, 3, 4, 5, 6, 9}
     assert set(marked) == cited(parts["Ai"], "S2") == cited(parts["Aiii"], "S2")
     assert set(marked) <= cited(parts["Aii"], "S2")
+    prompt = blocks_text(parts["Aii"]["prompt"]).casefold()
+    assert "database query" not in prompt and "follow complete part numbers" not in prompt
+    assert "where the valid part number ends" in prompt
+    assert any("one digit short" in example for example in parts["Aii"]["no_earn_examples"])
     assert rejected <= cited(parts["Aiv"], "S2")
     elapsed = [(times[n - 1] - times[2]).seconds for n in marked]
     assert elapsed == [0, 84, 287, 485]
@@ -130,7 +185,7 @@ def events(rows, parts):
     found = numbers[re.search(r"matches for (\w+) accounts", facts[4])[1]]
     rest = numbers[re.search(r"other (\w+) entries had no match", facts[4])[1]]
     assert taken == found + rest == 8 and found == 5
-    assert "December 11" in facts[1] and "December 9" in facts[5]
+    reset_policy(facts, parts["Bii"])
     assert {1, 4, 5} <= cited(parts["Bi"], "S3")
     assert {1, 2, 5, 6} <= cited(parts["Bii"], "S3")
     assert {7, 8} == cited(parts["Biii"], "S3")
@@ -172,8 +227,11 @@ def files(record, rows, parts):
             assert spec in ("g+w", "g+rw")
             result = modes[target] | (0o060 if spec == "g+rw" else 0o020)
         results.append(result)
-    assert results == [0o660, 0o660, 0o660, 0o664, 0o620]
-    assert modes[target] ^ results[0] == 0o020 and results[0] & 7 == 0
+    # S1 fixes group and others rights independently of the initial group write bit.
+    required = (modes[target] & 0o700) | 0o060
+    assert results == [required, required, required, 0o664, 0o620]
+    assert results[3] & 7 == 4 and required & 7 == 0
+    assert modes[target] ^ required == 0o020
     print("S4 table, listing, roster OK. Model, earns, misses", [oct(m) for m in results])
 
 
@@ -265,6 +323,47 @@ def test_rejects_expanded_network_access():
     rows["S5"][-1][1] = "Allow"
     with pytest.raises(AssertionError):
         firewall(rows, parts)
+
+
+@pytest.mark.parametrize("days", [24, 25], ids=["day-before", "on-reopening"])
+def test_rejects_expiration_by_reopening(days):
+    rows, parts = structure(load_yaml(RECORD))
+    incident = rows["S3"][5]
+    incident[1] = incident[1].replace("90 days", f"{days} days")
+    with pytest.raises(AssertionError, match="age limit reached by reopening"):
+        events(rows, parts)
+
+
+@pytest.mark.parametrize("days", [26, 91], ids=["day-after", "changed-policy"])
+def test_rejects_stale_policy_in_model(days):
+    rows, parts = structure(load_yaml(RECORD))
+    incident = rows["S3"][5]
+    incident[1] = incident[1].replace("90 days", f"{days} days")
+    with pytest.raises(AssertionError, match="stale model age"):
+        events(rows, parts)
+
+
+def test_rejects_stale_last_change_date():
+    rows, parts = structure(load_yaml(RECORD))
+    incident = rows["S3"][5]
+    incident[1] = incident[1].replace("November 15", "November 16")
+    with pytest.raises(AssertionError, match="stale last change"):
+        events(rows, parts)
+
+
+def test_rejects_printed_expiration():
+    rows, parts = structure(load_yaml(RECORD))
+    rows["S3"][5][1] += " The passwords expire on February 13."
+    with pytest.raises(AssertionError, match="unexpected date in policy evidence"):
+        events(rows, parts)
+
+
+def test_rejects_stale_expiration_example():
+    rows, parts = structure(load_yaml(RECORD))
+    examples = parts["Bii"]["earn_examples"]
+    examples[1] = examples[1].replace("February", "January")
+    with pytest.raises(AssertionError, match="stale expiry"):
+        events(rows, parts)
 
 
 def test_rejects_grant_to_other_users():

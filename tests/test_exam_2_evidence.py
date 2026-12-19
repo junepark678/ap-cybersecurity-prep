@@ -187,6 +187,20 @@ def check_firewall(record, inventory, prompts, models, hook):
     fixed = firewall.parse_rule_table(table["columns"], edited)
     assert IPv4Network(new) == maintenance, "repair range"
 
+    # The failure is the range, not one source: a denial for the tablet's segment
+    # alone, placed before rule 3, still admits the other internal segments.
+    narrow = deepcopy(table["rows"])
+    narrow.insert(2, ["3", "Deny", str(networks[4]), host, "Inbound", port, proto])
+    narrow = firewall.parse_rule_table(
+        table["columns"], [[str(i), *row[1:]] for i, row in enumerate(narrow, 1)]
+    )
+    assert not firewall.evaluate(narrow, packet).allowed
+    for i in (1, 5):
+        third = str(networks[i].network_address + 7)
+        request = firewall.make_packet("Inbound", proto, port, third, dest)
+        assert networks[i].subnet_of(site) and not networks[i].overlaps(maintenance)
+        assert firewall.evaluate(narrow, request).allowed, "third source"
+
     # Each contiguous source predicate changes only at a boundary. Exercise both
     # sides, all maintenance addresses (including spares), and every actual client.
     clients = {
@@ -429,3 +443,10 @@ def test_exam_2_rejects_inconsistent_evidence(
     target[column] = target[column].replace(original, replacement)
     with pytest.raises(AssertionError, match=failure):
         replay(changed)
+
+
+def test_extent_credit_survives_a_wrong_location(record):
+    extent = next(p for p in record["parts"] if p["part"] + p["sub"] == "Ai")
+    notes = extent["notes"]
+    assert "location only in A(ii)" in notes
+    assert "even if the response names the wrong zone or block" in notes

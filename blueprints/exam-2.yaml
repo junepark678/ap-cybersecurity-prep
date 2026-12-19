@@ -972,7 +972,7 @@ frq:
       sub: i
       verb: Describe
       skill: 2.B
-      lo: [3.2.B, 3.2.A]
+      lo: [3.2.B]
       source_refs: [S1]
       fingerprint: {task_shape: choose, concept: wireless-policy-and-encryption, evidence_kind: policy-clause, direction: remedy}
     - part: D
