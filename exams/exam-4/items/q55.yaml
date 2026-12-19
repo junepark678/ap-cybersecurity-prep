@@ -31,22 +31,24 @@ options:
       staff, so that anyone can cover a night shift.
   D:
   - type: paragraph
-    text: Dome control passwords are typed into a plain spreadsheet on the shared drive. Access is
-      limited to the four night observers, and the card is destroyed.
+    text: Dome control passwords are typed into a plain spreadsheet on the shared drive, which records
+      each opening. Access is limited to the four night observers, and the card is destroyed.
 key: A
 option_order: free
 judgment: true
 runner_up:
   option: D
-  why: D limits access to the four night observers, but a plain spreadsheet is not encrypted storage and
-    keeps no record of each retrieval.
+  why: D limits access to the four night observers and records each opening, but a plain spreadsheet
+    is not the encrypted storage the notice requires.
 option_evidence:
   A: A secure password manager holds passwords encrypted, can be limited to the four night observers and
     records retrievals, replacing the written card.
-  B: The passwords remain written down and unencrypted, and nothing records each retrieval.
+  B: The passwords remain written on an unencrypted card, and the revision provides no record
+    of each retrieval or limit to the four night observers.
   C: Sharing with the whole staff breaks the rule that the four night observers alone may retrieve the
     passwords.
-  D: A plain spreadsheet is not encrypted storage and does not record retrievals.
+  D: The drive records each opening and access is limited correctly, but a plain spreadsheet
+    is not encrypted storage.
 misconception_tags:
 - locked-paper-as-encrypted-storage
 - permitted-users-widened
@@ -57,9 +59,10 @@ explanation:
     The manager stores the passwords encrypted, can be shared with just the four night observers and records
     each retrieval, which meets all three requirements in the notice.
 - type: paragraph
-  text: B is wrong because the passwords stay written on paper. C is wrong because it widens access beyond
-    the four night observers. D is wrong because a plain spreadsheet is neither encrypted storage nor
-    a record of retrievals.
+  text: B is wrong because the passwords stay written on an unencrypted card, and the revision guarantees
+    no record of each retrieval. C is wrong because it widens access beyond the four night observers.
+    D is wrong because a plain spreadsheet is not encrypted storage, even with access limited and each
+    opening recorded.
 difficulty: hard
 est_seconds: 95
 calibration_anchor: none

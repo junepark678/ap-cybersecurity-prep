@@ -15,7 +15,7 @@ stimulus:
   ref: exam-4-s02
 stem:
 - type: paragraph
-  text: Which weakness accounts for the model repeating the altered hours while disconnected?
+  text: Which weakness accounts for the false hours the model gave in the source investigation?
 options:
   A:
   - type: paragraph
@@ -34,10 +34,13 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The model repeats the hours without access to current pages.
+  A: Both tests ran offline, and a lookup after the May 4 correction would have returned the
+    posted hours.
   B: The question remained the same in the two tests.
-  C: The correction came after the snapshot used for training.
-  D: The altered pages entered training before the model began repeating the claim.
+  C: The training snapshot dates from May 3, before the May 4 correction, and the model gave
+    false hours.
+  D: The May 3 snapshot held the planted pages, and the May 6 update trained on it before the
+    model began giving false hours.
 misconception_tags:
 - live-lookup-assumed
 - new-prompt-assumed
@@ -46,7 +49,8 @@ explanation:
 - type: paragraph
   text: False information in training material can reappear in later responses without a live
     lookup. The May 3 snapshot captured the false hours before the May 4 correction. The May 6
-    update used that older copy. The question stayed the same in both offline tests.
+    update used that older copy. Both tests asked the same question offline, and a lookup after
+    the correction would have found the posted hours.
 difficulty: medium
 est_seconds: 50
 calibration_anchor: none

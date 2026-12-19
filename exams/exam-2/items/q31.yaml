@@ -21,7 +21,7 @@ options:
   A:
   - type: paragraph
     text: Have an experienced detection engineer test a fault between classes and a class outage
-      caused by a fault.
+      caused by a fault during that class.
   B:
   - type: paragraph
     text: Have an instructor without detection training check a fault between classes and a
@@ -32,8 +32,8 @@ options:
       unrelated to equipment.
   D:
   - type: paragraph
-    text: Have an experienced detection engineer test a class outage unrelated to equipment
-      and a fault during class.
+    text: Have an instructor without detection training check a fault between classes and a
+      class outage caused by a fault during that class.
 key: C
 option_order: free
 judgment: true
@@ -48,17 +48,17 @@ option_evidence:
     provide the required technical review.
   C: A qualified engineer would find both missed cases because the rule requires a fault and
     a class in progress at the same time.
-  D: The unrelated class outage would be missed, but a fault during class meets the rule.
+  D: The instructor lacks detection training, and the in-class fault behind the outage would
+    trigger the rule, so one missed kind goes untested.
 misconception_tags:
-- class-fault-missed
 - subject-expert-as-engineer
 - fault-requires-outage
 explanation:
 - type: paragraph
   text: An experienced detection engineer should check an AI rule before it goes live. The proposal
-    misses faults between classes and class outages with other causes. A fault during class
-    triggers the rule whether or not it stops service. An instructor could identify useful test
-    cases but lacks the detection experience to approve the rule.
+    misses faults between classes and class outages with other causes. An outage caused by a
+    fault during that class meets both conditions, so the rule already alerts on it. An instructor could
+    identify useful test cases but lacks the detection experience to approve the rule.
 difficulty: medium
 est_seconds: 79
 calibration_anchor: none

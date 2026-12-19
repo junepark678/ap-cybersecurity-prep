@@ -35,9 +35,11 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The event desk reports classifications without an automatic stop.
+  A: A label classifies an export without stopping it, and analysts take suspected threats
+    first rather than routine saves.
   B: A likelihood label establishes neither intent nor the identity of a culprit.
-  C: The memo describes labeling routine activity without deleting records.
+  C: Marking routine saves as likely harmless ranks them behind suspected threats rather than
+    removing them from the records.
   D: Fast classification puts suspicious events near the front of the analysts' work.
 misconception_tags:
 - detection-as-blocking
