@@ -1,0 +1,121 @@
+# Opus batch round 2: raw tool output
+# commit f9dbc023cf5153cc9c83741277c094477c603383, built 2026-12-20
+
+$ sh ~/.cache/apcy-briefs-0603694/render-container.sh <worktree> 1 2 3 4 5   (compile + render in the TeX container)
+render check: 0 failure(s) for each exam
+build/exam-1 exam_hash=0fff4b8743dbdc7143d7d2eb91105ed88090106ec9b3117ff35ae03ed196dfbd
+build/exam-2 exam_hash=14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477
+build/exam-3 exam_hash=2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff
+build/exam-4 exam_hash=544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0
+build/exam-5 exam_hash=381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3
+
+$ uv run apcy validate exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy validate: ok (5 target(s))
+  exams/exam-1
+  exams/exam-2
+  exams/exam-3
+  exams/exam-4
+  exams/exam-5
+exit=0
+
+$ uv run apcy verify exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy verify: ok (82 script-verified, 218 conceptual)
+  exams/exam-1: 21 script-verified, 39 conceptual
+  exams/exam-2: 14 script-verified, 46 conceptual
+  exams/exam-3: 15 script-verified, 45 conceptual
+  exams/exam-4: 11 script-verified, 49 conceptual
+  exams/exam-5: 21 script-verified, 39 conceptual
+conceptual in exam-1 (not script-verified): q01-q03, q05, q06, q09, q11, q13, q15-q22, q24, q27-q29, q31, q37-q48, q51, q54, q56, q58-q60
+conceptual in exam-2 (not script-verified): q01-q05, q07-q15, q17-q22, q27-q36, q38, q40, q42-q45, q47-q51, q53, q55, q57, q58, q60
+conceptual in exam-3 (not script-verified): q01-q12, q16-q18, q22-q26, q29-q31, q35-q38, q40-q43, q45-q49, q52-q60
+conceptual in exam-4 (not script-verified): q02-q04, q06-q10, q12-q16, q19-q33, q35, q37-q46, q48, q49, q51, q53-q59
+conceptual in exam-5 (not script-verified): q02-q06, q09, q10, q13-q15, q17-q25, q27, q29, q31, q32, q34-q39, q42, q47-q49, q52, q53, q56-q58, q60
+exit=0
+
+$ uv run apcy dupes exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy dupes: 300 items, 70 FRQ parts; 0 failing, 0 waived, 0 reported, 0 leak candidates (2.0s)
+  report: build/dupes.md, build/leaks.md
+exit=0
+
+$ uv run apcy keys check --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy keys check: ok (5 exam(s))
+exit=0
+
+$ uv run apcy blueprint conform --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy blueprint conform: ok (5 exam(s))
+exit=0
+
+$ uv run apcy blueprint check
+notice: index: specs/framework
+apcy blueprint check: ok (5 blueprint(s))
+exit=0
+
+$ uv run apcy frq gate
+exams/exam-1/frq.yaml: FRQ passes; 3 script-verified, 11 judgment-only
+exams/exam-2/frq.yaml: FRQ passes; 2 script-verified, 12 judgment-only
+exams/exam-3/frq.yaml: FRQ passes; 5 script-verified, 9 judgment-only
+exams/exam-4/frq.yaml: FRQ passes; 3 script-verified, 11 judgment-only
+exams/exam-5/frq.yaml: FRQ passes; 2 script-verified, 12 judgment-only
+exams/fixtures/fx-full/frq.yaml: FRQ passes; 0 script-verified, 14 judgment-only
+exams/fixtures/fx-mini/frq.yaml: FRQ passes; 0 script-verified, 4 judgment-only
+exams/fixtures/fx-verify/frq.yaml: FRQ passes; 0 script-verified, 4 judgment-only
+exit=0
+
+$ uv run apcy council check
+apcy council check: ok (6 ledgers)
+exit=0
+
+$ uv run apcy council status exam-1  (summary)
+exam-1 0fff4b8743dbdc7143d7d2eb91105ed88090106ec9b3117ff35ae03ed196dfbd cleared= True
+   astra rounds= 10 satisfied= True unresolved= [] missing= [] below100= {}
+   opus rounds= 7 satisfied= True unresolved= [] missing= [] below100= {}
+   fable rounds= 4 satisfied= True unresolved= [] missing= [] below100= {}
+$ uv run apcy council status exam-2  (summary)
+exam-2 14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477 cleared= True
+   astra rounds= 7 satisfied= True unresolved= [] missing= [] below100= {}
+   opus rounds= 5 satisfied= True unresolved= [] missing= [] below100= {}
+   fable rounds= 2 satisfied= True unresolved= [] missing= [] below100= {}
+$ uv run apcy council status exam-3  (summary)
+exam-3 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff cleared= True
+   astra rounds= 12 satisfied= True unresolved= [] missing= [] below100= {}
+   opus rounds= 7 satisfied= True unresolved= [] missing= [] below100= {}
+   fable rounds= 4 satisfied= True unresolved= [] missing= [] below100= {}
+$ uv run apcy council status exam-4  (summary)
+exam-4 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0 cleared= True
+   astra rounds= 7 satisfied= True unresolved= [] missing= [] below100= {}
+   opus rounds= 4 satisfied= True unresolved= [] missing= [] below100= {}
+   fable rounds= 3 satisfied= True unresolved= [] missing= [] below100= {}
+$ uv run apcy council status exam-5  (summary)
+exam-5 381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3 cleared= False
+   astra rounds= 10 satisfied= True unresolved= [] missing= [] below100= {}
+   opus rounds= 6 satisfied= True unresolved= [] missing= [] below100= {}
+   fable rounds= 4 satisfied= False unresolved= ['fable-r4-01'] missing= ['exam-5-q03', 'exam-5-q08'] below100= {'2': 99, 'overall': 99}
+
+$ uv run python -m pytest -q tests/test_exam_plans.py tests/test_blueprint_freeze.py
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 0.67s
+
+$ (own script over item records) key-grid distances, mean difficulty, same-LO fingerprint pairs
+key grid pair differences (need >=40):
+  e1-e2: 46
+  e1-e3: 47
+  e1-e4: 44
+  e1-e5: 46
+  e2-e3: 44
+  e2-e4: 44
+  e2-e5: 46
+  e3-e4: 44
+  e3-e5: 45
+  e4-e5: 51
+mean difficulty: {1: 1.983, 2: 2.0, 3: 1.983, 4: 2.017, 5: 2.017} batch 2.0 max dev 0.017
+same-LO MCQ pairs differing in <2 of shape/evidence/direction:
+  count 0
+
+$ grep "reading load" exams/exam-N/README.md
+exam-1: reading load is 5,980 words
+exam-2: reading load is 6,196 words
+exam-3: reading load is 6,218 words
+exam-4: reading load is 6,448 words
+exam-5: reading load is 6,221 words
+mean 6,212.6 words; ±8% band 5,716–6,710
