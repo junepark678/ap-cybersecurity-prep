@@ -86,7 +86,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
 | `logs.badge-travel` | two synchronized card scans and the travel time between sites | an attack that can account for both grants |
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
-| `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers and how many can change departures |
+| `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers or their relative exposure, and how many can change departures |
 | `logs.notice-origin` | a publication time and a notice journal | the account, time and submission that supplied the exact published revision |
 | `logs.visitor-route` | a named coat and a timeline of badge scans, camera sightings and interviews | the entry, two rooms in order and exit seen for that coat |
 | `logs.radio-evidence` | two controller report times, zone counts and the status of a frequency scan | the zone with no connected devices at both times and the need for a scan |
@@ -426,7 +426,7 @@ Give the inclusive normal hours, usual devices and addresses, interval length in
 
 | Hook | Decision from the records |
 |---|---|
-| `logs.guessing-burst` | Compare four consecutive equal intervals for different accounts. Include the lower start time and exclude the upper one. Exactly one failure count must exceed the usual limit. Match the account and start time, such as `lee at 08:11:00`. |
+| `logs.guessing-burst` | Compare four consecutive equal intervals for different accounts. Include the lower start time and exclude the upper one. Exactly one failure count must exceed the usual limit. Match the account and start time, such as `lee at 08:11:00`. For the paired variant, cross two recorded intervals with both explanations. Failed password checks support trying passwords. Using an existing session skips that check. |
 | `policy.password-history` | The rejected count includes the current password. Permit older choices, so the number of prior hashes must be exactly one less. Use whole numbers in ascending order. |
 | `logs.unusual-sign-in` | Match the account and time of the sole success outside the normal window. A late failure does not open a session. Keep hours in the exhibit so the student must recognize the warning sign. |
 | `logs.elevated-session` | Join the sign-in, grant and subsequent operation by session number. Match the owner and operation that required the grant. Even a granted session can perform a public operation without using elevated rights. |
@@ -461,7 +461,15 @@ role. A submission alert records neither a display nor a save.
 For `logs.notice-exposure`, identify the affected notice and revision in the
 stem. Count each account that displayed that pair once, even if the author
 viewed it or someone viewed it twice. The role rule in the introduction
-determines the second count. For `logs.notice-origin`, supply the exact
+determines the second count.
+
+The relative exposure variant requires exactly two distinct viewers. Count every
+display of the affected revision for each viewer. With an independent one-in-four
+chance per display, the viewer with more displays has a higher chance of at
+least one success. Equal counts give equal chances. Count each viewer with
+permission to change departures only once, regardless of repeat displays.
+
+For `logs.notice-origin`, supply the exact
 publication time. Each choice must describe a recorded save. Match both
 revision fields before checking the account, time and submission together.
 
