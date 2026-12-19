@@ -14,46 +14,40 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: 'Reedmarsh Storage is writing a cryptography policy for the files on reed-store. One clause reads:
-    "Encryption keys are created with the approved key tool and kept in the key vault, apart from the
-    files they protect." What does this clause set out?'
+  text: Reedmarsh Storage keeps encrypted files on reed-store. Its cryptography policy requires
+    staff to store the keys in a separate vault off the server. Which risk does this rule directly
+    reduce?
 options:
   A:
   - type: paragraph
-    text: How soon flaws found in the Reedmarsh web portal are fixed at each risk level
+    text: A file is encrypted with an unapproved algorithm.
   B:
   - type: paragraph
-    text: How keys are generated and stored, so a stolen file lacks its key
+    text: A disk theft exposes an encrypted file and its key.
   C:
   - type: paragraph
-    text: Which staff roles may open each file held in the cold storage annex
+    text: A file is protected by a key below the minimum length.
   D:
   - type: paragraph
-    text: Which approved algorithm applies to each kind of stored file
+    text: A key is generated with a tool the policy forbids.
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Deadlines for fixing web application flaws belong to a web application security policy, and the clause
-    says nothing about flaws.
-  B: The clause names the tool that creates keys and where keys are kept, apart from the files, which
-    is key generation and storage.
-  C: Role permissions decide who opens files; the clause is about keys, not people's access.
-  D: Assigning algorithms is also part of a cryptography policy, but this clause names no algorithm.
+  A: The vault rule leaves the choice of encryption algorithm open.
+  B: Keeping keys off reed-store separates them from the files on its disk.
+  C: The rule sets no minimum length for a key.
+  D: The rule specifies where keys go after creation, leaving the choice of tool open.
 misconception_tags:
-- policy-scope-confusion
-- access-control-as-key-policy
-- wrong-clause-in-right-policy
+- key-storage-as-algorithm-control
+- key-storage-as-length-control
+- key-storage-as-generation-control
 explanation:
 - type: paragraph
-  text: 'A cryptography policy can assign approved algorithms to particular uses, set key sizes, and specify
-    how keys are generated and stored. This clause covers the last of these: keys come from the approved
-    tool and are kept in a vault apart from the files, so someone who takes a file does not also get the
-    key that unlocks it.'
-- type: paragraph
-  text: Option D is another kind of cryptography policy clause, but not this one. Option A belongs in
-    a web application security policy, and option C describes access permissions.
+  text: Someone who steals a disk from reed-store gets the encrypted files. The keys needed to read
+    them stay in the separate vault. The policy would need other rules to specify approved algorithms,
+    key lengths and tools for generating keys.
 difficulty: easy
 est_seconds: 45
 calibration_anchor: none
@@ -69,5 +63,5 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. Distractor D is in scope for a cryptography policy but is not what
-  the quoted clause does.'
+review_note: 'Demand: recognition. Each risk falls within cryptography policy. The distinction is the
+  protection provided by separate storage.'
