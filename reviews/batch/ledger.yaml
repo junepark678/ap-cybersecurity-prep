@@ -101,3 +101,66 @@ rounds:
     item: 5.6.B
     summary: Exam 4 Q12 holds outages equal and tests access-code sensitivity. Exam 1 E(iii) requires a budgeted integrity alert after damage.
   report: reviews/batch/astra-r2.md
+- stage: opus
+  reviewer_model: claude-opus-5-5
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 75cbff9f99fc1f0e53c06440d33d49a4928993b1cfd959b22d9712c72dac4693
+  - exam: exam-2
+    exam_hash: 2b7f15794d9012e05d16890c027bb057a6ae11fe26d55c263e34dcdeff50e8c4
+  - exam: exam-3
+    exam_hash: ac8bf098d127fdd6af6d70f05de87d2b9997ffc842b14f8ded36fe840d88959e
+  - exam: exam-4
+    exam_hash: 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0
+  - exam: exam-5
+    exam_hash: e27151380172f18f0224881077fd11ec88749f31ff3e4aa01a847c382cdb7c54
+  scores:
+    diversity: 77
+    overall: 77
+  findings:
+  - id: batch-opus-r1-01
+    status: open
+    item: exam-1 and exam-5
+    summary: Exam 1 q04 and exam 5 q29 both flag a logged input length over the application limit as a possible buffer overflow.
+  - id: batch-opus-r1-02
+    status: open
+    item: exam-3 and exam-4
+    summary: Exam 3 q56 and exam 4 q10 both choose anomaly detection because hybrid is over budget and signature cannot meet the need.
+  - id: batch-opus-r1-03
+    status: open
+    item: exam-4 and exam-5
+    summary: Exam 4 q53 and exam 5 q32 both use a sign-in time set against the password-file copy time to include or exclude the copy as the source.
+  - id: batch-opus-r1-04
+    status: open
+    item: exam-3 and exam-5
+    summary: Exam 3 q35 and exam 5 q08 both separate a fake-delivery door-holder (piggybacking) from an unnoticed follower (tailgating) using scan counts.
+  - id: batch-opus-r1-05
+    status: open
+    item: exam-1 and exam-2
+    summary: The exam 1 s02 per-zone link summaries and q24 rule (every device in one zone fails = jamming) rehearse exam 2 FRQ A(i).
+  - id: batch-opus-r1-06
+    status: open
+    item: exam-1, exam-2 and exam-5
+    summary: Exam 1 FRQ D's failure, a deny made unreachable by an earlier broader allow, reappears in exam 2 q54 and exam 5 q30.
+  - id: batch-opus-r1-07
+    status: open
+    item: exam-2 and exam-3
+    summary: Exam 2 q23 and exam 3 q25 both read a dense failure burst on one account as online password guessing.
+  - id: batch-opus-r1-08
+    status: open
+    item: exam-3 and exam-4
+    summary: Exam 3 q38 and exam 4 q57 use the same grid of the right hashing utility for the shell and the baseline's own file.
+  - id: batch-opus-r1-09
+    status: open
+    item: exam-3 and exam-5
+    summary: Sets exam-3-s02 and exam-5-s03 share an account-compromise vignette architecture running LOs 1.1.C, 1.2.C and 2.1.A in order.
+  - id: batch-opus-r1-10
+    status: open
+    item: exam-1 and exam-2
+    summary: Exam 1 q22 and exam 2 q16 both infer MAC flooding from a jump in distinct source MAC addresses, with ARP poisoning as the contrast.
+  - id: batch-opus-r1-11
+    status: open
+    item: exam-3 and exam-5
+    summary: Exam 3 q40 and exam 5 q46 both pick one row from paired NIDS and NIPS alerts on one source, using the fact that only the NIPS blocks.
+  report: reviews/batch/opus-r1.md
