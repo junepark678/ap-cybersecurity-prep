@@ -548,6 +548,103 @@ def test_keys_check_counts_keys_only_when_complete(
     assert "limit exactly 15" in str(count)
 
 
+@pytest.mark.parametrize("flags", [[], ["--complete"]])
+def test_key_run_warning_is_advisory_on_full_forms(
+    flags: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Exam 1 is clear. Exam 4's judgment item 37 breaks the run only in that group.
+    assert keys_command(["check", *flags, "exams/exam-1", "exams/exam-4"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out.splitlines() == [
+        'warning: exam-4: 5 consecutive D keys in "best" stems: '
+        "exam-4-q36, exam-4-q45, exam-4-q51, exam-4-q52, exam-4-q53",
+        "apcy keys check: ok (2 exam(s))",
+    ]
+
+
+def test_old_exam_1_run_merges_groups_and_keeps_hard_errors() -> None:
+    exam = load_drafted(Path("exams/exam-1"))
+    bp = load_yaml(Path("blueprints/exam-1.yaml"))
+    for number in (29, 31, 34, 37, 39, 40):
+        exam.items[number]["key"] = "C"
+    violations, warnings = keys_check([(exam, bp)], True)
+    assert {"planned key", "key count"} <= {v.rule for v in violations}
+    assert warnings == [
+        'exam-1: 6 consecutive C keys in "best" stems and judgment items: '
+        "exam-1-q29, exam-1-q31, exam-1-q34, exam-1-q37, exam-1-q39, exam-1-q40"
+    ]
+
+
+def test_key_runs_use_printed_stems_and_independent_judgment_flags(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    bp = blueprints[0]
+    exam = load_drafted(write_exam(tmp_path, bp))
+    exam.items = dict(reversed(exam.items.items()))
+    numbers = [n for n in sorted(exam.items) if exam.items[n]["key"] == "A"][:6]
+    for index, number in enumerate(numbers):
+        item = exam.items[number]
+        item["id"] = f"item-{index}"
+        item["judgment"] = index < 4
+        if index < 4:
+            item["stem"] = [{"type": "paragraph", "text": ["Which is ", {"em": "BeSt"}, "?"]}]
+    fifth = exam.items[numbers[4]]
+    fifth["stem"] = [
+        {"type": "paragraph", "text": "A bestseller"},
+        {"type": "figure", "caption": "Map", "alt": "best", "src": "figures/best.svg"},
+    ]
+    fifth["stimulus"] = {"blocks": [{"type": "paragraph", "text": "best"}]}
+    fifth["explanation"] = "best"
+    assert keys_check([(exam, bp)], True) == ([], [])
+
+    fifth["judgment"] = True
+    judgment = "fx-exam-1: 5 consecutive A keys in judgment items: " + ", ".join(
+        f"item-{i}" for i in range(5)
+    )
+    assert keys_check([(exam, bp)], True) == ([], [judgment])
+    exam.items[numbers[5]]["stem"] = [{"type": "figure", "alt": "Best?", "src": "figures/map.svg"}]
+    visible = 'fx-exam-1: 5 consecutive A keys in "best" stems: ' + ", ".join(
+        f"item-{i}" for i in (0, 1, 2, 3, 5)
+    )
+    assert keys_check([(exam, bp)], True) == ([], [judgment, visible])
+
+
+def test_multiple_judgment_runs_survive_an_unreadable_stem(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    bp = blueprints[0]
+    exam = load_drafted(write_exam(tmp_path, bp))
+    exam.items[1]["stem"] = [{"type": "table", "rows": None}]
+    # Two groups of A keys separated by one judgment item with a different key.
+    first, second = (3, 6, 12, 18, 20), (27, 30, 33, 36, 41)
+    for number in (*first, 21, *second):
+        exam.items[number]["judgment"] = True
+    violations, warnings = keys_check([(exam, bp)], True)
+    assert violations == []
+    assert warnings == [
+        "fx-exam-1: 5 consecutive A keys in judgment items: "
+        + ", ".join(exam.items[n]["id"] for n in run)
+        for run in (first, second)
+    ]
+
+
+@pytest.mark.parametrize("invalid_key", [False, True])
+def test_incomplete_key_grid_skips_run_warnings(invalid_key: bool) -> None:
+    exam = load_drafted(Path("exams/exam-4"))
+    bp = load_yaml(Path("blueprints/exam-4.yaml"))
+    if invalid_key:
+        exam.items[60]["key"] = "E"
+    else:
+        del exam.items[60]
+    violations, warnings = keys_check([(exam, bp)], False)
+    assert [v.rule for v in violations] == (["key letter"] if invalid_key else [])
+    assert warnings == ["exam-4: 59 of 60 keys drafted; key counts not checked"]
+    violations, warnings = keys_check([(exam, bp)], True)
+    assert "slots filled" in {v.rule for v in violations}
+    assert warnings == []
+
+
 def test_keys_check_reports_the_distance_between_exams(
     tmp_path: Path, blueprints: list[dict[str, Any]]
 ) -> None:

@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal
+from itertools import groupby
 from pathlib import Path
 from typing import Any
 
@@ -433,6 +434,53 @@ def conform(
 
 # -- keys ------------------------------------------------------------------------------------------
 
+_BEST = re.compile(r"\bbest\b", re.IGNORECASE)
+_KEY_RUN_WARNING_MIN = 5
+
+
+def _best_in_stem(stem: Any) -> bool:
+    if not isinstance(stem, list):
+        return False
+    for block in stem:
+        if isinstance(block, dict) and block.get("type") == "figure":
+            # Match the PDF caption fallback without counting hidden alt text.
+            text = inline_text(block.get("caption", block.get("alt")))
+        else:
+            text = block_text(block)
+        if _BEST.search(text):
+            return True
+    return False
+
+
+def _key_run_warnings(exam: DraftedExam, keys: dict[int, str]) -> list[str]:
+    """Find maximal runs within each subsequence, merging only identical question lists."""
+    numbers = sorted(keys)
+    try:
+        best = [n for n in numbers if _best_in_stem(exam.items[n].get("stem"))]
+    except TypeError:
+        # A malformed block (e.g. null table rows) belongs to schema validation.
+        # Skip the entire stem sequence so we don't join runs across an unreadable item.
+        best = []
+    groups = {
+        '"best" stems': best,
+        "judgment items": [n for n in numbers if exam.items[n].get("judgment") is True],
+    }
+    hits: dict[tuple[int, ...], list[str]] = {}
+    for group, members in groups.items():
+        for _, run in groupby(members, key=keys.__getitem__):
+            questions = tuple(run)
+            if len(questions) >= _KEY_RUN_WARNING_MIN:
+                hits.setdefault(questions, []).append(group)
+
+    warnings = []
+    for questions, labels in sorted(hits.items()):
+        key = keys[questions[0]]
+        ids = ", ".join(item_label(exam, n) for n in questions)
+        warnings.append(
+            f"{exam.name}: {len(questions)} consecutive {key} keys in {' and '.join(labels)}: {ids}"
+        )
+    return warnings
+
 
 def keys_check(
     exams: list[tuple[DraftedExam, dict[str, Any]]], complete: bool
@@ -486,6 +534,9 @@ def keys_check(
             warnings.append(
                 f"{exam.name}: {len(keys)} of {K.QUESTIONS} keys drafted; key counts not checked"
             )
+        elif None not in grid and not exam.problems:
+            # Even in draft mode a full form has no gaps that could split a filtered run.
+            warnings += _key_run_warnings(exam, keys)
     if complete:
         found += distance_violations([exam.name for exam, _ in exams], grids)
     return found, warnings
