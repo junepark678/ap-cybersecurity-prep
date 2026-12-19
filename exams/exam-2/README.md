@@ -9,7 +9,7 @@ Council review remains separate.
 ## Section I counts and record hashes
 
 Section I has 60 questions, including 16 questions in 5 shared sets.
-The reading load is 6,081 words. Estimated answering time is 3,985 seconds.
+The reading load is 6,053 words. Estimated answering time is 3,985 seconds.
 
 | Group | Count by value |
 | --- | --- |
@@ -23,7 +23,7 @@ The reading load is 6,081 words. Estimated answering time is 3,985 seconds.
 
 | Record | SHA-256 |
 | --- | --- |
-| Exam | `70987db59b8466199a67f3c976d5583bb2c4bbbd03faea2972aeee72cb566b65` |
+| Exam | `f0ddfa0743fba16ac3f0b698834c46d303121d48371679585efb5bb77d88fa33` |
 | Manifest | `f998a6a08be1bdd947b86ee750ab2017bc3e35afe051744ee3df421f2b58703b` |
 | FRQ | `fefcbe1384d0edaad1913f4b42107410b5a26cea881ebf76f2e842c6903f2efa` |
 
