@@ -143,10 +143,18 @@ def check_sensors(record, inventory, prompts, models):
     assert tuple(map(int, reported)) == counts, "model peer counts"
 
 
+def pump_network(record):
+    site_map = block(record, "S1", "code")["text"]
+    (prefix,) = fields(r"RIDGE PUMP HOUSE  ([\d.]+/\d+)", site_map)
+    return IPv4Network(prefix)
+
+
 def check_firewall(record, inventory, prompts, models, hook):
     # Check every printed inclusive range, including the /16 in the address register.
-    networks = {}
-    for i in (1, 3, 4, 5, 6, 16):
+    assert inventory[5][1] == "See the site map", "duplicate pump range"
+    networks = {5: pump_network(record)}
+    assert str(networks[5]) == "10.52.30.0/24", "map range"
+    for i in (1, 3, 4, 6, 16):
         prefix, lo, hi = fields(
             r"([\d.]+/\d+)(?: \(| covers )([\d.]+) (?:to|through) ([\d.]+)", inventory[i][1]
         )
@@ -154,7 +162,7 @@ def check_firewall(record, inventory, prompts, models, hook):
         assert (str(net.network_address), str(net.broadcast_address)) == (lo, hi), "endpoints"
     assert not any(networks[a].overlaps(networks[b]) for a, b in combinations((1, 3, 4, 5, 6), 2))
     assert "pump controller" in inventory[5][2], "pump"
-    assert str(networks[5]) == "10.52.30.0/24" and str(networks[5]) in models["Diii"], "pump"
+    assert str(networks[5]) in models["Diii"], "pump"
     # D(iii) reads the controller's network from the map. Each labelled area must
     # carry the range of the one inventory network that serves it.
     site_map = block(record, "S1", "code")["text"]
@@ -412,6 +420,7 @@ def test_exam_2_evidence(record):
     [
         ("S1", 3, 1, "10.52.8.15", "10.52.8.16", "endpoints"),
         ("S1", 5, 2, "pump controller", "sensor", "pump"),
+        ("S1", 5, 1, "See the site map", "10.52.30.0/24", "duplicate pump range"),
         ("S1", 11, 1, "forward no", "forward all", "isolation"),
         ("S1", 0, "text", "10.52.30.0/24", "10.52.31.0/24", "map range"),
         ("S1", 0, "text", "SOUTH BLOCK  10.52.40.0/24", "SOUTH BLOCK  10.52.30.0/24", "map range"),
@@ -465,7 +474,7 @@ def test_exam_2_rejects_inconsistent_evidence(
 def test_pump_range_is_the_controller_network_not_the_allocation(record):
     part = next(p for p in record["parts"] if p["part"] + p["sub"] == "Diii")
     inventory = rows(record, "S1")
-    pump = IPv4Network(inventory[5][1].split()[0])
+    pump = pump_network(record)
     site = IPv4Network(fields(r"allocation ([\d.]+/\d+) covers", inventory[16][1])[0])
     assert pump.subnet_of(site) and pump != site
 

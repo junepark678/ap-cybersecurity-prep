@@ -50,7 +50,7 @@ sources:
       - grove-ap and staff tablets
       - Shed switch
     - - Pump control
-      - 10.52.30.0/24 (10.52.30.0 to 10.52.30.255)
+      - See the site map
       - pump controller and tank-probe
       - Dedicated switch in the ridge pump house with a cable to dew-hub
     - - Weather page
@@ -815,7 +815,7 @@ parts:
   - type: paragraph
     text: >-
       The S1 map places the pump controller in the ridge pump house, whose network is
-      10.52.30.0/24 (S1 row 5 agrees). Subnetting gives the control devices an address range of
+      10.52.30.0/24. S1 row 5 lists the devices there. Subnetting gives them an address range of
       their own, distinct from the sensors' 10.52.40.0/24 in S1 row 1.
   earn_rules:
   - id: diii-subnet
