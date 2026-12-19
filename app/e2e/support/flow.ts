@@ -192,7 +192,15 @@ export async function setUp(page: Page, choice: SetupChoice, exam = 'fx-full', s
   } else await expect(u.standard).toBeChecked();
   if (choice.practice === false) await u.practice.uncheck();
   if (choice.timing !== 'untimed') await expect(u.practice).toBeChecked({ checked: choice.practice !== false });
-  await shoot?.('setup');
+  if (shoot) {
+    await shoot('setup');
+    // The actions are below the fold at 1366×768. Keep the first view and show the controls before Begin.
+    await u.begin.scrollIntoViewIfNeeded();
+    await expect(u.back).toBeInViewport({ ratio: 1 });
+    await expect(u.begin).toBeInViewport({ ratio: 1 });
+    await expect(u.begin).toBeEnabled();
+    await shoot('setup-actions');
+  }
   await u.begin.click();
   await expect(u.intro).toBeVisible();
 }

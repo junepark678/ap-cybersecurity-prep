@@ -720,6 +720,57 @@ test.describe('the Section II workspace (#92, S8)', () => {
     });
   });
 
+  test('one Section II question accepts and saves a separate typed response for every part', {
+    tag: ['@UI-FRQ-01'],
+  }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl);
+    await checkRequirement('UI-FRQ-01', async () => {
+      await expect(page.locator('.Workspace')).toHaveCount(1);
+      await expect(v.partsColumn).toHaveCount(1);
+      await expect(v.partsColumn.locator('.PartSection__heading')).toHaveText(LETTERS.map(part => t('partHeading', { part })));
+      await expect(v.partsColumn.getByRole('textbox')).toHaveCount(LETTERS.length);
+      for (const letter of LETTERS) {
+        const box = v.part(letter).getByRole('textbox', { name: t('partResponse', { part: letter }) });
+        await expect(box).toBeEditable();
+        await box.click();
+        await page.keyboard.type(`response ${letter}`);
+        await expect(box).toHaveText(`response ${letter}`);
+      }
+      await expect.poll(async () => {
+        const { responses } = (await stored(page)).attempt!;
+        return LETTERS.map(letter => plain(responses[letter]));
+      }).toEqual(LETTERS.map(letter => `response ${letter}`));
+    });
+  });
+
+  test('the special-character picker inserts into part A in the Section II workspace', {
+    tag: ['@UI-FRQ-08'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await open(page, appUrl);
+    await checkRequirement('UI-FRQ-08', async () => {
+      await v.box('A').click();
+      await page.keyboard.type('AB');
+      await page.keyboard.press('ArrowLeft');
+      await v.editor('A').getByRole('button', { name: text.toolSymbols }).click();
+      const picker = v.editor('A').getByRole('dialog', { name: text.symbolsTitle });
+      const category = picker.getByRole('combobox');
+      const arrow = picker.getByRole('button', { name: 'Rightwards arrow', exact: true });
+      for (const group of ['all', 'arrows']) {
+        if (group === 'arrows') await category.selectOption(group);
+        await expect(category).toHaveValue(group);
+        await arrow.hover();
+        await expect(picker.getByRole('status')).toContainText('Rightwards arrow');
+        await expect(picker.getByRole('status')).toContainText('U+2192');
+        await expect(picker).toBeInViewport({ ratio: 1 });
+        await shot(`s8-special-characters-${group}`, 'viewport');
+      }
+      await arrow.click();
+      await expect(picker).toHaveCount(0);
+      await expect(v.box('A')).toBeFocused();
+      await savedText(page, 'A').toBe('A→B');
+    });
+  });
+
   test('nothing from the answers data is loaded or drawn during Section II', { tag: ['@UI-FRQ-01', '@DEC-54'] }, async ({ page, appUrl }) => {
     const requested: string[] = [];
     page.on('request', request => requested.push(request.url()));
@@ -741,7 +792,8 @@ test.describe('the Section II workspace (#92, S8)', () => {
       const html = await page.evaluate(() => document.documentElement.outerHTML);
       for (const value of strings) expect(html.includes(value), `answer text in the DOM: ${value}`).toBe(false);
     };
-    await checkRequirement('UI-FRQ-01', check);
+    // Keep this negative check in the UI-FRQ-01 selection. Only the typing test records that requirement.
+    await check();
     await v.pill.click();
     await v.menu.getByRole('button', { name: text.goToReview }).click();
     await expect(v.review).toBeVisible();
@@ -1224,7 +1276,7 @@ test.describe('the Section II review page (#92, S9)', () => {
   });
 
   test('S9 Next opens the early-end confirmation; End Section after the acknowledgment ends the exam', {
-    tag: ['@DEC-25', '@DEC-60', '@UI-DLG-09'],
+    tag: ['@DEC-25', '@DEC-60', '@UI-DLG-09', '@UI-DEV-02', '@R10'],
   }, async ({ page, appUrl, shot }) => {
     const v = await open(page, appUrl);
     await v.box('A').click();
@@ -1244,17 +1296,28 @@ test.describe('the Section II review page (#92, S9)', () => {
       await expect(v.next).toBeFocused();
       expect((await stored(page)).phase).toEqual({ kind: 'review', section: 'II' });
     });
-    await v.next.click();
-    await shot('s9-early-end', 'viewport');
-    await checkRequirement('UI-DLG-09', async () => {
-      await dialog.getByRole('checkbox').check();
-      await end.click();
-      await expect.poll(async () => (await stored(page)).phase.kind).toBe('finished');
-      const record = await stored(page);
-      expect(record.attempt!.sections.II).toMatchObject({ status: 'ended', endedBy: 'student' });
-      expect(plain(record.attempt!.responses.A)).toBe('kept at the end');
-      await expect(page.locator('.Completion__heading')).toBeFocused();
-      await expect(page.locator('#completion-status')).toHaveText(text.completionSaved);
+    await checkRequirement('UI-DEV-02', async () => {
+      expect((await stored(page)).attempt!.options.allowEarlyEnd).toBe(true);
+      await expect(v.review).toBeVisible();
+      await v.next.click();
+      await checkRequirement('R10', async () => {
+        await expect(dialog).toContainText(t('earlyEndTitle', { section: text.sectionII }));
+        await expect(dialog.getByRole('checkbox')).not.toBeChecked();
+        await expect(end).toBeDisabled();
+        await shot('s9-early-end', 'viewport');
+        await dialog.getByRole('checkbox').check();
+        await expect(end).toBeEnabled();
+        expect((await stored(page)).phase).toEqual({ kind: 'review', section: 'II' });
+      });
+      await checkRequirement('UI-DLG-09', async () => {
+        await end.click();
+        await expect.poll(async () => (await stored(page)).phase.kind).toBe('finished');
+        const record = await stored(page);
+        expect(record.attempt!.sections.II).toMatchObject({ status: 'ended', endedBy: 'student' });
+        expect(plain(record.attempt!.responses.A)).toBe('kept at the end');
+        await expect(page.locator('.Completion__heading')).toBeFocused();
+        await expect(page.locator('#completion-status')).toHaveText(text.completionSaved);
+      });
     });
     await shot('completion-early-end', 'viewport');
   });

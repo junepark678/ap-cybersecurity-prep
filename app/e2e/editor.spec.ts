@@ -170,7 +170,7 @@ test.describe('response editor', () => {
     });
   }
 
-  test('each toolbar function works by click and by its shortcut', { tag: ['@UI-KEY-14', '@UI-KEY-15', '@UI-KEY-16', '@UI-KEY-17', '@UI-KEY-18', '@DEC-62', '@DEC-63', '@UI-FRQ-04'] },
+  test('each toolbar function works by click and by its shortcut', { tag: ['@UI-KEY-14', '@UI-KEY-15', '@UI-KEY-16', '@UI-KEY-17', '@UI-KEY-18', '@UI-KEY-21', '@DEC-62', '@DEC-63', '@UI-FRQ-04'] },
     async ({ page, appUrl, context, browserName }) => {
       if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
       await openLab(page, appUrl);
@@ -265,8 +265,8 @@ test.describe('response editor', () => {
         for (const type of ['copy', 'cut', 'paste'] as const) document.addEventListener(type, () => { counts[type] += 1; }, true);
       });
       const clipboardEvents = () => page.evaluate(() => ({ ...(window as unknown as { __clipboardEvents: Record<string, number> }).__clipboardEvents }));
-      for (const via of ['shortcut', 'click'] as const) {
-        await checkRequirement('DEC-63', async () => {
+      const checkClipboard = (via: 'shortcut' | 'click') =>
+        checkRequirement('DEC-63', async () => {
           await reset();
           await page.keyboard.type('alpha');
           await page.keyboard.press('Shift+Home');
@@ -298,7 +298,8 @@ test.describe('response editor', () => {
             expect((await clipboardEvents()).cut - beforeCut.cut, 'one cut event by click').toBe(1);
           }
         });
-      }
+      await checkRequirement('UI-KEY-21', () => checkClipboard('shortcut'));
+      await checkClipboard('click');
     });
 
   test('the DEC-64 fallback sequences reach the same functions', { tag: ['@DEC-64'] }, async ({ page, appUrl }) => {
