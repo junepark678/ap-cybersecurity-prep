@@ -15,46 +15,47 @@ stimulus:
   ref: exam-4-s01
 stem:
 - type: paragraph
-  text: Suppose an attacker altered the stored text of notice 8, revision 2. Each display
-    of that revision gives the attacker an independent one-in-four chance to act with the
-    viewer's permissions. Across the logged views, which assessment best describes the chance
-    of at least one success against each viewer and the potential impact on departures?
+  text: A separate drill compares the stored and reflected forms of a web attack on
+    notice 8, revision 2. Viewers follow the attacker's link in rows 6 and 7 and use
+    the menu otherwise. Each exposure gives the attacker an independent one-in-four
+    chance to act as the viewer. Which assessment best describes the chance of at
+    least one compromise and the potential impact on departures?
 options:
   A:
   - type: paragraph
-    text: Success is more likely against phan. Two exposed accounts can change departures.
+    text: Type II is more likely to compromise phan than kfoss. Two exposed accounts can change departures.
   B:
   - type: paragraph
-    text: Success is more likely against phan. One exposed account can change departures.
+    text: Type II is more likely to compromise phan than kfoss. One exposed account can change departures.
   C:
   - type: paragraph
-    text: Success is equally likely against both viewers. One exposed account can change departures.
+    text: Type I is more likely to compromise phan than kfoss. One exposed account can change departures.
   D:
   - type: paragraph
-    text: Success is equally likely against both viewers. Two exposed accounts can change departures.
+    text: Type I is more likely to compromise phan than kfoss. Two exposed accounts can change departures.
 key: B
 option_order: free
 judgment: true
 runner_up:
   option: A
-  why: The second view increases phan's risk, but both views belong to one dispatcher.
+  why: Type II includes the return through the menu, but both dispatcher views belong to phan.
 option_evidence:
-  A: The two dispatcher views belong to the same account.
-  B: Rows 7 and 9 give two chances against phan, the sole exposed dispatcher. Row 6 gives one against kfoss.
-  C: The chance per view is the same, but phan viewed the affected revision twice.
-  D: The number of chances differs, and kfoss has reader rights.
+  A: Rows 7 and 9 repeat the same dispatcher account. The dispatcher in row 8 viewed a different notice.
+  B: Type II reaches phan twice, including the menu visit in row 9, and kfoss once. Of the two, only phan can change departures.
+  C: For Type I, kfoss and phan each follow the link once, so their chances are equal.
+  D: The two link visits give equal chances and expose one reader and one dispatcher.
 misconception_tags:
 - views-as-distinct-accounts
-- per-view-as-per-account-chance
-- reader-as-dispatcher
+- menu-visit-as-reflected-exposure
+- link-visitors-as-two-dispatchers
 explanation:
 - type: paragraph
-  text: Stored code could run in a later viewer's browser. The reader kfoss opened notice 8,
-    revision 2, once (row 6). The dispatcher phan opened it twice (rows 7 and 9). Each view
-    carries the same chance of success, but a second view gives the attacker another chance
-    if the first fails. That puts phan at greater risk. Both dispatcher views expose one account
-    with permission to change departures. The other dispatcher viewed notice 9. The log does
-    not show that a departure changed.
+  text: In Type I (reflected XSS), the link carries the code. Each viewer follows it once
+    (rows 6 and 7), so their chances of compromise are equal. In Type II (stored XSS),
+    the code stays in the saved revision and can run in a visitor's browser even on a
+    return through the menu. Row 9 gives the attacker a second chance against phan if
+    the first fails. Both visits expose the same dispatcher account. The reader kfoss
+    cannot change departures, and the other dispatcher viewed notice 9.
 difficulty: hard
 est_seconds: 99
 calibration_anchor: none

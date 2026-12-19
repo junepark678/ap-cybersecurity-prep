@@ -61,6 +61,7 @@ class _Journal:
     saves: dict[Revision, Save] = field(default_factory=dict)
     publications: dict[str, Revision] = field(default_factory=dict)
     viewers: dict[Revision, Counter[str]] = field(default_factory=dict)
+    view_rows: dict[int, tuple[Revision, str]] = field(default_factory=dict)
     roles: dict[str, str] = field(default_factory=dict)
 
 
@@ -126,6 +127,7 @@ def _journal(item: ParsedItem) -> _Journal:
                 if journal.roles.setdefault(view[3], view[4]) != view[4]:
                     raise ValueError(f"row {n}: conflicting roles for {view[3]}")
                 journal.viewers[revision][view[3]] += 1
+                journal.view_rows[n] = revision, view[3]
             case "AI":
                 _match(
                     rf"flag submission={_POS} unexpected script tags in plain text field",
@@ -181,8 +183,57 @@ def _viewer_risk(item: ParsedItem) -> list[bool]:
     return [claim == (likely, privileged) for claim in _choices(item, assessment)]
 
 
+def _delivery_risk(item: ParsedItem) -> list[bool]:
+    question = _question(
+        item,
+        "log",
+        r"A separate drill compares the stored and reflected forms of a web attack on "
+        rf"notice ({_POS}), revision ({_POS})\. Viewers follow the attacker's link in "
+        rf"rows ({_POS}) and ({_POS}) and use the menu otherwise\. Each exposure gives "
+        r"the attacker an independent one-in-four chance to act as the viewer\. Which "
+        r"assessment best describes the chance of at least one compromise and the "
+        r"potential impact on departures\?",
+    )
+    journal = _journal(item)
+    revision = question[1], question[2]
+    stored = journal.viewers.get(revision)
+    if not stored or len(stored) != 2:
+        raise ValueError("compare the two distinct viewers of the affected revision")
+
+    # Type I reaches link visits. Type II also reaches menu visits to the same revision.
+    link_rows = {int(question[3]), int(question[4])}
+    if len(link_rows) != 2:
+        raise ValueError("identify two distinct link visits")
+    reflected = Counter()
+    for n in link_rows:
+        view = journal.view_rows.get(n)
+        if not view or view[0] != revision:
+            raise ValueError(f"row {n}: expected a view of the affected revision")
+        reflected[view[1]] += 1
+
+    def assessment(text: str) -> tuple[str, str, str, int]:
+        claim = _match(
+            rf"Type (I|II) is more likely to compromise ({_USER}) than ({_USER})\. "
+            r"(One exposed account|Two exposed accounts) can change departures\.",
+            text,
+            "attack type, viewer comparison and privileged account count",
+        )
+        if {claim[2], claim[3]} != stored.keys():
+            raise ValueError("compare the two viewers of the affected revision")
+        return claim[1], claim[2], claim[3], 1 if claim[4] == "One exposed account" else 2
+
+    results = []
+    for kind, higher, lower, count in _choices(item, assessment):
+        views = reflected if kind == "I" else stored
+        privileged = sum(journal.roles[user] == journal.privileged for user in views)
+        results.append(views[higher] > views[lower] and privileged == count)
+    return results
+
+
 @hook("logs.notice-exposure")
 def notice_exposure(item: ParsedItem) -> list[bool]:
+    if item.stem_text.startswith("A separate drill "):
+        return _delivery_risk(item)
     if item.stem_text.startswith("Suppose an attacker "):
         return _viewer_risk(item)
     question = _question(

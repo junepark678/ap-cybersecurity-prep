@@ -13,7 +13,7 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "Atlas warehouse switch settings"
+      caption: "Atlas warehouse switch settings for media access control (MAC) addresses"
       row_numbers: true
       columns: ["Port", "Port security", "Maximum MAC addresses", "At limit"]
       rows:

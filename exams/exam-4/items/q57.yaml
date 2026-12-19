@@ -46,7 +46,7 @@ runner_up: null
 option_evidence:
   A: "The Bash utility is unavailable on this workstation."
   B: "The listed Zsh approach uses shasum, which this workstation lacks."
-  C: "The PowerShell utility is correct, but the recent check already covered bearings.csv."
+  C: "Get-FileHash is correct, but a new digest of bearings.csv cannot check the baseline for ridges.png."
   D: "The PowerShell utility targets the file named in the pending baseline check."
 misconception_tags:
   - bash-in-powershell
