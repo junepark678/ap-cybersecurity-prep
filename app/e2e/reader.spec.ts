@@ -235,12 +235,21 @@ test.describe('line reader (UI-LNR-01, DEC-53)', () => {
     const box = page.locator('.QuestionPane__stimulus .Log__rows');
     await expect(box).toHaveAttribute('tabindex', '0');
     await box.press('ArrowRight');
-    await expect.poll(() => box.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
+    // Wait for native scrolling to settle before reversing it. Engines need not use equal steps.
+    const offset = () => box.evaluate(node => node.scrollLeft);
+    let right = 0;
+    await expect.poll(async () => {
+      right = await offset();
+      await page.waitForTimeout(150);
+      return right > 0 && await offset() === right;
+    }).toBe(true);
     const bandTop = (await measure(v.band)).y;
     await page.keyboard.press('ArrowDown');
     await expect.poll(async () => (await measure(v.band)).y - bandTop).toBeCloseTo(22, 0);
     await page.keyboard.press('ArrowLeft');
-    await expect.poll(() => box.evaluate(node => node.scrollLeft)).toBe(0);
+    await expect.poll(offset).toBeLessThan(right);
+    if (await offset() > 0) await page.keyboard.press('ArrowLeft');
+    await expect.poll(offset).toBe(0);
     // The 200-character record on Q5 stays on one line through the full horizontal range.
     for (const viewport of [{ width: 1280, height: 800 }, { width: 960, height: 540 }]) {
       await page.setViewportSize(viewport);

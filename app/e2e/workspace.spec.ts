@@ -743,6 +743,58 @@ test.describe('the Section II workspace (#92, S8)', () => {
     });
   });
 
+  test('the next response does not cover the Part B picker labels', { tag: ['@UI-FRQ-08'] }, async ({ page, appUrl, shot }) => {
+    const v = await open(page, appUrl, { width: 1366, height: 768 });
+    await v.next.click();
+    await v.editor('B').getByRole('button', { name: text.toolSymbols }).click();
+    const picker = v.editor('B').getByRole('dialog', { name: text.symbolsTitle });
+    await picker.getByRole('button', { name: 'Rightwards arrow', exact: true }).hover();
+    await checkRequirement('UI-FRQ-08', async () => {
+      for (const label of ['Rightwards arrow', 'U+2192']) {
+        const span = picker.getByRole('status').getByText(label, { exact: true });
+        await expect(span).toBeInViewport({ ratio: 1 });
+        expect(await span.evaluate(node => {
+          const rect = node.getBoundingClientRect();
+          return node.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        })).toBe(true);
+      }
+    });
+    await shot('s8-part-b-picker', 'viewport');
+  });
+
+  test('tabbing back to a saved mark clears the sticky log gutter', {
+    tag: ['@UI-FOCUS-01', '@DEC-10'],
+  }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, { width: 960, height: 540 });
+    await divideAt(v, 30);
+    await v.tab(SOURCES[0].name).click();
+    const log = v.left.locator('.Log__rows');
+    const range = await log.locator('.Log__text').first().evaluate(row => {
+      const selection = document.createRange();
+      selection.setStart(row.firstChild!, 1);
+      selection.setEnd(row.firstChild!, 6);
+      const rect = selection.getBoundingClientRect();
+      return { left: rect.left + 1, right: rect.right - 1, y: rect.y + rect.height / 2, words: selection.toString() };
+    });
+    await page.mouse.move(range.left, range.y);
+    await page.mouse.down();
+    await page.mouse.move(range.right, range.y, { steps: 8 });
+    await page.mouse.up();
+    await page.keyboard.press('Control+h');
+    await page.getByRole('button', { name: text.save, exact: true }).click();
+    const mark = log.locator('mark').first();
+    await expect(mark).toHaveText(range.words);
+    await log.focus();
+    await log.evaluate(node => { node.scrollLeft = node.scrollWidth; });
+    await expect(mark).not.toBeInViewport();
+    await page.keyboard.press('Tab');
+    await checkRequirement('UI-FOCUS-01', async () => {
+      await expect(mark).toBeFocused();
+      const gutter = await measure(log.locator('.Log__n').first());
+      await expect.poll(async () => (await measure(mark)).x - gutter.x - gutter.width).toBeGreaterThanOrEqual(3);
+    });
+  });
+
   test('the special-character picker inserts into part A in the Section II workspace', {
     tag: ['@UI-FRQ-08'],
   }, async ({ page, appUrl, shot }) => {

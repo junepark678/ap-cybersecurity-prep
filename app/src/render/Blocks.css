@@ -88,7 +88,7 @@
     --log-gutter: calc(var(--blocks-digits, 1) * 1ch + var(--block-pad) + var(--gutter-gap));
     display: grid;
     grid-template-columns: minmax(max-content, 1fr);
-    scroll-padding-left: var(--log-gutter);
+    scroll-padding-left: calc(var(--log-gutter) + var(--focus-width));
     border: 1px solid var(--colour-rule);
     font-family: var(--font-code);
     font-size: var(--type-code);
