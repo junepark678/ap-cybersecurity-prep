@@ -120,7 +120,18 @@ verify_web() {
     echo "web stage has no successful build for this source revision and input snapshot; run web first" >&2
     return 1
   fi
-  (cd "$CACHE/web" && sha256sum --strict -c SHA256SUMS >/dev/null)
+  # The build copies whole folders, so every file in them must be listed: regenerate the
+  # manifest exactly as web.sh writes it and refuse links, special files and unlisted files.
+  (
+    cd "$CACHE/web"
+    sha256sum --strict -c SHA256SUMS >/dev/null
+    if [ -n "$(find dist-dev dist-release icons release-data.json ! -type d ! -type f -print -quit)" ]; then
+      echo "web stage output contains a link or special file" >&2
+      exit 1
+    fi
+    { find dist-dev dist-release icons -type f -print0 | LC_ALL=C sort -z | xargs -0r sha256sum && sha256sum release-data.json; } \
+      | cmp -s - SHA256SUMS || { echo "web stage output has files its manifest does not list" >&2; exit 1; }
+  )
 }
 
 step_image() {
