@@ -32,7 +32,7 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Move the courier sorting hub from anomaly-based to signature-based detection
+    text: Move the driver tablet segment from signature-based to anomaly-based detection
   B:
   - type: paragraph
     text: Move the dispatch office from anomaly-based to signature-based detection
@@ -41,8 +41,8 @@ options:
     text: Move payment processing from hybrid to anomaly-based detection
   D:
   - type: paragraph
-    text: Move the driver tablet segment from signature-based to anomaly-based detection
-key: A
+    text: Move the courier sorting hub from anomaly-based to signature-based detection
+key: D
 option_order: free
 judgment: true
 runner_up:
@@ -50,23 +50,23 @@ runner_up:
   why: Switching the office could reduce false alerts, but the office has only 45 per day against the
     hub's 310. The office also faces two tools that still lack published signatures.
 option_evidence:
-  A: 'Supported: the hub produces 310 false alerts a day. Its threats have published signatures, so
-    switching methods should reduce false alarms and speed up detection at peak volume.'
+  A: 'Defeated: moving from signature-based to anomaly-based detection raises more false alarms, adding
+    workload.'
   B: 'Defeated: two tools seen at the office lack published signatures, and its 45 false alerts a day
     are a much smaller share of the workload.'
   C: 'Defeated: payment processing is the most critical segment, and anomaly-based detection would still
     raise many false alerts.'
-  D: 'Defeated: moving from signature-based to anomaly-based detection raises more false alarms, adding
-    workload.'
-misconception_tags: [smallest-segment-first, drop-hybrid-for-workload, anomaly-reduces-alerts]
+  D: 'Supported: the hub produces 310 false alerts a day. Its threats have published signatures, so
+    switching methods should reduce false alarms and speed up detection at peak volume.'
+misconception_tags: [anomaly-reduces-alerts, ignore-missing-signatures, drop-hybrid-for-workload]
 explanation:
 - type: paragraph
-  text: A is correct. The hub generates 310 false alerts per day, more than the other three segments
+  text: D is correct. The hub generates 310 false alerts per day, more than the other three segments
     combined. Its known threats have published signatures. Matching those signatures should reduce false
     alarms and the time analysts spend investigating them. Faster processing should also reduce peak delays.
 - type: paragraph
   text: B risks missing two tools that lack published signatures. C drops signature matching from the
-    most critical segment. D would likely increase false alerts on a segment that produces just three
+    most critical segment. A would likely increase false alerts on a segment that produces just three
     per day.
 difficulty: hard
 est_seconds: 105

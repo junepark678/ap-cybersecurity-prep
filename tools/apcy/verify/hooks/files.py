@@ -90,8 +90,11 @@ def required_revision(item: ParsedItem) -> list[bool]:
     return _compare_files(item, _REVISION_COLUMNS, "Digest prefixes by file revision")
 
 
-_DECOY_STEM = re.compile(
+_GUIDES = (
     r"At [A-Z][A-Za-z0-9-]*(?: [A-Z][A-Za-z0-9-]*)*, the project and sample folders each contain "
+)
+_DECOY_STEM = re.compile(
+    rf"{_GUIDES}"
     rf"a color chart named ({_FILE}) and a guide named ({_FILE})\. "
     r"Security staff replaced the (project|sample) (guide|color chart) with a decoy\. "
     r"The other three files are genuine\. The design app opens a file to edit or preview it "
@@ -101,12 +104,43 @@ _DECOY_STEM = re.compile(
 _DESIGN_ACTION = re.compile(
     rf"A designer (edits|previews|lists the name of) ({_FILE}) in the (project|sample) folder\."
 )
+_TRAINING_STEM = re.compile(
+    rf"{_GUIDES}a guide named {_FILE}\. Both guides contain invented client records\. "
+    r"Designers use the (project|sample) guide in a training exercise\. One guide is a honeypot\. "
+    r"The app lists names without opening files\. A preview opens a file without changing it\. "
+    r"Which action would trigger a typical honeypot alert, and why\?"
+)
+_GUIDE_ACTION = re.compile(
+    r"(Previewing|Listing) the (project|sample) guide, because it "
+    r"(opens|shows the name of) a file (with invented records|outside the exercise)\."
+)
+
+
+def _training_alerts(item: ParsedItem, training: str) -> list[bool]:
+    """An open outside routine use signals a decoy access. Both guides have invented data."""
+    seen = set()
+    flags = []
+    for option in item.options:
+        choice = _GUIDE_ACTION.fullmatch(option.text)
+        if not choice:
+            raise lg.LogError(f"option {option.label}: expected a guide action and reason")
+        action, folder, effect, reason = choice.groups()
+        opens = action == "Previewing"
+        if (action, folder) in seen or opens != (effect == "opens"):
+            raise lg.LogError(f"option {option.label}: repeated action or inconsistent file access")
+        seen.add((action, folder))
+        flags.append(opens and folder != training and reason == "outside the exercise")
+    return flags
 
 
 @hook("logs.decoy-open")
 def decoy_open(item: ParsedItem) -> list[bool]:
     """An open must refer to the planted file in its own folder."""
-    rule = _DECOY_STEM.fullmatch(_question(item))
+    stem = _question(item)
+    training = _TRAINING_STEM.fullmatch(stem)
+    if training:
+        return _training_alerts(item, training[1])
+    rule = _DECOY_STEM.fullmatch(stem)
     if not rule or rule[1] == rule[2]:
         raise lg.LogError("name two distinct files, the planted copy and the app's open behavior")
     chart, guide, folder, role = rule.groups()

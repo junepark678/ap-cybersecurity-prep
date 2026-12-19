@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import copy
+import re
 from decimal import Decimal
+from itertools import permutations
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +16,7 @@ from apcy.blueprint import load_blueprint
 from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.drafted import (
     DraftedExam,
+    blocks_text,
     conform,
     derive_stimulus_type,
     keys_check,
@@ -442,6 +445,7 @@ def make_item(options: list[str]) -> dict[str, Any]:
         (["1,024 bytes", "2,048 bytes", "4,096 bytes", "65,536 bytes"], True),
         (["10.0.0.9", "10.0.0.10", "10.0.1.1", "10.1.0.0"], True),
         (["0.5", "0.75", "1", "1.5"], True),
+        ([f"The report is {n} pages long." for n in range(2, 6)], True),
         (["644", "640", "600", "755"], False),
         (["22", "22", "80", "443"], False),
         (["80", "22", "443", "8080"], False),
@@ -454,6 +458,123 @@ def test_natural_numeric_options_must_ascend(options: list[str], ok: bool) -> No
     if not ok:
         assert found[0].rule == "natural order"
         assert "measured" in str(found[0]) and "limit" in str(found[0])
+
+
+@pytest.mark.parametrize("number", [28, 43, 44, 55])
+def test_keys_check_accepts_only_the_numeric_order_of_printed_pairs(number: int) -> None:
+    path = Path("exams/exam-5")
+    item = load_yaml(path / "items" / f"q{number}.yaml")
+    options = item["options"]
+
+    def printed_numbers(letter: str) -> tuple[int, ...]:
+        return tuple(map(int, re.findall(r"[0-9]+", blocks_text(options[letter]))))
+
+    # Derive the ordered copy from the printed fields, independent of the current grid.
+    ordered = tuple(sorted(options, key=printed_numbers))
+    for order in permutations(ordered):
+        remapped = dict(zip(K.OPTION_LETTERS, (options[old] for old in order), strict=True))
+        key = K.OPTION_LETTERS[order.index(item["key"])]
+        draft = {**item, "options": remapped, "key": key, "option_order": "fixed"}
+        exam = DraftedExam(path, items={number: draft})
+        slot = {
+            "number": number,
+            "set_id": item["set_id"],
+            "planned_key": key,
+            "option_order": "natural-numeric",
+        }
+        found, _ = keys_check([(exam, {"slots": [slot]})], complete=False)
+        assert [v.rule for v in found] == ([] if order == ordered else ["natural order"])
+
+
+SAMPLES = [
+    "Sample 9 from 00:00",
+    "Sample 9 from 23:59",
+    "Sample 10 from 01:00",
+    "Sample 100 from 00:01",
+]
+INTERVALS = [
+    "After 00:00 and by 00:01 — possible tampering with file.txt",
+    "After 00:00 and by 23:59 — approved update to notes.csv",
+    "After 00:01 and by 01:00 — approved update to file.txt",
+    "After 12:59 and by 13:00 — possible tampering with notes.csv",
+]
+REPORTS = [
+    "The 00:00 report is 9 minutes early.",
+    "The 00:00 report is 10 minutes early.",
+    "The 00:01 report is 1 minute late.",
+    "The 23:59 report is 2 minutes late.",
+]
+COSTS = [
+    f"Coverage costs ${local} with local checks alone and ${plan} with the plan."
+    for local, plan in [(9, 9), (9, 10), (10, 0), (10, "1,000")]
+]
+
+
+@pytest.mark.parametrize("options", [SAMPLES, INTERVALS, REPORTS, COSTS])
+def test_numeric_pairs_compare_both_fields_as_numbers(options: list[str]) -> None:
+    for order in permutations(options):
+        found = natural_order_violations("q", make_item(list(order)), "natural-numeric")
+        assert (found == []) is (list(order) == options)
+
+
+@pytest.mark.parametrize(
+    ("options", "old", "new"),
+    [
+        (SAMPLES, "9", "0"),
+        (SAMPLES, "9", "09"),
+        (SAMPLES, "9", "+9"),
+        (SAMPLES, "00:00", "0:00"),
+        (SAMPLES, "00:00", "00:60"),
+        (SAMPLES, "00:00", "00:00 UTC"),
+        (INTERVALS, "00:00", "00:01"),
+        (INTERVALS, "00:00", "00:02"),
+        (INTERVALS, "00:01", "24:00"),
+        (INTERVALS, "00:00", "00:60"),
+        (INTERVALS, "possible tampering with", "proven tampering with"),
+        (INTERVALS, "file.txt", "file.txt at 00:03"),
+        (INTERVALS, "file.txt", ""),
+        (REPORTS, "00:00", "24:00"),
+        (REPORTS, "9", "0"),
+        (REPORTS, "9", "1"),
+        (REPORTS, "minutes", "minute"),
+        (REPORTS, "minutes", "hours"),
+        (REPORTS, "early.", "early or late."),
+        (REPORTS, "9 minutes early.", "on time."),
+        (COSTS, "$9", "$-9"),
+        (COSTS, "$9", "$09"),
+        (COSTS, "and $9", "and 9"),
+        (COSTS, "and $9", "and $1,00"),
+        (COSTS, "and $9", "and $9.50"),
+        (COSTS, "plan.", "plan plus $1."),
+    ],
+)
+def test_invalid_numeric_pair_fields_fail(options: list[str], old: str, new: str) -> None:
+    changed = [options[0].replace(old, new, 1), *options[1:]]
+    found = natural_order_violations("q", make_item(changed), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+    assert "option A" in found[0].measured
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        [SAMPLES[0], SAMPLES[0], *SAMPLES[2:]],
+        [INTERVALS[0], INTERVALS[0].replace("file.txt", "other.txt"), *INTERVALS[2:]],
+        [REPORTS[0], REPORTS[0].replace("early", "late"), *REPORTS[2:]],
+        [*COSTS[:3], COSTS[2]],
+        [*COSTS[:2], COSTS[3], COSTS[3].replace("1,000", "1000")],
+        ["1", *SAMPLES[1:]],
+        [SAMPLES[0], *COSTS[1:]],
+        [INTERVALS[0], *REPORTS[1:]],
+        [f"Sample {n} from unknown" for n in range(1, 5)],
+        [f"Sample {n} from" for n in range(1, 5)],
+        [f"Coverage costs ${n} with local checks alone and" for n in range(1, 5)],
+        [f"{n} and {n + 1} minutes" for n in range(1, 5)],
+    ],
+)
+def test_numeric_pairs_reject_ties_and_mixed_or_ambiguous_forms(options: list[str]) -> None:
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
 
 
 def test_numeric_value_reads_the_first_number() -> None:

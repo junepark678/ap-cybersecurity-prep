@@ -53,8 +53,14 @@ def _locations(item: ParsedItem, choices: dict[str, bool]) -> list[bool]:
 
 @hook("figures.egress-outage")
 def egress_outage(item: ParsedItem) -> list[bool]:
-    """Distinguish a backup that bypasses an internet firewall from one that still crosses it."""
-    if _stem(item) != (
+    """Locate an unchecked flow and, for work orders, require an effective placement."""
+    stem = _stem(item)
+    work_order = (
+        "Each junction uses its solid route unless that link fails. It then uses its dashed "
+        "route. Which work order identifies traffic that bypasses both internet firewalls "
+        "during a single link outage and places a new one on a solid line in its path?"
+    )
+    if stem != work_order and stem != (
         "Each junction uses its solid route unless that internet link fails. It then uses "
         "its dashed route. The internal firewalls check local traffic and do not apply the "
         "internet restrictions. During tests of one outage at a time, which outbound route "
@@ -62,7 +68,7 @@ def egress_outage(item: ParsedItem) -> list[bool]:
     ):
         raise ValueError("ask about internet filtering during one outage at a time")
     alt = _description(item, rf"{_NAME} · outbound routes to two internet links")
-    return _locations(item, figures.egress_outages(alt))
+    return _locations(item, figures.egress_outages(alt, place_firewall=stem == work_order))
 
 
 @hook("figures.motion-change")
@@ -96,14 +102,48 @@ def motion_change(item: ParsedItem) -> list[bool]:
     return flags
 
 
+def _guard_assignments(item: ParsedItem, alt: str) -> list[bool]:
+    posts = figures.vestibule_posts(alt)
+    seen = set()
+    flags = []
+    for label, text in _options(item):
+        fixed = re.fullmatch(r"stand guard at the ([a-z]+) window", text)
+        plan = fixed or re.fullmatch(r"patrol between the ([a-z]+) and ([a-z]+) windows", text)
+        if not plan:
+            raise ValueError(f"option {label}: expected a fixed post or a two-window patrol")
+        stops = frozenset(f"at the {name} window" for name in plan.groups())
+        if len(stops) != len(plan.groups()) or not stops <= posts.keys():
+            raise ValueError(f"option {label}: expected distinct windows shown in the figure")
+        if stops in seen:
+            raise ValueError(f"option {label} repeats a guard assignment")
+        seen.add(stops)
+        # With no warning and only seconds to act, a visit during a patrol can miss a scan.
+        flags.append(fixed is not None and all(posts[stop] for stop in stops))
+    return flags
+
+
 @hook("figures.vestibule-post")
 def vestibule_post(item: ParsedItem) -> list[bool]:
-    """Require a view inside the vestibule with both doors closed."""
+    """Require a view between closed doors and continuous coverage for unannounced entries."""
+    stem = _stem(item)
+    if re.fullmatch(
+        rf"At {_NAME}, each badge scan opens the outer door for one person\. "
+        r"When it shuts, a guard has seconds to spot any extra entrants and stop the inner "
+        r"door from unlocking\. People arrive from either approach without warning\. Which "
+        r"assignment lets one guard check each opening in time\?",
+        stem,
+    ):
+        alt = _description(
+            item,
+            r"Courier sorting hub\. Arrows show the way in\. Both doors are opaque\. "
+            r"Each window shows only the section beside it\.",
+        )
+        return _guard_assignments(item, alt)
     if not re.fullmatch(
         rf"{_NAME} needs a stationary guard to spot anyone who followed an employee into "
         r"the access control vestibule\. Both doors are opaque\. From which post can the "
         r"guard see inside the vestibule while both doors are closed\?",
-        _stem(item),
+        stem,
     ):
         raise ValueError("ask about a stationary guard's view while both opaque doors are shut")
     alt = _description(

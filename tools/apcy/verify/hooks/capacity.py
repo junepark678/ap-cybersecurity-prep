@@ -90,13 +90,17 @@ def console_coverage(item: ParsedItem) -> list[bool]:
 
 @hook("capacity.unsent-orders")
 def unsent_orders(item: ParsedItem) -> list[bool]:
-    """Stopping one transfer protects only its unsent orders."""
-    capacity.check_disclosure(_stem(item))
-    transfers = _choices(item, capacity.unsent_orders)
+    """Compare what each proposed action can still protect."""
+    stem = _stem(item)
+    if capacity.local_copies(stem):
+        transfers = _choices(item, capacity.copy_response)
+    else:
+        capacity.check_disclosure(stem)
+        transfers = _choices(item, capacity.unsent_orders)
     seen = set()
     for option, (name, _) in zip(item.options, transfers, strict=True):
         if name in seen:
             raise ValueError(f"option {option.label}: repeated computer {name}")
         seen.add(name)
-    most = max(remaining for _, remaining in transfers)
-    return [remaining == most for _, remaining in transfers]
+    most = max(protected for _, protected in transfers)
+    return [protected == most for _, protected in transfers]

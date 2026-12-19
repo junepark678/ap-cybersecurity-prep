@@ -19,47 +19,48 @@ stimulus:
         the lobby. From there both routes pass the lobby window, the locked outer door,
         the parcel window, the locked inner door and the sorting window in order.
       caption: >-
-        Courier sorting hub. Arrows show the way in. The vestibule lies between the
-        locked doors. Each window looks into the section beside it.
+        Courier sorting hub. Arrows show the way in. Both doors are opaque.
+        Each window shows only the section beside it.
 stem:
   - type: paragraph
     text: >-
-      Rivermint Dispatch needs a stationary guard to spot anyone who followed an employee
-      into the access control vestibule. Both doors are opaque. From which post can the
-      guard see inside the vestibule while both doors are closed?
+      At Rivermint Dispatch, each badge scan opens the outer door for one person.
+      When it shuts, a guard has seconds to spot any extra entrants and stop the inner
+      door from unlocking. People arrive from either approach without warning. Which
+      assignment lets one guard check each opening in time?
 options:
   A:
     - type: paragraph
-      text: "At the parcel window"
+      text: "Stand guard at the parcel window."
   B:
     - type: paragraph
-      text: "At the sorting window"
+      text: "Patrol between the parcel and sorting windows."
   C:
     - type: paragraph
-      text: "At the lobby window"
+      text: "Stand guard at the lobby window."
   D:
     - type: paragraph
-      text: "At the lane window"
+      text: "Patrol between the lane and lobby windows."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The parcel window faces the space between the locked doors."
-  B: "The closed inner door blocks the view from sorting."
-  C: "Both routes pass the lobby, but the closed outer door blocks the view from there."
-  D: "The lane window faces one approach before it reaches the lobby."
+  A: "From the parcel window the guard can count who got through on each opening before the inner door unlocks."
+  B: "The inner door can unlock while the guard is away at the sorting window."
+  C: "The lobby shows who approaches, but the closed outer door hides who made it through."
+  D: "The lane covers one approach and neither patrol stop shows who passed the outer door."
 misconception_tags:
-  - observation-after-exit
+  - intermittent-chokepoint-coverage
   - convergence-as-visibility
   - watches-one-approach
 explanation:
   - type: paragraph
     text: >-
-      The guard needs a continuous view of the space between the two doors. The parcel
-      window opens onto that space. The lobby and sorting windows face the common route
-      on opposite sides of the vestibule, where the closed doors block the view. The
-      lane window overlooks a single approach.
+      Both approaches funnel through the access control vestibule. The parcel window
+      lets a guard count who entered on one badge while there is still time to intervene.
+      A patrol can miss that brief opportunity. The lane window misses the footpath, the
+      lobby shows who approaches, and the sorting area shows people only after they get through.
 difficulty: easy
 est_seconds: 46
 calibration_anchor: none

@@ -283,23 +283,79 @@ def _workshop(item: ParsedItem) -> _Workshop:
     )
 
 
-@hook("hashes.change-window")
-def change_window(item: ParsedItem) -> list[bool]:
-    target = _stem(
-        item,
-        r"What is the narrowest interval supported by the digest history for the change that "
-        rf"produced the earliest observed mismatch in ({_FILE})\?",
-    )[1]
-    readings = _workshop(item).history.get(target)
+def _first_change(history: dict[str, list[tuple[str, str]]], target: str) -> tuple[str, str, str]:
+    """Last match, earliest mismatch and the new digest for one file."""
+    readings = history.get(target)
     if not readings:
         raise ValueError(f"no digest history for {target}")
     last, trusted = readings[0]
     for time, digest in readings[1:]:
         if digest != trusted:
-            break
+            return last, time, digest
         last = time
-    else:
-        raise ValueError(f"no mismatch observed for {target}")
+    raise ValueError(f"no mismatch observed for {target}")
+
+
+def _change_reports(item: ParsedItem) -> list[bool]:
+    checked, target, prefix = _stem(
+        item,
+        rf"A separate check at ({_TIME}) confirmed the trusted digest for ({_FILE})\. "
+        r"The only change approved during monitoring was the update shown with a digest "
+        r"beginning ([0-9a-f]{8})\. Which report correctly interprets a file[’']s earliest "
+        r"mismatch and gives the narrowest interval for the change that caused it\?",
+    ).groups()
+    history = _workshop(item).history
+    if len(history) != 2 or target not in history:
+        raise ValueError("the separate check must name one of two monitored files")
+    readings = history[target]
+    start, trusted = readings[0]
+    if not start < checked < readings[-1][0] or any(t == checked for t, _ in readings):
+        raise ValueError("expected a separate check between readings for the named file")
+    readings.append((checked, trusted))
+    readings.sort()
+
+    # The prefix locates a printed file and full digest. A repeat reading of the same
+    # version is harmless, but a second matching version makes the approval ambiguous.
+    versions = {
+        (name, digest)
+        for name, rows in history.items()
+        for _, digest in rows
+        if digest.startswith(prefix)
+    }
+    changes = {name: _first_change(history, name) for name in history}
+    if len(versions) != 1:
+        raise ValueError("the approval must identify one file and full digest")
+    approved, digest = versions.pop()
+    if changes[approved][2] != digest:
+        raise ValueError("the approval must identify an observed first mismatch")
+
+    choices = _options(
+        item,
+        rf"After ({_TIME}) and by ({_TIME}) — "
+        rf"(approved update to|possible tampering with) ({_FILE})",
+    )
+    claims = set()
+    flags = []
+    for choice in choices:
+        last, first, action, name = choice.groups()
+        if last >= first or name not in changes or (action, name) in claims:
+            raise ValueError(f"invalid or repeated change report {choice[0]!r}")
+        claims.add((action, name))
+        authorized = action == "approved update to"
+        flags.append(changes[name][:2] == (last, first) and authorized == (name == approved))
+    return flags
+
+
+@hook("hashes.change-window")
+def change_window(item: ParsedItem) -> list[bool]:
+    if item.stem_text.startswith("A separate check"):
+        return _change_reports(item)
+    target = _stem(
+        item,
+        r"What is the narrowest interval supported by the digest history for the change that "
+        rf"produced the earliest observed mismatch in ({_FILE})\?",
+    )[1]
+    last, time, _ = _first_change(_workshop(item).history, target)
     choices = _options(item, rf"After ({_TIME}) and by ({_TIME})")
     for choice in choices:
         if choice[1] >= choice[2]:
@@ -570,10 +626,16 @@ def restrict_sources(item: ParsedItem) -> list[bool]:
 
 @hook("capacity.installation-shortfall")
 def installation_shortfall(item: ParsedItem) -> list[bool]:
-    _stem(
+    question = _stem(
         item,
         r"A technician ruled out one installation of the local detector for lack of resources\. "
-        r"Which finding best explains that decision\?",
+        r"Which finding best explains that decision\?|"
+        r"(?P<trial>The bakery wants to try a less demanding local detector on the one device "
+        r"that falls short of the proposed detector’s requirements\. Given typical resource use, "
+        r"which recommendation is best supported\?)|"
+        r"(?P<reason>A technician ruled out the proposed detector on one device and recommended "
+        r"testing signature matching instead of anomaly analysis there\. "
+        r"Which finding best explains both decisions\?)",
     )
     inventory = _inventory(item)
     failures = {
@@ -583,6 +645,29 @@ def installation_shortfall(item: ParsedItem) -> list[bool]:
     }
     if len(failures) != 1:
         raise ValueError("expected exactly one device with insufficient resources")
+    if question["trial"] or question["reason"]:
+        comparison = (
+            r"\. (Signature matching|Anomaly analysis) typically needs fewer resources\."
+            if question["reason"]
+            else r", so try (signature matching|anomaly analysis)\."
+        )
+        choices = _options(
+            item,
+            rf"Device ({_POS}) falls short on (memory|processing capacity) alone" + comparison,
+        )
+        devices = {m[1] for m in choices}
+        if (
+            len(devices) != 2
+            or not devices <= inventory.resources.keys()
+            or len({(m[1], m[2]) for m in choices}) != 2
+        ):
+            raise ValueError("compare both methods for one shortfall on each of two devices")
+        # Typical resource demand ranks trials. It cannot guarantee a particular product fits.
+        return [
+            method.lower() == "signature matching"
+            and failures.get(device) == (resource == "memory", resource == "processing capacity")
+            for device, resource, method in (choice.groups() for choice in choices)
+        ]
     choices = _options(
         item,
         rf"Device ({_POS}) lacks (?:both memory and processing capacity|"

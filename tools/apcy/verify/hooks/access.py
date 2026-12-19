@@ -11,6 +11,7 @@ from apcy.verify.items import LogBlock, ParsedItem
 from apcy.verify.registry import hook
 
 _NAME = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
+_ORG = r"[A-Z][A-Za-z0-9-]*(?: [A-Z][A-Za-z0-9-]*)*"
 _NUMBER = r"(?:0|[1-9][0-9]*)"
 # A location is descriptive. Do not absorb another rule, qualification or event into it.
 _LOCATION = (
@@ -143,23 +144,22 @@ _CAMERA_RULE = re.compile(
     r"that (entry|exit) within ([a-z]+|[1-9][0-9]*) (seconds?) before or after the alert\. "
     r"which camera clip meets the rule\?"
 )
+_CAMERA_REPORT = re.compile(
+    rf"a guard confirmed that two people entered the ({_NAME}) zone{_LOCATION} "
+    r"together no more than ([a-z]+|[1-9][0-9]*) (seconds?) before or after the "
+    r"([0-9]{2}:[0-9]{2}:[0-9]{2}) motion alert\. each entrant needs a separate badge "
+    r"approval\. people can leave freely\. "
+    r"which clip corroborates the report, and what does it show about access\?"
+)
 _SECONDS = dict(zip("one two three four five six seven eight nine ten".split(), range(1, 11)))
 
 
-@hook("logs.camera-clip")
-def camera_clip(item: ParsedItem) -> list[bool]:
-    """Match the direction and zone within the stated distance from the alert, ends included."""
-    rule = _CAMERA_RULE.fullmatch(_stem(item))
-    if not rule:
-        raise lg.LogError("expected one direction, zone, motion alert and before-or-after window")
-    movement, zone, clock, footage, amount, unit = rule.groups()
-    if movement.split()[0] != footage:
-        raise lg.LogError("the confirmed direction and requested footage disagree")
-    direction = {"entry": "enters", "exit": "leaves"}[footage]
+def _alert_window(
+    rows: list[lg.LogRow], clock: str, amount: str, unit: str
+) -> tuple[datetime, timedelta]:
     seconds = int(amount) if amount.isdigit() else _SECONDS.get(amount)
     if not seconds or seconds >= 86400 or (seconds == 1) != (unit == "second"):
         raise lg.LogError(f"unsupported alert window {amount} {unit}")
-    rows = _rows(item, "camera")
     days = {row.time.date() for row in rows}
     if len(days) != 1:
         raise lg.LogError("the alert needs camera rows from one day")
@@ -170,7 +170,70 @@ def camera_clip(item: ParsedItem) -> list[bool]:
     window = timedelta(seconds=seconds)
     if (alert - window).date() != (alert + window).date():
         raise lg.LogError("the alert window crosses midnight without a printed date")
+    return alert, window
 
+
+def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
+    """Corroborate the observed pair, then compare gross entries with badge approvals."""
+    zone, amount, unit, clock = report.groups()
+    block = _log(item)
+    if not re.fullmatch(
+        rf"{_ORG} camera counts and badge approvals per door opening\. "
+        r"All clocks are synchronized with the motion detector\.",
+        block.caption,
+    ):
+        raise lg.LogError("expected synchronized badge and camera counts per opening")
+    rows = _syslog(block, "camera")
+    alert, window = _alert_window(rows, clock, amount, unit)
+    cameras = set()
+    findings = set()
+    for row in rows:
+        clip = re.fullmatch(
+            rf"({_NAME}), ({_NAME}), in=({_NUMBER}) out={_NUMBER} approvals=({_NUMBER})",
+            row.fields["message"].lower(),
+        )
+        if not clip or clip[1] in cameras:
+            raise lg.LogError(f"row {row.number}: expected a distinct camera and three counts")
+        camera, location, entries, approvals = clip.groups()
+        cameras.add(camera)
+        if location == zone and abs(row.time - alert) <= window and int(entries) == 2:
+            # An exit changes occupancy but cannot authorize someone else's entry.
+            findings.add((camera, int(approvals) < int(entries)))
+
+    flags = []
+    seen = set()
+    for label, text in _claims(item):
+        claim = re.fullmatch(
+            rf"the ({_NAME}) clip shows (an unauthorized entry|enough approvals for both entrants)",
+            text,
+        )
+        if not claim or claim[1] not in cameras:
+            raise lg.LogError(f"option {label}: expected an access finding for a printed clip")
+        finding = (claim[1], claim[2] == "an unauthorized entry")
+        if finding in seen:
+            raise lg.LogError(f"option {label} repeats a camera finding")
+        seen.add(finding)
+        flags.append(finding in findings)
+    if cameras != {camera for camera, _ in seen}:
+        raise lg.LogError("missing options for camera clips")
+    return flags
+
+
+@hook("logs.camera-clip")
+def camera_clip(item: ParsedItem) -> list[bool]:
+    """Match a confirmed movement and, when counts are printed, assess authorization."""
+    stem = _stem(item)
+    if report := _CAMERA_REPORT.fullmatch(stem):
+        return _entry_findings(item, report)
+    rule = _CAMERA_RULE.fullmatch(stem)
+    if not rule:
+        raise lg.LogError("expected one direction, zone, motion alert and before-or-after window")
+    movement, zone, clock, footage, amount, unit = rule.groups()
+    if movement.split()[0] != footage:
+        raise lg.LogError("the confirmed direction and requested footage disagree")
+    direction = {"entry": "enters", "exit": "leaves"}[footage]
+    rows = _rows(item, "camera")
+    alert, window = _alert_window(rows, clock, amount, unit)
     events = {}
     for row in rows:
         match = re.fullmatch(
@@ -199,7 +262,6 @@ def _claims(item: ParsedItem) -> Iterator[tuple[str, str]]:
         yield option.label, " ".join(option.text.lower().split()).removesuffix(".")
 
 
-_ORG = r"[A-Z][A-Za-z0-9-]*(?: [A-Z][A-Za-z0-9-]*)*"
 _BADGE_CAPTION = re.compile(
     rf"({_ORG}) badge log\. The readers share a clock and require a physical card\."
 )

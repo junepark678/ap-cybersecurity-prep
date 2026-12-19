@@ -15,44 +15,45 @@ stimulus:
   ref: exam-5-s05
 stem:
 - type: paragraph
-  text: A technician ruled out one installation of the local detector for lack of resources.
-    Which finding best explains that decision?
+  text: A technician ruled out the proposed detector on one device and recommended testing
+    signature matching instead of anomaly analysis there. Which finding best explains both decisions?
 options:
   A:
   - type: paragraph
-    text: Device 2 lacks memory but has enough processing capacity.
+    text: Device 4 falls short on processing capacity alone. Anomaly analysis typically needs fewer resources.
   B:
   - type: paragraph
-    text: Device 4 lacks processing capacity but has enough memory.
+    text: Device 2 falls short on memory alone. Signature matching typically needs fewer resources.
   C:
   - type: paragraph
-    text: Device 2 lacks both memory and processing capacity.
+    text: Device 2 falls short on memory alone. Anomaly analysis typically needs fewer resources.
   D:
   - type: paragraph
-    text: Device 4 lacks memory but has enough processing capacity.
-key: A
+    text: Device 4 falls short on processing capacity alone. Signature matching typically needs fewer resources.
+key: B
 option_order: free
 judgment: true
 runner_up:
   option: C
-  why: A single shortfall prevents installation, but the processor has more capacity than the detector
-    needs.
+  why: This identifies the memory shortage, but anomaly analysis usually needs more
+    resources than signature matching.
 option_evidence:
-  A: Device 2 has 8 MB against a 12 MB minimum and 12% against a 5% minimum.
-  B: Device 4 has exactly the required 5% processing capacity.
-  C: Device 2 has more than the required processing capacity.
-  D: Device 4 has exactly the required 12 MB of free memory.
+  A: Device 4 meets the 5% minimum, and anomaly analysis is usually the more demanding method.
+  B: Device 2 has 8 MB against a 12 MB minimum and 12% against a 5% minimum. Signature matching is usually lighter.
+  C: Device 2 is short of memory, but anomaly analysis typically needs more resources.
+  D: Signature matching usually needs fewer resources, but device 4 meets both minimums.
 misconception_tags:
-- excludes-processor-minimum
-- two-shortfalls
-- excludes-memory-minimum
+- treats-minimum-as-shortfall-and-prefers-heavier-method
+- anomaly-analysis-as-lighter-method
+- treats-processor-minimum-as-shortfall
 explanation:
 - type: paragraph
-  text: The detector needs both resources. Device 2 has 12% spare processing capacity, above the
-    5% minimum, but just 8 MB of the required 12 MB. Memory alone rules out this installation.
-    Device 4 meets both minimums exactly, so it passes both checks.
+  text: Device 2 has 12% spare processing capacity but just 8 MB of the required 12 MB.
+    Signature matching usually uses less memory and processing power than anomaly analysis,
+    making it the better method to try first. The bakery still needs to check that it fits
+    in 8 MB. Device 4 meets both minimums exactly with 12 MB and 5% spare processing capacity.
 difficulty: medium
-est_seconds: 60
+est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:

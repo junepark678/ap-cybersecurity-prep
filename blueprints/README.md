@@ -420,8 +420,8 @@ All allocations below are R6 assumptions. Counts include set members.
 
 | Option order | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
-| free | 54 | 57 | 58 | 57 | 58 |
-| natural-numeric | 2 | 1 | 1 | 1 | 1 |
+| free | 54 | 57 | 58 | 57 | 54 |
+| natural-numeric | 2 | 1 | 1 | 1 | 5 |
 | alpha | 4 | 2 | 1 | 2 | 1 |
 
 | Cluster (batch total) | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
@@ -457,19 +457,19 @@ All allocations below are R6 assumptions. Counts include set members.
 | Key positions differing | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
 | exam-1 | — | 46 | 47 | 44 | 46 |
-| exam-2 | 46 | — | 44 | 46 | 47 |
-| exam-3 | 47 | 44 | — | 46 | 50 |
-| exam-4 | 44 | 46 | 46 | — | 50 |
-| exam-5 | 46 | 47 | 50 | 50 | — |
+| exam-2 | 46 | — | 44 | 46 | 46 |
+| exam-3 | 47 | 44 | — | 46 | 45 |
+| exam-4 | 44 | 46 | 46 | — | 51 |
+| exam-5 | 46 | 46 | 45 | 51 | — |
 
 | Planned keys by question | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
 | 1–10 | CDBCDDABAB | ACAACCBCDA | DAACBDDCDA | CABDCCCDCB | DBCBBCDBBC |
-| 11–20 | DAACBCDBBD | DABACBDDAD | DDABABCCCB | BABBCABDCC | ADDACADBDC |
-| 21–30 | BCADCDADAA | CCBBCBBAAD | CAADADCBAC | BBADADBABD | DDCBACDCAA |
+| 11–20 | DAACBCDBBD | DABACBDDAD | DDABABCCCB | BABBCABDCC | AADDCADBDC |
+| 21–30 | BCADCDADAA | CCBBCBBAAD | CAADADCBAC | BBADADBABD | DDABACDCAA |
 | 31–40 | CABDCBBACC | CADCBCABDC | CBDCBBCADD | CBDAADBDBC | ACBDDCAADA |
-| 41–50 | AADABADDCB | DABDBBDADD | BDCCACBCDB | BDAACDCACA | CBDABCDBCA |
-| 51–60 | CDBBDCACBC | DCACCABBBD | BDAABDBAAB | DDDBACDACA | ABBAABCBCD |
+| 41–50 | AADABADDCB | DABDBBDADD | BDCCACBCDB | BDAACDCACA | CBCCBCDBCA |
+| 51–60 | CDBBDCACBC | DCACCABBBD | BDAABDBAAB | DDDBACDACA | BBAADBCBAD |
 
 | Set · positions and skills | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
@@ -489,7 +489,7 @@ All allocations below are R6 assumptions. Counts include set members.
 | D | log + table | mixed | table | table | table |
 | E | log + table | mixed + table | log + table | log + table | table |
 
-The planned grids differ in 44–50 positions. Of the 474 same-LO slot pairs, 275 differ in two fingerprint fields and 199 differ in all three. The plans use 300 distinct MCQ concept labels.
+The planned grids differ in 44–51 positions. Of the 474 same-LO slot pairs, 275 differ in two fingerprint fields and 199 differ in all three. The plans use 300 distinct MCQ concept labels.
 
 ## Section I fingerprints by LO and exam
 
@@ -563,7 +563,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 5.2.A (2) | **20** choose / scenario-fact / remedy<br>lifecycle-protection-pair | **48** explain / policy-clause / forward<br>handling-label-purpose | — | **20** classify / scenario-fact / forward<br>sensitive-record-class | — |
 | 5.2.B (2) | — | **13** explain / scenario-fact / forward<br>key-management-policy | **16** classify / scenario-fact / inverse<br>web-protection-scope | — | — |
 | 5.2.C (2) | **29** evaluate / scenario-fact / remedy<br>restricted-role-bundle | — | **41** apply-rule / table-row / forward<br>confidentiality-level-decision | **43** infer / scenario-fact / forward<br>discretionary-owner-authority | **60** document / config-setting / forward<br>rule-based-operation-condition |
-| 5.2.D (2) | **07** infer / permission-bits / forward<br>effective-group-access | **59** apply-rule / permission-bits / remedy<br>symbolic-execute-removal | **19** predict / permission-bits / consequence<br>proposed-mode-outcome | **02** locate / permission-bits / inverse<br>extended-permission-indicator | **45** compare / command-output / inverse<br>authorized-writer-class |
+| 5.2.D (2) | **07** infer / permission-bits / forward<br>effective-group-access | **59** apply-rule / permission-bits / remedy<br>symbolic-execute-removal | **19** predict / permission-bits / consequence<br>proposed-mode-outcome | **02** locate / permission-bits / inverse<br>extended-permission-indicator | **45** compare / command-output / forward<br>authorized-writer-class |
 | 5.3.A (2) | **27** classify / scenario-fact / forward<br>ciphertext-state | **20** compare / scenario-fact / consequence<br>shared-key-search-effort | — | **28** choose / scenario-fact / remedy<br>shared-secret-handling | **23** explain / scenario-fact / inverse<br>chunk-processing-characteristic |
 | 5.3.B (2) | **06** apply-rule / command-output / remedy<br>select-file-decryption-operation | **04** compare / crypto-parameter / forward<br>invariant-block-size | **59** explain / scenario-fact / forward<br>stored-file-aes | **59** trace / command-output / forward<br>password-consistency-across-file-operations | **42** locate / command-output / inverse<br>symmetric-tool-recognition |
 | 5.4.A (2) | **36** explain / scenario-fact / forward<br>public-encryption-role | **43** choose / scenario-fact / remedy<br>private-key-custody | — | — | **07** infer / scenario-fact / inverse<br>recipient-key-requirement |

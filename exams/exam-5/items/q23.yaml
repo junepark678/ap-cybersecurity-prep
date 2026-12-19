@@ -13,38 +13,48 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "A design team uses a block cipher to encrypt drawings. Someone copies an encrypted drawing without obtaining the key. Which explanation describes both how the cipher processes the drawing and what protection it provides?"
+    text: >-
+      A design team tests a tool for encrypting drawings. The team concludes that
+      the tool uses a block cipher and keeps a drawing private even if someone
+      copies the file without the key. Which test result explains both parts of
+      the team's conclusion?
 options:
   A:
     - type: paragraph
-      text: "It encrypts bits as they arrive, hiding the contents from the person with the copy."
+      text: "The tool encrypts fixed-size groups of bits. A tester without the key cannot read the copied drawing."
   B:
     - type: paragraph
-      text: "It encrypts bits as they arrive, showing the team whether the copy has changed."
+      text: "The tool encrypts fixed-size groups of bits. It alerts the tester when someone changes the copied drawing."
   C:
     - type: paragraph
-      text: "It encrypts fixed-size groups of bits, hiding the contents from the person with the copy."
+      text: "The tool encrypts each bit as it arrives. A tester without the key cannot read the copied drawing."
   D:
     - type: paragraph
-      text: "It encrypts fixed-size groups of bits, showing the team whether the copy has changed."
-key: C
+      text: "The tool encrypts each bit as it arrives. It alerts the tester when someone changes the copied drawing."
+key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The confidentiality benefit fits, but processing bits as they arrive describes a stream cipher."
-  B: "This describes stream processing and mistakes encryption for change detection."
-  C: "A block cipher transforms fixed-size groups into ciphertext that conceals the drawing without the key."
-  D: "The processing unit fits, but encryption alone does not report changes to the copy."
+  A: "Fixed-size groups identify a block cipher. The unreadable copy supports the privacy claim."
+  B: "The groups fit a block cipher, but a change alert says nothing about who can read the drawing."
+  C: "The copy stays private, but processing each bit as it arrives points to a stream cipher."
+  D: "The tool processes a stream of bits, and the alert shows change detection without establishing privacy."
 misconception_tags:
+  - encryption-as-change-detection
   - stream-as-block
   - stream-and-change-detection
-  - encryption-as-change-detection
 explanation:
   - type: paragraph
-    text: "A block cipher transforms a fixed-size group of input bits into an output block. Processing individual bits as they arrive describes a stream cipher. Encryption keeps the drawing private because the person lacks the key needed to recover it. Encryption by itself does not tell the team whether someone changed the copy."
+    text: >-
+      A block cipher transforms each fixed-size group of bits into an output block.
+      Encrypting bits as they arrive would indicate a stream cipher. Either type
+      could keep the tester from reading the drawing without the key, so the
+      unreadable copy explains the privacy claim but cannot identify the cipher
+      by itself. A change alert tells the team that someone edited the file.
+      It does not show whether the tester could read it.
 difficulty: medium
-est_seconds: 55
+est_seconds: 60
 calibration_anchor: none
 novelty: original
 fingerprint:
