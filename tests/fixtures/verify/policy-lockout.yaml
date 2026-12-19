@@ -1,0 +1,25 @@
+id: synthetic-policy-q01
+number: 1
+stimulus:
+  blocks:
+    - type: table
+      caption: Harbor Museum lockout profiles
+      columns: [Lockout duration, Failed sign-ins, Account class]
+      rows:
+        - ["15 minutes", "5", Guide]
+        - ["5 minutes", "9", Clerk]
+        - ["5 minutes", "3", Guide]
+        - ["15 minutes", "7", Clerk]
+stem:
+  - type: paragraph
+    text: >-
+      A technician is configuring a kiosk in the main hall. Its clerk accounts require a
+      15-minute lockout. What value should the technician enter for the account lockout
+      threshold in the change record?
+options:
+  A: [{type: paragraph, text: "9"}]
+  B: [{type: paragraph, text: "5"}]
+  C: [{type: paragraph, text: "7"}]
+  D: [{type: paragraph, text: "3"}]
+key: C
+verification: {kind: computed, hook: policy.lockout-threshold}

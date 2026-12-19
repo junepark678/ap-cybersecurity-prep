@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-1-q21
+exam: exam-1
+number: 21
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.D
+ek: [4.1.D.1, 4.1.D.3]
+skill_category: 1
+skill: 1.D
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: table
+      caption: "Settlefin Tours sign at the coastal guide desk"
+      columns: ["Setting", "Current value"]
+      rows:
+        - ["Remote editing", "Enabled during weekly updates"]
+        - ["Identity check", "Short shared password"]
+        - ["Editable content", "Public meeting times"]
+        - ["Effect of false times", "Tours delayed until staff correct the sign"]
+        - ["Other systems", "No access"]
+    - type: paragraph
+      text: "An AI assistant wrote, “Low risk. The sign displays public information.” Staff judge unauthorized changes possible but unlikely during the short editing window."
+stem:
+  - type: paragraph
+    text: "Which entry best corrects the assessment for the risk register?"
+options:
+  A:
+    - type: paragraph
+      text: "Low risk. Infrequent access makes delays from false times negligible."
+  B:
+    - type: paragraph
+      text: "Moderate risk. A weak check could allow occasional disruptive edits."
+  C:
+    - type: paragraph
+      text: "High risk. A remote editor could reach confidential booking details."
+  D:
+    - type: paragraph
+      text: "Moderate risk. Frequent intrusions could interrupt booking operations."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "Limited exposure reduces likelihood. It does not reduce the stated impact of an incorrect time to a negligible one."
+option_evidence:
+  A: "The weekly window limits opportunity, but false times still delay tours."
+  B: "A short shared password leaves a plausible route to disruptive changes during updates."
+  C: "The editor can change public times and has no path to booking details."
+  D: "Staff rate misuse unlikely, and the sign cannot control bookings."
+misconception_tags:
+  - likelihood-erases-impact
+  - assumes-sensitive-access
+  - overstates-frequency-and-reach
+explanation:
+  - type: paragraph
+    text: "A short shared password leaves a weakness during the weekly update. Misuse is unlikely, but changing the times could still delay tours. That supports moderate risk. The AI overlooks disruption, and a short window does not shrink the delay. Neither confidential records nor booking operations are within the editor’s reach."
+difficulty: medium
+est_seconds: 78
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: remote-device-risk
+  evidence_kind: table-row
+  direction: forward
+scenario: guide-desk-sign-control
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-3-q54
+exam: exam-3
+number: 54
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.A
+ek: [4.2.A.3]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "A sign-in system stores password digests in a fixed-width field. Users choose passwords of different lengths. How does one hash function support both that storage design and later checks of an unchanged input?"
+options:
+  A:
+    - type: paragraph
+      text: "Its output has a set length and repeats for the same input."
+  B:
+    - type: paragraph
+      text: "Its output grows with the password and repeats for the same input."
+  C:
+    - type: paragraph
+      text: "Its output has a set length and changes on each calculation."
+  D:
+    - type: paragraph
+      text: "Its output grows with the password and changes on each calculation."
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: "One algorithm produces a fixed size and identical input reproduces the result."
+  B: "Variable size would undermine the stated storage design."
+  C: "A changing result would prevent a repeat comparison."
+  D: "Neither growing length nor changing output supports both requirements."
+misconception_tags:
+  - input-sets-digest-length
+  - assumes-random-digest
+  - confuses-size-and-repeatability
+explanation:
+  - type: paragraph
+    text: "A given hash function produces the same number of bits for short and long passwords, so one field size works. Repeating the calculation on identical input gives the same result for comparison. A growing output would defeat the first goal and a changing result would defeat the second."
+difficulty: medium
+est_seconds: 56
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: repeatable-digest-length
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: mixing-room-digest-field
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

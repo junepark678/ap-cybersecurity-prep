@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-3-q14
+exam: exam-3
+number: 14
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.D
+ek: [4.2.D.1, 4.2.D.2]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Glassmoth Editions local password settings"
+      columns: ["Setting", "Current value"]
+      rows:
+        - ["Minimum length", "10 characters"]
+        - ["Required character types", "Uppercase and lowercase letters"]
+        - ["Optional character types", "Digits and symbols"]
+    - type: paragraph
+      text: "The new policy raises the minimum by two characters and requires at least one character from each letter case and at least one digit. Writers may still omit symbols."
+stem:
+  - type: paragraph
+    text: "Which configuration best implements the new policy without rejecting passwords it permits?"
+options:
+  A:
+    - type: paragraph
+      text: "Set a minimum of 12 with both letter cases and a symbol."
+  B:
+    - type: paragraph
+      text: "Set a minimum of 12 with both letter cases and a digit."
+  C:
+    - type: paragraph
+      text: "Set a minimum of 10 with both letter cases and a digit."
+  D:
+    - type: paragraph
+      text: "Set a minimum of 12 with both letter cases, a digit and a symbol."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: "It reaches the new minimum and requires the three specified types, but adds a compulsory symbol."
+option_evidence:
+  A: "This substitutes a required symbol for a required digit."
+  B: "The minimum rises from 10 to 12 and each required type is present."
+  C: "The old length floor remains unchanged."
+  D: "A symbol is optional under the new policy."
+misconception_tags:
+  - swaps-required-type
+  - retains-old-minimum
+  - overrestricts-symbols
+explanation:
+  - type: paragraph
+    text: "Raising the minimum by two gives 12 characters. Each case and a digit are required. Keeping 10 misses the length change. Requiring a symbol in place of a digit drops one requirement, and adding a compulsory symbol excludes passwords the policy permits."
+difficulty: medium
+est_seconds: 69
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: length-and-complexity-policy
+  evidence_kind: config-setting
+  direction: remedy
+scenario: editorial-password-policy
+artifacts: [table]
+verification:
+  kind: computed
+  hook: policy.password-configuration
+bank: exam

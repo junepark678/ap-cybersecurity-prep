@@ -37,15 +37,20 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `firewall.packet-allowed` | a rule table; options are packets `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]` (protocol TCP, UDP or ICMP; port 0-65535) | the packet the table lets through |
 | `firewall.packet-denied` | as above | the packet that is blocked (implicit final deny included) |
 | `firewall.matching-rule` | one packet and a rule table. Use `Rule 4`, `4`, `Implicit deny` or `No rule: implicit deny`. An implicit allow is a readable distractor. | first matching rule, or implicit deny when no rule matches |
+| `firewall.uncovered-service` | one terminal listing of listeners, inbound rules and the default | the externally bound service whose port no rule covers and whose traffic the default admits |
+| `firewall.revoke-ftp` | three outbound Allow actions and the FTP and web ports | the edit that removes FTP to the web server and preserves every other connection |
+| `firewall.local-acl` | a host inventory with paths, a local ACL and two clients with different requirements | the device and added rule that stop one client while preserving access for the other |
 | `permissions.chmod-result` | one start mode and `chmod <mode> <file>`; options are a nine-letter string, a listing, or octal | the mode after the command |
 | `hashes.algorithm-of-digest` | one hex digest; options name algorithms | an algorithm whose digest has that many hex characters |
 | `hashes.length-matches` | the stem names one algorithm; options are hex strings | the string of exactly that digest length |
 | `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
 | `hashes.displayed-equal` / `hashes.displayed-differ` | rows `file - digest`; options name two files | the pair whose displayed digests are equal / differ |
+| `hashes.simulation-table` | four simulated sign-ins, three distinct two-digit salt columns and two-digit results, as in [the synthetic example](../../tests/test_verify_simulation.py) | the sign-in whose displayed value under the saved salt equals the printed verifier |
 | `addresses.in-network` / `addresses.outside-network` | the stem gives a prefix or range as its first inline code run; options hold one IPv4 address each | the address inside / outside |
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
+| `logs.time-origin` | four accepted sign-ins, normal hours and two usual addresses | the event outside normal hours that also came from an unexpected address |
 | `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
@@ -56,6 +61,9 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
+| `policy.lockout-threshold` | a lockout profiles table, an account class and a duration | the failed sign-in count for that class and duration |
+| `policy.password-configuration` | current settings and a change to the minimum and required character types | the exact new minimum and required types, with no extra requirements |
+| `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
 | `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
 | `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
 | `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
@@ -71,6 +79,34 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 - **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+### Host policies and sign-in history
+
+Use the linked synthetic examples as wording templates. Keep the stem and each option to one paragraph. Use lowercase host names with optional digits and hyphens, IPv4 addresses and whole service ports from 1 through 65535. Each choice must be distinct. The hooks read only the supplied text. The terminal commands are fictional.
+
+#### `firewall.uncovered-service`
+
+Follow the [listener example](../../tests/fixtures/verify/uncovered-service.yaml). Print four distinct ports with their service names and scopes, then the inbound TCP rules and one default action. Give each service one option with its exact name and port. You can add the word “service” after the name.
+
+Only `any network interface` permits access from elsewhere. Both Allow and Deny rules cover their printed ports, even with a restricted source. A range includes its endpoints and `ALL` covers every port. Uncovered listeners still need `Default inbound action: Allow`. With a Deny default, no option qualifies.
+
+#### `firewall.revoke-ftp`
+
+Follow the [outbound policy example](../../tests/fixtures/verify/revoke-ftp.yaml). State distinct TCP ports and deny unlisted traffic. Print one source with FTP to two destinations and web to exactly one of them. Each numbered row must allow one outbound connection. You can reorder rows and columns.
+
+Use `Deny outbound TCP port 2121 to 192.0.2.20.` with your own values. You can replace `port 2121` with `on both ports` or the address with `both destinations`. The hook removes all matching connections and compares the remaining set with the required one. Denying both ports on the web server also removes web access.
+
+#### `firewall.local-acl`
+
+Follow the [local ACL example](../../tests/fixtures/verify/local-acl.yaml). Give one segment and show that each client's path to the file server stays on the switch and bypasses the boundary. Use the server name in the path heading, ACL caption and question. Name the organization in full or use its first word in the stem. State which client must lose access, which must retain it and the service port.
+
+Give the server's default and numbered inbound rules. The recipe treats HTTPS, TELNET and SMB as TCP services on the printed ports. Both clients must have access initially. Start each option with `Boundary firewall: ` or `HOST local ACL: ` and supply one rule such as `Deny 192.0.2.8 192.0.2.60 Inbound 1445 SMB`. Use Allow or Deny, a listed source address, IPv4 network prefix or ANY, a listed destination, Inbound, a port and SMB or TCP. Each proposal must be disjoint from the printed rules. The hook checks both clients after each change. Only the receiving server handles these connections as inbound.
+
+#### `logs.time-origin`
+
+Follow the [sign-in example](../../tests/fixtures/verify/time-origin.yaml). Use the same account in the question, caption and four uniquely numbered accepted-password events. Keep the events on one host and one date. Give an increasing, inclusive normal window in `HH:MM` and two distinct expected addresses. For example, an end of `16:30` includes `16:30:00` and excludes `16:30:01`.
+
+Give each event one option. “First” and “last” use the earliest and latest timestamps for the named address, regardless of row order. “Morning” means 06:00 to just before noon and “afternoon” means noon to just before 18:00. Each description must identify one event unambiguously. An unexpected address during normal hours and a usual address after hours each satisfy only half of the warning.
 
 ### Alert cutoff replays
 
@@ -324,6 +360,51 @@ assert ky.asymmetric_key("signature", "sign", "Alice", "Bob") == ky.KeyRef("priv
 assert ky.symmetric_key("decrypt") == ky.KeyRef("shared")
 assert ky.keyspace(10) == 1024
 ```
+
+### policy
+
+These recipes read printed settings and observations only. Use one paragraph for the stem and one per option. Write positive integers in digits without leading zeros. Use singular units for 1. Tables can use any row and column order. Omit the caption or use the wording in the linked examples with your own title-cased organization name.
+
+#### Lockout threshold
+
+For `policy.lockout-threshold`, print one [lockout profiles table](../../tests/fixtures/verify/policy-lockout.yaml). Use one word or a hyphenated name for each account class. Each class and duration pair must occur only once. Print a single number for each option.
+
+> A technician is configuring a kiosk in the main hall. Its clerk accounts require a 15-minute lockout. What value should the technician enter for the account lockout threshold in the change record?
+
+Use a one-word device and a location of one to three words, or omit the location. You can also start directly with “The clerk accounts require…” and omit “in the change record”.
+
+```python
+from apcy.verify.helpers import policy
+
+assert policy.lockout_threshold(
+    "The clerk accounts require a 15-minute lockout. "
+    "What value should the technician enter for the account lockout threshold?",
+    ["Account class", "Lockout duration", "Failed sign-ins"],
+    [
+        ["Clerk", "5 minutes", "9"],
+        ["Guide", "15 minutes", "5"],
+        ["Clerk", "15 minutes", "7"],
+    ],
+) == 7
+```
+
+#### Password configuration
+
+For `policy.password-configuration`, follow the [configuration example](../../tests/fixtures/verify/policy-configuration.yaml). Use one table with `Setting` and `Current value` columns. Give `Minimum length` in characters. The current `Required character types` are `Uppercase and lowercase letters` and the `Optional character types` are `Digits and symbols`. Either order works within each pair. Follow the table with one paragraph.
+
+> The new policy raises the minimum by three characters and requires at least one character from each letter case and at least one symbol. Staff may still omit digits.
+
+Give the increase in digits or spell out one through twelve. Use “Staff” or a one-word plural ending in “s” for the group. You can require a digit and leave symbols optional instead. Ask “Which configuration best implements the new policy without rejecting passwords it permits?”
+
+Start each option with `Set a minimum of 14 with`, substituting your number. List distinct requirements in any order using `both letter cases`, `an uppercase letter`, `a lowercase letter`, `a digit` or `a symbol`. Join the final two entries with “and” and use commas between earlier entries. In this example the old minimum of 11 rises to 14. An option requiring both cases, a digit and a symbol would reject passwords that the policy allows.
+
+#### Minimum length
+
+For `policy.minimum-length`, put the [length observations](../../tests/fixtures/verify/policy-length.yaml) in the stem alone. The opening sentence with the organization name is optional.
+
+> Spring Arts tests a new local password policy. The length check rejects 7 characters as too short and accepts 10 and 8. Which change record describes the setting?
+
+Give two distinct passing lengths in either order. Both must exceed the rejected length, and the shorter must be exactly one character above it. Print each option as `The minimum password length is 8 characters.` or use `maximum` for a distractor. Acceptance of 10 alone provides no upper bound. A gap between the rejection and the first acceptance leaves the minimum unresolved.
 
 ### outages
 

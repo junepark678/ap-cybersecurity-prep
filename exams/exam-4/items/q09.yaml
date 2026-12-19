@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-4-q09
+exam: exam-4
+number: 9
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.D
+ek: [4.1.D.1, 4.1.D.2]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: paragraph
+      text: "Lowbell Ferry is rating the risk of losing access to manifests before the next departure. Boarding requires the current manifest. The device also holds old public timetables that boarding staff no longer use."
+    - type: log
+      caption: "Storage and boarding events"
+      rows:
+        - n: 1
+          text: "Aug 16 09:00:00 ferry-07 monitor: Unauthorized encryption of timetables detected"
+        - n: 2
+          text: "Aug 16 09:01:00 ferry-07 monitor: Payment demanded for decryption"
+        - n: 3
+          text: "Aug 16 09:02:00 ferry-07 boarding: Current manifest opened successfully"
+        - n: 4
+          text: "Aug 16 09:04:00 ferry-07 monitor: Same process now encrypting current manifests"
+        - n: 5
+          text: "Aug 16 09:05:00 ferry-07 boarding: Current manifest unreadable"
+    - type: paragraph
+      text: "The process is still running. Staff have no other way to read the manifest before departure."
+stem:
+  - type: paragraph
+    text: "Which entry best records the likelihood and impact of a boarding delay?"
+options:
+  A:
+    - type: paragraph
+      text: "Moderate risk. A delay is unlikely because the manifest opened during the incident."
+  B:
+    - type: paragraph
+      text: "High risk. A delay is likely because public timetables are needed to authorize boarding."
+  C:
+    - type: paragraph
+      text: "High risk. A delay is likely because encryption has cut off required boarding data."
+  D:
+    - type: paragraph
+      text: "Low risk. A delay is unlikely because the demand concerns old public information."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "The rating and likelihood fit, but the case establishes a dependency on the current manifest, not the timetable."
+option_evidence:
+  A: "The 09:05 failure supersedes the 09:02 success."
+  B: "A timetable is not identified as the required boarding record."
+  C: "The process reached current manifests and the required one can no longer be read."
+  D: "The incident spread beyond the old timetables by 09:04."
+misconception_tags:
+  - uses-stale-success
+  - misidentifies-critical-data
+  - ignores-expanded-impact
+explanation:
+  - type: paragraph
+    text: "The payment demand accompanies encryption that spread from old timetables to current manifests. The successful read came before the 09:05 failure. Without another way to read the required manifest, boarding is likely to be delayed. Disruption to that essential operation supports high risk. The public timetables do not authorize boarding."
+difficulty: hard
+est_seconds: 96
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: storage-extortion-severity
+  evidence_kind: log-line
+  direction: consequence
+scenario: ferry-storage-extortion
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

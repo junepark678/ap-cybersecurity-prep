@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Cairnpath Survey devices that store field notes</title>
+  <desc id="desc">K has a 15 cm touch screen and a battery. L has a 35 cm screen, hinged keyboard and battery. M has a monitor, separate keyboard and wall power. N is a small panel built into a powered instrument.</desc>
+  <rect width="600" height="420" fill="#fff"/>
+  <path d="M300 8V412M8 210H592" fill="none" stroke="#86959e" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="20" font-weight="bold" fill="#142833">
+    <text x="18" y="32">K</text>
+    <text x="318" y="32">L</text>
+    <text x="18" y="242">M</text>
+    <text x="318" y="242">N</text>
+  </g>
+  <g fill="#e2ebef" stroke="#193c4e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="115" y="14" width="70" height="122" rx="10"/>
+    <rect x="121" y="28" width="58" height="92" rx="3" fill="#fff"/>
+    <path d="M144 21H156M145 128H155M132 48H168M132 60H162M132 72H168M132 84H153" fill="none"/>
+    <rect x="379" y="23" width="142" height="88" rx="6"/>
+    <rect x="386" y="30" width="128" height="74" rx="1" fill="#fff"/>
+    <path d="M379 111H521L541 131H359ZM383 119H517M431 126H469"/>
+    <rect x="67" y="233" width="166" height="86" rx="5"/>
+    <rect x="74" y="240" width="152" height="72" fill="#fff"/>
+    <path d="M140 319V331H160V319M123 331H177M89 342H211L219 355H81ZM102 348H198"/>
+    <path d="M378 342L367 277H533L522 342Z"/>
+    <path d="M397 277V242H503V277M397 250H380V270H397M503 235H518V277H503Z"/>
+    <rect x="392" y="291" width="77" height="36" rx="2" fill="#fff"/>
+    <path d="M403 303H458M403 315H435M427 342V353H473V342M409 353H491"/>
+    <circle cx="497" cy="309" r="13" fill="#fff"/>
+    <path d="M497 309L503 302"/>
+  </g>
+  <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#142833">
+    <text x="150" y="162">15 cm touch screen</text>
+    <text x="150" y="186">Battery power</text>
+    <text x="450" y="162">35 cm screen, hinged keyboard</text>
+    <text x="450" y="186">Battery power</text>
+    <text x="150" y="379">Monitor, separate keyboard</text>
+    <text x="150" y="402">Wall power</text>
+    <text x="450" y="379">Small panel built into</text>
+    <text x="450" y="402">a powered instrument</text>
+  </g>
+</svg>
