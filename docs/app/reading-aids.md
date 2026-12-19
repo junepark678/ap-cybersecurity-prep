@@ -24,11 +24,15 @@ App-level zoom would shrink the space a second time inside a zoomed webview
 (DEC-02's reason). It would also put zoom arithmetic into the line reader and
 annotation anchoring (ADR 0002 §3, alternatives).
 
-The page handles no zoom key. The key dispatcher binds nothing on Plus,
-Equals, Minus or 0 with any modifier, so these keys always reach the host.
-A unit test covers this, and a browser test checks that no zoom key arrives
-with its default prevented. Zoom is never written to the attempt, and the
-app never resets it (DEC-03). No app code listens for policy violations.
+The shell leaves zoom to the host (UI-KEY-12). In a response box, Ctrl
+(Cmd on Mac) with Equals, Minus or 0 still zooms or resets. When the editor
+handles Ctrl+Shift+Plus or Ctrl+Shift+Minus (Cmd on Mac) for superscript or
+subscript (UI-KEY-15), it stops that keydown from bubbling to Tauri's window
+listener, which ignores `defaultPrevented`. If a host intercepts the chord
+first, use Ctrl+comma then P or S (DEC-64).
+
+Zoom is never written to the attempt, and the app never resets it (DEC-03).
+No app code listens for policy violations.
 On Linux the first zoom key produced two `connect-src` reports for Tauri's
 `set_webview_zoom` IPC URL, one per policy. Zoom took effect, and the
 remaining steps and resets produced no further reports in that run.
