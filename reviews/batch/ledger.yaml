@@ -164,3 +164,58 @@ rounds:
     item: exam-3 and exam-5
     summary: Exam 3 q40 and exam 5 q46 both pick one row from paired NIDS and NIPS alerts on one source, using the fact that only the NIPS blocks.
   report: reviews/batch/opus-r1.md
+- stage: astra
+  reviewer_model: gpt-6.3-astra
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 0fff4b8743dbdc7143d7d2eb91105ed88090106ec9b3117ff35ae03ed196dfbd
+  - exam: exam-2
+    exam_hash: 14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477
+  - exam: exam-3
+    exam_hash: 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff
+  - exam: exam-4
+    exam_hash: 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0
+  - exam: exam-5
+    exam_hash: 9657ea8c30d561015d7cdad43add799d7e132e1f6ecd8506c19732aa82ef3309
+  scores:
+    diversity: 98
+    overall: 98
+  findings:
+  - id: batch-astra-r1-01
+    status: fixed
+    item: exam-1 and exam-2
+    summary: Exam 1 requires ordering a specific denial while exam 2 limits the source range.
+  - id: batch-astra-r1-02
+    status: fixed
+    item: 3.5.E
+    summary: Exam 1 Q24 rejects partial loss with no zero-link zone. Exam 2 A diagnoses total loss and asks for a field test.
+  - id: batch-astra-r1-03
+    status: fixed
+    item: exam-2 and exam-3
+    summary: Exam 2 Q54 distinguishes protocols and ordered ranges. Exam 3 Q15 reconstructs an interior source among disjoint ranges.
+  - id: batch-astra-r1-04
+    status: fixed
+    item: exam-1 and exam-3
+    summary: Exam 1 Q34 fixes TCP and varies port and direction. Exam 3 E(iii) protects same-port UDP status.
+  - id: batch-astra-r1-05
+    status: fixed
+    item: 4.4.D
+    summary: Exam 1 Q59 retains distributed sources while exam 3 B(ii) requires a per-source alert excluding retries.
+  - id: batch-astra-r1-06
+    status: fixed
+    item: 4.4.D
+    summary: Exam 5 Q32 evaluates attribution of a recorded success. Exam 4 B(ii) explains absent events.
+  - id: batch-astra-r1-07
+    status: fixed
+    item: 4.1.B
+    summary: Exam 3 Q53 uses a date trigger and concealed control. Exam 1 E(i) requires a ransom demand.
+  - id: batch-astra-r1-08
+    status: fixed
+    item: 5.6.B
+    summary: Exam 4 Q12 holds service impact constant. Exam 1 E(iii) weighs job damage and monitoring cost.
+  - id: batch-astra-r3-01
+    status: open
+    item: exam-2 and exam-5
+    summary: Exam 2 D(ii) and exam 5 Q03 repeat which peers remain exposed after one network splits into two isolated groups.
+  report: reviews/batch/astra-r3.md
