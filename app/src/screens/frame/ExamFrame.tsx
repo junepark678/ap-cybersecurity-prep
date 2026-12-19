@@ -29,6 +29,35 @@ function revealFocus(event: FocusEvent) {
 }
 
 /**
+ * Attach once when the notice opens (including on restore), before the line reader measures the panes.
+ * Reserve the live region's height including both gaps. Only follow focus that was already in view, since
+ * the student may have scrolled away from the response to read another part.
+ */
+function reserveNotice(body: HTMLDivElement | null) {
+  const live = body?.querySelector<HTMLElement>('.Timer__live');
+  if (!body || !live) return undefined;
+  const focused = body.ownerDocument.activeElement;
+  const pane = focused?.closest<HTMLElement>('.SplitPanes__scroll, .ExamFrame__content');
+  const selection = body.ownerDocument.getSelection();
+  const range = focused?.matches('[contenteditable="true"]') && selection?.rangeCount && focused.contains(selection.focusNode)
+    ? selection.getRangeAt(0).cloneRange() : null;
+  const view = pane?.getBoundingClientRect();
+  const target = (range ?? focused)?.getBoundingClientRect();
+  body.style.setProperty('--timer-notice-space', `${live.offsetHeight}px`);
+  if (focused && pane && body.contains(pane) && view && target && target.top < view.bottom && target.bottom > view.top) {
+    if (range && target.height) {
+      // For a selection longer than the pane, keep its moving end visible without changing the actual selection.
+      if (target.height > pane.clientHeight && selection?.focusNode) {
+        range.setStart(selection.focusNode, selection.focusOffset);
+        range.collapse(true);
+      }
+      revealIn(pane, range.getBoundingClientRect(), { x: false, y: true });
+    } else if (ringShown(focused)) revealWithRing(focused, body);
+  }
+  return () => { body.style.removeProperty('--timer-notice-space'); };
+}
+
+/**
  * When the window changes size (the host zooms in, DEC-02, or the window shrinks below the floor), the control that
  * has keyboard focus is brought back into view with its ring, as if it had just taken focus. A ref callback, the same
  * function on every render, so the frame stays free of hooks and state; its cleanup ends the observer with the frame.
@@ -138,7 +167,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
-    <div class="ExamFrame__body">
+    <div class="ExamFrame__body" ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
     <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader} {...region('header')}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
