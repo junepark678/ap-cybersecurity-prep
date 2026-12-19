@@ -29,3 +29,9 @@ records the evidence. The [ledger](ledger.yaml) tracks resolution separately.
 | --- | --- | --- |
 | opus-r1-01 | 51 | When the estimate depends on a condition, check that the current condition identifies which observations to count. |
 | opus-r1-02 | 48 | Check whether an adjective in the prompt rules out distractors without reading the exhibit. |
+
+## [Astra round 4](astra-r4.md)
+
+| Finding | Pilot question | Check on each subsequent form |
+| --- | --- | --- |
+| astra-r4-01 | 48 | Cover the exhibit and try to solve from the choices alone. Require the assigned interpretation of evidence, including the limits of what a status display can establish. |
