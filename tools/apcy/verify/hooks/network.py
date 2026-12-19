@@ -68,6 +68,7 @@ def _hourly_labels(item: ParsedItem) -> list[bool]:
     _, rows = _question(
         item,
         r"The security team cannot read millions of network log entries by hand each hour\. "
+        r"The reported labels cover all the entries\. "
         r"How does the AI monitor help the team spot possible attacks in this hour’s traffic\?",
         rf"{_ORG}· AI network monitor and case log for one hour",
     )

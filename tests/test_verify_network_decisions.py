@@ -61,6 +61,16 @@ def test_approved_addresses_determine_which_real_gain_matters():
     assert check(item, "A") is None
 
 
+@pytest.mark.parametrize("replacement", ["", "The reported labels cover a sample. "])
+def test_model_counts_require_full_coverage(replacement):
+    item = record(56)
+    stem = item["stem"][0]
+    premise = "The reported labels cover all the entries. "
+    assert premise in stem["text"]
+    stem["text"] = stem["text"].replace(premise, replacement)
+    assert "could not evaluate" in check(item, item["key"])
+
+
 def test_model_classification_changes_independently_of_the_case_queue():
     item = record(56)
     rows = item["stimulus"]["blocks"][0]["rows"]

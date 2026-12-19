@@ -21,6 +21,7 @@ stem:
   - type: paragraph
     text: >-
       The security team cannot read millions of network log entries by hand each hour.
+      The reported labels cover all the entries.
       How does the AI monitor help the team spot possible attacks in this hour’s traffic?
 options:
   A:
@@ -41,15 +42,15 @@ judgment: false
 runner_up: null
 option_evidence:
   A: "The model narrows 3,500,000 records to 22 suspicious patterns for staff to investigate."
-  B: "The 22 malicious labels count patterns that can span multiple records."
+  B: "The 8,939 labels cover 3,500,000 entries, so the model cannot have assigned a separate label to each entry."
   C: "The 12 in row 2 counts opened cases. The model flags 22 patterns in row 1."
   D: "Row 2 counts cases, and the model classifies patterns across entries."
 misconception_tags: ["record-as-pattern","cases-as-model-labels","cases-as-records"]
 explanation:
   - type: paragraph
     text: >-
-      A small team could not read 3,500,000 entries in an hour. The AI looks for
-      patterns across those entries and labels 8,917 patterns normal and 22 malicious.
+      The AI covers 3,500,000 entries with just 8,939 labels. It classifies patterns
+      across entries, marking 8,917 patterns normal and 22 malicious.
       Staff can focus on the 22 suspicious patterns. One pattern can span many log
       entries. Row 2 counts the 12 cases opened for follow-up.
 difficulty: medium
