@@ -28,24 +28,41 @@ The page handles no zoom key. The key dispatcher binds nothing on Plus,
 Equals, Minus or 0 with any modifier, so these keys always reach the host.
 A unit test covers this, and a browser test checks that no zoom key arrives
 with its default prevented. Zoom is never written to the attempt, and the
-app never resets it (DEC-03). No app code listens for policy violations, so
-the one `connect-src` report that Tauri logs for its first zoom key press is
-not treated as an error.
+app never resets it (DEC-03). No app code listens for policy violations.
+On Linux the first zoom key produced two `connect-src` reports for Tauri's
+`set_webview_zoom` IPC URL, one per policy. Zoom took effect, and the
+remaining steps and resets produced no further reports in that run.
 
 ### Steps and range per platform
 
 | Host | Steps and range | Status |
 |---|---|---|
-| Linux shell (WebKitGTK) | 20% steps from 20% to 1000%, from the zoom script's source as ADR 0002 §3 cites it | Not measured here. This base has no desktop shell (B0.7, #132), so B0.7's smoke must measure it |
-| macOS shell (WKWebView) | Same source and figures as Linux | Not measured here. The B0.8 (#133) checklist measures it |
+| Linux shell (WebKitGTK) | 20 percentage point steps from 20% to 1000% | Measured all 50 levels and Ctrl+0 from both limits in a Linux development build |
+| macOS shell (WKWebView) | 20 percentage point steps from 20% to 1000% per the source cited in ADR 0002 §3 | Not measured here. The B0.8 (#133) checklist measures it |
 | Windows shell (WebView2) | WebView2's own steps | Not measured. B0.8 (#133) measures it and also checks that the keys survive `browserAcceleratorKeys: false` |
 | Browser build | The browser's own steps | Not measurable from a page. Playwright cannot press browser zoom |
 
-All the layout work above is measured. The gap is only the per-platform step
-tables, which need the shell builds. They are left to the issues named, not
-filled from outside sources.
+### Linux native focus check
 
-### What is measured
+The Linux check combined the desktop shell from `42e39f9` with this app in a
+temporary development build. It ran on Debian 12 x86_64 with WebKitGTK
+2.50.6 under Xvfb. In a 1280×768 window, five OS-level Ctrl+= presses
+reached 200%. The viewport measured 640×384 CSS px. Scrollbars left
+628×372 for the 960×540 frame and its 32 px notice.
+
+In Section I of `fx-full`, clicking Next left the button focused without
+`:focus-visible`. Before the fix, the frame received every resize but
+skipped that button. Its top left stayed at (841, 516) even two seconds
+after zoom. Tab focus already kept Next visible at 200%.
+
+With the fix, the same button kept focus through each step from 100% to
+200%. At 200% the clicked button occupied (552, 334) to (628, 372). After
+Tab focus the entire 3 px ring fit inside the scrollbars. The centre of
+the button passed a hit test in both cases, and Enter advanced from
+question 6 to 7. Other controls still require scrolling below the floor.
+This check covers the Linux development window only.
+
+### Browser layout checks
 
 As ADR 0001 §13 requires, zoom is tested by shrinking the effective CSS
 viewport. A window at zoom *z* shows `round(W / z) × round(H / z)` CSS px at
@@ -70,13 +87,13 @@ the content band.
 
 Below the 960×540 floor (1280×768 at 150% and 200%), the frame keeps
 960×540 and the window scrolls to it. This follows DEC-02 and ADR 0001 §13.
-The one-line notice suggests a larger window or less zoom, and every control
-can be scrolled wholly into view. Nothing is clipped at 640×384. The frame
+The one-line notice suggests a larger window or less zoom, and each header
+and footer control can be scrolled wholly into view at 640×384. The frame
 does not shrink to fit that size, because that would break the floor that
 DEC-02 rules.
 
-Below the floor, focus brings a control wholly into the window. The engines
-stop scrolling once any part of a focused element shows, which left
+Below the floor, focus brings a control wholly into the window if it fits.
+The engines stop scrolling once any part of a focused element shows, which left
 Annotate half outside an 853 px window, and a pane outside a 640 px window
 once the frame had scrolled sideways. The frame therefore scrolls itself
 on `focusin`, only as far as needed (DEC-10). For keyboard focus
@@ -86,11 +103,13 @@ just the control's border box. A pointer focus moves only the frame, so a
 pane never shifts under a click. Scroll shifts are rounded to whole pixels,
 because WebKit drops the fraction and would leave part of a 2.67 px ring at
 150% outside. When the window shrinks or zooms, a `ResizeObserver` on the
-frame brings the control that has keyboard focus, and its ring, back into
-view. Before this change, shrinking 1280×768 to 640×384 left a focused Next
-277 px outside the window. A band moved by Up or Down is kept in the window
-the same way. `app/e2e/reader-focus.spec.ts` walks every Tab and arrow stop
-at 640×384 and checks each ring against every box that clips it.
+frame applies the same rules to the active control without changing focus.
+If the frame scrolls, it checks the bounds once more because WebKitGTK
+can move a fraction of a CSS pixel less than requested at intermediate
+zoom levels. The line reader also keeps a band moved by Up or Down in
+the window. `app/e2e/reader-focus.spec.ts` checks both kinds of focus on
+Next during resize, walks every Tab and arrow stop at 640×384 and checks
+each ring against every box that clips it.
 `app/e2e/reader-split.spec.ts` repeats the zoom sizes on a real item set:
 the mask covers the stimulus pane exactly and stays off the header, footer
 and divider. At every size, each Tab stop is in the window, and every stop
