@@ -290,8 +290,32 @@ test.describe('the focus ring in view (DEC-10, DEC-02)', () => {
         await frames(page);
         await expect.poll(async () => { const now = await ringed(page); return now !== null && now.box.right <= now.view.right + 0.5 && now.box.bottom <= now.view.bottom + 0.5; },
           { message: `Next and its ring in a ${viewport.width}×${viewport.height} window`, timeout: 2_000 }).toBe(true);
-        expectRingInView((await ringed(page))!, `${viewport.width}×${viewport.height}`);
+        await expect(v.next).toBeFocused();
+        const now = (await ringed(page))!;
+        expect(now.visible).toBe(true);
+        expect(now.ring).toBe(3);
+        expectRingInView(now, `${viewport.width}×${viewport.height}`);
       }
+    });
+  });
+
+  test('shrinking the window keeps pointer-focused Next in view without adding a ring', {
+    tag: ['@DEC-10', '@DEC-02'],
+  }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, 4, { width: 1280, height: 768 });
+    await v.next.click();
+    await expect(v.position).toHaveText(/^Question 5 of/);
+    // Some hosts leave a clicked button unfocused. Reproduce WebKitGTK's active button in pointer modality.
+    await v.next.focus();
+    await expect(v.next).toBeFocused();
+    expect((await ringed(page))!.visible).toBe(false);
+    await checkRequirement('DEC-02', async () => {
+      await page.setViewportSize({ width: 640, height: 384 });
+      await frames(page);
+      await expect(v.next).toBeFocused();
+      const now = (await ringed(page))!;
+      expect(now.ring).toBe(0);
+      expectRingInView(now, 'pointer-focused Next at 640×384');
     });
   });
 
