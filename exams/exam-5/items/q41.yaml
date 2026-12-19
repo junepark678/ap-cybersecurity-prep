@@ -13,35 +13,43 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Bricklace Workshops tests a new local password policy. The length check rejects 11 characters as too short and accepts 12 and 13. Which change record describes the setting?"
+    text: >-
+      Bricklace Workshops requires each classroom computer to reject new passwords shorter
+      than 15 characters. The front computer accepts a 16-character password. The rear
+      computer accepts a 14-character password. Which entry should the technician record
+      for minimum length compliance?
 options:
   A:
     - type: paragraph
-      text: "The maximum password length is 12 characters."
+      text: "Compliant at the front, compliant at the rear"
   B:
     - type: paragraph
-      text: "The minimum password length is 11 characters."
+      text: "Compliant at the front, noncompliant at the rear"
   C:
     - type: paragraph
-      text: "The minimum password length is 12 characters."
+      text: "Undetermined at the front, noncompliant at the rear"
   D:
     - type: paragraph
-      text: "The maximum password length is 13 characters."
+      text: "Undetermined at the front, undetermined at the rear"
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: "The length check accepted 13 characters."
-  B: "The check rejected 11 as too short."
-  C: "Twelve is the first accepted length after the rejection at 11."
-  D: "Acceptance of 13 gives no upper limit and does not explain the rejection of 11."
+  A: "The rear computer accepted a password below the required minimum."
+  B: "Accepting 16 characters does not show whether the front computer rejects shorter passwords."
+  C: "The front test leaves the lower limit open. The rear test demonstrates a violation at 14."
+  D: "One accepted password below 15 is enough to establish noncompliance on the rear computer."
 misconception_tags:
-  - ceiling-as-floor
-  - includes-rejected-length
-  - infers-untested-ceiling
+  - successful-entry-as-policy-compliance
+  - long-password-proves-enforcement
+  - violation-requires-exact-minimum
 explanation:
   - type: paragraph
-    text: "The shortest passing length is 12, so record a minimum of 12. A minimum of 11 would allow the rejected length. A maximum of 12 would reject 13, and the tests give no evidence that 13 is an upper limit."
+    text: >-
+      Accepting 16 characters tells you nothing about whether the front computer
+      would also accept 14. Its compliance is still uncertain. The rear computer
+      accepted 14 characters when the policy required rejection. That single case
+      establishes a violation even though the exact setting is unknown.
 difficulty: easy
 est_seconds: 41
 calibration_anchor: none
@@ -55,5 +63,5 @@ scenario: craft-classroom-length
 artifacts: []
 verification:
   kind: computed
-  hook: policy.minimum-length
+  hook: policy.length-compliance
 bank: exam

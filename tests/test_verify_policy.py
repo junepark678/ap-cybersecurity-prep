@@ -12,7 +12,7 @@ from apcy.verify.items import OPTION_LABELS
 from apcy.yamlio import load_yaml
 
 Record = dict[str, Any]
-RECIPES = ("lockout", "configuration", "length")
+RECIPES = ("lockout", "configuration", "length", "compliance")
 
 
 def sample(recipe: str) -> Record:
@@ -192,6 +192,31 @@ def test_minimum_tracks_the_adjacent_pair_in_either_order() -> None:
     assert "selects C" in finding(record)
 
 
+@pytest.mark.parametrize(
+    ("minimum", "front", "rear", "expected"),
+    [(14, 10, 13, "A"), (13, 10, 13, "B"), (10, 10, 13, "C"), (13, 14, 10, "D")],
+)
+def test_accepted_length_at_or_above_policy_leaves_compliance_open(
+    minimum: int, front: int, rear: int, expected: str
+) -> None:
+    record = sample("compliance")
+    stem = record["stem"][0]
+    stem["text"] = (
+        stem["text"]
+        .replace("13 characters", f"{minimum} characters")
+        .replace("10-character", f"{front}-character")
+        .replace("13-character", f"{rear}-character")
+    )
+    record["key"] = expected
+    assert runner.check_item(record, {}) == (runner.VERIFIED, "")
+
+
+def test_acceptance_at_the_boundary_does_not_prove_enforcement() -> None:
+    record = sample("compliance")
+    record["options"]["B"][0]["text"] = "Noncompliant at the front, compliant at the rear"
+    assert "no option satisfies" in finding(record)
+
+
 @pytest.mark.parametrize("accepted", ["9 and 10", "8 and 8", "7 and 8", "8 and 6", "08 and 9"])
 def test_length_evidence_must_establish_one_boundary(accepted: str) -> None:
     record = sample("length")
@@ -209,6 +234,10 @@ def test_length_evidence_must_establish_one_boundary(accepted: str) -> None:
         ("configuration", "best implements", "does not implement"),
         ("length", "too short", "too long"),
         ("length", "accepts", "sometimes accepts"),
+        ("compliance", "accepts", "rejects"),
+        ("compliance", "shorter than", "no longer than"),
+        ("compliance", "13 characters", "013 characters"),
+        ("compliance", "rear computer", "front computer"),
     ],
 )
 def test_changed_question_scope(recipe: str, old: str, new: str) -> None:
@@ -230,6 +259,8 @@ def test_changed_question_scope(recipe: str, old: str, new: str) -> None:
         ("length", "The minimum password length is 8 characters or fewer."),
         ("length", "The minimum password length is 8 bytes."),
         ("length", "The usual password length is 8 characters."),
+        ("compliance", "Noncompliant at the front, compliant at the front"),
+        ("compliance", "Noncompliant at the front, probably compliant at the rear"),
     ],
 )
 def test_malformed_distractors_name_the_option(recipe: str, text: str) -> None:
