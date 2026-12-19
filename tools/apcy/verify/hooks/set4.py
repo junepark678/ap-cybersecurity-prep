@@ -152,8 +152,8 @@ def notice_exposure(item: ParsedItem) -> list[bool]:
     question = _question(
         item,
         "log",
-        rf"Investigators found harmful code stored in notice ({_POS}), revision ({_POS})\. "
-        r"It can act with the permissions of the session in which it runs\. Which assessment "
+        rf"Suppose viewing notice ({_POS}), revision ({_POS}), lets an attacker act "
+        r"with the viewer's permissions\. Which assessment "
         r"best describes the potential impact on accounts in this log\?",
     )
     journal = _journal(item)

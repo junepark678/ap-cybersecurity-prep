@@ -13,7 +13,7 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "Release package and SHA-256 digest starts"
+      caption: "Digest prefixes by file revision"
       columns: ["File", "Required revision", "Approved R1", "Approved R2", "Current"]
       rows:
         - ["moisture.log", "R2", "34fc92ba", "ec105aa9", "ec105aa9"]

@@ -3,7 +3,7 @@ number: 1
 stimulus:
   blocks:
     - type: table
-      caption: Release package and SHA-256 digest starts
+      caption: Digest prefixes by file revision
       columns: [File, Required revision, Approved R1, Approved R2, Current]
       rows:
         - ["tile.svg", "R1", "003abc00", "041ca390", "003ABC00"]
