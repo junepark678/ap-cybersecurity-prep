@@ -4,11 +4,19 @@
 # MODE=ids emits the checked release selection for the host's locked compiler.
 set -eu
 : "${MODE:=build}"
+# Each output file is written to a fresh name and then renamed into place, so
+# whatever was left at the old name, even a FIFO, is never opened.
+tmp=
+trap 'rm -f "$tmp"' EXIT
+fresh() { tmp=$(mktemp "/out/.$1.XXXXXXXX") && chmod 644 "$tmp"; }
+place() { mv -fT "$tmp" "/out/$1"; tmp=; }
 node --version; pnpm --version
 cd /src/app
 pnpm install --offline --frozen-lockfile --store-dir /pnpm-store
 if [ "$MODE" = ids ]; then
-  node scripts/released.ts --ids > /out/released-ids
+  fresh released-ids
+  node scripts/released.ts --ids > "$tmp"
+  place released-ids
   exit 0
 fi
 pnpm build
@@ -24,8 +32,12 @@ pnpm gen
 node scripts/desktop-alpine/build-release.mjs
 node scripts/check-release-content.mjs
 node scripts/check-no-python.mjs
-node scripts/desktop-alpine/release-data.mjs /compiled /out/release-data.json
+fresh release-data.json
+node scripts/desktop-alpine/release-data.mjs /compiled "$tmp"
+place release-data.json
 cp -a dist /out/dist-release
 rm -rf dist node_modules src-tauri/icons
-( cd /out && find dist-dev dist-release icons -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum && sha256sum release-data.json ) > /out/SHA256SUMS
+fresh SHA256SUMS
+( cd /out && find dist-dev dist-release icons -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum && sha256sum release-data.json ) > "$tmp"
+place SHA256SUMS
 echo "web stage: $(wc -l < /out/SHA256SUMS) files hashed"
