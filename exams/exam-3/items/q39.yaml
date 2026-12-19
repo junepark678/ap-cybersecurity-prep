@@ -120,7 +120,7 @@ fingerprint:
   concept: local-acl-placement-for-internal-traffic
   evidence_kind: table-row
   direction: forward
-scenario: whiteplume-frame-nas-local-acl
+scenario: whiteplume-audio-nas-local-acl
 artifacts:
 - table
 verification:
