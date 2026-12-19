@@ -59,7 +59,7 @@ est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:
-  task_shape: classify
+  task_shape: infer
   concept: partial-zone-loss-short-of-jamming-pattern
   evidence_kind: log-line
   direction: forward

@@ -22,7 +22,7 @@ The reading load is 5,941 words. Estimated answering time is 3,991 seconds.
 
 | Record | SHA-256 |
 | --- | --- |
-| Exam | `7826a23d7a7f6e64bd76d8989c21d66e4ba118708e8e75d4d44889a21d7dff34` |
+| Exam | `9a66f0844447e48e18435561204cb2c0d1587cdad3209d68f9f382f8c9a7fec4` |
 | Manifest | `2ecb5061eed7458fdf9e58bece2204136028d5c2815ce51bac626ecf3a8449c7` |
 | FRQ | `580af98a691357eae74379b9b1b2b7b2fe4fbc043522143be9a6b4d170306456` |
 

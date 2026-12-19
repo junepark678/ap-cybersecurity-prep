@@ -482,7 +482,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: justify, concept: limits-of-ai-all-clear-after-hash-exposure, evidence_kind: alert-detail, direction: forward}
+    fingerprint: {task_shape: justify, concept: logged-use-after-hash-exposure, evidence_kind: alert-detail, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 33  # application
