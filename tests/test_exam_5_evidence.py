@@ -84,9 +84,17 @@ def events(rows, parts):
     policy = rows["S1"]
     assert "two capital letters, one hyphen and exactly five digits" in policy[1][1]
     assert "update quantities on existing stock rows" in policy[2][1]
+    profiles = policy[3][1]
+    assert "A stock lead can also correct quantities." in profiles
+    assert (
+        "An auditor can look up parts and export the displayed part numbers and quantities."
+        in profiles
+    )
     assert "bayops is an auditor" in policy[4][1]
     assert "stockclerk is a counter clerk" in policy[4][1]
     assert "floorlead is a stock lead" in policy[4][1]
+    assert cited(parts["Eii"], "S1") == {4, 5}
+    assert cited(parts["Eii"], "S4") == {1}
     times = timestamps(rows["S2"], "Dec 14")
     marked, rejected, seen = {}, set(), {}
     for n, line in enumerate(rows["S2"], 1):
@@ -107,6 +115,7 @@ def events(rows, parts):
     assert rejected == {2, 3, 4, 5, 6, 9}
     assert set(marked) == cited(parts["Ai"], "S2") == cited(parts["Aiii"], "S2")
     assert set(marked) <= cited(parts["Aii"], "S2")
+    assert "database query" not in blocks_text(parts["Aii"]["prompt"]).casefold()
     assert rejected <= cited(parts["Aiv"], "S2")
     elapsed = [(times[n - 1] - times[2]).seconds for n in marked]
     assert elapsed == [0, 84, 287, 485]
@@ -130,7 +139,12 @@ def events(rows, parts):
     found = numbers[re.search(r"matches for (\w+) accounts", facts[4])[1]]
     rest = numbers[re.search(r"other (\w+) entries had no match", facts[4])[1]]
     assert taken == found + rest == 8 and found == 5
-    assert "December 11" in facts[1] and "December 9" in facts[5]
+    assert "December 11" in facts[1] and "opened the following morning" in facts[5]
+    suspended, expiry = map(int, re.findall(r"December (\d+)", facts[5]))
+    reopening = suspended + 1
+    assert suspended == 9 and reopening < expiry
+    notice = blocks_text(parts["Bii"]["model_response"])
+    assert f"December {reopening}" in notice and f"December {expiry}" in notice
     assert {1, 4, 5} <= cited(parts["Bi"], "S3")
     assert {1, 2, 5, 6} <= cited(parts["Bii"], "S3")
     assert {7, 8} == cited(parts["Biii"], "S3")
@@ -172,8 +186,11 @@ def files(record, rows, parts):
             assert spec in ("g+w", "g+rw")
             result = modes[target] | (0o060 if spec == "g+rw" else 0o020)
         results.append(result)
-    assert results == [0o660, 0o660, 0o660, 0o664, 0o620]
-    assert modes[target] ^ results[0] == 0o020 and results[0] & 7 == 0
+    # S1 fixes group and others rights independently of the initial group write bit.
+    required = (modes[target] & 0o700) | 0o060
+    assert results == [required, required, required, 0o664, 0o620]
+    assert results[3] & 7 == 4 and required & 7 == 0
+    assert modes[target] ^ required == 0o020
     print("S4 table, listing, roster OK. Model, earns, misses", [oct(m) for m in results])
 
 
@@ -265,6 +282,14 @@ def test_rejects_expanded_network_access():
     rows["S5"][-1][1] = "Allow"
     with pytest.raises(AssertionError):
         firewall(rows, parts)
+
+
+def test_rejects_expiration_before_reopening():
+    rows, parts = structure(load_yaml(RECORD))
+    incident = rows["S3"][5]
+    incident[1] = incident[1].replace("December 31", "December 9")
+    with pytest.raises(AssertionError):
+        events(rows, parts)
 
 
 def test_rejects_grant_to_other_users():

@@ -129,7 +129,8 @@ sources:
       - >-
         On December 9, staff suspended access to the affected accounts and took the old
         sign-in file out of service. They prepared a notice covering the incident.
-        The replacement system opened the following morning.
+        The replacement system opened the following morning. Its usual password age
+        policy would let these users keep their current passwords until December 31.
     - - Comparison test
       - >-
         In a separate test, staff used one made-up password for two test accounts.
@@ -286,8 +287,9 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Identify two different marks or words in the rejected S2 entries that could affect a database
-      query. Give the S2 row for each and use S1 to show where the valid part number ends.
+      Identify two different suspicious marks or words that follow complete part numbers
+      in rejected S2 entries. Give the row for each and use S1 to show where the valid
+      part number ends.
   points: 1
   skill: 3.D
   lo:
@@ -542,8 +544,9 @@ parts:
   - type: paragraph
     text: >-
       Describe the password reset requirement that belongs in the December 9 incident notice.
-      Specify which accounts must change passwords before access resumes and justify that scope
-      using the exposure and recovery findings in S3.
+      Use the exposure and recovery findings in S3 to justify which accounts it must cover.
+      State when the change must occur relative to restoring access and explain whether
+      the usual password age policy would meet that deadline.
   points: 1
   skill: 2.D
   lo:
@@ -559,12 +562,14 @@ parts:
     text: >-
       Require new passwords before restoring any of the eight accounts. The copy contained all
       eight current records (S3 rows 1 and 2), so the three without a match in S3 row 5 are at risk
-      too.
+      too. Waiting until December 31 would let users sign in with exposed passwords
+      when the system reopens on December 10 (S3 row 6).
   earn_rules:
   - id: b-ii-scope
     text: >-
       Requires new passwords for every account in the stolen file before ordinary access resumes
-      and explains that the exposure extends beyond the known recoveries.
+      and explains both why exposure extends beyond the known recoveries and why routine
+      expiration comes too late.
     points: 1
   no_earn_rules:
   - id: b-ii-subset
@@ -573,24 +578,27 @@ parts:
       requirement or leaves passwords usable after access resumes.
   - id: b-ii-no-reason
     text: >-
-      Gives a reset scope without tying it to exposure or relies on a routine expiration schedule.
+      Omits the exposure reason or fails to explain why the scheduled change would leave
+      exposed passwords usable after reopening.
   earn_examples:
   - >-
     Reset all eight before reactivation. Even the three unmatched hashes were copied and might be
-    matched later.
+    matched later. The regular deadline would allow old passwords for weeks after reopening.
   - >-
     Keep access suspended until every account in the stolen file has a new password. The intruder
-    got all the hashes, including ones the index could not match.
+    got all the hashes, including ones the index could not match. The December 31 change
+    falls after access is due to resume.
   no_earn_examples:
   - >-
     Change the five recovered passwords before those users return.
   - >-
-    Require new passwords for all eight before reopening because the calendar year is ending.
+    Require all eight to reset before reactivation because all their records were copied.
   notes: >-
     Use the December 9 facts independently of the attack label. Accept a clear reference to every
     account in the copy. A mandatory reset at next sign-in before ordinary access is equivalent.
     The December 11 accounts fall outside this incident. Saying all eight current hashes were
-    taken shows the scope even without giving the recovery count.
+    taken shows the scope even without giving the recovery count. Accept a comparison of
+    the deadlines without exact dates. A reset demand alone leaves that comparison out.
   fingerprint:
     task_shape: document
     concept: exposed-account-reset-policy
@@ -847,9 +855,9 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Write one Linux command for floorlead to run from /srv/stock that brings orders.csv from its
-      S4 permissions into compliance with S1 row 7. Preserve every other permission and leave the
-      other files untouched.
+      Write one Linux command for floorlead to run from /srv/stock that enforces S1 row 7
+      on orders.csv. Set the required final access for each class, keeping the owner’s
+      permissions shown in S4. Leave every other file untouched.
   points: 1
   skill: 2.D
   lo:
@@ -860,7 +868,7 @@ parts:
   model_response:
   - type: code
     variant: terminal
-    text: chmod g+w orders.csv
+    text: chmod 660 orders.csv
   earn_rules:
   - id: d-ii-command
     text: >-
@@ -875,15 +883,15 @@ parts:
     text: >-
       Targets another file, alters multiple files or fails to give stock both read and write.
   earn_examples:
-  - - code: chmod 660 orders.csv
+  - - code: chmod g+w orders.csv
   - - code: chmod g+rw /srv/stock/orders.csv
   no_earn_examples:
   - - code: chmod 664 orders.csv
   - - code: chmod 620 orders.csv
   notes: >-
-    Apply the command to the original S4 mode regardless of the diagnosis. Accept equivalent
-    numeric and symbolic forms and paths to the same file. No explanation is needed. In 620 the
-    group loses read access.
+    Judge the result on the original S4 file even if D(i) says the file already complies.
+    S1 gives the required group and others rights directly. Accept equivalent numeric and
+    symbolic forms and paths to the same file. In 620 the group loses read access.
   fingerprint:
     task_shape: apply-rule
     concept: add-group-write
@@ -895,7 +903,7 @@ parts:
     criterion: d-ii-command
     source: S4
     file: orders.csv
-    command: chmod g+w orders.csv
+    command: chmod 660 orders.csv
     expect: rw-rw----
 - part: D
   sub: iii
@@ -1018,9 +1026,10 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Explain how the application and the host decide two different requests by bayops. Use S1 to
-      explain whether bayops can correct a quantity in the application. Use S4 to identify which
-      permission class governs a direct edit of orders.csv and why that class applies.
+      Explain how transferring bayops to the same job as floorlead would affect access.
+      Use S1 to compare the ability to correct quantities in the application before and
+      after the transfer. Use the roster for orders.csv in S4 to explain whether the
+      transfer alone would change direct editing rights. Assume S4 stays as shown.
   points: 1
   skill: 2.C
   lo:
@@ -1032,40 +1041,44 @@ parts:
   model_response:
   - type: paragraph
     text: >-
-      The auditor profile lets bayops view and export stock data but gives no correction right. For
-      a direct edit the host checks the file's group bits because bayops belongs to stock and
-      floorlead owns orders.csv.
+      As an auditor, bayops cannot correct quantities. The stock lead profile would allow
+      corrections (S1 rows 4 and 5). Direct edits depend on the host account. The transfer
+      leaves bayops in stock with the same file permissions (S4 row 1), so it gains no
+      new editing rights on the worksheet.
   earn_rules:
   - id: e-ii-separate
     text: >-
-      Explains that the auditor profile excludes application corrections and that the host checks
-      group permissions for a direct file edit because bayops belongs to stock.
+      Explains why the move from auditor to stock lead enables application corrections
+      and why direct editing rights stay the same, using the unchanged stock membership
+      of bayops in S4.
     points: 1
   no_earn_rules:
   - id: e-ii-profile-decides
     text: >-
-      Lets one mechanism decide both requests or permits the auditor to correct a live quantity.
-  - id: e-ii-no-class
+      Lets the application assignment change file access or fails to explain the gain
+      in correction rights.
+  - id: e-ii-no-roster
     text: >-
-      Distinguishes the mechanisms without identifying the applicable file class and its basis in
-      S4.
+      Gives no comparison of direct editing rights or fails to connect them to the
+      unchanged membership in S4.
   earn_examples:
   - >-
-    Auditors like bayops cannot correct quantities in the application. The host uses the stock
-    group's file rights because bayops is a member and the owner is floorlead.
+    Moving from auditor to stock lead adds the right to correct quantities. The host
+    still lists bayops in stock, so the worksheet access stays the same.
   - >-
-    The auditor assignment denies corrections. For the worksheet, bayops is a stock member
-    editing someone else's file, so the middle permission triplet governs.
+    As a lead, bayops could make corrections that were barred to an auditor. The transfer
+    leaves the file settings and the account's place on the stock roster unchanged,
+    so it has no effect on direct edits.
   no_earn_examples:
   - >-
-    The auditor profile prevents bayops from correcting quantities or editing the worksheet.
+    As a stock lead, bayops gains permission to correct quantities and to edit the worksheet.
   - >-
-    The auditor cannot correct quantities. The operating system checks file permissions
+    Stock leads can correct quantities but auditors cannot. The host handles file access
     separately.
   notes: >-
-    Use the profile and roster independently of the model name, the original write gap or any
-    command. Accept stock membership as the class explanation when the owner distinction is
-    implicit. No current or future write verdict is required.
+    Compare the effect of the transfer alone. Credit unchanged editing rights supported
+    by the stock roster even after an incorrect file diagnosis. No file class, permission
+    bits, command, initial write verdict or access control model name is required.
   fingerprint:
     task_shape: compare
     concept: application-versus-file-authority
