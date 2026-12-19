@@ -13,20 +13,20 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Goldfinch Bay Bakery’s delivery list used to open after face recognition alone. The bakery now adds a location factor based on the phone’s GPS, with the delivery zone as the permitted area. The employee is recognized for two requests. The phone reports a position inside the permitted area for the first request and outside it for the second. What happens?"
+    text: "Goldfinch Bay Bakery adds a GPS location factor to face recognition for delivery list access. The delivery zone is the permitted area. An employee’s face matches on two requests. The phone reports a location inside the zone, then outside. What happens?"
 options:
   A:
     - type: paragraph
-      text: "Both requests pass because the identity stays the same."
+      text: "Both pass because the identity is unchanged."
   B:
     - type: paragraph
-      text: "Both requests fail because the phone changes location."
+      text: "Both fail because the phone changes location."
   C:
     - type: paragraph
-      text: "The first passes and the second fails the location check."
+      text: "The first passes. The second fails the location check."
   D:
     - type: paragraph
-      text: "The first fails and the second passes on repeat recognition."
+      text: "The first fails. Repeat recognition lets the second pass."
 key: C
 option_order: free
 judgment: false
@@ -43,7 +43,7 @@ explanation:
   - type: paragraph
     text: "A location factor uses a signal such as GPS to grant or deny access according to where the device is, and once added it is checked alongside recognition at every request. The first request passes both checks. The second is refused because the phone is outside the permitted area, even though the employee is recognized again. The later move cannot undo the first decision, and a repeated face match is evidence of identity that says nothing about location."
 difficulty: medium
-est_seconds: 58
+est_seconds: 52
 calibration_anchor: none
 novelty: original
 fingerprint:

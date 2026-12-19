@@ -24,33 +24,28 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      The parts display is the sole entry point at Northspool Fabrication. Compromising it
-      takes rare expertise in either layout. An intruder can then readily disrupt systems
-      along open paths. Losing the job board is a minor inconvenience. Losing tool control
-      stops production.
+      Northspool Fabrication’s parts display is the sole entry point. Compromising it takes
+      rare expertise in either layout. Intruders can then easily disrupt systems along open
+      paths. Losing the job board matters little. Losing tool control stops production.
   - type: paragraph
-    text: >-
-      Which comparison best describes how the proposal changes the likelihood of entry and the
-      potential harm?
+    text: "Which risk assessment best describes the proposed change?"
 options:
   A:
     - type: paragraph
       text: >-
-        Entry becomes more likely, but damage stays minor because the display holds public
-        data.
+        Entry is more likely. Harm stays minor because the display holds public data.
   B:
     - type: paragraph
       text: >-
-        Entry remains unlikely, but potential harm grows because production could stop.
+        Entry remains unlikely. Harm grows because manufacturing could shut down.
   C:
     - type: paragraph
       text: >-
-        Entry remains unlikely, and damage stays minor because losing the job board costs
-        little.
+        Entry remains unlikely. Harm stays minor because losing the board costs little.
   D:
     - type: paragraph
       text: >-
-        Entry becomes more likely, and damage grows because tool control is easier to reach.
+        Entry is more likely. Harm grows because tool control is easier to reach.
 key: B
 option_order: free
 judgment: true
@@ -79,7 +74,7 @@ explanation:
       production, even though the first system holds public information. Neither easy movement
       after entry nor the limited value of the job board changes the skill needed for entry.
 difficulty: hard
-est_seconds: 94
+est_seconds: 90
 calibration_anchor: none
 novelty: original
 fingerprint:

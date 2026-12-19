@@ -14,23 +14,22 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      A design team tests a tool for encrypting drawings. The team concludes that
-      the tool uses a block cipher and keeps a drawing private even if someone
-      copies the file without the key. Which test result explains both parts of
-      the team's conclusion?
+      Designers conclude their tool uses a block cipher and keeps copied drawings private.
+      A tester without the key copies an encrypted drawing. Which test results explain both
+      conclusions?
 options:
   A:
     - type: paragraph
-      text: "The tool encrypts fixed-size groups of bits. A tester without the key cannot read the copied drawing."
+      text: "Fixed-size groups of bits are encrypted. The tester cannot read the copy."
   B:
     - type: paragraph
-      text: "The tool encrypts fixed-size groups of bits. It alerts the tester when someone changes the copied drawing."
+      text: "Fixed-size groups of bits are encrypted. Editing the copy triggers alerts."
   C:
     - type: paragraph
-      text: "The tool encrypts each bit as it arrives. A tester without the key cannot read the copied drawing."
+      text: "Each bit is encrypted as it arrives. The tester cannot read the copy."
   D:
     - type: paragraph
-      text: "The tool encrypts each bit as it arrives. It alerts the tester when someone changes the copied drawing."
+      text: "Each bit is encrypted as it arrives. Editing the copy triggers alerts."
 key: A
 option_order: free
 judgment: false
@@ -54,7 +53,7 @@ explanation:
       by itself. A change alert tells the team that someone edited the file.
       It does not show whether the tester could read it.
 difficulty: medium
-est_seconds: 60
+est_seconds: 53
 calibration_anchor: none
 novelty: original
 fingerprint:
