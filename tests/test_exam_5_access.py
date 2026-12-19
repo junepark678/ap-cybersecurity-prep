@@ -50,31 +50,73 @@ def test_access_permutations_and_stale_keys(number, answer):
                 fails(item, f"selects {selected} (wrong key letter)")
 
 
-@pytest.mark.parametrize("stamp", ["19:07:05", "19:07:10", "19:07:15"])
-def test_camera_finding_depends_on_entry_approvals_at_both_ends_of_the_window(stamp):
+@pytest.mark.parametrize("stamp", ["19:07:04", "19:07:10", "19:07:16"])
+def test_attack_needs_two_entries_on_one_approval_even_at_the_window_edges(stamp):
     item = record(8)
     ceiling = exhibit(item)["rows"][2]
     edit(ceiling, "19:07:14", stamp)
     edit(ceiling, "out=1", "out=2")
     assert runner.check_item(item, {}) == (runner.VERIFIED, "")
     edit(ceiling, "approvals=1", "approvals=2")
-    fails(item, "selects C")
+    fails(item, "no option satisfies")
+    edit(ceiling, "approvals=2", "approvals=1")
     edit(ceiling, "in=2", "in=1")
     fails(item, "no option satisfies")
 
 
-def test_camera_report_binds_zone_and_clock_to_the_same_opening():
+def test_camera_report_binds_zone_window_and_approvals_to_one_opening():
     item = record(8)
     stem = item["stem"][0]
     edit(stem, "east zone", "west zone")
     fails(item, "selects A")
     edit(stem, "west zone", "east zone")
-    edit(stem, "five seconds", "six seconds")
+    shelf, _, ceiling = exhibit(item)["rows"]
+    edit(shelf, "approvals=2", "approvals=1")
     fails(item, "not unique: options B, D")
+    edit(ceiling, "approvals=1", "approvals=2")
+    fails(item, "selects D")
     edit(stem, "six seconds", "3 seconds")
     fails(item, "no option satisfies")
-    edit(stem, "19:07:10", "19:07:04")
-    fails(item, "selects D")
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [("Two seconds before", "Four seconds after"), ("19:07:10", "19:07:16")],
+)
+def test_moving_the_deception_to_the_ceiling_clip_changes_the_attack(old, new):
+    item = record(8)
+    edit(item["stem"][0], old, new)
+    fails(item, "selects C")
+    item["key"] = "C"
+    assert runner.check_item(item, {}) == (runner.VERIFIED, "")
+
+
+@pytest.mark.parametrize(
+    "index,old,new", [(0, "19:07:04", "19:07:08"), (1, "19:07:08", "19:07:09")]
+)
+def test_assisted_opening_must_be_identifiable_even_outside_the_reported_zone(index, old, new):
+    item = record(8)
+    edit(exhibit(item)["rows"][index], old, new)
+    fails(item, "exactly one opening")
+
+
+def test_legacy_camera_report_still_classifies_approvals_without_an_attack_account():
+    item = record(8)
+    item["stem"][0]["text"] = (
+        "A guard confirmed that two people entered the east zone together no more than five "
+        "seconds before or after the 19:07:10 motion alert. Each entrant needs a separate "
+        "badge approval. People can leave freely. Which clip corroborates the report, and "
+        "what does it show about access?"
+    )
+    for label, camera in zip(OPTION_LABELS, ("wall", "ceiling", "ceiling", "shelf"), strict=True):
+        claim = "an unauthorized entry" if label in "AB" else "enough approvals for both entrants"
+        item["options"][label][0]["text"] = f"The {camera} clip shows {claim}."
+    assert runner.check_item(item, {}) == (runner.VERIFIED, "")
+    edit(item["stem"][0], "five seconds", "six seconds")
+    fails(item, "not unique: options B, D")
+    edit(item["stem"][0], "six seconds", "five seconds")
+    edit(exhibit(item)["rows"][2], "approvals=1", "approvals=2")
+    fails(item, "selects C")
 
 
 def test_firewall_must_cover_a_previously_unfiltered_backup():
@@ -104,13 +146,40 @@ def test_firewall_order_needs_the_right_origin_outage_link_and_side_of_the_merge
     fails(item, "selects C")
 
 
-def test_guard_assignment_needs_continuous_cover_at_the_correct_window():
+@pytest.mark.parametrize("patrol", ["B", "D"])
+def test_guard_assignment_needs_continuous_cover_at_the_correct_window(patrol):
     item = record(16)
-    # Visiting the right window on patrol cannot cover an unannounced opening.
+    assignment = item["options"][patrol][0]
+    assert "parcel" in assignment["text"] and assignment["text"].startswith("Patrol")
     edit(item["options"]["A"][0], "parcel", "sorting")
     fails(item, "no option satisfies")
-    edit(item["options"]["C"][0], "lobby", "parcel")
-    fails(item, "selects C")
+    assignment["text"] = "Stand guard at the parcel window."
+    fails(item, f"selects {patrol}")
+
+
+def test_guard_timing_must_establish_that_a_walk_can_miss_the_entire_check():
+    item = record(16)
+    stem = item["stem"][0]
+    edit(stem, "10 seconds", "6 seconds")
+    assert runner.check_item(item, {}) == (runner.VERIFIED, "")
+    edit(stem, "5 seconds", "6 seconds")
+    fails(item, "minimum walk")
+    edit(stem, "at least 6 seconds", "at least 4 seconds")
+    fails(item, "minimum walk")
+
+
+def test_legacy_guard_assignment_without_numeric_times_still_requires_a_fixed_post():
+    item = record(16)
+    item["stem"][0]["text"] = (
+        "At Rivermint Dispatch, each badge scan opens the outer door for one person. "
+        "When it shuts, a guard has seconds to spot any extra entrants and stop the inner "
+        "door from unlocking. People arrive from either approach without warning. Which "
+        "assignment lets one guard check each opening in time?"
+    )
+    edit(item["options"]["D"][0], "lobby and parcel", "lane and lobby")
+    assert runner.check_item(item, {}) == (runner.VERIFIED, "")
+    edit(item["options"]["A"][0], "parcel", "sorting")
+    fails(item, "no option satisfies")
 
 
 def test_guard_view_changes_with_the_positions_of_both_doors():
@@ -127,25 +196,31 @@ def test_guard_view_changes_with_the_positions_of_both_doors():
 @pytest.mark.parametrize(
     "number,field,old,new",
     [
-        (8, "stem", "separate", "shared"),
+        (8, "stem", "admits one person", "admits two people"),
+        (8, "stem", "unnoticed", "with permission"),
+        (8, "stem", "tricked", "failed to trick"),
+        (8, "stem", "Two seconds", "One seconds"),
         (8, "caption", "synchronized", "unrelated"),
         (8, "row", "out=0", "out=-1"),
         (8, "row", "approvals=2", "approvals=2 or 3"),
         (8, "row", "shelf", "ceiling"),
         (8, "A", "wall", "unknown"),
         (8, "A", "wall", "ceiling"),
-        (8, "C", "enough", "too few"),
+        (8, "C", "piggybacking", "card cloning"),
+        (8, "C", "supports", "contradicts"),
+        (8, "D", "supports the report and indicates", "shows"),
         (12, "stem", "single link outage", "double outage"),
         (12, "stem", "solid line", "dashed line"),
         (12, "alt", "before F2", "before F1"),
         (12, "D", "cable route", "radio route"),
         (12, "D", "after", "before"),
         (16, "stem", "without warning", "on a schedule"),
+        (16, "stem", "at least", "at most"),
         (16, "caption", "opaque", "transparent"),
         (16, "alt", "locked outer door", "open arch"),
         (16, "B", "sorting", "parcel"),
         (16, "B", "sorting", "unknown"),
-        (16, "B", "parcel and sorting", "lobby and lane"),
+        (16, "B", "parcel and sorting", "parcel and lobby"),
     ],
 )
 def test_unrecognized_premises_and_malformed_distractors_fail_closed(number, field, old, new):

@@ -151,15 +151,28 @@ _CAMERA_REPORT = re.compile(
     r"approval\. people can leave freely\. "
     r"which clip corroborates the report, and what does it show about access\?"
 )
+_BREACH_REPORT = re.compile(
+    rf"during a drill, a guard reported a breach in the ({_NAME}) zone{_LOCATION} "
+    r"within ([a-z]+|[1-9][0-9]*) (seconds?) of the ([0-9]{2}:[0-9]{2}:[0-9]{2}) motion "
+    r"alert\. each badge approval admits one person\. ([a-z]+|[1-9][0-9]*) (seconds?) "
+    r"(before|after) the alert, a fake courier tricked a worker into holding the door\. "
+    r"at each other opening, a second person followed the badge holder in unnoticed\. "
+    r"which finding supports the report and identifies the attack\?"
+)
 _SECONDS = dict(zip("one two three four five six seven eight nine ten".split(), range(1, 11)))
+
+
+def _interval(amount: str, unit: str) -> timedelta:
+    seconds = int(amount) if amount.isdigit() else _SECONDS.get(amount)
+    if not seconds or seconds >= 86400 or (seconds == 1) != (unit == "second"):
+        raise lg.LogError(f"unsupported alert window {amount} {unit}")
+    return timedelta(seconds=seconds)
 
 
 def _alert_window(
     rows: list[lg.LogRow], clock: str, amount: str, unit: str
 ) -> tuple[datetime, timedelta]:
-    seconds = int(amount) if amount.isdigit() else _SECONDS.get(amount)
-    if not seconds or seconds >= 86400 or (seconds == 1) != (unit == "second"):
-        raise lg.LogError(f"unsupported alert window {amount} {unit}")
+    window = _interval(amount, unit)
     days = {row.time.date() for row in rows}
     if len(days) != 1:
         raise lg.LogError("the alert needs camera rows from one day")
@@ -167,15 +180,14 @@ def _alert_window(
         alert = datetime.combine(days.pop(), time.fromisoformat(clock))
     except ValueError:
         raise lg.LogError(f"invalid motion alert time {clock!r}") from None
-    window = timedelta(seconds=seconds)
     if (alert - window).date() != (alert + window).date():
         raise lg.LogError("the alert window crosses midnight without a printed date")
     return alert, window
 
 
 def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
-    """Corroborate the observed pair, then compare gross entries with badge approvals."""
-    zone, amount, unit, clock = report.groups()
+    """Match the reported opening and, given an account of assistance, classify the breach."""
+    zone, amount, unit, clock, *assistance = report.groups()
     block = _log(item)
     if not re.fullmatch(
         rf"{_ORG} camera counts and badge approvals per door opening\. "
@@ -185,6 +197,19 @@ def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
         raise lg.LogError("expected synchronized badge and camera counts per opening")
     rows = _syslog(block, "camera")
     alert, window = _alert_window(rows, clock, amount, unit)
+    assisted_at = None
+    if assistance:
+        offset, scale, direction = assistance
+        delta = _interval(offset, scale)
+        assisted_at = alert - delta if direction == "before" else alert + delta
+        if sum(row.time == assisted_at for row in rows) != 1:
+            raise lg.LogError("the worker's account must identify exactly one opening")
+        pattern = rf"the ({_NAME}) clip supports the report and indicates (tailgating|piggybacking)"
+    else:
+        pattern = (
+            rf"the ({_NAME}) clip shows (an unauthorized entry|enough approvals for both entrants)"
+        )
+
     cameras = set()
     findings = set()
     for row in rows:
@@ -196,20 +221,27 @@ def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
             raise lg.LogError(f"row {row.number}: expected a distinct camera and three counts")
         camera, location, entries, approvals = clip.groups()
         cameras.add(camera)
-        if location == zone and abs(row.time - alert) <= window and int(entries) == 2:
-            # An exit changes occupancy but cannot authorize someone else's entry.
-            findings.add((camera, int(approvals) < int(entries)))
+        if location != zone or abs(row.time - alert) > window or int(entries) != 2:
+            continue
+        # An exit changes occupancy but cannot authorize someone else's entry.
+        if assisted_at is None:
+            description = (
+                "an unauthorized entry"
+                if int(approvals) < int(entries)
+                else "enough approvals for both entrants"
+            )
+            findings.add((camera, description))
+        elif int(approvals) == 1:
+            # The counts establish a breach. Awareness comes from the worker's account.
+            findings.add((camera, "piggybacking" if row.time == assisted_at else "tailgating"))
 
     flags = []
     seen = set()
     for label, text in _claims(item):
-        claim = re.fullmatch(
-            rf"the ({_NAME}) clip shows (an unauthorized entry|enough approvals for both entrants)",
-            text,
-        )
+        claim = re.fullmatch(pattern, text)
         if not claim or claim[1] not in cameras:
             raise lg.LogError(f"option {label}: expected an access finding for a printed clip")
-        finding = (claim[1], claim[2] == "an unauthorized entry")
+        finding = claim.groups()
         if finding in seen:
             raise lg.LogError(f"option {label} repeats a camera finding")
         seen.add(finding)
@@ -223,7 +255,7 @@ def _entry_findings(item: ParsedItem, report: re.Match[str]) -> list[bool]:
 def camera_clip(item: ParsedItem) -> list[bool]:
     """Match a confirmed movement and, when counts are printed, assess authorization."""
     stem = _stem(item)
-    if report := _CAMERA_REPORT.fullmatch(stem):
+    if report := _CAMERA_REPORT.fullmatch(stem) or _BREACH_REPORT.fullmatch(stem):
         return _entry_findings(item, report)
     rule = _CAMERA_RULE.fullmatch(stem)
     if not rule:

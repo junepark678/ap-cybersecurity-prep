@@ -126,7 +126,16 @@ def _guard_assignments(item: ParsedItem, alt: str) -> list[bool]:
 def vestibule_post(item: ParsedItem) -> list[bool]:
     """Require a view between closed doors and continuous coverage for unannounced entries."""
     stem = _stem(item)
-    if re.fullmatch(
+    timed = re.fullmatch(
+        rf"At {_NAME}, each badge scan admits one person\. When the outer door shuts, "
+        r"a guard has ([1-9][0-9]*) seconds to spot extra entrants and keep the inner door "
+        r"locked\. Walking between windows takes at least ([1-9][0-9]*) seconds\. People arrive "
+        r"without warning\. Which assignment lets one guard check each opening in time\?",
+        stem,
+    )
+    if timed and int(timed[2]) <= int(timed[1]):
+        raise ValueError("the minimum walk must exceed the time available to intervene")
+    if timed or re.fullmatch(
         rf"At {_NAME}, each badge scan opens the outer door for one person\. "
         r"When it shuts, a guard has seconds to spot any extra entrants and stop the inner "
         r"door from unlocking\. People arrive from either approach without warning\. Which "

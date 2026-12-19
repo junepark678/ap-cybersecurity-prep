@@ -24,10 +24,10 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      At Rivermint Dispatch, each badge scan opens the outer door for one person.
-      When it shuts, a guard has seconds to spot any extra entrants and stop the inner
-      door from unlocking. People arrive from either approach without warning. Which
-      assignment lets one guard check each opening in time?
+      At Rivermint Dispatch, each badge scan admits one person. When the outer door
+      shuts, a guard has 5 seconds to spot extra entrants and keep the inner door
+      locked. Walking between windows takes at least 10 seconds. People arrive
+      without warning. Which assignment lets one guard check each opening in time?
 options:
   A:
     - type: paragraph
@@ -40,29 +40,31 @@ options:
       text: "Stand guard at the lobby window."
   D:
     - type: paragraph
-      text: "Patrol between the lane and lobby windows."
+      text: "Patrol between the lobby and parcel windows."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "From the parcel window the guard can count who got through on each opening before the inner door unlocks."
-  B: "The inner door can unlock while the guard is away at the sorting window."
+  A: "The parcel window gives a stationary guard a view between the doors for the full five seconds."
+  B: "If the outer door shuts while the guard is at the sorting window, the guard cannot get back in time."
   C: "The lobby shows who approaches, but the closed outer door hides who made it through."
-  D: "The lane covers one approach and neither patrol stop shows who passed the outer door."
+  D: "The lobby window shows arrivals from both routes, but the walk back to the parcel window takes at least ten seconds."
 misconception_tags:
-  - intermittent-chokepoint-coverage
+  - patrol-beyond-inner-door
   - convergence-as-visibility
-  - watches-one-approach
+  - intermittent-chokepoint-coverage
 explanation:
   - type: paragraph
     text: >-
-      Both approaches funnel through the access control vestibule. The parcel window
-      lets a guard count who entered on one badge while there is still time to intervene.
-      A patrol can miss that brief opportunity. The lane window misses the footpath, the
-      lobby shows who approaches, and the sorting area shows people only after they get through.
+      Both routes pass through the access control vestibule. A guard at the parcel
+      window can count the people between the locked doors after each scan. From the
+      lobby, the guard can see who approaches but cannot tell who got through once
+      the outer door shuts. Both patrols visit the parcel window. If the door shuts
+      while the guard is at the lobby or sorting window, the walk back takes at
+      least ten seconds. The guard has just five seconds to intervene.
 difficulty: easy
-est_seconds: 46
+est_seconds: 55
 calibration_anchor: none
 novelty: original
 fingerprint:

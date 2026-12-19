@@ -26,47 +26,50 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      A guard confirmed that two people entered the east zone of the color sample library
-      together no more than five seconds before or after the 19:07:10 motion alert. Each
-      entrant needs a separate badge approval. People can leave freely. Which clip
-      corroborates the report, and what does it show about access?
+      During a drill, a guard reported a breach in the east zone of the color sample
+      library within six seconds of the 19:07:10 motion alert. Each badge approval
+      admits one person. Two seconds before the alert, a fake courier tricked a worker
+      into holding the door. At each other opening, a second person followed the badge
+      holder in unnoticed. Which finding supports the report and identifies the attack?
 options:
   A:
     - type: paragraph
-      text: "The wall clip shows an unauthorized entry."
+      text: "The wall clip supports the report and indicates piggybacking."
   B:
     - type: paragraph
-      text: "The ceiling clip shows an unauthorized entry."
+      text: "The ceiling clip supports the report and indicates tailgating."
   C:
     - type: paragraph
-      text: "The ceiling clip shows enough approvals for both entrants."
+      text: "The ceiling clip supports the report and indicates piggybacking."
   D:
     - type: paragraph
-      text: "The shelf clip shows enough approvals for both entrants."
+      text: "The shelf clip supports the report and indicates tailgating."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The wall clip shows two entrants on one approval, but at a west zone door."
-  B: "Four seconds after the alert, two people enter the east zone on one approval."
-  C: "The person leaving does not reduce the two approvals needed for entry."
-  D: "The shelf clip has two approvals, but its opening is six seconds before the alert."
+  A: "The worker let the fake courier through at 19:07:08, but the wall camera covers the west zone."
+  B: "At 19:07:14 two people entered the east zone on one approval and the second followed unnoticed."
+  C: "The badge holder at 19:07:14 was unaware of the follower. The worker who let in the fake courier did so at 19:07:08."
+  D: "The shelf clip is within the time limit, but two approvals for two entrants give no evidence of a breach."
 misconception_tags:
-  - time-match-wrong-zone
-  - net-occupancy-as-entries
-  - same-zone-outside-window
+  - closest-time-wrong-zone
+  - unnoticed-entry-as-piggybacking
+  - two-entrants-as-breach
 explanation:
   - type: paragraph
     text: >-
-      The motion alert signals movement. To check for a breach, compare the footage
-      from 19:07:05 through 19:07:15 with the badge approvals. At 19:07:14 the ceiling
-      camera shows two people entering the east zone. One person leaves, but both
-      entrants still need approval. With just one approval, at least one entered
-      without permission. The wall clip is from the west zone. The shelf clip shows
-      two approvals but falls one second outside the window.
+      A motion alert alone cannot confirm a breach. Check the east zone clips
+      from 19:07:04 through 19:07:16. The shelf camera recorded two entrants with
+      two approvals. At 19:07:14 the ceiling camera recorded two entrants with just
+      one approval. The person leaving changes the head count inside, but both
+      entrants still need approval. The second person followed unnoticed, which
+      makes this tailgating. At 19:07:08 a worker was deceived into helping the
+      fake courier enter. That was piggybacking, and the wall camera places it
+      in the west zone.
 difficulty: medium
-est_seconds: 65
+est_seconds: 75
 calibration_anchor: none
 novelty: original
 fingerprint:
