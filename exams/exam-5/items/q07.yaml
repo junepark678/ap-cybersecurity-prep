@@ -15,11 +15,12 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: Ravi Eames and Eva Jin work at different Tallyfern Supply depots and have never exchanged any
-    secret in advance. Ravi encrypts a price list with Eva's public key and sends it to Eva. Eva then
-    recovers the price list.
+  text: At Tallyfern Supply, Eva Jin can read two confidential price lists from Ravi Eames
+    even though the two never agreed on a secret. Ravi sends one list to Eva on Monday and
+    the other on Friday, using asymmetric encryption for each. On Wednesday he replaces
+    his own key pair. Eva keeps the same pair throughout the week.
 - type: paragraph
-  text: Which key did Eva use to decrypt the price list?
+  text: Which key can Eva use to decrypt the first list and then reuse for the second?
 options:
   A:
   - type: paragraph
@@ -29,7 +30,7 @@ options:
     text: Eva's public key
   C:
   - type: paragraph
-    text: The shared secret key
+    text: A shared secret key
   D:
   - type: paragraph
     text: Eva's private key
@@ -38,25 +39,20 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Ravi's private key belongs to Ravi's own pair and stays with Ravi; it is not the partner of Eva's
-    public key.
-  B: Eva's public key encrypted the list; decryption requires the other key of the pair.
-  C: The stem says Ravi and Eva never exchanged any secret in advance, so no shared secret key exists.
-  D: The list was encrypted with Eva's public key, and decryption requires its partner, Eva's private
-    key.
+  A: The pair Ravi replaced on Wednesday belongs to the sender.
+  B: Eva's public key serves the encryption step on both days.
+  C: Ravi and Eva had no secret in common before the first delivery.
+  D: Eva's private key still matches the encryption key on Friday because her pair stayed the same.
 misconception_tags:
-- sender-key-decrypts
+- sender-key-change-affects-recovery
 - same-key-decrypts
 - assumes-shared-secret
 explanation:
 - type: paragraph
-  text: Public-key encryption lets two parties communicate securely without first arranging a shared
-    secret. Each key pair is generated together, and whatever one key of the pair encrypts, its partner
-    decrypts.
-- type: paragraph
-  text: Ravi encrypted the list with Eva's public key, so Eva needed the partner of that key, Eva's private
-    key, option D. Eva's public key cannot undo its own encryption. Ravi's private key belongs to a different
-    pair. A shared secret key was never arranged.
+  text: Eva's private key works for both lists because her key pair stayed the same. Her public
+    key serves the encryption step, and its private partner lets her read each list. Ravi's
+    private key plays no part in that recovery, so changing his pair on Wednesday makes
+    no difference. This exchange works without agreeing on a secret in advance.
 difficulty: medium
 est_seconds: 55
 calibration_anchor: none

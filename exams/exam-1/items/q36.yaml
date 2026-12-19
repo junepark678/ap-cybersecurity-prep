@@ -14,8 +14,10 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Inez Pike and Finn Amari each have a key pair. Inez sends a confidential lab note to
-      Finn using public-key encryption. Which key encrypts the note?
+      Inez Pike looks up public keys in a directory maintained by Asher Lind. Inez sends a
+      confidential lab note to Finn Amari through a delivery service run by Hana Daro.
+      Each person has a separate key pair. Which key should Inez use to encrypt the note
+      for its intended reader?
 options:
   A:
     - type: paragraph
@@ -25,29 +27,29 @@ options:
       text: "Finn's public key"
   C:
     - type: paragraph
-      text: "Finn's private key"
+      text: "Hana's public key"
   D:
     - type: paragraph
-      text: "Inez's private key"
+      text: "Asher's public key"
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Inez’s public key addresses a message to Inez."
-  B: "Finn’s public key pairs with the private key Finn holds."
-  C: "Finn needs his private key for recovery."
-  D: "Inez’s private key belongs to the sender’s pair."
+  A: "Choosing the sender’s public key would require Inez’s private key to read the note."
+  B: "Finn is the intended reader. His public key pairs with the private key he holds."
+  C: "Choosing the service operator’s public key would require Hana’s private key to read the note."
+  D: "Choosing the directory manager’s public key would require Asher’s private key to read the note."
 misconception_tags:
   - sender-as-recipient
-  - recovery-key-for-encryption
-  - sender-secret-for-confidentiality
+  - delivery-operator-as-recipient
+  - directory-manager-as-recipient
 explanation:
   - type: paragraph
     text: >-
-      The sender uses Finn’s public key so that Finn can recover the note with his matching
-      private key. That private key stays with Finn. Inez’s public key would direct a
-      confidential message to Inez, and her private key belongs to a different pair.
+      Finn is the intended reader, so Inez selects his public key. Finn can then open
+      the note with the matching private key. The other choices would let the sender,
+      the delivery service operator or the directory manager open it instead.
 difficulty: easy
 est_seconds: 40
 calibration_anchor: none
