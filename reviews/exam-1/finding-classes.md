@@ -14,3 +14,11 @@ records the evidence. The [ledger](ledger.yaml) tracks resolution separately.
 | 07 | 42 | Check shared exhibits for a direct paraphrase of the key. Test whether plausible alternatives use the same kinds of actors and actions. |
 | 08 | 36 | Compare the reasoning needed to answer with the planned task shape. An explanation requires a reason as well as a selection. |
 | 09 | Whole form | Read key sequences by visible prompt type, figure use and option ordering. Check for runs and missing letters within those groups. |
+
+## [Astra round 2](astra-r2.md)
+
+| Finding | Pilot question | Check on each subsequent form |
+| --- | --- | --- |
+| astra-r2-01 (withdrawn) | 51 | When the estimate depends on a condition, check that the current condition identifies which observations to count. |
+| astra-r2-02 | 37 | Keep comparisons relative in the option notes when the evidence only ranks alternatives. |
+| astra-r2-03 | 44 | Check claims of exclusive function against the stated facts. Distinguish a missing fact from evidence that it is false. |
