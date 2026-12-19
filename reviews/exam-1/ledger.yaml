@@ -4,4 +4,446 @@
 # reviews/exam-1/hashes.json SHA-256 bf8d7267c853c04cb9380d02448198523319c553030b1b8b22093b6cc0046563
 # A4 qualification SHA256SUMS digest b0e713ca98a8e656a98e1f8c26024dc79c05c16fbb4c911b1d58128db92f6819
 exam: exam-1
-rounds: []
+rounds:
+- stage: astra
+  reviewer_model: gpt-6.3-astra
+  date: '2026-12-19'
+  exam_hash: 7b65e65d63bd247a77a457a40dd83f72fdeb4644e573689e8ad271fd385614cc
+  scores:
+    "1": 100
+    "2": 84
+    "3": 89
+    "4": 98
+    "5": 100
+    "6": 100
+    "7": 96
+    "8": 100
+    "9": 100
+    overall: 84
+  covered_items:
+  - id: exam-1-q01
+    hash: c3e91d61ad0d2a0904becb81ef46c8ae00372521481b8edbc9bde55b98315998
+    full_solve: true
+  - id: exam-1-q02
+    hash: bf2e93e75866c212a3533ec42cf2d513e2f89796300b00917c81051b54084c07
+    full_solve: true
+  - id: exam-1-q03
+    hash: f4745292f31dcc36b24329fac169581fa89ee8f3f75ce91f9c7290bdb4fabcb5
+    full_solve: true
+  - id: exam-1-q04
+    hash: 6b843568b3023146e3e3c0af6a72e7a8581ee3a8266e0dca4dbfcd4aa61ad774
+    full_solve: true
+  - id: exam-1-q05
+    hash: 746c4d59137fe621f8a6a48fe6b50b914b8e54be3ed65c6948ead39bb4122c95
+    full_solve: true
+  - id: exam-1-q06
+    hash: 58100a4be9ea8298b2a8f391940044f08a596727868ebbfa6e6b3c920b7d0628
+    full_solve: true
+  - id: exam-1-q07
+    hash: afdd209e1a71e9c2d5e547f9139461faeaa86601e4b4081547fb3737ea99fd3c
+    full_solve: true
+  - id: exam-1-q08
+    hash: 72d750f96015c8f402fa7ecab6d56ead20d9357f90c0d65ec992975c121927c6
+    full_solve: true
+  - id: exam-1-q09
+    hash: 8c9076c29aafc7cb0353d870e32098315ed15180ab08630b2270adc4d6302114
+    full_solve: true
+  - id: exam-1-q10
+    hash: e7d5cebe53525c90a33c2f2c0262425b3bcd9b5bf044ce6834ad4826b0fdb681
+    full_solve: true
+  - id: exam-1-q11
+    hash: afbe074f7a8f00cca4af75c9331ad2ca35ede3574746f8ce96e8805e4f845671
+    full_solve: true
+  - id: exam-1-q12
+    hash: af8b2a995727149dced49f66c5e81bc325119abd0469c924215837db72d294e8
+    full_solve: true
+  - id: exam-1-q13
+    hash: a4391b7b9ba9b70a42063032c66c7725d86f9659ca8cde3a672844dc4aa79c8c
+    full_solve: true
+  - id: exam-1-q14
+    hash: 5d0e7d2856f7d8d5f70462129e197df8c95bdb904724cb820beb293368f701be
+    full_solve: true
+  - id: exam-1-q15
+    hash: 466b0e4161dcdc1e34a2434d79e9f70db53febe16773e8f1ab109193ae1a4ff3
+    full_solve: true
+  - id: exam-1-q16
+    hash: f2a431d22be9d76eafbea2800b1eb5f24f95a3bfae22d6197d215334480074bd
+    full_solve: true
+  - id: exam-1-q17
+    hash: 6fb83d383897c71979ca46fa80972395fb84f84770b65f060a710b4f5f5277c2
+    full_solve: true
+  - id: exam-1-q18
+    hash: 9fd027a49602eab2a673794679d2c37f51d0fdce6755186b2e81ddbad33e4e24
+    full_solve: true
+  - id: exam-1-q19
+    hash: bd48a34c04fb0f6dbc3d4647ff6dd4dfe87306f50e1d4dc89e1f8616372ac56e
+    full_solve: true
+  - id: exam-1-q20
+    hash: a25f7ebdd8c694f9d7ca7dab5b7d5af3c734287e664dbef0cc9b5254b329b2d8
+    full_solve: true
+  - id: exam-1-q21
+    hash: 36c8fe3452f881cda0490d69bb0ae2640c3c013e172c25aab9b5e50e5d228d59
+    full_solve: true
+  - id: exam-1-q22
+    hash: 6bca9e0451342957d93ffbb775e32b694e161f9f0f8f9876c0461b1d6455b2f5
+    full_solve: true
+  - id: exam-1-q23
+    hash: ad65ad4853ed8fcc66bd30ea08ec9221b1935f19c1c53effe0409881417af2bf
+    full_solve: true
+  - id: exam-1-q24
+    hash: aaaf8a2da2d8a5eb767150fb5418380a3150b1c0259f0e356413d06a034474d7
+    full_solve: true
+  - id: exam-1-q25
+    hash: 66f52e15f1dd6e2494b4d1f7b88030718e06d4f55f91edc1b6a4ccd5a3ae7cfa
+    full_solve: true
+  - id: exam-1-q26
+    hash: 476ea565d993d1504fff8dd150efcdfb6b1a81d8bd6bd29c5a147a51d7703415
+    full_solve: true
+  - id: exam-1-q27
+    hash: c6ba119d528094136fd808bff92a7642b6239440d978396cca792d49344220e5
+    full_solve: true
+  - id: exam-1-q28
+    hash: de9c74b6902127d3dc2a2e1900fb8bc034c02845c1c0ac513f77c2a0e3ecdf74
+    full_solve: true
+  - id: exam-1-q29
+    hash: 0d494bf4f2e233cff81dce2b42d5364eac420e0cac39a68fb9ed4458bf7bc89d
+    full_solve: true
+  - id: exam-1-q30
+    hash: 8563512026dfaf9279cda88bc001657fce6a5676a4318cf73ca2f2c769382c56
+    full_solve: true
+  - id: exam-1-q31
+    hash: f984d470e77e0a320667c9e2b7965a27402ac90993959d9e1ac25745b493238a
+    full_solve: true
+  - id: exam-1-q32
+    hash: 2c95c8a0809d619884cb2d011b041d13c9e1afba18f299d7b271dd13b4bb0d1d
+    full_solve: true
+  - id: exam-1-q33
+    hash: e4c2ea15b7b87fb6fd39624876ec33e3bd9680d7020e1ae878f128b1a6e3bdd3
+    full_solve: true
+  - id: exam-1-q34
+    hash: a035f1f57e48499a729a8222ea577a63490e39ced338909071ae5869b72da6e3
+    full_solve: true
+  - id: exam-1-q35
+    hash: 58739cf7ab8a42be2f9180e3b676e0115fbac20433ad2bedb82fbfc98542a656
+    full_solve: true
+  - id: exam-1-q36
+    hash: 0786ecf706de85090ac35da63b48067813c5e0ca28056ec37f0e276470aeadb0
+    full_solve: true
+  - id: exam-1-q37
+    hash: e95011a966d018f1a23a8a1d88ed7da03c701b1adf248ea6ff7ed3dc2786e180
+    full_solve: true
+  - id: exam-1-q38
+    hash: fc283b353f1211013a96df9724af8ebbd34a7bbe5840452d82fc91bf30b844ee
+    full_solve: true
+  - id: exam-1-q39
+    hash: 0ed6a1060da1c1fd8a1ad3629d6f6de9a1856c696600c52304da0028a4ac37a1
+    full_solve: true
+  - id: exam-1-q40
+    hash: 2e1d3f404aecbab22eb50bac39780968d0a2a9cd169e2ada66191e05580f8e6a
+    full_solve: true
+  - id: exam-1-q41
+    hash: 9e694187de836d427bda1d64fc18afc3d4841911e6f67ce6a9f83074bcef8b83
+    full_solve: true
+  - id: exam-1-q42
+    hash: 1beb41ee6f8c3258ea200a1e96e9ffbf5c6f907063c59b8e14e70fb778f081da
+    full_solve: true
+  - id: exam-1-q43
+    hash: 8f162145c94f0761f77a40b501fac8c7472aa7d822b00dbe8de101499e275a6b
+    full_solve: true
+  - id: exam-1-q44
+    hash: ed8e30fa9320d032a943eae6e35991b083726467857c40ac26625c3fefcb1543
+    full_solve: true
+  - id: exam-1-q45
+    hash: 2ce8a3c4b88210a07affe57c53c75b840a28851000cf1ec9402b9c6fc9672db2
+    full_solve: true
+  - id: exam-1-q46
+    hash: 7fa7cab7231a2f44b85f2abe99615aa7f036faedad292d7be807cbefe3a7336d
+    full_solve: true
+  - id: exam-1-q47
+    hash: d87284123eb91cf18e5573636394a3df06a99b6e930c72861b0166f402ad012c
+    full_solve: true
+  - id: exam-1-q48
+    hash: 5c51bffed1636c8425eeb79bd0c431bcff980cf14f7632cfb4a5ae97597a9ba3
+    full_solve: true
+  - id: exam-1-q49
+    hash: d2c1851511d88e76dbdeb9a59e5392af2c87fc5143f1a436ab23fb842351f7fa
+    full_solve: true
+  - id: exam-1-q50
+    hash: 9be1240ed4986721c79ef7ea831aea468c5de607690f8593393372de0194e8d7
+    full_solve: true
+  - id: exam-1-q51
+    hash: 1a32485e37851dbfe2cfa104c246564260ab3c3ee2245514a15085aea026a385
+    full_solve: true
+  - id: exam-1-q52
+    hash: 2b6f1bb547789118069720e0b3fda78459ded6be6a87a170ab00d4e909063a77
+    full_solve: true
+  - id: exam-1-q53
+    hash: e5a29b148eca7c415c84d9f2ef34bbd9b17245d75b7d0ad65263172f2a1a15f5
+    full_solve: true
+  - id: exam-1-q54
+    hash: 25bd69aa418743692fbb395108caa869e4d15d1071dc28dfef256f296951e52c
+    full_solve: true
+  - id: exam-1-q55
+    hash: 3da2314dcfc72d0265acd739608bfd47a65cef96571a1e5b8355a35d3cf87b02
+    full_solve: true
+  - id: exam-1-q56
+    hash: 8792e84c14a5c53a0a3a79f69f582557e40514ad195326e1431996df273b97dc
+    full_solve: true
+  - id: exam-1-q57
+    hash: 6993874730a02b4df88281d894ec96d13f5721f54e1f53b1ccb500b47323778f
+    full_solve: true
+  - id: exam-1-q58
+    hash: 43ea94e62f41e46357e6783b09aaba1dddbc9ee9d7616f4df2f48c87aa2cf1e5
+    full_solve: true
+  - id: exam-1-q59
+    hash: d58d4acbcebdc6c78d7bbdd2fc2f1a090ba8c8440ae9e403492deeca71d026ff
+    full_solve: true
+  - id: exam-1-q60
+    hash: 45f6e7ac15ba235ffeb84aeb59d7c29632d6e344c720e47891995fb1a35e142b
+    full_solve: true
+  - id: frq
+    hash: c5866c5c639691f9613b72ae98453b11a3f72143d2abbee356497d0a70019def
+    full_solve: true
+  findings:
+  - id: astra-r1-01
+    status: open
+    item: exam-1-q27
+    criterion: "2"
+    summary: Labeling an encryption output does not assess the protective effect assigned to 2.A.
+  - id: astra-r1-02
+    status: open
+    item: exam-1-q44
+    criterion: "2"
+    summary: The controller item assesses device classification while the prompt supplies its weakness.
+  - id: astra-r1-03
+    status: open
+    item: exam-1-q51
+    criterion: "2"
+    summary: The scored decision is historical harm only, with no judgment of likelihood under 1.C.
+  - id: astra-r1-04
+    status: open
+    item: exam-1-q52
+    criterion: "2"
+    summary: The move lookup can be answered by matching a literal verb and reading one username.
+  - id: astra-r1-05
+    status: open
+    item: exam-1-q01
+    criterion: "3"
+    summary: The explanation for D attributes transfers to a process the log never identifies as sender.
+  - id: astra-r1-06
+    status: open
+    item: exam-1-q22
+    criterion: "3"
+    summary: Only the key repeats both the device and the exhausted resource stated in the stem.
+  - id: astra-r1-07
+    status: open
+    item: exam-1-q42
+    criterion: "3"
+    summary: The delivery report states the action repeated uniquely in A, and no alternative offers immediate human intervention.
+  - id: astra-r1-08
+    status: open
+    item: exam-1-q36
+    criterion: "4"
+    summary: Q36 is fingerprinted as an explanation but only selects a key holder.
+  - id: astra-r1-09
+    status: open
+    item: exam-1
+    criterion: "7"
+    summary: Six successive best-answer prompts from Q29 through Q40 key C, with additional clustering by format.
+  report: reviews/exam-1/astra-r1.md
+  pages:
+  - document: section-i.pdf
+    page: 1
+    sha256: a9e262522d8bad577704d9c3788a1c56b2f18e5c49803508e34418645b450393
+  - document: section-i.pdf
+    page: 2
+    sha256: 55fc2308241692c80c14a9728bb3f5652f6c0d7ff633d2eb8a5977b6ac7e5c20
+  - document: section-i.pdf
+    page: 3
+    sha256: 872a85ffc322baed24ba357d9fb4728bda6ef347a9c66d92bba71545e3324c18
+  - document: section-i.pdf
+    page: 4
+    sha256: 1f9c09cf5347eefd9e9b8a9ac161cf3863fa17d315b237de7675d36af19706f9
+  - document: section-i.pdf
+    page: 5
+    sha256: 79034c8a41d0be18c5679f6473aaaf53f225e74f9ee11704896e4220ff801bba
+  - document: section-i.pdf
+    page: 6
+    sha256: 7d6007aefc44b3068009d76475bfbe8b7e8e09718510aaea9c53cd9d41047c7d
+  - document: section-i.pdf
+    page: 7
+    sha256: 8a909403024e9501b44aacc9eacff6591a266fa5a897a72b8065b82c95748b31
+  - document: section-i.pdf
+    page: 8
+    sha256: 029b08cc152dc5b33d8d9c289aa58ea985c7ca459d0cc64d3897f46b0a2c7e36
+  - document: section-i.pdf
+    page: 9
+    sha256: 7e2a1de0325162fa8e02e963b7f5c2d4a134b7d4c18225062092d8894c38b032
+  - document: section-i.pdf
+    page: 10
+    sha256: f6f5a28418f001d04c28c617c26551351454e8371061f7c2facc2acd505df6d0
+  - document: section-i.pdf
+    page: 11
+    sha256: a91c3721c8c2df815a21daecb942c5099bd580bf89c722fc43aaf47f98e42022
+  - document: section-i.pdf
+    page: 12
+    sha256: 7321dbd0737e97fc64d523de27995ff5c15beed497114c9c6ad046c3af7ee52f
+  - document: section-i.pdf
+    page: 13
+    sha256: 232b747ea01a4d2f4d429ae4bb9bda5dc01c3774225564d6125bc4a9c75b6db7
+  - document: section-i.pdf
+    page: 14
+    sha256: 1450729e4c70a588576a89b14784cffa12e5a45a675e3104ff950de148a9be01
+  - document: section-i.pdf
+    page: 15
+    sha256: 58d45862936fd11b8e87bed9b5f4f8da659010e5272c553e3ace51b44444cee6
+  - document: section-i.pdf
+    page: 16
+    sha256: 89035edf2bf45e35dc33ca99401d7cebc12bfdbacab6ab0273be826b2217d79d
+  - document: section-i.pdf
+    page: 17
+    sha256: cfd813c80b3add08db03fb49d444a34337f2638ff7462321e6ea3a9d768125d8
+  - document: section-i.pdf
+    page: 18
+    sha256: 9008e8ec8181bbe9e6abfc3ef5fea05d0a9d5b6682b43e85e5e17d12a57587a4
+  - document: section-i.pdf
+    page: 19
+    sha256: 59e580181a44bccfab535935bf91e6f6b6c1e3d83a80b1ede8e24e48c9ee01d7
+  - document: section-i.pdf
+    page: 20
+    sha256: f525e375f996935c2937e0245ac9f8bacfd8053aa7b723e8936e68bc1ce9ba62
+  - document: section-ii.pdf
+    page: 1
+    sha256: 15c22e444080852bff979aa4b83c94cb83fef1627b26b520a50b784b3212ab1b
+  - document: section-ii.pdf
+    page: 2
+    sha256: cfd06800365e14c12244c1c415b8fa33a466f2ac269f5162f024895a8ca327ff
+  - document: section-ii.pdf
+    page: 3
+    sha256: fb53d2aa673266319b7c2d249d3216de6094e9a0757e77dccf2a2ebe642de035
+  - document: section-ii.pdf
+    page: 4
+    sha256: 45efba7ed433ad20fd4bbbf03ce26e36cd180d5d88a212c1dcf5a52ef14a1100
+  - document: section-ii.pdf
+    page: 5
+    sha256: 1b6eab59717aa97ed9cc467a6d15ddc4f9b1008897cb4d926636bed6ff083907
+  - document: section-ii.pdf
+    page: 6
+    sha256: 1f38d53c54ab06378aa88ad1c772d19fcec8466b50af9411b8923e81b402bd50
+  - document: section-ii.pdf
+    page: 7
+    sha256: cf8bddf8437e766fa72edccac7cd47ac5b6288632ae056e81b0a20a434ee2c77
+  - document: section-ii.pdf
+    page: 8
+    sha256: 0524339106cd3c3014b6a59c47cec68040a398439cfb6813ef853b49f0239eca
+  - document: section-ii.pdf
+    page: 9
+    sha256: 0b9882faafa32440d809a649a28f531f81eb5f67081111b44a3aa162e9b5d435
+  - document: section-ii.pdf
+    page: 10
+    sha256: c00de01fc1b72cf35253be62b21fdc622840e517ca44a4de0abdc6d8ddc45930
+  - document: section-ii.pdf
+    page: 11
+    sha256: fcc9a82456b5e8c59b0e8c1e603c96c05b9c72d9a286a0b2c907df18fa54177e
+  - document: section-ii.pdf
+    page: 12
+    sha256: e2c8288870187f37e22f86c009db8a260907e0429119ea358b8941f1b56d051e
+  - document: section-ii.pdf
+    page: 13
+    sha256: 123ee047572348689c54cd8ce76d6f7ddc809ccacbe9aaf2b8050c9b72774b60
+  - document: section-ii.pdf
+    page: 14
+    sha256: 7afd976354b1c83eb1ac39755dbe400acc858eee94bdf931e24158adc9adf2bb
+  - document: section-ii.pdf
+    page: 15
+    sha256: 9bfa1ad8db23226e51fdfa4f3e3df1cb61df4f8ee270053e68e141c056f51263
+  - document: section-ii.pdf
+    page: 16
+    sha256: 1b98efddde2066a80e679485a4f303ab0b1eddcb6e0c28caa158bee26dba80dd
+  - document: section-ii.pdf
+    page: 17
+    sha256: 743d546b4f357dc7ca23e11d69fa3070b932c49f3f2eca740a9360595eff9c67
+  - document: section-ii.pdf
+    page: 18
+    sha256: 6b7c2f062b7f7ac62dbb6cc73b846b746de1ccb785dd52fe59d188d4e8ceeea8
+  - document: section-ii.pdf
+    page: 19
+    sha256: f7f1c46f04b1d232c9a845153956e39155d5109c0e56bf1e0b78569d81a2e044
+  - document: answer-sheet.pdf
+    page: 1
+    sha256: 5747196d4eeeeb11f191e534b4e9d9a8728b7f706350bbef867e1f989e059fac
+  - document: answer-key.pdf
+    page: 1
+    sha256: 0e014eee31c1cb9054b8a65335f1c24a6be32840b2fa262bc1fdce5a6a3fce30
+  - document: answer-key.pdf
+    page: 2
+    sha256: b8754a8cabc8df0f86f936ea665a5bafc5133480cc8574e7ecd196b617bb9005
+  - document: explanations.pdf
+    page: 1
+    sha256: 2f9df82905d9e21d16d79169a6f8d5cfcb4b527d430f7b57f88fbd83830bc152
+  - document: explanations.pdf
+    page: 2
+    sha256: 25714e5b11bbdec6c203286babb46eab394ce3481e1e22584f501596d6bcc139
+  - document: explanations.pdf
+    page: 3
+    sha256: f0fd3f9355f18fc128572075ec53f23f116f581f291654deb850dfd433a70ae6
+  - document: explanations.pdf
+    page: 4
+    sha256: 86d598fe10296233bfc3f2b2eb52d682c66f8660bab15378c1f16b4b609aeceb
+  - document: explanations.pdf
+    page: 5
+    sha256: e658d6efec467dcb155093603d06d229dc84649e3d17501cfa08f0060f6436d2
+  - document: explanations.pdf
+    page: 6
+    sha256: bfc5ad7c91292c84f7a2a28c93dad09bf1977e454f65b5d5affb01c27f78c6d9
+  - document: explanations.pdf
+    page: 7
+    sha256: 6b94235fcd3945c2250f174cfc9a18be7efbb47167eb58adc699b6686402d72c
+  - document: explanations.pdf
+    page: 8
+    sha256: 27b301a54891bc21807806167ab860f992ad450f23abb52ef5fdbd64c315678f
+  - document: explanations.pdf
+    page: 9
+    sha256: 9666c928421d1cb682fab0dc483fbb4a32b6565949c1794eb3713d2bc5124e5a
+  - document: explanations.pdf
+    page: 10
+    sha256: 0429cd2e088f8789fe7748187e308e5d43d74da2e38813c3c4483241e8009063
+  - document: explanations.pdf
+    page: 11
+    sha256: cdfcc90576615c03aad1a5a956ae14bcbee5ec7b7403d2b2258564209a6d2695
+  - document: explanations.pdf
+    page: 12
+    sha256: 6fb317aa7755d43f9afc6d6a2cbca148f762523815eba43d78b075207f0302b7
+  - document: explanations.pdf
+    page: 13
+    sha256: d4b6693bcb82528f8d4cde7fdfde65dc80dcce1da323a87216ea9965da36b149
+  - document: explanations.pdf
+    page: 14
+    sha256: b45692a67d57f258e2c611a9216644b3f7dc21f8ab4c10ea56b62cf5f3ea5acb
+  - document: explanations.pdf
+    page: 15
+    sha256: 74001f35379e0cf1f81f1c4250dbc31bf5366542fb4a2dd982b510a526350015
+  - document: scoring-guidelines.pdf
+    page: 1
+    sha256: 70c337c4528d325288b3c9d1979e928d4ade1b0b1b73cfc10893a2afef2b3b3d
+  - document: scoring-guidelines.pdf
+    page: 2
+    sha256: a01d0364178656b16ff8861188d89e0de251cdd5721a4b99d6a94a9a39af58d2
+  - document: scoring-guidelines.pdf
+    page: 3
+    sha256: 2e91c3562994981da9142f636a1474dfc17ebdf4ed81b40494a27c8e72ef5b49
+  - document: scoring-guidelines.pdf
+    page: 4
+    sha256: 0fe817111825396da3dd1b447711443724a5f5832fc4f683ab3d8924788f8707
+  - document: scoring-guidelines.pdf
+    page: 5
+    sha256: 3c2dbe43ab3e0a7bcd6f15d6bfba0df6f801209d03cd770fde52b19d20d5dabe
+  - document: scoring-guidelines.pdf
+    page: 6
+    sha256: ec5576b045991b09064e6e1b39fa08cd4c8bfa8710bddf7fa780a0b693c2ff28
+  - document: scoring-guidelines.pdf
+    page: 7
+    sha256: f86faf27ffc7d425479f399822602321b9a41f21c3bd351a55048268706ea3c3
+  - document: score-worksheet.pdf
+    page: 1
+    sha256: f45c62943a9e40830346f7cfa74416bdb038eb657fe191d079765b152ccc9650
