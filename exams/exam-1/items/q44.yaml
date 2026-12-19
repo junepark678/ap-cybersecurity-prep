@@ -34,7 +34,7 @@ judgment: false
 runner_up: null
 option_evidence:
   A: The controller is built into a machine and uses specialized instructions to work its motor, so it is an embedded computer. Embedded computers tend to be slower and have very little storage, so it probably cannot run the software that protects the staff computers, and malware on it could go undetected.
-  B: The class is right, but embedded computers have very little storage and this one only drives a motor, so a large store of rider records is not a weakness the stem supports.
+  B: The controller is embedded. The description gives no evidence that it stores many rider records.
   C: The weakness fits, but the controller is built into a barrier rather than being a small battery-powered device that people carry, so it is not a handheld computer.
   D: The controller is built into a barrier, so it is not a handheld computer, and the stem gives it no store of rider records.
 misconception_tags:
@@ -45,7 +45,7 @@ explanation:
 - type: paragraph
   text: An embedded computer is built into a machine and uses specialized instructions to work with that machine's parts, as this controller does with the barrier motor. Compared with other computers, embedded computers tend to run slower and have very little storage. That makes it unlikely that the controller can run the anti-malware software the staff computers use. Without that protection, malware that reaches the controller could go unnoticed, so this is the weakness the risk notes should record.
 - type: paragraph
-  text: Option B keeps the right class but names the wrong weakness. An embedded computer has very little storage, and this one only drives a motor, so nothing suggests it holds a large set of rider records. A handheld computer is a small, battery-powered device such as a phone or tablet that people carry, not a controller built into a barrier, so options C and D misclassify the device whatever weakness they name.
+  text: Option B keeps the right class but names the wrong weakness. The controller operates the barrier motor. Embedded computers typically have limited storage, and nothing in the description suggests that this controller holds a large set of rider records. A handheld computer is a small, battery-powered device such as a phone or tablet that people carry, not a controller built into a barrier, so options C and D misclassify the device whatever weakness they name.
 difficulty: easy
 est_seconds: 70
 calibration_anchor: none

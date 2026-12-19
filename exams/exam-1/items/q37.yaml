@@ -35,8 +35,8 @@ runner_up:
   why: "The pair meets the recall and copying goals but exposes results before the checks."
 option_evidence:
   A: "Staff often forgot the PIN even though it resisted guessing."
-  B: "The memorable secret and hard-to-copy token are both checked before disclosure."
-  C: "The badge could be duplicated easily."
+  B: "Both the memorable passphrase and the harder-to-copy token are checked before results appear."
+  C: "The badge was easier to copy than the token."
   D: "Results appear before either check."
 misconception_tags:
   - ignores-recall-cost
