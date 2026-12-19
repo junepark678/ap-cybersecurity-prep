@@ -13,35 +13,35 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Dewbasket Orchards runs a second orchard with two independent internet connections, an office line and a backup radio link at the ridge pump house. A private cable joins the sites. The shed connects to the office through a local switch. Which pair of firewall locations best protects the network during both normal operation and a switch to backup service?"
+    text: "Dewbasket Orchards runs a second orchard with two independent internet connections, a wired line at its packing barn and a backup radio link at its hilltop well house. A private cable joins these two buildings. The grading hut connects to the packing barn through a local switch. Which pair of firewall locations best protects the network during both normal operation and a switch to backup service?"
 options:
   A:
     - type: paragraph
-      text: "The office line and the cable between sites"
+      text: "The barn line and the cable between buildings"
   B:
     - type: paragraph
-      text: "The cable between sites and the radio link"
+      text: "The cable between buildings and the radio link"
   C:
     - type: paragraph
-      text: "The shed switch and the cable between sites"
+      text: "The hut switch and the cable between buildings"
   D:
     - type: paragraph
-      text: "The radio link and the office line"
+      text: "The radio link and the barn line"
 key: D
 option_order: free
 judgment: true
 runner_up:
   option: A
-  why: "Filtering the private cable between sites may help control internal transfers, but it leaves the independent radio link at the pump house unfiltered."
+  why: "Filtering the private cable between buildings may help control internal transfers, but it leaves the independent radio link at the well house unfiltered."
 option_evidence:
   A: "The independent radio link bypasses both filters."
-  B: "The office line still connects directly to the internet."
+  B: "The barn line still connects directly to the internet."
   C: "Both filters are on internal paths, leaving the internet links without boundary filters."
   D: "Both connections to the public network receive a filter for traffic in either direction."
-misconception_tags: ["private-cable-as-exit","omitted-office-line","internal-coverage-only"]
+misconception_tags: ["private-cable-as-exit","omitted-barn-line","internal-coverage-only"]
 explanation:
   - type: paragraph
-    text: "The office line and backup radio link can each carry traffic to and from the internet. Each needs its own firewall. Substituting the cable for either filter leaves that public connection uncovered. The shed switch and cable together protect internal paths while leaving both public connections uncovered."
+    text: "The barn line and backup radio link can each carry traffic to and from the internet. Each needs its own firewall. Substituting the cable for either filter leaves that public connection uncovered. The hut switch and cable together protect internal paths while leaving both public connections uncovered."
 difficulty: medium
 est_seconds: 62
 calibration_anchor: none
