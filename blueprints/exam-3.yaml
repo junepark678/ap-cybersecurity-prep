@@ -223,7 +223,7 @@ slots:
     stimulus_type: config-table
     set_id: null
     difficulty: hard
-    option_order: free
+    option_order: natural-numeric
     planned_key: A
     fingerprint: {task_shape: infer, concept: source-address-and-action-match, evidence_kind: table-row, direction: inverse}
     calibration_anchor: none

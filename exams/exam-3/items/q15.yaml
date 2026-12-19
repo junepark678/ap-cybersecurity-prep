@@ -38,7 +38,7 @@ options:
     - type: paragraph
       text: "Inbound TCP port 443 from 10.53.6.100 to 10.53.7.5"
 key: A
-option_order: free
+option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
