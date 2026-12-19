@@ -25,10 +25,10 @@ options:
     text: Likelihood and impact both fell; Reedmarsh accepts the residual risk
   C:
   - type: paragraph
-    text: Likelihood fell and impact was unchanged; the controls eliminated all exposure
+    text: Likelihood fell and impact was unchanged; the controls eliminated the risk
   D:
   - type: paragraph
-    text: Likelihood and impact both fell; the controls eliminated all exposure
+    text: Likelihood and impact both fell; the controls eliminated the risk
 key: A
 option_order: free
 judgment: true
