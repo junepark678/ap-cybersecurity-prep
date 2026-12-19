@@ -443,8 +443,8 @@ def _best_in_stem(stem: Any) -> bool:
         return False
     for block in stem:
         if isinstance(block, dict) and block.get("type") == "figure":
-            # Only the caption is printed. The reading-load helper also counts alt text.
-            text = inline_text(block.get("caption"))
+            # Match the PDF caption fallback without counting hidden alt text.
+            text = inline_text(block.get("caption", block.get("alt")))
         else:
             text = block_text(block)
         if _BEST.search(text):

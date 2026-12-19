@@ -592,7 +592,7 @@ def test_key_runs_use_printed_stems_and_independent_judgment_flags(
     fifth = exam.items[numbers[4]]
     fifth["stem"] = [
         {"type": "paragraph", "text": "A bestseller"},
-        {"type": "figure", "alt": "best", "src": "figures/best.svg"},
+        {"type": "figure", "caption": "Map", "alt": "best", "src": "figures/best.svg"},
     ]
     fifth["stimulus"] = {"blocks": [{"type": "paragraph", "text": "best"}]}
     fifth["explanation"] = "best"
@@ -603,7 +603,7 @@ def test_key_runs_use_printed_stems_and_independent_judgment_flags(
         f"item-{i}" for i in range(5)
     )
     assert keys_check([(exam, bp)], True) == ([], [judgment])
-    exam.items[numbers[5]]["stem"] = [{"type": "paragraph", "text": "Best?"}]
+    exam.items[numbers[5]]["stem"] = [{"type": "figure", "alt": "Best?", "src": "figures/map.svg"}]
     visible = 'fx-exam-1: 5 consecutive A keys in "best" stems: ' + ", ".join(
         f"item-{i}" for i in (0, 1, 2, 3, 5)
     )
