@@ -443,3 +443,10 @@ def test_exam_2_rejects_inconsistent_evidence(
     target[column] = target[column].replace(original, replacement)
     with pytest.raises(AssertionError, match=failure):
         replay(changed)
+
+
+def test_extent_credit_survives_a_wrong_location(record):
+    extent = next(p for p in record["parts"] if p["part"] + p["sub"] == "Ai")
+    notes = extent["notes"]
+    assert "location only in A(ii)" in notes
+    assert "even if the response names the wrong zone or block" in notes
