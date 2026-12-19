@@ -8,7 +8,10 @@ import { checkRequirement, expectNoHorizontalOverflow } from '../harness.ts';
 import { outDir, runId } from '../support/paths.ts';
 import { EPOCH, storedRecord } from '../support/sitting.ts';
 import { inspect, scopes } from './layout.ts';
-import { LETTERS, SLOTS, VIEWS, answer, breakPath, correct, parts, screenshotErrors, shotName, size, targets, type Plan, type Row, type Target } from './plan.ts';
+import {
+  LETTERS, SLOTS, VIEWS, answer, breakPath, correct, parts, screenshotErrors, screenshotSha256, shotName,
+  sittingTitle, size, sweepTitle, targets, type Plan, type Row, type Target,
+} from './plan.ts';
 
 // Override the Safari device's 2x scale so the PNG dimensions equal the CSS viewport in both engines.
 test.use({ deviceScaleFactor: 1 });
@@ -40,8 +43,10 @@ function recorder(page: Page, slot: number, pack: ExamPackage, viewport: string)
       try { await check(row); } catch (error) { row.errors.push(message(error)); }
       row.errors.push(...pending.splice(0));
       row.screenshot = `screenshots/${row.engine}/${shotName(slot, row)}.png`;
-      try { await page.screenshot({ path: join(outDir(), row.screenshot), caret: 'initial' }); }
-      catch (error) { row.errors.push(message(error)); }
+      try {
+        const bytes = await page.screenshot({ path: join(outDir(), row.screenshot), caret: 'initial' });
+        row.screenshotSha256 = screenshotSha256(bytes);
+      } catch (error) { row.errors.push(message(error)); }
       screenshotErrors(row, pending.splice(0));
       appendFileSync(join(directory, `rows-${process.pid}.jsonl`), JSON.stringify(row) + '\n');
       if (row.errors.length) failures.push(item + ': ' + row.errors.join(', '));
@@ -121,7 +126,7 @@ async function visit(page: Page, pack: ExamPackage, target: Target) {
 
 for (const slot of SLOTS) {
   for (const view of VIEWS) {
-    test(`form ${slot} sweep ${size(view)}`, async ({ page, appUrl }) => {
+    test(sweepTitle(slot, view), async ({ page, appUrl }) => {
       const pack = reference(slot);
       await page.setViewportSize(view);
       const rows = recorder(page, slot, pack, size(view));
@@ -138,7 +143,7 @@ for (const slot of SLOTS) {
     });
   }
 
-  test(`form ${slot} timed sitting, ${breakPath(slot)}`, async ({ page, appUrl }) => {
+  test(sittingTitle(slot), async ({ page, appUrl }) => {
     const pack = reference(slot);
     await page.setViewportSize(VIEWS[1]);
     const rows = recorder(page, slot, pack, size(VIEWS[1]));
