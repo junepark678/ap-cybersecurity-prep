@@ -14,59 +14,56 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Whiteplume Acoustics has $9,000 for two years of network monitoring. It needs anomaly
-      checks and prefers hybrid coverage if affordable. Three unlabeled bids, one per detection
-      method, list a one-time setup charge and an annual fee. P charges $7,000 plus $500 per
-      year, Q charges $3,500 plus $3,500 per year and R charges $1,000 plus $4,000 per year.
-      The two-year totals follow the usual cost ranking by method. Which recommendation best fits?
+      Whiteplume Acoustics received three unlabeled bids for two years of network monitoring,
+      one per detection method. Each lists a one-time setup charge and an annual fee. P charges
+      $7,000 plus $500 per year, Q charges $3,500 plus $3,500 per year and R charges $1,000 plus
+      $4,000 per year. The two-year totals follow the usual cost ranking by method. A manager
+      says R must be the hybrid bid because it has the highest annual fee. Which assessment
+      of this claim is accurate?
 options:
   A:
     - type: paragraph
-      text: "Choose hybrid bid P. Both P and anomaly bid Q fit the budget."
+      text: "Correct. R is the hybrid bid, and it also costs the least in the first year."
   B:
     - type: paragraph
-      text: "Choose anomaly bid P. It fits the budget and hybrid bid Q costs too much."
+      text: "Wrong. P is the hybrid bid, because it costs the most in the first year."
   C:
     - type: paragraph
-      text: "Choose hybrid bid R. Both R and anomaly bid Q fit the budget."
+      text: "Wrong. R is the signature bid, because its setup charge is the lowest."
   D:
     - type: paragraph
-      text: "Choose anomaly bid R. It fits the budget and hybrid bid Q costs too much."
+      text: "Wrong. R is the anomaly bid at $9,000, and Q is the hybrid bid at $10,500."
 key: D
 option_order: free
-judgment: true
-runner_up:
-  option: B
-  why: >-
-    P is affordable and Q is over budget, but P has the lowest two-year total.
-    Its signature checks alone cannot meet the requirement.
+judgment: false
+runner_up: null
 option_evidence:
-  A: "P costs the most after one year, but its $8,000 two-year total is the lowest of the three."
-  B: "P fits the budget but its lowest total identifies signature detection, which lacks anomaly checks."
-  C: "R has the highest annual fee, but its $9,000 total falls below Q at $10,500."
-  D: "R is the middle bid at $9,000 and supplies anomaly detection. Hybrid bid Q costs $1,500 too much."
+  A: "R's annual fee is the highest, but its $9,000 two-year total is below Q's $10,500."
+  B: "P costs $7,500 in the first year, the most, but its $8,000 two-year total is the lowest."
+  C: "R's setup charge is the lowest, but its $9,000 total is above P's $8,000."
+  D: "Two-year totals are P $8,000, R $9,000 and Q $10,500. Hybrid costs the most, then anomaly, then signature."
 misconception_tags:
-  - rank-by-first-year-cost
-  - cheapest-as-anomaly
   - rank-by-annual-fee
+  - rank-by-first-year-cost
+  - rank-by-setup-charge
 explanation:
   - type: paragraph
     text: >-
-      Add setup and two annual payments for each bid. P costs $8,000, Q costs $10,500 and
-      R costs $9,000. P has the highest first-year cost but the lowest two-year cost,
-      so it offers signature detection and lacks the required anomaly checks. R has the
-      highest annual fee but the middle total. It supplies anomaly detection within budget.
-      Hybrid detection combines both methods and costs the most, putting Q $1,500 over budget.
+      Add the setup charge and two annual fees for each bid. P costs $8,000, R costs $9,000
+      and Q costs $10,500. Signature detection is cheapest, anomaly detection needs costlier
+      hardware, and hybrid detection combines both and costs the most. So P is the signature
+      bid, R the anomaly bid and Q the hybrid bid. Ranking by the annual fee, the setup charge
+      or the first year alone leaves out part of what each method costs to adopt.
 difficulty: hard
-est_seconds: 95
+est_seconds: 92
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: evaluate
-  concept: detector-budget-tradeoff
+  concept: detector-cost-claim
   evidence_kind: scenario-fact
   direction: forward
-scenario: acoustics-monitor-budget
+scenario: acoustics-bid-labels
 artifacts: []
 verification:
   kind: none
