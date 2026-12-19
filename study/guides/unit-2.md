@@ -398,7 +398,7 @@ The library grants Mira's badge access to the staff corridor during the day. Onl
 | 10:05 | Staff corridor | Grant | The badge has daytime corridor permission. |
 | 10:06 | Server room | Deny | The corridor grant gives no equipment-room permission. |
 
-The reader checked a credential and denied the second request. A vestibule controls physical passage. Neither log row counts how many people passed. If staff report people sharing one opening, pair the reader with a vestibule or turnstile and reinforce individual badging. Repairing a reader that incorrectly admits everyone would be a corrective action.
+Should staff repair the server room reader because the same badge worked a minute earlier? Check the permissions for each entrance. Both decisions match the policy. The corridor grant tells us the badge could unlock that door. To tell whether Mira herself walked through, staff would need another source, such as a guard who recognized her at the crossing.
 
 ### Keep a critical desk running [coverage: LO-2.3.B, EK-2.3.B.7, EK-2.3.B.8]
 
@@ -429,11 +429,11 @@ Mira has $350 to put the plan into practice this month. The library already has 
 
 The cheapest purchase would crowd out one of the first two. The reasoning depends on the consequences and the quoted coverage. If the generator did not serve the desk, the same UPS would buy only eight minutes and the decision would need another look.
 
-### Check yourself [coverage: LO-2.3.A, EK-2.3.A.1, EK-2.3.A.2, LO-2.3.B, EK-2.3.B.4, EK-2.3.B.5, EK-2.3.B.6, EK-2.3.B.7, EK-2.3.B.8]
+### Check yourself [coverage: LO-2.3.A, EK-2.3.A.1, EK-2.3.A.2, LO-2.3.B, EK-2.3.B.4, EK-2.3.B.6, EK-2.3.B.7, EK-2.3.B.8]
 
 1. A relief worker asks to use Mira's badge while waiting for a replacement. What should Mira do?
 2. A worker locks the screen at lunch but leaves a completed change form facing up. Which rule still needs attention?
-3. Two people repeatedly enter together when a reader approves one badge. What physical change addresses that weakness?
+3. At noon the corridor reader grants access to Mira's badge. A working door sensor shows the door stayed closed until the grant expired. Can both records be accurate? Should staff count a crossing here?
 4. A public lookup terminal needs no removable storage. Which change closes the route from a plugged-in drive?
 5. If a UPS supports the desk for six minutes and the generator supplies its circuit after nine, how long is the gap? Why does the gap matter when comparing quotes?
 
@@ -441,7 +441,7 @@ The cheapest purchase would crowd out one of the first two. The reasoning depend
 
 1. Keep the badge and direct the worker to the approved replacement or visitor process. Each person needs individual authorization.
 2. The clean desk rule. Put the form in protected storage so an onlooker cannot read it.
-3. A controlled vestibule or turnstile limits passage per approval. The reader alone checks the credential.
+3. Yes. The reader can release the lock even if nobody pushes the door open. Count one approval and zero crossings through that door during the grant.
 4. Disable the unused USB data ports. The drive then has no data connection through those ports.
 5. Three minutes. A cheaper unit that runs out early still allows a shutdown, so its price alone gives a poor measure of its value.
 

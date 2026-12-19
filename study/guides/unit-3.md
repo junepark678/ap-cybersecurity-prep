@@ -322,7 +322,7 @@ A **stateless firewall** evaluates each packet independently. A packet can carry
 
 ### Put the firewall on the path [coverage: LO-3.4.C, EK-3.4.C.1, EK-3.4.C.2, EK-3.4.C.3]
 
-Draw a line from each sender to each destination. Mark every place a line enters or leaves a segment. The course calls for a dedicated firewall for each segment, configured for its own services and risks. Protect every connection between the internal network and the public internet, including a second connection used only during outages. A rule on the main link has no effect when traffic takes the spare link.
+Draw a line from each sender to each destination. Mark every place a line enters or leaves a segment. The course calls for a dedicated firewall for each segment, configured for its own services and risks. Place a firewall at every point where traffic crosses between the internal network and the public internet. Trace both the request and the reply to check which rules apply in each direction.
 
 At the library, the visitors' boundary permits access to public resources. The staff boundary controls requests leaving the desks. The DMZ boundary admits public catalog requests while restricting access to the preview server. The loans boundary accepts only the required staff connections. A packet may need permission at more than one boundary. If the staff firewall allows a preview request and the DMZ firewall denies it, the request stops at the DMZ.
 
@@ -421,18 +421,18 @@ Use the original preview table for questions 1–3.
 ### Check yourself [coverage: LO-3.4.A, EK-3.4.A.3, LO-3.4.C, EK-3.4.C.3, LO-3.4.D, EK-3.4.D.1, EK-3.4.D.2, EK-3.4.D.3]
 
 1. A new inbound TCP request from `10.42.30.14` uses source port 22 and destination port 80. Which row decides it, and why?
-2. Ignoring the final catch-all, which two rows match the loaner's web request? Which acts first?
+2. Mira proposes swapping rows 1 and 2 while leaving rows 3 and 4 in place. A colleague says this could change a decision because one row denies and the other allows. Give an example that proves the claim or use the source addresses to rule it out.
 3. Write a rule allowing the desk at `10.42.20.14` to administer the preview server by SSH as well. Where could it go?
 4. Which firewall feature establishes that a packet belongs to an approved exchange?
-5. The library adds a second internet link for outages. Where should filtering apply while that link is active?
+5. A staff desk requests a page from a public website. The internet firewall records one ingress event and one egress event for the exchange. Which entry describes the request and which describes the reply?
 
 **Answers**
 
 1. Row 4 denies it. The visitor address misses both the loaner and staff range. Row 2 requires destination port 22 and the designated administrator address.
-2. Rows 1 and 3. Row 1 denies the loaner before the staff permission can apply.
+2. A different decision would require a request that matches both rows. Row 1 applies only to the loaner at `10.42.20.27` and row 2 only to the administrator at `10.42.20.9`. One request has a single source address, so the swap cannot change a decision.
 3. `Allow inbound TCP port 22 from 10.42.20.14;` can go anywhere before row 4, for example just after row 2. None of the first three rows matches that source and destination port together.
 4. Stateful filtering checks connection records to recognize the exchange. A next-generation firewall with that feature can do this too.
-5. Filter entry and exit on the second link too. It is another path between the internal network and the internet.
+5. The request is egress because it leaves the library for the public internet. The reply is ingress because it crosses back into the library.
 
 ## 3.5 Detecting Network Attacks [coverage: LO-3.5.A, LO-3.5.B, LO-3.5.C, LO-3.5.D, LO-3.5.E]
 
