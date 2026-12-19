@@ -145,3 +145,46 @@ test('exact Jammy evidence remains pending and cannot approve any library or the
     assert.ok(changed.some(message => message.includes(name + ': expected SHA-256')), name);
   }
 });
+
+test('pending launcher records the original x86_64 build and installed Alpine revisions', () => {
+  const { build, dependencies, sha256: runtime } = review.launcher;
+  assert.equal(review.status, 'pending');
+  assert.equal(runtime, '617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46');
+  assert.equal(build.artifactId, 12218723981);
+  assert.equal(build.artifactSha256, '2846e576967ab10660a48a0d038bdd0ffe35267eef00f64a74839e841bc1d5b3');
+  assert.equal(build.logSha256, 'b7ef27950ff358619a262a8ce0afc12960d19c2351d0feae4748e2abc1dc871b');
+  assert.match(build.command, /-static-pie runtime\.c -lsquashfuse -lsquashfuse_ll -lzstd -lz -lfuse3 -lmimalloc -o runtime$/);
+  const alpine = dependencies.filter(item => item.package);
+  assert.deepEqual(alpine.map(item => [item.name, item.package, item.version]), [
+    ['musl', 'musl-dev', '1.2.5-r11'],
+    ['libzstd', 'zstd-static', '1.5.6-r2'],
+    ['zlib', 'zlib-static', '1.3.2-r1'],
+    ['mimalloc', 'mimalloc2-dev', '2.1.7-r0'],
+  ]);
+  for (const item of alpine) {
+    assert.ok(item.source.includes('/8f01bd5af18e4f66b7df105bdd7cab10de2ee1fa/'));
+    assert.match(item.recipeSha256, /^[a-f0-9]{64}$/);
+    assert.match(item.review, /pending/);
+  }
+});
+
+test('matching changes to launcher evidence in both packaged indexes fail the source pin', async () => {
+  const policy = await loadPolicy(defaultPolicy);
+  for (const alter of [
+    launcher => { launcher.build.artifactSha256 = sha256('another ZIP'); },
+    launcher => { launcher.build.command = launcher.build.command.replace(' -lmimalloc', ''); },
+    launcher => { launcher.dependencies.find(item => item.name === 'musl').version = '1.2.5-r12'; },
+    launcher => { launcher.dependencies = launcher.dependencies.filter(item => item.name !== 'mimalloc'); },
+  ]) {
+    const copy = structuredClone(review);
+    alter(copy.launcher);
+    const hash = sha256(JSON.stringify(copy, null, 2) + '\n');
+    const files = trees('appimage');
+    for (const tree of Object.values(files)) tree.set(index, { hash });
+    const problems = [];
+    await loadLinuxPolicy(policy, 'appimage', files, problems);
+    for (const root of ['payload', 'installed']) {
+      assert.ok(problems.some(message => message.includes(root + '/' + index + ': expected SHA-256')), root);
+    }
+  }
+});

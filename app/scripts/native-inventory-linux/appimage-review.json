@@ -8,13 +8,22 @@
     "runtimeAsset": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64",
     "sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
     "review": "The unbundled runtime asset has zeroes in .digest_md5 (16 bytes at offset 932096). Each observed image changed only those bytes in the prefix. Always verify the whole installer separately.",
+    "build": {
+      "job": "https://github.com/AppImage/type2-runtime/actions/runs/39320578745/job/118293253809",
+      "artifactId": 12218723981,
+      "artifactSha256": "2846e576967ab10660a48a0d038bdd0ffe35267eef00f64a74839e841bc1d5b3",
+      "logSha256": "b7ef27950ff358619a262a8ce0afc12960d19c2351d0feae4748e2abc1dc871b",
+      "baseImage": "docker.io/library/alpine:3.21@sha256:ce64758a109eb420d874a118f87920e625e12d3634e03b4a5573fd9f6e5d3507",
+      "command": "clang -I/usr/local/include/squashfuse -I/usr/include/fuse3 -std=gnu99 -Os -D_FILE_OFFSET_BITS=64 -DGIT_COMMIT=\\\"https://github.com/AppImage/type2-runtime/commit/fedfad5\\\" -T data_sections.ld -ffunction-sections -fdata-sections -Wl,--gc-sections -static -Wall -Werror -static-pie runtime.c -lsquashfuse -lsquashfuse_ll -lzstd -lz -lfuse3 -lmimalloc -o runtime"
+    },
     "dependencies": [
       {
         "name": "libfuse 3.15.0",
         "licences": "LGPL-2.1 for library, patched and statically linked",
         "source": "https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz",
         "sha256": "70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0",
-        "patch": "https://github.com/AppImage/type2-runtime/blob/fedfad51acc2860b2916a1eef32ba4a500ff31ef/patches/libfuse/mount.c.diff"
+        "patch": "https://github.com/AppImage/type2-runtime/blob/fedfad51acc2860b2916a1eef32ba4a500ff31ef/patches/libfuse/mount.c.diff",
+        "patchSha256": "1c7fd9e26717545a476b226b083a9f9d05676c180edbd71a04bbd8a73599dc44"
       },
       {
         "name": "squashfuse 0.5.2",
@@ -25,26 +34,38 @@
       {
         "name": "musl",
         "licences": "MIT and additional terms",
-        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/main/musl/APKBUILD",
-        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+        "source": "https://github.com/alpinelinux/aports/blob/8f01bd5af18e4f66b7df105bdd7cab10de2ee1fa/main/musl/APKBUILD",
+        "package": "musl-dev",
+        "version": "1.2.5-r11",
+        "recipeSha256": "3ded84b16ddfc4866ad69057d767d5539f8c390e07f42949f716e023b73bde25",
+        "review": "Candidate source and linked notices pending review."
       },
       {
         "name": "libzstd",
         "licences": "BSD or GPL terms",
-        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/main/zstd/APKBUILD",
-        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+        "source": "https://github.com/alpinelinux/aports/blob/8f01bd5af18e4f66b7df105bdd7cab10de2ee1fa/main/zstd/APKBUILD",
+        "package": "zstd-static",
+        "version": "1.5.6-r2",
+        "recipeSha256": "7344ccab938fb86eb3eb437f1caa11c99ceca58c475b31458d3ab04cce2e2388",
+        "review": "Candidate source and linked notices pending review."
       },
       {
         "name": "zlib",
         "licences": "Zlib",
-        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/main/zlib/APKBUILD",
-        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+        "source": "https://github.com/alpinelinux/aports/blob/8f01bd5af18e4f66b7df105bdd7cab10de2ee1fa/main/zlib/APKBUILD",
+        "package": "zlib-static",
+        "version": "1.3.2-r1",
+        "recipeSha256": "6a3c1cfd5f3670a84b1ad522d0007be2282b4fa2441b29273a12d32a86693ec3",
+        "review": "Candidate source and linked notices pending review."
       },
       {
         "name": "mimalloc",
         "licences": "MIT",
-        "source": "https://github.com/alpinelinux/aports/blob/e8ba29e006d12c47767a2ba6d528561de185970d/community/mimalloc2/APKBUILD",
-        "review": "Alpine 3.21 build dependency. Exact revision and linked notices pending."
+        "source": "https://github.com/alpinelinux/aports/blob/8f01bd5af18e4f66b7df105bdd7cab10de2ee1fa/community/mimalloc2/APKBUILD",
+        "package": "mimalloc2-dev",
+        "version": "2.1.7-r0",
+        "recipeSha256": "bb2618381e98ef508b41697d9177b7d1fef6f61bf38543aa055b9e0002c3c54b",
+        "review": "Missing from the runtime licence list. Archive variant, source and notice review pending."
       }
     ]
   },
