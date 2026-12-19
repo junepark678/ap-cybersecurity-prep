@@ -12,7 +12,8 @@
 // chooser, drawn, with the app still running (X11 hosts only). Phase E seeds a
 // finished attempt through WebDriver, then clicks "Print summary" as a user:
 // GTK's print dialog must be drawn, close on Escape with the page answering
-// again, and print to a PDF file (X11 hosts, dev content).
+// again, and, accepted as it opens, print a PDF summary into Downloads (X11
+// hosts, dev content).
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
@@ -22,6 +23,7 @@ import { deflateSync } from 'node:zlib';
 import { decodePng } from '/smoke/png.mjs';
 import { WebDriverClient } from '/smoke/webdriver.mjs';
 import { awaitExport, list as listDownloads } from './export-check.mjs';
+import { judgePrint, pdfPages, SUMMARY_NAME } from './print-check.mjs';
 import { finishedAttempt } from './seed-attempt.mjs';
 
 const env = process.env;
@@ -522,7 +524,9 @@ async function printDialog() {
     result.notes.push(printSpots ? 'print dialog not opened: no pointer input on this session' : 'print dialog not opened: no seeded attempt with this content');
     return;
   }
-  // GTK's "Print to File" writes output.pdf to the working directory unless the user picks a file.
+  // Left to itself, GTK's "Print to File" writes output.pdf to the working directory. The shell presets
+  // it to a practice-summary PDF in Downloads instead (#307), so the app runs from an empty directory
+  // that must stay empty.
   const work = mkdtempSync(path.join(env.TMPDIR ?? '/tmp', 'apcy-print-'));
   const child = spawn(APPIMAGE, ['--appimage-extract-and-run'], { env, cwd: work, stdio: ['ignore', 'pipe', 'pipe'] });
   const chunks = [];
@@ -534,7 +538,9 @@ async function printDialog() {
     await sleep(3000);
     display.focus(window);
     const click = (x, y) => run('xdotool', ['mousemove', String(x), String(y), 'click', '1']);
+    let opened = 0;
     const openDialog = async () => {
+      opened = Date.now();
       click(window.x + printSpots.results.x, window.y + printSpots.results.y);
       await sleep(2500);
       click(window.x + printSpots.print.x, window.y + printSpots.print.y);
@@ -543,7 +549,8 @@ async function printDialog() {
       return dialog;
     };
 
-    // 1. Open, see it drawn, cancel, and the page answers again.
+    // 1. Open, see it drawn, cancel, and the page answers again. Nothing is saved.
+    const before = listDownloads(downloads);
     let dialog = await openDialog();
     check('print: "Print summary" opens GTK\'s print dialog and the app keeps running', Boolean(dialog) && child.exitCode === null,
       { dialog, exit: child.exitCode, signal: child.signalCode });
@@ -564,33 +571,39 @@ async function printDialog() {
       run('xdotool', ['key', 'Escape']);
     }
     const cancelled = dialog ? await waitFor('the dialog to close', () => !findDialog(), 10_000).then(() => true, () => false) : false;
-    const before = digest(windowShot(window.id));
+    const page = digest(windowShot(window.id));
     click(window.x + printSpots.home.x, window.y + printSpots.home.y);
-    const answered = await waitFor('the page to change', () => digest(windowShot(window.id)) !== before, 10_000).then(() => true, () => false);
-    check('print: Escape closes the dialog and the page answers a click again', cancelled && answered && child.exitCode === null,
-      { cancelled, answered, exit: child.exitCode });
+    const answered = await waitFor('the page to change', () => digest(windowShot(window.id)) !== page, 10_000).then(() => true, () => false);
+    const afterCancel = { downloads: listDownloads(downloads).filter((name) => !before.includes(name)), work: readdirSync(work) };
+    check('print: Escape closes the dialog, saves nothing, and the page answers a click again',
+      cancelled && answered && child.exitCode === null && afterCancel.downloads.length === 0 && afterCancel.work.length === 0,
+      { cancelled, answered, exit: child.exitCode, ...afterCancel });
 
-    // 2. Print to the bundled file backend: select "Print to File", then Print.
+    // 2. Accept the dialog as it opens: no printer or file is picked, only Print is pressed. Print to File
+    //    must be preselected with a practice-summary PDF in Downloads, and that is where the file must land.
     dialog = await openDialog();
     let pdf = null;
     if (dialog) {
       const area = geometry(dialog);
-      click(area.x + 83, area.y + 86);
-      await sleep(1200);
       click(area.x + area.width - 55, area.y + area.height - 30);
-      const file = path.join(work, 'output.pdf');
-      pdf = await waitFor('output.pdf', () => {
-        try {
-          const bytes = readFileSync(file);
-          return bytes.length > 0 && bytes.subarray(-6).toString('latin1').includes('%%EOF') ? bytes : null;
-        } catch { return null; }
+      pdf = await waitFor('a practice-summary PDF in Downloads', () => {
+        for (const name of listDownloads(downloads)) {
+          if (before.includes(name) || !SUMMARY_NAME.test(name)) continue;
+          try {
+            const bytes = readFileSync(path.join(downloads, name));
+            if (pdfPages(bytes) > 0) return bytes;
+          } catch { /* still being written */ }
+        }
+        return null;
       }, 30_000).catch(() => null);
     }
+    const printed = Date.now();
     const closedAfterPrint = await waitFor('the dialog to close', () => !findDialog(), 10_000).then(() => true, () => false);
-    const pages = pdf ? (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length : 0;
-    check('print: printing to a file writes a PDF and the app keeps running',
-      Boolean(pdf) && pdf.subarray(0, 5).toString('latin1') === '%PDF-' && pages > 0 && closedAfterPrint && child.exitCode === null,
-      { dialog, bytes: pdf?.length ?? 0, pages, closedAfterPrint, exit: child.exitCode });
+    const verdict = judgePrint({ before, after: listDownloads(downloads), work: readdirSync(work), pdf, opened, printed });
+    if (pdf && verdict.name) writeFileSync(path.join(OUT, 'print-summary.pdf'), pdf);
+    check('print: accepting the dialog as it opens saves one practice-summary PDF to Downloads, none to the working directory, and the app keeps running',
+      Boolean(dialog) && verdict.ok && closedAfterPrint && child.exitCode === null,
+      { dialog, ...verdict, closedAfterPrint, exit: child.exitCode });
 
     display.close();
     const code = await waitGone(child, 20_000);
