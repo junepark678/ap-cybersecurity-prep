@@ -15,39 +15,36 @@ stimulus:
   ref: exam-1-s05
 stem:
 - type: paragraph
-  text:
-  - 'Which account does the audit log associate with the '
-  - code: move
-  - ' operation on the image?'
+  text: The original image must stay in its folder. Which account broke this rule, and how can staff tell?
 options:
   A:
   - type: paragraph
-    text: alind
+    text: The file activity log identifies alind.
   B:
   - type: paragraph
-    text: ipike
+    text: The file digest check identifies zrist.
   C:
   - type: paragraph
-    text: dtoma
+    text: The file digest check identifies alind.
   D:
   - type: paragraph
-    text: zrist
+    text: The file activity log identifies zrist.
 key: D
 option_order: free
 judgment: false
 option_evidence:
-  A: At 08:01 this account opened the image.
-  B: This worker edited weave.csv.
-  C: This account copied the image at 08:09.
-  D: The move at 08:06 names zrist.
+  A: Row 2 records alind opening the image, an action that leaves it in place.
+  B: Row 6 names zrist, but the digest check compares file contents without identifying an account.
+  C: A digest mismatch cannot attribute a relocation, and row 2 shows alind opening the image.
+  D: The file activity log pairs zrist with the move of swatch.png to the archive in row 6.
 misconception_tags:
 - open-as-move
-- edit-as-move
-- copy-as-move
+- digest-as-account-record
+- digest-as-proof-against-opener
 explanation:
 - type: paragraph
-  text: The 08:06 entry records zrist moving the image to the archive. The log shows alind opening
-    it, ipike editing the batch file and dtoma making a later copy.
+  text: The file activity log ties the 08:06 move to zrist. At 08:01, alind opened the image without
+    relocating it. A digest check compares file contents and cannot identify who moved the image.
 difficulty: easy
 est_seconds: 42
 calibration_anchor: formats.system_log

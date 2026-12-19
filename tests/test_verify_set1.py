@@ -4,6 +4,7 @@ from dataclasses import replace
 from itertools import permutations
 
 import pytest
+from apcy.verify import runner
 from apcy.verify.hooks.set1 import (
     image_move,
     outbound_request,
@@ -11,7 +12,7 @@ from apcy.verify.hooks.set1 import (
     service_addition,
     unfiltered_route,
 )
-from apcy.verify.items import Option, ParsedItem
+from apcy.verify.items import OPTION_LABELS, Option, ParsedItem
 
 
 def table(headers, *rows):
@@ -151,17 +152,81 @@ def outbound():
     )
 
 
-def audit(action="move chart.png to archive", extra="copy chart.png to desk"):
+def audit_log(action, extra):
     rows = [
         {"n": n, "text": f"May 15 12:00:0{n} box sshd[3]: file audit user={entry}"}
         for n, entry in enumerate(["oak open chart.png", f"elm {action}", f"ash {extra}"], start=1)
     ]
+    return {"type": "log", "rows": rows}
+
+
+def audit(action="move chart.png to archive", extra="copy chart.png to desk"):
     return question(
         "Which account does the audit log associate with the move operation on the image?",
         "Recorded activity.",
-        [{"type": "log", "rows": rows}],
+        [audit_log(action, extra)],
         ["oak", "elm", "ash", "fir"],
     )
+
+
+def attribution(action="move chart.png to archive", extra="copy chart.png to desk"):
+    return question(
+        "The original image must stay in its folder. "
+        "Which account broke this rule, and how can staff tell?",
+        "The remote file service logs staff actions. A separate monitor alerts when the "
+        "digest of an original file differs from its approved value.",
+        [audit_log(action, extra)],
+        [
+            "The file digest check identifies ash.",
+            "The file activity log identifies elm.",
+            "The file digest check identifies elm.",
+            "The file activity log identifies ash.",
+        ],
+    )
+
+
+@pytest.mark.parametrize(
+    "item, correct",
+    [
+        (attribution(), 1),
+        (attribution("open chart.png", "move chart.png to desk"), 3),
+    ],
+)
+def test_image_attribution_requires_both_the_method_and_the_mover(item, correct):
+    for order in permutations(item.options):
+        printed = replace(item, options=order)
+        key = OPTION_LABELS[order.index(item.options[correct])]
+        assert runner.check_hook(printed, "logs.image-move", key) is None
+        for stale in set(OPTION_LABELS) - {key}:
+            error = runner.check_hook(printed, "logs.image-move", stale)
+            assert f"selects {key} (wrong key letter)" in error
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ash",
+        "The sign-in log identifies ash.",
+        "The file digest check identifies fir.",
+        "The file digest check identifies oak.",
+        "The file activity log identifies ash.",
+    ],
+)
+def test_image_attribution_rejects_incomplete_or_unbalanced_pairs(text):
+    item = attribution()
+    changed = replace(item.options[0], text=text)
+    with pytest.raises(ValueError):
+        image_move(replace(item, options=(changed, *item.options[1:])))
+
+
+def test_image_attribution_needs_the_printed_monitoring_rules_and_a_move():
+    item = attribution()
+    intro, log = item.stimulus
+    changed = intro | {"text": intro["text"].replace("staff actions", "session lengths")}
+    with pytest.raises(ValueError, match="activity logging"):
+        image_move(replace(item, stimulus=(changed, log)))
+    with pytest.raises(ValueError, match="account moving"):
+        image_move(attribution("copy chart.png to archive"))
 
 
 def test_permitted_packets_must_also_match_the_request():
@@ -219,6 +284,7 @@ def test_below_claim_uses_both_actual_scores(limit, valid):
         (service_addition, services(), "best meets", "instead blocks"),
         (outbound_request, outbound(), "outbound", "inbound"),
         (image_move, audit(), "move", "copy"),
+        (image_move, attribution(), "stay in", "leave"),
     ],
 )
 def test_changed_question(recipe, item, old, new):

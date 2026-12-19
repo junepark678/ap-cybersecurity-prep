@@ -15,38 +15,39 @@ stimulus:
   ref: exam-1-s01
 stem:
 - type: paragraph
-  text: Which tactic does the second caller use by claiming the right to give orders?
+  text: Which response does the second caller try to trigger to get the worker to share the
+    private roster?
 options:
   A:
   - type: paragraph
-    text: Authority
+    text: Concern about a deadline
   B:
   - type: paragraph
-    text: Consensus
+    text: Conformity with peers
   C:
   - type: paragraph
-    text: Familiarity
+    text: Obedience to authority
   D:
   - type: paragraph
-    text: Scarcity
-key: A
+    text: Trust in a friend
+key: C
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: The claimed supervisor rank is the basis for expecting obedience.
-  B: The second caller makes no claim about coworkers complying.
-  C: The caller invokes supervisory power without claiming a personal bond.
-  D: The order offers no item in limited supply.
+  A: The second caller sets no deadline for sending the roster.
+  B: The caller says nothing about what other workers have done.
+  C: The caller claims to be the supervisor and gives a direct order.
+  D: The caller makes no claim of friendship with the worker.
 misconception_tags:
-- consensus-without-peers
-- familiarity-without-bond
-- scarcity-without-shortage
+- order-as-time-pressure
+- order-as-peer-pressure
+- rank-as-personal-trust
 explanation:
 - type: paragraph
-  text: The caller expects obedience because a supervisor can direct a worker. That is an appeal
-    to authority. Consensus would cite other workers' actions, familiarity would draw on a personal
-    connection, and scarcity would suggest a limited supply.
+  text: The second caller gives a direct order as a supposed supervisor. A worker who obeys
+    that claimed authority without checking could hand over the private roster. There is no
+    deadline, example of coworkers complying or appeal to friendship.
 difficulty: easy
 est_seconds: 35
 calibration_anchor: none

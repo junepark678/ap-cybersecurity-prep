@@ -14,40 +14,40 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: A controller built into a platform barrier at Elmloop Transit uses specialized instructions to drive the barrier motor. It has very little storage and runs slowly compared with the office computers, so it cannot host the security software installed on staff machines. Which device class should the analyst record for it in the risk notes?
+  text: A small controller built into a platform barrier at Elmloop Transit uses specialized instructions to drive the barrier motor. Staff computers at the station run anti-malware software. An analyst is adding the controller to the station's risk notes. Which entry correctly classifies the controller and names a weakness that adds to its risk?
 options:
   A:
   - type: paragraph
-    text: Embedded computer
+    text: Embedded computer with limited capacity for malware detection
   B:
   - type: paragraph
-    text: Handheld computer
+    text: Embedded computer with many rider records at risk of theft
   C:
   - type: paragraph
-    text: Network server
+    text: Handheld computer with limited capacity for malware detection
   D:
   - type: paragraph
-    text: Personal computer
+    text: Handheld computer with many rider records at risk of theft
 key: A
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: The controller is built into a machine, uses specialized instructions to work its motor, and has little storage and low speed, which describes an embedded computer.
-  B: Nothing in the stem says the controller is small, portable or battery powered.
-  C: The stem describes no service the controller supplies to other machines over a network.
-  D: The controller is built into the barrier and supports no one's documents, browsing or media.
+  A: The controller is built into a machine and uses specialized instructions to work its motor, so it is an embedded computer. Embedded computers tend to be slower and have very little storage, so it probably cannot run the software that protects the staff computers, and malware on it could go undetected.
+  B: The class is right, but embedded computers have very little storage and this one only drives a motor, so a large store of rider records is not a weakness the stem supports.
+  C: The weakness fits, but the controller is built into a barrier rather than being a small battery-powered device that people carry, so it is not a handheld computer.
+  D: The controller is built into a barrier, so it is not a handheld computer, and the stem gives it no store of rider records.
 misconception_tags:
+- embedded-device-holds-bulk-data
 - small-device-means-handheld
-- networked-device-means-server
-- any-computer-is-personal-computer
+- data-theft-is-every-device-weakness
 explanation:
 - type: paragraph
-  text: An embedded computer is built into a machine and uses specialized instructions to work with that machine's parts. Compared with other computers it is usually slower, cheaper and has very little storage, which is why the barrier controller cannot run the software used on staff machines. Recording it as embedded tells the analyst not to count on that software for this device.
+  text: An embedded computer is built into a machine and uses specialized instructions to work with that machine's parts, as this controller does with the barrier motor. Compared with other computers, embedded computers tend to run slower and have very little storage. That makes it unlikely that the controller can run the anti-malware software the staff computers use. Without that protection, malware that reaches the controller could go unnoticed, so this is the weakness the risk notes should record.
 - type: paragraph
-  text: A handheld computer is small and battery powered, a server supplies services to other machines over a network, and a personal computer supports one person's everyday work. The barrier controller fits none of those descriptions.
+  text: Option B keeps the right class but names the wrong weakness. An embedded computer has very little storage, and this one only drives a motor, so nothing suggests it holds a large set of rider records. A handheld computer is a small, battery-powered device such as a phone or tablet that people carry, not a controller built into a barrier, so options C and D misclassify the device whatever weakness they name.
 difficulty: easy
-est_seconds: 45
+est_seconds: 70
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -61,4 +61,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. Options are in alphabetical order (alpha slot) with the key at A. Key rests on 4.1.A.4 (built into machines, specialized instructions, slower, cheaper, little storage).'
+review_note: 'Demand: recognition of the embedded class plus the weakness its traits imply, revised for finding astra-r1-02. The stem no longer states the controller''s capacity limit or that it cannot run the staff software; the student must supply both from 4.1.A.4 and relate the result to risk. Options cross class (embedded, handheld) with weakness (no room for anti-malware, bulk rider records), so each class and each weakness appears twice and neither half cues the key. Options are in alphabetical order (alpha slot) with the key at A. Key rests on 4.1.A.4 (built into machines, specialized instructions, slower, cheaper, little storage). 4.4.B.1 agrees that many embedded devices cannot run a local detector but is not needed.'

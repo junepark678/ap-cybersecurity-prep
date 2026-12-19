@@ -17,7 +17,7 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Low confidentiality risk because each report omits part of the history."
+      text: "High confidentiality risk because codes reveal who went where."
   B:
     - type: paragraph
       text: "High integrity risk because readers can combine entries into new records."
@@ -26,18 +26,18 @@ options:
       text: "High availability risk because both reports are accessible to readers."
   D:
     - type: paragraph
-      text: "High confidentiality risk because codes reveal who went where."
-key: D
+      text: "Low confidentiality risk because each report omits part of the history."
+key: A
 option_order: free
 judgment: true
 runner_up:
-  option: A
+  option: D
   why: "It identifies confidentiality but treats the codes as unlinked even though the same readers can use both reports."
 option_evidence:
-  A: "The same codes appear in both reports, so readers can connect the fields."
+  A: "The linked fields reveal named trips, a high-impact loss that is highly likely."
   B: "Combining information reveals travel details without altering the source records."
   C: "The extra readers learn information while authorized users retain access."
-  D: "The linked fields reveal named trips, a high-impact loss that is highly likely."
+  D: "The same codes appear in both reports, so readers can connect the fields."
 misconception_tags:
   - rate-reports-separately
   - linking-as-alteration

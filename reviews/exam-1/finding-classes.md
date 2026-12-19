@@ -1,0 +1,16 @@
+# Exam 1 findings to check across Exams 2–5
+
+This list tracks the checks for #44. The [first Astra report](astra-r1.md)
+records the evidence. The [ledger](ledger.yaml) tracks resolution separately.
+
+| Astra round 1 | Pilot question | Check on each subsequent form |
+| --- | --- | --- |
+| 01 | 27 | For protection questions, require the student to connect a mechanism to what it protects and from whom. |
+| 02 | 44 | For risk identification, check whether the stem supplies the weakness while the options test only device labels. |
+| 03 | 51 | For risk judgments, give evidence of both recurrence and impact. Check whether the answer requires both. |
+| 04 | 52 | Check whether a log question can be solved by matching a verb to a name without interpreting the kind of evidence recorded. |
+| 05 | 1 | Trace each option explanation to an observation. Distinguish a host named in a log from an inferred actor or process. |
+| 06 | 22 | Compare the nouns in the stem with all four options. Look for a unique match that bypasses the evidence. |
+| 07 | 42 | Check shared exhibits for a direct paraphrase of the key. Test whether plausible alternatives use the same kinds of actors and actions. |
+| 08 | 36 | Compare the reasoning needed to answer with the planned task shape. An explanation requires a reason as well as a selection. |
+| 09 | Whole form | Read key sequences by visible prompt type, figure use and option ordering. Check for runs and missing letters within those groups. |
