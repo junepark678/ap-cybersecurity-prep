@@ -32,41 +32,42 @@ stem:
     text: >-
       The forms service records the order of the fields for each request. The lookup service
       logs the submitted values. The query service lists words in the application’s own
-      template. Part and finish normally contain five-letter product terms. Which entry
-      should an analyst report as a possible SQL injection indicator in submitted data?
+      template. Part and finish normally contain five-letter product terms. Which finding
+      about possible SQL injection indicators does the log support?
 options:
   A:
     - type: paragraph
-      text: "The part entry in K3"
+      text: "A query keyword appears in one submission, in K3’s part field."
   B:
     - type: paragraph
-      text: "The part entry in K2"
+      text: "Both submissions contain a query keyword in the part field."
   C:
     - type: paragraph
-      text: "The finish entry in K3"
+      text: "A query keyword appears in one submission, in K3’s finish field."
   D:
     - type: paragraph
-      text: "The finish entry in K2"
+      text: "Query keywords appear in the templates but in neither submission."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "K3 maps its second value, WHERE, to part."
-  B: "K2 supplies WHEEL for part. FROM is recorded separately in the template."
-  C: "K3 maps its first value, MATTE, to finish."
-  D: "K2 supplies GREEN for finish."
+  A: "Rows 2 and 3 put WHERE in the part field of K3. K2 supplies WHEEL and GREEN in row 4."
+  B: "Rows 1 and 4 give WHEEL as the K2 part. FROM in row 5 belongs to the template."
+  C: "Row 2 puts finish first in K3, so its value in row 3 is MATTE."
+  D: "WHERE appears in the K3 submission in row 3 as well as in the template in row 6."
 misconception_tags:
   - template-as-user-data
   - reused-field-order
-  - uppercase-as-indicator
+  - overlooking-submitted-copy-of-template-word
 explanation:
   - type: paragraph
     text: >-
       Follow K3 from row 2 to row 3. Its second field is part, and WHERE is a database
       keyword in a place meant for a product term. That warrants review without proving an
-      attack. MATTE is the finish. K2 supplies WHEEL and GREEN. Capital letters alone are
-      routine here, and words in the application’s template do not come from the user.
+      attack. The finish in K3 is MATTE. Rows 1 and 4 give WHEEL and GREEN for K2.
+      FROM appears in the template for K2, outside the submitted data. WHERE appears in
+      both the template and the submission for K3.
 difficulty: hard
 est_seconds: 99
 calibration_anchor: none

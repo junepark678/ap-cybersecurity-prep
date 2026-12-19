@@ -23,44 +23,47 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      The access point serves one direction at a time. Cinderbay Kilns needs service at both P
-      and Q with as little coverage outside the glaze studio as possible.
+      The access point serves one direction at a time. Cinderbay Kilns needs service at P
+      on the morning shift and at Q on the afternoon shift. The signal should extend as
+      little as possible beyond the glaze studio walls.
   - type: paragraph
-    text: "Which adjustment should the technician record as the best fit?"
+    text: "Which schedule should the technician record as the best fit?"
 options:
   A:
     - type: paragraph
-      text: "Aim west and select reduced power."
+      text: "Aim west at reduced power for both shifts."
   B:
     - type: paragraph
-      text: "Aim east and select reduced power."
+      text: "Aim east at reduced power for both shifts."
   C:
     - type: paragraph
-      text: "Aim east and select full power."
+      text: "Aim east at reduced power for P and full power for Q."
   D:
     - type: paragraph
-      text: "Aim west and select full power."
+      text: "Use reduced power, aiming west for P and east for Q."
 key: B
 option_order: free
 judgment: true
 runner_up:
   option: C
   why: >-
-    Full power aimed east supplies both positions but also extends service beyond the wall.
+    Both shifts get service, but full power for Q extends the signal past the east wall
+    when reduced power would reach Q.
 option_evidence:
-  A: "The smaller west footprint misses both work positions."
+  A: "Both positions are east of the access point, outside the reduced-power west outline."
   B: "The solid east outline contains P and Q and stays inside the studio."
   C: >-
-    The dashed east outline reaches both positions but extends beyond the east wall.
+    P is covered in the morning, but the dashed east outline extends past the wall in the afternoon.
   D: >-
-    Full power to the west misses both positions and reaches past the west wall.
-misconception_tags: ["power-alone", "excess-range", "wrong-direction-more-power"]
+    Aiming east reaches Q in the afternoon, but aiming west misses P in the morning.
+misconception_tags: ["power-alone", "excess-range", "direction-relative-to-other-position"]
 explanation:
   - type: paragraph
     text: >-
-      Both work positions lie inside the solid outline east of the access point. At reduced
-      power that outline ends inside the studio. Full power aimed east extends past the wall.
-      Aiming west at either power misses both positions.
+      P is west of Q, but both are east of the access point. Aiming west misses P as well
+      as Q. The solid east outline contains both positions and stays inside the studio,
+      so reduced power works for both shifts. Raising power for Q would extend the signal
+      past the east wall without adding a required position.
 difficulty: medium
 est_seconds: 64
 calibration_anchor: none

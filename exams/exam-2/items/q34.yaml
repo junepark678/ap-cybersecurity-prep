@@ -14,46 +14,46 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Cinderbay Kilns bases theft likelihood on unsupervised access and impact on replacement
-      cost and data sensitivity. Visitors can reach loose price cards in the barrel store during
-      rare, escorted tours. The cards show public prices and cost pennies.
+      Cinderbay Kilns records the risk of theft by visitors to its barrel store. Staff rate
+      likelihood by how often visitors can reach an item unsupervised. They rate harm by
+      replacement cost and the sensitivity of the information exposed.
   - type: paragraph
     text: >-
-      Which entry records the risk of theft?
+      Which entry belongs in the low-risk section of the register?
 options:
   A:
     - type: paragraph
-      text: "Likely with little harm, given loose cards and cheap replacements."
+      text: "A cheap binder of public product photos at a counter where visitors wait alone daily"
   B:
     - type: paragraph
-      text: "Unlikely with serious harm, given rare tours and disclosure of prices."
+      text: "Order sheets with private customer addresses on a shelf shown on rare guided tours"
   C:
     - type: paragraph
-      text: "Unlikely with little harm, given escorts and cheap replacements."
+      text: "Public price cards worth pennies in an aisle open to visitors on rare escorted tours"
   D:
     - type: paragraph
-      text: "Likely with serious harm, given loose cards and disclosure of prices."
+      text: "A costly handheld scanner on a shelf within reach of visitors on escorted tours"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The cards can be picked up, but visits are rare and escorted."
-  B: "Prices are already public, so taking a card discloses no private information."
-  C: "Escorts limit the opportunity for theft, and replacing public price cards costs pennies."
-  D: "Loose cards do not establish unsupervised access, and the prices are public."
+  A: "The binder has little value, but visitors have daily opportunities to take it unobserved."
+  B: "A guide limits the opportunity for theft, but the order sheets contain private addresses."
+  C: "Rare escorted visits limit the opportunity for theft, and the cards are cheap and public."
+  D: "Escorts limit the opportunity for theft, but replacing the scanner would be expensive."
 misconception_tags:
-  - physical-reach-as-opportunity
-  - treating-public-prices-as-private
-  - opportunity-and-impact-inflation
+  - low-value-without-low-likelihood
+  - overlooking-sensitive-content
+  - overlooking-replacement-cost
 explanation:
   - type: paragraph
     text: >-
-      A visitor can touch a card, but an escort is present on the few occasions visitors come
-      in. That makes theft unlikely. Replacing a card costs pennies and the prices are public,
-      so the loss would be small. Calling theft likely overlooks the escort. Calling the loss
-      serious treats public information as sensitive. Together the two findings support a low
-      risk rating.
+      A low rating requires both an unlikely theft and little harm if it happens. Visitors
+      rarely enter the aisle and have an escort there. Replacing a card costs pennies and
+      its prices are public. The binder also has little value, but visitors spend time
+      alone with it daily. Losing the order sheets would expose private addresses, and
+      replacing the scanner would be expensive.
 difficulty: medium
 est_seconds: 66
 calibration_anchor: none
