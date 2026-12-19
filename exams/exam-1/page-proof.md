@@ -31,6 +31,7 @@ and addresses remain legible. Physical prints and student timing remain untested
 ## Cross-exam revisions
 
 The render at `e64431c` passed the render checks and checksum verification.
+Q4 now contains eight entries, bringing the Section I log total to 56.
 Of 65 images, 58 matched the previous proof byte for byte. A fresh inspection
 of the following seven images against the records found no clipping, missing
 text, row misalignment or misleading line breaks.
