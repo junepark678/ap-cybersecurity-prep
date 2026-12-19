@@ -31,29 +31,29 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Packing station during a fiber outage. Install on the cable route just after the merge."
+      text: "Parts counter during a cable outage. Install on the fiber route just after the merge."
   B:
     - type: paragraph
-      text: "Parts counter during a cable outage. Install on the fiber route just before the merge."
+      text: "Packing station during a fiber outage. Install on the cable route just before the merge."
   C:
     - type: paragraph
-      text: "Packing station during a fiber outage. Install on the cable route just before the merge."
+      text: "Parts counter during a cable outage. Install on the fiber route just before the merge."
   D:
     - type: paragraph
-      text: "Parts counter during a cable outage. Install on the fiber route just after the merge."
-key: D
+      text: "Packing station during a fiber outage. Install on the cable route just after the merge."
+key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "A new firewall there would see the packing traffic, but that traffic already crosses F2."
-  B: "The counter does bypass both checks, but its traffic joins the fiber route beyond the proposed firewall."
-  C: "Packing traffic already crosses F2 and joins the cable route beyond the proposed firewall."
-  D: "The counter joins the fiber route beyond F1. A firewall after that merge checks the bypass traffic."
+  A: "The counter joins the fiber route beyond F1. A firewall after that merge checks the bypass traffic."
+  B: "Packing traffic already crosses F2 and joins the cable route beyond the proposed firewall."
+  C: "The counter does bypass both checks, but its traffic joins the fiber route beyond the proposed firewall."
+  D: "A new firewall there would see the packing traffic, but that traffic already crosses F2."
 misconception_tags:
-  - overlook-downstream-filter
-  - filter-before-unchecked-merge
   - filter-before-protected-merge
+  - filter-before-unchecked-merge
+  - overlook-downstream-filter
 explanation:
   - type: paragraph
     text: >-

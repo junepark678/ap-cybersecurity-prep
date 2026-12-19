@@ -58,7 +58,7 @@ fingerprint:
   task_shape: compare
   concept: authorized-writer-class
   evidence_kind: command-output
-  direction: inverse
+  direction: forward
 scenario: workshop-file-monitor
 artifacts:
 - terminal

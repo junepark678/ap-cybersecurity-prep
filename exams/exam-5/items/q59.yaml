@@ -22,28 +22,28 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Previewing the project guide, because it opens a file with invented records."
+      text: "Previewing the sample guide, because it opens a file outside the exercise."
   B:
     - type: paragraph
       text: "Listing the sample guide, because it shows the name of a file outside the exercise."
   C:
     - type: paragraph
-      text: "Previewing the sample guide, because it opens a file outside the exercise."
+      text: "Previewing the project guide, because it opens a file with invented records."
   D:
     - type: paragraph
       text: "Listing the project guide, because it shows the name of a file with invented records."
-key: C
+key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Opening the project guide is part of training even though its records are invented."
+  A: "A preview opens the guide that designers have no routine reason to use."
   B: "Listing the sample guide reveals its name but leaves the honeypot closed."
-  C: "A preview opens the guide that designers have no routine reason to use."
+  C: "Opening the project guide is part of training even though its records are invented."
   D: "The project guide is a training file, and listing its name leaves it closed."
 misconception_tags:
-  - fictitious-data-as-proof-of-decoy
   - decoy-listing-as-access
+  - fictitious-data-as-proof-of-decoy
   - training-file-listing-as-decoy-access
 explanation:
   - type: paragraph

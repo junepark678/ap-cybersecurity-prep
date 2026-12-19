@@ -29,18 +29,18 @@ options:
     text: After 08:20 and by 08:30 — possible tampering with binmap.txt
   C:
   - type: paragraph
-    text: After 08:45 and by 09:00 — approved update to orders.csv
+    text: After 08:20 and by 08:45 — possible tampering with orders.csv
   D:
   - type: paragraph
-    text: After 08:20 and by 08:45 — possible tampering with orders.csv
-key: D
-option_order: free
+    text: After 08:45 and by 09:00 — approved update to orders.csv
+key: C
+option_order: fixed
 judgment: false
 option_evidence:
   A: The separate check still found the trusted digest for binmap.txt at 08:20.
   B: The interval fits binmap.txt, but its new digest matches the approved update.
-  C: The changed digest for orders.csv already appears at 08:45 and the approval covers a different file.
-  D: The digest for orders.csv matches at 08:20 and differs by 08:45. No approval covers that change.
+  C: The digest for orders.csv matches at 08:20 and differs by 08:45. No approval covers that change.
+  D: The changed digest for orders.csv already appears at 08:45 and the approval covers a different file.
 misconception_tags:
 - overlooks-separate-check
 - treats-approved-change-as-tampering

@@ -20,26 +20,26 @@ stem:
 options:
   A:
   - type: paragraph
-    text: The 10:00 report is 40 minutes late.
+    text: The 09:00 report is 20 minutes early.
   B:
   - type: paragraph
-    text: The 09:00 report is 20 minutes early.
+    text: The 09:05 report is 15 minutes early.
   C:
   - type: paragraph
-    text: The 09:05 report is 15 minutes early.
+    text: The 10:00 report is 40 minutes late.
   D:
   - type: paragraph
     text: The 10:00 report is 55 minutes late.
-key: A
-option_order: free
+key: C
+option_order: fixed
 judgment: true
 runner_up:
   option: D
   why: The 55 minutes measure the wait from the edit to the check. Lateness starts at the deadline.
 option_evidence:
-  A: The next report arrives 40 minutes after the deadline.
-  B: The 09:00 measurement precedes the edit.
-  C: An edit at 09:05 does not itself run the scheduled check.
+  A: The 09:00 measurement precedes the edit.
+  B: An edit at 09:05 does not itself run the scheduled check.
+  C: The next report arrives 40 minutes after the deadline.
   D: The 55 minutes start at 09:05, while the deadline is 09:20.
 misconception_tags:
 - preceding-check-as-detection

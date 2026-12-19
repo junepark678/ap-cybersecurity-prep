@@ -41,7 +41,7 @@ def selects(item, stimuli, expected):
             fails(keyed, stimuli, f"selects {expected} (wrong key letter)")
 
 
-@pytest.mark.parametrize("number,key", [(51, "A"), (54, "A"), (59, "C")])
+@pytest.mark.parametrize("number,key", [(51, "B"), (54, "A"), (59, "A")])
 def test_monitoring_permutations_and_stale_keys(number, key):
     item, stimuli = record(number)
     assert item["key"] == key
@@ -84,7 +84,7 @@ def test_detector_trial_follows_both_limits_and_the_resource_claim():
     server[3] = "11 MB"
     fails(item, stimuli, "exactly one device")
     desktop[4] = "6%"
-    selects(item, stimuli, "A")
+    selects(item, stimuli, "B")
     server[4] = "5%"
     fails(item, stimuli, "no option satisfies")  # Two shortfalls on the same device.
 
@@ -101,19 +101,19 @@ def test_local_copy_response_depends_on_action_as_well_as_counts():
 
 def test_decoy_requires_an_open_outside_routine_use_and_the_right_reason():
     item, stimuli = record(59)
-    change(item, "C", "outside the exercise", "with invented records")
+    change(item, "A", "outside the exercise", "with invented records")
     fails(item, stimuli, "no option satisfies")
-    change(item, "A", "with invented records", "outside the exercise")
+    change(item, "C", "with invented records", "outside the exercise")
     fails(item, stimuli, "no option satisfies")
     change(item, "stem", "project guide in a training", "sample guide in a training")
-    selects(item, stimuli, "A")
+    selects(item, stimuli, "C")
 
 
 @pytest.mark.parametrize(
     "number,field,old,new",
     [
         (51, "stem", "less demanding", "more demanding"),
-        (51, "B", "Device 4", "Device 9"),
+        (51, "A", "Device 4", "Device 9"),
         (51, "C", "memory", "processing capacity"),
         (54, "stem", "directly attached", "network"),
         (54, "stem", "without further input", "under remote control"),

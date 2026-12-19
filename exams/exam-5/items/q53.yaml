@@ -20,23 +20,23 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Use initials so the chatbot receives phone numbers without students’ full names."
+      text: "Fill in numbers offline after formatting so the chatbot receives blank phone fields."
   B:
     - type: paragraph
-      text: "Fill in numbers offline after formatting so the chatbot receives blank phone fields."
+      text: "Use initials so the chatbot receives phone numbers without students’ full names."
   C:
     - type: paragraph
       text: "Delete the chat after formatting so the numbers disappear from the instructor’s chat history."
   D:
     - type: paragraph
       text: "Format entries separately so the chatbot receives one phone number per conversation."
-key: B
+key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Initials obscure names but leave the phone numbers in the submitted sheet."
-  B: "Adding numbers offline after formatting keeps them out of any training based on this request."
+  A: "Adding numbers offline after formatting keeps them out of any training based on this request."
+  B: "Initials obscure names but leave the phone numbers in the submitted sheet."
   C: "Removing the chat from the instructor’s history gives no assurance about training on the submitted numbers."
   D: "Each separate conversation still supplies a real phone number that the chatbot could learn."
 misconception_tags:

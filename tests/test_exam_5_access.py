@@ -27,7 +27,7 @@ def fails(item, reason):
     assert status == runner.FAILED and reason in message, message
 
 
-@pytest.mark.parametrize("number,answer", [(8, "B"), (12, "D"), (16, "A")])
+@pytest.mark.parametrize("number,answer", [(8, "B"), (12, "A"), (16, "A")])
 def test_access_permutations_and_stale_keys(number, answer):
     item = record(number)
     assert item["key"] == answer
@@ -83,7 +83,7 @@ def test_firewall_must_cover_a_previously_unfiltered_backup():
     edit(routes, "after F1", "before F1", "alt")
     fails(item, "no option satisfies")
     edit(routes, "before F2", "after F2", "alt")
-    fails(item, "selects A")
+    fails(item, "selects D")
     edit(routes, "before F1", "after F1", "alt")
     fails(item, "not unique: options A, D")
 
@@ -96,12 +96,12 @@ def test_firewall_order_needs_the_right_origin_outage_link_and_side_of_the_merge
         ("a cable outage", "a fiber outage"),
         ("fiber route", "cable route"),
     ]:
-        edit(options["D"][0], old, new)
+        edit(options["A"][0], old, new)
         fails(item, "no option satisfies")
-        edit(options["D"][0], new, old)
-    edit(options["D"][0], "after", "before")
-    edit(options["B"][0], "before", "after")
-    fails(item, "selects B")
+        edit(options["A"][0], new, old)
+    edit(options["A"][0], "after", "before")
+    edit(options["C"][0], "before", "after")
+    fails(item, "selects C")
 
 
 def test_guard_assignment_needs_continuous_cover_at_the_correct_window():
@@ -138,8 +138,8 @@ def test_guard_view_changes_with_the_positions_of_both_doors():
         (12, "stem", "single link outage", "double outage"),
         (12, "stem", "solid line", "dashed line"),
         (12, "alt", "before F2", "before F1"),
-        (12, "A", "cable route", "radio route"),
-        (12, "A", "after", "before"),
+        (12, "D", "cable route", "radio route"),
+        (12, "D", "after", "before"),
         (16, "stem", "without warning", "on a schedule"),
         (16, "caption", "opaque", "transparent"),
         (16, "alt", "locked outer door", "open arch"),
