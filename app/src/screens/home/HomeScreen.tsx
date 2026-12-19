@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Checkbox, Dialog, ExportButton, Pill, Separator, TextButton, type AttemptFile } from '../../components';
+import { sameRecord, type RecordIdentity } from '../../storage';
 import { t, text } from '../../text/catalogue';
-import type { AttemptRow, ExamCard, HomeModel, ProblemRow } from './model';
+import type { AttemptEntry, AttemptRow, ExamCard, HomeModel, ProblemRow } from './model';
 import './Home.css';
 
 /** What an import came to, as the shell reports it: done, refused with a sentence, or waiting for the student's word. */
@@ -13,7 +14,7 @@ export type ImportOutcome =
 export interface HomeNotice { tone: 'info' | 'error'; text: string; retry?: () => void }
 
 /** The control home moves focus to when it opens (B3.1: returning from a sitting lands on that attempt). */
-export type HomeFocus = { kind: 'choose'; id: string } | { kind: 'attempt'; id: string } | { kind: 'heading' } | null;
+export type HomeFocus = { kind: 'choose'; id: string } | { kind: 'attempt'; id: string; record?: RecordIdentity; examId?: string; examHash?: string } | { kind: 'heading' } | null;
 
 export interface HomeActions {
   onChoose(examId: string): void;
@@ -27,7 +28,7 @@ export interface HomeActions {
 
 export interface HomeProps extends HomeActions {
   model: HomeModel;
-  records: ReadonlyMap<string, { file?: AttemptFile; copies: AttemptFile[]; memoryOnly: boolean }>;
+  records: ReadonlyMap<string, Pick<AttemptEntry, 'snapshot'> & { identity: RecordIdentity; file?: AttemptFile; copies: AttemptFile[]; memoryOnly: boolean }>;
   storageAvailable: boolean;
   saveFailed: boolean;
   budgetWarning: boolean;
@@ -78,6 +79,19 @@ export function HomeScreen(props: HomeProps) {
   useEffect(() => { setImportNotice(null); }, [notice]);
   useEffect(() => {
     if (!pendingFocus) return;
+    // A refresh can replace a row between requesting focus and this effect.
+    if (pendingFocus.kind === 'attempt' && pendingFocus.record) {
+      const current = props.records.get(pendingFocus.id);
+      const attempt = current?.snapshot?.attempt;
+      if (!current || !attempt || !sameRecord(pendingFocus.record, current.identity) ||
+          (pendingFocus.examId !== undefined && pendingFocus.examId !== attempt.examId) ||
+          (pendingFocus.examHash !== undefined && pendingFocus.examHash !== attempt.examHash) ||
+          !targets.current.has(`attempt:${pendingFocus.id}`)) {
+        heading.current?.focus();
+        setPendingFocus(null);
+        return;
+      }
+    }
     const key = pendingFocus.kind === 'heading' ? null : `${pendingFocus.kind}:${pendingFocus.id}`;
     const element = key ? targets.current.get(key) : heading.current;
     if (element) { element.focus(); setPendingFocus(null); }
@@ -130,7 +144,8 @@ export function HomeScreen(props: HomeProps) {
   }
 
   const opening = (label: string, onClick: () => void, id: string, variant: 'primary' | 'outlined' = 'primary') =>
-    <Pill variant={variant} size="nav" disabled={props.busy} buttonRef={target(`attempt:${id}`)} aria-label={named(label, id)} onClick={onClick}>{label}</Pill>;
+    <Pill key={props.records.get(id)?.identity.recordId} variant={variant} size="nav" disabled={props.busy}
+      buttonRef={target(`attempt:${id}`)} aria-label={named(label, id)} onClick={onClick}>{label}</Pill>;
   const exportAction = (id: string) => {
     const file = props.records.get(id)?.file;
     return file && <ExportButton file={file} label={named(text.exportAttempt, id)} onOpen={() => setImportNotice(null)} />;
@@ -201,7 +216,8 @@ export function HomeScreen(props: HomeProps) {
   return <div class="Home">
     <header class="Home__header">
       <div class="Home__headerInner">
-        <h1 class="Home__title" ref={heading} tabIndex={-1}>{text.windowTitle}</h1>
+        <h1 class="Home__title" ref={heading} tabIndex={-1} aria-label={text.windowTitle}
+          aria-describedby={shown ? 'home-outcome' : undefined}>{text.windowTitle}</h1>
         <p class="Home__lead">{text.homePrivacy}</p>
         <p class="Home__lead">{text.homeStorage}</p>
       </div>
@@ -216,7 +232,7 @@ export function HomeScreen(props: HomeProps) {
         </div> : null}
         {props.budgetWarning ? <p class="Notice Notice--budget" role="status">{text.attemptBudget}</p> : null}
         {/* Kept mounted, empty or not, so each outcome is a change a screen reader announces. */}
-        <div role="status" aria-live="polite" class="Home__live">
+        <div id="home-outcome" role="status" aria-live="polite" class="Home__live">
           {shown ? <div class={`Notice Notice--action${shown.tone === 'error' ? ' Notice--warning' : ''}`}>
             <p>{shown.text}</p>
             {shown.retry ? <TextButton variant="link" onClick={shown.retry}>{text.retry}</TextButton> : null}

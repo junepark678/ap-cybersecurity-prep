@@ -35,7 +35,7 @@ export type Command =
   | { type: 'scoreCriterion'; criterion: string; value: Decision }
   | { type: 'tick' }
   | { type: 'setReadOnly'; readOnly: boolean }
-  | { type: 'continueHere'; snapshot: Snapshot };
+  | { type: 'continueHere'; snapshot: Snapshot; answers?: ExamAnswers };
 
 export type RejectReason =
   | 'wrongPhase' | 'outOfRange' | 'sectionLocked' | 'notAllowedByOptions'

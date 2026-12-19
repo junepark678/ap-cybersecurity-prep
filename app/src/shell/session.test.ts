@@ -398,6 +398,123 @@ describe('the window session', () => {
     session.dispose();
   });
 
+  it('hands Results the checked answers only while it is open, and saves each judgment with the attempt (#95)', async () => {
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    const { session, store } = open(storeWith(record), clock);
+    await session.prepare();
+    expect(session.resultsAnswers()).toBeNull();
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    expect(session.resultsAnswers()).toBe(full.answers);
+    expect(session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[2], value: 1 })).toEqual({ ok: true });
+    session.saves.flush();
+    expect(store.read('test')?.attempt?.decisions).toEqual({ [criteria[0]]: 1, [criteria[1]]: 0, [criteria[2]]: 1 });
+    expect(store.read('test')?.phase).toEqual({ kind: 'finished' });
+    expect(session.saveStatus('test')).toBe('saved');
+    session.engine.dispatch({ type: 'exitToHome' });
+    expect(session.resultsAnswers()).toBeNull();
+    session.dispose();
+  });
+
+  it('keeps a judgment in memory when its save fails, and saves it on retry (#95, DEC-30)', async () => {
+    const source = local();
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    expect(createLocalStorage(source).write(record).ok).toBe(true);
+    const { session } = open(createLocalStorage(source), clock);
+    await session.prepare();
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    const write = source.setItem.getMockImplementation()!;
+    source.setItem.mockImplementation(() => { throw new DOMException('full', 'QuotaExceededError'); });
+    session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[3], value: 0 });
+    session.saves.flush();
+    expect(session.saveStatus('test')).toBe('failed');
+    expect(session.engine.getState().attempt!.decisions[criteria[3]]).toBe(0);
+    const stored = () => JSON.parse(source.getItem('apcy:v1:attempt:test')!).snapshot.attempt.decisions;
+    expect(stored()[criteria[3]]).toBeUndefined();
+    const file = session.attempts()[0].file!;
+    expect(file.id).toBe('test');
+    source.setItem.mockImplementation(write);
+    session.saves.flush();
+    expect(session.saveStatus('test')).toBe('saved');
+    expect(stored()[criteria[3]]).toBe(0);
+    session.dispose();
+  });
+
+  it('exports the open Results with pending judgments even if the same ID now lists a different student (#95)', async () => {
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    const source = local();
+    const key = 'apcy:v1:attempt:test';
+    expect(createLocalStorage(source).write(record).ok).toBe(true);
+    const { session, downloads } = open(createLocalStorage(source), clock);
+    await session.prepare();
+    expect(await session.openResults('test')).toEqual({ ok: true });
+    source.setItem.mockImplementationOnce(() => { throw new DOMException('full', 'QuotaExceededError'); });
+    session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[2], value: 1 });
+    session.saves.flush();
+    expect(session.saveStatus('test')).toBe('failed');
+
+    const replacement = finished(clock).record;
+    replacement.attempt!.studentName = 'Morgan';
+    source.raw.set(key, JSON.stringify(replacement));
+    expect(session.attempts()[0].file?.name).toBe('Morgan');
+    session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[1], value: null });
+    const file = session.completionFile()!;
+    const locked = session.engine.snapshot();
+    expect(file.name).toBe('Robin');
+    expect(locked.attempt?.decisions).toEqual({ [criteria[0]]: 1, [criteria[2]]: 1 });
+    session.saves.checkOwnership();
+    expect(session.engine.getState().readOnly).toBe(true);
+    file.download();
+    const exported = JSON.parse(downloads[0]);
+    expect(exported.snapshot).toEqual(locked);
+    expect(exported.results).toEqual({ decisions: locked.attempt!.decisions });
+    expect(exported.revision).toBeNull();
+    expect(source.getItem(key)).toBe(JSON.stringify(replacement));
+    session.dispose();
+  });
+
+  it('keeps the checked answers and read-only Results through a refused claim and a successful retry (#95)', async () => {
+    const source = local();
+    const clock = new FakeClock();
+    const { record, criteria } = finished(clock);
+    expect(createLocalStorage(source).write(record).ok).toBe(true);
+    const first = open(createLocalStorage(source), clock);
+    const second = open(createLocalStorage(source), clock);
+    await Promise.all([first.session.prepare(), second.session.prepare()]);
+    expect(await first.session.openResults('test')).toEqual({ ok: true });
+    expect(await second.session.openResults('test')).toEqual({ ok: true });
+    expect(second.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[5], value: 1 }).ok).toBe(true);
+    second.session.saves.flush();
+    first.session.saves.visibilityLost();
+    expect(first.session.engine.getState().readOnly).toBe(true);
+    expect(first.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[6], value: 1 })).toEqual({ ok: false, reason: 'readOnly' });
+    const stored = source.getItem('apcy:v1:attempt:test');
+    source.setItem.mockImplementationOnce(() => { throw new DOMException('full', 'QuotaExceededError'); });
+    expect(first.session.continueHere()).toEqual({ ok: false, reason: 'readOnly' });
+    expect(first.session.engine.getState()).toMatchObject({ phase: { kind: 'results' }, readOnly: true });
+    expect(first.session.resultsAnswers()).toBe(full.answers);
+    expect(first.released).toEqual([]);
+    expect(source.getItem('apcy:v1:attempt:test')).toBe(stored);
+    expect(second.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[1], value: null }).ok).toBe(true);
+    second.session.saves.flush();
+    expect(first.session.continueHere()).toEqual({ ok: true });
+    const state = first.session.engine.getState();
+    expect(state.phase.kind).toBe('results');
+    expect(state.readOnly).toBe(false);
+    expect(state.attempt!.results!.criteria[criteria[5]]).toBe(1);
+    expect(state.attempt!.results!.criteria[criteria[1]]).toBeNull();
+    expect(state.attempt!.results).toEqual(second.session.engine.getState().attempt!.results);
+    expect(first.session.resultsAnswers()).toBe(full.answers);
+    expect(first.released).toEqual([]);
+    expect(first.session.engine.dispatch({ type: 'scoreCriterion', criterion: criteria[6], value: 0 }).ok).toBe(true);
+    first.session.engine.dispatch({ type: 'exitToHome' });
+    expect(first.released).toEqual(['fx-full']);
+    first.session.dispose();
+    second.session.dispose();
+  });
+
   it('keeps the locked work and stays home when the answers cannot be used', async () => {
     const clock = new FakeClock();
     const { record } = finished(clock);

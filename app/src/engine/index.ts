@@ -1,6 +1,7 @@
-import type { Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, RejectReason, Result, SavedAttempt, Snapshot } from './types';
+import type { AnswersData, Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, RejectReason, Result, SavedAttempt, Snapshot } from './types';
 import { applyCommand } from './commands';
 import { regresses } from './progress';
+import { score } from './scoring';
 import { changePhase, reconcile, type Events } from './time';
 import { copy, freeze, record, validAttemptSnapshot, validClock, validSnapshot } from './validation';
 
@@ -78,7 +79,7 @@ export function createEngine(deps: Dependencies): Engine {
     return reason ? { ok: false, reason } : { ok: true };
   }
 
-  function load(value: unknown, command: 'restore' | 'continueHere', source?: 'stored' | 'owner'): Result {
+  function load(value: unknown, command: 'restore' | 'continueHere', source?: 'stored' | 'owner', answers?: AnswersData): Result {
     const reject = (reason: RejectReason) => publish(state, [], command, reason);
     if (command === 'restore' && state.readOnly) return reject('readOnly');
     if (command === 'restore' ? state.phase.kind !== 'home' : !state.readOnly) return reject('wrongPhase');
@@ -92,8 +93,19 @@ export function createEngine(deps: Dependencies): Engine {
       if (previous.examId !== saved.examId || previous.examHash !== saved.examHash) return reject('invalidPayload');
       if (regresses(previous, saved, owner ? known : undefined)) return reject('sectionLocked');
     }
+    const attempt = saved && draft({ ...saved, results: null });
     const events: Events = [];
-    changePhase(events, state.phase, phase, 'restore');
+    // Rebuild an open Results view before publishing the restore. Its synchronous
+    // save can fail and revoke ownership before another command could run.
+    const target = changePhase(events, state.phase, answers ? { kind: 'results' } : phase, 'restore');
+    if (answers) {
+      if (state.phase.kind !== 'results' || phase.kind !== 'finished' || !attempt) return reject('wrongPhase');
+      const pack = getQuestions(attempt.examId);
+      const results = pack && score(attempt, answers, pack);
+      if (!results) return reject('invalidPayload');
+      attempt.results = results;
+      events.push({ type: 'scoreChanged' });
+    }
     const now = clock.now();
     if (!validClock(now)) return reject('invalidPayload');
     // Apply the highest observation, including expiry during a failed
@@ -103,15 +115,14 @@ export function createEngine(deps: Dependencies): Engine {
     // A resume or takeover can observe a durable lock and then fail to
     // save. Keep the validated record separate from the reconciled draft.
     if (saved && source) checkpoints.set(saved.id, freeze(saved));
-    const attempt = saved && draft({ ...saved, results: null });
-    const current = attempt ? reconcile(attempt, phase, observed, events) : phase;
+    const current = attempt ? reconcile(attempt, target, observed, events) : target;
     return publish({ phase: current, attempt, readOnly: false }, events, command);
   }
 
   function dispatch(command: Command): Result {
     const malformed = !record(command) || typeof command.type !== 'string';
     if (state.readOnly) {
-      if (!malformed && command.type === 'continueHere') return load(command.snapshot, 'continueHere', 'owner');
+      if (!malformed && command.type === 'continueHere') return load(command.snapshot, 'continueHere', 'owner', command.answers);
       return publish(state, [], malformed ? 'unknown' : command.type, 'readOnly');
     }
     const now = clock.now();

@@ -2,7 +2,7 @@ import { createEngine, type AttemptSnapshot, type Engine, type QuestionPackage, 
 import { createExamDataLoader, type ExamDataLoader } from '../content/loader';
 import { formTitle } from '../content/exam-catalogue';
 import type { AttemptFile } from '../components';
-import type { CatalogueEntry } from '../content/types';
+import type { CatalogueEntry, ExamAnswers } from '../content/types';
 import {
   attachStorage, browserDependencies, createLocalStorage, downloadAttempt, sameRecord,
   type AttemptStore, type RecordIdentity, type SaveStatus
@@ -92,8 +92,13 @@ export interface WindowSession {
    */
   takeRestoreWarning(): boolean;
   openResults(id: string, expected?: AttemptIdentity): Promise<{ ok: true } | { ok: false; detail: string }>;
-  /** Pin the unsaved completion to this window's locked work, even if storage is replaced during export. */
+  /** Pin the unsaved completion or Results to this window's locked work, including pending judgments. */
   completionFile(): AttemptFile | undefined;
+  /**
+   * The validated answers of the attempt Results shows, for its keys, explanations, alignment and scoring guidelines;
+   * null in every other phase. They are released when Results is left (ADR 0001 section 4).
+   */
+  resultsAnswers(): ExamAnswers | null;
   recoveryFiles(): AttemptFile[];
   deleteAttempt(identity: RecordIdentity): boolean;
   importAttempt(json: string): Promise<ImportResult>;
@@ -114,8 +119,9 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   const notify = () => { for (const listener of [...listeners]) listener(); };
   let status: SaveStatus | null = store.available ? null : 'unavailable';
   let focus: ReturnFocus = null;
-  /** The exam whose answers Results holds, released when Results is left (ADR 0001 section 4). */
+  /** The exam whose answers Results holds, and the answers, released when Results is left (ADR 0001 section 4). */
   let answersFor: CatalogueEntry | null = null;
+  let held: ExamAnswers | null = null;
   let restoreWarning = false;
 
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => packages.get(id)));
@@ -139,6 +145,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   function release() {
     if (answersFor) loader.releaseAnswers(answersFor);
     answersFor = null;
+    held = null;
   }
 
   const loading = new Map<string, Promise<QuestionPackage>>();
@@ -254,6 +261,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
         answers = await loader.answers(exam);
       } catch (error) {
         loader.releaseAnswers(exam);
+        notify();
         return { ok: false, detail: describe(error) };
       }
       // Restore the finished record, then rebuild every score from the validated answers (B3.1 results ruling).
@@ -262,6 +270,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
         return invalid();
       }
       answersFor = exam;
+      held = answers;
       const opened = engine.dispatch({ type: 'openResults', answers });
       if (!opened.ok) {
         // Keep the locked work and go back home, where the student can try again.
@@ -273,10 +282,11 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     },
     completionFile() {
       const { phase, attempt, readOnly } = engine.getState();
-      if (readOnly || phase.kind !== 'finished' || !attempt || !saves.hasFailures(attempt.id)) return;
+      if (readOnly || (phase.kind !== 'finished' && phase.kind !== 'results') || !attempt || !saves.hasFailures(attempt.id)) return;
       const json = saves.exportAttempt(attempt.id);
       return json ? attemptFile(attempt, () => json) : undefined;
     },
+    resultsAnswers: () => engine.getState().phase.kind === 'results' ? held : null,
     recoveryFiles: () => saves.exportUnsaved().map(({ json, copy }) => recoveryFile(json, copy)),
     deleteAttempt(identity) {
       const result = saves.reset(identity.id, identity);
@@ -293,7 +303,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       notify();
       return result;
     },
-    continueHere: () => saves.continueHere(),
+    continueHere: () => saves.continueHere(held ?? undefined),
     dispose() {
       commitResponseInput();
       stopCommitting();

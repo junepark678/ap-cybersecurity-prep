@@ -16,6 +16,7 @@ import { Completion, type CompletionProps } from '../screens/completion';
 import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
+import { ResultsScreen } from '../screens/results';
 import { SetupScreen } from '../screens/setup';
 import { ReadOnlyNotice } from '../screens/window';
 import { t, text } from '../text/catalogue';
@@ -269,11 +270,19 @@ function useHistory(session: WindowSession) {
 function Home({ session }: { session: WindowSession }) {
   const { version, entries, model } = useHistory(session);
   const byId = useMemo(() => new Map(entries.map(row => [row.id, row])), [entries]);
-  const [notice, setNotice] = useState<HomeNotice | null>(null);
   const [loadingExam, setLoadingExam] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [focus, setFocus] = useState<HomeFocus>(() => session.returnFocus());
+  const [focus, setFocus] = useState<HomeFocus>(() => {
+    const target = session.returnFocus();
+    if (target?.kind !== 'attempt') return target;
+    // The exit flush can discover a replacement before its storage event arrives.
+    const row = byId.get(target.id);
+    return row?.status === 'ready' && (row.memoryOnly || session.saves.ownsSavedRecord(target.id))
+      ? { ...target, record: row.identity, examId: row.snapshot?.attempt.examId, examHash: row.snapshot?.attempt.examHash } : { kind: 'heading' };
+  });
   const [returnRecord] = useState(() => focus?.kind === 'attempt' ? byId.get(focus.id) : undefined);
+  const [notice, setNotice] = useState<HomeNotice | null>(() => focus?.kind === 'heading' && session.saves.hasConflictCopies()
+    ? { tone: 'error', text: text.homeSaveConflicts } : null);
   const usage = useMemo(() => session.saves.usage(), [session, version]);
   const examErrors = Object.fromEntries([...session.examErrors].map(([id, detail]) => [id, t('examLoadFailed', { detail })]));
   /** The exam build Home showed for a row, so Resume and Results open that record and no other. */
@@ -299,16 +308,17 @@ function Home({ session }: { session: WindowSession }) {
     if (result.ok) return;
     const reason = text[resumeReasons[result.reason] ?? 'openInvalid'];
     setNotice({ tone: 'error', text: t('openFailed', { reason }), retry: () => resume(id) });
-    setFocus({ kind: 'attempt', id });
+    setFocus(expected ? { kind: 'attempt', id, ...expected } : { kind: 'heading' });
   }
   function results(id: string) {
     setNotice(null);
     setBusy(true);
-    void session.openResults(id, identity(id)).then(outcome => {
+    const expected = identity(id);
+    void session.openResults(id, expected).then(outcome => {
       setBusy(false);
       if (outcome.ok) return;
       setNotice({ tone: 'error', text: t('resultsFailed', { detail: outcome.detail }), retry: () => results(id) });
-      setFocus({ kind: 'attempt', id });
+      setFocus(expected ? { kind: 'attempt', id, ...expected } : { kind: 'heading' });
     });
   }
   function retrySave() {
@@ -353,8 +363,30 @@ function Setup({ session, examId }: { session: WindowSession; examId: string }) 
 }
 
 /**
- * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; every phase of an open attempt is the
- * sitting's, which draws the frame or a stand-in for it.
+ * Results (B3.7) for the finished attempt Home opened, over the answers the session checked for this visit. Return to
+ * Home leaves through `exitToHome`, which requests a save and makes Home focus this attempt's Results (DEC-31, B3.1);
+ * the session releases the answers as the phase changes. A superseded window keeps the screen, read-only, under the
+ * notice whose Continue here reopens Results over the newest judgments.
+ */
+function Results({ session, questions }: { session: WindowSession; questions: QuestionPackage }) {
+  const attemptId = useEngineState(state => state.attempt?.id ?? null);
+  const examId = useEngineState(state => state.attempt?.examId ?? null);
+  const readOnly = useEngineState(state => state.readOnly);
+  const dispatch = useDispatch();
+  const answers = session.resultsAnswers();
+  const exam = examId === null ? undefined : session.entry(examId);
+  if (!answers || attemptId === null) return null;
+  const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId);
+  return <ResultsScreen questions={questions} answers={answers} form={exam ? formTitle(exam) : questions.title}
+    saveStatus={saveStatus} file={{ id: attemptId, prepare: session.completionFile }}
+    onRetrySave={() => session.saves.flush()} onHome={() => { dispatch({ type: 'exitToHome' }); }}
+    notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}
+      onContinue={() => session.continueHere().ok} />} />;
+}
+
+/**
+ * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; Results is #95's; every other phase of an
+ * open attempt is the sitting's, which draws the frame or a stand-in for it.
  */
 function Screens({ session }: { session: WindowSession }) {
   useSessionVersion(session);
@@ -366,6 +398,7 @@ function Screens({ session }: { session: WindowSession }) {
   const questions = examId === null ? undefined : session.questions(examId);
   if (phase.kind === 'home') return <Home session={session} />;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
+  if (phase.kind === 'results' && questions && session.resultsAnswers()) return <Results session={session} questions={questions} />;
   if (questions) {
     const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId ?? undefined);
     return <SittingScreen key={attemptId} questions={questions} session={session}

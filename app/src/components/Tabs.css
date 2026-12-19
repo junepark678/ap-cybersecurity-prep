@@ -1,0 +1,14 @@
+@layer components {
+  /* Own design (#95): labels in the interface face over a 1 px rule; the selected tab is bold over a 3 px accent rule.
+     DEC-11's hover fill; DEC-10's ring on the focused tab. */
+  .Tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--colour-divider); font-family: var(--font-ui); }
+  .Tabs__tab { position: relative; min-height: 44px; padding: 10px 16px 12px; border-radius: var(--focus-radius) var(--focus-radius) 0 0;
+    color: var(--colour-ink); font-size: var(--type-reading); line-height: 22px; white-space: nowrap; }
+  .Tabs--compact .Tabs__tab { min-height: 36px; padding: 6px 12px 9px; font-size: var(--type-control); line-height: 20px; }
+  .Tabs__tab::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: transparent; }
+  .Tabs__tab[aria-selected="true"] { font-weight: var(--weight-bold); }
+  .Tabs__tab[aria-selected="true"]::after { background: var(--colour-accent); }
+  .Tabs__tab:not([aria-selected="true"]):hover { background: var(--colour-outline-hover); }
+  .Tabs__tab:not([aria-selected="true"]):active { background: var(--colour-outline-pressed); }
+  @media (forced-colors: active) { .Tabs__tab[aria-selected="true"]::after { background: Highlight; } }
+}
