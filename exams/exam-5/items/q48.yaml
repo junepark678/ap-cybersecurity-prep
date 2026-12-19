@@ -13,7 +13,7 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Slatebird Design allows a drawing program but restricts a chat program using the same server, port and protocol. Which feature of a next-generation firewall can distinguish the two for this policy?"
+    text: "Slatebird Design allows a drawing program but restricts a chat program using the same server, port and protocol. Which feature of a next-generation firewall can distinguish the two?"
 options:
   A:
     - type: paragraph

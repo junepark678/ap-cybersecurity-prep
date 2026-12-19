@@ -20,20 +20,18 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Entry is likely. An outsider could delay deliveries by rerouting vans but could not
-      approve refunds.
+    text: Entry is likely. An outsider could reroute vans to delay deliveries but not approve
+      refunds.
   B:
   - type: paragraph
-    text: Entry is likely. An outsider could approve refunds as well as delay deliveries by
-      changing van routes.
+    text: Entry is likely. An outsider could reroute vans to delay deliveries and approve refunds.
   C:
   - type: paragraph
-    text: Entry is likely. An outsider could see delivery addresses but would need approval
-      to change routes.
+    text: Entry is likely. An outsider could see delivery addresses but would need approval to reroute
+      vans.
   D:
   - type: paragraph
-    text: Entry is unlikely. A manager would need to approve access before an outsider could
-      change any routes.
+    text: Entry is unlikely. A manager would have to approve access before any route change.
 key: A
 option_order: free
 judgment: true

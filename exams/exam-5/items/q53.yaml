@@ -14,22 +14,22 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      A craft instructor plans to use a chatbot to format a class contact sheet.
-      Which practice protects students’ phone numbers from appearing in later
-      replies to other users, and why?
+      A craft instructor will use a chatbot to format a class contact sheet.
+      Which practice keeps students’ phone numbers out of later replies to
+      other users, and why?
 options:
   A:
     - type: paragraph
-      text: "Fill in numbers offline after formatting so the chatbot receives blank phone fields."
+      text: "Add numbers offline afterward so the chatbot gets blank phone fields."
   B:
     - type: paragraph
-      text: "Replace names with initials so the sheet no longer links numbers to full names."
+      text: "Use initials so the sheet no longer links numbers to full names."
   C:
     - type: paragraph
-      text: "Delete the chat after formatting so the numbers disappear from the instructor’s chat history."
+      text: "Delete the chat afterward so the numbers leave the instructor’s history."
   D:
     - type: paragraph
-      text: "Format each entry in a separate chat so no conversation contains the full list."
+      text: "Send each entry in its own chat so no chat holds the full list."
 key: A
 option_order: free
 judgment: false
