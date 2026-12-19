@@ -32,14 +32,11 @@ def test_links_and_command_examples():
 
 def test_current_inventory_and_availability():
     subprocess.run([sys.executable, SCRIPT, "--check"], cwd=ROOT, check=True)
-    # The pilot is the print example. Adding draft manifests does not release a form.
-    assert load_yaml(ROOT / "exams/released.yaml")["exams"] == []
+    assert load_yaml(ROOT / "exams/released.yaml")["exams"] == list(FORMS)
     exams = ROOT / "exams"
     manifests = {p.parent.name for p in exams.glob("exam-*/manifest.yaml")}
     layouts = {p.parent.name for p in exams.glob("exam-*/layout.yaml")}
-    assert "exam-1" in manifests
-    assert manifests == layouts
-    assert manifests <= set(FORMS)
+    assert manifests == layouts == set(FORMS)
     if (ROOT / "app/src-tauri").exists():
         assert "no desktop installer or desktop shell" not in README.read_text(encoding="utf-8")
 

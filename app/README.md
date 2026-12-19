@@ -6,9 +6,9 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 ## Release exam packaging (#96)
 
-The orchestrator maintains [released.yaml](../exams/released.yaml). Its only field, `exams`, is a list of distinct ids from `exam-1` through `exam-5` in Home order. The checked-in list is empty. This builds the version 1 catalogue with zero entries and no exam scripts. The existing empty-catalogue alert is the expected pre-content desktop launch state. Run `pnpm build` for the development fixtures.
+The orchestrator maintains [released.yaml](../exams/released.yaml). It lists `exam-1` through `exam-5` in Home order. Run `pnpm install --frozen-lockfile` and `pnpm build:release` with the prerequisites below in place, then open `dist/index.html` in Chromium to test the release locally. Home lists **Practice Exam 1** through **Practice Exam 5**.
 
-For a nonempty list, install the repository tools with `make setup` at the repository root. The build uses `uv run --locked` and the same entry point as `apcy compile` in a temporary directory. It checks all five current hashes together because the batch decision covers all five. Every exam needs council clearance, and the latest batch rounds must approve that same set of hashes at every stage. If the decisions include page inventories, run `apcy render` for those exams in the [print environment](../docs/pdf.md) first. `node scripts/released.ts --renders` lists them. The app job reproduces them on a clean checkout. A missing or changed inventory blocks packaging.
+Install the repository tools with `make setup` at the repository root. The build uses `uv run --locked` and the same entry point as `apcy compile` in a temporary directory. It checks all five current hashes together because the batch decision covers all five. Every exam needs council clearance, and the latest batch rounds must approve that same set of hashes at every stage. If the decisions include page inventories, run `apcy render` for those exams in the [print environment](../docs/pdf.md) first. `node scripts/released.ts --renders` lists them. The app job reproduces them on a clean checkout. A missing or changed inventory blocks packaging.
 
 Only listed exams reach the catalogue, the attempt import metadata and the output directory. Each validated package must have 60 questions and 14 distinct one-point criteria. Its scripts are `exams/<id>.questions.js` and `exams/<id>.answers.js`. Only referenced SVGs are copied. The app loads answers at results, and anyone with the distribution can read them. Changing the embedded exams requires rebuilding the desktop app.
 
@@ -18,7 +18,7 @@ The build reports the byte count and checks for development content, source maps
 
 Run [App candidate sweep](../.github/workflows/app-sweep.yml) manually or apply `qualify:sweep` to a PR. A new commit on a labelled PR also reruns it. The release owner supplies the current tracker (#1) candidate set in the repository variable `APCY_SWEEP_CANDIDATES`, a JSON object mapping each of `exam-1` through `exam-5` to its distinct 64-character lowercase `exam_hash`. Copy these independently from the tracker. Do not derive them from the build being tested. The workflow has read-only access and never changes candidates, clearance or issues.
 
-Both the variable and the complete release manifest are required. The job reproduces any required PDF inventories, builds with `pnpm build:release`, then independently recompiles through #96 and compares the five hashes, Home catalogue, question and answer scripts and figure bytes. The current empty manifest blocks the job. Once those prerequisites are met, reproduce it from `app/` with the same environment variable and any required inventories in place.
+Both the variable and the complete release manifest are required. The job reproduces any required PDF inventories, builds with `pnpm build:release`, then independently recompiles through #96 and compares the five hashes, Home catalogue, question and answer scripts and figure bytes. Reproduce it from `app/` with the same environment variable and any required inventories in place.
 
 ```sh
 pnpm install --frozen-lockfile
