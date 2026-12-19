@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-4-q33
+exam: exam-4
+number: 33
+set_id: exam-4-s03
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.1
+- 2.2.B.3
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-4-s03
+stem:
+- type: paragraph
+  text: Before backup power is installed, which threat poses the greatest risk to winter observing
+    sessions, considering both likelihood and harm?
+options:
+  A:
+  - type: paragraph
+    text: Someone trips the main breaker in the service corridor.
+  B:
+  - type: paragraph
+    text: Someone damages the transformer inside the locked enclosure.
+  C:
+  - type: paragraph
+    text: Someone cuts the cable supplying the parking-lot lights.
+  D:
+  - type: paragraph
+    text: An ice storm brings down the overhead power line.
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: The accessible breaker puts a whole night's work at risk, but trips have been much rarer
+    than storm outages and power was restored in minutes.
+option_evidence:
+  A: Five minutes exceeds the computer's tolerance, but the breaker tripped once in five winters.
+  B: A week offline is serious, but the secured transformer has gone 20 years without damage.
+  C: The lighting cable supplies no observing equipment.
+  D: Storms repeatedly cut site power, can disrupt multiple sessions and often leave the mirror
+    exposed to precipitation when the shutter cannot close.
+misconception_tags:
+- accessible-panel-as-frequent-outage
+- longest-repair-as-greatest-risk
+- minor-outage-overrated
+explanation:
+- type: paragraph
+  text: A storm can disable the same equipment as deliberate damage. The line comes down about
+    twice a winter and repairs can take two days. Observations can be lost across multiple nights.
+    Rain or snow often falls just when the shutter has lost power, putting the mirror at risk too.
+- type: paragraph
+  text: Even a five-minute breaker trip can cost a night's observations because the computer
+    tolerates just two seconds without power. But there was one trip in five winters. A damaged
+    transformer could take longer to repair than the line, yet none has been damaged in 20 years.
+    Cutting the lighting cable leaves the telescope powered.
+difficulty: hard
+est_seconds: 98
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: outage-severity
+  evidence_kind: table-row
+  direction: forward
+scenario: blueheath-overnight-review
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

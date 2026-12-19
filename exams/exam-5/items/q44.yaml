@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-5-q44
+exam: exam-5
+number: 44
+set_id: exam-5-s04
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.2
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: The edit to steps.pdf changes its digest and remains in place. Which assessment best
+    describes the earliest scheduled report that can reveal the edit?
+options:
+  A:
+  - type: paragraph
+    text: The 10:00 report is 40 minutes late.
+  B:
+  - type: paragraph
+    text: The 09:00 report is 20 minutes early.
+  C:
+  - type: paragraph
+    text: The 09:05 report is 15 minutes early.
+  D:
+  - type: paragraph
+    text: The 10:00 report is 55 minutes late.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The 55 minutes measure the wait from the edit to the check. Lateness starts at the deadline.
+option_evidence:
+  A: The next report arrives 40 minutes after the deadline.
+  B: The 09:00 measurement precedes the edit.
+  C: An edit at 09:05 does not itself run the scheduled check.
+  D: The 55 minutes start at 09:05, while the deadline is 09:20.
+misconception_tags:
+- preceding-check-as-detection
+- edit-time-as-report
+- wait-as-lateness
+explanation:
+- type: paragraph
+  text: The 09:00 check predates the edit. Editing the file at 09:05 does not trigger a report.
+    The next digest comparison at 10:00 can reveal the change. That is 55 minutes after the edit
+    and 40 minutes past the 09:20 deadline.
+difficulty: medium
+est_seconds: 69
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: retrospective-review-limit
+  evidence_kind: command-output
+  direction: forward
+scenario: workshop-file-monitor
+artifacts:
+- terminal
+verification:
+  kind: computed
+  hook: hashes.review-deadline
+bank: exam

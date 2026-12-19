@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-5-q26
+exam: exam-5
+number: 26
+set_id: exam-5-s02
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-5-s02
+stem:
+- type: paragraph
+  text: An intruder controls the tablet. Immediately before isolation, which device could the
+    intruder reach directly from the tablet to try to spread the compromise?
+options:
+  A:
+  - type: paragraph
+    text: The scale that connected at 09:00
+  B:
+  - type: paragraph
+    text: The clock that connected at 09:03
+  C:
+  - type: paragraph
+    text: The printer that connected at 09:02
+  D:
+  - type: paragraph
+    text: The sorter that connected at 09:05
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: The scale left at 09:01.
+  B: The clock has no path to the first network.
+  C: The printer joined LAN 1 before isolation and did not leave.
+  D: The sorter joined LAN 1 one minute after isolation.
+misconception_tags:
+- ignores-departure
+- crosses-disconnected-networks
+- includes-late-arrival
+explanation:
+- type: paragraph
+  text: An intruder can use a compromised device to reach peers on its LAN. Just before 09:04,
+    the printer shared LAN 1 with the tablet. The scale had left, the clock was on LAN 2 and
+    the sorter had yet to join.
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: peer-device-reach
+  evidence_kind: event-sequence
+  direction: consequence
+scenario: sorting-switch-traffic
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.isolation-peer
+bank: exam

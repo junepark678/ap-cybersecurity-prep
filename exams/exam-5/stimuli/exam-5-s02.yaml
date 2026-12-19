@@ -1,0 +1,40 @@
+schema_version: 1
+id: exam-5-s02
+exam: exam-5
+title: Sorting hub switch records
+kind: log
+blocks:
+- type: paragraph
+  text: Rivermint Dispatch collected traffic samples while the network was clean. Each lists the
+    service and request count for three consecutive minutes. During a later restart, the switch
+    logged every link change from the first connection onward. Devices on different LANs cannot
+    reach each other. The sorter normally contacts one printer. No network surveys were authorized.
+- type: log
+  rows:
+  - n: 1
+    text: 'Oct 21 08:03:00 parcel-mon sample: 41 type=print,print,print count=30,43,29'
+  - n: 2
+    text: 'Oct 21 08:06:00 parcel-mon sample: 42 type=print,mail,print count=30,31,30'
+  - n: 3
+    text: 'Oct 21 08:09:00 parcel-mon sample: 43 type=mail,mail,mail count=28,31,30'
+  - n: 4
+    text: 'Oct 21 08:12:00 parcel-mon sample: 44 type=mail,print,mail count=32,28,42'
+  - n: 5
+    text: 'Oct 21 08:59:00 parcel-mon link: tablet joins LAN 1'
+  - n: 6
+    text: 'Oct 21 09:00:00 parcel-mon link: scale joins LAN 1'
+  - n: 7
+    text: 'Oct 21 09:01:00 parcel-mon link: scale leaves LAN 1'
+  - n: 8
+    text: 'Oct 21 09:02:00 parcel-mon link: printer joins LAN 1'
+  - n: 9
+    text: 'Oct 21 09:03:00 parcel-mon link: clock joins LAN 2'
+  - n: 10
+    text: 'Oct 21 09:04:00 parcel-mon link: tablet isolated from peers'
+  - n: 11
+    text: 'Oct 21 09:05:00 parcel-mon link: sorter joins LAN 1'
+  - n: 12
+    text: 'Oct 21 10:30:00 parcel-mon AI: event 75, sorter traffic looks like routine printing'
+  - n: 13
+    text: 'Oct 21 10:30:01 parcel-mon switch: event 75, sorter contacted 38 internal addresses on
+      one port in 6 seconds'

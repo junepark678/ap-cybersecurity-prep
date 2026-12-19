@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-2-q25
+exam: exam-2
+number: 25
+set_id: exam-2-s02
+unit: '4'
+topic: '4.4'
+lo: 4.4.D
+ek:
+- 4.4.D.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-2-s02
+stem:
+- type: paragraph
+  text: Which event suggests that someone may have signed in with a stolen password?
+options:
+  A:
+  - type: paragraph
+    text: The 07:04:00 event for abeck
+  B:
+  - type: paragraph
+    text: The 10:13:00 event for icorso
+  C:
+  - type: paragraph
+    text: The 23:09:00 event for nleto
+  D:
+  - type: paragraph
+    text: The 23:10:00 event for otern
+key: C
+option_order: free
+judgment: false
+option_evidence:
+  A: 07:04 falls after the start of the usual window.
+  B: 10:13 is within the sign-in window.
+  C: Session 58 began more than five hours after normal sign-ins end.
+  D: The 23:10 record reports failures.
+misconception_tags:
+- morning-within-hours
+- daytime-login
+- failure-as-success
+explanation:
+- type: paragraph
+  text: The 23:09 sign-in started a session long after the usual 18:00 close. Its timing warrants
+    checking with the account owner even though the device and address were familiar. The 07:04
+    and 10:13 sign-ins fall within normal hours. The attempts at 23:10 failed.
+difficulty: easy
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: successful-login-outside-stated-hours
+  evidence_kind: log-line
+  direction: inverse
+scenario: kiln-log-access
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.unusual-sign-in
+bank: exam

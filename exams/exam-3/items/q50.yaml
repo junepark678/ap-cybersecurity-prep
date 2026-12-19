@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-3-q50
+exam: exam-3
+number: 50
+set_id: exam-3-s05
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.1
+- 3.2.B.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: Which replacement profile best meets both goals of making the network harder to discover
+    and giving intercepted traffic the strongest protection listed?
+options:
+  A:
+  - type: paragraph
+    text: Profile 3 with beacons disabled
+  B:
+  - type: paragraph
+    text: Profile 2 with beacons disabled
+  C:
+  - type: paragraph
+    text: Profile 1 with beacons enabled
+  D:
+  - type: paragraph
+    text: Profile 4 with beacons enabled
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Profile 3 meets the discovery goal, but WEP offers weaker protection than WPA3.
+option_evidence:
+  A: Profile 3 suppresses beacons but uses weak WEP protection.
+  B: Profile 2 suppresses beacons and uses WPA3.
+  C: Profile 1 retains the beacon broadcasts.
+  D: Profile 4 advertises the network and uses original WPA.
+misconception_tags:
+- weak-encryption-hidden
+- strong-but-broadcast
+- legacy-and-visible
+explanation:
+- type: paragraph
+  text: Profiles 2 and 3 both suppress beacons, making discovery harder. Profile 2 also uses WPA3,
+    the strongest protection listed. Profile 3 uses WEP. Profiles 1 and 4 broadcast beacons, and profile
+    4 also uses weak original WPA.
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: beacon-and-protection-settings
+  evidence_kind: config-setting
+  direction: forward
+scenario: highreed-wireless
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: policy.wireless-profile
+bank: exam

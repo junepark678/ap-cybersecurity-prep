@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q39
+exam: exam-2
+number: 39
+set_id: exam-2-s04
+unit: '4'
+topic: '4.1'
+lo: 4.1.C
+ek:
+- 4.1.C.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-2-s04
+stem:
+- type: paragraph
+  text: An outsider can reach public services and can get staff at Records and Training to open a
+    damaged report. Which route could the outsider use to disrupt work at either station through
+    a listed flaw?
+options:
+  A:
+  - type: paragraph
+    text: Send a request to the network service at Training.
+  B:
+  - type: paragraph
+    text: Send a request to the network service at Records.
+  C:
+  - type: paragraph
+    text: Have staff open the damaged report at Training.
+  D:
+  - type: paragraph
+    text: Have staff open the damaged report at Records.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Training exposes a public service, but OS 6 fixes the network crash.
+  B: The service at Records is restricted to staff and runs on the fixed OS.
+  C: Training runs App 4, which fixes the viewer crash.
+  D: Staff at Records would open the report with the vulnerable App 3 viewer.
+misconception_tags:
+- service-on-means-unpatched
+- staff-as-public
+- overlooks-viewer-fix
+explanation:
+- type: paragraph
+  text: At Records, opening the damaged report can crash the App 3 viewer even though the network
+    service is restricted to staff. Training has the viewer fix in App 4. Both stations run OS 6,
+    so even the public service at Training has the network fix.
+difficulty: medium
+est_seconds: 69
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: unpatched-system-route
+  evidence_kind: table-row
+  direction: consequence
+scenario: hatchery-update-round
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: risk.crash-route
+bank: exam

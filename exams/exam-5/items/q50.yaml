@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-5-q50
+exam: exam-5
+number: 50
+set_id: exam-5-s05
+unit: '4'
+topic: '4.3'
+lo: 4.3.D
+ek:
+- 4.3.D.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: Which edit to rule 1 best preserves the packing station’s access to the temperature
+    reading service while blocking its access to the other listed services?
+options:
+  A:
+  - type: paragraph
+    text: Set the port to 8120 and the protocol to TCP.
+  B:
+  - type: paragraph
+    text: Set the port to 8120 and the protocol to UDP.
+  C:
+  - type: paragraph
+    text: Keep the port setting and set the protocol to TCP.
+  D:
+  - type: paragraph
+    text: Set the port to 8120 and keep the protocol setting.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Keeping the reading port preserves access, but the wildcard still permits adjustment traffic
+    on that port.
+option_evidence:
+  A: This pair admits readings and leaves the other services to the denial.
+  B: UDP on 8120 permits adjustments instead.
+  C: Keeping the wildcard port admits both readings and maintenance over TCP.
+  D: A wildcard protocol also admits adjustments on 8120.
+misconception_tags:
+- permits-adjustment
+- transport-without-port
+- port-without-transport
+explanation:
+- type: paragraph
+  text: Readings use TCP port 8120. Leaving the protocol unrestricted also lets the station
+    adjust temperatures over UDP. Choosing UDP alone loses the readings. Allowing TCP on any
+    port leaves maintenance open on 8121. With both fields restricted to the reading service,
+    rule 2 blocks adjustments and maintenance.
+difficulty: hard
+est_seconds: 87
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: service-specific-source-filter
+  evidence_kind: table-row
+  direction: remedy
+scenario: bakery-equipment
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.restrict-service
+bank: exam

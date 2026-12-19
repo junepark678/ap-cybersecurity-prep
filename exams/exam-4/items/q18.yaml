@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q18
+exam: exam-4
+number: 18
+set_id: exam-4-s01
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: exam-4-s01
+stem:
+- type: paragraph
+  text: A passenger reported an unauthorized notice published at 09:05:00. Which earlier save
+    identifies the account and submission that supplied its content?
+options:
+  A:
+  - type: paragraph
+    text: ealto at 09:01:10 with submission 67
+  B:
+  - type: paragraph
+    text: tbain at 09:00:10 with submission 65
+  C:
+  - type: paragraph
+    text: ealto at 09:04:25 with submission 69
+  D:
+  - type: paragraph
+    text: asorel at 09:04:20 with submission 68
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: This is the right notice but its earlier revision.
+  B: This is the original revision of notice 9.
+  C: The immediately preceding save is for notice 8.
+  D: Notice 9 and revision 3 match the publication.
+misconception_tags:
+- earlier-revision
+- original-as-published
+- nearest-save
+explanation:
+- type: paragraph
+  text: The publication specifies notice 9, revision 3. Submission 68 by asorel matches both. Submissions
+    65 and 67 are older versions of notice 9. Submission 69 was saved closer to publication, but it
+    belongs to notice 8.
+difficulty: hard
+est_seconds: 84
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: audit-sequence-for-submission
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: ferry-notice-board
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.notice-origin
+bank: exam

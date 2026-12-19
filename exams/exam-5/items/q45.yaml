@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-5-q45
+exam: exam-5
+number: 45
+set_id: exam-5-s04
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.1
+- 5.2.D.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: Four applicants request write access to counts.csv. Which approval cites the permissions
+    that actually authorize the write?
+options:
+  A:
+  - type: paragraph
+    text: Approve reames under the owner permissions.
+  B:
+  - type: paragraph
+    text: Approve tnovik under the group permissions.
+  C:
+  - type: paragraph
+    text: Approve ejin under the group permissions.
+  D:
+  - type: paragraph
+    text: Approve sirie under the permissions for others.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The account reames belongs to shifttech but does not own counts.csv.
+  B: The middle triplet permits writing and shifttech includes tnovik.
+  C: The file owner ejin has owner rights and is absent from the group list.
+  D: The account sirie falls under the final read permission.
+misconception_tags:
+- member-as-owner
+- ignores-owner-permissions
+- other-read-as-write
+explanation:
+- type: paragraph
+  text: The middle triplet grants write access to shifttech members, including tnovik and reames.
+    The account reames cannot claim owner rights. The owner ejin uses the first triplet and is
+    outside the group. The last triplet lets sirie read the file but gives no write access.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: authorized-writer-class
+  evidence_kind: command-output
+  direction: inverse
+scenario: workshop-file-monitor
+artifacts:
+- terminal
+verification:
+  kind: computed
+  hook: permissions.writer-class
+bank: exam
