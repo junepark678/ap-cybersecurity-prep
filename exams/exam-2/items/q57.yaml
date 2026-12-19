@@ -45,14 +45,14 @@ option_evidence:
   A: "The report finds no malicious file on disk to host the virus."
   B: "Instructions active in RAM through a program the device already had, with no malicious file stored, fit fileless activity."
   C: "The report shows a local change and no propagation."
-  D: "A trojan arrives inside software placed on the device, but the report finds no malicious file on disk."
+  D: "The report identifies a running utility but gives no evidence of an update carrying a trojan."
 misconception_tags:
   - assumes-infected-file
   - infers-spread-from-damage
   - assumes-trojanized-update
 explanation:
   - type: paragraph
-    text: "Fileless malware can run in memory through software the device already has. The malicious instructions are active in RAM while the built-in utility runs, and no malicious file was found on disk. A virus needs a host file, and a trojan arrives hidden inside installed software, so either would leave a malicious file to find. The report also shows no copying to other computers, which a worm would need."
+    text: "Fileless malware can run in memory through software the device already has. The malicious instructions are active in RAM while the built-in utility runs, and no malicious file was found on disk. The report identifies no infected repair file, update carrying a trojan or copying to other computers. It describes execution on this device without establishing how the threat arrived."
 difficulty: medium
 est_seconds: 62
 calibration_anchor: none
