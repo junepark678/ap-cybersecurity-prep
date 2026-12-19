@@ -32,10 +32,10 @@ options:
     text: The check is valid. The mismatch shows that music.txt changed after the baseline.
   C:
   - type: paragraph
-    text: The check is not valid yet. Rerunning it in PowerShell gives SHA-256.
+    text: The check is not valid yet. Rerunning shasum in PowerShell gives SHA-256.
   D:
   - type: paragraph
-    text: The check is not valid yet. Rerunning it with md5sum gives SHA-256.
+    text: The check is not valid yet. Rerunning the check with md5sum gives SHA-256.
 key: A
 option_order: free
 judgment: false
@@ -43,7 +43,7 @@ runner_up: null
 option_evidence:
   A: In Zsh, shasum computes SHA-256 only with the -a 256 option, which this command omits.
   B: The command did not compute SHA-256, so its result cannot be compared with the SHA-256 baseline.
-  C: Zsh can compute SHA-256 with shasum -a 256, so switching shells is not needed.
+  C: Changing the shell leaves the command unchanged, and shasum without -a 256 still does not compute SHA-256.
   D: md5sum computes a different algorithm, not SHA-256.
 misconception_tags:
 - mismatch-as-change-without-checking-algorithm
@@ -54,8 +54,9 @@ explanation:
   text: A digest can only be compared with a baseline made by the same algorithm. In Zsh,
     SHA-256 needs shasum -a 256, but Ira ran shasum without that option. The mismatch is
     therefore expected whether or not music.txt changed. Rerunning the command with -a 256
-    gives a result the monitor can use. PowerShell is not required, and md5sum computes a
-    different digest.
+    gives a result the monitor can use. Running the same command in PowerShell would still
+    leave out -a 256, so switching shells alone fixes nothing, and md5sum computes a different
+    digest.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none
