@@ -45,7 +45,7 @@ slots:
     difficulty: easy
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: explain, concept: subnet-breach-containment, evidence_kind: diagram-element, direction: consequence}
+    fingerprint: {task_shape: compare, concept: largest-subnet-sets-breach-reach, evidence_kind: diagram-element, direction: consequence}
     calibration_anchor: none
     cluster: A3.4
   - number: 4  # judgment

@@ -254,6 +254,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
             {"3.3.A.1"},
         ),
         (4, 4, "public-zone-versus-internal-segment", "scenario-fact", {"3.3.A.1", "3.3.A.2"}),
+        (5, 3, "largest-subnet-sets-breach-reach", "diagram-element", {"3.3.A.2"}),
         (2, 60, "all-internet-boundaries", "scenario-fact", {"3.4.C.3"}),
         (5, 12, "uncovered-egress-path", "diagram-element", {"3.4.C.3"}),
         (1, 34, "server-port-inbound-exception", "config-setting", {"3.4.D.1", "3.4.D.2"}),
