@@ -85,10 +85,13 @@ export function verdict(state, entries, payload) {
 }
 
 /**
- * Polls Downloads until a public file with the payload appears, then waits `settleMs` for the shell to
- * remove its staging directory and judges what is there. Never throws for a vanished entry.
+ * Polls Downloads until a public file with the payload appears, then keeps polling for the whole of
+ * `settleMs` and judges the last look. The shell removes its staging directory within that time, so
+ * a staging directory, second copy or extra link still there at the end is a failure, and a public
+ * name read with other bytes at any point during the interval stays one. Never throws for a vanished
+ * entry. The interval also runs after a miss, so the caller can reuse it as a plain wait.
  */
-export async function awaitExport({ dir, before, payload, timeoutMs = 20_000, settleMs = 1500, stepMs = 50, fs = nodeFs,
+export async function awaitExport({ dir, before, payload, timeoutMs = 20_000, settleMs = 2000, stepMs = 50, fs = nodeFs,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = () => Date.now() }) {
   const state = { wrong: [] };
   const end = now() + timeoutMs;
@@ -99,12 +102,12 @@ export async function awaitExport({ dir, before, payload, timeoutMs = 20_000, se
     if (now() > end) break;
     await sleep(stepMs);
   }
-  // Keep watching while the staging directory goes away: a wrong read now still counts.
-  const settleEnd = now() + (found ? settleMs : 0);
+  // Never stop early: a change that lands after the staging directory has gone must still be seen.
+  const settleEnd = now() + settleMs;
   let entries = look(dir, before, fs);
   judge(state, entries, payload);
-  while (now() < settleEnd && entries.some((e) => e.kind === 'directory' && STAGING_NAME.test(e.name))) {
-    await sleep(stepMs);
+  while (now() < settleEnd) {
+    await sleep(Math.min(stepMs, Math.max(1, settleEnd - now())));
     entries = look(dir, before, fs);
     judge(state, entries, payload);
   }

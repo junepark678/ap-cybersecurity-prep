@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, linkSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { test } from 'node:test';
+import { describe, test } from 'node:test';
 import { awaitExport, look, PUBLIC_NAME } from './export-check.mjs';
 
 const DIR = '/home/u/Downloads';
@@ -145,4 +145,53 @@ test('on a real folder, the shell sequence of stage, link and cleanup passes whi
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+describe('a change that lands after the export has settled still fails it (#308)', { concurrency: true }, () => {
+  // On a real folder and the real clock: the export is already complete when the check starts, and the
+  // change comes about 80 ms later, after the staging directory has gone. The check must keep polling
+  // for its whole two-second settling interval and judge the folder as it is at the end.
+  const STALE = '{"matrix":"ffffffff-5c1d-4e2a-9f10-7a6b8c9d0e1f"}';
+  const cases = {
+    'a stale overwrite of the public name': (dir) => writeFileSync(path.join(dir, PUBLIC), STALE),
+    'a duplicate with the same bytes': (dir) => writeFileSync(path.join(dir, 'practice-attempt-20261217-101500-2.json'), PAYLOAD),
+    'an extra hard link to the public file': (dir) => linkSync(path.join(dir, PUBLIC), path.join(dir, '..', `${path.basename(dir)}-link`)),
+    'a staging folder': (dir) => mkdirSync(path.join(dir, STAGE)),
+  };
+  const expected = {
+    'a stale overwrite of the public name': /practice-attempt-20261217-101500\.json was read with other bytes/,
+    'a duplicate with the same bytes': /2 files with the exported bytes/,
+    'an extra hard link to the public file': /has 2 links/,
+    'a staging folder': /left behind: \.practice-export-0123456789abcdef\//,
+  };
+  for (const [name, change] of Object.entries(cases)) {
+    test(name, async () => {
+      const root = mkdtempSync(path.join(tmpdir(), 'apcy-export-late-'));
+      const dir = path.join(root, 'Downloads');
+      mkdirSync(dir);
+      try {
+        writeFileSync(path.join(dir, PUBLIC), PAYLOAD);
+        const timer = setTimeout(() => change(dir), 80);
+        const started = Date.now();
+        const result = await awaitExport({ dir, before: [], payload: PAYLOAD });
+        clearTimeout(timer);
+        assert.ok(Date.now() - started >= 2000, 'the check polls for the whole settling interval');
+        assert.equal(result.pass, false, `${name} passed: ${JSON.stringify(result.detail)}`);
+        assert.match(result.detail.problems.join('\n'), expected[name]);
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    });
+  }
+
+  test('without a change the same export passes after the interval', async () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'apcy-export-late-'));
+    try {
+      writeFileSync(path.join(root, PUBLIC), PAYLOAD);
+      const result = await awaitExport({ dir: root, before: [], payload: PAYLOAD });
+      assert.equal(result.pass, true, JSON.stringify(result.detail));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

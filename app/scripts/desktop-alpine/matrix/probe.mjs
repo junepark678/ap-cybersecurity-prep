@@ -407,7 +407,9 @@ async function firstSession(client) {
   await client.execute(`const blob = new Blob([arguments[0]], { type: 'application/json' });
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob) + '#attempt-export';
     link.download = 'ignored-name.json'; document.body.append(link); link.click(); link.remove();`, [payload]);
-  const exported = await awaitExport({ dir: downloads, before, payload });
+  // The check polls Downloads for its whole two-second settling interval, which also lets the engine
+  // commit localStorage before the close.
+  const exported = await awaitExport({ dir: downloads, before, payload, settleMs: 2000 });
   if (!exported.pass) {
     // On a miss the bytes that did arrive are the evidence, so keep them.
     const folder = path.join(OUT, 'export-miss');
@@ -416,7 +418,6 @@ async function firstSession(client) {
   }
   check('export: exactly one file with the exported bytes appears in Downloads, never with other bytes, and nothing is left behind',
     exported.pass, { downloads, payload, ...exported.detail });
-  await sleep(2000);   // let the engine commit localStorage before the close
 }
 
 async function secondSession(client) {
