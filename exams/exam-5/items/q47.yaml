@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-5-q47
+exam: exam-5
+number: 47
+set_id: null
+unit: "2"
+topic: "2.2"
+lo: 2.2.C
+ek: [2.2.C.3]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Packing station risk records. Both devices are cheap to replace and store public totals."
+      columns: ["Device", "Chance of misuse", "Direct loss", "Access from device"]
+      rows:
+        - ["Counter", "Unlikely", "Small", "Local totals only"]
+        - ["Label pad", "Unlikely", "Small", "Can change the next shipment’s route in the dispatch system"]
+stem:
+  - type: paragraph
+    text: >-
+      Visitors rarely reach either device at Tallyfern Supply. Changing a shipment’s route would
+      delay deliveries without revealing sensitive data. Which comparison best accounts for the
+      potential harm when completing the risk records?
+options:
+  A:
+    - type: paragraph
+      text: "Rate both low because access is unlikely and replacement costs match."
+  B:
+    - type: paragraph
+      text: "Rate both moderate because either device could lose its local totals."
+  C:
+    - type: paragraph
+      text: "Rate the pad high and the counter low because rerouting exposes customer addresses."
+  D:
+    - type: paragraph
+      text: "Rate the pad moderate and the counter low because rerouting delays deliveries."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "The low probability and small direct costs fit both devices, but this comparison overlooks the pad’s ability to disrupt a shipment."
+option_evidence:
+  A: "This accounts for equal likelihood and direct loss but omits the pad’s effect on deliveries."
+  B: "Losing a public total is a small local loss. The counter provides no further access."
+  C: "A routing change delays deliveries without revealing sensitive information."
+  D: "Both are unlikely to be misused, but the pad creates additional operational harm through dispatch."
+misconception_tags:
+  - immediate-loss-only
+  - local-change-as-onward-access
+  - assuming-sensitive-access
+explanation:
+  - type: paragraph
+    text: >-
+      Both devices have the same small direct loss and low chance of misuse. The counter affects
+      its own public totals, so its risk is low. The label pad can also change routing in
+      another system, causing delivery delays. That additional reach raises its risk to
+      moderate. Matching the ratings would ignore this difference, while a high rating based on
+      disclosure assumes access to private data the pad does not provide.
+difficulty: hard
+est_seconds: 92
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: indirect-physical-risk
+  evidence_kind: table-row
+  direction: forward
+scenario: station-physical-risk-register
+artifacts: [table]
+verification: {kind: none, hook: none}
+bank: exam

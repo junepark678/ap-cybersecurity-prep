@@ -1,0 +1,80 @@
+schema_version: 1
+id: exam-1-q23
+exam: exam-1
+number: 23
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.B
+ek: [2.4.B.1]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q23.svg
+      alt: >-
+        Four views show two doorway dots each. At the west wall, both dots are inside the shaded
+        view, the mount is 3.1 m high and the floor is clear. At the east wall, both are inside,
+        the mount is 3.6 m high and a 1.5 m platform is beneath it. At the center beam, the left
+        dot is outside, the mount is 3.6 m high and the floor is clear. At the side beam, the
+        right dot is outside, the mount is 3.1 m high and a 1.5 m platform is beneath it.
+      caption: "Views at face height. Dots mark doorways. Each panel gives the mounting height above the floor and the surface below the camera."
+stem:
+  - type: paragraph
+    text: >-
+      Needlethorn Labs needs one camera to capture faces at both fiber lab doors. Each shaded
+      area shows what a fixed camera can see. A person can reach 2.3 m above the surface
+      directly beneath the camera.
+  - type: paragraph
+    text: >-
+      Which location best meets the coverage requirement while keeping the camera out of reach?
+options:
+  A:
+    - type: paragraph
+      text: "On the west wall"
+  B:
+    - type: paragraph
+      text: "On the east wall"
+  C:
+    - type: paragraph
+      text: "On the center beam"
+  D:
+    - type: paragraph
+      text: "On the side beam"
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "Both doorways are visible from the east wall, but the platform puts the camera just 2.1 m above a standing surface, within the stated reach."
+option_evidence:
+  A: "Both dots fall in the west view. Its 3.1 m clearance exceeds 2.3 m."
+  B: "The platform leaves 3.6 − 1.5 = 2.1 m of clearance at the east wall."
+  C: "The center beam is beyond reach but misses the left doorway."
+  D: "The side beam misses the right doorway and stands just 1.6 m above the platform."
+misconception_tags:
+  - ignoring-platform-height
+  - height-over-coverage
+  - one-door-coverage
+explanation:
+  - type: paragraph
+    text: >-
+      Check the two doorway dots first. Both fall inside the views from the west and east walls.
+      The center beam misses the left door and the side beam misses the right. On the west wall
+      a person can reach 2.3 m up toward a camera 3.1 m high. The east camera is higher, but the
+      platform puts it just 2.1 m above someone’s feet, close enough to tamper with.
+difficulty: hard
+est_seconds: 94
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: tamper-resistant-sightline
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: fiber-lab-camera
+artifacts: [figure]
+verification: {kind: computed, hook: figures.camera-placement}
+bank: exam

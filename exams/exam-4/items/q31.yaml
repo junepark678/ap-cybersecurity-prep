@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-4-q31
+exam: exam-4
+number: 31
+set_id: null
+unit: "2"
+topic: "2.2"
+lo: 2.2.A
+ek: [2.2.A.4]
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q31.svg
+      alt: >-
+        A screen facing down the plan has a triangular viewing region. The map rack is behind
+        the screen. The bench is to the right of the viewing angle. The queue is inside the
+        angle to the left, with a divider between it and the screen. The brochure stand is
+        inside the angle to the right with a clear line to the screen.
+      caption: "Trailhead office seen from above. The shaded region is the screen’s viewing angle. The divider is opaque."
+stem:
+  - type: paragraph
+    text: >-
+      A clerk at Spindlevale Camping suspects shoulder surfing while a guest’s payment details
+      were on the screen. From which position could a bystander have read the details directly?
+options:
+  A:
+    - type: paragraph
+      text: "Beside the map rack"
+  B:
+    - type: paragraph
+      text: "At the end of the bench"
+  C:
+    - type: paragraph
+      text: "By the brochure stand"
+  D:
+    - type: paragraph
+      text: "At the head of the queue"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The map rack is behind the screen."
+  B: "The bench is beyond the right edge of the viewing angle."
+  C: "The brochure stand lies inside the viewing angle with no divider in the way."
+  D: "The opaque divider blocks the line from the queue to the screen."
+misconception_tags:
+  - view-from-behind
+  - ignoring-viewing-angle
+  - ignoring-opaque-divider
+explanation:
+  - type: paragraph
+    text: >-
+      Shoulder surfing requires a view of the information the clerk is handling. Someone at the
+      brochure stand can see the face of the screen. The queue is within the viewing angle, but
+      the divider blocks the view. The bench is too far to the side, and the map rack is behind
+      the screen.
+difficulty: easy
+est_seconds: 43
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: visual-observation-route
+  evidence_kind: diagram-element
+  direction: inverse
+scenario: trailhead-display-visibility
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam

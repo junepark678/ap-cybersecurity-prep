@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q30
+exam: exam-3
+number: 30
+set_id: null
+unit: '2'
+topic: '2.3'
+lo: 2.3.A
+ek:
+- 2.3.A.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: 'Highreed Conservatory added a lesson to its security awareness training: staff should not use their own badge to let anyone else into a restricted area. Which finding from last term''s incident review does this lesson address?'
+options:
+  A:
+  - type: paragraph
+    text: A teacher typed an account password into a page linked from an unexpected message.
+  B:
+  - type: paragraph
+    text: A laptop was carried off from an unlocked practice room during a recital.
+  C:
+  - type: paragraph
+    text: A student worker swiped a parent into the staff rehearsal wing to drop off a cello.
+  D:
+  - type: paragraph
+    text: A badge reader on the rehearsal wing door failed and left the door unlocked over a weekend.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Entering a password on a page from an unexpected message is a phishing problem, which a different training topic covers.
+  B: A laptop taken from an unlocked room is a device theft problem, which a different training topic covers.
+  C: A staff member used their own swipe to let another person into a restricted staff area, which is exactly what the lesson forbids.
+  D: A failed reader is an equipment fault, not something a staff member chose to do, so staff training does not address it.
+misconception_tags:
+- any-badge-issue-is-badging-training
+- training-fixes-equipment-faults
+- confuse-training-topics
+explanation:
+- type: paragraph
+  text: Security awareness training helps employees protect the organization in three ways. They learn to spot social engineering such as phishing, to keep from letting someone into a restricted area on their own badge, and to prevent device theft.
+- type: paragraph
+  text: The new lesson is about badging. In finding C, a student worker used their own swipe to admit a parent into a staff wing, so that is the behavior the lesson targets.
+- type: paragraph
+  text: Finding A belongs to the phishing part of training, and finding B belongs to device theft prevention. Finding D mentions a badge reader, but the door failed on its own and no one let anyone in, so it is a maintenance problem rather than a training one.
+difficulty: easy
+est_seconds: 50
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: badge-training-objective
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: highreed-awareness-training
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Inverse: the training objective is given and the student locates the finding it addresses. Key avoids the words badge and restricted; distractor D carries badge to remove a word cue. Key option does not name or classify any entry attack, so it gives nothing to Q35 (s03 assisted-entry classification).'

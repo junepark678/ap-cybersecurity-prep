@@ -1,0 +1,73 @@
+schema_version: 1
+id: exam-5-q16
+exam: exam-5
+number: 16
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.B
+ek: [2.4.B.3, 2.4.B.4]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q16.svg
+      alt: >-
+        The footpath and inbound loading lane meet outside a two-door access control vestibule.
+        A locked outer door leads to a locked inner door at the restricted boundary. Beyond the
+        inner door the route splits toward sorting desks and dispatch.
+      caption: "Courier sorting hub. Arrows show the routes into the restricted area. Both vestibule doors lock."
+stem:
+  - type: paragraph
+    text: >-
+      Rivermint Dispatch needs one stationary guard to watch for people entering its restricted
+      area together on a single authorization. Which post gives the guard continuous coverage of
+      traffic from both approaches as it crosses the secure boundary?
+options:
+  A:
+    - type: paragraph
+      text: "At the inner vestibule door"
+  B:
+    - type: paragraph
+      text: "Along the inbound loading lane"
+  C:
+    - type: paragraph
+      text: "Beside the sorting desks"
+  D:
+    - type: paragraph
+      text: "At the entrance to the footpath"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Both approaches pass through the inner vestibule door before splitting."
+  B: "People on the footpath do not use the loading lane."
+  C: "The route to dispatch branches off before the sorting desks."
+  D: "The loading lane joins beyond the footpath entrance."
+misconception_tags:
+  - one-approach-as-shared-route
+  - downstream-post
+  - single-path-watch
+explanation:
+  - type: paragraph
+    text: >-
+      A stationary guard can watch each passage at the locked inner door, where both routes go
+      through the vestibule. A post on the loading lane misses the footpath, and a post at the
+      footpath entrance misses the lane. By the sorting desks, people headed to dispatch have
+      already turned away.
+difficulty: easy
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: stationary-guard-at-vestibule-chokepoint
+  evidence_kind: diagram-element
+  direction: forward
+scenario: hub-guard-post
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam

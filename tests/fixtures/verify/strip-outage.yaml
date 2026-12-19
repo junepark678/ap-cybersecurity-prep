@@ -1,0 +1,28 @@
+id: synthetic-q03
+number: 3
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/example.svg
+      caption: Power connections in the dispatch office
+      alt: >-
+        The south panel feeds the clock and the route display. The north panel feeds
+        a shared outlet strip and the lamp. The strip supplies both the ticket terminal
+        and the radio.
+stem:
+  - type: paragraph
+    text: >-
+      Someone deliberately disconnects the outlet strip from its panel at Crescent Rail.
+      The diagram shows each device's sole power source. Which pair of services becomes
+      unavailable as a result?
+options:
+  A:
+    - {type: paragraph, text: Showing the time and issuing tickets}
+  B:
+    - {type: paragraph, text: Lighting the office and sending radio calls}
+  C:
+    - {type: paragraph, text: Displaying routes and showing the time}
+  D:
+    - {type: paragraph, text: Sending radio calls and issuing tickets}
+key: D
+verification: {kind: computed, hook: figures.strip-outage}

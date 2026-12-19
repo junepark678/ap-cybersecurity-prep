@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-2-q15
+exam: exam-2
+number: 15
+set_id: null
+unit: "2"
+topic: "2.3"
+lo: 2.3.B
+ek: [2.3.B.2, 2.3.B.5]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q15.svg
+      alt: >-
+        Two routes cross the property line at the west gap. One runs past the north bend and one
+        past the south bend. Both reach the staff door, the sole entrance to the annex. Staff
+        already on the property join both routes beyond the gap.
+      caption: "Cold storage annex and property line. Arrows show foot traffic. The fence has one opening."
+stem:
+  - type: paragraph
+    text: >-
+      Reedmarsh Storage can add a gate that deters trespassers but allows groups through, and a
+      turnstile that admits one person per badge scan. Which plan best protects the property
+      boundary and prevents extra people from entering the annex on one scan, even if they start
+      inside the grounds?
+options:
+  A:
+    - type: paragraph
+      text: "Gate the north bend and put the turnstile at the staff door."
+  B:
+    - type: paragraph
+      text: "Gate the west gap and put the turnstile at the south bend."
+  C:
+    - type: paragraph
+      text: "Gate the west gap and put the turnstile at the staff door."
+  D:
+    - type: paragraph
+      text: "Gate the staff door and put the turnstile at the west gap."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "This guards the perimeter gap, but someone on the north route can reach the staff door without passing the turnstile."
+option_evidence:
+  A: "The north bend is inside the fence, and the south route avoids that bend."
+  B: "The west gap is protected, but the north route bypasses the south bend."
+  C: "The gate closes the opening in the fence, and the turnstile separates people at the common entrance."
+  D: "People already on the grounds bypass the west turnstile, and the staff gate admits groups."
+misconception_tags:
+  - interior-gate-as-perimeter
+  - single-branch-enforcement
+  - group-gate-at-final-entry
+explanation:
+  - type: paragraph
+    text: >-
+      Follow the fence to its opening at the west gap. A gate there deters entry onto the
+      grounds. At the staff door, the turnstile limits both routes to one person per scan,
+      including people who start inside. A gate at the north bend leaves the boundary open. A
+      turnstile at the south bend misses the north route. Swapping the two barriers leaves a
+      group gate at the building, where people already inside the fence can enter together.
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: prioritize
+  concept: perimeter-and-entry-barriers
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: annex-path-barriers
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam
