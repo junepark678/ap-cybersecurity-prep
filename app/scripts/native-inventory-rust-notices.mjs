@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Emits the Rust notices for THIRD-PARTY-LICENSES.txt before the app is bundled (ADR 0002 section 8).
 //
-// The notices must exist before `tauri build` so they can be packed into every installer, but the full inventory
+// The notices must exist before the Cargo build so they can be packed into the AppImage, but the full inventory
 // (native-inventory.mjs) needs the compiled binary and the extracted bundle, which exist only afterwards. This command
 // does the crate half alone, from the same locked Cargo metadata and the same reviewed policy, so the notices written
 // here are byte-identical to the ones native-inventory.mjs derives after bundling; pass them back with
@@ -23,7 +23,7 @@ export const usage = [
   '    [--output RUST_NOTICES_TXT] [--crates CRATES_JSON] [--check RUST_NOTICES_TXT] [--verify-upstream]',
   '    [--package NAME] [--feature NAME ...] [--no-default-features] [--policy FILE]',
   '',
-  '  --target            required; use x86_64-unknown-linux-gnu for the Linux AppImage.',
+  '  --target            required; the Alpine AppImage uses x86_64-alpine-linux-musl.',
   '  --output            write the notices here (created exclusively; an earlier file is never overwritten).',
   '                      Without --output or --check the notices go to standard output.',
   '  --crates            write the crate inventory (runtime, build-only, first-party, per-target counts, input hashes).',

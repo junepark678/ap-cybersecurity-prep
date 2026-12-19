@@ -126,6 +126,11 @@ export async function createHarness(config) {
   const inbox = join(profile.root, 'inbox');
   mkdirSync(inbox, { recursive: true });
   const appReal = realpathSync(config.appPath);
+  const appDir = config.appDir && realpathSync(config.appDir);
+  const isMain = appDir
+    ? entry => entry.exe === join(appDir, 'lib/ld-musl-x86_64.so.1') &&
+        entry.cmdline.includes(join(appDir, 'usr/bin/practice-exam'))
+    : entry => entry.exe === appReal;
 
   const sentinel = await startSentinel();
   const xdotool = process.env.DISPLAY ? await which('xdotool') : null;
@@ -168,18 +173,21 @@ export async function createHarness(config) {
     state.driver = await startDriver({
       driverBin: config.driverBin,
       nativeDriver: config.nativeDriver,
-      env: profile.env,
+      webKitDriver: Boolean(appDir),
+      env: appDir ? { ...profile.env, TAURI_WEBVIEW_AUTOMATION: 'true' } : profile.env,
       logDir: config.logDir,
       label: `tauri-driver-${state.launches}`,
     });
     state.client = state.driver.client;
-    await state.client.newSession({ browserName: 'wry', 'tauri:options': { application: config.appPath } }, { timeoutMs: 90_000 });
+    const options = appDir ? { 'webkitgtk:browserOptions': { binary: config.appPath, args: [] } }
+      : { browserName: 'wry', 'tauri:options': { application: config.appPath } };
+    await state.client.newSession(options, { timeoutMs: 90_000 });
     await state.client.setTimeouts({ script: 120_000, pageLoad: 60_000, implicit: 0 });
     await prepare();
   }
 
   function appIsRunning() {
-    return processesWithToken(config.token).some((entry) => entry.exe === appReal);
+    return processesWithToken(config.token).some(isMain);
   }
 
   async function waitForNoApp(timeoutMs = 8000) {
@@ -213,6 +221,7 @@ export async function createHarness(config) {
   };
 
   ctx.drive = {
+    focusHome: async () => state.client.clickElement(await state.client.css('.Home__title')),
     chord: (...names) => state.client.pressChord(...names.map((name) => KEY_NAMES[name] ?? name)),
     getRect: () => state.client.getWindowRect(),
     setRect: (rect) => state.client.setWindowRect(rect),
@@ -223,7 +232,7 @@ export async function createHarness(config) {
   };
 
   const appProcesses = () => processesWithToken(config.token);
-  const mainProcesses = () => appProcesses().filter((entry) => entry.exe === appReal);
+  const mainProcesses = () => appProcesses().filter(isMain);
 
   async function windowIds() {
     const main = mainProcesses()[0];
@@ -254,7 +263,7 @@ export async function createHarness(config) {
       return null;
     },
     async dropUrl(href) {
-      state.dropSource ??= buildDropSource(profile);
+      state.dropSource ??= config.dropSource ?? buildDropSource(profile);
       const binary = await state.dropSource;
       const { x, y, width, height } = await ctx.drive.getRect();
       const target = [Math.round(x + width / 2), Math.round(y + height / 2)];

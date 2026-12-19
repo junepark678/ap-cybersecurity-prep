@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { checkDependency, sha256 } from './check-no-python-files.mjs';
+import { checkDependency } from './check-no-python-files.mjs';
 
 // Never run a binary to discover its imports (including via ldd or --appimage-extract).
 export function run(tool, args, options = {}) {
@@ -22,11 +22,6 @@ export function binaryType(bytes) {
 
 const markers = /libpython|libpypy|pythonw?[\d.]*t?\.(?:dll|exe)|python-exec|Python\.framework|PYTHONHOME|_frozen_importlib|(?:^|[^a-z])_?Py(?:Init_\w+|_(?:BytesMain|Main|Initialize|RunMain|Import|Finalize|Config|FrozenMain)|Import_|Run_|GILState_|Object_|Eval_)|PyInstaller|_MEIPASS|PYZ-00\.pyz|PyOxidizer|__nuitka|pyi-runtime-tmpdir/i;
 export function checkRuntime(name, bytes) {
-  // Tauri's x86_64 AppRun sets PYTHONHOME unconditionally, even for this
-  // Rust-only payload. Only this exact launcher has that known false positive.
-  // Its ELF imports, inventory entry and every file it launches are still checked.
-  if (name.endsWith('/AppRun.wrapped') &&
-      sha256(bytes) === 'f30140a43a0a59e46db21bdefdf749b9e9f2c6946e92afabbacf98b8ae73fb4f') return;
   // Bound transient string memory on large installers. Overlap the longest
   // marker, and check wide strings at either alignment.
   const block = 1024 * 1024;

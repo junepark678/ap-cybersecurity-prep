@@ -7,8 +7,9 @@ from pathlib import Path
 
 from apcy.yamlio import LoadError, load_json
 
-_TARGET = "x86_64-unknown-linux-gnu"
-_PACKAGE = "Practice Exam_0.1.0_amd64.AppImage"
+_TARGET = "x86_64-alpine-linux-musl"
+_PACKAGE = "Practice_Exam-release-x86_64.AppImage"
+_RUNTIME_SHA = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
 _SHELL = {"name": "practice-exam", "version": "0.1.0"}
 _SHELL_ID = f"cargo:{_SHELL['name']}@{_SHELL['version']}"
 _NOTICES = "THIRD-PARTY-LICENSES.txt"
@@ -75,8 +76,7 @@ def _checksums(root: Path) -> dict[str, str]:
         "appimage-page.json",
         "appimage-driver.log",
         "appimage-window.png",
-        "appimage-provenance.json",
-        "bundler-tools.sha256",
+        "appimage-build.json",
     }
     _entries(root / "evidence", set(), captures)
     names.update(f"evidence/{name}" for name in captures)
@@ -180,15 +180,14 @@ def _launches(root: Path, summary: dict, hashes: dict) -> None:
         _json(evidence / "appimage-page.json") == {**expected, "origin": "tauri://localhost"},
         "wrong AppImage launch page",
     )
-    provenance = _json(evidence / "appimage-provenance.json")
-    _require(provenance["output"] == hashes[_PACKAGE], "wrong AppImage provenance")
-    tools = (evidence / "bundler-tools.sha256").read_text("utf-8").splitlines()
+    build = _json(evidence / "appimage-build.json")
     _require(
-        any(
-            re.fullmatch(r"[a-f0-9]{64}  linuxdeploy-plugin-appimage[^/]*\.AppImage", line)
-            for line in tools
-        ),
-        "missing AppImage bundler hash",
+        build.keys() == {"appimage", "apkLock", "inputManifest", "runtime"}
+        and build["appimage"] == hashes[_PACKAGE]
+        and _hash(build["apkLock"])
+        and _hash(build["inputManifest"])
+        and build["runtime"] == _RUNTIME_SHA,
+        "wrong Alpine AppImage build evidence",
     )
     for name in hashes:
         if name.endswith(".png"):

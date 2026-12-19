@@ -39,7 +39,7 @@ the upgrade question.
    For a Tauri bump also attach both `storage.roundtrip` results.
 
 From `app/`, the [release build](../../app/README.md#packaging-and-verification)
-writes to `src-tauri/target/release/bundle/appimage/`. Preserve the first
+writes to `$APCY_DESKTOP_CACHE/out/` (the default cache is documented in the [Alpine build instructions](../../app/scripts/desktop-alpine/README.md)). Preserve the first
 AppImage before building the second. Run the executable old image first.
 Close it, replace it at the same path and run the candidate.
 

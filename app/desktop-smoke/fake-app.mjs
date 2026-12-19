@@ -430,6 +430,7 @@ export function makeFake(mutation = {}) {
       if (!s.alive) await ctx.recover();
     },
     drive: {
+      focusHome: async () => {},
       async chord(...names) {
         const mods = { ctrl: false, alt: false, shift: false, meta: false };
         let last = null;

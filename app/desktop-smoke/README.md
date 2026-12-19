@@ -237,3 +237,11 @@ and two were gaps in about 102 s. The cached development binary's SHA-256 was
   the `/proc` socket check carry the evidence.
 - **Violations before the first probe.** The violation log starts when the first
   probe of a launch runs, so a violation during page load is not seen.
+
+### Running the Alpine AppImage smoke
+
+From the repository root, configure the [kept desktop inputs](../scripts/desktop-alpine/README.md)
+and build both AppImages with `tools/desktop-linux.sh`. Run
+`tools/desktop-linux.sh smoke` to exercise the extracted development AppImage
+under Xvfb and D-Bus, with its matching WebKitWebDriver and GTK drop source.
+The report and logs are in a fresh directory under the build cache's `smoke/`.

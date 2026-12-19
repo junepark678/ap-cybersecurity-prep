@@ -11,7 +11,7 @@
 
 import { createHash, randomUUID } from 'node:crypto';
 import { accessSync, constants, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -27,6 +27,9 @@ export const OPTIONS = {
   app: { type: 'string' },
   'tauri-driver': { type: 'string' },
   'native-driver': { type: 'string' },
+  'appdir': { type: 'string' },
+  'webkit-driver': { type: 'string' },
+  'drop-source': { type: 'string' },
   identifier: { type: 'string' },
   'timeout-ms': { type: 'string' },
   report: { type: 'string' },
@@ -41,6 +44,9 @@ export const OPTIONS = {
 
 export const USAGE = `usage: node desktop-smoke/smoke.mjs [options]
 
+  --appdir <path>              the extracted development AppImage
+  --webkit-driver <path>       the matching WebKitWebDriver wrapper for --appdir
+  --drop-source <path>         the test-kit GTK drop-source wrapper for --appdir
   --app <path>                 the development build's binary
                                (APCY_SMOKE_APP; default src-tauri/target/release/practice-exam)
   --tauri-driver <path>        tauri-driver (APCY_SMOKE_TAURI_DRIVER; default: PATH)
@@ -83,21 +89,28 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   const identifier = values.identifier ?? DEV_IDENTIFIER;
   if (identifier !== DEV_IDENTIFIER) fail(`refusing identifier ${identifier}: the smoke runs the development build (${DEV_IDENTIFIER}) only`);
 
-  const appPath = resolve(values.app ?? env.APCY_SMOKE_APP ?? resolve(appRoot, 'src-tauri/target/release/practice-exam'));
+  const appDir = values.appdir ? resolve(values.appdir) : null;
+  if (appDir && (values.app || values['tauri-driver'] || values['native-driver'] || !values['webkit-driver'] || !values['drop-source'])) {
+    fail('--appdir requires --webkit-driver and --drop-source');
+  }
+  if (!appDir && (values['webkit-driver'] || values['drop-source'])) fail('--webkit-driver and --drop-source require --appdir');
+  const appPath = appDir ? join(appDir, 'AppRun')
+    : resolve(values.app ?? env.APCY_SMOKE_APP ?? resolve(appRoot, 'src-tauri/target/release/practice-exam'));
+  const binary = appDir ? join(appDir, 'usr/bin/practice-exam') : appPath;
   try {
     accessSync(appPath, constants.X_OK);
   } catch {
     fail(`the app binary ${appPath} is missing or not executable (build it with pnpm desktop:dev-build)`);
   }
   // The build must be the development one: its embedded configuration names the .dev identifier.
-  if (!readFileSync(appPath).includes(Buffer.from(DEV_IDENTIFIER))) {
+  if (!readFileSync(binary).includes(Buffer.from(DEV_IDENTIFIER))) {
     fail(`${appPath} does not embed the identifier ${DEV_IDENTIFIER}: this is not the development build`);
   }
 
-  const driverBin = values['tauri-driver'] ?? env.APCY_SMOKE_TAURI_DRIVER ?? (await which('tauri-driver'));
+  const driverBin = appDir ? resolve(values['webkit-driver']) : values['tauri-driver'] ?? env.APCY_SMOKE_TAURI_DRIVER ?? (await which('tauri-driver'));
   if (!driverBin) fail('tauri-driver is not on PATH (cargo install tauri-driver --locked --version 2.2.0)');
-  const nativeDriver = values['native-driver'] ?? env.APCY_SMOKE_NATIVE_DRIVER ?? (await which('WebKitWebDriver'));
-  if (!nativeDriver) {
+  const nativeDriver = appDir ? null : values['native-driver'] ?? env.APCY_SMOKE_NATIVE_DRIVER ?? (await which('WebKitWebDriver'));
+  if (!nativeDriver && !appDir) {
     fail('WebKitWebDriver is not on PATH (Debian and Ubuntu: apt install webkit2gtk-driver)');
   }
   if (!env.DISPLAY) fail('DISPLAY is not set: run under xvfb-run -a');
@@ -113,6 +126,8 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
 
   const harness = await createHarness({
     appPath,
+    appDir,
+    dropSource: appDir ? resolve(values['drop-source']) : null,
     driverBin,
     nativeDriver,
     token: randomUUID(),
@@ -206,9 +221,9 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     durationMs: Date.now() - started,
     platform: process.platform,
     node: process.version,
-    app: { path: appPath, sha256: createHash('sha256').update(readFileSync(appPath)).digest('hex'), identifier },
+    app: { path: appPath, sha256: createHash('sha256').update(readFileSync(binary)).digest('hex'), identifier },
     engine,
-    driver: { tauriDriver: driverBin, nativeDriver, capabilities },
+    driver: { tauriDriver: appDir ? null : driverBin, nativeDriver: appDir ? driverBin : nativeDriver, capabilities },
     options: { timeoutMs, killLossMs, only: only ?? null, failOnGap: Boolean(values['fail-on-gap']) },
     summary,
     results,

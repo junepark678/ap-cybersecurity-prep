@@ -62,8 +62,15 @@ with the Reserved Font Name “Source”.
 
 ## Linux AppImage
 
-The desktop app is Linux-only and ships as an AppImage. Issue #132 tracks the native
-inventory for its Rust crates, bundled libraries and launcher described in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
-The web build can append supplied Rust notices to the full text. This index
-does not establish what a particular AppImage contains or grant
-distribution approval.
+The x86-64 Linux AppImage bundles unmodified Alpine Linux packages including
+musl, WebKitGTK, GTK, GLib, Mesa, LLVM and their runtime dependencies. The AppImage
+contains the package versions, source recipe commits and licence declarations in
+`usr/share/doc/practice-exam/ALPINE-PACKAGES.tsv`, with the standard SPDX texts
+and package-supplied notices alongside it. The web and locked Rust crate notices
+are in `THIRD-PARTY-LICENSES.txt`. The native review and release checks are
+recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
+
+WebKitGTK links to Flite, the Carnegie Mellon speech synthesis library,
+distributed under BSD-4-Clause.
+
+This product includes software developed by Carnegie Mellon University.

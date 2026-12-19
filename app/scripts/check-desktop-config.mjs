@@ -8,8 +8,7 @@
 // Usage: node scripts/check-desktop-config.mjs [appDir]
 // Exit 0 when clean, 1 with one line per finding otherwise.
 
-import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -235,20 +234,8 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
   const nodeVersion = join(appDir, '.node-version');
   if (!existsSync(nodeVersion) || readText(nodeVersion).trim() !== '26.15.0') errors.push('.node-version: pin Node to 26.15.0');
   const tauriDir = join(appDir, 'src-tauri');
-  // Only the reviewed notice mappings may supplement the Linux installer.
-  // Pin the complete overlay, including any duplicate keys, across checkout line endings.
-  const linuxFile = 'tauri.linux.conf.json';
-  const linuxPath = join(tauriDir, linuxFile);
-  if (!existsSync(linuxPath) || !statSync(linuxPath).isFile()) {
-    errors.push(`${linuxFile}: missing Linux installer notices`);
-  } else {
-    const digest = createHash('sha256').update(readText(linuxPath).replaceAll('\r\n', '\n')).digest('hex');
-    if (digest !== 'c4cdd471b55fe542730927aa00426d997375528e7ae4d1c799757b6d64b81173') {
-      errors.push(`${linuxFile}: unexpected change to reviewed notice mappings`);
-    }
-  }
   for (const file of existsSync(tauriDir) ? readdirSync(tauriDir) : []) {
-    if (['tauri.conf.json', 'tauri.dev.conf.json', linuxFile].includes(file)) continue;
+    if (['tauri.conf.json', 'tauri.dev.conf.json'].includes(file)) continue;
     if (/^tauri(?:\..+)?\.conf\.json5?$/i.test(file) || /^tauri(?:\..+)?\.toml$/i.test(file)) {
       errors.push(`${file}: unexpected Tauri configuration override`);
     }
@@ -260,11 +247,11 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
     if (base.identifier !== IDENTIFIER) errors.push(`tauri.conf.json: identifier must be ${IDENTIFIER}, found ${JSON.stringify(base.identifier)}`);
     if (base.productName !== PRODUCT_NAME) errors.push(`tauri.conf.json: productName must be ${PRODUCT_NAME}`);
     checkFrozen(base, errors, 'tauri.conf.json');
-    if (base.bundle?.active !== true || JSON.stringify(base.bundle?.targets) !== '["appimage"]') {
-      errors.push('tauri.conf.json: AppImage must be the only bundle target');
+    if (base.bundle?.active !== false || Object.hasOwn(base.bundle, 'targets')) {
+      errors.push('tauri.conf.json: Tauri bundling must be disabled');
     }
     if (['linux', 'macOS', 'windows'].some(key => Object.hasOwn(base.bundle ?? {}, key))) {
-      errors.push('tauri.conf.json: only the reviewed Linux overlay may set platform bundle options');
+      errors.push('tauri.conf.json: platform bundle options are forbidden');
     }
     const win = checkWindow(base, errors, 'tauri.conf.json');
 

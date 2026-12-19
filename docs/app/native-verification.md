@@ -3,14 +3,34 @@
 The Practice Exam desktop app is Linux-only and ships as an AppImage.
 The WebKitGTK development runs below cover export, import, restart and saved
 highlights. Candidate verification includes the installed release launch
-and a [clean upgrade trial](clean-upgrade.md). AppImage distribution still
-requires the [component licence reviews](../../app/scripts/native-inventory-linux/README.md).
+and a [clean upgrade trial](clean-upgrade.md). AppImage distribution requires the [Alpine package and Rust licence gates](../../app/scripts/desktop-alpine/README.md).
 
 | Evidence available in the repository | What it establishes |
 |---|---|
 | [Linux export and restart at `4ad89f4`](#linux-development-evidence-for-133) | All 46 stock checks passed. A logging build recorded the download callbacks. |
 | [Linux saved highlights with `92d2779`](#linux-saved-highlight-focus-for-99) | Focus and click checks in the development webview at 100% and 200% zoom. |
 | [Linux development smoke at `1af5cdc`](../../app/desktop-smoke/README.md#evidence-of-the-linux-run) | WebKitGTK 2.50.6 passed 46 checks, including trusted drops, blob navigation and the Home export/import round trip. |
+
+## Alpine AppImage
+
+Run `tools/desktop-linux.sh` from the root using the kept desktop inputs. The
+matrix runs development and release AppImages on clean Ubuntu 22.04, Debian 12,
+Fedora 45 and Alpine 3.25.1, with an additional Fedora 45 KDE Plasma 6 off-screen
+Wayland session. Include the matrix table and both SHA-256 values with the
+change. A separate `tools/desktop-linux.sh smoke` runs the 46 development
+checks against the extracted AppImage using the matched WebKitWebDriver.
+`tools/verify_local.py` supplies `verified-content` and `verified-guard`.
+Hosted workflow results are optional.
+
+The original Alpine launch evidence is on
+[`spike/132-alpine-fable` at `ea29d1a`](https://github.com/junepark678/ap-cybersecurity-prep/tree/ea29d1a49f6891e91b7c2509e96ab34c0bf8d3f7)
+and
+[`spike/132-alpine-astra` at `b51def4`](https://github.com/junepark678/ap-cybersecurity-prep/tree/b51def42b752797134674d0b5917945ff05b1a8a).
+They record the four clean hosts and the additional Plasma sessions. Fable
+used Plasma Wayland on Fedora and Astra used Plasma X11 in the Debian trial.
+Run a FUSE-mounted launch and a native Wayland trial before final release.
+Print dialog #307 is open. Keep the probe's saved bytes on any export mismatch
+for #308.
 
 ## Recording a run
 
@@ -156,7 +176,7 @@ One startup timed out and succeeded on an unchanged retry.
 ## Remaining ADR §12 boundaries
 
 - **Deferred until the next Tauri version pair exists.** Record the version
-  transition in the upgrade trial. The ordinary installer upgrade is still
+  transition in the upgrade trial. The in-place AppImage upgrade is still
   missing. Use an actual app-created synthetic sitting throughout.
 - **Outside #133.** Power loss is outside the process-kill experiment.
   Linux physical keyboard and desktop grabs, session-bus diagnosis,

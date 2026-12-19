@@ -383,13 +383,15 @@ add('keys.delivered', 'F6 and one chord of each family reach the page', async (c
 });
 
 add('keys.reload-inert', 'F5, Ctrl+R and Ctrl+Shift+R do not reload the page', async (ctx, a) => {
+  // The preceding Shift+Tab can move focus from the webview to GTK.
+  await ctx.drive.focusHome();
   await ctx.page.installKeyRecorder();
   const before = await ctx.page.readMarker();
   for (const chord of RELOAD_CHORDS) {
     await ctx.drive.chord(...chord.keys);
     await ctx.sleep(300);
     const events = await ctx.page.takeKeys();
-    a.ok(delivered(events, chord), `${chord.name}: the page still sees the key`);
+    a.ok(delivered(events, chord), `${chord.name}: the page still sees the key (got ${JSON.stringify(events)})`);
     const problems = await pageProblems(ctx, before, chord.name);
     for (const problem of problems) a.ok(false, problem);
     if (problems.length > 0) await ctx.recover();

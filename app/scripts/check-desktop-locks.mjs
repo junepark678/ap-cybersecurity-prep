@@ -1,4 +1,4 @@
-// Exercise the real package manager and both Tauri runners in a disposable
+// Exercise the real package manager and the native development runner in a disposable
 // project. An unrelated build error is not evidence that --locked arrived.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -30,21 +30,17 @@ try {
     });
   }
   const checkPnpm = drift('pnpm-lock.yaml', /(?<='@tauri-apps\/cli':\s+specifier: )2\.13\.1/, '0.0.0');
-  for (const script of ['desktop:dev-build', 'desktop:build']) {
-    expectFailure(process.env.npm_execpath ?? 'pnpm', [script], /ERR_PNPM_OUTDATED_LOCKFILE/);
-    checkPnpm();
-    console.log(script + ' rejected pnpm-lock.yaml drift');
-  }
+  expectFailure(process.env.npm_execpath ?? 'pnpm', ['desktop:dev-build'], /ERR_PNPM_OUTDATED_LOCKFILE/);
+  checkPnpm();
+  console.log('desktop:dev-build rejected pnpm-lock.yaml drift');
   cpSync('pnpm-lock.yaml', join(cwd, 'pnpm-lock.yaml'));
 
   mkdirSync(join(cwd, 'dist'));
   cpSync('index.html', join(cwd, 'dist/index.html'));
   const checkCargo = drift('src-tauri/Cargo.lock', /(?<=name = "practice-exam"\s+version = ")[^"]+/, '0.0.0');
-  for (const mode of ['dev', 'release']) {
-    expectFailure(process.execPath, [resolve('scripts/build-desktop.mjs'), mode], /Cargo\.lock[^\n]*--locked/);
-    checkCargo();
-    console.log(mode + ': Tauri forwarded --locked and Cargo rejected Cargo.lock drift');
-  }
+  expectFailure(process.execPath, [resolve('scripts/build-desktop.mjs'), 'dev'], /Cargo\.lock[^\n]*--locked/);
+  checkCargo();
+  console.log('Tauri forwarded --locked and Cargo rejected Cargo.lock drift');
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }

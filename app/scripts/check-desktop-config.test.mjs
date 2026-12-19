@@ -34,7 +34,7 @@ function makeRoot(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'src-tauri', 'capabilities'), { recursive: true });
   for (const file of ['package.json', '.node-version']) cpSync(join(appDir, file), join(root, file));
-  for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'tauri.linux.conf.json', 'Cargo.toml', 'rust-toolchain.toml', 'capabilities/main.json']) {
+  for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'Cargo.toml', 'rust-toolchain.toml', 'capabilities/main.json']) {
     cpSync(join(shipped, file), join(root, 'src-tauri', file));
   }
   writeFileSync(join(root, 'src-tauri', 'Cargo.lock'), '# stand-in\n');
@@ -71,8 +71,8 @@ test('the real app folder passes once the page and catalogue exist', { skip: !ex
 
 // [name, seed, text the report must contain]
 const seeds = [
-  ['an additional bundle target', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => c.bundle.targets.push('deb')), 'AppImage must be the only bundle target'],
-  ['platform bundle options in the base config', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.bundle.windows = {})), 'only the reviewed Linux overlay'],
+  ['an additional bundle target', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.bundle.targets = ['deb'])), 'Tauri bundling must be disabled'],
+  ['platform bundle options in the base config', (r) => editJson(r, 'src-tauri/tauri.conf.json', (c) => (c.bundle.windows = {})), 'platform bundle options are forbidden'],
   ['a floating CLI', (r) => editJson(r, 'package.json', (p) => (p.devDependencies['@tauri-apps/cli'] = '^2.13.1')), 'pin @tauri-apps/cli'],
   ['another pnpm version', (r) => editJson(r, 'package.json', (p) => (p.packageManager = 'pnpm@12.28.0')), 'pin pnpm'],
   ['another Node version', (r) => edit(r, '.node-version', () => '26.14.0'), 'pin Node'],
@@ -180,17 +180,3 @@ for (const file of ['tauri.conf.json', 'tauri.dev.conf.json', 'capabilities/main
     }
   });
 }
-
-test('Linux packaging requires reviewed notice paths and tolerates CRLF checkouts', t => {
-  const root = makeRoot(t);
-  const path = join(root, 'src-tauri', 'tauri.linux.conf.json');
-  const original = readFileSync(path, 'utf8');
-  writeFileSync(path, original.replace(/\r?\n/g, '\r\n'));
-  assert.deepEqual(checkDesktopConfig({ appDir: root }).errors, []);
-  for (const source of ['appimage-common-licenses.txt', '/usr/share/common-licenses/GPL-1']) {
-    writeFileSync(path, original.replace(source, 'different.txt'));
-    assert.ok(checkDesktopConfig({ appDir: root }).errors.some(error => error.includes('notice mappings')), source);
-  }
-  rmSync(path);
-  assert.equal(checkDesktopConfig({ appDir: root }).ok, false);
-});

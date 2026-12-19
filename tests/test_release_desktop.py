@@ -11,7 +11,7 @@ from apcy.release_desktop import desktop_files
 COMMIT = "0123456789" * 4
 LINUX = f"desktop-{COMMIT}-Linux-x86_64"
 NOTICES = "THIRD-PARTY-LICENSES.txt"
-IMAGE = "Practice Exam_0.1.0_amd64.AppImage"
+IMAGE = "Practice_Exam-release-x86_64.AppImage"
 PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c02"
     "0000000b4944415478da6364f80f00010501012718e3660000000049454e44ae426082"
@@ -39,6 +39,18 @@ def checksums(folder: Path) -> None:
     sums.write_bytes("".join(rows).encode())
 
 
+def write_build_evidence(folder: Path, bundle: Path):
+    write(
+        folder / "evidence/appimage-build.json",
+        {
+            "appimage": record(bundle)["sha256"],
+            "apkLock": digest(b"apk.lock"),
+            "inputManifest": digest(b"SHA256SUMS"),
+            "runtime": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+        },
+    )
+
+
 def package(folder: Path, rust: bytes, expected: dict):
     """Produce distinct inventory and scan records from the same synthetic trees."""
     evidence = folder / "evidence"
@@ -53,10 +65,7 @@ def package(folder: Path, rust: bytes, expected: dict):
     (evidence / "appimage-driver.log").write_bytes(b"")
     (evidence / "appimage-window.png").write_bytes(PNG)
     write(evidence / "appimage-page.json", {**expected, "origin": "tauri://localhost"})
-    write(evidence / "appimage-provenance.json", {"output": record(bundle)["sha256"]})
-    (evidence / "bundler-tools.sha256").write_bytes(
-        (digest(b"tool") + "  linuxdeploy-plugin-appimage-x86_64.AppImage\n").encode()
-    )
+    write_build_evidence(folder, bundle)
 
     inputs = {
         "bundle": record(bundle),
@@ -121,7 +130,7 @@ def package(folder: Path, rust: bytes, expected: dict):
         "generator": "native-inventory",
         "format": "appimage",
         "shell": shell,
-        "targets": [{"target": "x86_64-unknown-linux-gnu", "runtime": 1, "buildOnly": 0}],
+        "targets": [{"target": "x86_64-alpine-linux-musl", "runtime": 1, "buildOnly": 0}],
         "runtime": sorted({*owners.values(), crate["id"]}),
         "binaries": owners,
         "crates": {"runtime": [crate], "buildOnly": [], "firstParty": [shell]},
@@ -156,7 +165,7 @@ def desktop(tmp_path: Path) -> Path:
         folder / "verification.json",
         {
             "commit": COMMIT,
-            "targets": ["x86_64-unknown-linux-gnu"],
+            "targets": ["x86_64-alpine-linux-musl"],
             "formats": ["appimage"],
             "verified": ["appimage-verification.json"],
             "catalogue": catalogue,
@@ -179,7 +188,7 @@ def test_complete_read_only_desktop(desktop: Path):
 
     before = snapshot()
     expected = sorted(p for p in before if p.is_file())
-    assert len(expected) == 12
+    assert len(expected) == 11
     assert desktop_files(desktop, COMMIT) == expected
     assert snapshot() == before
 
@@ -318,7 +327,7 @@ def test_rehashed_tampering(desktop: Path, name: str):
     else:
         path.write_bytes(path.read_bytes() + (b"!" if name == IMAGE else b" "))
     if name == IMAGE:
-        write(folder / "evidence/appimage-provenance.json", {"output": record(path)["sha256"]})
+        write_build_evidence(folder, path)
     checksums(folder)
     with pytest.raises(ValueError, match="inputs"):
         desktop_files(desktop, COMMIT)
@@ -349,7 +358,7 @@ def test_strict_json(desktop: Path, broken: bytes):
     ("os_name", "name", "keys", "replacement"),
     [
         (LINUX, "verification", "formats", ["appimage", "deb"]),
-        (LINUX, "verification", "targets", ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]),
+        (LINUX, "verification", "targets", ["x86_64-alpine-linux-musl", "x86_64-pc-windows-msvc"]),
         (LINUX, "verification", "verified", ["appimage-verification.json"] * 2),
         (LINUX, "verification", "catalogue/exams", [{"id": "fx-mini"}]),
         (LINUX, "evidence/appimage-page", "origin", "https://tauri.localhost"),
@@ -376,7 +385,7 @@ def test_strict_json(desktop: Path, broken: bytes):
         (LINUX, "appimage-inventory", "binaries", {}),
         (LINUX, "appimage-inventory", "runtime", ["cargo:practice-exam@0.1.0"]),
         (LINUX, "appimage-verification", "differences", {}),
-        (LINUX, "evidence/appimage-provenance", "output", "0" * 64),
+        (LINUX, "evidence/appimage-build", "appimage", "0" * 64),
     ],
 )
 def test_inconsistent_records(desktop: Path, os_name: str, name: str, keys: str, replacement):
@@ -401,7 +410,7 @@ def test_package_signature(desktop: Path):
     folder = desktop / LINUX
     path = folder / IMAGE
     path.write_bytes(b"these bytes are not an AppImage")
-    write(folder / "evidence/appimage-provenance.json", {"output": record(path)["sha256"]})
+    write_build_evidence(folder, path)
     checksums(folder)
     with pytest.raises(ValueError, match="signature"):
         desktop_files(desktop, COMMIT)

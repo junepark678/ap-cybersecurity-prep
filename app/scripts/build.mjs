@@ -16,7 +16,7 @@ if (process.argv.length !== (release ? 3 : 2)) throw new Error('usage: node scri
 // WOFF2 face whose bytes match the manifest. APCY_FONT_MANIFEST names another manifest (the seeded-failure test).
 const fonts = checkFonts(readManifest().manifest, { release });
 for (const problem of fonts.problems) console.warn(`build: font warning: ${problem}`);
-const { packages, figures, define } = await installedExams(release, root);
+const { packages, figures, define } = await installedExams(release, root, process.env.APCY_RELEASE_PACKAGES);
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'exams'), { recursive: true });

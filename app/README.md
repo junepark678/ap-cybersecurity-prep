@@ -39,7 +39,7 @@ Five additional tests per engine start on Home with Practice mode off. They answ
 
 The `app-sweep-<commit>` artifact contains `sweep/form-1.md` through `sweep/form-5.md` with relative PNG links, `sweep/report.json`, Playwright results, coverage and failure traces. Run both report commands even after a failed browser run. The report fails on missing, duplicate, stale or unexpected rows, missing or wrong-size captures, score or break mismatches and incomplete test runs. Record the commit, candidate hashes, `app`, `app-e2e` and sweep run links, counts and affected screenshot paths on the tracker. Link each failure to an issue before qualification. Route content findings to the authors through the council's changed-item rule and renderer findings to B1.2 (#77). After a fix, rerun the full matrix and link both runs.
 
-**Native smoke remains a separate requirement.** #132 must launch the production bundles built from the exact commit in `sweep/plan.json` and verify the five listed exams against that catalogue. Attach the platform run links and bundle identities alongside the browser evidence for #99, following [ADR 0002 §7](../docs/decisions/0002-tauri-desktop-shell.md#7-testing). Playwright WebKit supplies browser evidence only.
+**Native smoke remains a separate requirement.** #132 must launch the production AppImage built from the exact commit in `sweep/plan.json` and verify the five listed exams against that catalogue. Attach the local run evidence and the AppImage SHA-256 alongside the browser evidence for #99, following [ADR 0002 §7](../docs/decisions/0002-tauri-desktop-shell.md#7-testing). Playwright WebKit supplies browser evidence only.
 
 ## Tokens, fonts, icons and primitives (#73)
 
@@ -207,51 +207,42 @@ Seeded failures: `APCY_E2E_SEED_FAILURE=<project>` makes the named project fail 
 
 ## Desktop builds
 
-The desktop app is Linux-only and ships as an AppImage. Run these commands
-from `app/` with Node 26.15.0, pnpm 12.29.0 and rustup. The current build
-uses Ubuntu 22.04 and needs a C/C++ toolchain, pkg-config, WebKitGTK 4.1 and
-GTK 3 development files, librsvg, Ayatana AppIndicator and patchelf.
+Practice Exam ships as a single x86-64 Linux AppImage. On a Linux build host
+with rootless Podman, configure the [kept input snapshot](scripts/desktop-alpine/README.md),
+then run the release build from `app/`.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm check
-pnpm desktop:dev-build
-pnpm desktop:check-locks
+pnpm desktop:build
 ```
 
-The development build embeds both fixtures in `src-tauri/target/release/practice-exam`. Its profile is `dev.apcyprep.practice.dev`. Run Linux tests inside a D-Bus session so the single-instance guard works. The build reads Rust 1.100.1 from `src-tauri/rust-toolchain.toml` and generates the platform icons from `src/assets/own/app-icon.svg`. Keep the generated icons, schemas and Cargo output out of git.
+The script writes `Practice_Exam-release-x86_64.AppImage` under
+`${APCY_DESKTOP_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-desktop-linux}/out`.
+The release profile is `dev.apcyprep.practice`. The web stage uses pinned Node
+26.15.0 and pnpm 12.29.0. Alpine 3.25.1 uses its Rust and Cargo 1.100.1 packages.
+The release stage verifies the approved catalogue with the
+[release compiler checks](#release-exam-packaging-96) when there are published
+exams. The current empty list displays the expected catalogue alert.
 
-`pnpm test:desktop` runs the config, release-content, no-Python, [native inventory](scripts/native-inventory.md) and [WebDriver harness](desktop-smoke/README.md) tests. Run `xvfb-run -a dbus-run-session -- pnpm desktop:smoke` on Linux after the development build to exercise the actual application. Some tests require platform tools and report a skip when absent. `pnpm desktop:check-locks` seeds both lockfiles in a temporary copy. It runs both frozen installs and checks for Cargo's specific rejection of drift through both Tauri invocations. Run `cargo test --locked --release` from `src-tauri/` after building the assets and icons to test the navigation and export rules.
-
-### Packaging and verification
-
-`pnpm build:release` cleans `dist/` and uses the [release manifest and compiler checks](#release-exam-packaging-96). The current empty list displays a catalogue error. Run `pnpm build` to restore the development catalogue.
-
-`pnpm desktop:build` rebuilds release content, rejects fixtures, gallery files and source maps, checks the desktop config and web assets, then invokes the pinned Tauri CLI. It produces the AppImage under
-`src-tauri/target/release/bundle/appimage/`. The release profile is
-`dev.apcyprep.practice`.
-
-For distribution, set `APCY_RUST_NOTICES` to the independent inventory's Rust notices file outside `dist/` before running `pnpm desktop:build`. The build appends it to the web notices in `THIRD-PARTY-LICENSES.txt` and includes that file as an installer resource. Without this input the build is for local packaging tests only. Compare the embedded notices with the approved final inventory before publishing.
-
-Scan the standalone executable and the final AppImage. Use the executable
-from the package for the bundle scan because linuxdeploy can change its
-library search path. Extract a second tree with the same AppImage's runtime
-for the installed-tree comparison.
+Run the complete candidate gate from the repository root.
 
 ```sh
-node scripts/check-no-python.mjs --native "$BUILD_BINARY"
-node scripts/check-no-python.mjs --native "$PACKAGED_BINARY" --bundle "$BUNDLE" \
-  --installed "$INSTALLED" --inventory "$INVENTORY" --report "$REPORT"
-node scripts/check-no-python.mjs --verify "$REPORT" --native "$PACKAGED_BINARY" --bundle "$BUNDLE"
+tools/desktop-linux.sh
+tools/desktop-linux.sh smoke
+tools/desktop-linux.sh test
 ```
 
-The scanner uses `readelf`, `unsquashfs` and `bsdtar`. The inventory
-supplies runtime names, SHA-256 hashes mapped to components, and reasons and
-exact hashes for installation differences. See the local verification
-commands and pending AppImage licence reviews in the
-[desktop packaging guide](scripts/desktop-ci/README.md).
+This builds both AppImages, checks the package and locked Rust crate notices
+and exercises the [launch matrix](../docs/app/native-verification.md#alpine-appimage)
+and 46-check development smoke. The fixture AppImage uses the separate
+`dev.apcyprep.practice.dev` profile. The smoke and the normal app use a session
+bus for single-instance enforcement.
 
-Before shipping, run the [Linux smoke and blob navigation cases](desktop-smoke/README.md)
-and verify the installed AppImage. If the window is blank on an NVIDIA or
-Wayland setup, the user can set `WEBKIT_DISABLE_DMABUF_RENDERER=1` for one
-launch. The app leaves that setting to the user.
+For unbundled shell work, `pnpm desktop:dev-build` from `app/` still builds a
+development executable using the host's Rust and WebKitGTK development tools.
+`pnpm desktop:check-locks` checks lockfile drift in that developer path.
+`pnpm test:desktop` covers config, release content, no-Python guards,
+the [Rust notice gate](scripts/native-inventory.md) and the WebDriver harness.
+
+AppRun defaults to CPU painting and disables WebKit compositing and DMA-BUF.
+`PRACTICE_EXAM_RENDERER=gl` enables compositing using bundled Mesa. See the
+[native verification record](../docs/app/native-verification.md) for release trials.

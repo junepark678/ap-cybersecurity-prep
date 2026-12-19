@@ -51,11 +51,13 @@ function alive(pid) {
  *
  * @param {{driverBin: string, nativeDriver?: string, env: NodeJS.ProcessEnv, logDir?: string, label?: string}} options
  */
-export async function startDriver({ driverBin, nativeDriver, env, logDir, label = 'driver' }) {
+export async function startDriver({ driverBin, nativeDriver, webKitDriver, env, logDir, label = 'driver' }) {
   const port = await freePort();
-  const nativePort = await freePort();
-  const args = ['--port', String(port), '--native-port', String(nativePort)];
-  if (nativeDriver) args.push('--native-driver', nativeDriver);
+  const nativePort = webKitDriver ? null : await freePort();
+  const args = webKitDriver
+    ? [`--port=${port}`, '--host=127.0.0.1']
+    : ['--port', String(port), '--native-port', String(nativePort)];
+  if (nativeDriver && !webKitDriver) args.push('--native-driver', nativeDriver);
   const child = spawn(driverBin, args, { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
   const output = [];
   const sink = logDir ? createWriteStream(join(logDir, `${label}.log`), { flags: 'a' }) : null;

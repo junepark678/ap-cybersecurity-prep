@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -130,31 +129,6 @@ export async function verifyWindow(client, format, evidence, expected) {
   writeFileSync(join(evidence, format + '-page.json'), JSON.stringify(page, null, 2) + '\n');
   checkPage(page, expected);
   assert.ok(painted, 'blank release window');
-}
-
-export async function launch(application, format, evidence, expected) {
-  const { startDriver } = await import('../../desktop-smoke/driver.mjs');
-  const { which } = await import('../../desktop-smoke/harness.mjs');
-  const { createProfile, RELEASE_IDENTIFIER } = await import('../../desktop-smoke/profile.mjs');
-  const nativeDriver = await which('WebKitWebDriver');
-  assert.ok(nativeDriver, 'native webview driver missing');
-  const profile = createProfile({
-    identifier: RELEASE_IDENTIFIER, token: randomUUID(), requireDev: false,
-  });
-  let driver;
-  try {
-    driver = await startDriver({
-      driverBin: 'tauri-driver', nativeDriver,
-      env: profile.env, logDir: evidence, label: format + '-driver',
-    });
-    const { client } = driver;
-    await client.newSession({ browserName: 'wry', 'tauri:options': { application } });
-    await verifyWindow(client, format, evidence, expected);
-    await client.deleteSession();
-  } finally {
-    await driver?.stop();
-    profile.cleanup();
-  }
 }
 
 export function checkPackedNotices(combined, rust, installed) {

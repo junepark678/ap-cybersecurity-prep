@@ -50,7 +50,7 @@ PDFs, or start in the `pdf/` folder if you already have them.
 
 ## Open Practice Exam offline
 
-The Practice Exam desktop app is Linux-only and ships as an AppImage.
+The Practice Exam desktop app is built on Alpine Linux and ships as a Linux x86-64 AppImage.
 Distribution approval is pending. The static web build supports development
 and tests. [Desktop build instructions](app/README.md#desktop-builds) ·
 [Native verification](docs/app/native-verification.md)
@@ -61,12 +61,11 @@ In the AppImage file's properties, allow it to run as a program, then open it.
 It includes WebKitGTK. Run it in a desktop session with D-Bus so the shell
 can enforce a single instance.
 
-### Linux DMA-BUF workaround
+### Linux graphics and DMA-BUF
 
-If the window is blank or crashes on an NVIDIA or Wayland setup, try opening
-the app from a terminal. Put `WEBKIT_DISABLE_DMABUF_RENDERER=1` followed by
-a space before the path to the executable. This applies to that launch only.
-The app never sets it.
+The AppImage uses CPU painting by default, with WebKit compositing and DMA-BUF
+disabled. Set `PRACTICE_EXAM_RENDERER=gl` before launching from a terminal to
+try compositing with the bundled Mesa software renderer.
 
 ### Start a sitting and keep your work
 

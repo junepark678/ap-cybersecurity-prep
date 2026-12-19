@@ -8,7 +8,7 @@ import { lstat, readdir, readFile, readlink } from 'node:fs/promises';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { elect } from './native-inventory-licence.mjs';
-import { parsePolicy, sha256 } from './native-inventory-policy.mjs';
+import { sha256 } from './native-inventory-policy.mjs';
 import { archiveType } from './native-archive.mjs';
 import { binaryType } from './native-binary.mjs';
 
@@ -80,77 +80,6 @@ function checkNested(location, bytes, problems) {
 
 const COPYRIGHT_FILE = /(?:^|\/)share\/(?:doc\/[^/]+\/copyright|licenses\/.+)$/;
 
-const linuxDir = new URL('./native-inventory-linux/', import.meta.url);
-const digest = /^[a-f0-9]{64}$/;
-
-// A name or SONAME alone cannot identify a prebuilt library. Pin every
-// approved file (including scripts) to bytes in both independent trees.
-function checkPins(pins, files, problems) {
-  for (const [name, hash] of Object.entries(pins)) {
-    if (/[?*]/.test(name) || typeof hash !== 'string' || !digest.test(hash)) {
-      throw new Error('invalid Linux file pin: ' + name);
-    }
-    for (const root of ['payload', 'installed']) {
-      const entry = files[root]?.get(name);
-      if (entry?.hash !== hash) {
-        problems.push(root + '/' + name + ': expected SHA-256 ' + hash + ', found ' + (entry?.hash ?? 'no file'));
-      }
-    }
-  }
-}
-
-export async function loadLinuxPolicy(policy, files, problems) {
-  const record = JSON.parse(await readFile(new URL('policy.json', linuxDir)));
-  if (Object.keys(record).sort().join() !== 'components,osProvided') throw new Error('invalid Linux policy keys');
-  const components = record.components.map(item => {
-    if (!item.source?.startsWith('https://') || item.optional || item.copyright.some(proof => 'root' in proof)) {
-      throw new Error(item.id + ': Linux reviews require a source URL, required files and packaged copyright');
-    }
-    checkPins(item.files, files, problems);
-    return {
-      ...item, files: Object.keys(item.files),
-      copyright: item.copyright.flatMap(proof => [proof, { ...proof, root: 'installed' }]),
-    };
-  });
-  // Reuse the strict schema and the base licence tiers. Linux records cannot
-  // add licences, exceptions, crates or reasons to ignore install differences.
-  const checked = parsePolicy({
-    schema: 1, ...policy,
-    components: [...policy.components, ...components],
-    osProvided: [...policy.osProvided, ...record.osProvided],
-  });
-  const pending = await pendingAppImage(files, problems);
-  return { policy: checked, pending };
-}
-
-// This is a queue for review, never an approval mechanism. Collapse identical
-// pending findings across the two trees without claiming a single binary.
-async function pendingAppImage(files, problems) {
-  const bytes = await readFile(new URL('appimage-review.json', linuxDir));
-  const review = JSON.parse(bytes);
-  if (review.status !== 'pending' || !review.ubuntu.length) throw new Error('invalid pending AppImage review');
-  problems.push('AppImage distribution pending review of the static runtime (patched libfuse), GTK hook and ' +
-    review.ubuntu.length + ' Ubuntu source packages. See native-inventory-linux/appimage-review.json.');
-  const pending = new Map();
-  for (const item of [review.gtk, ...review.ubuntu]) {
-    if (!item.name || !item.licences || !item.source?.startsWith('https://') ||
-        (item !== review.gtk && (!item.version || !digest.test(item.sha256)))) {
-      throw new Error('incomplete AppImage review: ' + item.name);
-    }
-    checkPins(item.files, files, problems);
-    for (const [name, hash] of Object.entries(item.files)) {
-      if (pending.has(name)) throw new Error('duplicate AppImage review path ' + name);
-      pending.set(name, hash);
-    }
-  }
-  checkPins(review.commonLicences, files, problems);
-  checkPins({
-    'usr/share/doc/practice-exam/SOURCES.json': sha256(bytes),
-    'usr/share/doc/practice-exam/COMMON-LICENSES.txt': sha256(await readFile(new URL('appimage-common-licenses.txt', linuxDir))),
-  }, files, problems);
-  return pending;
-}
-
 async function evidenceFile(item, trees, policyDir, files) {
   if (item.root === 'policy') {
     const bytes = await readFile(path.join(policyDir, item.path)).catch(() => null);
@@ -167,10 +96,6 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
   const files = {};
   for (const [name, dir] of Object.entries(trees)) {
     if (dir) files[name] = await walkTree(dir, problems, name);
-  }
-  let pending = new Map();
-  if (policyDir === import.meta.dirname) {
-    ({ policy, pending } = await loadLinuxPolicy(policy, files, problems));
   }
   const rootName = 'cargo:' + shell.name + '@' + shell.version;
   const binaries = new Map([[native.hash, rootName]]);
@@ -198,13 +123,9 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
         owner.matched.add(location);
         used.set(owner.item.id, owner.item);
       }
-      if (pending.size && !owners.length && pending.get(name) !== entry.hash &&
-          /^(?:apprun-hooks|usr\/lib\/girepository-1\.0|usr\/share\/glib-2\.0\/schemas)\//.test(name)) {
-        problems.push('unreviewed AppImage hook or data file ' + treeName + '/' + name);
-      }
       if (!entry.type || entry.hash === native.hash) continue;
       if (owners.length === 1) claim(entry.hash, nameOf(owners[0].item), location);
-      else if (!owners.length && pending.get(name) !== entry.hash) problems.push('unreviewed binary ' + location + ' ' + entry.hash);
+      else if (!owners.length) problems.push('unreviewed binary ' + location + ' ' + entry.hash);
     }
   }
   if (bundle && bundle.type) {
@@ -259,10 +180,10 @@ export async function inspectBundle({ policy, policyDir, format, shell, native, 
     });
   }
   if (format === 'appimage') {
-    // Each copyright file needs an owner. Exact pending files already fail above.
+    // Each copyright file needs an owner.
     for (const [treeName, tree] of Object.entries(files)) {
-      for (const [name, entry] of tree) {
-        if (COPYRIGHT_FILE.test(name) && !claimed.has(name) && pending.get(name) !== entry.hash) {
+      for (const name of tree.keys()) {
+        if (COPYRIGHT_FILE.test(name) && !claimed.has(name)) {
           problems.push(treeName + '/' + name + ': copyright file belongs to no reviewed component');
         }
       }

@@ -42,10 +42,10 @@ export function importCriteria(pack: ExamPackage, release: boolean) {
 
 // Collect only the referenced SVGs and derive the import metadata from the
 // very same packages that the build splits into question and answer scripts.
-export async function installedExams(release = false, root = resolve(import.meta.dirname, '../..')) {
+export async function installedExams(release = false, root = resolve(import.meta.dirname, '../..'), compiled?: string) {
   const ids = release ? await releasedIds(root) : ['fx-mini', 'fx-full'];
-  const staging = release && ids.length ? await mkdtemp(join(tmpdir(), 'apcy-release-')) : null;
-  const directory = staging ?? resolve(root, 'exams/fixtures');
+  const staging = release && ids.length && !compiled ? await mkdtemp(join(tmpdir(), 'apcy-release-')) : null;
+  const directory = (release ? compiled ?? staging : null) ?? resolve(root, 'exams/fixtures');
   try {
     if (staging) await runReleaseTool(root, ids, ['--output', staging]);
     const packages: ExamPackage[] = [];
