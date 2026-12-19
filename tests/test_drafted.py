@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import re
+import shutil
 from decimal import Decimal
 from itertools import groupby, permutations
 from pathlib import Path
@@ -462,11 +463,105 @@ def test_natural_numeric_options_must_ascend(options: list[str], ok: bool) -> No
 
 
 def test_exam_3_packet_sources_ascend_in_letter_order() -> None:
-    # The hook needs complete packets, so a port and two addresses share each free option.
+    bp = load_yaml(Path("blueprints/exam-3.yaml"))
     item = load_yaml(Path("exams/exam-3/items/q15.yaml"))
-    assert (item["option_order"], item["key"]) == ("free", "A")
+    assert slot_where(bp, number=15)["option_order"] == "natural-numeric"
+    assert (item["option_order"], item["key"]) == ("fixed", "A")
     packets = [parse_packet(blocks_text(item["options"][k]), whole=True) for k in "ABCD"]
     assert [p.source.packed[-1] for p in packets] == [40, 58, 85, 100]
+
+
+def test_exam_3_keys_check_rejects_swapped_packet_distractors(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    exam = tmp_path / "exam-3"
+    shutil.copytree("exams/exam-3/items", exam / "items")
+    command = ["check", "--complete", str(exam)]
+    assert keys_command(command) == 0
+    capsys.readouterr()
+
+    def swap_distractors(item: dict[str, Any]) -> None:
+        options = item["options"]
+        options["B"], options["C"] = options["C"], options["B"]
+
+    edit_item(exam, 15, swap_distractors)
+    assert keys_command(command) == 1
+    err = capsys.readouterr().err
+    assert "exam-3-q15: natural order:" in err
+    assert "apcy keys check: 1 problem(s)" in err
+
+
+PACKETS = [
+    f"Outbound UDP port 65535 from {address} to 192.0.2.1"
+    for address in ("10.9.9.9", "10.9.9.10", "10.9.10.1", "10.10.0.1")
+]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        PACKETS,
+        [
+            f"Inbound TCP port 0 from {address} to 192.0.2.1"
+            for address in ("10.255.255.255", "172.16.0.1", "172.16.0.10", "192.0.2.2")
+        ],
+    ],
+)
+def test_packet_sources_compare_all_octets_numerically(options: list[str]) -> None:
+    for order in permutations(options):
+        found = natural_order_violations("q", make_item(list(order)), "natural-numeric")
+        assert (found == []) is (list(order) == options)
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Outbound", "Inbound"),
+        ("UDP", "TCP"),
+        ("65535", "53"),
+        ("192.0.2.1", "192.0.2.2"),
+        ("10.9.9.9", "10.9.9.10"),
+        ("10.9.9.9", "10.9.9.09"),
+        ("10.9.9.9", "10.9.8.256"),
+        ("10.9.9.9", "10.9.9"),
+        ("10.9.9.9", "10.9.9.9 or 10.9.9.8"),
+        ("10.9.9.9", "2001:db8::1"),
+        (PACKETS[0], "10.9.9.9"),
+        (PACKETS[0], "Sample 1 from 00:00"),
+    ],
+)
+def test_packet_options_must_differ_only_in_source(old: str, new: str) -> None:
+    options = [PACKETS[0].replace(old, new), *PACKETS[1:]]
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("192.0.2.1", "192.0.2.256"),
+        ("192.0.2.1", "2001:db8::1"),
+        (" to 192.0.2.1", ""),
+        ("192.0.2.1", "192.0.2.1 via 192.0.2.2"),
+        ("port 65535 ", ""),
+        ("65535", "65536"),
+        ("65535", "053"),
+        ("65535", "+53"),
+        ("UDP", "ALL"),
+        ("Outbound", "Both"),
+    ],
+)
+def test_packet_constants_must_be_valid_even_when_identical(old: str, new: str) -> None:
+    options = [packet.replace(old, new) for packet in PACKETS]
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+
+
+@pytest.mark.parametrize("fields", ["port {} from unknown to unknown", "{} from unknown", "{}"])
+def test_incomplete_packets_cannot_pass_as_single_numbers(fields: str) -> None:
+    options = [f"Inbound TCP {fields.format(n)}" for n in range(1, 5)]
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
 
 
 def test_exam_3_keys_check_rejects_the_old_radio_order() -> None:

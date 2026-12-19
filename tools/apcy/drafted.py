@@ -17,6 +17,7 @@ from typing import Any
 from apcy import blueprint_constants as K
 from apcy.keyrules import distance_violations, grid_violations, make_grid
 from apcy.rulelib import Violation, span
+from apcy.verify.helpers.firewall import make_packet
 from apcy.yamlio import LoadError, load_yaml
 
 NATURAL_ORDER_HINT = (
@@ -274,8 +275,23 @@ def _clock_minutes(clock: str) -> Decimal:
 
 
 def _numeric_order_value(text: str) -> tuple[tuple[Decimal, ...] | None, str, str]:
-    """Read a supported pair or one number. A pair's unit contains a slash, unlike _UNIT."""
-    # Recognize the frame first so a missing field cannot turn a pair into a single number.
+    """Read the sort value and the fields that must agree across all four options."""
+    # Recognize the frame first so missing fields cannot turn a packet or pair into one number.
+    if re.match(r"(?:Inbound|Outbound)\s+(?:TCP|UDP|ICMP|\S+\s+(?:port|from))\b", text, re.I):
+        match = re.fullmatch(
+            r"(Inbound|Outbound) (TCP|UDP) port (0|[1-9][0-9]{0,4}) from ([0-9.]+) to ([0-9.]+)",
+            text,
+        )
+        if not match:
+            return None, "", "has an invalid IPv4 packet"
+        try:
+            packet = make_packet(*match.groups())
+        except ValueError as error:
+            return None, "", f"has an invalid IPv4 packet ({error})"
+        # Use the shared fields as the unit, so only the source participates in the ordering.
+        unit = f"{packet.direction} {packet.protocol} port {packet.port} to {packet.destination}"
+        return (Decimal(int(packet.source)),), unit, ""
+
     if re.match(r"Sample \S+ from\b", text):
         match = re.fullmatch(rf"Sample ({_POSITIVE}) from ({_CLOCK})", text)
         if not match:
@@ -352,7 +368,7 @@ def natural_order_violations(where: str, item: dict[str, Any], order: str) -> li
                     "natural order",
                     where,
                     "; ".join(problems),
-                    "one unambiguous number or a supported numeric pair in every option",
+                    "one unambiguous number, supported pair or complete IPv4 packet per option",
                 )
             ]
         units = {p[1] for p in parsed.values()}
@@ -362,7 +378,7 @@ def natural_order_violations(where: str, item: dict[str, Any], order: str) -> li
                     "natural order",
                     where,
                     f"mixed units {sorted(units)}",
-                    "one unit across the options of a natural-numeric item",
+                    "one unit across the options or packets differing only in source address",
                 )
             ]
         ordered = [parsed[letter][0] for letter in K.OPTION_LETTERS]

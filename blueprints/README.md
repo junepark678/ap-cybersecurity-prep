@@ -420,8 +420,8 @@ All allocations below are R6 assumptions. Counts include set members.
 
 | Option order | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
-| free | 54 | 57 | 57 | 57 | 54 |
-| natural-numeric | 2 | 1 | 2 | 1 | 5 |
+| free | 54 | 57 | 56 | 57 | 54 |
+| natural-numeric | 2 | 1 | 3 | 1 | 5 |
 | alpha | 4 | 2 | 1 | 2 | 1 |
 
 | Cluster (batch total) | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
