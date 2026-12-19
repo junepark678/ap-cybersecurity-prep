@@ -112,6 +112,7 @@ export const ui = (page: Page) => ({
   card: (id: string) => page.locator(`[data-exam="${id}"]`),
   setupName: page.getByLabel(text.setupName),
   standard: page.getByRole('radio', { name: new RegExp(`^${text.timingStandard}`) }),
+  extended: page.getByRole('radio', { name: new RegExp(`^${text.timingExtended}`) }),
   untimed: page.getByRole('radio', { name: new RegExp(`^${text.timingUntimed}`) }),
   practice: page.getByRole('switch', { name: new RegExp(`^${text.setupPractice}`) }),
   begin: page.getByRole('button', { name: text.setupBegin, exact: true }),
@@ -175,7 +176,7 @@ export async function openHome(page: Page, appUrl: string): Promise<Ui> {
   return u;
 }
 
-export type SetupChoice = { name: string; timing?: 'standard' | 'untimed'; practice?: boolean };
+export type SetupChoice = { name: string; timing?: 'standard' | 'extended' | 'untimed'; practice?: boolean };
 
 /** Choose on the exam's card, then Setup: a name, the timing and the practice switch, and Begin; it stops on the intro. */
 export async function setUp(page: Page, choice: SetupChoice, exam = 'fx-full', shoot?: (name: string) => Promise<unknown>): Promise<void> {
@@ -189,7 +190,8 @@ export async function setUp(page: Page, choice: SetupChoice, exam = 'fx-full', s
     // An untimed sitting can always end a section early after confirming: the switch shows on and cannot change.
     await expect(u.practice).toBeChecked();
     await expect(u.practice).toBeDisabled();
-  } else await expect(u.standard).toBeChecked();
+  } else if (choice.timing === 'extended') await u.extended.check();
+  else await expect(u.standard).toBeChecked();
   if (choice.practice === false) await u.practice.uncheck();
   if (choice.timing !== 'untimed') await expect(u.practice).toBeChecked({ checked: choice.practice !== false });
   if (shoot) {

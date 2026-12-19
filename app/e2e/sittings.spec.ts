@@ -1,13 +1,14 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import {
-  BREAK_MS, CRITERIA, II_MS, KEY, LETTERS, MINUTE, PARTS, TOTAL, afterEffects, annotateText, answer, answerRange, boxText,
+  BREAK_MS, CRITERIA, FULL, I_MS, II_MS, KEY, LETTERS, MINUTE, PARTS, TOTAL, afterEffects, annotateText, answer, answerRange, boxText,
   chord, clockText, deadlineOf, dragAcross, endEarly, observe, onlyAttemptId, openHome, openResultsFromHome, pageNow, partsReview,
   plain, reviewByMenu, runOutSection, saved, selfScore, setUp, startSectionI, typeAtEnd, ui, useStandardKeys, watchPage,
   type AnswerMethod, type SetupChoice, type Shot,
 } from './support/flow.ts';
 import { EPOCH, attemptRow, resumeFromHome } from './support/sitting.ts';
 import { displayComposite, type OptionId, type Results, type Snapshot } from '../src/engine/index.ts';
+import { formatDuration } from '../src/screens/results/model.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
 /**
@@ -872,4 +873,153 @@ test.describe('scenario 8: time runs out under an open overlay', () => {
       watch.expectClean();
     });
   }
+});
+
+test.describe('scenario 9: time and a half with Practice mode off', () => {
+  test('both sections stay open for work past standard time, expire at their extended deadlines and keep that work in Results', async ({ page, appUrl, shot: fixtureShot }) => {
+    test.setTimeout(180_000);
+    const watch = watchPage(page, appUrl, fixtureShot);
+    const shot = (name: string) => watch.shot(`09-extended-${name}`, 'viewport');
+    const minutes = { I: Math.ceil(FULL.section1.minutes * 1.5), II: Math.ceil(FULL.section2.minutes * 1.5) };
+    await useStandardKeys(page);
+    await page.clock.install({ time: EPOCH });
+    const u = await openHome(page, appUrl);
+    await setUp(page, { name: 'Robin Extended', timing: 'extended', practice: false }, 'fx-full', shot);
+    await expect(u.intro).toContainText(t('introTime', { time: clockText(minutes.I * 60) }));
+
+    // Time spent reading the intro cannot reduce the first allowance. Pin both start actions to known instants.
+    const startI = await pageNow(page) + MINUTE;
+    await page.clock.pauseAt(startI);
+    await startSectionI(page);
+    const id = await onlyAttemptId(page);
+    expect((await saved(page, id)).attempt!.options).toMatchObject({
+      timing: 'extended', extendedMinutes: minutes, allowEarlyEnd: false, breakMinutes: FULL.break_minutes,
+    });
+
+    async function checkStart(section: 'I' | 'II', start: number) {
+      const deadline = start + minutes[section] * MINUTE;
+      expect(await deadlineOf(page, id, section)).toBe(deadline);
+      await expect(u.timer).toHaveText(clockText(minutes[section] * 60));
+      await shot(`section-${section}-start`);
+      await page.clock.resume();
+      return deadline;
+    }
+
+    async function checkStrictReview() {
+      await expect(u.review).toBeVisible();
+      await expect(u.next).toHaveCount(0);
+      await expect(u.frame.getByRole('button', { name: text.endSection, exact: true })).toHaveCount(0);
+      await chord(page, 'next');
+      await expect(u.dialog).toHaveCount(0);
+      await expect(u.review).toBeVisible();
+    }
+
+    async function passStandardTime(section: 'I' | 'II', start: number) {
+      await checkStrictReview();
+      const standard = section === 'I' ? I_MS : II_MS;
+      const left = (minutes[section] * MINUTE - standard) / 1000;
+      await page.clock.pauseAt(start + standard);
+      await observe(page, start + standard);
+      await expect(u.timer).toHaveText(clockText(left));
+      await page.clock.runFor(1_000);
+      await expect(u.timer).toHaveText(clockText(left - 1));
+      await checkStrictReview();
+      expect((await saved(page, id)).attempt!.sections[section].status).toBe('running');
+      await shot(`section-${section}-past-standard`);
+      await page.clock.resume();
+    }
+
+    const deadlineI = await checkStart('I', startI);
+    await test.step('answer the final question during extra time', async () => {
+      await answerRange(page, 1, TOTAL - 1, planned);
+      await reviewByMenu(page);
+      await passStandardTime('I', startI);
+      await u.reviewCells.last().click();
+      await expect(u.pane).toHaveAttribute('data-question', String(TOTAL));
+      await answer(page, planned(TOTAL), 'mouse');
+      await runOutSection(page, deadlineI, 'I', () => shot('question-60-0-03'), () => shot('time-up-i'));
+    });
+
+    await test.step('wait out the ordinary break and leave Section II unstarted at zero', async () => {
+      await expect(u.breakDigits).toHaveText(clockText(BREAK_MS / 1000));
+      await expect(u.skip).toBeVisible();
+      const onBreak = (await saved(page, id)).attempt!;
+      expect(onBreak.sections.I.endedBy).toBe('timeUp');
+      expect(onBreak.break.deadline).toBe(deadlineI + BREAK_MS);
+      await shot('break');
+      await observe(page, deadlineI + BREAK_MS);
+      await page.clock.runFor(5_000);
+      await expect(u.breakDigits).toHaveText('0:00');
+      await expect(u.skip).toHaveCount(0);
+      await expect(u.resumeTesting).toBeVisible();
+      expect((await saved(page, id)).attempt!.sections.II.status).toBe('notStarted');
+      await shot('break-ended');
+    });
+
+    const startII = await pageNow(page);
+    await u.resumeTesting.click();
+    await expect(u.workspace).toHaveAttribute('data-current', 'A');
+    const deadlineII = await checkStart('II', startII);
+    const responses = {
+      A: 'The backup folder is shared with every account.',
+      B: '(i) Restrict write access. (ii) This protects the copies from accidental edits.',
+      C: 'An offline copy survives a failure of the shared drive.',
+      D: 'Restore the latest verified copy.',
+      E: 'Test the restore in a separate folder.',
+    };
+    await test.step('type in all five parts and revise part E during extra time', async () => {
+      for (const part of PARTS) {
+        await expect(u.workspace).toHaveAttribute('data-current', part);
+        await typeAtEnd(page, part, responses[part]);
+        await u.next.click();
+      }
+      await passStandardTime('II', startII);
+      await u.reviewCells.last().click();
+      await expect(u.workspace).toHaveAttribute('data-current', 'E');
+      await expect(u.box('E')).toHaveText(responses.E);
+      const revision = ' Compare the restored files with the originals.';
+      await typeAtEnd(page, 'E', revision);
+      responses.E += revision;
+      await expect(u.box('E')).toHaveText(responses.E);
+      await runOutSection(page, deadlineII, 'II', () => shot('part-e-0-03'), () => shot('time-up-ii'));
+    });
+
+    await test.step('the finished attempt keeps every selection and response', async () => {
+      await expect(u.completionStatus).toHaveText(text.completionSaved);
+      const finished = await saved(page, id);
+      expect(finished.phase).toEqual({ kind: 'finished' });
+      const attempt = finished.attempt!;
+      expect(attempt.break.skipped).toBe(false);
+      for (const section of ['I', 'II'] as const) expect(attempt.sections[section].endedBy).toBe('timeUp');
+      for (let n = 1; n <= TOTAL; n += 1) expect(attempt.questions[n].selected, `question ${n}`).toBe(planned(n));
+      for (const part of PARTS) expect(plain(attempt.responses[part]), `part ${part}`).toBe(responses[part]);
+      await shot('completion');
+      await page.clock.resume();
+    });
+
+    await test.step('Results reports the full allowances and shows the work entered in extra time', async () => {
+      await homeThenResults(page, id);
+      await expect(u.figure('mcq-correct')).toHaveText(t('summaryCorrect', { correct: CORRECT, total: TOTAL }));
+      await expect(u.figure('mcq-blank')).toHaveText(t('summaryBlank', { count: 0 }));
+      for (const section of ['I', 'II'] as const) {
+        const duration = formatDuration(minutes[section] * 60);
+        await expect(u.figure(`time-${section}`)).toContainText(t('summaryTimeUsed', { used: duration, allowed: duration }));
+        await expect(u.figure(`time-${section}`)).toContainText(text.summaryTimeUp);
+      }
+      await shot('results-summary');
+      await u.tab(text.resultsTabReview).click();
+      await page.locator('.ReviewList__item').last().click();
+      const question = page.locator('.ReviewQuestion');
+      await expect(question).toHaveAttribute('data-question', String(TOTAL));
+      await expect(question).toContainText(t('reviewYourAnswer', { answer: planned(TOTAL) }));
+      await shot('results-question-60');
+      await u.tab(text.resultsTabScoring).click();
+      for (const part of PARTS) {
+        await page.getByRole('tab', { name: new RegExp(`^Part ${part},`) }).click();
+        await expect(page.getByRole('group', { name: t('scoringResponseName', { part }) })).toHaveText(responses[part]);
+      }
+      await shot('results-part-e');
+    });
+    watch.expectClean();
+  });
 });
