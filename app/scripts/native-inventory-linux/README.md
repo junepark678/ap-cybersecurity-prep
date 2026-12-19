@@ -61,7 +61,7 @@ The application lockfile was untouched.
 | Ubuntu packages | The [packaging step](../desktop-ci/linux-packaging.md) restores 168 ELF files from authenticated archive members. The shipped index covers 93 Ubuntu source packages. | Verify the applicable terms and source delivery for each retained component. |
 | Mixed licence packages | Examples include WebKitGTK, GTK, D-Bus and libatomic with the GCC Runtime Library Exception. | Identify the applicable terms for the shipped files. The summaries list candidate terms from the source packages. |
 | GTK hook, caches, schemas and typelibs | The hook comes from the embedded linuxdeploy GTK plugin. Caches are generated from the build host. | Confirm hook provenance and licences for the generated data and inputs. |
-| Type 2 runtime `fedfad5` | The [build script](https://github.com/AppImage/type2-runtime/blob/fedfad51acc2860b2916a1eef32ba4a500ff31ef/scripts/common/install-dependencies.sh) patches libfuse 3.15.0 and builds squashfuse 0.5.2. The runtime links statically. Both source archives matched the script's SHA-256 pins. | Review the patched LGPL-2.1 library, source delivery and relinking materials. Confirm exact Alpine revisions, notices and sources for musl, zstd, zlib and mimalloc. The runtime's licence list omits mimalloc, which appears in its Makefile and binary. |
+| Type 2 runtime `fedfad5` | The [build script](https://github.com/AppImage/type2-runtime/blob/fedfad51acc2860b2916a1eef32ba4a500ff31ef/scripts/common/install-dependencies.sh) patches libfuse 3.15.0 and builds squashfuse 0.5.2. The runtime links statically. Both source archives matched the script's SHA-256 pins. | Review the patched LGPL-2.1 library, source delivery and relinking materials. Verify linked sources and notices for the [observed Alpine packages](#launcher-build-evidence), including omitted mimalloc. |
 
 The two MIT installer files in the payload are separate from that runtime.
 The project builds its own MIT WebKit helper redirect and adds it as the
@@ -111,3 +111,25 @@ scanning and report hash verification. The AppImage had 401 tree entries,
 including 99 copyright files. Its inspection stayed unverified. The hosted
 runner may have additional packages or different versions. Reconcile all
 differences before extending the policy.
+
+## Launcher build evidence
+
+The x86_64 artifact (12218723981) from run 39320578745 identifies commit
+`fedfad51acc2860b2916a1eef32ba4a500ff31ef`. The ZIP matched the recorded
+artifact digest. Its runtime, debug file and detached signature matched the
+archived continuous release byte for byte. The runtime alone matches the
+944632-byte prefix pin before bundling. The signature verified with the key
+in the ZIP. Independent trust in that key remains open.
+
+The [source index](appimage-review.json) records the ZIP and Docker log
+hashes, Alpine 3.21 image digest and full clang command logged at 20:36:15 UTC
+on 2026-10-19. The job installed musl-dev 1.2.5-r11, zstd-static 1.5.6-r2,
+zlib-static 1.3.2-r1 and mimalloc2-dev 2.1.7-r0. The dependency source URLs
+and recipe hashes identify matching candidate recipes from the 3.21-stable
+snapshot at `8f01bd5`. The build-time APK index and archives remain unverified.
+
+The static PIE command includes `-lmimalloc`. The matched debug symbols place
+`malloc` and `mi_malloc` at the same address and `mi_version` returns 217.
+The runtime licence list omits mimalloc. Its archive variant and notice remain
+pending. Original objects, a link map, reproduction and relinking materials
+are still outstanding. This evidence grants no distribution approval.
