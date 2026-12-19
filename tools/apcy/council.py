@@ -122,10 +122,9 @@ def _load_pages(path: Path) -> dict[tuple[str, int], str]:
     return pages
 
 
-def _render_matches(directory: Path, exam: str, digest: str, numbers: list[int]) -> bool:
+def _render_matches(compiled: Path, pdf: Path, exam: str, digest: str, numbers: list[int]) -> bool:
     """The renderer writes an independent copy of the canonical key, including the exam hash."""
-    compiled = directory / "key.csv"
-    rendered = directory / "pdf" / "key.csv"
+    rendered = pdf / "key.csv"
     if (
         not compiled.is_file()
         or not rendered.is_file()
@@ -164,11 +163,12 @@ def _source_hashes(source: Path) -> dict[str, Any]:
         raise CouncilError(f"cannot recompile {source}: {error}") from error
 
 
-def load_build(root: Path, exam: str) -> Build:
-    """The current hashes of an exam, validated against the shape `apcy compile` writes."""
+def load_build(root: Path, exam: str, *, compiled: Path | None = None) -> Build:
+    """Read fresh compiler output, always checking the repository's own render and records."""
     _check_exam(exam)
     directory = root / "build" / exam
-    path = directory / "hashes.json"
+    compiled = compiled or directory
+    path = compiled / "hashes.json"
     if not path.is_file():
         raise CouncilError(f"missing compiled hashes: {path}; run `apcy compile` first")
     document = _load(load_json, path)
@@ -222,7 +222,7 @@ def load_build(root: Path, exam: str) -> Build:
     pages = None
     render_error = None
     if pages_path.is_file() or any((pdf / name).is_file() for name in PAGE_DOCUMENTS):
-        if not _render_matches(directory, exam, document["exam_hash"], numbers):
+        if not _render_matches(compiled / "key.csv", pdf, exam, document["exam_hash"], numbers):
             render_error = f"{pdf}: stale or missing render key.csv. Run `apcy render` again."
         elif pages_path.is_file():
             pages = _load_pages(pages_path)
@@ -495,14 +495,16 @@ def _stage_states(build: Build, rounds: list[dict[str, Any]]) -> dict[str, dict[
     return states
 
 
-def evaluate(root: Path, exam: str) -> tuple[Build, dict[str, dict[str, Any]]]:
+def evaluate(
+    root: Path, exam: str, *, compiled: Path | None = None
+) -> tuple[Build, dict[str, dict[str, Any]]]:
     """The build and the per-stage state; a ledger that contradicts the build raises."""
-    build = load_build(root, exam)
+    build = load_build(root, exam, compiled=compiled)
     return build, _stage_states(build, _exam_rounds(root, exam))
 
 
-def status(root: Path, exam: str) -> dict[str, Any]:
-    build, states = evaluate(root, exam)
+def status(root: Path, exam: str, *, compiled: Path | None = None) -> dict[str, Any]:
+    build, states = evaluate(root, exam, compiled=compiled)
     public = {
         stage: {key: value for key, value in state.items() if not key.startswith("_")}
         for stage, state in states.items()

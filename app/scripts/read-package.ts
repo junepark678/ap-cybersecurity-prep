@@ -1,9 +1,12 @@
-import { lstat, readFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { lstat, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { validateExamPackageShape } from '../src/content/generated/validators.js';
 import { figureSources, semanticProblems } from '../src/content/semantic.ts';
 import { findDuplicateKey } from '../src/content/strict-json.ts';
+import type { ExamPackage } from '../src/content/types.ts';
 import { criterionId } from '../src/engine/criterion.ts';
+import { releasedIds, runReleaseTool } from './released.ts';
 
 // Inspect raw JSON and external files before splitting a package into classic scripts.
 export async function readPackage(file: string, expectedId?: string) {
@@ -26,17 +29,37 @@ export async function readPackage(file: string, expectedId?: string) {
   return pack;
 }
 
-// #96 supplies the release manifest. Derive import metadata from exactly
-// the validated packages that the build splits into the two exam scripts.
-export async function installedExams(release = false) {
-  const ids = release ? [] : ['fx-mini', 'fx-full'];
-  const packages = await Promise.all(ids.map(id => readPackage(
-    resolve(import.meta.dirname, '../../exams/fixtures', id, 'package.json'), id)));
-  const criteria = Object.fromEntries(packages.map(pack => [
-    pack.exam + ':' + pack.exam_hash,
-    pack.answers.scoring.parts.flatMap(part => part.earn_rules
-      .filter(rule => rule.points === 1)
-      .map(rule => criterionId(part, rule.id)))
-  ]));
-  return { packages, define: { __ATTEMPT_CRITERIA__: JSON.stringify(criteria) } };
+export function importCriteria(pack: ExamPackage, release: boolean) {
+  const keys = pack.answers.scoring.parts.flatMap(part => part.earn_rules
+    .filter(rule => rule.points === 1)
+    .map(rule => criterionId(part, rule.id)));
+  if (release && pack.section1.questions.length !== 60)
+    throw new Error(`${pack.exam}: expected 60 questions`);
+  if (release && (keys.length !== 14 || new Set(keys).size !== 14))
+    throw new Error(`${pack.exam}: expected 14 distinct one-point FRQ criteria`);
+  return keys;
+}
+
+// Collect only the referenced SVGs and derive the import metadata from the
+// very same packages that the build splits into question and answer scripts.
+export async function installedExams(release = false, root = resolve(import.meta.dirname, '../..')) {
+  const ids = release ? await releasedIds(root) : ['fx-mini', 'fx-full'];
+  const staging = release && ids.length ? await mkdtemp(join(tmpdir(), 'apcy-release-')) : null;
+  const directory = staging ?? resolve(root, 'exams/fixtures');
+  try {
+    if (staging) await runReleaseTool(root, ids, ['--output', staging]);
+    const packages: ExamPackage[] = [];
+    const figures = new Map<string, Buffer>();
+    const criteria: Record<string, string[]> = {};
+    for (const id of ids) {
+      const pack = await readPackage(resolve(directory, id, 'package.json'), id);
+      criteria[id + ':' + pack.exam_hash] = importCriteria(pack, release);
+      for (const { src } of figureSources(pack))
+        figures.set(`${id}/${src}`, await readFile(resolve(directory, id, src)));
+      packages.push(pack);
+    }
+    return { packages, figures, define: { __ATTEMPT_CRITERIA__: JSON.stringify(criteria) } };
+  } finally {
+    if (staging) await rm(staging, { recursive: true, force: true });
+  }
 }
