@@ -768,7 +768,7 @@ slots:
     stimulus_type: config-table
     set_id: exam-3-s05
     difficulty: medium
-    option_order: free
+    option_order: natural-numeric
     planned_key: B
     fingerprint: {task_shape: locate, concept: deceptive-network-name, evidence_kind: table-row, direction: forward}
     calibration_anchor: none

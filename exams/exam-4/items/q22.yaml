@@ -20,23 +20,23 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "They are false positives. Such errors are common with this method."
+      text: "They are false positives. Such errors are rare with this method."
   B:
     - type: paragraph
-      text: "They are false positives. Such errors are rare with this method."
+      text: "They are false positives. Such errors are common with this method."
   C:
     - type: paragraph
       text: "They are false negatives. Such errors are common with this method."
   D:
     - type: paragraph
       text: "They are false negatives. Such errors are rare with this method."
-key: B
+key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The alerts on legitimate files are false positives, but this method seldom produces them."
-  B: "Any alert on a clean file is a false positive. Signature-based detection rarely produces these errors."
+  A: "Any alert on a clean file is a false positive. Signature-based detection rarely produces these errors."
+  B: "The alerts on legitimate files are false positives, but this method seldom produces them."
   C: "A false negative would require a missed threat. The collection contains no malicious files."
   D: "False alarms should be rare, but an alert on a clean file is a positive result."
 misconception_tags:

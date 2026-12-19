@@ -420,8 +420,8 @@ All allocations below are R6 assumptions. Counts include set members.
 
 | Option order | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
-| free | 54 | 57 | 58 | 57 | 54 |
-| natural-numeric | 2 | 1 | 1 | 1 | 5 |
+| free | 54 | 57 | 57 | 57 | 54 |
+| natural-numeric | 2 | 1 | 2 | 1 | 5 |
 | alpha | 4 | 2 | 1 | 2 | 1 |
 
 | Cluster (batch total) | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
@@ -457,19 +457,19 @@ All allocations below are R6 assumptions. Counts include set members.
 | Key positions differing | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
 | exam-1 | — | 46 | 47 | 44 | 46 |
-| exam-2 | 46 | — | 44 | 46 | 46 |
-| exam-3 | 47 | 44 | — | 46 | 45 |
-| exam-4 | 44 | 46 | 46 | — | 51 |
+| exam-2 | 46 | — | 44 | 44 | 46 |
+| exam-3 | 47 | 44 | — | 44 | 45 |
+| exam-4 | 44 | 44 | 44 | — | 51 |
 | exam-5 | 46 | 46 | 45 | 51 | — |
 
 | Planned keys by question | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
 | 1–10 | CDBCDDABAB | ACAACCBCDA | DAACBDDCDA | CABDCCCDCB | DBCBBCDBBC |
-| 11–20 | DAACBCDBBD | DABACBDDAD | DDABABCCCB | BABBCABDCC | AADDCADBDC |
-| 21–30 | BCADCDADAA | CCBBCBBAAD | CAADADCBAC | BBADADBABD | DDABACDCAA |
+| 11–20 | DAACBCDBBD | DABACBDDAD | DDABABCCCB | BABDCBBDCC | AADDCADBDC |
+| 21–30 | BCADCDADAA | CCBBCBBAAD | CAADADCBAC | BAADADBABD | DDABACDCAA |
 | 31–40 | CABDCBBACC | CADCBCABDC | CBDCBBCADD | CBDAADBDBC | ACBDDCAADA |
 | 41–50 | AADABADDCB | DABDBBDADD | BDCCACBCDB | BDAACDCACA | CBCCBCDBCA |
-| 51–60 | CDBBDCACBC | DCACCABBBD | BDAABDBAAB | DDDBACDACA | BBAADBCBAD |
+| 51–60 | CDBBDCACBC | DCACCABBBD | BDAABDBAAB | DDDBACBACA | BBAADBCBAD |
 
 | Set · positions and skills | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|

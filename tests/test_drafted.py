@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 import re
 from decimal import Decimal
-from itertools import permutations
+from itertools import groupby, permutations
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +27,7 @@ from apcy.drafted import (
     reading_mean_violations,
     timing_seconds,
 )
+from apcy.verify.helpers.firewall import parse_packet
 from apcy.yamlio import load_yaml
 
 FIXTURES = Path("blueprints/fixtures")
@@ -460,6 +461,28 @@ def test_natural_numeric_options_must_ascend(options: list[str], ok: bool) -> No
         assert "measured" in str(found[0]) and "limit" in str(found[0])
 
 
+def test_exam_3_packet_sources_ascend_in_letter_order() -> None:
+    # The hook needs complete packets, so a port and two addresses share each free option.
+    item = load_yaml(Path("exams/exam-3/items/q15.yaml"))
+    assert (item["option_order"], item["key"]) == ("free", "A")
+    packets = [parse_packet(blocks_text(item["options"][k]), whole=True) for k in "ABCD"]
+    assert [p.source.packed[-1] for p in packets] == [40, 58, 85, 100]
+
+
+def test_exam_3_keys_check_rejects_the_old_radio_order() -> None:
+    exam = load_drafted(Path("exams/exam-3"))
+    bp = load_yaml(Path("blueprints/exam-3.yaml"))
+    item = exam.items[51]
+    assert slot_where(bp, number=51)["option_order"] == "natural-numeric"
+    assert (item["option_order"], item["key"]) == ("fixed", "B")
+    assert keys_check([(exam, bp)], complete=True) == ([], [])
+
+    # Restore radios 4, 1, 2, 3 without changing the key or the plan.
+    item["options"] = {k: item["options"][old] for k, old in zip("ABCD", "DABC", strict=True)}
+    found, _ = keys_check([(exam, bp)], complete=True)
+    assert [(v.where, v.rule) for v in found] == [("exam-3-q51", "natural order")]
+
+
 @pytest.mark.parametrize("number", [28, 43, 44, 55])
 def test_keys_check_accepts_only_the_numeric_order_of_printed_pairs(number: int) -> None:
     path = Path("exams/exam-5")
@@ -678,6 +701,25 @@ def test_current_exam_1_and_4_keys_are_clear(
     captured = capsys.readouterr()
     assert captured.err == ""
     assert captured.out == "apcy keys check: ok (2 exam(s))\n"
+
+
+def test_exam_4_unit_4_key_concentration() -> None:
+    exam = load_drafted(Path("exams/exam-4"))
+
+    def concentration() -> tuple[int, int]:
+        items = [exam.items[n] for n in sorted(exam.items)]
+        topics = [item["key"] for item in items if item["topic"] in {"4.2", "4.4"}]
+        unit = [item["key"] for item in items if item["unit"] == "4"]
+        return topics.count("B"), max(len(list(run)) for _, run in groupby(unit))
+
+    b_count, longest = concentration()
+    assert b_count <= 5
+    assert longest <= 2
+
+    # Restoring the pre-#290 grid should reproduce both concentrations.
+    for number, key in ((14, "B"), (16, "A"), (22, "B"), (57, "D")):
+        exam.items[number]["key"] = key
+    assert concentration() == (7, 6)
 
 
 def old_exam_4_grid() -> tuple[DraftedExam, dict[str, Any]]:
