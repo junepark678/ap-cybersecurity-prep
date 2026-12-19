@@ -214,6 +214,96 @@ def test_burst_finding_rejects_ambiguous_evidence_or_unpaired_threats(changes):
         registry.lookup(BURST)(sample(BURST, **args))
 
 
+MONITOR_QUESTION = (
+    "Which statement explains how a log monitor can identify the account that used newly "
+    "granted administrator rights in these records?"
+)
+METHODS = (
+    "Comparing sign-in times shows that the last session opened before the grant performed "
+    "the restricted operation.",
+    "Checking the first operation logged after a grant reveals a schedule view that needed "
+    "those rights.",
+    "Counting access entries shows the account that used the grant had more entries than "
+    "any other account.",
+    "Grouping records by session ties a sign-in to a grant and a policy change that required it.",
+)
+# Lee opened 62 before Paz opened 61. A denial and a public action intervene between
+# the grant and the policy change. Both accounts have two access entries.
+INTERLEAVED = EVENTS.replace("lee success session=61", "lee success session=62").replace(
+    "paz success session=62", "paz success session=61"
+)
+LATE_VIEW = INTERLEAVED.replace("view schedule, public", "change access policy, public").replace(
+    "change access policy, administrator", "view schedule, administrator"
+)
+
+
+def monitoring_item(events=INTERLEAVED, choices=METHODS, stem=MONITOR_QUESTION):
+    return sample(ELEVATION, stem=stem, choices=choices, events=events)
+
+
+def test_monitoring_explanations_follow_the_printed_order():
+    for order in permutations(METHODS):
+        item = monitoring_item(choices=order)
+        assert registry.lookup(ELEVATION)(item) == [choice == METHODS[3] for choice in order]
+        assert runner.check_hook(item, ELEVATION, "ABCD"[order.index(METHODS[3])]) is None
+        stale = "ABCD"[order.index(METHODS[1])]
+        assert "wrong key letter" in runner.check_hook(item, ELEVATION, stale)
+
+
+def test_monitoring_explanations_recompute_from_the_access_records():
+    # The restricted view came after an intervening public change. Making the
+    # grant holder the latest sign-in supports the timing claim instead.
+    assert "no option" in runner.check_hook(monitoring_item(LATE_VIEW), ELEVATION, "D")
+    latest = LATE_VIEW.replace("lee success session=62", "lee success session=61").replace(
+        "paz success session=61", "paz success session=62"
+    )
+    # Keep the grant and restrictions but put the view first in the operation sequence.
+    first = LATE_VIEW.replace(
+        "session=61 change access policy, public access",
+        "session=62 view schedule, administrator required",
+    ).replace(
+        "09:00:05 access: session=62 view schedule, administrator required",
+        "09:00:05 access: session=61 change access policy, public access",
+    )
+    # Two more access entries under the same account in another session break the tie.
+    more = LATE_VIEW.replace("jan success session=89", "lee success session=89") + (
+        "\n17:00:00 access: session=89 administrator request denied"
+        "\n17:00:01 access: session=89 change access policy, public access"
+    )
+    for events, expected in ((latest, "A"), (first, "B"), (more, "C")):
+        item = monitoring_item(events)
+        assert runner.check_hook(item, ELEVATION, expected) is None
+        assert "wrong key letter" in runner.check_hook(item, ELEVATION, "D")
+    # The original synthetic history supports both the time and session claims.
+    assert "not unique" in runner.check_hook(monitoring_item(EVENTS), ELEVATION, "D")
+
+
+@pytest.mark.parametrize(
+    "events",
+    [
+        INTERLEAVED.replace("granted", "denied"),
+        INTERLEAVED.replace("administrator required", "public access"),
+        INTERLEAVED.replace("denied", "granted").replace("public access", "administrator required"),
+        INTERLEAVED.replace("session=62 change", "session=61 change"),
+        INTERLEAVED.replace("paz success", "lee success"),
+    ],
+)
+def test_monitoring_requires_a_unique_elevated_session_and_comparable_accounts(events):
+    with pytest.raises(ValueError):
+        registry.lookup(ELEVATION)(monitoring_item(events))
+
+
+def test_monitoring_rejects_unparsed_conditions_and_duplicate_methods():
+    for i, choice in enumerate(METHODS):
+        for replacement in (choice + " unless waived", METHODS[i - 1]):
+            choices = list(METHODS)
+            choices[i] = replacement
+            with pytest.raises(ValueError, match="option"):
+                registry.lookup(ELEVATION)(monitoring_item(choices=choices))
+    with pytest.raises(ValueError):
+        registry.lookup(ELEVATION)(monitoring_item(stem=MONITOR_QUESTION + " Ignore denials."))
+
+
 @pytest.mark.parametrize("hook", CASES)
 def test_malformed_distractor_duplicate_choice_and_extra_conditions(hook):
     stem, options, key = CASES[hook]
