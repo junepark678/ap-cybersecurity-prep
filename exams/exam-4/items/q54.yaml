@@ -15,8 +15,8 @@ stimulus:
   ref: exam-4-s05
 stem:
 - type: paragraph
-  text: The first policy change retires MD5 and SHA-1. Which statement explains why these two algorithms,
-    unlike hash algorithms that remain suitable, are unsuitable for secure use?
+  text: The first policy change retires MD5 and SHA-1. Which property distinguishes them from
+    hash algorithms still recommended for checking file integrity?
 options:
   A:
   - type: paragraph
@@ -24,8 +24,8 @@ options:
       digest.
   B:
   - type: paragraph
-    text: Different inputs with one shared digest can be made efficiently, so a match no longer reliably
-      shows the expected input.
+    text: Different inputs with the same digest can be produced efficiently, so a digest alone
+      may fail to distinguish two deliberately prepared files.
   C:
   - type: paragraph
     text: Their digest length changes with the input, so the digests of two different inputs cannot be
@@ -41,8 +41,8 @@ runner_up: null
 option_evidence:
   A: With a fixed output length, some different inputs must share a digest. That is also true of
     suitable algorithms, so it cannot explain why these two were retired.
-  B: MD5 and SHA-1 are deprecated because efficient methods exist to cause collisions, and once colliding
-    inputs can be made on demand a matching digest no longer shows that the input was the expected one.
+  B: The important distinction is how readily a collision can be produced, not simply
+    whether two inputs can share a digest.
   C: A hash algorithm produces output of one fixed length whatever the size of the input.
   D: Each digest has one small fixed length, so stored digests do not grow with the input, and size is
     not the reason these algorithms are deprecated.
@@ -52,9 +52,9 @@ misconception_tags:
 - collision-confused-with-size
 explanation:
 - type: paragraph
-  text: MD5 and SHA-1 are deprecated for secure use because efficient methods exist to cause
-    collisions, that is, to make different inputs that produce the same digest. When such inputs can be
-    made on demand, a matching digest can no longer be trusted to mean the input was the expected one.
+  text: MD5 and SHA-1 are unsuitable for applications that rely on collision resistance.
+    A collision occurs when different inputs produce the same digest. With these algorithms,
+    such pairs can be produced efficiently.
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none

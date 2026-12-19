@@ -14,12 +14,12 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Fernpocket Refuge keeps care records on an internal subnet. Its diagram labels the public
+      Fernpocket Refuge keeps care records on an internal subnet. It calls the public
       adoption site's subnet a screened subnet. Which comparison supports that label?
 options:
   A:
     - type: paragraph
-      text: "The public site gets tighter protection because it faces the internet."
+      text: "The public subnet allows fewer outside connections than the care subnet does."
   B:
     - type: paragraph
       text: "The public site shares local traffic with the care records to simplify access."
@@ -34,20 +34,20 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "A public service typically permits more outside access than an internal service."
+  A: "Visitors need to reach the adoption site. The care records need no such public access."
   B: >-
     The subnet boundary keeps local traffic separate.
   C: "Common ownership does not give outsiders the same access to both subnets."
   D: >-
-    The public site needs outside access while the internal subnet limits exposure of the
-    records.
-misconception_tags: ["public-as-most-protected", "shared-public-and-internal", "same-owner-same-access"]
+    Separating the public site from the care subnet can limit the spread of a breach into
+    the records system.
+misconception_tags: ["public-as-least-reachable", "shared-public-and-internal", "same-owner-same-access"]
 explanation:
   - type: paragraph
     text: >-
-      A screened subnet typically allows more outside access than the internal subnet. This
-      leaves the site less protected than the care records. The two subnets keep local traffic
-      separate, limiting how far a breach of the site can spread.
+      A screened subnet lets visitors reach the adoption site without giving them the same
+      access to internal records. Keeping the two services on separate subnets helps contain
+      a breach of the public site.
 difficulty: easy
 est_seconds: 42
 calibration_anchor: none

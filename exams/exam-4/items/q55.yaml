@@ -44,8 +44,8 @@ runner_up:
 option_evidence:
   A: An encrypted password manager replaces the written card, each night observer signs in separately,
     and each view of a password is logged, which meets all three parts of the second policy change.
-  B: Limiting who can open the folder controls access but does not encrypt the document, so the passwords
-    are not held in encrypted storage.
+  B: The proposal does not require encryption. Logging folder openings also fails to record
+    which passwords each observer viewed.
   C: The printed copy keeps the passwords written down outside encrypted storage, where anyone who unlocks
     it can read them without a record.
   D: Logging only changes leaves a view of a password unrecorded, so retrievals are not recorded as the

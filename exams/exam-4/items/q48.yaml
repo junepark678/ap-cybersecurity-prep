@@ -18,7 +18,7 @@ stimulus:
       alt: "Four devices store field notes. K has a 15 cm touch screen and runs on a battery. L has a 35 cm screen, a hinged keyboard and a battery. M has a monitor, separate keyboard and wall power. N has a small panel built into a powered instrument."
 stem:
   - type: paragraph
-    text: "Cairnpath Survey is adding the devices in the diagram to its risk notes. Which entry correctly identifies the handheld computer and names a weakness that its form adds to the risk to its field notes?"
+    text: "Which entry identifies the handheld computer and a risk its design creates for the stored notes?"
 options:
   A:
     - type: paragraph
@@ -28,7 +28,7 @@ options:
       text: "Device K, which would stop working during a camp power cut"
   C:
     - type: paragraph
-      text: "Device L, which could easily be carried off or misplaced with its notes"
+      text: "Device L, whose portability makes it easy to leave behind during a move"
   D:
     - type: paragraph
       text: "Device N, which could be stolen along with its instrument"
@@ -36,7 +36,7 @@ key: A
 option_order: free
 judgment: false
 option_evidence:
-  A: "K is small and battery powered like a phone or tablet, and that portability lets it leave the camp and go missing with the notes."
+  A: "K's small size makes it easy to misplace, taking the notes out of the team's control."
   B: "K runs on a battery, so a camp power cut would not stop it."
   C: "L's 35 cm screen and hinged keyboard make it a notebook, a personal computer rather than a handheld."
   D: "N is built into the instrument. Losing the whole instrument is a risk to an embedded device."
@@ -46,7 +46,7 @@ misconception_tags:
   - small-panel-as-handheld
 explanation:
   - type: paragraph
-    text: "A handheld computer, such as a phone or tablet, is smaller than a personal computer and runs on a battery. K fits that form, and a device small enough to carry everywhere can easily be left behind or taken with the field notes on it. L also has a battery, but its larger screen and hinged keyboard make it a notebook. N is built into an instrument."
+    text: "K's 15 cm touch screen and battery fit a computer used in the hand, such as a phone or tablet. Losing it also puts the stored notes at risk. L has a hinged keyboard and a larger screen, typical of a notebook. N is part of the instrument."
 difficulty: easy
 est_seconds: 58
 calibration_anchor: none
@@ -62,4 +62,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. Revised under #266 (#44) to follow the pilot Q44 ruling for 4.1.A with 1.A: the options cross the device (K handheld, L notebook) with a weakness (easily carried off or misplaced, dependence on wall power), so the student needs both the class and the weakness its form adds. Size and keyboard separate K from L; the battery shown for both rules out the power-cut weakness. The figure is unchanged. Key A rests on 4.1.A.3 (smaller than personal computers, battery powered).'
+review_note: "Recognition under 4.1.A.3 requires both identifying a handheld and connecting its form to a risk. The battery rules out reliance on camp power. L is a notebook and N is embedded in an instrument. Both can be lost without being handheld computers."

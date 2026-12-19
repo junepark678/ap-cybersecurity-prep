@@ -46,9 +46,8 @@ misconception_tags:
 - rule-model-confusion
 explanation:
 - type: paragraph
-  text: Discretionary access control leaves the owner of an object free to decide what access other subjects
-    get. Luca owns passage.pdf, so his grant to Ana takes effect on his say. Administrators, or super
-    users, can still override settings that other subjects have made.
+  text: Under discretionary access control, Luca can grant Ana read access because he owns
+    passage.pdf. An administrator can later change that permission.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none

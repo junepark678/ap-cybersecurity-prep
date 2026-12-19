@@ -51,10 +51,9 @@ misconception_tags:
 - unusual-origin-dismissed
 explanation:
 - type: paragraph
-  text: A sign-in from an unexpected place or IP address, or at an unusual time, can signal
-    a stolen password. The 03:40 sign-in on 11 May came from an address never seen for this account, so
-    it warrants suspicion. Because the verifier file was not taken until 14 May, that exposure cannot
-    be how the password was obtained, so any theft came by another route.
+  text: The 11 May sign-in came from an address never seen for this account. That departure
+    from the usual pattern warrants investigation. The copy taken on 14 May cannot explain a
+    sign-in three days earlier.
 difficulty: hard
 est_seconds: 95
 calibration_anchor: none
