@@ -1,9 +1,10 @@
 # Exam 2 review checks
 
-The [Astra round 1 report](astra-r1.md) gives the evidence and deductions.
+The Astra reports for [round 1](astra-r1.md) and [round 2](astra-r2.md)
+give the evidence and deductions.
 The [ledger](ledger.yaml) records the status of each finding.
 
-| Finding | Location | Round 1 observation |
+| Finding | Location | Observation |
 | --- | --- | --- |
 | astra-r1-01 | exam-2-q02 | Q2 leaves MAC unexpanded at its first use. |
 | astra-r1-02 | exam-2-q16 | Q16 can be solved as a check on two differences with the attack criterion covered. |
@@ -20,3 +21,5 @@ The [ledger](ledger.yaml) records the status of each finding.
 | astra-r1-13 | exam-2-q01 | Q54 displays the placement and breadth of the fallback requested in Q1. |
 | astra-r1-14 | frq | D(iii) labels an address-table lookup as diagram evidence. |
 | astra-r1-15 | frq | D(iii) asks for a containing range but credits only the pump-control subnet. |
+| astra-r2-01 | exam-2-q31 | The misconception label misses the difference between triggered and missed alerts. |
+| astra-r2-02 | exam-2-q31 | Lack of training does not establish lack of experience. |

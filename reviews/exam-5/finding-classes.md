@@ -1,6 +1,7 @@
 # Exam 5 review checks
 
-The [Astra round 1 report](astra-r1.md) gives the evidence and deductions.
+The Astra reports for [round 1](astra-r1.md) and [round 2](astra-r2.md)
+give the evidence and deductions.
 The [ledger](ledger.yaml) records the status of each finding.
 
 | Finding | Questions | Check on revision |
@@ -16,3 +17,4 @@ The [ledger](ledger.yaml) records the status of each finding.
 | astra-r1-09 | 53 | Compare plausible privacy effects of the precaution. |
 | astra-r1-10 | 3.B and 3.C | Check key concentrations within monitoring decisions. |
 | astra-r1-11 | 23, 45, 53 | Check decision direction against the fingerprint vocabulary. |
+| astra-r2-01 | Whole form | Check the mean number of words in prompts and options against the 45–75 target. |
