@@ -50,7 +50,7 @@ option_evidence:
   A: "The first check found mix.txt unchanged from its approved version at that time."
   B: "The second row checks a different file against its own baseline."
   C: "The third row reports a mismatch with the approved digest of mix.txt."
-  D: "The fourth row compares the cue file to another current file."
+  D: "Row 4 compares mix.txt with takes.csv instead of the approved baseline for mix.txt."
 misconception_tags:
   - baseline-match-as-change
   - wrong-baseline-owner
