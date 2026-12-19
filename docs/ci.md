@@ -28,10 +28,15 @@ therefore need local verification. The observer requires one associated open
 same-repository PR with the same head and base branch. It links each success to
 the exact run attempt and ignores superseded attempts and ambiguous job names.
 
-Deploying the observer leaves repository settings unchanged. To enable either
-source, require both shared status names in place of the two direct job names
-and allow both trusted publishers. Keep checking both gates before merging
-when protection is absent. Commit statuses apply to the SHA across PRs.
+Both Core CI jobs check out the PR head explicitly. Push runs use the pushed
+commit. The content artifact name includes the tested SHA. A successful head
+check leaves integration with later base changes untested.
+
+The ruleset requires both shared status names and accepts any source so that
+the Actions token and the local operator can both publish. This trusts every
+account or app with commit status write access. Restrict that access and
+review the publisher and evidence before merging. Commit statuses apply to
+the SHA across PRs. Review approvals remain separate.
 
 ## Production drafts
 

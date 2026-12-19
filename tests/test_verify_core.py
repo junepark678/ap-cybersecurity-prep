@@ -7,6 +7,19 @@ import pytest
 import yaml
 
 
+def test_core_jobs_check_out_the_reported_commit():
+    jobs = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())["jobs"]
+    # On pull_request, github.sha can include a base-only fix missing from the head.
+    ref = "${{ github.event.pull_request.head.sha || github.sha }}"
+    for name in ("content", "guard"):
+        steps = jobs[name]["steps"]
+        checkout, = [s for s in steps if s.get("uses", "").startswith("actions/checkout@")]
+        assert checkout["with"]["ref"] == ref
+        assert checkout["with"]["persist-credentials"] is False
+    upload = jobs["content"]["steps"][-1]
+    assert upload["with"]["name"] == "content-checks-" + ref
+
+
 @pytest.fixture
 def observer():
     workflow = yaml.safe_load(Path(".github/workflows/verify-core.yml").read_text())
