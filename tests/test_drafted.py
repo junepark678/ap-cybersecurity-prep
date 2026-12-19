@@ -13,6 +13,7 @@ from apcy import blueprint_constants as K
 from apcy.blueprint import load_blueprint
 from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.drafted import (
+    DraftedExam,
     conform,
     derive_stimulus_type,
     keys_check,
@@ -549,17 +550,40 @@ def test_keys_check_counts_keys_only_when_complete(
 
 
 @pytest.mark.parametrize("flags", [[], ["--complete"]])
-def test_key_run_warning_is_advisory_on_full_forms(
+def test_current_exam_1_and_4_keys_are_clear(
     flags: list[str], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # Exam 1 is clear. Exam 4's judgment item 37 breaks the run only in that group.
     assert keys_command(["check", *flags, "exams/exam-1", "exams/exam-4"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out == "apcy keys check: ok (2 exam(s))\n"
+
+
+def old_exam_4_grid() -> tuple[DraftedExam, dict[str, Any]]:
+    """Restore the pre-#276 keys and matching plan in memory."""
+    exam = load_drafted(Path("exams/exam-4"))
+    bp = load_yaml(Path("blueprints/exam-4.yaml"))
+    for number, key in ((42, "C"), (45, "D")):
+        exam.items[number]["key"] = key
+        slot_where(bp, number=number)["planned_key"] = key
+    return exam, bp
+
+
+@pytest.mark.parametrize("flags", [[], ["--complete"]])
+def test_key_run_warning_is_advisory_on_full_forms(
+    flags: list[str], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Q37 breaks the five Ds only in the judgment group.
+    exam, bp = old_exam_4_grid()
+    monkeypatch.setattr("apcy.blueprint_cli.load_drafted", lambda path: exam)
+    monkeypatch.setattr("apcy.blueprint_cli.load_blueprint", lambda path: (bp, []))
+    assert keys_command(["check", *flags, "exams/exam-4"]) == 0
     captured = capsys.readouterr()
     assert captured.err == ""
     assert captured.out.splitlines() == [
         'warning: exam-4: 5 consecutive D keys in "best" stems: '
         "exam-4-q36, exam-4-q45, exam-4-q51, exam-4-q52, exam-4-q53",
-        "apcy keys check: ok (2 exam(s))",
+        "apcy keys check: ok (1 exam(s))",
     ]
 
 
@@ -631,8 +655,7 @@ def test_multiple_judgment_runs_survive_an_unreadable_stem(
 
 @pytest.mark.parametrize("invalid_key", [False, True])
 def test_incomplete_key_grid_skips_run_warnings(invalid_key: bool) -> None:
-    exam = load_drafted(Path("exams/exam-4"))
-    bp = load_yaml(Path("blueprints/exam-4.yaml"))
+    exam, bp = old_exam_4_grid()
     if invalid_key:
         exam.items[60]["key"] = "E"
     else:

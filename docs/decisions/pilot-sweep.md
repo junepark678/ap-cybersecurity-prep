@@ -46,13 +46,16 @@ so that the original blind answer remains visible.
 * Shared sources alone are a poor test of scoring dependence. Astra found
   shared evidence rows in 31 of 36 adjacent within-part pairs. The useful
   test is whether one interpretation necessarily earns or loses both points.
-* Both searches flagged Exam 4. The whole form has 15 of each letter, but
-  filtering stems to the whole word “best” leaves five successive Ds at
-  Q36, Q45, Q51, Q52 and Q53. The judgment flag gives a different sequence
-  because Q37 intervenes. Check both groups separately in number order.
+* Both searches flagged Exam 4. The whole form had 15 of each letter, but
+  filtering stems to the whole word “best” left five successive Ds at
+  Q36, Q45, Q51, Q52 and Q53. The judgment flag gave a different sequence
+  because Q37 intervened. Check both groups separately in number order.
   Warn once per maximal run of five or more, combining identical hits.
-  The pilot's original six Cs and the current Exam 4 run are positive
-  controls. Small groups such as four figures need human interpretation.
+  Under [#276](https://github.com/junepark678/ap-cybersecurity-prep/issues/276),
+  swapping C and D at Q42 and Q45 broke the run and preserved the counts.
+  The [key tests](../../tests/test_drafted.py) recreate the original five Ds
+  and the pilot's six Cs in memory as positive controls.
+  Small groups such as four figures need human interpretation.
   Neither a warning nor an absent letter authorizes changing a frozen key.
 
 ## Batch comparisons

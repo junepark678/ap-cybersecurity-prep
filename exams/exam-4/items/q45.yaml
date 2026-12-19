@@ -27,11 +27,11 @@ options:
     text: Check the timetable on the posted network and send the list there too.
   C:
   - type: paragraph
-    text: Use the stronger signal for the timetable and wait for protection to send the list.
+    text: Use the posted network for the timetable and wait for protection to send the list.
   D:
   - type: paragraph
-    text: Use the posted network for the timetable and wait for protection to send the list.
-key: D
+    text: Use the stronger signal for the timetable and wait for protection to send the list.
+key: C
 option_order: free
 judgment: true
 runner_up:
@@ -40,8 +40,8 @@ runner_up:
 option_evidence:
   A: The stronger signal has a different name from the one posted and its protection is unconfirmed.
   B: The posted name is right, but that open connection is unsuitable for the passenger list.
-  C: Deferring the list protects it, but the other name fails the required identity check.
-  D: The posted name matches for the public task and the private task waits for protection.
+  C: The posted name matches for the public task and the private task waits for protection.
+  D: Deferring the list protects it, but the other name fails the required identity check.
 misconception_tags:
 - stronger-signal-is-trusted
 - ignores-sensitivity
