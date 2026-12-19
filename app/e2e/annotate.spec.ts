@@ -814,6 +814,12 @@ test('Directions, navigator and annotation replace one another without reviving 
   await select(page, 'q10-option-D', 0, 5);
   await v.annotate.click();
   await v.notes.fill('Discard on the Directions chord');
+  // A typing field protects the draft. The same chord works on a sheet control.
+  await toggleDirections();
+  await expect(v.notes).toBeFocused();
+  await expect(v.notes).toHaveValue('Discard on the Directions chord');
+  await expect(panel).toHaveCount(0);
+  await v.underline.focus();
   await toggleDirections();
   await expect(panel).toBeFocused();
   await expect(dialogs).toHaveCount(1);

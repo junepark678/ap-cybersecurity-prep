@@ -27,6 +27,14 @@ export type DialogProps = {
   actions?: ComponentChildren;
   /** Drawn in place without trapping focus or dimming the window: the gallery's static samples. */
   inline?: boolean;
+  scrollable?: boolean;
+  /** An extra class on the dialog layer, for a screen's own variant (the scrollable views of DEC-17). */
+  class?: string;
+  /**
+   * Names the dialog for the shell's key dispatcher (`data-key-scope`): shortcuts that declare the same scope still run
+   * while it is open (DEC-17: the shortcut that opened Help or Shortcuts closes it); every other shortcut does not.
+   */
+  keyScope?: string;
   children?: ComponentChildren;
 };
 
@@ -37,7 +45,7 @@ export type DialogProps = {
  * close control call `onClose`. When the dialog closes, focus returns to the element that had it when it opened.
  * The panel is 900 px wide (UI-DLG-02), at least 251 px tall (UI-DLG-03), its top 38% down the window (UI-DLG-04).
  */
-export function Dialog({ title, closeLabel, onClose, icon, actions, inline = false, children }: DialogProps) {
+export function Dialog({ title, closeLabel, onClose, icon, actions, inline = false, scrollable = false, class: extra, keyScope, children }: DialogProps) {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const close = useRef(onClose);
@@ -71,15 +79,17 @@ export function Dialog({ title, closeLabel, onClose, icon, actions, inline = fal
       });
     };
   }, [inline]);
-  return <div class={classes('Dialog', inline && 'Dialog--inline')}>
+  return <div class={classes('Dialog', inline && 'Dialog--inline', extra)}>
     <Scrim variant="dialog" contained={inline} />
-    <div ref={panel} class="Dialog__panel" role="dialog" aria-modal={inline ? undefined : 'true'} aria-labelledby={titleId} tabIndex={-1}>
+    <div ref={panel} class="Dialog__panel" role="dialog" aria-modal={inline ? undefined : 'true'} aria-labelledby={titleId} tabIndex={-1}
+      data-key-scope={keyScope}>
       <div class="Dialog__titleRow">
         {icon ? <Icon icon={icon} class="Dialog__icon" /> : null}
         <h2 class="Dialog__title" id={titleId}>{title}</h2>
         <IconButton icon="close" size="close" label={closeLabel} onClick={onClose} />
       </div>
-      <div class="Dialog__body">{children}</div>
+      <div class="Dialog__body" tabIndex={scrollable ? 0 : undefined}
+        role={scrollable ? 'region' : undefined} aria-labelledby={scrollable ? titleId : undefined}>{children}</div>
       {actions ? <div class="Dialog__actions">{actions}</div> : null}
     </div>
   </div>;

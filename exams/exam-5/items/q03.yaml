@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-5-q03
+exam: exam-5
+number: 3
+set_id: null
+unit: "3"
+topic: "3.3"
+lo: "3.3.A"
+ek: ["3.3.A.2"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q03-subnets.svg"
+      alt: >-
+        Before the change, classroom tablets and office computers share one IP subnet.
+        Afterward, the tablets occupy subnet G and the computers occupy subnet H. Traffic
+        between G and H is blocked.
+      caption: "Bricklace Workshops network change"
+stem:
+  - type: paragraph
+    text: >-
+      A classroom tablet is compromised after the change. How does the new design limit the
+      scope of a breach that spreads through local network traffic?
+options:
+  A:
+    - type: paragraph
+      text: "It separates each classroom tablet from the other tablets."
+  B:
+    - type: paragraph
+      text: "It removes the original compromise from the classroom tablet."
+  C:
+    - type: paragraph
+      text: "It confines the breach to devices in the classroom subnet."
+  D:
+    - type: paragraph
+      text: "It protects traffic on both subnets by encrypting it."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The tablets still share G."
+  B: "A network boundary does not repair the affected tablet."
+  C: >-
+    The blocked boundary keeps local traffic in G away from the office group in H.
+  D: "The diagram shows separation without an encryption change."
+misconception_tags: ["subnet-per-tablet", "containment-as-recovery", "segmentation-as-encryption"]
+explanation:
+  - type: paragraph
+    text: >-
+      With traffic blocked between G and H, a breach spreading through the classroom network
+      stays in G. Other tablets in that group remain exposed. Subnetting does not clean the
+      original tablet or encrypt the traffic.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: subnet-breach-containment
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: bricklace-subnets
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

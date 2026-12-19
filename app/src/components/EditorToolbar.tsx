@@ -46,6 +46,10 @@ export function EditorToolbar({ label, controls, names, tips, shortcuts, states,
     const at = EDITOR_FUNCTIONS.indexOf(active);
     if (event.key === 'ArrowRight' || event.code === 'ArrowRight') move(event, at + 1);
     else if (event.key === 'ArrowLeft' || event.code === 'ArrowLeft') move(event, at - 1);
+    // This toolbar has one row. WebKit otherwise moves focus back into the selected text on Up or Down,
+    // so Enter inserts a paragraph instead of applying the focused tool (DEC-53, DEC-56).
+    else if ((isKey(event, 'ArrowUp') || isKey(event, 'ArrowDown')) && !event.altKey && !event.ctrlKey &&
+      !event.metaKey && !event.shiftKey && !event.isComposing) event.preventDefault();
     else if (isKey(event, 'Home')) move(event, 0);
     else if (isKey(event, 'End')) move(event, -1);
     else if (isKey(event, 'Escape')) { event.preventDefault(); onEscape(); }

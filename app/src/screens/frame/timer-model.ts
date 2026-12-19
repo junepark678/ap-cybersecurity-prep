@@ -47,22 +47,3 @@ export function toggleCommand(timer: TimerModel): Command | null {
 export function shortcutCommand(timer: TimerModel): Command | null {
   return timer.noticeOpen ? { type: 'dismissFiveMinuteNotice' } : toggleCommand(timer);
 }
-
-type KeyLike = Pick<KeyboardEvent, 'code' | 'key' | 'ctrlKey' | 'altKey' | 'shiftKey' | 'metaKey' | 'repeat' | 'isComposing'> & {
-  getModifierState?: (key: string) => boolean;
-};
-
-/**
- * The timer shortcut of UI-HEAD-06 and UI-KEY-05: Ctrl+Alt+T on Windows, Linux and Chromebook (DEC-64: Linux follows
- * Windows) and Cmd+Opt+T on Mac, matched by physical key and exact modifiers. Both chords are accepted on every
- * platform, so a browser whose user agent misreports the platform still works. Repeats and composition are ignored,
- * and so is an AltGraph press that typed some other character (DEC-64); Windows reports Ctrl+Alt itself as AltGraph,
- * so AltGraph alone is not a reason to refuse. The Control+comma fallback sequence belongs to the dispatcher of B2.6.
- */
-export function isTimerShortcut(event: KeyLike): boolean {
-  if (event.repeat || event.isComposing) return false;
-  if (event.getModifierState?.('AltGraph') && event.key.length === 1 && !/^t$/i.test(event.key)) return false;
-  if (event.code !== 'KeyT' && !(event.code === '' && /^t$/i.test(event.key))) return false;
-  if (!event.altKey || event.shiftKey) return false;
-  return event.ctrlKey !== event.metaKey;
-}

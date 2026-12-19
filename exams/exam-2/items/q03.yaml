@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-2-q03
+exam: exam-2
+number: 3
+set_id: null
+unit: "1"
+topic: "1.2"
+lo: 1.2.B
+ek: [1.2.B.1]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Rina Weiss uses a word, two random digits and a symbol. She replaces just the
+      digits with the last two digits of her graduation year. Why is the result more
+      predictable?
+options:
+  A:
+    - type: paragraph
+      text: "A guesser can give a personally significant number priority."
+  B:
+    - type: paragraph
+      text: "The substitution reduces the number of characters to guess."
+  C:
+    - type: paragraph
+      text: "The change leaves fewer kinds of characters in the password."
+  D:
+    - type: paragraph
+      text: "A guesser can now infer the final symbol from the new digits."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Graduation gives the digits personal meaning in a predictable word-number-symbol pattern."
+  B: "The replacement keeps the same two positions and the same total length."
+  C: "The word, digits and symbol all remain."
+  D: "The substitution affects the digits and supplies no link between the year and the symbol."
+misconception_tags:
+  - substitution-shortens-password
+  - substitution-reduces-character-types
+  - digits-predict-symbol
+explanation:
+  - type: paragraph
+    text: >-
+      Someone who knows Rina’s graduation year has a reason to try one pair of digits
+      early. A number just before a final symbol is also a familiar pattern. The
+      password keeps its length and its mix of letters, digits and a symbol. Knowing
+      the year gives no information about which symbol Rina chose.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: predictable-date-substitution
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: graduation-year-change
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

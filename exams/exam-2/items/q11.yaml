@@ -1,0 +1,57 @@
+schema_version: 1
+id: exam-2-q11
+exam: exam-2
+number: 11
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.A"
+ek: ["3.5.A.3"]
+skill_category: 3
+skill: "3.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Russetwheel Repair places a network intrusion prevention system (NIPS) directly in the path to a workshop server. It detects an attack from one address. How can the NIPS itself immediately limit further traffic from that source?"
+options:
+  A:
+    - type: paragraph
+      text: "Send a warning containing the source address."
+  B:
+    - type: paragraph
+      text: "Record the packets arriving from that address."
+  C:
+    - type: paragraph
+      text: "Raise the priority of alerts about that address."
+  D:
+    - type: paragraph
+      text: "Drop packets arriving from that address."
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A warning informs staff while traffic continues."
+  B: "Saving packets preserves evidence without restricting delivery."
+  C: "Alert priority changes the order of review, with no effect on forwarding."
+  D: "The inline device can block the identified source before its packets reach the server."
+misconception_tags: ["warning-as-control","recording-as-control","priority-as-block"]
+explanation:
+  - type: paragraph
+    text: "An inline NIPS can drop packets from the source as they arrive. Sending a warning or raising its priority can help staff respond. Recording the packets helps an investigation. Those three actions by themselves leave delivery unchanged."
+difficulty: easy
+est_seconds: 38
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: inline-automatic-blocking
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: repair-workshop-prevention
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

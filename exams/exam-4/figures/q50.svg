@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="260" viewBox="0 0 510 260">
+  <title>Video feeds from four terminal areas</title>
+  <rect width="510" height="260" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182331">
+    <text x="111" y="23" font-weight="bold">Camera location</text>
+    <text x="395" y="23" font-weight="bold">Destination</text>
+    <path d="M212 56 L293 82 M212 112 L293 99 M212 168 L293 115 M212 168 L293 189 M212 224 L293 209" stroke="#182331" stroke-width="2.5" fill="none"/>
+    <rect x="10" y="35" width="202" height="42" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="111" y="62">Waiting area</text>
+    <rect x="10" y="91" width="202" height="42" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="111" y="118">Ticket counter</text>
+    <rect x="10" y="147" width="202" height="42" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="111" y="174">Boarding ramp</text>
+    <rect x="10" y="203" width="202" height="42" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="111" y="230">Pier</text>
+    <rect x="293" y="63" width="205" height="72" fill="#eff3f6" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="395.5" y="105">Live monitor</text>
+    <rect x="293" y="163" width="205" height="72" fill="#eff3f6" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="395.5" y="194">Recorder</text>
+    <text x="395.5" y="216">7 days of storage</text>
+  </g>
+</svg>

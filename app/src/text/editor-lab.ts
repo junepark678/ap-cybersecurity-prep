@@ -12,6 +12,7 @@ export const labText = {
   phase: 'Phase',
   timeLeft: 'Section II time left',
   saveStatus: 'Storage',
+  lastShortcut: 'Last app shortcut',
   none: 'none yet',
   untimed: 'untimed',
   storedTitle: 'Stored responses, read-only'

@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-4-q58
+exam: exam-4
+number: 58
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.A"
+ek: ["3.1.A.1"]
+skill_category: 1
+skill: "1.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q58-gateway.svg"
+      alt: >-
+        The gateway ARP table pairs 10.54.8.12 with MAC address N. The survey tablet uses
+        10.54.8.12 and MAC M. The untrusted device uses 10.54.8.41 and MAC N. Both are on the
+        gateway’s local network.
+      caption: >-
+        Cairnpath Survey device inventory and gateway entry. M and N stand for distinct MAC
+        addresses.
+stem:
+  - type: paragraph
+    text: >-
+      After a confirmed ARP poisoning incident, the gateway uses the entry shown to deliver a
+      message addressed to the survey tablet. Why can the untrusted device receive that
+      message?
+options:
+  A:
+    - type: paragraph
+      text: "The gateway sends the frame to N for the tablet’s IP address."
+  B:
+    - type: paragraph
+      text: "The gateway treats M as the address of the untrusted device."
+  C:
+    - type: paragraph
+      text: "The gateway rewrites the destination IP to match the device using N."
+  D:
+    - type: paragraph
+      text: "The gateway sends the frame to both devices because the entry lists N."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: >-
+    The gateway pairs the tablet’s IP with N, the untrusted device’s hardware address.
+  B: "M belongs to the tablet and the entry selects N."
+  C: >-
+    The table supplies a MAC destination for the given IP without rewriting that IP.
+  D: "The entry specifies one MAC address and gives no reason to send to both."
+misconception_tags: ["reversed-address-association", "arp-as-ip-rewrite", "arp-as-broadcast"]
+explanation:
+  - type: paragraph
+    text: >-
+      The gateway looks up 10.54.8.12 and finds N. That hardware address belongs to the
+      untrusted device, so the local frame goes there. The tablet uses M. The false entry
+      changes which device receives the frame without changing the destination IP or sending a
+      copy to both devices.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: false-address-binding
+  evidence_kind: diagram-element
+  direction: forward
+scenario: cairnpath-tablet-delivery
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

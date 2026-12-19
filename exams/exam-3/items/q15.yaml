@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-3-q15
+exam: exam-3
+number: 15
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.B"
+ek: ["3.4.B.3"]
+skill_category: 2
+skill: "2.C"
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Highreed Conservatory · requests to the music library"
+      columns: ["Rule","Action","Direction","Protocol","Port","Source"]
+      rows:
+        - ["1","Deny","Inbound","TCP","443","10.53.6.16 - 10.53.6.39"]
+        - ["2","Allow","Inbound","TCP","443","10.53.6.40 - 10.53.6.57"]
+        - ["3","Deny","Inbound","TCP","443","10.53.6.58 - 10.53.6.85"]
+        - ["4","Allow","Inbound","TCP","443","10.53.6.86 - 10.53.6.99"]
+        - ["5","Deny","Inbound","TCP","443","10.53.6.100 - 10.53.6.119"]
+stem:
+  - type: paragraph
+    text: "The firewall recorded an allowed request to the library at 10.53.7.5 but lost the source field. The ranges include both endpoints. Which packet could have produced that verdict?"
+options:
+  A:
+    - type: paragraph
+      text: "Inbound TCP port 443 from 10.53.6.86 to 10.53.7.5"
+  B:
+    - type: paragraph
+      text: "Inbound TCP port 443 from 10.53.6.39 to 10.53.7.5"
+  C:
+    - type: paragraph
+      text: "Inbound TCP port 443 from 10.53.6.58 to 10.53.7.5"
+  D:
+    - type: paragraph
+      text: "Inbound TCP port 443 from 10.53.6.100 to 10.53.7.5"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The final octet 86 is the first permitted value in rule 4."
+  B: "39 ends the denied block in rule 1, just below the start of rule 2."
+  C: "58 begins the denied block in rule 3, just above the end of rule 2."
+  D: "100 begins the denied block in rule 5, immediately beyond rule 4."
+misconception_tags: ["round-up-lower-bound","extend-first-permit","extend-second-permit"]
+explanation:
+  - type: paragraph
+    text: "The service, direction and destination agree in every case. Read the action beside each source range. Rule 4 allows 10.53.6.86 at its lower boundary. Rule 1 denies .39, rule 3 denies .58 and rule 5 denies .100. Each of those three falls just outside a permitted range."
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: source-address-and-action-match
+  evidence_kind: table-row
+  direction: inverse
+scenario: music-library-verdict
+artifacts: ["table"]
+verification:
+  kind: computed
+  hook: firewall.packet-allowed
+bank: exam

@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-2-q37
+exam: exam-2
+number: 37
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.B
+ek: [2.4.B.2]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/q37.svg
+      alt: >-
+        The current field covers the entrance to the glaze studio. The proposed field still
+        covers that entrance and extends over the path between two other doors in the hall. That
+        path carries 80 crossings per hour. The studio has one scheduled visit a day.
+      caption: "Motion detector coverage before and after adjustment"
+stem:
+  - type: paragraph
+    text: >-
+      At Cinderbay Kilns, each crossing of the detector’s field sends an alert to the same
+      guard. The goal is to notice unexpected visits to the glaze studio. Which assessment best
+      describes the effect of widening the field as shown?
+options:
+  A:
+    - type: paragraph
+      text: "Frequent routine alerts could dull the guard’s response to an intrusion."
+  B:
+    - type: paragraph
+      text: "Warnings from the hall could identify who has clearance for the studio."
+  C:
+    - type: paragraph
+      text: "The guard would get fewer alerts because the field includes the hallway."
+  D:
+    - type: paragraph
+      text: "The guard could miss a studio entry because the door loses coverage."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: "A missed entry is a real concern, but the proposed field still covers the door. The added routine traffic is what threatens attention."
+option_evidence:
+  A: "The guard would receive alerts from 80 ordinary crossings per hour as well as the studio visits."
+  B: "The detector reports crossings without checking anyone’s permission."
+  C: "Covering an additional busy path adds alerts under the one-alert-per-crossing rule."
+  D: "Both fields cover the studio entrance."
+misconception_tags:
+  - movement-as-authorization
+  - wider-field-fewer-alerts
+  - widening-as-relocation
+explanation:
+  - type: paragraph
+    text: >-
+      The proposed field keeps the studio door in view and adds a path used 80 times an hour.
+      Each crossing creates an alert even when the person has no intention of entering the
+      studio. A guard who gets used to dismissing these alerts may overlook an intrusion. The
+      change increases the number of alerts and supplies no information about permission.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: hallway-nuisance-alarms
+  evidence_kind: diagram-element
+  direction: consequence
+scenario: studio-hall-motion
+artifacts: [figure]
+verification: {kind: none, hook: none}
+bank: exam

@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-2-q56
+exam: exam-2
+number: 56
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.B"
+ek: ["3.5.B.1","3.5.B.2"]
+skill_category: 3
+skill: "3.A"
+ai_support: output-review
+stimulus:
+  blocks:
+    - type: log
+      caption: "Cinderbay Kilns · AI network monitor"
+      rows:
+        - {"n":1,"text":"Nov 10 16:00:00 kiln-log model: records processed 3200000"}
+        - {"n":2,"text":"Nov 10 16:00:01 kiln-log model: patterns labeled normal 8912, malicious 18"}
+        - {"n":3,"text":"Nov 10 16:00:02 kiln-log queue: 18 patterns referred to analysts"}
+stem:
+  - type: paragraph
+    text: "The team cannot read the full day’s records. How did the AI tool determine what to send for investigation?"
+options:
+  A:
+    - type: paragraph
+      text: "It classified patterns and sent likely threats for review."
+  B:
+    - type: paragraph
+      text: "It sampled a fixed number of records from each network device."
+  C:
+    - type: paragraph
+      text: "It selected the patterns that occurred most often that day."
+  D:
+    - type: paragraph
+      text: "It forwarded cases that analysts had already confirmed as attacks."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The referral count matches the 18 patterns the model labeled malicious."
+  B: "There is no per-device sample in the output."
+  C: "The output counts patterns in each class without giving their frequency."
+  D: "The labels precede analyst review and are model predictions."
+misconception_tags: ["sampling-as-classification","frequency-as-verdict","prediction-as-confirmation"]
+explanation:
+  - type: paragraph
+    text: "The tool classified patterns in millions of records. It passed the 18 it labeled malicious to analysts for investigation. The counts describe classifications, with no sampling quota or ranking by frequency. A model label is a prediction that still needs investigation."
+difficulty: medium
+est_seconds: 56
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: high-volume-event-sorting
+  evidence_kind: alert-detail
+  direction: forward
+scenario: glaze-studio-ai
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

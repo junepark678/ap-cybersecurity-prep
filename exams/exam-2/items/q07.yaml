@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-2-q07
+exam: exam-2
+number: 7
+set_id: null
+unit: "2"
+topic: "2.1"
+lo: 2.1.D
+ek: [2.1.D.4]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Two equally motivated groups each have one chance to exploit the same complex flaw at
+      Spiralfin Hatchery. The smaller group has exploited similar flaws. The larger group
+      has handled only simple flaws.
+  - type: paragraph
+    text: >-
+      Which judgment about success is best supported?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        The groups have equal chances because the flaw is the same.
+  B:
+    - type: paragraph
+      text: >-
+        The smaller group has an edge because its skills fit the task.
+  C:
+    - type: paragraph
+      text: >-
+        The larger group has an edge because it has more members.
+  D:
+    - type: paragraph
+      text: >-
+        The groups have equal chances because they are equally motivated.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    A larger team could bring more people to the task, but each group gets one attempt. The
+    smaller group has demonstrated the skills this flaw requires.
+option_evidence:
+  A: "Facing the same flaw fixes the difficulty but leaves a difference in experience."
+  B: "The smaller group has already succeeded against flaws of comparable complexity."
+  C: "The larger group gets no extra attempts, and its experience is limited to simpler problems."
+  D: "Motivation is equal, but the ability to handle a complex flaw differs."
+misconception_tags:
+  - equal-difficulty-equal-success
+  - headcount-as-capability
+  - motivation-as-capability
+explanation:
+  - type: paragraph
+    text: >-
+      The smaller group has already handled work of this difficulty. That experience makes
+      success more likely. The groups face the same flaw and are equally motivated, yet
+      their skills differ. Having more members gives the larger group no additional attempts
+      and provides little evidence that it can handle the harder task.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: adversary-capability-weight
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: spiralfin-specialist-skills
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

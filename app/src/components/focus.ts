@@ -4,6 +4,27 @@ export function focusables(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(element => !element.hidden && element.getClientRects().length > 0);
 }
 
+/**
+ * Typing fields whose native editing wins over app shortcuts (DEC-64: "Native editing wins in typing fields") and
+ * over the shell's context-menu suppression (ADR 0002 section 3): the response boxes, which carry
+ * `data-native-context-menu="true"` (B3.5), and ordinary form fields. Shortcut dispatchers that would otherwise
+ * consume a key (annotate, the line reader's arrows, #85 and #88) test the event target with `inNativeEditing`.
+ */
+export const NATIVE_EDITING = '[data-native-context-menu="true"], input, textarea, select, [contenteditable="true"]';
+export const inNativeEditing = (target: EventTarget | null): boolean =>
+  !!target && typeof (target as Element).closest === 'function' && !!(target as Element).closest(NATIVE_EDITING);
+/** Only a response box keeps the webview's own context menu; the shell suppresses it everywhere else in a sitting. */
+export const allowsNativeContextMenu = (target: EventTarget | null): boolean =>
+  !!target && typeof (target as Element).closest === 'function' && !!(target as Element).closest('[data-native-context-menu="true"]');
+
 /** Keyboard names by key and, where an engine reports the key as Unidentified, by physical code (ADR 0002 section 5). */
 export const isKey = (event: KeyboardEvent, name: 'Escape' | 'Tab' | 'ArrowDown' | 'ArrowUp' | 'ArrowLeft' | 'ArrowRight' | 'Home' | 'End'): boolean =>
   event.key === name || event.code === name;
+
+/**
+ * The frame's focus regions (UI-KEY-02, UI-FOCUS-03): the attribute F6 and Shift+F6 cycle through, and the region
+ * names. The header, content band and footer carry it, and so does the annotation sheet, which covers the footer.
+ */
+export const REGION_ATTRIBUTE = 'data-region';
+export const REGIONS = { header: 'header', content: 'content', footer: 'footer', sheet: 'sheet' } as const;
+export const region = (name: keyof typeof REGIONS) => ({ [REGION_ATTRIBUTE]: REGIONS[name] });

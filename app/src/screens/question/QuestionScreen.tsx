@@ -3,7 +3,7 @@ import { annotationsFor, type AnnotationStore } from '../../annotations';
 import { SplitPanes } from '../../components';
 import { choiceCommand, type OptionId, type QuestionPackage } from '../../engine';
 import { Blocks } from '../../render';
-import { useAnnotationView, useDispatch, useEngine, useEngineState } from '../../shell/hooks';
+import { beneathBreak, useAnnotationView, useDispatch, useEngine, useEngineState } from '../../shell/hooks';
 import { t, text } from '../../text/catalogue';
 import { questionModel, stimulusKey, type QuestionModel, type StimulusView } from './model';
 import { QuestionPane } from './QuestionPane';
@@ -44,9 +44,12 @@ export function StimulusColumn({ stimulus, exam, annotations }: { stimulus: Stim
  * questions are split, so the divider holds its place; the stimulus pane is keyed by the stimulus scope, so between
  * the questions of a set it keeps its scroll offset and everything drawn into its text, and a different stimulus opens
  * at the top. The question pane is keyed by the question, so each new question opens at the top.
+ *
+ * `lineReader` is the line reader's switch as the shell reads it (#88, DEC-53). A split question's mask is drawn by the
+ * split layout over its active pane alone; the shell draws it over the content band for a `single` question.
  */
-export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
-  const model = useEngineState(state => questionModel(state, questions));
+export function QuestionScreen({ questions, lineReader = false }: { questions: QuestionPackage; lineReader?: boolean }) {
+  const model = useEngineState(state => questionModel(beneathBreak(state), questions));
   // An open annotation sheet's draft and editing fill (#85); otherwise the attempt's saved highlights.
   const view = useAnnotationView(model?.annotations ?? NO_ANNOTATIONS);
   const engine = useEngine();
@@ -71,7 +74,7 @@ export function QuestionScreen({ questions }: { questions: QuestionPackage }) {
   if (model.layout === 'split' && model.stimulus) {
     const stimulus = model.stimulus;
     return <SplitPanes ratio={model.dividerRatio} onRatio={value => { dispatch({ type: 'setPref', key: 'dividerRatio', value }); }}
-      leftKey={stimulus.scope} rightKey={String(model.index)} id="question-split"
+      leftKey={stimulus.scope} rightKey={String(model.index)} id="question-split" lineReader={lineReader}
       leftLabel={stimulus.set ? t('setLabel', { first: stimulus.set.first, last: stimulus.set.last }) : text.stimulusPane}
       rightLabel={text.questionArea}
       left={<StimulusColumn stimulus={stimulus} exam={model.exam} annotations={annotationsFor(view.store, stimulusKey(model.question), view.editing)} />}

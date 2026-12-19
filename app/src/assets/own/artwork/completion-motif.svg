@@ -1,0 +1,51 @@
+<!-- Function: Completion background motif: faint linked nodes and rings in two corners of the dark end-of-exam screen. -->
+<!-- Drawn by: Claude (Opus 5.5), the implementation agent for issue #94, on 2026-12-17, from the screen's function alone. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <g fill="none" stroke="#ffffff" stroke-width="2" opacity="0.08">
+    <circle cx="0" cy="1080" r="250"/>
+    <circle cx="0" cy="1080" r="350"/>
+    <circle cx="0" cy="1080" r="450"/>
+    <circle cx="1920" cy="0" r="210"/>
+    <circle cx="1920" cy="0" r="310"/>
+    <circle cx="1920" cy="0" r="410"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="2" opacity="0.16" stroke-linejoin="round">
+    <polyline points="110,170 250,110 370,220 290,350 140,310 110,170"/>
+    <line x1="250" y1="110" x2="290" y2="350"/>
+    <line x1="140" y1="310" x2="60" y2="420"/>
+    <line x1="370" y1="220" x2="470" y2="170"/>
+    <polyline points="1550,750 1690,690 1810,810 1750,950 1600,920 1550,750"/>
+    <line x1="1690" y1="690" x2="1750" y2="950"/>
+    <line x1="1810" y1="810" x2="1890" y2="740"/>
+    <line x1="1550" y1="750" x2="1450" y2="800"/>
+  </g>
+  <g fill="#ffffff" opacity="0.32">
+    <circle cx="110" cy="170" r="6"/>
+    <circle cx="250" cy="110" r="7"/>
+    <circle cx="290" cy="350" r="6"/>
+    <circle cx="140" cy="310" r="5"/>
+    <circle cx="60" cy="420" r="4"/>
+    <circle cx="470" cy="170" r="4"/>
+    <circle cx="1550" cy="750" r="6"/>
+    <circle cx="1690" cy="690" r="5"/>
+    <circle cx="1750" cy="950" r="7"/>
+    <circle cx="1890" cy="740" r="4"/>
+    <circle cx="1450" cy="800" r="4"/>
+  </g>
+  <circle cx="370" cy="220" r="9" fill="#e2a21b"/>
+  <circle cx="1810" cy="810" r="9" fill="#0e7c86"/>
+  <circle cx="1600" cy="920" r="7" fill="#e2a21b"/>
+  <circle cx="140" cy="310" r="3" fill="#3e9a4b"/>
+  <g stroke-width="3" stroke-linecap="round" opacity="0.5">
+    <line x1="96" y1="980" x2="124" y2="980" stroke="#0e7c86"/>
+    <line x1="128" y1="980" x2="138" y2="980" stroke="#e2a21b"/>
+    <line x1="142" y1="980" x2="160" y2="980" stroke="#d4523d"/>
+    <line x1="164" y1="980" x2="170" y2="980" stroke="#4a4fb0"/>
+    <line x1="174" y1="980" x2="188" y2="980" stroke="#3e9a4b"/>
+    <line x1="1732" y1="100" x2="1760" y2="100" stroke="#0e7c86"/>
+    <line x1="1764" y1="100" x2="1774" y2="100" stroke="#e2a21b"/>
+    <line x1="1778" y1="100" x2="1796" y2="100" stroke="#d4523d"/>
+    <line x1="1800" y1="100" x2="1806" y2="100" stroke="#4a4fb0"/>
+    <line x1="1810" y1="100" x2="1824" y2="100" stroke="#3e9a4b"/>
+  </g>
+</svg>

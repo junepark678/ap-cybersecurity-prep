@@ -1,0 +1,57 @@
+schema_version: 1
+id: exam-4-q15
+exam: exam-4
+number: 15
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.A"
+ek: ["3.5.A.1"]
+skill_category: 3
+skill: "3.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "At Fernpocket Refuge, an automated tool reconstructs which incoming connections were refused at the network boundary overnight. Which source would contain the original decisions?"
+options:
+  A:
+    - type: paragraph
+      text: "The server’s history of completed file requests"
+  B:
+    - type: paragraph
+      text: "The router’s list of available network routes"
+  C:
+    - type: paragraph
+      text: "The firewall’s log of traffic decisions"
+  D:
+    - type: paragraph
+      text: "The monitor’s list of attack signatures"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Requests blocked before arrival leave no completed request on the server."
+  B: "Routes describe paths available to traffic, not the firewall’s past decisions."
+  C: "The firewall can log each connection decision as it occurs."
+  D: "Signatures describe known patterns rather than overnight events."
+misconception_tags: ["completed-requests-as-denials","path-as-verdict","pattern-list-as-history"]
+explanation:
+  - type: paragraph
+    text: "The firewall makes each allow or deny decision and can record it in its log. A server records requests that reached it. A router’s route list describes possible paths, and a signature list describes known attack patterns. Neither list records those past refusals."
+difficulty: easy
+est_seconds: 37
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: network-record-origin
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: refuge-event-source
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

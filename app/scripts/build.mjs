@@ -29,7 +29,6 @@ const bundle = (entry, outfile) => build({
   entryPoints: [entry], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
   outfile: resolve(dist, outfile), minify: true, legalComments: 'none', external: ['fonts/*']
 });
-await bundle('src/main.tsx', 'app.js');
 for (const { from, to } of fonts.copies) {
   await mkdir(dirname(resolve(dist, to)), { recursive: true });
   await copyFile(from, resolve(dist, to));
@@ -110,7 +109,11 @@ if (release && process.env.APCY_RUST_NOTICES) {
   if (!rust.trim()) throw new Error('Empty Rust notices');
   notices.push(rust);
 }
-await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), `Third-party software included in app.js.\n${notices.join('\n')}`);
+// Give Help the very same text even under file://, where a separate fetch cannot be relied on.
+const noticeText = `Third-party software included in app.js.\n${notices.join('\n')}`;
+await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), noticeText);
+define.__LICENCE_NOTICES__ = JSON.stringify(noticeText);
+await bundle('src/main.tsx', 'app.js');
 if (release) {
   const shipped = await readdir(dist, { recursive: true });
   const development = shipped.filter(name => /(?:^|[\/._-])gallery(?=[\/._-]|$)/i.test(name));

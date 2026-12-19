@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-1-q22
+exam: exam-1
+number: 22
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.A"
+ek: ["3.1.A.2"]
+skill_category: 1
+skill: "1.A"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      At Cloudspur Bindery, a switch runs out of space for learned addresses. A single port
+      connected to one workstation has received thousands of Ethernet frames in seconds, each
+      claiming a different source MAC address. Which attack accounts for this pattern?
+options:
+  A:
+    - type: paragraph
+      text: "MAC spoofing to assume one trusted device’s identity"
+  B:
+    - type: paragraph
+      text: "ARP poisoning to redirect traffic for a particular IP address"
+  C:
+    - type: paragraph
+      text: "MAC flooding to exhaust the switch’s address table space"
+  D:
+    - type: paragraph
+      text: "DNS poisoning to redirect requests for a particular site"
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "One impersonated device would repeat the same identity across frames."
+  B: >-
+    The switch has run out of entries for senders. No false IP association is reported.
+  C: >-
+    The frames claim many source addresses on one port and exhaust the switch’s capacity.
+  D: >-
+    A false site record affects name resolution. It does not fill the switch’s table.
+misconception_tags: ["single-identity-spoofing", "arp-table-confusion", "name-record-confusion"]
+explanation:
+  - type: paragraph
+    text: >-
+      A switch learns where to send traffic from the source addresses it sees. In MAC
+      flooding, a stream of different claimed addresses fills that table. Impersonating one
+      device would repeat the same address. ARP poisoning changes an IP-to-MAC association,
+      while DNS poisoning changes how a name resolves.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: switch-table-saturation
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: cloudspur-switch-alert
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -43,6 +43,14 @@
   .ExamFrame__tool > * { flex: none; }
   .ExamFrame__tool--annotate { right: var(--tool-annotate-axis); }
   .ExamFrame__tool--more { right: var(--tool-more-axis); }
+  /* UI-MORE-03: the More dropdown's right edge sits 30 px inside the window's right edge, measured from the tool's
+     axis column rather than from the button, whose width follows its label. */
+  .ExamFrame__tool--more > .PopoverAnchor { position: static; }
+  .ExamFrame__tool--more .Menu--end { right: calc(var(--menu-inset) - var(--tool-more-axis)); }
+  .ExamFrame__tool--more .ToolButton--open .ToolButton__label::after {
+    left: calc(50% - var(--tool-more-axis) + var(--menu-inset));
+    right: calc(50% - var(--tool-more-axis) + var(--menu-inset));
+  }
 
   /* ----------------------------------------------------------------------------------------------- content */
   /* The scrollbar's room is kept on both sides, so content centred in the band stays on the page axis whether or not
@@ -50,6 +58,9 @@
   .ExamFrame__content { position: relative; z-index: 1; min-width: 0; min-height: 0; overflow: auto; scrollbar-gutter: stable both-edges; }
   /* The split layout (#79, DEC-40): the panes scroll and the band does not; they fill it edge to edge. */
   .ExamFrame__content--panes { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; scrollbar-gutter: auto; }
+  /* #88: the content band's own overlay (the line reader mask, DEC-53) fills the band's grid area, as an absolutely
+     placed grid item with both lines given does, and sits over the content but under the header, the footer and their panels. */
+  .ExamFrame__contentOverlay { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   /* DEC-10: the scroll region takes the ring on keyboard focus, drawn inside its edges so the bands never cover it. */
   .ExamFrame__content:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 

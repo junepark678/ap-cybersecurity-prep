@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-5-q08
+exam: exam-5
+number: 8
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.C
+ek: [2.4.C.2]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Slatebird Design camera log. Times are synchronized with the motion detectors."
+      rows:
+        - n: 1
+          text: "Jul 22 19:07:04 slate-ws camera: shelf, east zone, person enters"
+        - n: 2
+          text: "Jul 22 19:07:08 slate-ws camera: wall, west zone, person enters"
+        - n: 3
+          text: "Jul 22 19:07:11 slate-ws camera: door, east zone, person leaves"
+        - n: 4
+          text: "Jul 22 19:07:14 slate-ws camera: ceiling, east zone, person enters"
+stem:
+  - type: paragraph
+    text: >-
+      Security confirmed an unauthorized entry into the east zone of the color sample library.
+      To document the motion alert at 19:07:10, staff need footage of that entry within five
+      seconds before or after the alert. Which camera clip meets the rule?
+options:
+  A:
+    - type: paragraph
+      text: "The clip from the wall camera"
+  B:
+    - type: paragraph
+      text: "The clip from the ceiling camera"
+  C:
+    - type: paragraph
+      text: "The clip from the door camera"
+  D:
+    - type: paragraph
+      text: "The clip from the shelf camera"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The wall camera shows an entry within the time window but in the west zone."
+  B: "The ceiling camera shows an east zone entry four seconds after the alert."
+  C: "The door camera shows someone leaving the east zone, not entering it."
+  D: "The shelf camera shows an east zone entry six seconds before the alert."
+misconception_tags:
+  - time-match-wrong-zone
+  - nearest-event-wrong-direction
+  - same-zone-outside-window
+explanation:
+  - type: paragraph
+    text: >-
+      Five seconds on either side of 19:07:10 gives a window from 19:07:05 through 19:07:15. The
+      ceiling camera shows an east zone entry at 19:07:14. The shelf camera caught an earlier
+      entry one second outside the window. The wall camera covers the wrong zone, and the door
+      camera shows an exit.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: confirmed-motion-event
+  evidence_kind: log-line
+  direction: inverse
+scenario: library-motion-corroboration
+artifacts: [log]
+verification: {kind: computed, hook: logs.camera-clip}
+bank: exam

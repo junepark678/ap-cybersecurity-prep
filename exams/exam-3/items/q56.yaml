@@ -1,0 +1,59 @@
+schema_version: 1
+id: exam-3-q56
+exam: exam-3
+number: 56
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.D"
+ek: ["3.5.D.2"]
+skill_category: 3
+skill: "3.C"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Whiteplume Acoustics has $9,000 for two years of monitoring. Three bids omit detector names. Setup costs are $2,000, $4,000 and $5,000, with annual fees of $1,500, $2,500 and $3,000 respectively. Costs follow the usual ranking by method. The team needs anomaly checks and prefers hybrid coverage if affordable. Which recommendation best fits?"
+options:
+  A:
+    - type: paragraph
+      text: "Choose hybrid because setup and one year cost $8,000."
+  B:
+    - type: paragraph
+      text: "Choose signature because the full $5,000 leaves a reserve."
+  C:
+    - type: paragraph
+      text: "Choose hybrid because two annual payments total $6,000."
+  D:
+    - type: paragraph
+      text: "Choose anomaly because the full cost reaches $9,000."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "The combined approach would fit for one year, but its second payment brings the cost to $11,000."
+option_evidence:
+  A: "The second year adds another $3,000 to the highest bid."
+  B: "The cheapest bid fits the cap but lacks the requested anomaly checks."
+  C: "The two annual payments omit the $5,000 installation charge."
+  D: "The middle bid provides anomaly detection at $4,000 plus two payments of $2,500."
+misconception_tags: ["one-year-budget","cheapest-despite-requirement","ignore-startup-cost"]
+explanation:
+  - type: paragraph
+    text: "Signature detection is generally least expensive, anomaly detection costs more and hybrid costs the most. Over two years the bids total $5,000, $9,000 and $11,000. The middle bid supplies the requested anomaly checks. The cheapest omits them. The two hybrid estimates each leave out a cost, either the second year or installation."
+difficulty: hard
+est_seconds: 88
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: detector-budget-tradeoff
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: acoustics-monitor-budget
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

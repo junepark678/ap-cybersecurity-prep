@@ -9,6 +9,7 @@
   },
   "scripts": {
     "gen": "node scripts/gen.mjs",
+    "keymap": "node scripts/keymap.mjs",
     "lint": "eslint src scripts eslint-rules",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
@@ -20,7 +21,7 @@
     "desktop:build": "pnpm install --frozen-lockfile && pnpm build:release && node scripts/check-release-content.mjs && pnpm desktop:prepare && node scripts/build-desktop.mjs release",
     "desktop:check-locks": "node scripts/check-desktop-locks.mjs",
     "test:desktop": "node --test scripts/check-desktop-config.test.mjs scripts/check-no-python.test.mjs scripts/check-no-python-native.test.mjs scripts/check-release-content.test.mjs scripts/native-inventory.test.mjs scripts/native-inventory-linux.test.mjs scripts/native-inventory-cargo.test.mjs scripts/native-inventory-notices.test.mjs desktop-smoke/",
-    "check": "pnpm gen && pnpm lint && pnpm type-check && pnpm test && pnpm test:desktop && node scripts/build.mjs && node scripts/check-desktop-config.mjs && node scripts/check-no-python.mjs"
+    "check": "node scripts/keymap.mjs --check && pnpm gen && pnpm lint && pnpm type-check && pnpm test && pnpm test:desktop && node scripts/build.mjs && node scripts/check-desktop-config.mjs && node scripts/check-no-python.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",

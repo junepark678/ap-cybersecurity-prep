@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-1-q31
+exam: exam-1
+number: 31
+set_id: null
+unit: "3"
+topic: "3.1"
+lo: "3.1.C"
+ek: ["3.1.C.3", "3.1.C.6"]
+skill_category: 1
+skill: "1.D"
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A flaw on a Brightquay Textiles network can delay a public swatch preview by one second.
+      It exposes no data and cannot affect production. Reproducing the delay requires rare
+      technical expertise, even for someone already connected.
+  - type: paragraph
+    text: "Which entry best completes the risk register for this flaw?"
+options:
+  A:
+    - type: paragraph
+      text: >-
+        High risk. Routine access makes disruption likely, and delays can stop production.
+  B:
+    - type: paragraph
+      text: >-
+        Moderate risk. A specialist could use the delay to learn about internal systems.
+  C:
+    - type: paragraph
+      text: >-
+        Low risk. Few people could trigger the delay, and a brief pause causes little harm.
+  D:
+    - type: paragraph
+      text: >-
+        Low risk. Any connected user could cause the delay, but little work would be lost.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: >-
+    D gets the impact and tier right but incorrectly treats a network connection as enough to
+    exploit the flaw.
+option_evidence:
+  A: "Network access alone is insufficient, and production is unaffected."
+  B: "No information about internal systems is exposed."
+  C: >-
+    Rare expertise limits likelihood and a one-second preview delay has little impact.
+  D: >-
+    This records slight harm but ignores the expertise required after connecting.
+misconception_tags: ["access-as-expertise", "delay-as-reconnaissance", "impact-alone"]
+explanation:
+  - type: paragraph
+    text: >-
+      The specialist skill needed makes exploitation unlikely. Even a successful attempt would
+      briefly delay a public preview, so the risk is low. The other low rating treats a
+      connection as sufficient. The higher ratings assume a production outage or information
+      leak that the flaw cannot cause.
+difficulty: medium
+est_seconds: 72
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: low-yield-network-exposure
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: brightquay-swatch-delay
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -36,6 +36,9 @@ jobs:
       - name: Install and generate schema validators
         working-directory: app
         run: pnpm install --frozen-lockfile && pnpm gen
+      - name: Verify the committed shortcuts against the approved decisions
+        working-directory: app
+        run: node scripts/keymap.mjs --check
       - name: Run independent app checks in parallel
         working-directory: app
         shell: bash

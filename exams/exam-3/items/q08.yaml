@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q08
+exam: exam-3
+number: 8
+set_id: null
+unit: "1"
+topic: "1.4"
+lo: 1.4.A
+ek: [1.4.A.1]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A receptionist releases private rehearsal schedules by phone upon recognizing
+      the director’s voice. How could an adversary use recordings of the director’s
+      announcements to obtain a schedule?
+options:
+  A:
+    - type: paragraph
+      text: "Use AI to copy the director’s writing style in a request."
+  B:
+    - type: paragraph
+      text: "Use AI to identify students mentioned in the audio."
+  C:
+    - type: paragraph
+      text: "Use AI to imitate how the director sounds on a call."
+  D:
+    - type: paragraph
+      text: "Use AI to translate the request into the director’s language."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The receptionist relies on the sound of a caller, so writing style does not meet the check."
+  B: "Student names heard in announcements would not make a caller sound like the director."
+  C: "Recordings can supply a voice model that imitates the speaker the receptionist trusts."
+  D: "Speaking the director’s language is different from sounding like the director."
+misconception_tags:
+  - writing-style-passes-voice-check
+  - public-knowledge-establishes-identity
+  - shared-language-identifies-speaker
+explanation:
+  - type: paragraph
+    text: >-
+      AI can learn how the director sounds from the recordings. A convincing imitation
+      could lead the receptionist to release the schedule to the wrong person. Copying
+      writing style, knowing student names or speaking the same language would not
+      recreate the sound the receptionist recognizes.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: synthetic-voice-trust
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: recorded-rehearsal-call
+artifacts: []
+verification: {kind: none, hook: none}
+bank: exam

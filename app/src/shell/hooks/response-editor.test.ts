@@ -103,6 +103,26 @@ describe('response editor binding', () => {
     handle.destroy();
   });
 
+  it('discards pending paste when reading changes the current part without moving focus', async () => {
+    const { run, handle } = setup();
+    let finish!: (text: string) => void;
+    const clipboard = { readText: () => new Promise<string>(resolve => { finish = resolve; }) };
+    const browser = vi.spyOn(window, 'navigator', 'get').mockReturnValue({ clipboard } as unknown as Navigator);
+    try {
+      handle.focus();
+      const pending = handle.clipboard('paste');
+      run.send({ type: 'goToQuestion', index: 1 });
+      expect(document.activeElement).toBe(handle.dom);
+      finish('late');
+      expect(await pending).toBe('empty');
+      expect(textOf(run)).toBe('');
+      expect(run.phase()).toMatchObject({ index: 1 });
+    } finally {
+      browser.mockRestore();
+      handle.destroy();
+    }
+  });
+
   it('reports the storage adapter status for the caption', () => {
     const run = harness(mini.pack);
     const status = createSaveStatusStore();

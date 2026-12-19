@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="269" viewBox="0 0 552 269">
+  <title>Current and proposed detector fields</title>
+  <rect width="552" height="269" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182331">
+    <g transform="translate(6 2)">
+    <text x="133" y="22" font-size="19" font-weight="bold">Current field</text>
+    <rect x="4" y="35" width="258" height="223" fill="#fff" stroke="#182331" stroke-width="1.5"/>
+    <text x="133" y="59" font-weight="bold">Glaze studio</text>
+    <text x="133" y="83" font-size="16">1 scheduled visit/day</text>
+    <path d="M133 96 L85 149 H181 Z" stroke="#526576" stroke-width="1.5" fill="#c9dce6"/>
+    <path d="M4 113 H106 M160 113 H262" stroke="#182331" stroke-width="4" fill="none"/>
+    <circle cx="133" cy="96" r="4" fill="#182331" stroke="#182331" stroke-width="2"/>
+    <text x="214" y="143" font-size="16">Hall</text>
+    <path d="M4 159 V196 M262 159 V196" stroke="#fff" stroke-width="4" fill="none"/>
+    <path d="M12 177 H254" stroke="#182331" stroke-width="2.5" fill="none"/>
+    <path d="M12 177 l10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M254 177 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <text x="133" y="232" font-size="17">80 crossings/hour</text>
+    </g>
+    <g transform="translate(280 2)">
+    <text x="133" y="22" font-size="19" font-weight="bold">Proposed field</text>
+    <rect x="4" y="35" width="258" height="223" fill="#fff" stroke="#182331" stroke-width="1.5"/>
+    <text x="133" y="59" font-weight="bold">Glaze studio</text>
+    <text x="133" y="83" font-size="16">1 scheduled visit/day</text>
+    <path d="M133 96 L33 203 H233 Z" stroke="#526576" stroke-width="1.5" fill="#c9dce6"/>
+    <path d="M4 113 H106 M160 113 H262" stroke="#182331" stroke-width="4" fill="none"/>
+    <circle cx="133" cy="96" r="4" fill="#182331" stroke="#182331" stroke-width="2"/>
+    <text x="214" y="143" font-size="16">Hall</text>
+    <path d="M4 159 V196 M262 159 V196" stroke="#fff" stroke-width="4" fill="none"/>
+    <path d="M12 177 H254" stroke="#182331" stroke-width="2.5" fill="none"/>
+    <path d="M12 177 l10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M254 177 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <text x="133" y="232" font-size="17">80 crossings/hour</text>
+    </g>
+  </g>
+</svg>

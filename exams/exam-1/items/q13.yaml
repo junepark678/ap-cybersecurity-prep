@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-1-q13
+exam: exam-1
+number: 13
+set_id: null
+unit: "3"
+topic: "3.4"
+lo: "3.4.A"
+ek: ["3.4.A.3"]
+skill_category: 2
+skill: "2.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: excerpt
+      title: "Cloudspur Bindery · firewall test note"
+      body:
+        - type: paragraph
+          text: "We have enabled stateful filtering for the presses. During a busy run the firewall keeps a list of active sessions. Please leave that list intact when updating the list of approved suppliers."
+stem:
+  - type: paragraph
+    text: "How does the session list help the firewall screen traffic to a press?"
+options:
+  A:
+    - type: paragraph
+      text: "It links arriving packets to open connections."
+  B:
+    - type: paragraph
+      text: "It shows whether a supplier is on the approved list."
+  C:
+    - type: paragraph
+      text: "It lists the ports the press is permitted to use."
+  D:
+    - type: paragraph
+      text: "It lists the protocols the supplier is allowed to use."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "A stateful firewall tracks live connections and can use that context when deciding on a packet."
+  B: "The note describes a separate list for supplier approval."
+  C: "An open session is a record of activity, not a policy listing allowed ports."
+  D: "The permitted protocols come from policy rather than the set of active sessions."
+misconception_tags: ["source-trust-as-state","port-list-as-state","protocol-as-state"]
+explanation:
+  - type: paragraph
+    text: "A stateful firewall can use its session list to check whether traffic belongs to a connection already in progress. The note identifies a separate list for supplier approval. The policy determines which ports and protocols are permitted. The session list describes current activity."
+difficulty: easy
+est_seconds: 36
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: connection-state-awareness
+  evidence_kind: message-body
+  direction: forward
+scenario: bindery-filter-note
+artifacts: ["excerpt"]
+verification:
+  kind: none
+  hook: none
+bank: exam

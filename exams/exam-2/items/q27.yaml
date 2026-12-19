@@ -1,0 +1,78 @@
+schema_version: 1
+id: exam-2-q27
+exam: exam-2
+number: 27
+set_id: null
+unit: "3"
+topic: "3.2"
+lo: "3.2.B"
+ek: ["3.2.B.2"]
+skill_category: 2
+skill: "2.D"
+ai_support: none
+stimulus:
+  blocks:
+    - type: figure
+      src: "figures/q27-coverage.svg"
+      alt: >-
+        The access point sits in the center of a rectangular studio. Positions P and Q are
+        east of it, inside the east reduced-power and full-power outlines. Both full-power
+        outlines extend past the corresponding wall. Reduced-power outlines stay inside.
+        Neither west outline covers P or Q.
+      caption: "Measured coverage for each antenna direction and power setting"
+stem:
+  - type: paragraph
+    text: >-
+      The access point serves one direction at a time. Cinderbay Kilns needs service at both P
+      and Q with as little coverage outside the glaze studio as possible.
+  - type: paragraph
+    text: "Which adjustment should the technician record as the best fit?"
+options:
+  A:
+    - type: paragraph
+      text: "Aim west and select reduced power."
+  B:
+    - type: paragraph
+      text: "Aim east and select reduced power."
+  C:
+    - type: paragraph
+      text: "Aim east and select full power."
+  D:
+    - type: paragraph
+      text: "Aim west and select full power."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    Full power aimed east supplies both positions but also extends service beyond the wall.
+option_evidence:
+  A: "The smaller west footprint misses both work positions."
+  B: "The solid east outline contains P and Q and stays inside the studio."
+  C: >-
+    The dashed east outline reaches both positions but extends beyond the east wall.
+  D: >-
+    Full power to the west misses both positions and reaches past the west wall.
+misconception_tags: ["power-alone", "excess-range", "wrong-direction-more-power"]
+explanation:
+  - type: paragraph
+    text: >-
+      Both work positions lie inside the solid outline east of the access point. At reduced
+      power that outline ends inside the studio. Full power aimed east extends past the wall.
+      Aiming west at either power misses both positions.
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: signal-footprint-adjustment
+  evidence_kind: diagram-element
+  direction: remedy
+scenario: cinderbay-studio-coverage
+artifacts: ["figure"]
+verification:
+  kind: none
+  hook: none
+bank: exam

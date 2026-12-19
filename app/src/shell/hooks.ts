@@ -1,7 +1,21 @@
 import { createContext } from 'preact';
+import { commitResponseInput } from './hooks/response-editor';
 import { useContext, useLayoutEffect, useReducer, useRef } from 'preact/hooks';
 import type { AnnotationStore } from '../annotations';
-import type { Command, Engine, EngineState, Result } from '../engine';
+import type { Command, Engine, EngineState, Phase, Result } from '../engine';
+
+/**
+ * The working screen an unscheduled break covers (DEC-27): its question or review page, so the shell keeps that screen
+ * mounted under the break, with its scroll positions, and returns to it unchanged. Any other state is
+ * returned as it is.
+ */
+export function beneathBreak(state: Readonly<EngineState>): Readonly<EngineState> {
+  const { phase, attempt } = state;
+  if (phase.kind !== 'unscheduledBreak' || !attempt) return state;
+  const under: Phase = phase.returnTo === 'review' ? { kind: 'review', section: phase.section } :
+    { kind: 'question', section: phase.section, index: attempt.sections[phase.section].index };
+  return { ...state, phase: under };
+}
 
 /** The sitting's engine, provided by the shell to every screen under it (ADR 0001 section 2). */
 export const EngineContext = createContext<Engine | null>(null);
@@ -62,5 +76,8 @@ export function useAnnotationView(store: AnnotationStore): AnnotationView {
 /** Sends a command to the sitting's engine. Refusals come back as results and as `commandRejected` events. */
 export function useDispatch(): (command: Command) => Result {
   const engine = useEngine();
-  return command => engine.dispatch(command);
+  return command => {
+    commitResponseInput();
+    return engine.dispatch(command);
+  };
 }

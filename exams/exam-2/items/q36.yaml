@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-2-q36
+exam: exam-2
+number: 36
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.D"
+ek: ["3.5.D.4"]
+skill_category: 3
+skill: "3.C"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Oatspire Radio · incident timeline"
+      rows:
+        - {"n":1,"text":"Sep 17 17:02:00 oat-cast audio: studio input lost, recorded music on air"}
+        - {"n":2,"text":"Sep 17 17:04:00 oat-cast audio: studio input restored"}
+        - {"n":3,"text":"Sep 17 17:06:00 oat-cast sensor: transfer 91 classified as normal"}
+        - {"n":4,"text":"Sep 17 17:07:00 oat-cast stream: transfer 91 filled queue, listeners disconnected"}
+        - {"n":5,"text":"Sep 17 17:08:00 oat-cast archive: disk fault, recording stopped"}
+        - {"n":6,"text":"Sep 17 17:11:00 oat-cast stream: transfer 91 isolated, listeners reconnected"}
+        - {"n":7,"text":"Sep 17 17:15:00 oat-cast archive: recording resumed"}
+stem:
+  - type: paragraph
+    text: "Investigators confirmed that transfer 91 was an attack and that the disk fault was independent. Which impact assessment best describes the service loss attributable to the detector’s false negative?"
+options:
+  A:
+    - type: paragraph
+      text: "Studio input was unavailable for two minutes."
+  B:
+    - type: paragraph
+      text: "The station lost seven minutes of recording."
+  C:
+    - type: paragraph
+      text: "Listeners lost the stream for four minutes."
+  D:
+    - type: paragraph
+      text: "The stream was offline for five minutes."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: "Five minutes measures the interval since classification, but the transfer did not disconnect listeners until a minute later."
+option_evidence:
+  A: "Studio input recovered two minutes before the malicious transfer was classified."
+  B: "Recording stopped because of the independent disk fault."
+  C: "The transfer forced listeners off at 17:07 and they reconnected at 17:11."
+  D: "The classification time at 17:06 precedes the start of lost service by one minute."
+misconception_tags: ["prior-fault-as-impact","concurrent-fault-as-impact","decision-time-as-outage"]
+explanation:
+  - type: paragraph
+    text: "The detector let a malicious transfer pass as normal. The stream log ties that transfer to the disconnection at 17:07. Service returned at 17:11, four minutes later. Counting from the classification adds a minute when listeners still had service. The earlier studio problem and the separate disk fault affected other functions."
+difficulty: hard
+est_seconds: 95
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: service-loss-after-a-missed-attack
+  evidence_kind: log-line
+  direction: consequence
+scenario: radio-service-interruption
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam

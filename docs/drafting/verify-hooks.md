@@ -46,9 +46,22 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
+| `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
+| `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
+| `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
+| `logs.door-duration` | normal opening times for each door and a badge scan log | the door and badge whose opening exceeds that door's maximum |
+| `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
+| `logs.badge-travel` | two synchronized card scans and the travel time between sites | an attack that can account for both grants |
+| `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
+| `outages.annual-loss` | one sorting outage estimates table and entries giving yearly frequency, dollar amount and cost type | the entry reporting the expected outage count and combined annual losses from wages and refunds |
+| `risk.register-completion` | one risk register, an interruption threshold and an event frequency rule | the exact set of missing ratings supported by the findings |
+| `risk.upload-avoidance` | a requirement to keep online reservations, next year's expected loss from optional photo uploads and two costs per plan | the plan that preserves online reservations and stops uploads for less than the expected loss |
+| `figures.camera-placement` | reach above the surface and four views describing doorway visibility, mounting height and the surface below | a location showing both doors with clearance strictly greater than reach |
+| `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
+| `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -58,6 +71,93 @@ Some points of each convention catch drafters out, so the hooks refuse to guess:
 - **Count the field, not the digits.** `logs.count-matching` matches a substring of the whole row, so a pattern `404` also counts a row whose byte count is 404. Write `status=404` (or `bytes=404`, `source=203.0.113.9`, `account=root`, `verdict=BLOCK`, `port=22`: any parsed field) to match one field exactly, or use `logs.count-status` for HTTP statuses. A field no row carries is a finding.
 
 A **question** the recipe cannot read (no rule table, no inline code run where one is required, a tie for most frequent source) is reported as `could not evaluate the item`, naming the item.
+
+### Alert cutoff replays
+
+Use `verification: {kind: computed, hook: logs.alert-cutoff}`. Give the stem and each option one paragraph. Follow this wording, replacing the values with your own.
+
+> The current cutoff is 72%. The team needs alerts for at least 22 attacks and can investigate at most seven false alarms. Which recommendation best meets both limits on the replay?
+
+Caption one stimulus log `Clay Works · AI replay of 30 attacks and routine traffic, one score per event`, using your organization's title-cased name and the attack total. Print four uniquely numbered rows from one host on one date, each like `Apr 09 08:03:00 clay-1 model: cutoff 42% true alerts 22 false alerts 7`. Each cutoff must occur once. Include the current cutoff. True alerts cannot exceed the number of attacks. With one score per event, raising the cutoff cannot increase either count.
+
+Recommend each printed cutoff once. Start with `Retain 72% to` for the current cutoff or `Move to 42% to` for another cutoff. Finish the sentence with one of these reasons, including the period. All reasons must agree with the replay, even on distractors.
+
+| Reason | Required fact |
+|---|---|
+| `minimize unnecessary investigations.` | The row has the fewest false alerts. |
+| `catch the largest number of attacks.` | The row has the most true alerts. |
+| `keep five investigations in reserve.` | The false alarm limit minus the row's false alerts equals the stated reserve. |
+| `use the full false alarm allowance.` | The row's false alerts equal the limit. |
+
+Write whole percentages from 0% through 100% and nonnegative counts in digits without leading zeros. The stem's limits and the reserve may also use words from zero through twelve. Exactly one row must meet both limits, independently of its reason. In the example, 22 true alerts and seven false alerts meet both limits at equality.
+
+### Physical access logs
+
+For `logs.door-duration` and `logs.camera-clip`, use one stimulus log with four uniquely numbered syslog rows. Write the stem and each option as a single paragraph. Every event needs exactly one option, including the distractors. Use one name per door, camera or zone, starting with a letter and continuing with letters, digits or hyphenated segments. Names are case-insensitive. Write badge numbers and durations as whole numbers without leading zeros.
+
+For `logs.door-duration`, repeat the first sentence once per door, then ask the question shown here. You can omit the location or write `of the` followed by a place name of one to three words.
+
+> The rear door of the music room normally stays open for 3 to 8 seconds. The front door normally stays open for 8 to 12 seconds. Which finding warrants investigation for a possible second person entering on one scan?
+
+Pair `Mar 28 07:12:08 reader door: rear badge=9 open=9s` with `The rear door event for badge 9`. A badge may occur at different doors. Each door and badge pair must occur only once. Here 9 seconds exceeds the rear door’s 8-second maximum. Openings at the maximum or below the minimum do not qualify. The optional caption has the form `Clay Works records one opening per badge scan. Times in seconds show how long the door stayed open.`
+
+For `logs.camera-clip`, state the same movement twice. The location phrase is optional here too.
+
+> Security confirmed an unauthorized entry into the north zone of the music room. To document the motion alert at 11:12:01, staff need footage of that entry within three seconds before or after the alert. Which camera clip meets the rule?
+
+Pair `Mar 28 11:11:58 hub camera: ramp, north zone, person enters` with `The clip from the ramp camera`. Each camera must occur only once. An `entry into` requires `person enters`. For `exit from`, ask for `that exit` and look for `person leaves`. Write a positive number of seconds in digits or spell out one through ten. Both 11:11:58 and 11:12:04 qualify in this example. Keep all clips and the entire window on one day. The optional caption has the form `Clay Works camera log. Times are synchronized with the motion detectors.`
+
+Use the caption wording shown, replacing the organization with your own title-cased name. Additional rules and conflicting evidence are findings. For items already in these formats, change only the verification block to `{kind: computed, hook: logs.door-duration}` or `{kind: computed, hook: logs.camera-clip}`.
+
+### Badge travel and visitor escorts
+
+These two recipes use one captioned stimulus log with uniquely numbered syslog rows on one day. Row order does not matter. Use the wording below with your own title-cased organization, names, times and numbers. Write the stem and each option as one paragraph.
+
+#### `logs.badge-travel`
+
+Use the caption `Clay Works badge log. The readers share a clock and require a physical card.` Name the same issuer in the stem.
+
+> Travel between the sites takes 20 minutes. Clay Works issued one card with this number. Which attack would explain both successful scans?
+
+Give the travel time in positive whole seconds, minutes or hours using digits. Print exactly two grants for the same badge number at different sites. Use the naming and number conventions for doors above.
+
+```text
+Mar 28 08:24:10 hall reader: site=kiln-2 badge=418 granted
+Mar 28 08:24:13 mill reader: site=loft badge=418 granted
+```
+
+| Example option | When it explains both scans |
+|---|---|
+| Someone used a duplicate card at the kiln-2 site. | Either logged site could have the copy. |
+| Someone stole the card and carried it between sites. | The elapsed time reaches or exceeds the stated travel time. |
+| A stranger followed a worker through the kiln-2 door. | Following someone produces no additional scan. |
+| A visitor persuaded a worker to hold the loft door open. | Holding a door open produces no additional scan. |
+
+With a second scan at 08:44:10 or later, both carrying the card and using a copy would fit this example. The verifier reports both choices.
+
+#### `logs.visitor-escort`
+
+Use the caption `Fern Hill security log with camera observations` and name the room in one to three words.
+
+> A visitor may enter the tree nursery only with a staff escort. The camera covers the entire room and its one doorway. What does the footage establish about the activity around the alert?
+
+Print one event of each kind below on one host. Use the full room name for the badge and alert. Camera observations and options can use the full name or its last word.
+
+```text
+Mar 28 09:59:57 hub entry: tree nursery staff badge accepted
+Mar 28 09:59:59 hub camera: staff member leaves nursery
+Mar 28 10:00:01 hub sensor: tree nursery motion alert
+Mar 28 10:00:03 hub camera: visitor enters empty nursery alone
+```
+
+| Example option | Evidence needed |
+|---|---|
+| The visitor entered without permission after the staff member left. | The camera shows the visitor entering alone after staff left. Use “before” for the reverse order. |
+| The staff member left and the visitor remained outside the nursery. | After the departure the camera reports `visitor remains outside the nursery`. |
+| The visitor came in with an escort who then left the room. | The camera reports `visitor enters nursery with the staff member as escort` before the departure. |
+| The visitor had permission because a staff badge was accepted. | Badge acceptance alone cannot establish the required escort. |
+
+Give the two camera observations distinct times. An alert alone cannot establish who entered or whether the visitor had an escort.
 
 ## The helpers
 
@@ -141,6 +241,35 @@ assert addr.AddressSpec.parse("198.51.100.0 - 63").contains("198.51.100.63")
 
 ### logs
 
+For `logs.unrecognized-device-pair`, caption one log `Failed sign-ins for Sam Chen` and use this stem format, substituting the person's name and device IDs. “She recognizes” and “He recognizes” also work.
+
+> The times and number of failures are typical for Sam Chen. They recognize desk and lab-2 but no other devices. Which two attempts warrant investigation for possible password guessing?
+
+Print four uniquely numbered rows like `Mar 01 09:15:00 south login: Failed password for sam device=desk` for one host and account. Use lowercase IDs and show each recognized device once. The two remaining attempts must fall on different dates and can use the same unfamiliar ID or two different ones. Print one morning (06:00–11:59) and one afternoon (12:00–17:59) on each of two dates. Give each combination once, for example `The afternoon of February 29 and the morning of March 1`. Use full or three-letter month names. The order of the dates, rows and options does not matter. Extra conditions are unsupported.
+
+For `logs.alert-timing`, ask for the effects of a proposal in one paragraph. Use this wording. You can replace “The team” with “An analyst” and “while keeping” with “without losing”.
+
+> The team wants faster intervention while keeping staff notifications. If the monitor flags the transfer at the same time, which assessment best describes the effect of the AI proposal?
+
+Print one log with four uniquely numbered rows for one host on one day. Omit the caption or use `Export monitor in alert mode` or `Transfer monitor in alert mode`. The timestamps must put the following events in strict order, even if the rows appear in a different order.
+
+```text
+Mar 12 14:03:00 south export: Transfer started
+Mar 12 14:03:45 south monitor: AI flagged transfer and alerted staff
+Mar 12 14:05:30 south export: Analyst paused transfer
+Mar 12 14:06:00 south monitor: AI proposes automatic pause at detection, retain the alert
+```
+
+After `AI proposes`, give one action from the table, a comma and either `retain the alert` or `no alert`. The proposal time only records when the suggestion was made. In this example, pausing at detection removes 105 seconds of waiting and leaves the first 45 seconds of the transfer unchanged.
+
+| Proposed action | Timing described in the option |
+|---|---|
+| `automatic pause at transfer start` | `The transfer stops at its start` |
+| `automatic pause at detection` | `The wait after detection ends` |
+| `manual pause by staff` | `The wait for staff action remains` |
+
+Complete each timing statement with `and staff keep the alert` or `and staff lose the alert`. Give four distinct combinations in any order. The proposal determines whether the staff notification requirement is met. Changing only `retain the alert` to `no alert` changes the correct ending while the timing stays the same.
+
 The families of the calibration profile (`arp_log`, `web_log_compact`, `web_log_combined`, `system_log`, `auth_log`, `firewall_log`) parse into rows; `count_matching` takes a pattern and an inclusive time window; `group_by` counts rows per source address or account. A block's own row number `n` is kept; a printed `7 - ` prefix is accepted too. Web timestamps keep their `+hhmm` offset (a time-of-day window compares the printed clock; a datetime window must carry an offset too), a combined row's quoted request may be anything quoted including `"-"`, addresses are normalised (a malformed one or one with leading zeros is an error) and a firewall port above 65535 is an error. Syslog rows print no year: parse them with `year=2026` before using a datetime window, or the comparison is refused. An account is read from an auth row in a known message shape (`Failed password for [invalid user] x`, `Invalid user x`, `session opened for user x`, `user=x`, sudo's `x : ... COMMAND=`), never from just any word after `for`.
 
 A pattern string is a substring of the whole row, so it can match the wrong field: `404` also counts a row whose byte count is 404. Use `parse_pattern("status=404")` (or `FieldEquals`) to match one parsed field, or `count_status`, which anchors the status after the request.
@@ -195,6 +324,112 @@ assert ky.asymmetric_key("signature", "sign", "Alice", "Bob") == ky.KeyRef("priv
 assert ky.symmetric_key("decrypt") == ky.KeyRef("shared")
 assert ky.keyspace(10) == 1024
 ```
+
+### outages
+
+For `outages.annual-loss`, use one stimulus table with the columns and four measures shown below, in any row order. Print a positive integer for the yearly count and whole dollar amounts with a dollar sign and optional thousands separators. The sorter replacement value describes the asset. Only extra wages and late delivery refunds recur with each outage.
+
+Ask “Which entry records both the expected frequency and the total annual cost of sorting delays to Alder Freight?” Substitute the company name using capitalized words. If you include a caption, use “Alder Freight estimates for attacks that halt sorting” with the same name. You may omit “to Alder Freight” and use “Estimates for attacks that halt sorting” for an unnamed company.
+
+Print one complete entry per option as in the examples. Use digits or the words one through twelve for the count, with “one outage” in the singular. An equipment replacement entry fails the annual loss test even when its amount matches the annual total.
+
+```python
+from apcy.verify.helpers import outages
+
+expected = outages.annual_loss(
+    ["Measure", "Estimate"],
+    [
+        ["Expected outages per year", "4"],
+        ["Extra wages per outage", "$275"],
+        ["Late delivery refunds per outage", "$125"],
+        ["Sorter replacement value", "$1,600"],
+    ],
+)
+assert expected == (4, 1600)
+assert outages.annual_entry("Four outages a year with $1,600 in combined annual losses") == expected
+assert outages.annual_entry("Four outages a year with $1,600 in equipment replacement costs") is None
+```
+
+### risk
+
+For `risk.register-completion`, use one stimulus table with Field and Entry columns in either order. Give each of the five fields below once, in any order. The caption is optional. Use “Risk register” or a capitalized organization name followed by “risk register”. Asset, Threat and Weakness supply context. Overall risk is already recorded. If you also supply a Likelihood or Severity row, its rating must agree with the rules and only the other rating is missing.
+
+Follow the stem and Findings patterns below. Use a single word for the group that rates events, the event and the interrupted service. Form the plural event by adding “s”. Either rule can come first. Choose rare, uncommon, occasional, common or frequent for the event frequency and low, moderate or high for each rating. Both rules must apply to the findings. Give a positive duration in hours, days, weeks or months using digits, one through twelve, or “a” or “an”. The interruption must strictly exceed the threshold. A month could be 28 to 31 days, so a month exceeds a week but may equal four weeks.
+
+Print each option as one rating or two distinct field ratings joined by “and”, in either order. Including an already recorded field makes the addition incorrect even when its value agrees.
+
+```python
+from apcy.verify.helpers import risk
+
+missing = risk.missing_ratings(
+    "The market rates rare events as low likelihood and interruptions longer than "
+    "a week as high severity. Which addition completes the risk register?",
+    ["Field", "Entry"],
+    [
+        ["Asset", "Order system"],
+        ["Threat", "Equipment failure"],
+        ["Weakness", "No spare equipment"],
+        ["Findings", "Faults are rare. A single fault could halt orders for a month."],
+        ["Overall risk", "Moderate"],
+    ],
+)
+assert risk.addition("High severity and low likelihood") == missing
+assert risk.addition("Moderate overall risk and high severity") != missing
+```
+
+For `risk.upload-avoidance`, put the entire scenario and question in stem paragraphs as shown below. Use a capitalized organization name and either “optional photo uploads” or “optional guest photo uploads”. Write whole dollars with a dollar sign and optional thousands separators. Quote both implementation and upkeep for next year, even when one is zero.
+
+Start each plan with one of these actions. “Remove the upload feature” and “Disable the upload feature” stop uploads. “Keep the upload feature” and “Screen incoming photos” allow uploads. “Replace the site with one lacking uploads” keeps online reservations, as does a replacement “without uploads” or “with uploads”. “Replace the site with phone reservations” ends online reservations. Every qualifying plan counts, so two affordable plans that meet both requirements make the question ambiguous.
+
+```python
+from apcy.verify.helpers import risk
+
+loss = risk.expected_loss(
+    "Seabird Rentals must keep online reservations. It expects to lose $5,800 next year "
+    "from attacks through its site's optional photo uploads. The quoted costs cover next year. "
+    "Which plan best meets the requirement and provides cost-effective risk avoidance?"
+)
+assert risk.plan("Remove the upload feature for $2,400 plus $1,850 in upkeep.").qualifies(loss)
+assert not risk.plan("Disable the upload feature for $800 plus $5,000 in upkeep.").qualifies(loss)
+assert not risk.plan("Screen incoming photos for $150 plus $450 in upkeep.").qualifies(loss)
+```
+
+### figures
+
+Use one figure as the entire stimulus. Its caption sets the scope and its `alt` supplies the facts. Write the stem in paragraphs and each option in one paragraph. The linked synthetic records show the wording each recipe accepts. Keep the questions and captions in those forms, substituting capitalized names. Extra conditions, unknown options, duplicate choices and incomplete diagrams are findings.
+
+The hooks read text only. **Compare the rendered SVG with the description by hand** whenever either changes. Check every label, dot, shaded boundary, height, connecting line and storage period. A passing hook cannot detect a line that moved in the drawing alone.
+
+#### Camera placement
+
+Follow the [camera placement example](../../tests/fixtures/verify/camera-placement.yaml). Ask for both lab doors and give the reach above the surface directly beneath the camera. After `Four views show two doorway dots each.`, describe each location in any order. Name each wall or beam with one word and give it one option such as `On the north wall`.
+
+> At the north wall, both dots are inside the shaded view, the mount is 3.6 m high and a 1.5 m platform is beneath it.
+
+You can shorten the coverage to `both are inside`, or describe both outside or the left or right dot outside. Give positive heights in metres. A clear floor adds zero. Here the clearance is 2.1 m. A reach of 2.1 m makes the camera reachable. At 2.0 m both this wall and the clear-floor front beam in the example qualify, so verification fails.
+
+#### Outlet strip
+
+Follow the [strip outage example](../../tests/fixtures/verify/strip-outage.yaml). State that the strip is disconnected from its panel and every device has a sole power source. Each panel feeds two loads, including the strip on one panel. The strip in turn supplies two devices. Describe each source once, in any order. Each of the five devices must have exactly one supply. Give two distinct services per option in either order.
+
+```python
+from apcy.verify.helpers import figures
+
+lost = figures.strip_devices(
+    "The south panel feeds the clock and the route display. "
+    "The north panel feeds a shared outlet strip and the lamp. "
+    "The strip supplies both the ticket terminal and the radio."
+)
+assert lost == figures.service_pair("Sending radio calls and issuing tickets")
+assert lost != figures.service_pair("Showing the time and displaying routes")
+assert lost != figures.service_pair("Lighting the office and sending radio calls")
+```
+
+#### Live viewing and replay
+
+Follow the [terminal video example](../../tests/fixtures/verify/live-replay.yaml). The caption specifies yesterday's feeds and one area per camera. State that the supervisor watched throughout yesterday's shift and ask for an incident available for replay that they could also have seen live. Give each area one sentence like `The pier camera feeds a recorder and a live monitor.` Either destination may appear alone or first. Only the intersection qualifies.
+
+Use the printed options for the boarding ramp, waiting area, ticket counter and end of the pier. The description can shorten `boarding ramp` to `ramp` and calls the last area `pier`. Give one retention statement like `The recorder keeps video for three days.` Use whole days in digits or spell out two through twelve. The recipe requires at least two days to cover all of yesterday without assuming a shift or replay time.
 
 ## Writing a hook of your own
 

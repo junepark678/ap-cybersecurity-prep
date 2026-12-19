@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="302" viewBox="0 0 566 302">
+  <title>Pedestrian routes to the cold storage annex</title>
+  <rect width="566" height="302" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182331">
+    <path d="M100 114 V23 H548 V279 H100 V188" stroke="#182331" stroke-width="5" fill="none"/>
+    <text x="161" y="48" font-size="17" font-weight="bold">Fence</text>
+    <text x="57" y="102" font-size="17" font-weight="bold">West gap</text>
+    <text x="48" y="174" font-size="16">Outside</text>
+    <path d="M14 151 H144 L213 79 H327 L406 151 H463 M144 151 L213 223 H327 L406 151" stroke="#182331" stroke-width="3" fill="none"/>
+    <path d="M125 151 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M294 79 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M294 223 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <path d="M443 151 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
+    <text x="269" y="63" font-size="17">North bend</text>
+    <text x="269" y="250" font-size="17">South bend</text>
+    <rect x="459" y="69" width="73" height="164" fill="#edf2f6" stroke="#182331" stroke-width="2"/>
+    <path d="M459 132 V170" stroke="#fff" stroke-width="5" fill="none"/>
+    <text x="495" y="157" font-size="17" font-weight="bold">Annex</text>
+    <text x="410" y="90" font-size="16">Staff</text>
+    <text x="410" y="109" font-size="16">door</text>
+    <path d="M430 105 L457 139" stroke="#182331" stroke-width="1.5" fill="none"/>
+    <circle cx="459" cy="151" r="5" fill="#fff" stroke="#182331" stroke-width="2"/>
+    <rect x="192" y="120" width="157" height="62" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
+    <text x="270.5" y="146.16666666666666" font-size="17">Staff on</text>
+    <text x="270.5" y="167.16666666666666" font-size="17">the grounds</text>
+    <path d="M270 120 V81 M270 182 V221" stroke="#182331" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+    <path d="M263 94 L270 82 L277 94 M263 208 L270 220 L277 208" stroke="#182331" stroke-width="2" fill="none"/>
+  </g>
+</svg>

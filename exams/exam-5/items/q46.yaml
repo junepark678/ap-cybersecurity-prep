@@ -1,0 +1,63 @@
+schema_version: 1
+id: exam-5-q46
+exam: exam-5
+number: 46
+set_id: null
+unit: "3"
+topic: "3.5"
+lo: "3.5.A"
+ek: ["3.5.A.2","3.5.A.3"]
+skill_category: 3
+skill: "3.A"
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Bricklace Workshops · event 72"
+      rows:
+        - {"n":1,"text":"Apr 16 13:50:02 parcel-mon NIDS: event 72 notice sent to staff"}
+        - {"n":2,"text":"Apr 16 13:50:03 craft-fw NIPS: event 72 source blocked"}
+stem:
+  - type: paragraph
+    text: "The same traffic reached a network intrusion detection system (NIDS) and a network intrusion prevention system (NIPS). Which account of the recorded actions explains why further packets from that source stopped arriving?"
+options:
+  A:
+    - type: paragraph
+      text: "The NIDS issued a notice and imposed the block itself."
+  B:
+    - type: paragraph
+      text: "The NIPS sent the notice and the NIDS enforced the block."
+  C:
+    - type: paragraph
+      text: "The NIDS issued a notice and the NIPS blocked the source."
+  D:
+    - type: paragraph
+      text: "The NIPS issued the notice and imposed the block itself."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The first row shows a notification. A NIDS reports suspicious activity without enforcing a block."
+  B: "The two actions are assigned to the opposite devices in the log."
+  C: "The NIDS notified staff and the subsequent NIPS intervention stopped traffic from the source."
+  D: "The second row supports the block but the notice came from the NIDS."
+misconception_tags: ["alert-as-enforcement","reversed-attribution","single-device-attribution"]
+explanation:
+  - type: paragraph
+    text: "The NIDS reported event 72 to staff. The NIPS then blocked the source, stopping further traffic from it. Assigning the block to the NIDS gives a reporting tool an enforcement role. Reversing the actions also misplaces the notice. Crediting both actions to the NIPS overlooks who sent the notice."
+difficulty: medium
+est_seconds: 59
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: sensor-and-blocker-events
+  evidence_kind: log-line
+  direction: consequence
+scenario: workshop-event-attribution
+artifacts: ["log"]
+verification:
+  kind: none
+  hook: none
+bank: exam
