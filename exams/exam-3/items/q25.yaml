@@ -15,30 +15,35 @@ stimulus:
     - type: log
       rows:
         - n: 1
-          text: "Oct 21 14:02:31 score-ws auth: Failed password for rpal from 10.53.7.16"
+          text: "Oct 21 14:00:05 score-ws auth: Failed password for rpal from 10.53.7.16"
         - n: 2
-          text: "Oct 21 14:02:32 score-ws auth: Failed password for rpal from 10.53.7.16"
+          text: "Oct 21 14:00:08 score-ws auth: Failed password for rpal from 10.53.7.16"
         - n: 3
-          text: "Oct 21 14:02:33 score-ws auth: Accepted password for bsung from 10.53.7.18"
+          text: "Oct 21 14:05:11 score-ws auth: Failed password for rpal from 10.53.7.16"
         - n: 4
-          text: "Oct 21 14:02:34 score-ws auth: Failed password for rpal from 10.53.7.16"
+          text: "Oct 21 14:05:14 score-ws auth: Failed password for rpal from 10.53.7.16"
         - n: 5
-          text: "Oct 21 14:02:35 score-ws auth: Failed password for rpal from 10.53.7.16"
+          text: "Oct 21 14:07:30 score-ws auth: Accepted password for bsung from 10.53.7.18"
+        - n: 6
+          text: "Oct 21 14:10:17 score-ws auth: Failed password for rpal from 10.53.7.16"
+        - n: 7
+          text: "Oct 21 14:10:20 score-ws auth: Failed password for rpal from 10.53.7.16"
 stem:
   - type: paragraph
     text: >-
-      Which assessment of the failed attempts is best supported by the accounts, times and
-      outcomes shown?
+      Score-ws locks an account after three failed sign-ins within five minutes. The log
+      shows every sign-in event from 14:00 to 14:15, and no account was locked. Which
+      assessment of the failed attempts is best supported?
 options:
   A:
     - type: paragraph
-      text: "The failures suggest online password guessing against rpal."
+      text: "The failures suggest online password guessing against rpal, paced to avoid the lockout."
   B:
     - type: paragraph
-      text: "The failures led to a successful sign-in for rpal."
+      text: "The failures are harmless, because they stayed below the lockout limit."
   C:
     - type: paragraph
-      text: "The failures suggest a service outage affecting both users."
+      text: "The failures suggest a service outage that rejected correct passwords."
   D:
     - type: paragraph
       text: "The failures show that the owner mistyped a password."
@@ -48,34 +53,36 @@ judgment: true
 runner_up:
   option: D
   why: >-
-    A typing mistake is possible, but the log lacks evidence identifying the person behind the
-    rapid attempts.
+    A typing mistake is possible, but the log cannot show who typed, and six failures in
+    steady pairs, each just over five minutes apart, fit pacing meant to stay under the lockout.
 option_evidence:
-  A: "Four password failures for rpal arrive from one source in four seconds."
-  B: "The successful sign-in names bsung, not rpal."
-  C: "The service accepts a password for bsung between failures."
-  D: "The log does not identify who submitted the failed passwords or why."
+  A: "Six failures for rpal from one source arrive in pairs about five minutes apart, so no five-minute period holds three."
+  B: "Staying under the lockout limit does not make repeated failures harmless. The steady spacing is what avoids it."
+  C: "The service accepts a password for bsung at 14:07:30, between the failures."
+  D: "The log does not identify who submitted the failed passwords, and the regular spacing suggests deliberate pacing."
 misconception_tags:
-  - wrong-account-success
+  - no-lockout-as-no-attack
   - failures-as-service-outage
   - assuming-user-error
 explanation:
   - type: paragraph
     text: >-
-      The close spacing of four failed sign-ins for rpal suggests online guessing. That account
-      has no recorded success. The successful sign-in belongs to bsung and weighs against an
-      outage affecting both users. A mistake is possible, but the log does not establish who
-      was typing.
+      Repeated failed sign-ins for one account can indicate online guessing. Here rpal fails
+      six times from one source in pairs spaced just over five minutes apart, so no
+      five-minute period ever holds the three failures that would lock the account. That
+      pattern suggests guessing paced to avoid the lockout. The missing lockout does not
+      clear the attempts. The accepted sign-in for bsung weighs against an outage, and the
+      log does not establish who was typing.
 difficulty: medium
-est_seconds: 66
+est_seconds: 72
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: evaluate
-  concept: single-account-failure-burst
+  concept: lockout-paced-account-failures
   evidence_kind: event-sequence
   direction: forward
-scenario: score-desk-failures
+scenario: score-desk-paced-failures
 artifacts: [log]
 verification:
   kind: none
