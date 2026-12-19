@@ -89,12 +89,17 @@ def replay(record, say=print):
         "S1/S2 roles",
     )
     # Bind the investigation to an actual run, excluding an isolated failure by a different user.
-    pid, list_id, account = groups(
-        r"release\[(\d+)\].*program submitted entries from the (\w+) list "
-        r"to the service for (\w+),",
+    list_id, account = groups(
+        r"program submitted entries from the (\w+) list to the service for (\w+),",
         policy[2],
     )
-    check((pid, list_id, account) == ("864", "second", "ipike"), "S2 attribution")
+    check((list_id, account) == ("second", "ipike"), "S2 attribution")
+    (pid,) = groups(r"release\[(\d+)\]", blocks_text(parts["Aii"]["model_response"]))
+    check(pid == "864", "A(ii) process in the scoring examples")
+    check(
+        not re.search(rf"\b{pid}\b", blocks_text(record["sources"][1]["blocks"])),
+        "S2 supplies the process number requested from S1",
+    )
     check(
         "family names and anniversaries specific to Inez Pike" in policy[1]
         and "held by Inez Pike" in policy[2],
@@ -333,6 +338,8 @@ def self_test(record):
 
     cases = [
         ("S1", "log", 7, "06:40:03", "06:40:04"),
+        ("S1", "log", 7, "release[864]", "release[839]"),
+        ("S2", "table", 2, "sign-in log", "sign-in log for process 864"),
         ("S2", "table", 1, "Inez Pike", "Finn Amari"),
         ("S2", "table", 2, "submitted", "never submitted"),
         ("S2", "table", 2, "second", "first"),
@@ -371,6 +378,8 @@ def test_exam_1_evidence():
 
 def test_exam_1_a_separates_online_testing_from_list_contents():
     testing, tailoring = read("exams/exam-1/frq.yaml")["parts"][:2]
+    assert testing["lo"] == ["4.4.D"]
+    assert tailoring["lo"] == ["1.2.B", "4.4.D"]
     for part, findings in ((testing, [2]), (tailoring, [1, 2])):
         rows = part["evidence_rows"]
         assert [r["row"] for r in rows if r["source"] == "S1"] == [6, 7, 8, 9, 10]
