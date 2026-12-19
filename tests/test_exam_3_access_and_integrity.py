@@ -1,5 +1,6 @@
-"""Replay the two evidence decisions from the printed Exam 3 rows."""
+"""Replay the evidence decisions from the printed Exam 3 rows."""
 
+import re
 from itertools import product
 from pathlib import Path
 
@@ -10,11 +11,16 @@ ITEMS = Path("exams/exam-3/items")
 
 def test_change_signal_requires_target_baseline_and_mismatch():
     item = load_yaml(ITEMS / "q37.yaml")
+    (target,) = re.findall(r"\b[\w-]+\.txt\b", item["stem"][0]["text"])
     checks = {}
     for row in item["stimulus"]["blocks"][0]["rows"]:
         fields = dict(pair.split("=") for pair in row["text"].split() if "=" in pair)
+        if fields["against"] != "own-baseline":
+            evidence = item["option_evidence"]["D"]
+            assert fields["file"] in evidence
+            assert fields["against"] in evidence
         checks[fields["check"]] = (
-            fields["file"] == "mix.txt",
+            fields["file"] == target,
             fields["against"] == "own-baseline",
             fields["result"] == "different",
         )
@@ -43,3 +49,10 @@ def test_level_change_requires_both_operations_before_and_after():
     names = {letter: block["text"] for letter, (block,) in item["options"].items()}
     assert set(names.values()) == set(transitions)
     assert [k for k, name in names.items() if transitions[name] == (False, True)] == [item["key"]]
+
+
+def test_erased_file_identified_in_cue_list_question():
+    item = load_yaml(ITEMS / "q49.yaml")
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    (deleted,) = [row["text"].split(" erased ")[1] for row in rows if " erased " in row["text"]]
+    assert deleted in item["stem"][0]["text"]

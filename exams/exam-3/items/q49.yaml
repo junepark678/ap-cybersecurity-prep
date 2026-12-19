@@ -25,7 +25,7 @@ stimulus:
           text: "Oct 11 14:07:20 tone-desk desktop: Musician opened drive folder"
 stem:
   - type: paragraph
-    text: "The drive contained malicious software. Which sequence explains how the cue list was lost?"
+    text: "The drive contained malicious software. Which sequence explains the loss of the cue list stored in part.txt?"
 options:
   A:
     - type: paragraph
