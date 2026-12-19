@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
+_AMOUNT = r"\$(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)"
 _NAME = r"[A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)*"
 _POSITIVE = r"[1-9][0-9]*"
 _COUNT = rf"(?:0|{_POSITIVE})"
@@ -14,7 +15,7 @@ _PERCENT = r"(?:100|[1-9]?[0-9])"
 
 
 def _dollars(text: str) -> int:
-    if not re.fullmatch(r"\$(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)", text):
+    if not re.fullmatch(_AMOUNT, text):
         raise ValueError(f"expected whole dollars, got {text!r}")
     return int(text[1:].replace(",", ""))
 
@@ -72,6 +73,7 @@ def licence_quote(stem: str) -> LicenceQuote:
     )
 
 
+COMPACT_COSTS = re.compile(rf"\(({_AMOUNT}), ({_AMOUNT})\)")
 PAIRED_COST_QUESTION = (
     "Which monthly totals (without the plan, then with it) best justify that choice for "
     "monitoring all files critical to production?"
@@ -104,12 +106,13 @@ def integrity_cost(stem: str) -> tuple[int, int]:
 
 
 def integrity_claim(text: str, *, paired: bool = False) -> tuple[int, int]:
-    pattern = (
-        r"\((\S+), (\S+)\)"
+    match = (
+        COMPACT_COSTS.fullmatch(text)
         if paired
-        else r"Coverage costs (\S+) with local checks alone and (\S+) with the plan"
+        else re.fullmatch(
+            r"Coverage costs (\S+) with local checks alone and (\S+) with the plan", text
+        )
     )
-    match = re.fullmatch(pattern, text)
     if not match:
         raise ValueError("give both monthly coverage costs")
     return _dollars(match[1]), _dollars(match[2])
