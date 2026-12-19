@@ -713,7 +713,7 @@ parts:
       the service to other sources that S2 row 6 keeps open.
     fingerprint:
       task_shape: document
-      concept: bound-the-general-allow
+      concept: reorder-shadowed-host-denial
       evidence_kind: table-row
       direction: remedy
     verification: {kind: none, hook: none}
