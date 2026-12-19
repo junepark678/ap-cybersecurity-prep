@@ -301,6 +301,7 @@ def paired_equipment():
 def sources():
     return printed(
         paired_equipment(),
+        "This host denies inbound traffic unless an Allow rule matches. "
         "The packing station needs status. The service desk needs change and reset. "
         "Which port and protocol settings for the two Allow rules best limit each source "
         "to its required services among those listed?",
@@ -311,6 +312,14 @@ def sources():
             "Use both protocols on port 9004 for rule 5 and UDP on port 9003 for rule 6.",
         ),
     )
+
+
+def test_restrict_sources_requires_the_printed_host_policy():
+    item = sources()
+    for policy in ("", "This host allows all inbound traffic. "):
+        stem = policy + item.stem_text.split(". ", 1)[1]
+        changed = replace(item, stem=(paragraph(stem),))
+        assert "could not evaluate" in runner.check_hook(changed, SOURCES, "C")
 
 
 def resources():

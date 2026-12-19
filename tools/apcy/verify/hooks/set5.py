@@ -523,6 +523,7 @@ def restrict_sources(item: ParsedItem) -> list[bool]:
     """Test both edited allowances against every service from each source."""
     station, first, second = _stem(
         item,
+        r"This host denies inbound traffic unless an Allow rule matches\. "
         r"The packing station needs ([a-z ]+)\. The service desk needs ([a-z ]+) and ([a-z ]+)\. "
         r"Which port and protocol settings for the two Allow rules best limit each source "
         r"to its required services among those listed\?",

@@ -24,7 +24,7 @@ stimulus:
     caption: Detection at Rivermint Dispatch
 stem:
 - type: paragraph
-  text: Rivermint Dispatch's analysts are showing alert fatigue, dismissing alerts without checking them.
+  text: Rivermint Dispatch's analysts are showing alert fatigue.
     The company can change the detection method on one segment this quarter. It wants the change that
     most reduces alert workload without leaving a segment unable to detect the threats it faces.
 - type: paragraph
