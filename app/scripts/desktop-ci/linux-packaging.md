@@ -131,7 +131,8 @@ node scripts/desktop-ci/linux-library-bytes.mjs \
    at least one shipped file under that source. The separate build record
    `appimage-omitted.json` identifies removed files by their bundled hashes,
    package owners, archive paths and signed source descriptors.
-   The common licence texts must match their pins. On any
+   The six common licence texts must match both their separate pins and
+   the `base-files` source row, including its owner and descriptor. On any
    disagreement the step writes `manifest-corrections.json` in `--work` and
    fails: the problems, and per source what the record would list if it
    followed the provenance found (packages to add or remove, each package's
@@ -285,7 +286,9 @@ The three `InRelease` files had a good signature from the 2018 archive key.
 They were dated 21 April 2022 for `jammy` and 17 December 2026 for
 `jammy-updates` and `jammy-security`. The image held 345 package files from
 126 `.deb` files, each bound to a signed `Packages` entry, and from 94 source
-packages, each bound to its signed `.dsc` and to the manifest. There were 168
+packages bound to signed `.dsc` entries. That manifest listed 93 sources
+and pinned the six common texts separately. The corrected manifest also
+records their source, `base-files` 12ubuntu4.7. There were 168
 restored and 177 unchanged files, 4 generated caches, 12 own files and 32
 links. Eight entries were removed: the loader, its link, libtiff, libjbig,
 libdeflate and their three copyright files. Each of the seven removed

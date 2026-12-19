@@ -3,3 +3,6 @@
 *.jpg binary
 *.jpeg binary
 *.webp binary
+
+# Preserve original Ubuntu copyright bytes, including trailing spaces.
+app/scripts/native-inventory-linux/appimage-notices.txt -text whitespace=-blank-at-eol

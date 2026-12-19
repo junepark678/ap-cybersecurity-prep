@@ -293,7 +293,6 @@ export function reconcileManifest(manifest, files, omitted = {}, omissionPins = 
     if (Object.hasOwn(omitted, name)) problems.push(name + ' is both shipped and omitted');
     if (Object.hasOwn(licences, name)) {
       if (record.sha256 !== licences[name]) problems.push('common licence ' + name + ' differs from the manifest');
-      continue;
     }
     const pkg = record.package.replace(/:.*/, '');
     const key = record.source + '\0' + record.sourceVersion;
@@ -339,10 +338,8 @@ export function reconcileManifest(manifest, files, omitted = {}, omissionPins = 
 // exactly: per source, the binary packages that own shipped files and those
 // files' package pins. Omitted files are context only for a shared owner.
 export function provenanceManifest(manifest, files, omitted = {}) {
-  const licences = manifest.commonLicences ?? {};
   const derived = new Map();
   for (const [name, record] of Object.entries(files)) {
-    if (Object.hasOwn(licences, name)) continue;
     const key = record.source + '\0' + record.sourceVersion;
     if (!derived.has(key)) {
       derived.set(key, {

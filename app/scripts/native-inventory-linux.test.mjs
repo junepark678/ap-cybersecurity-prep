@@ -50,6 +50,21 @@ test('the Linux overlay adds only the pinned notices, licence texts and source i
   assert.equal(pluginNotice.match(/^https:\/\/static\.crates\.io\/.+\.crate\nSHA-256 [0-9a-f]{64}$/gm)?.length, 32);
 });
 
+test('Jammy supplemental notices retain the original package members byte for byte', async () => {
+  const notice = await read('appimage-notices.txt');
+  for (const [pkg, size, hash] of [
+    ['base-files', 1228, 'cdb5461d8515002d0fe3babb764eec3877458b20f4e4bb16219f62ea953afeea'],
+    ['gir1.2-ayatanaappindicator3-0.1', 9126, '0f4cc75d3bc34b60bea1644c635c047ec39584c87cc0fcb5de72e13120229550'],
+    ['libpcre3', 2765, 'ac9276490d2fa167442ae1aae33926514ad10c8886baa40046c5e367fccc5938'],
+  ]) {
+    const heading = Buffer.from('\n' + pkg + '\n\n');
+    const offset = notice.indexOf(heading);
+    assert.ok(offset >= 0, pkg);
+    const start = offset + heading.length;
+    assert.equal(sha256(notice.subarray(start, start + size)), hash, pkg);
+  }
+});
+
 test('deb pins its plugin in both trees and gets only GTK and WebKitGTK from Depends', async () => {
   const policy = await loadPolicy(defaultPolicy);
   const files = trees('deb');
@@ -100,13 +115,18 @@ test('exact Jammy evidence remains pending and cannot approve any library or the
   const problems = [];
   const { policy: checked, pending } = await loadLinuxPolicy(policy, 'appimage', files, problems);
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /pending review.*libfuse.*93 Ubuntu/);
+  assert.match(problems[0], /pending review.*libfuse.*94 Ubuntu/);
   assert.deepEqual(checked.components.filter(item => item.formats.includes('appimage')).map(item => item.files),
     [['AppRun.wrapped'], ['AppRun'], ['usr/lib/libapcy-webkit-paths.so']]);
   assert.ok(!checked.osProvided.some(item => item.formats.includes('appimage')));
   assert.equal([...pending.keys()].filter(name => name.endsWith('/copyright')).length, 95);
   assert.ok(!review.ubuntu.some(item => item.name === 'jbigkit'));
   assert.ok(!pending.has('usr/lib/libjbig.so.0'));
+  const base = review.ubuntu.find(item => item.name === 'base-files');
+  assert.equal(base.version, '12ubuntu4.7');
+  assert.deepEqual(base.packages, ['base-files']);
+  assert.deepEqual(base.files, review.commonLicences);
+  assert.equal(Object.keys(base.files).length, 6);
   assert.equal(review.launcher.dependencies.length, 6);
   for (const item of review.ubuntu) {
     assert.ok(item.packages.length && Object.keys(item.files).length);

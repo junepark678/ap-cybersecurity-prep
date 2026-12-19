@@ -267,6 +267,8 @@ test('cache entries are read without following links and written through exclusi
   assert.ok(lstatSync(join(dir, 'link')).isFile());
 });
 
+const common = 'usr/share/common-licenses/GPL-2';
+const base = 'https://archive.ubuntu.com/ubuntu/pool/main/b/base-files/base-files_1.dsc';
 const gdk = 'https://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.dsc';
 const gcc = 'https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.dsc';
 const loader = 'usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so';
@@ -289,6 +291,9 @@ function manifest() {
     }, {
       name: 'gcc-12', version: '12', packages: ['gcc-12-base', 'libatomic1'], sha256: hash('gcc'), source: gcc,
       files: { 'usr/lib/libatomic.so.1': hash('atomic'), 'usr/share/doc/libatomic1/copyright': hash('gcc doc') },
+    }, {
+      name: 'base-files', version: '1', packages: ['base-files'], sha256: hash('base'), source: base,
+      files: { [common]: hash('gpl') },
     }],
   };
 }
@@ -304,7 +309,7 @@ const reportFiles = () => ({
   'usr/lib/girepository-1.0/GdkPixbuf-2.0.typelib': record('gir1.2-gdkpixbuf-2.0', 'gdk-pixbuf', '2', gdk, 'gdk', 'typelib'),
   'usr/lib/libatomic.so.1': record('libatomic1', 'gcc-12', '12', gcc, 'gcc', 'atomic'),
   'usr/share/doc/libatomic1/copyright': record('gcc-12-base', 'gcc-12', '12', gcc, 'gcc', 'gcc doc'),
-  'usr/share/common-licenses/GPL-2': { package: 'base-files:amd64', sha256: hash('gpl'), bundled: hash('gpl') },
+  [common]: record('base-files', 'base-files', '1', base, 'base', 'gpl'),
 });
 function omissionPins() {
   const lib = '/usr/lib/x86_64-linux-gnu/';
@@ -385,6 +390,21 @@ test('the package report must agree exactly with the packaged source manifest', 
       assert.ok(problems.some(problem => problem.includes(message)), problems.join('\n'));
     });
   }
+});
+
+test('a separate licence pin cannot bypass source, owner or descriptor checks', () => {
+  const m = manifest(), files = reportFiles();
+  for (const change of [{ package: 'other' }, { sourceVersion: '2' }, { dsc: { url: base, sha256: hash('wrong') } }]) {
+    const altered = { ...files, [common]: { ...files[common], ...change } };
+    assert.ok(reconcileManifest(m, altered).length);
+    assert.ok(provenanceManifest(m, altered).length);
+  }
+  m.ubuntu.pop();
+  assert.ok(reconcileManifest(m, files).some(problem => problem.includes('base-files 1')));
+  const [correction] = provenanceManifest(m, files);
+  assert.equal(correction.newSource, true);
+  assert.deepEqual(correction.addPackages, ['base-files']);
+  assert.deepEqual(correction.addFiles, [common]);
 });
 
 test('only package bytes can satisfy or correct a shipped file pin', () => {
