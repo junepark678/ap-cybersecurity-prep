@@ -13,42 +13,49 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "Reedmarsh Storage · outbound rules after adding rule 4"
+      caption: "Reedmarsh Storage · outbound rules with an added denial"
       columns: ["Rule","Action","Direction","Protocol","Port","Source"]
       rows:
-        - ["1","Allow","Outbound","UDP","53","10.52.8.12"]
-        - ["2","Allow","Outbound","TCP","443","10.52.8.16 - 10.52.8.23"]
-        - ["3","Allow","Outbound","TCP","80","10.52.8.24"]
-        - ["4","Deny","Outbound","TCP","ALL","10.52.8.12 - 10.52.8.24"]
+        - ["1","Deny","Outbound","UDP","53","10.52.8.20 - 10.52.8.22"]
+        - ["2","Allow","Outbound","UDP","53","10.52.8.16 - 10.52.8.23"]
+        - ["3","Deny","Outbound","UDP","53","10.52.8.16 - 10.52.8.31"]
+        - ["4","Allow","Outbound","UDP","53","10.52.8.24 - 10.52.8.35"]
 stem:
   - type: paragraph
-    text: "The new rule is intended to stop outgoing TCP traffic from the cold storage annex. The archive uses port 443 and the catalog uses port 80. Which of these transfers will still get through?"
+    text: >-
+      An administrator inserted rule 3 to block outbound UDP requests on port 53
+      from the cold storage annex. Source ranges include both endpoints.
+      Which packet can still pass through the firewall?
 options:
   A:
     - type: paragraph
-      text: "Outbound TCP port 443 from 10.52.8.24"
+      text: "Outbound UDP port 53 from 10.52.8.24"
   B:
     - type: paragraph
-      text: "Outbound TCP port 80 from 10.52.8.16"
+      text: "Outbound UDP port 53 from 10.52.8.20"
   C:
     - type: paragraph
-      text: "Outbound TCP port 443 from 10.52.8.23"
+      text: "Outbound UDP port 53 from 10.52.8.23"
   D:
     - type: paragraph
-      text: "Outbound TCP port 80 from 10.52.8.12"
+      text: "Outbound UDP port 53 from 10.52.8.31"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The permit for .24 covers the catalog, while the archive permit ends at .23."
-  B: "The range starting at .16 covers the archive port alone."
-  C: "Rule 2 already allows this source at the upper endpoint on the archive port."
-  D: "The earlier permission for .12 is for UDP on port 53."
-misconception_tags: ["last-source-wrong-port","range-with-wrong-service","source-alone"]
+  A: "Rule 3 denies .24 before the permit starting at .24 can apply."
+  B: "Rule 1 denies .20 at its lower endpoint before rule 2 can allow it."
+  C: "Rule 2 allows .23 at its upper endpoint before the new denial applies."
+  D: "Rule 3 includes .31 at its upper endpoint and takes precedence over rule 4."
+misconception_tags: ["later-permit-wins","overlook-earlier-denial","exclude-upper-endpoint"]
 explanation:
   - type: paragraph
-    text: "The archive transfer from 10.52.8.23 still passes because rule 2 permits it before the new denial takes effect. The permit for .24 is for the catalog. Neither .16 nor .12 has a catalog permit, and the UDP permission for .12 cannot authorize TCP. Rule 4 blocks those three transfers."
+    text: >-
+      The firewall stops at the first matching rule. Rule 1 blocks 10.52.8.20
+      but ends at .22. Rule 2 allows .23, so the new rule cannot block that request.
+      Both .24 and .31 fall outside rule 2 and inside rule 3. The firewall denies
+      those requests before it reaches the permit in rule 4.
 difficulty: hard
 est_seconds: 86
 calibration_anchor: none

@@ -63,9 +63,45 @@ def _choices(item: ParsedItem, pattern: str) -> Iterator[re.Match[str]]:
         yield match
 
 
+def _hourly_labels(item: ParsedItem) -> list[bool]:
+    """A model label describes a pattern. Case openings are a separate observation."""
+    _, rows = _question(
+        item,
+        r"The security team cannot read millions of network log entries by hand each hour\. "
+        r"How does the AI monitor help the team spot possible attacks in this hour’s traffic\?",
+        rf"{_ORG}· AI network monitor and case log for one hour",
+    )
+    if [r.fields["process"] for r in rows] != ["model", "cases"]:
+        raise ValueError("expected a model summary followed by case openings")
+    model = _read(
+        rf"records=({_POS}) normal=({_POS}) malicious=({_POS})",
+        rows[0].fields["message"],
+        "model counts",
+    )
+    records, normal, malicious = map(int, model.groups())
+    opened = int(_read(rf"opened=({_POS})", rows[1].fields["message"], "case count")[1])
+    if records < 2_000_000 or normal + malicious >= records or opened == malicious:
+        raise ValueError("expected millions of records, fewer labels and distinct case counts")
+
+    options = _choices(
+        item,
+        rf"It classifies (traffic patterns|individual log entries) and flags ({_POS}) "
+        r"of them for investigation\.",
+    )
+    flags = []
+    for option in options:
+        unit, count = option.groups()
+        if int(count) not in {malicious, opened}:
+            raise ValueError(f"option cites neither model flags nor openings: {option[0]!r}")
+        flags.append(unit == "traffic patterns" and int(count) == malicious)
+    return flags
+
+
 @hook("logs.case-queue")
 def case_queue(item: ParsedItem) -> list[bool]:
-    """Compare the change in malicious labels with the change in newly opened cases."""
+    """Distinguish model flags from case openings in one hour or across two batches."""
+    if item.stem_text.startswith("The security team"):
+        return _hourly_labels(item)
     _, rows = _question(
         item,
         r"The AI labels each pattern once\. Each suspected threat generates one alert\. "
@@ -101,16 +137,42 @@ def case_queue(item: ParsedItem) -> list[bool]:
     return flags
 
 
+def _diagnoses(item: ParsedItem, gains: dict[int, int], suspect: int) -> list[bool]:
+    """Both ports' gains are real. Only the unexplained surge suggests flooding."""
+    if len(set(gains.values())) != 2:
+        raise ValueError("expected distinct source gains for the two ports")
+    options = _choices(
+        item,
+        r"(Media access control \(MAC\) flooding|Address resolution protocol \(ARP\) poisoning) "
+        rf"with a gain of ({_PRINTED}) sources",
+    )
+    claims = [(m[1], int(m[2].replace(",", ""))) for m in options]
+    if len(set(claims)) != 4 or {gain for _, gain in claims} != set(gains.values()):
+        raise ValueError("expected both diagnoses for each observed source gain")
+    return [claim == ("Media access control (MAC) flooding", gains[suspect]) for claim in claims]
+
+
 @hook("logs.switch-surge")
 def switch_surge(item: ParsedItem) -> list[bool]:
     """Join consecutive source counts and new address approvals on each port."""
-    _, rows = _question(
-        item,
-        r"Sources are distinct media access control \(MAC\) addresses on Ethernet frames\. "
+    diagnose = item.stem_text.startswith("The switch counts")
+    question = (
+        r"The switch counts distinct source addresses on Ethernet frames each minute\. "
+        r"In the second minute some devices stopped sending and a test introduced "
+        r"approved addresses on both ports\. The table rows show how many new addresses "
+        r"the switch learned and how many came from the test\. "
+        r"Which attack does the unexplained activity suggest, and what was the net gain "
+        r"in active sources on that port\?"
+        if diagnose
+        else r"Sources are distinct media access control \(MAC\) addresses on Ethernet frames\. "
         r"In the second minute some devices stopped sending and a test introduced "
         r"approved addresses on both ports\. "
         r"The table rows show new addresses learned that minute and how many matched "
-        r"the approved list\. Which observation supports a suspected MAC flood beyond the test\?",
+        r"the approved list\. Which observation supports a suspected MAC flood beyond the test\?"
+    )
+    _, rows = _question(
+        item,
+        question,
         r"[A-Z][a-z]+(?: [a-z]+)* switch · one-minute counts by port",
     )
     if len(rows) != 6 or [r.fields["process"] for r in rows] != ["frames"] * 4 + ["table"] * 2:
@@ -130,7 +192,7 @@ def switch_surge(item: ParsedItem) -> list[bool]:
         counts[port, row.time] = sources
 
     unexplained = {}
-    ports = set()
+    gains = {}
     for row in rows[4:]:
         match = _read(
             rf"port=({_POS}) new=({_POS}) approved=({_POS})",
@@ -138,19 +200,25 @@ def switch_surge(item: ParsedItem) -> list[bool]:
             f"table counts in row {row.number}",
         )
         port, new, approved = map(int, match.groups())
-        if port in ports or (port, start) not in counts or (port, end) not in counts:
+        if port in gains or (port, start) not in counts or (port, end) not in counts:
             raise ValueError(f"expected two samples and one table summary for port {port}")
-        ports.add(port)
         growth = counts[port, end] - counts[port, start]
         # Old sources can go quiet. Gross additions can exceed the net gain.
         if not end <= row.time < end + timedelta(minutes=1) or not (
             approved <= new <= counts[port, end] and 0 < growth <= new
         ):
             raise ValueError(f"inconsistent second-minute table on port {port}")
+        gains[port] = growth
         if new > approved:
+            if diagnose and approved >= growth:
+                raise ValueError("the test alone could account for the net gain")
             unexplained[port] = (growth, new - approved)
     if len(unexplained) != 1:
         raise ValueError("expected one port with growth beyond the approved test")
+
+    if diagnose:
+        (suspect,) = unexplained
+        return _diagnoses(item, gains, suspect)
 
     options = _choices(
         item,
@@ -160,7 +228,7 @@ def switch_surge(item: ParsedItem) -> list[bool]:
     flags = []
     for option in options:
         port, growth, outside = (int(s.replace(",", "")) for s in option.groups())
-        if port not in ports:
+        if port not in gains:
             raise ValueError(f"unknown port in option {option[0]!r}")
         flags.append(unexplained.get(port) == (growth, outside))
     return flags
