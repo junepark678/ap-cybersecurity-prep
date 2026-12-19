@@ -20,7 +20,7 @@ stimulus:
         - n: 2
           text: "Oct 11 14:07:11 tone-desk media: Automatic launch from drive started process 418"
         - n: 3
-          text: "Oct 11 14:07:13 tone-desk monitor: Process 418 erased cue.txt"
+          text: "Oct 11 14:07:13 tone-desk monitor: Process 418 erased part.txt"
         - n: 4
           text: "Oct 11 14:07:20 tone-desk desktop: Musician opened drive folder"
 stem:

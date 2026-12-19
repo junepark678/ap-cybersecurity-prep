@@ -14,7 +14,7 @@ def test_change_signal_requires_target_baseline_and_mismatch():
     for row in item["stimulus"]["blocks"][0]["rows"]:
         fields = dict(pair.split("=") for pair in row["text"].split() if "=" in pair)
         checks[fields["check"]] = (
-            fields["file"] == "cue.txt",
+            fields["file"] == "mix.txt",
             fields["against"] == "own-baseline",
             fields["result"] == "different",
         )
