@@ -923,16 +923,16 @@ frq:
       sub: i
       verb: Determine
       skill: 3.D
-      lo: [1.2.B, 4.4.D]
+      lo: [4.4.D]
       source_refs: [S1, S2]
-      fingerprint: {task_shape: classify, concept: tailored-dictionary-guessing, evidence_kind: event-sequence, direction: forward}
+      fingerprint: {task_shape: classify, concept: online-password-testing, evidence_kind: event-sequence, direction: forward}
     - part: A
       sub: ii
       verb: Identify
       skill: 3.D
       lo: [1.2.B, 4.4.D]
       source_refs: [S1, S2]
-      fingerprint: {task_shape: justify, concept: target-specific-list-corroboration, evidence_kind: incident-finding, direction: inverse}
+      fingerprint: {task_shape: justify, concept: tailored-dictionary-guessing, evidence_kind: incident-finding, direction: inverse}
     - part: B
       sub: i
       verb: Explain

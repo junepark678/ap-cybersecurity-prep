@@ -62,7 +62,7 @@ sources:
           - - Confirmed use
             - >-
               Investigators matched the desk program's record of submissions to the
-              account and times recorded by release[864]. They confirmed that the
+              account and times in the sign-in log. They confirmed that the
               program submitted entries from the second list to the service for
               ipike, the account held by Inez Pike.
           - - Current sign-in policy
@@ -211,7 +211,7 @@ parts:
           about what the program did with the list entries.
     points: 1
     skill: 3.D
-    lo: [1.2.B, 4.4.D]
+    lo: [4.4.D]
     evidence_rows:
       - {source: S1, row: 6}
       - {source: S1, row: 7}
@@ -254,7 +254,7 @@ parts:
       name, exact count, account name and process number are optional here.
     fingerprint:
       task_shape: classify
-      concept: tailored-dictionary-guessing
+      concept: online-password-testing
       evidence_kind: event-sequence
       direction: forward
     verification: {kind: none, hook: none}
@@ -313,7 +313,7 @@ parts:
       No actual names or dates from the list are needed.
     fingerprint:
       task_shape: justify
-      concept: target-specific-list-corroboration
+      concept: tailored-dictionary-guessing
       evidence_kind: incident-finding
       direction: inverse
     verification: {kind: none, hook: none}
