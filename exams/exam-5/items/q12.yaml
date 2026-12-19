@@ -25,41 +25,43 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      Each junction uses its solid route unless that internet link fails. It then uses
-      its dashed route. The internal firewalls check local traffic and do not apply the
-      internet restrictions. During tests of one outage at a time, which outbound route
-      should an administrator record as bypassing the internet firewalls?
+      Each junction uses its solid route unless that link fails. It then uses its dashed
+      route. Which work order identifies traffic that bypasses both internet firewalls
+      during a single link outage and places a new one on a solid line in its path?
 options:
   A:
     - type: paragraph
-      text: "Packing station during a fiber outage"
+      text: "Packing station during a fiber outage. Install on the cable route just after the merge."
   B:
     - type: paragraph
-      text: "Parts counter during a fiber outage"
+      text: "Parts counter during a cable outage. Install on the fiber route just before the merge."
   C:
     - type: paragraph
-      text: "Packing station during a cable outage"
+      text: "Packing station during a fiber outage. Install on the cable route just before the merge."
   D:
     - type: paragraph
-      text: "Parts counter during a cable outage"
+      text: "Parts counter during a cable outage. Install on the fiber route just after the merge."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "When fiber fails, X joins the cable route before F2, which still checks the traffic."
-  B: "The cable link is working, so Y keeps the parts counter on the route through F2."
-  C: "The fiber link is working, so X keeps the packing station on the route through F1."
-  D: "When cable fails, Y joins the fiber route beyond F1. The counter bypasses both internet firewalls."
-misconception_tags: ["overlook-downstream-filter","switch-on-unrelated-outage","reverse-normal-links"]
+  A: "A new firewall there would see the packing traffic, but that traffic already crosses F2."
+  B: "The counter does bypass both checks, but its traffic joins the fiber route beyond the proposed firewall."
+  C: "Packing traffic already crosses F2 and joins the cable route beyond the proposed firewall."
+  D: "The counter joins the fiber route beyond F1. A firewall after that merge checks the bypass traffic."
+misconception_tags:
+  - overlook-downstream-filter
+  - filter-before-unchecked-merge
+  - filter-before-protected-merge
 explanation:
   - type: paragraph
     text: >-
-      Follow the parts counter to Y. A cable outage sends its traffic onto the fiber
-      route beyond F1. It has passed an internal firewall, but neither internet firewall
-      checks it. In a fiber outage, the counter stays on cable and the packing station
-      joins that route before F2, so F2 checks both. In a cable outage, the packing
-      station still goes through F1.
+      When cable fails, the parts counter takes the dashed route from Y. It leaves
+      before F2 and joins the fiber route beyond F1. A new firewall just before the
+      merge would miss that traffic too. Installing it just after the merge checks both
+      paths to fiber. When fiber fails, the packing station joins the cable route
+      before F2, so that exit already has protection.
 difficulty: hard
 est_seconds: 94
 calibration_anchor: none
