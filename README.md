@@ -24,7 +24,7 @@ fixtures to exercise timing, review, written responses and local saves.
 | Drill worksheets (24 topic + 100 generated) | 124 |
 | Multiple-choice exam items | 300 |
 | Free-response questions (FRQs) | 5 |
-| Exam forms with a print manifest | 3 |
+| Exam forms with a print manifest | 4 |
 | Forms in the release catalogue | 0 |
 
 <!-- readme-counts:end -->
