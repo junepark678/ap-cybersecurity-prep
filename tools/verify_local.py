@@ -1,0 +1,177 @@
+"""Run Core CI locally for a trusted commit. See docs/local-verification.md."""
+
+import argparse
+import hashlib
+import os
+import re
+import shlex
+import subprocess
+import tempfile
+from pathlib import Path
+from urllib.parse import quote
+
+REPO = "repos/junepark678/ap-cybersecurity-prep"
+JOBS = {
+    "content": ("make setup", "make -k check"),
+    "guard": ("uv sync --locked", "uv run apcy guard"),
+}
+
+
+def run(*args, **kwargs):
+    print("+", shlex.join(args), flush=True)
+    result = subprocess.run(args, **kwargs)
+    print(f"exit {result.returncode}", flush=True)
+    return result
+
+
+def output(*args):
+    result = run(*args, stdout=subprocess.PIPE, text=True)
+    result.check_returncode()
+    return result.stdout.strip()
+
+
+def read_object(git, oid, kind):
+    """Read one raw object from cat-file --batch and check its type and Git ID."""
+    git.stdin.write(f"{oid}\n".encode())
+    git.stdin.flush()
+    header = git.stdout.readline().split()
+    if len(header) != 3 or header[:2] != [oid.encode(), kind.encode()]:
+        raise ValueError(f"Expected {kind} {oid}, got {header!r}")
+    data = git.stdout.read(int(header[2]))
+    digest = hashlib.sha1(f"{kind} {len(data)}\0".encode())
+    digest.update(data)
+    if git.stdout.read(1) != b"\n" or digest.hexdigest() != oid:
+        raise ValueError(f"Invalid {kind} {oid}")
+    return data
+
+
+def write_tree(git, oid, directory):
+    """Use raw tree entries because ls-tree normalizes nonstandard file modes."""
+    tree = read_object(git, oid, "tree")
+    directory.mkdir()
+    directory.chmod(0o755)
+    names = set()
+    offset = 0
+    while offset < len(tree):
+        # Each entry is mode SP name NUL followed by a 20-byte SHA-1 object ID.
+        end = tree.index(b"\0", offset)
+        mode, name = tree[offset:end].split(b" ", 1)
+        offset = end + 21
+        child = tree[end + 1 : offset].hex()
+        if offset > len(tree) or name.lower() in (b"", b".", b"..", b".git") or b"/" in name:
+            raise ValueError(f"Invalid tree entry {name!r} in {oid}")
+        names.add(name)
+        path = directory / os.fsdecode(name)
+        if mode == b"40000":
+            write_tree(git, child, path)
+        elif mode in (b"100644", b"100755"):
+            data = read_object(git, child, "blob")
+            with path.open("xb") as target:
+                target.write(data)
+            path.chmod(int(mode, 8) & 0o777)
+            if path.lstat().st_mode != int(mode, 8) or path.read_bytes() != data:
+                raise ValueError(f"File differs from commit: {path}")
+        else:
+            raise ValueError(f"Unsupported Git mode {mode!r} for {path}")
+    if set(os.listdir(os.fsencode(directory))) != names:
+        raise ValueError(f"Directory entries differ from commit: {directory}")
+
+
+def materialize(sha, root):
+    if os.name != "posix":
+        raise ValueError("Local verification requires POSIX paths and permissions")
+    cmd = ("git", "--no-replace-objects", "cat-file", "--batch")
+    print("+", shlex.join(cmd), flush=True)
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as git:
+        commit = read_object(git, sha, "commit")
+        tree = commit.partition(b"\n")[0]
+        if not re.fullmatch(rb"tree [0-9a-f]{40}", tree):
+            raise ValueError(f"Invalid tree in commit {sha}")
+        write_tree(git, tree[5:].decode(), root)
+        git.stdin.close()
+        status = git.wait()
+        print(f"exit {status}", flush=True)
+        if status:
+            raise subprocess.CalledProcessError(status, cmd)
+
+
+def check(sha, commands):
+    with tempfile.TemporaryDirectory() as directory:
+        home = Path(directory)
+        root = home / "repo"
+        materialize(sha, root)
+
+        env = {"PATH": os.environ["PATH"], "HOME": directory, "TMPDIR": directory}
+        for command in commands:
+            if command == "make -k check":
+                env["PYTEST_ADDOPTS"] = "--junitxml=junit.xml"
+                print("export PYTEST_ADDOPTS=--junitxml=junit.xml", flush=True)
+            if run(*command.split(), cwd=root, env=env, stdin=subprocess.DEVNULL).returncode:
+                return False
+        return True
+
+
+def publish(sha, branch, jobs):
+    api = ("gh", "api", "--hostname", "github.com")
+    ref = f"{REPO}/git/ref/heads/{quote(branch, safe='/')}"
+    for job in jobs:
+        tip = output(*api, ref, "--jq", ".object.sha")
+        if tip != sha:
+            raise SystemExit(f"Remote branch {branch} is at {tip!r}, expected {sha}")
+        run(
+            *api,
+            "--method",
+            "POST",
+            f"{REPO}/statuses/{sha}",
+            "-f",
+            "state=success",
+            "-f",
+            f"context=verified-{job}",
+            "-f",
+            f"description=Local verification passed for {sha}",
+            "--silent",
+        ).check_returncode()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("commit", nargs="?", default="HEAD")
+    parser.add_argument("--job", choices=JOBS, help="verify only this job (default: both)")
+    parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--branch", help="current GitHub branch name, required for publication")
+    args = parser.parse_args()
+    if args.publish:
+        if not args.branch:
+            parser.error("--publish requires --branch")
+        run("git", "check-ref-format", f"refs/heads/{args.branch}").check_returncode()
+
+    sha = output(
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "--verify",
+        "--end-of-options",
+        args.commit + "^{commit}",
+    )
+    if not re.fullmatch("[0-9a-f]{40}", sha):
+        parser.error("expected a full commit SHA")
+    print(f"Verifying {sha}", flush=True)
+    passed = True
+    jobs = (args.job,) if args.job else tuple(JOBS)
+    for job in jobs:
+        ok = check(sha, JOBS[job])
+        print(f"{sha} verified-{job}: {'success' if ok else 'failure'}", flush=True)
+        passed &= ok
+    if not passed:
+        raise SystemExit("Verification failed, no statuses published")
+    if args.publish:
+        publish(sha, args.branch, jobs)
+    else:
+        print("Dry run, no statuses published")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        raise SystemExit(str(error)) from error
