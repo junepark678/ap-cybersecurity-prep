@@ -28,7 +28,7 @@ options:
     text: Complete the sign-in to the rehearsal calendar as the teacher
   D:
   - type: paragraph
-    text: Complete both sign-ins as the teacher with the shared code
+    text: Complete sign-ins to the rehearsal calendar and the music library as the teacher
 key: C
 option_order: free
 judgment: false

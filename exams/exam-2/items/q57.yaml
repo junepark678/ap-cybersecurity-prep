@@ -68,4 +68,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. Revised under #266 (#44): B and D now both refer to the utility, so the repeated noun and the built-in versus new contrast no longer single out the key. With the RAM and disk lines covered, B and D cannot be separated; the absent malicious file defeats the trojan delivered in an update and the virus, and the instructions in RAM support fileless execution (4.1.B.3).'
+review_note: 'Demand: recognition. Revised under #266 (#44): B and D now both refer to the utility, so the repeated noun and the built-in versus new contrast no longer single out the key. With the RAM and disk lines covered, B and D cannot be separated. RAM activity through the installed utility and the lack of a malicious disk file support fileless execution (4.1.B.3). The report identifies no infected repair file, update or copying.'

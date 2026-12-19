@@ -314,9 +314,12 @@ def disclosed_code(item: ParsedItem) -> list[bool]:
         r"Complete the sign-in to the ([a-z]+ [a-z]+) as the teacher"
         r"|Reset the teacher's password for the ([a-z]+ [a-z]+)"
         r"|Complete both sign-ins as the teacher with the shared code"
+        r"|Complete sign-ins to the ([a-z]+ [a-z]+) and the ([a-z]+ [a-z]+) as the teacher"
     )
     answers = []
     for claim in _choices(item, pattern, "a sign-in or password reset"):
+        if claim[3] and {claim[3], claim[4]} != set(services.values()):
+            raise ValueError("the combined claim must name both services")
         service = claim[1] or claim[2]
         if service and service not in services.values():
             raise ValueError(f"unknown service in {claim[0]!r}")

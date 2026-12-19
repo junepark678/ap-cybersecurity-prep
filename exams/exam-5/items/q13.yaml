@@ -90,6 +90,6 @@ verification:
 bank: exam
 review_note: 'Demand: judgment. EK basis 4.3.C.1 (a fix is distributed as an update). Assesses what the
   update run actually changed (2.C). Host is not the FRQ device. Revised under #267 (#44): the rationale
-  no longer claims that lace-kiosk is running the service. Row 4 read against row 5 shows the service is
-  installed there and unpatched; exposure is judged on the installed flaw, not on runtime state. Stem,
+  no longer claims that lace-kiosk is running the service. The kiosk update failed and no exemption was
+  recorded. Treat the kiosk as exposed pending confirmation. Stem,
   options and key are unchanged.'
