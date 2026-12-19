@@ -1,0 +1,165 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Material to build and check
+        type: choice
+        options: [fixture, final]
+        default: fixture
+        required: true
+      desktop_run_id:
+        description: Successful Desktop run ID for this default-branch commit (final only)
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      MODE: ${{ inputs.mode }}
+      UV_LOCKED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: app/.node-version
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182
+        with:
+          version: '0.11.29'
+      - name: Install the locked compiler and archive inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qpdf poppler-utils libarchive-tools
+          uv sync --locked
+          uv run apcy guard
+      - name: Require tracker candidates and fetch verified Desktop artifacts
+        id: desktop
+        if: inputs.mode == 'final'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESKTOP_RUN_ID: ${{ inputs.desktop_run_id }}
+          DESKTOP: ${{ runner.temp }}/installers
+          APCY_SWEEP_CANDIDATES: ${{ vars.APCY_SWEEP_CANDIDATES }}
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          run_id = os.environ["DESKTOP_RUN_ID"]
+          repository = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["repository"]
+          branch = repository["default_branch"]
+          if repository["fork"] or os.environ["GITHUB_REF"] != f"refs/heads/{branch}":
+              raise SystemExit("Final checks require the upstream default branch")
+          if not re.fullmatch("[1-9][0-9]*", run_id):
+              raise SystemExit("Final checks require a numeric Desktop run ID")
+
+          # The release commands independently check the hashes against the compiled exams.
+          def tracker(pairs):
+              candidates = dict(pairs)
+              if (len(pairs) != 5 or set(candidates) != {f"exam-{n}" for n in range(1, 6)}
+                      or not all(isinstance(h, str) and re.fullmatch("[0-9a-f]{64}", h)
+                                 for h in candidates.values())
+                      or len(set(candidates.values())) != 5):
+                  raise SystemExit("Expected five distinct tracker hashes for exam-1 through exam-5")
+              return candidates
+
+          try:
+              candidates = json.loads(os.environ["APCY_SWEEP_CANDIDATES"], object_pairs_hook=tracker)
+          except json.JSONDecodeError:
+              raise SystemExit("APCY_SWEEP_CANDIDATES must contain tracker JSON") from None
+          if not isinstance(candidates, dict):
+              raise SystemExit("APCY_SWEEP_CANDIDATES must map exam IDs to hashes")
+
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/{path}"]))
+
+          workflow = api("workflows/desktop.yml")
+
+          def successful_attempt():
+              run = api(f"runs/{run_id}")
+              if (run["id"] != int(run_id) or run["workflow_id"] != workflow["id"]
+                      or run["path"] != ".github/workflows/desktop.yml"
+                      or run["repository"]["id"] != repository["id"]
+                      or (run["head_repository"] or {}).get("id") != repository["id"]
+                      or run["event"] not in ("push", "workflow_dispatch")
+                      or run["head_branch"] != branch or run["head_sha"] != sha
+                      or run["status"] != "completed" or run["conclusion"] != "success"):
+                  raise SystemExit("Expected a successful same-commit Desktop run on the default branch")
+              return run["run_attempt"]
+
+          attempt = successful_attempt()
+          root = Path(os.environ["DESKTOP"])
+          root.mkdir()
+          for platform in ("Linux-x86_64", "macOS-universal", "Windows-x86_64"):
+              name = f"desktop-{sha}-{platform}"
+              subprocess.run(["gh", "run", "download", run_id, "--repo", repo,
+                              "--name", name, "--dir", root / name], check=True)
+          if successful_attempt() != attempt:
+              raise SystemExit("Desktop run changed during download")
+          print(f"Downloaded Desktop run {run_id}, attempt {attempt}, commit {sha}")
+      - name: Qualify the study collection and exam PDFs
+        id: render
+        env:
+          PROOFS: ${{ runner.temp }}/proofs
+        run: |
+          bash .github/release-render.sh 2>&1 | tee "$RUNNER_TEMP/render-check.log"
+      - name: Build and check the release
+        id: check
+        env:
+          PROOFS: ${{ runner.temp }}/proofs
+          DESKTOP: ${{ runner.temp }}/installers
+          APCY_SWEEP_CANDIDATES: ${{ inputs.mode == 'final' && vars.APCY_SWEEP_CANDIDATES || '' }}
+        run: |
+          log="$RUNNER_TEMP/release-check.log"
+          build=()
+          check=()
+          if [[ "$MODE" == final ]]; then
+            build=(--final --desktop "$DESKTOP")
+            check=(--final)
+          fi
+          uv run apcy release build --proofs "$PROOFS" "${build[@]}" 2>&1 | tee "$log"
+          uv run apcy release check build/release.zip --proofs "$PROOFS" "${check[@]}" 2>&1 | tee -a "$log"
+          changes=$(git status --porcelain)
+          if [[ -n "$changes" ]]; then
+            printf 'Unexpected checkout changes\n%s\n' "$changes" | tee -a "$log"
+            exit 1
+          fi
+      - name: Record the result even if an earlier step failed
+        if: always()
+        run: |
+          echo "$GITHUB_SHA desktop=${{ steps.desktop.outcome }} render=${{ steps.render.outcome }} check=${{ steps.check.outcome }}" >> "$RUNNER_TEMP/release-check.log"
+      - name: Upload check log and print evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-evidence-${{ inputs.mode }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/release-check.log
+            ${{ runner.temp }}/render-check.log
+            ${{ runner.temp }}/proofs/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload only a checked archive
+        if: success() && steps.check.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-${{ inputs.mode }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/release.zip
+          if-no-files-found: error
+          retention-days: 14
