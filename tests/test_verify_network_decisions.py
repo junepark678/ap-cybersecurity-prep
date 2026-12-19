@@ -135,11 +135,15 @@ def test_reject_broken_overlap_or_order(row, column, value):
     assert "could not evaluate" in check(item, "C")
 
 
-def test_fallback_and_outbound_prediction_do_not_supply_each_others_decisions():
+def test_live_q1_table_holds_only_permits_and_no_order_cue():
     fallback = parse_item(record(1), {})
     assert all(rule.action == "allow" for rule in rules_of(fallback))
     assert "top down" not in fallback.stem_text and "first match" not in fallback.stem_text
 
+
+def test_fixture_added_denial_supplies_no_fallback_for_q1():
+    """Fixture checks on the retired Q54 (record 0). They keep the added-denial form tested and
+    do not describe the live Q54."""
     prediction = parse_item(record(0), {})
     rules = rules_of(prediction)
     # No universal fallback or pair of initial permits to transfer back to Q1.
@@ -155,6 +159,33 @@ def test_fallback_and_outbound_prediction_do_not_supply_each_others_decisions():
         matches.append(actions)
     assert [i for i, actions in enumerate(matches) if actions[0] == "allow"] == [2]
     assert [i for i, actions in enumerate(matches) if actions[-1] == "allow"] == [0, 3]
+
+
+def fallbacks(item):
+    """Rules that match every packet on some dimension: any direction, protocol, port or source."""
+    return [
+        rule.number
+        for rule in rules_of(parse_item(item, {}))
+        if rule.direction == fw.ANY_DIRECTION
+        or rule.protocol == "ALL"
+        or rule.port.wildcard
+        or rule.source.kind == "all"
+    ]
+
+
+def test_live_q54_has_no_universal_final_fallback():
+    item = record(54)
+    rules = rules_of(parse_item(item, {}))
+    assert fallbacks(item) == []
+    # No rule, the last included, matches all four choices, so Q1's catch-all is not reused.
+    packets = [fw.parse_packet(choice.text, whole=True) for choice in parse_item(item, {}).options]
+    assert all(not all(rule.matches(p) for p in packets) for rule in rules)
+    # A trailing deny-all would leave every verdict, and so the key, unchanged. Only the
+    # checks above would catch it.
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    rows.append(["6", "Deny", "Outbound", "ALL", "ALL", "ALL"])
+    assert check(item, "C") is None
+    assert fallbacks(item) == [6]
 
 
 def test_inserted_denial_fails_only_through_its_protocol():
