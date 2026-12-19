@@ -1,0 +1,22 @@
+# Build image for the Alpine AppImage (#132). Built under rootless Podman by
+# tools/desktop-linux.sh; the apk cache directory is bind-mounted at
+# /var/cache/apk so a later build can run with --network=none.
+ARG ALPINE=docker.io/library/alpine@sha256:4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1
+FROM ${ALPINE}
+# LOCKED=1: install exactly apk.lock from the cache, no network.
+# LOCKED=0: resolve apk-world.txt against the mirrors and fill the cache.
+ARG LOCKED=0
+COPY apk-world.txt apk.lock* /etc/apcy/
+RUN set -eu; \
+    ln -s /var/cache/apk /etc/apk/cache; \
+    if [ "$LOCKED" = 1 ]; then \
+      apk add --no-network --no-progress $(cut -d' ' -f1 /etc/apcy/apk.lock); \
+    else \
+      apk update; \
+      apk add --no-progress $(grep -v '^#' /etc/apcy/apk-world.txt); \
+      apk list -I | sed -n 's/.*{\(.*\)}.*/\1/p' | sort -u > /tmp/origins; \
+      docs=$(for o in $(cat /tmp/origins); do apk search -e "$o-doc" | sed 's/-[0-9][^-]*-r[0-9]*$//'; done | sort -u); \
+      apk add --no-progress $docs; \
+    fi; \
+    apk list -I | sort > /etc/apcy/apk-installed.txt; \
+    rm /etc/apk/cache

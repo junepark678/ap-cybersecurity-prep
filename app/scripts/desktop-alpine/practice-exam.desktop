@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Practice Exam
+Comment=Offline practice exams
+Exec=practice-exam
+Icon=practice-exam
+Categories=Education;
+Terminal=false
+StartupWMClass=practice-exam
