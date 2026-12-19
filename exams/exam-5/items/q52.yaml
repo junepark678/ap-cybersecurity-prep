@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-5-q52
+exam: exam-5
+number: 52
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.C
+ek: [5.1.C.2]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Bricklace Workshops rates disclosure of either regulated enrollment file as high impact. Visitors requested the archive 120 times this month and saw just its generic title before access was denied. The current file displayed student details on 15 of 16 requests. Conditions remain unchanged. Which note best justifies a high risk rating based on likely disclosure?"
+options:
+  A:
+    - type: paragraph
+      text: "Rate the archive high because it draws more requests than the current file."
+  B:
+    - type: paragraph
+      text: "Rate the current file high because routine visits reveal its contents."
+  C:
+    - type: paragraph
+      text: "Rate both high because even the archive reveals its title to visitors."
+  D:
+    - type: paragraph
+      text: "Rate both high because each file contains equally sensitive student records."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "The archive attracts more requests, but visitors saw just its title. The less popular file repeatedly revealed actual records."
+option_evidence:
+  A: "The more popular archive blocked access to the actual enrollment data."
+  B: "Fifteen of sixteen requests exposed current student details, making another disclosure likely."
+  C: "Revealing a title does not show that visitors can see the protected records."
+  D: "Equal consequences do not establish equal likelihood of access."
+misconception_tags:
+  - selection-equals-disclosure
+  - title-equals-record
+  - impact-determines-risk
+explanation:
+  - type: paragraph
+    text: "The impact is high for either file. What separates them is the chance that a visitor sees the records. Fifteen of sixteen requests displayed current records. The archive drew more requests, yet all 120 stopped at a generic title. Request volume and title visibility alone do not establish likely access to those records. Sensitivity alone cannot justify rating both high."
+difficulty: hard
+est_seconds: 98
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: regulated-file-loss
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: regulated-registration-copies
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

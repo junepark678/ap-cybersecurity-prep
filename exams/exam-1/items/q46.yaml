@@ -1,0 +1,60 @@
+schema_version: 1
+id: exam-1-q46
+exam: exam-1
+number: 46
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.B
+ek: [5.1.B.7, 5.1.B.8]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "A ticketing program copies a long station name into a fixed-size input buffer without checking that it fits. Which sequence explains how a buffer overflow could interrupt ticket sales?"
+options:
+  A:
+    - type: paragraph
+      text: "Excess characters overwrite nearby memory and the program crashes."
+  B:
+    - type: paragraph
+      text: "Excess characters fill the disk and the program loses its files."
+  C:
+    - type: paragraph
+      text: "The buffer grows to fit the name and uses up available memory."
+  D:
+    - type: paragraph
+      text: "The buffer rejects the name and shuts down the ticket service."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "An unchecked copy beyond the buffer can corrupt memory the running program needs."
+  B: "The program copies the name into memory, with no disk write described."
+  C: "The fixed buffer has no automatic growth mechanism."
+  D: "The copy proceeds without a check that would reject the oversized name."
+misconception_tags:
+  - memory-as-disk
+  - fixed-buffer-grows
+  - assume-bounds-rejection
+explanation:
+  - type: paragraph
+    text: "A fixed buffer has room for a limited amount of input. Writing past its end may damage nearby memory and crash the program. The buffer cannot grow to fit the name, and the copy into memory gives no reason to expect a full disk. Rejecting the name before copying it would avoid this overflow."
+difficulty: medium
+est_seconds: 58
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: excess-input-damage
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: ticket-label-crash
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
