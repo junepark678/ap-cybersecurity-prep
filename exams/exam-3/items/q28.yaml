@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-3-q28
+exam: exam-3
+number: 28
+set_id: exam-3-s02
+unit: '1'
+topic: '1.2'
+lo: 1.2.C
+ek:
+- 1.2.C.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: At 12:04 the outsider submitted the password and shared code on the tablet. Which
+    assessment of the outsider's access best fits the policy trial?
+options:
+  A:
+  - type: paragraph
+    text: The tablet login failed and the outsider's earlier session was closed.
+  B:
+  - type: paragraph
+    text: The tablet login failed and the outsider's earlier session remained usable.
+  C:
+  - type: paragraph
+    text: The tablet login succeeded and the outsider's earlier session remained usable.
+  D:
+  - type: paragraph
+    text: The tablet login succeeded and the outsider's earlier session was closed.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: The accepted edit shows continuing access, but the two-minute code had expired by 12:04.
+option_evidence:
+  A: The service closed the teacher's session 16. The outsider's session 19 still worked.
+  B: The tablet lacked valid phone approval at 12:04, while the edit from session 19 succeeded.
+  C: Access through session 19 did not supply the fresh proof required for the tablet login.
+  D: The code had expired and the service closed session 16, which belonged to the teacher.
+misconception_tags:
+- wrong-session-closed
+- earlier-access-as-fresh-proof
+- expired-code-and-session-mixup
+explanation:
+- type: paragraph
+  text: The tablet login needed phone approval as well as the password. The two minutes
+    starting at 12:01 had passed by 12:04, so the shared code could no longer satisfy that
+    requirement. Track the session numbers separately. The service closed the teacher's
+    session 16. It accepted an edit from session 19, showing that the outsider still had
+    access through the earlier login.
+difficulty: hard
+est_seconds: 90
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: code-sharing-residual-risk
+  evidence_kind: policy-clause
+  direction: consequence
+scenario: highreed-approval
+artifacts:
+- excerpt
+verification:
+  kind: computed
+  hook: policy.login-trial
+bank: exam

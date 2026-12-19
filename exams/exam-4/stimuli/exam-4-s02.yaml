@@ -1,0 +1,28 @@
+schema_version: 1
+id: exam-4-s02
+exam: exam-4
+title: Fernpocket Refuge public information advisory
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Intake hours
+  body:
+  - type: paragraph
+    text: An AI summary disputes the posted hours. A signed schedule from the refuge and a separate
+      field observer's handwritten attendance record both cover the dates in question. Two chat
+      services repeat the summary, and a news feed republishes it.
+- type: excerpt
+  title: Source investigation
+  body:
+  - type: paragraph
+    text: On May 2 someone planted false hours on several pages. A May 3 snapshot included
+      those pages. Staff corrected them on May 4. A model update on May 6 used the snapshot
+      for training. Asked the same question offline before and after the update, the model
+      gave the false hours after the update and the correct hours before it.
+- type: excerpt
+  title: Incident findings
+  body:
+  - type: paragraph
+    text: A group took control of the refuge website. It published a banner, reached readers
+      in several countries and claimed the action was a protest against keeping wild birds in
+      captivity. The site was restored by evening.

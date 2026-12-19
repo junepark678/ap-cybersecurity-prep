@@ -1,0 +1,26 @@
+id: synthetic-guard-q01
+number: 1
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/example.svg
+      caption: >-
+        Courier sorting hub. Arrows show the way in. The vestibule lies between the
+        locked doors. Each window looks into the section beside it.
+      alt: >-
+        The freight window faces the loading lane. The footpath and loading lane join before
+        the lobby. From there both routes pass the west window, the locked outer door,
+        the north window, the locked inner door and the east window in order.
+stem:
+  - type: paragraph
+    text: >-
+      Birch Works needs a stationary guard to spot anyone who followed an employee
+      into the access control vestibule. Both doors are opaque. From which post can the
+      guard see inside the vestibule while both doors are closed?
+options:
+  A: [{type: paragraph, text: At the east window}]
+  B: [{type: paragraph, text: At the north window}]
+  C: [{type: paragraph, text: At the freight window}]
+  D: [{type: paragraph, text: At the west window}]
+key: B
+verification: {kind: computed, hook: figures.vestibule-post}

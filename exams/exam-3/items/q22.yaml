@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q22
+exam: exam-3
+number: 22
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.B
+ek: [4.3.B.1, 4.3.B.2]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      At Thorncap Costume Hire, a scheduled scan finds a confirmed malware signature in a file.
+      Which pair of antivirus actions should staff select to contain the file immediately and
+      then clear it from the device?
+options:
+  A:
+    - type: paragraph
+      text: "Quarantine the file, then remove it."
+  B:
+    - type: paragraph
+      text: "Quarantine the file, then restore it."
+  C:
+    - type: paragraph
+      text: "Rescan the file, then report the match."
+  D:
+    - type: paragraph
+      text: "Report the match, then update signatures."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Quarantine contains the file and removal completes the response."
+  B: "Restoring a confirmed threat reverses the containment."
+  C: "Rescanning and reporting leave the file available."
+  D: "A report and a signature update leave the detected copy in place."
+misconception_tags:
+  - restore-confirmed-malware
+  - reconfirm-instead-of-contain
+  - update-as-cleanup
+explanation:
+  - type: paragraph
+    text: >-
+      Quarantine and removal address the file that matched. Restoring it would undo the
+      containment. Rescanning or reporting can document the finding, and updating signatures
+      helps future scans. Those steps alone leave the present threat on the device.
+difficulty: easy
+est_seconds: 40
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: known-malware-containment
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: costume-desk-containment
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

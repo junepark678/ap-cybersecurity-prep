@@ -1,0 +1,74 @@
+schema_version: 1
+id: exam-2-q44
+exam: exam-2
+number: 44
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.B
+ek: [4.2.B.3]
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Oatspire Radio password audit for mivo"
+      rows:
+        - n: 1
+          text: "May 14 11:00:01 oat-cast audit: Program guide | original password | edit listings"
+        - n: 2
+          text: "May 14 11:00:02 oat-cast audit: Schedule | same as guide | move broadcasts"
+        - n: 3
+          text: "May 14 11:00:03 oat-cast audit: Archive | unrelated password | erase recordings"
+        - n: 4
+          text: "May 14 11:00:04 oat-cast audit: Notices | same as guide | publish notices"
+stem:
+  - type: paragraph
+    text: "The program guide password was disclosed. Each service accepts the account name and its password. Which prediction best describes the additional harm that this disclosure makes likely?"
+options:
+  A:
+    - type: paragraph
+      text: "Recordings and notices could change because both involve stored content."
+  B:
+    - type: paragraph
+      text: "Broadcasts could move, but publishing notices would need a separate secret."
+  C:
+    - type: paragraph
+      text: "Recordings could be erased because the most damaging permission is exposed."
+  D:
+    - type: paragraph
+      text: "Broadcasts could move and notices could change through the reused password."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: "It recognizes the schedule exposure but presumes a separate password for notices despite row 4."
+option_evidence:
+  A: "The archive uses an unrelated password."
+  B: "Row 4 reports the same exposure as row 2."
+  C: "The right to erase recordings matters only if the archive can be entered."
+  D: "Rows 2 and 4 tie both services to the guide password and specify the changes allowed."
+misconception_tags:
+  - assumes-shared-content
+  - assumes-separate-secret
+  - impact-over-likelihood
+explanation:
+  - type: paragraph
+    text: "The schedule and notices share the disclosed password. Their permissions allow broadcasts to be moved and notices to be published. Neither action requires a separate secret. Similar content alone does not establish reuse. Even though deletion could be serious, the archive uses a different password, so this disclosure gives no direct route to the recordings."
+difficulty: medium
+est_seconds: 73
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: reuse-across-accounts
+  evidence_kind: log-line
+  direction: consequence
+scenario: radio-password-audit
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q16
+exam: exam-3
+number: 16
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.B
+ek: [5.2.B.2]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      The team at Glassmoth Editions fixed a high-risk flaw on its manuscript submission
+      site ten days after finding it. Which provision of the web application security
+      policy would tell the team whether the repair was on time?
+options:
+  A:
+    - type: paragraph
+      text: "The interval between routine assessments of the site"
+  B:
+    - type: paragraph
+      text: "The time allowed to correct flaws of each severity"
+  C:
+    - type: paragraph
+      text: "The deadline for reporting a flaw to the site owner"
+  D:
+    - type: paragraph
+      text: "The time allowed to retest the site after a repair"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The assessment interval sets the time between checks for flaws."
+  B: "The team can compare the ten days from discovery to repair with the limit for high-risk flaws."
+  C: "The reporting deadline concerns when the owner learns about a flaw."
+  D: "The retest period begins after the team completes the repair."
+misconception_tags:
+  - assessment-interval-as-repair-limit
+  - reporting-deadline-as-repair-limit
+  - retest-window-as-repair-limit
+explanation:
+  - type: paragraph
+    text: >-
+      The ten days run from discovery to repair. Compare that interval with the time the
+      policy allows for fixing a high-risk flaw. The other deadlines govern when to look for
+      flaws, notify the site owner or check a completed repair.
+difficulty: easy
+est_seconds: 44
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: web-protection-scope
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: editorial-web-policy
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

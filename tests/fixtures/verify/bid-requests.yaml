@@ -1,0 +1,24 @@
+id: synthetic-access-q01
+number: 1
+verification: {kind: computed, hook: logs.bid-requests}
+stimulus:
+  blocks:
+    - type: log
+      caption: Project requests from lin
+      rows:
+        - {n: 1, text: "Mar 03 09:10:03 hall-4 access: user=lin project=19 read=bid result=denied"}
+        - {n: 2, text: "Mar 03 09:10:14 hall-4 access: user=lin project=24 read=summary result=sent"}
+        - {n: 3, text: "Mar 03 09:10:35 hall-4 access: user=lin project=24 read=bid result=denied"}
+        - {n: 4, text: "Mar 03 09:11:02 hall-4 access: user=lin project=31 read=bid result=sent"}
+stem:
+  - type: paragraph
+    text: >-
+      The account lin may read any public summary but has approval to read confidential
+      bids for project 31 alone. A monitor flagged two attempts to obtain bids without
+      approval. Which rows support the alert, and how many of those bids did the system send?
+options:
+  A: [{type: paragraph, text: Rows 1 and 4 show one bid sent.}]
+  B: [{type: paragraph, text: Rows 1 and 3 show one bid sent.}]
+  C: [{type: paragraph, text: Rows 1 and 3 show two bids sent.}]
+  D: [{type: paragraph, text: Rows 3 and 1 show no bids sent.}]
+key: D

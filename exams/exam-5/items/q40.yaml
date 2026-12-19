@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-5-q40
+exam: exam-5
+number: 40
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.A
+ek: [4.4.A.6]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Project requests from oglen"
+      rows:
+        - n: 1
+          text: "Jul 22 10:15:06 slate-ws access: user=oglen project=26 read=bid result=sent"
+        - n: 2
+          text: "Jul 22 10:16:19 slate-ws access: user=oglen project=62 read=bid result=denied"
+        - n: 3
+          text: "Jul 22 10:17:08 slate-ws access: user=oglen project=62 read=summary result=sent"
+        - n: 4
+          text: "Jul 22 10:18:41 slate-ws access: user=oglen project=83 read=bid result=sent"
+stem:
+  - type: paragraph
+    text: >-
+      The account oglen may read any public summary but has approval to read confidential
+      bids for project 26 alone. A monitor flagged two attempts to obtain bids without
+      approval. Which rows support the alert, and how many of those bids did the system send?
+options:
+  A:
+    - type: paragraph
+      text: "Rows 2 and 4 show one bid sent."
+  B:
+    - type: paragraph
+      text: "Rows 1 and 4 show two bids sent."
+  C:
+    - type: paragraph
+      text: "Rows 2 and 3 show one bid sent."
+  D:
+    - type: paragraph
+      text: "Rows 2 and 4 show no bids sent."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The bid requests for projects 62 and 83 lack approval. The system denied the former and sent the latter."
+  B: "Both bids were sent, but the account had approval for project 26 in row 1."
+  C: "Row 3 shows a permitted public summary, while the bid request in row 2 was denied."
+  D: "Row 4 records delivery of the bid despite the lack of approval."
+misconception_tags:
+  - counts-successes-without-checking-approval
+  - public-summary-as-confidential-bid
+  - assumes-unapproved-requests-are-blocked
+explanation:
+  - type: paragraph
+    text: >-
+      A denied request can still reveal an attempt to obtain sensitive data. Row 2
+      records such an attempt for project 62. Row 4 shows the system sent the bid for
+      project 83 despite the lack of approval. That makes two attempts and one bid sent.
+      The project 26 bid in row 1 and the public summary in row 3 were both permitted.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: expected-behavior-indicator
+  evidence_kind: log-line
+  direction: inverse
+scenario: design-studio-baseline
+artifacts: [log]
+verification:
+  kind: computed
+  hook: logs.bid-requests
+bank: exam

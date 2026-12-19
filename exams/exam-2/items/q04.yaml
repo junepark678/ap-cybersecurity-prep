@@ -1,0 +1,92 @@
+schema_version: 1
+id: exam-2-q04
+exam: exam-2
+number: 4
+set_id: null
+unit: '5'
+topic: '5.3'
+lo: 5.3.B
+ek:
+- 5.3.B.2
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: File encryption settings at Russetwheel Repair
+    columns:
+    - Device
+    - Files protected
+    - Algorithm
+    - Key length (bits)
+    rows:
+    - - pedal-04
+      - Repair orders
+      - AES
+      - '128'
+    - - repair-tab
+      - Customer contacts
+      - AES
+      - '192'
+    - - rainpost
+      - Parts invoices
+      - AES
+      - '256'
+stem:
+- type: paragraph
+  text: Arturo Beck of Russetwheel Repair says the three devices encrypt data in blocks of different sizes
+    because their keys differ. Which statement correctly compares the block sizes the three devices use?
+options:
+  A:
+  - type: paragraph
+    text: 128 bits on each of the three devices
+  B:
+  - type: paragraph
+    text: 128, 192 and 256 bits, matching each key length
+  C:
+  - type: paragraph
+    text: 256 bits on each of the three devices
+  D:
+  - type: paragraph
+    text: 64, 96 and 128 bits, half of each key length
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The table shows AES on each device, and AES uses 128-bit blocks whatever its key length.
+  B: This ties block size to the key lengths in the table, but AES block size stays at 128 bits for every
+    key length.
+  C: 256 bits is the longest key length in the table, not the AES block size.
+  D: This halves the key lengths in the table; AES block size does not depend on the key length.
+misconception_tags:
+- block-size-tied-to-key
+- largest-key-as-block-size
+- block-size-derived-from-key
+explanation:
+- type: paragraph
+  text: AES always encrypts data in 128-bit (16-byte) blocks, regardless of the key size. The table shows
+    AES on all three devices, so each uses 128-bit blocks. The key lengths differ, and a longer key changes
+    the strength of the protection and can add time, but it does not change the block size.
+- type: paragraph
+  text: Options B and D derive the block size from the key length, and option C uses the largest key length
+    as if it were a block size.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: invariant-block-size
+  evidence_kind: crypto-parameter
+  direction: forward
+scenario: russetwheel-aes-settings-comparison
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. The table omits block size on purpose; the comparison rests on the
+  fixed AES block.'

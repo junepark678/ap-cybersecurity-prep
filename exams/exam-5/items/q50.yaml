@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q50
+exam: exam-5
+number: 50
+set_id: exam-5-s05
+unit: '4'
+topic: '4.3'
+lo: 4.3.D
+ek:
+- 4.3.D.4
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: This host denies inbound traffic unless an Allow rule matches.
+    The packing station needs temperature readings. The service desk needs temperature
+    adjustment and diagnostics. Which port and protocol settings for the two Allow rules
+    best limit each source to its required services among those listed?
+options:
+  A:
+  - type: paragraph
+    text: Use both protocols on port 8121 for rule 1 and TCP on port 8120 for rule 2.
+  B:
+  - type: paragraph
+    text: Use both protocols on port 8121 for rule 1 and TCP on any port for rule 2.
+  C:
+  - type: paragraph
+    text: Use UDP on port 8121 for rule 1 and TCP on port 8120 for rule 2.
+  D:
+  - type: paragraph
+    text: Use TCP on port 8120 for rule 1 and both protocols on port 8121 for rule 2.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: These settings block unwanted access but cut off the service desk’s diagnostics.
+option_evidence:
+  A: Rule 1 preserves both services on 8121 for the desk. Rule 2 limits the station to readings.
+  B: TCP on any port also gives the station diagnostics on 8121 and maintenance on 8122.
+  C: The desk loses diagnostics because UDP excludes the TCP service on 8121.
+  D: This gives the desk the station’s access and the station the desk’s access.
+misconception_tags:
+- station-keeps-diagnostics
+- desk-loses-diagnostics
+- reversed-source-rules
+explanation:
+- type: paragraph
+  text: Match the sources to their rules. The service desk at 10.55.7.22 needs both UDP
+    for adjustment and TCP for diagnostics on port 8121. Restricting rule 1 to UDP would
+    lose diagnostics. The packing station at 10.55.7.21 needs TCP on port 8120 under rule 2.
+    Allowing TCP on any port would also admit diagnostics and maintenance. Swapping the settings
+    gives each source the other’s services. Rule 3 denies the remaining traffic.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: service-specific-source-filter
+  evidence_kind: table-row
+  direction: remedy
+scenario: bakery-equipment
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.restrict-sources
+bank: exam

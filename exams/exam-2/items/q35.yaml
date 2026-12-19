@@ -1,0 +1,75 @@
+schema_version: 1
+id: exam-2-q35
+exam: exam-2
+number: 35
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.C
+ek: [5.4.C.3]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        RSA job report     completed
+        generate pair      -out ./pond.key
+        export     -pubout -in ./pond.key -out ./rotation.txt
+        encrypt    -pubin  -inkey ./rotation.txt
+                           -in ./spawn.txt -out ./kettle.bin
+stem:
+  - type: paragraph
+    text: >-
+      A technician at Spiralfin Hatchery is labeling the files from a completed job.
+      The filenames describe an older project. Which file should the technician record
+      as the exported public key used in the last step?
+options:
+  A:
+    - type: paragraph
+      text: "./spawn.txt"
+  B:
+    - type: paragraph
+      text: "./rotation.txt"
+  C:
+    - type: paragraph
+      text: "./kettle.bin"
+  D:
+    - type: paragraph
+      text: "./pond.key"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The encryption job reads spawn.txt as its message."
+  B: "The export writes rotation.txt and the encryption job reads it as a public key."
+  C: "The last output holds an encrypted message."
+  D: "The generation step writes the original pair to the file pond.key."
+misconception_tags:
+  - message-as-key
+  - ciphertext-as-key
+  - pair-as-public-export
+explanation:
+  - type: paragraph
+    text: >-
+      The export marked -pubout takes the pair in the file pond.key and writes its public
+      part to rotation.txt. The next operation uses rotation.txt as its key. The other two
+      files hold the original message in spawn.txt and the encrypted result in kettle.bin.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: public-export-artifact
+  evidence_kind: command-output
+  direction: forward
+scenario: hatchery-key-export
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

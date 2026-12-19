@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-1-q32
+exam: exam-1
+number: 32
+set_id: exam-1-s03
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.1
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-1-s03
+stem:
+- type: paragraph
+  text: An incoming flood interrupts catalog access without encountering a traffic limit. Which path
+    to the catalog explains the disruption?
+options:
+  A:
+  - type: paragraph
+    text: The link through the annex
+  B:
+  - type: paragraph
+    text: The main network connection
+  C:
+  - type: paragraph
+    text: The connection through storage
+  D:
+  - type: paragraph
+    text: The link through the office
+key: A
+option_order: free
+judgment: false
+option_evidence:
+  A: The annex link takes traffic directly to the catalog without a firewall.
+  B: The main firewall limits incoming floods.
+  C: The entrance firewall limits incoming traffic on the storage route.
+  D: The office route has a firewall at the catalog link.
+misconception_tags:
+- main-route-default
+- storage-as-unfiltered
+- internal-origin-assumed
+explanation:
+- type: paragraph
+  text: Follow each path through both checkpoints. The annex has no firewall at either end, so a flood
+    can reach the catalog unchecked. Storage filters traffic at the entrance, the office filters it
+    at the catalog link and the main route has both protections.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: unfiltered-disruption-route
+  evidence_kind: table-row
+  direction: consequence
+scenario: barrowmere-boundary
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: firewall.unfiltered-route
+bank: exam

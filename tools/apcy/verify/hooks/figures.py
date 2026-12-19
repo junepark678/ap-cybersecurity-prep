@@ -51,6 +51,69 @@ def _locations(item: ParsedItem, choices: dict[str, bool]) -> list[bool]:
     return flags
 
 
+@hook("figures.egress-outage")
+def egress_outage(item: ParsedItem) -> list[bool]:
+    """Distinguish a backup that bypasses an internet firewall from one that still crosses it."""
+    if _stem(item) != (
+        "Each junction uses its solid route unless that internet link fails. It then uses "
+        "its dashed route. The internal firewalls check local traffic and do not apply the "
+        "internet restrictions. During tests of one outage at a time, which outbound route "
+        "should an administrator record as bypassing the internet firewalls?"
+    ):
+        raise ValueError("ask about internet filtering during one outage at a time")
+    alt = _description(item, rf"{_NAME} · outbound routes to two internet links")
+    return _locations(item, figures.egress_outages(alt))
+
+
+@hook("figures.motion-change")
+def motion_change(item: ParsedItem) -> list[bool]:
+    """Check both parts of each assessment against the two fields."""
+    if not re.fullmatch(
+        rf"At {_NAME}, the guard wants to detect entry through either studio door "
+        r"while limiting nuisance alarms\. Each pass through the field triggers an alert\. "
+        r"Hall traffic bypasses the doors\. Which assessment best describes the effect of "
+        r"moving the detector as shown\?",
+        _stem(item),
+    ):
+        raise ValueError("specify one alert per pass, separate hall traffic and two doors")
+    alt = _description(
+        item,
+        r"[A-Z][a-z]+ studio\. Dots mark doorways\. Shading shows the motion detector[’']s "
+        r"field\. Arrows show routine hall traffic\.",
+    )
+    result = figures.motion_change(alt)
+    flags = []
+    seen = {}
+    for label, text in _options(item):
+        try:
+            claim = figures.motion_claim(text)
+        except ValueError as error:
+            raise ValueError(f"option {label}: {error}") from error
+        if claim in seen:
+            raise ValueError(f"option {label} repeats the assessment from option {seen[claim]}")
+        seen[claim] = label
+        flags.append(claim == result)
+    return flags
+
+
+@hook("figures.vestibule-post")
+def vestibule_post(item: ParsedItem) -> list[bool]:
+    """Require a view inside the vestibule with both doors closed."""
+    if not re.fullmatch(
+        rf"{_NAME} needs a stationary guard to spot anyone who followed an employee into "
+        r"the access control vestibule\. Both doors are opaque\. From which post can the "
+        r"guard see inside the vestibule while both doors are closed\?",
+        _stem(item),
+    ):
+        raise ValueError("ask about a stationary guard's view while both opaque doors are shut")
+    alt = _description(
+        item,
+        r"Courier sorting hub\. Arrows show the way in\. The vestibule lies between the "
+        r"locked doors\. Each window looks into the section beside it\.",
+    )
+    return _locations(item, figures.vestibule_posts(alt))
+
+
 @hook("figures.camera-placement")
 def camera_placement(item: ParsedItem) -> list[bool]:
     """Find fixed cameras that see both doors and remain out of reach."""
@@ -114,3 +177,38 @@ def live_replay(item: ParsedItem) -> list[bool]:
         r"Lines show where it sends video\.",
     )
     return _locations(item, figures.live_replay(alt))
+
+
+@hook("figures.screened-paths")
+def screened_paths(item: ParsedItem) -> list[bool]:
+    """Public and staff access must coexist without new connections back to staff."""
+    question = re.fullmatch(
+        rf"({_NAME}) uses a screened subnet for its public site\. Staff can start connections "
+        r"to that subnet from the private network\. Hosts on the subnet cannot start connections "
+        r"into the private network\. Which segment is the screened subnet\?",
+        _stem(item),
+    )
+    if not question:
+        raise ValueError("specify the public site and both directions of private access")
+    alt = _description(item, rf"{question[1]} firewall zones\. Host roles are hidden\.")
+    intro = (
+        "One firewall connects the internet, the private network and four segments. "
+        "In left-to-right order, each segment lists whether connections can start from the "
+        "internet to the segment, from the private network to the segment and from the segment "
+        "to the private network. "
+    )
+    if not alt.startswith(intro):
+        raise ValueError("give the three connection directions in diagram order")
+    choices = {}
+    for entry in alt.removeprefix(intro).split(". "):
+        row = re.fullmatch(r"([A-Z]) lists (Yes|No), (Yes|No), (Yes|No)\.?", entry)
+        if not row:
+            raise ValueError(f"expected a segment and three Yes/No values, got {entry!r}")
+        segment, public, staff, inward = row.groups()
+        name = f"segment {segment.lower()}"
+        if name in choices:
+            raise ValueError(f"duplicate {name} in diagram")
+        choices[name] = public == staff == "Yes" and inward == "No"
+    if len(choices) != 4 or len(item.options) != 4:
+        raise ValueError("give four segments and one option per segment")
+    return _locations(item, choices)

@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-5-q59
+exam: exam-5
+number: 59
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.A
+ek: [5.6.A.2]
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      At Slatebird Design, the project and sample folders each contain a color chart
+      named colors.png and a guide named steps.pdf. Security staff replaced the sample
+      guide with a decoy. The other three files are genuine. The design app opens a file
+      to edit or preview it but lists its name without opening it. Which action triggers
+      an alert for opening the decoy?
+options:
+  A:
+    - type: paragraph
+      text: "A designer edits colors.png in the sample folder."
+  B:
+    - type: paragraph
+      text: "A designer previews steps.pdf in the project folder."
+  C:
+    - type: paragraph
+      text: "A designer previews steps.pdf in the sample folder."
+  D:
+    - type: paragraph
+      text: "A designer lists the name of steps.pdf in the sample folder."
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The chart in the sample folder is genuine."
+  B: "The project guide has the same name as the decoy but is genuine."
+  C: "Previewing the sample guide opens the planted file."
+  D: "Listing the name of the sample guide does not open the file."
+misconception_tags:
+  - whole-folder-as-decoy
+  - same-name-as-same-file
+  - directory-listing-as-open
+explanation:
+  - type: paragraph
+    text: >-
+      The decoy is steps.pdf in the sample folder. A preview opens that file, so it
+      triggers the alert. Listing the name leaves the file closed. The project folder
+      holds a different steps.pdf, and the color chart in the sample folder is genuine.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: which-file-event-triggers-decoy-alert
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: sample-library-honeypot
+artifacts: []
+verification:
+  kind: computed
+  hook: logs.decoy-open
+bank: exam

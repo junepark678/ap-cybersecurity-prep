@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q52
+exam: exam-1
+number: 52
+set_id: exam-1-s05
+unit: '5'
+topic: '5.6'
+lo: 5.6.A
+ek:
+- 5.6.A.1
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  ref: exam-1-s05
+stem:
+- type: paragraph
+  text:
+  - 'Which account does the audit log associate with the '
+  - code: move
+  - ' operation on the image?'
+options:
+  A:
+  - type: paragraph
+    text: alind
+  B:
+  - type: paragraph
+    text: ipike
+  C:
+  - type: paragraph
+    text: dtoma
+  D:
+  - type: paragraph
+    text: zrist
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: At 08:01 this account opened the image.
+  B: This worker edited weave.csv.
+  C: This account copied the image at 08:09.
+  D: The move at 08:06 names zrist.
+misconception_tags:
+- open-as-move
+- edit-as-move
+- copy-as-move
+explanation:
+- type: paragraph
+  text: The 08:06 entry records zrist moving the image to the archive. The log shows alind opening
+    it, ipike editing the batch file and dtoma making a later copy.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: formats.system_log
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: audit-attribution
+  evidence_kind: log-line
+  direction: forward
+scenario: brightquay-dye-runs
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.image-move
+bank: exam

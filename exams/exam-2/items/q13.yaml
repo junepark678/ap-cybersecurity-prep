@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-2-q13
+exam: exam-2
+number: 13
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.B
+ek:
+- 5.2.B.1
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: Reedmarsh Storage keeps encrypted files on reed-store. Its cryptography policy requires
+    staff to store the keys in a separate vault off the server. Which risk does this rule directly
+    reduce?
+options:
+  A:
+  - type: paragraph
+    text: A file is encrypted with an unapproved algorithm.
+  B:
+  - type: paragraph
+    text: A disk theft exposes an encrypted file and its key.
+  C:
+  - type: paragraph
+    text: A file is protected by a key below the minimum length.
+  D:
+  - type: paragraph
+    text: A key is generated with a tool the policy forbids.
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The vault rule leaves the choice of encryption algorithm open.
+  B: Keeping keys off reed-store separates them from the files on its disk.
+  C: The rule sets no minimum length for a key.
+  D: The rule specifies where keys go after creation, leaving the choice of tool open.
+misconception_tags:
+- key-storage-as-algorithm-control
+- key-storage-as-length-control
+- key-storage-as-generation-control
+explanation:
+- type: paragraph
+  text: Someone who steals a disk from reed-store gets the encrypted files. The keys needed to read
+    them stay in the separate vault. The policy would need other rules to specify approved algorithms,
+    key lengths and tools for generating keys.
+difficulty: easy
+est_seconds: 45
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: key-management-policy
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: reedmarsh-key-handling-clause
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: recognition. Each risk falls within cryptography policy. The distinction is the
+  protection provided by separate storage.'

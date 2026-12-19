@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q20
+exam: exam-5
+number: 20
+set_id: exam-5-s01
+unit: '5'
+topic: '5.5'
+lo: 5.5.A
+ek:
+- 5.5.A.1
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus:
+  ref: exam-5-s01
+stem:
+- type: paragraph
+  text: Which development plan best meets the release policy for the class roster?
+options:
+  A:
+  - type: paragraph
+    text: Plan and build address removal for both views, then test the screen with sample rosters.
+  B:
+  - type: paragraph
+    text: Plan both views, build address removal for the screen and check paper copies by hand.
+  C:
+  - type: paragraph
+    text: Plan and build address removal for both views, then test each with sample rosters
+      before release.
+  D:
+  - type: paragraph
+    text: Plan address removal for both views, then build and test it in the first update after
+      release.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: Removing addresses in both views is sound, but testing the screen leaves the print behavior
+    untested.
+option_evidence:
+  A: Removing addresses in both views is sound, but testing the screen leaves the print behavior
+    untested.
+  B: A manual check leaves the application free to include addresses in printed output.
+  C: Screen and print both receive a designed, implemented and tested safeguard before release.
+  D: An update after release leaves the initial product without the planned safeguard.
+misconception_tags:
+- partial-output-testing
+- manual-check-as-design
+- delayed-implementation
+explanation:
+- type: paragraph
+  text: Security by design carries the privacy requirement through planning, implementation
+    and testing. Both screen and print need that protection. A screen test alone misses paper
+    exposure, a manual check leaves addresses in the output, and a later update leaves the initial
+    release unprotected.
+difficulty: hard
+est_seconds: 85
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: development-stage-safeguards
+  evidence_kind: policy-clause
+  direction: remedy
+scenario: bricklace-application
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

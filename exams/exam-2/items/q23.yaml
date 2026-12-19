@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-2-q23
+exam: exam-2
+number: 23
+set_id: exam-2-s02
+unit: '1'
+topic: '1.2'
+lo: 1.2.A
+ek:
+- 1.2.A.1
+- 1.2.A.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-2-s02
+stem:
+- type: paragraph
+  text: Which account shows signs of rapid online password guessing in the intervals starting
+    at or after 08:15:00 and before 08:17:00?
+options:
+  A:
+  - type: paragraph
+    text: mivo at 08:15:00
+  B:
+  - type: paragraph
+    text: otern at 08:15:30
+  C:
+  - type: paragraph
+    text: icorso at 08:16:00
+  D:
+  - type: paragraph
+    text: nleto at 08:16:30
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: Two failures fall within the usual range.
+  B: Seventeen failures reach the live service in one interval, well above the usual three.
+  C: Three failures reach the usual upper limit without exceeding it.
+  D: The final interval shows a single failure.
+misconception_tags:
+- earliest-as-burst
+- treats-limit-as-excess
+- recent-as-dense
+explanation:
+- type: paragraph
+  text: The service recorded 17 failures for otern in half a minute. That many attempts against a
+    live sign-in service in such a short time suggest online guessing. The other accounts had two,
+    three and one failure respectively, all within the usual range.
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: guessing-warning-pattern
+  evidence_kind: event-sequence
+  direction: inverse
+scenario: kiln-log-access
+artifacts:
+- log
+verification:
+  kind: computed
+  hook: logs.guessing-burst
+bank: exam

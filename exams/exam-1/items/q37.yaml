@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-1-q37
+exam: exam-1
+number: 37
+set_id: null
+unit: "4"
+topic: "4.2"
+lo: 4.2.C
+ek: [4.2.C.1, 4.2.C.2, 4.2.C.3]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Needlethorn Labs requires individual identity checks before staff can read results. A PIN and a passphrase both resisted guessing. Staff remembered the passphrase but often forgot the PIN. Staff kept their issued badges and tokens secure, but badges were much easier to copy. Which plan best limits both recall problems and misuse of copied credentials?"
+options:
+  A:
+    - type: paragraph
+      text: "Check the PIN and token before showing results."
+  B:
+    - type: paragraph
+      text: "Check the passphrase and badge before showing results."
+  C:
+    - type: paragraph
+      text: "Check the passphrase and token before showing results."
+  D:
+    - type: paragraph
+      text: "Check the passphrase and token after showing results."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: "The pair meets the recall and copying goals but exposes results before the checks."
+option_evidence:
+  A: "Staff often forgot the PIN even though it resisted guessing."
+  B: "The badge could be duplicated easily."
+  C: "The memorable secret and hard-to-copy token are both checked before disclosure."
+  D: "Results appear before either check."
+misconception_tags:
+  - ignores-recall-cost
+  - discounts-copy-risk
+  - checks-too-late
+explanation:
+  - type: paragraph
+    text: "The passphrase resists guessing and staff remember it. The token is harder to copy than the badge. Checking both before displaying results protects the first view. The PIN raises recall problems, the badge raises copying problems, and checking the right pair afterward leaves the results exposed."
+difficulty: medium
+est_seconds: 77
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: pre-access-identity-checks-under-recall-and-copying-constraints
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: lab-access-trials
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

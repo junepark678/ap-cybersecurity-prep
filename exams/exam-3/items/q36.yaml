@@ -1,0 +1,64 @@
+schema_version: 1
+id: exam-3-q36
+exam: exam-3
+number: 36
+set_id: exam-3-s03
+unit: '2'
+topic: '2.3'
+lo: 2.3.B
+ek:
+- 2.3.B.5
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  ref: exam-3-s03
+stem:
+- type: paragraph
+  text: Which safeguard would directly prevent a repeat of the problem recorded in rows 1 and 3?
+options:
+  A:
+  - type: paragraph
+    text: A badge reader denies access outside approved hours.
+  B:
+  - type: paragraph
+    text: A turnstile locks again after each person passes.
+  C:
+  - type: paragraph
+    text: A scanner rejects badges past their expiration date.
+  D:
+  - type: paragraph
+    text: A camera records each person crossing the doorway.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The records show extra entrants, with no evidence of after-hours access.
+  B: The door count shows two passages after one badge use at each entrance.
+  C: The mismatch concerns the number of people, not expiration.
+  D: Recording both people would document the extra entry without stopping it.
+misconception_tags:
+- assumes-after-hours-entry
+- expiry-instead-of-count
+- recording-as-prevention
+explanation:
+- type: paragraph
+  text: Both doors admitted two people on one badge scan. A turnstile would stop the second person
+    until another scan releases it. Checking hours or expiration still lets two people pass on one
+    valid scan. A camera can document the extra entry after it happens.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: single-person-passage
+  evidence_kind: log-line
+  direction: remedy
+scenario: wardrobe-access
+artifacts:
+- log
+verification:
+  kind: none
+  hook: none
+bank: exam

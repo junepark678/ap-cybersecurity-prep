@@ -1,0 +1,81 @@
+schema_version: 1
+id: exam-4-q11
+exam: exam-4
+number: 11
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.B
+ek: [4.4.B.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Annual monitoring prices per computer"
+      columns: ["Group", "Computers", "Local alerts", "Console alerts"]
+      rows:
+        - ["Ticket desks", "4", "$8", "$20"]
+        - ["Kiosks", "6", "$9", "$12"]
+        - ["Offices", "8", "$8", "$14"]
+stem:
+  - type: paragraph
+    text: >-
+      Lowbell Ferry has $220 to monitor every computer for a year. Choose one plan per
+      group. The ticket desks need console alerts. Groups left off the console use local
+      alerts. Which choice best meets these requirements while sending alerts from the
+      most computers to one console?
+options:
+  A:
+    - type: paragraph
+      text: "Use console alerts for the ticket desks and offices."
+  B:
+    - type: paragraph
+      text: "Use console alerts for the ticket desks and kiosks."
+  C:
+    - type: paragraph
+      text: "Use console alerts for the kiosks and offices."
+  D:
+    - type: paragraph
+      text: "Use console alerts for the ticket desks alone."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    The ticket desks and offices would send alerts from 12 computers for $192. Local
+    monitoring for the six kiosks brings the total to $246, over budget.
+option_evidence:
+  A: "The console plans cost $80 and $112. Adding $54 for local kiosk alerts exceeds $220."
+  B: "The console plans cost $80 and $72. Local office alerts cost $64, so $216 covers 10 computers centrally."
+  C: "The $216 total fits, but the ticket desks would have local alerts."
+  D: "The $198 total covers four computers centrally. Another $18 adds six more."
+misconception_tags:
+  - omits-local-monitoring-cost
+  - overlooks-required-console-group
+  - minimizes-cost-instead-of-maximizing-coverage
+explanation:
+  - type: paragraph
+    text: >-
+      Start with the ticket desks on the console and the other groups on local alerts.
+      That costs 4 × $20 + 6 × $9 + 8 × $8 = $198. The $22 left can move six kiosks to
+      the console for $3 more each, but moving eight office computers costs $6 more
+      each. Putting the kiosks and offices on the console instead would leave the
+      ticket desks off it.
+difficulty: hard
+est_seconds: 100
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: central-alerting-budget
+  evidence_kind: table-row
+  direction: forward
+scenario: fleet-alerting-quotes
+artifacts: [table]
+verification:
+  kind: computed
+  hook: capacity.console-coverage
+bank: exam

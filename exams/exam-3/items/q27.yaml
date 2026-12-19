@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-3-q27
+exam: exam-3
+number: 27
+set_id: exam-3-s02
+unit: '1'
+topic: '1.1'
+lo: 1.1.C
+ek:
+- 1.1.C.2
+skill_category: 1
+skill: 1.C
+ai_support: none
+stimulus:
+  ref: exam-3-s02
+stem:
+- type: paragraph
+  text: In the rehearsal account incident, what did sharing the code enable the outsider to do?
+options:
+  A:
+  - type: paragraph
+    text: Complete the sign-in to the music library as the teacher
+  B:
+  - type: paragraph
+    text: Reset the teacher's password for the rehearsal calendar
+  C:
+  - type: paragraph
+    text: Complete the sign-in to the rehearsal calendar as the teacher
+  D:
+  - type: paragraph
+    text: Complete both sign-ins as the teacher with the shared code
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The music library sent a separate code that the teacher did not share.
+  B: The calendar issued a code for a pending login. A password reset is a different request.
+  C: The outsider had the password and now had the current code for the calendar sign-in.
+  D: The two services issued separate codes, so the calendar code cannot complete both requests.
+misconception_tags:
+- wrong-service
+- login-code-as-reset
+- code-valid-across-services
+explanation:
+- type: paragraph
+  text: The outsider already knew the password. The current calendar code could let the
+    outsider finish signing in to the calendar as the teacher. The library issued its own
+    code, so its login still lacks approval. The calendar code authorizes a sign-in and
+    gives no permission to reset the password.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: exposed-login-code
+  evidence_kind: message-body
+  direction: consequence
+scenario: highreed-approval
+artifacts:
+- excerpt
+verification:
+  kind: computed
+  hook: policy.disclosed-code
+bank: exam

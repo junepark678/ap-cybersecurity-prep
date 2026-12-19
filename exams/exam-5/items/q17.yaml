@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-5-q17
+exam: exam-5
+number: 17
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.D
+ek: [4.1.D.2, 4.1.D.3]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Rivermint Dispatch disconnected two tablets from its payroll server. A flaw still
+      lets anyone using either tablet copy local files and run up printing charges.
+      Misuse could exhaust a week’s printing budget without interrupting deliveries.
+  - type: paragraph
+    text: >-
+      The lobby tablet kept a copy of private pay records. Visitors now use it
+      unsupervised daily. The closely supervised office tablet displayed the same
+      records without saving them. Misuse there is unlikely.
+  - type: paragraph
+    text: "Which comparison best records the remaining device risks?"
+options:
+  A:
+    - type: paragraph
+      text: "Both moderate. Disconnecting the tablets leaves printing charges as the main loss on either one."
+  B:
+    - type: paragraph
+      text: "Both high. Each tablet displayed pay records, so either could still expose those records."
+  C:
+    - type: paragraph
+      text: "Lobby high and office moderate. Visitors could halt deliveries by exhausting the printing budget."
+  D:
+    - type: paragraph
+      text: "Lobby high and office moderate. Visitors can copy pay records, while office misuse is unlikely."
+key: D
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: >-
+    This accounts for the limited office exposure but overlooks what a visitor can still
+    read on the lobby tablet without a remote connection.
+option_evidence:
+  A: "The saved pay records on the lobby tablet remain accessible in person."
+  B: "The office tablet displayed the records without retaining a copy and has lost its server connection."
+  C: "The ratings fit, but the printing charges would leave deliveries running."
+  D: "Frequent unsupervised use exposes private files in the lobby. Supervision limits the chance of a costly printing loss in the office."
+misconception_tags:
+  - disconnection-as-deletion
+  - display-as-storage
+  - printing-loss-as-service-outage
+explanation:
+  - type: paragraph
+    text: >-
+      Disconnecting the tablets leaves the saved pay records in the lobby, where visitors
+      can readily copy them. That makes the risk high. The office tablet displayed those
+      records without keeping a copy, and supervision makes misuse unlikely. Losing a
+      week’s printing budget would be costly, but deliveries could continue. That supports
+      a moderate rating for the office tablet.
+difficulty: hard
+est_seconds: 92
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: sensitive-endpoint-rating
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: courier-endpoint-register
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

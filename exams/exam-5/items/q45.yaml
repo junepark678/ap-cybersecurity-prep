@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-5-q45
+exam: exam-5
+number: 45
+set_id: exam-5-s04
+unit: '5'
+topic: '5.2'
+lo: 5.2.D
+ek:
+- 5.2.D.1
+- 5.2.D.3
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  ref: exam-5-s04
+stem:
+- type: paragraph
+  text: Both members of shifttech request write access to counts.csv. The owner uses the
+    owner permissions even when listed in the group. Which approval cites the permissions
+    that authorize the write?
+options:
+  A:
+  - type: paragraph
+    text: Approve tnovik under the owner permissions.
+  B:
+  - type: paragraph
+    text: Approve ejin under the owner permissions.
+  C:
+  - type: paragraph
+    text: Approve ejin under the group permissions.
+  D:
+  - type: paragraph
+    text: Approve tnovik under the group permissions.
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: The listing names ejin as the owner, so tnovik cannot use the owner permissions.
+  B: The first triplet grants write access to ejin as the owner despite the group restriction.
+  C: The group entry does not govern the owner and grants read access alone.
+  D: The middle triplet governs tnovik and lacks the write bit.
+misconception_tags:
+- member-as-owner
+- group-overrides-owner
+- group-read-as-write
+explanation:
+- type: paragraph
+  text: The listing names ejin as the owner. The first triplet, rw-, lets ejin change the
+    file even though ejin also belongs to shifttech. The group entry supplies no write
+    access. It gives tnovik read access through r--, and tnovik cannot use the owner's
+    permissions.
+difficulty: medium
+est_seconds: 62
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: authorized-writer-class
+  evidence_kind: command-output
+  direction: inverse
+scenario: workshop-file-monitor
+artifacts:
+- terminal
+verification:
+  kind: computed
+  hook: permissions.writer-class
+bank: exam

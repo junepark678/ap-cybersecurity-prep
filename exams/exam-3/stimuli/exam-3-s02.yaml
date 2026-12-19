@@ -1,0 +1,29 @@
+schema_version: 1
+id: exam-3-s02
+exam: exam-3
+title: Highreed Conservatory approval-code bulletin
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Rehearsal account
+  body:
+  - type: paragraph
+    text: An outsider knew a teacher's password and tried to sign in as the teacher to
+      the rehearsal calendar and the music library. Each service sent a separate sign-in
+      code. The teacher shared the current calendar code with the outsider.
+- type: excerpt
+  title: Policy trial
+  body:
+  - type: paragraph
+    text: In a separate test at 11:50, a teacher opened session 16 and an outsider with
+      the password opened session 19. At 12:00 the service added phone approval to the
+      password requirement for new logins. At 12:01 it issued a two-minute code for
+      the outsider's tablet login. The teacher shared it. At 12:04 the service closed
+      session 16 and accepted an edit from session 19.
+- type: excerpt
+  title: Call review
+  body:
+  - type: paragraph
+    text: A caller knew the rehearsal schedule and used the school's usual greeting. The caller
+      offered help with a repair ticket and left a callback number. Staff found the caller
+      had invented the ticket.

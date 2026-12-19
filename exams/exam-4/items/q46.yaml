@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-4-q46
+exam: exam-4
+number: 46
+set_id: exam-4-s04
+unit: '3'
+topic: '3.1'
+lo: 3.1.B
+ek:
+- 3.1.B.7
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-4-s04
+stem:
+- type: paragraph
+  text: What could a listener on the crew radio link read as a result of the failure?
+options:
+  A:
+  - type: paragraph
+    text: The schedule update, because its protection ended at the terminal
+  B:
+  - type: paragraph
+    text: Both messages, because they crossed the same affected radio link
+  C:
+  - type: paragraph
+    text: Neither message, because the access point received both of them
+  D:
+  - type: paragraph
+    text: The passenger count, because it depended on the failed protection
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The update retains its own encryption while crossing the link.
+  B: A common route leaves the update's separate protection intact.
+  C: Delivery to the access point does not prevent a listener from observing the transmission.
+  D: The count relied entirely on the failed wireless encryption.
+misconception_tags:
+- reversed-protection
+- shared-path-shared-protection
+- delivery-implies-secrecy
+explanation:
+- type: paragraph
+  text: The passenger count lost its sole layer of protection on the air. The schedule update
+    stayed encrypted independently even though it traveled the same way. Successful delivery
+    to the access point does nothing to conceal the radio traffic from a listener.
+difficulty: medium
+est_seconds: 58
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: exposed-wireless-payload
+  evidence_kind: message-body
+  direction: forward
+scenario: lowbell-travel
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-4-q22
+exam: exam-4
+number: 22
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.C
+ek: [4.4.C.3]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Blueheath Observatory tests a signature-based detector on a large collection of
+      legitimate files. Which result reflects the detector’s usual false-alarm profile?
+options:
+  A:
+    - type: paragraph
+      text: "It flags a large share of the files as threats."
+  B:
+    - type: paragraph
+      text: "It flags a small share of the files as threats."
+  C:
+    - type: paragraph
+      text: "It reports most of the files as unscannable."
+  D:
+    - type: paragraph
+      text: "It leaves a small share of the files unexamined."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Frequent alerts on legitimate files would indicate a high false-positive rate."
+  B: "A signature detector typically flags few legitimate files as threats."
+  C: "Files that cannot be scanned give no measure of false positives."
+  D: "Skipped files measure scan coverage rather than incorrect threat reports."
+misconception_tags:
+  - high-false-positive-expectation
+  - unreadable-as-malicious
+  - skipped-as-false-positive
+explanation:
+  - type: paragraph
+    text: >-
+      A false alarm here means flagging a legitimate file as malicious. Signature matching
+      tends to produce few such alerts, so a small share flagged fits that pattern. A large
+      share would mean frequent false alarms. Unreadable or skipped files tell you about scan
+      coverage instead.
+difficulty: medium
+est_seconds: 52
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: low-false-alarm-profile
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: observatory-scan-results
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

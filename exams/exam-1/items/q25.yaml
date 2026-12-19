@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-1-q25
+exam: exam-1
+number: 25
+set_id: exam-1-s02
+unit: '1'
+topic: '1.3'
+lo: 1.3.B
+ek:
+- 1.3.B.2
+skill_category: 1
+skill: 1.A
+ai_support: none
+stimulus:
+  ref: exam-1-s02
+stem:
+- type: paragraph
+  text: In the commuter dispatch office, a tablet sends reports to the wireless access point
+    and receives schedules from it. A desktop sends print jobs over a separate cable. Which
+    transfers will the test in row 9 interrupt?
+options:
+  A:
+  - type: paragraph
+    text: Reports, while schedules and print jobs get through
+  B:
+  - type: paragraph
+    text: Schedules, while reports and print jobs get through
+  C:
+  - type: paragraph
+    text: Reports and schedules, while print jobs get through
+  D:
+  - type: paragraph
+    text: Reports, schedules and print jobs throughout the test
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The schedules use the same wireless link as the reports, in the opposite direction.
+  B: The reports also travel on the frequencies the emitter floods.
+  C: The emitter interferes with both directions of the tablet's wireless link. The print jobs
+    use a separate cable.
+  D: The emitter targets the wireless frequencies, which the desktop's cable connection does
+    not use.
+misconception_tags:
+- interference-affects-sender-alone
+- interference-affects-receiver-alone
+- wireless-outage-extends-to-cable
+explanation:
+- type: paragraph
+  text: The emitter floods the frequencies used by the access point. This is jamming.
+    It prevents messages from getting through in either direction. The tablet cannot send
+    its reports or receive schedules during the test. The desktop can still print because
+    the cable carries the print jobs independently of the wireless link.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: predict
+  concept: jammed-wireless-availability
+  evidence_kind: log-line
+  direction: consequence
+scenario: elmloop-wireless-zones
+artifacts:
+- log
+- table
+verification:
+  kind: computed
+  hook: logs.radio-test
+bank: exam

@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-3-q52
+exam: exam-3
+number: 52
+set_id: exam-3-s05
+unit: '3'
+topic: '3.1'
+lo: 3.1.C
+ek:
+- 3.1.C.2
+- 3.1.C.5
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: An analyst records a high likelihood of exploiting the directory weakness and a moderate
+    network risk. Which note explains both entries despite the scanner’s severity rating?
+options:
+  A:
+  - type: paragraph
+    text: Visitors can readily identify devices and use the directory to control them.
+  B:
+  - type: paragraph
+    text: Visitors could research devices from the results, but the low severity suggests access is rare.
+  C:
+  - type: paragraph
+    text: Visitors can easily identify devices, but the exposure poses little risk while services stay online.
+  D:
+  - type: paragraph
+    text: Visitors can readily identify devices and use the results to research weaknesses.
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: Knowing a model number does not give the visitor control over that device.
+  B: Visitors succeeded without signing in. The severity label does not measure how often they succeeded.
+  C: The service stayed online, but identifying equipment can still help an adversary.
+  D: Visitors readily learned which devices were present, giving them a starting point for research.
+misconception_tags:
+- assumes-control-from-disclosure
+- confuses-severity-with-likelihood
+- equates-availability-with-safety
+explanation:
+- type: paragraph
+  text: Visitors saw model numbers without signing in, so access is easy despite the low scanner
+    rating. The numbers could help someone research weaknesses in those devices. That exposure
+    supports a moderate risk even while the network stays online. The test showed no ability to
+    control the devices.
+difficulty: hard
+est_seconds: 83
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: scanner-disclosure-record
+  evidence_kind: table-row
+  direction: inverse
+scenario: highreed-wireless
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

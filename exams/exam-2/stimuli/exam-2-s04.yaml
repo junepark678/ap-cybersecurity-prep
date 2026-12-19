@@ -1,0 +1,48 @@
+schema_version: 1
+id: exam-2-s04
+exam: exam-2
+title: Hatchery rollout plan
+kind: table
+blocks:
+- type: paragraph
+  text: Spiralfin Hatchery lists installed versions below. In versions before OS 6, a remote request
+    can crash the network service. In versions before App 4, opening a damaged report can crash
+    the viewer. Each fix is included in the indicated version and all later versions of that product.
+- type: table
+  caption: Installed software and use
+  columns:
+  - Station
+  - OS
+  - App
+  - Network service
+  - Job
+  rows:
+  - - Intake
+    - '5'
+    - '4'
+    - 'Off'
+    - Record deliveries
+  - - Nursery
+    - '5'
+    - '4'
+    - Public, repeated hostile traffic
+    - Run the sole tank alarm
+  - - Records
+    - '6'
+    - '3'
+    - Staff only
+    - Read reports
+  - - Training
+    - '6'
+    - '4'
+    - Public
+    - Review sample reports
+  - - Archive
+    - '4'
+    - '3'
+    - 'Off'
+    - Read local reports
+- type: paragraph
+  text: A service crash stops the station. Staff have reported no crashes so far. The tank alarm
+    monitors circulation without controlling it. If the alarm stops, staff cannot detect a loss
+    of circulation in time to save the stock. The nursery has no backup alarm.

@@ -1,0 +1,30 @@
+schema_version: 1
+id: exam-5-s04
+exam: exam-5
+title: Workshop file checks
+kind: mixed
+blocks:
+- type: paragraph
+  text: Bricklace Workshops compares SHA-256 digests with trusted starting values. Each check
+    produces an immediate report. The terminal also lists a separate review schedule and the
+    Linux permissions and complete group roster for a staff file. All times are on the same day.
+- type: code
+  variant: terminal
+  text: |-
+    08:00  trusted copies
+    orders.csv - 3fb8d4ab673519d87be832a8960a4f5c9e16490e38bb7cf270c1d45a2a57ef02
+    binmap.txt - cf6cfacb4c50eff552ec62fbaa70d59db236677179ab11ab76340f3266ed1d13
+    08:20  check
+    orders.csv - 3fb8d4ab673519d87be832a8960a4f5c9e16490e38bb7cf270c1d45a2a57ef02
+    08:30  check
+    binmap.txt - 5c8ecbbe3bc2c8bd04fa6249a3c00335410f2b92737f830a70d998f12210b1cf
+    08:45  check
+    orders.csv - 7db81664d2aaa7323e3c903010f27a0bc6ea9c96524b51be8a0dd174d89fb056
+    09:00  check
+    orders.csv - 7db81664d2aaa7323e3c903010f27a0bc6ea9c96524b51be8a0dd174d89fb056
+
+    steps.pdf   scheduled digest reports at 08:00, 09:00, 10:00
+                confirmed edit 09:05, report due 09:20
+
+    -rw-r----- 1 ejin shifttech 820 Oct 12 07:50 counts.csv
+    shifttech members: tnovik, ejin

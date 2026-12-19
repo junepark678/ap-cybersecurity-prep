@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-5-q18
+exam: exam-5
+number: 18
+set_id: exam-5-s01
+unit: '1'
+topic: '1.5'
+lo: 1.5.A
+ek:
+- 1.5.A.2
+skill_category: 2
+skill: 2.C
+ai_support: output-review
+stimulus:
+  ref: exam-5-s01
+stem:
+- type: paragraph
+  text: Which review best meets both the need for qualified assessment of the AI code change
+    and the receipt requirement before release?
+options:
+  A:
+  - type: paragraph
+    text: A programmer approves the change after confirming that the street has disappeared.
+  B:
+  - type: paragraph
+    text: A programmer holds the change because the private phone number remains on receipts.
+  C:
+  - type: paragraph
+    text: A programmer holds the change because the delivery town still appears on receipts.
+  D:
+  - type: paragraph
+    text: A clerk with no programming experience holds the change for exposing the phone number.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The clerk spots the exposed number but lacks the programming experience to assess the
+    proposed code change.
+option_evidence:
+  A: Removing the street addresses just one of the two prohibited details.
+  B: A programmer comparing the proposed output with both restrictions would catch the exposed
+    phone number.
+  C: Location can be sensitive, but the rule specifically permits the town.
+  D: The clerk spots the exposed number but lacks the programming experience to assess the proposed
+    code change.
+misconception_tags:
+- checks-removed-field-only
+- visible-town-as-defect
+- unqualified-code-review
+explanation:
+- type: paragraph
+  text: A programmer should compare the AI change with the full requirement before accepting
+    it. Hiding the street covers part of the rule, but the phone number remains visible. Showing
+    the town is allowed. A clerk may spot the exposure, yet a programmer still needs to assess
+    the code change.
+difficulty: medium
+est_seconds: 67
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: code-review-accountability
+  evidence_kind: message-body
+  direction: forward
+scenario: bricklace-application
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

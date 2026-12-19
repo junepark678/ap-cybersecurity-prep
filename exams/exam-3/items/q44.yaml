@@ -1,0 +1,68 @@
+schema_version: 1
+id: exam-3-q44
+exam: exam-3
+number: 44
+set_id: exam-3-s04
+unit: '5'
+topic: '5.1'
+lo: 5.1.B
+ek:
+- 5.1.B.2
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: Under the order policy, which submission lets an attacker pass the check and send
+    a value of the wrong type to the index?
+options:
+  A:
+  - type: paragraph
+    text: Submit 2B4 through the form.
+  B:
+  - type: paragraph
+    text: Submit 24B through the importer.
+  C:
+  - type: paragraph
+    text: Submit 2B4 through the importer.
+  D:
+  - type: paragraph
+    text: Submit 284 through the form.
+key: C
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The form requires digits in each position and rejects the B.
+  B: The importer checks the last character, so a final B prevents acceptance.
+  C: The importer checks the 2 and the 4 but skips the B between them. The index receives
+    a string where a whole number is required.
+  D: The form accepts 284. It exceeds 250 but still has the required type.
+misconception_tags:
+- both-paths-skip-middle
+- importer-checks-first-alone
+- range-error-as-type-error
+explanation:
+- type: paragraph
+  text: The importer checks the ends of a three-character reference. In 2B4 both ends are
+    digits, so the unchecked B reaches the index. In 24B the last character fails the check.
+    The form rejects 2B4 because it checks each character. It accepts 284, which exceeds the
+    page limit but is still a whole number.
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: unchecked-input-boundary
+  evidence_kind: policy-clause
+  direction: forward
+scenario: glassmoth-triage
+artifacts:
+- excerpt
+verification:
+  kind: computed
+  hook: policy.reference-type
+bank: exam

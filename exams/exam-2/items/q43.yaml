@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-2-q43
+exam: exam-2
+number: 43
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.A
+ek: [5.4.A.3]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Oatspire Radio discovers that a shared folder held a readable copy of the private key
+      used for incoming tips. People outside the tip team downloaded it. Which change should
+      the team record for future submissions?
+options:
+  A:
+    - type: paragraph
+      text: "Keep the pair and move its private key to a restricted folder."
+  B:
+    - type: paragraph
+      text: "Replace the pair and share the new public key with contributors."
+  C:
+    - type: paragraph
+      text: "Replace the pair and send its new private key to contributors."
+  D:
+    - type: paragraph
+      text: "Keep the pair and publish its public key at a different address."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Moving a file cannot reclaim the downloaded copies."
+  B: "Replacing both halves retires the exposed secret and supplies a fresh public key."
+  C: "Sending the new private half repeats the exposure."
+  D: "Changing where the public key is posted leaves the compromised pair in service."
+misconception_tags:
+  - move-after-disclosure
+  - private-key-distribution
+  - publication-address-as-rotation
+explanation:
+  - type: paragraph
+    text: >-
+      Retire the compromised pair and generate a new one. Contributors need the replacement
+      public key, while the team protects the new private key. Moving the old file or
+      changing the public posting leaves the downloaded secret usable with the old pair.
+      Distributing the new private key would expose it again.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: choose
+  concept: private-key-custody
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: broadcast-key-custody
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-5-q07
+exam: exam-5
+number: 7
+set_id: null
+unit: '5'
+topic: '5.4'
+lo: 5.4.A
+ek:
+- 5.4.A.1
+- 5.4.A.2
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+- type: paragraph
+  text: At Tallyfern Supply, Eva Jin can read two confidential price lists from Ravi Eames
+    even though the two never agreed on a secret. Ravi sends one list to Eva on Monday and
+    the other on Friday, using asymmetric encryption for each. On Wednesday he replaces
+    his own key pair. Eva keeps the same pair throughout the week.
+- type: paragraph
+  text: Which key can Eva use to decrypt the first list and then reuse for the second?
+options:
+  A:
+  - type: paragraph
+    text: Ravi's private key
+  B:
+  - type: paragraph
+    text: Eva's public key
+  C:
+  - type: paragraph
+    text: A shared secret key
+  D:
+  - type: paragraph
+    text: Eva's private key
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The pair Ravi replaced on Wednesday belongs to the sender.
+  B: Eva's public key serves the encryption step on both days.
+  C: Ravi and Eva had no secret in common before the first delivery.
+  D: Eva's private key still matches the encryption key on Friday because her pair stayed the same.
+misconception_tags:
+- sender-key-change-affects-recovery
+- same-key-decrypts
+- assumes-shared-secret
+explanation:
+- type: paragraph
+  text: Eva's private key works for both lists because her key pair stayed the same. Her public
+    key serves the encryption step, and its private partner lets her read each list. Ravi's
+    private key plays no part in that recovery, so changing his pair on Wednesday makes
+    no difference. This exchange works without agreeing on a secret in advance.
+difficulty: medium
+est_seconds: 55
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: recipient-key-requirement
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: tallyfern-price-list-recovery
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.which-key
+bank: exam

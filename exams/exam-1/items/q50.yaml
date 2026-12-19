@@ -1,0 +1,79 @@
+schema_version: 1
+id: exam-1-q50
+exam: exam-1
+number: 50
+set_id: null
+unit: "4"
+topic: "4.3"
+lo: 4.3.D
+ek: [4.3.D.3, 4.3.D.4]
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Allowed traffic from fiber-03"
+      columns: ["Rule", "Action", "Source", "Destination", "Direction", "Port", "Protocol"]
+      rows:
+        - ["1", "Allow", "10.51.8.3", "10.51.8.7", "Outbound", "21", "TCP"]
+        - ["2", "Allow", "10.51.8.3", "10.51.8.9", "Outbound", "21", "TCP"]
+        - ["3", "Allow", "10.51.8.3", "10.51.8.9", "Outbound", "443", "TCP"]
+stem:
+  - type: paragraph
+    text: >-
+      The lab revokes FTP access to the server that also provides web access. FTP requires TCP
+      port 21 and the web service uses TCP port 443. Keep the other connections working.
+      Unlisted traffic is denied. Which change to the host firewall’s Allow actions best
+      implements this policy?
+options:
+  A:
+    - type: paragraph
+      text: "Deny outbound TCP port 21 to both destinations."
+  B:
+    - type: paragraph
+      text: "Deny outbound TCP port 21 to 10.51.8.9."
+  C:
+    - type: paragraph
+      text: "Deny outbound TCP on both ports to 10.51.8.9."
+  D:
+    - type: paragraph
+      text: "Deny outbound TCP port 21 to 10.51.8.7."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    This targets the right destination but also blocks its required port 443 connection.
+option_evidence:
+  A: "A block at both destinations also stops required FTP to 10.51.8.7."
+  B: "Rule 3 identifies the web server as 10.51.8.9. Changing rule 2 blocks its FTP traffic alone."
+  C: "Blocking both ports at 10.51.8.9 also stops traffic on port 443."
+  D: "This changes the permitted FTP destination and leaves the withdrawn one open."
+misconception_tags:
+  - overbroad-service-block
+  - destination-wide-block
+  - swapped-destination
+explanation:
+  - type: paragraph
+    text: >-
+      Rule 3 identifies 10.51.8.9 as the web server. Change the action on rule 2 to Deny to
+      stop FTP to that server. Blocking both ports there would also stop web access. Blocking
+      FTP to both destinations would cut off required transfers to 10.51.8.7. Restricting that
+      address alone would leave the unauthorized transfer possible.
+difficulty: hard
+est_seconds: 94
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: unauthorized-transfer-filter
+  evidence_kind: config-setting
+  direction: remedy
+scenario: lab-transfer-exception
+artifacts: [table]
+verification:
+  kind: computed
+  hook: firewall.revoke-ftp
+bank: exam

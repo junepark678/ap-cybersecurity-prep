@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-3-q49
+exam: exam-3
+number: 49
+set_id: null
+unit: "4"
+topic: "4.1"
+lo: 4.1.C
+ek: [4.1.C.4]
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Highreed Conservatory rehearsal wing"
+      rows:
+        - n: 1
+          text: "Oct 11 14:07:10 tone-desk media: Removable drive connected"
+        - n: 2
+          text: "Oct 11 14:07:11 tone-desk media: Automatic launch from drive started process 418"
+        - n: 3
+          text: "Oct 11 14:07:13 tone-desk monitor: Process 418 erased cue.txt"
+        - n: 4
+          text: "Oct 11 14:07:20 tone-desk desktop: Musician opened drive folder"
+stem:
+  - type: paragraph
+    text: "The drive contained malicious software. Which sequence explains how the cue list was lost?"
+options:
+  A:
+    - type: paragraph
+      text: "Opening the folder started the program that erased the list."
+  B:
+    - type: paragraph
+      text: "Connecting the drive replaced the list with a copy from the drive."
+  C:
+    - type: paragraph
+      text: "Opening the cue list activated malicious code inside the document."
+  D:
+    - type: paragraph
+      text: "Connecting the drive launched a program that erased the list."
+key: D
+option_order: free
+judgment: false
+option_evidence:
+  A: "The folder opened seven seconds after deletion."
+  B: "Row 3 records a deletion by a program, not a replacement copy."
+  C: "There is no cue file opening before process 418 starts."
+  D: "The automatic launch in row 2 created the process that performed the deletion."
+misconception_tags:
+  - reverses-chronology
+  - assumes-file-replacement
+  - assumes-host-document-open
+explanation:
+  - type: paragraph
+    text: "The drive connection led to an automatic launch. The same process number, 418, appears on the deletion two seconds later. The musician opened the folder afterward. The log shows neither a replacement copy nor a user opening the cue list to start the program."
+difficulty: medium
+est_seconds: 61
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: removable-media-autorun
+  evidence_kind: log-line
+  direction: consequence
+scenario: rehearsal-media-incident
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-1-q29
+exam: exam-1
+number: 29
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.C
+ek: [5.2.C.2, 5.2.C.7]
+skill_category: 2
+skill: 2.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "At Settlefin Tours, a guide consults routes and records attendance. A planner revises routes without handling attendance. Under role-based access control, both jobs inherit a common role plus their own grants. Editing includes reading. Adding an attendance entry gives no access to earlier entries. Which allocation best follows least privilege?"
+options:
+  A:
+    - type: paragraph
+      text: "Common role reads routes. Guides edit attendance. Planners edit routes."
+  B:
+    - type: paragraph
+      text: "Common role adds attendance. Guides read routes. Planners edit routes."
+  C:
+    - type: paragraph
+      text: "Common role reads routes. Guides add attendance. Planners edit routes."
+  D:
+    - type: paragraph
+      text: "Common role edits routes. Guides add attendance. Planners read routes."
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: A
+  why: "It gives the right route access to both jobs, but attendance editing includes reading earlier entries. The separate entry permission covers a guide’s duty."
+option_evidence:
+  A: "Attendance editing lets guides read past entries beyond their duties."
+  B: "The common grant lets planners add attendance entries."
+  C: "Both need route reading, and just the specified jobs get entry and revision rights."
+  D: "Guides inherit the right to change routes through the common role."
+misconception_tags:
+  - grant-attendance-history
+  - share-entry-right
+  - inherit-route-edit
+explanation:
+  - type: paragraph
+    text: "Start with what both jobs need. Guides consult routes, and planners read routes as part of editing them. Give both jobs route reading, then give guides attendance entry and planners route editing. Attendance editing would expose past entries to guides. Sharing attendance entry would extend it to planners, and sharing route editing would extend it to guides."
+difficulty: hard
+est_seconds: 99
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: restricted-role-bundle
+  evidence_kind: scenario-fact
+  direction: remedy
+scenario: tour-role-assignment
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

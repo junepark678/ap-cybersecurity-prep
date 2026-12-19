@@ -1,28 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="598" height="244" viewBox="0 0 598 244">
-  <title>Approaches and destinations at the sorting hub</title>
-  <rect width="598" height="244" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="286" viewBox="0 0 600 286">
+  <title>Entry route and guard windows at the courier sorting hub</title>
+  <rect width="600" height="286" fill="#fff"/>
   <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#182331">
-    <rect x="394" y="8" width="196" height="228" fill="#edf2f6" stroke="#182331" stroke-width="1.5" rx="5"/>
-    <text x="492" y="32" font-weight="bold">Restricted area</text>
-    <rect x="6" y="34" width="154" height="50" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
-    <text x="83" y="65">Footpath</text>
-    <rect x="6" y="160" width="154" height="50" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
-    <text x="83" y="191">Loading lane</text>
-    <rect x="439" y="48" width="142" height="48" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
-    <text x="510" y="78">Sorting desks</text>
-    <rect x="439" y="163" width="142" height="48" fill="#fff" stroke="#182331" stroke-width="2" rx="5"/>
-    <text x="510" y="193">Dispatch</text>
-    <rect x="232" y="90" width="162" height="64" fill="#fff" stroke="#182331" stroke-width="2"/>
-    <text x="313" y="75" font-weight="bold">Vestibule</text>
-    <path d="M160 59 L207 122 H416 L438 72 M160 185 L207 122 M416 122 L438 187" stroke="#182331" stroke-width="2.5" fill="none"/>
-    <path d="M232 103 V141 M394 103 V141" stroke="#182331" stroke-width="5" fill="none"/>
-    <path d="M227 122 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
-    <path d="M325 122 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
-    <path d="M414 122 l-10 -6 v12 Z" stroke="#182331" stroke-width="1" fill="#182331"/>
-    <text x="232" y="180" font-size="17">Outer</text>
-    <text x="232" y="201" font-size="17">door</text>
-    <text x="361" y="180" font-size="17">Inner</text>
-    <text x="361" y="201" font-size="17">door</text>
-    <path d="M367 163 L392 142 M232 163 V144" stroke="#182331" stroke-width="1.5" fill="none"/>
+    <path d="M181 86 H592 V174 H181" fill="#edf2f6" stroke="#182331" stroke-width="2"/>
+    <rect x="301" y="86" width="164" height="88" fill="#c9dce6"/>
+    <text x="383" y="115" font-weight="bold">Vestibule</text>
+    <text x="63" y="60">Footpath</text>
+    <text x="75" y="186">Loading lane</text>
+    <path d="M9 74 H120 L181 140 H579 M9 202 H120 L181 140"
+          fill="none" stroke="#182331" stroke-width="2.5"/>
+    <path d="M110 74 l-11 -6 v12 Z M110 202 l-11 -6 v12 Z M269 140 l-11 -6 v12 Z
+             M432 140 l-11 -6 v12 Z M580 140 l-11 -6 v12 Z"/>
+    <path d="M301 85 V175 M465 85 V175" stroke="#182331" stroke-width="6"/>
+    <g fill="#fff" stroke="#182331" stroke-width="2">
+      <rect x="196" y="78" width="86" height="16"/>
+      <rect x="340" y="78" width="86" height="16"/>
+      <rect x="485" y="78" width="86" height="16"/>
+      <rect x="18" y="216" width="86" height="16"/>
+    </g>
+    <path d="M196 86 H282 M340 86 H426 M485 86 H571 M18 224 H104"
+          stroke="#526576" stroke-width="2"/>
+    <text x="239" y="32">Lobby<tspan x="239" dy="22">window</tspan></text>
+    <text x="383" y="32">Parcel<tspan x="383" dy="22">window</tspan></text>
+    <text x="528" y="32">Sorting<tspan x="528" dy="22">window</tspan></text>
+    <text x="68" y="260">Lane window</text>
+    <path d="M301 181 V201 M465 181 V201" stroke="#526576" stroke-width="1.5"/>
+    <text x="301" y="225">Locked<tspan x="301" dy="22">outer door</tspan></text>
+    <text x="465" y="225">Locked<tspan x="465" dy="22">inner door</tspan></text>
   </g>
 </svg>

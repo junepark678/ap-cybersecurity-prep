@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-1-q12
+exam: exam-1
+number: 12
+set_id: null
+unit: "4"
+topic: "4.4"
+lo: 4.4.C
+ek: [4.4.C.1]
+skill_category: 3
+skill: 3.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Two scan methods on the same ticket terminal"
+      columns: ["Trial", "Processor load", "Scan time", "Delivery time"]
+      rows:
+        - ["J", "Light", "3 s", "2 s"]
+        - ["K", "Light", "5 s", "2 s"]
+        - ["J", "Heavy", "8 s", "4 s"]
+        - ["K", "Heavy", "13 s", "4 s"]
+stem:
+  - type: paragraph
+    text: >-
+      A terminal with limited processing power uses signature matching and anomaly analysis.
+      The trials follow their usual speed ranking. Under heavy load, a signature alert is due
+      within 11 seconds of scan start. Delivery begins when scanning ends. Which result should
+      the operator record?
+options:
+  A:
+    - type: paragraph
+      text: "Trial J would be 1 second late."
+  B:
+    - type: paragraph
+      text: "Trial J would be 3 seconds early."
+  C:
+    - type: paragraph
+      text: "Trial K would be 6 seconds late."
+  D:
+    - type: paragraph
+      text: "Trial K would be 4 seconds early."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The faster scan is J. Its heavy-load total is 8 + 4 = 12 seconds."
+  B: "Eight seconds leaves three seconds before delivery is counted."
+  C: "Thirteen plus four describes the slower method, K."
+  D: "Seven seconds is K's light-load total, for the wrong method and load."
+misconception_tags:
+  - omitted-delivery
+  - reversed-scan-speed
+  - wrong-load-trial
+explanation:
+  - type: paragraph
+    text: >-
+      Signature matching generally runs faster on a constrained device. J is faster at both
+      loads. Under heavy load the scan takes 8 seconds and delivery takes 4 more, so the alert
+      arrives 1 second late. Counting the scan alone gives a 3-second cushion. The other
+      margins come from K under heavy and light loads.
+difficulty: hard
+est_seconds: 92
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: endpoint-scan-latency-against-alert-deadline
+  evidence_kind: table-row
+  direction: consequence
+scenario: ticket-hall-scan-trials
+artifacts: [table]
+verification:
+  kind: computed
+  hook: scans.alert-deadline
+bank: exam

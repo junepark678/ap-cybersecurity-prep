@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-2-q40
+exam: exam-2
+number: 40
+set_id: exam-2-s04
+unit: '4'
+topic: '4.1'
+lo: 4.1.D
+ek:
+- 4.1.D.2
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus:
+  ref: exam-2-s04
+stem:
+- type: paragraph
+  text: Which entry best documents the risk of the known network crash at the nursery, weighing both
+    the likelihood of disruption and the harm it could cause?
+options:
+  A:
+  - type: paragraph
+    text: Moderate risk. A crash is plausible, but losing the alarm would affect monitoring without directly interrupting circulation.
+  B:
+  - type: paragraph
+    text: High risk. The stock depends on the alarm, and repeated hostile traffic suggests it has already failed.
+  C:
+  - type: paragraph
+    text: High risk. Hostile traffic reaches a vulnerable service, and losing the sole alarm could cost the stock.
+  D:
+  - type: paragraph
+    text: Moderate risk. A crash could cost the stock, but the lack of reported crashes suggests little exposure.
+key: C
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: It recognizes the potential loss, but the service is exposed to hostile traffic even without
+    a reported crash.
+option_evidence:
+  A: Staff rely on the alarm to respond to a circulation failure in time.
+  B: Hostile traffic indicates exposure but does not show that the alarm has failed.
+  C: Public access and repeated hostile traffic expose OS 5, and the tank alarm is essential.
+  D: Public access and repeated hostile traffic show exposure despite the lack of reported crashes.
+misconception_tags:
+- discounts-monitoring-loss
+- treats-traffic-as-failure
+- equates-clean-history-with-low-exposure
+explanation:
+- type: paragraph
+  text: The public service runs on OS 5 and already receives hostile traffic. That makes a crash
+    plausible even without a past report. The traffic alone cannot tell us whether a crash has
+    occurred. The alarm does not control circulation, but losing it could keep staff from spotting
+    a problem in time to save the stock. That threat to an essential operation warrants a high rating.
+difficulty: hard
+est_seconds: 91
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: essential-node-likelihood
+  evidence_kind: config-setting
+  direction: forward
+scenario: hatchery-update-round
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam

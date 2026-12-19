@@ -1,0 +1,17 @@
+id: synthetic-policy-q04
+number: 4
+verification: {kind: computed, hook: policy.length-compliance}
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Spring Arts requires each classroom computer to reject new passwords shorter
+      than 13 characters. The front computer accepts a 10-character password. The rear
+      computer accepts a 13-character password. Which entry should the technician record
+      for minimum length compliance?
+options:
+  A: [{type: paragraph, text: "Noncompliant at the front, noncompliant at the rear"}]
+  B: [{type: paragraph, text: "Noncompliant at the front, undetermined at the rear"}]
+  C: [{type: paragraph, text: "Undetermined at the front, undetermined at the rear"}]
+  D: [{type: paragraph, text: "Undetermined at the front, noncompliant at the rear"}]
+key: B

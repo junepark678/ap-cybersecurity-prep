@@ -1,0 +1,27 @@
+schema_version: 1
+id: exam-5-s01
+exam: exam-5
+title: Bricklace Workshops application review
+kind: excerpt
+blocks:
+- type: excerpt
+  title: Receipt change
+  body:
+  - type: paragraph
+    text: Receipts may show a delivery town but must hide the street and phone number. An AI
+      assistant proposes a code change that removes the street and leaves the town and phone
+      number visible.
+- type: excerpt
+  title: Class bookings
+  body:
+  - type: paragraph
+    text: The browser accepts a seat count in a text box and checks for a number. A remote web
+      application sends the value it receives straight into the price calculation. The browser
+      displays the returned price.
+- type: excerpt
+  title: Release policy
+  body:
+  - type: paragraph
+    text: Account for privacy in the design, build protection into the application and test
+      with sample records before release. The class roster must omit home addresses, including
+      in printed copies.

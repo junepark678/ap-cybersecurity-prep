@@ -1,0 +1,25 @@
+id: sample-release-q01
+number: 1
+stimulus:
+  blocks:
+    - type: table
+      caption: Digest prefixes by file revision
+      columns: [File, Required revision, Approved R1, Approved R2, Current]
+      rows:
+        - ["tile.svg", "R1", "003abc00", "041ca390", "003ABC00"]
+        - ["line.txt", "R2", "7cd4411a", "0bc0230a", "0bc0230a"]
+        - ["star.svg", "R1", "9a9a10fa", "a9800015", "a9800015"]
+        - ["part.pdf", "R2", "3fb67870", "fe01990b", "fe01990b"]
+stem:
+  - type: paragraph
+    text: >-
+      A release package requires a specific revision of each file. The table shows the
+      first eight characters of each digest. Staff confirmed each apparent match using
+      the full digests. Which current file differs from its required revision?
+options:
+  A: [{type: paragraph, text: "star.svg"}]
+  B: [{type: paragraph, text: "tile.svg"}]
+  C: [{type: paragraph, text: "line.txt"}]
+  D: [{type: paragraph, text: "part.pdf"}]
+key: A
+verification: {kind: computed, hook: hashes.required-revision}

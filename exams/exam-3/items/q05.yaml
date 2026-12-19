@@ -1,0 +1,62 @@
+schema_version: 1
+id: exam-3-q05
+exam: exam-3
+number: 5
+set_id: null
+unit: "5"
+topic: "5.1"
+lo: 5.1.C
+ek: [5.1.C.4]
+skill_category: 1
+skill: 1.D
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: "Highreed Conservatory rates a file’s broad read permissions as low risk when unauthorized reading is unlikely and would cause little harm. Staff routinely open files on the main page but rarely visit the archive. Which entry best supports a low rating?"
+options:
+  A:
+    - type: paragraph
+      text: "A rehearsal plan on the main page repeats the posted timetable."
+  B:
+    - type: paragraph
+      text: "A room plan in the archive repeats the directions on public signs."
+  C:
+    - type: paragraph
+      text: "Audition notes on the main page reveal students’ private concerns."
+  D:
+    - type: paragraph
+      text: "An audition list in the archive reveals confidential decisions."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: "The archive supports the low likelihood estimate, but the decision list reveals sensitive information."
+option_evidence:
+  A: "Staff routinely open main page files despite the limited harm from this plan."
+  B: "The archive sees few visits and the plan repeats public directions."
+  C: "The main page gets regular use and the notes contain private information."
+  D: "The archive sees little use but disclosure would reveal a sensitive decision."
+misconception_tags:
+  - minor-harm-alone
+  - ignore-both-risk-factors
+  - limited-access-alone
+explanation:
+  - type: paragraph
+    text: "The room plan meets both conditions. An unauthorized reader is unlikely to open an archived file, and the directions are already public. The rehearsal plan is equally harmless but appears where staff routinely open files. Both audition files could cause harm, even the list in the rarely visited archive."
+difficulty: medium
+est_seconds: 71
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: low-sensitivity-file-rating
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: rehearsal-file-rating
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

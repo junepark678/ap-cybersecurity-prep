@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-3-q38
+exam: exam-3
+number: 38
+set_id: null
+unit: '5'
+topic: '5.6'
+lo: 5.6.D
+ek:
+- 5.6.D.2
+skill_category: 3
+skill: 3.A
+ai_support: none
+stimulus:
+  blocks:
+  - type: code
+    variant: terminal
+    text: |-
+      asorrel@score-ws ~ % shasum cue.txt
+      5d4ece9f308252cea7145e49ee5a99e8cdb0f6cb  cue.txt
+      asorrel@score-ws ~ % shasum -a 256 timings.txt
+      ebf012de4d6e1249c2e503cfc5e96073f8b2da1549fb2b1d59f0b531a81bae26  timings.txt
+      asorrel@score-ws ~ % md5sum cue.txt
+      72f92357220a564950f76a33fd38a318  cue.txt
+      asorrel@score-ws ~ % shasum -a 256 cue.txt
+      8a93474a6415ab9488f489c0796602b7f183455b9aba6beeee898581ff925731  cue.txt
+stem:
+- type: paragraph
+  text: Aki Sorrel at Highreed Conservatory works in the Zsh shell shown. Aki reports that the digest
+    recorded for cue.txt is its SHA-256 digest.
+- type: paragraph
+  text: Which digest in the output supports Aki's report?
+options:
+  A:
+  - type: paragraph
+    text: The digest beginning 8a93474a
+  B:
+  - type: paragraph
+    text: The digest beginning ebf012de
+  C:
+  - type: paragraph
+    text: The digest beginning 5d4ece9f
+  D:
+  - type: paragraph
+    text: The digest beginning 72f92357
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: This digest comes from shasum -a 256 cue.txt, the Zsh command that computes a SHA-256 digest of
+    cue.txt.
+  B: This digest comes from shasum -a 256, so it is SHA-256, but of timings.txt, not cue.txt.
+  C: This digest comes from shasum without the -a 256 option, so it is not the SHA-256 digest; its 40
+    characters also do not fit SHA-256.
+  D: This digest comes from md5sum, a different algorithm, so it is not the SHA-256 digest of cue.txt.
+misconception_tags:
+- shasum-default-as-sha256
+- right-command-wrong-file
+- any-digest-command-is-sha256
+explanation:
+- type: paragraph
+  text: In the Zsh shell, a SHA-256 digest is computed with shasum and the -a 256 option. In Bash the
+    equivalent command is sha256sum, and in PowerShell it is Get-FileHash with -Algorithm SHA256.
+- type: paragraph
+  text: The last command, shasum -a 256 cue.txt, printed the digest beginning 8a93474a, so option A
+    is correct. Option B also comes from shasum -a 256, but for timings.txt. Option C comes from shasum
+    without -a 256, and option D comes from md5sum; neither is a SHA-256 digest.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: zsh-sha256-option
+  evidence_kind: command-output
+  direction: inverse
+scenario: highreed-cue-digest-zsh
+artifacts:
+- terminal
+verification:
+  kind: none
+  hook: none
+bank: exam

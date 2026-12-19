@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-3-q41
+exam: exam-3
+number: 41
+set_id: null
+unit: "5"
+topic: "5.2"
+lo: 5.2.C
+ek: [5.2.C.5, 5.2.C.6]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus:
+  blocks:
+    - type: table
+      caption: "Independent requests under mandatory access control"
+      columns: ["Request","User level","Read from","Write to"]
+      rows:
+        - ["Mix","2","3","2"]
+        - ["Cue","3","2","4"]
+        - ["Track","3","3","2"]
+        - ["Voice","2","3","1"]
+stem:
+  - type: paragraph
+    text: "An administrator assigned these levels, with 4 highest and 1 lowest. Each request needs both operations on the indicated file levels. Under the Bell-LaPadula confidentiality rules alone, which request can proceed, and why?"
+options:
+  A:
+    - type: paragraph
+      text: "Mix can proceed because it reads up and writes at its own level."
+  B:
+    - type: paragraph
+      text: "Cue can proceed because it reads down and writes up."
+  C:
+    - type: paragraph
+      text: "Track can proceed because it reads at its own level and writes down."
+  D:
+    - type: paragraph
+      text: "Voice can proceed because it reads up and writes down."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Mix would read at level 3 from level 2, a prohibited read up."
+  B: "At level 3 the user can read level 2 and write level 4."
+  C: "Track would write at level 2 from level 3, a prohibited write down."
+  D: "Voice would both read up and write down."
+misconception_tags:
+  - check-write-alone
+  - check-read-alone
+  - reverse-confidentiality-flow
+explanation:
+  - type: paragraph
+    text: "Compare each file level with the user’s assigned level. Bell-LaPadula bars reading higher and writing lower. Cue satisfies both checks, since 2 is below 3 and 4 is above it. Mix fails the read check despite its permitted write. Track fails the write check despite its permitted read. Voice fails both."
+difficulty: hard
+est_seconds: 98
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: confidentiality-level-decision
+  evidence_kind: table-row
+  direction: forward
+scenario: mixing-room-levels
+artifacts: [table]
+verification:
+  kind: none
+  hook: none
+bank: exam

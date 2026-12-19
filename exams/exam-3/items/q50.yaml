@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-3-q50
+exam: exam-3
+number: 50
+set_id: exam-3-s05
+unit: '3'
+topic: '3.2'
+lo: 3.2.B
+ek:
+- 3.2.B.1
+- 3.2.B.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  ref: exam-3-s05
+stem:
+- type: paragraph
+  text: A technician must choose between profiles 1 and 2. The goal is to make the network
+    harder to discover. Which entry best records the choice and compares how the profiles
+    protect intercepted frames?
+options:
+  A:
+  - type: paragraph
+    text: Install profile 1. It gives intercepted frames stronger protection.
+  B:
+  - type: paragraph
+    text: Install profile 2. Both profiles give intercepted frames equal protection.
+  C:
+  - type: paragraph
+    text: Install profile 1. Both profiles give intercepted frames equal protection.
+  D:
+  - type: paragraph
+    text: Install profile 2. It gives intercepted frames stronger protection.
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: Profile 2 reduces discovery, but turning off beacons adds no encryption to captured frames.
+option_evidence:
+  A: Profile 1 broadcasts beacons and uses the same encryption as profile 2.
+  B: Profile 2 suppresses beacon broadcasts. Both profiles use WPA3 to protect frame contents.
+  C: The protection is equal, but profile 1 broadcasts beacons that help listeners find the network.
+  D: Profile 2 makes discovery harder, but its WPA3 protection is the same as profile 1's.
+misconception_tags:
+- broadcasts-as-stronger-encryption
+- overlooks-discovery
+- suppression-as-stronger-encryption
+explanation:
+- type: paragraph
+  text: Beacons help listeners discover a network. Profile 1 sends them and profile 2
+    suppresses them, so profile 2 makes discovery harder. If a listener captures traffic,
+    WPA3 protects the contents under either profile. The beacon setting does not change
+    the strength of that protection.
+difficulty: medium
+est_seconds: 64
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: compare
+  concept: beacon-and-protection-settings
+  evidence_kind: config-setting
+  direction: forward
+scenario: highreed-wireless
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: policy.profile-comparison
+bank: exam

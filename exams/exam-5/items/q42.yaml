@@ -1,0 +1,70 @@
+schema_version: 1
+id: exam-5-q42
+exam: exam-5
+number: 42
+set_id: null
+unit: "5"
+topic: "5.3"
+lo: 5.3.B
+ek: [5.3.B.3]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus:
+  blocks:
+    - type: code
+      variant: terminal
+      text: |-
+        Software inventory excerpt
+        Host          Installed utility
+        part-scan     chmod
+        slate-ws      openssl
+        lace-kiosk    ls
+        bench-ap      getfacl
+stem:
+  - type: paragraph
+    text: "A technician is looking for a utility that supports symmetric file encryption. Which inventory entry names such a tool?"
+options:
+  A:
+    - type: paragraph
+      text: "The utility listed for part-scan"
+  B:
+    - type: paragraph
+      text: "The utility listed for slate-ws"
+  C:
+    - type: paragraph
+      text: "The utility listed for lace-kiosk"
+  D:
+    - type: paragraph
+      text: "The utility listed for bench-ap"
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The entry for part-scan names chmod, a permission utility."
+  B: "The entry for slate-ws names OpenSSL, a symmetric file encryption tool."
+  C: "The entry for lace-kiosk names ls, a file listing utility."
+  D: "The entry for bench-ap names getfacl, an access list utility."
+misconception_tags:
+  - permission-tool-as-cipher
+  - listing-tool-as-cipher
+  - access-list-tool-as-cipher
+explanation:
+  - type: paragraph
+    text: "OpenSSL, listed for slate-ws, supports symmetric file encryption. The other entries identify tools for changing permissions (chmod), listing files (ls) and viewing access control lists (getfacl)."
+difficulty: easy
+est_seconds: 43
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: locate
+  concept: symmetric-tool-recognition
+  evidence_kind: command-output
+  direction: inverse
+scenario: workstation-utility-index
+artifacts: [terminal]
+verification:
+  kind: none
+  hook: none
+bank: exam

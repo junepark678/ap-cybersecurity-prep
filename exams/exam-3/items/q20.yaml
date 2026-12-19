@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q20
+exam: exam-3
+number: 20
+set_id: exam-3-s01
+unit: '5'
+topic: '5.1'
+lo: 5.1.A
+ek:
+- 5.1.A.3
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-3-s01
+stem:
+- type: paragraph
+  text: Under the permissions shown in the listing, which account and access class could explain the
+    unauthorized edit during the recorded sign-ins?
+options:
+  A:
+  - type: paragraph
+    text: tdel using the rights of the file group
+  B:
+  - type: paragraph
+    text: asorrel using the rights of the file group
+  C:
+  - type: paragraph
+    text: nkern using the rights of other users
+  D:
+  - type: paragraph
+    text: asorrel using the rights of the owner
+key: B
+option_order: free
+judgment: false
+option_evidence:
+  A: This group member was signed out during the edit.
+  B: The signed-in member of riglead has write access through the middle triplet.
+  C: The last triplet grants nkern read access alone.
+  D: The player belongs to lroe, not asorrel.
+misconception_tags:
+- ignores-absence
+- read-as-write
+- group-as-owner
+explanation:
+- type: paragraph
+  text: The middle triplet gives riglead write access even though studio policy reserves edits for
+    lroe. Of the two group members, asorrel was signed in and tdel was absent. The owner is lroe,
+    and nkern has read access without write access.
+difficulty: hard
+est_seconds: 83
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: unauthorized-edit-path
+  evidence_kind: permission-bits
+  direction: consequence
+scenario: studio-staff-files
+artifacts:
+- terminal
+verification:
+  kind: computed
+  hook: permissions.edit-path
+bank: exam

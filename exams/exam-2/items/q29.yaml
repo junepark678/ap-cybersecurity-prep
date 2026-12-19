@@ -1,0 +1,84 @@
+schema_version: 1
+id: exam-2-q29
+exam: exam-2
+number: 29
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.E
+ek: [5.6.E.1]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Parts lookup log with request IDs and field numbers"
+      rows:
+        - n: 1
+          text: "Mar 15 10:24:10 pedal-04 forms: id=K2 field1=part field2=finish"
+        - n: 2
+          text: "Mar 15 10:24:11 pedal-04 forms: id=K3 field1=finish field2=part"
+        - n: 3
+          text: "Mar 15 10:24:12 pedal-04 lookup: id=K3 field1=MATTE field2=WHERE"
+        - n: 4
+          text: "Mar 15 10:24:13 pedal-04 lookup: id=K2 field1=WHEEL field2=GREEN"
+        - n: 5
+          text: "Mar 15 10:24:14 pedal-04 query: id=K2 template-word=FROM"
+        - n: 6
+          text: "Mar 15 10:24:15 pedal-04 query: id=K3 template-word=WHERE"
+stem:
+  - type: paragraph
+    text: >-
+      The forms service records the order of the fields for each request. The lookup service
+      logs the submitted values. The query service lists words in the application’s own
+      template. Part and finish normally contain five-letter product terms. Which entry
+      should an analyst report as a possible SQL injection indicator in submitted data?
+options:
+  A:
+    - type: paragraph
+      text: "The part entry in K3"
+  B:
+    - type: paragraph
+      text: "The part entry in K2"
+  C:
+    - type: paragraph
+      text: "The finish entry in K3"
+  D:
+    - type: paragraph
+      text: "The finish entry in K2"
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "K3 maps its second value, WHERE, to part."
+  B: "K2 supplies WHEEL for part. FROM is recorded separately in the template."
+  C: "K3 maps its first value, MATTE, to finish."
+  D: "K2 supplies GREEN for finish."
+misconception_tags:
+  - template-as-user-data
+  - reused-field-order
+  - uppercase-as-indicator
+explanation:
+  - type: paragraph
+    text: >-
+      Follow K3 from row 2 to row 3. Its second field is part, and WHERE is a database
+      keyword in a place meant for a product term. That warrants review without proving an
+      attack. MATTE is the finish. K2 supplies WHEEL and GREEN. Capital letters alone are
+      routine here, and words in the application’s template do not come from the user.
+difficulty: hard
+est_seconds: 99
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: trace
+  concept: suspicious-query-field
+  evidence_kind: event-sequence
+  direction: forward
+scenario: repair-part-lookup
+artifacts: [log]
+verification:
+  kind: none
+  hook: none
+bank: exam

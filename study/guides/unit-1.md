@@ -110,8 +110,9 @@ Which information, and what could someone do with it?
 - **Loss of browser data.** A harmful download could copy saved information
   out of the browser, even if Mira never fills out a form.
 - **Credential theft.** A link could take Mira to an imitation sign-in page.
-  Whoever controls it can collect the username and password she enters there,
-  even if she downloads nothing.
+  Whoever controls it can collect the username and password she enters there.
+  To check whether anyone then used those details, staff would need records
+  from the real service.
 
 Suppose Mira has already replied with the code. Waiting for it to expire leaves
 open the possibility that someone has already used it. She should promptly tell
@@ -132,8 +133,10 @@ explaining why this message deserves attention.
 2. A notice reads “You’ll lose your place if you leave this line.” Give the
    strongest Unit 1 pressure label. What extra wording would establish a short
    deadline too?
-3. Mira enters her password on a lookalike booking page and closes it. Her
-   device reports no new software. What loss should she still report?
+3. A caller knows Mira’s booking time and asks for her password to keep
+   the booking. Mira opens the library calendar herself and sees that time
+   beside her name on a public list. What does the calendar confirm?
+   Why does the caller’s knowledge carry little weight?
 4. A friend says, “I could only use that code once, so it was fine to share it.”
    Which use of the code has the friend overlooked?
 
@@ -145,9 +148,10 @@ explaining why this message deserves attention.
 2. **Intimidation.** Losing a place is the threatened consequence. A phrase
    such as “within the next minute” would add urgency. If you picked urgency,
    try finding a time limit in the original words.
-3. **Credential capture.** Whoever runs the imitation page may now have the
-   password. A check for newly installed software can miss a loss that happened
-   entirely through a form.
+3. **The booking time is correct.** Anyone who can read the public list
+   can repeat Mira’s name and time. Those details give her no reason to
+   trust the caller with her password. She can check the request with the
+   library using a number she already knows.
 4. **Someone else could use it first.** A single successful use may be enough
    to finish a sign-in. Ask who started the sign-in before using any code.
 

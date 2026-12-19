@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-3-q45
+exam: exam-3
+number: 45
+set_id: exam-3-s04
+unit: '5'
+topic: '5.6'
+lo: 5.6.C
+ek:
+- 5.6.C.2
+skill_category: 3
+skill: 3.C
+ai_support: output-review
+stimulus:
+  ref: exam-3-s04
+stem:
+- type: paragraph
+  text: Staff need two minutes to review the export alert and cancel the queued transfers together.
+    The AI sent the alert as the drafts entered the queue, three minutes before the first transfer
+    began. When staff saw the alert, the next transfer was four minutes away. Which explanation
+    best evaluates the AI's claim?
+options:
+  A:
+  - type: paragraph
+    text: The claim held when issued. Staff can still cancel both queued transfers in time.
+  B:
+  - type: paragraph
+    text: The claim still holds. Canceling both transfers also recalls the first draft.
+  C:
+  - type: paragraph
+    text: The claim came too late. Even immediate review would have missed the first transfer.
+  D:
+  - type: paragraph
+    text: The claim held when issued. Staff will miss the next transfer but can stop the last.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: D
+  why: The original warning gave enough time, and the four minutes remaining still allow
+    staff to complete the two-minute response before the next transfer.
+option_evidence:
+  A: The two-minute response fits the original three-minute window and the four minutes left to stop the two queued drafts.
+  B: The memo says an outsider already received the first draft. Canceling queued transfers cannot undo that disclosure.
+  C: An immediate response would have finished a minute before the first transfer began.
+  D: Four minutes remain before the next transfer, twice the time needed to cancel both.
+misconception_tags:
+- full-recovery-assumed
+- reading-time-as-issue-time
+- overlooks-remaining-response-time
+explanation:
+- type: paragraph
+  text: When the AI sent the alert, staff had three minutes before the first transfer.
+    A two-minute response could have stopped all three. By the time staff read the alert,
+    an outsider already had one draft. Canceling the queue cannot undo that disclosure,
+    but four minutes still leave enough time to stop both pending transfers.
+difficulty: medium
+est_seconds: 78
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: immediate-review-benefit
+  evidence_kind: message-body
+  direction: consequence
+scenario: glassmoth-triage
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

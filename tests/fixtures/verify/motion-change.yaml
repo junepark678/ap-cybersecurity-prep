@@ -1,0 +1,28 @@
+id: synthetic-motion-q01
+number: 1
+stimulus:
+  blocks:
+    - type: figure
+      src: figures/example.svg
+      caption: >-
+        Paint studio. Dots mark doorways. Shading shows the motion detector’s field.
+        Arrows show routine hall traffic.
+      alt: >-
+        The westbound path carries 12 passes per hour. The eastbound path carries 36 passes per hour.
+        The proposed field covers the west door and the eastbound path.
+        The current field covers both doors and the westbound path.
+stem:
+  - type: paragraph
+    text: >-
+      At Birch Works, the guard wants to detect entry through either studio door
+      while limiting nuisance alarms. Each pass through the field triggers an alert.
+      Hall traffic bypasses the doors.
+  - type: paragraph
+    text: Which assessment best describes the effect of moving the detector as shown?
+options:
+  A: [{type: paragraph, text: "Routine alerts decrease, and entries through both doors still trigger alerts."}]
+  B: [{type: paragraph, text: "Routine alerts increase, but entries through both doors still trigger alerts."}]
+  C: [{type: paragraph, text: "Routine alerts increase, and entries through the east door can go undetected."}]
+  D: [{type: paragraph, text: "Routine alerts decrease, but entries through the east door can go undetected."}]
+key: C
+verification: {kind: computed, hook: figures.motion-change}

@@ -1,0 +1,67 @@
+schema_version: 1
+id: exam-2-q19
+exam: exam-2
+number: 19
+set_id: exam-2-s01
+unit: '2'
+topic: '2.2'
+lo: 2.2.B
+ek:
+- 2.2.B.4
+- 2.2.B.5
+skill_category: 1
+skill: 1.B
+ai_support: none
+stimulus:
+  ref: exam-2-s01
+stem:
+- type: paragraph
+  text: What could the lack of supervision have exposed, even with the printed sheets still
+    in place?
+options:
+  A:
+  - type: paragraph
+    text: Copies of contact details and text typed after the device was attached
+  B:
+  - type: paragraph
+    text: New keystrokes but no contacts unless the original sheets went missing
+  C:
+  - type: paragraph
+    text: Contact details read by the device and interviews played on the computer
+  D:
+  - type: paragraph
+    text: Copies of the contacts and text typed before the device was attached
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: An unattended visitor could copy the sheets, and the device could record later typing.
+  B: Someone could duplicate the details without taking the paper.
+  C: A keystroke recorder senses typing rather than paper or playback.
+  D: The recorder could capture new keystrokes but cannot reach back to earlier typing.
+misconception_tags:
+- missing-original-required
+- keylogger-reads-paper
+- past-input-recovery
+explanation:
+- type: paragraph
+  text: Someone with access to the booth could copy the contacts and leave the sheets behind.
+    The unfamiliar device could capture later typing. Recording keystrokes does not read nearby
+    pages, listen to playback or recover typing from before the device was present.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: explain
+  concept: physical-copy-exposure
+  evidence_kind: message-body
+  direction: consequence
+scenario: oatspire-media
+artifacts:
+- excerpt
+verification:
+  kind: none
+  hook: none
+bank: exam

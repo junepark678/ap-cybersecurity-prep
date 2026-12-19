@@ -1,0 +1,65 @@
+schema_version: 1
+id: exam-3-q02
+exam: exam-3
+number: 2
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.C
+ek: [5.4.C.1]
+skill_category: 2
+skill: 2.A
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Celgrove Studio lists RSA and elliptic curve cryptography (ECC) in a guide to digital
+      signatures. How should the guide classify these two families?
+options:
+  A:
+    - type: paragraph
+      text: "RSA and ECC are both asymmetric."
+  B:
+    - type: paragraph
+      text: "RSA is symmetric and ECC is asymmetric."
+  C:
+    - type: paragraph
+      text: "RSA is asymmetric and ECC is symmetric."
+  D:
+    - type: paragraph
+      text: "RSA and ECC are both symmetric."
+key: A
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "Both families in the guide use public and private key pairs."
+  B: "This classifies ECC correctly but puts RSA in the symmetric group."
+  C: "This classifies RSA correctly but puts ECC in the symmetric group."
+  D: "The symmetric label fits neither family in the guide."
+misconception_tags:
+  - rsa-as-symmetric
+  - ecc-as-symmetric
+  - both-families-as-symmetric
+explanation:
+  - type: paragraph
+    text: >-
+      RSA and elliptic curve cryptography both use public and private key pairs. That
+      makes both families asymmetric. The symmetric label describes systems that use
+      a single shared key, so it fits neither RSA nor ECC.
+difficulty: easy
+est_seconds: 36
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: classify
+  concept: asymmetric-family-recognition
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: studio-cryptography-index
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

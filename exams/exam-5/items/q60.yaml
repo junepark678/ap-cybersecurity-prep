@@ -1,0 +1,109 @@
+schema_version: 1
+id: exam-5-q60
+exam: exam-5
+number: 60
+set_id: null
+unit: '5'
+topic: '5.2'
+lo: 5.2.C
+ek:
+- 5.2.C.1
+- 5.2.C.3
+skill_category: 2
+skill: 2.D
+ai_support: none
+stimulus:
+  blocks:
+  - type: table
+    caption: Rule-based access rules for steps.pdf on lace-kiosk, checked in order; the first rule whose
+      subject, operation and condition match decides.
+    columns:
+    - Rule
+    - Subject
+    - Operation
+    - Object
+    - Condition
+    - Decision
+    rows:
+    - - '1'
+      - instructors
+      - edit
+      - steps.pdf
+      - Mon–Fri, 08:00–18:00
+      - Allow
+    - - '2'
+      - students
+      - read
+      - steps.pdf
+      - During a booked class
+      - Allow
+    - - '3'
+      - any subject
+      - any operation
+      - steps.pdf
+      - Otherwise
+      - Deny
+stem:
+- type: paragraph
+  text: Benno Yu (byu) is an instructor at Bricklace Workshops. At 19:30 on a Tuesday he asks to edit
+    steps.pdf, the craft classroom's lesson guide, and is refused. Which record of the decision is accurate?
+options:
+  A:
+  - type: paragraph
+    text: 'Subject: steps.pdf. Object: byu. Operation: edit. Denied: outside rule 1 hours, so rule 3 applies'
+  B:
+  - type: paragraph
+    text: 'Subject: byu. Object: steps.pdf. Operation: read. Denied: outside rule 2 class times, so rule
+      3 applies'
+  C:
+  - type: paragraph
+    text: 'Subject: byu. Object: steps.pdf. Operation: edit. Denied: the instructor role has no edit right
+      on it'
+  D:
+  - type: paragraph
+    text: 'Subject: byu. Object: steps.pdf. Operation: edit. Denied: outside rule 1 hours, so rule 3 applies'
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: The subject is the one making the request (byu) and the object is what is acted on (steps.pdf); this
+    record swaps them.
+  B: The stem says byu asked to edit, not read, and rule 2 covers students.
+  C: Rule 1 gives instructors edit on steps.pdf, so the role has the right; the time condition is what
+    fails.
+  D: byu requests edit on steps.pdf; 19:30 is outside rule 1's 08:00–18:00, rule 2 does not cover him,
+    so rule 3 denies.
+misconception_tags:
+- subject-object-swapped
+- operation-misrecorded
+- condition-failure-blamed-on-role
+explanation:
+- type: paragraph
+  text: 'A subject requests an operation on an object, and the access control mechanism decides. Here
+    the subject is byu, the object is steps.pdf and the operation is edit. Rule-based access control checks
+    rules on each attempt: rule 1 would allow instructors to edit, but only between 08:00 and 18:00 on
+    weekdays, so at 19:30 it does not match, rule 2 is for students, and rule 3 denies. Option D records
+    this.'
+- type: paragraph
+  text: Option A swaps subject and object. Option B records the wrong operation and rule. Option C blames
+    the role, but rule 1 shows that instructors do hold the edit right; the time condition refused an
+    otherwise authorized subject.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: document
+  concept: rule-based-operation-condition
+  evidence_kind: config-setting
+  direction: forward
+scenario: bricklace-after-hours-edit-refusal
+artifacts:
+- table
+verification:
+  kind: none
+  hook: none
+bank: exam
+review_note: 'Demand: application. The record documents subject, object, operation and the failed condition;
+  the decision is forward from the configured rules.'

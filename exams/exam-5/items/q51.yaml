@@ -1,0 +1,69 @@
+schema_version: 1
+id: exam-5-q51
+exam: exam-5
+number: 51
+set_id: exam-5-s05
+unit: '4'
+topic: '4.4'
+lo: 4.4.B
+ek:
+- 4.4.B.1
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus:
+  ref: exam-5-s05
+stem:
+- type: paragraph
+  text: A technician ruled out one installation of the local detector for lack of resources.
+    Which finding best explains that decision?
+options:
+  A:
+  - type: paragraph
+    text: Device 2 lacks memory but has enough processing capacity.
+  B:
+  - type: paragraph
+    text: Device 4 lacks processing capacity but has enough memory.
+  C:
+  - type: paragraph
+    text: Device 2 lacks both memory and processing capacity.
+  D:
+  - type: paragraph
+    text: Device 4 lacks memory but has enough processing capacity.
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: A single shortfall prevents installation, but the processor has more capacity than the detector
+    needs.
+option_evidence:
+  A: Device 2 has 8 MB against a 12 MB minimum and 12% against a 5% minimum.
+  B: Device 4 has exactly the required 5% processing capacity.
+  C: Device 2 has more than the required processing capacity.
+  D: Device 4 has exactly the required 12 MB of free memory.
+misconception_tags:
+- excludes-processor-minimum
+- two-shortfalls
+- excludes-memory-minimum
+explanation:
+- type: paragraph
+  text: The detector needs both resources. Device 2 has 12% spare processing capacity, above the
+    5% minimum, but just 8 MB of the required 12 MB. Memory alone rules out this installation.
+    Device 4 meets both minimums exactly, so it passes both checks.
+difficulty: medium
+est_seconds: 60
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: limited-local-capacity
+  evidence_kind: table-row
+  direction: inverse
+scenario: bakery-equipment
+artifacts:
+- table
+verification:
+  kind: computed
+  hook: capacity.installation-shortfall
+bank: exam

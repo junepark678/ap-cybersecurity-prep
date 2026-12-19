@@ -1,0 +1,76 @@
+schema_version: 1
+id: exam-5-q55
+exam: exam-5
+number: 55
+set_id: null
+unit: "5"
+topic: "5.6"
+lo: 5.6.B
+ek: [5.6.B.1, 5.6.B.2]
+skill_category: 3
+skill: 3.B
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      Goldfinch Bay Bakery uses two recipe files and one oven settings file. An error in
+      any of them can spoil a batch. Menu files affect just the display. A $20 monthly
+      plan checks only the oven settings and menus for changes. Local digest checks cost $8
+      per file monthly, with or without the plan. With a $30 monthly budget, the bakery
+      chose local checks alone. Which cost comparison best justifies that choice for
+      monitoring files critical to production?
+options:
+  A:
+    - type: paragraph
+      text: "Coverage costs $24 with local checks alone and $36 with the plan."
+  B:
+    - type: paragraph
+      text: "Coverage costs $24 with local checks alone and $28 with the plan."
+  C:
+    - type: paragraph
+      text: "Coverage costs $16 with local checks alone and $36 with the plan."
+  D:
+    - type: paragraph
+      text: "Coverage costs $16 with local checks alone and $28 with the plan."
+key: A
+option_order: free
+judgment: true
+runner_up:
+  option: B
+  why: >-
+    It prices three local checks correctly, but $28 buys the plan and one additional
+    check, leaving a recipe uncovered.
+option_evidence:
+  A: "Three local checks cost $24. The plan plus two recipe checks costs $36."
+  B: "The plan needs two more checks, while $28 includes just one."
+  C: "Two local checks for $16 leave one production file uncovered."
+  D: "Both prices cover just two of the three production files."
+misconception_tags:
+  - supplement-plan-for-one-recipe
+  - omit-local-oven-check
+  - count-files-by-category
+explanation:
+  - type: paragraph
+    text: >-
+      An error in either recipe or in the oven settings can spoil a batch. That makes
+      three files critical to production. Local checks cost 3 × $8 = $24. Spending $16 would
+      cover just two files. The plan covers the oven settings but leaves both recipes
+      to check locally. That brings the total to $20 + $16 = $36. At $28, one recipe
+      would still lack coverage. The $30 budget covers the three local checks but falls
+      short of the plan with both additions.
+difficulty: medium
+est_seconds: 75
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: justify
+  concept: affordable-integrity-monitoring
+  evidence_kind: scenario-fact
+  direction: inverse
+scenario: bakery-recipe-check
+artifacts: []
+verification:
+  kind: computed
+  hook: capacity.integrity-cost
+bank: exam

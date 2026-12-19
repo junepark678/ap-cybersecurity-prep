@@ -1,0 +1,71 @@
+schema_version: 1
+id: exam-1-q24
+exam: exam-1
+number: 24
+set_id: exam-1-s02
+unit: '3'
+topic: '3.5'
+lo: 3.5.E
+ek:
+- 3.5.E.2
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  ref: exam-1-s02
+stem:
+- type: paragraph
+  text: An analyst suspects deliberate radio interference. Which zone shows the characteristic pattern
+    in both the 08:10 and 08:15 reports, and how conclusive is the evidence?
+options:
+  A:
+  - type: paragraph
+    text: The platform ticket hall. The two reports confirm the cause.
+  B:
+  - type: paragraph
+    text: The junction staff lounge. The two reports confirm the cause.
+  C:
+  - type: paragraph
+    text: The platform ticket hall. Confirmation requires a frequency scan for noise.
+  D:
+  - type: paragraph
+    text: The junction staff lounge. Confirmation requires a frequency scan for noise.
+key: D
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: Rows 3 and 5 show 50 and 51 connected devices in the hall. The controller counts cannot
+    establish the cause.
+  B: Rows 4 and 6 show complete loss in the lounge, but repeated counts do not measure noise.
+  C: A scan would be needed for confirmation, but most hall devices stayed connected in both reports.
+  D: The lounge lost 9 of 9 connections and then 8 of 8. No frequency scan was run to confirm
+    interference.
+misconception_tags:
+- largest-count-as-proof
+- repeated-indicator-as-confirmation
+- partial-outage-as-zone-wide-failure
+explanation:
+- type: paragraph
+  text: Compare failures with the number of devices in each zone. The ticket hall had more
+    failures, but 50 of 64 devices and then 51 of 66 stayed connected. In the staff lounge,
+    9 of 9 devices failed and then 8 of 8 failed. That pattern suggests jamming in the lounge.
+    Seeing it twice still leaves the cause uncertain. Confirmation requires a scan that detects
+    noise on the wireless frequencies, and no scan was run.
+difficulty: medium
+est_seconds: 70
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: infer
+  concept: geographic-limits-of-radio-interference-evidence
+  evidence_kind: log-line
+  direction: forward
+scenario: elmloop-wireless-zones
+artifacts:
+- log
+- table
+verification:
+  kind: computed
+  hook: logs.radio-evidence
+bank: exam

@@ -1,0 +1,40 @@
+schema_version: 1
+id: exam-4-s01
+exam: exam-4
+title: Terminal notice board
+kind: log
+blocks:
+- type: paragraph
+  text: Lowbell Ferry accepts plain text notices. Each saved revision has a unique submission number.
+    Readers and dispatchers can read notices. Only dispatchers can change departures.
+    A view records a browser displaying a revision, including a preview.
+- type: log
+  rows:
+  - n: 1
+    text: 'Jul 14 09:00:01 ferry-07 save: user=ealto submission=64 notice=8 revision=1'
+  - n: 2
+    text: 'Jul 14 09:00:10 ferry-07 save: user=tbain submission=65 notice=9 revision=1'
+  - n: 3
+    text: 'Jul 14 09:01:08 ferry-07 save: user=asorel submission=66 notice=8 revision=2'
+  - n: 4
+    text: 'Jul 14 09:01:10 ferry-07 save: user=ealto submission=67 notice=9 revision=2'
+  - n: 5
+    text: 'Jul 14 09:02:00 ferry-07 publish: notice=8 revision=2'
+  - n: 6
+    text: 'Jul 14 09:02:21 ferry-07 view: notice=8 revision=2 user=kfoss reader'
+  - n: 7
+    text: 'Jul 14 09:03:11 ferry-07 view: notice=8 revision=2 user=phan dispatcher'
+  - n: 8
+    text: 'Jul 14 09:04:02 ferry-07 view: notice=9 revision=2 user=lreed dispatcher'
+  - n: 9
+    text: 'Jul 14 09:04:13 ferry-07 view: notice=8 revision=2 user=phan dispatcher'
+  - n: 10
+    text: 'Jul 14 09:04:18 ferry-07 view: notice=8 revision=1 user=tbain reader'
+  - n: 11
+    text: 'Jul 14 09:04:20 ferry-07 save: user=asorel submission=68 notice=9 revision=3'
+  - n: 12
+    text: 'Jul 14 09:04:25 ferry-07 save: user=ealto submission=69 notice=8 revision=3'
+  - n: 13
+    text: 'Jul 14 09:05:00 ferry-07 publish: notice=9 revision=3'
+  - n: 14
+    text: 'Jul 14 09:06:00 ferry-07 AI: flag submission=70 unexpected script tags in plain text field'
