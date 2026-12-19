@@ -138,7 +138,10 @@ fi
 # Keep the pinned outer runtime's own attribution alongside the SPDX texts.
 mkdir -p "$DOC/appimage-runtime"
 cp /spike/runtime-policy.json "$DOC/appimage-runtime/components.json"
-/tools/runtime-x86_64 --appimage-help | sed -n '/^License:/,$p' > "$R/runtime-attribution.txt"
+/tools/runtime-x86_64 --appimage-help > "$R/.runtime-help" 2>&1
+sed -n '/^License:/,$p' "$R/.runtime-help" > "$R/runtime-attribution.txt"
+test -s "$R/runtime-attribution.txt"
+rm "$R/.runtime-help"
 cp "$R/runtime-attribution.txt" "$DOC/appimage-runtime/ATTRIBUTION.txt"
 cp /src/NOTICE.md "$DOC/NOTICE.md"
 # The web bundle's own notices travel with every build of dist/.
