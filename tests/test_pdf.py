@@ -502,6 +502,25 @@ def test_missing_svg_glyph(proofs, tmp_path):
         prepare(root, json.loads((root / "package.json").read_text()), tmp_path)
 
 
+def test_split_after_last_question_has_no_continuation(proofs, tmp_path):
+    root = FIXTURES / "fx-mini"
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(root, json.loads((root / "package.json").read_text()), work)
+    doc = Document("Test", "Section I")
+    doc.line(r"\begin{questionset}{1–2}")
+    doc.line(r"\begin{unit}First question.\end{unit}")
+    doc.line(r"\begin{unit}Last question.\end{unit}")
+    # Force a split at the last unit's penalty, leaving only discardable glue.
+    doc.line(r"\vskip\textheight\end{questionset}")
+    doc.line(r"\begin{unit}Independent question.\end{unit}")
+    typeset("section-i", doc, work, tmp_path, "a4", version)
+    pages = extracted(tmp_path / "section-i.pdf")
+    assert len(pages) == 1
+    assert "Last question." in pages[0] and "Independent question." in pages[0]
+    assert "continue" not in pages[0]
+
+
 @pytest.mark.parametrize("seed", ["glyph", "hint", "oversized", "code", "inline"])
 def test_seeded_section(proofs, seed, tmp_path):
     # Exercise the actual TeX page builder and text layer without editing the fixtures.

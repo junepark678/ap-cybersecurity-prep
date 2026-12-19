@@ -68,8 +68,11 @@ $endif$
      \setbox\itembox=\vsplit\setboxall to \available
      \unvbox\itembox\available=\dimexpr\textheight-40pt\relax
    \repeat
-   \ifdim\available<\textheight\setpagebreak{\range}\setlabel{\range}{continued}\fi
-   \nointerlineskip\box\setboxall\penalty0}
+   % A split at the final unit's penalty can consume the entire set.
+   \ifvoid\setboxall\else
+     \ifdim\available<\textheight\setpagebreak{\range}\setlabel{\range}{continued}\fi
+     \nointerlineskip\box\setboxall
+   \fi\penalty0}
 \newcommand{\setlabel}[2]{%
   \par\vskip5pt{\color{accent}\hrule height 1.6pt}\nobreak
   {\sffamily\bfseries\large Questions #1\hfill\labeltext{#2}\par}\nobreak\vskip3pt}
