@@ -22,20 +22,20 @@ options:
     text: Complete the sign-in to the music library as the teacher
   B:
   - type: paragraph
-    text: Reset the teacher's password for the rehearsal calendar
+    text: Reset the teacher's password for the music library
   C:
   - type: paragraph
     text: Complete the sign-in to the rehearsal calendar as the teacher
   D:
   - type: paragraph
-    text: Complete both sign-ins as the teacher with the shared code
+    text: Complete sign-ins to the rehearsal calendar and the music library as the teacher
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
   A: The music library sent a separate code that the teacher did not share.
-  B: The calendar issued a code for a pending login. A password reset is a different request.
+  B: The shared code applies to a calendar sign-in, not a password reset at the library.
   C: The outsider had the password and now had the current code for the calendar sign-in.
   D: The two services issued separate codes, so the calendar code cannot complete both requests.
 misconception_tags:

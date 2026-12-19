@@ -19,7 +19,8 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Plan and build address removal for both views, then test the screen with sample rosters.
+    text: Plan and build address removal for both views, then test the screen with sample rosters
+      before release.
   B:
   - type: paragraph
     text: Plan both views, build address removal for the screen and check paper copies by hand.
@@ -36,11 +37,11 @@ option_order: free
 judgment: true
 runner_up:
   option: A
-  why: Removing addresses in both views is sound, but testing the screen leaves the print behavior
-    untested.
+  why: Removing addresses in both views before release is sound, but testing the screen alone
+    leaves the print behavior untested.
 option_evidence:
-  A: Removing addresses in both views is sound, but testing the screen leaves the print behavior
-    untested.
+  A: Removing addresses in both views before release is sound, but testing the screen alone
+    leaves the print behavior untested.
   B: A manual check leaves the application free to include addresses in printed output.
   C: Screen and print both receive a designed, implemented and tested safeguard before release.
   D: An update after release leaves the initial product without the planned safeguard.

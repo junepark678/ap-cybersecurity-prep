@@ -24,10 +24,10 @@ options:
     text: Copies of contact details and text typed after the device was attached
   B:
   - type: paragraph
-    text: New keystrokes but no contacts unless the original sheets went missing
+    text: Text typed after attachment but no contacts unless the sheets went missing
   C:
   - type: paragraph
-    text: Contact details read by the device and interviews played on the computer
+    text: Contact details read by the device and text typed before attachment
   D:
   - type: paragraph
     text: Copies of the contacts and text typed before the device was attached
@@ -37,8 +37,8 @@ judgment: false
 runner_up: null
 option_evidence:
   A: An unattended visitor could copy the sheets, and the device could record later typing.
-  B: Someone could duplicate the details without taking the paper.
-  C: A keystroke recorder senses typing rather than paper or playback.
+  B: A visitor could copy the details without taking the paper. The recorder could capture later typing.
+  C: The device cannot read paper or recover keystrokes from before attachment.
   D: The recorder could capture new keystrokes but cannot reach back to earlier typing.
 misconception_tags:
 - missing-original-required
@@ -48,7 +48,7 @@ explanation:
 - type: paragraph
   text: Someone with access to the booth could copy the contacts and leave the sheets behind.
     The unfamiliar device could capture later typing. Recording keystrokes does not read nearby
-    pages, listen to playback or recover typing from before the device was present.
+    pages or recover typing from before the device was present.
 difficulty: medium
 est_seconds: 65
 calibration_anchor: none

@@ -328,6 +328,22 @@ def change(block, old, new):
     block["text"] = block["text"].replace(old, new)
 
 
+def test_combined_sign_in_claim_must_name_both_services():
+    record, blocks = sample(DISCLOSURE)
+    options = record["options"]
+    options["C"] = [
+        paragraph("Complete sign-ins to the band directory and the practice journal as the teacher")
+    ]
+    assert check(record, blocks) == (runner.VERIFIED, "")
+    options["A"], options["C"] = options["C"], options["A"]
+    selects(record, blocks, "C")
+    for other in ("band directory", "unknown service"):
+        options["A"] = [
+            paragraph(f"Complete sign-ins to the band directory and the {other} as the teacher")
+        ]
+        invalid(record, blocks)
+
+
 def test_shared_code_identifies_one_request_and_only_one_service():
     record, blocks = sample(DISCLOSURE)
     change(blocks[2]["body"][0], "current journal", "current directory")

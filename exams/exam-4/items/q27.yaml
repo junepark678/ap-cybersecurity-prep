@@ -15,7 +15,8 @@ stimulus:
   ref: exam-4-s02
 stem:
 - type: paragraph
-  text: Which finding supports classifying the group as hacktivists on the basis of motive?
+  text: Which finding supports classifying the group as hacktivists rather than as another kind
+    of adversary?
 options:
   A:
   - type: paragraph
@@ -34,19 +35,22 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: A website change describes the act without explaining its purpose.
-  B: The group says it acted in protest over the treatment of birds.
-  C: The audience's location says nothing about the group's cause.
-  D: Restoration time describes the response to the incident.
+  A: Any kind of adversary could replace website content, so the act shows no cause.
+  B: The group says it acted in protest over the treatment of birds, a cause that marks
+    hacktivists.
+  C: Any public intrusion can reach readers abroad, so reach says nothing about the group's
+    cause.
+  D: Restoration time describes the response to the incident, not the group's purpose.
 misconception_tags:
 - method-as-motive
 - audience-as-motive
 - duration-as-motive
 explanation:
 - type: paragraph
-  text: Hacktivists use an intrusion to advance a cause. The group tied its action to opposition
-    to captivity. The change to the site describes a method, international readership describes
-    reach, and restoration by evening describes recovery.
+  text: Hacktivists use an intrusion to advance a cause, which sets them apart from other
+    adversaries. The group tied its action to opposition to captivity. The change to the site
+    describes a method any adversary could use, international readership describes reach, and
+    restoration by evening describes recovery.
 difficulty: easy
 est_seconds: 41
 calibration_anchor: none

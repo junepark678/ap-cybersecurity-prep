@@ -30,14 +30,14 @@ stimulus:
       text: 'Sep 21 22:31:40 heath-gw passwd[3188]: password changed for kfoss'
 stem:
 - type: paragraph
-  text: "The eight accounts are sarlen, kfoss, ealto, phan, lreed, tbain, asorel and ldemir. An audit confirmed password spraying with one common password. Staff closed the kfoss session and replaced that password. Other passwords stayed unchanged. If another round with the same guess reaches the gateway, which accounts remain most exposed?"
+  text: "The eight accounts are sarlen, kfoss, ealto, phan, lreed, tbain, asorel and ldemir, and each gives the same access through the gateway. An audit confirmed password spraying with one common password and found no attempts beyond rows 1 to 4. Staff closed the kfoss session and replaced that password. Other passwords stayed unchanged. If another round with the same guess reaches the gateway, which accounts now carry the greatest risk?"
 options:
   A:
   - type: paragraph
     text: No other accounts, since the one account the password opened has been reset.
   B:
   - type: paragraph
-    text: phan, lreed, asorel and ldemir, since the password was not tried against them.
+    text: phan, lreed, asorel and ldemir, since the campaign did not reach them.
   C:
   - type: paragraph
     text: sarlen, ealto and tbain, since the adversary has already targeted them once.
@@ -49,23 +49,23 @@ option_order: free
 judgment: true
 runner_up:
   option: D
-  why: D rightly keeps the untried accounts in view, but rows 1, 2 and 4 show the common password failed for sarlen, ealto and tbain, so those three do not share the same exposure to this campaign's password.
+  why: D rightly keeps the untried accounts in view, but rows 1, 2 and 4 show the common password failed for sarlen, ealto and tbain, so with equal access those three carry less risk from this guess.
 option_evidence:
-  A: Rows 1 to 4 cover four of the eight accounts before row 5 blocks the source, so four accounts were never tested with the password.
-  B: The log shows attempts against sarlen, ealto, kfoss and tbain only; phan, lreed, asorel and ldemir were never tried and could use the common password.
+  A: Rows 1 to 4 reach four of the eight accounts before row 5 blocks the source, so the reset leaves four accounts the campaign did not test.
+  B: The audit confines the campaign to rows 1 to 4, which reach sarlen, ealto, kfoss and tbain; phan, lreed, asorel and ldemir were not tried and could use the common password.
   C: Rows 1, 2 and 4 show the common password failed for sarlen, ealto and tbain, so it does not open those accounts.
-  D: The failures in rows 1, 2 and 4 show three of the seven accounts do not use the campaign's password, so the risk is not equal.
+  D: The failures in rows 1, 2 and 4 show three of the seven accounts do not use the campaign's password, so equal access does not make the risk equal.
 misconception_tags:
 - securing-one-account-ends-campaign
 - targeted-accounts-most-at-risk
 - ignored-failed-attempt-evidence
 explanation:
 - type: paragraph
-  text: Password spraying tries one commonly used password across many accounts. The log shows that password tried against sarlen, ealto, kfoss and tbain in turn before row 5 blocked the source. It failed for three of them and opened kfoss, which has since been changed. The four accounts the campaign never reached, phan, lreed, asorel and ldemir, could still use that common password, so they remain most at risk if the campaign resumes from elsewhere.
+  text: Password spraying tries one commonly used password across many accounts. Because every account gives the same access, a successful guess would do the same harm wherever it lands, so the risk turns on how likely the guess is to work. The audit places the whole campaign in rows 1 to 4, where the password was tried against sarlen, ealto, kfoss and tbain before row 5 blocked the source. It failed for three of them and opened kfoss, which has since been changed. The four accounts the campaign did not reach, phan, lreed, asorel and ldemir, could still use that common password, so they carry the greatest risk if the guess returns from another address.
 - type: paragraph
-  text: Resetting kfoss closes the account the password opened, but not the untried ones. The failed attempts show the password does not open sarlen, ealto or tbain, so those accounts are not the most exposed to this campaign, and treating all seven alike ignores that evidence.
+  text: The old password no longer gives access to kfoss. If another round reaches the gateway, the four untested accounts could still accept it. The failed attempts show the password does not open sarlen, ealto or tbain, so those accounts are less exposed to this guess, and treating all seven alike ignores that evidence.
 difficulty: medium
-est_seconds: 80
+est_seconds: 86
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -80,4 +80,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: judgment. Starts after confirmation, as reserved: the common-password finding is supplied in the stem, separate from the sign-in records, and the decision is how far the risk extends after one account is secured. Key rests on 4.2.B.4 (one common password across many accounts). Rows follow the auth_log grammar; 203.0.113.140 lies in the Exam 4 documentation block.'
+review_note: 'Demand: judgment. Starts after confirmation, as reserved: the common-password finding is supplied in the stem, separate from the sign-in records, and the decision is how far the risk extends after one account is secured. Key rests on 4.2.B.4 (one common password across many accounts). Rows follow the auth_log grammar; 203.0.113.140 lies in the Exam 4 documentation block. Revised under #266 (#44): equal access through the gateway holds harm fixed, so the ranking rests on likelihood under 1.C, and the audit bounds the campaign to rows 1 to 4, so the untried accounts are untried in the campaign rather than only in this excerpt.'

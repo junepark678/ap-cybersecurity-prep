@@ -19,25 +19,28 @@ stem:
 options:
   A:
   - type: paragraph
-    text: A software approval policy limiting which programs staff install
+    text: A software approval policy that controls what may be added to the editing computer
   B:
   - type: paragraph
-    text: An account policy limiting which employees can sign in
+    text: An account policy that controls who may work at the editing computer
   C:
   - type: paragraph
-    text: A backup policy limiting which recordings staff can archive
+    text: A backup policy that controls where recordings may be copied from the editing computer
   D:
   - type: paragraph
-    text: An acceptable use policy limiting which devices staff connect
+    text: An acceptable use policy that controls what may be plugged into the editing computer
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The rule covers equipment, with no installation requirement.
-  B: The rule distinguishes devices without naming permitted account holders.
-  C: The rule says nothing about retaining or archiving recordings.
-  D: Allowing station headphones and barring personal drives sets terms for using peripherals.
+  A: The rule admits station headphones and bars personal storage devices. Both are equipment,
+    and the rule approves no program.
+  B: The rule sorts kinds of equipment and names no permitted account holder or sign-in limit.
+  C: Barring personal storage sets no arrangement for copying or keeping recordings, and the
+    rule also admits headphones, which hold no copies.
+  D: Admitting station headphones and barring personal storage devices sets terms for the
+    peripherals used with a work computer.
 misconception_tags:
 - installation-as-peripheral
 - device-policy-as-login-policy
@@ -45,8 +48,8 @@ misconception_tags:
 explanation:
 - type: paragraph
   text: Acceptable use rules can allow some peripherals and bar others on a work computer. The
-    distinction here is between headphones and personal storage. It concerns neither software
-    installation nor who may sign in or which recordings to archive.
+    booth rule admits station headphones and bars personal storage devices. It approves no
+    software, limits no sign-in and sets no arrangement for copying or keeping recordings.
 difficulty: easy
 est_seconds: 39
 calibration_anchor: none
