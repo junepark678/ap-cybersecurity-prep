@@ -18,16 +18,16 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Embedded computer that likely lacks the speed and storage for the anti-malware software, so malware on it could go unnoticed
+    text: Embedded computer with limited capacity for malware detection
   B:
   - type: paragraph
-    text: Embedded computer that likely stores a large set of rider records, so an intruder could copy them from it
+    text: Embedded computer with many rider records at risk of theft
   C:
   - type: paragraph
-    text: Handheld computer that likely lacks the speed and storage for the anti-malware software, so malware on it could go unnoticed
+    text: Handheld computer with limited capacity for malware detection
   D:
   - type: paragraph
-    text: Handheld computer that likely stores a large set of rider records, so an intruder could copy them from it
+    text: Handheld computer with many rider records at risk of theft
 key: A
 option_order: fixed
 judgment: false
