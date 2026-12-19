@@ -8,11 +8,12 @@ from apcy.verify import registry, runner
 from apcy.verify.items import OPTION_LABELS, parse_item
 from apcy.yamlio import load_yaml
 
-SERVICE, FTP, ACL, SIGN_IN = RECIPES = (
+SERVICE, FTP, ACL, SIGN_IN, BIDS = RECIPES = (
     "uncovered-service",
     "revoke-ftp",
     "local-acl",
     "time-origin",
+    "bid-requests",
 )
 
 
@@ -297,6 +298,9 @@ def test_log_rejects_repeated_numbers_and_repeated_references_to_the_same_event(
         (SIGN_IN, "08:30", "16:31"),
         (SIGN_IN, "192.0.2.1", "192.0.2.2"),
         (SIGN_IN, "and an unexpected", "or an unexpected"),
+        (BIDS, "lin may", "kim may"),
+        (BIDS, "two attempts", "two successful attempts"),
+        (BIDS, "how many of those bids", "how many public summaries"),
     ],
 )
 def test_stem_is_a_required_part_of_the_evidence(recipe, old, new):
@@ -305,7 +309,7 @@ def test_stem_is_a_required_part_of_the_evidence(recipe, old, new):
     fails(item)
 
 
-@pytest.mark.parametrize("recipe", [FTP, ACL, SIGN_IN])
+@pytest.mark.parametrize("recipe", [FTP, ACL, SIGN_IN, BIDS])
 def test_contradictory_caption_fails(recipe):
     item = record(recipe)
     for block in item["stimulus"]["blocks"]:
@@ -313,3 +317,52 @@ def test_contradictory_caption_fails(recipe):
         block["caption"] += " except on Tuesdays"
         fails(item)
         block["caption"] = original
+
+
+def test_bid_alert_uses_project_approval_then_counts_deliveries():
+    item = record(BIDS)
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    replace(item["stem"][0], "project 31", "project 24")
+    fails(item, "selects A")
+    replace(item["stem"][0], "project 24", "project 31")
+    replace(rows[0], "denied", "sent")
+    fails(item, "selects B")
+    replace(rows[2], "denied", "sent")
+    fails(item, "selects C")
+    replace(item["options"]["C"][0], "1 and 3", "2 and 3")
+    fails(item, "no option satisfies")
+
+
+@pytest.mark.parametrize(
+    "row,old,new",
+    [
+        (0, "09:10:03", "09:10:22"),
+        (1, "09:10:14", "09:60:14"),
+        (3, "Mar 03", "Mar 04"),
+        (1, "hall-4", "hall-5"),
+        (1, "access:", "login:"),
+        (1, "user=lin", "user=kim"),
+        (1, "summary", "bid"),  # Three attempts contradict the alert.
+        (0, "bid", "summary"),  # One attempt contradicts it too.
+        (2, "project=24", "project=19"),  # Ambiguous count of distinct bids.
+        (3, "sent", "pending"),
+        (3, "sent", "sent except for prices"),
+    ],
+)
+def test_unreadable_or_inconsistent_bid_log(row, old, new):
+    item = record(BIDS)
+    replace(item["stimulus"]["blocks"][0]["rows"][row], old, new)
+    fails(item)
+
+
+@pytest.mark.parametrize("pair", ["1 and 1", "1 and 5", "3 and 1", "1 or 2"])
+def test_bid_references_must_resolve_to_distinct_rows_and_claims(pair):
+    item = record(BIDS)
+    replace(item["options"]["A"][0], "1 and 4", pair)
+    fails(item, "option B" if pair == "3 and 1" else "option A")
+
+
+def test_duplicate_bid_row_number_fails():
+    item = record(BIDS)
+    item["stimulus"]["blocks"][0]["rows"][2]["n"] = 2
+    fails(item)

@@ -13,6 +13,7 @@ Use the newly generated `build/review-inventory.md` only after a successful run.
 2. Repeat in reverse order, including material visible after navigating back. Check whether several other questions jointly eliminate every distractor. For each shared source, hide each member in turn and solve the others. Record source, target, direction, excluded alternative and confidence.
 3. Compare within each objective, then each topic, then across topics. Strip names and numbers and check whether the same rule selects the answer, including when a prompt reverses a previous question. Record why similar cases need different evidence. Send suspected cues and repeated decisions to the author. Recheck revised members and neighbours independently.
 4. Inspect the descriptive counts for answer patterns. Do not move planned keys. Keep the duplicate scan, complete blueprint checks and council process in place.
+5. Read the AI output group across forms. Separate questions that ask for a count or an observation from questions that ask whether to follow a recommendation. For the latter, tally where evidence supports the proposal, where it calls for correction and where it is inconclusive. Check whether routinely accepting or rejecting proposals could substitute for reading the evidence. Record each classification and its reason before comparing totals.
 
 ## First review at 1697919
 

@@ -13,36 +13,42 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Glassmoth Editions labels a requirement as part of its web application security policy. Which requirement supports that label?"
+    text: >-
+      The team at Glassmoth Editions fixed a high-risk flaw on its manuscript submission
+      site ten days after finding it. Which provision of the web application security
+      policy would tell the team whether the repair was on time?
 options:
   A:
     - type: paragraph
-      text: "Specify the key lengths permitted for stored manuscripts."
+      text: "The interval between routine assessments of the site"
   B:
     - type: paragraph
-      text: "Set deadlines for repairing site flaws by risk level."
+      text: "The time allowed to correct flaws of each severity"
   C:
     - type: paragraph
-      text: "List editors who can approve changes to manuscripts."
+      text: "The deadline for reporting a flaw to the site owner"
   D:
     - type: paragraph
-      text: "Define how staff store keys for encrypted submissions."
+      text: "The time allowed to retest the site after a repair"
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Allowed key lengths belong to cryptography policy."
-  B: "The requirement ties remediation time to the severity of a web flaw."
-  C: "Editorial approvals set authority over manuscripts."
-  D: "Handling encryption keys belongs to cryptography policy."
+  A: "The assessment interval sets the time between checks for flaws."
+  B: "The team can compare the ten days from discovery to repair with the limit for high-risk flaws."
+  C: "The reporting deadline concerns when the owner learns about a flaw."
+  D: "The retest period begins after the team completes the repair."
 misconception_tags:
-  - cipher-size-as-web-policy
-  - editorial-control-as-web-policy
-  - key-storage-as-web-policy
+  - assessment-interval-as-repair-limit
+  - reporting-deadline-as-repair-limit
+  - retest-window-as-repair-limit
 explanation:
   - type: paragraph
-    text: "A web application security policy can set how quickly the team must repair a flaw at each risk level. The permitted lengths and storage of keys are cryptography decisions. Approving manuscript changes is an editorial permission."
+    text: >-
+      The ten days run from discovery to repair. Compare that interval with the time the
+      policy allows for fixing a high-risk flaw. The other deadlines govern when to look for
+      flaws, notify the site owner or check a completed repair.
 difficulty: easy
 est_seconds: 44
 calibration_anchor: none

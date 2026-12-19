@@ -50,6 +50,14 @@ def test_resolved_content_affects_digest():
     )
 
 
+def test_ai_comparisons_cross_topics_and_forms():
+    one, two = sample(), sample("exam-2")
+    one.items[2]["ai_support"] = "output-review"
+    two.items[1].update(ai_support="output-review", topic="2.1", lo="2.1.A")
+    two.items[2]["ai_support"] = "none"
+    assert "- AI output review — exam-1-q02, exam-2-q01\n" in inventory([two, one])
+
+
 def test_bad_references_and_keys():
     form = sample()
     form.items[1]["set_id"] = "another"

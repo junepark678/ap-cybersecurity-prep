@@ -14,11 +14,12 @@ ai_support: output-review
 stimulus:
   blocks:
   - type: excerpt
-    title: AI assistant alert, Mar 9 02:15
+    title: Sign-in alert, Mar 9 02:15
     body:
     - type: paragraph
-      text: 'Password spraying suspected against six accounts on loop-edge: ipike, famari, hdaro, alind,
-        jmelin and zrist. Basis: each account shows failed sign-ins within seconds.'
+      text: A monitor flagged failures for six accounts on loop-edge as possible password
+        spraying. An AI assistant recommends narrowing the alert to attempts from one
+        source address.
   - type: log
     caption: Authentication log from loop-edge
     rows:
@@ -54,47 +55,39 @@ stimulus:
         ssh2'
 stem:
 - type: paragraph
-  text: An analyst checks the assistant's alert against the log. Which narrowing of the alert do the log
-    rows support?
+  text: Which assessment of the assistant's recommendation does the log support?
 options:
   A:
   - type: paragraph
-    text: It fits zrist's rows; the five other accounts show routine typing errors.
+    text: Narrow the alert to 203.0.113.90, which tried a different account on each attempt.
   B:
   - type: paragraph
-    text: It fits the five accounts tried once each from 203.0.113.83, not zrist.
+    text: Narrow the alert to 203.0.113.83, which tried a different account on each attempt.
   C:
   - type: paragraph
-    text: It fits the six accounts, because each one failed within seconds.
+    text: Keep both sources in the alert because each shows five failures in ten seconds.
   D:
   - type: paragraph
-    text: It fits the six accounts, because each attempt used one shared password.
+    text: Keep both sources in the alert because they tried one password across six accounts.
 key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: The even rows concern a single account. The log gives no basis for calling the five
-    other accounts' failures routine typing errors.
-  B: Rows 1, 3, 5, 7 and 9 show five distinct accounts, one attempt each, from shared address 203.0.113.83
-    within seconds, the spraying pattern; zrist's rows are retries on one account from 203.0.113.90.
-  C: Speed alone does not make spraying; zrist's rows are rapid retries on a single account, a different
-    pattern.
-  D: The log records failures, not the passwords tried, so it cannot show that one password was shared.
+  A: The five attempts from 203.0.113.90 target zrist alone, with no spread across accounts.
+  B: Rows 1, 3, 5, 7 and 9 show a different account each time from 203.0.113.83 within seconds.
+  C: Both sources show a failure every two seconds, but just one tries several accounts.
+  D: The failures show no password values to compare across accounts.
 misconception_tags:
 - speed-alone-means-spraying
 - assumes-logs-show-password-values
 - reverses-single-and-many-account-patterns
 explanation:
 - type: paragraph
-  text: 'Password spraying shows up as attempts against many accounts within seconds from a shared address.
-    Rows 1, 3, 5, 7 and 9 fit: five different accounts, one failure each, all from 203.0.113.83 within
-    nine seconds. Rows 2, 4, 6, 8 and 10 are equally fast but repeat one account, zrist, from 203.0.113.90,
-    which points to guessing against a single account instead. The alert is supported for the five accounts,
-    so B is correct.'
-- type: paragraph
-  text: A reverses the two patterns. C treats speed as the deciding feature and keeps zrist in the group.
-    D relies on password values, which a sign-in log does not record, so the rows cannot show that one
-    password was shared.
+  text: Compare the accounts tried from each address. In rows 1, 3, 5, 7 and 9, a single source,
+    203.0.113.83, tries five different accounts in eight seconds. That pattern supports the
+    assistant's recommendation to narrow the spraying alert. The attempts from 203.0.113.90 are
+    just as fast, but each targets zrist. Those retries warrant separate attention. The log
+    does not show whether any attempts used the same password.
 difficulty: medium
 est_seconds: 85
 calibration_anchor: none
@@ -112,6 +105,6 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: application. AI output review: the alert is the AI output tested against the log.
-  EK basis 4.4.D.3 (many accounts within seconds from a shared address). Password equality is deliberately
-  not established; the FRQ''s tailored-list classification is not touched.'
+review_note: 'Demand: application. The monitor groups six accounts. The AI recommends a narrower
+  scope without naming the source. Use 4.4.D.3 to identify the supported group. Password equality
+  and the source of a candidate list remain unknown.'

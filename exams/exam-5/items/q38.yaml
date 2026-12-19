@@ -16,38 +16,42 @@ stimulus:
   ref: exam-5-s03
 stem:
 - type: paragraph
-  text: How do the two notices pressure readers in different ways?
+  text: A driver confirms that there are enough training places and parking permits for
+    everyone. The other terms of both notices still apply. Which pressure tactic
+    still gives the driver a reason to hurry?
 options:
   A:
   - type: paragraph
-    text: The offer suggests scarce places. The permit notice creates urgency about a deadline.
+    text: Urgency, because missing Friday's deadline still costs the driver a permit.
   B:
   - type: paragraph
-    text: The offer creates deadline pressure. The permit notice suggests a shortage of permits.
+    text: Scarcity, because faster applicants could still take the last training place.
   C:
   - type: paragraph
-    text: Both suggest a shortage, one of training places and the other of parking permits.
+    text: Urgency, because Friday is still the last day to enroll in training.
   D:
   - type: paragraph
-    text: Both create urgency through cutoff dates, one for training and one for parking.
+    text: Scarcity, because drivers who miss Friday's deadline lose their permits.
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: A small remaining supply creates scarcity, while a time limit tied to a loss creates urgency.
-  B: The offer gives a count and the permit notice gives a date, the reverse of this reading.
-  C: The permit notice says nothing about the number of permits available.
-  D: The training offer gives no cutoff date.
+  A: The permit notice ties loss of a permit to missing Friday's deadline even if permits are plentiful.
+  B: Enough places for everyone means that other applicants cannot crowd this driver out.
+  C: Friday is the deadline for keeping a parking permit. The training offer gives no enrollment cutoff.
+  D: Losing a permit for missing a deadline says nothing about a shortage of permits.
 misconception_tags:
-- reversed-pressure
-- deadline-as-supply
-- scarcity-as-time
+- ignores-confirmed-training-capacity
+- transfers-deadline-to-training
+- permit-loss-as-supply-shortage
 explanation:
 - type: paragraph
-  text: Three remaining places create pressure through scarcity without setting a deadline.
-    The permit notice creates urgency by tying a loss to Friday's deadline without claiming
-    a shortage. Reversing the cues or assigning the same cue to both overlooks that difference.
+  text: The training offer relies on scarcity. With enough places for everyone and no
+    stated enrollment deadline, drivers have no reason to race for a place. A driver
+    can still lose a permit by missing Friday's cutoff even if permits are plentiful.
+    That time limit creates urgency. The notice ties the loss to delay and makes no
+    threat of retaliation for refusing.
 difficulty: easy
 est_seconds: 42
 calibration_anchor: none

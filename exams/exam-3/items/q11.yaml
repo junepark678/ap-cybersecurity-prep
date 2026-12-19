@@ -14,42 +14,43 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      One caller says a costume request needs approval within a minute. Another says a
-      refusal will lead to a formal complaint. Using the Unit 1 terms for pressure
-      tactics, how do the calls compare?
+      A caller tells a wardrobe clerk that the window to approve a costume order
+      closes in one minute. When the clerk questions the deadline, the caller
+      replies, “There’s no time limit, but if you refuse, I’ll file a complaint.”
+      How does the caller's pressure tactic change?
 options:
   A:
     - type: paragraph
-      text: "Both use intimidation by describing a penalty for refusal."
+      text: "The caller adds intimidation while keeping the original urgency."
   B:
     - type: paragraph
-      text: "The first uses intimidation and the second uses urgency."
+      text: "The caller switches from intimidation to urgency."
   C:
     - type: paragraph
-      text: "Both use urgency by limiting the time available to decide."
+      text: "The caller uses intimidation throughout the exchange."
   D:
     - type: paragraph
-      text: "The first uses urgency and the second uses intimidation."
+      text: "The caller switches from urgency to intimidation."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The first caller gives a time limit without threatening a penalty."
-  B: "The first caller limits time, while the second threatens a complaint for refusing."
-  C: "The second caller gives no deadline for the decision."
-  D: "The minute to decide signals urgency and the threatened complaint signals intimidation."
+  A: "The caller withdraws the one-minute limit before threatening a complaint."
+  B: "The time pressure comes first, and the threat comes second."
+  C: "The initial claim concerns a closing window and gives no penalty for refusing."
+  D: "The invented deadline creates urgency. The threat of a complaint for refusal introduces intimidation."
 misconception_tags:
-  - deadline-implies-threat
-  - reverse-pressure-tactics
-  - penalty-implies-deadline
+  - withdrawn-deadline-still-applies
+  - reversed-pressure-sequence
+  - closing-window-as-retaliation
 explanation:
   - type: paragraph
     text: >-
-      The first caller uses urgency by allowing just a minute for approval. The second
-      uses intimidation by threatening a complaint if the person refuses. Swapping the
-      labels misses that difference. The first caller specifies no penalty, and the
-      second sets no time limit.
+      The invented deadline creates urgency by giving the clerk just a minute
+      to act. At that point the caller has made no threat against the clerk.
+      The caller then drops the deadline, removing the time pressure. Threatening
+      a complaint if the clerk says no is intimidation.
 difficulty: easy
 est_seconds: 45
 calibration_anchor: none

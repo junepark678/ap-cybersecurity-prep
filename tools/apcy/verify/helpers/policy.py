@@ -177,3 +177,33 @@ def length_record(text: str) -> tuple[str, int]:
     if not match:
         raise ValueError("expected a minimum or maximum password length in characters")
     return match[1], _quantity(match[2], "character")
+
+
+_COMPLIANCE = re.compile(
+    r"(?:[A-Z][a-zA-Z]* )+requires each classroom computer to reject new passwords shorter "
+    rf"than ({_POSITIVE}) characters\. The front computer accepts a ({_POSITIVE})-character "
+    rf"password\. The rear computer accepts a ({_POSITIVE})-character password\. "
+    r"Which entry should the technician record for minimum length compliance\?"
+)
+_STATUS = r"(compliant|noncompliant|undetermined)"
+
+
+def length_compliance(stem: str) -> tuple[str, str]:
+    """A single acceptance can disprove enforcement, but cannot establish it."""
+    match = _COMPLIANCE.fullmatch(" ".join(stem.split()))
+    if not match or int(match[1]) < 2:
+        raise ValueError("give a minimum of two or more characters and one pass per computer")
+    minimum, front, rear = map(int, match.groups())
+
+    def status(accepted: int) -> str:
+        return "noncompliant" if accepted < minimum else "undetermined"
+
+    return status(front), status(rear)
+
+
+def compliance_entry(text: str) -> tuple[str, str]:
+    """Read both computers' statuses in the technician's entry."""
+    match = re.fullmatch(rf"{_STATUS} at the front, {_STATUS} at the rear", _clean(text))
+    if not match:
+        raise ValueError("give one compliance status each for the front and rear computers")
+    return match[1], match[2]
