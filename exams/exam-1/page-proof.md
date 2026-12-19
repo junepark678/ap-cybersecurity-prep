@@ -94,3 +94,18 @@ Section I 7. Section I 8 still opens the Q24–26 set with its log and table,
 and Q25 and Q26 continue on page 9 under the set header. Inspection at
 60 dpi found no overflow, clipping or stranded set member. Current page
 hashes are in `build/exam-1/pdf/pages.json`.
+
+## Later change (batch-opus-r1-05)
+
+On 2026-12-20, issue #53 moved Q24 from the jamming indicator (3.5.E.2) to
+locating a look-alike network by triangulation (3.5.E.1). The Q24–26 set
+introduction and log rows 1–6 now give one broadcast's signal readings from
+three access points in two scans, the test notice moved from row 9 to row 7
+and Q25 names row 7. The container render of `c40273a` passed all render
+checks. Page counts are unchanged: Section I 20, Section II 19, explanations
+15 and scoring guidelines 7. Compared with the render of `c1f2d28`, the
+changed pages are Section I 8 and 9 and explanations 6. Section I 8 still
+opens the Q24–26 set with its log and table and holds Q24 whole, and Q25
+and Q26 continue on page 9 under the set header. Inspection at 110 dpi found
+no overflow, clipping or stranded set member. Current page hashes are in
+`build/exam-1/pdf/pages.json`.
