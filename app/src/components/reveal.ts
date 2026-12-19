@@ -74,12 +74,17 @@ export function revealWithRing(element: Element, outer: HTMLElement): void {
       const box = inflate(rect, ring);
       // Logs and numbered tables include the sticky number column and the ring in scroll padding.
       // Native focus scrolling can ignore it. Keep the right edge unchanged.
-      // At native zoom a half-pixel gutter can lose half a pixel on a whole-pixel scroll.
-      const leftPadding = Math.ceil(Number.parseFloat(style.scrollPaddingLeft) || 0);
+      const leftPadding = Number.parseFloat(style.scrollPaddingLeft) || 0;
       const extraLeft = x ? Math.max(0, leftPadding - ring) : 0;
       box.left -= extraLeft;
       box.width += extraLeft;
       revealIn(node, box, { x, y: y && !keepCaret });
+      // At native zoom WebKit can move the box half a pixel less than requested.
+      // Correct only an actual shortfall, so oversized marks keep their visible width.
+      if (extraLeft && node.scrollLeft > 0) {
+        const gap = element.getBoundingClientRect().left - view.left - node.clientLeft;
+        if (gap < leftPadding) node.scrollLeft -= Math.ceil(leftPadding - gap);
+      }
     }
     if (node === outer) break;
   }
