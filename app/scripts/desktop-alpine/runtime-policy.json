@@ -1,0 +1,38 @@
+{
+  "sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+  "size": 944632,
+  "revision": "fedfad5",
+  "source": "https://github.com/AppImage/type2-runtime/tree/fedfad5",
+  "components": [
+    {
+      "name": "runtime",
+      "licence": "MIT",
+      "notice": "https://github.com/AppImage/type2-runtime/blob/fedfad5/LICENSE"
+    },
+    {
+      "name": "musl libc",
+      "licence": "MIT",
+      "notice": "https://git.musl-libc.org/cgit/musl/tree/COPYRIGHT"
+    },
+    {
+      "name": "libfuse",
+      "licence": "LGPL-2.1-or-later",
+      "notice": "https://github.com/libfuse/libfuse/blob/master/LGPL2.txt"
+    },
+    {
+      "name": "squashfuse",
+      "licence": "BSD-2-Clause",
+      "notice": "https://github.com/vasi/squashfuse/blob/master/LICENSE"
+    },
+    {
+      "name": "libzstd",
+      "licence": "BSD-3-Clause",
+      "notice": "https://github.com/facebook/zstd/blob/dev/LICENSE"
+    },
+    {
+      "name": "zlib",
+      "licence": "Zlib",
+      "notice": "https://zlib.net/zlib_license.html"
+    }
+  ]
+}

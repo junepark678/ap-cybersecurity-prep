@@ -2,8 +2,7 @@
 <!-- The file types the bundled GTK must recognise without help from the host
      (#132): the image formats of its own icons, which gdk-pixbuf identifies
      through this database before it picks a loader, and the attempt files the
-     import dialog filters on. Written for this app; a host's own MIME database
-     is still read after this one through XDG_DATA_DIRS. -->
+     import dialog filters on. The launcher points XDG_DATA_DIRS at the AppDir. -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="image/png">
     <comment>PNG image</comment>

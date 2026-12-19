@@ -3,6 +3,7 @@
 import hashlib
 import re
 import stat
+from collections import Counter
 from pathlib import Path
 
 from apcy.yamlio import LoadError, load_json
@@ -13,6 +14,8 @@ _RUNTIME_SHA = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46
 _SHELL = {"name": "practice-exam", "version": "0.1.0"}
 _SHELL_ID = f"cargo:{_SHELL['name']}@{_SHELL['version']}"
 _NOTICES = "THIRD-PARTY-LICENSES.txt"
+_DOC = "usr/share/doc/practice-exam/"
+_APK_LOCK = Path(__file__).resolve().parents[2] / "app/scripts/desktop-alpine/apk.lock"
 _RUST = b"RUST CRATES LINKED INTO THE DESKTOP SHELL\n"
 
 # A positive scan cannot report a path rejected by check-no-python-files.mjs.
@@ -77,6 +80,11 @@ def _checksums(root: Path) -> dict[str, str]:
         "appimage-driver.log",
         "appimage-window.png",
         "appimage-build.json",
+        "alpine-packages.tsv",
+        "file-owners.tsv",
+        "matrix.json",
+        "notice-files.tsv",
+        "rust-crates.json",
     }
     _entries(root / "evidence", set(), captures)
     names.update(f"evidence/{name}" for name in captures)
@@ -158,7 +166,7 @@ def _summary(root: Path, commit: str) -> dict:
     return report
 
 
-def _launches(root: Path, summary: dict, hashes: dict) -> None:
+def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
     evidence = root / "evidence"
     expected = _json(evidence / "expected-page.json")
     catalogue = summary["catalogue"]
@@ -182,12 +190,31 @@ def _launches(root: Path, summary: dict, hashes: dict) -> None:
     )
     build = _json(evidence / "appimage-build.json")
     _require(
-        build.keys() == {"appimage", "apkLock", "inputManifest", "runtime"}
+        build.keys() == {"appimage", "apkLock", "inputManifest", "runtime", "commit", "clean"}
         and build["appimage"] == hashes[_PACKAGE]
-        and _hash(build["apkLock"])
+        and build["apkLock"] == hashlib.sha256(lock).hexdigest()
+        and build["commit"] == summary["commit"]
+        and build["clean"] is True
         and _hash(build["inputManifest"])
         and build["runtime"] == _RUNTIME_SHA,
         "wrong Alpine AppImage build evidence",
+    )
+    matrix = _json(evidence / "matrix.json")
+    checks = matrix["checks"]
+    _require(
+        matrix["appimage"]["sha256"] == hashes[_PACKAGE]
+        and matrix["appimage"]["file"] == _PACKAGE
+        and matrix["distro"] == "fedora45"
+        and matrix["session"] == "x11"
+        and all(
+            checks[name]["pass"] is True
+            for name in (
+                "page: the packaged release catalogue and rendered content match",
+                "processes: program and both WebKit helpers run through the bundled loader",
+                "processes: no host library or executable code is mapped",
+            )
+        ),
+        "wrong AppImage matrix evidence",
     )
     for name in hashes:
         if name.endswith(".png"):
@@ -374,7 +401,101 @@ def _inventory(inventory: dict, roots: dict) -> None:
     _require(inventory["runtime"] == sorted(runtime), "runtime and inventory differ")
 
 
-def _package(root: Path, hashes: dict, rust: str) -> None:
+def _alpine(
+    root: Path, hashes: dict, lock: bytes, inventory: dict, files: dict, scan: dict
+) -> None:
+    evidence = root / "evidence"
+    for tree in files.values():
+        _require(
+            tree.get(_DOC + "ALPINE-PACKAGES.tsv") == hashes["evidence/alpine-packages.tsv"],
+            "packaged APK inventory changed",
+        )
+    locked = dict(line.split() for line in lock.decode().splitlines())
+    table = (evidence / "alpine-packages.tsv").read_text("utf-8").splitlines()
+    _require(
+        table[0] == "package\tversion\torigin\tlicense\taports_commit\turl\tfiles\tapk_checksum",
+        "invalid APK table header",
+    )
+    packages = {}
+    for line in table[1:]:
+        name, version, origin, licence, commit, url, count, checksum = line.split("\t")
+        _require(
+            all(map(_text, (name, version, origin, licence, commit, url)))
+            and name not in packages
+            and locked.get(f"{name}={version}") == checksum
+            and count.isascii()
+            and count.isdecimal()
+            and int(count) > 0,
+            "invalid or unlocked APK record",
+        )
+        packages[name] = (version, int(count))
+    _require(packages, "missing APK packages")
+
+    owners = {}
+    counts = Counter()
+    for line in (evidence / "file-owners.tsv").read_text("utf-8").splitlines():
+        path, owner = line.split("\t")
+        package = owner.removesuffix(" (generated)")
+        _require(
+            path in files["payload"]
+            and path in files["installed"]
+            and path not in owners
+            and (owner == "built" or package in packages),
+            "invalid APK ownership record",
+        )
+        owners[path] = owner
+        if owner != "built":
+            counts[package] += 1
+    _require(
+        counts == {name: record[1] for name, record in packages.items()}, "wrong APK owner counts"
+    )
+    for location, binary in scan["binaries"].items():
+        tree, _, path = location.partition("/")
+        if tree not in files:
+            continue
+        owner = owners[path]
+        component = inventory["binaries"][binary["sha256"]]
+        if owner == "built":
+            expected = {
+                "usr/bin/practice-exam": _SHELL_ID,
+                "AppRun": "library:apcy-launcher",
+                "usr/lib/libapcy-relocate.so": "library:apcy-launcher",
+            }.get(path)
+        else:
+            expected = f"library:apk:{owner}@{packages[owner][0]}"
+        _require(component == expected, f"wrong binary owner for {path}")
+
+    noticed = set()
+    for line in (evidence / "notice-files.tsv").read_text("utf-8").splitlines():
+        path, digest = line.split("\t")
+        _require(
+            path.startswith("licenses/")
+            and path not in noticed
+            and _hash(digest)
+            and all(tree.get(_DOC + path) == digest for tree in files.values()),
+            "packaged APK notice missing or changed",
+        )
+        noticed.add(path)
+    _require(noticed, "missing APK notice inventory")
+    for tree in files.values():
+        observed = {name.removeprefix(_DOC) for name in tree if name.startswith(_DOC + "licenses/")}
+        _require(
+            observed == noticed | {"licenses/flite/ADVERTISING.txt"},
+            "incomplete APK notice inventory",
+        )
+
+    rust = _json(evidence / "rust-crates.json")
+    _require(
+        rust["schema"] == 1
+        and rust["generator"] == "native-inventory-rust-notices"
+        and all(rust[key] == inventory[key] for key in ("shell", "crates", "targets"))
+        and all(rust["inputs"][key] == inventory["inputs"][key] for key in ("cargoLock", "notices"))
+        and _hash(rust["inputs"]["policy"]),
+        "locked Rust inventory differs",
+    )
+
+
+def _package(root: Path, hashes: dict, rust: str, lock: bytes) -> None:
     _signature(root / _PACKAGE)
     inventory_name = "appimage-inventory.json"
     inventory = _json(root / inventory_name)
@@ -410,6 +531,7 @@ def _package(root: Path, hashes: dict, rust: str) -> None:
     roots = _installation(scan, hashes[_NOTICES])
     _inventory(inventory, roots)
     _binaries(scan, inventory, roots)
+    _alpine(root, hashes, lock, inventory, roots, scan)
 
 
 def desktop_files(directory: Path, commit: str) -> list[Path]:
@@ -426,7 +548,8 @@ def desktop_files(directory: Path, commit: str) -> list[Path]:
         where = directory / name
         hashes = _checksums(where)
         summary = _summary(where, commit)
-        _launches(where, summary, hashes)
+        lock = _APK_LOCK.read_bytes()
+        _launches(where, summary, hashes, lock)
         notices = (where / _NOTICES).read_bytes()
         web, marker, body = notices.partition(_RUST)
         _require(
@@ -436,7 +559,7 @@ def desktop_files(directory: Path, commit: str) -> list[Path]:
             and body.strip(),
             "missing combined web and Rust notices",
         )
-        _package(where, hashes, hashlib.sha256(marker + body).hexdigest())
+        _package(where, hashes, hashlib.sha256(marker + body).hexdigest(), lock)
         return sorted(where / name for name in (*hashes, "SHA256SUMS"))
     except (
         OSError,

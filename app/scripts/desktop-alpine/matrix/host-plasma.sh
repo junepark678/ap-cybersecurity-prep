@@ -21,7 +21,7 @@ export QT_LOGGING_RULES='kwin_scripting.debug=true;js.debug=true' QT_FORCE_STDER
 kwin_wayland --virtual --width 1440 --height 960 --no-lockscreen --socket wayland-apcy > /out/kwin.log 2>&1 &
 kwin=$!
 for _ in $(seq 200); do [ -S "$XDG_RUNTIME_DIR/wayland-apcy" ] && break; sleep 0.1; done
-test -S "$XDG_RUNTIME_DIR/wayland-apcy"
+test -S "$XDG_RUNTIME_DIR/wayland-apcy" || { echo "KWin did not start its Wayland socket" >&2; exit 1; }
 unset QT_LOGGING_RULES QT_FORCE_STDERR_LOGGING
 export WAYLAND_DISPLAY=wayland-apcy QT_QPA_PLATFORM=wayland
 unset DISPLAY
@@ -29,12 +29,20 @@ unset DISPLAY
 dbus-update-activation-environment WAYLAND_DISPLAY QT_QPA_PLATFORM XDG_SESSION_TYPE XDG_CURRENT_DESKTOP KDE_FULL_SESSION KDE_SESSION_VERSION LIBGL_ALWAYS_SOFTWARE
 plasmashell > /out/plasmashell.log 2>&1 &
 shell=$!
+trap 'kill "$shell" "$kwin" 2>/dev/null || true' EXIT
+require_session() {
+  kill -0 "$kwin" || { echo "KWin exited $1" >&2; return 1; }
+  kill -0 "$shell" || { echo "plasmashell exited $1" >&2; return 1; }
+}
 sleep 15
-kill -0 "$kwin" && kill -0 "$shell" && echo "session: kwin_wayland --virtual and plasmashell are running"
-/matrix/plasma-tools.sh shot /out/desktop-before.png && echo "session: desktop captured"
+require_session "during startup"
+echo "session: kwin_wayland --virtual and plasmashell are running"
+/matrix/plasma-tools.sh shot /out/desktop-before.png || { echo "Plasma baseline screenshot failed" >&2; exit 1; }
+test -s /out/desktop-before.png || { echo "Plasma baseline screenshot is missing" >&2; exit 1; }
+echo "session: desktop captured"
 status=0
 SESSION_KIND=wayland WAYLAND_TOOLS=/matrix/plasma-tools.sh /node/bin/node /matrix/probe.mjs || status=$?
-kill "$shell" "$kwin" 2>/dev/null || true
+require_session "during the probe"
 exit "$status"
 SESSION
 status=0

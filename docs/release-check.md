@@ -50,9 +50,10 @@ tracker JSON as the app sweep in `APCY_SWEEP_CANDIDATES`. It maps
 Take the hashes from the tracker.
 
 Follow the [desktop packaging guide](../app/scripts/desktop-ci/README.md)
-at that commit. Put the verified AppImage, checksums, notices, inventory,
-scan report and launch evidence in the single directory
-`$DESKTOP/desktop-<sha>-Linux-x86_64/`. The release checker requires the
+at that commit. Run the build and matrix, then produce the intake directory
+with `tools/desktop-linux.sh evidence "$DESKTOP"`. The command checks the
+sealed AppImage against APK ownership, notices, the locked Rust summary,
+the native scanner and the Fedora release launch. The release checker requires the
 embedded catalogue to match all five approved hashes. Export `PROOFS`
 as in the fixture rehearsal and run the final checks:
 

@@ -5,7 +5,7 @@
  * binary through the musl loader shipped in the AppDir:
  *
  *   <AppDir>/lib/ld-musl-x86_64.so.1 --library-path <AppDir>/usr/lib
- *       --preload <AppDir>/usr/lib/libapcy-relocate.so --argv0 practice-exam
+ *       --preload libapcy-relocate.so --argv0 practice-exam
  *       -- <AppDir>/usr/bin/practice-exam [args]
  *
  * - The AppDir comes from /proc/self/exe, never from the environment.
@@ -33,7 +33,7 @@
 #error "ICU_VERSION must name the folder under usr/share/icu"
 #endif
 #define LOADER "/lib/ld-musl-x86_64.so.1"
-#define SHIM "/usr/lib/libapcy-relocate.so"
+#define SHIM "libapcy-relocate.so"
 
 static char root[PATH_MAX];
 
@@ -63,9 +63,9 @@ int main(int argc, char **argv) {
   char *slash = strrchr(root, '/');
   if (!slash || slash == root) { errno = EINVAL; fail("unexpected launcher location"); }
   *slash = '\0';
-  /* A colon would split --library-path and XDG_DATA_DIRS. */
-  if (strchr(root, ':')) {
-    fprintf(stderr, PROGRAM ": the application folder path must not contain ':' (%s)\n", root);
+  /* musl splits --library-path on colons and newlines. */
+  if (strpbrk(root, ":\n")) {
+    fprintf(stderr, PROGRAM ": the application folder path must not contain a colon or newline\n");
     return 127;
   }
 
@@ -137,7 +137,7 @@ int main(int argc, char **argv) {
   out[n++] = "--library-path";
   out[n++] = join("/usr/lib");
   out[n++] = "--preload";
-  out[n++] = join(SHIM);
+  out[n++] = SHIM;
   out[n++] = "--argv0";
   out[n++] = PROGRAM;
   out[n++] = "--";

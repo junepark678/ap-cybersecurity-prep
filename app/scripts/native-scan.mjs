@@ -6,6 +6,10 @@ import {
   checkDependency, checkName, checkText, decodeText, readRegular, sha256, staticAsset, walk,
 } from './check-no-python-files.mjs';
 
+// Xlib's locale alias table uses a legacy encoding. Keep its exact APK bytes
+// reviewed. The other Alpine resources have dedicated paths and format headers.
+const x11Alias = '0a38697633b994e98d9c60d4669b3b22009c60516b91a4c702c00777e8991613';
+
 export function knownResource(name, bytes) {
   const magic = bytes.subarray(0, 4).toString('hex');
   return staticAsset(name, bytes) ||
@@ -13,10 +17,17 @@ export function knownResource(name, bytes) {
     (/(?:^|\/)girepository-1\.0\/[^/]+\.typelib$/.test(name) &&
       bytes.toString('latin1', 0, 16) === 'GOBJ\nMETADATA\r\n\x1a') ||
     (/gschemas\.compiled$/.test(name) && bytes.toString('latin1', 0, 8) === 'GVariant') ||
-    (/icon-theme\.cache$/.test(name) && magic === '00010000');
+    (/icon-theme\.cache$/.test(name) && magic === '00010000') ||
+    (name === 'usr/share/X11/locale/locale.alias' && sha256(bytes) === x11Alias) ||
+    (/^usr\/share\/fonts\/dejavu\/DejaVu[A-Za-z-]*\.ttf$/.test(name) && magic === '00010000') ||
+    (/^usr\/share\/icons\/Adwaita\/cursors\/[^/]+$/.test(name) && magic === '58637572') ||
+    (/^usr\/share\/icu\/\d+\.\d+\/icudt\d+l\.dat$/.test(name) && bytes.subarray(2, 4).toString('hex') === 'da27') ||
+    (name === 'usr/share/mime/magic' && bytes.toString('latin1', 0, 12) === 'MIME-Magic\0\n') ||
+    (name === 'usr/share/mime/treemagic' && bytes.toString('latin1', 0, 16) === 'MIME-TreeMagic\0\n') ||
+    (name === 'usr/share/mime/mime.cache' && magic === '00010002');
 }
 
-function checkData(name, bytes) {
+export function checkData(name, bytes) {
   const text = decodeText(bytes);
   if (text !== null) {
     checkText(name, text);

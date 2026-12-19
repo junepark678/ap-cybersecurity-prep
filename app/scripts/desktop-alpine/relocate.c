@@ -19,7 +19,7 @@
  * - Any other program is started unchanged.
  *
  * The AppDir comes from this library's own location, never from the
- * environment. A path with a colon cannot be carried by --library-path, so
+ * environment. Colons and newlines split --library-path, so
  * every redirect is then refused. */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -73,8 +73,8 @@ static void setup(void) {
   if (!dladdr((void *) setup, &info) || !info.dli_fname || !realpath(info.dli_fname, self)) return;
   size_t length = strlen(self);
   if (length <= sizeof tail - 1 || strcmp(self + length - (sizeof tail - 1), tail)) return;
-  if (strchr(self, ':')) {
-    disabled = "the AppDir path contains ':', which --library-path cannot carry";
+  if (strpbrk(self, ":\n")) {
+    disabled = "the AppDir path contains a library-path separator";
     return;
   }
   rootLength = length - (sizeof tail - 1);
@@ -145,7 +145,7 @@ static int helper(const char *path, char *out) {
 
 #define ROOM 256
 /* loader --library-path L --preload S --argv0 A -- helper args... */
-struct helperArgs { char *argv[ROOM + 9]; };
+struct helperArgs { char *argv[9 + ROOM + 1]; };
 
 static int helperArguments(const char *target, char *const argv[], struct helperArgs *out) {
   size_t n = 0;
@@ -153,14 +153,14 @@ static int helperArguments(const char *target, char *const argv[], struct helper
   out->argv[n++] = "--library-path";
   out->argv[n++] = library;
   out->argv[n++] = "--preload";
-  out->argv[n++] = self;
+  out->argv[n++] = NAME;
   out->argv[n++] = "--argv0";
   out->argv[n++] = (char *) (argv && argv[0] ? argv[0] : target);
   out->argv[n++] = "--";
   out->argv[n++] = (char *) target;
   if (argv && argv[0]) {
     for (size_t i = 1; argv[i]; i++) {
-      if (i > ROOM) return -1;
+      if (n == sizeof out->argv / sizeof *out->argv - 1) return -1;
       out->argv[n++] = argv[i];
     }
   }
@@ -213,16 +213,24 @@ int posix_spawnp(pid_t *pid, const char *file, const posix_spawn_file_actions_t 
   return posix_spawn(pid, file, actions, attr, argv, envp);
 }
 
-/* An absolute path outside the AppDir is opened inside it or not at all. A
- * refused module still goes through the real dlopen with a path that cannot
- * exist, so dlerror() says why and the host copy is never mapped. */
+/* A pathname must resolve inside the AppDir. Only basenames use the loader's
+ * search path. Rejecting a path through real dlopen keeps dlerror working. */
+static int modulePath(const char *path, char *out) {
+  char candidate[PATH_MAX];
+  if (path[0] != '/' || !canonical(path + 1)) return 0;
+  if (!inside(path)) {
+    if (relocate(path, candidate) < 0) return 0;
+    path = candidate;
+  }
+  return realpath(path, out) && inside(out);
+}
+
 void *dlopen(const char *path, int flags) {
   ready();
   if (!realDlopen) return NULL;
-  if (!path || path[0] != '/' || inside(path)) return realDlopen(path, flags);
-  char buffer[PATH_MAX + 64];
-  if (relocate(path, buffer) > 0) return realDlopen(buffer, flags);
+  if (!path || !strchr(path, '/')) return realDlopen(path, flags);
+  char buffer[PATH_MAX];
+  if (modulePath(path, buffer)) return realDlopen(buffer, flags);
   if (getenv("APCY_RELOCATE_DEBUG")) refuse(path);
-  snprintf(buffer, sizeof buffer, "/proc/self/fd/-1/" NAME "-refused%.*s", PATH_MAX - 1, path);
-  return realDlopen(buffer, flags);
+  return realDlopen("/proc/self/fd/-1/" NAME "-refused", flags);
 }

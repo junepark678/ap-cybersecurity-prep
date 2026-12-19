@@ -9,6 +9,7 @@ A=$WORK/AppDir
 R=$WORK/report
 
 echo "== seal"
+echo "${APK_LOCK_SHA:?}  /spike/apk.lock" | sha256sum -c -
 find "$A" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
 ( cd "$A" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum ) > "$R/payload.sha256"
 ( cd "$A" && find . -type l -exec sh -c 'printf "%s -> %s\n" "$1" "$(readlink "$1")"' _ {} \; | LC_ALL=C sort ) > "$R/payload.links"
@@ -39,7 +40,9 @@ ls -l "/out/$NAME.AppImage"
 echo "files: $(wc -l < "$R/payload.sha256"), AppDir $(cat "$R/appdir-kib") KiB"
 
 jq -n --arg appimage "$(cut -d' ' -f1 "$R/appimage.sha256")" \
-  --arg apkLock "$(sha256sum </etc/apcy/apk.lock | cut -d' ' -f1)" \
+  --arg apkLock "$APK_LOCK_SHA" \
+  --arg commit "$(cat /src/REVISION)" \
+  --argjson clean "$(if [ -s /src/CHANGED ]; then echo false; else echo true; fi)" \
   --arg inputManifest "${APCY_DESKTOP_INPUTS_SHA256:?}" \
   --arg runtime "$(sha256sum </tools/runtime-x86_64 | cut -d' ' -f1)" \
   '$ARGS.named' > "$R/appimage-build.json"

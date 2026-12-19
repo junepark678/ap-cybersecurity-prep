@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Local desktop pipeline (#132): builds the Linux AppImage on Alpine and
 # launches it on clean distributions, everything under rootless Podman.
-# Usage: tools/desktop-linux.sh [all|release|web|image|build|licences|matrix|smoke|test|repro|relock]
+# Usage: tools/desktop-linux.sh [all|release|web|image|build|licences|matrix|smoke|test|repro|relock|evidence]
 # APCY_DESKTOP_INPUTS and APCY_DESKTOP_INPUTS_SHA256 select the kept snapshot.
 # APCY_DESKTOP_CACHE selects the writable build directory.
 set -euo pipefail
@@ -12,7 +12,7 @@ CACHE=${APCY_DESKTOP_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-desktop-linux}
 INPUTS=${APCY_DESKTOP_INPUTS:?set APCY_DESKTOP_INPUTS to the kept desktop input snapshot}
 INPUTS_SHA=${APCY_DESKTOP_INPUTS_SHA256:?set APCY_DESKTOP_INPUTS_SHA256 to the recorded SHA256SUMS digest}
 JOBS=${JOBS:-$(( ($(nproc) + 1) / 2 ))}
-HOSTS=${HOSTS:-ubuntu2204 debian12 fedora45 alpine325 fedora45-plasma}
+HOSTS=${HOSTS:-ubuntu2204 debian12 fedora45 alpine325 fedora45-plasma fedora45:space fedora45:tab}
 CONTENTS=${CONTENTS:-dev release}
 ALPINE=$(sed -n 's/^ARG ALPINE=//p' "$HERE/Containerfile")
 
@@ -72,7 +72,8 @@ export_source() {
   rm -rf "$CACHE/src"; mkdir -p "$CACHE/src"
   git -C "$ROOT" ls-files -z -- app schemas NOTICE.md exams/released.yaml exams/fixtures \
     | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
-  git -C "$ROOT" describe --always --dirty > "$CACHE/src/REVISION"
+  git -C "$ROOT" rev-parse HEAD > "$CACHE/src/REVISION"
+  git -C "$ROOT" diff --name-only HEAD -- app schemas NOTICE.md exams/released.yaml exams/fixtures > "$CACHE/src/CHANGED"
 }
 
 step_web() {
@@ -99,17 +100,29 @@ step_web() {
 }
 
 step_image() {
-  local base image_key
+  local base image_key tag
   base=$(image_id alpine)
-  image_key=$(printf '%s\n' "$INPUTS_SHA" "$(sha256sum < "$HERE/Containerfile")" "$(sha256sum < "$HERE/apk.lock")" | sha256sum | cut -c1-20)
-  BUILD_IMAGE=localhost/apcy-desktop-build:$image_key
-  podman image exists "$BUILD_IMAGE" && return 0
-  say "image: Alpine build image from apk.lock (offline)"
-  # A local alias lets Podman use the verified OCI archive without a registry lookup.
-  local alias=localhost/apcy-desktop-base:$base
-  podman tag "$base" "$alias"
-  podman build -q --pull=never --network=none --build-arg ALPINE="$alias" --build-arg LOCKED=1 \
-    -v "$INPUTS/apk-cache:/var/cache/apk:ro" -t "$BUILD_IMAGE" -f "$HERE/Containerfile" "$HERE"
+  APK_LOCK_SHA=$(sha256sum < "$HERE/apk.lock" | cut -d' ' -f1)
+  image_key=$(printf '%s\n' "$INPUTS_SHA" "$APK_LOCK_SHA" "$(sha256sum "$HERE/Containerfile" "$HERE/apk-lock.awk" | cut -d' ' -f1)" | sha256sum | cut -c1-20)
+  tag=localhost/apcy-desktop-build:$image_key
+  if ! podman image exists "$tag"; then
+    say "image: Alpine build image from apk.lock (offline)"
+    # A local alias lets Podman use the verified OCI archive without a registry lookup.
+    local alias=localhost/apcy-desktop-base:$base
+    podman tag "$base" "$alias"
+    prepare_store "$INPUTS/apk-cache" "$CACHE/apk-cache"
+    podman build -q --pull=never --network=none --build-arg ALPINE="$alias" --build-arg LOCKED=1 \
+      -v "$CACHE/apk-cache:/var/cache/apk:rw" -t "$tag" -f "$HERE/Containerfile" "$HERE"
+  fi
+  BUILD_IMAGE=$(podman image inspect --format '{{.Id}}' "$tag")
+  run --network=none -v "$HERE/apk.lock:/reviewed.lock:ro" -v "$HERE/apk-lock.awk:/apk-lock.awk:ro" "$BUILD_IMAGE" sh -ec '
+    awk -f /apk-lock.awk /lib/apk/db/installed > /tmp/apk-installed
+    LC_ALL=C sort /tmp/apk-installed > /tmp/apk-lock
+    cmp /tmp/apk-lock /reviewed.lock
+    cmp /etc/apcy/apk.lock /reviewed.lock
+    echo "$1  /reviewed.lock" | sha256sum -c -
+  ' sh "$APK_LOCK_SHA" || { echo "builder image $BUILD_IMAGE does not match the checkout APK lock" >&2; return 1; }
+
 }
 
 alpine() {
@@ -130,8 +143,11 @@ rust_notices() {
 
 check_licences() {
   local content=$1
-  run --network=none -v "$ROOT/app/scripts:/scripts:ro" -v "$CACHE/out/work-$content:/work:ro" "$(image_id web)" \
-    node /scripts/desktop-alpine/licence-policy.mjs /work/report/alpine-packages.tsv /work/AppDir/usr/share/doc/practice-exam
+  run --network=none -v "$ROOT/app/scripts:/scripts:ro" -v "$CACHE/out/work-$content:/work:ro" \
+    -v "$CACHE/web/dist-$content/THIRD-PARTY-LICENSES.txt:/web-notices:ro" -v "$CACHE/out/rust-notices.txt:/rust-notices:ro" \
+    -v "$CACHE/src/NOTICE.md:/project-notice:ro" "$(image_id web)" \
+    node /scripts/desktop-alpine/licence-policy.mjs /work/report /work/AppDir/usr/share/doc/practice-exam \
+      /web-notices /rust-notices /project-notice /scripts/desktop-alpine/apk.lock
 }
 
 build_one() {
@@ -143,9 +159,10 @@ build_one() {
   if [ "$content" = release ]; then
     run --network=none -v "$CACHE/src:/src:ro" -v "$CACHE/target/release/release/build:/build:ro" \
       -v "$CACHE/out/work-release/AppDir/usr/bin/practice-exam:/native:ro" -v "$CACHE/web:/web:ro" \
-      "$(image_id web)" node /src/app/scripts/desktop-alpine/release-data.mjs --embedded /web/release-data.json
+      -v "$CACHE/out/work-release/report:/report" \
+      "$(image_id web)" node /src/app/scripts/desktop-alpine/release-data.mjs --embedded /web/release-data.json /report/embedded-check.json
   fi
-  alpine -e CONTENT="$content" -e APCY_DESKTOP_INPUTS_SHA256="$INPUTS_SHA" "$BUILD_IMAGE" sh /src/app/scripts/desktop-alpine/seal.sh
+  alpine -e CONTENT="$content" -e APCY_DESKTOP_INPUTS_SHA256="$INPUTS_SHA" -e APK_LOCK_SHA="$APK_LOCK_SHA" "$BUILD_IMAGE" sh /src/app/scripts/desktop-alpine/seal.sh
 }
 
 step_build() {
@@ -162,6 +179,10 @@ step_licences() {
 step_test() {
   step_image
   prepare_cargo
+  alpine "$BUILD_IMAGE" sh -ec '
+    gcc -std=c11 -Wall -Wextra -Werror -o /tmp/test-relocate /spike/tests/relocate.c
+    /tmp/test-relocate
+  '
   alpine -w /src/app/src-tauri -e CARGO_TARGET_DIR=/target/release "$BUILD_IMAGE" cargo test --release --locked --offline
 }
 
@@ -184,9 +205,14 @@ step_matrix() {
   local runs=() failed=0 matrix
   matrix=$(mktemp -d "$CACHE/matrix/run.XXXXXXXX")
   printf '%s\n' "$matrix" > "$CACHE/matrix/latest"
-  for host in $HOSTS; do
+  local variant host
+  for row in $HOSTS; do
+    host=${row%%:*}
+    variant=
+    if [ "$host" != "$row" ]; then variant=${row#*:}; fi
     for content in $CONTENTS; do
-      local name=$host-$content out=$matrix/$host-$content image script=host.sh extra=()
+      local name=$host-$content${variant:+-$variant} image script=host.sh extra=()
+      local out=$matrix/$name
       image=$(image_id "$host") || return 1
       mkdir -p "$out"
       podman image inspect --format '{{.Id}}' "$image" > "$out/image.txt"
@@ -206,7 +232,7 @@ step_matrix() {
       say "matrix: $name"
       run --network=none "${extra[@]}" -v "$CACHE/out:/in:ro" -v "$CACHE/out/kit:/kit:ro" -v "$ROOT/app/desktop-smoke:/smoke:ro" \
         -v "$HERE/matrix:/matrix:ro" -v "$INPUTS/tools/node:/node/bin/node:ro" -v "$out:/out" \
-        -v "$CACHE/web:/web:ro" -v "$CACHE/src/app:/source/app:ro" -e EXPECTED_RELEASE=/web/release-data.json -e DISTRO="$host" -e CONTENT="$content" \
+        -v "$CACHE/web:/web:ro" -v "$CACHE/src/app:/source/app:ro" -e EXPECTED_RELEASE=/web/release-data.json -e DISTRO="$host" -e CONTENT="$content" -e APPDIR_VARIANT="$variant" \
         -e PRACTICE_EXAM_RENDERER="${RENDERER:-}" -e APPIMAGE_FILE="/in/Practice_Exam-$content-x86_64.AppImage" \
         "$image" bash "/matrix/$script" > "$out/log.txt" 2>&1 || { failed=1; tail -5 "$out/log.txt"; }
       runs+=("$name")
@@ -227,6 +253,17 @@ step_smoke() {
     -v "$ROOT/app/scripts/desktop-ci/check-smoke.mjs:/scripts/desktop-ci/check-smoke.mjs:ro" \
     -v "$INPUTS/tools/node:/node/bin/node:ro" -v "$out:/out" -e SMOKE=1 \
     -e APPIMAGE_FILE=/in/Practice_Exam-dev-x86_64.AppImage "$(image_id fedora45)" bash /matrix/host.sh | tee "$out/smoke.log"
+}
+
+step_evidence() {
+  local destination=${1:?supply an empty destination path} matrix commit lock
+  matrix=${APCY_DESKTOP_MATRIX:-$(cat "$CACHE/matrix/latest")}
+  commit=$(git -C "$ROOT" rev-parse HEAD)
+  lock=$(git -C "$ROOT" show "$commit:app/scripts/desktop-alpine/apk.lock" | sha256sum | cut -d' ' -f1)
+  git -C "$ROOT" diff --quiet HEAD -- app schemas NOTICE.md exams/released.yaml exams/fixtures || {
+    echo "release evidence requires the clean reviewed checkout" >&2; return 1;
+  }
+  "${NODE_BIN:-node}" "$HERE/release-evidence.mjs" "$CACHE" "$matrix/fedora45-release" "$destination" "$commit" "$lock"
 }
 
 step_relock() {
@@ -267,10 +304,11 @@ step_all() {
 }
 
 step=${1:-all}
+if [ "$#" -gt 0 ]; then shift; fi
 case $step in
-  all|release|web|image|build|licences|matrix|smoke|test|repro|relock)
+  all|release|web|image|build|licences|matrix|smoke|test|repro|relock|evidence)
     log=$(mktemp "$CACHE/logs/$step.XXXXXXXX.log")
     ln -sfn "${log##*/}" "$CACHE/logs/$step.log"
-    { verify_inputs; "step_$step"; } 2>&1 | tee "$log" ;;
+    { verify_inputs; "step_$step" "$@"; } 2>&1 | tee "$log" ;;
   *) sed -n '2,8p' "$0"; exit 2 ;;
 esac

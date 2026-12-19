@@ -197,12 +197,12 @@ function mapsAudit(processes) {
       rssKib += Number(/VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${proc.pid}/status`, 'utf8'))?.[1] ?? 0);
     } catch { continue; }
     for (const line of maps.split('\n')) {
-      const parts = line.split(/\s+/);
-      const file = parts.slice(5).join(' ');
+      const [, permissions, file] = /^\S+ +(\S+) +\S+ +\S+ +\S+ +(.*)$/.exec(line) ?? [];
+      if (!file) continue;
       if (!file.startsWith('/') || file.startsWith('/memfd:') || file.startsWith('/dev/') || file.startsWith('/SYSV') || file.endsWith(' (deleted)')) continue;
       mapped += 1;
       if (file.startsWith(proc.root + '/')) continue;
-      if (parts[1].includes('x') || /\.so(\.|$)/.test(file)) foreign.add(`${proc.comm}: ${file}`);
+      if (permissions.includes('x') || /\.so(\.|$)/.test(file)) foreign.add(`${proc.comm}: ${file}`);
       else data.add(file);
     }
   }
@@ -232,7 +232,8 @@ const extractions = () => readdirSync(env.TMPDIR ?? '/tmp').filter((name) => nam
 async function userLaunch() {
   const log = path.join(OUT, 'app-a.log');
   const started = now();
-  const child = spawn(APPIMAGE, ['--appimage-extract-and-run'], {
+  const appDir = env.LAUNCH_APPDIR;
+  const child = spawn(appDir ? path.join(appDir, 'AppRun') : APPIMAGE, appDir ? [] : ['--appimage-extract-and-run'], {
     env: { ...env, APCY_RELOCATE_DEBUG: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -264,6 +265,7 @@ async function userLaunch() {
     const audit = mapsAudit(processes);
     result.processes = audit;
     result.appDir = processes[0]?.root;
+    if (appDir) check('processes: launched from the requested AppDir', processes.length >= 3 && processes.every(proc => proc.root === appDir), result.appDir);
     check('processes: program and both WebKit helpers run through the bundled loader',
       ['practice-exam', 'WebKitNetworkPr', 'WebKitWebProces'].every((name) => audit.processes.includes(name)), audit.processes);
     check('processes: no host library or executable code is mapped', audit.foreignCode.length === 0 && audit.mappedFiles > 100,
@@ -491,9 +493,11 @@ result.appimage = { file: path.basename(APPIMAGE), bytes: statSync(APPIMAGE).siz
 let failure = null;
 try {
   await userLaunch();
-  await driven('first', firstSession);
-  await driven('second', secondSession);
-  await fileChooser();
+  if (!env.LAUNCH_APPDIR) {
+    await driven('first', firstSession);
+    await driven('second', secondSession);
+    await fileChooser();
+  }
   await waitFor('the last processes to end', () => leftovers().length === 0, 5000).catch(() => {});
   check('end: no process is left', leftovers().length === 0, leftovers());
 } catch (error) {

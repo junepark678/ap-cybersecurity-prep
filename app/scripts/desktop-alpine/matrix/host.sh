@@ -45,6 +45,30 @@ if [ "${SMOKE:-0}" = 1 ]; then
   exit
 fi
 
+if [ -n "${APPDIR_VARIANT:-}" ]; then
+  work=$(mktemp -d)
+  (cd "$work" && "$APPIMAGE_FILE" --appimage-extract >/dev/null)
+  # Exercise the resolved AppDir path, including the musl separators that
+  # must fail before the loader is started.
+  for name in 'Practice:Exam' $'Practice\nExam'; do
+    mv "$work/squashfs-root" "$work/$name"
+    status=0
+    "$work/$name/AppRun" > /out/separator.txt 2>&1 || status=$?
+    if [ "$status" != 127 ] || ! grep -Fq 'must not contain a colon or newline' /out/separator.txt; then
+      echo "AppRun did not reject a library-path separator" >&2
+      exit 1
+    fi
+    mv "$work/$name" "$work/squashfs-root"
+  done
+  case $APPDIR_VARIANT in
+    space) name='Practice Exam' ;;
+    tab) name=$'Practice\tExam' ;;
+    *) exit 2 ;;
+  esac
+  export LAUNCH_APPDIR="$work/$name"
+  mv "$work/squashfs-root" "$LAUNCH_APPDIR"
+fi
+
 status=0
 dbus-run-session -- "$NODE" /matrix/probe.mjs || status=$?
 rm -f /out/.shot.xwd

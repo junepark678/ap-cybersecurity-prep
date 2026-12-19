@@ -1,70 +1,50 @@
 // Gate the Alpine inventory and the exact AppDir notices before sealing.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkName, checkText, decodeText, walk } from '../check-no-python-files.mjs';
+import { readRegular, sha256, walk } from '../check-no-python-files.mjs';
 import { binaryType, checkRuntime } from '../native-binary.mjs';
-import { clauses, elect, parseExpression } from '../native-inventory-licence.mjs';
+import { checkData } from '../native-scan.mjs';
+import { requireText, reviewedPackages } from './apk-policy.mjs';
 
-const [tablePath, doc] = process.argv.slice(2);
-const policy = JSON.parse(readFileSync(new URL('./licence-policy.json', import.meta.url), 'utf8'));
-const [header, ...rows] = readFileSync(tablePath, 'utf8').trimEnd().split('\n');
-assert.equal(header, 'package\tversion\torigin\tlicense\taports_commit\turl\tfiles\tapk_checksum');
-assert.ok(rows.length > 0, 'empty Alpine package inventory');
+const [report, doc, webNotices, rustNotices, projectNotice, lock] = process.argv.slice(2);
+const runtimePolicy = await readRegular(new URL('./runtime-policy.json', import.meta.url));
+const { components } = JSON.parse(runtimePolicy);
+const packaged = name => readRegular(join(doc, name));
+const table = await readRegular(join(report, 'alpine-packages.tsv'));
+assert.deepEqual(await packaged('ALPINE-PACKAGES.tsv'), table, 'packaged Alpine table changed');
+assert.deepEqual(await packaged('NOTICE.md'), await readRegular(projectNotice), 'project notice changed');
+assert.deepEqual(await packaged('THIRD-PARTY-LICENSES.txt'),
+  Buffer.concat([await readRegular(webNotices), await readRegular(rustNotices)]), 'combined notices changed');
+assert.deepEqual(await packaged('appimage-runtime/components.json'), runtimePolicy, 'outer runtime policy changed');
+const attribution = await packaged('appimage-runtime/ATTRIBUTION.txt');
+assert.deepEqual(attribution, await readRegular(join(report, 'runtime-attribution.txt')), 'outer runtime attribution changed');
+assert.deepEqual([...attribution.toString().matchAll(/^  \* (.+), licensed/gm)].map(match => match[1]),
+  components.map(component => component.name), 'outer runtime component list changed');
+for (const { licence } of components) requireText(doc, licence);
 
-function requireText(id) {
-  assert.match(id, /^[A-Za-z0-9][A-Za-z0-9.-]*$/);
-  assert.ok(readFileSync(join(doc, 'spdx', id + '.txt'), 'utf8').trim(), 'empty SPDX text: ' + id);
+const notices = new Map();
+for (const line of (await readRegular(join(report, 'notice-files.tsv'))).toString().trimEnd().split('\n')) {
+  const [name, hash] = line.split('\t');
+  assert.match(name, /^licenses\/[^/]+\/(?:doc|licenses)\//);
+  assert.ok(!name.split('/').some(part => part === '..' || part === '.'), 'unsafe package notice path');
+  assert.match(hash, /^[a-f0-9]{64}$/);
+  assert.ok(!notices.has(name), 'duplicate package notice: ' + name);
+  notices.set(name, hash);
+  assert.equal(sha256(await packaged(name)), hash, 'package notice changed: ' + name);
 }
-
-const seen = new Set();
-const reviewed = new Set();
-const failures = [];
-for (const row of rows) {
-  const [name, version, origin, declared, commit, , files, checksum, ...extra] = row.split('\t');
-  try {
-    assert.ok(name && version && origin && declared && commit && checksum && /^[1-9]\d*$/.test(files) && !extra.length);
-    assert.ok(!seen.has(name), 'duplicate package');
-    seen.add(name);
-    const override = policy.packages[name];
-    if (override) {
-      reviewed.add(name);
-      assert.equal(declared, override.declared, 'stale Alpine licence override');
-      assert.ok(override.basis.trim(), 'missing review basis');
-    }
-    const expression = override?.applied ?? declared;
-    const terms = clauses(parseExpression(expression)).flat();
-    for (const { id, exception } of terms) {
-      requireText(id);
-      if (exception) requireText(exception);
-      assert.ok(id !== 'GPL-3.0-or-later' || exception === 'GCC-exception-3.1' || expression === declared,
-        'GPL override requires the GCC runtime exception');
-    }
-    const ids = override && terms.some(term => term.id === 'GPL-3.0-or-later')
-      ? [...policy.allowed, 'GPL-3.0-or-later'] : policy.allowed;
-    elect(expression, { tiers: [{ name: 'allowed', ids }], exceptions: policy.exceptions });
-    if (name === 'flite') {
-      assert.equal(readFileSync(join(doc, 'licenses/flite/ADVERTISING.txt'), 'utf8').trim(),
-        'This product includes software developed by Carnegie Mellon University.');
-    }
-  } catch (error) {
-    failures.push(`${name} ${version}: ${error.message}`);
-  }
-}
-for (const name of Object.keys(policy.packages)) {
-  if (!reviewed.has(name)) failures.push(`${name}: override names a package that is no longer shipped`);
-}
-assert.deepEqual(failures, [], 'Alpine package notice gate failed');
-console.log(`${seen.size} Alpine packages accepted (${reviewed.size} reviewed licence overrides)`);
+const expected = (await readRegular(join(report, 'notice-paths.tsv'))).toString().trimEnd().split('\n');
+assert.deepEqual([...notices.keys()], expected.map(line => line.split('\t')[0]), 'package notices do not match the APK file list');
+const packages = reviewedPackages(table, await readRegular(lock), doc);
+console.log(`${packages.size} Alpine packages accepted by the notice gate`);
 
 await walk(join(doc, '../../../..'), (name, file, bytes) => {
-  checkName(name);
+  const prefix = 'usr/share/doc/practice-exam/';
+  if (name.startsWith(prefix + 'licenses/') && name !== prefix + 'licenses/flite/ADVERTISING.txt') {
+    assert.ok(notices.has(name.slice(prefix.length)), 'unreviewed package notice: ' + name);
+  }
   if (binaryType(bytes)) {
     assert.equal(binaryType(bytes), 'ELF', name);
     checkRuntime(name, bytes);
-  } else {
-    const plain = decodeText(bytes);
-    if (plain !== null) checkText(name, plain);
-  }
+  } else checkData(name, bytes);
 }, { native: true });
 console.log('AppDir passed the no-Python path, launcher and binary checks');

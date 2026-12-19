@@ -45,9 +45,10 @@ new manifest before building with the new lock.
 
 | Command from the repository root | Result |
 |---|---|
-| `tools/desktop-linux.sh` | Build both AppImages offline, validate notices and payloads, run the ten-launch matrix, and print both SHA-256 lines |
+| `tools/desktop-linux.sh` | Build both AppImages offline, validate notices and payloads, run the launch matrix, and print both SHA-256 lines |
+| `tools/desktop-linux.sh evidence "$DESKTOP"` | Stage the release intake from the clean checkout, sealed release AppImage and matching Fedora matrix capture |
 | `tools/desktop-linux.sh smoke` | Run the 46 development smoke checks on the extracted fixture AppImage under Xvfb and D-Bus |
-| `tools/desktop-linux.sh test` | Run the locked Rust shell tests inside Alpine after the build |
+| `tools/desktop-linux.sh test` | Run the C relocation and locked Rust tests inside Alpine after the build |
 | `tools/desktop-linux.sh repro` | Build the development AppImage twice and compare its bytes |
 | `tools/desktop-linux.sh release` | Build the release AppImage, as invoked by `pnpm desktop:build` |
 
@@ -55,7 +56,13 @@ new manifest before building with the new lock.
 `${XDG_CACHE_HOME:-$HOME/.cache}/apcy-desktop-linux`. AppImages are in `out/` and
 runs keep distinct evidence directories under `matrix/` and `smoke/`.
 `HOSTS` and `CONTENTS` select individual matrix rows for diagnosis. The
-default gate includes Plasma with a local DRM render node. The optional
+default gate includes Plasma with a local DRM render node, and X11 launches
+from extracted AppDirs with spaces and tabs. Those launches also verify that
+AppRun refuses paths containing a colon or newline. `APCY_DESKTOP_MATRIX`
+selects an earlier matrix directory for release intake. The evidence command
+uses Node, `readelf` and `unsquashfs` on the local machine. Set
+`APCY_DESKTOP_TEST_CACHE` to this build cache when running
+`uv run pytest tests/test_release_desktop.py` to exercise the real output. The optional
 hosted job sets `APCY_SKIP_PLASMA_WITHOUT_DRM=1`. When adding real exams,
 prepare the reviewed print inventories and have the locked `uv` compiler
 environment available offline on the build host. The compiler runs before

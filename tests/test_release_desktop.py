@@ -3,10 +3,12 @@
 import hashlib
 import json
 import os
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
-from apcy.release_desktop import desktop_files
+from apcy.release_desktop import _APK_LOCK, _DOC, desktop_files
 
 COMMIT = "0123456789" * 4
 LINUX = f"desktop-{COMMIT}-Linux-x86_64"
@@ -44,7 +46,9 @@ def write_build_evidence(folder: Path, bundle: Path):
         folder / "evidence/appimage-build.json",
         {
             "appimage": record(bundle)["sha256"],
-            "apkLock": digest(b"apk.lock"),
+            "apkLock": digest(_APK_LOCK.read_bytes()),
+            "commit": COMMIT,
+            "clean": True,
             "inputManifest": digest(b"SHA256SUMS"),
             "runtime": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
         },
@@ -60,12 +64,48 @@ def package(folder: Path, rust: bytes, expected: dict):
     notices = (folder / NOTICES).read_bytes()
     notice_path = "usr/lib/Practice Exam/"
     content = {native_path: binary, notice_path + NOTICES: notices, "AppRun": b"#!/bin/sh\n"}
+    notice = "licenses/test/doc/LICENSE"
+    alpine = (
+        "package\tversion\torigin\tlicense\taports_commit\turl\tfiles\tapk_checksum\n"
+        "aom-libs\t3.15.3-r0\taom\tBSD-2-Clause\tcommit\thttps://example.invalid\t1\t"
+        + dict(line.split() for line in _APK_LOCK.read_text().splitlines())["aom-libs=3.15.3-r0"]
+        + "\n"
+    ).encode()
+    content.update(
+        {
+            _DOC + "ALPINE-PACKAGES.tsv": alpine,
+            _DOC + notice: b"package notice",
+            _DOC + "licenses/flite/ADVERTISING.txt": b"acknowledgement",
+            "usr/share/example": b"package data",
+        }
+    )
+    (evidence / "alpine-packages.tsv").write_bytes(alpine)
+    (evidence / "notice-files.tsv").write_text(f"{notice}\t{digest(b'package notice')}\n")
+    (evidence / "file-owners.tsv").write_text(
+        f"{native_path}\tbuilt\nAppRun\tbuilt\nusr/share/example\taom-libs\n"
+    )
     bundle = folder / IMAGE
     bundle.write_bytes(b"\x7fELF\x02\x01\x01\x00AI\x02 synthetic image")
     (evidence / "appimage-driver.log").write_bytes(b"")
     (evidence / "appimage-window.png").write_bytes(PNG)
     write(evidence / "appimage-page.json", {**expected, "origin": "tauri://localhost"})
     write_build_evidence(folder, bundle)
+    write(
+        evidence / "matrix.json",
+        {
+            "appimage": {"file": IMAGE, "sha256": record(bundle)["sha256"]},
+            "distro": "fedora45",
+            "session": "x11",
+            "checks": {
+                name: {"pass": True}
+                for name in (
+                    "page: the packaged release catalogue and rendered content match",
+                    "processes: program and both WebKit helpers run through the bundled loader",
+                    "processes: no host library or executable code is mapped",
+                )
+            },
+        },
+    )
 
     inputs = {
         "bundle": record(bundle),
@@ -139,6 +179,15 @@ def package(folder: Path, rust: bytes, expected: dict):
         "inputs": inputs,
         "differences": scan["differences"],
     }
+    write(
+        evidence / "rust-crates.json",
+        {
+            "schema": 1,
+            "generator": "native-inventory-rust-notices",
+            **{key: inventory[key] for key in ("shell", "crates", "targets")},
+            "inputs": {key: inputs[key] for key in ("cargoLock", "notices", "policy")},
+        },
+    )
     path = folder / "appimage-inventory.json"
     write(path, inventory)
     write(folder / "appimage-verification.json", {**scan, "inventory": record(path)})
@@ -188,7 +237,7 @@ def test_complete_read_only_desktop(desktop: Path):
 
     before = snapshot()
     expected = sorted(p for p in before if p.is_file())
-    assert len(expected) == 11
+    assert len(expected) == 16
     assert desktop_files(desktop, COMMIT) == expected
     assert snapshot() == before
 
@@ -328,6 +377,10 @@ def test_rehashed_tampering(desktop: Path, name: str):
         path.write_bytes(path.read_bytes() + (b"!" if name == IMAGE else b" "))
     if name == IMAGE:
         write_build_evidence(folder, path)
+        matrix = folder / "evidence/matrix.json"
+        data = json.loads(matrix.read_bytes())
+        data["appimage"]["sha256"] = record(path)["sha256"]
+        write(matrix, data)
     checksums(folder)
     with pytest.raises(ValueError, match="inputs"):
         desktop_files(desktop, COMMIT)
@@ -435,3 +488,66 @@ def test_combined_notice_checked_independently_of_rust_suffix(desktop: Path):
     checksums(folder)
     with pytest.raises(ValueError, match="packaged notices"):
         desktop_files(desktop, COMMIT)
+
+
+def test_intake_of_real_alpine_appimage(tmp_path):
+    if "APCY_DESKTOP_TEST_CACHE" not in os.environ:
+        pytest.skip("set APCY_DESKTOP_TEST_CACHE to the cache from a real desktop build and matrix")
+    repo = _APK_LOCK.parents[3]
+    root = tmp_path / "desktop"
+    subprocess.run(
+        ["bash", "tools/desktop-linux.sh", "evidence", str(root)],
+        cwd=repo,
+        env={**os.environ, "APCY_DESKTOP_CACHE": os.environ["APCY_DESKTOP_TEST_CACHE"]},
+        check=True,
+    )
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+    paths = desktop_files(root, commit)
+    assert len(paths) == 16
+    bundle = next(path for path in paths if path.name == IMAGE)
+    assert bundle.stat().st_size > 100_000_000
+    inventory = json.loads(bundle.with_name("appimage-inventory.json").read_bytes())
+    assert len(inventory["binaries"]) >= 170
+    assert any("webkit2gtk" in owner for owner in inventory["binaries"].values())
+
+
+def test_notice_gate_on_real_alpine_appdir(tmp_path):
+    if "APCY_DESKTOP_TEST_CACHE" not in os.environ:
+        pytest.skip("set APCY_DESKTOP_TEST_CACHE to the cache from a real desktop build")
+    cache = Path(os.environ["APCY_DESKTOP_TEST_CACHE"])
+    work = cache / "out/work-release"
+    doc = tmp_path / "AppDir" / _DOC
+    shutil.copytree(work / "AppDir" / _DOC, doc)
+    gate = _APK_LOCK.with_name("licence-policy.mjs")
+    command = [
+        os.environ.get("NODE_BIN", "node"),
+        gate,
+        work / "report",
+        doc,
+        cache / "web/dist-release/THIRD-PARTY-LICENSES.txt",
+        cache / "out/rust-notices.txt",
+        cache / "src/NOTICE.md",
+        _APK_LOCK,
+    ]
+    subprocess.run(command, check=True, capture_output=True)
+    package_notice = next(
+        line.split("\t")[0]
+        for line in (work / "report/notice-files.tsv").read_text().splitlines()
+        if line.startswith("licenses/aom-libs/") and "/LICENSE\t" in line
+    )
+    for name in (
+        package_notice,
+        "ALPINE-PACKAGES.tsv",
+        "THIRD-PARTY-LICENSES.txt",
+        "spdx/BSD-4-Clause.txt",
+        "appimage-runtime/ATTRIBUTION.txt",
+    ):
+        path = doc / name
+        original = path.rename(path.with_name("test-backup"))
+        result = subprocess.run(command, capture_output=True, text=True)
+        original.rename(path)
+        assert result.returncode != 0 and name in result.stderr
+    opaque = tmp_path / "AppDir/unreviewed-resource"
+    opaque.write_bytes(b"\xff\x00\xff")
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode != 0 and "unknown opaque sidecar: unreviewed-resource" in result.stderr

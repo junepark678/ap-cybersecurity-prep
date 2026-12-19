@@ -20,7 +20,8 @@ rm -rf /out/dist-dev /out/dist-release /out/icons
 cp -a dist /out/dist-dev
 cp -a src-tauri/icons /out/icons
 rm -rf dist
-APCY_RELEASE_PACKAGES=/compiled pnpm build:release
+pnpm gen
+node scripts/desktop-alpine/build-release.mjs
 node scripts/check-release-content.mjs
 node scripts/check-no-python.mjs
 node scripts/desktop-alpine/release-data.mjs /compiled /out/release-data.json

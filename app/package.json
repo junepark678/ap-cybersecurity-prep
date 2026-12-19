@@ -20,7 +20,7 @@
     "desktop:dev-build": "pnpm install --frozen-lockfile && pnpm build && pnpm desktop:prepare && node scripts/build-desktop.mjs dev",
     "desktop:build": "bash ../tools/desktop-linux.sh release",
     "desktop:check-locks": "node scripts/check-desktop-locks.mjs",
-    "test:desktop": "node --test scripts/check-desktop-config.test.mjs scripts/check-no-python.test.mjs scripts/check-no-python-native.test.mjs scripts/check-release-content.test.mjs scripts/native-inventory.test.mjs scripts/native-inventory-cargo.test.mjs scripts/native-inventory-notices.test.mjs desktop-smoke/",
+    "test:desktop": "node --test scripts/check-desktop-config.test.mjs scripts/check-no-python.test.mjs scripts/check-no-python-native.test.mjs scripts/check-release-content.test.mjs scripts/native-inventory.test.mjs scripts/native-inventory-cargo.test.mjs scripts/native-inventory-notices.test.mjs scripts/desktop-alpine/tests/*.test.mjs desktop-smoke/",
     "check": "node scripts/keymap.mjs --check && pnpm gen && pnpm lint && pnpm type-check && pnpm test && pnpm test:desktop && node scripts/build.mjs && node scripts/check-desktop-config.mjs && node scripts/check-no-python.mjs"
   },
   "dependencies": {

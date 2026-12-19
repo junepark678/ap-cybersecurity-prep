@@ -30,6 +30,7 @@ generated_owner() {
 
 # path -> package, from the F:/R: records of the database.
 awk '
+  /^$/ { pkg = dir = "" }
   /^P:/ { pkg = substr($0, 3) }
   /^F:/ { dir = substr($0, 3) }
   /^R:/ { print "/" dir "/" substr($0, 3) "\t" pkg }
@@ -53,48 +54,68 @@ cut -f2 "$R/file-owners.tsv" | sed 's/ (generated)$//' | grep -vx built | sort |
 # One row per package: name, version, origin, licence, aports commit, URL,
 # shipped files, apk checksum.
 printf 'package\tversion\torigin\tlicense\taports_commit\turl\tfiles\tapk_checksum\n' > "$R/alpine-packages.tsv"
-awk -v counts="$R/.counts" '
-  BEGIN { FS = "\t"; while ((getline line < counts) > 0) { split(line, c, "\t"); n[c[1]] = c[2] } FS = "\n" }
-  function flush() { if (P in n) printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", P, V, o, L, c, U, n[P], C; P = "" }
-  /^C:/ { C = substr($0, 3) } /^P:/ { P = substr($0, 3) } /^V:/ { V = substr($0, 3) }
-  /^o:/ { o = substr($0, 3) } /^L:/ { L = substr($0, 3) } /^c:/ { c = substr($0, 3) } /^U:/ { U = substr($0, 3) }
-  /^$/ { flush() } END { flush() }
-' "$DB" | sort >> "$R/alpine-packages.tsv"
-rm "$R/.counts"
+awk -v counts="$R/.counts" -f /spike/apk-inventory.awk "$DB" > "$R/.inventory"
+LC_ALL=C sort "$R/.inventory" >> "$R/alpine-packages.tsv"
+cut -f1 "$R/.counts" | LC_ALL=C sort > "$R/.expected-owners"
+tail -n +2 "$R/alpine-packages.tsv" | cut -f1 | cmp - "$R/.expected-owners"
+rm "$R/.counts" "$R/.inventory" "$R/.expected-owners"
 cp "$R/alpine-packages.tsv" "$DOC/ALPINE-PACKAGES.tsv"
 
-# Copy licence directories and notice files from installed packages and their
-# locked documentation companions, preserving paths within each package.
-tail -n +2 "$R/alpine-packages.tsv" | cut -f1-3 | while IFS="$(printf '\t')" read -r pkg version origin; do
-  for d in $(printf '%s\n' "$pkg" "$origin" | sort -u); do
-    if [ -d "/usr/share/licenses/$d" ]; then
-      find -L "/usr/share/licenses/$d" -type f | while IFS= read -r file; do
-        dest="$DOC/licenses/$pkg/licenses/${file#/usr/share/licenses/}"
-        mkdir -p "$(dirname "$dest")"
-        cp -L "$file" "$dest"
-        printf '%s\t%s\n' "${dest#"$A"/}" "$(readlink -f "$file")" >> "$R/files.tsv"
-      done
-    fi
-    for dir in "/usr/share/doc/$d" "/usr/share/doc/$d-${version%-r*}"; do
-      [ -d "$dir" ] || continue
-      find "$dir" -type f | while IFS= read -r file; do
-        case "$(basename "$file" | tr '[:lower:]' '[:upper:]')" in
-          LICENSE*|LICENCE*|COPYING*|COPYRIGHT*|NOTICE*|AUTHORS*|PATENTS*|*-LICENSE.*)
-            dest="$DOC/licenses/$pkg/doc/${file#/usr/share/doc/}"
-            mkdir -p "$(dirname "$dest")"
-            cp -L "$file" "$dest"
-            printf '%s\t%s\n' "${dest#"$A"/}" "$(readlink -f "$file")" >> "$R/files.tsv"
-            ;;
-        esac
-      done
-    done
-  done
-done
+# Take expected notice paths from the locked APK file list, including docs
+# packages. A missing installed source fails when it is copied.
+awk -F '\t' -v table="$R/alpine-packages.tsv" '
+  function add(prefix, pkg, kind) {
+    packages[prefix,pkg] = 1
+    prefixes[prefix] = 1
+    kinds[prefix] = kind
+  }
+  BEGIN {
+    getline row < table
+    while ((getline row < table) > 0) {
+      split(row, fields, "\t")
+      pkg = fields[1]; version = fields[2]; origin = fields[3]
+      sub(/-r[0-9]+$/, "", version)
+      add("/usr/share/licenses/" pkg, pkg, "licenses")
+      add("/usr/share/licenses/" origin, pkg, "licenses")
+      add("/usr/share/doc/" pkg, pkg, "doc")
+      add("/usr/share/doc/" origin, pkg, "doc")
+      add("/usr/share/doc/" pkg "-" version, pkg, "doc")
+      add("/usr/share/doc/" origin "-" version, pkg, "doc")
+    }
+  }
+  /^F:/ { dir = "/" substr($0, 3) }
+  /^$/ { dir = "" }
+  /^R:/ {
+    file = substr($0, 3)
+    split(dir, parts, "/")
+    prefix = "/" parts[2] "/" parts[3] "/" parts[4] "/" parts[5]
+    if (!(prefix in prefixes)) next
+    kind = kinds[prefix]
+    if (kind == "doc" && toupper(file) !~ /^(LICENSE|LICENCE|COPYING|COPYRIGHT|NOTICE|AUTHORS|PATENTS)|-LICENSE[.]/) next
+    source = dir "/" file
+    for (key in packages) {
+      split(key, pair, SUBSEP)
+      if (pair[1] != prefix) continue
+      dest = "licenses/" pair[2] "/" kind "/" substr(source, length("/usr/share/" kind "/") + 1)
+      print dest "\t" source
+    }
+  }
+' "$DB" > "$R/.notice-paths"
+LC_ALL=C sort -u "$R/.notice-paths" > "$R/notice-paths.tsv"
+rm "$R/.notice-paths"
+: > "$R/notice-files.tsv"
+while IFS="$(printf '\t')" read -r dest source; do
+  mkdir -p "$(dirname "$DOC/$dest")"
+  cp -L "$source" "$DOC/$dest"
+  printf '%s\t%s\n' "${DOC#"$A"/}/$dest" "$(readlink -f "$source")" >> "$R/files.tsv"
+  printf '%s\t%s\n' "$dest" "$(sha256sum < "$source" | cut -d' ' -f1)" >> "$R/notice-files.tsv"
+done < "$R/notice-paths.tsv"
 
 # Collect standard texts for both the declared terms and the reviewed
 # overrides. The Node policy checks that every effective term has a text.
 {
   tail -n +2 "$R/alpine-packages.tsv" | cut -f4
+  jq -r '.components[].licence' /spike/runtime-policy.json
   jq -r '.packages[].applied' /src/app/scripts/desktop-alpine/licence-policy.json
 } | tr ' ()' '\n\n\n' | grep -vxE '|AND|OR|WITH' | sort -u > "$R/licence-ids.txt"
 : > "$R/licence-unknown.txt"
@@ -114,6 +135,11 @@ if grep -q '^flite[[:space:]]' "$R/alpine-packages.tsv"; then
   grep -Fx 'This product includes software developed by Carnegie Mellon University.' \
     /src/NOTICE.md > "$DOC/licenses/flite/ADVERTISING.txt"
 fi
+# Keep the pinned outer runtime's own attribution alongside the SPDX texts.
+mkdir -p "$DOC/appimage-runtime"
+cp /spike/runtime-policy.json "$DOC/appimage-runtime/components.json"
+/tools/runtime-x86_64 --appimage-help | sed -n '/^License:/,$p' > "$R/runtime-attribution.txt"
+cp "$R/runtime-attribution.txt" "$DOC/appimage-runtime/ATTRIBUTION.txt"
 cp /src/NOTICE.md "$DOC/NOTICE.md"
 # The web bundle's own notices travel with every build of dist/.
 cp /src/app/dist/THIRD-PARTY-LICENSES.txt "$DOC/THIRD-PARTY-LICENSES.txt"
@@ -125,6 +151,7 @@ ALPINE-PACKAGES.tsv  every bundled package: version, licence (SPDX), the aports
 spdx/                the standard text of each licence named there
 licenses/            licence files shipped by the packages themselves
 THIRD-PARTY-LICENSES.txt  notices for web dependencies and the locked Rust runtime graph
+appimage-runtime/       components, notices and source links for the outer runtime
 
 Source for a package: https://gitlab.alpinelinux.org/alpine/aports at the listed
 commit holds its build recipe, which names and checksums the upstream source.

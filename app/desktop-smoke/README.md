@@ -56,8 +56,10 @@ environment cannot run the smoke (nothing was started). The script refuses to
 run a build that does not embed `dev.apcyprep.practice.dev`, so a release build
 cannot be pointed at real attempts.
 
-The Linux job in `desktop.yml` checks the full report and uploads it with the
-logs and launch screenshot. Every check must pass in the same run. A focused
+Run `tools/desktop-linux.sh smoke` locally to check the full report. The path
+in `$APCY_DESKTOP_CACHE/smoke/latest` points to the directory with
+`report.json`, the logs and launch screenshot. The default cache is
+`${XDG_CACHE_HOME:-$HOME/.cache}/apcy-desktop-linux`. Every check must pass in the same run. A focused
 `--only` run can help diagnose a failure but cannot qualify the build.
 Run the harness tests from `app/` with `node --test desktop-smoke/*.test.mjs`.
 

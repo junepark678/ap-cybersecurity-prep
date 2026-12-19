@@ -42,24 +42,33 @@ export function importCriteria(pack: ExamPackage, release: boolean) {
 
 // Collect only the referenced SVGs and derive the import metadata from the
 // very same packages that the build splits into question and answer scripts.
-export async function installedExams(release = false, root = resolve(import.meta.dirname, '../..'), compiled?: string) {
-  const ids = release ? await releasedIds(root) : ['fx-mini', 'fx-full'];
-  const staging = release && ids.length && !compiled ? await mkdtemp(join(tmpdir(), 'apcy-release-')) : null;
-  const directory = (release ? compiled ?? staging : null) ?? resolve(root, 'exams/fixtures');
+export async function installedExams(release = false, root = resolve(import.meta.dirname, '../..')) {
+  if (!release) return collectExams(['fx-mini', 'fx-full'], resolve(root, 'exams/fixtures'), false);
+  const ids = await releasedIds(root);
+  if (!ids.length) return collectExams(ids, root, true);
+  const staging = await mkdtemp(join(tmpdir(), 'apcy-release-'));
   try {
-    if (staging) await runReleaseTool(root, ids, ['--output', staging]);
-    const packages: ExamPackage[] = [];
-    const figures = new Map<string, Buffer>();
-    const criteria: Record<string, string[]> = {};
-    for (const id of ids) {
-      const pack = await readPackage(resolve(directory, id, 'package.json'), id);
-      criteria[id + ':' + pack.exam_hash] = importCriteria(pack, release);
-      for (const { src } of figureSources(pack))
-        figures.set(`${id}/${src}`, await readFile(resolve(directory, id, src)));
-      packages.push(pack);
-    }
-    return { packages, figures, define: { __ATTEMPT_CRITERIA__: JSON.stringify(criteria) } };
+    await runReleaseTool(root, ids, ['--output', staging]);
+    return await collectExams(ids, staging, true);
   } finally {
-    if (staging) await rm(staging, { recursive: true, force: true });
+    await rm(staging, { recursive: true, force: true });
   }
+}
+
+export async function desktopExams(root: string, compiled: string) {
+  return collectExams(await releasedIds(root), compiled, true);
+}
+
+async function collectExams(ids: string[], directory: string, release: boolean) {
+  const packages: ExamPackage[] = [];
+  const figures = new Map<string, Buffer>();
+  const criteria: Record<string, string[]> = {};
+  for (const id of ids) {
+    const pack = await readPackage(resolve(directory, id, 'package.json'), id);
+    criteria[id + ':' + pack.exam_hash] = importCriteria(pack, release);
+    for (const { src } of figureSources(pack))
+      figures.set(`${id}/${src}`, await readFile(resolve(directory, id, src)));
+    packages.push(pack);
+  }
+  return { packages, figures, define: { __ATTEMPT_CRITERIA__: JSON.stringify(criteria) } };
 }
