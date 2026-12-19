@@ -223,6 +223,6 @@ void *dlopen(const char *path, int flags) {
   char buffer[PATH_MAX + 64];
   if (relocate(path, buffer) > 0) return realDlopen(buffer, flags);
   if (getenv("APCY_RELOCATE_DEBUG")) refuse(path);
-  snprintf(buffer, sizeof buffer, "/nonexistent/" NAME "-refused%.*s", PATH_MAX - 1, path);
+  snprintf(buffer, sizeof buffer, "/proc/self/fd/-1/" NAME "-refused%.*s", PATH_MAX - 1, path);
   return realDlopen(buffer, flags);
 }

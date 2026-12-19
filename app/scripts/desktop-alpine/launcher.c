@@ -94,22 +94,12 @@ int main(int argc, char **argv) {
    * directly from the AppDir instead (libapcy-relocate.so redirects them).
    * glycin accepts only this exact value and says so once on stderr. */
   setenv("GLYCIN_DISABLE_SANDBOX", "i-know-the-risks", 1);
-  /* Cursor themes: the user's and the host's first, the bundled Adwaita last. */
-  const char *cursors = getenv("XCURSOR_PATH");
-  if (!cursors || !*cursors) cursors = "~/.local/share/icons:~/.icons:/usr/share/icons:/usr/share/pixmaps";
-  char *bundled = join("/usr/share/icons");
-  char *cursorPath = malloc(strlen(cursors) + strlen(bundled) + 2);
-  if (!cursorPath) fail("out of memory");
-  sprintf(cursorPath, "%s:%s", cursors, bundled);
-  setenv("XCURSOR_PATH", cursorPath, 1);
-  /* Data folders: ours first, then the host's (icons, MIME data; no code). */
-  const char *data = getenv("XDG_DATA_DIRS");
-  if (!data || !*data) data = "/usr/local/share:/usr/share";
-  char *ours = join("/usr/share");
-  char *dirs = malloc(strlen(ours) + strlen(data) + 2);
-  if (!dirs) fail("out of memory");
-  sprintf(dirs, "%s:%s", ours, data);
-  setenv("XDG_DATA_DIRS", dirs, 1);
+  /* Use only the bundled icon, cursor and MIME data, plus X11's built-in
+   * cursors. The separate fontconfig file still allows host fonts. */
+  own("XCURSOR_PATH", "/usr/share/icons");
+  own("XDG_DATA_DIRS", "/usr/share");
+  unsetenv("LD_LIBRARY_PATH");
+  unsetenv("LD_PRELOAD");
   /* GStreamer is linked by WebKit but no plugin is shipped; never scan the host. */
   own("GST_PLUGIN_SYSTEM_PATH_1_0", "/usr/lib/gstreamer-1.0");
   unsetenv("GST_PLUGIN_PATH_1_0");

@@ -73,9 +73,9 @@ root() { ship "$1" "$2"; closure "$1"; }
 say "loader, launcher, shim"
 ship /lib/ld-musl-x86_64.so.1 lib/ld-musl-x86_64.so.1
 # The loader reads <prefix>/etc/ld-musl-x86_64.path, where <prefix> is two
-# levels above its own path. A folder that cannot exist replaces the built-in
-# /lib:/usr/local/lib:/usr/lib, so nothing is ever searched for on the host.
-printf '/nonexistent/practice-exam\n' > "$A/etc/ld-musl-x86_64.path"
+# levels above its own path. A negative descriptor under procfs cannot open
+# a library and replaces the default host search folders.
+printf '/proc/self/fd/-1\n' > "$A/etc/ld-musl-x86_64.path"
 ICU=$(basename "$(ls -d /usr/share/icu/*/ | head -1)")
 gcc -Os -static-pie -Wall -Wextra -Werror -DPROGRAM="\"$PROGRAM\"" -DICU_VERSION="\"$ICU\"" \
   -o "$A/AppRun" /spike/launcher.c
@@ -129,8 +129,7 @@ sed -i "s|\t$WORK/schemas/gschemas.compiled\$|\tbuilt|" "$R/files.tsv"   # compi
 shiptree /usr/share/icons/Adwaita usr/share/icons/Adwaita
 # MIME database: gdk-pixbuf asks it what an icon file is before it picks a
 # loader, so GTK's dialogs abort without one. shared-mime-info's database is
-# GPL data; ours is compiled from mime.xml and covers what the app needs. A
-# host's own database is still read after it through XDG_DATA_DIRS.
+# GPL data; ours is compiled from mime.xml and covers what the app needs.
 mkdir -p "$A/usr/share/mime/packages"
 cp /spike/mime.xml "$A/usr/share/mime/packages/practice-exam.xml"
 update-mime-database "$A/usr/share/mime"
@@ -227,7 +226,7 @@ say "test kit (never shipped)"
 # with their own loader and libraries, for the launch matrix on other distros.
 K=/out/kit; rm -rf "$K"; mkdir -p "$K/bin" "$K/lib" "$K/usr/lib" "$K/etc"
 cp -L /lib/ld-musl-x86_64.so.1 "$K/lib/"
-printf '/nonexistent/practice-exam\n' > "$K/etc/ld-musl-x86_64.path"
+printf '/proc/self/fd/-1\n' > "$K/etc/ld-musl-x86_64.path"
 gcc -Os -Wall -Wextra -Werror -o "$K/bin/xclose" /spike/matrix/xclose.c -lX11
 cp -L /usr/bin/WebKitWebDriver-4.1 "$K/bin/WebKitWebDriver"
 kitclosure() {
