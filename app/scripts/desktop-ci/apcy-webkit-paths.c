@@ -109,6 +109,18 @@ static void refuse(const char *path) {
 static int map(const char *path, char *out) {
   out[0] = '\0';
   if (!path || strncmp(path, prefix, sizeof prefix - 1)) return 0;
+#ifdef APCY_ALPINE
+  /* Alpine splits the WebKit helpers and the injected module. Its GTK
+   * loader registries also refer to /usr/lib on the build machine. */
+  const char *allowed[] = {
+    "/usr/libexec/webkit2gtk-4.1/", "/usr/lib/webkit2gtk-4.1/injected-bundle/",
+    "/usr/lib/gdk-pixbuf-2.0/", "/usr/lib/gtk-3.0/", "/usr/lib/gio/modules/"
+  };
+  size_t i = 0;
+  for (; i < sizeof allowed / sizeof *allowed; ++i)
+    if (!strncmp(path, allowed[i], strlen(allowed[i]))) break;
+  if (i == sizeof allowed / sizeof *allowed) return 0;
+#endif
   if (disabled) return -1;
   const char *rest = path + sizeof prefix - 1;
   for (const char *part = rest; *part;) {

@@ -7,6 +7,13 @@ import {
 } from './check-no-python-files.mjs';
 
 export function knownResource(name, bytes) {
+  // Spike only. Fail on any change to the three new opaque data resources.
+  const alpine = new Map([
+    ['usr/share/mime/mime.cache', '55bf963befe83997397a57b793c45f7f6e86dcd2881da1ac53584537454b56a6'],
+    ['usr/share/icu/78.3/icudt78l.dat', '2b23d1713650c8b6809668465e832f10b9b0b83261c5754f0201b0b125513c5a'],
+    ['usr/share/fonts/dejavu/DejaVuSans.ttf', '7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954'],
+  ]);
+  if (alpine.has(name)) return sha256(bytes) === alpine.get(name);
   // Only the exact NSIS 3.13 wizard image from the pinned tool archive.
   if (name === '$PLUGINSDIR/modern-wizard.bmp') {
     return sha256(bytes) === '3ad2dc318056d0a2024af1804ea741146cfc18cc404649a44610cbf8b2056cf2';
