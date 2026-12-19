@@ -1,0 +1,72 @@
+schema_version: 1
+id: exam-2-q38
+exam: exam-2
+number: 38
+set_id: null
+unit: "5"
+topic: "5.5"
+lo: 5.5.A
+ek: [5.5.A.1, 5.5.A.2]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A vendor built access checks into a repair booking service and tested them during
+      development. After release, it finds a defect that exposes some bookings. It assigns a
+      director to coordinate the fix but plans to tell affected shops in its annual report,
+      six months away. Which assessment best reflects secure design responsibilities?
+options:
+  A:
+    - type: paragraph
+      text: "Testing before release shifts the duty to detect this exposure to the shops."
+  B:
+    - type: paragraph
+      text: "The director can lead the fix, but shops need earlier notice."
+  C:
+    - type: paragraph
+      text: "Scheduling a public report satisfies the duty to keep customers informed."
+  D:
+    - type: paragraph
+      text: "Assigning a director shifts responsibility for the outcome to that person."
+key: B
+option_order: free
+judgment: true
+runner_up:
+  option: C
+  why: >-
+    A public report supports transparency, but a six-month wait fails the need for prompt
+    disclosure.
+option_evidence:
+  A: "Development tests do not transfer responsibility to customers."
+  B: "A director can coordinate the fix, but the shops would wait six months for news."
+  C: "The report would be public but would come six months after discovery."
+  D: "A director organizes the response on behalf of the vendor."
+misconception_tags:
+  - testing-transfers-risk
+  - publication-without-timeliness
+  - delegation-as-transfer
+explanation:
+  - type: paragraph
+    text: >-
+      The vendor has taken useful steps by designing and testing access checks and putting a
+      leader in charge. It still owes affected shops prompt notice so they can respond.
+      Waiting six months loses that benefit. Neither the tests nor the appointment passes
+      the vendor’s responsibility to someone else.
+difficulty: medium
+est_seconds: 73
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: evaluate
+  concept: vendor-accountability
+  evidence_kind: scenario-fact
+  direction: consequence
+scenario: repair-vendor-update
+artifacts: []
+verification:
+  kind: none
+  hook: none
+bank: exam

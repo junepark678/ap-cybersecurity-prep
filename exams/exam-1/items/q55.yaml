@@ -1,0 +1,66 @@
+schema_version: 1
+id: exam-1-q55
+exam: exam-1
+number: 55
+set_id: null
+unit: "5"
+topic: "5.4"
+lo: 5.4.B
+ek: [5.4.B.1]
+skill_category: 2
+skill: 2.C
+ai_support: none
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      A classroom model uses an 8-bit key. Each position can contain either binary digit,
+      and the model permits both the string of zeros and the string of ones. How many
+      distinct key values does the model allow?
+options:
+  A:
+    - type: paragraph
+      text: "128"
+  B:
+    - type: paragraph
+      text: "254"
+  C:
+    - type: paragraph
+      text: "255"
+  D:
+    - type: paragraph
+      text: "256"
+key: D
+option_order: fixed
+judgment: false
+runner_up: null
+option_evidence:
+  A: "128 counts the possibilities for seven positions."
+  B: "254 would omit the two permitted uniform strings."
+  C: "255 is the greatest unsigned value, with zero still to count."
+  D: "Eight positions with two choices each give 256 values."
+misconception_tags:
+  - one-bit-omitted
+  - uniform-keys-excluded
+  - maximum-as-count
+explanation:
+  - type: paragraph
+    text: >-
+      Each bit doubles the number of possible strings. Eight doublings give 256, including
+      zero. Seven give 128. Counting up to 255 but skipping zero loses one value, and
+      excluding both uniform strings would leave 254.
+difficulty: easy
+est_seconds: 42
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: calculate
+  concept: binary-keyspace
+  evidence_kind: scenario-fact
+  direction: forward
+scenario: binary-key-model
+artifacts: []
+verification:
+  kind: computed
+  hook: keys.keyspace-size
+bank: exam

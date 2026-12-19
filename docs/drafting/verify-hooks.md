@@ -47,6 +47,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `hashes.length-matches` | the stem names one algorithm; options are hex strings | the string of exactly that digest length |
 | `hashes.real-digest` | the stem names one algorithm (prose, or an inline code run holding only its name) and gives the input as the one other inline code run | the option that is the real digest of that input (UTF-8) |
 | `hashes.displayed-equal` / `hashes.displayed-differ` | rows `file - digest`; options name two files | the pair whose displayed digests are equal / differ |
+| `hashes.changed-file` | approved and current digest starts for four files with matching remainders | the file whose two printed prefixes differ |
 | `hashes.simulation-table` | four simulated sign-ins, three distinct two-digit salt columns and two-digit results, as in [the synthetic example](../../tests/test_verify_simulation.py) | the sign-in whose displayed value under the saved salt equals the printed verifier |
 | `addresses.in-network` / `addresses.outside-network` | the stem gives a prefix or range as its first inline code run; options hold one IPv4 address each | the address inside / outside |
 | `logs.count-matching` | a log block; the stem gives the text to count as its one inline code run (`Failed password`, or `status=404`) and optionally `between HH:MM:SS and HH:MM:SS`; options are whole numbers | the option holding the count |
@@ -54,8 +55,11 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
 | `logs.time-origin` | four accepted sign-ins, normal hours and two usual addresses | the event outside normal hours that also came from an unexpected address |
 | `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
+| `logs.url-limit` | one inclusive URL limit and four requests with URL and reply lengths | the request whose URL exceeds the limit |
+| `logs.cookie-only` | four alerts and separate limits for the query, cookie and whole request | the alert whose cookie exceeds its limit while the query and total stay within theirs |
 | `logs.unrecognized-device-pair` | four failed sign-ins, two recognized device names and four distinct pairs of dates and periods (format below) | the two attempts on unrecognized devices |
 | `logs.alert-timing` | a transfer log with a start, a flag and staff alert, an analyst pause and a proposed response (format below) | the assessment that describes both when the transfer would pause and whether staff would still be alerted |
+| `logs.decoy-alert` | file openings and alert receipts on the same clock, with a deadline in seconds | the two row numbers and filename for the opening whose alert arrived within the deadline |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
 | `logs.door-duration` | normal opening times for each door and a badge scan log | the door and badge whose opening exceeds that door's maximum |
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
@@ -63,6 +67,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
 | `keys.which-key` | the stem describes the flow (`Alice sends ... to Bob`, with or without a signature, or `symmetric`) and asks `Which key encrypts/decrypts/signs/verifies ...?`; options `Bob's private key` or `the shared secret key` | the key the flow calls for |
 | `keys.keyspace-size` | the stem states one key length (`a 10-bit key`); options are counts (`1,024`) or powers (`2^10`) | 2 to the power of the length |
+| `keys.midpoint-length` | a [classroom midpoint estimate](../../tests/test_verify_midpoint.py) gives half a binary keyspace as a positive power of two, with distinct lengths in bits as options | the bit length whose keyspace is twice the printed count |
 | `policy.lockout-threshold` | a lockout profiles table, an account class and a duration | the failed sign-in count for that class and duration |
 | `policy.password-configuration` | current settings and a change to the minimum and required character types | the exact new minimum and required types, with no extra requirements |
 | `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
@@ -133,6 +138,26 @@ Recommend each printed cutoff once. Start with `Retain 72% to` for the current c
 | `use the full false alarm allowance.` | The row's false alerts equal the limit. |
 
 Write whole percentages from 0% through 100% and nonnegative counts in digits without leading zeros. The stem's limits and the reserve may also use words from zero through twelve. Exactly one row must meet both limits, independently of its reason. In the example, 22 true alerts and seven false alerts meet both limits at equality.
+
+### Request sizes
+
+Follow the [synthetic examples](../../tests/test_verify_sizes.py). Use one paragraph for the stem and one per option. Print one log with four uniquely numbered rows from one host on one date. Start each request ID with an uppercase letter and use uppercase letters and digits throughout. Give each ID one row and one option, in any order. Write whole byte counts without leading zeros. The stem and options can use thousands separators. Omit them in log rows.
+
+#### `logs.url-limit`
+
+Use a capitalized organization name and a caption like `Exhibit service lengths in bytes`, replacing “Exhibit” with one capitalized word.
+
+> Maple Gallery accepts URLs up to and including 1,200 bytes. The log gives the URL length and the size of the reply. Which request should an analyst flag as a possible buffer overflow attempt based on the length of the incoming data?
+
+Pair `May 10 08:31:02 gallery web: id=Z2 url=1199 reply=1201` with `The request labeled Z2`. Only the incoming URL length matters. A URL of 1,200 bytes is allowed and one of 1,201 bytes qualifies for investigation, regardless of the reply size.
+
+#### `logs.cookie-only`
+
+Caption the log `Large request alerts with sizes in bytes`. State all three conditions explicitly.
+
+> An analyst flags a possible buffer overflow attempt because the cookie exceeded its limit while the query and total stayed within theirs. The service allows up to 600 bytes for the query, 1,500 for the cookie and 3,000 for the whole request. Which alert supports the analyst’s specific claim?
+
+Pair `May 10 08:31:00 gallery web: id=N6 query=600 cookie=1501 total=3000` with `N6 with a 1,501-byte cookie and a 3,000-byte total`. The total must cover at least the query plus the cookie. Every option must quote both sizes from its own row, including distractors. Here the query and total meet their limits exactly and the cookie exceeds its limit by one byte. A cookie of exactly 1,500 bytes would fail the test.
 
 ### Physical access logs
 
@@ -257,6 +282,8 @@ For `hashes.algorithm-of-digest`, give one supported algorithm per option. A len
 
 For `hashes.real-digest`, name the algorithm in prose and put the exact input in one inline code span. In a question asking for the SHA-256 digest of `md5-sum`, the entire seven-character string is the input. Avoid inputs that are themselves algorithm names, since the verifier reserves those spans for the algorithm.
 
+For [`hashes.changed-file`](../../tests/fixtures/verify/changed-file.yaml), use the example's caption and question. State that the remaining characters match for each file. Give four distinct filenames, each with one option. Use the columns `File`, `Approved digest start` and `Current digest start` in any order. Print exactly eight hexadecimal characters per prefix, quoting them to preserve leading zeros. The hook compares the two prefixes in each row, ignoring hex letter case. Different files may share a prefix.
+
 Digest sizes for MD5, NTHash, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 (the table is `DIGEST_BITS`; the framework index names MD5, SHA-1, SHA-256, SHA-512 and NTHash; add a row when it names another function), real digests of stated inputs, and equality of displayed digests (case ignored, length must agree).
 
 ```python
@@ -283,6 +310,10 @@ assert addr.AddressSpec.parse("198.51.100.0 - 63").contains("198.51.100.63")
 ```
 
 ### logs
+
+For [`logs.decoy-alert`](../../tests/fixtures/verify/decoy-alert.yaml), follow the example's caption and stem, substituting a capitalized organization name and a positive whole number of seconds. Use digits or spell out one through twelve. Print six uniquely numbered rows from one host on one date. Each file needs one `watch: open file=issue.txt` and one `inbox: alert file=issue.txt`, substituting its exact filename. The receipt time must be at or after the opening. Exactly one file must meet the deadline, including equality.
+
+Give four distinct options like `Rows 11 and 15 for issue.txt`. Cite two printed row numbers in either order and one printed filename. Rows for different files make a valid distractor. Both file recipes use case-sensitive names with an extension, such as `issue-1.txt`. Use one paragraph per stem and option.
 
 For `logs.unrecognized-device-pair`, caption one log `Failed sign-ins for Sam Chen` and use this stem format, substituting the person's name and device IDs. “She recognizes” and “He recognizes” also work.
 
