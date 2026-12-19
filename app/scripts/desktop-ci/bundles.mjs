@@ -41,7 +41,7 @@ async function verifyOne(format, bundle, work, expected, hashes) {
     // Keep diagnostics even if the packed notices, launch or independent
     // scanner subsequently fail. Never pass this evidence as an inventory.
     const components = windows && await windowsEvidence({
-      bundle, payload, installed, release, script: nsis, evidence, noticesFile: join(output, licence),
+      bundle, payload, installed, release, script: nsis, diagnostics: RUNNER_TEMP, noticesFile: join(output, licence),
     });
     checkPackedNotices(readFileSync(join(output, licence), 'utf8'), readFileSync(APCY_RUST_NOTICES, 'utf8'),
       one(installed, '**/' + licence));

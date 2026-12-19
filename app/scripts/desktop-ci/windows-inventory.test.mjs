@@ -80,9 +80,9 @@ test('build path and estimated size may vary, embed mode, actions and include by
 
 test('failed inspection preserves only diagnostics, including extra installed files and altered app or notices', async context => {
   const root = folder(context);
-  const [payload, installed, release, scripts, evidence] = ['payload', 'installed', 'release', 'scripts', 'evidence']
+  const [payload, installed, release, scripts, diagnostics] = ['payload', 'installed', 'release', 'scripts', 'diagnostics']
     .map(name => join(root, name));
-  for (const dir of [payload, installed, release, scripts, evidence]) mkdirSync(dir);
+  for (const dir of [payload, installed, release, scripts, diagnostics]) mkdirSync(dir);
   const bundle = join(root, 'setup.exe');
   const script = join(scripts, 'installer.nsi');
   const noticesFile = join(root, 'THIRD-PARTY-LICENSES.txt');
@@ -92,8 +92,8 @@ test('failed inspection preserves only diagnostics, including extra installed fi
   for (const dir of [payload, installed, release]) writeFileSync(join(dir, 'practice-exam.exe'), dir === installed ? 'altered' : 'app');
   writeFileSync(join(payload, 'THIRD-PARTY-LICENSES.txt'), 'altered');
   writeFileSync(join(installed, 'extra.dat'), 'extra');
-  const report = await windowsEvidence({ bundle, payload, installed, release, script, evidence, noticesFile });
-  assert.deepEqual(JSON.parse(readFileSync(join(evidence, 'nsis-components-unverified.json'))), report);
+  const report = await windowsEvidence({ bundle, payload, installed, release, script, diagnostics, noticesFile });
+  assert.deepEqual(JSON.parse(readFileSync(join(diagnostics, 'nsis-components-unverified.json'))), report);
   assert.equal(report.status, 'unverified');
   assert.equal(report.binaries, undefined);
   for (const problem of ['changed installer NSIS stub', 'changed installer.nsi', 'changed NSIS includes',

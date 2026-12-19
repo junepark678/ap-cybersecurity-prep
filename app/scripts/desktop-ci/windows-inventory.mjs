@@ -114,7 +114,7 @@ function staticLoader(problems) {
   };
 }
 
-export async function windowsEvidence({ bundle, payload, installed, release, script, evidence, noticesFile }) {
+export async function windowsEvidence({ bundle, payload, installed, release, script, diagnostics, noticesFile }) {
   const problems = [];
   const cli = createRequire(import.meta.url)('@tauri-apps/cli/package.json').version;
   if (cli !== '2.13.1') problems.push('unexpected Tauri CLI version ' + cli);
@@ -145,7 +145,7 @@ export async function windowsEvidence({ bundle, payload, installed, release, scr
   } catch (error) {
     problems.push(error.message);
   }
-  writeFileSync(join(evidence, 'nsis-components-unverified.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  writeFileSync(join(diagnostics, 'nsis-components-unverified.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
   return report;
 }
 

@@ -195,7 +195,12 @@ test('run real smoke and gate upload on successful package verification', () => 
   assert.match(commands(linux), /xvfb-run .*dbus-run-session/);
   assert.match(commands(windows), /edge-driver.ps1[\s\S]+--shared-profile/);
   assert.match(commands(bundle), /bundles.mjs notices[\s\S]+pnpm desktop:build[\s\S]+bundles.mjs tools[\s\S]+bundles.mjs verify/);
-  const [diagnostics, upload] = bundle.steps.slice(-2);
+  const [nsis, diagnostics, upload] = bundle.steps.slice(-3);
+  assert.equal(nsis.if, "failure() && runner.os == 'Windows'");
+  assert.equal(nsis.with.path, '${{ runner.temp }}/nsis-components-unverified.json');
+  assert.equal(upload.with.path, '${{ runner.temp }}/desktop/');
+  const producer = readFileSync(new URL('./bundles.mjs', import.meta.url), 'utf8');
+  assert.match(producer, /windowsEvidence\(\{[^}]*diagnostics: RUNNER_TEMP,/);
   assert.equal(diagnostics.if, 'failure()');
   assert.match(diagnostics.with.path, /desktop\/evidence\/$/);
   assert.ok(upload.uses.startsWith('actions/upload-artifact@'));

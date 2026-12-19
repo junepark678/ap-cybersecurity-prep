@@ -312,6 +312,14 @@ jobs:
           else
             node scripts/desktop-ci/bundles.mjs verify
           fi
+      - name: Retain Windows component diagnostics outside the package upload
+        if: failure() && runner.os == 'Windows'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desktop-nsis-diagnostics-${{ github.sha }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/nsis-components-unverified.json
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:

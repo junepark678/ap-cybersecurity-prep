@@ -1,9 +1,10 @@
 # Windows installer component review for #132
 
 **Distribution remains blocked.** `bundles.mjs verify` writes
-`evidence/nsis-components-unverified.json` after the silent install, before
+`$RUNNER_TEMP/nsis-components-unverified.json` after the silent install, before
 checking the installed notices and launching the app. This file is for the
-failure diagnostics upload only. It contains hashes and review questions.
+Windows failure diagnostics upload only. It stays outside the verified
+package directory and its checksums. It contains hashes and review questions.
 No binary, licence text or acceptance of terms is included. The ordinary
 Cargo inventory, installed-tree comparison and independent scanner still
 have to pass.
