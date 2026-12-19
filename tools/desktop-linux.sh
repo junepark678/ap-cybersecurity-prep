@@ -184,6 +184,8 @@ step_matrix() {
   local runs=() failed=0 matrix
   matrix=$(mktemp -d "$CACHE/matrix/run.XXXXXXXX")
   printf '%s\n' "$matrix" > "$CACHE/matrix/latest"
+  say "matrix: probe unit tests"
+  run --network=none -v "$HERE/matrix:/matrix:ro" "$(image_id web)" node --test /matrix/ || return 1
   for host in $HOSTS; do
     for content in $CONTENTS; do
       local name=$host-$content out=$matrix/$host-$content image script=host.sh extra=()
