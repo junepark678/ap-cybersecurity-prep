@@ -17,13 +17,13 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { deflateSync } from 'node:zlib';
 import { decodePng } from '/smoke/png.mjs';
 import { WebDriverClient } from '/smoke/webdriver.mjs';
 import { awaitExport, list as listDownloads } from './export-check.mjs';
-import { judgePrint, pdfPages, SUMMARY_NAME } from './print-check.mjs';
+import { collisionBytes, collisionNames, judgeCollision, judgePrint, pdfPages, SUMMARY_NAME } from './print-check.mjs';
 import { finishedAttempt } from './seed-attempt.mjs';
 
 const env = process.env;
@@ -584,14 +584,25 @@ async function printDialog() {
 
     // 2. Accept the dialog as it opens: no printer or file is picked, only Print is pressed. Print to File
     //    must be preselected with a practice-summary PDF in Downloads, and that is where the file must land.
+    //    While the dialog is open, a file takes the default name (whichever second was stamped): it must
+    //    survive untouched and the PDF must take the next number. The output waits in a private stage.
     dialog = await openDialog();
     let pdf = null;
+    const late = [];
+    let staged = [];
     if (dialog) {
+      staged = listDownloads(downloads).filter((name) => /^\.practice-print-[0-9a-f]{16}$/.test(name));
+      for (const name of collisionNames(opened, Date.now())) {
+        try {
+          writeFileSync(path.join(downloads, name), collisionBytes(name), { flag: 'wx' });
+          late.push(name);
+        } catch { /* already taken: not ours to judge */ }
+      }
       const area = geometry(dialog);
       click(area.x + area.width - 55, area.y + area.height - 30);
       pdf = await waitFor('a practice-summary PDF in Downloads', () => {
         for (const name of listDownloads(downloads)) {
-          if (before.includes(name) || !SUMMARY_NAME.test(name)) continue;
+          if (before.includes(name) || late.includes(name) || !SUMMARY_NAME.test(name)) continue;
           try {
             const bytes = readFileSync(path.join(downloads, name));
             if (pdfPages(bytes) > 0) return bytes;
@@ -602,11 +613,25 @@ async function printDialog() {
     }
     const printed = Date.now();
     const closedAfterPrint = await waitFor('the dialog to close', () => !findDialog(), 10_000).then(() => true, () => false);
-    const verdict = judgePrint({ before, after: listDownloads(downloads), work: readdirSync(work), pdf, opened, printed });
+    const verdict = judgePrint({ before: [...before, ...late], after: listDownloads(downloads), work: readdirSync(work), pdf, opened, printed });
     if (pdf && verdict.name) writeFileSync(path.join(OUT, 'print-summary.pdf'), pdf);
     check('print: accepting the dialog as it opens saves one practice-summary PDF to Downloads, none to the working directory, and the app keeps running',
       Boolean(dialog) && verdict.ok && closedAfterPrint && child.exitCode === null,
       { dialog, ...verdict, closedAfterPrint, exit: child.exitCode });
+    const readBack = (name) => {
+      const file = path.join(downloads, name);
+      try {
+        const stat = lstatSync(file);
+        if (stat.isSymbolicLink()) return { name, kind: 'link' };
+        if (stat.isDirectory()) return { name, kind: 'directory' };
+        return { name, kind: 'file', bytes: readFileSync(file) };
+      } catch { return { name, kind: 'missing' }; }
+    };
+    const collision = judgeCollision({ name: verdict.name, files: late.map(readBack) });
+    if (staged.length !== 1) collision.reasons.push(`expected one private print stage in Downloads while the dialog was open, found ${staged.length}`);
+    check('print: a file created at the default name while the dialog is open survives untouched, and the PDF takes the next number',
+      Boolean(dialog) && late.length > 0 && collision.ok && staged.length === 1,
+      { late, staged, summary: verdict.name, ...collision });
 
     display.close();
     const code = await waitGone(child, 20_000);

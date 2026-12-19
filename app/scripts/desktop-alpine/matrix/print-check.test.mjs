@@ -1,7 +1,7 @@
 // node --test app/scripts/desktop-alpine/matrix/  (#307)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { judgePrint, pdfPages, stampOf, SUMMARY_NAME } from './print-check.mjs';
+import { bareName, collisionBytes, collisionNames, judgeCollision, judgePrint, pdfPages, stampOf, SUMMARY_NAME } from './print-check.mjs';
 
 const PDF = Buffer.from('%PDF-1.5\n1 0 obj << /Type /Pages /Kids [2 0 R] >> endobj\n2 0 obj << /Type /Page >> endobj\ntrailer\n%%EOF\n', 'latin1');
 const NAME = 'practice-summary-20261220-093005.pdf';
@@ -64,4 +64,29 @@ test('a name taken before the print is not counted as the new summary', () => {
   const verdict = judgePrint({ ...good, before: [...good.before, NAME], after: [...good.after, 'practice-summary-20261220-093005-2.pdf'] });
   assert.equal(verdict.ok, true, verdict.reasons.join('\n'));
   assert.equal(verdict.name, 'practice-summary-20261220-093005-2.pdf');
+});
+
+test('late collision names cover every second the dialog could have been stamped with', () => {
+  assert.equal(bareName(OPENED), 'practice-summary-20261220-093004.pdf');
+  const names = collisionNames(OPENED, Date.UTC(2026, 11, 20, 9, 30, 7, 10));
+  assert.deepEqual(names, ['093004', '093005', '093006', '093007'].map((t) => `practice-summary-20261220-${t}.pdf`));
+  for (const name of names) assert.equal(stampOf(name) !== null, true);
+});
+
+test('a late collision passes only if it survives and the PDF takes the next number (#307)', () => {
+  const names = collisionNames(OPENED, PRINTED - 6000);
+  const intact = names.map((name) => ({ name, kind: 'file', bytes: collisionBytes(name) }));
+  const next = 'practice-summary-20261220-093005-2.pdf';
+  assert.equal(judgeCollision({ name: next, files: intact }).ok, true);
+  assert.equal(judgeCollision({ name: next, files: intact }).taken, NAME);
+  // GTK's old behaviour: the PDF replaced the file at the default name.
+  const replaced = intact.map((f) => (f.name === NAME ? { ...f, bytes: PDF } : f));
+  assert.match(judgeCollision({ name: NAME, files: replaced }).reasons.join('\n'), /not the next number/);
+  assert.match(judgeCollision({ name: NAME, files: replaced }).reasons.join('\n'), /late file practice-summary-20261220-093005\.pdf was changed/);
+  assert.equal(judgeCollision({ name: null, files: intact }).ok, false);
+  assert.equal(judgeCollision({ name: 'practice-summary-20261220-093100-2.pdf', files: intact }).ok, false);
+  for (const kind of ['link', 'directory', 'missing']) {
+    const changed = intact.map((f) => (f.name === NAME ? { name: f.name, kind } : f));
+    assert.equal(judgeCollision({ name: next, files: changed }).ok, false, kind);
+  }
 });

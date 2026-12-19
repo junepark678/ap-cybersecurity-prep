@@ -1,11 +1,13 @@
 // The launch matrix's printed-summary check (#307), kept apart from probe.mjs so it can be tested without a
 // display.
 //
-// When the page calls window.print(), the shell presets GTK's dialog to Print to File, as a PDF named
-// `practice-summary-YYYYMMDD-HHMMSS[-N].pdf` (UTC, taken when the dialog opens) in the same Downloads
-// directory exports use (app/src-tauri/src/platform.rs and print.rs). Accepting the dialog as it opens must
-// therefore write exactly that one file there, and nothing into the app's working directory, where GTK
-// would otherwise put `output.pdf`.
+// When the page calls window.print(), the shell presets GTK's dialog to Print to File, as a PDF in a private
+// `.practice-print-<nonce>/` stage inside the Downloads directory exports use, and once the job has finished
+// it links that file to the first free `practice-summary-YYYYMMDD-HHMMSS[-N].pdf` (UTC, taken when the
+// dialog opens; app/src-tauri/src/platform.rs and print.rs). Accepting the dialog as it opens must therefore
+// leave exactly that one file there, nothing in the app's working directory, where GTK would otherwise put
+// `output.pdf`, and no stage. A file that takes the default name while the dialog is open must survive
+// untouched, with the PDF under the next number.
 
 /** The only names the shell proposes: `practice-summary-YYYYMMDD-HHMMSS[-N].pdf`. */
 export const SUMMARY_NAME = /^practice-summary-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})(?:-([2-9]|[1-9]\d+))?\.pdf$/;
@@ -47,4 +49,41 @@ export function judgePrint({ before, after, work, pdf, opened, printed }) {
   if (name && pages === 0) reasons.push('not a complete PDF with a page');
   if (work.length > 0) reasons.push(`the working directory is not empty: ${work.join(', ')}`);
   return { ok: reasons.length === 0, name, pages, bytes: pdf?.length ?? 0, added, work, reasons };
+}
+
+/** The bare summary name stamped with the UTC second of `ms`. */
+export function bareName(ms) {
+  const d = new Date(Math.floor(ms / 1000) * 1000);
+  const two = (n) => String(n).padStart(2, '0');
+  return `practice-summary-${d.getUTCFullYear()}${two(d.getUTCMonth() + 1)}${two(d.getUTCDate())}-${two(d.getUTCHours())}${two(d.getUTCMinutes())}${two(d.getUTCSeconds())}.pdf`;
+}
+
+/**
+ * The names a late collision occupies once the dialog is up: the bare name of every second from `from` to
+ * `to` (ms), so whichever second the shell stamped, its default name is taken after the dialog opened.
+ */
+export function collisionNames(from, to) {
+  const names = [];
+  for (let t = Math.floor(from / 1000) * 1000; t <= to; t += 1000) names.push(bareName(t));
+  return names;
+}
+
+/** What a collision file holds, so it can be told from anything the print might have written. */
+export const collisionBytes = (name) => Buffer.from(`late collision ${name}\n`);
+
+/**
+ * The verdict on the late collision. `name` is the new summary, `files` the collision names as read back
+ * after the print: `{ name, kind, bytes }` with kind 'file', 'link', 'directory' or 'missing'. The summary
+ * must be the `-2` of a collision name, and every collision file must still be a plain file with its bytes.
+ */
+export function judgeCollision({ name, files }) {
+  const reasons = [];
+  const taken = name ? name.replace(/-2\.pdf$/, '.pdf') : null;
+  if (!name || taken === name || !files.some((f) => f.name === taken)) {
+    reasons.push(`the summary ${name ?? '(none)'} is not the next number after a name taken while the dialog was open`);
+  }
+  for (const f of files) {
+    if (f.kind !== 'file' || !f.bytes?.equals(collisionBytes(f.name))) reasons.push(`the late file ${f.name} was changed (${f.kind}${f.bytes ? `, ${f.bytes.length} bytes` : ''})`);
+  }
+  return { ok: reasons.length === 0, taken, reasons };
 }
