@@ -98,6 +98,10 @@
   .Gallery__dialogs { display: grid; gap: 16px; }
   .Gallery__dialogStage { overflow: hidden; }
   .Gallery__dialogStage .Dialog--inline { border-radius: 6px; overflow: hidden; }
+  .Gallery__readerSplit { display: flex; flex-wrap: wrap; gap: 16px; }
+  .Gallery__readerStage { position: relative; width: 360px; height: 220px; border: 1px solid #dcdcdc; border-radius: 6px; overflow: hidden; background: var(--colour-page); }
+  .Gallery__readerPane { height: 100%; overflow: auto; padding: 0 16px; font-family: var(--font-reading); font-size: var(--type-reading); line-height: var(--line-stem); }
+  .Gallery__readerPane:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
   .Gallery__scrims { display: flex; flex-wrap: wrap; gap: 16px; }
   .Gallery__scrimStage { position: relative; display: flex; align-items: flex-end; width: 240px; height: 120px; padding: 10px; border: 1px solid #dcdcdc; border-radius: 6px; background: var(--colour-page); overflow: hidden; }
   .Gallery__scrimStage .Gallery__caption { position: relative; z-index: 1; margin: 0; padding: 2px 6px; border-radius: 3px; background: var(--colour-page); }

@@ -115,6 +115,12 @@ export const galleryText = {
   scrimPanel: 'Panel dim (30%)',
   scrimDialog: 'Dialog dim',
 
+  readerTitle: 'Line reader',
+  readerNote: 'Two reading panes side by side, as the split layout and the Section II sources will have them. The pane last pointed at or focused is the active one: only it is dimmed, 30% black outside a clear band 66 px tall that follows the pointer and moves 22 px per Up or Down while the pane has focus.',
+  readerLeft: 'Left reading pane',
+  readerRight: 'Right reading pane',
+  readerSample: 'A reading aid keeps one line in view and quiets the rest. Move the pointer down this pane and the clear band moves with it; press Up or Down with the pane focused to move it a line at a time. At either edge of the pane the text scrolls under the band instead, so every line can be brought into it.',
+
   liveTitle: 'Live samples',
   liveNote: 'These respond to pointer and keyboard. Tab to them to see the real focus ring.',
   liveDialogButton: 'Open dialog',
