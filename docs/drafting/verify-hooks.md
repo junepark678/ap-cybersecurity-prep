@@ -14,6 +14,7 @@ An assessment saying two attacks scored below a percentage uses that option's st
 
 - `logs.reviewed-misses` compares the stated inclusive alert cutoff with every score and alert flag. Use unique ev-number identifiers, Yes/No flags and Malicious/Benign reviews. Both option percentages must be within 0–100%. The supported assessments discuss two correct alerts, a benign score, exactly one named miss or two named misses.
 - `logs.image-move` requires one image filename and one account moving it. Print a single system log with batch updates and sshd file audit entries. Moves and copies name their destination, edits and restores include revision and role, and opens name just the file.
+  For the original-folder question, precede the log with the distinction between staff action logging and digest alerts. Cross two recorded accounts with both monitoring methods in the four choices. The verifier requires the moving account and the file activity log together. The account-only question still accepts plain usernames.
 - `firewall.outbound-request` checks each packet against the requested source IPv4 address and outbound direction as well as the rule table. Print destination ports and default deny.
 - `firewall.unfiltered-route` requires a route table with Yes/No checkpoints at the entrance and catalog link. Each named route must appear once in the options. Either firewall limits floods.
 - `firewall.service-addition` checks a new inbound image delivery against the services and main rules tables. Print destination ports, default deny and a single IPv4 source. The server protocol and port must uniquely identify the service and no existing rule may cover that flow.
@@ -651,7 +652,9 @@ assert lg.count_status(web, 404) == 1
 
 ### keys
 
-For `keys.which-key`, describe one sender and one receiver, then ask one affirmative question. For example, “Alice sends an encrypted message to Bob. Which key decrypts the message?” Use one key per option, such as `Bob's private key`. Changing capitalization or the apostrophe does not create a different choice.
+For `keys.which-key`, describe one sender and one receiver, then ask one affirmative question. For example, “Alice sends an encrypted message to Bob. Which key decrypts the message?” Use one key per option for a single operation, such as `Bob's private key`. Changing capitalization or the apostrophe does not create a different choice.
+
+The confidential lab note variant asks for the encryption key and a reason. Introduce both people by full name, state that their pairs are separate and each private key stays secret, then identify the sender and recipient by first name. Use the form `Bob's public key, because Bob's private key can decrypt the note.` The verifier checks both roles against the direction of the message. See the exact stem and option forms in `tests/test_verify_crypto_options.py`.
 
 Ask about one operation when a key pair is involved. The sender signs with their private key and the recipient verifies with the sender's public key. For confidentiality, the sender encrypts with the recipient's public key and the recipient decrypts with their private key. A symmetric question can ask about both encryption and decryption with the shared key. Hybrid scenarios fall outside this recipe.
 
