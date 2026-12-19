@@ -18,59 +18,55 @@ stimulus:
     text: |-
       ipell@reed-pc ~ % shasum music.txt
       5d4ece9f308252cea7145e49ee5a99e8cdb0f6cb  music.txt
-      ipell@reed-pc ~ % shasum -a 256 tempo.txt
-      ebf012de4d6e1249c2e503cfc5e96073f8b2da1549fb2b1d59f0b531a81bae26  tempo.txt
-      ipell@reed-pc ~ % md5sum music.txt
-      72f92357220a564950f76a33fd38a318  music.txt
-      ipell@reed-pc ~ % shasum -a 256 music.txt
-      8a93474a6415ab9488f489c0796602b7f183455b9aba6beeee898581ff925731  music.txt
 stem:
 - type: paragraph
-  text: Ira Pell at Highreed Conservatory collects file digests in Zsh for an integrity monitor.
-    The monitor checks music.txt using SHA-256. Which result should Ira supply for this check?
+  text: Ira Pell at Highreed Conservatory ran this Zsh command and gave the result to an integrity
+    monitor that holds the SHA-256 baseline for music.txt. The monitor reported a mismatch.
+    Which conclusion does the terminal support?
 options:
   A:
   - type: paragraph
-    text: The digest beginning 8a93474a
+    text: The check is not valid yet. Rerunning shasum with -a 256 gives SHA-256.
   B:
   - type: paragraph
-    text: The digest beginning ebf012de
+    text: The check is valid. The mismatch shows that music.txt changed after the baseline.
   C:
   - type: paragraph
-    text: The digest beginning 5d4ece9f
+    text: The check is not valid yet. Rerunning shasum in PowerShell gives SHA-256.
   D:
   - type: paragraph
-    text: The digest beginning 72f92357
+    text: The check is not valid yet. Rerunning the check with md5sum gives SHA-256.
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: This digest comes from shasum -a 256 music.txt, the Zsh command that computes a SHA-256 digest of
-    music.txt.
-  B: This digest comes from shasum -a 256, so it is SHA-256, but of tempo.txt, not music.txt.
-  C: This digest comes from shasum without the -a 256 option, so it is not the SHA-256 digest; its 40
-    characters also do not fit SHA-256.
-  D: This digest comes from md5sum, a different algorithm, so it is not the SHA-256 digest of music.txt.
+  A: In Zsh, shasum computes SHA-256 only with the -a 256 option, which this command omits.
+  B: The command did not compute SHA-256, so its result cannot be compared with the SHA-256 baseline.
+  C: Changing the shell leaves the command unchanged, and shasum without -a 256 still does not compute SHA-256.
+  D: md5sum computes a different algorithm, not SHA-256.
 misconception_tags:
-- shasum-default-as-sha256
-- right-command-wrong-file
+- mismatch-as-change-without-checking-algorithm
+- sha256-needs-another-shell
 - any-digest-command-is-sha256
 explanation:
 - type: paragraph
-  text: An integrity check must use the same file and algorithm as the saved reference.
-    The last command, shasum -a 256 music.txt, computes the SHA-256 digest of music.txt.
-    Its output begins with 8a93474a.
+  text: A digest can only be compared with a baseline made by the same algorithm. In Zsh,
+    SHA-256 needs shasum -a 256, but Ira ran shasum without that option. The mismatch is
+    therefore expected whether or not music.txt changed. Rerunning the command with -a 256
+    gives a result the monitor can use. Running the same command in PowerShell would still
+    leave out -a 256, so switching shells alone fixes nothing, and md5sum computes a different
+    digest.
 difficulty: medium
-est_seconds: 70
+est_seconds: 60
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: locate
-  concept: zsh-sha256-option
+  concept: missing-sha256-option-mismatch
   evidence_kind: command-output
   direction: inverse
-scenario: highreed-cue-digest-zsh
+scenario: highreed-music-digest-recheck
 artifacts:
 - terminal
 verification:

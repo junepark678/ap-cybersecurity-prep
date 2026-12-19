@@ -1,0 +1,132 @@
+$ uv run apcy validate exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy validate: ok (5 target(s))
+  exams/exam-1
+  exams/exam-2
+  exams/exam-3
+  exams/exam-4
+  exams/exam-5
+$ uv run apcy verify exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy verify: ok (83 script-verified, 217 conceptual)
+  exams/exam-1: 21 script-verified, 39 conceptual
+  exams/exam-2: 14 script-verified, 46 conceptual
+  exams/exam-3: 15 script-verified, 45 conceptual
+  exams/exam-4: 11 script-verified, 49 conceptual
+  exams/exam-5: 22 script-verified, 38 conceptual
+conceptual in exam-1 (not script-verified): q01-q03, q05, q06, q09, q11, q13, q15-q22, q24, q27-q29, q31, q37-q48, q51, q54, q56, q58-q60
+conceptual in exam-2 (not script-verified): q01-q05, q07-q15, q17-q22, q27-q36, q38, q40, q42-q45, q47-q51, q53, q55, q57, q58, q60
+conceptual in exam-3 (not script-verified): q01-q12, q16-q18, q22-q26, q29-q31, q35-q38, q40-q43, q45-q49, q52-q60
+conceptual in exam-4 (not script-verified): q02-q04, q06-q10, q12-q16, q19-q33, q35, q37-q46, q48, q49, q51, q53-q59
+conceptual in exam-5 (not script-verified): q02-q06, q09, q10, q13-q15, q17-q25, q27, q31, q32, q34-q39, q42, q47-q49, q52, q53, q56-q58, q60
+$ uv run apcy dupes exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy dupes: 300 items, 70 FRQ parts; 0 failing, 0 waived, 0 reported, 0 leak candidates (2.0s)
+  report: build/dupes.md, build/leaks.md
+$ uv run apcy keys check exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5 --complete
+apcy keys check: ok (5 exam(s))
+$ uv run apcy blueprint conform exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5 --complete
+apcy blueprint conform: ok (5 exam(s))
+$ uv run apcy registry check
+content lint passed
+$ uv run apcy blueprint check
+notice: index: specs/framework
+apcy blueprint check: ok (5 blueprint(s))
+
+# Pairwise calculations from the same five compiled builds and source records
+$ uv run python - <<'PY'
+from apcy.drafted import load_drafted, reading_load, timing_seconds
+from collections import Counter, defaultdict
+from itertools import combinations, groupby
+from ipaddress import ip_network
+from pathlib import Path
+from statistics import mean
+import csv, json, yaml
+registry = yaml.safe_load(Path('registry/scenarios.yaml').read_text())['namespaces']
+forms = [f'exam-{i}' for i in range(1,6)]
+grids, scenarios, names, nets, layouts, loads, indices = {}, {}, {}, {}, {}, {}, {}
+items = defaultdict(list)
+eks, clusters = set(), Counter()
+for form in forms:
+    path = Path('exams')/form
+    build = Path('build')/form
+    e = load_drafted(path)
+    rows = list(csv.DictReader((build/'key.csv').open()))
+    digest = json.loads((build/'hashes.json').read_text())['exam_hash']
+    assert len(rows) == len(e.items) == 60
+    assert all(int(r['question'])==n and r['exam_hash']==digest and r['key']==e.items[n]['key'] for n,r in enumerate(rows,1))
+    grids[form] = ''.join(r['key'] for r in rows)
+    ns = registry[form]
+    names[form] = {v.casefold().strip() for k,vs in ns.items() if k!='address_blocks' for v in vs}
+    nets[form] = [ip_network(n) for n in ns['address_blocks']]
+    scenarios[form] = {q['scenario'].casefold() for q in e.items.values()}
+    counts = Counter(q['difficulty'] for q in e.items.values())
+    indices[form] = sum((j+1)*counts[x] for j,x in enumerate(['easy','medium','hard']))/60
+    loads[form] = reading_load(e)
+    layouts[form] = []
+    for s,qs in groupby(sorted(e.items),key=lambda n:e.items[n]['set_id']):
+        if s:
+            nums = list(qs)
+            layouts[form].append((nums[0],nums[-1]))
+    for q in e.items.values():
+        items[q['lo']].append(q)
+        eks.update(q['ek'])
+    clusters.update(q['cluster'] for q in yaml.safe_load((Path('blueprints')/(form+'.yaml')).read_text())['slots'])
+    print(form,digest,grids[form],dict(sorted(Counter(grids[form]).items())))
+    print('  scenarios',len(scenarios[form]),'registry', {k:len(v) for k,v in ns.items()})
+    print('  settings',ns['settings'],'blocks',ns['address_blocks'])
+    print('  sets',layouts[form],'seconds',timing_seconds(e),'difficulty',dict(sorted(counts.items())))
+print('Pair | unequal key positions | shared scenario tags | shared registry strings across all categories | overlapping networks | identical set spans')
+for a,b in combinations(forms,2):
+    print(a,b, sum(x!=y for x,y in zip(grids[a],grids[b])),sorted(scenarios[a]&scenarios[b]),sorted(names[a]&names[b]),[(str(x),str(y)) for x in nets[a] for y in nets[b] if x.overlaps(y)], sorted(set(layouts[a])&set(layouts[b])))
+print('Batch means (words, difficulty)',mean(loads.values()),mean(indices.values()))
+for e in forms:
+    print(e,'words',loads[e],f'{loads[e]/mean(loads.values())-1:+.3%}', 'difficulty',f'{indices[e]:.6f}', f'{indices[e]-mean(indices.values()):+.6f}')
+print('LO count',len(items),'min MCQs',min(map(len,items.values())),'EK count',len(eks),'clusters',dict(sorted(clusters.items())))
+dist = Counter()
+for lo,group in sorted(items.items()):
+    for x,y in combinations(group,2):
+        d = sum(x['fingerprint'][k]!=y['fingerprint'][k] for k in ('task_shape','evidence_kind','direction'))
+        dist[d] += 1
+        if d<2: print('distance violation',lo,x['id'],y['id'],d)
+print('Actual same-LO MCQ pairs by fingerprint distance',dict(sorted(dist.items())))
+PY
+exam-1 75cbff9f99fc1f0e53c06440d33d49a4928993b1cfd959b22d9712c72dac4693 CDBCDDABABDAACBCDBBDBCADCDADAACABDCBBACCAADABADDCBCDBBDCACBC {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+  scenarios 49 registry {'organizations': 6, 'sectors': 6, 'settings': 8, 'people': 8, 'usernames': 12, 'hostnames': 12, 'domains': 6, 'address_blocks': 3, 'file_names': 10}
+  settings ['platform ticket hall', 'foil stamping room', 'deed vault', 'dye loft', 'coastal guide desk', 'fiber lab', 'commuter dispatch office', 'junction staff lounge'] blocks ['10.51.0.0/16', '172.20.0.0/16', '203.0.113.80/28']
+  sets [(15, 17), (24, 26), (32, 34), (40, 43), (51, 53)] seconds 3991 difficulty {'easy': 16, 'hard': 15, 'medium': 29}
+exam-2 2b7f15794d9012e05d16890c027bb057a6ae11fe26d55c263e34dcdeff50e8c4 ACAACCBCDADABACBDDADCCBBCBBAADCADCBCABDCDABDBBDADDDCACCABBBD {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+  scenarios 49 registry {'organizations': 6, 'sectors': 6, 'settings': 11, 'people': 8, 'usernames': 12, 'hostnames': 12, 'domains': 6, 'address_blocks': 3, 'file_names': 10}
+  settings ['orchard irrigation shed', 'fish nursery', 'shared cycle workshop', 'glaze studio', 'cold storage annex', 'local broadcast booth', 'barrel store', 'ridge pump house', 'packing barn', 'hilltop well house', 'grading hut'] blocks ['10.52.0.0/16', '172.21.0.0/16', '203.0.113.96/28']
+  sets [(17, 19), (23, 26), (31, 33), (39, 41), (48, 50)] seconds 3976 difficulty {'easy': 14, 'hard': 14, 'medium': 32}
+exam-3 ac8bf098d127fdd6af6d70f05de87d2b9997ffc842b14f8ded36fe840d88959e DAACBDDCDADDABABCCCBCAADADCBACCBDCBBCADDBDCCACBCDBBDAABDBAAB {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+  scenarios 49 registry {'organizations': 6, 'sectors': 6, 'settings': 8, 'people': 9, 'usernames': 13, 'hostnames': 21, 'domains': 6, 'address_blocks': 3, 'file_names': 17}
+  settings ['render suite', 'rehearsal wing', 'fitting room', 'editorial office', 'indoor playing court', 'soundproof mixing room', 'wardrobe entrance', 'production screening room'] blocks ['10.53.0.0/16', '172.22.0.0/16', '203.0.113.112/28']
+  sets [(19, 21), (27, 29), (34, 36), (42, 45), (50, 52)] seconds 4019 difficulty {'easy': 16, 'hard': 15, 'medium': 29}
+exam-4 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0 CABDCCCDCBBABDCBBDCCBAADADBABDCBDAADBDBCBDAACDCACADDDBACBACA {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+  scenarios 49 registry {'organizations': 6, 'sectors': 6, 'settings': 8, 'people': 8, 'usernames': 12, 'hostnames': 12, 'domains': 6, 'address_blocks': 3, 'file_names': 10}
+  settings ['summit field camp', 'aviary intake', 'riverside terminal', 'mountain dome', 'trailhead office', 'atlas warehouse', 'visitor wireless lounge', 'night observation post'] blocks ['10.54.0.0/16', '172.23.0.0/16', '203.0.113.128/27']
+  sets [(16, 18), (25, 27), (33, 36), (44, 46), (53, 55)] seconds 4048 difficulty {'easy': 14, 'hard': 15, 'medium': 31}
+exam-5 e27151380172f18f0224881077fd11ec88749f31ff3e4aa01a847c382cdb7c54 DBCBBCDBBCAADDCADBDCDDABACDCAAACBDDCAADACBCCBCDBCABBAADBCBAD {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+  scenarios 49 registry {'organizations': 6, 'sectors': 6, 'settings': 8, 'people': 8, 'usernames': 12, 'hostnames': 17, 'domains': 6, 'address_blocks': 3, 'file_names': 10}
+  settings ['parts counter', 'tooling floor', 'bakery loading door', 'color sample library', 'courier sorting hub', 'craft classroom', 'packing station', 'component cage'] blocks ['10.55.0.0/16', '172.24.0.0/16', '203.0.113.160/27']
+  sets [(18, 20), (26, 28), (35, 38), (43, 45), (49, 51)] seconds 4065 difficulty {'easy': 15, 'hard': 16, 'medium': 29}
+Pair | unequal key positions | shared scenario tags | shared registry strings across all categories | overlapping networks | identical set spans
+exam-1 exam-2 46 [] [] [] []
+exam-1 exam-3 47 [] [] [] []
+exam-1 exam-4 44 [] [] [] []
+exam-1 exam-5 46 [] [] [] []
+exam-2 exam-3 44 [] [] [] []
+exam-2 exam-4 44 [] [] [] []
+exam-2 exam-5 46 [] [] [] []
+exam-3 exam-4 44 [] [] [] []
+exam-3 exam-5 45 [] [] [] []
+exam-4 exam-5 51 [] [] [] []
+Batch means (words, difficulty) 6191.6 2.0
+exam-1 words 5941 -4.047% difficulty 1.983333 -0.016667
+exam-2 words 6186 -0.090% difficulty 2.000000 +0.000000
+exam-3 words 6132 -0.963% difficulty 1.983333 -0.016667
+exam-4 words 6448 +4.141% difficulty 2.016667 +0.016667
+exam-5 words 6251 +0.959% difficulty 2.016667 +0.016667
+LO count 79 min MCQs 2 EK count 298 clusters {'A3.1': 16, 'A3.10': 39, 'A3.11': 41, 'A3.2': 12, 'A3.3': 21, 'A3.4': 24, 'A3.5': 31, 'A3.6': 29, 'A3.7': 27, 'A3.8': 29, 'A3.9': 31}
+Actual same-LO MCQ pairs by fingerprint distance {2: 275, 3: 199}
+
+$ uv run apcy council check
+apcy council check: ok (6 ledgers)

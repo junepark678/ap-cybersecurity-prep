@@ -82,7 +82,7 @@ exams:
         skill: 2.D
         lo: [4.3.D]
         source_refs: [S2, S3]
-        fingerprint: {task_shape: document, concept: bound-the-general-allow, evidence_kind: table-row, direction: remedy}
+        fingerprint: {task_shape: document, concept: reorder-shadowed-host-denial, evidence_kind: table-row, direction: remedy}
       - part: D
         sub: iii
         verb: Explain

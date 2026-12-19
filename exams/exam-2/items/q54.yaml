@@ -13,56 +13,58 @@ ai_support: none
 stimulus:
   blocks:
     - type: table
-      caption: "Reedmarsh Storage · outbound rules with an added denial"
+      caption: "Reedmarsh Storage · outbound rules after a change"
       columns: ["Rule","Action","Direction","Protocol","Port","Source"]
       rows:
         - ["1","Deny","Outbound","UDP","53","10.52.8.20 - 10.52.8.22"]
-        - ["2","Allow","Outbound","UDP","53","10.52.8.16 - 10.52.8.23"]
-        - ["3","Deny","Outbound","UDP","53","10.52.8.16 - 10.52.8.31"]
-        - ["4","Allow","Outbound","UDP","53","10.52.8.24 - 10.52.8.35"]
+        - ["2","Deny","Outbound","TCP","53","10.52.8.16 - 10.52.8.31"]
+        - ["3","Allow","Outbound","UDP","53","10.52.8.16 - 10.52.8.27"]
+        - ["4","Allow","Outbound","TCP","53","10.52.8.16 - 10.52.8.35"]
+        - ["5","Deny","Outbound","UDP","53","10.52.8.28 - 10.52.8.35"]
 stem:
   - type: paragraph
     text: >-
-      An administrator inserted rule 3 to block outbound UDP requests on port 53
-      from the cold storage annex. Source ranges include both endpoints.
-      Which packet can still pass through the firewall?
+      An administrator inserted rule 2 to block outbound UDP requests on port 53
+      from the cold storage annex, 10.52.8.16 through 10.52.8.31. Source ranges
+      include both endpoints. Which packet can still pass through the firewall?
 options:
   A:
     - type: paragraph
-      text: "Outbound UDP port 53 from 10.52.8.24"
+      text: "Outbound TCP port 53 from 10.52.8.24"
   B:
     - type: paragraph
       text: "Outbound UDP port 53 from 10.52.8.20"
   C:
     - type: paragraph
-      text: "Outbound UDP port 53 from 10.52.8.23"
+      text: "Outbound UDP port 53 from 10.52.8.25"
   D:
     - type: paragraph
-      text: "Outbound UDP port 53 from 10.52.8.31"
+      text: "Outbound UDP port 53 from 10.52.8.30"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Rule 3 denies .24 before the permit starting at .24 can apply."
-  B: "Rule 1 denies .20 at its lower endpoint before rule 2 can allow it."
-  C: "Rule 2 allows .23 at its upper endpoint before the new denial applies."
-  D: "Rule 3 includes .31 at its upper endpoint and takes precedence over rule 4."
-misconception_tags: ["later-permit-wins","overlook-earlier-denial","later-permit-overrides-earlier-denial"]
+  A: "Rule 2 denies TCP from .24 before the permit in rule 4 can apply."
+  B: "Rule 1 denies .20 before rule 3 can allow it."
+  C: "Rule 2 matches only TCP, so the UDP request reaches rule 3, which allows .25."
+  D: "Rule 3 ends at .27 and rule 4 covers only TCP, so rule 5 denies .30."
+misconception_tags: ["later-permit-overrides-earlier-denial","overlook-earlier-denial","permit-protocol-ignored"]
 explanation:
   - type: paragraph
     text: >-
-      The firewall stops at the first matching rule. Rule 1 blocks 10.52.8.20
-      but ends at .22. Rule 2 allows .23, so the new rule cannot block that request.
-      Both .24 and .31 fall outside rule 2 and inside rule 3. The firewall denies
-      those requests before it reaches the permit in rule 4.
+      The firewall stops at the first rule that matches every field. The annex's
+      requests use UDP, but the new rule 2 matches only TCP, so no UDP request
+      ever meets it. Rule 1 still denies UDP from .20 through .22, rule 3 allows
+      .16 through .27 and rule 5 denies .28 through .35. The request from .25
+      therefore passes. Rule 2 does deny TCP from .24 before rule 4 can allow it.
 difficulty: hard
 est_seconds: 86
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: predict
-  concept: shadowed-outbound-deny
+  concept: protocol-mismatched-outbound-deny
   evidence_kind: config-setting
   direction: consequence
 scenario: annex-outbound-change

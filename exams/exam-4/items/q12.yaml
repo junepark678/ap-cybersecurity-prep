@@ -15,54 +15,56 @@ stem:
   - type: paragraph
     text: >-
       Lowbell Ferry can add continuous monitoring to one of four files at the same cost. The
-      files are equally accessible. A wrong entry in the sailing clearance list could halt
-      departures. Staff can quickly rebuild the brochure index, menu and photo catalog
-      without interrupting service. The index is largest, the menu changes most often and
-      the catalog is oldest. Which choice best reflects the need for closer monitoring?
+      files are equally accessible, each is backed up nightly, and losing any one for a day
+      would not delay sailings. The deck codes file lists the keypad codes that open the
+      crew-only doors. The fare table is largest, the cafe menu changes most often and
+      the harbor photo archive is oldest. Which choice best reflects the need for closer
+      monitoring?
 options:
   A:
     - type: paragraph
-      text: "The clearance list because service depends on its accuracy"
+      text: "The deck codes file because its contents are sensitive"
   B:
     - type: paragraph
-      text: "The brochure index because it takes up the most storage space"
+      text: "The fare table because it takes up the most storage space"
   C:
     - type: paragraph
-      text: "The menu because it has the highest rate of routine edits"
+      text: "The cafe menu because it has the highest rate of routine edits"
   D:
     - type: paragraph
-      text: "The photo catalog because it is the oldest of the four files"
+      text: "The photo archive because it is the oldest of the four files"
 key: A
 option_order: free
 judgment: true
 runner_up:
   option: C
   why: >-
-    A busy file may merit attention, but routine menu edits carry less consequence here than
-    a mistaken clearance.
+    A busy file may merit attention, but routine menu edits expose nothing private, while the
+    deck codes file holds door codes that attract attacks.
 option_evidence:
-  A: "An error here can halt departures."
-  B: "The largest file can be rebuilt without interrupting service."
-  C: "Frequent edits are routine and a replacement menu is easy to produce."
-  D: "Age does not outweigh the stated ability to rebuild the catalog."
+  A: "Codes that open crew-only doors are sensitive security data."
+  B: "Size says nothing about sensitivity, and losing the table would not delay sailings."
+  C: "Frequent edits are routine, and the menu holds no private details."
+  D: "Age does not make the archive sensitive, and it is backed up like the others."
 misconception_tags:
-  - size-as-criticality
+  - size-as-sensitivity
   - edit-rate-as-impact
-  - age-as-criticality
+  - age-as-sensitivity
 explanation:
   - type: paragraph
     text: >-
-      The clearance list warrants the extra attention because an incorrect entry could halt
-      sailings. The brochure index is larger, the menu changes more often and the photo
-      catalog is older. Each of those three can be rebuilt without interrupting service.
-      With costs and access equal, the service impact decides the choice.
+      Sensitive data attracts more attacks and warrants closer monitoring. The deck codes
+      file holds the codes that open crew-only doors. The question rules out a difference
+      in service impact, since losing any file for a day would not delay sailings. The fare
+      table is larger, the menu changes more often and the photo archive is older, but none
+      of those facts makes a file sensitive. With costs and access equal, sensitivity decides.
 difficulty: medium
 est_seconds: 72
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: compare
-  concept: closer-monitoring-for-critical-data
+  concept: closer-monitoring-for-sensitive-data
   evidence_kind: scenario-fact
   direction: forward
 scenario: ferry-file-priority

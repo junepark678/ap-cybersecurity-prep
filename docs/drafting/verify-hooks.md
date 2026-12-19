@@ -83,7 +83,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.copy-warnings` | a file audit log, the prior digest result and a monitored destination | the prediction matching both the repeat warning rule and the logged copy destination |
 | `logs.top-source` / `logs.top-account` | a log block; optional inline code run (pattern) and window; options are one address / one account name each | the address / account with the most matching rows (a tie is reported as a defect) |
 | `logs.door-duration` | normal opening times for each door and a badge scan log | the door and badge whose opening exceeds that door's maximum |
-| `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
+| `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window, or for a closed zone the clip whose recorded action confirms a breach, with what it shows |
 | `logs.badge-travel` | two synchronized card scans and the travel time between sites | an attack that can account for both grants |
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
 | `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers or their relative exposure, and how many can change departures |
@@ -136,10 +136,11 @@ A **question** the recipe cannot read (no rule table, no inline code run where o
 ### Shared controller log
 
 Use the [synthetic controller examples](../../tests/test_verify_radio.py) for the wording.
-Map three zone identifiers to distinct names. Give one dated log with paired five-minute
-summaries for two zones, then a test notice for the third. Keep the model review separate.
+Name the controller in the introduction and map each zone identifier to a distinct name.
+End one dated log with a test notice for a named zone. Keep the model review separate.
 
-- For `logs.radio-evidence`, state that no frequency scan ran that day. Each device total
+- For `logs.radio-evidence`, map three zones, give paired five-minute summaries for two
+  of them and state that no frequency scan ran that day. Each device total
   must be positive and equal the connected and failed counts combined. Ask about two
   different report times. Repeating the observation cannot establish the cause.
 - For `logs.radio-test`, name the notice row and site. Name distinct transfers in each
@@ -363,6 +364,10 @@ For `logs.camera-clip`, state the same movement twice. The location phrase is op
 > Security confirmed an unauthorized entry into the north zone of the music room. To document the motion alert at 11:12:01, staff need footage of that entry within three seconds before or after the alert. Which camera clip meets the rule?
 
 Pair `Mar 28 11:11:58 hub camera: ramp, north zone, person enters` with `The clip from the ramp camera`. Each camera must occur only once. An `entry into` requires `person enters`. For `exit from`, ask for `that exit` and look for `person leaves`. Write a positive number of seconds in digits or spell out one through ten. Both 11:11:58 and 11:12:04 qualify in this example. Keep all clips and the entire window on one day. The optional caption has the form `Clay Works camera log. Times are synchronized with the motion detectors.`
+
+To confirm an alert in a zone that nobody may enter, write the stem as below and print one row per camera in the form `shed, yard zone, person switches off panel breakers`. The recorded action is `animal crosses` or one of these person actions, each with what it shows: `person searches discarded papers` (dumpster diving), `person watches a door code being entered` (shoulder surfing), `person switches off panel breakers` (power being cut) or `person smashes a ticket machine` (equipment being destroyed). The framework names the first two attacks. The other two are described, because the framework gives them no attack names. Only a person's action in the alerted zone and window confirms a breach. Each option reads `The shed clip confirms a breach and shows power being cut.` with any of the four findings, and the options together name every printed camera.
+
+> A motion detector in the yard zone of the color sample library alerted at 19:07:10. The zone is closed to everyone at that hour. Staff check the clips within six seconds of the alert. Which clip confirms a genuine breach, and what does it show?
 
 Use the caption wording shown, replacing the organization with your own title-cased name. Additional rules and conflicting evidence are findings. For items already in these formats, change only the verification block to `{kind: computed, hook: logs.door-duration}` or `{kind: computed, hook: logs.camera-clip}`.
 

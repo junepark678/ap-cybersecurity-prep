@@ -13,70 +13,67 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Large request alerts with sizes in bytes"
+      caption: "Gateway alert and application replies with sizes in bytes"
       rows:
         - n: 1
-          text: "Feb 18 11:32:14 parcel-mon web: id=Q8 query=910 cookie=1030 total=2440"
+          text: "Feb 18 11:32:14 parcel-mon gateway: alert id=Q8 cookie=1030 total=2440 action=forwarded"
         - n: 2
-          text: "Feb 18 11:32:16 parcel-mon web: id=D2 query=1220 cookie=990 total=2920"
+          text: "Feb 18 11:32:14 parcel-mon web: id=Q8 status=200 reply=5120"
         - n: 3
-          text: "Feb 18 11:32:17 parcel-mon web: id=J7 query=920 cookie=1024 total=3240"
-        - n: 4
-          text: "Feb 18 11:32:19 parcel-mon web: id=M5 query=1030 cookie=1040 total=2580"
+          text: "Feb 18 11:32:19 parcel-mon web: id=Q9 cookie=310 total=1290 status=200 reply=5120"
 stem:
   - type: paragraph
     text: >-
-      The gateway logs each request. It rejects any with a query over 960 bytes
-      or a total over 2,800 bytes and forwards the rest. The application accepts
-      cookies up to 1,024 bytes. An analyst suspects that a forwarded request
-      targeted the cookie field. Which alert and suspected attack fit that conclusion?
+      The application accepts cookies up to 1,024 bytes. An analyst drafting the incident
+      report must describe request Q8 without claiming more than the log shows. Which
+      statement belongs in the report?
 options:
   A:
     - type: paragraph
-      text: "Q8 (1,030-byte cookie, 2,440 bytes total) suggests a buffer overflow attempt."
+      text: "Q8 suggests a buffer overflow attempt, and the normal reply leaves its outcome unknown."
   B:
     - type: paragraph
-      text: "M5 (1,040-byte cookie, 2,580 bytes total) suggests a cross-site scripting attempt."
+      text: "Q8 suggests a buffer overflow attempt that failed, because the application replied normally."
   C:
     - type: paragraph
-      text: "Q8 (1,030-byte cookie, 2,440 bytes total) suggests a cross-site scripting attempt."
+      text: "Q8 shows a buffer overflow that succeeded, because the gateway forwarded the oversized cookie."
   D:
     - type: paragraph
-      text: "M5 (1,040-byte cookie, 2,580 bytes total) suggests a buffer overflow attempt."
+      text: "Q8 suggests a cross-site scripting attempt, because its oversized cookie reached the application."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Q8 passes both gateway checks. Its cookie exceeds the application limit by 6 bytes, a sign of a possible buffer overflow attempt."
-  B: "The gateway rejects M5 for its query size, and its cookie length gives no evidence of script content."
-  C: "Q8 reaches the application, but the log shows the cookie’s size without showing any script content."
-  D: "M5 has an oversized cookie, but its 1,030-byte query prevents forwarding."
+  A: "Q8's 1,030-byte cookie is 6 bytes over the limit, which can signal an overflow attempt. A normal reply neither confirms nor rules out its effect."
+  B: "Q9 gets the same logged status and reply size, so neither shows that Q8's oversized input was handled safely."
+  C: "Forwarding shows only that Q8 reached the application. The log records no effect of the extra bytes."
+  D: "The log records the cookie's size, not any script content."
 misconception_tags:
-  - largest-cookie-as-script-evidence
+  - normal-reply-as-failed-attack
+  - delivery-as-successful-overflow
   - length-as-script-content
-  - query-rejection-overlooked
 explanation:
   - type: paragraph
     text: >-
-      The gateway forwards Q8 because its 910-byte query and 2,440-byte total fit.
-      Its cookie exceeds the application limit by 6 bytes. Oversized input can signal
-      a buffer overflow attempt, though the sizes cannot show whether it succeeded.
-      M5 has an even larger cookie, but its 1,030-byte query exceeds 960 bytes.
-      D2 and J7 exceed the total limit. Cookie lengths alone give no evidence of
-      the script content that would suggest cross-site scripting.
+      Q8's cookie is 1,030 bytes, 6 more than the application accepts. Oversized input can
+      signal a buffer overflow attempt, so the report should name that suspicion. The log
+      cannot say whether the attempt worked. Q8's reply has the same logged status and reply
+      size as the reply to the ordinary request Q9, so the reply does not show the attempt
+      failed. Forwarding only shows the request arrived. Sizes give no evidence of the script
+      content that would suggest cross-site scripting.
 difficulty: hard
-est_seconds: 94
+est_seconds: 80
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: evaluate
-  concept: request-size-outliers
+  concept: oversized-cookie-report-claim
   evidence_kind: alert-detail
   direction: inverse
-scenario: parcel-cookie-alerts
+scenario: parcel-cookie-report
 artifacts: [log]
 verification:
-  kind: computed
-  hook: logs.cookie-only
+  kind: none
+  hook: none
 bank: exam

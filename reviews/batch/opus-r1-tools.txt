@@ -1,0 +1,228 @@
+# Opus batch round 1: raw tool output
+# commit 6959514e2c8f2ab771d54b45d9c670b667bb4473, built 2026-12-20
+
+$ uv run apcy compile exams/exam-N -o build/exam-N   (N = 1..5, run one at a time)
+apcy compile: ok (build/exam-1)  exam_hash=75cbff9f99fc1f0e53c06440d33d49a4928993b1cfd959b22d9712c72dac4693
+apcy compile: ok (build/exam-2)  exam_hash=2b7f15794d9012e05d16890c027bb057a6ae11fe26d55c263e34dcdeff50e8c4
+apcy compile: ok (build/exam-3)  exam_hash=ac8bf098d127fdd6af6d70f05de87d2b9997ffc842b14f8ded36fe840d88959e
+apcy compile: ok (build/exam-4)  exam_hash=544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0
+apcy compile: ok (build/exam-5)  exam_hash=e27151380172f18f0224881077fd11ec88749f31ff3e4aa01a847c382cdb7c54
+
+$ uv run apcy validate exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy validate: ok (5 target(s))
+  exams/exam-1
+  exams/exam-2
+  exams/exam-3
+  exams/exam-4
+  exams/exam-5
+exit=0
+$ uv run apcy verify exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy verify: ok (83 script-verified, 217 conceptual)
+  exams/exam-1: 21 script-verified, 39 conceptual
+  exams/exam-2: 14 script-verified, 46 conceptual
+  exams/exam-3: 15 script-verified, 45 conceptual
+  exams/exam-4: 11 script-verified, 49 conceptual
+  exams/exam-5: 22 script-verified, 38 conceptual
+conceptual in exam-1 (not script-verified): q01-q03, q05, q06, q09, q11, q13, q15-q22, q24, q27-q29, q31, q37-q48, q51, q54, q56, q58-q60
+conceptual in exam-2 (not script-verified): q01-q05, q07-q15, q17-q22, q27-q36, q38, q40, q42-q45, q47-q51, q53, q55, q57, q58, q60
+conceptual in exam-3 (not script-verified): q01-q12, q16-q18, q22-q26, q29-q31, q35-q38, q40-q43, q45-q49, q52-q60
+conceptual in exam-4 (not script-verified): q02-q04, q06-q10, q12-q16, q19-q33, q35, q37-q46, q48, q49, q51, q53-q59
+conceptual in exam-5 (not script-verified): q02-q06, q09, q10, q13-q15, q17-q25, q27, q31, q32, q34-q39, q42, q47-q49, q52, q53, q56-q58, q60
+exit=0
+$ uv run apcy dupes exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy dupes: 300 items, 70 FRQ parts; 0 failing, 0 waived, 0 reported, 0 leak candidates (2.0s)
+  report: build/dupes.md, build/leaks.md
+exit=0
+$ uv run apcy blueprint conform --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy blueprint conform: ok (5 exam(s))
+exit=0
+$ uv run apcy blueprint check
+notice: index: specs/framework
+apcy blueprint check: ok (5 blueprint(s))
+exit=0
+$ uv run apcy registry check
+content lint passed
+exit=0
+$ uv run apcy frq gate
+exams/exam-1/frq.yaml: FRQ passes; 3 script-verified, 11 judgment-only
+exams/exam-2/frq.yaml: FRQ passes; 2 script-verified, 12 judgment-only
+exams/exam-3/frq.yaml: FRQ passes; 5 script-verified, 9 judgment-only
+exams/exam-4/frq.yaml: FRQ passes; 3 script-verified, 11 judgment-only
+exams/exam-5/frq.yaml: FRQ passes; 2 script-verified, 12 judgment-only
+exams/fixtures/fx-full/frq.yaml: FRQ passes; 0 script-verified, 14 judgment-only
+exams/fixtures/fx-mini/frq.yaml: FRQ passes; 0 script-verified, 4 judgment-only
+exams/fixtures/fx-verify/frq.yaml: FRQ passes; 0 script-verified, 4 judgment-only
+exit=0
+
+### apcy keys check --complete exams/exam-1..5
+apcy keys check: ok (5 exam(s))
+exit=0
+
+# Own batch calculation. The script appears at the end of this file. Run it with 'uv run python' from the repo root.
+# (key grids, distances, set layouts, reading load, difficulty, stimulus mix, registry and text scan for namespace isolation)
+# Key grids
+exam-1: CDBCDDABABDAACBCDBBDBCADCDADAACABDCBBACCAADABADDCBCDBBDCACBC  counts={'A': 15, 'B': 15, 'C': 15, 'D': 15}
+exam-2: ACAACCBCDADABACBDDADCCBBCBBAADCADCBCABDCDABDBBDADDDCACCABBBD  counts={'A': 15, 'B': 15, 'C': 15, 'D': 15}
+exam-3: DAACBDDCDADDABABCCCBCAADADCBACCBDCBBCADDBDCCACBCDBBDAABDBAAB  counts={'A': 15, 'B': 15, 'C': 15, 'D': 15}
+exam-4: CABDCCCDCBBABDCBBDCCBAADADBABDCBDAADBDBCBDAACDCACADDDBACBACA  counts={'A': 15, 'B': 15, 'C': 15, 'D': 15}
+exam-5: DBCBBCDBBCAADDCADBDCDDABACDCAAACBDDCAADACBCCBCDBCABBAADBCBAD  counts={'A': 15, 'B': 15, 'C': 15, 'D': 15}
+
+# Pairwise key-grid distance (positions that differ, of 60; rule: >= 40)
+exam-1 vs exam-2: 46
+exam-1 vs exam-3: 47
+exam-1 vs exam-4: 44
+exam-1 vs exam-5: 46
+exam-2 vs exam-3: 44
+exam-2 vs exam-4: 44
+exam-2 vs exam-5: 46
+exam-3 vs exam-4: 44
+exam-3 vs exam-5: 45
+exam-4 vs exam-5: 51
+min 44, max 51
+
+# Set layouts (set id: questions, stimulus type)
+exam-1: s01 Q15-Q17 (3) message-document keys=BCD; s02 Q24-Q26 (3) log keys=DCD; s03 Q32-Q34 (3) config-table keys=ABD; s04 Q40-Q43 (4) message-document keys=CAAD; s05 Q51-Q53 (3) log keys=CDB
+exam-2: s01 Q17-Q19 (3) message-document keys=DDA; s02 Q23-Q26 (4) log keys=BBCB; s03 Q31-Q33 (3) message-document keys=CAD; s04 Q39-Q41 (3) config-table keys=DCD; s05 Q48-Q50 (3) message-document keys=ADD
+exam-3: s01 Q19-Q21 (3) command-output keys=CBC; s02 Q27-Q29 (3) message-document keys=CBA; s03 Q34-Q36 (3) log keys=CBB; s04 Q42-Q45 (4) message-document keys=DCCA; s05 Q50-Q52 (3) config-table keys=BBD
+exam-4: s01 Q16-Q18 (3) log keys=BBD; s02 Q25-Q27 (3) message-document keys=ADB; s03 Q33-Q36 (4) config-table keys=DAAD; s04 Q44-Q46 (3) message-document keys=ACD; s05 Q53-Q55 (3) message-document keys=DBA
+exam-5: s01 Q18-Q20 (3) message-document keys=BDC; s02 Q26-Q28 (3) log keys=CDC; s03 Q35-Q38 (4) message-document keys=DCAA; s04 Q43-Q45 (3) command-output keys=CCB; s05 Q49-Q51 (3) config-table keys=CAB
+
+# Set position tuples (start,size)
+exam-1: ((15, 3), (24, 3), (32, 3), (40, 4), (51, 3))
+exam-2: ((17, 3), (23, 4), (31, 3), (39, 3), (48, 3))
+exam-3: ((19, 3), (27, 3), (34, 3), (42, 4), (50, 3))
+exam-4: ((16, 3), (25, 3), (33, 4), (44, 3), (53, 3))
+exam-5: ((18, 3), (26, 3), (35, 4), (43, 3), (49, 3))
+
+# Reading load, timing, difficulty
+exam-1: words=5941 dev=-4.05%  time=3991s  E/M/H=16/29/15  index=1.9833
+exam-2: words=6186 dev=-0.09%  time=3976s  E/M/H=14/32/14  index=2.0000
+exam-3: words=6132 dev=-0.96%  time=4019s  E/M/H=16/29/15  index=1.9833
+exam-4: words=6448 dev=+4.14%  time=4048s  E/M/H=14/31/15  index=2.0167
+exam-5: words=6251 dev=+0.96%  time=4065s  E/M/H=15/29/16  index=2.0167
+mean words=6191.6 (band ±8% = 5696-6687); mean difficulty index=2.0000; max |dev|=0.0167 (limit 0.1)
+
+# Stimulus type mix
+exam-1: {'log': 13, 'stem-only': 20, 'command-output': 5, 'config-table': 10, 'message-document': 8, 'figure': 4}
+exam-2: {'config-table': 8, 'log': 14, 'stem-only': 20, 'message-document': 10, 'figure': 4, 'command-output': 4}
+exam-3: {'stem-only': 20, 'config-table': 10, 'message-document': 8, 'log': 13, 'figure': 4, 'command-output': 5}
+exam-4: {'log': 12, 'command-output': 5, 'stem-only': 20, 'config-table': 10, 'message-document': 9, 'figure': 4}
+exam-5: {'log': 14, 'stem-only': 20, 'figure': 4, 'command-output': 5, 'config-table': 9, 'message-document': 8}
+
+# Scenario isolation
+registry: pairwise check of the five exam namespaces and study complete
+cross-namespace text hits: 0
+exam-1: 16 distinct addresses; outside own blocks: []
+exam-2: 35 distinct addresses; outside own blocks: []
+exam-3: 29 distinct addresses; outside own blocks: []
+exam-4: 22 distinct addresses; outside own blocks: []
+exam-5: 30 distinct addresses; outside own blocks: []
+
+# Item scenario slugs shared between exams
+done
+
+# Fingerprint concept slugs shared between exams (items)
+
+# ---- batch calculation script ----
+import sys, re, yaml, json, ipaddress
+from pathlib import Path
+from itertools import combinations
+from collections import Counter, defaultdict
+sys.path.insert(0,'tools')
+from apcy.drafted import load_drafted, reading_load, timing_seconds, blocks_text, stimulus_blocks, derive_stimulus_type
+EX={n:load_drafted(Path(f'exams/exam-{n}')) for n in range(1,6)}
+print("# Key grids")
+grids={n:''.join(EX[n].items[q]['key'] for q in range(1,61)) for n in EX}
+for n,g in grids.items(): print(f"exam-{n}: {g}  counts={dict(sorted(Counter(g).items()))}")
+print("\n# Pairwise key-grid distance (positions that differ, of 60; rule: >= 40)")
+ds=[]
+for a,b in combinations(EX,2):
+    d=sum(x!=y for x,y in zip(grids[a],grids[b])); ds.append(d)
+    print(f"exam-{a} vs exam-{b}: {d}{'  BELOW 40' if d<40 else ''}")
+print(f"min {min(ds)}, max {max(ds)}")
+print("\n# Set layouts (set id: questions, stimulus type)")
+lay={}
+for n,ex in EX.items():
+    sets=defaultdict(list)
+    for q,it in sorted(ex.items.items()):
+        if it.get('set_id'): sets[it['set_id']].append(q)
+    out=[]
+    for s,qs in sets.items():
+        st=Counter(derive_stimulus_type(ex.items[q],ex) for q in qs)
+        out.append(f"{s[-3:]} Q{qs[0]}-Q{qs[-1]} ({len(qs)}) {'/'.join(st)} keys={''.join(ex.items[q]['key'] for q in qs)}")
+    lay[n]=tuple((qs[0],len(qs)) for qs in sets.values())
+    print(f"exam-{n}: "+"; ".join(out))
+print("\n# Set position tuples (start,size)")
+for n,t in lay.items(): print(f"exam-{n}: {t}")
+for a,b in combinations(EX,2):
+    same=set(lay[a])&set(lay[b])
+    if same: print(f"  shared (start,size) exam-{a}/exam-{b}: {sorted(same)}")
+print("\n# Reading load, timing, difficulty")
+loads={n:reading_load(ex) for n,ex in EX.items()}
+m=sum(loads.values())/5
+diffs={}
+for n,ex in EX.items():
+    c=Counter(it['difficulty'] for it in ex.items.values())
+    idx=sum({'easy':1,'medium':2,'hard':3}[it['difficulty']] for it in ex.items.values())/60
+    diffs[n]=idx
+    print(f"exam-{n}: words={loads[n]} dev={100*(loads[n]-m)/m:+.2f}%  time={timing_seconds(ex)}s  E/M/H={c['easy']}/{c['medium']}/{c['hard']}  index={idx:.4f}")
+dm=sum(diffs.values())/5
+print(f"mean words={m:.1f} (band ±8% = {0.92*m:.0f}-{1.08*m:.0f}); mean difficulty index={dm:.4f}; max |dev|={max(abs(v-dm) for v in diffs.values()):.4f} (limit 0.1)")
+print("\n# Stimulus type mix")
+for n,ex in EX.items():
+    print(f"exam-{n}:",dict(Counter(derive_stimulus_type(it,ex) or 'stem-only' for it in ex.items.values())))
+# namespace / scenario isolation
+print("\n# Scenario isolation")
+reg=yaml.safe_load(open('registry/scenarios.yaml'))['namespaces']
+fields=['organizations','settings','people','usernames','hostnames','domains','file_names']
+for a,b in combinations(['exam-1','exam-2','exam-3','exam-4','exam-5','study'],2):
+    for f in fields:
+        inter=set(reg[a].get(f,[]))&set(reg[b].get(f,[]))
+        if inter: print(f"registry overlap {a}/{b} {f}: {sorted(inter)}")
+    for x in reg[a]['address_blocks']:
+        for y in reg[b]['address_blocks']:
+            if ipaddress.ip_network(x).overlaps(ipaddress.ip_network(y)): print(f"registry block overlap {a}/{b}: {x} {y}")
+print("registry: pairwise check of the five exam namespaces and study complete")
+def alltext(n):
+    ex=EX[n]; parts=[]
+    for it in ex.items.values():
+        parts.append(blocks_text(it['stem'])); parts += [blocks_text(it['options'][L]) for L in 'ABCD']
+        parts.append(blocks_text(stimulus_blocks(it,ex) or [])); parts.append(blocks_text(it.get('explanation') or []))
+        parts.append(str(it.get('scenario','')))
+    f=yaml.safe_load(open(f'exams/exam-{n}/frq.yaml'))
+    parts.append(json.dumps(f))
+    return "\n".join(parts)
+T={n:alltext(n) for n in EX}
+hits=0
+for n in EX:
+    for m2 in EX:
+        if m2==n: continue
+        for f in fields:
+            for term in reg[f'exam-{m2}'].get(f,[]):
+                pat=r'(?<![\w.-])'+re.escape(term)+r'(?![\w-])'
+                if f=='usernames' and len(term)<5: pat=r'(?<![\w.-])'+re.escape(term)+r'(?![\w.-])'
+                if re.search(pat,T[n], re.I if f in('organizations','settings','people') else 0):
+                    hits+=1; print(f"exam-{n} text contains exam-{m2} {f} term: {term}")
+print(f"cross-namespace text hits: {hits}")
+ipre=re.compile(r'\b(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?\b')
+for n in EX:
+    ips=set(ipre.findall(T[n])); bad=[]
+    blocks=[ipaddress.ip_network(b) for b in reg[f'exam-{n}']['address_blocks']]
+    for ip in ips:
+        try: net=ipaddress.ip_network(ip,strict=False)
+        except ValueError: continue
+        if not any(net.subnet_of(b) for b in blocks): bad.append(ip)
+    print(f"exam-{n}: {len(ips)} distinct addresses; outside own blocks: {sorted(bad)}")
+# scenario slugs
+print("\n# Item scenario slugs shared between exams")
+sc={n:{it.get('scenario') for it in EX[n].items.values()} for n in EX}
+for a,b in combinations(EX,2):
+    i=sc[a]&sc[b]
+    if i: print(f"exam-{a}/exam-{b}: {sorted(i)}")
+print("done")
+# fingerprint concepts shared
+print("\n# Fingerprint concept slugs shared between exams (items)")
+cc={n:{it['fingerprint']['concept']:q for q,it in EX[n].items.items()} for n in EX}
+for a,b in combinations(EX,2):
+    i=set(cc[a])&set(cc[b])
+    if i: print(f"exam-{a}/exam-{b}: {sorted(i)}")

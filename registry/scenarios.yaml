@@ -7,7 +7,7 @@ namespaces:
     settings: [platform ticket hall, foil stamping room, deed vault, dye loft, coastal guide desk, fiber lab, commuter dispatch office, junction staff lounge]
     people: [Inez Pike, Finn Amari, Hana Daro, Asher Lind, Jo Melin, Devi Toma, Eli Quill, Zara Rist]
     usernames: [ipike, famari, hdaro, alind, jmelin, dtoma, equill, zrist, elmops, railtech, spoolsrv, printlead]
-    hostnames: [press-elm, rail-gate, seam-station, hall-radio, loop-edge, vault-scan, bindery-nas, fiber-03, dye-tab, tour-ap, line-ops, elm-watch]
+    hostnames: [press-elm, rail-gate, seam-station, hall-radio, loop-edge, vault-scan, bindery-nas, fiber-03, dye-tab, tour-ap, line-ops, elm-watch, ap-north, ap-south, ap-lounge]
     domains: [elmloop.test, cloudspur.test, barrowmere.test, brightquay.test, settlefin.test, needlethorn.test]
     address_blocks: [10.51.0.0/16, 172.20.0.0/16, 203.0.113.80/28]
     file_names: [release.csv, fares.txt, stamp.sh, folios.pdf, weave.csv, shifts.log, trail.txt, rail.key, swatch.png, seal.bin]

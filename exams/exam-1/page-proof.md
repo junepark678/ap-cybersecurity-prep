@@ -67,3 +67,49 @@ comparison found no direct answer in the 60 multiple-choice records.
 
 The cross-exam review is still open. Repeat these checks on any revised pages
 and refresh the record hashes before submitting the pilot to council.
+
+## Later change (batch round 1)
+
+On 2026-12-20, issue #53 revised Q24, Q34, Q59 and Section II S2 row 6
+and D(ii) for the first batch review. The container render of the same
+content as `4282517` passed all render checks. Page counts are unchanged:
+Section I 20, Section II 19, explanations 15 and scoring guidelines 7.
+Compared with the render at `9628c80`, the changed pages are Section I 8,
+12 and 20, Section II 2, scoring guidelines 5 and explanations 6 and 8–15.
+The explanation pages changed through reflow after the edits to Q24, Q34
+and Q59. Section I 8 still opens the Q24–26 set with its log and table, and
+page 12 continues the Q32–34 set under its header. Inspection at 60 dpi
+found no overflow, clipping or stranded set member. The other pages match
+the earlier render. Current page hashes are in `build/exam-1/pdf/pages.json`.
+
+## Later change (batch round 2)
+
+On 2026-12-20, issue #53 revised Q22, Q24 and source rows 4 and 6 of the
+Q24–26 set for the second batch review. The container render of `2b8432f`
+passed all render checks. Page counts are unchanged: Section I 20, Section
+II 19, explanations 15 and scoring guidelines 7. Compared with the page
+inventory of the last recorded review, the changed pages are Section I 7
+and 8 and explanations 5 and 6. Q22 keeps its stem and four choices on
+Section I 7. Section I 8 still opens the Q24–26 set with its log and table,
+and Q25 and Q26 continue on page 9 under the set header. Inspection at
+60 dpi found no overflow, clipping or stranded set member. Current page
+hashes are in `build/exam-1/pdf/pages.json`.
+
+## Later change (batch-opus-r1-05)
+
+On 2026-12-20, issue #53 moved Q24 from the jamming indicator (3.5.E.2) to
+locating a look-alike network by triangulation (3.5.E.1). The Q24–26 set
+introduction and log rows 1–6 now give one broadcast's signal readings from
+three access points in two scans, the test notice moved from row 9 to row 7
+and Q25 names row 7. The container render of `c40273a` passed all render
+checks. Page counts are unchanged: Section I 20, Section II 19, explanations
+15 and scoring guidelines 7. Compared with the render of `c1f2d28`, the
+changed pages are Section I 8 and 9 and explanations 6. Section I 8 still
+opens the Q24–26 set with its log and table and holds Q24 whole, and Q25
+and Q26 continue on page 9 under the set header. Inspection at 110 dpi found
+no overflow, clipping or stranded set member. Current page hashes are in
+`build/exam-1/pdf/pages.json`.
+
+## Later change (Astra round 11 fix)
+
+On 2026-12-20, issue #53 added one sentence to the source introduction for Questions 24–26: a closer access point gets a stronger reading. It also reworded Q24's evidence and explanation to rest on that assumption. The container render passed all render checks with unchanged page counts. The changed pages are Section I 8 and explanations 6. The set still opens on page 8 with Q24 complete, and inspection at 70 dpi found no overflow.

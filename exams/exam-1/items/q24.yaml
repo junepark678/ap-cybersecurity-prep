@@ -7,7 +7,7 @@ unit: '3'
 topic: '3.5'
 lo: 3.5.E
 ek:
-- 3.5.E.2
+- 3.5.E.1
 skill_category: 3
 skill: 3.D
 ai_support: none
@@ -15,50 +15,57 @@ stimulus:
   ref: exam-1-s02
 stem:
 - type: paragraph
-  text: An analyst suspects deliberate radio interference. Which zone shows the characteristic pattern
-    in both the 08:10 and 08:15 reports, and how conclusive is the evidence?
+  text: The name Elmloop-Staf imitates the staff network's name. Staff want to find the device
+    broadcasting it and switch the device off. Where do rows 1 to 6 place the device?
 options:
   A:
   - type: paragraph
-    text: The platform ticket hall. The two reports confirm the cause.
+    text: Near the hall's north entrance, because ap-north reported it first in both scans.
   B:
   - type: paragraph
-    text: The junction staff lounge. The two reports confirm the cause.
+    text: In the junction staff lounge, because its signal there grew stronger between scans.
   C:
   - type: paragraph
-    text: The platform ticket hall. Confirmation requires a frequency scan for noise.
+    text: Nowhere in particular, because signal readings cannot show where a transmitter is.
   D:
   - type: paragraph
-    text: The junction staff lounge. Confirmation requires a frequency scan for noise.
+    text: By the hall's south platform stairs, where ap-south hears it far more strongly than the others.
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Rows 3 and 5 show 50 and 51 connected devices in the hall. The controller counts cannot
-    establish the cause.
-  B: Rows 4 and 6 show complete loss in the lounge, but repeated counts do not measure noise.
-  C: A scan would be needed for confirmation, but most hall devices stayed connected in both reports.
-  D: The lounge lost 9 of 9 connections and then 8 of 8. No frequency scan was run to confirm
-    interference.
+  A: Rows 1 and 4 come first in each scan only because ap-north's report reached the controller
+    first. Its readings, -71 and -72 dBm, are the weakest of the three, so under the stated
+    assumption ap-north is the farthest of the three from the device.
+  B: The lounge reading moved from -66 to -62 dBm (rows 3 and 6), a small change that does not
+    outweigh ap-south's -44 and -45 dBm. A rise in one reading does not place the device beside
+    that access point.
+  C: Readings of one broadcast taken by several access points at known places can be compared
+    to locate the transmitter. This is triangulation.
+  D: In both scans ap-south hears Elmloop-Staf at -44 and -45 dBm (rows 2 and 5), much closer
+    to zero than ap-lounge (-66, -62) or ap-north (-71, -72). Under the stated assumption, the
+    device is nearest ap-south.
 misconception_tags:
-- largest-count-as-proof
-- repeated-indicator-as-confirmation
-- partial-outage-as-zone-wide-failure
+- report-order-as-proximity
+- signal-change-as-location
+- readings-cannot-locate
 explanation:
 - type: paragraph
-  text: Compare failures with the number of devices in each zone. The ticket hall had more
-    failures, but 50 of 64 devices and then 51 of 66 stayed connected. In the staff lounge,
-    9 of 9 devices failed and then 8 of 8 failed. That pattern suggests jamming in the lounge.
-    Seeing it twice still leaves the cause uncertain. Confirmation requires a scan that detects
-    noise on the wireless frequencies, and no scan was run.
+  text: Once a look-alike network name turns up, triangulating its signal locates the rogue
+    access point so it can be switched off. Three access points at known places heard
+    Elmloop-Staf in both scans. ap-south's readings (-44 and -45 dBm) are far closer to zero
+    than ap-lounge's (-66 and -62) or ap-north's (-71 and -72). Since a closer access point
+    hears a transmitter more strongly, the device is by the south platform stairs. The order in which reports reached the controller says nothing about
+    distance, and one reading that rises a little does not outweigh the much stronger readings
+    at ap-south.
 difficulty: medium
-est_seconds: 70
+est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: infer
-  concept: geographic-limits-of-radio-interference-evidence
+  concept: look-alike-broadcast-triangulation
   evidence_kind: log-line
   direction: forward
 scenario: elmloop-wireless-zones
@@ -66,6 +73,6 @@ artifacts:
 - log
 - table
 verification:
-  kind: computed
-  hook: logs.radio-evidence
+  kind: none
+  hook: none
 bank: exam

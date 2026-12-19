@@ -815,7 +815,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: predict, concept: shadowed-outbound-deny, evidence_kind: config-setting, direction: consequence}
+    fingerprint: {task_shape: predict, concept: protocol-mismatched-outbound-deny, evidence_kind: config-setting, direction: consequence}
     calibration_anchor: none
     cluster: A3.5
   - number: 55  # recognition

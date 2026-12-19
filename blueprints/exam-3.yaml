@@ -376,7 +376,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: evaluate, concept: single-account-failure-burst, evidence_kind: event-sequence, direction: forward}
+    fingerprint: {task_shape: evaluate, concept: lockout-paced-account-failures, evidence_kind: event-sequence, direction: forward}
     calibration_anchor: none
     cluster: A3.7
   - number: 26  # application
@@ -573,7 +573,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: locate, concept: zsh-sha256-option, evidence_kind: command-output, direction: inverse}
+    fingerprint: {task_shape: locate, concept: missing-sha256-option-mismatch, evidence_kind: command-output, direction: inverse}
     calibration_anchor: none
     cluster: A3.9
   - number: 39  # application
@@ -603,7 +603,7 @@ slots:
     difficulty: easy
     option_order: natural-numeric
     planned_key: D
-    fingerprint: {task_shape: locate, concept: passive-sensor-alert, evidence_kind: log-line, direction: inverse}
+    fingerprint: {task_shape: locate, concept: passive-sensor-cannot-stop-attempts, evidence_kind: log-line, direction: inverse}
     calibration_anchor: none
     cluster: A3.5
   - number: 41  # application
@@ -800,7 +800,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: A
-    fingerprint: {task_shape: compare, concept: conditional-trigger-versus-encryption, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: compare, concept: conditional-trigger-versus-concealed-control, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.6
   - number: 54  # recognition
@@ -845,7 +845,7 @@ slots:
     difficulty: hard
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: evaluate, concept: detector-budget-tradeoff, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: evaluate, concept: detector-cost-claim, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.5
   - number: 57  # judgment

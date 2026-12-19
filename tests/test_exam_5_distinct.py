@@ -1,5 +1,6 @@
 """Recompute the Exam 5 Q30 unused-rule and Q45 writer-class decisions from the printed records."""
 
+import re
 from copy import deepcopy
 from itertools import permutations
 from pathlib import Path
@@ -45,9 +46,10 @@ def test_permutations_and_stale_keys(number, answer):
             selects(item, selected)
 
 
-def acl(**cells):
-    """Q30 with printed cells replaced: {"r6": {5: "10.55.3.68"}} sets rule 6's source."""
-    item = record(30)
+def acl(base=None, **cells):
+    """The earlier Q30 table, whose rule 6 was a host denial under rule 4, with printed cells
+    replaced: {"r6": {5: "10.55.3.68"}} sets rule 6's source."""
+    item = base or load_yaml(Path("tests/fixtures/verify/shadowed-host-rule.yaml"))
     rows = item["stimulus"]["blocks"][0]["rows"]
     for name, edits in cells.items():
         row = rows[int(name[1:]) - 1]
@@ -117,6 +119,84 @@ def test_q30_covers_wildcard_ports_by_protocol(protocol):
         r7={3: other_protocol},
     )
     selects(item, "A")
+
+
+@pytest.mark.parametrize(
+    "cells,outcome",
+    [
+        ({}, "A"),
+        # An inbound rule 3 no longer covers outbound traffic, so every rule decides something.
+        ({"r3": {2: "Inbound"}}, "exactly one rule that decides no packet"),
+        # Rule 6 reaches .38, which rule 2 decides first, so no single rule covers it.
+        ({"r6": {5: "10.55.3.20 - 10.55.3.38"}}, "exactly one earlier rule"),
+        # Rule 3 stops at .29, so rule 6 still decides outbound .30.
+        ({"r3": {5: "10.55.3.18 - 10.55.3.29"}}, "exactly one rule that decides no packet"),
+        # Synthetic helper cases beyond the certified grammar: a two-way rule 3 still covers
+        # rule 6, and a two-way rule 2 covers rule 4 once rule 6 moves past every range.
+        ({"r3": {2: "Both"}}, "A"),
+        ({"r2": {2: "Both"}, "r6": {2: "Inbound", 5: "10.55.3.68"}}, "D"),
+    ],
+)
+def test_q30_wider_outbound_denial_makes_rule_6_unused(cells, outcome):
+    item = acl(record(30), **cells)
+    if outcome in (None, *OPTION_LABELS):
+        selects(item, outcome)
+    else:
+        status, message = check(item)
+        assert status == runner.FAILED and outcome in message, message
+
+
+FORMATS = load_yaml(Path("specs/calibration.yaml"))["formats"]
+FIREWALL_GRAMMARS = {
+    tuple(FORMATS[kind]["fields"]): re.compile(FORMATS[kind]["grammar"])
+    for kind in ("firewall_network", "firewall_host")
+}
+
+
+def firewall_tables(record):
+    """Yield each table whose columns, in display order, are a certified firewall format."""
+    if isinstance(record, dict):
+        columns = tuple(str(c).lower() for c in record.get("columns", ()))
+        if "rows" in record and columns in FIREWALL_GRAMMARS:
+            yield FIREWALL_GRAMMARS[columns], record
+        for value in record.values():
+            yield from firewall_tables(value)
+    elif isinstance(record, list):
+        for value in record:
+            yield from firewall_tables(value)
+
+
+def grammar_failures(record):
+    return [
+        " ".join(str(cell) for cell in row)
+        for grammar, table in firewall_tables(record)
+        for row in table["rows"]
+        if not grammar.fullmatch(" ".join(str(cell) for cell in row))
+    ]
+
+
+def test_q30_rows_follow_the_certified_network_grammar():
+    item = record(30)
+    ((_, table),) = firewall_tables(item)
+    assert len(table["rows"]) == 7
+    assert grammar_failures(item) == []
+    # The earlier two-way rule 3 is outside the grammar, though the helper still reads it.
+    assert grammar_failures(acl(record(30), r3={2: "Both"})) == [
+        "3 Deny Both TCP 443 10.55.3.18 - 10.55.3.37"
+    ]
+
+
+def test_every_exam_firewall_table_follows_the_certified_grammar():
+    tables = {}
+    failures = []
+    for path in sorted(Path("exams").glob("exam-[1-5]/**/*.yaml")):
+        data = load_yaml(path)
+        found = list(firewall_tables(data))
+        if found:
+            tables[path.parts[1]] = tables.get(path.parts[1], 0) + len(found)
+            failures += [f"{path}: {line}" for line in grammar_failures(data)]
+    assert sorted(tables) == [f"exam-{n}" for n in range(1, 6)]
+    assert failures == []
 
 
 def test_q46_own_alert_accepts_the_nips_row_with_a_simultaneous_nids_alert():

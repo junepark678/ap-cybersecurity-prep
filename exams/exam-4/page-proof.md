@@ -35,3 +35,13 @@ separate.
 
 A4 `SHA256SUMS` digest for the individual build at `99ed1e2` is
 `77b2707122ef1b2d33c1ded783ac3ef8ca55fcf413075c9aaa19b0ce3102ed79`.
+
+## Later change (batch round 1)
+
+On 2026-12-20, issue #53 revised Q12 for the first batch review. The
+container render of the same content as `4282517` passed all render checks.
+Page counts are unchanged: Section I 22 and explanations 16. Compared with
+the render at `9628c80`, the changed pages are Section I 4 and explanations
+3. Q12 and its four choices stay on Section I 4 between Q11 and Q13.
+Inspection at 60 dpi found no overflow or clipping. Current page hashes are
+in `build/exam-4/pdf/pages.json`.
