@@ -25,8 +25,8 @@ stem:
   - type: paragraph
     text: >-
       In the dye loft, the tablet should run color matching. Label printing is optional. Remote
-      support and file sharing should be inactive. Which entry shows an unexpected active
-      service?
+      support and file sharing should be inactive. Which entry conflicts with the expected
+      configuration?
 options:
   A:
     - type: paragraph
