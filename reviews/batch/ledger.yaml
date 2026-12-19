@@ -1,0 +1,52 @@
+rounds:
+- stage: astra
+  reviewer_model: gpt-6.3-astra
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: a282153edfa8b46dd639c342fa850977d41bea3f59fb25bdd027e6a18dfc373d
+  - exam: exam-2
+    exam_hash: 2b7f15794d9012e05d16890c027bb057a6ae11fe26d55c263e34dcdeff50e8c4
+  - exam: exam-3
+    exam_hash: 2ce681aba86bdfab164a1e7c9a59a7e3068afd85952c0c75efe3e40a7827b169
+  - exam: exam-4
+    exam_hash: 20175a72846eccaf9c03013ab8d4460a6a024bce6a0b270438a9faa6585893af
+  - exam: exam-5
+    exam_hash: ee0139213da648f71f4d28f7dcb7c0840f4abbaf1de94d8070b4a8ca053cabbd
+  scores:
+    diversity: 80
+    overall: 80
+  findings:
+  - id: batch-astra-r1-01
+    status: open
+    item: exam-1 and exam-2
+    summary: Both firewall repairs narrow an overbroad source permit and rely on the denials below it.
+  - id: batch-astra-r1-02
+    status: open
+    item: 3.5.E
+    summary: Exam 1 q24 rehearses the zone-wide outage and radio-noise test in exam 2 A(i–ii).
+  - id: batch-astra-r1-03
+    status: open
+    item: exam-2 and exam-3
+    summary: Exam 2 q54 and exam 3 q15 both hide the allowed source at an inclusive edge of Rule 2.
+  - id: batch-astra-r1-04
+    status: open
+    item: exam-1 and exam-3
+    summary: Exam 1 q34 and exam 3 E(iii) pair TCP image transfer with UDP status on the same port.
+  - id: batch-astra-r1-05
+    status: open
+    item: 4.4.D
+    summary: Exam 1 q59 and exam 3 B(ii) separate rapid multi-account failures from single-account retries by source.
+  - id: batch-astra-r1-06
+    status: open
+    item: 4.4.D
+    summary: Exam 4 B(ii) and exam 5 q32 both turn on why a quiet sign-in log cannot rule out offline guesses.
+  - id: batch-astra-r1-07
+    status: open
+    item: 4.1.B
+    summary: Exam 1 E(i) and exam 3 q53 both classify a payment demand for decryption as ransomware.
+  - id: batch-astra-r1-08
+    status: open
+    item: 5.6.B
+    summary: Exam 1 E(iii) and exam 4 q12 prioritize files whose corruption can halt service over easily replaced material.
+  report: reviews/batch/astra-r1.md
