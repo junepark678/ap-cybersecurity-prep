@@ -98,7 +98,10 @@ def installation(record, policy, parts):
     assert owner == parent == "preview[513]" and parent in blocks_text(parts["Cii"]["prompt"])
     assert (thumbs, spool) == ("thumbs[516]", "spool[518]")
     assert msg[12] == f"{spool} replaced 14 originals with low-resolution copies"
-    assert "build" not in blocks_text(parts["Aii"]["prompt"]).casefold()
+    comparison = blocks_text(parts["Aii"]["prompt"]).casefold()
+    assert "build" not in comparison
+    assert "original drawings from the change recorded in s3" in comparison
+    assert any("public folder" in example for example in parts["Aii"]["no_earn_examples"])
     assert cited(parts["Aii"], "S1") == [2]
     assert {9, 11, 12} <= set(cited(parts["Aii"], "S3"))
     assert "14 originals" in blocks_text(parts["Aii"]["model_response"])

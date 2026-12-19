@@ -81,6 +81,9 @@ def timestamps(lines, date):
 
 
 def reset_policy(facts, part):
+    prompt = blocks_text(part["prompt"])
+    assert "Use the last change date" in prompt
+    assert "whether the usual password policy alone would meet that deadline" in prompt
     timeline = facts[5]
     assert "opened the following morning" in timeline
     assert "between November 30 and December 9" in facts[1] and "December 11" in facts[1]
@@ -126,6 +129,15 @@ def events(rows, parts):
     assert "floorlead is a stock lead" in policy[4][1]
     assert cited(parts["Eii"], "S1") == {4, 5}
     assert cited(parts["Eii"], "S4") == {1}
+    # E(i) illustrates assignment. Only E(ii) should reason about a transfer.
+    example = parts["Ei"]["earn_examples"][1]
+    assert "operations assigned to one job profile" in example and "transfer" not in example
+    transfer = blocks_text(parts["Eii"]["prompt"])
+    assert "Use the roster for orders.csv" in transfer
+    assert "changes no host account or group setting" in transfer
+    notes = parts["Eii"]["notes"]
+    assert "Saying only that S4 is unchanged is insufficient" in notes
+    assert "host roster independently of the job profile" in notes
     times = timestamps(rows["S2"], "Dec 14")
     marked, rejected, seen = {}, set(), {}
     for n, line in enumerate(rows["S2"], 1):
@@ -146,7 +158,10 @@ def events(rows, parts):
     assert rejected == {2, 3, 4, 5, 6, 9}
     assert set(marked) == cited(parts["Ai"], "S2") == cited(parts["Aiii"], "S2")
     assert set(marked) <= cited(parts["Aii"], "S2")
-    assert "database query" not in blocks_text(parts["Aii"]["prompt"]).casefold()
+    prompt = blocks_text(parts["Aii"]["prompt"]).casefold()
+    assert "database query" not in prompt and "follow complete part numbers" not in prompt
+    assert "where the valid part number ends" in prompt
+    assert any("one digit short" in example for example in parts["Aii"]["no_earn_examples"])
     assert rejected <= cited(parts["Aiv"], "S2")
     elapsed = [(times[n - 1] - times[2]).seconds for n in marked]
     assert elapsed == [0, 84, 287, 485]
