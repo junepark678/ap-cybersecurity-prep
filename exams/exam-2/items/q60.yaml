@@ -34,7 +34,7 @@ runner_up:
   option: A
   why: "Filtering the private cable between buildings may help control internal transfers, but it leaves the independent radio link at the well house unfiltered."
 option_evidence:
-  A: "The independent radio link bypasses both filters."
+  A: "The radio link enters at the well house without a boundary filter, so the well house is exposed during backup."
   B: "The barn line still connects directly to the internet."
   C: "Both filters are on internal paths, leaving the internet links without boundary filters."
   D: "Both connections to the public network receive a filter for traffic in either direction."
