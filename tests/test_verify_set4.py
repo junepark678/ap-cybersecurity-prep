@@ -60,8 +60,8 @@ REVIEW = (
 )
 STEMS = {
     EXPOSURE: (
-        "Investigators found harmful code stored in notice 3, revision 2. It can act with the "
-        "permissions of the session in which it runs. Which assessment best describes the "
+        "Suppose viewing notice 3, revision 2, lets an attacker act "
+        "with the viewer's permissions. Which assessment best describes the "
         "potential impact on accounts in this log?"
     ),
     ORIGIN: (

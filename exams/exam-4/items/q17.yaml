@@ -15,8 +15,8 @@ stimulus:
   ref: exam-4-s01
 stem:
 - type: paragraph
-  text: Investigators found harmful code stored in notice 8, revision 2. It can act with the
-    permissions of the session in which it runs. Which assessment best describes the potential
+  text: Suppose viewing notice 8, revision 2, lets an attacker act
+    with the viewer's permissions. Which assessment best describes the potential
     impact on accounts in this log?
 options:
   A:

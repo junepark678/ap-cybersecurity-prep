@@ -87,7 +87,7 @@ def required_revision(item: ParsedItem) -> list[bool]:
     """Use the revision named for this file, even if another approval matches."""
     if not _REVISION_STEM.fullmatch(_question(item, "table")):
         raise hs.HashError("ask for the required revision with full digest matches confirmed")
-    return _compare_files(item, _REVISION_COLUMNS, "Release package and SHA-256 digest starts")
+    return _compare_files(item, _REVISION_COLUMNS, "Digest prefixes by file revision")
 
 
 _DECOY_STEM = re.compile(
