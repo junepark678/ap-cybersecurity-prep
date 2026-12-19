@@ -14,7 +14,7 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: 'Highreed Conservatory added a lesson to its security awareness training: staff should not use their own badge to let anyone else into a restricted area. Which finding from last term''s incident review does this lesson address?'
+  text: 'Highreed Conservatory''s security awareness training for staff had two modules, one on spotting phishing and one on preventing device theft. This term it added a module on the third topic that employee awareness training covers. Which finding from last term''s incident review does the new module address?'
 options:
   A:
   - type: paragraph
@@ -33,10 +33,10 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Entering a password on a page from an unexpected message is a phishing problem, which a different training topic covers.
-  B: A laptop taken from an unlocked room is a device theft problem, which a different training topic covers.
-  C: A staff member used their own swipe to let another person into a restricted staff area, which is exactly what the lesson forbids.
-  D: A failed reader is an equipment fault, not something a staff member chose to do, so staff training does not address it.
+  A: Entering a password on a page from an unexpected message is a phishing problem, which the existing phishing module already covers.
+  B: A laptop taken from an unlocked room is a device theft problem, which the existing device theft module already covers.
+  C: A staff member used their own swipe to let another person into a restricted staff area, which is the badging behavior that the third awareness topic addresses.
+  D: The finding reports an equipment fault and gives no evidence that anyone used a badge to admit another person, so badging training does not address it.
 misconception_tags:
 - any-badge-issue-is-badging-training
 - training-fixes-equipment-faults
@@ -45,9 +45,9 @@ explanation:
 - type: paragraph
   text: Security awareness training helps employees protect the organization in three ways. They learn to spot social engineering such as phishing, to keep from letting someone into a restricted area on their own badge, and to prevent device theft.
 - type: paragraph
-  text: The new lesson is about badging. In finding C, a student worker used their own swipe to admit a parent into a staff wing, so that is the behavior the lesson targets.
+  text: Highreed already trained staff on phishing and on device theft, so the new module covers badging. In finding C, a student worker used their own swipe to admit a parent into a staff wing, which is the behavior that module targets.
 - type: paragraph
-  text: Finding A belongs to the phishing part of training, and finding B belongs to device theft prevention. Finding D mentions a badge reader, but the door failed on its own and no one let anyone in, so it is a maintenance problem rather than a training one.
+  text: Finding A falls under the existing phishing module, and finding B falls under the existing device theft module. Finding D mentions a badge reader, but it reports an equipment failure and gives no evidence that a staff member admitted anyone, so it calls for a repair rather than badging training.
 difficulty: easy
 est_seconds: 50
 calibration_anchor: none
@@ -63,4 +63,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. Inverse: the training objective is given and the student locates the finding it addresses. Key avoids the words badge and restricted; distractor D carries badge to remove a word cue. Key option does not name or classify any entry attack, so it gives nothing to Q35 (s03 assisted-entry classification).'
+review_note: 'Demand: recognition. Inverse: the training addition is given and the student locates the finding it addresses. Revised for astra-r1-06: the stem names only the two existing modules, so the student must supply from 2.3.A.1 that badging is the remaining awareness topic before C can be matched. Revised for astra-r1-03: the D explanation reports the absence of evidence instead of asserting that nobody was admitted. Key avoids the words badge and restricted; distractor D carries badge to remove a word cue. Key option does not name or classify any entry attack, so it gives nothing to Q35 (s03 assisted-entry classification).'
