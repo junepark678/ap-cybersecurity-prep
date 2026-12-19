@@ -56,10 +56,11 @@ export function scopes(pack: ExamQuestions, target: Target) {
   return result;
 }
 
-// Serialized into the page by Playwright. Only DEC-41 tables may scroll horizontally inside content.
+// Serialized into the page by Playwright. DEC-41 tables, logs and code may scroll inside their own boxes.
 // Check the full vertical scroll range (DEC-32/54), including content outside this screenshot.
 export async function inspect({ expected, question }: { expected: ReturnType<typeof scopes>; question: boolean }) {
   const errors: string[] = [];
+  const wide = '.Table__scroll, .Log__rows, pre.Code';
   const all = (node: ParentNode, css: string) => Array.from(node.querySelectorAll<HTMLElement>(css));
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
   await document.fonts.ready;
@@ -79,10 +80,12 @@ export async function inspect({ expected, question }: { expected: ReturnType<typ
     const scrollable = /auto|scroll/.test(getComputedStyle(pane).overflowY);
     if (b.top < origin - 1 || b.bottom > origin + (scrollable ? pane.scrollHeight : pane.clientHeight) + 1)
       errors.push(label + ' outside pane vertically');
-    const table = node.parentElement?.closest('.Table__scroll');
-    if (!table && (b.left < p.left - 1 || b.right > p.left + pane.clientWidth + 1)) errors.push(label + ' outside pane horizontally');
+    const scroller = node.parentElement?.closest<HTMLElement>(wide);
+    const left = scroller ? rect(scroller).left + scroller.clientLeft - scroller.scrollLeft : p.left;
+    const right = left + (scroller ? scroller.scrollWidth : pane.clientWidth);
+    if (b.left < left - 1 || b.right > right + 1) errors.push(label + ' outside pane horizontally');
     if (node.clientWidth && node.scrollWidth > node.clientWidth + 1 &&
-        !(node.matches('.Table__scroll') && style.overflowX === 'auto')) errors.push(label + ' horizontal overflow');
+        !(node.matches(wide) && style.overflowX === 'auto')) errors.push(label + ' horizontal overflow');
     if (node.clientHeight && node.scrollHeight > node.clientHeight + 1 && /hidden|clip/.test(style.overflowY))
       errors.push(label + ' vertically clipped');
   }

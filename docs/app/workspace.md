@@ -11,7 +11,7 @@ sections 2, 5, 6 and 12. Where an issue detail and a ruling differ, the ruling w
 | Module | What it is |
 |---|---|
 | [`screens/workspace/model.ts`](../../app/src/screens/workspace/model.ts) | Pure: the package's sources and parts in order with their annotation scopes, the tab list, the engine slice the screen draws (`workspaceState`), the reading rule (`partAtScroll`) and tab keys (`moveTab`). |
-| [`screens/workspace/view-state.ts`](../../app/src/screens/workspace/view-state.ts) | `createWorkspaceView()`: the window's selected tab, each tab's left offsets (the pane and every wide table), the right pane's offset and pending focus requests. Not engine state, so it is not saved; it lives for the sitting window and survives the review page. |
+| [`screens/workspace/view-state.ts`](../../app/src/screens/workspace/view-state.ts) | `createWorkspaceView()`: the window's selected tab, each tab's left offsets (the pane and each table, log and code block), the right pane's offset and pending focus requests. Not engine state, so it is not saved; it lives for the sitting window and survives the review page. |
 | [`screens/workspace/Workspace.tsx`](../../app/src/screens/workspace/Workspace.tsx) | S8: the B1.4 split, the tab strip over the left pane, the sources, and on the right the directions lead and the five parts, each with its prompts and a B3.5 response box. |
 | [`screens/navigator`](../../app/src/screens/navigator/model.ts) | The parts menu (S8) and the review page (S9) reuse the Section I grid with letters (`GridCell.letter`), no marks, and the two-entry and one-entry legends. |
 | [`screens/frame`](../../app/src/screens/frame/model.ts) | The "Part A of E" pill, Back and Next, and the Section II early-end confirmation. |
@@ -26,8 +26,8 @@ request for that part.
   on the right after the lead (DEC-20). The divider starts at half (also after Section I moved it), keeps 30% to 70%
   and is the engine's `dividerRatio`. Each column is `min(664px, pane − 64px)`, centred (DEC-38). Each pane scrolls
   alone; the page and the frame never scroll. Row numbers stay inside the pane at every divider position (DEC-41).
-- **Tabs (DEC-55).** One Tab stop; Left, Right, Home and End select and wrap. Each tab is its own scroll element, so
-  it opens where it was left; a tab not seen before opens at the top.
+- **Tabs (DEC-55).** The strip has one Tab stop. Left, Right, Home and End select tabs. Each view restores its own
+  vertical position and the horizontal offset of each wide block, including after review. New views open at the top.
 - **Current part (DEC-59).** Focus in a box or its toolbar makes the part current. When the student scrolls the right
   pane (wheel, touch, scroll keys on the pane, its scrollbar), the current part is the last heading at or above the
   pane's top, A by default and E at the end of the range. A jump scrolls the heading to the top (or as near as the

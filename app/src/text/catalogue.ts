@@ -656,6 +656,7 @@ export const text = {
   // Content blocks (#77): names a screen reader gives the parts that carry no visible words of their own.
   blockRowNumber: 'Row',
   blockTable: 'Table',
+  blockCode: 'Code or terminal output',
   blockLog: 'Log',
   blockFigureUnavailable: 'Figure: {alt}'
 } as const;
