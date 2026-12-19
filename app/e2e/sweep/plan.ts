@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { hash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
@@ -13,8 +14,11 @@ export const ENGINES = ['chromium-http', 'webkit-http'];
 export const VIEWS = [REQUIRED_VIEWPORTS[0], REQUIRED_VIEWPORTS[1]];
 export const size = ({ width, height }: typeof VIEWS[number]) => `${width}x${height}`;
 export const LETTERS = ['A', 'B', 'C', 'D'] as const;
+const RESPONSE_PARTS = ['A', 'B', 'C', 'D', 'E'];
 export const parts = (pack: ExamPackage) => [...new Set(pack.section2.parts.map(p => p.part))];
 export const breakPath = (slot: number) => slot % 2 ? 'skip' : 'resume';
+export const sweepTitle = (slot: number, view: typeof VIEWS[number]) => `form ${slot} sweep ${size(view)}`;
+export const sittingTitle = (slot: number) => `form ${slot} timed sitting, ${breakPath(slot)}`;
 // Rotate by form number, independent of catalogue order and the answer key.
 export const answer = (slot: number, number: number) => LETTERS[(number + slot - 2) % 4];
 export const correct = (slot: number, pack: ExamPackage) =>
@@ -69,7 +73,7 @@ export function formPlan(slot: number, pack: ExamPackage) {
   assert.equal(pack.section1.questions.length, 60);
   assert.equal(pack.answers.keys.length, 60);
   assert.equal(pack.break_minutes, 10);
-  assert.deepEqual(parts(pack), ['A', 'B', 'C', 'D', 'E']);
+  assert.deepEqual(parts(pack), RESPONSE_PARTS);
   assert(pack.section2.sources.length > 0);
   const items = targets(pack).map(({ kind, id }) => `${kind}-${id}`);
   assert.equal(new Set(items).size, items.length);
@@ -79,6 +83,24 @@ export type Form = ReturnType<typeof formPlan>;
 export type Plan = {
   runId: string; commit: string; development: boolean; candidates: Record<string, string> | null; forms: Form[];
 };
+
+// Each layout pass skips the break. Only timed sittings alternate the route and fill the editors.
+export function expectedCases(plan: Plan) {
+  return ENGINES.flatMap(engine => plan.forms.flatMap(({ slot, items, path }) => {
+    const count = (kind: Target['kind']) => items.filter(item => item.startsWith(kind + '-')).length;
+    const sectionII = { 'UI-FLOW-05': 1, 'UI-BRK-08': 1 };
+    const planned = (title: string, assertions: Record<string, number>) => ({ engine, title, assertions });
+    return [
+      ...VIEWS.map(view => planned(sweepTitle(slot, view), {
+        ...sectionII, 'UI-BRK-07': 1, 'UI-CHOICE-01': count('question'), 'DEC-55': count('source'), 'DEC-56': count('part'),
+      })),
+      planned(sittingTitle(slot), {
+        ...sectionII, [path === 'skip' ? 'UI-BRK-07' : 'UI-BRK-05']: 1, 'UI-FRQ-03': RESPONSE_PARTS.length, 'UI-FLOW-19': 1,
+      }),
+    ];
+  }));
+}
+
 export function expectedRows(form: Form) {
   return ENGINES.flatMap(engine => [
     ...VIEWS.flatMap(view => form.items.map(item => ({ engine, viewport: size(view), item }))),
@@ -88,9 +110,10 @@ export function expectedRows(form: Form) {
 export type TargetRow = ReturnType<typeof expectedRows>[number];
 export type Row = TargetRow & {
   runId: string; slot: number; exam: string; hash: string; screenshot: string; errors: string[];
-  path?: string; score?: number; screenshotCsp?: boolean;
+  path?: string; score?: number; screenshotCsp?: boolean; screenshotSha256?: string;
 };
 export const shotName = (slot: number, row: TargetRow) => `form-${slot}-${row.viewport}-${row.item}`;
+export const screenshotSha256 = (bytes: Buffer) => hash('sha256', bytes);
 
 // Playwright 1.66 injects a "body {}" stylesheet to synchronize WebKit animations even with
 // caret: 'initial'. Account for at most one such rejection during that specific screenshot.

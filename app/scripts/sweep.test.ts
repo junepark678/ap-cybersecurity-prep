@@ -1,14 +1,18 @@
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { crc32, deflateSync } from 'node:zlib';
+import type { JSONReportSpec } from '@playwright/test/reporter';
 import { describe, expect, it } from 'vitest';
 import type { ExamPackage } from '../src/content/types.ts';
+import type { CoverageEntry } from '../e2e/support/coverage.ts';
 import { repoRoot } from '../e2e/support/paths.ts';
 import {
-  SLOTS, answer, candidates, correct, expectedRows, formPlan, screenshotErrors, shotName, verifyBuild, verifyCandidates,
-  type Plan, type Row,
+  SLOTS, VIEWS, answer, candidates, correct, expectedRows, formPlan, screenshotErrors, screenshotSha256, shotName,
+  size, verifyBuild, verifyCandidates, type Plan, type Row,
 } from '../e2e/sweep/plan.ts';
 import { checkPng, reconcile } from '../e2e/sweep/report.ts';
+import { checkRun } from '../e2e/sweep/results.ts';
 
 const pack: ExamPackage = JSON.parse(readFileSync(join(repoRoot, 'exams/fixtures/fx-full/package.json'), 'utf8'));
 const hashes = Object.fromEntries(SLOTS.map(i => [`exam-${i}`, String(i).repeat(64)]));
@@ -61,16 +65,37 @@ describe('sweep inputs', () => {
   });
 });
 
+function png(width: number, height: number, compressed = deflateSync(Buffer.alloc(height * (1 + 3 * width)))) {
+  const chunk = (type: string, body: Buffer) => {
+    const bytes = Buffer.alloc(12 + body.length);
+    bytes.writeUInt32BE(body.length);
+    bytes.write(type, 4);
+    body.copy(bytes, 8);
+    bytes.writeUInt32BE(crc32(bytes.subarray(4, -4)), bytes.length - 4);
+    return bytes;
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+  header[9] = 2;
+  return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', header),
+    chunk('IDAT', compressed), chunk('IEND', Buffer.alloc(0))]);
+}
+
 const plan: Plan = { runId: 'test', development: true, commit: 'local', candidates: null, forms: SLOTS.map(n => formPlan(n, pack)) };
+const captures = new Map(VIEWS.map(view => [size(view), png(view.width, view.height)]));
 const matrix: Row[] = plan.forms.flatMap(({ slot, exam, hash, expected, path }) =>
   expectedRows(plan.forms[slot - 1]).map(row => ({
     ...row, slot, exam, hash, runId: plan.runId, errors: [], screenshot: `screenshots/${row.engine}/${shotName(slot, row)}.png`,
+    screenshotSha256: screenshotSha256(captures.get(row.viewport)!),
     ...(row.item === 'sitting' && { score: expected, path }),
   })));
+const files = new Map(matrix.map(row => [row.screenshot, captures.get(row.viewport)!]));
 
 describe('sweep evidence', () => {
   it('plans each question, source and subpart twice per engine, and exactly one sitting per engine and form', () => {
-    const { rows, problems } = reconcile(plan, matrix, () => true);
+    const { rows, problems } = reconcile(plan, matrix, file => files.get(file)!);
     expect(problems).toEqual([]);
     expect(new Set(rows.map(r => r.screenshot)).size).toEqual(1450);
     for (const engine of ['chromium-http', 'webkit-http']) {
@@ -110,17 +135,51 @@ describe('sweep evidence', () => {
     const sittings = rows.filter(row => row.item === 'sitting');
     sittings[0].path = 'resume';
     sittings[1].score = -1;
-    const result = reconcile(plan, rows, file => file !== rows[7].screenshot);
+    const result = reconcile(plan, rows, file => {
+      if (file === rows[7].screenshot) throw new Error('missing file');
+      return files.get(file)!;
+    });
     expect(result.problems).toHaveLength(11);
     expect(result.rows.filter(row => row.errors.length)).toHaveLength(10);
     expect(result.problems.join(' ')).toMatch(/unexpected row .*chromium-file/);
   });
 
-  it('checks the screenshot format and dimensions', () => {
-    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');
-    expect(checkPng(png, '1x1')).toBe(true);
-    expect(checkPng(png, '1366x768')).toBe(false);
-    expect(checkPng(png.subarray(0, -8), '1x1')).toBe(false);
+  it('requires valid chunk checksums, complete scanlines and legal filters at the planned dimensions', () => {
+    const image = png(1, 1);
+    expect(checkPng(image, '1x1')).toBe(true);
+    expect(checkPng(image, '1366x768')).toBe(false);
+    const corrupt = Buffer.from(image);
+    corrupt[corrupt.length - 13] ^= 1;
+    for (const invalid of [corrupt, image.subarray(0, -8), Buffer.concat([image, image]), png(1, 1, Buffer.from('bad')),
+      ...[[0, 1, 2], [0, 1, 2, 3, 4], [5, 1, 2, 3]].map(row => png(1, 1, deflateSync(Buffer.from(row))))])
+      expect(checkPng(invalid, '1x1')).toBe(false);
+  });
+
+  it('allows equal captures but rejects swapped bytes, missing digests and PNG shells even with a matching digest', () => {
+    const observed = structuredClone(matrix);
+    const stored = new Map(files);
+    const [first, second, missing, empty, wrongSize] = observed;
+    const original = stored.get(first.screenshot)!;
+    const pixels = Buffer.alloc(1080 * (1 + 3 * 1920));
+    pixels[1] = 255;
+    const other = png(1920, 1080, deflateSync(pixels));
+    second.screenshotSha256 = screenshotSha256(other);
+    stored.set(first.screenshot, other);
+    stored.set(second.screenshot, original);
+    delete missing.screenshotSha256;
+    const shell = Buffer.concat([original.subarray(0, 33), original.subarray(-12)]);
+    expect(shell).toHaveLength(45);
+    stored.set(empty.screenshot, shell);
+    empty.screenshotSha256 = screenshotSha256(shell);
+    const small = captures.get('1366x768')!;
+    stored.set(wrongSize.screenshot, small);
+    wrongSize.screenshotSha256 = screenshotSha256(small);
+    const { rows, problems } = reconcile(plan, observed, file => stored.get(file)!);
+    expect(problems).toHaveLength(5);
+    expect(rows.slice(0, 5).map(row => row.errors)).toEqual([
+      ['screenshot digest mismatch'], ['screenshot digest mismatch'], ['missing screenshot digest'],
+      ['invalid or wrong-size PNG'], ['invalid or wrong-size PNG'],
+    ]);
   });
 
   it('accounts for only one exact WebKit diagnostic during a screenshot, leaving app errors intact', () => {
@@ -132,4 +191,89 @@ describe('sweep evidence', () => {
     screenshotErrors(row, [diagnostic, 'page: error', diagnostic]);
     expect(row.errors).toEqual([diagnostic, diagnostic, 'page: error', diagnostic]);
   });
+});
+
+// Construct the fixture independently of the report's case and assertion planners.
+function completeRun() {
+  const entries: CoverageEntry[] = [];
+  const file = 'sweep/sweep.pw.ts';
+  const position = { file, line: 1, column: 1 };
+  const spec = (title: string, counts: Record<string, number>): JSONReportSpec => ({
+    ...position, title, id: title, tags: [], ok: true,
+    tests: ['chromium-http', 'webkit-http'].map(project => {
+      for (const [id, count] of Object.entries(counts)) {
+        for (let i = 0; i < count; i++)
+          entries.push({ runId: plan.runId, scope: 'app', project, test: `${file} > ${title}`, id });
+      }
+      return { projectName: project, projectId: project, status: 'expected', expectedStatus: 'passed', timeout: 300_000, annotations: [],
+        results: [{ retry: 0, status: 'passed', error: undefined, errors: [], workerIndex: 0, parallelIndex: 0,
+          duration: 1, startTime: '', stdout: [], stderr: [], attachments: [], annotations: [] }] };
+    }),
+  });
+  const specs = SLOTS.flatMap(slot => [
+    ...['1920x1080', '1366x768'].map(view => spec(`form ${slot} sweep ${view}`, {
+      'UI-CHOICE-01': 60, 'DEC-55': 6, 'DEC-56': 6, 'UI-FLOW-05': 1, 'UI-BRK-07': 1, 'UI-BRK-08': 1,
+    })),
+    spec(`form ${slot} timed sitting, ${slot % 2 ? 'skip' : 'resume'}`, {
+      'UI-FLOW-05': 1, [slot % 2 ? 'UI-BRK-07' : 'UI-BRK-05']: 1, 'UI-BRK-08': 1, 'UI-FRQ-03': 5, 'UI-FLOW-19': 1,
+    }),
+  ]);
+  const results = { suites: [{ ...position, title: file, specs }], errors: [],
+    stats: { expected: 30, skipped: 0, unexpected: 0, flaky: 0, duration: 30, startTime: '' } };
+  return { results, entries };
+}
+
+describe('sweep run completeness', () => {
+  it('requires the planned assertions for each engine, case and requirement', () => {
+    const { results, entries } = completeRun();
+    expect(checkRun(plan, results, entries).problems).toEqual([]);
+    const chromium = entries.filter(entry => entry.project === 'chromium-http');
+    const missing = checkRun(plan, results, chromium);
+    expect(missing.problems).toContain('assertions webkit-http / sweep/sweep.pw.ts > form 1 sweep 1920x1080 / UI-CHOICE-01: expected 60, found 0');
+    expect(missing.assertions).toContainEqual({ id: 'UI-CHOICE-01', counts: [600, 0] });
+    const entry = entries.find(e => e.project === 'webkit-http' && e.id === 'DEC-55')!;
+    entries.push({ ...entry, runId: 'old' }, { ...entry, scope: 'self-test' });
+    entry.test = entry.test.replace('form 1', 'form 2');
+    expect(checkRun(plan, results, entries).problems).toEqual([
+      expect.stringMatching(/webkit-http .*form 1 .*DEC-55: expected 6, found 5/),
+      expect.stringMatching(/webkit-http .*form 2 .*DEC-55: expected 6, found 7/),
+    ]);
+  });
+
+  it('derives source and prompt counts from each form while counting five response editors', () => {
+    const { results, entries } = completeRun();
+    const changed = structuredClone(plan);
+    changed.forms[0].items.push('source-extra', 'part-C-ii');
+    const { problems } = checkRun(changed, results, entries);
+    expect(problems).toHaveLength(8);
+    for (const problem of problems) expect(problem).toMatch(/form 1 sweep .*DEC-5[56]: expected 7, found 6/);
+  });
+
+  it('rejects empty suites, missing projects and duplicate cases despite unchanged passing totals', () => {
+    const { results, entries } = completeRun();
+    expect(checkRun(plan, { ...results, suites: [] }, entries).problems).toHaveLength(30);
+    const tests = results.suites[0].specs[0].tests;
+    tests[1] = tests[0];
+    expect(checkRun(plan, results, entries).problems).toEqual([
+      expect.stringMatching(/duplicate Playwright case chromium-http .*form 1 sweep 1920x1080/),
+      expect.stringMatching(/missing Playwright case webkit-http .*form 1 sweep 1920x1080/),
+    ]);
+  });
+
+  it.each(['missing', 'failed', 'skipped', 'flaky', 'retry', 'error', 'expected failure'])(
+    'rejects inconsistent case evidence (%s) even with 30 expected tests', fault => {
+      const { results, entries } = completeRun();
+      const test = results.suites[0].specs[2].tests[1];
+      const attempt = test.results[0];
+      if (fault === 'missing') test.results = [];
+      if (fault === 'failed') attempt.status = 'failed';
+      if (fault === 'skipped') attempt.status = 'skipped';
+      if (fault === 'flaky') test.status = 'flaky';
+      if (fault === 'retry') test.results.push({ ...attempt, retry: 1 });
+      if (fault === 'error') attempt.errors.push({ message: 'teardown failed' });
+      if (fault === 'expected failure') test.expectedStatus = 'failed';
+      expect(checkRun(plan, results, entries).problems).toEqual([
+        expect.stringMatching(/missing or failed Playwright result webkit-http .*form 1 timed sitting, skip/),
+      ]);
+    });
 });
