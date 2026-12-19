@@ -13,55 +13,55 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Access history for oglen on a weekday"
+      caption: "Project requests from oglen"
       rows:
         - n: 1
-          text: "Jul 22 07:35:00 slate-ws auth: Accepted password for oglen from 10.55.2.6"
+          text: "Jul 22 10:15:06 slate-ws access: user=oglen project=26 read=bid result=sent"
         - n: 2
-          text: "Jul 22 11:10:00 slate-ws auth: Accepted password for oglen from 10.55.2.8"
+          text: "Jul 22 10:16:19 slate-ws access: user=oglen project=62 read=bid result=denied"
         - n: 3
-          text: "Jul 22 17:20:00 slate-ws auth: Accepted password for oglen from 10.55.8.6"
+          text: "Jul 22 10:17:08 slate-ws access: user=oglen project=62 read=summary result=sent"
         - n: 4
-          text: "Jul 22 22:15:00 slate-ws auth: Accepted password for oglen from 10.55.8.6"
+          text: "Jul 22 10:18:41 slate-ws access: user=oglen project=83 read=bid result=sent"
 stem:
   - type: paragraph
     text: >-
-      Omar Glen (oglen) normally signs in between 08:00 and 18:00 from 10.55.2.6 or 10.55.2.8.
-      A monitor flagged a sign-in for both an unusual time and an unexpected origin. Which
-      event accounts for the warning?
+      The account oglen may read any public summary but has approval to read confidential
+      bids for project 26 alone. A monitor flagged two attempts to obtain bids without
+      approval. Which rows support the alert, and how many of those bids did the system send?
 options:
   A:
     - type: paragraph
-      text: "The last sign-in from 10.55.8.6"
+      text: "Rows 2 and 4 show one bid sent."
   B:
     - type: paragraph
-      text: "The morning sign-in from 10.55.2.8"
+      text: "Rows 1 and 4 show two bids sent."
   C:
     - type: paragraph
-      text: "The first sign-in from 10.55.8.6"
+      text: "Rows 2 and 3 show one bid sent."
   D:
     - type: paragraph
-      text: "The morning sign-in from 10.55.2.6"
+      text: "Rows 2 and 4 show no bids sent."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "At 22:15 both the time and the address 10.55.8.6 are outside the usual pattern."
-  B: "The 11:10 entry has an expected time and address."
-  C: "At 17:20 the address is unusual but the time is routine."
-  D: "At 07:35 the time is unusual but 10.55.2.6 is expected."
+  A: "The bid requests for projects 62 and 83 lack approval. The system denied the former and sent the latter."
+  B: "Both bids were sent, but the account had approval for project 26 in row 1."
+  C: "Row 3 shows a permitted public summary, while the bid request in row 2 was denied."
+  D: "Row 4 records delivery of the bid despite the lack of approval."
 misconception_tags:
-  - ordinary-address-switch
-  - unfamiliar-address-alone
-  - unusual-time-alone
+  - counts-successes-without-checking-approval
+  - public-summary-as-confidential-bid
+  - assumes-unapproved-requests-are-blocked
 explanation:
   - type: paragraph
     text: >-
-      The last sign-in came from 10.55.8.6 at 22:15, outside both the expected pair of
-      addresses and the normal hours. The first use of that address was still within normal
-      hours. The 07:35 sign-in came early but used a familiar address. At 11:10 both details
-      were routine. The warning warrants investigation without establishing who signed in.
+      A denied request can still reveal an attempt to obtain sensitive data. Row 2
+      records such an attempt for project 62. Row 4 shows the system sent the bid for
+      project 83 despite the lack of approval. That makes two attempts and one bid sent.
+      The project 26 bid in row 1 and the public summary in row 3 were both permitted.
 difficulty: medium
 est_seconds: 65
 calibration_anchor: none
@@ -75,5 +75,5 @@ scenario: design-studio-baseline
 artifacts: [log]
 verification:
   kind: computed
-  hook: logs.time-origin
+  hook: logs.bid-requests
 bank: exam

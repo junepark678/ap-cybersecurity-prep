@@ -66,3 +66,11 @@ def minimum_length(item: ParsedItem) -> list[bool]:
     if item.stimulus:
         raise ValueError("print the length observations in the stem alone")
     return _matches(item, policy.length_record, ("minimum", policy.minimum_length(_stem(item))))
+
+
+@hook("policy.length-compliance")
+def length_compliance(item: ParsedItem) -> list[bool]:
+    """Compare each acceptance with the policy, keeping untested boundaries open."""
+    if item.stimulus:
+        raise ValueError("print the policy and both test results in the stem alone")
+    return _matches(item, policy.compliance_entry, policy.length_compliance(_stem(item)))
