@@ -1,9 +1,10 @@
 # Exam 4 review checks
 
-The [Astra round 1 report](astra-r1.md) gives the evidence and deductions.
+The Astra reports for [round 1](astra-r1.md) and [round 2](astra-r2.md)
+give the evidence and deductions.
 The [ledger](ledger.yaml) records the status of each finding.
 
-| Finding | Location | Round 1 observation |
+| Finding | Location | Observation |
 | --- | --- | --- |
 | astra-r1-01 | exam-4-q37 | Separate SSH connections share a single authentication process ID. |
 | astra-r1-02 | exam-4-q17 | Q17 can be solved without the stored-script mechanism tagged as 5.1.B.6. |
@@ -15,3 +16,4 @@ The [ledger](ledger.yaml) records the status of each finding.
 | astra-r1-08 | exam-4-q22 | Q22 B points to the distinctive malware-pattern answer in Q29 B. |
 | astra-r1-09 | frq | E(i) omits the service row that establishes which outbound flow was intended. |
 | astra-r1-10 | exam-4 | Seven of eight authentication and endpoint detection items use B. |
+| astra-r2-01 | exam-4-q54 | The note for A says every digest is shared, while the option says some inputs share a digest. |
