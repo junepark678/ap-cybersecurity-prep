@@ -697,7 +697,6 @@ parts:
   skill: 2.B
   lo:
   - 3.2.B
-  - 3.2.A
   evidence_rows:
   - {source: S1, row: 10}
   model_response:
@@ -1086,7 +1085,6 @@ assessed_lo:
 - 4.2.B
 - 4.2.C
 - 3.2.B
-- 3.2.A
 - 3.3.B
 - 3.3.A
 - 5.2.D

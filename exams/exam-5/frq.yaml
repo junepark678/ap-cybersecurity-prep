@@ -487,7 +487,6 @@ parts:
   points: 1
   skill: 3.D
   lo:
-  - 4.4.D
   - 4.2.B
   evidence_rows:
   - {source: S3, row: 1}

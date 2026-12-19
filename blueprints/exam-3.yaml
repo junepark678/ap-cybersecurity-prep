@@ -944,14 +944,14 @@ frq:
       sub: ii
       verb: Describe
       skill: 3.B
-      lo: [4.4.A]
+      lo: [4.4.A, 4.4.D]
       source_refs: [S4]
       fingerprint: {task_shape: choose, concept: multi-account-activity-monitor, evidence_kind: log-line, direction: remedy}
     - part: C
       sub: i
       verb: Determine
       skill: 3.D
-      lo: [4.4.A]
+      lo: [4.1.B, 4.4.A]
       source_refs: [S1, S3]
       fingerprint: {task_shape: classify, concept: trojan, evidence_kind: cross-source-match, direction: forward}
     - part: C

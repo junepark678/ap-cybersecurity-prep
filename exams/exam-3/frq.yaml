@@ -336,7 +336,7 @@ parts:
           interval to check. You may describe the interval in words or numbers.
     points: 1
     skill: 3.B
-    lo: [4.4.A]
+    lo: [4.4.A, 4.4.D]
     evidence_rows:
       - {source: S4, row: 1}
       - {source: S4, row: 2}
@@ -396,7 +396,7 @@ parts:
           connect the package to a harmful action.
     points: 1
     skill: 3.D
-    lo: [4.4.A]
+    lo: [4.1.B, 4.4.A]
     evidence_rows:
       - {source: S1, row: 2}
       - {source: S3, row: 8}
@@ -952,5 +952,5 @@ parts:
       packet: Outbound TCP port 4740 from 10.53.8.14 to 10.53.8.61
       expect: allow
 
-assessed_lo: [4.2.B, 4.3.A, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D]
+assessed_lo: [4.1.B, 4.2.B, 4.3.A, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D]
 assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]
