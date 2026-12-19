@@ -23,13 +23,13 @@ options:
       text: "Fill in numbers offline after formatting so the chatbot receives blank phone fields."
   B:
     - type: paragraph
-      text: "Use initials so the chatbot receives phone numbers without students’ full names."
+      text: "Replace names with initials so the sheet no longer links numbers to full names."
   C:
     - type: paragraph
       text: "Delete the chat after formatting so the numbers disappear from the instructor’s chat history."
   D:
     - type: paragraph
-      text: "Format entries separately so the chatbot receives one phone number per conversation."
+      text: "Format each entry in a separate chat so no conversation contains the full list."
 key: A
 option_order: free
 judgment: false
@@ -52,7 +52,7 @@ explanation:
       sending one entry at a time still exposes each number. Clearing the chat
       history does not establish that the service excluded the numbers from training.
 difficulty: easy
-est_seconds: 45
+est_seconds: 50
 calibration_anchor: none
 novelty: original
 fingerprint:

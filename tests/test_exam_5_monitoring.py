@@ -112,7 +112,8 @@ def test_decoy_requires_an_open_outside_routine_use_and_the_right_reason():
 @pytest.mark.parametrize(
     "number,field,old,new",
     [
-        (51, "stem", "less demanding", "more demanding"),
+        (51, "stem", "instead of", "alongside"),
+        (51, "B", "fewer resources", "more resources"),
         (51, "A", "Device 4", "Device 9"),
         (51, "C", "memory", "processing capacity"),
         (54, "stem", "directly attached", "network"),

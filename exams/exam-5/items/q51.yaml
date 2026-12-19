@@ -15,22 +15,21 @@ stimulus:
   ref: exam-5-s05
 stem:
 - type: paragraph
-  text: The bakery wants to try a less demanding local detector on the one device that
-    falls short of the proposed detector’s requirements. Given typical resource use,
-    which recommendation is best supported?
+  text: A technician ruled out the proposed detector on one device and recommended testing
+    signature matching instead of anomaly analysis there. Which finding best explains both decisions?
 options:
   A:
   - type: paragraph
-    text: Device 4 falls short on processing capacity alone, so try anomaly analysis.
+    text: Device 4 falls short on processing capacity alone. Anomaly analysis typically needs fewer resources.
   B:
   - type: paragraph
-    text: Device 2 falls short on memory alone, so try signature matching.
+    text: Device 2 falls short on memory alone. Signature matching typically needs fewer resources.
   C:
   - type: paragraph
-    text: Device 2 falls short on memory alone, so try anomaly analysis.
+    text: Device 2 falls short on memory alone. Anomaly analysis typically needs fewer resources.
   D:
   - type: paragraph
-    text: Device 4 falls short on processing capacity alone, so try signature matching.
+    text: Device 4 falls short on processing capacity alone. Signature matching typically needs fewer resources.
 key: B
 option_order: free
 judgment: true
@@ -54,7 +53,7 @@ explanation:
     making it the better method to try first. The bakery still needs to check that it fits
     in 8 MB. Device 4 meets both minimums exactly with 12 MB and 5% spare processing capacity.
 difficulty: medium
-est_seconds: 60
+est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:

@@ -632,7 +632,10 @@ def installation_shortfall(item: ParsedItem) -> list[bool]:
         r"Which finding best explains that decision\?|"
         r"(?P<trial>The bakery wants to try a less demanding local detector on the one device "
         r"that falls short of the proposed detector’s requirements\. Given typical resource use, "
-        r"which recommendation is best supported\?)",
+        r"which recommendation is best supported\?)|"
+        r"(?P<reason>A technician ruled out the proposed detector on one device and recommended "
+        r"testing signature matching instead of anomaly analysis there\. "
+        r"Which finding best explains both decisions\?)",
     )
     inventory = _inventory(item)
     failures = {
@@ -642,11 +645,15 @@ def installation_shortfall(item: ParsedItem) -> list[bool]:
     }
     if len(failures) != 1:
         raise ValueError("expected exactly one device with insufficient resources")
-    if question["trial"]:
+    if question["trial"] or question["reason"]:
+        comparison = (
+            r"\. (Signature matching|Anomaly analysis) typically needs fewer resources\."
+            if question["reason"]
+            else r", so try (signature matching|anomaly analysis)\."
+        )
         choices = _options(
             item,
-            rf"Device ({_POS}) falls short on (memory|processing capacity) alone, so try "
-            r"(signature matching|anomaly analysis)\.",
+            rf"Device ({_POS}) falls short on (memory|processing capacity) alone" + comparison,
         )
         devices = {m[1] for m in choices}
         if (
@@ -657,7 +664,7 @@ def installation_shortfall(item: ParsedItem) -> list[bool]:
             raise ValueError("compare both methods for one shortfall on each of two devices")
         # Typical resource demand ranks trials. It cannot guarantee a particular product fits.
         return [
-            method == "signature matching"
+            method.lower() == "signature matching"
             and failures.get(device) == (resource == "memory", resource == "processing capacity")
             for device, resource, method in (choice.groups() for choice in choices)
         ]
