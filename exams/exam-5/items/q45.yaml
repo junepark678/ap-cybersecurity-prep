@@ -21,10 +21,10 @@ stem:
 options:
   A:
   - type: paragraph
-    text: The group class alone
+    text: The owner class alone
   B:
   - type: paragraph
-    text: The owner class alone
+    text: The group class alone
   C:
   - type: paragraph
     text: The owner and group classes
@@ -35,19 +35,21 @@ key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: The group triplet is the middle r--, which lacks the write bit; rw- comes first.
-  B: The triplets run owner, group, others, so rw- grants write to the owner class alone.
-  C: The group triplet r-- grants read access, not write access.
-  D: The others triplet is the last ---, which grants nothing; rw- belongs to the owner.
+  A: The owner triplet is the first r--, which lacks the write bit; rw- comes second.
+  B: The triplets run owner, group, others, so the middle rw- grants write to the group class alone.
+  C: The owner triplet r-- grants read access, not write access, even though the group can write.
+  D: The others triplet is the last ---, which grants nothing; rw- belongs to the group.
 misconception_tags:
 - group-before-owner
-- group-read-as-write
-- reversed-triplet-order
+- owner-assumed-writer
+- others-before-group
 explanation:
 - type: paragraph
-  text: After the leading dash, -rw-r----- splits into rw-, r-- and ---, in owner, group
-    and others order. The owner class holds the one w, so it alone can write. The group
-    class gets read access from r--, and the others class gets nothing from ---.
+  text: After the leading dash, -r--rw---- splits into r--, rw- and ---, in owner, group
+    and others order. The group class holds the one w, so it alone can write. The owner
+    class gets only read access from r--, and the others class gets nothing from ---.
+    Each class takes its rights from its own triplet, so the owner gains no write bit
+    from the group triplet.
 difficulty: medium
 est_seconds: 50
 calibration_anchor: none
