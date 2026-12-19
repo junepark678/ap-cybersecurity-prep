@@ -1,3 +1,5 @@
+import { useState } from 'preact/hooks';
+
 /** Elements that take keyboard focus inside `root`, in document order (a disabled-looking aria-disabled control stays in). */
 export function focusables(root: HTMLElement): HTMLElement[] {
   const selector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
@@ -20,6 +22,21 @@ export const allowsNativeContextMenu = (target: EventTarget | null): boolean =>
 /** Keyboard names by key and, where an engine reports the key as Unidentified, by physical code (ADR 0002 section 5). */
 export const isKey = (event: KeyboardEvent, name: 'Escape' | 'Tab' | 'ArrowDown' | 'ArrowUp' | 'ArrowLeft' | 'ArrowRight' | 'Home' | 'End'): boolean =>
   event.key === name || event.code === name;
+
+/**
+ * WebKit can drop :focus-visible when native arrow navigation focuses another radio. Remember that input
+ * on the fieldset until a pointer press (including on a label), leaving selection and focus to the browser.
+ */
+export function useRadioFocus() {
+  const [arrows, setArrows] = useState(false);
+  return {
+    'data-radio-arrows': arrows || undefined,
+    onKeyDown(event: KeyboardEvent) {
+      if (isKey(event, 'ArrowLeft') || isKey(event, 'ArrowRight') || isKey(event, 'ArrowUp') || isKey(event, 'ArrowDown')) setArrows(true);
+    },
+    onPointerDown() { setArrows(false); },
+  };
+}
 
 /**
  * The frame's focus regions (UI-KEY-02, UI-FOCUS-03): the attribute F6 and Shift+F6 cycle through, and the region
