@@ -19,8 +19,15 @@ assert.deepEqual(await packaged('appimage-runtime/components.json'), runtimePoli
 const attribution = await packaged('appimage-runtime/ATTRIBUTION.txt');
 assert.deepEqual(attribution, await readRegular(join(report, 'runtime-attribution.txt')), 'outer runtime attribution changed');
 assert.deepEqual([...attribution.toString().matchAll(/^  \* (.+), licensed/gm)].map(match => match[1]),
-  components.map(component => component.name), 'outer runtime component list changed');
-for (const { licence } of components) requireText(doc, licence);
+  components.filter(component => component.listedInHelp !== false).map(component => component.name),
+  'outer runtime component list changed');
+for (const { name, licence, notices } of components) {
+  requireText(doc, licence);
+  assert.ok(notices?.length, 'no pinned outer runtime notices for ' + name);
+  for (const { file, sha256: digest } of notices) {
+    assert.equal(sha256(await packaged('appimage-runtime/' + file)), digest, 'outer runtime notice changed: ' + file);
+  }
+}
 
 const notices = new Map();
 for (const line of (await readRegular(join(report, 'notice-files.tsv'))).toString().trimEnd().split('\n')) {

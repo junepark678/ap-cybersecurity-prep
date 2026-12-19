@@ -9,10 +9,12 @@ import { checkPage } from '../desktop-ci/release.mjs';
 import { defaultPolicy } from '../native-inventory.mjs';
 import { compareTrees, scanNative } from '../native-scan.mjs';
 import { appImageInventory, docDir, target } from './appimage-inventory.mjs';
+import { checkReleaseLaunch } from './release-launch.mjs';
 
-const [cache, matrix, dest, commit, expectedLock] = process.argv.slice(2);
+const [cache, matrix, dest, commit, expectedLock, inputManifest] = process.argv.slice(2);
 assert.match(commit, /^[0-9a-f]{40}$/);
 assert.match(expectedLock, /^[0-9a-f]{64}$/);
+assert.match(inputManifest, /^[0-9a-f]{64}$/);
 const readJSON = async file => JSON.parse(await readRegular(file));
 const writeJSON = (file, data) => writeFile(file, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
 const report = join(cache, 'out/work-release/report');
@@ -25,19 +27,13 @@ const lock = await readRegular(new URL('./apk.lock', import.meta.url));
 const build = await readJSON(join(report, 'appimage-build.json'));
 assert.ok(build.clean && build.commit === commit, 'rebuild the AppImage from the clean reviewed commit');
 assert.equal(build.apkLock, expectedLock, 'AppImage APK lock differs from the reviewed commit');
+assert.equal(build.inputManifest, inputManifest, 'AppImage input manifest differs from the verified snapshot');
 assert.equal(sha256(lock), expectedLock, 'checkout lock differs from the reviewed commit');
 assert.equal(build.appimage, bundle.sha256, 'AppImage changed after sealing');
 assert.equal(build.runtime, runtime.sha256, 'unreviewed type-2 runtime');
 assert.equal(sha256((await readRegular(image)).subarray(0, runtime.size)), runtime.sha256, 'unexpected AppImage runtime bytes');
 const launch = await readJSON(join(matrix, 'result.json'));
-assert.equal(launch.appimage?.sha256, bundle.sha256, 'matrix launched a different AppImage');
-assert.equal(launch.appimage?.file, basename(image));
-assert.equal(launch.distro, 'fedora45');
-assert.equal(launch.session, 'x11');
-assert.ok(launch.checks?.['page: the packaged release catalogue and rendered content match']?.pass,
-  'matrix did not verify the packaged release page');
-assert.ok(launch.checks?.['processes: program and both WebKit helpers run through the bundled loader']?.pass &&
-  launch.checks?.['processes: no host library or executable code is mapped']?.pass, 'matrix did not verify bundled helpers');
+checkReleaseLaunch(launch, bundle);
 
 const releaseData = await readRegular(join(cache, 'web/release-data.json'));
 const { catalogue, hashes, expected } = JSON.parse(releaseData);
@@ -94,9 +90,11 @@ try {
   await writeFile(join(root, 'THIRD-PARTY-LICENSES.txt'), notices);
   await writeJSON(join(root, 'verification.json'), {
     commit, targets: [target], formats: ['appimage'], verified: ['appimage-verification.json'],
-    catalogue, embeddedAssets: hashes,
+    catalogue, embeddedAssets: hashes, inputManifest,
   });
   await writeJSON(join(evidence, 'expected-page.json'), expected);
+  await writeFile(join(evidence, 'release-data.json'), releaseData, { flag: 'wx' });
+  await writeJSON(join(evidence, 'embedded-check.json'), embedded);
   for (const name of ['appimage-page.json', 'appimage-window.png']) {
     await copyFile(join(matrix, name), join(evidence, name));
   }

@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from apcy.release_desktop import _APK_LOCK, _DOC, desktop_files
+from apcy.release_desktop import _APK_LOCK, _DOC, _RUST_POLICY, desktop_files
 
 COMMIT = "0123456789" * 4
 LINUX = f"desktop-{COMMIT}-Linux-x86_64"
@@ -18,6 +18,7 @@ PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c02"
     "0000000b4944415478da6364f80f00010501012718e3660000000049454e44ae426082"
 )
+INPUT_MANIFEST = hashlib.sha256(b"SHA256SUMS").hexdigest()
 
 
 def digest(data: bytes) -> str:
@@ -49,7 +50,7 @@ def write_build_evidence(folder: Path, bundle: Path):
             "apkLock": digest(_APK_LOCK.read_bytes()),
             "commit": COMMIT,
             "clean": True,
-            "inputManifest": digest(b"SHA256SUMS"),
+            "inputManifest": INPUT_MANIFEST,
             "runtime": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
         },
     )
@@ -98,12 +99,14 @@ def package(folder: Path, rust: bytes, expected: dict):
             "appimage": {"file": IMAGE, "sha256": record(bundle)["sha256"]},
             "distro": "fedora45",
             "session": "x11",
+            "passed": True,
             "checks": {
                 name: {"pass": True}
                 for name in (
                     "page: the packaged release catalogue and rendered content match",
                     "processes: program and both WebKit helpers run through the bundled loader",
                     "processes: no host library or executable code is mapped",
+                    "close: exits 0",
                 )
             },
         },
@@ -114,7 +117,11 @@ def package(folder: Path, rust: bytes, expected: dict):
         "native": native,
         "notices": digest(rust),
         "cargoLock": digest(b"lock"),
-        "policy": digest(b"policy"),
+        "policy": digest(
+            _RUST_POLICY.read_bytes()
+            + _APK_LOCK.with_name("licence-policy.json").read_bytes()
+            + _APK_LOCK.with_name("runtime-policy.json").read_bytes()
+        ),
     }
     installed = {path: digest(data) for path, data in content.items()}
     files = installed.copy()
@@ -187,12 +194,26 @@ def package(folder: Path, rust: bytes, expected: dict):
             "schema": 1,
             "generator": "native-inventory-rust-notices",
             **{key: inventory[key] for key in ("shell", "crates", "targets")},
-            "inputs": {key: inputs[key] for key in ("cargoLock", "notices", "policy")},
+            "inputs": {
+                "cargoLock": inputs["cargoLock"],
+                "notices": inputs["notices"],
+                "policy": digest(_RUST_POLICY.read_bytes()),
+            },
         },
     )
     path = folder / "appimage-inventory.json"
     write(path, inventory)
     write(folder / "appimage-verification.json", {**scan, "inventory": record(path)})
+
+
+def write_embedding(folder: Path, expected: dict, assets: dict):
+    release = folder / "evidence/release-data.json"
+    write(release, {"catalogue": expected["catalogue"], "expected": expected, "hashes": assets})
+    scan = json.loads((folder / "appimage-verification.json").read_bytes())
+    write(
+        folder / "evidence/embedded-check.json",
+        {"native": scan["native"]["sha256"], "releaseData": record(release)["sha256"]},
+    )
 
 
 @pytest.fixture
@@ -212,6 +233,8 @@ def desktop(tmp_path: Path) -> Path:
     }
     write(folder / "evidence/expected-page.json", expected)
     package(folder, rust, expected)
+    assets = {"app.js": digest(rust), "exams/catalog.js": digest(b"catalogue")}
+    write_embedding(folder, expected, assets)
     write(
         folder / "verification.json",
         {
@@ -220,10 +243,8 @@ def desktop(tmp_path: Path) -> Path:
             "formats": ["appimage"],
             "verified": ["appimage-verification.json"],
             "catalogue": catalogue,
-            "embeddedAssets": {
-                "app.js": digest(rust),
-                "exams/catalog.js": digest(b"catalogue"),
-            },
+            "embeddedAssets": assets,
+            "inputManifest": INPUT_MANIFEST,
         },
     )
     checksums(folder)
@@ -239,7 +260,7 @@ def test_complete_read_only_desktop(desktop: Path):
 
     before = snapshot()
     expected = sorted(p for p in before if p.is_file())
-    assert len(expected) == 16
+    assert len(expected) == 18
     assert desktop_files(desktop, COMMIT) == expected
     assert snapshot() == before
 
@@ -274,6 +295,9 @@ def test_populated_catalogue_and_launch_evidence(desktop: Path):
                 "lines": ["Choose"],
             },
         )
+    write_embedding(
+        folder, json.loads((evidence / "expected-page.json").read_bytes()), data["embeddedAssets"]
+    )
     checksums(folder)
     assert evidence / "appimage-page.json" in desktop_files(desktop, COMMIT)
 
@@ -385,6 +409,52 @@ def test_rehashed_tampering(desktop: Path, name: str):
         write(matrix, data)
     checksums(folder)
     with pytest.raises(ValueError, match="inputs"):
+        desktop_files(desktop, COMMIT)
+
+
+@pytest.mark.parametrize("defect", ["close", "verdict", "mandatory", "error"])
+def test_rejects_failed_fedora_evidence(desktop: Path, defect: str):
+    folder = desktop / LINUX
+    path = folder / "evidence/matrix.json"
+    matrix = json.loads(path.read_bytes())
+    if defect == "close":
+        matrix["checks"]["close: exits 0"] = {"pass": False, "detail": {"code": 1}}
+    elif defect == "verdict":
+        matrix["passed"] = False
+    elif defect == "mandatory":
+        del matrix["checks"]["page: the packaged release catalogue and rendered content match"]
+    else:
+        matrix["error"] = "probe failed"
+    write(path, matrix)
+    checksums(folder)
+    with pytest.raises(ValueError, match="wrong AppImage matrix evidence"):
+        desktop_files(desktop, COMMIT)
+
+
+@pytest.mark.parametrize(
+    ("filename", "key", "field", "message"),
+    [
+        ("verification.json", "embeddedAssets", "app.js", "embedded asset summary"),
+        ("evidence/rust-crates.json", "inputs", "policy", "locked Rust inventory differs"),
+        (
+            "evidence/appimage-build.json",
+            None,
+            "inputManifest",
+            "wrong Alpine AppImage build evidence",
+        ),
+        ("evidence/embedded-check.json", None, "native", "embedding report"),
+        ("evidence/embedded-check.json", None, "releaseData", "embedding report"),
+    ],
+)
+def test_rejects_rehashed_digest(desktop: Path, filename: str, key, field: str, message: str):
+    folder = desktop / LINUX
+    path = folder / filename
+    data = json.loads(path.read_bytes())
+    parent = data[key] if key else data
+    parent[field] = "0" * 64
+    write(path, data)
+    checksums(folder)
+    with pytest.raises(ValueError, match=message):
         desktop_files(desktop, COMMIT)
 
 
@@ -505,7 +575,7 @@ def test_intake_of_real_alpine_appimage(tmp_path):
     )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     paths = desktop_files(root, commit)
-    assert len(paths) == 16
+    assert len(paths) == 18
     bundle = next(path for path in paths if path.name == IMAGE)
     assert bundle.stat().st_size > 100_000_000
     inventory = json.loads(bundle.with_name("appimage-inventory.json").read_bytes())
@@ -537,18 +607,31 @@ def test_notice_gate_on_real_alpine_appdir(tmp_path):
         for line in (work / "report/notice-files.tsv").read_text().splitlines()
         if line.startswith("licenses/aom-libs/") and "/LICENSE\t" in line
     )
+    runtime = json.loads(_APK_LOCK.with_name("runtime-policy.json").read_bytes())
+    runtime_notices = [
+        f"appimage-runtime/{notice['file']}"
+        for component in runtime["components"]
+        for notice in component["notices"]
+    ]
     for name in (
         package_notice,
         "ALPINE-PACKAGES.tsv",
         "THIRD-PARTY-LICENSES.txt",
         "spdx/BSD-4-Clause.txt",
         "appimage-runtime/ATTRIBUTION.txt",
+        *runtime_notices,
     ):
         path = doc / name
         original = path.rename(path.with_name("test-backup"))
         result = subprocess.run(command, capture_output=True, text=True)
         original.rename(path)
         assert result.returncode != 0 and name in result.stderr
+    path = doc / runtime_notices[0]
+    original = path.read_bytes()
+    path.write_bytes(original + b"\n")
+    result = subprocess.run(command, capture_output=True, text=True)
+    path.write_bytes(original)
+    assert result.returncode != 0 and "outer runtime notice changed" in result.stderr
     opaque = tmp_path / "AppDir/unreviewed-resource"
     opaque.write_bytes(b"\xff\x00\xff")
     result = subprocess.run(command, capture_output=True, text=True)

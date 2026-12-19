@@ -152,6 +152,10 @@ fi
 # Keep the pinned outer runtime's own attribution alongside the SPDX texts.
 mkdir -p "$DOC/appimage-runtime"
 cp /spike/runtime-policy.json "$DOC/appimage-runtime/components.json"
+jq -er '.components[].notices[].file' /spike/runtime-policy.json > "$R/runtime-notices.txt"
+while IFS= read -r notice; do
+  cp "/spike/runtime-notices/$notice" "$DOC/appimage-runtime/$notice"
+done < "$R/runtime-notices.txt"
 /tools/runtime-x86_64 --appimage-help > "$R/.runtime-help" 2>&1
 sed -n '/^License:/,$p' "$R/.runtime-help" > "$R/runtime-attribution.txt"
 test -s "$R/runtime-attribution.txt"

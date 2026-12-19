@@ -48,12 +48,17 @@ export async function appImageInventory({ installed, bundle, report, lock, rust,
     source: null, copyright: [notice('NOTICE.md')],
   };
   const runtimeTerms = [...new Set(runtime.components.map(component => component.licence))];
+  const runtimeNotices = runtime.components.flatMap(component => component.notices.map(({ file, sha256: digest }) => {
+    const entry = notice('appimage-runtime/' + file);
+    assert.equal(entry.sha256, digest, 'outer runtime notice changed: ' + file);
+    return entry;
+  }));
   const launcher = {
     id: 'type2-runtime', name: 'launcher:type2-runtime@' + runtime.revision, kind: 'launcher',
     licence: runtimeTerms.join(' AND '), applied: runtimeTerms,
     approval: 'Pinned type-2 runtime and linked components', source: runtime.source,
     copyright: [notice('appimage-runtime/ATTRIBUTION.txt'), notice('appimage-runtime/components.json'),
-      ...runtimeTerms.map(id => notice('spdx/' + id + '.txt'))],
+      ...runtimeNotices, ...runtimeTerms.map(id => notice('spdx/' + id + '.txt'))],
   };
   const components = [firstParty, launcher];
   for (const pkg of packages.values()) {

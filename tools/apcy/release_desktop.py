@@ -16,7 +16,13 @@ _SHELL_ID = f"cargo:{_SHELL['name']}@{_SHELL['version']}"
 _NOTICES = "THIRD-PARTY-LICENSES.txt"
 _DOC = "usr/share/doc/practice-exam/"
 _APK_LOCK = Path(__file__).resolve().parents[2] / "app/scripts/desktop-alpine/apk.lock"
+_RUST_POLICY = _APK_LOCK.parents[1] / "native-inventory.policy.json"
 _RUST = b"RUST CRATES LINKED INTO THE DESKTOP SHELL\n"
+_MANDATORY_CHECKS = {
+    "page: the packaged release catalogue and rendered content match",
+    "processes: program and both WebKit helpers run through the bundled loader",
+    "processes: no host library or executable code is mapped",
+}
 
 # A positive scan cannot report a path rejected by check-no-python-files.mjs.
 _PYTHON_PATH = re.compile(
@@ -80,6 +86,8 @@ def _checksums(root: Path) -> dict[str, str]:
         "appimage-driver.log",
         "appimage-window.png",
         "appimage-build.json",
+        "embedded-check.json",
+        "release-data.json",
         "alpine-packages.tsv",
         "file-owners.tsv",
         "matrix.json",
@@ -122,8 +130,10 @@ def _summary(root: Path, commit: str) -> dict:
             "verified": ["appimage-verification.json"],
             "catalogue": catalogue,
             "embeddedAssets": assets,
-        },
-        "wrong commit, targets, formats or verified reports in verification.json",
+            "inputManifest": report["inputManifest"],
+        }
+        and _hash(report["inputManifest"]),
+        "wrong commit, targets, formats, verified reports or input manifest in verification.json",
     )
     exams = catalogue["exams"]
     _require(
@@ -188,6 +198,11 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
         _json(evidence / "appimage-page.json") == {**expected, "origin": "tauri://localhost"},
         "wrong AppImage launch page",
     )
+    _require(
+        _json(evidence / "release-data.json")
+        == {"catalogue": catalogue, "expected": expected, "hashes": summary["embeddedAssets"]},
+        "release data differs from the embedded asset summary or expected page",
+    )
     build = _json(evidence / "appimage-build.json")
     _require(
         build.keys() == {"appimage", "apkLock", "inputManifest", "runtime", "commit", "clean"}
@@ -195,7 +210,7 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
         and build["apkLock"] == hashlib.sha256(lock).hexdigest()
         and build["commit"] == summary["commit"]
         and build["clean"] is True
-        and _hash(build["inputManifest"])
+        and build["inputManifest"] == summary["inputManifest"]
         and build["runtime"] == _RUNTIME_SHA,
         "wrong Alpine AppImage build evidence",
     )
@@ -206,14 +221,11 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
         and matrix["appimage"]["file"] == _PACKAGE
         and matrix["distro"] == "fedora45"
         and matrix["session"] == "x11"
-        and all(
-            checks[name]["pass"] is True
-            for name in (
-                "page: the packaged release catalogue and rendered content match",
-                "processes: program and both WebKit helpers run through the bundled loader",
-                "processes: no host library or executable code is mapped",
-            )
-        ),
+        and matrix.get("passed") is True
+        and "error" not in matrix
+        and isinstance(checks, dict)
+        and _MANDATORY_CHECKS <= checks.keys()
+        and all(isinstance(row, dict) and row.get("pass") is True for row in checks.values()),
         "wrong AppImage matrix evidence",
     )
     for name in hashes:
@@ -490,7 +502,7 @@ def _alpine(
         and rust["generator"] == "native-inventory-rust-notices"
         and all(rust[key] == inventory[key] for key in ("shell", "crates", "targets"))
         and all(rust["inputs"][key] == inventory["inputs"][key] for key in ("cargoLock", "notices"))
-        and _hash(rust["inputs"]["policy"]),
+        and rust["inputs"]["policy"] == hashlib.sha256(_RUST_POLICY.read_bytes()).hexdigest(),
         "locked Rust inventory differs",
     )
 
@@ -517,6 +529,11 @@ def _package(root: Path, hashes: dict, rust: str, lock: bytes) -> None:
     )
     inputs = inventory["inputs"]
     fields = {"cargoLock", "policy", "notices", "native", "bundle"}
+    policies = (
+        _RUST_POLICY.read_bytes()
+        + _APK_LOCK.with_name("licence-policy.json").read_bytes()
+        + _APK_LOCK.with_name("runtime-policy.json").read_bytes()
+    )
     _require(
         inputs.keys() == fields
         and scan["bundle"] == inputs["bundle"] == {"name": _PACKAGE, "sha256": hashes[_PACKAGE]}
@@ -525,8 +542,16 @@ def _package(root: Path, hashes: dict, rust: str, lock: bytes) -> None:
         and scan["differences"] == inventory["differences"]
         and inputs["notices"] == rust
         and _hash(inputs["cargoLock"])
-        and _hash(inputs["policy"]),
+        and inputs["policy"] == hashlib.sha256(policies).hexdigest(),
         "AppImage report and inventory do not match package inputs",
+    )
+    _require(
+        _json(root / "evidence/embedded-check.json")
+        == {
+            "native": scan["native"]["sha256"],
+            "releaseData": hashes["evidence/release-data.json"],
+        },
+        "embedding report does not match the native scan or release data",
     )
     roots = _installation(scan, hashes[_NOTICES])
     _inventory(inventory, roots)

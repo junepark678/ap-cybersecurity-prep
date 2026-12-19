@@ -78,6 +78,7 @@ export_source() {
 
 step_web() {
   say "web: dist and icons (offline)"
+  rm -f "$CACHE/web/success"
   export_source
   prepare_store "$INPUTS/pnpm-store" "$CACHE/pnpm-store"
   prepare_store "$INPUTS/pnpm-cache" "$CACHE/pnpm-cache"
@@ -97,6 +98,29 @@ step_web() {
   fi
   run --network=none "${mounts[@]}" -v "$compiled:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh
   rm -rf "$compiled"
+  local marker
+  marker=$(mktemp "$CACHE/web/.success.XXXXXXXX")
+  web_stamp "$(cat "$CACHE/src/REVISION")" > "$marker"
+  mv -fT "$marker" "$CACHE/web/success"
+}
+
+web_stamp() {
+  local sums
+  sums=$(sha256sum < "$CACHE/web/SHA256SUMS") || return 1
+  printf '%s\n' "$1" "$INPUTS_SHA" "${sums%% *}"
+}
+
+verify_web() {
+  local revision stamp
+  revision=$(git -C "$ROOT" rev-parse HEAD)
+  if ! [ -f "$CACHE/web/success" ] ||
+    ! [ "$(cat "$CACHE/src/REVISION")" = "$revision" ] ||
+    ! stamp=$(web_stamp "$revision") ||
+    ! printf '%s\n' "$stamp" | cmp -s - "$CACHE/web/success"; then
+    echo "web stage has no successful build for this source revision and input snapshot; run web first" >&2
+    return 1
+  fi
+  (cd "$CACHE/web" && sha256sum --strict -c SHA256SUMS >/dev/null)
 }
 
 step_image() {
@@ -166,6 +190,7 @@ build_one() {
 }
 
 step_build() {
+  verify_web
   step_image
   prepare_cargo
   rust_notices
@@ -189,6 +214,7 @@ step_test() {
 step_repro() {
   local first second
   step_web
+  verify_web
   step_image
   prepare_cargo
   rust_notices
@@ -263,7 +289,7 @@ step_evidence() {
   git -C "$ROOT" diff --quiet HEAD -- app schemas NOTICE.md exams/released.yaml exams/fixtures || {
     echo "release evidence requires the clean reviewed checkout" >&2; return 1;
   }
-  "${NODE_BIN:-node}" "$HERE/release-evidence.mjs" "$CACHE" "$matrix/fedora45-release" "$destination" "$commit" "$lock"
+  "${NODE_BIN:-node}" "$HERE/release-evidence.mjs" "$CACHE" "$matrix/fedora45-release" "$destination" "$commit" "$lock" "$INPUTS_SHA"
 }
 
 step_relock() {
