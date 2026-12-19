@@ -442,7 +442,13 @@ const focused = (page: Page) => page.evaluate(() => {
   const box = element.getBoundingClientRect();
   const seen = element.hasAttribute('data-test-tabbed');
   element.setAttribute('data-test-tabbed', '');
+  // Tab can move the mask between panes. Measure it in the same layout as the focused control.
+  const masks = Array.from(document.querySelectorAll('.LineReader'), mask => {
+    const { x, y, width, height } = mask.getBoundingClientRect();
+    return { x, y, width, height };
+  });
   return {
+    masks,
     name: `${element.tagName.toLowerCase()}.${element.className} "${(element.getAttribute('aria-label') ?? element.textContent ?? '').slice(0, 24)}"`,
     box: { x: box.x, y: box.y, width: box.width, height: box.height }, seen,
     window: { width: innerWidth, height: innerHeight },
@@ -495,8 +501,11 @@ for (const host of WINDOWS) {
             const where = `${now.name} at ${JSON.stringify(now.box)} in ${JSON.stringify(now.window)}`;
             expect(now.inWindow, `${where} is brought into the window`).toBe(true);
             if (now.box.width <= viewport.width && now.box.height <= viewport.height) expect(now.whole, `${where} is wholly in the window`).toBe(true);
-            const masks = await v.masks.all();
-            if (!now.reading) for (const mask of masks) expect(intersects(await measure(mask), now.box), `${now.name} is not under the mask`).toBe(false);
+            if (!now.reading) for (const mask of now.masks) {
+              expect(mask.width, 'the mask has measurable width').toBeGreaterThan(0);
+              expect(mask.height, 'the mask has measurable height').toBeGreaterThan(0);
+              expect(intersects(mask, now.box), `${now.name} is not under the mask`).toBe(false);
+            }
           }
           expect(stops, 'the frame, both panes and the divider take focus').toBeGreaterThanOrEqual(8);
         });
