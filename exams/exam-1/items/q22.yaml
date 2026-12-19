@@ -14,55 +14,51 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      A workstation at Cloudspur Bindery sends 2,000 Ethernet frames per second. Normally,
-      the frames share one source media access control (MAC) address. In the last second,
-      the 2,000 frames carried 1,987 distinct source addresses. Which attack explains this change?
+      An adversary plugs a laptop into an office switch at Cloudspur Bindery and sends a rapid
+      stream of Ethernet frames, each claiming a different source media access control (MAC)
+      address. Which sequence describes how this attack works and what it gains the adversary?
 options:
   A:
     - type: paragraph
-      text: "MAC spoofing to copy a trusted device’s address"
+      text: "The frames alter a gateway’s address mappings, so traffic for one computer goes to the laptop."
   B:
     - type: paragraph
-      text: "ARP poisoning to alter a gateway’s address mappings"
+      text: "The frames copy one trusted address, so the switch sends that computer’s traffic to the laptop alone."
   C:
     - type: paragraph
-      text: "MAC flooding to fill a switch’s address table"
+      text: "The frames fill the switch’s address table, so it broadcasts frames, which reach the laptop’s port too."
   D:
     - type: paragraph
-      text: "DNS poisoning to redirect requests for a website"
+      text: "The frames use up the switch’s capacity, so other computers cannot send traffic until the stream stops."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Impersonating one trusted device would reuse its address across frames."
-  B: >-
-    The changing values are Ethernet source addresses. No change to a gateway’s IP-to-MAC
-    mapping is reported.
-  C: >-
-    The 1,987 source addresses from one workstation can each occupy an entry in a
-    switch’s table.
-  D: >-
-    A false DNS record changes how a name resolves. It does not change the source address
-    on successive Ethernet frames.
-misconception_tags: ["single-identity-spoofing", "arp-table-confusion", "name-record-confusion"]
+  A: "Changing a gateway's IP-to-MAC mappings is ARP poisoning, which needs forged ARP messages rather than many source addresses."
+  B: "Copying one trusted address is MAC spoofing. These frames each claim a different address."
+  C: "Each new source address takes a table entry. With the table full, the switch broadcasts frames, and the laptop can collect them."
+  D: "The flood fills the address table rather than stopping traffic. The switch keeps forwarding frames, now to every port."
+misconception_tags: ["arp-table-confusion", "single-identity-spoofing", "flooding-as-denial-of-service"]
 explanation:
   - type: paragraph
     text: >-
-      The frame rate stayed the same. What changed was how many senders the switch saw.
-      In MAC flooding, one workstation claims many source addresses, filling the switch’s
-      table with new entries. Impersonating one device would reuse its address. ARP poisoning
-      changes an IP-to-MAC mapping, while DNS poisoning changes how a name resolves.
+      This is MAC flooding, a form of eavesdropping. A switch records which port each source
+      address uses so it can send frames only where they belong. Frames that each claim a new
+      address fill that table. The switch then broadcasts frames to every port, so the
+      adversary's laptop receives traffic meant for other computers and may capture sensitive
+      information. Changing a gateway's mappings is ARP poisoning, and copying one address is
+      MAC spoofing.
 difficulty: medium
-est_seconds: 55
+est_seconds: 60
 calibration_anchor: none
 novelty: original
 fingerprint:
-  task_shape: infer
-  concept: switch-table-saturation
+  task_shape: trace
+  concept: flooded-switch-broadcast-capture
   evidence_kind: scenario-fact
   direction: forward
-scenario: cloudspur-switch-alert
+scenario: cloudspur-switch-flood-route
 artifacts: []
 verification:
   kind: none
