@@ -129,8 +129,9 @@ sources:
       - >-
         On December 9, staff suspended access to the affected accounts and took the old
         sign-in file out of service. They prepared a notice covering the incident.
-        The replacement system opened the following morning. Its usual password age
-        policy would let these users keep their current passwords until December 31.
+        The replacement system opened the following morning. The usual policy sets a
+        maximum password age of 90 days. The last password change for each account
+        in the stolen file was on November 15.
     - - Comparison test
       - >-
         In a separate test, staff used one made-up password for two test accounts.
@@ -544,8 +545,8 @@ parts:
     text: >-
       Describe the password reset requirement that belongs in the December 9 incident notice.
       Use the exposure and recovery findings in S3 to justify which accounts it must cover.
-      State when the change must occur relative to restoring access and explain whether
-      the usual password age policy would meet that deadline.
+      State when the reset must occur relative to restoring access. Use the last change
+      date to explain whether the usual password policy alone would meet that deadline.
   points: 1
   skill: 2.D
   lo:
@@ -561,14 +562,14 @@ parts:
     text: >-
       Require new passwords before restoring any of the eight accounts. The copy contained all
       eight current records (S3 rows 1 and 2), so the three without a match in S3 row 5 are at risk
-      too. Waiting until December 31 would let users sign in with exposed passwords
-      when the system reopens on December 10 (S3 row 6).
+      too. From the November 15 change to the December 10 reopening is only 25 days.
+      The 90-day limit would not require a change by then (S3 row 6).
   earn_rules:
   - id: b-ii-scope
     text: >-
       Requires new passwords for every account in the stolen file before ordinary access resumes
-      and explains both why exposure extends beyond the known recoveries and why routine
-      expiration comes too late.
+      and explains both why exposure extends beyond the known recoveries and why the
+      passwords would still be below the maximum age at reopening.
     points: 1
   no_earn_rules:
   - id: b-ii-subset
@@ -577,27 +578,32 @@ parts:
       requirement or leaves passwords usable after access resumes.
   - id: b-ii-no-reason
     text: >-
-      Omits the exposure reason or fails to explain why the scheduled change would leave
-      exposed passwords usable after reopening.
+      Omits the exposure reason or fails to relate the age of the exposed passwords
+      at reopening to the policy limit.
   earn_examples:
   - >-
     Reset all eight before reactivation. Even the three unmatched hashes were copied and might be
-    matched later. The regular deadline would allow old passwords for weeks after reopening.
+    matched later. Less than a month will have passed since the last change when the system
+    reopens, well short of 90 days.
   - >-
     Keep access suspended until every account in the stolen file has a new password. The intruder
-    got all the hashes, including ones the index could not match. The December 31 change
-    falls after access is due to resume.
+    got all the hashes, including ones the index could not match. Counting 90 days from
+    November 15 puts expiration in February, long after the December reopening.
   no_earn_examples:
   - >-
-    Change the five recovered passwords before those users return.
+    Change only the five recovered passwords before those users return. The November
+    passwords will still be under 90 days old at reopening.
   - >-
     Require all eight to reset before reactivation because all their records were copied.
+    The usual policy would be too late.
   notes: >-
     Use the December 9 facts independently of the attack label. Accept a clear reference to every
     account in the copy. A mandatory reset at next sign-in before ordinary access is equivalent.
     The December 11 accounts fall outside this incident. Saying all eight current hashes were
     taken shows the scope even without giving the recovery count. Accept a comparison of
-    the deadlines without exact dates. A reset demand alone leaves that comparison out.
+    password age with the limit or an explanation that counting from the November change
+    puts expiration after reopening. February is correct. No exact day count or expiration
+    date is required. A bare claim that the policy is too late leaves out the reason.
   fingerprint:
     task_shape: document
     concept: exposed-account-reset-policy

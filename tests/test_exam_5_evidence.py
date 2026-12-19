@@ -1,7 +1,7 @@
 """Replay the five stockroom decisions against the printed records without executing commands."""
 
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from ipaddress import ip_address, ip_network
 from pathlib import Path
 
@@ -80,6 +80,37 @@ def timestamps(lines, date):
     return times
 
 
+def reset_policy(facts, part):
+    timeline = facts[5]
+    assert "opened the following morning" in timeline
+    assert "between November 30 and December 9" in facts[1] and "December 11" in facts[1]
+    suspension = re.search(r"On December (\d+), staff suspended access", timeline)
+    change = re.search(
+        r"last password change for each account in the stolen file was on November (\d+)", timeline
+    )
+    limit = re.search(r"maximum password age of (\d+) days", timeline)
+    assert suspension and suspension[1] == "9" and change and limit, "missing policy inputs"
+    months = re.findall(r"\b(?:November|December|January|February)\b", timeline)
+    assert months == ["December", "November"], "unexpected date in policy evidence"
+    # S3 gives no year. The interval from November through mid-February spans no leap day.
+    changed = date(2000, 11, int(change[1]))
+    reopening = date(changed.year, 12, int(suspension[1])) + timedelta(days=1)
+    days = int(limit[1])
+    expiry = changed + timedelta(days=days)
+    assert expiry > reopening, "age limit reached by reopening"
+
+    notice = blocks_text(part["model_response"])
+    age = (reopening - changed).days
+    assert f"November {changed.day} change" in notice, "stale last change"
+    assert f"December {reopening.day} reopening" in notice
+    assert f" {age} days" in notice and f" {days}-day limit" in notice, "stale model age"
+    short, scheduled = map(inline_text, part["earn_examples"])
+    assert age < 30 and "Less than a month" in short and f" {days} days" in short
+    assert f" {days} days from November {changed.day} " in scheduled
+    assert expiry.year == reopening.year + 1 and expiry.month == 2
+    assert "expiration in February" in scheduled and "February" in part["notes"], "stale expiry"
+
+
 def events(rows, parts):
     policy = rows["S1"]
     assert "two capital letters, one hyphen and exactly five digits" in policy[1][1]
@@ -139,12 +170,7 @@ def events(rows, parts):
     found = numbers[re.search(r"matches for (\w+) accounts", facts[4])[1]]
     rest = numbers[re.search(r"other (\w+) entries had no match", facts[4])[1]]
     assert taken == found + rest == 8 and found == 5
-    assert "December 11" in facts[1] and "opened the following morning" in facts[5]
-    suspended, expiry = map(int, re.findall(r"December (\d+)", facts[5]))
-    reopening = suspended + 1
-    assert suspended == 9 and reopening < expiry
-    notice = blocks_text(parts["Bii"]["model_response"])
-    assert f"December {reopening}" in notice and f"December {expiry}" in notice
+    reset_policy(facts, parts["Bii"])
     assert {1, 4, 5} <= cited(parts["Bi"], "S3")
     assert {1, 2, 5, 6} <= cited(parts["Bii"], "S3")
     assert {7, 8} == cited(parts["Biii"], "S3")
@@ -284,11 +310,44 @@ def test_rejects_expanded_network_access():
         firewall(rows, parts)
 
 
-def test_rejects_expiration_before_reopening():
+@pytest.mark.parametrize("days", [24, 25], ids=["day-before", "on-reopening"])
+def test_rejects_expiration_by_reopening(days):
     rows, parts = structure(load_yaml(RECORD))
     incident = rows["S3"][5]
-    incident[1] = incident[1].replace("December 31", "December 9")
-    with pytest.raises(AssertionError):
+    incident[1] = incident[1].replace("90 days", f"{days} days")
+    with pytest.raises(AssertionError, match="age limit reached by reopening"):
+        events(rows, parts)
+
+
+@pytest.mark.parametrize("days", [26, 91], ids=["day-after", "changed-policy"])
+def test_rejects_stale_policy_in_model(days):
+    rows, parts = structure(load_yaml(RECORD))
+    incident = rows["S3"][5]
+    incident[1] = incident[1].replace("90 days", f"{days} days")
+    with pytest.raises(AssertionError, match="stale model age"):
+        events(rows, parts)
+
+
+def test_rejects_stale_last_change_date():
+    rows, parts = structure(load_yaml(RECORD))
+    incident = rows["S3"][5]
+    incident[1] = incident[1].replace("November 15", "November 16")
+    with pytest.raises(AssertionError, match="stale last change"):
+        events(rows, parts)
+
+
+def test_rejects_printed_expiration():
+    rows, parts = structure(load_yaml(RECORD))
+    rows["S3"][5][1] += " The passwords expire on February 13."
+    with pytest.raises(AssertionError, match="unexpected date in policy evidence"):
+        events(rows, parts)
+
+
+def test_rejects_stale_expiration_example():
+    rows, parts = structure(load_yaml(RECORD))
+    examples = parts["Bii"]["earn_examples"]
+    examples[1] = examples[1].replace("February", "January")
+    with pytest.raises(AssertionError, match="stale expiry"):
         events(rows, parts)
 
 
