@@ -20,13 +20,13 @@ stimulus:
       text: 'Oct 4 01:00:03 parcel-mon updater[880]: maintainer released patch UP-27 for a flaw in the
         label-scan service'
     - n: 2
-      text: 'Oct 4 01:05:11 parcel-mon updater[880]: client=part-scan patch=UP-27 result=installed'
+      text: 'Oct 4 01:05:11 parcel-mon updater[880]: client=mint-scan patch=UP-27 result=installed'
     - n: 3
-      text: 'Oct 4 01:05:49 parcel-mon updater[880]: client=bin-tablet patch=UP-27 result=installed'
+      text: 'Oct 4 01:05:49 parcel-mon updater[880]: client=mint-pad patch=UP-27 result=installed'
     - n: 4
-      text: 'Oct 4 01:06:20 parcel-mon updater[880]: client=lace-kiosk patch=UP-27 result=failed reason=disk-full'
+      text: 'Oct 4 01:06:20 parcel-mon updater[880]: client=mint-kiosk patch=UP-27 result=failed reason=disk-full'
     - n: 5
-      text: 'Oct 4 01:06:58 parcel-mon updater[880]: client=slate-ws patch=UP-27 result=not-needed reason=label-scan-not-installed'
+      text: 'Oct 4 01:06:58 parcel-mon updater[880]: client=mint-ws patch=UP-27 result=not-needed reason=label-scan-not-installed'
     - n: 6
       text: 'Oct 4 01:07:30 parcel-mon updater[880]: run complete installed=2 failed=1 not-needed=1'
 stem:
@@ -38,40 +38,35 @@ options:
     text: The four clients are now protected from the flaw.
   B:
   - type: paragraph
-    text: part-scan, bin-tablet and lace-kiosk are protected; slate-ws is exposed.
+    text: mint-scan, mint-pad and mint-kiosk are protected; mint-ws is exposed.
   C:
   - type: paragraph
-    text: part-scan and bin-tablet are protected; lace-kiosk and slate-ws are exposed.
+    text: mint-scan and mint-pad are protected; mint-kiosk and mint-ws are exposed.
   D:
   - type: paragraph
-    text: part-scan and bin-tablet are protected; lace-kiosk is still exposed.
+    text: mint-scan and mint-pad are protected; mint-kiosk is still exposed.
 key: D
 option_order: free
 judgment: true
 runner_up:
   option: C
-  why: C correctly keeps lace-kiosk exposed, but row 5 shows the label-scan service is not installed on
-    slate-ws, so the flaw is absent there.
+  why: C correctly keeps mint-kiosk exposed, but row 5 shows the label-scan service is not installed on
+    mint-ws, so the flaw is absent there.
 option_evidence:
-  A: Row 4 shows the patch failed on lace-kiosk, so not every client gained the fix.
-  B: lace-kiosk's install failed (row 4), and slate-ws lacks the flawed service (row 5).
-  C: Row 5 shows slate-ws does not have the label-scan service, so it has no exposure to this flaw.
-  D: Rows 2-3 show the fix installed on part-scan and bin-tablet. Row 4 shows it failed on lace-kiosk,
-    with no recorded exemption like the one for slate-ws in row 5. Treat the kiosk as exposed.
+  A: Row 4 shows the patch failed on mint-kiosk, so not every client gained the fix.
+  B: Row 4 records a failed installation on mint-kiosk. Row 5 shows mint-ws lacks the flawed service.
+  C: Row 5 shows mint-ws does not have the label-scan service, so it has no exposure to this flaw.
+  D: Rows 2-3 show the fix installed on mint-scan and mint-pad. Row 4 shows it failed on mint-kiosk,
+    with no recorded exemption like the one for mint-ws in row 5. Treat the kiosk as exposed.
 misconception_tags:
 - run-completion-means-coverage
 - not-needed-means-exposed
 - attempted-means-patched
 explanation:
 - type: paragraph
-  text: A patch fixes a known flaw only where it is installed. Rows 2 and 3 show UP-27 installed on part-scan
-    and bin-tablet, so they are no longer exposed. Row 4 shows the install failed on lace-kiosk. Unlike
-    slate-ws in row 5, lace-kiosk has no recorded exemption. The safest assessment from this run
-    is that the kiosk remains exposed. Row 5 shows the label-scan service is not
-    installed on slate-ws, so the flaw does not apply to it. D is best supported.
-- type: paragraph
-  text: A treats the completed run as full coverage. B counts lace-kiosk as protected even though its
-    install failed. C counts slate-ws as exposed even though it lacks the flawed service.
+  text: The update installed on mint-scan and mint-pad. A full disk prevented installation
+    on mint-kiosk, so staff should treat it as exposed until they confirm otherwise.
+    The patch was unnecessary on mint-ws because that workstation lacks the affected service.
 difficulty: medium
 est_seconds: 75
 calibration_anchor: none
@@ -90,6 +85,5 @@ verification:
 bank: exam
 review_note: 'Demand: judgment. EK basis 4.3.C.1 (a fix is distributed as an update). Assesses what the
   update run actually changed (2.C). Host is not the FRQ device. Revised under #267 (#44): the rationale
-  no longer claims that lace-kiosk is running the service. The kiosk update failed and no exemption was
-  recorded. Treat the kiosk as exposed pending confirmation. Stem,
-  options and key are unchanged.'
+  no longer claims that mint-kiosk is running the service. The kiosk update failed and no exemption was
+  recorded. Treat the kiosk as exposed pending confirmation.'

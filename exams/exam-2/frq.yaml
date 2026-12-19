@@ -17,6 +17,7 @@ sources:
       map, an address range beside an area's name is the network that serves
       all of that area's equipment.
   - type: code
+    variant: map
     text: |2-
                          Public road
       +-------------------------------+------------------------------+

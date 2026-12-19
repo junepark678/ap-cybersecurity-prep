@@ -30,16 +30,16 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Morning attempts to reach the north dial are likely to succeed. Turning it up could kill hatchlings."
+      text: "Visitors can easily reach the north dial in the morning and overheat the incubators."
   B:
     - type: paragraph
-      text: "Afternoon attempts to reach the north dial are likely to succeed. Turning it up could kill hatchlings."
+      text: "With both doors open for afternoon deliveries, visitors can easily damage the incubators from either room."
   C:
     - type: paragraph
-      text: "Afternoon attempts to reach the south dial are likely to succeed. Turning it up could kill hatchlings."
+      text: "The open south door makes it easy for afternoon visitors to raise the heat to a lethal level."
   D:
     - type: paragraph
-      text: "Morning attempts to reach the south dial are likely to succeed. Turning it up could kill hatchlings."
+      text: "Morning visitors can easily reach the south dial and raise the heat to a lethal level."
 key: D
 option_order: free
 judgment: true

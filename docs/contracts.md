@@ -57,7 +57,7 @@ One vocabulary for stems, stimuli, FRQ sources and prompts, options, explanation
 |---|---|---|
 | `paragraph` | `text` | A paragraph of inline text. |
 | `list` | `style` (`ordered` or `unordered`), `items` | A list; each entry is inline text. |
-| `code` | `text`, optional `variant` (`code` or `terminal`, default `code`), optional `lang` | A preformatted block. The text is shown literally, even when it looks like markup. `terminal` marks a command-line session. |
+| `code` | `text`, optional `variant` (`code`, `terminal` or `map`, default `code`), optional `lang` | A preformatted block. The text is shown literally, even when it looks like markup. `terminal` marks a command-line session. `map` labels a text map whose spacing carries meaning. |
 | `log` | `rows` (each `n`, `text`), optional `caption` | A log with stable row numbers. `n` increases within the block and is unique across the stimulus or source that holds it. |
 | `table` | `columns` (header row), `rows`, optional `caption`, optional `row_numbers`, optional `first_row` | A table with a header row. Every row has as many cells as `columns`. With `row_numbers: true` the rows are numbered `first_row`, `first_row + 1`, ... (default start 1), and those numbers are citable. `first_row` needs `row_numbers`. |
 | `figure` | `src`, `alt`, optional `caption` | A reference to an SVG we draw, `figures/<name>.svg`, relative to the exam directory. `alt` is the non-empty alternative text. The file must exist. |

@@ -19,23 +19,23 @@ stimulus:
         - ["court-pad", "Public scores", "Use the wall display"]
         - ["score-ws", "Live scoring", "Play must stop"]
         - ["kit-scan", "Public equipment list", "Use printed copies"]
-        - ["prop-bay", "Private injury reports", "Use paper forms"]
+        - ["club-ws", "Private injury reports", "Use paper forms"]
 stem:
   - type: paragraph
     text: >-
-      Firline Sports can add anomaly analysis to signature matching on two devices. With equal
-      cost and exposure, which pair is the best priority for protecting sensitive information
-      and keeping games in progress?
+      Firline Sports can add anomaly analysis to signature matching on only two devices.
+      All four have the same exposure and upgrade cost. Which pair should get priority
+      for hybrid detection?
 options:
   A:
     - type: paragraph
       text: "Upgrade court-pad and score-ws together."
   B:
     - type: paragraph
-      text: "Upgrade score-ws and prop-bay together."
+      text: "Upgrade score-ws and club-ws together."
   C:
     - type: paragraph
-      text: "Upgrade kit-scan and prop-bay together."
+      text: "Upgrade kit-scan and club-ws together."
   D:
     - type: paragraph
       text: "Upgrade court-pad and kit-scan together."
@@ -49,7 +49,7 @@ runner_up:
     outage on score-ws would stop play.
 option_evidence:
   A: "The public display on court-pad has a backup and holds no private reports."
-  B: "The scoring workstation is essential to play and prop-bay stores private information."
+  B: "The scoring workstation is essential to play and club-ws stores private information."
   C: "The public equipment list has a printed substitute, while live scoring lacks coverage."
   D: "Both devices handle public material with substitutes available."
 misconception_tags:
@@ -59,8 +59,9 @@ misconception_tags:
 explanation:
   - type: paragraph
     text: >-
-      Live scoring is essential because play stops without score-ws. The private injury reports
-      on prop-bay warrant closer monitoring even though paper forms could cover an outage. The
+      Hybrid detection uses extra resources, so devices vital to operations or holding sensitive
+      information take priority. Play stops without score-ws. The private injury reports
+      on club-ws warrant closer monitoring even though paper forms could cover an outage. The
       public scores on court-pad and the equipment list on kit-scan both have substitutes.
       Including either would leave one of the two higher priorities out.
 difficulty: medium

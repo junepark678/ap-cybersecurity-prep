@@ -23,29 +23,24 @@ stem:
       later, and no data is lost. Repairing the main server would take the rest of the shift.
   - type: paragraph
     text: >-
-      Which assessment of the likelihood of success and the resulting disruption is best
-      supported?
+      Which forecast of attack success and disruption to orders is best supported?
 options:
   A:
     - type: paragraph
       text: >-
-        The smaller group is likelier to succeed given its experience, and orders would stop
-        for the rest of the shift.
+        Past success favors the smaller group. Orders would stop until the main server is repaired.
   B:
     - type: paragraph
       text: >-
-        The smaller group is likelier to succeed given its experience, and orders would stop
-        for five minutes.
+        The smaller group is likelier to succeed given its experience. Orders would stop for five minutes.
   C:
     - type: paragraph
       text: >-
-        The larger group is likelier to succeed given its headcount, and orders would stop for
-        five minutes.
+        The larger group is likelier to succeed given its size. Orders would stop for five minutes.
   D:
     - type: paragraph
       text: >-
-        The larger group is likelier to succeed given its headcount, and orders would stop for
-        the rest of the shift.
+        Equal motivation gives the groups the same chance of success. Orders would stop for the shift.
 key: B
 option_order: free
 judgment: true
@@ -58,24 +53,21 @@ option_evidence:
   A: "The smaller group has the matching experience, but the backup restores orders after five minutes."
   B: "The smaller group has handled flaws this complex, and the backup limits the stop to five minutes."
   C: "The larger group gets no extra attempts, and its experience is limited to simpler flaws."
-  D: "Headcount adds no attempts, and the shift-long repair does not keep orders stopped."
+  D: "Equal motivation leaves a difference in skill, and the backup restores orders before repairs end."
 misconception_tags:
   - headcount-as-capability
   - repair-time-as-downtime
+  - equal-motivation-as-equal-capability
 explanation:
   - type: paragraph
     text: >-
-      Likelihood depends on whether the probable attackers can handle the exploit. Both groups
-      face the same complex flaw with equal motivation and one attempt each, so the deciding
-      difference is skill. The smaller group has already exploited similar flaws, which makes
-      its success more likely. More members give the larger group no additional attempts and
-      little evidence that it can handle the harder task.
+      Equal motivation gives neither group an edge. Each gets one attempt, so a larger team
+      gets no extra chances. The smaller group has already handled flaws this complex, making
+      it more likely to succeed.
   - type: paragraph
     text: >-
-      The disruption is measured by how long orders stop, not by how long the repair takes.
-      The backup server resumes orders after five minutes and no data is lost, so a successful
-      attack causes a brief interruption even though the main server stays down for the rest
-      of the shift.
+      The backup server resumes orders after five minutes with no data loss. Repairs to
+      the main server take the rest of the shift, but orders can continue during that work.
 difficulty: medium
 est_seconds: 80
 calibration_anchor: none

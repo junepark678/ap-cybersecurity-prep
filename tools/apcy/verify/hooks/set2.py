@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import time
@@ -70,7 +71,8 @@ class _History:
     blocked: int
     failures: dict[tuple[str, int], int]
     sessions: dict[str, tuple[str, int]]
-    actions: dict[str, str]
+    requests: dict[str, tuple[bool, int]]
+    actions: dict[str, tuple[str, int]]
     restricted: dict[str, bool]
 
 
@@ -146,7 +148,7 @@ def _history(item: ParsedItem) -> _History:
             session = request[1]
             if session not in sessions or session in requests:
                 raise ValueError(f"row {row.number}: unknown session or repeated request")
-            requests[session] = request[2] == "granted"
+            requests[session] = (request[2] == "granted", stamp)
         elif action := re.fullmatch(_ACTION, event):
             session, operation, access = action.groups()
             if session not in requests or session in actions:
@@ -154,9 +156,9 @@ def _history(item: ParsedItem) -> _History:
             needs_admin = access == "administrator required"
             if restricted.setdefault(operation, needs_admin) != needs_admin:
                 raise ValueError(f"row {row.number}: contradictory access requirements")
-            if needs_admin and not requests[session]:
+            if needs_admin and not requests[session][0]:
                 raise ValueError(f"row {row.number}: restricted action without a grant")
-            actions[session] = operation
+            actions[session] = (operation, stamp)
         else:
             raise ValueError(f"row {row.number}: unknown policy, sign-in or action {event!r}")
     if blocked is None or blocked < 2 or not older_allowed:
@@ -164,7 +166,16 @@ def _history(item: ParsedItem) -> _History:
     if not failures or not actions or requests.keys() != actions.keys():
         raise ValueError("print failed attempts and a completed operation for each request")
     return _History(
-        opening, closing, duration, int(intro[4]), blocked, failures, sessions, actions, restricted
+        opening,
+        closing,
+        duration,
+        int(intro[4]),
+        blocked,
+        failures,
+        sessions,
+        requests,
+        actions,
+        restricted,
     )
 
 
@@ -253,14 +264,60 @@ def unusual_sign_in(item: ParsedItem) -> list[bool]:
     return _select(_choices(item, event), unusual, "unusual successful sign-in")
 
 
+def _monitoring_methods(item: ParsedItem, history: _History, elevated: list[str]) -> list[bool]:
+    _stem(
+        item,
+        r"Which statement explains how a log monitor can identify the account that used newly "
+        r"granted administrator rights in these records\?",
+    )
+    if len(elevated) != 1:
+        raise ValueError("expected exactly one grant followed by privileged use")
+    if set(history.restricted) != {"change access policy", "view schedule"}:
+        raise ValueError("print both the policy change and the schedule view")
+    (session,) = elevated
+    owner, _ = history.sessions[session]
+    _, grant = history.requests[session]
+    operation, used = history.actions[session]
+
+    # Count both kinds of access record, including denials and public operations.
+    counts = Counter(
+        history.sessions[s][0] for records in (history.requests, history.actions) for s in records
+    )
+    if len(counts) < 2:
+        raise ValueError("compare access totals for at least two accounts")
+    next_action = min(t for _, t in history.actions.values() if t > grant)
+    _, latest = max((t, s) for s, (_, t) in history.sessions.items() if t < grant)
+    methods = {
+        "Counting access entries shows the account that used the grant had more entries than "
+        "any other account.": counts[owner] > max(n for user, n in counts.items() if user != owner),
+        "Grouping records by session ties a sign-in to a grant and a policy change that "
+        "required it.": operation == "change access policy",
+        "Checking the first operation logged after a grant reveals a schedule view that needed "
+        "those rights.": operation == "view schedule" and next_action == used,
+        "Comparing sign-in times shows that the last session opened before the grant performed "
+        "the restricted operation.": latest == session,
+    }
+
+    def method(text: str) -> str:
+        if text not in methods:
+            raise ValueError("expected a monitoring method and its explanation")
+        return text
+
+    return [methods[choice] for choice in _choices(item, method)]
+
+
 @hook("logs.elevated-session")
 def elevated_session(item: ParsedItem) -> list[bool]:
+    history = _history(item)
+    # Each restricted action requires an earlier grant in that session and a unique sign-in.
+    elevated = [session for session, (op, _) in history.actions.items() if history.restricted[op]]
+    if item.stem_text.startswith("Which statement"):
+        return _monitoring_methods(item, history, elevated)
     _stem(
         item,
         r"Which account trail shows that someone obtained and then used elevated privileges "
         r"in the same signed-in session\?",
     )
-    history = _history(item)
     users = {history.sessions[session][0] for session in history.actions}
     operations = {
         "changed the policy": "change access policy",
@@ -279,13 +336,8 @@ def elevated_session(item: ParsedItem) -> list[bool]:
             raise ValueError("unknown account or operation in the access records")
         return ref[1], operation
 
-    # The history parser requires an earlier grant in that session for each restricted operation.
-    elevated = [
-        (history.sessions[session][0], operation)
-        for session, operation in history.actions.items()
-        if history.restricted[operation]
-    ]
-    return _select(_choices(item, trail), elevated, "grant followed by privileged use")
+    trails = [(history.sessions[s][0], history.actions[s][0]) for s in elevated]
+    return _select(_choices(item, trail), trails, "grant followed by privileged use")
 
 
 @dataclass(frozen=True)

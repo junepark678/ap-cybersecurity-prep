@@ -14,42 +14,43 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Before leaving a workstation at Russetwheel Repair, employees put printed estimates
-      bearing customers’ addresses in a locked drawer. Which workstation policy does this
-      practice illustrate, and which exposure does it reduce?
+      Russetwheel Repair keeps paper and electronic copies of estimates that show customers’
+      home addresses. Which incident illustrates the risk that a clean desk policy at the
+      service counter directly reduces?
 options:
   A:
     - type: paragraph
-      text: "Clean desk — passersby reading private details on unattended paperwork"
+      text: "A customer glances at a printout left by the keyboard while the clerk is away."
   B:
     - type: paragraph
-      text: "Clean desk — someone using an unattended computer that is still signed in"
+      text: "A customer opens a misaddressed envelope containing someone else’s estimate."
   C:
     - type: paragraph
-      text: "Device locking — passersby reading private details on unattended paperwork"
+      text: "A customer reads a saved estimate on a computer left unlocked during a break."
   D:
     - type: paragraph
-      text: "Device locking — someone using an unattended computer that is still signed in"
+      text: "A customer standing beside the clerk reads an estimate on the monitor."
 key: A
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Putting the printed estimates away keeps customer addresses out of view of anyone passing the unattended desk, which is the aim of a clean desk policy."
-  B: "Clean desk is the right policy, but the drawer holds paper. Storing papers does nothing to stop use of a signed-in computer."
-  C: "The papers are what the practice protects, but locking a drawer of paper is not device locking, which applies to computers left unattended."
-  D: "Device locking does stop use of an unattended computer, but this practice stores paper estimates and locks no device."
+  A: "Putting the estimate away before leaving keeps the sheet out of a customer’s reach and view."
+  B: "The estimate reaches the wrong recipient because of the address on the envelope."
+  C: "An unattended session lets the customer open a saved estimate. Locking the device addresses that risk."
+  D: "The customer sees a display in use. Screen privacy measures limit that view."
 misconception_tags:
-  - drawer-lock-as-device-lock
-  - paper-control-for-device-exposure
+  - clean-desk-as-mailing-check
+  - clean-desk-as-device-locking
+  - clean-desk-as-screen-privacy
 explanation:
   - type: paragraph
     text: >-
-      A clean desk policy keeps sensitive papers out of sight when employees step away. Here the
-      locked drawer stops anyone passing the unattended workstation from reading the customers’
-      printed addresses (A). The drawer is locked, but no device is, so this is not device
-      locking. Device locking stops someone from using a computer left signed in, an exposure
-      that putting papers away does not reduce.
+      A clean desk policy calls for putting sensitive papers away before stepping out.
+      Storing the estimate in a drawer keeps someone at the counter from reading the
+      address on it. A mailing error calls for checking the recipient. Locking the
+      computer protects an unattended session, and a privacy filter limits what a
+      customer can see from the side of the screen.
 difficulty: easy
 est_seconds: 45
 calibration_anchor: none
@@ -63,4 +64,7 @@ scenario: repair-estimate-storage
 artifacts: []
 verification: {kind: none, hook: none}
 bank: exam
-review_note: "Recognition with the pilot Q27 standard for 2.A (#263): the options cross the policy (clean desk or device locking) with the exposure it reduces (papers read by passersby or use of a signed-in computer) in a full two-by-two, so naming the policy alone earns no credit."
+review_note: >-
+  Recognition with the pilot Q27 standard for 2.A (#263). Identify the exposure reduced by
+  clearing papers away. Two incidents involve paper and two involve a computer, so identifying
+  the medium alone cannot select the incident.

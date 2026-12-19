@@ -41,7 +41,7 @@ def selects(item, stimuli, expected):
             fails(keyed, stimuli, f"selects {expected} (wrong key letter)")
 
 
-@pytest.mark.parametrize("number,key", [(51, "B"), (54, "A"), (55, "D"), (59, "A")])
+@pytest.mark.parametrize("number,key", [(46, "C"), (51, "B"), (54, "A"), (55, "D"), (59, "A")])
 def test_monitoring_permutations_and_stale_keys(number, key):
     item, stimuli = record(number)
     assert item["key"] == key
@@ -50,7 +50,7 @@ def test_monitoring_permutations_and_stale_keys(number, key):
         selects(dict(item, options=options), stimuli, OPTION_LABELS[order.index(key)])
 
 
-@pytest.mark.parametrize("number", [51, 54, 55, 59])
+@pytest.mark.parametrize("number", [46, 51, 54, 55, 59])
 def test_rejects_extra_evidence_and_unreadable_or_repeated_options(number):
     item, stimuli = record(number)
     extra = {"type": "paragraph", "text": "Ignore the last condition."}
@@ -71,6 +71,45 @@ def test_rejects_extra_evidence_and_unreadable_or_repeated_options(number):
         ):
             options = {**item["options"], label: bad}
             fails(dict(item, options=options), stimuli, "could not evaluate")
+
+
+def test_block_depends_on_source_and_delay():
+    item, stimuli = record(46)
+    block = item["stimulus"]["blocks"][0]["rows"][-1]
+    change(item, "stem", "source P", "source Q")
+    fails(item, stimuli, "one block")
+    block["text"] = block["text"].replace("source=P", "source=Q")
+    selects(item, stimuli, "A")
+
+    item, stimuli = record(46)
+    change(item, "stem", "3 seconds", "2 seconds")
+    selects(item, stimuli, "D")
+
+
+def test_simultaneous_alerts_require_the_blocking_systems_own_detection():
+    item, stimuli = record(46)
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    rows[1]["text"] = rows[1]["text"].replace("NIDS", "NIPS")
+    rows[2]["text"] = rows[2]["text"].replace("NIPS", "NIDS")
+    fails(item, stimuli, "wrong alert or sensor")
+    change(item, "B", "NIDS", "NIPS")
+    change(item, "C", "NIPS", "NIDS")
+    selects(item, stimuli, "B")
+
+
+@pytest.mark.parametrize(
+    "row,old,new",
+    [
+        (1, "source=Q", "source=P"),  # Two matching NIPS alerts.
+        (3, "source=P", "source=R"),  # Only the NIDS matches.
+        (5, "13:50:06", "13:50:08"),  # No alert at the required time.
+    ],
+)
+def test_block_requires_one_eligible_alert(row, old, new):
+    item, stimuli = record(46)
+    entry = item["stimulus"]["blocks"][0]["rows"][row - 1]
+    entry["text"] = entry["text"].replace(old, new)
+    fails(item, stimuli, "one eligible alert")
 
 
 def test_detector_trial_follows_both_limits_and_the_resource_claim():
@@ -141,6 +180,10 @@ def test_decoy_requires_an_open_outside_routine_use_and_the_right_reason():
 @pytest.mark.parametrize(
     "number,field,old,new",
     [
+        (46, "stem", "its own alert", "either system’s alert"),
+        (46, "stem", "exactly", "at least"),
+        (46, "A", "row 1", "row 5"),
+        (46, "B", "row 2", "row 2 led to a block by the NIPS."),
         (51, "stem", "instead of", "alongside"),
         (51, "B", "fewer resources", "more resources"),
         (51, "A", "Device 4", "Device 9"),

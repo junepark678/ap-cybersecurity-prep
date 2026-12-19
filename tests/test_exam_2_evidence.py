@@ -88,6 +88,7 @@ def fields(pattern, text):
 def check_sensors(record, inventory, prompts, models):
     # S2 uses zone numbers. Only S1 places those zones in physical blocks.
     zones = {}
+    assert block(record, "S1", "code")["variant"] == "map"
     site_map = block(record, "S1", "code")["text"]
     for zone, prefix, end, area in re.findall(
         r"Zone (\d+) covers (\w+)-01 to \2-(\d+) in the (\w+) block", inventory[1][2]

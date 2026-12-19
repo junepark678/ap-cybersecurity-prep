@@ -53,10 +53,6 @@ explanation:
   text: The computer draws 0.4 kW, so one UPS can keep it running while the dome generator starts.
     After 15 seconds the generator can supply both devices, ahead of the motor's 30-second deadline.
     Their combined 6.4 kW fits its 7 kW capacity. The pair costs $7,500 plus $900, or $8,400.
-- type: paragraph
-  text: Separate UPS units run out after half an hour and one cannot drive the 6 kW motor.
-    Adding a UPS to the site generator costs $9,400, over budget for the added benefit of
-    heating the lounge. The dome generator alone starts too late to save the observations.
 difficulty: medium
 est_seconds: 82
 calibration_anchor: none

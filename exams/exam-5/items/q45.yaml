@@ -16,42 +16,40 @@ stimulus:
   ref: exam-5-s04
 stem:
 - type: paragraph
-  text: Both members of shifttech request write access to counts.csv. The owner uses the
-    owner permissions even when listed in the group. Which approval cites the permissions
-    that authorize the write?
+  text: In the listing for counts.csv, the first character shows the file type. Which
+    permission classes do the remaining bits authorize to write to the file?
 options:
   A:
   - type: paragraph
-    text: Approve tnovik under the owner permissions.
+    text: The group class alone
   B:
   - type: paragraph
-    text: Approve ejin under the owner permissions.
+    text: The owner class alone
   C:
   - type: paragraph
-    text: Approve ejin under the group permissions.
+    text: The owner and group classes
   D:
   - type: paragraph
-    text: Approve tnovik under the group permissions.
+    text: The others class alone
 key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: The listing names ejin as the owner, so tnovik cannot use the owner permissions.
-  B: The first triplet grants write access to ejin as the owner despite the group restriction.
-  C: The group entry does not govern the owner and grants read access alone.
-  D: The middle triplet governs tnovik and lacks the write bit.
+  A: The group triplet is the middle r--, which lacks the write bit; rw- comes first.
+  B: The triplets run owner, group, others, so rw- grants write to the owner class alone.
+  C: The group triplet r-- grants read access, not write access.
+  D: The others triplet is the last ---, which grants nothing; rw- belongs to the owner.
 misconception_tags:
-- member-as-owner
-- group-overrides-owner
+- group-before-owner
 - group-read-as-write
+- reversed-triplet-order
 explanation:
 - type: paragraph
-  text: The listing names ejin as the owner. The first triplet, rw-, lets ejin change the
-    file even though ejin also belongs to shifttech. The group entry supplies no write
-    access. It gives tnovik read access through r--, and tnovik cannot use the owner's
-    permissions.
+  text: After the leading dash, -rw-r----- splits into rw-, r-- and ---, in owner, group
+    and others order. The owner class holds the one w, so it alone can write. The group
+    class gets read access from r--, and the others class gets nothing from ---.
 difficulty: medium
-est_seconds: 62
+est_seconds: 50
 calibration_anchor: none
 novelty: original
 fingerprint:

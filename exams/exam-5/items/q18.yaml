@@ -38,7 +38,7 @@ runner_up:
   why: The clerk spots the exposed number but lacks the programming experience to assess the
     proposed code change.
 option_evidence:
-  A: Removing the street addresses just one of the two prohibited details.
+  A: Hiding the street removes only one of the two prohibited details.
   B: A programmer comparing the proposed output with both restrictions would catch the exposed
     phone number.
   C: Location can be sensitive, but the rule specifically permits the town.

@@ -1,7 +1,7 @@
 # Exam 3 review checks
 
-The Astra reports for [round 1](astra-r1.md), [round 2](astra-r2.md) and [round 3](astra-r3.md)
-give the evidence and deductions.
+The Astra reports for [round 1](astra-r1.md), [round 2](astra-r2.md), [round 3](astra-r3.md) and [round 4](astra-r4.md)
+and [Opus round 1](opus-r1.md) give the evidence and deductions.
 The [ledger](ledger.yaml) records the status of each finding.
 
 | Finding | Location | Observation |
@@ -23,3 +23,9 @@ The [ledger](ledger.yaml) records the status of each finding.
 | astra-r1-15 | exam-3-q43 | The only choice mentioning the required hyphens is the key. |
 | astra-r1-16 | exam-3-q56 | The budget and required method together identify D without a two-year calculation. |
 | astra-r1-17 | frq | E(i) omits the row identifying the legacy service from its evidence list. |
+| opus-r1-01 | exam-3-q23, exam-3-q40 | Verdict labels interrupt the explanation style and appear inconsistently across options. |
+| opus-r1-02 | exam-3-q32 | The malware example reuses the studio’s file names. Other identifiers also recur in unrelated settings. |
+| astra-r4-01 | exam-3-q37 | The explanation assigns a role to a file without supporting evidence. |
+| astra-r4-02 | exam-3-q40 | The question gives the defining behavior of a network intrusion detection system. |
+| astra-r4-03 | exam-3-q47 | The prompt states both resource allocation priorities. |
+| astra-r4-04 | exam-3-q49 | The log gives the automatic execution mechanism the student should infer. |

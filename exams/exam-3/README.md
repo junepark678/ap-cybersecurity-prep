@@ -3,13 +3,14 @@
 Allow 80 minutes for Section I, a 10-minute break and 50 minutes for Section II.
 The unit counts, number and sizes of shared sets, stimulus mix and difficulty
 split are project assumptions under ruling R6. Timing estimates have not been
-validated in a student trial. See the [A4 page proof](page-proof.md).
-Council review remains separate.
+validated in a student trial. The [A4 assembly proof](page-proof.md) records
+the original build reproduced at `99ed1e2`. See the [council reports](../../reviews/exam-3/)
+for page checks on later revisions.
 
 ## Section I counts and record hashes
 
 Section I has 60 questions, including 16 questions in 5 shared sets.
-The reading load is 6,123 words. Estimated answering time is 4,016 seconds.
+The reading load is 6,119 words. Estimated answering time is 4,016 seconds.
 
 | Group | Count by value |
 | --- | --- |
@@ -23,7 +24,7 @@ The reading load is 6,123 words. Estimated answering time is 4,016 seconds.
 
 | Record | SHA-256 |
 | --- | --- |
-| Exam | `42170842a1880b2d2b096c465348382265189e436f2b1547ca2ee1e82c6990bf` |
+| Exam | `5e08811d81d299e05823542b2336ff5499527e5a9edc38c2e3af850ae5c0c5fd` |
 | Manifest | `9e2d04a35fd4afef8c36a3ffcca1802d85c269ad5e508c995f4f812507b8e3ed` |
 | FRQ | `58e39514a8a6c7afedaaa1296134c577770ca3351fc06f8db7c5bf84b57d3f61` |
 

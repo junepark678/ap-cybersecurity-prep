@@ -56,9 +56,6 @@ explanation:
     one shared key for both steps. The clinic therefore needs that same key, but it should not travel
     with the ciphertext. Keeping the encryption and delivering the key by a separate channel means someone
     who reads the email thread holds only ciphertext.
-- type: paragraph
-  text: A longer key (option B) does not help when the key is in the same email. A symmetric tool cannot
-    decrypt with a different key (option C), and dropping encryption (option D) exposes the records.
 difficulty: medium
 est_seconds: 75
 calibration_anchor: none

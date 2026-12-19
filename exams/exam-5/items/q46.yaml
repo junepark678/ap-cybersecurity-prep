@@ -15,50 +15,50 @@ stimulus:
     - type: log
       caption: "Bricklace Workshops · combined alert and response log"
       rows:
-        - {"n":1,"text":"Apr 16 13:50:01 parcel-mon NIPS: alert source=P"}
-        - {"n":2,"text":"Apr 16 13:50:03 parcel-mon NIDS: alert source=Q"}
-        - {"n":3,"text":"Apr 16 13:50:03 parcel-mon NIDS: alert source=P"}
-        - {"n":4,"text":"Apr 16 13:50:04 parcel-mon NIPS: alert source=P"}
-        - {"n":5,"text":"Apr 16 13:50:06 parcel-mon response: blocked source=P"}
+        - {"n":1,"text":"Apr 16 13:50:03 lace-sensor NIPS: alert source=Q"}
+        - {"n":2,"text":"Apr 16 13:50:03 lace-sensor NIDS: alert source=P"}
+        - {"n":3,"text":"Apr 16 13:50:03 lace-sensor NIPS: alert source=P"}
+        - {"n":4,"text":"Apr 16 13:50:04 lace-sensor NIPS: alert source=P"}
+        - {"n":5,"text":"Apr 16 13:50:06 lace-sensor response: blocked source=P"}
 stem:
   - type: paragraph
     text: >-
       A network intrusion detection system (NIDS) and a network intrusion prevention
-      system (NIPS) both alert staff. One of these systems blocked a source exactly
-      3 seconds after the alert that triggered the block. Which alert and response
-      explain why packets from source P stopped arriving?
+      system (NIPS) both alert staff. One system acted on its own alert about
+      source P by blocking that source exactly 3 seconds later. Which alert
+      prompted the block?
 options:
   A:
     - type: paragraph
-      text: "The NIDS alert in row 2 led to a block by the NIPS."
+      text: "The NIPS alert in row 1"
   B:
     - type: paragraph
-      text: "The NIPS alert in row 4 led to a block by the NIPS."
+      text: "The NIDS alert in row 2"
   C:
     - type: paragraph
-      text: "The NIDS alert in row 3 led to a block by the NIPS."
+      text: "The NIPS alert in row 3"
   D:
     - type: paragraph
-      text: "The NIDS alert in row 3 led to a block by the NIDS."
+      text: "The NIPS alert in row 4"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Row 2 has the right time but concerns Q."
-  B: "Row 4 concerns P but precedes the block by two seconds."
-  C: "Row 3 reports P at 13:50:03. The NIPS can block P at 13:50:06."
-  D: "Row 3 matches the time and source, but the NIDS reports threats without blocking traffic."
-misconception_tags: ["time-without-source","latest-alert","reporting-as-enforcement"]
+  A: "The NIPS flagged Q in row 1. The block applies to P."
+  B: "The NIDS reported P at the right time in row 2, but it cannot block traffic."
+  C: "The NIPS flagged P in row 3 and could block it three seconds later."
+  D: "The NIPS flagged P in row 4 just two seconds before the block."
+misconception_tags: ["time-without-source","reporting-as-enforcement","latest-alert"]
 explanation:
   - type: paragraph
     text: >-
-      Count back three seconds from the block at 13:50:06. The NIDS sent two alerts
-      at 13:50:03. Row 2 concerns Q and row 3 concerns P.
-      The NIPS alerts about P came too early or too late. The NIDS can notify
-      staff, while the NIPS can enforce the block that stopped the packets.
+      Count back three seconds from the block at 13:50:06. Rows 2 and 3 both
+      report P at 13:50:03. The NIDS in row 2 alerts staff but cannot block
+      traffic. The NIPS can block a source it flags, so its alert in row 3
+      fits. Row 1 concerns Q. Row 4 comes just two seconds before the block.
 difficulty: medium
-est_seconds: 68
+est_seconds: 60
 calibration_anchor: none
 novelty: original
 fingerprint:
