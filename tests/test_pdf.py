@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 from fractions import Fraction
+from itertools import chain
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,7 @@ from apcy.pdf.checks import check_fonts, check_info, check_log, check_text, chec
 from apcy.pdf.documents import composite, documents, page_breaks
 from apcy.pdf.report import Report
 from apcy.pdf.student import PrivateMaterial
+from apcy.yamlio import load_yaml
 from helpers import FIXTURES, copy_fixture, edit_yaml
 
 BOOKS = {
@@ -76,6 +78,18 @@ def test_literal_breaks_do_not_interpolate_record_text_into_latex():
             for node in nodes
             if node["t"] != "RawInline"
         )
+
+
+def test_exam_3_q03_public_text_and_private_evidence():
+    item = load_yaml(Path("exams/exam-3/items/q03.yaml"))
+    scoring = {"assessed_lo": [], "assessed_skills": [], "parts": []}
+    material = PrivateMaterial.from_records([item], scoring)
+    blocks = chain(item["stem"], *item["options"].values())
+    public = "\n".join(block["text"] for block in blocks)
+    material.check(public)
+    for evidence in item["option_evidence"].values():
+        with pytest.raises(ValueError, match="option evidence"):
+            material.check(public + "\n" + evidence.replace(" ", "\n", 1))
 
 
 def test_private_record_material():
