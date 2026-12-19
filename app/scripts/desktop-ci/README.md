@@ -30,8 +30,11 @@ The no-Python scanner reopens each package and checks the installed tree against
 the independent inventory. A final check binds the native and package filenames
 and hashes to the reports. Only a successful job uploads installers, notices,
 per-package inventories and reports, launch evidence and `SHA256SUMS`. On failure
-only the evidence folder can be uploaded. Files ending in `-unverified.json`
-are diagnostic inspections after a failed inventory. They cannot qualify a package.
+the evidence folder can include an inspection after a failed inventory.
+Windows can also upload `$RUNNER_TEMP/nsis-components-unverified.json` as
+`desktop-nsis-diagnostics-<sha>-<arch>`. This earlier component record comes
+from the silent install, before notice checks and launch. Neither diagnostic
+can qualify a package.
 
 The Ubuntu preparation job and App CI share [the render step](../../../.github/render-release.sh).
 When the release decisions require page evidence, the desktop job passes only
@@ -111,8 +114,12 @@ passed inventory and independent scanning. The AppImage remains blocked on
 its runtime, GTK hook and Ubuntu package reviews. Its packaged source index
 records the observed files and source descriptors for review.
 
+The [Windows inventory](windows-inventory.md) records a fresh NSIS install
+and launch at `fdb4270`. The current candidate still needs a fresh install,
+an upgrade trial and development smoke.
+
 Pending evidence includes the hosted Ubuntu PR and main runs, inventory approvals
-for the actual shipped components and macOS crate notices, successful Windows
-smoke and NSIS installation, macOS compilation, signed slices, window captures and
+for the actual shipped components and macOS crate notices,
+macOS compilation, signed slices, window captures and
 the blank control, and verified artifact listings with checksums on all three
 platforms. The manual platform checks remain with B0.8 and the release gate.

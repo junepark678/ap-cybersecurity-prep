@@ -922,4 +922,3 @@ add('traffic.final', 'no request reached the sentinel and no app socket left loo
     a.ok(listeners.length > 0, 'the driver listens on at least one port');
   }
 });
-

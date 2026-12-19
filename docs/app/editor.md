@@ -114,7 +114,7 @@ context menu inside the box is the webview's native editing menu and outside the
 | Chromium 160.0.8195.19 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | works with clipboard-read granted | not cancelled by the page | `e2e/editor.spec.ts` |
 | WebKit 27.2 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | refused, with notice | not cancelled by the page | `e2e/editor.spec.ts` |
 | WebKitGTK 2.50.6 (Tauri, Linux X11) | work once each | work once each | works for the editor's own copies, refused with notice for an independent GTK owner | native editing menu | Linux development runs below |
-| WebView2 (Tauri, Windows) | pending | pending | pending | pending | B0.7 desktop smoke |
+| WebView2 (Tauri, Windows) | pending | pending | pending | pending | Manual WebView2 editor checks required. The smoke harness does not exercise clipboard or context menus. |
 | WKWebView (Tauri, macOS) | pending, including Edit menu shortcuts and undo exactly once | pending | pending | pending | B0.8 checklist |
 
 Playwright's WebKit covers browser behaviour only (ADR 0002 section 7).
