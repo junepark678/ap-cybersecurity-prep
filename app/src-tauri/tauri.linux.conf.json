@@ -10,12 +10,20 @@
         "files": {
           "/usr/share/doc/practice-exam/copyright": "../scripts/native-inventory-linux/appimage-notices.txt",
           "/usr/share/doc/practice-exam/SOURCES.json": "../scripts/native-inventory-linux/appimage-review.json",
+          "/usr/share/doc/practice-exam/COMMON-LICENSES.txt": "../scripts/native-inventory-linux/appimage-common-licenses.txt",
+          "/usr/share/common-licenses/Apache-2.0": "/usr/share/common-licenses/Apache-2.0",
+          "/usr/share/common-licenses/Artistic": "/usr/share/common-licenses/Artistic",
+          "/usr/share/common-licenses/CC0-1.0": "/usr/share/common-licenses/CC0-1.0",
+          "/usr/share/common-licenses/GFDL-1.2": "/usr/share/common-licenses/GFDL-1.2",
+          "/usr/share/common-licenses/GFDL-1.3": "/usr/share/common-licenses/GFDL-1.3",
+          "/usr/share/common-licenses/GPL-1": "/usr/share/common-licenses/GPL-1",
           "/usr/share/common-licenses/GPL-2": "/usr/share/common-licenses/GPL-2",
           "/usr/share/common-licenses/GPL-3": "/usr/share/common-licenses/GPL-3",
           "/usr/share/common-licenses/LGPL-2": "/usr/share/common-licenses/LGPL-2",
           "/usr/share/common-licenses/LGPL-2.1": "/usr/share/common-licenses/LGPL-2.1",
           "/usr/share/common-licenses/LGPL-3": "/usr/share/common-licenses/LGPL-3",
-          "/usr/share/common-licenses/Apache-2.0": "/usr/share/common-licenses/Apache-2.0"
+          "/usr/share/common-licenses/MPL-1.1": "/usr/share/common-licenses/MPL-1.1",
+          "/usr/share/common-licenses/MPL-2.0": "/usr/share/common-licenses/MPL-2.0"
         }
       }
     }

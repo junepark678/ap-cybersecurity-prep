@@ -809,9 +809,12 @@ export async function main(argv) {
 
   const root = path.join(work, 'AppDir');
   cpSync(values.appdir, root, { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false });
-  // The packaged source manifest must be the reviewed one.
-  const shipped = path.join(root, MANIFEST);
-  assert.ok(lstatSync(shipped).isFile() && readFileSync(shipped).equals(reviewBytes), MANIFEST + ' must equal appimage-review.json');
+  // Both indexes are project files, separate from the Ubuntu package members.
+  const reader = readFileSync(new URL('../native-inventory-linux/appimage-common-licenses.txt', import.meta.url));
+  for (const [name, expected] of [[MANIFEST, reviewBytes], ['usr/share/doc/practice-exam/COMMON-LICENSES.txt', reader]]) {
+    const shipped = path.join(root, name);
+    assert.ok(lstatSync(shipped).isFile() && readFileSync(shipped).equals(expected), name + ' must match the checked-in index');
+  }
   const index = await loadIndexes({ codename: codename(), cache: values.indexes && path.resolve(values.indexes), work: path.join(work, 'index') });
   const host = dpkgHost({ work, debs: values.debs && path.resolve(values.debs), index });
   const { problems, report } = restoreTree(root, host, { omitTiff: !values['keep-tiff'] });

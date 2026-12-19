@@ -205,7 +205,10 @@ async function pendingAppImage(files, problems) {
     }
   }
   checkPins(review.commonLicences, files, problems);
-  checkPins({ 'usr/share/doc/practice-exam/SOURCES.json': sha256(bytes) }, files, problems);
+  checkPins({
+    'usr/share/doc/practice-exam/SOURCES.json': sha256(bytes),
+    'usr/share/doc/practice-exam/COMMON-LICENSES.txt': sha256(await readFile(new URL('appimage-common-licenses.txt', linuxDir))),
+  }, files, problems);
   return pending;
 }
 

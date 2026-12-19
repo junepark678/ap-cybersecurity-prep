@@ -14,6 +14,8 @@ const sources = await read('appimage-review.json');
 const review = JSON.parse(sources);
 const copyright = 'usr/share/doc/practice-exam/copyright';
 const index = 'usr/share/doc/practice-exam/SOURCES.json';
+const reader = 'usr/share/doc/practice-exam/COMMON-LICENSES.txt';
+const readerBytes = await read('appimage-common-licenses.txt');
 const plugin = 'usr/lib/Practice Exam/gstreamer-1.0/libgsttauriasset.so';
 
 // Snapshot the hashes walkTree would see without storing third-party binaries.
@@ -22,19 +24,20 @@ function trees(format) {
   for (const item of record.components.filter(item => item.formats.includes(format))) Object.assign(table, item.files);
   if (format === 'appimage') {
     for (const item of [...review.ubuntu, review.gtk]) Object.assign(table, item.files);
-    Object.assign(table, review.commonLicences, { [index]: sha256(sources) });
+    Object.assign(table, review.commonLicences, { [index]: sha256(sources), [reader]: sha256(readerBytes) });
   }
   const tree = () => new Map(Object.entries(table).map(([name, hash]) => [name, { hash }]));
   return { payload: tree(), installed: tree() };
 }
 
-test('the Linux overlay adds only the pinned notices, licence texts and source index', async () => {
+test('the Linux overlay adds only the pinned notices, licence texts and indexes', async () => {
   const config = JSON.parse(await read('../../src-tauri/tauri.linux.conf.json'));
   const from = '../scripts/native-inventory-linux/';
   assert.deepEqual(config, { bundle: { linux: {
     deb: { files: { ['/' + copyright]: from + 'gst-plugin-tauri.txt' } },
     appimage: { files: {
       ['/' + copyright]: from + 'appimage-notices.txt', ['/' + index]: from + 'appimage-review.json',
+      ['/' + reader]: from + 'appimage-common-licenses.txt',
       ...Object.fromEntries(Object.keys(review.commonLicences).map(name => ['/' + name, '/' + name])),
     } },
   } } });
@@ -48,6 +51,41 @@ test('the Linux overlay adds only the pinned notices, licence texts and source i
   const pluginNotice = (await read('gst-plugin-tauri.txt')).toString();
   assert.ok(pluginNotice.includes(record.components.find(item => item.name === 'gst-plugin-tauri').files[plugin]));
   assert.equal(pluginNotice.match(/^https:\/\/static\.crates\.io\/.+\.crate\nSHA-256 [0-9a-f]{64}$/gm)?.length, 32);
+});
+
+test('the reader lists the regular Jammy files separately from Jammy aliases and Pango spellings', () => {
+  const names = ['Apache-2.0', 'Artistic', 'CC0-1.0', 'GFDL-1.2', 'GFDL-1.3', 'GPL-1', 'GPL-2', 'GPL-3',
+    'LGPL-2', 'LGPL-2.1', 'LGPL-3', 'MPL-1.1', 'MPL-2.0'];
+  assert.deepEqual(Object.keys(review.commonLicences).sort(), names.map(name => 'usr/share/common-licenses/' + name));
+  const [regular, aliases] = readerBytes.toString().split('\nJammy aliases\n');
+  const [jammy, pango] = aliases.split('\nPango spellings\n');
+  const rows = section => section.split('\n').filter(line => line.includes('common-licenses/')).map(line => line.split(/ +/));
+  assert.deepEqual(rows(regular), names.map(name => [name, '../../common-licenses/' + name]));
+  assert.deepEqual(rows(jammy), [['GPL', '../../common-licenses/GPL-3'], ['LGPL', '../../common-licenses/LGPL-3']]);
+  assert.deepEqual(rows(pango), [['GPL-2.0', '../../common-licenses/GPL-2'], ['GPL-3.0', '../../common-licenses/GPL-3']]);
+});
+
+test('both AppImage trees reject altered reader mappings, missing texts and links replacing regular files', async () => {
+  const policy = await loadPolicy(defaultPolicy);
+  const files = trees('appimage');
+  const changed = readerBytes.toString().replace('GPL-2.0', 'GPL-3.0');
+  const missing = 'usr/share/common-licenses/GFDL-1.2';
+  const linked = 'usr/share/common-licenses/MPL-1.1';
+  const altered = 'usr/share/common-licenses/CC0-1.0';
+  for (const tree of Object.values(files)) {
+    tree.set(reader, { hash: sha256(changed) });
+    tree.delete(missing);
+    tree.set(linked, { link: true, hash: 'link:' + sha256('MPL-2.0') });
+    tree.set(altered, { hash: sha256('edited') });
+  }
+  const problems = [];
+  await loadLinuxPolicy(policy, 'appimage', files, problems);
+  for (const root of ['payload', 'installed']) {
+    for (const path of [reader, missing, linked, altered]) {
+      const prefix = root + '/' + path + ': expected SHA-256';
+      assert.ok(problems.some(message => message.startsWith(prefix)), prefix);
+    }
+  }
 });
 
 test('Jammy supplemental notices retain the original package members byte for byte', async () => {
@@ -126,7 +164,7 @@ test('exact Jammy evidence remains pending and cannot approve any library or the
   assert.equal(base.version, '12ubuntu4.7');
   assert.deepEqual(base.packages, ['base-files']);
   assert.deepEqual(base.files, review.commonLicences);
-  assert.equal(Object.keys(base.files).length, 6);
+  assert.ok(!pending.has(reader));
   assert.equal(review.launcher.dependencies.length, 6);
   for (const item of review.ubuntu) {
     assert.ok(item.packages.length && Object.keys(item.files).length);

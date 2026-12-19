@@ -245,7 +245,7 @@ export function checkDesktopConfig({ appDir, htmlFiles = ['index.html'], titleId
     errors.push(`${linuxFile}: missing Linux installer notices`);
   } else {
     const digest = createHash('sha256').update(readText(linuxPath).replaceAll('\r\n', '\n')).digest('hex');
-    if (digest !== 'c35ef78fe19d5d9d8e5076d6123e1eea0613d66d64c7398ec8990bb31aa71963') {
+    if (digest !== '2fb4a7028b4b0dc02a105a840cac5c7d592d480018875756d2123dd5ce755ca4') {
       errors.push(`${linuxFile}: unexpected change to reviewed notice mappings`);
     }
   }

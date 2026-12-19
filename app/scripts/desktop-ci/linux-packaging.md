@@ -52,9 +52,10 @@ node scripts/desktop-ci/linux-library-bytes.mjs \
    copies its reuse of one 4096-byte buffer, so skipped sections and the last
    chunk keep stale bytes. The runtime prefix with a zero `.digest_md5`
    must match the pin in `appimage-review.json` (944632 bytes,
-   `617aa773…`). Its signature sections must be empty. The packaged
-   `usr/share/doc/practice-exam/SOURCES.json` must be a regular file with the
-   same bytes as `appimage-review.json`.
+   `617aa773…`). Its signature sections must be empty. In
+   `usr/share/doc/practice-exam/`, both `SOURCES.json` and
+   `COMMON-LICENSES.txt` must be regular files matching the checked-in
+   `appimage-review.json` and `appimage-common-licenses.txt` respectively.
 2. **Checks links and caches before anything else.** The tree is walked
    without following links. Every link must be relative and resolve to a
    regular file inside the tree through real directories, within eight hops.
@@ -131,7 +132,7 @@ node scripts/desktop-ci/linux-library-bytes.mjs \
    at least one shipped file under that source. The separate build record
    `appimage-omitted.json` identifies removed files by their bundled hashes,
    package owners, archive paths and signed source descriptors.
-   The six common licence texts must match both their separate pins and
+   The 13 common licence texts must match both their separate pins and
    the `base-files` source row, including its owner and descriptor. On any
    disagreement the step writes `manifest-corrections.json` in `--work` and
    fails: the problems, and per source what the record would list if it

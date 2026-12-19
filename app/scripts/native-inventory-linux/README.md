@@ -11,8 +11,16 @@ project's MIT tier. No legal sign-off is recorded.
 The [Linux-only Tauri overlay](../../src-tauri/tauri.linux.conf.json) places the
 format's notice at `usr/share/doc/practice-exam/copyright`. This is additional
 to the web and Rust notices checked by desktop CI. The AppImage also gets
-`SOURCES.json` in the same directory and six common licence texts from the
-Ubuntu build host. Hosts missing those texts cannot produce this AppImage.
+`SOURCES.json` and [COMMON-LICENSES.txt](appimage-common-licenses.txt) in
+the same directory. Both indexes must match the checked-in bytes. The
+reader index gives paths from that directory to 13 regular files in
+`usr/share/common-licenses`. Hosts missing those texts cannot produce this
+AppImage.
+
+The index records Jammy's `GPL` and `LGPL` link targets separately from
+the `GPL-2.0` and `GPL-3.0` spellings in Pango's copyright file. It adds
+no symlinks and leaves absolute references in package notices unchanged.
+The mappings locate texts without selecting a version for any component.
 
 The [bundle inventory](../native-inventory-bundle.mjs) reads the Linux policy
 alongside the default policy only for deb and AppImage. A custom policy in a
@@ -58,7 +66,7 @@ The application lockfile was untouched.
 
 | Component | Observed evidence | Pending decision |
 | --- | --- | --- |
-| Ubuntu packages | The [packaging step](../desktop-ci/linux-packaging.md) restores 168 ELF files from authenticated archive members. The corrected index covers 345 shipped files from 126 binary packages and 94 Ubuntu sources. | Verify the applicable terms and source delivery for each retained component. |
+| Ubuntu packages | The [packaging step](../desktop-ci/linux-packaging.md) restores 168 ELF files from authenticated archive members. The index covers 352 shipped files from 126 binary packages and 94 Ubuntu sources. | Verify the applicable terms and source delivery for each retained component. |
 | Mixed licence packages | Examples include WebKitGTK, GTK, D-Bus and libatomic with the GCC Runtime Library Exception. | Identify the applicable terms for the shipped files. The summaries list candidate terms from the source packages. |
 | GTK hook, caches, schemas and typelibs | The hook comes from the embedded linuxdeploy GTK plugin. Caches are generated from the build host. | Confirm hook provenance and licences for the generated data and inputs. |
 | Type 2 runtime `fedfad5` | The [build script](https://github.com/AppImage/type2-runtime/blob/fedfad51acc2860b2916a1eef32ba4a500ff31ef/scripts/common/install-dependencies.sh) patches libfuse 3.15.0 and builds squashfuse 0.5.2. The runtime links statically. Both source archives matched the script's SHA-256 pins. | Review the patched LGPL-2.1 library, source delivery and relinking materials. Verify linked sources and notices for the [observed Alpine packages](#launcher-build-evidence), including omitted mimalloc. |
@@ -88,12 +96,13 @@ restored image at `c39375d` had 394 entries (362 regular files and 32 links)
 and 96 copyright files, including the application notice. Of the 345
 retained package files, 168 were restored and 177 were unchanged.
 
-That image's index listed 339 paths under 93 sources. It pinned the six
-common texts separately. The corrected index keeps those pins and also
-lists all six under their provider, `base-files` 12ubuntu4.7. Its package
-copyright is now in the supplemental notice. The corrected files change
-the next build's bytes. Rebuild and verify both trees before using new
-installer hashes.
+That image's index listed 339 paths under 93 sources and pinned six common
+texts separately. The index at `13523ad` also listed those six under
+`base-files` 12ubuntu4.7 and included the package copyright in the
+supplemental notice. The current index adds Artistic, CC0-1.0, GFDL-1.2,
+GFDL-1.3, GPL-1, MPL-1.1 and MPL-2.0 to both sets of pins. These seven
+files add 111,665 bytes before compression. Rebuild and verify both trees
+before using new installer hashes.
 
 ## Reproducing the evidence
 

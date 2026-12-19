@@ -189,8 +189,10 @@ test('Linux packaging requires reviewed notice paths and tolerates CRLF checkout
   const original = readFileSync(path, 'utf8');
   writeFileSync(path, original.replace(/\r?\n/g, '\r\n'));
   assert.deepEqual(checkDesktopConfig({ appDir: root }).errors, []);
-  writeFileSync(path, original.replace('gst-plugin-tauri.txt', 'different.txt'));
-  assert.equal(checkDesktopConfig({ appDir: root }).ok, false);
+  for (const source of ['gst-plugin-tauri.txt', 'appimage-common-licenses.txt', '/usr/share/common-licenses/GPL-1']) {
+    writeFileSync(path, original.replace(source, 'different.txt'));
+    assert.ok(checkDesktopConfig({ appDir: root }).errors.some(error => error.includes('notice mappings')), source);
+  }
   rmSync(path);
   assert.equal(checkDesktopConfig({ appDir: root }).ok, false);
 });

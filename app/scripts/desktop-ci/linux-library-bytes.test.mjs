@@ -512,7 +512,8 @@ test('restored package bytes that drop a dependency change the plan and fail', p
 
 test('an ELF among the application files or caches has no review and fails', posixOnly, async t => {
   for (const name of ['usr/lib/Practice Exam/gstreamer-1.0/libextra.so', 'usr/lib/Practice Exam/THIRD-PARTY-LICENSES.txt',
-    'usr/share/doc/practice-exam/SOURCES.json', 'apprun-hooks/linuxdeploy-plugin-gtk.sh', LOADER_CACHE]) {
+    'usr/share/doc/practice-exam/SOURCES.json', 'usr/share/doc/practice-exam/COMMON-LICENSES.txt',
+    'apprun-hooks/linuxdeploy-plugin-gtk.sh', LOADER_CACHE]) {
     await t.test(name, t => {
       const root = scratch(t);
       const host = goodTree(root);
