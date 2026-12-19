@@ -193,6 +193,8 @@ export function createResponseEditor(host: HTMLElement, options: ResponseEditorO
     handleKeyDown(view, event) {
       if (event.isComposing || event.keyCode === 229 || event.key === 'Dead' || event.getModifierState('AltGraph')) return false;
       const handled = shortcut(view, event);
+      // Tauri's window zoom listener ignores defaultPrevented. Keep handled script chords in the editor (UI-KEY-15).
+      if (handled && ['+', '=', '-', '_'].includes(event.key)) event.stopPropagation();
       if (event.code && (handled || nativeShortcut(view, event))) {
         view.dom.dispatchEvent(new CustomEvent(EDITOR_SHORTCUT_EVENT, { bubbles: true, detail: event.code }));
       }

@@ -299,6 +299,41 @@ describe('the editable box', () => {
     expect(Object.keys(SHORTCUTS)).toEqual(['bold', 'italic', 'underline', 'superscript', 'subscript', 'undo', 'redo', 'symbols', 'toolbar']);
   });
 
+  it.each([
+    ['+', 'Equal', 'superscript'], ['=', 'Equal', 'superscript'],
+    ['_', 'Minus', 'subscript'], ['-', 'Minus', 'subscript']
+  ] as const)('formats with Ctrl+Shift+%s without bubbling the keydown to host zoom (UI-KEY-15)', (key, code, mark) => {
+    mount({ v: 1, paragraphs: [{ indent: 0, runs: [{ text: 'Alpha', marks: [] }] }] }, { selection: { anchor: 1, head: 6 } });
+    const bubbled = vi.fn();
+    const held: string[] = [];
+    host.addEventListener('keydown', bubbled);
+    host.addEventListener(EDITOR_SHORTCUT_EVENT, event => held.push((event as CustomEvent<string>).detail));
+    const event = new KeyboardEvent('keydown', { key, code, ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true });
+    editor.dom.dispatchEvent(event);
+    expect(changes.map(doc => doc.paragraphs[0].runs)).toEqual([[{ text: 'Alpha', marks: [mark] }]]);
+    expect(event.defaultPrevented).toBe(true);
+    expect(bubbled).not.toHaveBeenCalled();
+    expect(held).toEqual([code]);
+  });
+
+  it('leaves ordinary zoom and unhandled script chords to the host (UI-KEY-12)', () => {
+    mount();
+    const seen: string[] = [];
+    host.addEventListener('keydown', event => seen.push(event.key));
+    const press = (key: string, code: string, shiftKey = false) => {
+      const event = new KeyboardEvent('keydown', { key, code, ctrlKey: true, shiftKey, bubbles: true, cancelable: true });
+      expect(editor.dom.dispatchEvent(event)).toBe(true);
+    };
+    press('=', 'Equal');
+    press('+', 'NumpadAdd');
+    press('-', 'Minus');
+    press('0', 'Digit0');
+    editor.setEditable(false);
+    press('+', 'Equal', true);
+    press('-', 'Minus', true);
+    expect(seen).toEqual(['=', '+', '-', '0', '+', '-']);
+  });
+
   it('reports the actual key of an editor shortcut while leaving native clipboard defaults and ordinary repeats alone', () => {
     mount();
     const held: string[] = [];
