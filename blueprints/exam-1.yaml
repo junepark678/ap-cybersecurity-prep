@@ -331,7 +331,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: C
-    fingerprint: {task_shape: infer, concept: switch-table-saturation, evidence_kind: scenario-fact, direction: forward}
+    fingerprint: {task_shape: trace, concept: flooded-switch-broadcast-capture, evidence_kind: scenario-fact, direction: forward}
     calibration_anchor: none
     cluster: A3.4
   - number: 23  # judgment

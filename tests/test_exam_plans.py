@@ -217,7 +217,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
         (5, 57, "boundary-validation-change", "config-setting", {"5.5.B.2"}),
         # Related decisions within one form.
         (2, 1, "explicit-final-denial", "table-row", {"3.4.D.3"}),
-        (2, 54, "shadowed-outbound-deny", "config-setting", {"3.4.B.2"}),
+        (2, 54, "protocol-mismatched-outbound-deny", "config-setting", {"3.4.B.2"}),
         (3, 43, "unsafe-character-filtering", "message-body", {"5.5.B.1", "5.5.B.2"}),
         (3, 44, "unchecked-input-boundary", "policy-clause", {"5.1.B.2"}),
         (5, 10, "organized-financial-motive", "scenario-fact", {"2.1.B.5"}),
@@ -244,7 +244,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
             {"2.4.B.3", "2.4.B.4"},
         ),
         (2, 6, "motion-alert-corroboration", "alert-detail", {"2.4.C.2"}),
-        (5, 8, "confirmed-motion-event", "log-line", {"2.4.C.2"}),
+        (5, 8, "closed-zone-motion-confirmation", "log-line", {"2.4.C.2"}),
         (1, 19, "screened-subnet-role", "diagram-element", {"3.3.A.1"}),
         (
             3,
@@ -259,7 +259,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
         (1, 34, "server-port-inbound-exception", "config-setting", {"3.4.D.1", "3.4.D.2"}),
         (4, 38, "required-source-boundary", "config-setting", {"3.4.D.1", "3.4.D.2"}),
         (2, 11, "inline-automatic-blocking", "scenario-fact", {"3.5.A.3"}),
-        (3, 40, "passive-sensor-alert", "log-line", {"3.5.A.2"}),
+        (3, 40, "passive-sensor-cannot-stop-attempts", "log-line", {"3.5.A.2"}),
         (5, 46, "sensor-and-blocker-events", "log-line", {"3.5.A.2", "3.5.A.3"}),
         (1, 26, "model-cutoff-misses", "alert-detail", {"3.5.B.3", "3.5.B.4"}),
         (4, 52, "lowered-alarm-threshold", "alert-detail", {"3.5.B.4"}),
@@ -285,7 +285,7 @@ def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
         (2, 46, "modified-release-file", "table-row", {"5.6.D.3"}),
         (3, 37, "digest-inventory-signal", "log-line", {"5.6.A.3"}),
         (1, 4, "excessive-request-length", "log-line", {"5.6.E.3"}),
-        (5, 29, "request-size-outliers", "alert-detail", {"5.6.E.3"}),
+        (5, 29, "oversized-cookie-report-claim", "alert-detail", {"5.6.E.3"}),
     ],
 )
 def test_reserved_mcq_decisions(

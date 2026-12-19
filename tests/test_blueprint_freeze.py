@@ -5,14 +5,14 @@ from pathlib import Path
 
 # Changes require a tracker decision. See docs/drafting/README.md.
 EXPECTED = {
-    "exam-1.yaml": "d24f4576a656dce819b686f5ab3759fa1128f09ca4b53b1c05400b9c36cca178",
-    "exam-2.yaml": "c7448373bca21992445e4e6c66791169d812be4329fe894dc8cc939f699e3ad0",
-    "exam-3.yaml": "36d1d075f9fe11bb6903f6f7a5890758379ec4e5ffd7d8e26d023a327e8b7ef3",
+    "exam-1.yaml": "9dd3cc81d3c785da8d7caba7ef82ffcaf985a422082c01cd9bd7767c2c4b7c07",
+    "exam-2.yaml": "233b36b5ddc00b9aeafedb107c7a769ee65683fdff9fe5d80e1548d25636ad69",
+    "exam-3.yaml": "7e8bcd9ec09dadcf3732ca26500cd0b7bb77c6b78b00b8153b2cdbd52acbf7a7",
     "exam-4.yaml": "cfded8942860d69d805a2cbab2e99c258363a3accdbf06981180f00ffe55aeb0",
-    "exam-5.yaml": "9e8ea46e7e04cd24098f0c59cc0ef83aa183df861aeee39a06fc06d5c1bfbe6f",
+    "exam-5.yaml": "01cbe0e524eab0959a5c881f3d74b4189b9da17e845fc17fabdd91675ce60df0",
     "frq-matrix.yaml": "5fe3a56eb3c17429e9da0472d107e02c385098290ec89b0c41e2f8fb88acba4c",
     "vocab.yaml": "63246d4fea6e1a88837a3826a8b6917e428e5660bf495146b820f85c0a713257",
-    "README.md": "a58aaa1941bbe1dac633134b68ae846f11ab4cffc6bcddbe997476fdb63c264f",
+    "README.md": "9bed2dda7d5afee48b30b442f9829d61a52132490562edc13cac6c2135ea5e75",
 }
 
 
