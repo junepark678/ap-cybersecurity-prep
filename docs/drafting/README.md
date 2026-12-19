@@ -49,7 +49,7 @@ the intended decision even if the structured fields match.
   of disclosing a code. For Q28, test what the added factor still prevents.
   In s04, separate the evidence for each decision into short messages as
   needed and count all of them toward the form's reading load.
-- On Exam 5, distinguish Q03's containment boundary, Q26's next reachable
+- On Exam 5, distinguish Q03's largest-subnet worst case, Q26's next reachable
   device and Q09's risk to the critical segment. Require a different
   inference in each case.
 - Record the actual Section II solve time for every exam. The estimate
