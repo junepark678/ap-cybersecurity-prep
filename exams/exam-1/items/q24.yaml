@@ -7,7 +7,7 @@ unit: '3'
 topic: '3.5'
 lo: 3.5.E
 ek:
-- 3.5.E.2
+- 3.5.E.1
 skill_category: 3
 skill: 3.D
 ai_support: none
@@ -15,52 +15,56 @@ stimulus:
   ref: exam-1-s02
 stem:
 - type: paragraph
-  text: At 08:10 and 08:15 the platform ticket hall recorded more failed connections than any
-    other zone. Do those two hall reports show the pattern that indicates jamming in the hall?
+  text: The name Elmloop-Staf imitates the staff network's name. Staff want to find the device
+    broadcasting it and switch the device off. Where do rows 1 to 6 place the device?
 options:
   A:
   - type: paragraph
-    text: Yes. The hall had the highest failure count in both reports.
+    text: Near the hall's north entrance, because ap-north reported it first in both scans.
   B:
   - type: paragraph
-    text: Yes. The hall's failures continued across two consecutive reports.
+    text: In the junction staff lounge, because its signal there grew stronger between scans.
   C:
   - type: paragraph
-    text: No. The hall's failures had subsided by the 08:20 report.
+    text: Nowhere in particular, because signal readings cannot show where a transmitter is.
   D:
   - type: paragraph
-    text: No. Most of the hall's devices stayed connected in both reports.
+    text: By the hall's south platform stairs, where ap-south hears it far more strongly than the others.
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Rows 3 and 5 give the hall the highest failure counts, 14 and 15, but 50 and 51 hall
-    devices stayed connected. A count alone does not show the whole zone losing its connections.
-  B: Repeating a partial loss does not turn it into a zone-wide loss. Rows 3 and 5 both show
-    most hall devices connected.
-  C: The conclusion is right but the reason does not decide it. A recovery at 08:20 (row 7)
-    cannot show what caused the failures in the two earlier reports.
-  D: Jamming is indicated when every wireless device in one area fails to connect. Rows 3 and
-    5 show 50 of 64 and then 51 of 66 hall devices connected.
+  A: Rows 1 and 4 come first in each scan only because ap-north's report reached the controller
+    first. Its readings, -71 and -72 dBm, are the weakest of the three, so the device is farthest
+    from ap-north.
+  B: The lounge reading moved from -66 to -62 dBm (rows 3 and 6), a small change that does not
+    outweigh ap-south's -44 and -45 dBm. A rise in one reading does not place the device beside
+    that access point.
+  C: Readings of one broadcast taken by several access points at known places can be compared
+    to locate the transmitter. This is triangulation.
+  D: In both scans ap-south hears Elmloop-Staf at -44 and -45 dBm (rows 2 and 5), much closer
+    to zero than ap-lounge (-66, -62) or ap-north (-71, -72). The device is nearest ap-south.
 misconception_tags:
-- largest-count-as-proof
-- repeated-indicator-as-confirmation
-- recovery-as-exoneration
+- report-order-as-proximity
+- signal-change-as-location
+- readings-cannot-locate
 explanation:
 - type: paragraph
-  text: Jamming is indicated when every wireless device in one area fails to connect. The hall
-    had more failures than any other zone, but 50 of its 64 devices and then 51 of 66 stayed
-    connected. That partial loss does not match the pattern, however many reports repeat it.
-    Recovery by 08:20 cannot settle the question either, because interference that stops
-    would also end with devices reconnecting.
+  text: Once a look-alike network name turns up, triangulating its signal locates the rogue
+    access point so it can be switched off. Three access points at known places heard
+    Elmloop-Staf in both scans. ap-south's readings (-44 and -45 dBm) are far closer to zero
+    than ap-lounge's (-66 and -62) or ap-north's (-71 and -72), so the device is by the south
+    platform stairs. The order in which reports reached the controller says nothing about
+    distance, and one reading that rises a little does not outweigh the much stronger readings
+    at ap-south.
 difficulty: medium
 est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: infer
-  concept: partial-zone-loss-short-of-jamming-pattern
+  concept: look-alike-broadcast-triangulation
   evidence_kind: log-line
   direction: forward
 scenario: elmloop-wireless-zones

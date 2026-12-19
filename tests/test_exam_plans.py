@@ -83,7 +83,7 @@ def test_local_firewall_configuration_avoids_precedence_traces() -> None:
 
 def test_section_i_retains_knowledge_coverage() -> None:
     covered = {ek for form in FORMS.values() for slot in form["slots"] for ek in slot["ek"]}
-    assert len(covered) >= 298
+    assert len(covered) >= 297
     assert "5.6.A.3" in covered
     recognition = slot_at(3, 38)
     assert recognition["ek"] == ["5.6.D.2"]
@@ -174,7 +174,7 @@ def test_exam_three_reserves_reversed_direction_for_section_two() -> None:
 def test_distinctions_that_ek_checks_alone_cannot_protect() -> None:
     # Some statements cover both sides of a distinction. Keep the decisions from #162.
     for exam, number, concept in (
-        (1, 24, "partial-zone-loss-short-of-jamming-pattern"),
+        (1, 24, "look-alike-broadcast-triangulation"),
         (1, 59, "distributed-source-spray-scope"),
         (1, 54, "removal-deletes-confirmed-malicious-file"),
         (2, 25, "successful-login-outside-stated-hours"),

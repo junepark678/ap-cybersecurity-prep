@@ -171,20 +171,19 @@ level of defensive evidence, with no working malicious input.
   Leave the reason to combine controls to C(iii). Use S1's approval rules
   and S3's installation history to explain the different gaps covered by
   authorization and scanning.
-- Exam 1 Q24 decides whether a zone's reports show the jamming pattern.
-  Supply device totals and connection results for the same interval in
-  several zones. The zone with the most failures still keeps most of its
-  devices connected, so the pattern is absent. No zone loses every device,
-  so the exhibit never shows the complete loss that Exam 2 A(i) scores
-  (batch round 2, #53). Do not ask for the affected
-  zone or a frequency scan (batch round 1, #53). All options should
-  address the same interference hypothesis. Q25 predicts loss of access
-  during a separate, controlled interference event. Q26 uses independently
-  verified outcomes and a model cutoff. Neither neighbor nor the model
-  may give away the zone or the strength of Q24's evidence. Check each
-  question with the other two covered. Exam 2 A(i) identifies the attack
-  from S2's gateway diagnostics alone. A(ii) requires S1 and S2 to describe
-  where and how to check for electromagnetic noise.
+- Exam 1 Q24 locates the device broadcasting a look-alike of the staff
+  network name. Supply the readings of that one broadcast from three
+  access points at stated places in two scans, and require the student to
+  place the device by comparing them (triangulation, 3.5.E.1). The order in
+  which reports reach the controller and a small rise in one reading must
+  not decide it. Do not ask which broadcast is the look-alike: E3 Q51
+  locates the deceptive name in a survey. Leave the register comparison,
+  concurrent identifiers and repeated surveys to E4 A(i) to A(iii). Print
+  no per-zone link counts, so the jamming indicator and its confirmation
+  stay in E2 A(i) and A(ii) alone (batch-opus-r1-05, #53). Q25 predicts
+  loss of access during a separate, controlled interference event. Q26
+  uses independently verified outcomes and a model cutoff. Check each
+  question with the other two covered.
 - Exam 1 Q59 requires testing the scope of a model alert across sources.
   Rapid failures across many distinct accounts come from several outside
   addresses, with no retries on one account. Require students to reject a
@@ -498,7 +497,7 @@ The planned grids differ in 44–51 positions. Of the 474 same-LO slot pairs, 27
 
 ## Section I fingerprints by LO and exam
 
-The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, evidence kind, direction and concept. The minimum distance Δ counts differences in the first three fingerprint fields across all pairs for that LO, including pairs on one form. Concept does not count.
+The batch uses 297 of 335 EKs (88.7%). Cells give question number, task shape, evidence kind, direction and concept. The minimum distance Δ counts differences in the first three fingerprint fields across all pairs for that LO, including pairs on one form. Concept does not count.
 
 | LO (min Δ) | exam-1 | exam-2 | exam-3 | exam-4 | exam-5 |
 |---|---|---|---|---|---|
@@ -545,7 +544,7 @@ The batch uses 298 of 335 EKs (89.0%). Cells give question number, task shape, e
 | 3.5.B (2) | **26** evaluate / alert-detail / consequence<br>model-cutoff-misses | **56** explain / alert-detail / forward<br>high-volume-event-sorting | **23** infer / alert-detail / inverse<br>maliciousness-probability | **52** choose / alert-detail / remedy<br>lowered-alarm-threshold | **58** apply-rule / log-line / forward<br>model-score-interpretation |
 | 3.5.C (2) | **45** evaluate / table-row / remedy<br>clean-traffic-baseline | **47** choose / scenario-fact / forward<br>hybrid-monitoring-for-critical-service | **07** prioritize / scenario-fact / remedy<br>peak-traffic-monitor-with-current-signatures | **10** justify / scenario-fact / inverse<br>novel-threat-resource-fit | **28** apply-rule / log-line / inverse<br>baseline-suitability |
 | 3.5.D (2) | **02** predict / scenario-fact / consequence<br>investigation-fatigue | **36** evaluate / log-line / consequence<br>service-loss-after-a-missed-attack | **56** evaluate / scenario-fact / forward<br>detector-cost-claim | **06** infer / scenario-fact / inverse<br>traffic-volume-behind-network-detection-lag | **14** prioritize / table-row / remedy<br>alert-workload-reduction |
-| 3.5.E (2) | **24** infer / log-line / forward<br>partial-zone-loss-short-of-jamming-pattern | **16** trace / event-sequence / forward<br>switch-address-surge | **51** locate / table-row / forward<br>deceptive-network-name | **39** justify / log-line / inverse<br>redirection-record-check | **27** evaluate / alert-detail / forward<br>unusual-internal-scan |
+| 3.5.E (2) | **24** infer / log-line / forward<br>look-alike-broadcast-triangulation | **16** trace / event-sequence / forward<br>switch-address-surge | **51** locate / table-row / forward<br>deceptive-network-name | **39** justify / log-line / inverse<br>redirection-record-check | **27** evaluate / alert-detail / forward<br>unusual-internal-scan |
 | 4.1.A (2) | **44** classify / scenario-fact / forward<br>embedded-controller-exposure | **55** infer / scenario-fact / inverse<br>shared-service-role | — | **48** compare / diagram-element / forward<br>handheld-computing-role | **49** locate / table-row / forward<br>connected-appliance-role |
 | 4.1.B (2) | **01** trace / log-line / forward<br>self-propagating-malware | **57** classify / command-output / forward<br>memory-resident-threat | **53** compare / scenario-fact / forward<br>conditional-trigger-versus-concealed-control | — | **05** locate / log-line / inverse<br>disguised-software-indicator |
 | 4.1.C (2) | — | **39** infer / table-row / consequence<br>unpatched-system-route | **49** trace / log-line / consequence<br>removable-media-autorun | **42** infer / scenario-fact / forward<br>firmware-configuration-risk | **11** compare / command-output / forward<br>unfiltered-service-access |

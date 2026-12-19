@@ -354,7 +354,7 @@ slots:
     unit: "3"
     topic: "3.5"
     lo: 3.5.E
-    ek: [3.5.E.2]
+    ek: [3.5.E.1]
     skill: 3.D
     ai_support: none
     stimulus_type: log
@@ -362,7 +362,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: D
-    fingerprint: {task_shape: infer, concept: partial-zone-loss-short-of-jamming-pattern, evidence_kind: log-line, direction: forward}
+    fingerprint: {task_shape: infer, concept: look-alike-broadcast-triangulation, evidence_kind: log-line, direction: forward}
     calibration_anchor: none
     cluster: A3.11
   - number: 25  # recognition

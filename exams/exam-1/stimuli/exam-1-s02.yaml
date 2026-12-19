@@ -5,30 +5,28 @@ title: Elmloop Transit wireless controller events
 kind: mixed
 blocks:
 - type: paragraph
-  text: 'Elmloop Transit''s wireless controller hall-radio writes a summary for each zone every five minutes:
-    how many devices tried to use the zone''s access points, how many stayed connected and how many failed.
-    zone=ticket-hall is the platform ticket hall, zone=staff-lounge is the junction staff lounge and zone=dispatch-office
-    is the commuter dispatch office. No scan of the wireless frequencies was run on 10 March.'
+  text: 'Elmloop Transit''s staff devices join the network named Elmloop-Staff. The wireless controller
+    hall-radio manages three access points: ap-north at the north entrance of the platform ticket hall,
+    ap-south by the hall''s south platform stairs and ap-lounge in the junction staff lounge. Every five
+    minutes, each access point scans for networks that hall-radio does not manage. The ssid field gives the network
+    name, and the signal field gives how strongly that access point hears it; readings closer to zero
+    are stronger. In the log, zone=dispatch-office is the commuter dispatch office.'
 - type: log
   caption: hall-radio controller log, 10 March
   rows:
   - n: 1
-    text: 'Mar 10 08:05:00 hall-radio wlc[312]: zone=ticket-hall devices=61 connected=60 failed=1'
+    text: 'Mar 10 08:25:02 hall-radio wlc[312]: unmanaged network heard: ssid=Elmloop-Staf ap=ap-north signal=-71dBm'
   - n: 2
-    text: 'Mar 10 08:05:00 hall-radio wlc[312]: zone=staff-lounge devices=9 connected=9 failed=0'
+    text: 'Mar 10 08:25:04 hall-radio wlc[312]: unmanaged network heard: ssid=Elmloop-Staf ap=ap-south signal=-44dBm'
   - n: 3
-    text: 'Mar 10 08:10:00 hall-radio wlc[312]: zone=ticket-hall devices=64 connected=50 failed=14'
+    text: 'Mar 10 08:25:07 hall-radio wlc[312]: unmanaged network heard: ssid=Elmloop-Staf ap=ap-lounge signal=-66dBm'
   - n: 4
-    text: 'Mar 10 08:10:00 hall-radio wlc[312]: zone=staff-lounge devices=9 connected=9 failed=0'
+    text: 'Mar 10 08:30:02 hall-radio wlc[312]: unmanaged network heard: ssid=Elmloop-Staf ap=ap-north signal=-72dBm'
   - n: 5
-    text: 'Mar 10 08:15:00 hall-radio wlc[312]: zone=ticket-hall devices=66 connected=51 failed=15'
+    text: 'Mar 10 08:30:04 hall-radio wlc[312]: unmanaged network heard: ssid=Elmloop-Staf ap=ap-south signal=-45dBm'
   - n: 6
-    text: 'Mar 10 08:15:00 hall-radio wlc[312]: zone=staff-lounge devices=8 connected=8 failed=0'
+    text: 'Mar 10 08:30:07 hall-radio wlc[312]: unmanaged network heard: ssid=Elmloop-Staf ap=ap-lounge signal=-62dBm'
   - n: 7
-    text: 'Mar 10 08:20:00 hall-radio wlc[312]: zone=ticket-hall devices=63 connected=62 failed=1'
-  - n: 8
-    text: 'Mar 10 08:20:00 hall-radio wlc[312]: zone=staff-lounge devices=8 connected=8 failed=0'
-  - n: 9
     text: 'Mar 10 08:40:12 hall-radio wlc[312]: notice: approved interference test in zone=dispatch-office
       from 09:00 to 09:05, run by railtech; a test emitter will flood the zone''s wireless frequencies
       with a strong signal'
