@@ -10,7 +10,8 @@ blocks:
     ap-south by the hall''s south platform stairs and ap-lounge in the junction staff lounge. Every five
     minutes, each access point scans for networks that hall-radio does not manage. The ssid field gives the network
     name, and the signal field gives how strongly that access point hears it; readings closer to zero
-    are stronger. In the log, zone=dispatch-office is the commuter dispatch office.'
+    are stronger. Assume that the closer an access point is to a transmitter, the stronger its reading.
+    In the log, zone=dispatch-office is the commuter dispatch office.'
 - type: log
   caption: hall-radio controller log, 10 March
   rows:

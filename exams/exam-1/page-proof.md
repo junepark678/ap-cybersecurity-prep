@@ -109,3 +109,7 @@ opens the Q24–26 set with its log and table and holds Q24 whole, and Q25
 and Q26 continue on page 9 under the set header. Inspection at 110 dpi found
 no overflow, clipping or stranded set member. Current page hashes are in
 `build/exam-1/pdf/pages.json`.
+
+## Later change (Astra round 11 fix)
+
+On 2026-12-20, issue #53 added one sentence to the source introduction for Questions 24–26: a closer access point gets a stronger reading. It also reworded Q24's evidence and explanation to rest on that assumption. The container render passed all render checks with unchanged page counts. The changed pages are Section I 8 and explanations 6. The set still opens on page 8 with Q24 complete, and inspection at 70 dpi found no overflow.

@@ -36,15 +36,16 @@ judgment: false
 runner_up: null
 option_evidence:
   A: Rows 1 and 4 come first in each scan only because ap-north's report reached the controller
-    first. Its readings, -71 and -72 dBm, are the weakest of the three, so the device is farthest
-    from ap-north.
+    first. Its readings, -71 and -72 dBm, are the weakest of the three, so under the stated
+    assumption ap-north is the farthest of the three from the device.
   B: The lounge reading moved from -66 to -62 dBm (rows 3 and 6), a small change that does not
     outweigh ap-south's -44 and -45 dBm. A rise in one reading does not place the device beside
     that access point.
   C: Readings of one broadcast taken by several access points at known places can be compared
     to locate the transmitter. This is triangulation.
   D: In both scans ap-south hears Elmloop-Staf at -44 and -45 dBm (rows 2 and 5), much closer
-    to zero than ap-lounge (-66, -62) or ap-north (-71, -72). The device is nearest ap-south.
+    to zero than ap-lounge (-66, -62) or ap-north (-71, -72). Under the stated assumption, the
+    device is nearest ap-south.
 misconception_tags:
 - report-order-as-proximity
 - signal-change-as-location
@@ -54,8 +55,8 @@ explanation:
   text: Once a look-alike network name turns up, triangulating its signal locates the rogue
     access point so it can be switched off. Three access points at known places heard
     Elmloop-Staf in both scans. ap-south's readings (-44 and -45 dBm) are far closer to zero
-    than ap-lounge's (-66 and -62) or ap-north's (-71 and -72), so the device is by the south
-    platform stairs. The order in which reports reached the controller says nothing about
+    than ap-lounge's (-66 and -62) or ap-north's (-71 and -72). Since a closer access point
+    hears a transmitter more strongly, the device is by the south platform stairs. The order in which reports reached the controller says nothing about
     distance, and one reading that rises a little does not outweigh the much stronger readings
     at ap-south.
 difficulty: medium
