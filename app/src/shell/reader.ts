@@ -1,5 +1,5 @@
 import type { Engine, EngineState } from '../engine';
-import type { Shortcut } from './keys';
+import { bindAction, type Shortcut } from './keys';
 
 /**
  * The line reader's switch (UI-LNR-01, DEC-53). It is the attempt's `lineReader` preference: off when the attempt
@@ -25,14 +25,13 @@ export function toggleLineReader(engine: Engine): void {
   engine.dispatch({ type: 'setPref', key: 'lineReader', value: !state.attempt!.prefs.lineReader });
 }
 
-/** UI-KEY-11: Ctrl+L, Cmd+L on Mac; the DEC-64 fallback is Control + comma, then L. */
-export function lineReaderShortcut(engine: Engine): Shortcut {
-  return {
-    id: 'UI-KEY-11',
-    standard: { key: 'l', code: 'KeyL', ctrl: true },
-    mac: { key: 'l', code: 'KeyL', meta: true },
-    fallback: 'KeyL',
-    available: () => lineReaderSwitchable(engine.getState()),
+/**
+ * UI-KEY-11: Ctrl+L, Cmd+L on Mac; the DEC-64 fallback is Control + comma, then L. The chords come from the generated
+ * keymap (#87). `live` lets the sitting screen withhold it while its frame is not live (the time-up hand-off).
+ */
+export function lineReaderShortcut(engine: Engine, live: () => boolean = () => true): Shortcut {
+  return bindAction('lineReader', {
+    available: () => live() && lineReaderSwitchable(engine.getState()),
     run: () => toggleLineReader(engine),
-  };
+  });
 }

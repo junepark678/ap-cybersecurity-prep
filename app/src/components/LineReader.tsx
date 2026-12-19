@@ -29,12 +29,15 @@ function watchPointer() {
   }, true);
 }
 
+/** A response, including its toolbar and picker, never takes the band or moves it (UI-FRQ-15, DEC-53). */
+export const outsideReading = (event: Event) => !!(event.target as Element | null)?.closest('[data-reader-exclude]');
+
 /**
- * Whether a pointer move is the student pointing (DEC-53): a mouse or pen whose position changed. Touch is not
+ * Whether a pointer move is the student pointing at reading text (DEC-53): a mouse or pen whose position changed. Touch is not
  * supported (ADR 0001 section 13), and a move sent for a pointer at rest is not pointing.
  */
 export function pointed(event: PointerEvent): boolean {
-  return event.pointerType !== 'touch' && !stillMoves.has(event);
+  return event.pointerType !== 'touch' && !stillMoves.has(event) && !outsideReading(event);
 }
 
 /** Dialogs keep every key pressed in them: the band never moves for a key that a dialog, modal or not, receives. */
@@ -90,7 +93,7 @@ export type ReaderStart = { readonly y: number } | { readonly step: -1 | 1 };
 export function readerDirection(event: KeyboardEvent, pane: HTMLElement): -1 | 0 | 1 {
   const direction = isKey(event, 'ArrowUp') ? -1 : isKey(event, 'ArrowDown') ? 1 : 0;
   if (!direction || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return 0;
-  return modalOpen() || usesArrows(event.target, pane) ? 0 : direction;
+  return modalOpen() || outsideReading(event) || usesArrows(event.target, pane) ? 0 : direction;
 }
 
 export interface LineReaderOptions {

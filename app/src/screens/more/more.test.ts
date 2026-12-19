@@ -55,17 +55,17 @@ describe('the shortcut list (UI-MORE-07, DEC-64)', () => {
 
   it('labels every row from the catalogue and cites a defined keyboard requirement', () => {
     for (const row of SHORTCUTS) {
-      expect(typeof text[row.action], row.id).toBe('string');
-      expect(flow, row.id).toContain(`- id: ${row.id}\n`);
+      expect(typeof text[row.label], row.requirement).toBe('string');
+      expect(flow, row.requirement).toContain(`- id: ${row.requirement}\n`);
     }
-    expect(new Set(SHORTCUTS.map(row => row.id)).size).toBe(SHORTCUTS.length);
+    expect(new Set(SHORTCUTS.map(row => row.requirement)).size).toBe(SHORTCUTS.length);
   });
 
   it('omits pause and fifth-choice bindings (DEC-64, DEC-33) and leaves zoom without a fallback (DEC-02)', () => {
-    expect(SHORTCUTS.map(row => row.id)).not.toContain('UI-KEY-20');
+    expect(SHORTCUTS.map(row => row.requirement)).not.toContain('UI-KEY-20');
     for (const row of SHORTCUTS) expect(`${row.windows} ${row.mac} ${row.fallback}`).not.toMatch(/5/);
-    expect(SHORTCUTS.find(row => row.id === 'UI-KEY-12')!.fallback).toBeNull();
-    expect(SHORTCUTS.find(row => row.id === 'UI-KEY-07')).toMatchObject({ windows: 'Ctrl+H', mac: 'Ctrl+H' });
+    expect(SHORTCUTS.find(row => row.requirement === 'UI-KEY-12')!.fallback).toBeNull();
+    expect(SHORTCUTS.find(row => row.requirement === 'UI-KEY-07')).toMatchObject({ windows: 'Ctrl+H', mac: 'Ctrl+H' });
   });
 
   it('shows the Mac column on a Mac and the Windows column elsewhere, Linux included', () => {

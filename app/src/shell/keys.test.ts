@@ -92,12 +92,18 @@ describe('the shell key dispatcher (ADR 0002 section 5, DEC-64)', () => {
     expect(runs).toEqual([]);
   });
 
-  it('leaves typing fields to native editing unless a shortcut opts in', () => {
+  it('leaves typing fields to native editing unless a shortcut opts in with a chord that cannot type', () => {
     const plain = setup();
     expect(plain.keys.keydown(ctrl('l', 'KeyL', { target: FIELD }))).toBe(false);
     expect(plain.runs).toEqual([]);
+    // Ctrl+L is a letter chord with one modifier: even a shortcut that opts in leaves it to the field.
     const opted = setup({ inEditable: true });
-    expect(opted.keys.keydown(ctrl('l', 'KeyL', { target: FIELD }))).toBe(true);
+    const letter = ctrl('l', 'KeyL', { target: FIELD });
+    expect(opted.keys.keydown(letter)).toBe(false);
+    expect(letter.prevented).toBe(false);
+    // Its fallback is a deliberate sequence, and the second key is consumed, so it may act from the field.
+    opted.keys.keydown(ctrl(',', 'Comma', { target: FIELD }));
+    expect(opted.keys.keydown(press({ key: 'l', code: 'KeyL', target: FIELD }))).toBe(true);
     expect(opted.runs).toEqual(['line reader']);
   });
 
@@ -178,16 +184,19 @@ describe('the shell key dispatcher (ADR 0002 section 5, DEC-64)', () => {
     }
   });
 
-  it('forgets a held second key when focus leaves the window, and a release it did not consume is left alone', () => {
+  it('losing focus cancels the prefix but a held key stays guarded until release or a fresh press', () => {
     const { keys } = setup();
     expect(keys.keyup(press({ key: 'Enter', code: 'Enter' }))).toBe(false);
     keys.keydown(ctrl(',', 'Comma'));
     keys.keydown(press({ key: 'Enter', code: 'Enter' }));
-    keys.release();
-    expect([keys.isHeld('Enter'), keys.armed]).toEqual([false, false]);
+    keys.keydown(ctrl(',', 'Comma'));
+    keys.cancel();
+    expect([keys.isHeld('Enter'), keys.armed]).toEqual([true, false]);
+    expect(keys.keydown(press({ key: 'Enter', code: 'Enter', repeat: true }))).toBe(true);
     const fresh = press({ key: 'Enter', code: 'Enter' });
     expect(keys.keydown(fresh)).toBe(false);
     expect(fresh.prevented).toBe(false);
+    expect(keys.keydown(press({ key: 'Enter', code: 'Enter', repeat: true }))).toBe(false);
   });
 
   it('recognizes a fresh fallback after a lost release and lets the next answer through', () => {
@@ -198,6 +207,18 @@ describe('the shell key dispatcher (ADR 0002 section 5, DEC-64)', () => {
     }
     expect(runs).toEqual(['line reader', 'line reader']);
     expect(keys.keydown(press({ key: 'Enter', code: 'Enter' }))).toBe(false);
+  });
+
+  it('an editor key repeating in a different field cannot take the next prefix', () => {
+    const { keys, runs } = setup();
+    keys.hold('KeyB');
+    keys.keydown(ctrl(',', 'Comma'));
+    expect(keys.keydown(press({ key: 'b', code: 'KeyB', target: FIELD, repeat: true }))).toBe(true);
+    expect(keys.armed).toBe(true);
+    expect(keys.keyup(press({ key: 'b', code: 'KeyB' }))).toBe(true);
+    keys.keydown(press({ key: 'l', code: 'KeyL' }));
+    expect(runs).toEqual(['line reader']);
+    expect(keys.keydown(press({ key: 'b', code: 'KeyB', target: FIELD }))).toBe(false);
   });
 
   it('keeps overlapping second keys separate even when Control is released before comma', () => {

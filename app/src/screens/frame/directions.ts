@@ -51,18 +51,3 @@ export function introModel(state: EngineState, pack: QuestionPackage): IntroMode
     time: seconds === null ? text.introUntimed : t('introTime', { time: formatClock(seconds) }),
   };
 }
-
-/** The platform the directions chord follows: macOS uses its own column, Linux follows Windows (ADR 0002 section 5). */
-export type ShortcutPlatform = 'mac' | 'other';
-export const shortcutPlatform = (platform: string): ShortcutPlatform => (/^mac/i.test(platform) ? 'mac' : 'other');
-
-/**
- * UI-KEY-04 and UI-HEAD-04: Ctrl+Alt+Shift+D (Windows and Linux) or Cmd+Ctrl+Shift+D (macOS) opens and closes the
- * directions panel. Matched by physical key with exact modifiers; never during composition or with AltGraph held.
- */
-export function isDirectionsChord(event: Pick<KeyboardEvent, 'code' | 'ctrlKey' | 'altKey' | 'shiftKey' | 'metaKey' | 'isComposing'> & { getModifierState?: (key: string) => boolean },
-  platform: ShortcutPlatform): boolean {
-  if (event.code !== 'KeyD' || event.isComposing || !event.shiftKey || !event.ctrlKey) return false;
-  if (event.getModifierState?.('AltGraph')) return false;
-  return platform === 'mac' ? event.metaKey && !event.altKey : event.altKey && !event.metaKey;
-}

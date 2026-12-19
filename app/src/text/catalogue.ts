@@ -111,6 +111,20 @@ export const text = {
   cellUnanswered: 'no answer',
   cellMarked: 'marked for review',
   cellCurrent: 'open now',
+  // Section II's parts menu and review page (#92): DEC-59 to DEC-61. The S9 guidance is DEC-44's.
+  sectionParts: '{section} Parts',
+  partsLegendLabel: 'Key to the part buttons',
+  reviewGuidanceParts: 'Check for any parts you left blank. Choose a letter to return to that part.',
+  cellPart: 'Part {part}',
+
+  // The Section II workspace (#92, S8): DEC-54 to DEC-56, DEC-59. Tab and heading words are our own.
+  partPosition: 'Part {part} of {last}',
+  allSources: 'All Sources',
+  sourceTabs: 'Sources',
+  sourceName: 'Source {number}: {title}',
+  partHeading: 'Part {part}',
+  subpartLabel: '({sub})',
+  partsArea: 'Question and responses',
 
   // Directions (#81): the panel under the header toggle, the Section I intro (S2, DEC-20) and the Section II lead.
   directionsPanel: '{section} directions',
@@ -120,7 +134,6 @@ export const text = {
   introClockNote: 'The clock for this section starts when you select Start.',
   introStart: 'Start',
   leadHint: 'The full directions stay under Directions at the top left while you work.',
-  partsPending: 'The parts of this section are not part of this build yet.',
 
   // The early-end confirmation (#91, S5): R10, DEC-25, UI-DLG-09, UI-DLG-12, UI-DLG-14. Our own words. The untimed
   // body leaves out the warning about lost time (practice-and-results, Start and end).
@@ -128,6 +141,10 @@ export const text = {
   earlyEndBodyTimed: 'If you end {section} now, any time still on its clock is given up. The break starts right away.',
   earlyEndBodyUntimed: 'If you end {section} now, the break starts right away.',
   earlyEndLock: 'Once it ends you cannot go back to its questions or change any answer in it.',
+  // Section II's review page (S9) ends the exam rather than starting the break (DEC-25, DEC-60).
+  earlyEndBodyTimedII: 'If you end {section} now, any time still on its clock is given up and the exam is over.',
+  earlyEndBodyUntimedII: 'If you end {section} now, the exam is over.',
+  earlyEndLockII: 'Once it ends you cannot go back to its parts or change any response in it.',
   earlyEndCheckbox: 'I understand that I cannot return to {section} after it ends.',
   returnToSection: 'Return to section',
   endSection: 'End Section',
@@ -148,6 +165,24 @@ export const text = {
   resumeTestingNow: 'Resume Testing Now',
   breakEnded: 'The break is over. Select Resume Testing Now to start Section II.',
 
+  // Completion (S10, DEC-30 and DEC-31). Only a write accepted by storage counts as saved.
+  home: 'Home',
+  completionLinks: 'Completion links',
+  completionHeading: 'This practice exam is over',
+  completionSaving: 'Saving your answers on this device…',
+  completionSaved: 'Your answers are saved on this device.',
+  completionFailed: 'Your answers could not be saved. They are kept in this window only until it closes.',
+  completionUnavailable: 'Storage is unavailable. Your answers are kept in this window only until it closes.',
+  completionSuperseded: 'This attempt is now open in another window.',
+  completionGuidance: 'After the exam',
+  guideDeviceTitle: 'Only on this computer',
+  guideDevice: 'This app keeps attempts on this computer and sends nothing anywhere.',
+  guideResultsTitle: 'Your results',
+  guideResults: 'On the home page, choose Results beside this attempt to see your Section I score and to score your Section II answers.',
+  guideAgainTitle: 'Practise again',
+  guideAgain: 'You can sit this exam again or try another one. A new attempt never replaces this one.',
+  returnHome: 'Return to Homepage',
+
   // Our own default directions (#81), used when an exam package carries none. Each states the number of questions,
   // the time, how answers are recorded, free movement within the section and the five-minute timer change.
   defaultLeadI: 'Section I has {count} multiple-choice questions and {minutes} minutes. Answer as many as you can before the clock reaches zero.',
@@ -166,6 +201,8 @@ export const text = {
   homeStorage: 'Attempts are saved in this app’s own storage on this device. Export an attempt to keep a copy somewhere else.',
   storageUnavailable: 'Saving is unavailable in this window. Your work is kept in memory only and is lost when the window closes. Export each attempt to keep it.',
   homeSaveFailed: 'Some work could not be saved. It is kept in memory in this window. Try saving again, or export the attempt.',
+  homeSaveRetried: 'Your changes are saved on this device.',
+  homeSaveConflicts: 'Some work is still unsaved. Export each unsaved copy you want to keep before closing this window.',
   saveRetry: 'Try saving again',
   unfinishedHeading: 'Unfinished attempts',
   unfinishedLead: 'Resume an attempt where you left it. A running section clock does not stop while you are away.',
@@ -306,6 +343,7 @@ export const text = {
   // Help (UI-MORE-06, DEC-17): our own short guide, then the licence notices (ADR 0002 section 13).
   helpTitle: 'Help',
   helpIntro: 'A short guide to the tools on these screens. Your work and the section clock carry on as normal while this guide is open.',
+  helpFinished: 'Your exam has ended. Return to Home and choose Results for this attempt to review your answers and score Section II. The guide below describes the tools available during an exam.',
   helpMovingHeading: 'Moving around',
   helpMovingBody: 'Back and Next, at the bottom right, change the question. The button in the middle of the footer opens a map of every question so you can jump straight to one. After the last question comes a review page that shows which questions are unanswered or marked.',
   helpClockHeading: 'The clock',
@@ -313,7 +351,7 @@ export const text = {
   helpToolsHeading: 'Marking and notes',
   helpToolsBody: 'Mark for Review flags a question so that it stands out on the review page. The option eliminator lets you cross out choices you have ruled out. To highlight text or add a note, select the text and choose Annotate.',
   helpLeavingHeading: 'Breaks and leaving',
-  helpLeavingBody: 'Unscheduled Break, in this menu, covers the screen while you step away. Exit the Exam saves the attempt and takes you to the home screen, where you can resume it. A timed section keeps counting down during a break and while you are away. To quit the app, close its window.',
+  helpLeavingBody: 'During an exam, Unscheduled Break in the More menu covers the screen while you step away. Exit the Exam saves the attempt and takes you to the home screen, where you can resume it. A timed section keeps counting down during a break and while you are away. To quit the app, close its window.',
   helpLicencesHeading: 'Licences',
   helpLicencesBody: 'This app uses the software and fonts listed below. The full notices are also in THIRD-PARTY-LICENSES.txt.',
   helpNoticesSummary: 'Read the full licence notices',
@@ -339,9 +377,17 @@ export const text = {
   licenceRobotoMono: 'Roboto Mono typeface, SIL Open Font License 1.1',
   licenceNotoSansMath: 'Noto Sans Math typeface, SIL Open Font License 1.1',
 
-  // Shortcuts (UI-MORE-07, DEC-64): a static copy of the keymap until B2.6 supplies it.
+  // Shortcuts (UI-MORE-07, DEC-64): rendered from the generated keymap (#87), then the keys a system may keep
+  // (ADR 0002 section 5). {chord} is the chord as listed; {fallback} the key or keys pressed after Control + comma.
   shortcutsTitle: 'Keyboard shortcuts',
-  shortcutsIntro: 'Press the keys together. If a combination does nothing on your keyboard, press Control and comma together, let go, then press the key in the last column.',
+  shortcutsTakenHeading: 'Keys your computer may keep',
+  shortcutsOr: 'or',
+  shortcutsTakenIntro: 'Some systems use these keys themselves, so this window never receives them. Every action also has a control on screen.',
+  osTakenLinuxTerminal: 'On many Linux desktops {chord} opens a terminal. Use the Hide or Show button under the timer, or press Control + comma, then {fallback}.',
+  osTakenLinuxClipboard: 'Some Linux desktops keep {chord} for their clipboard tool. Use the Next button, or press Control + comma, then {fallback}.',
+  osTakenWindowsAltGr: 'On many Windows keyboard layouts {chord} works as AltGr and may type a character instead. Use the control on screen, or press Control + comma, then the key in the last column.',
+  osTakenMacF6: 'On some Mac keyboards {chord} works only with Fn held down. Press Tab or Shift+Tab to move between controls, or press Control + comma, then {fallback}.',
+  shortcutsIntro: 'Press the keys together. If a combination does nothing on your keyboard, press Control and comma together, let go, then press the key in the last column. To open Help, Shortcuts or Directions while writing, move focus out of the text box first.',
   shortcutsAction: 'Action',
   shortcutsKeys: 'Keys',
   shortcutsFallback: 'After Control + comma',

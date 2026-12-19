@@ -6,7 +6,7 @@ import { t, text } from '../../text/catalogue';
 import { frameModel } from './model';
 import { Timer } from './Timer';
 import { endedFrame, TimeUp, timeUpMessage } from './TimeUp';
-import { isTimerShortcut, shortcutCommand, timerModel, toggleCommand, WARNING_SECONDS, type TimerModel } from './timer-model';
+import { shortcutCommand, timerModel, toggleCommand, WARNING_SECONDS, type TimerModel } from './timer-model';
 
 type Json = Record<string, any>;
 function walk(node: unknown, visit: (node: VNode<Json> | string) => void): void {
@@ -90,29 +90,6 @@ describe('the timer model (#82)', () => {
     const h = harness();
     h.start('I', { timing: 'untimed', allowEarlyEnd: true, breakMinutes: 10, clockOnExit: 'runs' });
     expect(timerModel(h.attempt().sections.I)).toBeNull();
-  });
-});
-
-describe('the timer shortcut (UI-HEAD-06, UI-KEY-05, DEC-64)', () => {
-  const key = (init: Partial<KeyboardEvent> & { altGraph?: boolean }) => ({
-    code: 'KeyT', key: 't', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false, repeat: false, isComposing: false,
-    getModifierState: (name: string) => name === 'AltGraph' && !!init.altGraph, ...init,
-  });
-  it.each([
-    ['Ctrl+Alt+T', key({ ctrlKey: true, altKey: true }), true],
-    ['Cmd+Opt+T', key({ metaKey: true, altKey: true }), true],
-    ['Ctrl+Alt+T reported as AltGraph (Windows)', key({ ctrlKey: true, altKey: true, altGraph: true }), true],
-    ['Ctrl+Alt+T on another layout, by physical key', key({ ctrlKey: true, altKey: true, key: 'и' }), true],
-    ['AltGraph typing another character', key({ ctrlKey: true, altKey: true, altGraph: true, key: 'ŧ' }), false],
-    ['Ctrl+T', key({ ctrlKey: true }), false],
-    ['Alt+T', key({ altKey: true }), false],
-    ['Ctrl+Alt+Shift+T', key({ ctrlKey: true, altKey: true, shiftKey: true }), false],
-    ['Ctrl+Cmd+Alt+T', key({ ctrlKey: true, metaKey: true, altKey: true }), false],
-    ['Ctrl+Alt+Y', key({ ctrlKey: true, altKey: true, code: 'KeyY', key: 'y' }), false],
-    ['a held repeat', key({ ctrlKey: true, altKey: true, repeat: true }), false],
-    ['composition', key({ ctrlKey: true, altKey: true, isComposing: true }), false],
-  ])('%s → %s', (_, event, expected) => {
-    expect(isTimerShortcut(event as unknown as KeyboardEvent)).toBe(expected);
   });
 });
 

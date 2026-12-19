@@ -54,10 +54,13 @@ The results view (B3.7) draws a stored response with `<ResponseView doc={attempt
 - **Saving.** The caption reads "Your response saves automatically." (DEC-58). While `attachStorage` reports `failed`
   it becomes a warning, and it returns once a write succeeds. `unavailable` and `superseded` have their own warnings.
   The binding flushes storage when the box loses focus.
-- **Time-up.** The lab calls `commitResponseInput()` before ticking and before storage handles page lifecycle events.
-  This drains pending DOM mutations, including unfinished composition input, even before the browser delivers its
-  mutation notifications. The engine checks the clock on each edit. It accepts edits before the deadline and
-  rejects edits first observed at or after it. The Section II screen must also commit before a lock or screen change.
+- **Time-up.** `commitResponseInput()` drains pending DOM mutations, including unfinished composition input, even
+  before the browser delivers its mutation notifications. The engine checks the clock on each edit. It accepts edits
+  before the deadline and rejects edits first observed at or after it. The lab calls it before ticking and before
+  storage handles page lifecycle events. In the app (B3.4, [workspace.md](workspace.md)) the shell calls it before
+  every tick (`startTicker`'s `beforeTick`), before every command a screen dispatches (`useDispatch`), so before
+  every lock or screen change, and on `visibilitychange`, `pagehide`, `pageshow` and `blur`, registered ahead of the
+  storage adapter's own handlers.
 
 ## Keys
 
@@ -75,8 +78,9 @@ The editor's keymap ([`controller.ts`](../../app/src/editor/controller.ts)) and 
 | Fallback | Ctrl+comma, then R I U P S Z Y J K A C W | same (Control, not Cmd) | DEC-64 |
 
 The toolbar is one Tab stop. Left, Right, Home and End move along it, and the row scrolls sideways to the focused
-function on a narrow pane. Escape returns to the box. Tab and Shift+Tab leave the box (DEC-56), so a tab character
-arrives only by paste or an input method.
+function on a narrow pane. Up and Down keep focus on that function and preserve the editor selection. Escape
+returns to the box. Tab and Shift+Tab leave the box (DEC-56), so a tab character arrives only by paste or an
+input method. The editor handles its Control + comma sequences even when the line reader is on.
 
 The special-character picker opens under its button. Its category dropdown offers All, Common, Currency, Greek,
 Latin, Mathematical, Arrows and Text. The grid's arrow keys move by cell and by row, Home and End move along the
@@ -96,8 +100,10 @@ toolbar's Paste can only use the asynchronous clipboard. A delayed Cut or Paste 
 the same editor, document and selection are still editable. A Cut that has already copied its text leaves the
 answer intact if the selection changes while permission is pending. Where the webview refuses Paste, nothing is inserted and the
 notice under the box names the keyboard chord (DEC-63). The box carries `data-native-context-menu="true"`, and its
-`contextmenu` events are not cancelled. The shell's suppression (ADR 0002 section 3, B0.7) must exempt it, so the
-context menu inside the box is the webview's native editing menu. Outside the box the shell suppresses it.
+`contextmenu` events are not cancelled. The shell's suppression (ADR 0002 section 3, B0.7) exempts it: the sitting
+window's `contextmenu` listener ([`root.tsx`](../../app/src/shell/root.tsx)) cancels the menu unless the target is
+inside such an element (`allowsNativeContextMenu` in [`focus.ts`](../../app/src/components/focus.ts)), so the
+context menu inside the box is the webview's native editing menu and outside the box there is none.
 
 | Engine | Keyboard cut, copy, paste | Toolbar Cut, Copy | Toolbar Paste | Context menu in the box | Evidence |
 |---|---|---|---|---|---|

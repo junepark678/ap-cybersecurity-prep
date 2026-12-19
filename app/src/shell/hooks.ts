@@ -1,4 +1,5 @@
 import { createContext } from 'preact';
+import { commitResponseInput } from './hooks/response-editor';
 import { useContext, useLayoutEffect, useReducer, useRef } from 'preact/hooks';
 import type { AnnotationStore } from '../annotations';
 import type { Command, Engine, EngineState, Phase, Result } from '../engine';
@@ -75,5 +76,8 @@ export function useAnnotationView(store: AnnotationStore): AnnotationView {
 /** Sends a command to the sitting's engine. Refusals come back as results and as `commandRejected` events. */
 export function useDispatch(): (command: Command) => Result {
   const engine = useEngine();
-  return command => engine.dispatch(command);
+  return command => {
+    commitResponseInput();
+    return engine.dispatch(command);
+  };
 }

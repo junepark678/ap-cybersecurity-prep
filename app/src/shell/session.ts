@@ -8,6 +8,18 @@ import {
   type AttemptStore, type RecordIdentity, type SaveStatus
 } from '../storage';
 import { text } from '../text/catalogue';
+import { commitResponseInput } from './hooks/response-editor';
+
+const LIFECYCLE: [target: 'document' | 'window', type: string][] = [
+  ['document', 'visibilitychange'], ['window', 'pagehide'], ['window', 'pageshow'], ['window', 'blur'],
+];
+function commitOnLifecycle(): () => void {
+  // A host without a page (the unit tests in Node) has no lifecycle to follow.
+  if (typeof document === 'undefined' || typeof window === 'undefined') return () => undefined;
+  const targets = { document, window };
+  for (const [target, type] of LIFECYCLE) targets[target].addEventListener(type, commitResponseInput);
+  return () => { for (const [target, type] of LIFECYCLE) targets[target].removeEventListener(type, commitResponseInput); };
+}
 
 type Binding = ReturnType<typeof attachStorage>;
 
@@ -60,7 +72,7 @@ export interface WindowSession {
   entry(examId: string): CatalogueEntry | undefined;
   questions(examId: string): QuestionPackage | undefined;
   /** Outstanding failures take priority over a successful save of another attempt. */
-  saveStatus(): SaveStatus | null;
+  saveStatus(id?: string): SaveStatus | null;
   /** The control home should focus next, set as a sitting or setup returns home. */
   returnFocus(): ReturnFocus;
   /** Storage, package and save changes that the engine's own state does not show. */
@@ -80,6 +92,8 @@ export interface WindowSession {
    */
   takeRestoreWarning(): boolean;
   openResults(id: string, expected?: AttemptIdentity): Promise<{ ok: true } | { ok: false; detail: string }>;
+  /** Pin the unsaved completion to this window's locked work, even if storage is replaced during export. */
+  completionFile(): AttemptFile | undefined;
   recoveryFiles(): AttemptFile[];
   deleteAttempt(identity: RecordIdentity): boolean;
   importAttempt(json: string): Promise<ImportResult>;
@@ -105,6 +119,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   let restoreWarning = false;
 
   const engine = createEngine((host.dependencies ?? browserDependencies)(id => packages.get(id)));
+  const stopCommitting = commitOnLifecycle();
   const saves = attachStorage(engine, store, reported => { status = reported; notify(); });
   const entry = (examId: string) => exams.find(exam => exam.id === examId);
 
@@ -198,8 +213,14 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     engine, saves, exams, examErrors, storageAvailable: store.available,
     entry,
     questions: examId => packages.get(examId),
-    saveStatus: () => !store.available ? 'unavailable' : saves.hasFailures() ? 'failed'
-      : status === 'failed' || status === 'unavailable' ? null : status,
+    saveStatus(id) {
+      if (!store.available) return 'unavailable';
+      if (saves.hasFailures(id)) return 'failed';
+      if (status === 'superseded' && (!id || engine.getState().readOnly)) return status;
+      if (status !== 'failed' && status !== 'unavailable' && status !== 'superseded') return status;
+      // Another attempt can fail or lose ownership in the same window. Check this finished record independently.
+      return id && saves.read(id)?.phase.kind === 'finished' ? 'saved' : null;
+    },
     returnFocus: () => focus,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     ensureQuestions,
@@ -250,6 +271,12 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       }
       return { ok: true };
     },
+    completionFile() {
+      const { phase, attempt, readOnly } = engine.getState();
+      if (readOnly || phase.kind !== 'finished' || !attempt || !saves.hasFailures(attempt.id)) return;
+      const json = saves.exportAttempt(attempt.id);
+      return json ? attemptFile(attempt, () => json) : undefined;
+    },
     recoveryFiles: () => saves.exportUnsaved().map(({ json, copy }) => recoveryFile(json, copy)),
     deleteAttempt(identity) {
       const result = saves.reset(identity.id, identity);
@@ -268,6 +295,8 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
     },
     continueHere: () => saves.continueHere(),
     dispose() {
+      commitResponseInput();
+      stopCommitting();
       offPhase();
       unwatch?.();
       release();
