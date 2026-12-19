@@ -15,66 +15,63 @@ stimulus:
   - type: log
     rows:
     - n: 1
-      text: 'May 12 19:40:02 volley-mon ids[221]: started mode=inline-prevent'
+      text: 'May 12 19:51:58 court-pad auth: Failed password for mnoll from 203.0.113.121'
     - n: 2
-      text: 'May 12 19:40:05 serve-mon ids[118]: started mode=passive (receives a copy of court network traffic)'
+      text: 'May 12 19:52:31 serve-mon ids[118]: alert sig=repeated-sign-in-failures src=203.0.113.121'
     - n: 3
-      text: 'May 12 19:52:31 volley-mon ids[221]: alert sig=scan-sweep src=203.0.113.118 action=block-source'
+      text: 'May 12 19:53:02 serve-mon ids[118]: heartbeat ok'
     - n: 4
-      text: 'May 12 19:52:31 volley-mon ids[221]: dropped 214 packets from src=203.0.113.118'
+      text: 'May 12 19:53:15 court-pad auth: Failed password for mnoll from 203.0.113.121'
     - n: 5
-      text: 'May 12 19:58:10 volley-mon ids[221]: alert sig=repeated-sign-in-failures src=203.0.113.121 response=report-only'
+      text: 'May 12 19:54:20 court-pad auth: Failed password for mnoll from 203.0.113.121'
     - n: 6
-      text: 'May 12 20:03:44 serve-mon ids[118]: heartbeat ok'
-    - n: 7
-      text: 'May 12 20:05:12 serve-mon ids[118]: alert sig=repeated-sign-in-failures src=203.0.113.121 response=report-only'
-    caption: Sensor log for the Firline Sports indoor playing court network
+      text: 'May 12 19:55:00 serve-mon ids[118]: status mode=passive (receives a copy of court network traffic)'
+    caption: Sign-in and sensor log for the Firline Sports indoor playing court network
 stem:
 - type: paragraph
-  text: An analyst attributes an alert on the court network to a network intrusion detection
-    system (NIDS). Which row contains the alert that supports this conclusion?
+  text: Sign-in failures from 203.0.113.121 continued in rows 4 and 5 after the sensor raised
+    its alert in row 2. Which row shows why the sensor did not stop them?
 options:
   A:
   - type: paragraph
-    text: Row 3
+    text: Row 1
   B:
   - type: paragraph
-    text: Row 4
+    text: Row 2
   C:
   - type: paragraph
-    text: Row 5
+    text: Row 3
   D:
   - type: paragraph
-    text: Row 7
+    text: Row 6
 key: D
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Row 3 is an alert from volley-mon, which row 1 shows running inline in prevent mode, and
-    it blocks the source.'
-  B: 'Row 4 records packets dropped by volley-mon, an intervention, not a report alone.'
-  C: 'Row 5 is an alert without a block, but it comes from volley-mon, the inline prevention
-    sensor, so it does not show a NIDS.'
-  D: 'Row 7 is an alert from serve-mon, which row 2 shows in passive mode on a copy of traffic,
-    with response=report-only.'
-misconception_tags: [no-block-means-nids, drop-is-report, prevention-alert-is-detection-only]
+  A: 'Row 1 is the first failure, before any alert, so it says nothing about how the sensor responds.'
+  B: 'Row 2 shows the alert, but not what kind of sensor raised it or whether that sensor can act.'
+  C: 'Row 3 shows the sensor working normally, which does not explain why it took no action.'
+  D: 'Row 6 shows serve-mon running passively on a copy of the traffic. It is a network intrusion detection
+    system (NIDS), which reports without blocking.'
+misconception_tags: [earliest-event-as-cause, alert-implies-response, healthy-sensor-blocks]
 explanation:
 - type: paragraph
-  text: A network intrusion detection system (NIDS) monitors traffic and reports suspicious
-    activity without intervening. Row 2 shows that serve-mon receives a copy of the traffic.
-    Its alert appears in row 7. The similar alert in row 5 comes from a sensor that can
-    block traffic, as rows 3 and 4 show.
+  text: Row 6 shows that serve-mon watches a copy of the court traffic rather than sitting in its
+    path. That makes it a network intrusion detection system (NIDS). A NIDS raises an alert and
+    takes no countermeasure, so the attempts from 203.0.113.121 could continue after row 2.
+    Rows 1 to 3 show a failure, the alert and a healthy sensor, none of which explains the
+    missing block.
 difficulty: easy
-est_seconds: 55
+est_seconds: 50
 calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: locate
-  concept: passive-sensor-alert
+  concept: passive-sensor-cannot-stop-attempts
   evidence_kind: log-line
   direction: inverse
-scenario: e3-firline-sensor-modes
+scenario: e3-firline-passive-alert
 artifacts: [log]
 verification:
   kind: none
