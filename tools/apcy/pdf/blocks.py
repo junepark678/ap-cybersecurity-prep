@@ -181,14 +181,18 @@ class Document:
                 )
             elif kind == "message":
                 self.line(r"\capline{MESSAGE}{}")
+                previous = None
                 for field in block["headers"]:
+                    if previous == "To" and field["name"] == "Subject":
+                        self.line(r"\vskip3pt\hairline")
                     self.line(
                         r"{\sffamily\small\textbf{",
                         text(field["name"]),
-                        r"}\quad ",
+                        ":} ",
                         text(field["value"]),
                         r"\par}",
                     )
+                    previous = field["name"]
                 self.blocks(block["body"])
             elif kind == "excerpt":
                 self.line(r"\capline{EXCERPT}{", text(block["title"]), "}")

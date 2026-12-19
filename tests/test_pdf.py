@@ -80,6 +80,21 @@ def test_literal_breaks_do_not_interpolate_record_text_into_latex():
         )
 
 
+def test_message_header_separators():
+    message = load_yaml(Path("exams/exam-3/items/q06.yaml"))["stimulus"]["blocks"][0]
+    doc = Document("Demo", "Evidence")
+    doc.blocks([message])
+    rendered = "".join(
+        node["c"][1] if node["t"] == "RawInline" else node["c"] for node in doc.inlines
+    )
+    sender, recipient, subject = [
+        rendered.index(r"\textbf{" + field["name"] + ":} " + field["value"])
+        for field in message["headers"]
+    ]
+    assert rendered.count(r"\hairline") == 1
+    assert sender < recipient < rendered.index(r"\hairline") < subject
+
+
 def grid_widths(columns, row, *, numbered=True):
     doc = Document("Demo", "Evidence")
     doc.blocks([{"type": "table", "columns": columns, "rows": [row], "row_numbers": numbered}])
