@@ -70,6 +70,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.count-status` | a web-log block (compact or combined); the stem gives one three-digit status as its inline code run and optionally a window | the option holding the number of rows with exactly that status |
 | `logs.row-containing` | a log block; the stem gives the text as one inline code run or one double-quoted string; options are row numbers (`3` or `Row 3`) | the option naming the row whose text contains it |
 | `logs.time-origin` | four accepted sign-ins, normal hours and two usual addresses | the event outside normal hours that also came from an unexpected address |
+| `logs.bid-requests` | one approved project and four requests for bids or public summaries | the two unauthorized requests and how many returned a bid |
 | `logs.alert-cutoff` | one replay log, the current cutoff, two inclusive limits and a recommendation for each cutoff | the only cutoff with enough true alerts and no more false alerts than allowed |
 | `logs.url-limit` | one inclusive URL limit and four requests with URL and reply lengths | the request whose URL exceeds the limit |
 | `logs.url-parts` | two byte counts per request ID and one inclusive URL limit | the ID whose combined URL length exceeds the limit |
@@ -95,6 +96,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `policy.lockout-threshold` | a lockout profiles table, an account class and a duration | the failed sign-in count for that class and duration |
 | `policy.password-configuration` | current settings and a change to the minimum and required character types | the exact new minimum and required types, with no extra requirements |
 | `policy.minimum-length` | one length rejected as too short and two accepted lengths | the minimum established by the adjacent rejection and acceptance |
+| `policy.length-compliance` | a required minimum and one acceptance per computer | whether each acceptance disproves compliance or leaves it unresolved |
 | `policy.guard-coverage` | entrance and inspection requirements for two guards | the post and patrol that cover each location in person at the required times |
 | `policy.wireless-profile` | replacement settings listing beacon broadcasts and protection by profile | the profile with broadcasts off and WPA3 protection |
 | `policy.profile-comparison` | two candidate profiles from the wireless inventory | the less discoverable profile with an accurate comparison of frame protection |
@@ -222,6 +224,15 @@ Give the server's default and numbered inbound rules. The recipe treats HTTPS, T
 Follow the [sign-in example](../../tests/fixtures/verify/time-origin.yaml). Use the same account in the question, caption and four uniquely numbered accepted-password events. Keep the events on one host and one date. Give an increasing, inclusive normal window in `HH:MM` and two distinct expected addresses. For example, an end of `16:30` includes `16:30:00` and excludes `16:30:01`.
 
 Give each event one option. “First” and “last” use the earliest and latest timestamps for the named address, regardless of row order. “Morning” means 06:00 to just before noon and “afternoon” means noon to just before 18:00. Each description must identify one event unambiguously. An unexpected address during normal hours and a usual address after hours each satisfy only half of the warning.
+
+#### `logs.bid-requests`
+
+Follow the [project requests](../../tests/fixtures/verify/bid-requests.yaml).
+Print four numbered events in chronological order for one account on one host
+and date. The account can read any summary and bids for one stated project.
+Include two bid requests for distinct unapproved projects. Count both requests
+even if denied, then count deliveries among just those two. Each choice names
+two distinct rows and a count of zero, one or two deliveries.
 
 ### Alert cutoff replays
 
@@ -698,6 +709,14 @@ For `policy.minimum-length`, put the [length observations](../../tests/fixtures/
 > Spring Arts tests a new local password policy. The length check rejects 7 characters as too short and accepts 10 and 8. Which change record describes the setting?
 
 Give two distinct passing lengths in either order. Both must exceed the rejected length, and the shorter must be exactly one character above it. Print each option as `The minimum password length is 8 characters.` or use `maximum` for a distractor. Acceptance of 10 alone provides no upper bound. A gap between the rejection and the first acceptance leaves the minimum unresolved.
+
+#### Minimum length compliance
+
+Follow the [two-computer example](../../tests/fixtures/verify/policy-compliance.yaml)
+for `policy.length-compliance`. Give a minimum of at least two characters and
+one accepted length per computer. An acceptance below the minimum disproves
+compliance. An acceptance at or above the minimum leaves enforcement unknown.
+State both results in each option, front computer first.
 
 ### outages
 
