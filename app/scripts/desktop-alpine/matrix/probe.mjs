@@ -14,6 +14,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { deflateSync } from 'node:zlib';
+import { decodePng } from '/smoke/png.mjs';
 import { WebDriverClient } from '/smoke/webdriver.mjs';
 
 const env = process.env;
@@ -135,15 +136,18 @@ const wayland = {
   window() {
     const found = this.tool('window', TITLE);
     if (found.status !== 0) return null;
-    const match = /(\d+)x(\d+)\+(-?\d+)\+(-?\d+)/.exec(found.stdout);
-    return match ? { id: found.stdout.trim().split(' ')[0], width: Number(match[1]), height: Number(match[2]), x: Number(match[3]), y: Number(match[4]) } : null;
+    const match = /^(\S+) (\d+)x(\d+)\+(-?\d+)\+(-?\d+) (\d+)x(\d+) (\S*)/.exec(found.stdout.trim());
+    return match ? { id: match[1], width: Number(match[2]), height: Number(match[3]), x: Number(match[4]), y: Number(match[5]),
+      frame: `${match[6]}x${match[7]}`, class: match[8] } : null;
   },
   shot() {
-    const file = path.join(OUT, '.shot.rgb');
+    const file = path.join(OUT, '.shot.png');
     const made = this.tool('shot', file);
     if (made.status !== 0) throw new Error('screenshot failed: ' + made.stderr);
-    const [width, height] = made.stdout.trim().split('x').map(Number);
-    return { width, height, data: readFileSync(file) };
+    const image = decodePng(readFileSync(file));
+    const data = Buffer.alloc(image.width * image.height * 3);
+    for (let i = 0; i < image.width * image.height; i += 1) image.data.copy(data, i * 3, i * image.channels, i * image.channels + 3);
+    return { width: image.width, height: image.height, data };
   },
   names(window) { return [this.tool('names', window.id).stdout.trim()]; },
   focus() {},
