@@ -17,6 +17,7 @@ from typing import Any
 from apcy import blueprint_constants as K
 from apcy.keyrules import distance_violations, grid_violations, make_grid
 from apcy.rulelib import Violation, span
+from apcy.verify.helpers.capacity import COMPACT_COSTS
 from apcy.verify.helpers.firewall import make_packet
 from apcy.yamlio import LoadError, load_yaml
 
@@ -320,9 +321,11 @@ def _numeric_order_value(text: str) -> tuple[tuple[Decimal, ...] | None, str, st
         return (_clock_minutes(match[1]), Decimal(match[2])), "report time/minutes", ""
 
     # Only the parenthesized pairs get their labels from the stem. Do not mix the two forms.
-    if text.startswith("($"):
-        match = re.fullmatch(rf"\({_DOLLARS}, {_DOLLARS}\)", text)
-        unit = "(local/plan)"
+    if text.startswith("($") or re.match(r"\(\s*,\s*\$", text):
+        match = COMPACT_COSTS.fullmatch(text)
+        if not match:
+            return None, "", "has an invalid cost comparison"
+        return tuple(Decimal(s[1:].replace(",", "")) for s in match.groups()), "(local/plan)", ""
     elif re.match(r"Coverage costs \S+ with local checks alone and\b", text):
         match = re.fullmatch(
             rf"Coverage costs {_DOLLARS} with local checks alone and {_DOLLARS} with the plan\.",
