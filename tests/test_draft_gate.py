@@ -110,6 +110,17 @@ def test_gate_rejects_unloaded_records_even_when_only_record(drafts, capsys, nam
     assert "unexpected draft record path" in capsys.readouterr().out
 
 
+def test_gate_validates_layout_with_renderer_rules(drafts):
+    layout = EXAM / "layout.yaml"
+    write_record(layout, {"break_before": [1, 60]})
+    assert run("draft", "gate") == 0
+    for invalid in ({"break_before": [61]}, {"break_before": [True]}, {"key": "A"}):
+        write_record(layout, invalid)
+        assert run("draft", "gate") == 1
+    layout.write_text("break_before: [", encoding="utf-8")
+    assert run("draft", "gate") == 1
+
+
 def test_partial_verify_rejects_duplicates_without_manifest(drafts, capsys):
     shutil.copyfile(INLINE, INLINE.with_name("q005.yaml"))
     assert run("verify", "--partial", INLINE.parents[1]) == 1

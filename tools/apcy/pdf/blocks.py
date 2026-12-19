@@ -76,17 +76,30 @@ class Document:
             self.line(r"\\" + (r"\midrule" if not index else ""))
         self.line(r"\end{grid}")
 
-    def literal(self, line: str, label: str = "", *, cells: int = 76) -> None:
-        # Source Code Pro at 9 pt, 5.4 pt per cell. Even on A4, 76 cells leave
-        # room for the 31 pt number gutter and a right inset. Keep spaces literal.
+    def literal(self, line: str, label: str = "", *, cells: int = 88) -> None:
+        # 9 pt Source Code Pro scaled by 0.92 uses 4.97 pt per cell.
+        # On A4, 88 cells and the 31 pt gutter fit inside 172 mm.
         line = line.expandtabs(4)
-        for offset in range(0, max(1, len(line)), cells):
-            span = line[offset : offset + cells]
+        mark = label
+        while True:
+            end = cells
+            if label and len(line) > cells:
+                # Keep the origin and port together in authentication logs.
+                origin = line.rfind(" from ", 0, cells)
+                space = line.rfind(" ", 0, cells)
+                if origin > 0 and len(line) - origin - 1 <= cells:
+                    end = origin + 1
+                elif space > 0 and len(line[space + 1 :].partition(" ")[0]) <= cells:
+                    # If a token must split anyway, use the full width of this row.
+                    end = space + 1
+            span, line = line[:end], line[end:]
             content = "".join(
                 rf"\char{ord(char)}{{}}" if char in r" \{}$%&#_^~" else char for char in span
             )
-            mark = "→" if offset else label
             self.line(rf"\literal{{{mark}}}{{{content}}}")
+            if not line:
+                break
+            mark = "→"
 
     def blocks(self, blocks: list[Record]) -> None:
         for block in blocks:
@@ -123,7 +136,7 @@ class Document:
                 # The schema restricts src to figures/<safe basename>.svg.
                 self.line(r"\capline{FIGURE}{", text(block.get("caption", block["alt"])), "}")
                 self.line(
-                    r"\centerline{\includegraphics[width=.62\linewidth,height=28mm,"
+                    r"\centerline{\includegraphics[width=.94\linewidth,height=70mm,"
                     r"keepaspectratio]{" + block["src"] + ".pdf}}"
                 )
             elif kind == "message":
