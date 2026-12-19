@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { expect, test } from './fixtures.ts';
 import { advanceExamClock, dispatchKeyByCode, expectInside, expectNoHorizontalOverflow, pressCode, requirementHelpers } from './harness.ts';
 import { outDir } from './support/paths.ts';
+import { decodePng } from './support/png.ts';
 
 // Synthetic requirements only: nothing here reads the UI specs.
 const fixtures = requirementHelpers({ dir: () => resolve(import.meta.dirname, 'fixtures'), scope: 'self-test' });
@@ -101,10 +102,14 @@ test('geometry helpers detect overflow and containment', async ({ page }) => {
 });
 
 test('shot writes a stable per-project file and refuses a name collision', async ({ page, shot }, testInfo) => {
+  const viewport = { width: 640, height: 480 };
+  await page.setViewportSize(viewport);
   await page.setContent('<h1>shot</h1>');
   const path = await shot('selftest');
   expect(existsSync(path)).toBe(true);
   expect(path).toContain(join('screenshots', testInfo.project.name));
   expect(path.endsWith('harness-selftest--selftest.png')).toBe(true);
+  expect(await page.evaluate(() => window.devicePixelRatio)).toBe(1);
+  expect(decodePng(readFileSync(path))).toMatchObject(viewport);
   await expect(shot('selftest')).rejects.toThrow(/name collision/);
 });
