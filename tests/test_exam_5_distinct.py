@@ -45,9 +45,10 @@ def test_permutations_and_stale_keys(number, answer):
             selects(item, selected)
 
 
-def acl(**cells):
-    """Q30 with printed cells replaced: {"r6": {5: "10.55.3.68"}} sets rule 6's source."""
-    item = record(30)
+def acl(base=None, **cells):
+    """The earlier Q30 table, whose rule 6 was a host denial under rule 4, with printed cells
+    replaced: {"r6": {5: "10.55.3.68"}} sets rule 6's source."""
+    item = base or load_yaml(Path("tests/fixtures/verify/shadowed-host-rule.yaml"))
     rows = item["stimulus"]["blocks"][0]["rows"]
     for name, edits in cells.items():
         row = rows[int(name[1:]) - 1]
@@ -117,6 +118,27 @@ def test_q30_covers_wildcard_ports_by_protocol(protocol):
         r7={3: other_protocol},
     )
     selects(item, "A")
+
+
+@pytest.mark.parametrize(
+    "cells,outcome",
+    [
+        ({}, "A"),
+        # A one-way rule 3 no longer covers outbound traffic, so every rule decides something.
+        ({"r3": {2: "Inbound"}}, "exactly one rule that decides no packet"),
+        # Rule 6 reaches .38, which rule 2 decides first, so no single rule covers it.
+        ({"r6": {5: "10.55.3.20 - 10.55.3.38"}}, "exactly one earlier rule"),
+        # Rule 2 turns two-way and covers rule 4 instead, while rule 6 moves past every range.
+        ({"r2": {2: "Both"}, "r6": {2: "Inbound", 5: "10.55.3.68"}}, "D"),
+    ],
+)
+def test_q30_two_way_cover_makes_the_outbound_denial_unused(cells, outcome):
+    item = acl(record(30), **cells)
+    if outcome in (None, *OPTION_LABELS):
+        selects(item, outcome)
+    else:
+        status, message = check(item)
+        assert status == runner.FAILED and outcome in message, message
 
 
 def test_q46_own_alert_accepts_the_nips_row_with_a_simultaneous_nids_alert():
