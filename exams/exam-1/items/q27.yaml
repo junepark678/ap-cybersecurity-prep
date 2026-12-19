@@ -16,20 +16,20 @@ stem:
     text: >-
       Brightquay Textiles encrypts a weaving pattern before storing it. A designer and a
       visitor each get a copy of the stored file. Only the designer has the key. Which
-      description fits both copies?
+      description identifies the stored form and who can read the pattern?
 options:
   A:
     - type: paragraph
-      text: "Ciphertext. The designer can recover the pattern, but the visitor cannot."
+      text: "Ciphertext — designer alone"
   B:
     - type: paragraph
-      text: "Ciphertext. The visitor and the designer can both recover the pattern."
+      text: "Ciphertext — designer and visitor"
   C:
     - type: paragraph
-      text: "Plaintext. The designer can recover the pattern, but the visitor cannot."
+      text: "Plaintext — designer alone"
   D:
     - type: paragraph
-      text: "Plaintext. The visitor and the designer can both recover the pattern."
+      text: "Plaintext — designer and visitor"
 key: A
 option_order: fixed
 judgment: false

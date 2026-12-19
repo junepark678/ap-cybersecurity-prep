@@ -8,7 +8,7 @@ validated in a student trial. This pilot still requires council review.
 ## Section I counts and record hashes
 
 Section I has 60 questions, including 16 questions in 5 shared sets.
-The reading load is 5,805 words. Estimated answering time is 3,977 seconds.
+The reading load is 5,851 words. Estimated answering time is 3,990 seconds.
 
 | Group | Count by value |
 | --- | --- |
@@ -22,7 +22,7 @@ The reading load is 5,805 words. Estimated answering time is 3,977 seconds.
 
 | Record | SHA-256 |
 | --- | --- |
-| Exam | `8605cab61d096ad66783188d6627056ef277ab6fc740522c5bccd593df1642bc` |
+| Exam | `a1bce5f2e3ea5750a3844853241d6c65b2506f6c111d60d56a4f84fd04e62e0f` |
 | Manifest | `2ecb5061eed7458fdf9e58bece2204136028d5c2815ce51bac626ecf3a8449c7` |
 | FRQ | `c5866c5c639691f9613b72ae98453b11a3f72143d2abbee356497d0a70019def` |
 
