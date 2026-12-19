@@ -12,6 +12,9 @@ from apcy.yamlio import load_yaml
 
 
 def record(number):
+    """A printed Exam 2 record. Number 0 is the earlier Q54, kept to test the added-denial form."""
+    if number == 0:
+        return load_yaml(Path("tests/fixtures/verify/added-denial.yaml"))
     return load_yaml(Path(f"exams/exam-2/items/q{number:02}.yaml"))
 
 
@@ -19,7 +22,7 @@ def check(item, key):
     return runner.check_hook(parse_item(item, {}), item["verification"]["hook"], key)
 
 
-@pytest.mark.parametrize("number", [16, 54, 56])
+@pytest.mark.parametrize("number", [0, 16, 54, 56])
 def test_network_permutations_and_stale_keys(number):
     item = record(number)
     original = item["options"]
@@ -31,7 +34,7 @@ def test_network_permutations_and_stale_keys(number):
             assert f"selects {key}" in check(item, stale)
 
 
-@pytest.mark.parametrize("number", [16, 54, 56])
+@pytest.mark.parametrize("number", [0, 16, 56])
 @pytest.mark.parametrize("field", ["stem", "caption", "distractor", "duplicate", "extra"])
 def test_unreadable_questions_and_choices_fail_closed(number, field):
     item = record(number)
@@ -105,7 +108,7 @@ def test_reject_inconsistent_or_stale_log_evidence(number, row, old, new):
 
 
 def test_earlier_denial_moves_the_answer_without_changing_any_permit():
-    item = record(54)
+    item = record(0)
     rows = item["stimulus"]["blocks"][0]["rows"]
     rows[0][-1] = "10.52.8.21 - 10.52.8.23"
     assert "selects B" in check(item, "C")
@@ -127,7 +130,7 @@ def test_earlier_denial_moves_the_answer_without_changing_any_permit():
     ],
 )
 def test_reject_broken_overlap_or_order(row, column, value):
-    item = record(54)
+    item = record(0)
     item["stimulus"]["blocks"][0]["rows"][row][column] = value
     assert "could not evaluate" in check(item, "C")
 
@@ -137,7 +140,7 @@ def test_fallback_and_outbound_prediction_do_not_supply_each_others_decisions():
     assert all(rule.action == "allow" for rule in rules_of(fallback))
     assert "top down" not in fallback.stem_text and "first match" not in fallback.stem_text
 
-    prediction = parse_item(record(54), {})
+    prediction = parse_item(record(0), {})
     rules = rules_of(prediction)
     # No universal fallback or pair of initial permits to transfer back to Q1.
     assert all(not rule.port.wildcard and rule.source.kind == "range" for rule in rules)
@@ -152,3 +155,27 @@ def test_fallback_and_outbound_prediction_do_not_supply_each_others_decisions():
         matches.append(actions)
     assert [i for i, actions in enumerate(matches) if actions[0] == "allow"] == [2]
     assert [i for i, actions in enumerate(matches) if actions[-1] == "allow"] == [0, 3]
+
+
+def test_inserted_denial_fails_only_through_its_protocol():
+    item = record(54)
+    rows = item["stimulus"]["blocks"][0]["rows"]
+    assert check(item, "C") is None
+    # With the intended protocol, the new rule blocks every annex request, and only TCP passes.
+    rows[1][3] = "UDP"
+    assert "selects A" in check(item, "C")
+    rows[1][3] = "TCP"
+    # Order still matters: a later rule 2 would let rule 4 allow TCP from .24 as well.
+    rows[1], rows[3] = rows[3], rows[1]
+    rows[1][0], rows[3][0] = "2", "4"
+    assert "not unique" in check(item, "C")
+
+
+@pytest.mark.parametrize("field", ["distractor", "extra"])
+def test_protocol_mismatch_choices_fail_closed(field):
+    item = record(54)
+    if field == "distractor":
+        item["options"]["D"][0]["text"] += " or the reverse"
+    else:
+        item["options"]["D"].append({"type": "paragraph", "text": "Ignore the log."})
+    assert check(item, item["key"]) is not None
