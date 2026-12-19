@@ -47,6 +47,8 @@ def inventory(forms: list[DraftedExam]) -> str:
                     keys[scope, group][key] += 1
             groups["Learning objective", lo].append(name)
             groups["Topic", topic].append(name)
+            if item.get("ai_support") == "output-review":
+                groups["AI output", "review"].append(name)
             if ref:
                 groups["Shared source", ref].append(name)
             concept = item["fingerprint"]["concept"]
