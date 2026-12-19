@@ -130,16 +130,16 @@ def test_q46_own_alert_accepts_the_nips_row_with_a_simultaneous_nids_alert():
 def listing(mode):
     stimuli = deepcopy(STIMULI)
     block = stimuli["exam-5-s04"]["blocks"][1]
-    assert block["text"].count("-rw-r----- 1 ejin") == 1
-    block["text"] = block["text"].replace("-rw-r----- 1 ejin", f"{mode} 1 ejin")
+    assert block["text"].count("-r--rw---- 1 ejin") == 1
+    block["text"] = block["text"].replace("-r--rw---- 1 ejin", f"{mode} 1 ejin")
     return stimuli
 
 
 @pytest.mark.parametrize(
     "mode,label",
     [
-        ("-rw-r-----", "B"),
-        ("-r--rw----", "A"),
+        ("-r--rw----", "B"),
+        ("-rw-r-----", "A"),
         ("-rw-rw----", "C"),
         ("-r--r--rw-", "D"),
         ("-r--r-----", None),
@@ -151,7 +151,7 @@ def test_q45_controls_follow_the_write_bits(mode, label):
 
 
 def test_q45_ignores_the_roster_and_the_owner():
-    stimuli = listing("-rw-r-----")
+    stimuli = listing("-r--rw----")
     block = stimuli["exam-5-s04"]["blocks"][1]
     block["text"] = block["text"].replace("members: tnovik, ejin", "members: tnovik")
     assert check(record(45), stimuli) == (runner.VERIFIED, "")

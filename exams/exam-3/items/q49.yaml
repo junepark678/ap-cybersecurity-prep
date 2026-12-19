@@ -41,7 +41,10 @@ options:
       text: "Connecting the drive launched a program that erased the list."
 key: D
 option_order: free
-judgment: false
+judgment: true
+runner_up:
+  option: A
+  why: "It correctly blames a program for erasing the list, but row 4 shows the folder opened at 14:07:20, seven seconds after row 3 records the erasure, so the opening cannot have started that program."
 option_evidence:
   A: "The folder opened seven seconds after deletion."
   B: "Row 3 records a deletion by a program, not a replacement copy."

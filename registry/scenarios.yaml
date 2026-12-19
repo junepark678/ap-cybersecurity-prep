@@ -14,7 +14,7 @@ namespaces:
   exam-2:
     organizations: [Dewbasket Orchards, Spiralfin Hatchery, Russetwheel Repair, Cinderbay Kilns, Reedmarsh Storage, Oatspire Radio]
     sectors: [fruit growing, aquaculture, cycle maintenance, ceramics, records storage, community broadcasting]
-    settings: [orchard irrigation shed, fish nursery, shared cycle workshop, glaze studio, cold storage annex, local broadcast booth, barrel store, ridge pump house]
+    settings: [orchard irrigation shed, fish nursery, shared cycle workshop, glaze studio, cold storage annex, local broadcast booth, barrel store, ridge pump house, packing barn, hilltop well house, grading hut]
     people: [Owen Tern, Nia Leto, Rina Weiss, Arturo Beck, Maris Ivo, Kai Oren, Jules Benet, Ina Corso]
     usernames: [otern, nleto, rweiss, abeck, mivo, koren, jbenet, icorso, dewops, pumptech, pondshift, kilnlead]
     hostnames: [dew-hub, grove-ap, rainpost, pond-fs, kiln-log, pedal-04, shed-edge, harvest-ws, tank-probe, oat-cast, repair-tab, reed-store]
@@ -27,7 +27,7 @@ namespaces:
     settings: [render suite, rehearsal wing, fitting room, editorial office, indoor playing court, soundproof mixing room, wardrobe entrance, production screening room]
     people: [Lina Roe, Tomas Del, Aki Sorrel, Nora Kern, Remi Pal, Mina Cole, Bela Sung, Mateo Noll, Ira Pell]
     usernames: [lroe, tdel, asorrel, nkern, rpal, mcole, bsung, mnoll, ipell, celops, riglead, reedstaff, soundcrew]
-    hostnames: [cel-forge, tone-desk, rig-02, prop-bay, leaf-edge, cutroom-ap, reed-cache, kit-scan, score-ws, plume-mix, court-pad, frame-nas, cel-01, cel-02, mix-desk, mix-02, audio-nas, club-ws, reed-pc]
+    hostnames: [cel-forge, tone-desk, rig-02, prop-bay, leaf-edge, cutroom-ap, reed-cache, kit-scan, score-ws, plume-mix, court-pad, frame-nas, cel-01, cel-02, mix-desk, mix-02, audio-nas, club-ws, reed-pc, volley-mon, serve-mon]
     domains: [celgrove.test, highreed.test, thorncap.test, glassmoth.test, firline.test, whiteplume.test]
     address_blocks: [10.53.0.0/16, 172.22.0.0/16, 203.0.113.112/28]
     file_names: [render.sh, cue.txt, dialog.csv, jacket.pdf, cel.png, track.log, cast.key, frames.bin, teams.csv, timings.txt, mix.txt, beats.txt, takes.csv, music.txt, tempo.txt, part.txt, cast.txt]

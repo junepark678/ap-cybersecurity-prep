@@ -22,16 +22,16 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Keep encrypting, and give the clinic the shared key by phone, apart from the email
+    text: Keep encrypting, and give the clinic the shared key by phone, apart from the email.
   B:
   - type: paragraph
-    text: Keep sending the key in the same email, but switch to a longer key for the same tool
+    text: Keep sending the key in the same email, but switch to a longer key for the same tool.
   C:
   - type: paragraph
-    text: Encrypt with the shared key, and send the clinic a different key that decrypts the file
+    text: Encrypt with the shared key, and send the clinic a different key that decrypts the file.
   D:
   - type: paragraph
-    text: Email the records unencrypted, and keep the shared key locked away at the refuge
+    text: Email the records unencrypted, and keep the shared key locked away at the refuge.
 key: A
 option_order: free
 judgment: true
@@ -42,7 +42,7 @@ runner_up:
 option_evidence:
   A: The clinic still needs the same shared key to decrypt, and sending it apart from the file means a
     reader of the email thread gets ciphertext without the key.
-  B: The stem's weakness is that the key travels with the file; a longer key does not change that.
+  B: The weakness is that the key travels with the file, and a longer key does not change that.
   C: A symmetric tool uses the same shared key to decrypt as to encrypt, so a different key cannot recover
     the file.
   D: Without encryption, anyone who reads the email thread can read the records.
