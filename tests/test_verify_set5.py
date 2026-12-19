@@ -154,6 +154,29 @@ def window(output=OUTPUT):
     )
 
 
+FISH_UPDATE = "ac" * 32
+BIRD_UPDATE = "cb" * 32
+UPDATES = OUTPUT.replace(f"fish.txt - {CHANGED}", f"fish.txt - {FISH_UPDATE}").replace(
+    f"birds.txt - {CHANGED}", f"birds.txt - {BIRD_UPDATE}"
+)
+
+
+def change_report(output=UPDATES, *, checked="11:28", approved=BIRD_UPDATE[:8]):
+    return printed(
+        terminal(output),
+        f"A separate check at {checked} confirmed the trusted digest for birds.txt. "
+        "The only change approved during monitoring was the update shown with a digest "
+        f"beginning {approved}. Which report correctly interprets a file’s earliest mismatch "
+        "and gives the narrowest interval for the change that caused it?",
+        (
+            "After 11:20 and by 11:28 — approved update to fish.txt",
+            "After 11:28 and by 11:34 — possible tampering with birds.txt",
+            "After 11:28 and by 11:41 — possible tampering with fish.txt",
+            "After 11:30 and by 11:34 — approved update to birds.txt",
+        ),
+    )
+
+
 def deadline(output=OUTPUT):
     return printed(
         terminal(output),
@@ -340,6 +363,7 @@ CASES = [
     (PEER, peer, "B"),
     (BASELINE, baseline, "D"),
     (WINDOW, window, "B"),
+    (WINDOW, change_report, "C"),
     (DEADLINE, deadline, "C"),
     (WRITER, writer, "A"),
     (WRITER, member_writer, "C"),
@@ -546,6 +570,77 @@ def test_invalid_or_ambiguous_sample(item):
 def test_invalid_digest_output(old, new):
     with pytest.raises(ValueError):
         registry.lookup(WINDOW)(window(OUTPUT.replace(old, new)))
+
+
+def test_change_report_uses_the_approval_separately_from_the_two_change_windows():
+    # The same two windows support opposite diagnoses if the other update was approved.
+    repeat = UPDATES.replace(
+        f"11:50  check\nfish.txt - {TRUSTED}", f"11:50  check\nfish.txt - {FISH_UPDATE}"
+    )
+    for output in (UPDATES, repeat):
+        changed = change_report(output, approved=FISH_UPDATE[:8])
+        assert "selects B" in runner.check_hook(changed, WINDOW, "C")
+        assert runner.check_hook(changed, WINDOW, "B") is None
+
+    # Move the fish mismatch to the earlier check. A later separate check then
+    # narrows the bird window enough for the approved update report to be true.
+    early = UPDATES.replace(
+        f"11:28  check\nfish.txt - {TRUSTED}", f"11:28  check\nfish.txt - {FISH_UPDATE}"
+    )
+    assert "no option" in runner.check_hook(change_report(early), WINDOW, "C")
+    revised = change_report(early, checked="11:30")
+    assert "selects D" in runner.check_hook(revised, WINDOW, "C")
+    assert runner.check_hook(revised, WINDOW, "D") is None
+    assert (
+        runner.check_hook(
+            change_report(early, checked="11:30", approved=FISH_UPDATE[:8]), WINDOW, "A"
+        )
+        is None
+    )
+    assert "not unique: options C, D" in runner.check_hook(
+        change_report(checked="11:30"), WINDOW, "C"
+    )
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        change_report(approved="12345678"),  # Absent.
+        change_report(approved=TRUSTED[:8]),  # A trusted value is not an update.
+        change_report(approved=BIRD_UPDATE[:7]),
+        change_report(UPDATES.replace(FISH_UPDATE, BIRD_UPDATE[:8] + FISH_UPDATE[8:])),
+        change_report(UPDATES.replace(FISH_UPDATE, BIRD_UPDATE)),  # Two files, same version.
+        change_report(UPDATES.replace(FISH_UPDATE, TRUSTED)),  # No fish mismatch.
+        change_report(checked="11:19"),
+        change_report(checked="11:34"),
+        change_report(checked="11:64"),
+        edit_option(change_report(), 0, "After 11:28 and by 11:28 — approved update to fish.txt"),
+        edit_option(change_report(), 0, "After 11:20 and by 11:28 — approved update to notes.csv"),
+        edit_option(change_report(), 0, "After 11:20 and by 11:28 — approved update to birds.txt"),
+        edit_option(
+            change_report(), 0, "After 11:20 and by 11:28 — proven tampering with fish.txt"
+        ),
+        edit_option(change_report(), 0, "After 11:20 and by 11:28"),
+    ],
+)
+def test_change_report_rejects_ambiguous_approvals_or_unreadable_claims(item):
+    with pytest.raises(ValueError):
+        registry.lookup(WINDOW)(item)
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("birds.txt", "notes.csv"),
+        ("confirmed", "contradicted"),
+        ("only change approved", "only change rejected"),
+        ("earliest", "latest"),
+    ],
+)
+def test_change_report_rejects_changed_scope(old, new):
+    item = change_report()
+    with pytest.raises(ValueError):
+        registry.lookup(WINDOW)(replace(item, stem=(paragraph(item.stem_text.replace(old, new)),)))
 
 
 @pytest.mark.parametrize(

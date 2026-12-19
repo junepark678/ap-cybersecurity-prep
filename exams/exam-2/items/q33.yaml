@@ -38,11 +38,10 @@ option_order: free
 judgment: true
 runner_up:
   option: A
-  why: A locked cabinet leaves a live path into the network through the wall, despite the correctly
-    identified harm.
+  why: An outage could halt checkouts, but visitors can use the live wall jack without
+    reaching the locked switch.
 option_evidence:
-  A: A locked cabinet leaves a live path into the network through the wall, despite the correctly
-    identified harm.
+  A: Visitors cannot reach the locked switch, but the nearby wall jack admits any device.
   B: The open jack makes entry plausible, but the review says an interruption would halt checkouts,
     not that one did.
   C: The wall jack still admits any device, and the review describes a possible interruption
@@ -50,7 +49,7 @@ option_evidence:
   D: Frequent proximity to an unrestricted connection creates an opportunity for access, and
     disruption of the booking network would halt checkouts.
 misconception_tags:
-- cabinet-as-network-boundary
+- switch-lock-as-network-boundary
 - possible-outage-as-observed
 explanation:
 - type: paragraph

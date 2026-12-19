@@ -27,13 +27,13 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Inbound TCP port 443 from 10.53.6.86 to 10.53.7.5"
+      text: "Inbound TCP port 443 from 10.53.6.40 to 10.53.7.5"
   B:
     - type: paragraph
-      text: "Inbound TCP port 443 from 10.53.6.39 to 10.53.7.5"
+      text: "Inbound TCP port 443 from 10.53.6.58 to 10.53.7.5"
   C:
     - type: paragraph
-      text: "Inbound TCP port 443 from 10.53.6.58 to 10.53.7.5"
+      text: "Inbound TCP port 443 from 10.53.6.85 to 10.53.7.5"
   D:
     - type: paragraph
       text: "Inbound TCP port 443 from 10.53.6.100 to 10.53.7.5"
@@ -42,14 +42,14 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The final octet 86 is the first permitted value in rule 4."
-  B: "39 ends the denied block in rule 1, just below the start of rule 2."
-  C: "58 begins the denied block in rule 3, just above the end of rule 2."
+  A: "The final octet 40 is the first permitted value in rule 2."
+  B: "58 begins the denied block in rule 3, just above the end of rule 2."
+  C: "85 ends the denied block in rule 3, just below the start of rule 4."
   D: "100 begins the denied block in rule 5, immediately beyond rule 4."
-misconception_tags: ["round-up-lower-bound","extend-first-permit","extend-second-permit"]
+misconception_tags: ["extend-first-permit","round-up-lower-bound","extend-second-permit"]
 explanation:
   - type: paragraph
-    text: "The service, direction and destination agree in every case. Read the action beside each source range. Rule 4 allows 10.53.6.86 at its lower boundary. Rule 1 denies .39, rule 3 denies .58 and rule 5 denies .100. Each of those three falls just outside a permitted range."
+    text: "The service, direction and destination agree in every case. Read the action beside each source range. Rule 2 allows 10.53.6.40 at its lower boundary. Rule 3 denies .58 and .85, and rule 5 denies .100. Each of those three falls just outside a permitted range."
 difficulty: hard
 est_seconds: 95
 calibration_anchor: none

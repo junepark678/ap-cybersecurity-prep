@@ -20,31 +20,31 @@ stem:
 options:
   A:
   - type: paragraph
-    text: The broadcast from radio 4
+    text: The broadcast from radio 1
   B:
   - type: paragraph
-    text: The broadcast from radio 1
+    text: The broadcast from radio 2
   C:
   - type: paragraph
-    text: The broadcast from radio 2
+    text: The broadcast from radio 3
   D:
   - type: paragraph
-    text: The broadcast from radio 3
+    text: The broadcast from radio 4
 key: B
-option_order: free
+option_order: fixed
 judgment: false
 option_evidence:
-  A: Radio 4 has a different leading word and number.
-  B: Radio 1 reverses the digits in the staff name.
-  C: Radio 2 shares the number but has a different leading word.
-  D: Technicians confirmed that radio 3 belongs to the staff network.
+  A: Radio 1 shares the number but has a different leading word.
+  B: Radio 2 reverses the digits in the staff name.
+  C: Technicians confirmed that radio 3 belongs to the staff network.
+  D: Radio 4 has a different leading word and number.
 misconception_tags:
-- different-word-and-number
 - suffix-match
 - exact-approved-name
+- different-word-and-number
 explanation:
 - type: paragraph
-  text: Radio 1 reverses the digits of “Rehearsal 26” to advertise “Rehearsal 62” instead. That change is easy
+  text: Radio 2 reverses the digits of “Rehearsal 26” to advertise “Rehearsal 62” instead. That change is easy
     to overlook and could lure staff to a different network. Lobby and Visitor look quite different
     from Rehearsal, and technicians confirmed radio 3 as genuine. The survey alone cannot establish intent.
 difficulty: medium

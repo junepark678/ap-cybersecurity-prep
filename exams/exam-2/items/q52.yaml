@@ -16,45 +16,52 @@ stem:
     text: >-
       During broadcasts, a computer has 30% of its processor capacity and 600 MB of memory
       free. Audio needs 12% of total processor capacity and 200 MB kept in reserve. A signature
-      detector uses 16% and 380 MB at peak. An anomaly detector uses 20% and 350 MB. Which
-      assessment best preserves both reserves while monitoring locally?
+      detector uses 16% and 380 MB at peak. An anomaly detector uses 20% and 350 MB at peak.
+      Which assessment best identifies the detectors suitable for local monitoring
+      if run one at a time?
 options:
   A:
     - type: paragraph
-      text: "Use anomaly analysis because it leaves 250 MB for audio."
+      text: >-
+        Signature matching meets one reserve (processor). Anomaly analysis meets both reserves.
   B:
     - type: paragraph
-      text: "Use either method because each fits in the free capacity."
+      text: >-
+        Signature matching meets both reserves. Anomaly analysis meets both reserves.
   C:
     - type: paragraph
-      text: "Use signature matching because it leaves 14% and 220 MB."
+      text: >-
+        Signature matching meets both reserves. Anomaly analysis meets one reserve (memory).
   D:
     - type: paragraph
-      text: "Use neither method because each consumes more than 200 MB."
+      text: >-
+        Signature matching meets one reserve (processor). Anomaly analysis meets
+        one reserve (memory).
 key: C
 option_order: free
 judgment: true
 runner_up:
-  option: A
+  option: B
   why: >-
-    Anomaly analysis leaves 250 MB free, but the remaining 10% processor capacity falls short
-    of 12%.
+    Both detectors fit in the free capacity and leave enough memory. Anomaly analysis
+    leaves 10% of processor capacity for audio, two percentage points short of 12%.
 option_evidence:
-  A: "The anomaly detector leaves 30% − 20% = 10% processor capacity."
-  B: "The full free amounts include capacity reserved for audio."
-  C: "Signature matching leaves 14% and 220 MB, above both minimums."
-  D: "The 200 MB is a reserve to leave free, not a ceiling on detector use."
+  A: "Signature matching leaves 220 MB, above 200 MB. Anomaly analysis leaves just 10%, below 12%."
+  B: "Anomaly analysis leaves 250 MB but just 10% of processor capacity for audio."
+  C: "Signature matching leaves 14% and 220 MB. Anomaly analysis leaves 10% and 250 MB."
+  D: "The processor shortfall is real, but signature matching leaves 600 − 380 = 220 MB for audio."
 misconception_tags:
-  - memory-alone
+  - favoring-lower-memory-use
   - gross-free-resources
-  - reserve-as-consumption-limit
+  - higher-memory-use-as-shortfall
 explanation:
   - type: paragraph
     text: >-
-      The detector can use up to 18% of total processor capacity and 400 MB after allowing for
-      audio. Signature matching fits both limits. Anomaly analysis needs less memory but too
-      much processor time. Both fit before the reserve is set aside. Comparing detector memory
-      use directly with 200 MB mistakes the reserve for a spending limit.
+      Subtract each detector’s peak use from the free capacity. Signature matching leaves
+      30% − 16% = 14% of processor capacity and 600 − 380 = 220 MB of memory. Both exceed
+      the audio minimums of 12% and 200 MB. Anomaly analysis leaves 600 − 350 = 250 MB
+      but just 30% − 20% = 10% of processor capacity. Both detectors fit in the computer’s
+      free capacity, but signature matching is the one that leaves enough for audio.
 difficulty: hard
 est_seconds: 94
 calibration_anchor: none

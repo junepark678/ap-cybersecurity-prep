@@ -13,49 +13,48 @@ ai_support: output-review
 stimulus:
   blocks:
     - type: log
-      caption: "Cinderbay Kilns · AI network monitor, one row per batch"
+      caption: "Cinderbay Kilns · AI network monitor and case log for one hour"
       rows:
-        - {"n":1,"text":"Nov 10 16:00:00 kiln-log model: records=3200000 normal=8912 malicious=18 updates=3"}
-        - {"n":2,"text":"Nov 10 17:00:00 kiln-log model: records=3500000 normal=8917 malicious=22 updates=10"}
+        - {"n":1,"text":"Nov 10 17:00:00 kiln-log model: records=3500000 normal=8917 malicious=22"}
+        - {"n":2,"text":"Nov 10 17:00:01 kiln-log cases: opened=12"}
 stem:
   - type: paragraph
     text: >-
-      The AI labels each pattern once. Each suspected threat generates one alert.
-      An alert either opens a case or updates an existing case. How did the AI
-      results affect the number of new cases in the second batch compared with the first?
+      The security team cannot read millions of network log entries by hand each hour.
+      The reported labels cover all the entries.
+      How does the AI monitor help the team spot possible attacks in this hour’s traffic?
 options:
   A:
     - type: paragraph
-      text: "The AI flagged 4 more patterns, and the team received 3 fewer new cases."
+      text: "It classifies traffic patterns and flags 22 of them for investigation."
   B:
     - type: paragraph
-      text: "The AI flagged 4 more patterns, and the team received 4 more new cases."
+      text: "It classifies individual log entries and flags 22 of them for investigation."
   C:
     - type: paragraph
-      text: "The AI flagged 3 fewer patterns, and the team received 3 fewer new cases."
+      text: "It classifies traffic patterns and flags 12 of them for investigation."
   D:
     - type: paragraph
-      text: "The AI flagged 3 fewer patterns, and the team received 4 more new cases."
+      text: "It classifies individual log entries and flags 12 of them for investigation."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Malicious labels rose from 18 to 22. New cases fell from 18 − 3 = 15 to 22 − 10 = 12."
-  B: "Seven more alerts updated open cases, so the four additional alerts did not yield four more cases."
-  C: "Three fewer cases opened, but malicious labels rose from 18 to 22."
-  D: "The drop of three applies to new cases and the rise of four to flagged patterns."
-misconception_tags: ["alerts-as-new-cases","new-cases-as-threat-count","reversed-stage-counts"]
+  A: "The model narrows 3,500,000 records to 22 suspicious patterns for staff to investigate."
+  B: "The 8,939 labels cover 3,500,000 entries, so the model cannot have assigned a separate label to each entry."
+  C: "The 12 in row 2 counts opened cases. The model flags 22 patterns in row 1."
+  D: "Row 2 counts cases, and the model classifies patterns across entries."
+misconception_tags: ["record-as-pattern","cases-as-model-labels","cases-as-records"]
 explanation:
   - type: paragraph
     text: >-
-      The AI sorted patterns from millions of records into normal and malicious groups.
-      The malicious labels generated alerts, so the alert count rose from 18 to 22.
-      Subtract the alerts that updated existing cases. That leaves 18 − 3 = 15 new cases
-      in the first batch and 22 − 10 = 12 in the second. The 7 extra updates more than
-      offset the 4 extra alerts.
+      The AI covers 3,500,000 entries with just 8,939 labels. It classifies patterns
+      across entries, marking 8,917 patterns normal and 22 malicious.
+      Staff can focus on the 22 suspicious patterns. One pattern can span many log
+      entries. Row 2 counts the 12 cases opened for follow-up.
 difficulty: medium
-est_seconds: 69
+est_seconds: 60
 calibration_anchor: none
 novelty: original
 fingerprint:

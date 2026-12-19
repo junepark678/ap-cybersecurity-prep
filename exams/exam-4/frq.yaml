@@ -850,6 +850,8 @@ parts:
     row: 2
   - source: S6
     row: 4
+  - source: S6
+    row: 7
   model_response:
   - type: paragraph
     text: 'S5 row 4 records a blocked upload to 203.0.113.146 on TCP 443. S6 rule 2 is the allow for that server, but its port field lists 4443, so the upload falls through to the final deny in rule 4.'

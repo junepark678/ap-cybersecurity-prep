@@ -16,40 +16,40 @@ stimulus:
   ref: exam-3-s04
 stem:
 - type: paragraph
-  text: How do the AI results at the event desk help analysts spot attacks sooner?
+  text: How can applying the same AI labels to the remaining sign-ins help the event desk
+    detect attacks?
 options:
   A:
   - type: paragraph
-    text: The labels stop suspicious exports while analysts examine routine saves.
+    text: The labels can quickly show which sign-ins like 18 the system blocked.
   B:
   - type: paragraph
-    text: The labels confirm which employees intended to disclose private material.
+    text: The labels can tell analysts which sign-ins like 18 used stolen passwords.
   C:
   - type: paragraph
-    text: The system removes routine saves from the records before analysts arrive.
+    text: The labels can confirm that sign-ins like 17 came from authorized users.
   D:
   - type: paragraph
-    text: The system quickly sorts events by likely threat for earlier investigation.
+    text: The labels can quickly flag sign-ins like 18 for analysts to investigate first.
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: A label classifies an export without stopping it, and analysts take suspected threats
-    first rather than routine saves.
-  B: A likelihood label establishes neither intent nor the identity of a culprit.
-  C: Marking routine saves as likely harmless ranks them behind suspected threats rather than
-    removing them from the records.
-  D: Fast classification puts suspicious events near the front of the analysts' work.
+  A: The model reports the likelihood of hostile activity. It gives no blocking results.
+  B: A suspected threat label gives no evidence about how a password was obtained.
+  C: The label on sign-in 17 expresses likelihood without establishing who signed in.
+  D: Flagging events like sign-in 18 can bring possible attacks to analysts’ attention early.
 misconception_tags:
-- detection-as-blocking
-- probability-as-proof
-- screening-as-erasure
+- classification-as-blocking-record
+- suspicion-as-attack-method
+- low-risk-as-confirmed-safe
 explanation:
 - type: paragraph
-  text: The trained system quickly separates likely threats from activity that looks harmless.
-    Analysts can examine suspicious exports sooner. A label neither stops an export nor proves
-    intent, and sorting does not require deleting routine events.
+  text: A trained AI can quickly screen thousands of records. Analysts can start with events
+    like sign-in 18 and may spot an attack sooner than if they read the records in arrival
+    order. The label on 18 gives no blocking result or evidence of a stolen password.
+    The label on 17 suggests low risk without proving the user had permission.
 difficulty: easy
 est_seconds: 55
 calibration_anchor: none

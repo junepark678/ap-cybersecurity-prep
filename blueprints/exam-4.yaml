@@ -209,7 +209,7 @@ slots:
     set_id: null
     difficulty: hard
     option_order: free
-    planned_key: B
+    planned_key: D
     fingerprint: {task_shape: compare, concept: default-login-burst, evidence_kind: event-sequence, direction: inverse}
     calibration_anchor: none
     cluster: A3.7
@@ -240,7 +240,7 @@ slots:
     set_id: exam-4-s01
     difficulty: medium
     option_order: free
-    planned_key: A
+    planned_key: B
     fingerprint: {task_shape: infer, concept: client-script-alert, evidence_kind: alert-detail, direction: forward}
     calibration_anchor: none
     cluster: A3.11
@@ -330,7 +330,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: B
+    planned_key: A
     fingerprint: {task_shape: infer, concept: low-false-alarm-profile, evidence_kind: scenario-fact, direction: inverse}
     calibration_anchor: none
     cluster: A3.7
@@ -859,7 +859,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: D
+    planned_key: B
     fingerprint: {task_shape: choose, concept: matching-digest-utility, evidence_kind: command-output, direction: remedy}
     calibration_anchor: none
     cluster: A3.9

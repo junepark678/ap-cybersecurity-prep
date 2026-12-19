@@ -8,8 +8,8 @@ blocks:
   title: Filing standard
   body:
   - type: paragraph
-    text: Staff mark each regulated collection with its sensitivity level. Higher levels require
-      stronger safeguards. The handling guide lists storage and transfer rules under each mark.
+    text: Mark each regulated collection by sensitivity. The smaller of two collections on
+      the storage server is marked “High” and the larger one is marked “Moderate.”
 - type: excerpt
   title: Access review
   body:
@@ -23,6 +23,6 @@ blocks:
   title: Monitoring clause
   body:
   - type: paragraph
-    text: For restricted collections, keep a history of who reads each record. Notify staff
-      as soon as data leaves the organization, including approved transfers. Keep routine internal
-      activity out of the alert queue.
+    text: To meet the regulations for this contract, keep a history of who reads each record.
+      Alert staff immediately to unapproved external transfers of financial records and to
+      any external transfer of health records. Keep other events out of the alert queue.

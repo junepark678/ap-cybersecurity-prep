@@ -15,39 +15,43 @@ stimulus:
   ref: exam-3-s03
 stem:
 - type: paragraph
-  text: Which route follows the visitor in the striped coat from entry to exit?
+  text: At 15:11:14 the wardrobe camera shows a visitor searching the trash for customer
+    records. At 15:11:43 it shows a visitor watching a clerk type a password. Which attack
+    and route match the visitor in the striped coat?
 options:
   A:
   - type: paragraph
-    text: Front door, wardrobe, fitting room, side exit
+    text: Dumpster diving (side door, wardrobe, fitting room, front exit)
   B:
   - type: paragraph
-    text: Side door, fitting room, wardrobe, side exit
+    text: Dumpster diving (front door, fitting room, wardrobe, side exit)
   C:
   - type: paragraph
-    text: Front door, fitting room, wardrobe, side exit
+    text: Shoulder surfing (front door, fitting room, wardrobe, side exit)
   D:
   - type: paragraph
-    text: Front door, fitting room, wardrobe, front exit
+    text: Shoulder surfing (side door, wardrobe, fitting room, front exit)
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: The camera saw the striped coat in the fitting room before the wardrobe.
-  B: The side entrance belongs to the visitor in the plain coat.
-  C: Rows 2, 5, 8 and 9 put the striped coat at each stage in this order.
-  D: The visitor in the plain coat used the front exit.
+  A: Rows 4, 6, 7 and 10 trace the plain coat, including the trash search at 15:11:14.
+  B: The route matches, but row 6 puts the plain coat at the trash search.
+  C: Rows 2, 5, 8 and 9 trace the striped coat. Row 8 matches the password observation at 15:11:43.
+  D: The password observation matches, but the route follows the plain coat from row 4 to row 10.
 misconception_tags:
-- reverses-interior-movement
-- switches-visitors-at-entry
-- switches-visitors-at-exit
+- tracks-other-visitor
+- switches-visitors-in-wardrobe
+- pairs-attack-with-other-route
 explanation:
 - type: paragraph
-  text: Track the coat across camera records. Row 2 shows the striped coat coming in at the front.
-    Rows 5 and 8 show it in the fitting room and then the wardrobe. Row 9 puts it at the side exit.
-    The side entrance, reverse room order and front exit belong to the visitor in the plain coat.
+  text: Follow the striped coat from the front door in row 2 to the fitting room in row 5,
+    the wardrobe in row 8 and the side exit in row 9. Row 8 matches the 15:11:43 footage.
+    Watching the clerk enter a password is shoulder surfing. Searching the trash for records
+    is dumpster diving. Row 6 places the plain coat there at 15:11:14, on the route from
+    the side door through the wardrobe and fitting room to the front exit.
 difficulty: hard
-est_seconds: 95
+est_seconds: 100
 calibration_anchor: none
 novelty: original
 fingerprint:

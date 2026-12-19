@@ -34,7 +34,7 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Email support with the editor name, tone-desk and the reason for the request."
+      text: "Email support with the editor name, tone-desk and the requested installation date."
   B:
     - type: paragraph
       text: "List the editor, the teacher and the reason for the request in the portal."
@@ -49,7 +49,7 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Email is for problems with installed software, not new requests."
+  A: "Email is for existing installations. The request also omits the work purpose."
   B: "The teacher’s name does not identify the computer."
   C: "A date gives no work purpose for the new software."
   D: "The portal submission includes the program, the target computer and the work purpose."

@@ -23,33 +23,33 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Coverage costs $24 with local checks alone and $36 with the plan."
+      text: "Coverage costs $16 with local checks alone and $28 with the plan."
   B:
     - type: paragraph
-      text: "Coverage costs $24 with local checks alone and $28 with the plan."
+      text: "Coverage costs $16 with local checks alone and $36 with the plan."
   C:
     - type: paragraph
-      text: "Coverage costs $16 with local checks alone and $36 with the plan."
+      text: "Coverage costs $24 with local checks alone and $28 with the plan."
   D:
     - type: paragraph
-      text: "Coverage costs $16 with local checks alone and $28 with the plan."
-key: A
-option_order: free
+      text: "Coverage costs $24 with local checks alone and $36 with the plan."
+key: D
+option_order: fixed
 judgment: true
 runner_up:
-  option: B
+  option: C
   why: >-
     It prices three local checks correctly, but $28 buys the plan and one additional
     check, leaving a recipe uncovered.
 option_evidence:
-  A: "Three local checks cost $24. The plan plus two recipe checks costs $36."
-  B: "The plan needs two more checks, while $28 includes just one."
-  C: "Two local checks for $16 leave one production file uncovered."
-  D: "Both prices cover just two of the three production files."
+  A: "Both prices cover just two of the three production files."
+  B: "Two local checks for $16 leave one production file uncovered."
+  C: "The plan needs two more checks, while $28 includes just one."
+  D: "Three local checks cost $24. The plan plus two recipe checks costs $36."
 misconception_tags:
-  - supplement-plan-for-one-recipe
-  - omit-local-oven-check
   - count-files-by-category
+  - omit-local-oven-check
+  - supplement-plan-for-one-recipe
 explanation:
   - type: paragraph
     text: >-

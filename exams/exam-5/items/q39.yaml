@@ -16,8 +16,8 @@ stem:
     text: >-
       At Goldfinch Bay Bakery a switch normally sends wage reports directly between two
       computers. The reports contain unencrypted wage totals. Bank details stay on disk.
-      A third computer listens on another port. MAC flooding fills the switch’s address
-      table, displacing the entry for the receiving computer. How does the chance of
+      A third computer listens on another port. Media access control (MAC) flooding fills the switch’s
+      address table, displacing the entry for the receiving computer. How does the chance of
       capturing a report on the third computer change, and what private data could
       the listener read from it?
 options:
@@ -38,10 +38,10 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "An overwhelmed switch can broadcast copies to the listening port, making capture more likely."
+  A: "The switch can send a copy to the listening port, making capture more likely."
   B: "Bank details stay on disk and do not appear in this exchange."
   C: "This overlooks the additional copies and includes data that never crosses the switch."
-  D: "The switch can broadcast the reports to the listener, exposing the unencrypted wage totals."
+  D: "The listener can receive a copy of the report, exposing the unencrypted wage totals."
 misconception_tags:
   - unchanged-frame-delivery
   - network-capture-as-disk-access
@@ -50,7 +50,7 @@ explanation:
   - type: paragraph
     text: >-
       The switch normally uses its address table to send a report to the intended port.
-      With the receiver’s entry gone, the switch can broadcast the report because it
+      With the receiver’s entry gone, the switch can send copies to several ports because it
       no longer knows which port to use. A copy can then reach the listening computer,
       making capture more likely. The listener can read the unencrypted wage totals.
       The bank details stay on disk and never cross the switch in the report.

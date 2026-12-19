@@ -19,11 +19,11 @@ stimulus:
     - n: 1
       text: 'Sep 21 22:14:02 heath-gw sshd[3110]: Failed password for sarlen from 203.0.113.140 port 50112 ssh2'
     - n: 2
-      text: 'Sep 21 22:14:05 heath-gw sshd[3110]: Failed password for ealto from 203.0.113.140 port 50118 ssh2'
+      text: 'Sep 21 22:14:05 heath-gw sshd[3114]: Failed password for ealto from 203.0.113.140 port 50118 ssh2'
     - n: 3
-      text: 'Sep 21 22:14:08 heath-gw sshd[3110]: Accepted password for kfoss from 203.0.113.140 port 50121 ssh2'
+      text: 'Sep 21 22:14:08 heath-gw sshd[3117]: Accepted password for kfoss from 203.0.113.140 port 50121 ssh2'
     - n: 4
-      text: 'Sep 21 22:14:11 heath-gw sshd[3110]: Failed password for tbain from 203.0.113.140 port 50127 ssh2'
+      text: 'Sep 21 22:14:11 heath-gw sshd[3123]: Failed password for tbain from 203.0.113.140 port 50127 ssh2'
     - n: 5
       text: 'Sep 21 22:14:16 heath-gw portguard[402]: further connections from 203.0.113.140 blocked'
     - n: 6
@@ -80,4 +80,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: judgment. Starts after confirmation, as reserved: the common-password finding is supplied in the stem, separate from the sign-in records, and the decision is how far the risk extends after one account is secured. Key rests on 4.2.B.4 (one common password across many accounts). Rows follow the auth_log grammar; 203.0.113.140 lies in the Exam 4 documentation block. Revised under #266 (#44): equal access through the gateway holds harm fixed, so the ranking rests on likelihood under 1.C, and the audit bounds the campaign to rows 1 to 4, so the untried accounts are untried in the campaign rather than only in this excerpt.'
+review_note: 'Demand: judgment. Starts after confirmation, as reserved: the common-password finding is supplied in the stem, separate from the sign-in records, and the decision is how far the risk extends after one account is secured. Key rests on 4.2.B.4 (one common password across many accounts). Rows follow the auth_log grammar; 203.0.113.140 lies in the Exam 4 documentation block. Revised under #266 (#44): equal access through the gateway holds harm fixed, so the ranking rests on likelihood under 1.C, and the audit bounds the campaign to rows 1 to 4, so the untried accounts are untried in the campaign rather than only in this excerpt. Revised for astra-r1-01: each of the four connections, on its own source port, now has its own sshd worker ID; times, users and ports are unchanged.'

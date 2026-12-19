@@ -19,22 +19,22 @@ stem:
 options:
   A:
   - type: paragraph
-    text: An attempt to run code in a reader's browser
+    text: An attempt to sign in by guessing a password
   B:
   - type: paragraph
-    text: An attempt to sign in by guessing a password
+    text: An attempt to run code in a reader's browser
   C:
   - type: paragraph
     text: An attempt to alter a query sent to a database
   D:
   - type: paragraph
     text: An attempt to give a reader dispatcher privileges
-key: A
+key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: The alert identifies script tags where the form expects plain text.
-  B: The alert contains no failed authentication attempts.
+  A: The alert contains no failed authentication attempts.
+  B: The alert identifies script tags where the form expects plain text.
   C: The alert identifies browser markup, with no sign of a database command.
   D: The alert describes input in a notice field and gives no evidence of a role change.
 misconception_tags:

@@ -11,8 +11,8 @@ def _sentences(alt: str) -> list[str]:
     return " ".join(alt.lower().split()).removesuffix(".").split(". ")
 
 
-def egress_outages(alt: str) -> dict[str, bool]:
-    """Trace single-link outages. An internal firewall cannot enforce the internet policy."""
+def egress_outages(alt: str, *, place_firewall: bool = False) -> dict[str, bool]:
+    """Trace single-link outages and optionally test a proposed filter on a solid route."""
     starts = {}
     primary = {}
     backup = {}
@@ -57,7 +57,15 @@ def egress_outages(alt: str) -> dict[str, bool]:
         for failed in filters:
             article = "an" if failed[0] in "aeiou" else "a"
             choice = f"{origin} during {article} {failed} outage"
-            choices[choice] = failed == normal and position == "after"
+            uncovered = failed == normal and position == "after"
+            if not place_firewall:
+                choices[choice] = uncovered
+                continue
+            # A backup packet misses any filter on the solid leg before it joins.
+            for link in filters:
+                for side in ("before", "after"):
+                    order = f"{choice}. install on the {link} route just {side} the merge"
+                    choices[order] = uncovered and link == alternate and side == "after"
     return choices
 
 

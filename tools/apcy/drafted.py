@@ -263,6 +263,59 @@ def numeric_value(text: str) -> tuple[Decimal, ...] | None:
     return parse_option_number(text)[0]
 
 
+_CLOCK = r"(?:[01][0-9]|2[0-3]):[0-5][0-9]"
+_POSITIVE = r"[1-9][0-9]*"
+_FILE = r"[a-z][a-z0-9-]*\.[a-z]+"
+_DOLLARS = r"\$(0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)"
+
+
+def _clock_minutes(clock: str) -> Decimal:
+    return Decimal(int(clock[:2]) * 60 + int(clock[3:]))
+
+
+def _numeric_order_value(text: str) -> tuple[tuple[Decimal, ...] | None, str, str]:
+    """Read a supported pair or one number. A pair's unit contains a slash, unlike _UNIT."""
+    # Recognize the frame first so a missing field cannot turn a pair into a single number.
+    if re.match(r"Sample \S+ from\b", text):
+        match = re.fullmatch(rf"Sample ({_POSITIVE}) from ({_CLOCK})", text)
+        if not match:
+            return None, "", "has an invalid sample number or time"
+        return (Decimal(match[1]), _clock_minutes(match[2])), "sample/time", ""
+
+    if re.match(r"After \S+ and by\b", text):
+        match = re.fullmatch(
+            rf"After ({_CLOCK}) and by ({_CLOCK}) — "
+            rf"(?:approved update to|possible tampering with) {_FILE}",
+            text,
+        )
+        if not match:
+            return None, "", "has an invalid interval or interpretation"
+        start, end = map(_clock_minutes, match.groups())
+        if start >= end:
+            return None, "", "has an empty or reversed interval"
+        return (start, end), "start/end", ""
+
+    if re.match(r"The \S+ report is\b", text):
+        match = re.fullmatch(
+            rf"The ({_CLOCK}) report is ({_POSITIVE}) (minutes?) (?:early|late)\.", text
+        )
+        if not match or (match[2] == "1") != (match[3] == "minute"):
+            return None, "", "has an invalid report time or minute count"
+        return (_clock_minutes(match[1]), Decimal(match[2])), "report time/minutes", ""
+
+    if re.match(r"Coverage costs \S+ with local checks alone and\b", text):
+        match = re.fullmatch(
+            rf"Coverage costs {_DOLLARS} with local checks alone and {_DOLLARS} with the plan\.",
+            text,
+        )
+        if not match:
+            return None, "", "has an invalid cost comparison"
+        amounts = tuple(Decimal(amount.replace(",", "")) for amount in match.groups())
+        return amounts, "local/plan", ""
+
+    return parse_option_number(text)
+
+
 def option_texts(item: dict[str, Any]) -> dict[str, str]:
     options = item.get("options") if isinstance(item.get("options"), dict) else {}
     return {letter: blocks_text(options.get(letter)).strip() for letter in K.OPTION_LETTERS}
@@ -291,7 +344,7 @@ def natural_order_violations(where: str, item: dict[str, Any], order: str) -> li
             )
         ]
     if order == "natural-numeric":
-        parsed = {letter: parse_option_number(text) for letter, text in texts.items()}
+        parsed = {letter: _numeric_order_value(text) for letter, text in texts.items()}
         problems = [f"option {letter} {p[2]}" for letter, p in parsed.items() if p[2]]
         if problems:
             return [
@@ -299,7 +352,7 @@ def natural_order_violations(where: str, item: dict[str, Any], order: str) -> li
                     "natural order",
                     where,
                     "; ".join(problems),
-                    "one unambiguous number in every option of a natural-numeric item",
+                    "one unambiguous number or a supported numeric pair in every option",
                 )
             ]
         units = {p[1] for p in parsed.values()}

@@ -80,6 +80,21 @@ def test_literal_breaks_do_not_interpolate_record_text_into_latex():
         )
 
 
+def test_message_header_separators():
+    message = load_yaml(Path("exams/exam-3/items/q06.yaml"))["stimulus"]["blocks"][0]
+    doc = Document("Demo", "Evidence")
+    doc.blocks([message])
+    rendered = "".join(
+        node["c"][1] if node["t"] == "RawInline" else node["c"] for node in doc.inlines
+    )
+    sender, recipient, subject = [
+        rendered.index(r"\textbf{" + field["name"] + ":} " + field["value"])
+        for field in message["headers"]
+    ]
+    assert rendered.count(r"\hairline") == 1
+    assert sender < recipient < rendered.index(r"\hairline") < subject
+
+
 def grid_widths(columns, row, *, numbered=True):
     doc = Document("Demo", "Evidence")
     doc.blocks([{"type": "table", "columns": columns, "rows": [row], "row_numbers": numbered}])
@@ -485,6 +500,25 @@ def test_missing_svg_glyph(proofs, tmp_path):
     svg.write_text(svg.read_text().replace(">1</text>", ">🦄</text>"))
     with pytest.raises(ValueError, match="missing SVG character"):
         prepare(root, json.loads((root / "package.json").read_text()), tmp_path)
+
+
+def test_split_after_last_question_has_no_continuation(proofs, tmp_path):
+    root = FIXTURES / "fx-mini"
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(root, json.loads((root / "package.json").read_text()), work)
+    doc = Document("Test", "Section I")
+    doc.line(r"\begin{questionset}{1–2}")
+    doc.line(r"\begin{unit}First question.\end{unit}")
+    doc.line(r"\begin{unit}Last question.\end{unit}")
+    # Force a split at the last unit's penalty, leaving only discardable glue.
+    doc.line(r"\vskip\textheight\end{questionset}")
+    doc.line(r"\begin{unit}Independent question.\end{unit}")
+    typeset("section-i", doc, work, tmp_path, "a4", version)
+    pages = extracted(tmp_path / "section-i.pdf")
+    assert len(pages) == 1
+    assert "Last question." in pages[0] and "Independent question." in pages[0]
+    assert "continue" not in pages[0]
 
 
 @pytest.mark.parametrize("seed", ["glyph", "hint", "oversized", "code", "inline"])

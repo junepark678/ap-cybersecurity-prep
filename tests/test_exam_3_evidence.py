@@ -113,11 +113,18 @@ def installation(record, policy, parts):
         for i, e in history.items()
         if e.time > exit_time and msg[i].startswith((thumbs, spool)) and "drawings" in msg[i]
     ]
-    assert later == [16] and 16 in cited(parts["Cii"], "S3")
+    attack = parts["Cii"]
+    assert later == [16] and {11, 14, 16} <= set(cited(attack, "S3"))
     assert msg[16] == f"{spool} copied private drawings to a public folder without user consent"
     assert history[16].time - exit_time == timedelta(seconds=22)
     assert all(history[i].time < history[i + 1].time for i in range(9, 17))
-    answer = blocks_text(parts["Cii"]["model_response"])
+    # The task and timestamp locate the event but leave the attack unidentified.
+    lookup = f"spool, in the {history[16].time:%H:%M:%S} entry."
+    assert lookup in attack["no_earn_examples"] and lookup not in attack["earn_examples"]
+    assert "type of attack" in blocks_text(attack["prompt"])
+    assert "unauthorized disclosure" in attack["earn_rules"][0]["text"]
+    answer = blocks_text(attack["model_response"])
+    assert "unauthorized disclosure" in answer
     assert "spool, process 518" in answer and "S3 row 16" in answer
 
 
@@ -268,6 +275,18 @@ def transfers(record, policy, parts):
     current = trace(rules)
     assert [n for n, _ in current.values()] == [1, 4, 2, 3, 2, 1, 2]
     assert {i: v for i, (_, v) in current.items()} == recorded
+    # Locate E(i)'s packet from the printed question and S6 alone, before using the hook.
+    miss = parts["Ei"]
+    request = r"(TCP|UDP) request to ([\d.]+) on port (\d+)"
+    target = extract(request, blocks_text(miss["prompt"]))
+    matches = [
+        i for i, p in packets.items() if (p.protocol, str(p.destination), str(p.port)) == target
+    ]
+    assert matches == cited(miss, "S6") == [2]
+    assert cited(miss, "S5") == [1, 2, 3, 4]
+    answer = blocks_text(miss["model_response"])
+    assert extract(request, answer) == target and "S6 row 2" in answer
+    assert current[2] == (4, "allow") and "rule 4" in answer
     for code, packet, row_ids in (
         ("Ei", export, [2]),
         ("Eiii", status, [3, 5, 7]),
@@ -278,11 +297,10 @@ def transfers(record, policy, parts):
         assert hook["hook"] == "frq.firewall-verdict" and hook["source"] == "S5"
         assert firewall.parse_packet(hook["packet"], whole=True) == packet
         assert hook["expect"] == recorded[row_ids[0]] == "allow"
-    assert cited(parts["Ei"], "S6") == cited(parts["Eii"], "S6") == [2]
+    assert cited(parts["Eii"], "S6") == [2]
     assert cited(parts["Eiv"], "S6") == [4]
     # Holding every other field fixed, direction alone defeats rule 1.
     assert not rules[0].matches(export) and replace(rules[0], direction="outbound").matches(export)
-    assert "rule 4" in blocks_text(parts["Ei"]["model_response"])
     assert "rule 3" in blocks_text(parts["Eiv"]["model_response"])
 
     assert "at the top of S5" in blocks_text(parts["Eiii"]["prompt"])
@@ -341,8 +359,10 @@ def test_exam_3_evidence(record):
         ("S6", 4, "4740", "4700"),
         ("S6", 5, "UDP", "TCP"),
         ("Cii", 0, "process 518", "process 516"),
+        ("Cii", 0, "unauthorized disclosure", "file modification"),
         ("Bii", 0, "4 distinct", "7 distinct"),
         ("Dii", 0, "u+x", "a+x"),
+        ("Ei", 0, "port 4700", "port 4740"),
         ("Eiii", 0, "TCP alone", "ALL alone"),
     ],
 )

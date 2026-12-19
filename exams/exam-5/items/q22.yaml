@@ -14,44 +14,46 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      A security team suspects analysts are overlooking attacks because they have too
-      many network events to review. Which observation supports this explanation?
+      Analysts have time to review just a sample of millions of daily network events.
+      They suspect that sampling hid signs of data theft involving many small
+      uploads to one site. Which finding from automated monitoring supports
+      their suspicion?
 options:
   A:
     - type: paragraph
-      text: "Analysts often disagree on whether a reviewed event is harmful."
+      text: "Grouping by destination showed the same burst of small uploads in the sample and the full log."
   B:
     - type: paragraph
-      text: "Several staff members receive the same alert at different times of day."
+      text: "Grouping by sender revealed hundreds of small uploads spread evenly across hundreds of sites."
   C:
     - type: paragraph
-      text: "Some devices have event recording turned off in their settings."
+      text: "Grouping by destination revealed hundreds of small uploads to one site in the sample alone."
   D:
     - type: paragraph
-      text: "Analysts leave most daily records unread despite working full shifts."
+      text: "Grouping by destination revealed hundreds of small uploads to a site seen once in the sample."
 key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Disagreement affects how analysts interpret events they have already examined."
-  B: "Different delivery times concern notification after detection."
-  C: "Disabled recording leaves gaps in collection before analysts can review events."
-  D: "Even after full shifts, analysts miss much of each day’s activity, which can hide signs of an attack."
+  A: "The burst is visible in the sample, so sampling did not hide it."
+  B: "The sender’s activity is spread across sites rather than concentrated at one destination."
+  C: "The sample itself reveals the repeated uploads once grouped. No omitted events are needed."
+  D: "Grouping by destination links hundreds of small uploads to a site that appears just once in the sample."
 misconception_tags:
-  - interpretation-error-as-volume-limit
-  - notification-delay-as-review-limit
-  - collection-gap-as-review-backlog
+  - visible-burst-as-sampling-gap
+  - common-sender-as-common-destination
+  - unexamined-pattern-as-omitted-events
 explanation:
   - type: paragraph
     text: >-
-      Reviewing event records can reveal signs of an attack, but a team that falls
-      behind may never see the relevant entries in time. An unread backlog shows the
-      gap between the number of events and the team’s capacity. Disagreements concern
-      interpretation, staggered alerts concern delivery, and disabled recording
-      concerns collection.
+      One small upload in a sample can look routine. Grouping the full log
+      by destination reveals that the same site received hundreds of small
+      uploads, a possible sign of data theft. A pattern visible by grouping the sample alone
+      points to how analysts reviewed the data. Activity spread evenly across many
+      sites gives no evidence of a burst to one destination.
 difficulty: easy
-est_seconds: 45
+est_seconds: 55
 calibration_anchor: none
 novelty: original
 fingerprint:

@@ -26,45 +26,45 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      An analyst flags a possible buffer overflow attempt because the cookie exceeded
-      its limit while the query and total stayed within theirs. The service allows up
-      to 960 bytes for the query, 1,024 for the
-      cookie and 2,800 for the whole request. Which alert supports the analyst’s specific
-      claim?
+      The gateway logs each request. It rejects any with a query over 960 bytes
+      or a total over 2,800 bytes and forwards the rest. The application accepts
+      cookies up to 1,024 bytes. An analyst suspects that a forwarded request
+      targeted the cookie field. Which alert and suspected attack fit that conclusion?
 options:
   A:
     - type: paragraph
-      text: "Q8 with a 1,030-byte cookie and a 2,440-byte total"
+      text: "Q8 (1,030-byte cookie, 2,440 bytes total) suggests a buffer overflow attempt."
   B:
     - type: paragraph
-      text: "D2 with a 990-byte cookie and a 2,920-byte total"
+      text: "M5 (1,040-byte cookie, 2,580 bytes total) suggests a cross-site scripting attempt."
   C:
     - type: paragraph
-      text: "J7 with a 1,024-byte cookie and a 3,240-byte total"
+      text: "Q8 (1,030-byte cookie, 2,440 bytes total) suggests a cross-site scripting attempt."
   D:
     - type: paragraph
-      text: "M5 with a 1,040-byte cookie and a 2,580-byte total"
+      text: "M5 (1,040-byte cookie, 2,580 bytes total) suggests a buffer overflow attempt."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Q8 is 6 bytes over on cookie size. Its query and total remain within their limits."
-  B: "D2 exceeds the query and total limits, but its cookie is 990 bytes."
-  C: "J7 has the largest total, but the cookie is exactly at the allowed maximum."
-  D: "M5 exceeds both the cookie limit and the 960-byte query limit."
+  A: "Q8 passes both gateway checks. Its cookie exceeds the application limit by 6 bytes, a sign of a possible buffer overflow attempt."
+  B: "The gateway rejects M5 for its query size, and its cookie length gives no evidence of script content."
+  C: "Q8 reaches the application, but the log shows the cookie’s size without showing any script content."
+  D: "M5 has an oversized cookie, but its 1,030-byte query prevents forwarding."
 misconception_tags:
-  - total-as-cookie-breach
-  - inclusive-cookie-limit
-  - second-component-overlooked
+  - largest-cookie-as-script-evidence
+  - length-as-script-content
+  - query-rejection-overlooked
 explanation:
   - type: paragraph
     text: >-
-      In Q8 the cookie is 6 bytes over its limit, while the 910-byte query and 2,440-byte
-      total are within bounds. M5 also has an oversized cookie, but its 1,030-byte query
-      exceeds 960. D2 exceeds the query and total limits. J7 exceeds the total limit and its
-      cookie is exactly at the maximum. These sizes suggest where to investigate without
-      establishing that an overflow occurred.
+      The gateway forwards Q8 because its 910-byte query and 2,440-byte total fit.
+      Its cookie exceeds the application limit by 6 bytes. Oversized input can signal
+      a buffer overflow attempt, though the sizes cannot show whether it succeeded.
+      M5 has an even larger cookie, but its 1,030-byte query exceeds 960 bytes.
+      D2 and J7 exceed the total limit. Cookie lengths alone give no evidence of
+      the script content that would suggest cross-site scripting.
 difficulty: hard
 est_seconds: 94
 calibration_anchor: none

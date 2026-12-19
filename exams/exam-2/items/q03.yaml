@@ -23,7 +23,7 @@ options:
       text: "A guesser can give a personally significant number priority."
   B:
     - type: paragraph
-      text: "The substitution reduces the number of characters to guess."
+      text: "The substitution reduces the total length of the password."
   C:
     - type: paragraph
       text: "The change leaves fewer kinds of characters in the password."
@@ -36,7 +36,7 @@ judgment: false
 runner_up: null
 option_evidence:
   A: "Graduation gives the digits personal meaning in a predictable word-number-symbol pattern."
-  B: "The replacement keeps the same two positions and the same total length."
+  B: "Two digits replace two digits, so the total length stays the same."
   C: "The word, digits and symbol all remain."
   D: "The substitution affects the digits and supplies no link between the year and the symbol."
 misconception_tags:
@@ -47,9 +47,9 @@ explanation:
   - type: paragraph
     text: >-
       Someone who knows Rina’s graduation year has a reason to try one pair of digits
-      early. A number just before a final symbol is also a familiar pattern. The
-      password keeps its length and its mix of letters, digits and a symbol. Knowing
-      the year gives no information about which symbol Rina chose.
+      early. Replacing two digits with two others keeps the password the same length
+      and preserves its mix of letters, digits and a symbol. Knowing the year gives
+      no information about which symbol Rina chose.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none

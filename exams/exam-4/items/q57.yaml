@@ -32,26 +32,26 @@ options:
       text: "Use sha256sum on ridges.png."
   B:
     - type: paragraph
-      text: "Use shasum on ridges.png."
+      text: "Use Get-FileHash on ridges.png."
   C:
     - type: paragraph
       text: "Use Get-FileHash on bearings.csv."
   D:
     - type: paragraph
-      text: "Use Get-FileHash on ridges.png."
-key: D
+      text: "Use shasum on ridges.png."
+key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
   A: "The Bash utility is unavailable on this workstation."
-  B: "The listed Zsh approach uses shasum, which this workstation lacks."
-  C: "The PowerShell utility is correct, but the recent check already covered bearings.csv."
-  D: "The PowerShell utility targets the file named in the pending baseline check."
+  B: "The PowerShell utility targets the file named in the pending baseline check."
+  C: "Get-FileHash is correct, but a new digest of bearings.csv cannot check the baseline for ridges.png."
+  D: "The listed Zsh approach uses shasum, which this workstation lacks."
 misconception_tags:
   - bash-in-powershell
-  - zsh-in-powershell
   - recent-file-as-target
+  - zsh-in-powershell
 explanation:
   - type: paragraph
     text: >-

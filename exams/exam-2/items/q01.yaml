@@ -20,7 +20,7 @@ stimulus:
         - ["2","Allow","Inbound","TCP","22","10.52.6.31"]
 stem:
   - type: paragraph
-    text: "The administrator must keep both exceptions and explicitly reject any remaining inbound TCP traffic. The firewall processes the table from the top down. Which change best implements the policy?"
+    text: "The administrator must preserve both connections in the table and explicitly reject the remaining inbound TCP traffic to kiln-log. Which additional rule best implements this policy?"
 options:
   A:
     - type: paragraph

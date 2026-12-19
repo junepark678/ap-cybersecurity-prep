@@ -46,12 +46,74 @@ def _packet_options(item: ParsedItem, wanted: str) -> list[bool]:
     return flags
 
 
+_ADDED_DENIAL = " · outbound rules with an added denial"
+_AFTER_DENIAL = re.compile(
+    r"An administrator inserted rule ([1-9][0-9]*) to block outbound (TCP|UDP) requests "
+    r"on port ([1-9][0-9]*) from the cold storage annex\. Source ranges include both "
+    r"endpoints\. Which packet can still pass through the firewall\?"
+)
+
+
+def _after_denial(item: ParsedItem, question: re.Match[str] | None) -> list[bool]:
+    """Every candidate must meet the new denial and a permit, in either order."""
+    if not question or len(item.stem) != 1 or item.stem[0]["type"] != "paragraph":
+        raise fw.FirewallError("expected the added rule number and outbound service")
+    if len(item.stimulus) != 1 or item.stimulus[0]["type"] != "table":
+        raise fw.FirewallError("expected one outbound rule table")
+    (table,) = item.tables()
+    if (
+        not re.fullmatch(r"[A-Z][a-z]+(?: [A-Z][a-z]+)*" + _ADDED_DENIAL, table.caption)
+        or table.columns != ("Rule", "Action", "Direction", "Protocol", "Port", "Source")
+        or any(len(row) != len(table.columns) for row in table.rows)
+    ):
+        raise fw.FirewallError("expected a six-column table with an added denial")
+    number, protocol, port = question.groups()
+    rules = fw.parse_rule_table(table.columns, table.rows)
+    for rule in rules:
+        if (
+            rule.direction != "outbound"
+            or rule.protocol != protocol
+            or rule.port.low != rule.port.high
+            or rule.port.low != int(port)
+            or rule.source.kind != "range"
+        ):
+            raise fw.FirewallError("expected source ranges for the stated outbound service")
+    added = next((rule for rule in rules if rule.number == int(number)), None)
+    if added is None or added.action != "deny":
+        raise fw.FirewallError("the inserted rule must be a printed denial")
+
+    request = re.compile(rf"Outbound {protocol} port {port} from [0-9]+(?:\.[0-9]+){{3}}")
+    packets = []
+    for option in item.options:
+        if (
+            len(option.blocks) != 1
+            or option.blocks[0]["type"] != "paragraph"
+            or not request.fullmatch(option.text)
+        ):
+            raise fw.FirewallError(f"option {option.label}: expected one outbound request")
+        packet = fw.parse_packet(option.text, whole=True)
+        if (
+            packet in packets
+            or not added.matches(packet)
+            or not any(rule.action == "allow" and rule.matches(packet) for rule in rules)
+        ):
+            raise fw.FirewallError(
+                f"option {option.label}: expected distinct, overlapping requests"
+            )
+        packets.append(packet)
+    return [fw.evaluate(rules, packet).allowed for packet in packets]
+
+
 @hook("firewall.packet-allowed")
 def packet_allowed(item: ParsedItem) -> list[bool]:
     """Each option describes a packet (`Inbound TCP port 22 from 198.51.100.7`); the rule table is
     printed with the question; the option satisfied is the packet the table lets through. An
     option that does not read as a packet (or names a protocol other than TCP, UDP or ICMP, or a
     port outside 0-65535) is a finding."""
+    # Either marker binds the specific question even if the other has been damaged.
+    question = _AFTER_DENIAL.fullmatch(item.stem_text)
+    if question or any(table.caption.endswith(_ADDED_DENIAL) for table in item.tables()):
+        return _after_denial(item, question)
     return _packet_options(item, "allow")
 
 

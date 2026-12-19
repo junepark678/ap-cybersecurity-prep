@@ -15,41 +15,45 @@ stimulus:
   ref: exam-3-s02
 stem:
 - type: paragraph
-  text: In the rehearsal account incident, what did sharing the code enable the outsider to do?
+  text: In the rehearsal account incident, each service requires the password and its own
+    code. The calendar lists public concert dates and the library lists students’ private
+    phone numbers. After the disclosure, which service faces a higher chance of unauthorized
+    sign-in, and where would reading these records cause greater harm to privacy?
 options:
   A:
   - type: paragraph
-    text: Complete the sign-in to the music library as the teacher
+    text: Library for likelihood, library for impact
   B:
   - type: paragraph
-    text: Reset the teacher's password for the music library
+    text: Library for likelihood, calendar for impact
   C:
   - type: paragraph
-    text: Complete the sign-in to the rehearsal calendar as the teacher
+    text: Calendar for likelihood, library for impact
   D:
   - type: paragraph
-    text: Complete sign-ins to the rehearsal calendar and the music library as the teacher
+    text: Calendar for likelihood, calendar for impact
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The music library sent a separate code that the teacher did not share.
-  B: The shared code applies to a calendar sign-in, not a password reset at the library.
-  C: The outsider had the password and now had the current code for the calendar sign-in.
-  D: The two services issued separate codes, so the calendar code cannot complete both requests.
+  A: The library holds the private numbers, but the disclosed code belongs to the calendar.
+  B: The calendar code makes calendar access more likely, and its dates are public.
+  C: The outsider has both credentials for the calendar. The library holds the private numbers.
+  D: The calendar login is more likely to succeed, but its concert dates are already public.
 misconception_tags:
-- wrong-service
-- login-code-as-reset
-- code-valid-across-services
+- sensitive-records-imply-easier-access
+- reverses-likelihood-and-impact
+- easier-access-implies-greater-harm
 explanation:
 - type: paragraph
-  text: The outsider already knew the password. The current calendar code could let the
-    outsider finish signing in to the calendar as the teacher. The library issued its own
-    code, so its login still lacks approval. The calendar code authorizes a sign-in and
-    gives no permission to reset the password.
+  text: The calendar sign-in is more likely to succeed. The outsider has the teacher’s
+    password and the current calendar code, while the library requires a different code.
+    To judge the impact, consider what the outsider could learn by signing in as the
+    teacher. The concert dates are already public. The library would reveal students’
+    private phone numbers, causing a greater loss of privacy.
 difficulty: medium
-est_seconds: 60
+est_seconds: 65
 calibration_anchor: none
 novelty: original
 fingerprint:
