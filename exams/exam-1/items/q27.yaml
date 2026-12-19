@@ -13,38 +13,45 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Brightquay Textiles encrypts a readable pattern before storing it. Which term describes the resulting data saved in place of the original pattern?"
+    text: >-
+      Brightquay Textiles encrypts a weaving pattern before storing it. A designer and a
+      visitor each get a copy of the stored file. Only the designer has the key. Which
+      description fits both copies?
 options:
   A:
     - type: paragraph
-      text: "Ciphertext"
+      text: "Ciphertext. The designer can recover the pattern, but the visitor cannot."
   B:
     - type: paragraph
-      text: "Decryption key"
+      text: "Ciphertext. The visitor and the designer can both recover the pattern."
   C:
     - type: paragraph
-      text: "Encryption key"
+      text: "Plaintext. The designer can recover the pattern, but the visitor cannot."
   D:
     - type: paragraph
-      text: "Plaintext"
+      text: "Plaintext. The visitor and the designer can both recover the pattern."
 key: A
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Ciphertext is the protected output of encryption."
-  B: "A decryption key is used to recover the pattern."
-  C: "An encryption key is an input to the transformation."
-  D: "Plaintext describes the original readable pattern."
+  A: "Both copies retain the ciphertext. The designer has the key needed to read the pattern."
+  B: "Copying the ciphertext gives the visitor the file but leaves the pattern hidden."
+  C: "The difference in access is correct, but plaintext would already be readable."
+  D: "Both people could read plaintext, but the company encrypted the pattern before saving it."
 misconception_tags:
-  - recovery-key-as-output
-  - protection-key-as-output
-  - plaintext-as-output
+  - file-possession-as-decryption
+  - plaintext-requires-key
+  - copying-restores-plaintext
 explanation:
   - type: paragraph
-    text: "The saved data are ciphertext. The readable pattern started as plaintext. An encryption key helps produce the protected data, and a decryption key helps recover the original. Neither term for a key names the stored result."
+    text: >-
+      Encryption turns the readable pattern, or plaintext, into ciphertext. Copying the
+      file leaves it encrypted. The designer can use the key to recover the pattern,
+      while the visitor sees only ciphertext. If the copies contained plaintext, both
+      people could read the pattern without a key.
 difficulty: easy
-est_seconds: 37
+est_seconds: 45
 calibration_anchor: none
 novelty: original
 fingerprint:

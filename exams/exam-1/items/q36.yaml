@@ -14,44 +14,44 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Inez Pike looks up public keys in a directory maintained by Asher Lind. Inez sends a
-      confidential lab note to Finn Amari through a delivery service run by Hana Daro.
-      Each person has a separate key pair. Which key should Inez use to encrypt the note
-      for its intended reader?
+      Inez Pike and Finn Amari have separate key pairs. Each keeps the private key
+      secret. Inez sends a confidential lab note to Finn. Which key should Inez use
+      to encrypt the note, and why?
 options:
   A:
     - type: paragraph
-      text: "Inez's public key"
+      text: "Inez's public key, because Finn's private key can decrypt the note."
   B:
     - type: paragraph
-      text: "Finn's public key"
+      text: "Finn's public key, because Finn's private key can decrypt the note."
   C:
     - type: paragraph
-      text: "Hana's public key"
+      text: "Finn's public key, because Inez's private key can decrypt the note."
   D:
     - type: paragraph
-      text: "Asher's public key"
+      text: "Inez's public key, because Inez's private key can decrypt the note."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Choosing the sender’s public key would require Inez’s private key to read the note."
-  B: "Finn is the intended reader. His public key pairs with the private key he holds."
-  C: "Choosing the service operator’s public key would require Hana’s private key to read the note."
-  D: "Choosing the directory manager’s public key would require Asher’s private key to read the note."
+  A: "Finn's private key does not match Inez's public key because they have separate pairs."
+  B: "Finn is the intended reader and holds the private key that matches his public key."
+  C: "Finn's public key is the right choice, but Inez's private key cannot decrypt that note."
+  D: "Inez's keys form a pair that would let the sender read the note instead of Finn."
 misconception_tags:
-  - sender-as-recipient
-  - delivery-operator-as-recipient
-  - directory-manager-as-recipient
+  - sender-public-key-matches-recipient-private-key
+  - sender-can-decrypt-with-own-private-key
+  - sender-pair-for-recipient
 explanation:
   - type: paragraph
     text: >-
-      Finn is the intended reader, so Inez selects his public key. Finn can then open
-      the note with the matching private key. The other choices would let the sender,
-      the delivery service operator or the directory manager open it instead.
+      Finn needs to open the note with his private key, so Inez encrypts it with
+      Finn's matching public key. Using Inez's public key would let Inez open the
+      note instead. Neither person's private key works with the other person's
+      public key.
 difficulty: easy
-est_seconds: 40
+est_seconds: 45
 calibration_anchor: none
 novelty: original
 fingerprint:
