@@ -39,8 +39,8 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: Any digest of fixed length is shared by some different inputs, so this holds for the hash algorithms
-    that remain suitable too and cannot be what sets MD5 and SHA-1 apart.
+  A: With a fixed output length, some different inputs must share a digest. That is also true of
+    suitable algorithms, so it cannot explain why these two were retired.
   B: MD5 and SHA-1 are deprecated because efficient methods exist to cause collisions, and once colliding
     inputs can be made on demand a matching digest no longer shows that the input was the expected one.
   C: A hash algorithm produces output of one fixed length whatever the size of the input.
